@@ -1,0 +1,20 @@
+{
+  "name": "puppy-trial-run",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Trial Run: a learner-owner course, puppy simulation and test for people about to get a dog.",
+  "scripts": {
+    "start": "npx --yes serve www -l 5173",
+    "test": "node tests/smoke.js",
+    "sync": "cap sync",
+    "ios": "cap sync ios && cap open ios",
+    "android": "cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

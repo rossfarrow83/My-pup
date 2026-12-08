@@ -1,0 +1,146 @@
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
+fs.mkdirSync(DIR, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+const URL = 'http://localhost:5179/';
+(async () => {
+  await new Promise((r) => server.listen(5179, r));
+  const b = await chromium.launch();
+  const errs = [];
+  const mk = async () => {
+    const ctx = await b.newContext({ viewport: { width: 400, height: 820 }, deviceScaleFactor: 1 });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+    p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_|net::/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
+    return p;
+  };
+  let p = await mk();
+  const shot = (n, full) => p.screenshot({ path: `${DIR}shot-${n}.png`, fullPage: false });
+  const overflow = async (n) => { const o = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *')].some(e => e.getBoundingClientRect().right > window.innerWidth + 1)); if (o) errs.push('OVERFLOW ' + n); };
+  await p.goto(URL);
+  await p.click('button[data-nation="sco"]');
+  await shot('home'); await overflow('home');
+  await p.click('button[data-go="match"]');
+  for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+  await p.click('button[data-pick="cockapoo"]');
+  await p.click('button[data-act="careradd"]');
+  await p.fill('input[data-carer="0"]', 'Sam');
+  await p.fill('input[data-carer="1"]', 'Alex');
+  await shot('trialidle'); await overflow('trialidle');
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('trialidle2');
+  await p.click('button[data-act="tstart"]');
+  await p.click('button[data-act="speed"]');
+  let handed = false;
+  for (let i = 0; i < 400; i++) {
+    const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
+    if (st.s === 'done') break;
+    if (st.pend) { if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
+    if (i === 6) { await shot('trial'); await overflow('trial'); }
+    if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); }
+    if (st.m.toilet < 45) await p.click('button[data-do="toilet"]');
+    if (st.m.food < 45) await p.click('button[data-do="feed"]');
+    if (st.m.play < 45) await p.click('button[data-do="play"]');
+    if (st.m.rest < 25) await p.click('button[data-do="nap"]');
+    await p.waitForTimeout(350);
+  }
+  console.log('trial', await p.evaluate(() => JSON.stringify({ by: S.trial.by, status: S.trial.status, total: trialTotals(), xp: S.xp })));
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 420)); await shot('trialdone'); await overflow('trialdone');
+  await p.click('button[data-dec="yes"]');
+  await p.click('button[data-go="learn"]');
+  // all twelve lessons, answering correctly
+  for (let n = 1; n <= 12; n++) {
+    await p.click(`button[data-lesson="${n}"]`);
+    const info = await p.evaluate((n) => ({ c: LESSONS[n].cards.length, a: LESSONS[n].quiz.map(q => q.a) }), n);
+    for (let i = 0; i < info.c; i++) await p.click('button[data-act="lnext"]');
+    for (const a of info.a) { await p.click(`button[data-lq="${a}"]`); if (n === 7) await shot('lesson'); await p.click('button[data-act="lqnext"]'); }
+    await overflow('lesson' + n);
+    await p.click('button[data-act="lclose"]');
+  }
+  await p.click('button[data-lesson="ad"]');
+  for (const i of [0, 1, 2, 3, 4]) await p.click(`button[data-adline="${i}"]`);
+  await p.click('button[data-act="adcheck"]');
+  await shot('ad'); await overflow('ad');
+  await p.click('button[data-act="lclose"]');
+  await p.click('.tab[data-go="test"]');
+  await shot('test'); await overflow('test');
+  await p.click('button[data-act="pracstart"]');
+  for (let i = 0; i < 3; i++) { const a = await p.evaluate(() => bankQ(S.prac.cur).a); await p.click(`button[data-pq="${i === 1 ? (a + 1) % 4 : a}"]`); if (i === 1) await shot('practice'); await p.click('button[data-act="pracnext"]'); }
+  await p.click('button[data-act="pracend"]');
+  await p.click('button[data-act="mcstart"]');
+  const n = await p.evaluate(() => S.test.mc.qs.length);
+  for (let i = 0; i < n; i++) { const a = await p.evaluate(() => bankQ(S.test.mc.qs[S.test.mc.i].id).a); if (i === 0) await shot('mc'); await p.click(`button[data-tq="${i === 3 ? (a + 1) % 4 : a}"]`); }
+  console.log('mc', await p.evaluate(() => JSON.stringify({ sc: S.test.mc.score, bl: S.test.mc.blocks, pass: S.test.mc.passed, sco: S.test.mc.qs.some(q => q.id === 'l9') })));
+  await p.click('button[data-act="hzstart"]');
+  for (const id of ['choc', 'grapes', 'pills', 'cable', 'door', 'carrot', 'gum']) await p.click(`button[data-obj="${id}"]`);
+  await p.click('button[data-act="rdstart"]');
+  // clip 1: one early tap, then step in at the first sign
+  await p.click('button[data-act="rdstep"]');
+  await p.waitForFunction(() => S.test.rd.frame === 2); await shot('clip'); await overflow('clip');
+  await p.click('button[data-act="rdstep"]');
+  await shot('clipreview'); await overflow('clipreview');
+  await p.click('button[data-act="rdnext"]');
+  // clip 2: one sign late
+  await p.waitForFunction(() => S.test.rd.frame === 3); await p.click('button[data-act="rdstep"]');
+  await p.click('button[data-act="rdnext"]');
+  // clip 3: at first sign
+  await p.waitForFunction(() => S.test.rd.frame === 2); await p.click('button[data-act="rdstep"]');
+  await p.click('button[data-act="rdnext"]');
+  console.log('rd', await p.evaluate(() => JSON.stringify(S.test.rd)));
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('testdone');
+  await p.click('.tab[data-go="pass"]');
+  await p.fill('#owner-name', 'Sam Example');
+  await p.click('button[data-sco="visit"]');
+  await shot('pass'); await overflow('pass');
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('pass2');
+  console.log('final', await p.evaluate(() => JSON.stringify({ all: allPassed(), xp: S.xp, code: S.code, lessons: lessonsDone() })));
+
+  // missed clip path: let one clip run out
+  await p.click('.tab[data-go="test"]');
+  await p.click('button[data-act="rdstart"]');
+  await p.waitForFunction(() => S.test.rd.status === 'review', null, { timeout: 30000 });
+  console.log('missed', await p.evaluate(() => JSON.stringify({ pick: S.test.rd.picks, sc: S.test.rd.scores })));
+  await shot('missed');
+
+  // saved progress from the previous version must still load
+  p = await mk();
+  await p.addInitScript(() => {
+    const old = { v: 1, view: 'test', name: 'Old Saver', xp: 222, ranking: true, match: { step: 0, a: { alone: 1, ex: 1, home: 1, groom: 0, budget: 1, exp: 0, kids: 1 }, done: true }, breed: 'lab',
+      trial: { status: 'done', day: 3, hour: 22, speed: 1, paused: false, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [{ d: 1, label: 'Bed, crate, bowls, lead and toys', amount: 150 }], log: [], st: { feeds: 5, toilets: 9, plays: 4, trains: 2, accidents: 1, chews: 0, nightOk: 2, nightBad: 0, hazOk: 2, hazBad: 0, okHours: 30, wakeHours: 40 }, insured: true, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: 'yes' },
+      learn: { done: { 3: true, 6: true }, open: null, card: 0, qi: 0, picked: null },
+      test: { mc: { status: 'done', i: 12, ans: [0, 1, 2, 2, 2, 1, 3, 0, 3, 1, 2, 0], passed: true, score: 12, blocks: [3, 3, 3, 3] }, hz: { status: 'done', found: ['choc'], wrong: [], left: 20, passed: true, score: 6 } }, code: 'TR-OLD1-OLD2' };
+    localStorage.setItem('trialrun.v1', JSON.stringify(old));
+  });
+  await p.goto(URL);
+  await p.screenshot({ path: `${DIR}shot-legacy-test.png` });
+  for (const v of ['home', 'trial', 'learn', 'pass', 'test']) await p.click(`.tab[data-go="${v}"]`);
+  console.log('legacy', await p.evaluate(() => JSON.stringify({ name: S.name, xp: S.xp, mc: S.test.mc.passed, tot: S.test.mc.total, hz: S.test.hz.passed, rd: S.test.rd.status, lessons: lessonsDone(), code: S.code, house: S.house })));
+  await p.click('button[data-act="mcstart"]');
+  console.log('legacy retake qs', await p.evaluate(() => S.test.mc.qs.length));
+
+  // dark theme look
+  p = await mk();
+  await p.emulateMedia({ colorScheme: 'dark' });
+  await p.goto(URL + '#test');
+  await p.click('button[data-act="rdstart"]');
+  await p.waitForFunction(() => S.test.rd.frame === 4);
+  await p.screenshot({ path: `${DIR}shot-dark-clip.png` });
+  // hosted build: install metadata is added, the offline cache registers, and the app reloads with the network off
+  p = await mk();
+  await p.goto(URL);
+  await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => errs.push('SW did not take control'));
+  const meta = await p.evaluate(() => ({ manifest: !!document.querySelector('link[rel="manifest"]'), touch: !!document.querySelector('link[rel="apple-touch-icon"]') }));
+  await p.context().setOffline(true);
+  await p.reload();
+  const offline = await p.evaluate(() => !!document.querySelector('#view h1'));
+  console.log('hosted', JSON.stringify(Object.assign(meta, { offline })));
+  if (!meta.manifest || !offline) errs.push('HOSTED build check failed');
+  console.log('errors', JSON.stringify(errs));
+  await b.close(); server.close();
+  process.exit(errs.length ? 1 : 0);
+})();

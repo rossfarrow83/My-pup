@@ -1,0 +1,7 @@
+{
+  "appId": "com.example.trialrun",
+  "appName": "Trial Run",
+  "webDir": "www",
+  "backgroundColor": "#E9EEE8",
+  "ios": { "contentInset": "never" }
+}

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trial Run">
+<title>Puppy Trial Run</title>
+<meta name="claude:search" content="A clickable phone-sized prototype of a learner-owner app for people about to get a dog. You match a breed to your life, look after a simulated puppy for three fast days on your own or shared with your household, take twelve short lessons and a spot-the-dodgy-advert exercise, practise from a public question bank, then sit a three-part test: theory questions, spot the hazards, and reading your dog’s warning signs. Passing earns a prepared buyer record, with a Scottish certificate checklist. Styled like a UK learner-driver L-plate that turns into a green P-plate. Also called a puppy simulator, pet owner theory test or pre-ownership course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root {
+  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is quiet cards on park-grey paper. */
+  --paper: #E9EEE8;
+  --surface: #FBFCFA;
+  --ink: #17201B;
+  --muted: #55635B;
+  --line: #D3DCD5;
+  --green: #1B7A4B;
+  --on-green: #FFFFFF;
+  --green-soft: #DDEFE4;
+  --red: #C8202F;
+  --red-soft: #FBE4E6;
+  --sun: #F2C230;
+  --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  --body: 'Atkinson Hyperlegible', Verdana, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33;
+    --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33;
+  --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#app { height: 100%; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; background: var(--paper); }
+header.top { display: flex; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px; }
+.plate { width: 44px; height: 44px; flex: none; background: #FDFDFB; border: 2px solid #17201B; border-radius: 6px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: #C8202F; }
+.plate.p { color: #1B7A4B; }
+.plate.big { width: 84px; height: 84px; font-size: 60px; border-radius: 10px; border-width: 3px; }
+.brand { flex: 1; min-width: 0; }
+.brand b { display: block; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+.brand span { font-size: 13px; color: var(--muted); }
+.xp { background: var(--sun); color: #17201B; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+main { flex: 1; overflow-y: auto; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; margin: 6px 0 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 17px; margin: 0; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row > .grow { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.btn { font: inherit; font-weight: 700; border: 2px solid var(--green); background: var(--green); color: var(--on-green); padding: 12px 16px; border-radius: 12px; cursor: pointer; text-align: center; min-height: 48px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.opt { background: var(--surface); color: var(--ink); border-color: var(--line); text-align: left; font-weight: 400; }
+.btn.opt.sel { border-color: var(--green); background: var(--green-soft); font-weight: 700; }
+.btn.opt.right { border-color: var(--green); background: var(--green-soft); }
+.btn.opt.wrong { border-color: var(--red); background: var(--red-soft); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:focus-visible, .tab:focus-visible, .obj:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.good { background: var(--green-soft); border-color: var(--green); color: var(--ink); }
+.chip.warn { background: var(--red-soft); border-color: var(--red); color: var(--ink); }
+.step-n { font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--green); width: 28px; flex: none; line-height: 1; }
+.note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+.alert { border-left: 4px solid var(--red); background: var(--red-soft); border-radius: 8px; padding: 12px; }
+.ok { border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 8px; padding: 12px; }
+nav.tabs { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); }
+.tab { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 0; color: var(--muted); padding: 10px 2px; border-radius: 10px; cursor: pointer; }
+.tab[aria-current="page"] { color: var(--ink); background: var(--green-soft); }
+.meters { display: grid; gap: 8px; }
+.meter { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 8px; font-size: 14px; }
+.bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width 0.4s; }
+.bar i.low { background: var(--red); }
+.meter em { font-style: normal; font-size: 12px; font-weight: 700; text-align: right; }
+.actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.actions .btn { padding: 10px 8px; }
+.puppy { width: 132px; flex: none; }
+.puppy svg { display: block; width: 100%; height: auto; }
+.clock { font-family: var(--display); font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+.log { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.log b { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 10px; }
+tr.total td { font-weight: 700; border-bottom: 0; }
+.room { position: relative; height: 380px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(var(--green-soft) 0 58%, var(--line) 58% 100%); }
+.obj { position: absolute; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.15; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 7px; cursor: pointer; width: 29%; text-align: center; }
+.obj.found { background: var(--red-soft); border-color: var(--red); }
+.obj.safe { background: var(--green-soft); border-color: var(--green); }
+.cert { background: #FDFDFB; color: #17201B; border: 3px solid #17201B; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.cert .small, .cert .lede { color: #55635B; }
+.cert h2 { font-size: 24px; }
+.cert .sample { position: absolute; top: 14px; right: 14px; background: #C8202F; color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px; letter-spacing: 0.06em; }
+.cert dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.cert dt { color: #55635B; }
+.cert dd { margin: 0; font-weight: 700; }
+input[type="text"] { font: inherit; width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+label { font-weight: 700; font-size: 14px; }
+.progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--green); }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg .btn { flex: 1; text-align: center; }
+.btn.opt:disabled { opacity: 1; cursor: default; }
+.why { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
+.stage { align-items: center; text-align: center; }
+.stage .puppy { width: 170px; }
+.cap { font-size: 18px; min-height: 4.4em; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top" id="top"></header>
+  <main id="view" tabindex="-1"></main>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</div>
+<script>
+"use strict";
+/* ---------- Data (prototype content: draft, not yet vet-reviewed; costs illustrative) ---------- */
+const BREEDS = [
+  { id: "lab", name: "Labrador Retriever", size: "L", ex: 4, groom: 2, health: 2, coat: "#E3C078", ear: "drop", note: "Large, strong and food-motivated. Needs around two hours of exercise a day as an adult and sheds heavily." },
+  { id: "cockapoo", name: "Cockapoo", size: "M", ex: 3, groom: 5, health: 2, coat: "#C9905A", ear: "drop", note: "A crossbreed, so coat, size and energy vary between puppies. Most need professional grooming every six to eight weeks." },
+  { id: "frenchie", name: "French Bulldog", size: "S", ex: 2, groom: 1, health: 5, coat: "#C8A27A", ear: "bat", note: "Flat-faced, with a high risk of breathing problems. Life expectancy at birth is 4.5 years, against 11.2 for all dogs (Royal Veterinary College, 2022)." },
+  { id: "collie", name: "Border Collie", size: "M", ex: 5, groom: 3, health: 2, coat: "#3A3A3A", ear: "rose", note: "Bred to work all day. Needs two hours or more of exercise plus daily mental work." },
+  { id: "greyhound", name: "Greyhound", size: "L", ex: 2, groom: 1, health: 2, coat: "#8E9AA6", ear: "rose", note: "Often available from rescues. Calm indoors and happy with two shorter walks, but has a strong instinct to chase." },
+  { id: "cavalier", name: "Cavalier King Charles Spaniel", size: "S", ex: 2, groom: 3, health: 4, coat: "#A65A2E", ear: "drop", note: "Gentle and small. Heart disease is common in the breed, so ask about heart testing of both parents." },
+  { id: "staffie", name: "Staffordshire Bull Terrier", size: "M", ex: 3, groom: 1, health: 2, coat: "#7A6857", ear: "rose", note: "Muscular and people-focused. Needs an hour or more a day and steady, reward-based training." },
+  { id: "dachshund", name: "Miniature Dachshund", size: "S", ex: 2, groom: 1, health: 4, coat: "#8A4B2A", ear: "drop", note: "Small with a long back. Back problems are common in the breed, so stairs and jumping need managing." }
+];
+const QUESTIONS = [
+  { id: "alone", q: "On a typical weekday, how long would the dog be alone?", opts: ["Under 2 hours", "2 to 4 hours", "4 to 6 hours", "More than 6 hours"] },
+  { id: "ex", q: "How much exercise can you honestly give every day?", opts: ["About 30 minutes", "About an hour", "About two hours", "More than two hours"] },
+  { id: "home", q: "What is your home like?", opts: ["Flat, no garden", "Home with a small garden", "Home with a large garden"] },
+  { id: "groom", q: "How do you feel about grooming?", opts: ["Happy to brush daily and pay a groomer", "A weekly brush is fine", "As little as possible"] },
+  { id: "budget", q: "What can you spend on the dog each month?", opts: ["Under £80", "£80 to £150", "More than £150"] },
+  { id: "exp", q: "Have you had a dog before?", opts: ["This would be my first", "Yes, I have"] },
+  { id: "kids", q: "Are there children under 10 at home?", opts: ["Yes", "No"] }
+];
+const MODULES = [
+  "Is now the right time?", "Choosing well", "Getting your pet safely and legally", "The law and your duty of care",
+  "Home and first weeks", "Food and dangers", "Health basics", "How your pet learns",
+  "Reading your pet", "Daily life", "When something is wrong", "The long view"
+];
+const LESSONS = {
+  1: {
+    cards: [
+      ["Time, every day", "A dog needs company, exercise and toilet breaks every day of its life, which averages about 11 years. Ask who will do that on a working day, in winter, and when you are ill."],
+      ["Money", "PDSA puts the minimum lifetime cost of a dog at £6,200 to £18,800 depending on breed. Battersea estimates about £1,800 to £2,000 a year. In PDSA’s 2025 survey, more than two in five owners said a pet cost more than they expected."],
+      ["Home and household", "Check your tenancy or lease first. In England, tenants have been able to ask in writing to keep a pet since May 2026, and a landlord cannot unreasonably refuse. Everyone in the household needs to want the dog."],
+      ["Not yet is a good answer", "If the time or the money is not there this year, waiting is the responsible choice. This course counts that as a success."]
+    ],
+    quiz: [
+      { q: "Which is the best reason to wait before getting a dog?", opts: ["The dog would be alone all day with nobody arranged to visit", "You have not chosen a name yet", "You have never owned a dog before"], a: 0, why: "First-time owners can do well. A dog left alone all day cannot." },
+      { q: "PDSA’s minimum lifetime cost for a dog starts at about:", opts: ["£600", "£6,200", "£62,000"], a: 1, why: "At least £6,200, rising to at least £18,800 depending on breed." }
+    ]
+  },
+  2: {
+    cards: [
+      ["What breed can tell you", "Adult size, coat and grooming load, typical lifespan, and the health problems a breed is prone to. These are well documented."],
+      ["What breed cannot tell you", "Personality. A 2022 study in Science found that breed explains only about 9% of the behaviour differences between individual dogs. Judge the dog in front of you, and meet its parents if you can."],
+      ["Health over looks", "Flat-faced breeds carry a high risk of breathing problems. A Royal Veterinary College study put French Bulldog life expectancy at birth at 4.5 years, against about 11.2 for dogs overall."],
+      ["Crossbreeds are not a shortcut", "A Royal Veterinary College study of 9,402 dogs found cockapoos, labradoodles and cavapoos no healthier, and no less healthy, than their parent breeds. Ask what health tests both parents have had."]
+    ],
+    quiz: [
+      { q: "How much of the behaviour difference between individual dogs does breed explain?", opts: ["About 9%", "About 50%", "About 90%"], a: 0, why: "About 9%, in a 2022 study published in Science." },
+      { q: "Which question matters most for a puppy’s future health?", opts: ["What colour will it be?", "What health tests have both parents had?", "How popular is the breed?"], a: 1, why: "Parental health tests are the best evidence you can ask for." }
+    ]
+  },
+  3: {
+    cards: [
+      ["See the puppy with its mother", "Visit the place where the puppy was bred and see it with its mother. In England, Lucy’s Law bans third-party sales of puppies under six months, so you buy from the breeder or adopt from a rescue."],
+      ["Eight weeks and microchipped", "A puppy must be at least eight weeks old before it leaves its mother, and must be microchipped by that age."],
+      ["Never pay before you have seen the puppy", "Action Fraud advises against paying a deposit before you have checked the animal is genuine. In a 2022 Kennel Club survey, 31% of puppy buyers paid before seeing their puppy."],
+      ["Use a contract", "The Puppy Contract lists the questions a buyer should ask. In Scotland, buyer and seller have both signed a certificate on every dog transfer since March 2026."]
+    ],
+    quiz: [
+      { q: "A seller offers to meet you halfway in a car park to hand over the puppy. What do you do?", opts: ["Agree, it saves a journey", "Decline and ask to visit where the puppy was bred", "Ask for a discount"], a: 1, why: "You need to see the puppy with its mother, where it was bred." },
+      { q: "How old must a puppy be before it leaves its mother?", opts: ["At least 6 weeks", "At least 8 weeks", "At least 12 weeks"], a: 1, why: "Eight weeks is the legal minimum." }
+    ]
+  },
+  4: {
+    cards: [
+      ["Five welfare needs", "Under the Animal Welfare Act 2006 you must meet your dog’s needs: a suitable place to live, a suitable diet, to be able to behave normally, appropriate company, and protection from pain, suffering, injury and disease."],
+      ["Identification", "A puppy must be microchipped by eight weeks old. In public, a dog must also wear a collar with the owner’s name and address on a tag, even if it is microchipped."],
+      ["Under control", "It is an offence for a dog to be dangerously out of control anywhere, including in your own home. If a dog injures someone, the owner can go to prison for up to five years."],
+      ["Out and about", "Clean up after your dog: councils issue fixed penalties, typically £100. Keep your dog on a lead near farm animals. Since March 2026 the fine for a dog attacking or worrying livestock in England and Wales is unlimited."]
+    ],
+    quiz: [
+      { q: "Your dog is microchipped. Does it still need a collar and tag in public?", opts: ["No, the chip is enough", "Yes, showing the owner’s name and address", "Only when it is off the lead"], a: 1, why: "The collar and tag rule applies to microchipped dogs too." },
+      { q: "Where can a dog be ‘dangerously out of control’ in law?", opts: ["Only in public parks", "Only on the street", "Anywhere, including your own home"], a: 2, why: "The law applies everywhere, including private homes." }
+    ]
+  },
+  5: {
+    cards: [
+      ["Before the puppy arrives", "Get down to puppy height and look around. Move medicines, cleaning products, cables and anything small enough to swallow. Set up a quiet bed or crate where nobody disturbs the puppy."],
+      ["The first nights", "Expect broken sleep. Most young puppies cannot hold on all night, so take them out calmly, keep it boring, and go straight back to bed."],
+      ["Toilet training", "Take the puppy out after waking, after eating, after play, and about every hour in between. Praise it for going in the right place. Never punish an accident: clean up and go out more often."],
+      ["Alone time is taught", "Build up time alone in small steps from the first week, starting with a few minutes. A puppy that is never left does not learn that being alone is safe."]
+    ],
+    quiz: [
+      { q: "Your puppy has an accident on the carpet. What do you do?", opts: ["Tell it off so it learns", "Clean up calmly and take it out more often", "Rub its nose in it"], a: 1, why: "Punishment teaches a puppy to hide when it needs to go. More trips outside is what works." },
+      { q: "When is a puppy most likely to need the toilet?", opts: ["After waking, eating and playing", "Only first thing in the morning", "Only after a long walk"], a: 0, why: "Those three moments are the ones to plan around." }
+    ]
+  },
+  6: {
+    cards: [
+      ["Foods that are toxic to dogs", "Chocolate, grapes and raisins, onions and garlic, macadamia nuts, and xylitol, a sweetener found in some sugar-free gum and peanut butter."],
+      ["If your dog eats one of them", "Call your vet straight away. Do not wait for symptoms to appear."],
+      ["Human medicines", "Painkillers such as ibuprofen and paracetamol can poison a dog. Keep every medicine shut away, well above nose height."],
+      ["Meals and water", "Puppies need several small meals a day. Follow the feeding plan from your breeder or vet, and keep fresh water down at all times."]
+    ],
+    quiz: [
+      { q: "Which of these is safe to share with a dog?", opts: ["A few raisins", "A piece of carrot", "Sugar-free chewing gum"], a: 1, why: "Raisins and xylitol are both toxic. Carrot is fine." },
+      { q: "Your puppy has eaten chocolate and seems fine. What now?", opts: ["Wait and watch for a day", "Call your vet straight away", "Give it water and a walk"], a: 1, why: "Call the vet without waiting for symptoms." }
+    ]
+  },
+  7: {
+    cards: [
+      ["Register with a vet first", "Register before the puppy comes home and book a health check for the first week. Only a vet can legally diagnose and treat your dog."],
+      ["Vaccination", "Puppy vaccines usually start at eight to nine weeks, with repeat doses until 16 weeks or older. In the UK most core vaccines are then boosted at least every three years, and leptospirosis every year. Your vet sets the schedule."],
+      ["Neutering: it depends", "A study of 35 breeds found that the effect of neutering age on joint problems and some cancers differs by breed and sex. For most breeds the age made no difference; for some it did. Ask your vet about your breed."],
+      ["Paying for care", "There is no NHS for pets. You pay every vet bill yourself or through insurance. Decide before the puppy comes home, and check what a policy covers and for how long."]
+    ],
+    quiz: [
+      { q: "Who sets your puppy’s vaccination schedule?", opts: ["The breeder", "Your vet", "An online forum"], a: 1, why: "Schedules depend on the puppy’s age, history and local disease risk." },
+      { q: "What is the best age to neuter a dog?", opts: ["Six months for every dog", "It depends on breed and sex, so ask your vet", "It never matters"], a: 1, why: "Research on 35 breeds found the answer differs between them." }
+    ]
+  },
+  8: {
+    cards: [
+      ["The early window", "The first three months of life are the main socialisation window. Calm, pleasant first meetings with people, sounds, surfaces and other animals in this period help shape the adult dog."],
+      ["Before vaccines are finished", "The American Veterinary Society of Animal Behavior says puppy classes can start at seven to eight weeks, at least seven days after a first vaccine. Some vets are more cautious, so ask yours what is safe where you live."],
+      ["Reward what you want", "The British Veterinary Association recommends reward-based training and wants electric shock collars banned. Reward the behaviour you want. Prevent or ignore what you do not."],
+      ["Adolescence", "From around six months many dogs seem to forget their training for a while. It is a normal stage. Keep sessions short and keep rewarding."]
+    ],
+    quiz: [
+      { q: "Which training method do UK veterinary bodies recommend?", opts: ["Reward-based training", "Shock collars", "Showing the dog who is boss"], a: 0, why: "The British Veterinary Association recommends positive, reward-based methods." },
+      { q: "When is a puppy’s main socialisation window?", opts: ["The first three months of life", "Six to twelve months", "After its first birthday"], a: 0, why: "Much of it has passed by the time the puppy comes home, so the first weeks matter." }
+    ]
+  },
+  9: {
+    cards: [
+      ["Look at the whole dog", "A wagging tail does not always mean a friendly dog. Read the whole body: ears, eyes, mouth, weight and tail together."],
+      ["Early warning signs", "Lip licking, yawning, turning the head away, showing the whites of the eyes, and going stiff or still. Each one means: give me space."],
+      ["Children and dogs", "Never leave a young child alone with any dog. In one English emergency-department study, about 80% of child bite injuries came from a dog the child knew."],
+      ["Never punish a growl", "A growl is a warning. Punish it and you may lose the warning but keep the fear. Remove the cause and get qualified help."]
+    ],
+    quiz: [
+      { q: "A dog yawns, licks its lips and turns its head away while being hugged. It is most likely:", opts: ["Tired", "Uncomfortable and asking for space", "Enjoying the hug"], a: 1, why: "These are early signs of stress." },
+      { q: "Most bites to children come from:", opts: ["Stray dogs", "A dog the child knows", "Guard dogs"], a: 1, why: "About 80% in one English study came from familiar dogs." }
+    ]
+  },
+  10: {
+    cards: [
+      ["Exercise fits the dog", "Needs vary with breed, age and health. A working breed may need two hours or more a day. A young puppy needs short outings, not long hikes. Ask your vet what suits your puppy’s age."],
+      ["Brains need work too", "Sniffing on walks, food puzzles, chew toys and short training sessions tire a dog out in a good way. A bored dog finds its own entertainment."],
+      ["Being left", "UK dog charities advise against routinely leaving a dog alone for more than about four hours. If your working day is longer, arrange a walker, day care or a neighbour before the dog arrives."],
+      ["Travel", "In a car, restrain your dog with a harness, crate or guard. To take a dog from Great Britain to the EU you need an Animal Health Certificate for each trip, a microchip and a valid rabies vaccination."]
+    ],
+    quiz: [
+      { q: "You work eight-hour days away from home. What needs to be in place?", opts: ["Nothing, dogs sleep all day", "A walker, day care or someone at home to break up the day", "A bigger crate"], a: 1, why: "About four hours is the most a dog should routinely be left." },
+      { q: "A good way to tire out a clever dog on a wet day:", opts: ["Food puzzles and short training games", "Leaving the television on", "Skipping its dinner"], a: 0, why: "Mental work counts as exercise." }
+    ]
+  },
+  11: {
+    cards: [
+      ["Know your dog’s normal", "Learn how your dog normally eats, drinks, moves, toilets and sleeps. A change in any of these is often the first sign of illness or pain."],
+      ["Call the vet now", "Phone your vet straight away, day or night, if your dog is struggling to breathe, collapses, has a fit, retches with a swollen belly, is hit by a car, or eats something toxic. Save your practice’s out-of-hours number today."],
+      ["An app cannot diagnose", "Only a vet can diagnose and treat. Symptom checkers, forums and this course cannot. If you are worried, phone the practice."],
+      ["Behaviour problems", "A sudden change in behaviour can be a sign of pain, so start with the vet. For behaviour help, look for a professional registered with the Animal Behaviour and Training Council."]
+    ],
+    quiz: [
+      { q: "Your dog is retching without bringing anything up, and its belly looks swollen. What do you do?", opts: ["Wait until morning", "Phone the vet immediately", "Offer it water"], a: 1, why: "This can be an emergency. Phone straight away." },
+      { q: "Your normally friendly dog starts snapping when touched. What is the first step?", opts: ["Tell it off", "See the vet, because pain may be the cause", "Rehome it"], a: 1, why: "Rule out pain before treating it as a training problem." }
+    ]
+  },
+  12: {
+    cards: [
+      ["A dog’s whole life", "Dogs live about 11 years on average, and many live longer. Plan house moves, new jobs, babies and holidays with the dog in the picture."],
+      ["Old age", "Older dogs slow down and often need more vet care, softer beds, shorter walks and more patience. Costs usually rise in the later years."],
+      ["Saying goodbye", "At the end of a dog’s life your vet will help you judge its quality of life and decide when it is time. Thinking about this in advance makes the day less hard."],
+      ["If it does not work out", "If you can no longer keep your dog, go back to the breeder or contact a rescue. Never abandon a dog, and never pass it on through an advert to someone you have not checked."]
+    ],
+    quiz: [
+      { q: "You can no longer keep your dog. What is the responsible route?", opts: ["Contact the breeder or a rescue", "Give it to the first person who answers an advert", "Leave it somewhere it will be found"], a: 0, why: "A breeder or rescue will check the next home." },
+      { q: "What usually happens to a dog’s costs in old age?", opts: ["They fall", "They stay the same", "They often rise"], a: 2, why: "Older dogs tend to need more vet care." }
+    ]
+  }
+};
+const AD = [
+  { t: "Cockapoo puppies, ready to leave now at 6 weeks old.", flag: true, why: "A puppy must be at least eight weeks old before it leaves its mother." },
+  { t: "We also have Frenchies, Dachshunds and Pomeranians available.", flag: true, why: "Several breeds from one seller suggests a dealer or a puppy farm." },
+  { t: "Microchipped, and you get the registration paperwork.", flag: false, why: "This is a legal requirement, and a good sign when it is offered up front." },
+  { t: "Mum is not here to see, she is staying with my sister.", flag: true, why: "You should always see the puppy with its mother, where it was bred." },
+  { t: "Can deliver, or meet you at the motorway services.", flag: true, why: "Handing over away from the home hides where the puppy was bred." },
+  { t: "First vaccination done, and you get the vet’s record.", flag: false, why: "Ask to see the record, with the vet practice’s name on it." },
+  { t: "£200 deposit by bank transfer secures your pup today.", flag: true, why: "Never pay before you have seen the puppy. Action Fraud gives this advice." },
+  { t: "We will ask you some questions about your home.", flag: false, why: "A seller who vets buyers cares where the puppy goes." }
+];
+const BLOCKS = ["The law", "Finding a seller", "Health and food", "Behaviour and safety"];
+const BANK = [
+  { id: "l1", b: 0, q: "By what age must a puppy be microchipped in England?", opts: ["8 weeks", "12 weeks", "6 months", "Only if it travels abroad"], a: 0, why: "Eight weeks." },
+  { id: "l2", b: 0, q: "In a public place, a dog’s collar tag must show:", opts: ["The dog’s name", "The owner’s name and address", "The microchip number", "The vet’s phone number"], a: 1, why: "The owner’s name and address, even if the dog is microchipped." },
+  { id: "l3", b: 0, q: "The Animal Welfare Act 2006 sets out five welfare needs. Which of these is one of them?", opts: ["To be walked off the lead daily", "To be insured", "To be able to behave normally", "To attend training classes"], a: 2, why: "The five are: environment, diet, normal behaviour, company, and protection from pain and disease." },
+  { id: "l4", b: 0, q: "In law, a dog can be ‘dangerously out of control’:", opts: ["Only in a public place", "Only if it bites someone", "Anywhere, including the owner’s home", "Only if it is a banned type"], a: 2, why: "The law applies everywhere, including private homes." },
+  { id: "l5", b: 0, q: "Since March 2026, what is the maximum fine in England and Wales if your dog attacks or worries livestock?", opts: ["£100", "£1,000", "£5,000", "Unlimited"], a: 3, why: "The cap of £1,000 was removed in March 2026." },
+  { id: "l6", b: 0, q: "Who must clean up when a dog fouls in a public place?", opts: ["The council", "The person in charge of the dog", "Nobody", "The landowner"], a: 1, why: "Councils can issue a fixed penalty, typically £100." },
+  { id: "l7", b: 0, q: "Which of these is a banned type of dog in the UK?", opts: ["XL Bully", "Rottweiler", "German Shepherd", "Staffordshire Bull Terrier"], a: 0, why: "It is illegal to sell, give away, abandon or breed from an XL Bully. The detailed rules differ between nations." },
+  { id: "l8", b: 0, q: "You rent your home in England and want a dog. Since May 2026:", opts: ["You need no permission", "You can ask in writing, and the landlord cannot unreasonably refuse", "The landlord must always say yes", "Pets are banned in rented homes"], a: 1, why: "The landlord has 28 days to reply." },
+  { id: "l9", b: 0, n: "sco", q: "In Scotland, since March 2026, what happens when a dog changes hands?", opts: ["Nothing new", "Buyer and seller both sign a certificate", "The buyer sits a test", "The council inspects the buyer’s home"], a: 1, why: "Both sign a certificate under the code of practice for new owners." },
+  { id: "s1", b: 1, q: "Under Lucy’s Law in England, where can you get a puppy under six months old?", opts: ["A pet shop", "Any online dealer", "Directly from the breeder, or from a rescue", "A licensed third-party seller"], a: 2, why: "Commercial third-party sales have been banned since April 2020." },
+  { id: "s2", b: 1, q: "A seller asks for a deposit by bank transfer before you have seen the puppy. You should:", opts: ["Pay to secure the puppy", "Pay half now", "Not pay until you have seen the puppy with its mother", "Ask for more photos, then pay"], a: 2, why: "Action Fraud advises against paying before you have seen the animal." },
+  { id: "s3", b: 1, q: "When you visit a breeder, what should you expect to see?", opts: ["The puppy alone in a spotless room", "The puppy with its mother, where it was bred", "Photos of the parents", "The puppy brought out to your car"], a: 1, why: "Seeing the mother and the home is the single best check." },
+  { id: "s4", b: 1, q: "A seller offers to deliver the puppy so that you never need to visit. This is:", opts: ["Good service", "A warning sign", "Normal for pedigree puppies", "Required by law"], a: 1, why: "You should see the puppy with its mother, where it was bred." },
+  { id: "s5", b: 1, q: "How old must a puppy be before it can leave its mother?", opts: ["6 weeks", "8 weeks", "10 weeks", "12 weeks"], a: 1, why: "At least eight weeks." },
+  { id: "s6", b: 1, q: "One advert offers five different breeds of puppy. This suggests:", opts: ["An experienced breeder", "A possible dealer or puppy farm", "A rescue centre", "A breed club"], a: 1, why: "Responsible breeders rarely have many breeds available at once." },
+  { id: "s7", b: 1, q: "What is The Puppy Contract?", opts: ["A licence to own a dog", "A free set of buyer questions and a sale contract", "An insurance policy", "A training course"], a: 1, why: "It gives buyers the questions to ask and a contract for the sale." },
+  { id: "s8", b: 1, q: "According to published estimates, what share of UK puppies come from licensed breeders?", opts: ["Under a fifth", "About half", "About three-quarters", "Almost all"], a: 0, why: "Estimates run from under 12% to about 20%, so most sellers are never inspected." },
+  { id: "s9", b: 1, q: "A responsible breeder is likely to:", opts: ["Ask you questions about your home and experience", "Refuse to let you see the mother", "Want payment before you visit", "Have puppies of several breeds all year"], a: 0, why: "Being asked questions is a good sign." },
+  { id: "h1", b: 2, q: "Which of these is toxic to dogs?", opts: ["Carrot", "Plain cooked chicken", "Cucumber", "Grapes and raisins"], a: 3, why: "Grapes and raisins are toxic to dogs." },
+  { id: "h2", b: 2, q: "Your puppy has just eaten chocolate. What do you do?", opts: ["Call your vet straight away", "Wait to see if it is sick", "Give it milk", "Take it for a long walk"], a: 0, why: "Do not wait for symptoms." },
+  { id: "h3", b: 2, q: "Who may legally diagnose what is wrong with your pet?", opts: ["The breeder", "A groomer", "An app", "A vet"], a: 3, why: "Only a vet can diagnose and treat." },
+  { id: "h4", b: 2, q: "Xylitol, which is toxic to dogs, is found in:", opts: ["Some sugar-free gum and some peanut butter", "Carrots", "Plain rice", "Tap water"], a: 0, why: "Check the label before sharing anything sugar-free." },
+  { id: "h5", b: 2, q: "When do puppy vaccinations usually begin?", opts: ["At 8 to 9 weeks", "At 6 months", "At 1 year", "Only if the puppy is ill"], a: 0, why: "Then repeat doses until 16 weeks or older. Your vet sets the schedule." },
+  { id: "h6", b: 2, q: "In a 2022 Royal Veterinary College study, French Bulldog life expectancy at birth was:", opts: ["4.5 years", "9 years", "11 years", "14 years"], a: 0, why: "4.5 years, against about 11.2 for dogs overall." },
+  { id: "h7", b: 2, q: "What does research say about the best age to neuter?", opts: ["Six months for every dog", "It varies by breed and sex, so ask your vet", "Before 12 weeks", "Age never matters for any breed"], a: 1, why: "A 35-breed study found large differences between breeds." },
+  { id: "h8", b: 2, q: "Which human painkiller is safe to give a dog without asking a vet?", opts: ["Ibuprofen", "Paracetamol", "Aspirin", "None of these"], a: 3, why: "Human painkillers can poison a dog." },
+  { id: "b1", b: 3, q: "A dog goes stiff, licks its lips and turns away when a child hugs it. You should:", opts: ["Tell the dog to sit", "Calmly move the child away and give the dog space", "Let them carry on so the dog gets used to it", "Hold the dog still"], a: 1, why: "Those are early warning signs. Create space." },
+  { id: "b2", b: 3, q: "Your puppy growls when you walk up to its food bowl. You should:", opts: ["Take the bowl away to show who is in charge", "Tell it off firmly", "Give it space, and ask a qualified behaviourist for help", "Hand-feed it by force"], a: 2, why: "Confrontation makes guarding worse." },
+  { id: "b3", b: 3, q: "Which training approach do UK veterinary bodies recommend?", opts: ["Reward-based training", "Shock collars for stubborn dogs", "Shouting so the dog knows it was wrong", "Withholding food"], a: 0, why: "The British Veterinary Association recommends reward-based methods." },
+  { id: "b4", b: 3, q: "Which of these is an early sign that a dog is uncomfortable?", opts: ["Licking its lips and yawning when it is not tired", "A loose, wiggly body", "A play bow", "Rolling on its back in the grass"], a: 0, why: "Lip licking and yawning are early signs of stress." },
+  { id: "b5", b: 3, q: "Most dog bites to children come from:", opts: ["Stray dogs", "A dog the child knows", "Police dogs", "Dogs met in parks"], a: 1, why: "About 80% in one English emergency-department study." },
+  { id: "b6", b: 3, q: "How much of the behaviour difference between individual dogs does breed explain?", opts: ["About 9%", "About 40%", "About 70%", "Nearly all of it"], a: 0, why: "About 9%, in a 2022 study published in Science." },
+  { id: "b7", b: 3, q: "Why should you never punish a growl?", opts: ["Growling is harmless", "You may remove the warning without removing the fear", "It makes the dog bark instead", "Dogs cannot hear shouting"], a: 1, why: "A dog that has learned not to growl may bite without warning." },
+  { id: "b8", b: 3, q: "A puppy’s main socialisation window is:", opts: ["The first three months of life", "Six to nine months", "The second year", "Any time, it makes no difference"], a: 0, why: "The first three months, according to the American Veterinary Society of Animal Behavior." }
+];
+const PER_BLOCK = 5, MC_TOTAL = 20, MC_PASS = 17, MC_BLOCK_PASS = 3;
+const CLIPS = [
+  { title: "The hug", first: 2, after: "Calmly call the child away and give the puppy space. Teach children not to hug dogs.", frames: [
+    { c: "The puppy is chewing a toy on the rug.", f: "happy" },
+    { c: "A child comes in and sits down on the sofa.", f: "happy" },
+    { c: "The child gets down and puts both arms around the puppy. It turns its head away.", f: "away", s: "Turning the head away" },
+    { c: "The puppy licks its lips, then yawns.", f: "lick", s: "Lip licking and yawning" },
+    { c: "It goes stiff. You can see the whites of its eyes.", f: "whale", s: "Stiff body, whites of the eyes showing" },
+    { c: "It growls.", f: "growl", s: "Growling" },
+    { c: "It snaps at the child’s arm.", f: "growl", s: "Snap" }] },
+  { title: "The food bowl", first: 2, after: "Back away and let the puppy eat in peace. Do not take the bowl away to make a point. If the guarding continues, ask a qualified behaviourist.", frames: [
+    { c: "The puppy is eating its dinner.", f: "happy" },
+    { c: "You walk past on the far side of the room. It keeps eating at the same pace.", f: "happy" },
+    { c: "You walk towards the bowl. The puppy starts eating faster.", f: "stiff", s: "Eating faster as you come closer" },
+    { c: "It stops eating and freezes with its head over the bowl.", f: "stiff", s: "Freezing over the food" },
+    { c: "It watches you from the corner of its eye.", f: "whale", s: "A hard sideways stare" },
+    { c: "It growls.", f: "growl", s: "Growling" },
+    { c: "You reach down and it snaps at your hand.", f: "growl", s: "Snap" }] },
+  { title: "The game", first: 2, after: "End the game calmly before it boils over, then offer a chew or a nap. Overtired, overexcited puppies bite harder.", frames: [
+    { c: "You are playing tug. The puppy’s body is loose and wiggly.", f: "happy" },
+    { c: "It lets go, bows, and bounces back for more.", f: "happy" },
+    { c: "The game speeds up. It starts grabbing your sleeve instead of the toy.", f: "hyper", s: "Grabbing clothes, not the toy" },
+    { c: "It is jumping at you and the nips are getting harder.", f: "hyper", s: "Jumping up, harder nips" },
+    { c: "It ignores the toy and cannot settle.", f: "hyper", s: "Too wound up to listen" },
+    { c: "It bites down hard on your arm.", f: "growl", s: "Hard bite" }] }
+];
+const RD_MAX = CLIPS.length * 5, RD_PASS = 10, RD_MS = 2600;
+const SCO_STEPS = [
+  ["visit", "I have visited the seller at least once, with my questions ready"],
+  ["home", "I saw the dog where it lives, and a puppy with its mother"],
+  ["age", "The seller confirmed the puppy is at least eight weeks old and microchipped"],
+  ["code", "I have read the code of practice for new owners"],
+  ["sign", "The seller and I have both signed the certificate"]
+];
+const OBJECTS = [
+  { id: "lead", label: "Lead on a hook", hz: false, x: 3, y: 4, why: "Out of reach and ready to use." },
+  { id: "pills", label: "Painkillers, low shelf", hz: true, x: 35.5, y: 6, why: "Human painkillers can poison a dog." },
+  { id: "door", label: "Front door open", hz: true, x: 68, y: 4, why: "A puppy can be on the road in seconds." },
+  { id: "choc", label: "Chocolate bar", hz: true, x: 3, y: 29, why: "Chocolate is toxic to dogs." },
+  { id: "carrot", label: "Carrot sticks", hz: false, x: 35.5, y: 31, why: "A safe snack." },
+  { id: "grapes", label: "Bowl of grapes", hz: true, x: 68, y: 29, why: "Grapes and raisins are toxic to dogs." },
+  { id: "cable", label: "Charger cable on floor", hz: true, x: 3, y: 54, why: "Chewing a live cable can burn or shock." },
+  { id: "bed", label: "Dog bed", hz: false, x: 35.5, y: 56, why: "A place to settle." },
+  { id: "gum", label: "Sugar-free gum, bag open", hz: true, x: 68, y: 54, why: "It may contain xylitol, which is toxic to dogs." },
+  { id: "water", label: "Water bowl", hz: false, x: 3, y: 80, why: "Fresh water should always be down." },
+  { id: "toy", label: "Chew toy", hz: false, x: 35.5, y: 80, why: "Something the puppy is allowed to chew." }
+];
+const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["Maya", 150], ["Sam", 95], ["Ewa", 60]];
+
+/* ---------- State ---------- */
+const KEY = "trialrun.v1";
+const newTrial = () => ({ status: "idle", day: 1, hour: 7, speed: 1, paused: false, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
+const DEF = () => ({ v: 1, view: "home", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
+  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {} });
+/* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
+function merge(def, src) {
+  if (src == null) return def;
+  const o = Object.assign({}, def);
+  for (const k in src) o[k] = def[k] && typeof def[k] === "object" && !Array.isArray(def[k]) ? merge(def[k], src[k]) : src[k];
+  return o;
+}
+function migrate(d) {
+  const o = merge(DEF(), d), mc = o.test.mc;
+  if (!mc.qs) { if (mc.status === "run") { mc.status = "idle"; mc.i = 0; mc.ans = []; } else if (mc.status === "done") mc.total = 12; }
+  if (!Array.isArray(o.house.people) || !o.house.people.length) o.house.people = [""];
+  if (o.house.duty >= o.house.people.length) o.house.duty = 0;
+  if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
+  return o;
+}
+let S = DEF();
+let timer = null, hzTimer = null, rdTimer = null;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = (n) => "£" + (Math.round(n * 100) / 100).toFixed(2);
+const breed = () => BREEDS.find((b) => b.id === S.breed) || null;
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bankQ = (id) => BANK.find((q) => q.id === id);
+const pool = () => BANK.filter((q) => !q.n || q.n === S.nation);
+const who = (i) => S.house.people[i] || (i === 0 ? "You" : "Person " + (i + 1));
+const shared = () => S.house.people.length > 1;
+const allPassed = () => S.test.mc.passed && S.test.hz.passed && S.test.rd.passed;
+const lessonsDone = () => MODULES.filter((m, i) => S.learn.done[i + 1]).length;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: carry on in memory */ } }
+function loadSaved() { try { const r = localStorage.getItem(KEY); const d = r ? JSON.parse(r) : null; return d && d.v === 1 ? d : null; } catch (e) { return null; } }
+function addXp(n) { S.xp += n; }
+
+/* ---------- Costs and matching (illustrative model) ---------- */
+function monthly(b) {
+  const food = { S: 25, M: 40, L: 60 }[b.size];
+  const insurance = 20 + b.health * 8;
+  const grooming = b.groom >= 4 ? 25 : 5;
+  return { food, insurance, grooming, routine: 20, total: food + insurance + grooming + 20 };
+}
+function matchBreed(b, a) {
+  const reasons = []; let p = 0;
+  const exCap = [2, 3, 4, 5][a.ex], groomCap = [5, 3, 1][a.groom], budgetCap = [80, 150, 9999][a.budget];
+  if (b.ex > exCap) { p += (b.ex - exCap) * 2; reasons.push("Needs more exercise than you can give"); }
+  if (b.groom > groomCap) { p += (b.groom - groomCap); reasons.push("Needs more grooming than you want"); }
+  const cost = monthly(b).total;
+  if (cost > budgetCap) { p += cost > budgetCap * 1.3 ? 3 : 1.5; reasons.push("Likely to cost more than your budget (about " + money(cost) + " a month)"); }
+  if (b.size === "L" && a.home === 0) { p += 1.5; reasons.push("A large dog in a flat with no garden is hard work"); }
+  if (a.exp === 0 && b.ex === 5) { p += 1; reasons.push("A demanding choice for a first dog"); }
+  const tier = p <= 1 ? 0 : p <= 3 ? 1 : 2;
+  return { b, p, tier, reasons, cost };
+}
+const lifeYears = (b) => (b.id === "frenchie" ? 4.5 : 11.2);
+const lifetime = (b) => Math.round(monthly(b).total * 12 * lifeYears(b) / 100) * 100;
+const pounds = (n) => "£" + n.toLocaleString("en-GB");
+function lifetimeHtml(b) {
+  return `<p class="small"><b>Over a lifetime: about ${pounds(lifetime(b))}.</b> That is this monthly figure for ${b.id === "frenchie" ? "4.5 years, the breed’s life expectancy at birth in a 2022 Royal Veterinary College study" : "11.2 years, the average for dogs in a 2022 Royal Veterinary College study"}. PDSA puts the minimum lifetime cost at £6,200 to £18,800 depending on breed. Battersea estimates about £26,000 over 13 years.</p>`;
+}
+const TIERS = ["Good fit on needs", "Workable with effort", "Hard to meet its needs"];
+
+/* ---------- Puppy drawing ---------- */
+function puppy(b, mood) {
+  const c = b.coat, ear = "rgba(0,0,0,0.22)";
+  const ears = b.ear === "bat"
+    ? `<path d="M30 36 L22 4 L52 22 Z" fill="${c}"/><path d="M90 36 L98 4 L68 22 Z" fill="${c}"/><path d="M31 30 L27 12 L44 23 Z" fill="${ear}"/><path d="M89 30 L93 12 L76 23 Z" fill="${ear}"/>`
+    : b.ear === "rose"
+      ? `<path d="M30 40 Q10 16 44 22 Z" fill="${c}"/><path d="M90 40 Q110 16 76 22 Z" fill="${c}"/><path d="M30 40 Q10 16 44 22 Z" fill="${ear}"/><path d="M90 40 Q110 16 76 22 Z" fill="${ear}"/>`
+      : `<ellipse cx="24" cy="60" rx="12" ry="24" fill="${c}" transform="rotate(10 24 60)"/><ellipse cx="96" cy="60" rx="12" ry="24" fill="${c}" transform="rotate(-10 96 60)"/><ellipse cx="24" cy="60" rx="12" ry="24" fill="${ear}" transform="rotate(10 24 60)"/><ellipse cx="96" cy="60" rx="12" ry="24" fill="${ear}" transform="rotate(-10 96 60)"/>`;
+  const dot = (x, dx) => `<circle cx="${x + dx}" cy="52" r="4.6" fill="#1B1B1B"/><circle cx="${x + dx + 1.5}" cy="50.5" r="1.4" fill="#FFFFFF"/>`;
+  const white = (x) => `<ellipse cx="${x}" cy="52" rx="8" ry="6.5" fill="#FFFFFF"/>`;
+  const shut = `<path d="M41 54 Q46 58 51 54" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M69 54 Q74 58 79 54" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const brows = `<path d="M38 41 L53 45" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/><path d="M82 41 L67 45" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>`;
+  const line = (d) => `<path d="${d}" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const open = `<ellipse cx="60" cy="80" rx="9" ry="8" fill="#5A1F2A"/><ellipse cx="60" cy="84" rx="5.5" ry="3.5" fill="#E8798F"/>`;
+  const eyes = mood === "asleep" || mood === "yawn" ? shut
+    : mood === "away" ? dot(46, -3) + dot(74, -3)
+    : mood === "whale" ? white(46) + white(74) + dot(46, -3.2) + dot(74, -3.2)
+    : mood === "hyper" ? white(46) + white(74) + dot(46, 0) + dot(74, 0)
+    : mood === "growl" ? dot(46, 0) + dot(74, 0) + brows
+    : dot(46, 0) + dot(74, 0);
+  const mouth = mood === "happy" ? line("M52 75 Q60 83 68 75")
+    : mood === "needy" ? line("M53 79 Q60 73 67 79")
+    : mood === "lick" ? line("M53 78 L67 78") + `<ellipse cx="65" cy="71" rx="4.5" ry="7" fill="#E8798F" transform="rotate(-18 65 71)"/>`
+    : mood === "yawn" || mood === "hyper" ? open
+    : mood === "growl" ? `<path d="M48 74 L72 74 L69 82 L51 82 Z" fill="#5A1F2A"/><path d="M48 74 L52 78.5 L56 74 L60 78.5 L64 74 L68 78.5 L72 74 Z" fill="#FFFFFF"/>`
+    : mood === "asleep" ? "" : line("M53 78 L67 78");
+  const label = { happy: "relaxed", needy: "needs something", asleep: "asleep", away: "head turned away", lick: "licking its lips", yawn: "yawning", whale: "stiff, whites of the eyes showing", stiff: "still and tense", hyper: "overexcited", growl: "growling, teeth showing" }[mood];
+  const turn = mood === "away" ? ` transform="rotate(-11 60 60)"` : "";
+  return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.name)} puppy, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/><ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
+}
+
+/* ---------- Trial simulation ---------- */
+const absHour = (t) => (t.day - 1) * 24 + t.hour;
+const isNight = (t) => t.hour >= 23 || t.hour < 7;
+const isNapping = (t) => t.napUntil != null && absHour(t) < t.napUntil;
+const hh = (h) => String(h).padStart(2, "0") + ":00";
+function cost(label, amount) { const t = S.trial; t.ledger.push({ d: t.day, label, amount }); }
+function logLine(text) { const t = S.trial; t.log.unshift("Day " + t.day + ", " + hh(t.hour) + ": " + text); t.log = t.log.slice(0, 5); }
+function accident(where) { const t = S.trial; t.st.accidents++; t.m.toilet = 60; cost("Cleaning up an accident", 2); logLine("Accident " + where + ". House training takes a step back."); }
+function chew() { const t = S.trial; const items = [["a shoe", 40], ["a phone charger", 15], ["a cushion", 20]]; const it = items[t.st.chews % 3]; t.st.chews++; t.lastChew = absHour(t); t.m.play = Math.min(100, t.m.play + 20); cost("Replacing " + it[0], it[1]); logLine("Bored and lonely, the puppy chewed " + it[0] + "."); }
+const EVENTS = [
+  { id: "insure", day: 1, hour: 9, title: "Insurance", text: () => "A lifetime policy for this breed is quoted at " + money(20 + breed().health * 8) + " a month.", opts: [
+    { label: "Take the cover", good: true, run: (t) => { t.insured = true; cost("Insurance, first month", 20 + breed().health * 8); }, res: "You are covered. Vet bills later in the trial will cost you the excess only." },
+    { label: "Skip insurance for now", good: null, run: (t) => { t.insured = false; }, res: "No cover. You will pay any vet bill in full." }] },
+  { id: "alone", day: 1, hour: 12, cond: () => (S.match.a.alone || 0) >= 2, title: "You have to go out", text: () => "On a normal weekday you are out for " + ["", "", "4 to 6", "more than 6"][S.match.a.alone] + " hours.", opts: [
+    { label: "Book a dog walker (£15)", good: true, run: () => { cost("Dog walker", 15); S.trial.m.toilet = 90; S.trial.m.company = 70; }, res: "The walker breaks up the day. This cost repeats every working day." },
+    { label: "Leave the puppy alone", good: false, run: (t) => { t.m.company = 5; accident("while you were out"); chew(); }, res: "Left that long, a puppy will toilet indoors and may chew out of distress." }] },
+  { id: "choc", day: 1, hour: 15, title: "Chocolate on the coffee table", text: () => "Someone has left an open bar of chocolate within reach.", opts: [
+    { label: "Move it out of reach now", good: true, run: () => {}, res: "Hazard removed. Chocolate is toxic to dogs." },
+    { label: "Leave it, it is only a little", good: false, run: (t) => { cost("Emergency vet call after eating chocolate", t.insured ? 90 : 280); }, res: "The puppy ate it. The right response is to call your vet straight away, which is what just happened." }] },
+  { id: "night1", day: 2, hour: 3, title: "3am: the puppy is crying", text: () => "It is the first night. The puppy has woken up and is whining.", opts: nightOpts() },
+  { id: "vet", day: 2, hour: 11, title: "First vet visit", text: () => "Health check and vaccination are due. Ask your vet about the vaccine schedule, parasite control and neutering for this breed.", opts: [
+    { label: "Go to the appointment (£75)", good: true, run: () => { cost("Vet check and vaccination", 75); }, res: "Done. The vet has the puppy on record, which matters when something goes wrong." }] },
+  { id: "child", day: 2, hour: 17, title: "A child wants a hug", text: () => "A visiting child goes to hug the puppy while it is eating.", opts: [
+    { label: "Step in and move the child away", good: true, run: () => {}, res: "Right call. Dogs need space when eating, and young children should never be left alone with any dog." },
+    { label: "Let them, the puppy must get used to it", good: false, run: () => {}, res: "This is how bites happen. In one English study about 80% of child bite injuries came from a dog the child knew." }] },
+  { id: "night2", day: 3, hour: 3, title: "3am again", text: () => "The puppy is awake and whining.", opts: nightOpts() },
+  { id: "groom", day: 3, hour: 10, cond: () => breed().groom >= 4, title: "The coat is starting to mat", text: () => "This coat needs a professional groomer every six to eight weeks.", opts: [
+    { label: "Book the groomer (£45)", good: true, run: () => { cost("Groomer", 45); }, res: "Booked. This cost repeats for the dog’s whole life." },
+    { label: "Skip it this time", good: false, run: () => {}, res: "Matted coats pull on the skin and hurt. Grooming is not optional for this coat." }] },
+  { id: "cable", day: 3, hour: 10, cond: () => breed().groom < 4, title: "Caught chewing a cable", text: () => "The puppy has found a phone charger cable.", opts: [
+    { label: "Swap it for a chew toy and tidy the cables", good: true, run: () => {}, res: "Swap, then remove the temptation. That teaches what is allowed." },
+    { label: "Tell the puppy off loudly", good: false, run: () => {}, res: "Telling off teaches fear, not what to chew instead. Swap and tidy." }] },
+  { id: "stomach", day: 3, hour: 16, title: "Upset stomach", text: () => "The puppy has been sick twice. The vet wants to see it today.", opts: [
+    { label: "Go to the vet", good: true, run: (t) => { cost("Vet visit for upset stomach", t.insured ? 90 : 220); }, res: "" }] }
+];
+function nightOpts() {
+  return [
+    { label: "Take them out calmly for the toilet, then back to bed", good: true, run: (t) => { t.m.toilet = 100; t.st.nightOk++; }, res: "Calm and boring is the aim. Most puppies cannot last the night at first." },
+    { label: "Ignore the crying", good: false, run: (t) => { t.st.nightBad++; accident("in the crate overnight"); }, res: "The puppy needed the toilet and had no choice." },
+    { label: "Get up and play", good: false, run: (t) => { t.st.nightBad++; t.m.rest = Math.max(0, t.m.rest - 20); t.m.toilet = Math.max(5, t.m.toilet - 10); }, res: "Play teaches the puppy that waking you is fun. Expect more wakings." }
+  ];
+}
+function credit(k) { const t = S.trial, i = S.house.duty; if (!t.by[i]) t.by[i] = { acts: 0, nights: 0, calls: 0 }; t.by[i][k]++; }
+function startTrial() { S.house.people = S.house.people.map((n) => n.trim()); S.trial = newTrial(); const t = S.trial; t.status = "running"; cost("Bed, crate, bowls, lead and toys", 150); logLine("The puppy is home. Toilet first, then breakfast."); }
+function act(kind) {
+  const t = S.trial, m = t.m, b = breed();
+  if (t.status !== "running" || t.pending || isNight(t)) return;
+  if (isNapping(t) && kind !== "wake") { logLine("The puppy is asleep. Let sleeping dogs lie."); updateLive(); return; }
+  if (kind === "feed") {
+    if (m.food > 80) { logLine("Not hungry yet. Extra meals lead to an overweight dog."); }
+    else { if (m.food < 60) addXp(2); m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts"); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[b.size]); logLine("Fed. Puppies often need the toilet soon after eating."); }
+  } else if (kind === "toilet") { if (m.toilet < 60) addXp(2); m.toilet = 100; m.company = Math.min(100, m.company + 8); t.st.toilets++; credit("acts"); logLine("Toilet break outside, with praise."); }
+  else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 35); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 15); m.toilet = Math.max(0, m.toilet - 10); t.st.plays++; credit("acts"); logLine("Play and a short walk."); }
+  else if (kind === "train") { addXp(3); m.company = Math.min(100, m.company + 15); t.st.trains++; credit("acts"); cost("Training treats", 0.1); logLine("Five minutes of reward-based training."); }
+  else if (kind === "nap") { t.napUntil = absHour(t) + 2; logLine("Settled for a nap."); }
+  updateLive(); updateTop(); save();
+}
+function tick() {
+  const t = S.trial, m = t.m, b = breed();
+  t.hour++; if (t.hour >= 24) { t.hour = 0; t.day++; }
+  if (t.day === 3 && t.hour >= 22) { finishTrial(); return; }
+  const night = isNight(t), nap = isNapping(t);
+  if (night) { m.toilet -= 7; m.food -= 3; m.rest = Math.min(100, m.rest + 12); }
+  else if (nap) { m.rest = Math.min(100, m.rest + 25); m.toilet -= 8; m.food -= 5; }
+  else {
+    m.food -= 7; m.toilet -= 14; m.play -= 2 + b.ex * 1.3; m.company -= 6; m.rest -= 6;
+    t.st.wakeHours++; if (Object.values(m).every((v) => v > 25)) t.st.okHours++;
+  }
+  for (const k in m) m[k] = Math.max(0, Math.round(m[k]));
+  if (t.hour === 7) { m.toilet = Math.min(m.toilet, 25); logLine("Morning. The puppy is awake and needs the toilet straight away."); }
+  if (m.toilet <= 0) accident(night ? "overnight" : "indoors");
+  if (!night && !nap) {
+    if (m.rest <= 0) { t.napUntil = absHour(t) + 2; m.rest = 10; logLine("Overtired and nippy, the puppy crashed out. Puppies need a lot of sleep."); }
+    if (m.play < 20 && m.company < 30 && absHour(t) - t.lastChew > 5) chew();
+    if (m.food <= 0 && t.hour % 4 === 0) logLine("A meal was missed. A hungry puppy cannot settle or learn.");
+  }
+  const ev = EVENTS.find((e) => e.day === t.day && e.hour === t.hour && !t.fired.includes(e.id) && (!e.cond || e.cond()));
+  if (ev) { t.pending = ev.id; t.result = null; t.fired.push(ev.id); save(); render(); return; }
+  updateLive(); save(); syncTimer();
+}
+function chooseEvent(i) {
+  const t = S.trial, ev = EVENTS.find((e) => e.id === t.pending), o = ev.opts[i];
+  o.run(t); credit(ev.id.startsWith("night") ? "nights" : "calls");
+  if (o.good === true) { addXp(15); if (["choc", "child", "cable"].includes(ev.id)) t.st.hazOk++; }
+  if (o.good === false && ["choc", "child", "cable"].includes(ev.id)) t.st.hazBad++;
+  let res = o.res;
+  if (ev.id === "stomach") res = t.insured ? "You paid the £90 excess. Without insurance the bill would have been £220." : "You paid the full £220. With insurance it would have been the £90 excess.";
+  t.result = { good: o.good, text: res };
+  save(); render();
+}
+function finishTrial() { const t = S.trial; t.status = "done"; t.pending = null; t.result = null; addXp(40); save(); render(); }
+function trialTotals() {
+  const t = S.trial, spent = t.ledger.reduce((s, l) => s + l.amount, 0);
+  const care = t.st.wakeHours ? Math.round(100 * t.st.okHours / t.st.wakeHours) : 0;
+  return { spent, care };
+}
+function syncTimer() {
+  clearTimeout(timer); timer = null;
+  const t = S.trial;
+  if (S.view === "trial" && t.status === "running" && !t.pending && !t.paused) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) / t.speed);
+}
+
+/* ---------- Views ---------- */
+function updateTop() {
+  const passed = allPassed();
+  $("#top").innerHTML = `<div class="plate ${passed ? "p" : ""}" aria-label="${passed ? "P plate: passed" : "L plate: learner owner"}">${passed ? "P" : "L"}</div>
+    <div class="brand"><b>Trial Run</b><span>${passed ? "Passed" : "Learner owner"}${breed() ? " · " + esc(breed().name) : ""}</span></div>
+    <div class="xp" aria-label="${S.xp} points">${S.xp} pts</div>`;
+}
+function tabs() {
+  const items = [["home", "Home"], ["trial", "Trial"], ["learn", "Learn"], ["test", "Test"], ["pass", "Pass"]];
+  $("#tabs").innerHTML = items.map(([id, l]) => `<button class="tab" data-go="${id}" ${S.view === id || (id === "home" && S.view === "match") ? 'aria-current="page"' : ""}>${l}</button>`).join("");
+}
+function vHome() {
+  const t = S.trial, lessons = lessonsDone(), tp = (S.test.mc.passed ? 1 : 0) + (S.test.hz.passed ? 1 : 0) + (S.test.rd.passed ? 1 : 0);
+  const pct = Math.round(100 * ((breed() ? 1 : 0) + (t.status === "done" ? 1 : 0) + lessons / 12 + tp / 3) / 4);
+  const steps = [
+    ["Choose a breed", breed() ? breed().name : "Seven questions about your life", breed() ? "Done" : "", "match", breed() ? "Change" : "Start"],
+    ["Run the trial", shared() ? "Three fast days, shared between " + S.house.people.length + " of you" : "Three fast days with a simulated puppy", t.status === "done" ? "Done" : t.status === "running" ? "Day " + t.day + " of 3" : "", "trial", t.status === "running" ? "Continue" : t.status === "done" ? "Review" : "Start"],
+    ["Learn", "Twelve short lessons and one exercise", lessons === 12 ? "Done" : lessons ? lessons + " of 12" : "", "learn", "Open"],
+    ["Pass the test", "Theory, hazards and reading your dog", tp === 3 ? "Done" : tp ? tp + " of 3 parts" : "", "test", "Open"]
+  ];
+  let rank = "";
+  if (S.ranking) {
+    const rows = COHORT.concat([[S.name || "You", S.xp, true]]).sort((a, b) => b[1] - a[1]);
+    rank = `<table>${rows.map((r, i) => `<tr><td>${i + 1}. ${r[2] ? "<b>" + esc(r[0]) + " (you)</b>" : esc(r[0])}</td><td class="n">${r[1]} pts</td></tr>`).join("")}</table><p class="small">Sample cohort for the prototype. Points come from effort, not test scores.</p>`;
+  }
+  return `<h1>Live with the dog before you get the dog</h1>
+    <p class="lede">Four steps to do before a puppy comes home. Each one earns points.</p>
+    <div class="card"><div class="row"><h3 class="grow">Course progress</h3><b>${pct}%</b></div><div class="progress" role="img" aria-label="${pct}% of the course done"><i style="width:${pct}%"></i></div></div>
+    <div class="stack">${steps.map((s, i) => `<div class="card"><div class="row"><div class="step-n">${i + 1}</div><div class="grow"><h3>${s[0]}</h3><p class="small">${esc(s[1])}</p></div>${s[2] ? `<span class="chip good">${esc(s[2])}</span>` : ""}</div><button class="btn ${s[2] === "Done" ? "ghost" : ""}" data-go="${s[3]}">${s[4]}</button></div>`).join("")}</div>
+    <div class="card"><h3>Where do you live?</h3><div class="seg"><button class="btn opt ${S.nation === "eng" ? "sel" : ""}" data-nation="eng" aria-pressed="${S.nation === "eng"}">England</button><button class="btn opt ${S.nation === "sco" ? "sel" : ""}" data-nation="sco" aria-pressed="${S.nation === "sco"}">Scotland</button></div><p class="small">${S.nation === "sco" ? "Scotland adds a checklist for the certificate that buyer and seller both sign, on the Pass tab. The law questions are still the England set, plus one Scottish question." : "Dog law differs between the four nations. Wales and Northern Ireland come later."}</p></div>
+    <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
+    <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
+    <button class="btn ghost" data-act="reset">Start again from scratch</button>`;
+}
+function vMatch() {
+  const M = S.match;
+  if (!M.done) {
+    const q = QUESTIONS[M.step];
+    return `<h2>Choose a breed</h2><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * M.step / QUESTIONS.length)}%"></i></div>
+      <p class="small">Question ${M.step + 1} of ${QUESTIONS.length}</p><div class="card"><h3>${q.q}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt" data-ans="${i}">${o}</button>`).join("")}</div></div>
+      ${M.step ? `<button class="btn ghost" data-act="mback">Back</button>` : ""}`;
+  }
+  const a = M.a, res = BREEDS.map((b) => matchBreed(b, a)).sort((x, y) => x.p - y.p);
+  let notYet = "";
+  if (a.alone >= 2) notYet = `<div class="alert"><h3>Not yet might be the right answer</h3><p>A dog should not routinely be left alone for more than about four hours. Line up a dog walker or day care before you choose a breed.</p></div>`;
+  const kids = a.kids === 0 ? `<p class="note">With children under 10 at home: never leave a young child alone with any dog, whatever the breed.</p>` : "";
+  return `<h2>Your shortlist</h2><p class="lede">Ranked by how well you can meet each breed’s needs.</p>${notYet}
+    <p class="note">Breed tells you about size, coat, exercise and health risks. It explains only about 9% of the behaviour differences between individual dogs (Science, 2022).</p>${kids}
+    <div class="stack">${res.map((r) => `<div class="card"><div class="row"><div class="puppy" style="width:64px">${puppy(r.b, "happy")}</div><div class="grow"><h3>${esc(r.b.name)}</h3><span class="chip ${r.tier === 0 ? "good" : r.tier === 2 ? "warn" : ""}">${TIERS[r.tier]}</span> ${r.b.health >= 4 ? `<span class="chip warn">Higher health risk</span>` : ""}</div></div>
+      <p class="small">${esc(r.b.note)}</p>${r.reasons.length ? `<p class="small"><b>Watch out:</b> ${r.reasons.map(esc).join(". ")}.</p>` : ""}
+      <p class="small">Illustrative running cost: about ${money(r.cost)} a month.</p>
+      <button class="btn ${S.breed === r.b.id ? "ghost" : ""}" data-pick="${r.b.id}">${S.breed === r.b.id ? "Chosen" : "Try this breed"}</button></div>`).join("")}</div>
+    <button class="btn ghost" data-act="mredo">Answer the questions again</button>`;
+}
+function metersHtml() {
+  const m = S.trial.m, names = { food: "Food", toilet: "Toilet", play: "Play", company: "Company", rest: "Rest" };
+  return Object.keys(names).map((k) => { const v = m[k], s = v >= 60 ? "Fine" : v >= 30 ? "Soon" : "Now"; return `<div class="meter"><span>${names[k]}</span><div class="bar"><i class="${v < 30 ? "low" : ""}" style="width:${v}%"></i></div><em>${s}</em></div>`; }).join("");
+}
+function ledgerHtml(full) {
+  const t = S.trial, rows = {}; t.ledger.forEach((l) => { rows[l.label] = (rows[l.label] || 0) + l.amount; });
+  const keys = Object.keys(rows), total = t.ledger.reduce((s, l) => s + l.amount, 0);
+  const shown = full ? keys : keys.slice(-4);
+  return `<table>${shown.map((k) => `<tr><td>${esc(k)}</td><td class="n">${money(rows[k])}</td></tr>`).join("")}<tr class="total"><td>Spent so far</td><td class="n">${money(total)}</td></tr></table>`;
+}
+function liveMood() { const t = S.trial; if (isNight(t) || isNapping(t)) return "asleep"; return Object.values(t.m).some((v) => v < 30) ? "needy" : "happy"; }
+function updateLive() {
+  const t = S.trial; if (S.view !== "trial" || t.status !== "running" || t.pending) return;
+  const el = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
+  el("live-puppy", puppy(breed(), liveMood()));
+  el("live-clock", "Day " + t.day + " · " + hh(t.hour));
+  el("live-state", t.paused ? "Paused." : isNight(t) ? "Night. The puppy is asleep." : isNapping(t) ? "Napping." : "Awake.");
+  el("live-meters", metersHtml()); el("live-log", t.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")); el("live-ledger", ledgerHtml(false));
+}
+function houseHtml() {
+  const P = S.house.people;
+  return `<div class="card"><h3>Who will look after the puppy?</h3><p class="small">Add everyone who will share the care. Whoever is on duty gets the credit, and the 3am wakings.</p>
+    <div class="stack">${P.map((n, i) => `<div class="row"><input type="text" class="grow" data-carer="${i}" value="${esc(n)}" placeholder="${i === 0 ? "Your name" : "Their name"}" aria-label="Name of carer ${i + 1}" maxlength="20">${P.length > 1 ? `<button class="btn ghost" data-carerdel="${i}" aria-label="Remove carer ${i + 1}">Remove</button>` : ""}</div>`).join("")}</div>
+    ${P.length < 4 ? `<button class="btn ghost" data-act="careradd">Add another person</button>` : ""}</div>`;
+}
+function sharesHtml() {
+  const t = S.trial; if (!shared()) return "";
+  const rows = S.house.people.map((n, i) => Object.assign({ name: who(i) }, t.by[i] || { acts: 0, nights: 0, calls: 0 }));
+  rows.forEach((r) => { r.all = r.acts + r.nights + r.calls; });
+  const total = rows.reduce((s, r) => s + r.all, 0), top = rows.slice().sort((x, y) => y.all - x.all)[0];
+  const share = total ? Math.round(100 * top.all / total) : 0;
+  const msg = !total ? "" : share > 100 / rows.length + 20 ? esc(top.name) + " did " + share + "% of the work. Agree how you will share it before a real puppy arrives. " : "The work was shared fairly evenly. ";
+  return `<div class="card"><h3>Who did what</h3><table><tr><td></td><td class="n">Care</td><td class="n">Nights</td><td class="n">Decisions</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}In the full version each person plays on their own phone.</p></div>`;
+}
+function vTrial() {
+  const t = S.trial, b = breed();
+  if (!b) return `<h2>Run the trial</h2><p class="lede">Choose a breed first, so the puppy’s needs and costs match it.</p><button class="btn" data-go="match">Choose a breed</button><button class="btn ghost" data-pick="lab">Or try it with a Labrador</button>`;
+  if (t.status === "idle") {
+    const c = monthly(b);
+    return `<h2>Three days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">One puppy hour passes every few seconds. Keep its five needs met, deal with what comes up, and watch the cost ledger.</p></div></div>
+      <div class="card"><h3>What this breed should cost each month</h3><table><tr><td>Food</td><td class="n">${money(c.food)}</td></tr><tr><td>Insurance</td><td class="n">${money(c.insurance)}</td></tr><tr><td>Grooming</td><td class="n">${money(c.grooming)}</td></tr><tr><td>Routine vet care</td><td class="n">${money(c.routine)}</td></tr><tr class="total"><td>About</td><td class="n">${money(c.total)}</td></tr></table><p class="small">Illustrative figures for the prototype.</p>${lifetimeHtml(b)}</div>
+      ${houseHtml()}
+      <button class="btn" data-act="tstart">Bring the puppy home</button>
+      <p class="note">The full version runs for weeks in real time, with night wakings arriving as notifications.</p>`;
+  }
+  if (t.status === "done") {
+    const { spent, care } = trialTotals(), s = t.st;
+    const dec = t.decision ? `<div class="ok"><p>${t.decision === "yes" ? "You are going ahead with this breed. Next: the lessons and the test." : t.decision === "other" ? "Pick another breed and run the trial again." : "Deciding not yet is a good result. It is the decision this trial exists to inform."}</p></div>` : "";
+    return `<h2>Trial complete</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "happy")}</div><div class="grow"><h3>Three days with a ${esc(b.name)}</h3><p class="small">Needs met for ${care}% of waking hours</p></div></div>
+      <table><tr><td>Meals given</td><td class="n">${s.feeds}</td></tr><tr><td>Toilet breaks</td><td class="n">${s.toilets}</td></tr><tr><td>Play sessions and walks</td><td class="n">${s.plays}</td></tr><tr><td>Training sessions</td><td class="n">${s.trains}</td></tr><tr><td>Night wakings handled well</td><td class="n">${s.nightOk} of 2</td></tr><tr><td>Accidents indoors</td><td class="n">${s.accidents}</td></tr><tr><td>Things chewed</td><td class="n">${s.chews}</td></tr><tr><td>Hazards handled well</td><td class="n">${s.hazOk} of ${s.hazOk + s.hazBad}</td></tr></table></div>
+      ${sharesHtml()}
+      <div class="card"><h3>What three days cost</h3>${ledgerHtml(true)}<p class="small">Illustrative figures. ${t.insured ? "You took insurance." : "You had no insurance."}</p>${lifetimeHtml(b)}</div>
+      <div class="card"><h3>Do you still want this breed?</h3><div class="stack"><button class="btn opt ${t.decision === "yes" ? "sel" : ""}" data-dec="yes">Yes, carry on</button><button class="btn opt ${t.decision === "other" ? "sel" : ""}" data-dec="other">Try another breed</button><button class="btn opt ${t.decision === "no" ? "sel" : ""}" data-dec="no">Not yet</button></div>${dec}</div>
+      ${t.decision === "yes" ? `<button class="btn" data-go="learn">Go to the lessons</button>` : t.decision === "other" ? `<button class="btn" data-go="match">Back to the shortlist</button>` : ""}
+      <button class="btn ghost" data-act="tstart">Run the trial again</button>`;
+  }
+  if (t.pending) {
+    const ev = EVENTS.find((e) => e.id === t.pending);
+    const body = t.result
+      ? `<div class="${t.result.good === false ? "alert" : "ok"}"><p><b>${t.result.good === true ? "Good choice." : t.result.good === false ? "That went badly." : "Noted."}</b> ${esc(t.result.text)}</p></div><button class="btn" data-act="evdone">Carry on</button>`
+      : `<div class="stack">${ev.opts.map((o, i) => `<button class="btn opt" data-ev="${i}">${esc(o.label)}</button>`).join("")}</div>`;
+    return `<p class="small">Day ${t.day} · ${hh(t.hour)}</p><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "needy")}</div><h2 class="grow">${esc(ev.title)}</h2></div><p>${esc(ev.text())}</p>${body}</div>`;
+  }
+  return `<div class="card"><div class="row"><div class="puppy" id="live-puppy">${puppy(b, liveMood())}</div><div class="grow stack"><div class="clock" id="live-clock">Day ${t.day} · ${hh(t.hour)}</div><p class="small" id="live-state">Awake.</p>
+      <div class="row"><button class="btn ghost" data-act="pause">${t.paused ? "Resume" : "Pause"}</button><button class="btn ghost" data-act="speed">${t.speed === 2 ? "Normal speed" : "Faster"}</button></div></div></div>
+      <div class="meters" id="live-meters">${metersHtml()}</div></div>
+    ${shared() ? `<div class="card"><div class="row"><h3 class="grow">On duty</h3><p class="small">Tap to hand over</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : ""}
+    <div class="actions"><button class="btn" data-do="feed">Feed</button><button class="btn" data-do="toilet">Toilet break</button><button class="btn" data-do="play">Play and walk</button><button class="btn" data-do="train">Train</button><button class="btn ghost" data-do="nap">Settle for a nap</button><button class="btn ghost" data-act="tend">End trial early</button></div>
+    <div class="card"><h3>What just happened</h3><div class="log" id="live-log" aria-live="polite">${t.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")}</div></div>
+    <div class="card"><h3>Cost ledger</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>`;
+}
+function vLearn() {
+  const L = S.learn;
+  if (L.open === "ad") return vAd();
+  if (L.open && LESSONS[L.open]) {
+    const les = LESSONS[L.open], n = les.cards.length;
+    if (L.card < n) { const c = les.cards[L.card]; return `<p class="small">Module ${L.open}: ${esc(MODULES[L.open - 1])} · card ${L.card + 1} of ${n}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * (L.card + 1) / (n + les.quiz.length))}%"></i></div><div class="card"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p></div><button class="btn" data-act="lnext">Next</button><button class="btn ghost" data-act="lclose">Back to lessons</button>`; }
+    const q = les.quiz[L.qi];
+    if (!q) {
+      const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
+      return `<h2>Lesson complete</h2><div class="ok"><p>Module ${L.open}, ${esc(MODULES[L.open - 1])}, is done. ${lessonsDone()} of 12 lessons finished.</p></div>${next ? `<button class="btn" data-lesson="${next}">Next: ${esc(MODULES[next - 1])}</button>` : `<button class="btn" data-go="test">Go to the test</button>`}<button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+    }
+    return `<p class="small">Quick check ${L.qi + 1} of ${les.quiz.length}</p><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt ${L.picked == null ? "" : i === q.a ? "right" : i === L.picked ? "wrong" : ""}" data-lq="${i}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && i === q.a ? " (correct)" : ""}</button>`).join("")}</div>${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}"><p><b>${L.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div><button class="btn" data-act="lqnext">Next</button>`}</div>`;
+  }
+  const done = lessonsDone();
+  const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
+  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>
+    <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
+    <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : ""}`; }).join("")}</div>
+    <p class="note">Draft content. A vet and a clinical animal behaviourist would review every card before launch.</p>`;
+}
+function vAd() {
+  const A = S.ad, flags = AD.filter((l) => l.flag).length;
+  let res = "";
+  if (A.checked) {
+    const hit = AD.filter((l, i) => l.flag && A.picked.includes(i)).length, wrong = AD.filter((l, i) => !l.flag && A.picked.includes(i)).length;
+    res = `<div class="${hit === flags && !wrong ? "ok" : "alert"}"><p><b>${hit} of ${flags} warning signs found${wrong ? ", and " + wrong + " harmless " + (wrong === 1 ? "line" : "lines") + " flagged" : ""}.</b></p></div>`;
+  }
+  return `<p class="small">Exercise · Getting your pet safely and legally</p><h2>Spot the dodgy advert</h2><p class="lede">${A.checked ? "Here is what each line tells you." : "Tap every line that should worry you, then check your answers."}</p>${res}
+    <div class="card"><p class="small">Sample advert, written for this exercise</p><div class="stack">${AD.map((l, i) => { const on = A.picked.includes(i), cls = A.checked ? (l.flag ? "wrong" : "right") : on ? "sel" : ""; return `<button class="btn opt ${cls}" data-adline="${i}" aria-pressed="${on}" ${A.checked ? "disabled" : ""}>${esc(l.t)}${A.checked ? `<span class="why"><b>${l.flag ? "Warning sign" : "Fine"}${on === l.flag ? "" : l.flag ? ", missed" : ", flagged by mistake"}.</b> ${esc(l.why)}</span>` : ""}</button>`; }).join("")}</div></div>
+    ${A.checked ? `<button class="btn ghost" data-act="adretry">Try again</button>` : `<button class="btn" data-act="adcheck">Check my answers</button>`}<button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+}
+function vTest() {
+  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, P = S.prac, b = breed() || BREEDS[0];
+  if (mc.status === "run" && mc.qs) {
+    const it = mc.qs[mc.i], q = bankQ(it.id);
+    return `<p class="small">${BLOCKS[q.b]} · question ${mc.i + 1} of ${mc.qs.length}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * mc.i / mc.qs.length)}%"></i></div><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${it.o.map((oi) => `<button class="btn opt" data-tq="${oi}">${esc(q.opts[oi])}</button>`).join("")}</div></div><p class="small">No feedback until the end, as in a real theory test.</p>`;
+  }
+  if (hz.status === "run") {
+    return `<div class="row"><h2 class="grow">Spot the hazards</h2><span class="clock" id="hz-time">${hz.left}s</span></div><p class="small">Tap everything that is dangerous for a puppy. There are six. A wrong tap costs a point.</p>
+      <div class="room">${OBJECTS.map((o) => `<button class="obj ${hz.found.includes(o.id) ? "found" : hz.wrong.includes(o.id) ? "safe" : ""}" style="left:${o.x}%;top:${o.y}%" data-obj="${o.id}">${esc(o.label)}${hz.found.includes(o.id) ? "<br>Hazard" : hz.wrong.includes(o.id) ? "<br>Safe" : ""}</button>`).join("")}</div>
+      <button class="btn" data-act="hzend">I have found them all</button>`;
+  }
+  if (rd.status === "run") {
+    const clip = CLIPS[rd.clip], fr = clip.frames[rd.frame];
+    return `<p class="small">Reading your dog · clip ${rd.clip + 1} of ${CLIPS.length}</p><h2>${esc(clip.title)}</h2>
+      <div class="card stage"><div class="puppy" id="rd-face">${puppy(b, fr.f)}</div><p class="cap" id="rd-cap" aria-live="polite">${esc(fr.c)}</p></div>
+      <button class="btn" data-act="rdstep">Step in now</button>
+      <p class="small" id="rd-msg" aria-live="polite">${rd.early ? "Too early. Nothing has happened yet. That costs a point." : "Tap at the first warning sign. The earlier you spot it, the more you score."}</p>`;
+  }
+  if (rd.status === "review") {
+    const k = rd.clip, clip = CLIPS[k], pick = rd.picks[k], sc = rd.scores[k];
+    const head = pick == null ? "You did not step in before it went wrong." : pick === clip.first ? "You stepped in at the first warning sign." : "You stepped in " + (pick - clip.first) + (pick - clip.first === 1 ? " sign" : " signs") + " after the first warning.";
+    return `<p class="small">Reading your dog · clip ${k + 1} of ${CLIPS.length}</p><h2>${esc(clip.title)}: ${sc} of 5</h2>
+      <div class="${sc >= 4 ? "ok" : "alert"}"><p><b>${head}</b>${rd.early ? " Early taps cost " + rd.early + (rd.early === 1 ? " point." : " points.") : ""}</p></div>
+      <div class="card"><h3>What the puppy was telling you</h3><div class="stack">${clip.frames.map((f, i) => `<div class="row"><div class="puppy" style="width:48px">${puppy(b, f.f)}</div><p class="small grow">${esc(f.c)}${f.s ? ` <b>${i === clip.first ? "First warning sign: " : ""}${esc(f.s)}.</b>` : ""}${i === pick ? ` <span class="chip good">You stepped in</span>` : ""}</p></div>`).join("")}</div><p class="note">${esc(clip.after)}</p></div>
+      <button class="btn" data-act="rdnext">${k + 1 < CLIPS.length ? "Next clip" : "See the result"}</button>`;
+  }
+  if (P.on) {
+    let q = bankQ(P.cur); if (!q) { pracNext(); q = bankQ(P.cur); }
+    const n = pool().filter((x) => P.right[x.id]).length;
+    return `<div class="row"><h2 class="grow">Practice</h2><span class="chip ${n ? "good" : ""}">${n} of ${pool().length} right</span></div><p class="small">${BLOCKS[q.b]}</p>
+      <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${P.o.map((oi) => `<button class="btn opt ${P.picked == null ? "" : oi === q.a ? "right" : oi === P.picked ? "wrong" : ""}" data-pq="${oi}" ${P.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${P.picked != null && oi === q.a ? " (correct)" : ""}</button>`).join("")}</div>
+      ${P.picked == null ? "" : `<div class="${P.picked === q.a ? "ok" : "alert"}"><p><b>${P.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div><button class="btn" data-act="pracnext">Next question</button>`}</div>
+      <button class="btn ghost" data-act="pracend">Finish practice</button>`;
+  }
+  const per = mc.qs ? PER_BLOCK : 3;
+  const mcRes = mc.status === "done" ? `<div class="${mc.passed ? "ok" : "alert"}"><p><b>${mc.passed ? "Passed" : "Not passed"}:</b> ${mc.score} of ${mc.total}.</p></div><table>${BLOCKS.map((n, i) => `<tr><td>${n}</td><td class="n">${mc.blocks[i]} of ${per}</td></tr>`).join("")}</table>
+    ${mc.qs ? `<div class="stack">${mc.qs.map((it, i) => { const q = bankQ(it.id); return !q || mc.ans[i] === q.a ? "" : `<p class="small"><b>${esc(q.q)}</b> Correct answer: ${esc(q.opts[q.a])}. ${esc(q.why)}</p>`; }).join("")}</div>` : `<p class="small">Taken on the earlier 12-question version.</p>`}` : "";
+  const hzRes = hz.status === "done" ? `<div class="${hz.passed ? "ok" : "alert"}"><p><b>${hz.passed ? "Passed" : "Not passed"}:</b> ${hz.found.length} of 6 hazards found, ${hz.wrong.length} wrong ${hz.wrong.length === 1 ? "tap" : "taps"}.</p></div>
+    <div class="stack">${OBJECTS.map((o) => `<p class="small"><b>${esc(o.label)}:</b> ${o.hz ? "hazard" : "safe"}. ${esc(o.why)}</p>`).join("")}</div>` : "";
+  const rdRes = rd.status === "done" ? `<div class="${rd.passed ? "ok" : "alert"}"><p><b>${rd.passed ? "Passed" : "Not passed"}:</b> ${rd.score} of ${RD_MAX}.</p></div><table>${CLIPS.map((c, i) => `<tr><td>${esc(c.title)}</td><td class="n">${rd.scores[i]} of 5</td></tr>`).join("")}</table>` : "";
+  const right = pool().filter((x) => P.right[x.id]).length;
+  return `<h2>The test</h2><p class="lede">Three parts, modelled on the driving theory test. Pass all three to earn your P-plate.</p>
+    <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>Theory questions</h3><p class="small">${MC_TOTAL} questions drawn from a bank of ${pool().length}, a different paper each time. Pass with ${MC_PASS}, and at least ${MC_BLOCK_PASS} of ${PER_BLOCK} in every topic.</p></div>${mc.passed ? `<span class="chip good">Passed</span>` : ""}</div>${mcRes}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? "Take it again" : "Start"}</button></div>
+    <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>Spot the hazards</h3><p class="small">40 seconds in a living room. Pass with a score of 5 or more.</p></div>${hz.passed ? `<span class="chip good">Passed</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? "Take it again" : "Start"}</button></div>
+    <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>Reading your dog</h3><p class="small">Three short scenes. Step in at the first warning sign: 5 points for the first sign, fewer the longer you wait. Pass with ${RD_PASS} of ${RD_MAX}.</p></div>${rd.passed ? `<span class="chip good">Passed</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? "Take it again" : "Start"}</button><p class="small">The full version uses filmed clips of real dogs.</p></div>
+    <div class="card"><div class="row"><div class="grow"><h3>Practice first</h3><p class="small">Every question is public, with the answer explained. Practice does not count towards your result.</p></div><span class="chip ${right ? "good" : ""}">${right} of ${pool().length}</span></div><button class="btn ghost" data-act="pracstart">Practise</button></div>`;
+}
+function vPass() {
+  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, t = S.trial, a = S.match.a, b = breed(), sco = S.nation === "sco";
+  const ready = allPassed() && t.status === "done";
+  const need = [["Choose a breed", !!b, "match"], ["Finish the trial", t.status === "done", "trial"], ["Pass the theory questions", mc.passed, "test"], ["Pass spot the hazards", hz.passed, "test"], ["Pass reading your dog", rd.passed, "test"]];
+  if (ready && !S.code) { S.code = "TR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); S.passDate = Date.now(); save(); }
+  const { spent, care } = trialTotals();
+  const prof = S.match.done ? `<dt>Alone on weekdays</dt><dd>${QUESTIONS[0].opts[a.alone]}</dd><dt>Daily exercise</dt><dd>${QUESTIONS[1].opts[a.ex]}</dd><dt>Home</dt><dd>${QUESTIONS[2].opts[a.home]}</dd><dt>Monthly budget</dt><dd>${QUESTIONS[4].opts[a.budget]}</dd><dt>Experience</dt><dd>${a.exp ? "Has had a dog before" : "First dog"}</dd>` : `<dt>Buyer profile</dt><dd>Answer the breed questions to fill this in</dd>`;
+  const date = new Date(S.passDate || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const ticks = SCO_STEPS.filter(([k]) => S.sco[k]).length;
+  const scoCard = sco ? `<div class="card"><h3>Scotland: before the dog changes hands</h3><p class="small">Since 18 March 2026, buyer and seller both sign a certificate under the code of practice for new owners. Tick these off as you go.</p><div class="stack">${SCO_STEPS.map(([k, l]) => `<button class="btn opt ${S.sco[k] ? "sel" : ""}" data-sco="${k}" role="checkbox" aria-checked="${!!S.sco[k]}">${S.sco[k] ? "✓ " : ""}${l}</button>`).join("")}</div><p class="note">Placeholder checklist, built from summaries of the code. The official wording has not been checked. The final version will follow the certificate itself.</p></div>` : "";
+  return `<h2>${ready ? "You passed" : "Your certificate"}</h2>
+    ${ready ? "" : `<div class="card"><h3>Still to do</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">Done</span>` : `<button class="btn ghost" data-go="${n[2]}">Go</button>`}</div>`).join("")}</div></div>`}
+    <div><label for="owner-name">Name on the certificate</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="Your name" autocomplete="name" maxlength="40"></div>
+    <div class="cert">${ready ? "" : `<span class="sample">SAMPLE</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : "L"}</div><div class="grow"><h2>Prepared buyer record</h2><p class="small">Trial Run, prototype syllabus v0.2, ${sco ? "Scotland" : "England"}</p></div></div>
+      <p><b id="cert-name">${esc(S.name || "Your name")}</b> passed the Trial Run knowledge test on ${date}.</p>
+      <dl><dt>Breed studied</dt><dd>${b ? esc(b.name) : "Not chosen"}</dd><dt>Theory questions</dt><dd>${mc.status === "done" ? mc.score + " of " + mc.total : "Not taken"}</dd><dt>Spot the hazards</dt><dd>${hz.status === "done" ? hz.found.length + " of 6 found" : "Not taken"}</dd><dt>Reading your dog</dt><dd>${rd.status === "done" ? rd.score + " of " + RD_MAX : "Not taken"}</dd><dt>Lessons completed</dt><dd>${lessonsDone()} of 12</dd><dt>Puppy trial</dt><dd>${t.status === "done" ? "Needs met " + care + "% of waking hours; " + money(spent) + " simulated spend" : "Not finished"}</dd>${shared() ? `<dt>Household</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}${sco ? `<dt>Scottish steps</dt><dd>${ticks} of ${SCO_STEPS.length} ticked</dd>` : ""}<dt>Check code</dt><dd>${ready ? S.code : "Issued when you pass"}</dd></dl>
+      <p class="small">This records knowledge and completed preparation. It is not proof of suitability and not an official licence. The buyer profile is self-declared.</p></div>
+    ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${scoCard}`;
+}
+const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass };
+function render() {
+  if (!VIEWS[S.view]) S.view = "home";
+  updateTop(); tabs();
+  $("#view").innerHTML = VIEWS[S.view]();
+  if (S.view === "trial") updateLive();
+  syncTimer(); syncHz(); syncRd();
+}
+function go(v) { S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
+
+/* ---------- Tests ---------- */
+function drawTest() {
+  const qs = [];
+  BLOCKS.forEach((name, b) => {
+    const picked = shuffle(pool().filter((q) => q.b === b)).sort((x, y) => (y.n ? 1 : 0) - (x.n ? 1 : 0)).slice(0, PER_BLOCK);
+    shuffle(picked).forEach((q) => qs.push({ id: q.id, o: shuffle(q.opts.map((o, i) => i)) }));
+  });
+  return qs;
+}
+function gradeMc() {
+  const mc = S.test.mc; mc.blocks = [0, 0, 0, 0]; mc.score = 0;
+  mc.qs.forEach((it, i) => { const q = bankQ(it.id); if (q && mc.ans[i] === q.a) { mc.score++; mc.blocks[q.b]++; } });
+  const was = mc.passed; mc.passed = mc.score >= MC_PASS && mc.blocks.every((n) => n >= MC_BLOCK_PASS); mc.status = "done"; mc.total = mc.qs.length;
+  addXp(mc.score * 2 + (mc.passed && !was ? 50 : 0));
+}
+function endHz() {
+  const hz = S.test.hz; clearInterval(hzTimer); hzTimer = null;
+  hz.score = hz.found.length - hz.wrong.length; const was = hz.passed; hz.passed = hz.score >= 5; hz.status = "done";
+  addXp(hz.found.length * 4 + (hz.passed && !was ? 50 : 0) + (hz.passed ? Math.round(hz.left / 4) : 0));
+  save(); render();
+}
+function syncHz() {
+  clearInterval(hzTimer); hzTimer = null;
+  if (S.view === "test" && S.test.hz.status === "run") hzTimer = setInterval(() => { const hz = S.test.hz; hz.left--; const n = document.getElementById("hz-time"); if (n) n.textContent = hz.left + "s"; if (hz.left <= 0) endHz(); }, 1000);
+}
+function rdEnd(pick) {
+  const rd = S.test.rd, clip = CLIPS[rd.clip]; clearTimeout(rdTimer); rdTimer = null;
+  const base = pick == null ? 0 : Math.max(1, 5 - (pick - clip.first));
+  rd.picks[rd.clip] = pick; rd.scores[rd.clip] = Math.max(0, base - rd.early); rd.status = "review";
+  save(); render(); $("#view").scrollTop = 0;
+}
+function rdStep() {
+  const rd = S.test.rd, clip = CLIPS[rd.clip];
+  if (rd.status !== "run") return;
+  if (rd.frame < clip.first) { rd.early++; const n = $("#rd-msg"); if (n) n.textContent = "Too early. Nothing has happened yet. That costs a point."; save(); return; }
+  rdEnd(rd.frame);
+}
+function rdTick() {
+  const rd = S.test.rd, clip = CLIPS[rd.clip]; rd.frame++;
+  if (rd.frame >= clip.frames.length - 1) return rdEnd(null);
+  const fr = clip.frames[rd.frame], face = $("#rd-face"), cap = $("#rd-cap");
+  if (face) face.innerHTML = puppy(breed() || BREEDS[0], fr.f);
+  if (cap) cap.textContent = fr.c;
+  save(); syncRd();
+}
+function syncRd() {
+  clearTimeout(rdTimer); rdTimer = null;
+  if (S.view === "test" && S.test.rd.status === "run") rdTimer = setTimeout(rdTick, RD_MS);
+}
+function rdNext() {
+  const rd = S.test.rd;
+  if (rd.clip + 1 < CLIPS.length) { rd.clip++; rd.frame = 0; rd.early = 0; rd.status = "run"; return; }
+  rd.score = rd.scores.reduce((s, n) => s + n, 0); const was = rd.passed; rd.passed = rd.score >= RD_PASS; rd.status = "done";
+  addXp(rd.score * 3 + (rd.passed && !was ? 50 : 0));
+}
+function pracNext() {
+  const P = S.prac, qs = pool().filter((q) => q.id !== P.cur), fresh = qs.filter((q) => !P.right[q.id]), from = fresh.length ? fresh : qs;
+  const q = from[Math.floor(Math.random() * from.length)];
+  P.cur = q.id; P.o = shuffle(q.opts.map((o, i) => i)); P.picked = null;
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.go) return go(d.go);
+  if (d.ans != null) { const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render(); }
+  if (d.pick) { const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) S.trial = newTrial(); save(); return go("trial"); }
+  if (d.do) return act(d.do);
+  if (d.ev != null) return chooseEvent(+d.ev);
+  if (d.dec) { S.trial.decision = d.dec; save(); return render(); }
+  if (d.nation) { if (S.nation !== d.nation) { S.nation = d.nation; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null; } save(); return render(); }
+  if (d.duty != null) { const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine("Hand-over. " + who(i) + (who(i) === "You" ? " are" : " is") + " now on duty."); } save(); return render(); }
+  if (d.carerdel != null) { const H = S.house; if (H.people.length > 1) { H.people.splice(+d.carerdel, 1); H.duty = 0; } save(); return render(); }
+  if (d.sco) { S.sco[d.sco] = !S.sco[d.sco]; save(); return render(); }
+  if (d.adline != null) { const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render(); }
+  if (d.lesson) { S.learn = Object.assign(S.learn, { open: d.lesson === "ad" ? "ad" : +d.lesson, card: 0, qi: 0, picked: null }); save(); render(); $("#view").scrollTop = 0; return; }
+  if (d.lq != null) { const L = S.learn, q = LESSONS[L.open].quiz[L.qi]; if (L.picked != null) return; L.picked = +d.lq; if (L.picked === q.a && !L.done[L.open]) addXp(5); save(); return render(); }
+  if (d.tq != null) { const mc = S.test.mc; mc.ans[mc.i] = +d.tq; mc.i++; if (mc.i >= mc.qs.length) gradeMc(); save(); return render(); }
+  if (d.pq != null) { const P = S.prac, q = bankQ(P.cur); if (!q || P.picked != null) return; P.picked = +d.pq; P.tried++; if (P.picked === q.a && !P.right[q.id]) { P.right[q.id] = true; addXp(1); } save(); return render(); }
+  if (d.obj) { const hz = S.test.hz, o = OBJECTS.find((x) => x.id === d.obj); if (hz.found.includes(o.id) || hz.wrong.includes(o.id)) return; (o.hz ? hz.found : hz.wrong).push(o.id); if (hz.found.length === 6) return endHz(); save(); return render(); }
+  const t = S.trial, L = S.learn, A = S.ad;
+  switch (d.act) {
+    case "rank": S.ranking = !S.ranking; break;
+    case "reset": try { localStorage.removeItem(KEY); } catch (err) { /* nothing stored */ } S = DEF(); break;
+    case "mback": S.match.step = Math.max(0, S.match.step - 1); break;
+    case "mredo": S.match.done = false; S.match.step = 0; break;
+    case "careradd": if (S.house.people.length < 4) S.house.people.push(""); break;
+    case "tstart": startTrial(); break;
+    case "tend": finishTrial(); return;
+    case "pause": t.paused = !t.paused; break;
+    case "speed": t.speed = t.speed === 2 ? 1 : 2; break;
+    case "evdone": t.pending = null; t.result = null; break;
+    case "lnext": L.card++; break;
+    case "lqnext": L.qi++; L.picked = null; if (L.qi >= LESSONS[L.open].quiz.length && !L.done[L.open]) { L.done[L.open] = true; addXp(20); } break;
+    case "lclose": L.open = null; break;
+    case "adcheck": A.checked = true; if (!A.done) { A.done = true; addXp(4 * AD.filter((l, i) => l.flag && A.picked.includes(i)).length); } break;
+    case "adretry": A.checked = false; A.picked = []; break;
+    case "mcstart": S.test.mc = Object.assign(S.test.mc, { status: "run", i: 0, ans: [], qs: drawTest() }); break;
+    case "hzstart": S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: 40 }); break;
+    case "hzend": return endHz();
+    case "rdstart": S.test.rd = Object.assign(S.test.rd, { status: "run", clip: 0, frame: 0, early: 0, picks: [], scores: [] }); break;
+    case "rdstep": return rdStep();
+    case "rdnext": rdNext(); break;
+    case "pracstart": S.prac.on = true; pracNext(); break;
+    case "pracnext": pracNext(); break;
+    case "pracend": S.prac.on = false; break;
+    case "copy": {
+      const b2 = breed(), msg = "I am preparing to get a " + (b2 ? b2.name : "dog") + ". I have passed the Trial Run knowledge test, finished " + lessonsDone() + " of its 12 lessons and run a three-day puppy trial (check code " + S.code + "). Happy to share my buyer profile and answer any questions.";
+      const st = $("#copy-status");
+      try { navigator.clipboard.writeText(msg).then(() => { st.textContent = "Copied. Paste it into your first message to the seller."; }, () => { st.textContent = msg; }); } catch (err) { st.textContent = msg; }
+      return;
+    }
+    default: return;
+  }
+  save(); render();
+  if (["rdstart", "rdnext", "pracnext", "mcstart", "lnext", "lqnext"].includes(d.act)) $("#view").scrollTop = 0;
+});
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.id === "owner-name") { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || "Your name"; save(); }
+  else if (el.dataset && el.dataset.carer != null) { S.house.people[+el.dataset.carer] = el.value; save(); }
+});
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VIEWS[v] && v !== S.view) go(v); });
+
+function start(data) {
+  const saved = data && data.v === 1 ? data : loadSaved();
+  if (saved) S = migrate(saved);
+  const v = location.hash.slice(1); if (VIEWS[v]) S.view = v;
+  render();
+}
+/* Hosted web build only: install metadata and offline cache. Skipped in the Claude artifact preview (which blocks these files) and in the native app wrapper (which ships them locally). */
+(function () {
+  const web = /^https?:$/.test(location.protocol) && !window.claude && !window.Capacitor && !/claude/i.test(location.hostname);
+  if (!web) return;
+  const link = (rel, href, extra) => { const l = document.createElement("link"); l.rel = rel; l.href = href; Object.assign(l, extra || {}); document.head.appendChild(l); };
+  link("manifest", "manifest.webmanifest");
+  link("apple-touch-icon", "icons/apple-touch-icon.png");
+  link("icon", "icons/favicon-32.png", { type: "image/png" });
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => { /* offline cache is optional */ }); });
+})();
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+</script>
+</body>
+</html>

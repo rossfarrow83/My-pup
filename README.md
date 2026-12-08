@@ -1,0 +1,78 @@
+# Trial Run
+
+A learner-owner app for people about to get a dog: match a breed to your life, look after a simulated puppy for three fast days, take twelve short lessons, and pass a three-part test to turn the L-plate into a P-plate.
+
+This is a prototype. Lesson and test content is a draft that has not been reviewed by a vet or behaviourist, costs are illustrative, and progress is saved in the browser only.
+
+## What is in this repo
+
+| Path | What it is |
+|---|---|
+| `www/index.html` | The whole app: one file of HTML, CSS and JavaScript, no build step |
+| `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` | Makes the hosted site installable on a phone and usable offline |
+| `.github/workflows/pages.yml` | Publishes `www/` to GitHub Pages on every push to `main` |
+| `capacitor.config.json`, `ios/` | Wraps the same web app as a native iOS app you open in Xcode |
+| `tests/smoke.js` | A browser click-through of the whole app |
+
+## Run it on your computer
+
+```
+npm install
+npm start
+```
+
+Then open http://localhost:5173.
+
+## Put it online with GitHub Pages
+
+1. On GitHub, open the repo's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main`, or run the "Deploy to GitHub Pages" workflow from the **Actions** tab.
+
+The site appears at `https://<your-username>.github.io/<repo-name>/`.
+
+GitHub Pages on a free account needs a public repo. To keep the repo private, connect it to Cloudflare Pages, Netlify or Vercel instead and set the publish directory to `www` with no build command.
+
+Once it is online, anyone can install it on a phone without an app store: open the link, then **Share → Add to Home Screen** on iPhone, or **Install app** in Chrome on Android.
+
+## Open it in Xcode (iPhone and iPad)
+
+You need a Mac with Xcode and Node.js 22 or later.
+
+```
+npm install
+npm run ios
+```
+
+Xcode opens `ios/App/App.xcodeproj`. Then:
+
+1. Select the **App** target, open **Signing & Capabilities**, and choose your team.
+2. Change the bundle identifier from the placeholder `com.example.trialrun` to one you own. Change `appId` in `capacitor.config.json` to match.
+3. Pick a simulator or a connected iPhone and press Run.
+
+After any change to `www/`, run `npm run sync` to copy it into the iOS project.
+
+The iOS project was generated on Linux and has not yet been built in Xcode, so the first build is the real test. It uses Swift Package Manager, so there is no CocoaPods step.
+
+### Before submitting to the App Store
+
+- An Apple Developer Program membership is required.
+- Apple can reject apps that are only a wrapped website. Plan at least one native feature first: night-waking notifications for the real-time trial are the obvious one.
+- The fonts load from Google Fonts. Bundle them into `www/` so the app looks right offline.
+- Replace the placeholder icon and splash screen in `ios/App/App/Assets.xcassets`.
+
+## Android
+
+```
+npm install @capacitor/android@latest-8
+npx cap add android
+npm run android
+```
+
+## Tests
+
+`tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
+
+## Saved progress
+
+Progress is stored in the browser under the key `trialrun.v1`. New versions must keep loading what earlier versions saved: add fields with defaults in `DEF()` and handle old shapes in `migrate()`.
