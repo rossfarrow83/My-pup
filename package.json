@@ -8,7 +8,8 @@
     "test": "node tests/smoke.js",
     "sync": "cap sync",
     "ios": "cap sync ios && cap open ios",
-    "android": "cap sync android && cap open android"
+    "android": "cap sync android && cap open android",
+    "build:ios": "bash scripts/build-ios.sh"
   },
   "dependencies": {
     "@capacitor/core": "^8.6.3",

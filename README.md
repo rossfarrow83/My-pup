@@ -12,6 +12,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` | Makes the hosted site installable on a phone and usable offline |
 | `.github/workflows/pages.yml` | Publishes `www/` to GitHub Pages on every push to `main` |
 | `capacitor.config.json`, `ios/` | Wraps the same web app as a native iOS app you open in Xcode |
+| `scripts/build-ios.sh`, `.github/workflows/ios.yml` | Builds the iOS app from the command line, on your Mac or on GitHub |
 | `tests/smoke.js` | A browser click-through of the whole app |
 
 ## Run it on your computer
@@ -52,7 +53,17 @@ Xcode opens `ios/App/App.xcodeproj`. Then:
 
 After any change to `www/`, run `npm run sync` to copy it into the iOS project.
 
-The iOS project was generated on Linux and has not yet been built in Xcode, so the first build is the real test. It uses Swift Package Manager, so there is no CocoaPods step.
+### One-command simulator build
+
+```
+npm run build:ios
+```
+
+This checks your tools, installs packages, builds the app for the iOS Simulator without Xcode's interface, then opens it in the Simulator. Everything it prints is also saved to `build-ios.log`. If it stops, it says why, and that log file is what to share when asking for help.
+
+The same build runs on GitHub's macOS machines on every push (`.github/workflows/ios.yml`), so a broken iOS build shows up in the repo's **Actions** tab.
+
+The iOS project was generated on Linux and has not yet been built on a Mac, so the first build is the real test. It uses Swift Package Manager, so there is no CocoaPods step.
 
 ### Before submitting to the App Store
 

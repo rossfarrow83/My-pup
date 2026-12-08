@@ -1,0 +1,26 @@
+name: iOS build
+on:
+  push:
+    branches: [main]
+    paths: ["www/**", "ios/**", "package.json", "package-lock.json", "capacitor.config.json", "scripts/build-ios.sh", ".github/workflows/ios.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator-build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build for the iOS Simulator
+        run: bash scripts/build-ios.sh --no-run
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-ios-log
+          path: build-ios.log
