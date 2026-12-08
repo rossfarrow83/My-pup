@@ -69,7 +69,6 @@ The iOS project was generated on Linux and has not yet been built on a Mac, so t
 
 - An Apple Developer Program membership is required.
 - Apple can reject apps that are only a wrapped website. Plan at least one native feature first: night-waking notifications for the real-time trial are the obvious one.
-- The fonts load from Google Fonts. Bundle them into `www/` so the app looks right offline.
 - Replace the placeholder icon and splash screen in `ios/App/App/Assets.xcassets`.
 
 ## Android
@@ -87,3 +86,17 @@ npm run android
 ## Saved progress
 
 Progress is stored in the browser under the key `trialrun.v1`. New versions must keep loading what earlier versions saved: add fields with defaults in `DEF()` and handle old shapes in `migrate()`.
+
+## Where you live
+
+The home screen asks where the buyer lives: England, Scotland, Wales, Northern Ireland, Lower Saxony, Bremen, Austria, Canton Zurich, the United States, or somewhere else. That choice changes two things:
+
+- **Rules where you live**, a card on the Learn screen. Each rule is marked *Checked* or *To check*; none has been reviewed by a lawyer.
+- **Before the puppy comes home**, a checklist on the Pass screen. Everyone gets the general steps; some places add their own, such as Scotland's certificate signed by buyer and seller or Lower Saxony's dog-owner test and insurance.
+
+The theory test's law questions still use UK law everywhere; places outside the UK see a note saying so.
+
+## Fonts
+
+Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so the app looks right offline and inside the iPhone app. Both are under the SIL Open Font License 1.1 (see `www/fonts/OFL.txt`), which allows bundling them in an app, including a paid one.
+

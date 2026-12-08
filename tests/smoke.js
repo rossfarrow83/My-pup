@@ -24,7 +24,7 @@ const URL = 'http://localhost:5179/';
   const shot = (n, full) => p.screenshot({ path: `${DIR}shot-${n}.png`, fullPage: false });
   const overflow = async (n) => { const o = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *')].some(e => e.getBoundingClientRect().right > window.innerWidth + 1)); if (o) errs.push('OVERFLOW ' + n); };
   await p.goto(URL);
-  await p.click('button[data-nation="sco"]');
+  await p.selectOption('#juris', 'sco');
   await shot('home'); await overflow('home');
   await p.click('button[data-go="match"]');
   for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
@@ -95,9 +95,19 @@ const URL = 'http://localhost:5179/';
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('testdone');
   await p.click('.tab[data-go="pass"]');
   await p.fill('#owner-name', 'Sam Example');
-  await p.click('button[data-sco="visit"]');
+  await p.click('button[data-jstep="sco:visit"]');
+  await p.click('button[data-jstep="g:see"]');
   await shot('pass'); await overflow('pass');
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('pass2');
+  for (const j of ['eng', 'wal', 'ni', 'de-ni', 'de-hb', 'at', 'ch-zh', 'us', 'other']) {
+    await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', j);
+    for (const v of ['learn', 'test', 'pass']) { await p.click(`.tab[data-go="${v}"]`); await overflow(v + '-' + j); }
+  }
+  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'de-hb'); await p.click('.tab[data-go="learn"]'); await shot('rules-bremen');
+  await p.click('.tab[data-go="pass"]'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-bremen');
+  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'sco');
+  const fontsOk = await p.evaluate(async () => { await document.fonts.ready; return ['Bricolage Grotesque', 'Atkinson Hyperlegible'].map((f) => document.fonts.check('16px "' + f + '"')); });
+  console.log('fonts', JSON.stringify(fontsOk)); if (fontsOk.includes(false)) errs.push('FONTS not loaded');
   console.log('final', await p.evaluate(() => JSON.stringify({ all: allPassed(), xp: S.xp, code: S.code, lessons: lessonsDone() })));
 
   // missed clip path: let one clip run out
@@ -112,14 +122,14 @@ const URL = 'http://localhost:5179/';
   await p.addInitScript(() => {
     const old = { v: 1, view: 'test', name: 'Old Saver', xp: 222, ranking: true, match: { step: 0, a: { alone: 1, ex: 1, home: 1, groom: 0, budget: 1, exp: 0, kids: 1 }, done: true }, breed: 'lab',
       trial: { status: 'done', day: 3, hour: 22, speed: 1, paused: false, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [{ d: 1, label: 'Bed, crate, bowls, lead and toys', amount: 150 }], log: [], st: { feeds: 5, toilets: 9, plays: 4, trains: 2, accidents: 1, chews: 0, nightOk: 2, nightBad: 0, hazOk: 2, hazBad: 0, okHours: 30, wakeHours: 40 }, insured: true, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: 'yes' },
-      learn: { done: { 3: true, 6: true }, open: null, card: 0, qi: 0, picked: null },
+      learn: { done: { 3: true, 6: true }, open: null, card: 0, qi: 0, picked: null }, nation: 'sco', sco: { visit: true },
       test: { mc: { status: 'done', i: 12, ans: [0, 1, 2, 2, 2, 1, 3, 0, 3, 1, 2, 0], passed: true, score: 12, blocks: [3, 3, 3, 3] }, hz: { status: 'done', found: ['choc'], wrong: [], left: 20, passed: true, score: 6 } }, code: 'TR-OLD1-OLD2' };
     localStorage.setItem('trialrun.v1', JSON.stringify(old));
   });
   await p.goto(URL);
   await p.screenshot({ path: `${DIR}shot-legacy-test.png` });
   for (const v of ['home', 'trial', 'learn', 'pass', 'test']) await p.click(`.tab[data-go="${v}"]`);
-  console.log('legacy', await p.evaluate(() => JSON.stringify({ name: S.name, xp: S.xp, mc: S.test.mc.passed, tot: S.test.mc.total, hz: S.test.hz.passed, rd: S.test.rd.status, lessons: lessonsDone(), code: S.code, house: S.house })));
+  console.log('legacy', await p.evaluate(() => JSON.stringify({ nation: S.nation, jsteps: S.jsteps, name: S.name, xp: S.xp, mc: S.test.mc.passed, tot: S.test.mc.total, hz: S.test.hz.passed, rd: S.test.rd.status, lessons: lessonsDone(), code: S.code, house: S.house })));
   await p.click('button[data-act="mcstart"]');
   console.log('legacy retake qs', await p.evaluate(() => S.test.mc.qs.length));
 

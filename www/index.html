@@ -9,9 +9,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trial Run">
 <title>Puppy Trial Run</title>
-<meta name="claude:search" content="A clickable phone-sized prototype of a learner-owner app for people about to get a dog. You match a breed to your life, look after a simulated puppy for three fast days on your own or shared with your household, take twelve short lessons and a spot-the-dodgy-advert exercise, practise from a public question bank, then sit a three-part test: theory questions, spot the hazards, and reading your dog’s warning signs. Passing earns a prepared buyer record, with a Scottish certificate checklist. Styled like a UK learner-driver L-plate that turns into a green P-plate. Also called a puppy simulator, pet owner theory test or pre-ownership course.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<meta name="claude:search" content="A clickable phone-sized prototype of a learner-owner app for people about to get a dog. You match a breed to your life, look after a simulated puppy for three fast days on your own or shared with your household, take twelve short lessons and a spot-the-dodgy-advert exercise, practise from a public question bank, then sit a three-part test: theory questions, spot the hazards, and reading your dog’s warning signs. Passing earns a prepared buyer record. A where-you-live setting covers the four UK nations and other places with owner rules, such as Lower Saxony, Bremen, Austria and Canton Zurich, with a handover checklist and local steps. Styled like a UK learner-driver L-plate that turns into a green P-plate. Also called a puppy simulator, pet owner theory test or pre-ownership course.">
 <style>
+/* Fonts ship with the app (www/fonts, SIL Open Font License); the Google Fonts copy is the fallback where the local files are not served. */
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-400-latin-ext.woff2) format('woff2'), url(https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt23C1KxNDXMspQ1lPyU89-1h6ONRlW45G07JIoWQeCbGWn.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-400-latin.woff2) format('woff2'), url(https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt23C1KxNDXMspQ1lPyU89-1h6ONRlW45G04pIoWQeCbA.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-700-latin-ext.woff2) format('woff2'), url(https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt73C1KxNDXMspQ1lPyU89-1h6ONRlW45G8Wbc9eiWPRl-uFV24.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-700-latin.woff2) format('woff2'), url(https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt73C1KxNDXMspQ1lPyU89-1h6ONRlW45G8Wbc9dCWPRl-uFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap; src: url(fonts/bricolage-grotesque-400-800-latin-ext.woff2) format('woff2'), url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHWVyNJtvI.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap; src: url(fonts/bricolage-grotesque-400-800-latin.woff2) format('woff2'), url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInHWVyNJ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is quiet cards on park-grey paper. */
   --paper: #E9EEE8;
@@ -114,6 +120,10 @@ input[type="text"] { font: inherit; width: 100%; padding: 12px; border-radius: 1
 label { font-weight: 700; font-size: 14px; }
 .progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--green); }
+select.sel { font: inherit; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+select.sel:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+ul.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+ul.rules .chip { margin-right: 4px; }
 .seg { display: flex; gap: 8px; flex-wrap: wrap; }
 .seg .btn { flex: 1; text-align: center; }
 .btn.opt:disabled { opacity: 1; cursor: default; }
@@ -377,13 +387,58 @@ const CLIPS = [
     { c: "It bites down hard on your arm.", f: "growl", s: "Hard bite" }] }
 ];
 const RD_MAX = CLIPS.length * 5, RD_PASS = 10, RD_MS = 2600;
-const SCO_STEPS = [
-  ["visit", "I have visited the seller at least once, with my questions ready"],
-  ["home", "I saw the dog where it lives, and a puppy with its mother"],
-  ["age", "The seller confirmed the puppy is at least eight weeks old and microchipped"],
-  ["code", "I have read the code of practice for new owners"],
-  ["sign", "The seller and I have both signed the certificate"]
+/* Where you live. Rules come from the research notes: "checked" = found on an official or primary source; "to check" = secondary or not yet verified.
+   Law questions are UK-based for now; non-UK users see that stated. Ids "eng" and "sco" are kept from earlier saved progress. */
+const JURIS = [
+  { id: "eng", name: "England", region: "United Kingdom", uk: true, rules: [
+    ["Puppies must be microchipped by eight weeks old.", 1],
+    ["Cats must be microchipped by 20 weeks old, since 10 June 2024.", 1],
+    ["Lucy’s Law, since 6 April 2020: no third-party sales of puppies or kittens under six months. Buy from the breeder or a rescue.", 1],
+    ["In public, a dog must wear a collar and tag with the owner’s name and address, even if microchipped.", 1],
+    ["Since 18 March 2026, the fine for a dog attacking or worrying livestock is unlimited (England and Wales).", 1],
+    ["Since 1 May 2026, tenants can ask in writing to keep a pet, and a landlord cannot unreasonably refuse.", 1],
+    ["XL Bully dogs are a banned type and need an exemption certificate.", 1]] },
+  { id: "sco", name: "Scotland", region: "United Kingdom", uk: true, rules: [
+    ["Since 18 March 2026, buyer and seller both sign a certificate under the code of practice for new owners whenever a dog changes hands.", 1],
+    ["The code asks buyers to visit at least once with questions ready, and to see the dog where it lives.", 0],
+    ["A puppy should not leave its mother before eight weeks old.", 1],
+    ["XL Bully dogs: new exemptions only by court order; muzzle and lead in public.", 1]],
+    steps: [["visit", "I have visited the seller at least once, with my questions ready"], ["home", "I saw the dog where it lives, and a puppy with its mother"], ["age", "The seller confirmed the puppy is at least eight weeks old and microchipped"], ["code", "I have read the code of practice for new owners"], ["sign", "The seller and I have both signed the certificate"]],
+    stepsNote: "Since 18 March 2026, buyer and seller both sign a certificate under the code of practice for new owners. Placeholder checklist built from summaries of the code; the official wording has not been checked." },
+  { id: "wal", name: "Wales", region: "United Kingdom", uk: true, rules: [
+    ["Since 18 March 2026, the fine for a dog attacking or worrying livestock is unlimited (England and Wales).", 1],
+    ["Electric shock collars have been banned since 2010.", 0],
+    ["Microchipping and puppy-sale rules: being checked for this version.", 0]] },
+  { id: "ni", name: "Northern Ireland", region: "United Kingdom", uk: true, rules: [
+    ["Every dog needs a dog licence.", 1],
+    ["XL Bully dogs need an exemption certificate and a dog licence.", 1],
+    ["In April 2026 the government proposed banning handheld electric collars, choke chains and prong collars.", 1]] },
+  { id: "de-ni", name: "Lower Saxony", region: "Germany", uk: false, rules: [
+    ["Every dog owner must prove their knowledge in a competence test.", 0],
+    ["Dog owners must also hold dog liability insurance.", 0]],
+    steps: [["test", "I have booked the theory test with a recognised examiner"], ["ins", "I have arranged dog liability insurance"]],
+    stepsNote: "Placeholder steps. The exact requirements and wording have not been checked." },
+  { id: "de-hb", name: "Bremen", region: "Germany", uk: false, rules: [
+    ["Since 1 July 2026, you must pass a theory test before getting a dog.", 1]],
+    steps: [["test", "I have passed the theory test before getting the dog"]],
+    stepsNote: "Placeholder step. The exact requirements and wording have not been checked." },
+  { id: "at", name: "Austria", region: "Europe", uk: false, rules: [
+    ["Before getting a dog, you complete four hours of theory teaching.", 1],
+    ["Within 12 months, you complete two hours of practical training with the dog.", 1]],
+    steps: [["theory", "I have completed the four-hour theory course"]], stepsNote: "Placeholder step. Wording not checked." },
+  { id: "ch-zh", name: "Canton Zurich", region: "Switzerland", uk: false, rules: [
+    ["Since 1 June 2025, anyone keeping a dog for three months or more must attend training.", 1],
+    ["People who have not kept a dog in the last ten years must also take a theory course.", 1],
+    ["Only providers licensed by the cantonal veterinary office may run the courses.", 1]] },
+  { id: "us", name: "United States", region: "North America", uk: false, rules: [
+    ["Dog law is mostly set by states and cities, so it varies a lot.", 1],
+    ["Rabies vaccination is required in most states.", 1],
+    ["Most cities require a dog licence, usually linked to rabies vaccination.", 1]] },
+  { id: "other", name: "Somewhere else", region: "Other", uk: false, rules: [
+    ["The rules where you live are not mapped yet. The lessons still apply; check your local council or government for licensing, microchipping and buying rules.", 0]] }
 ];
+const GEN_STEPS = [["see", "I saw the puppy with its mother, where it was bred"], ["age", "The puppy is at least eight weeks old and microchipped"], ["pay", "I did not pay anything before seeing the puppy"], ["papers", "I have the vet record and the microchip paperwork"], ["vet", "I have registered with a vet"]];
+const jur = () => JURIS.find((j) => j.id === S.nation) || JURIS[0];
 const OBJECTS = [
   { id: "lead", label: "Lead on a hook", hz: false, x: 3, y: 4, why: "Out of reach and ready to use." },
   { id: "pills", label: "Painkillers, low shelf", hz: true, x: 35.5, y: 6, why: "Human painkillers can poison a dog." },
@@ -403,7 +458,7 @@ const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["May
 const KEY = "trialrun.v1";
 const newTrial = () => ({ status: "idle", day: 1, hour: 7, speed: 1, paused: false, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
 const DEF = () => ({ v: 1, view: "home", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
-  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {} });
+  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {} });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -417,6 +472,8 @@ function migrate(d) {
   if (!Array.isArray(o.house.people) || !o.house.people.length) o.house.people = [""];
   if (o.house.duty >= o.house.people.length) o.house.duty = 0;
   if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
+  if (!JURIS.some((j) => j.id === o.nation)) o.nation = "eng";
+  for (const k in o.sco) if (o.sco[k] && o.jsteps["sco:" + k] == null) o.jsteps["sco:" + k] = true;
   return o;
 }
 let S = DEF();
@@ -459,7 +516,7 @@ const lifeYears = (b) => (b.id === "frenchie" ? 4.5 : 11.2);
 const lifetime = (b) => Math.round(monthly(b).total * 12 * lifeYears(b) / 100) * 100;
 const pounds = (n) => "£" + n.toLocaleString("en-GB");
 function lifetimeHtml(b) {
-  return `<p class="small"><b>Over a lifetime: about ${pounds(lifetime(b))}.</b> That is this monthly figure for ${b.id === "frenchie" ? "4.5 years, the breed’s life expectancy at birth in a 2022 Royal Veterinary College study" : "11.2 years, the average for dogs in a 2022 Royal Veterinary College study"}. PDSA puts the minimum lifetime cost at £6,200 to £18,800 depending on breed. Battersea estimates about £26,000 over 13 years.</p>`;
+  return `<p class="small"><b>Over a lifetime: about ${pounds(lifetime(b))}.</b> That is this monthly figure for ${b.id === "frenchie" ? "4.5 years, the breed’s life expectancy at birth in a 2022 Royal Veterinary College study" : "11.2 years, the average for dogs in a 2022 Royal Veterinary College study"}. PDSA puts the minimum lifetime cost at £6,200 to £18,800 depending on breed. Battersea’s figures of £1,800 to £2,000 a year come to about £23,000 to £26,000 over a typical 13-year life.</p>`;
 }
 const TIERS = ["Good fit on needs", "Workable with effort", "Hard to meet its needs"];
 
@@ -625,7 +682,7 @@ function vHome() {
     <p class="lede">Four steps to do before a puppy comes home. Each one earns points.</p>
     <div class="card"><div class="row"><h3 class="grow">Course progress</h3><b>${pct}%</b></div><div class="progress" role="img" aria-label="${pct}% of the course done"><i style="width:${pct}%"></i></div></div>
     <div class="stack">${steps.map((s, i) => `<div class="card"><div class="row"><div class="step-n">${i + 1}</div><div class="grow"><h3>${s[0]}</h3><p class="small">${esc(s[1])}</p></div>${s[2] ? `<span class="chip good">${esc(s[2])}</span>` : ""}</div><button class="btn ${s[2] === "Done" ? "ghost" : ""}" data-go="${s[3]}">${s[4]}</button></div>`).join("")}</div>
-    <div class="card"><h3>Where do you live?</h3><div class="seg"><button class="btn opt ${S.nation === "eng" ? "sel" : ""}" data-nation="eng" aria-pressed="${S.nation === "eng"}">England</button><button class="btn opt ${S.nation === "sco" ? "sel" : ""}" data-nation="sco" aria-pressed="${S.nation === "sco"}">Scotland</button></div><p class="small">${S.nation === "sco" ? "Scotland adds a checklist for the certificate that buyer and seller both sign, on the Pass tab. The law questions are still the England set, plus one Scottish question." : "Dog law differs between the four nations. Wales and Northern Ireland come later."}</p></div>
+    <div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select><p class="small">The rules for ${esc(jur().name)} are on the Learn tab${jur().steps ? ", and its handover steps are on the Pass tab" : ""}. ${jur().uk ? "" : "Law questions in the test are UK-based for now."}</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
     <button class="btn ghost" data-act="reset">Start again from scratch</button>`;
@@ -736,7 +793,8 @@ function vLearn() {
   }
   const done = lessonsDone();
   const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
-  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>
+  const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-go="home">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
+  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}
     <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
     <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : ""}`; }).join("")}</div>
     <p class="note">Draft content. A vet and a clinical animal behaviourist would review every card before launch.</p>`;
@@ -794,29 +852,31 @@ function vTest() {
   const rdRes = rd.status === "done" ? `<div class="${rd.passed ? "ok" : "alert"}"><p><b>${rd.passed ? "Passed" : "Not passed"}:</b> ${rd.score} of ${RD_MAX}.</p></div><table>${CLIPS.map((c, i) => `<tr><td>${esc(c.title)}</td><td class="n">${rd.scores[i]} of 5</td></tr>`).join("")}</table>` : "";
   const right = pool().filter((x) => P.right[x.id]).length;
   return `<h2>The test</h2><p class="lede">Three parts, modelled on the driving theory test. Pass all three to earn your P-plate.</p>
-    <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>Theory questions</h3><p class="small">${MC_TOTAL} questions drawn from a bank of ${pool().length}, a different paper each time. Pass with ${MC_PASS}, and at least ${MC_BLOCK_PASS} of ${PER_BLOCK} in every topic.</p></div>${mc.passed ? `<span class="chip good">Passed</span>` : ""}</div>${mcRes}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? "Take it again" : "Start"}</button></div>
+    <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>Theory questions</h3><p class="small">${jur().uk ? "" : "Law questions use UK law for now. "}${MC_TOTAL} questions drawn from a bank of ${pool().length}, a different paper each time. Pass with ${MC_PASS}, and at least ${MC_BLOCK_PASS} of ${PER_BLOCK} in every topic.</p></div>${mc.passed ? `<span class="chip good">Passed</span>` : ""}</div>${mcRes}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? "Take it again" : "Start"}</button></div>
     <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>Spot the hazards</h3><p class="small">40 seconds in a living room. Pass with a score of 5 or more.</p></div>${hz.passed ? `<span class="chip good">Passed</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? "Take it again" : "Start"}</button></div>
     <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>Reading your dog</h3><p class="small">Three short scenes. Step in at the first warning sign: 5 points for the first sign, fewer the longer you wait. Pass with ${RD_PASS} of ${RD_MAX}.</p></div>${rd.passed ? `<span class="chip good">Passed</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? "Take it again" : "Start"}</button><p class="small">The full version uses filmed clips of real dogs.</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>Practice first</h3><p class="small">Every question is public, with the answer explained. Practice does not count towards your result.</p></div><span class="chip ${right ? "good" : ""}">${right} of ${pool().length}</span></div><button class="btn ghost" data-act="pracstart">Practise</button></div>`;
 }
 function vPass() {
-  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, t = S.trial, a = S.match.a, b = breed(), sco = S.nation === "sco";
+  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, t = S.trial, a = S.match.a, b = breed(), J = jur();
   const ready = allPassed() && t.status === "done";
   const need = [["Choose a breed", !!b, "match"], ["Finish the trial", t.status === "done", "trial"], ["Pass the theory questions", mc.passed, "test"], ["Pass spot the hazards", hz.passed, "test"], ["Pass reading your dog", rd.passed, "test"]];
   if (ready && !S.code) { S.code = "TR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); S.passDate = Date.now(); save(); }
   const { spent, care } = trialTotals();
   const prof = S.match.done ? `<dt>Alone on weekdays</dt><dd>${QUESTIONS[0].opts[a.alone]}</dd><dt>Daily exercise</dt><dd>${QUESTIONS[1].opts[a.ex]}</dd><dt>Home</dt><dd>${QUESTIONS[2].opts[a.home]}</dd><dt>Monthly budget</dt><dd>${QUESTIONS[4].opts[a.budget]}</dd><dt>Experience</dt><dd>${a.exp ? "Has had a dog before" : "First dog"}</dd>` : `<dt>Buyer profile</dt><dd>Answer the breed questions to fill this in</dd>`;
   const date = new Date(S.passDate || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const ticks = SCO_STEPS.filter(([k]) => S.sco[k]).length;
-  const scoCard = sco ? `<div class="card"><h3>Scotland: before the dog changes hands</h3><p class="small">Since 18 March 2026, buyer and seller both sign a certificate under the code of practice for new owners. Tick these off as you go.</p><div class="stack">${SCO_STEPS.map(([k, l]) => `<button class="btn opt ${S.sco[k] ? "sel" : ""}" data-sco="${k}" role="checkbox" aria-checked="${!!S.sco[k]}">${S.sco[k] ? "✓ " : ""}${l}</button>`).join("")}</div><p class="note">Placeholder checklist, built from summaries of the code. The official wording has not been checked. The final version will follow the certificate itself.</p></div>` : "";
+  const allSteps = GEN_STEPS.map(([k, l]) => ["g:" + k, l]).concat((J.steps || []).map(([k, l]) => [J.id + ":" + k, l]));
+  const ticks = allSteps.filter(([k]) => S.jsteps[k]).length;
+  const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
+  const stepsCard = `<div class="card"><h3>Before the puppy comes home</h3><p class="small">Tick these off as you go. They appear on your record.</p><div class="stack">${GEN_STEPS.map(([k, l]) => stepBtn(["g:" + k, l])).join("")}</div>${J.steps ? `<h3>${esc(J.name)} steps</h3><p class="small">${esc(J.stepsNote || "")}</p><div class="stack">${J.steps.map(([k, l]) => stepBtn([J.id + ":" + k, l])).join("")}</div>` : ""}</div>`;
   return `<h2>${ready ? "You passed" : "Your certificate"}</h2>
     ${ready ? "" : `<div class="card"><h3>Still to do</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">Done</span>` : `<button class="btn ghost" data-go="${n[2]}">Go</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">Name on the certificate</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="Your name" autocomplete="name" maxlength="40"></div>
-    <div class="cert">${ready ? "" : `<span class="sample">SAMPLE</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : "L"}</div><div class="grow"><h2>Prepared buyer record</h2><p class="small">Trial Run, prototype syllabus v0.2, ${sco ? "Scotland" : "England"}</p></div></div>
+    <div class="cert">${ready ? "" : `<span class="sample">SAMPLE</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : "L"}</div><div class="grow"><h2>Prepared buyer record</h2><p class="small">Trial Run, prototype syllabus v0.3, ${esc(J.name)}${J.region !== J.name && J.region !== "Other" ? ", " + esc(J.region) : ""}</p></div></div>
       <p><b id="cert-name">${esc(S.name || "Your name")}</b> passed the Trial Run knowledge test on ${date}.</p>
-      <dl><dt>Breed studied</dt><dd>${b ? esc(b.name) : "Not chosen"}</dd><dt>Theory questions</dt><dd>${mc.status === "done" ? mc.score + " of " + mc.total : "Not taken"}</dd><dt>Spot the hazards</dt><dd>${hz.status === "done" ? hz.found.length + " of 6 found" : "Not taken"}</dd><dt>Reading your dog</dt><dd>${rd.status === "done" ? rd.score + " of " + RD_MAX : "Not taken"}</dd><dt>Lessons completed</dt><dd>${lessonsDone()} of 12</dd><dt>Puppy trial</dt><dd>${t.status === "done" ? "Needs met " + care + "% of waking hours; " + money(spent) + " simulated spend" : "Not finished"}</dd>${shared() ? `<dt>Household</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}${sco ? `<dt>Scottish steps</dt><dd>${ticks} of ${SCO_STEPS.length} ticked</dd>` : ""}<dt>Check code</dt><dd>${ready ? S.code : "Issued when you pass"}</dd></dl>
+      <dl><dt>Breed studied</dt><dd>${b ? esc(b.name) : "Not chosen"}</dd><dt>Theory questions</dt><dd>${mc.status === "done" ? mc.score + " of " + mc.total : "Not taken"}</dd><dt>Spot the hazards</dt><dd>${hz.status === "done" ? hz.found.length + " of 6 found" : "Not taken"}</dd><dt>Reading your dog</dt><dd>${rd.status === "done" ? rd.score + " of " + RD_MAX : "Not taken"}</dd><dt>Lessons completed</dt><dd>${lessonsDone()} of 12</dd><dt>Puppy trial</dt><dd>${t.status === "done" ? "Needs met " + care + "% of waking hours; " + money(spent) + " simulated spend" : "Not finished"}</dd>${shared() ? `<dt>Household</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>Handover steps</dt><dd>${ticks} of ${allSteps.length} ticked</dd><dt>Check code</dt><dd>${ready ? S.code : "Issued when you pass"}</dd></dl>
       <p class="small">This records knowledge and completed preparation. It is not proof of suitability and not an official licence. The buyer profile is self-declared.</p></div>
-    ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${scoCard}`;
+    ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${stepsCard}`;
 }
 const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass };
 function render() {
@@ -898,10 +958,10 @@ document.addEventListener("click", (e) => {
   if (d.do) return act(d.do);
   if (d.ev != null) return chooseEvent(+d.ev);
   if (d.dec) { S.trial.decision = d.dec; save(); return render(); }
+  if (d.jstep) { S.jsteps[d.jstep] = !S.jsteps[d.jstep]; save(); return render(); }
   if (d.nation) { if (S.nation !== d.nation) { S.nation = d.nation; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null; } save(); return render(); }
   if (d.duty != null) { const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine("Hand-over. " + who(i) + (who(i) === "You" ? " are" : " is") + " now on duty."); } save(); return render(); }
   if (d.carerdel != null) { const H = S.house; if (H.people.length > 1) { H.people.splice(+d.carerdel, 1); H.duty = 0; } save(); return render(); }
-  if (d.sco) { S.sco[d.sco] = !S.sco[d.sco]; save(); return render(); }
   if (d.adline != null) { const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render(); }
   if (d.lesson) { S.learn = Object.assign(S.learn, { open: d.lesson === "ad" ? "ad" : +d.lesson, card: 0, qi: 0, picked: null }); save(); render(); $("#view").scrollTop = 0; return; }
   if (d.lq != null) { const L = S.learn, q = LESSONS[L.open].quiz[L.qi]; if (L.picked != null) return; L.picked = +d.lq; if (L.picked === q.a && !L.done[L.open]) addXp(5); save(); return render(); }
@@ -949,6 +1009,11 @@ document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.id === "owner-name") { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || "Your name"; save(); }
   else if (el.dataset && el.dataset.carer != null) { S.house.people[+el.dataset.carer] = el.value; save(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "juris") return;
+  S.nation = e.target.value; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null;
+  save(); render(); const el = $("#juris"); if (el) el.focus();
 });
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VIEWS[v] && v !== S.view) go(v); });
 
