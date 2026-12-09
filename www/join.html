@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Join the Trial Run waitlist: a learner-owner course for people about to get a puppy.">
+<title>Join the waitlist – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Join the waitlist</h1>
+    <p class="lede">Trial Run is a learner-owner course for people about to get a puppy: a simulated puppy, short lessons and a test. Leave your email and we will tell you when accounts open.</p>
+
+    <noscript><div class="alert">This form needs JavaScript. You can still <a href="./">try the course</a> without signing up.</div></noscript>
+
+    <!-- Shown while Supabase is not set up in config.js. Nothing is sent or stored in this state. -->
+    <section id="closed" class="card" hidden aria-labelledby="closed-h">
+      <h2 id="closed-h">Sign-up opens soon</h2>
+      <p>We are not taking sign-ups just yet, so this form is switched off and nothing you type here is sent anywhere.</p>
+      <p>Please come back in a little while. In the meantime, the course works in your browser without an account.</p>
+      <a class="btn" href="./">Try the course</a>
+    </section>
+
+    <section id="done" class="card ok" hidden tabindex="-1" aria-labelledby="done-h">
+      <h2 id="done-h">You are on the list</h2>
+      <p id="done-msg"></p>
+      <p class="small">Changed your mind? Reply to any email from us, or contact us using the details in our <a href="privacy.html">privacy notice</a>, and we will remove you.</p>
+      <a class="btn" href="./">Try the course while you wait</a>
+    </section>
+
+    <div id="summary" class="alert" hidden tabindex="-1" aria-labelledby="summary-h">
+      <h2 id="summary-h">There is a problem</h2>
+      <ul id="summary-list"></ul>
+    </div>
+
+    <div id="fail" class="alert" hidden role="alert"></div>
+
+    <form id="join" class="card" hidden novalidate aria-labelledby="form-h">
+      <h2 id="form-h">Your details</h2>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <span class="err" id="email-err" hidden></span>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required aria-describedby="email-err">
+      </div>
+
+      <div class="field">
+        <label for="first_name">First name</label>
+        <span class="err" id="first_name-err" hidden></span>
+        <input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="40" required aria-describedby="first_name-err">
+      </div>
+
+      <div class="field">
+        <label for="nation">Where do you live?</label>
+        <span class="hint" id="nation-hint">The rules on buying and keeping a dog differ from place to place.</span>
+        <span class="err" id="nation-err" hidden></span>
+        <select id="nation" name="nation" required aria-describedby="nation-hint nation-err">
+          <option value="">Choose where you live</option>
+        </select>
+      </div>
+
+      <fieldset id="plans_when" aria-describedby="plans_when-err">
+        <legend>When are you thinking of getting a pet?</legend>
+        <span class="err" id="plans_when-err" hidden></span>
+        <label class="choice"><input type="radio" name="plans_when" value="next_month"> In the next month</label>
+        <label class="choice"><input type="radio" name="plans_when" value="1_3_months"> In 1–3 months</label>
+        <label class="choice"><input type="radio" name="plans_when" value="3_12_months"> In 3–12 months</label>
+        <label class="choice"><input type="radio" name="plans_when" value="exploring"> Just exploring</label>
+      </fieldset>
+
+      <div class="field">
+        <span class="err" id="adult-err" hidden></span>
+        <label class="choice" for="adult"><input type="checkbox" id="adult" name="adult" required aria-describedby="adult-err"> I am 18 or over</label>
+      </div>
+
+      <div class="field">
+        <label class="choice" for="marketing"><input type="checkbox" id="marketing" name="marketing"> <span id="marketing-text"></span></label>
+        <span class="hint">Optional. We will email you when sign-up opens whether or not you tick this.</span>
+      </div>
+
+      <div class="field" id="ts-field" hidden>
+        <span class="err" id="ts-err" hidden></span>
+        <div id="ts" class="ts" tabindex="-1" aria-label="Spam check"></div>
+      </div>
+
+      <p class="small">We use these details to tell you when Trial Run opens and to plan where to launch first. Read our <a href="privacy.html">privacy notice</a> and <a href="terms.html">terms of use</a>.</p>
+
+      <button class="btn" type="submit" id="submit">Join the waitlist</button>
+    </form>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="verify.html">Check a certificate</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script>
+"use strict";
+(function () {
+  // The exact sentence shown next to the marketing box. It is also sent with the sign-up as consent_wording,
+  // so we have a record of what the person agreed to. If you change it, change nothing else: the record follows.
+  var CONSENT = "Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.";
+  var PLANS = { next_month: 1, "1_3_months": 1, "3_12_months": 1, exploring: 1 };
+  var cfg = TRPages.config();
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("join"), btn = $("submit");
+  var tsToken = "", tsWidget = null;
+
+  $("marketing-text").textContent = CONSENT;
+  var sel = $("nation");
+  TRPages.PLACES.forEach(function (g) {
+    var og = document.createElement("optgroup"); og.label = g[0];
+    g[1].forEach(function (p) { var o = document.createElement("option"); o.value = p[0]; o.textContent = p[1]; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+
+  if (!cfg.ready) { $("closed").hidden = false; return; }
+  form.hidden = false;
+
+  // Cloudflare Turnstile, only when a site key is set.
+  if (cfg.turnstileSiteKey) {
+    $("ts-field").hidden = false;
+    window.trTurnstileReady = function () {
+      try {
+        tsWidget = window.turnstile.render("#ts", {
+          sitekey: cfg.turnstileSiteKey, action: "waitlist", theme: "auto",
+          callback: function (t) { tsToken = t; showErr("ts", ""); },
+          "expired-callback": function () { tsToken = ""; },
+          "error-callback": function () { tsToken = ""; }
+        });
+      } catch (e) { tsToken = ""; }
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=trTurnstileReady";
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function showErr(name, msg) {
+    var el = $(name + "-err"); if (!el) return;
+    el.textContent = msg ? "Error: " + msg : ""; el.hidden = !msg;
+    var target = name === "plans_when" ? $("plans_when") : $(name);
+    if (target && name !== "ts") { if (msg) target.setAttribute("aria-invalid", "true"); else target.removeAttribute("aria-invalid"); }
+  }
+
+  function read() {
+    var plan = form.querySelector('input[name="plans_when"]:checked');
+    return {
+      email: $("email").value.trim().toLowerCase(),
+      first_name: $("first_name").value.trim().replace(/\s+/g, " "),
+      nation: sel.value,
+      plans_when: plan ? plan.value : "",
+      adult: $("adult").checked,
+      marketing: $("marketing").checked
+    };
+  }
+
+  function validate(v) {
+    var errs = [];
+    if (!v.email) errs.push(["email", "Enter your email address"]);
+    else if (v.email.length > 254 || !/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:.]{2,}$/.test(v.email)) errs.push(["email", "Enter an email address in the right format, like name@example.com"]);
+    if (!v.first_name) errs.push(["first_name", "Enter your first name"]);
+    else if (v.first_name.length > 40) errs.push(["first_name", "First name must be 40 characters or fewer"]);
+    else if (/[<>{}\\/@]|https?:/i.test(v.first_name)) errs.push(["first_name", "First name must only include letters, spaces, hyphens and apostrophes"]);
+    if (!TRPages.placeName(v.nation)) errs.push(["nation", "Choose where you live"]);
+    if (!PLANS[v.plans_when]) errs.push(["plans_when", "Choose when you are thinking of getting a pet"]);
+    if (!v.adult) errs.push(["adult", "You must be 18 or over to join the waitlist"]);
+    if (cfg.turnstileSiteKey && !tsToken) errs.push(["ts", "Wait for the spam check to finish, then try again"]);
+    return errs;
+  }
+
+  function showSummary(errs) {
+    ["email", "first_name", "nation", "plans_when", "adult", "ts"].forEach(function (n) { showErr(n, ""); });
+    var list = $("summary-list"); list.textContent = "";
+    if (!errs.length) { $("summary").hidden = true; return; }
+    errs.forEach(function (e) {
+      showErr(e[0], e[1]);
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + (e[0] === "plans_when" ? "plans_when" : e[0]); a.textContent = e[1];
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var t = e[0] === "plans_when" ? form.querySelector('input[name="plans_when"]') : $(e[0]);
+        if (t) t.focus();
+      });
+      li.appendChild(a); list.appendChild(li);
+    });
+    $("summary").hidden = false; $("summary").focus();
+  }
+
+  function fail(msg) { var f = $("fail"); f.textContent = msg; f.hidden = false; }
+
+  var busy = false;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    $("fail").hidden = true;
+    var v = read(), errs = validate(v);
+    showSummary(errs);
+    if (errs.length) return;
+    var body = {
+      email: v.email,
+      first_name: v.first_name,
+      nation: v.nation,
+      plans_when: v.plans_when,
+      marketing_consent: v.marketing,
+      consent_wording: CONSENT
+    };
+    busy = true; btn.disabled = true; btn.textContent = "Sending…"; form.setAttribute("aria-busy", "true");
+    TRPages.supabasePost(cfg, "/rest/v1/waitlist", body, { "Prefer": "return=minimal" }).then(function (res) {
+      // The table allows duplicate emails, so 409 should not happen. If a unique rule is ever added, treat 409 as success so the form does not reveal who has signed up.
+      if (res.ok || res.status === 409) {
+        form.hidden = true; $("summary").hidden = true;
+        $("done-msg").textContent = "Thanks, " + v.first_name + ". We will email " + v.email + " when Trial Run opens" + (v.marketing ? ", and now and then with news and tips." : ".");
+        $("done").hidden = false; $("done").focus();
+        return;
+      }
+      if (res.status === 429) fail("Too many sign-ups from this connection just now. Please wait a few minutes and try again.");
+      else fail("Sorry, we could not add you to the list just now (error " + res.status + "). Your details were not saved. Please try again later.");
+    }).catch(function () {
+      fail("We could not reach our server. Check your connection and try again. Your details were not saved.");
+    }).finally(function () {
+      busy = false; btn.disabled = false; btn.textContent = "Join the waitlist"; form.removeAttribute("aria-busy");
+      if (tsWidget !== null && window.turnstile && !form.hidden) { try { window.turnstile.reset(tsWidget); } catch (e) { /* ignore */ } tsToken = ""; }
+      if (!$("fail").hidden) $("fail").scrollIntoView({ block: "nearest" });
+    });
+  });
+})();
+</script>
+</body>
+</html>

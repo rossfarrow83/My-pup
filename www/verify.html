@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<title>Check a certificate – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate p" aria-hidden="true">P</span><span class="brand"><b>Trial Run</b><span>Certificate check</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Check a certificate</h1>
+    <p class="lede">Enter the code printed on a Trial Run certificate, or scan its QR code, to see whether it is genuine.</p>
+
+    <noscript><div class="alert">This check needs JavaScript.</div></noscript>
+
+    <section id="closed" class="card" hidden aria-labelledby="closed-h">
+      <h2 id="closed-h">Certificate checks are not switched on yet</h2>
+      <p>Trial Run is still being set up, so we cannot look up certificate codes on this site yet. Nothing you enter here is sent anywhere.</p>
+      <p class="small">Certificates made in the current preview of the course are samples and cannot be checked.</p>
+    </section>
+
+    <form id="check" class="card" novalidate aria-labelledby="form-h">
+      <h2 id="form-h">Certificate code</h2>
+      <div class="field">
+        <label for="code">Code</label>
+        <span class="hint" id="code-hint">You will find it under the QR code on the certificate.</span>
+        <span class="err" id="code-err" hidden></span>
+        <input type="text" id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" aria-describedby="code-hint code-err">
+      </div>
+      <button class="btn" type="submit" id="go">Check certificate</button>
+    </form>
+
+    <div id="out" aria-live="polite"></div>
+
+    <section class="card">
+      <h2>What a certificate shows</h2>
+      <p>A Trial Run certificate records that someone finished our online learner-owner course and passed its test. It is a course completion record, not a licence, a qualification or a legal document, and it does not replace any certificate or paperwork the law asks for where you live.</p>
+      <p class="small">To protect the owner's privacy, a check shows only their first initial, where they live and the date the certificate was issued.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="join.html">Join the waitlist</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script>
+"use strict";
+(function () {
+  var cfg = TRPages.config();
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("check"), input = $("code"), out = $("out"), btn = $("go");
+  var fromUrl = (new URLSearchParams(location.search).get("code") || "").trim().slice(0, 64);
+  if (fromUrl) input.value = fromUrl;
+
+  if (!cfg.ready) { $("closed").hidden = false; form.hidden = true; return; }
+
+  function card(kind, title, lines) {
+    out.textContent = "";
+    var box = document.createElement("div"); box.className = (kind === "good" ? "ok" : "alert") + " result"; box.id = "result"; box.tabIndex = -1;
+    var b = document.createElement("b"); b.textContent = title; box.appendChild(b);
+    (lines || []).forEach(function (t) { var p = document.createElement("p"); p.textContent = t; box.appendChild(p); });
+    out.appendChild(box);
+    return box;
+  }
+
+  function setErr(msg) {
+    var e = $("code-err"); e.textContent = msg ? "Error: " + msg : ""; e.hidden = !msg;
+    if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+
+  var busy = false;
+  function check(code) {
+    if (busy) return;
+    setErr("");
+    if (!code) { setErr("Enter the certificate code"); input.focus(); return; }
+    if (!/^[A-Za-z0-9][A-Za-z0-9 _-]{2,62}[A-Za-z0-9]$/.test(code)) { setErr("Codes are letters, numbers and dashes only. Check it against the certificate"); input.focus(); return; }
+    busy = true; btn.disabled = true; btn.textContent = "Checking…"; out.textContent = "";
+    TRPages.supabasePost(cfg, "/rest/v1/rpc/verify_certificate", { code: code }).then(function (res) {
+      if (!res.ok) throw new Error("status " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      var r = Array.isArray(rows) ? rows[0] : rows;
+      if (r && r.valid === true) {
+        // Never show more than the first letter, whatever the server sends.
+        var initial = String(r.first_initial || "").trim().charAt(0).toUpperCase();
+        var place = TRPages.placeName(r.nation) || String(r.nation || "").slice(0, 60);
+        var when = TRPages.ukDate(r.issued_at);
+        var parts = [initial ? initial + "." : "", place, when ? "issued " + when : ""].filter(Boolean);
+        card("good", "Genuine certificate", ["Valid certificate for " + parts.join(", ")]);
+      } else if (r && r.issued_at) {
+        // A real certificate that has been withdrawn: say so, but show none of its details.
+        card("bad", "Not valid", ["This certificate has been withdrawn or is no longer valid."]);
+      } else {
+        // No match: the database answers with a single row of nulls and valid = false (or no rows at all).
+        card("bad", "Not found", ["We could not find a certificate with that code. Check the code and try again."]);
+      }
+    }).catch(function () {
+      card("bad", "We could not check the code", ["Something went wrong reaching our server. Check your connection and try again in a minute."]);
+    }).finally(function () {
+      busy = false; btn.disabled = false; btn.textContent = "Check certificate";
+      var r = $("result"); if (r) r.focus();
+    });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = input.value.trim();
+    try { history.replaceState(null, "", code ? "?code=" + encodeURIComponent(code) : location.pathname); } catch (e) { /* file:// */ }
+    check(code);
+  });
+  if (fromUrl) check(fromUrl);
+})();
+</script>
+</body>
+</html>

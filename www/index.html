@@ -117,6 +117,7 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 .cert dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
 .cert dt { color: #55635B; }
 .cert dd { margin: 0; font-weight: 700; }
+.sitelinks { text-align: center; } .sitelinks a { color: inherit; }
 input[type="text"] { font: inherit; width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
 label { font-weight: 700; font-size: 14px; }
 .progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
@@ -1121,7 +1122,8 @@ function vHome() {
     <div class="card"><div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div></div>
     <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
-    <button class="btn ghost" data-act="reset">Start again from scratch</button>`;
+    <button class="btn ghost" data-act="reset">Start again from scratch</button>
+    <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>`;
 }
 function vMatch() {
   const M = S.match;
