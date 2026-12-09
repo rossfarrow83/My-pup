@@ -70,7 +70,8 @@
 
   var pending = null;         // progress waiting to upload: { state, waiters: [resolve, ...] }
   var pushTimer = null;
-  var firstQueuedAt = 0;
+  var firstQueuedAt = null;  // when the oldest waiting change was queued
+  var uploading = Promise.resolve();
 
   /* ---------- Small helpers ---------- */
 
@@ -128,10 +129,14 @@
     try { window.localStorage.removeItem(key); } catch (e) { /* nothing stored */ }
   }
 
-  // The public address used in invite and certificate links.
+  // The public address used in invite and certificate links: siteUrl from config.js, or this page.
   function siteBase() {
     var loc = window.location || {};
     return cfg.siteUrl || ((loc.origin || "") + (loc.pathname || "/"));
+  }
+  // The folder the site lives in, e.g. "https://example.github.io/My-pup/", for links to verify.html.
+  function siteFolder() {
+    return siteBase().replace(/[?#].*$/, "").replace(/[^/]*$/, "");
   }
 
   // Where the magic link should bring people back to. On the website: the page they are on, so the link
@@ -211,7 +216,14 @@
     var before = currentUser ? currentUser.id : null;
     currentUser = u || null;
     var after = currentUser ? currentUser.id : null;
+    if (before && before !== after) dropPending();   // never upload one person's progress into another's account
     if (before !== after) notify(event || (after ? "SIGNED_IN" : "SIGNED_OUT"));
+  }
+
+  function dropPending() {
+    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = null;
+    var dropped = pending; pending = null;
+    if (dropped) dropped.waiters.forEach(function (resolve) { resolve(fail("signed_out")); });
   }
 
   // Removes sign-in leftovers from the address bar (keeping the app's own #route), and reports why a
@@ -256,23 +268,29 @@
     var lib = window.supabase;   // from vendor/supabase.js
     if (!lib || typeof lib.createClient !== "function") return Promise.resolve(fail("library_missing"));
     initPromise = (async function () {
-      var linkError = tidyAddress(false);
-      client = lib.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-        auth: {
-          flowType: "pkce",            // the magic link comes back as ?code=..., which leaves the app's #routes alone
-          detectSessionInUrl: true,    // finish the sign-in automatically when the page opens from the link
-          persistSession: true,
-          autoRefreshToken: true,
-          storageKey: AUTH_KEY
-        },
-        global: { fetch: timedFetch }
-      });
-      client.auth.onAuthStateChange(function (event, session) { setUser(session && session.user, event); });
+      var linkError = null;
+      var fromLink = false;
+      if (!client) {   // create the client only once, even if a later step fails and init() is retried
+        linkError = tidyAddress(false);
+        fromLink = /[?&]code=/.test((window.location && window.location.search) || "");
+        client = lib.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+          auth: {
+            flowType: "pkce",            // the magic link comes back as ?code=..., which leaves the app's #routes alone
+            detectSessionInUrl: true,    // finish the sign-in automatically when the page opens from the link
+            persistSession: true,
+            autoRefreshToken: true,
+            storageKey: AUTH_KEY
+          },
+          global: { fetch: timedFetch }
+        });
+        client.auth.onAuthStateChange(function (event, session) { setUser(session && session.user, event); });
+      }
       if (typeof client.auth.initialize === "function") {
         var started = await client.auth.initialize();
-        if (started && started.error && !linkError) {
+        // A failure here only matters when the page was opened from a sign-in link.
+        if (fromLink && started && started.error && !linkError) {
           var c = classify(started.error);
-          linkError = c === "link_other_browser" ? c : (c === "network" || c === "offline" ? c : "link_expired");
+          linkError = c === "link_other_browser" || c === "network" || c === "offline" ? c : "link_expired";
         }
       }
       var got = await client.auth.getSession();
@@ -284,7 +302,7 @@
       if (currentUser && pending && !pushTimer) schedulePush();
       return result;
     })().catch(function (e) {
-      initPromise = null; client = null;   // let a later call start again, e.g. once back online
+      initPromise = null;   // let a later call try again, e.g. once back online
       return fail(classify(e));
     });
     return initPromise;
@@ -383,7 +401,7 @@
   function markLocalChange() { store(CHANGED_KEY, new Date().toISOString()); }
 
   function schedulePush() {
-    if (!firstQueuedAt) firstQueuedAt = Date.now();
+    if (firstQueuedAt === null) firstQueuedAt = Date.now();
     var wait = Math.max(0, Math.min(PUSH_DELAY, firstQueuedAt + PUSH_MAX_WAIT - Date.now()));
     clearTimeout(pushTimer);
     pushTimer = setTimeout(flushPush, wait);
@@ -408,10 +426,13 @@
 
   // Sends whatever is waiting now, instead of after the 3-second pause.
   async function flushPush() {
-    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = 0;
+    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = null;
     var job = pending; pending = null;
     if (!job) return { ok: true };
-    var result = await uploadNow(job.state);
+    // One upload at a time, in order, so an older copy can never land after a newer one.
+    var run = uploading.then(function () { return uploadNow(job.state); });
+    uploading = run.catch(function () {});
+    var result = await run;
     // No connection: keep the latest copy and try again when the device is back online.
     if (!result.ok && (result.error.code === "offline" || result.error.code === "network") && !pending) {
       pending = { state: job.state, waiters: [] };
@@ -503,7 +524,7 @@
   }, { user: true });
 
   // Makes a single-use invite code (valid 7 days) for the household the caller owns.
-  // Resolves to { ok, code, expires_at, link }. The link opens the app with #join=CODE.
+  // Resolves to { ok, code, expires_at, link }. The link opens the app with #invite=CODE.
   var createInvite = guarded(async function (householdId) {
     var hid = householdId;
     if (!hid) {
@@ -518,7 +539,7 @@
       var c = classify(res.error);
       return fail(c === "not_allowed" ? "not_household_owner" : c);
     }
-    return { ok: true, code: res.data.code, expires_at: res.data.expires_at, link: siteBase() + "#join=" + res.data.code };
+    return { ok: true, code: res.data.code, expires_at: res.data.expires_at, link: siteBase() + "#invite=" + res.data.code };
   }, { user: true });
 
   // Joins a household with an invite code. Resolves to { ok, household_id, name }.
@@ -559,13 +580,14 @@
 
   // Records a pass certificate. parts: small summary, e.g. { mc: 42, hz: 31, rd: 9 }.
   // Resolves to { ok, code, link }. Print the code (and a QR code of the link) on the certificate.
+  // The link opens the public check page, verify.html?code=CODE.
   var issueCertificate = guarded(async function (details) {
     details = details || {};
     var first = clip(details.first_name, 40);
     if (!first) return fail("name_required");
     var res = await client.rpc("issue_certificate", { p_first_name: first, p_nation: clip(details.nation, 20), p_parts: details.parts || {} });
     if (res && res.error) return fail(classify(res.error));
-    return { ok: true, code: res.data, link: siteBase() + "#verify=" + res.data };
+    return { ok: true, code: res.data, link: siteFolder() + "verify.html?code=" + encodeURIComponent(res.data) };
   }, { user: true });
 
   // Checks a certificate code. Works without signing in.
@@ -584,9 +606,7 @@
   // Deletes the account and everything stored online about it, then signs out on this device.
   // Progress saved on this device is NOT touched: ask the person whether to clear that too.
   var deleteAccount = guarded(async function () {
-    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = 0;
-    var dropped = pending; pending = null;
-    if (dropped) dropped.waiters.forEach(function (resolve) { resolve(fail("signed_out")); });
+    dropPending();
     var res = await client.rpc("delete_my_account");
     if (res && res.error) return fail(classify(res.error));
     try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* the account is already gone */ }

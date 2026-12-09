@@ -117,6 +117,7 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 .cert dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
 .cert dt { color: #55635B; }
 .cert dd { margin: 0; font-weight: 700; }
+.certqr { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; } .certqr svg { flex: none; background: #fff; border-radius: 6px; }
 .sitelinks { text-align: center; } .sitelinks a { color: inherit; }
 input[type="text"] { font: inherit; width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
 label { font-weight: 700; font-size: 14px; }
@@ -200,7 +201,12 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 <script src="config.js"></script>
+<script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
+<script src="js/cloud.js"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="js/qr.js"></script>
 <script src="js/telemetry.js"></script>
+<script src="js/ask.js"></script>
 </head>
 <body>
 <div id="app">
@@ -619,7 +625,7 @@ const who = (i) => S.house.people[i] || (i === 0 ? "You" : "Person " + (i + 1));
 const shared = () => S.house.people.length > 1;
 const allPassed = () => S.test.mc.passed && S.test.hz.passed && S.test.rd.passed;
 const lessonsDone = () => MODULES.filter((m, i) => S.learn.done[i + 1]).length;
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: carry on in memory */ } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: carry on in memory */ } if (window.TRCloud && TRCloud.enabled && TRCloud.user()) TRCloud.pushProgress(S); }
 function loadSaved() { try { const r = localStorage.getItem(KEY); const d = r ? JSON.parse(r) : null; return d && d.v === 1 ? d : null; } catch (e) { return null; } }
 function addXp(n) { S.xp += n; }
 
@@ -1122,6 +1128,7 @@ function vHome() {
     <div class="card"><div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div></div>
     <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
+    ${acctCard()}
     <button class="btn ghost" data-act="reset">Start again from scratch</button>
     <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>`;
 }
@@ -1265,7 +1272,7 @@ function vLearn() {
   const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
   const snackCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Game: safe to eat?</h3><p class="small">Sort ten foods, by tapping or swiping.${S.snack.best ? " Best: " + S.snack.best + " of " + SNACKS.length + "." : ""}</p></div>${S.snack.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.snack.done ? "ghost" : ""}" data-lesson="snack">${S.snack.done ? "Play again" : "Start"}</button></div>`;
   const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-go="home">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
-  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}
+  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}<div id="ask-box"></div>
     <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
     <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : n === 6 ? snackCard : ""}`; }).join("")}</div>
     <p class="note">Draft content. A vet and a clinical animal behaviourist would review every card before launch.</p>`;
@@ -1373,13 +1380,84 @@ function vPass() {
       <p><b id="cert-name">${esc(S.name || "Your name")}</b> passed the Trial Run knowledge test on ${date}.</p>
       <dl><dt>Breed studied</dt><dd>${b ? esc(b.name) : "Not chosen"}</dd><dt>Theory questions</dt><dd>${mc.status === "done" ? mc.score + " of " + mc.total : "Not taken"}</dd><dt>Spot the hazards</dt><dd>${hz.status === "done" ? hz.found.length + " of 6 found" : "Not taken"}</dd><dt>Reading your dog</dt><dd>${rd.status === "done" ? rd.score + " of " + RD_MAX : "Not taken"}</dd><dt>Lessons completed</dt><dd>${lessonsDone()} of 12</dd><dt>Puppy trial</dt><dd>${t.status === "done" ? "Needs met " + care + "% of waking hours; " + money(spent) + " simulated spend" : "Not finished"}</dd>${shared() ? `<dt>Household</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>Handover steps</dt><dd>${ticks} of ${allSteps.length} ticked</dd><dt>Check code</dt><dd>${ready ? S.code : "Issued when you pass"}</dd></dl>
       <p class="small">This records knowledge and completed preparation. It is not proof of suitability and not an official licence. The buyer profile is self-declared.</p></div>
-    ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${stepsCard}`;
+    ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}${stepsCard}`;
+}
+/* Accounts, sync, households and checkable certificates. Shown only when accounts are switched on in config.js (TRCloud.enabled). */
+const cloudOn = () => !!(window.TRCloud && TRCloud.enabled);
+let acct = { email: "", sent: false, msg: "", busy: false, invite: "", house: null }, pendingInvite = "", cloudStarted = false;
+const acctMsg = () => `<p class="small" id="acct-msg" role="status" aria-live="polite">${esc(acct.msg)}</p>`;
+function acctCard() {
+  if (!cloudOn()) return "";
+  if (!TRCloud.user()) return `<div class="card" id="acct"><h3>Save your progress online</h3><p class="small">Optional. Sign in with your email to keep your progress if you change phone and to share a household. No password.</p>
+    ${acct.sent ? `<p class="small">We've emailed a sign-in link to <b>${esc(acct.email)}</b>. Open it on this device, or type the code from the email.</p><label for="acct-code">Code from the email</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">Sign in with the code</button><button class="btn ghost" data-act="aagain">Use a different email</button>`
+    : `<label for="acct-email">Email</label><input type="email" id="acct-email" autocomplete="email" value="${esc(acct.email)}" maxlength="120"><button class="btn" data-act="asend">Email me a sign-in link</button>`}
+    ${pendingInvite ? `<p class="small"><b>Sign in to join the household you were invited to.</b></p>` : ""}<p class="small"><a href="privacy.html">How we use your email</a></p>${acctMsg()}</div>`;
+  const h = acct.house;
+  return `<div class="card" id="acct"><h3>Your account</h3><p class="small">Signed in. Your progress saves online by itself.</p>
+    ${h ? `<p><b>${esc(h.name || "Your household")}:</b> ${h.members.map((m) => esc(m.display_name || "Someone") + (m.is_me ? " (you)" : "")).join(", ")}</p>${h.my_role === "owner" ? `<button class="btn ghost" data-act="ainvite">Invite someone to the household</button>` : ""}` : `<button class="btn ghost" data-act="ahouse">Set up a household</button>`}
+    ${acct.invite ? `<label for="acct-invite">Send this link to them. It works once, for 7 days.</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
+    <button class="btn ghost" data-act="aout">Sign out on this device</button><button class="btn ghost" data-act="adelete">Delete my account</button>${acctMsg()}</div>`;
+}
+function certOnline(ready) {
+  if (!ready || !cloudOn()) return "";
+  const c = S.certOnline;
+  if (c && c.link) { let qr = ""; try { qr = window.TRQR ? TRQR.svg(c.link, 160) : ""; } catch (e) { qr = ""; }
+    return `<div class="card certqr">${qr}<div><h3>Check code: ${esc(c.code)}</h3><p class="small">A breeder or rescue can scan this, or enter the code at <a href="${esc(c.link)}">the certificate check page</a>. It shows your first initial, where you live and the date.</p></div></div>`; }
+  if (!TRCloud.user()) return `<p class="small">Sign in on the Home tab to get a certificate code that breeders and rescues can check.</p>`;
+  return `<button class="btn ghost" data-act="acert">Get a code breeders can check</button>${acctMsg()}`;
+}
+async function loadHouse() { const r = await TRCloud.listHousehold(); acct.house = r.ok ? r.household : null; }
+async function joinInvite() {
+  if (!pendingInvite || !TRCloud.user()) return;
+  const a = await TRCloud.acceptInvite(pendingInvite, S.name || ""); pendingInvite = "";
+  acct.msg = a.ok ? "You've joined " + (a.name || "the household") + "." : a.error.message;
+}
+async function afterSignIn() {
+  const r = await TRCloud.mergeOnFirstSignIn(S);
+  if (r.ok && r.source === "server" && r.state) { const v = S.view; S = migrate(r.state); S.view = v; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
+  if (r.ok && r.backup) acct.msg = "Your progress is synced. We kept a copy of the older version on this device, just in case.";
+  if (!r.ok) acct.msg = r.error.message;
+  await joinInvite(); await loadHouse();
+  track("signed_in");
+}
+function cloudStart() {
+  if (cloudStarted || !cloudOn()) return; cloudStarted = true;
+  TRCloud.onChange((u, ev) => { if (!u) acct.house = null; if (S.view === "home" || S.view === "pass") render(); });
+  TRCloud.init().then(async (r) => {
+    if (r.linkError) acct.msg = r.linkError.message;
+    if (r.ok && r.user) await afterSignIn();
+    if (S.view === "home" || S.view === "pass") render();
+  });
+}
+async function acctDo(kind) {
+  if (!cloudOn() || acct.busy) return;
+  const say = (m) => { acct.msg = m; const el = $("#acct-msg"); if (el) el.textContent = m; };
+  let r = { ok: true };
+  acct.busy = true;
+  try {
+    switch (kind) {
+      case "asend": acct.email = (($("#acct-email") || {}).value || "").trim(); say("Sending..."); r = await TRCloud.signIn(acct.email); if (r.ok) { acct.sent = true; acct.msg = ""; } break;
+      case "acode": say("Checking..."); r = await TRCloud.verifyCode(acct.email, ($("#acct-code") || {}).value || ""); if (r.ok) { acct.sent = false; acct.msg = ""; await afterSignIn(); } break;
+      case "aagain": acct.sent = false; acct.msg = ""; break;
+      case "ahouse": say("Setting up..."); r = await TRCloud.createHousehold("Our household", S.name || S.house.people[0] || ""); if (r.ok) { acct.msg = ""; await loadHouse(); } break;
+      case "ainvite": say("Making a link..."); r = await TRCloud.createInvite(); if (r.ok) { acct.invite = r.link; acct.msg = ""; } break;
+      case "aout": r = await TRCloud.signOut(); if (r.ok) { acct.house = null; acct.invite = ""; acct.msg = "Signed out. Your progress is still on this device; use Start again from scratch to clear it."; } break;
+      case "adelete": if (!window.confirm("Delete your account and everything saved online? Progress on this device stays.")) break;
+        say("Deleting..."); r = await TRCloud.deleteAccount(); if (r.ok) { acct.house = null; acct.invite = ""; S.certOnline = null; save(); acct.msg = "Account deleted. Everything saved online has been removed."; } break;
+      case "acert": { const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd; say("Making your code...");
+        r = await TRCloud.issueCertificate({ first_name: (S.name || "").trim().split(/\s+/)[0], nation: S.nation, parts: { mc: mc.score, hz: hz.found.length, rd: rd.score } });
+        if (r.ok) { S.certOnline = { code: r.code, link: r.link }; acct.msg = ""; save(); track("certificate_issued"); } break; }
+    }
+  } finally { acct.busy = false; }
+  if (r && !r.ok) acct.msg = r.error.message;
+  render();
 }
 const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass, take: vTake };
 function render() {
   if (!VIEWS[S.view]) S.view = "home";
   updateTop(); tabs();
   $("#view").innerHTML = VIEWS[S.view]();
+  { const askBox = $("#ask-box"); if (askBox && !(window.TRAsk && TRAsk.mount(askBox, { nation: S.nation }))) askBox.remove(); }
   if (S.view === "trial") updateLive();
   syncTimer(); syncHz(); syncRd();
   if (S.view === "trial" && S.trial.tr && ["ready", "between", "done"].indexOf(S.trial.tr.phase) < 0) { S.trial.tr.phase = "wait"; trShow(); trSchedule(); }
@@ -1488,6 +1566,7 @@ document.addEventListener("click", (e) => {
     case "pause": if (t.away) return; t.paused = !t.paused; break;
     case "step": if (t.status === "running" && t.paused && !t.pending && !t.tr) { tick(); return; } break;
     case "sound": S.sound = !S.sound; fx("good"); break;
+    case "asend": case "acode": case "aagain": case "ahouse": case "ainvite": case "aout": case "adelete": case "acert": return acctDo(d.act);
     case "trgo": if (t.tr) t.tr.phase = "wait"; break;
     case "walkgo": if (t.walk) { t.walk.phase = "run"; t.walk.i = 0; t.walk.answered = null; } break;
     case "walkdone": return walkFinish();
@@ -1536,12 +1615,20 @@ document.addEventListener("change", (e) => {
   S.nation = e.target.value; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null;
   save(); render(); const el = $("#juris"); if (el) el.focus();
 });
-window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (VIEWS[v] && v !== "take" && v !== S.view) go(v); });
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (VIEWS[v] && v !== "take" && v !== S.view) go(v); });
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
   if (saved) S = migrate(saved);
   const v = location.hash.slice(1);
+  cloudStart();
+  if (v.startsWith("invite=")) {
+    pendingInvite = decodeURIComponent(v.slice(7)).slice(0, 40); S.view = "home";
+    try { history.replaceState(null, "", "#home"); } catch (e) { /* ignore */ }
+    if (!cloudOn()) pendingInvite = "";
+    else if (TRCloud.user()) joinInvite().then(loadHouse).then(render);
+    render(); return;
+  }
   if (v.startsWith("take=")) {
     S.view = "take"; incoming = undefined; render();
     unpackHand(v.slice(5)).then((d) => { incoming = validHand(d) ? d : null; }, () => { incoming = null; }).then(() => { if (S.view === "take") render(); });
