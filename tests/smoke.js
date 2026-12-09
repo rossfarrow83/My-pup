@@ -16,6 +16,7 @@ const URL = 'http://localhost:5179/';
   const mk = async () => {
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
+    await p.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.3; } catch (e) { /* not the app */ } }));
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_|net::/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
     return p;
@@ -35,7 +36,28 @@ const URL = 'http://localhost:5179/';
   await shot('trialidle'); await overflow('trialidle');
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('trialidle2');
   await p.click('button[data-act="tstart"]');
-  await p.click('button[data-act="speed"]');
+  await p.click('button[data-act="pause"]');
+  await p.click('button[data-pace="fast"]');
+  // pet the puppy, step one hour by hand, then the training game
+  await p.click('#live-puppy'); await p.click('#live-puppy');
+  const petted = await p.evaluate(() => ({ fx: document.querySelectorAll('.fx').length, pet: S.trial.petHour >= 0 }));
+  await p.click('button[data-act="step"]');
+  const stepped = await p.evaluate(() => S.trial.hour);
+  if (await p.evaluate(() => !!S.trial.pending)) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
+  await p.click('button[data-do="train"]');
+  await shot('train-intro'); await overflow('train-intro');
+  for (let r = 0; r < 3; r++) {
+    await p.click('button[data-act="trgo"]');
+    if (r === 0) { await p.click('button[data-act="mark"]'); continue; } // too early on purpose
+    await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit');
+    if (r === 1) await shot('train-sit');
+    await p.click('button[data-act="mark"]');
+  }
+  await shot('train-done'); await overflow('train-done');
+  const tr = await p.evaluate(() => ({ hits: S.trial.tr.hits, res: S.trial.tr.res }));
+  await p.click('button[data-act="trdone"]');
+  await p.click('button[data-act="pause"]');
+  console.log('play', JSON.stringify({ petted, stepped, tr, trains: await p.evaluate(() => S.trial.st.trains) }));
   let handed = false;
   for (let i = 0; i < 400; i++) {
     const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
@@ -62,6 +84,15 @@ const URL = 'http://localhost:5179/';
     await overflow('lesson' + n);
     await p.click('button[data-act="lclose"]');
   }
+  // snack game: first answer by swiping, the rest by tapping, one wrong on purpose
+  await p.click('button[data-lesson="snack"]');
+  await shot('snack'); await overflow('snack');
+  { const safe = await p.evaluate(() => SNACKS[S.snack.order[0]].safe); const bx = await (await p.$('#snack-card')).boundingBox();
+    await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.mouse.down(); await p.mouse.move(bx.x + bx.width / 2 + (safe ? 150 : -150), bx.y + bx.height / 2, { steps: 8 }); await p.mouse.up();
+    await p.click('button[data-act="snacknext"]'); }
+  for (let i = 1; i < 10; i++) { const safe = await p.evaluate(() => SNACKS[S.snack.order[S.snack.i]].safe); await p.click(`button[data-snack="${i === 4 ? (safe ? 0 : 1) : (safe ? 1 : 0)}"]`); if (i === 4) await shot('snack-wrong'); await p.click('button[data-act="snacknext"]'); }
+  console.log('snack', await p.evaluate(() => JSON.stringify({ right: S.snack.right, done: S.snack.done, best: S.snack.best })));
+  await p.click('button[data-act="lclose"]');
   await p.click('button[data-lesson="ad"]');
   for (const i of [0, 1, 2, 3, 4]) await p.click(`button[data-adline="${i}"]`);
   await p.click('button[data-act="adcheck"]');
@@ -76,7 +107,9 @@ const URL = 'http://localhost:5179/';
   const n = await p.evaluate(() => S.test.mc.qs.length);
   for (let i = 0; i < n; i++) { const a = await p.evaluate(() => bankQ(S.test.mc.qs[S.test.mc.i].id).a); if (i === 0) await shot('mc'); await p.click(`button[data-tq="${i === 3 ? (a + 1) % 4 : a}"]`); }
   console.log('mc', await p.evaluate(() => JSON.stringify({ sc: S.test.mc.score, bl: S.test.mc.blocks, pass: S.test.mc.passed, sco: S.test.mc.qs.some(q => q.id === 'l9') })));
+  await p.click('button[data-pace="slow"]');
   await p.click('button[data-act="hzstart"]');
+  console.log('hz seconds on slow', await p.evaluate(() => S.test.hz.left));
   for (const id of ['choc', 'grapes', 'pills', 'cable', 'door', 'carrot', 'gum']) await p.click(`button[data-obj="${id}"]`);
   await p.click('button[data-act="rdstart"]');
   // clip 1: one early tap, then step in at the first sign

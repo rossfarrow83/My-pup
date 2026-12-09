@@ -131,6 +131,34 @@ ul.rules .chip { margin-right: 4px; }
 .why { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
 .stage { align-items: center; text-align: center; }
 .stage .puppy { width: 170px; }
+/* Speed control, pettable puppy, training game, snack sorter */
+.pace { margin-top: 2px; }
+.pace .btn { min-height: 40px; padding: 8px 10px; }
+.pwrap { position: relative; flex: none; }
+button.puppy { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 16px; display: block; }
+button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.puppy svg { transform-origin: 50% 90%; }
+.m-happy svg { animation: bob 2.6s ease-in-out infinite; }
+.m-needy svg { animation: fidget 0.8s ease-in-out infinite; }
+.m-asleep svg { animation: breathe 3.6s ease-in-out infinite; }
+.m-asleep { position: relative; }
+.m-asleep::after { content: "z z"; position: absolute; right: 2px; top: -4px; font-weight: 800; color: var(--muted); animation: zz 3.6s ease-in-out infinite; }
+.wiggle { animation: wiggle 0.5s ease-in-out; }
+.fx { position: absolute; left: 50%; top: 10%; transform: translateX(-50%); font-weight: 800; font-size: 15px; white-space: nowrap; pointer-events: none; color: var(--green); animation: rise 1.2s ease-out forwards; }
+.fx.bad { color: var(--red); }
+.sit svg { transform: translateY(14px) scale(0.96); transition: transform 0.15s; }
+.big-yes { font-size: 22px; min-height: 64px; }
+.snack { touch-action: pan-y; user-select: none; transition: transform 0.2s; text-align: center; padding: 26px 16px; }
+.snack h2 { font-size: 26px; }
+.snack.dragging { transition: none; }
+.hint { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes fidget { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03, 0.97); } }
+@keyframes zz { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes rise { 0% { opacity: 0; transform: translate(-50%, 8px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -34px); } }
+@media (prefers-reduced-motion: reduce) { .m-happy svg, .m-needy svg, .m-asleep svg, .m-asleep::after, .wiggle, .fx { animation: none; } .fx { opacity: 0; } }
 .cap { font-size: 18px; min-height: 4.4em; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
@@ -387,6 +415,21 @@ const CLIPS = [
     { c: "It ignores the toy and cannot settle.", f: "hyper", s: "Too wound up to listen" },
     { c: "It bites down hard on your arm.", f: "growl", s: "Hard bite" }] }
 ];
+const SNACKS = [
+  { t: "Chocolate", safe: false, why: "It contains theobromine, which is toxic to dogs. Dark and baking chocolate are the most dangerous." },
+  { t: "Plain cooked chicken, no bones", safe: true, why: "Fine as a treat or a bland meal, without skin, seasoning or bones." },
+  { t: "Grapes and raisins", safe: false, why: "They can cause sudden kidney failure, even in small amounts." },
+  { t: "Carrot sticks", safe: true, why: "A low-calorie chew. Cut them small for a puppy." },
+  { t: "Sugar-free gum or sweets with xylitol", safe: false, why: "Xylitol causes a dangerous drop in blood sugar and can damage the liver." },
+  { t: "Blueberries", safe: true, why: "A safe treat in small amounts." },
+  { t: "Onions and garlic", safe: false, why: "They damage red blood cells, raw or cooked, including in gravy and stuffing." },
+  { t: "Apple slices, without the core or pips", safe: true, why: "Fine in small amounts once the core and pips are removed." },
+  { t: "Cooked bones", safe: false, why: "They splinter easily and can tear the gut or cause a blockage." },
+  { t: "Macadamia nuts", safe: false, why: "They can cause weakness, tremors and a high temperature." }
+];
+/* Timed parts run at the chosen speed. The multiplier stretches every delay; the hazard room gets more seconds. */
+const PACE = { slow: { m: 2.5, label: "Slow", hz: 90 }, normal: { m: 1.5, label: "Normal", hz: 60 }, fast: { m: 0.75, label: "Fast", hz: 40 } };
+const pace = () => PACE[S.pace] || PACE.normal;
 const RD_MAX = CLIPS.length * 5, RD_PASS = 10, RD_MS = 2600;
 /* Where you live. Rules come from the research notes: "checked" = found on an official or primary source; "to check" = secondary or not yet verified.
    Law questions are UK-based for now; non-UK users see that stated. Ids "eng" and "sco" are kept from earlier saved progress. */
@@ -501,9 +544,9 @@ const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["May
 
 /* ---------- State ---------- */
 const KEY = "trialrun.v1";
-const newTrial = () => ({ status: "idle", day: 1, hour: 7, speed: 1, paused: false, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
+const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
 const DEF = () => ({ v: 1, view: "home", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
-  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {} });
+  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 } });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -518,11 +561,13 @@ function migrate(d) {
   if (o.house.duty >= o.house.people.length) o.house.duty = 0;
   if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
   if (!JURIS.some((j) => j.id === o.nation)) o.nation = "eng";
+  if (!PACE[o.pace]) o.pace = "normal";
+  o.trial.tr = null;
   for (const k in o.sco) if (o.sco[k] && o.jsteps["sco:" + k] == null) o.jsteps["sco:" + k] = true;
   return o;
 }
 let S = DEF();
-let timer = null, hzTimer = null, rdTimer = null;
+let timer = null, hzTimer = null, rdTimer = null, trTimer = null, audio = null;
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const money = (n) => "£" + (Math.round(n * 100) / 100).toFixed(2);
@@ -596,6 +641,31 @@ function puppy(b, mood) {
   return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.name)} puppy, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/><ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
 }
 
+/* ---------- Speed, sound and feedback ---------- */
+function paceHtml(note) {
+  return `<div><div class="seg pace" role="group" aria-label="Speed">${Object.keys(PACE).map((k) => `<button class="btn opt ${S.pace === k ? "sel" : ""}" data-pace="${k}" aria-pressed="${S.pace === k}">${PACE[k].label}</button>`).join("")}</div>${note ? `<p class="small">${note}</p>` : ""}</div>`;
+}
+function fx(kind) {
+  if (!S.sound) return;
+  try { if (navigator.vibrate) navigator.vibrate(kind === "bad" ? [60, 40, 60] : kind === "event" ? [30, 30, 30] : 25); } catch (e) { /* no vibration */ }
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { good: [[660, 0], [880, 0.09]], bad: [[220, 0], [180, 0.12]], tap: [[520, 0]], event: [[440, 0], [440, 0.16]] }[kind] || [[520, 0]];
+    notes.forEach(([f, at]) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + at;
+      o.type = kind === "event" ? "square" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+      o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + 0.18);
+    });
+  } catch (e) { /* no audio */ }
+}
+function floatFx(text, bad) {
+  const w = document.getElementById("live-wrap"); if (!w) return;
+  const n = document.createElement("span"); n.className = "fx" + (bad ? " bad" : ""); n.textContent = text; n.setAttribute("aria-hidden", "true");
+  w.appendChild(n); setTimeout(() => n.remove(), 1300);
+}
+function wiggle() { const n = document.getElementById("live-puppy"); if (!n) return; n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); }
+
 /* ---------- Trial simulation ---------- */
 const absHour = (t) => (t.day - 1) * 24 + t.hour;
 const isNight = (t) => t.hour >= 23 || t.hour < 7;
@@ -643,14 +713,23 @@ function startTrial() { S.house.people = S.house.people.map((n) => n.trim()); S.
 function act(kind) {
   const t = S.trial, m = t.m, b = breed();
   if (t.status !== "running" || t.pending || isNight(t)) return;
-  if (isNapping(t) && kind !== "wake") { logLine("The puppy is asleep. Let sleeping dogs lie."); updateLive(); return; }
+  if (isNapping(t) && kind !== "wake") { logLine("The puppy is asleep. Let sleeping dogs lie."); floatFx("Shh, asleep", true); updateLive(); return; }
+  if (kind === "pet") {
+    wiggle(); fx("tap");
+    if (t.petHour === absHour(t)) { floatFx("♥"); return; }
+    t.petHour = absHour(t); m.company = Math.min(100, m.company + 5); floatFx("♥ Company +5"); updateLive(); save(); return;
+  }
+  if (kind === "train") { t.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; save(); render(); return; }
+  const before = Object.assign({}, m);
   if (kind === "feed") {
     if (m.food > 80) { logLine("Not hungry yet. Extra meals lead to an overweight dog."); }
     else { if (m.food < 60) addXp(2); m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts"); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[b.size]); logLine("Fed. Puppies often need the toilet soon after eating."); }
   } else if (kind === "toilet") { if (m.toilet < 60) addXp(2); m.toilet = 100; m.company = Math.min(100, m.company + 8); t.st.toilets++; credit("acts"); logLine("Toilet break outside, with praise."); }
   else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 35); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 15); m.toilet = Math.max(0, m.toilet - 10); t.st.plays++; credit("acts"); logLine("Play and a short walk."); }
-  else if (kind === "train") { addXp(3); m.company = Math.min(100, m.company + 15); t.st.trains++; credit("acts"); cost("Training treats", 0.1); logLine("Five minutes of reward-based training."); }
   else if (kind === "nap") { t.napUntil = absHour(t) + 2; logLine("Settled for a nap."); }
+  const names = { food: "Food", toilet: "Toilet", play: "Play", company: "Company", rest: "Rest" };
+  const up = Object.keys(names).filter((k) => m[k] - before[k] >= 10).map((k) => names[k] + " +" + (m[k] - before[k]));
+  if (up.length) { floatFx(up.slice(0, 2).join(" · ")); fx("good"); wiggle(); } else if (kind === "nap") floatFx("Nap time");
   updateLive(); updateTop(); save();
 }
 function tick() {
@@ -673,7 +752,7 @@ function tick() {
     if (m.food <= 0 && t.hour % 4 === 0) logLine("A meal was missed. A hungry puppy cannot settle or learn.");
   }
   const ev = EVENTS.find((e) => e.day === t.day && e.hour === t.hour && !t.fired.includes(e.id) && (!e.cond || e.cond()));
-  if (ev) { t.pending = ev.id; t.result = null; t.fired.push(ev.id); save(); render(); return; }
+  if (ev) { t.pending = ev.id; t.result = null; t.fired.push(ev.id); fx("event"); save(); render(); return; }
   updateLive(); save(); syncTimer();
 }
 function chooseEvent(i) {
@@ -684,7 +763,43 @@ function chooseEvent(i) {
   let res = o.res;
   if (ev.id === "stomach") res = t.insured ? "You paid the £90 excess. Without insurance the bill would have been £220." : "You paid the full £220. With insurance it would have been the £90 excess.";
   t.result = { good: o.good, text: res };
+  if (o.good != null) fx(o.good ? "good" : "bad");
   save(); render();
+}
+/* Training game: say "Yes!" the moment the puppy sits. Marker timing is the core skill of reward-based training. */
+const TR_REPS = 3;
+function trSchedule() {
+  clearTimeout(trTimer); trTimer = null;
+  const t = S.trial, tr = t.tr; if (S.view !== "trial" || !tr) return;
+  const m = pace().m;
+  if (tr.phase === "wait") trTimer = setTimeout(() => { tr.phase = "sit"; tr.at = Date.now(); trShow(); trSchedule(); }, (900 + Math.random() * 1600) * m);
+  else if (tr.phase === "sit") trTimer = setTimeout(() => { tr.phase = "up"; trShow(); trSchedule(); }, 900 * m);
+  else if (tr.phase === "up") trTimer = setTimeout(() => trResult("missed"), 900 * m);
+}
+function trShow() {
+  const tr = S.trial.tr, face = document.getElementById("tr-face"), cap = document.getElementById("tr-cap"); if (!tr || !face) return;
+  const mood = tr.phase === "sit" ? "happy" : tr.phase === "up" ? "hyper" : "needy";
+  face.innerHTML = puppy(breed(), mood); face.classList.toggle("sit", tr.phase === "sit");
+  cap.textContent = tr.phase === "sit" ? "Sitting!" : tr.phase === "up" ? "Up again and bouncing" : "Sniffing about, nose to the floor…";
+}
+function trMark() {
+  const tr = S.trial.tr; if (!tr) return;
+  if (tr.phase === "wait") return trResult("early");
+  if (tr.phase === "sit") return trResult("hit");
+  if (tr.phase === "up") return trResult("late");
+}
+function trResult(kind) {
+  clearTimeout(trTimer); trTimer = null;
+  const tr = S.trial.tr; tr.res.push(kind); if (kind === "hit") tr.hits++;
+  tr.fb = { hit: "Perfect timing. You marked the sit, so the sit is what earns the treat.", early: "Too early. You said “Yes!” while it was sniffing, so you rewarded sniffing.", late: "Too late. It had already stood up, so the treat rewards standing up.", missed: "Missed. Watch for the bottom touching the floor, then say “Yes!” straight away." }[kind];
+  fx(kind === "hit" ? "good" : "bad");
+  tr.rep++; tr.phase = tr.rep >= TR_REPS ? "done" : "between"; save(); render();
+}
+function trFinish() {
+  const t = S.trial, m = t.m, tr = t.tr; if (!tr) return;
+  addXp(3 + tr.hits * 2); m.company = Math.min(100, m.company + 15); t.st.trains++; credit("acts"); cost("Training treats", 0.1);
+  logLine("Training: " + tr.hits + " of " + TR_REPS + " sits marked on time.");
+  t.tr = null; save(); render(); floatFx("Company +15 · " + tr.hits + "/" + TR_REPS + " on time", tr.hits < 2);
 }
 function finishTrial() { const t = S.trial; t.status = "done"; t.pending = null; t.result = null; addXp(40); save(); render(); }
 function trialTotals() {
@@ -695,7 +810,7 @@ function trialTotals() {
 function syncTimer() {
   clearTimeout(timer); timer = null;
   const t = S.trial;
-  if (S.view === "trial" && t.status === "running" && !t.pending && !t.paused) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) / t.speed);
+  if (S.view === "trial" && t.status === "running" && !t.pending && !t.paused && !t.tr) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
 
 /* ---------- Views ---------- */
@@ -728,6 +843,7 @@ function vHome() {
     <div class="card"><div class="row"><h3 class="grow">Course progress</h3><b>${pct}%</b></div><div class="progress" role="img" aria-label="${pct}% of the course done"><i style="width:${pct}%"></i></div></div>
     <div class="stack">${steps.map((s, i) => `<div class="card"><div class="row"><div class="step-n">${i + 1}</div><div class="grow"><h3>${s[0]}</h3><p class="small">${esc(s[1])}</p></div>${s[2] ? `<span class="chip good">${esc(s[2])}</span>` : ""}</div><button class="btn ${s[2] === "Done" ? "ghost" : ""}" data-go="${s[3]}">${s[4]}</button></div>`).join("")}</div>
     <div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select><p class="small">The rules for ${esc(jur().name)} are on the Learn tab${jur().steps ? ", and its handover steps are on the Pass tab" : ""}. ${jur().uk ? "" : "Law questions in the test are UK-based for now."}</p></div>
+    <div class="card"><div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div></div>
     <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
     <button class="btn ghost" data-act="reset">Start again from scratch</button>`;
@@ -767,6 +883,7 @@ function updateLive() {
   const t = S.trial; if (S.view !== "trial" || t.status !== "running" || t.pending) return;
   const el = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
   el("live-puppy", puppy(breed(), liveMood()));
+  const lp = document.getElementById("live-puppy"); if (lp) { const keep = lp.classList.contains("wiggle") ? " wiggle" : ""; lp.className = "puppy m-" + liveMood() + keep; }
   el("live-clock", "Day " + t.day + " · " + hh(t.hour));
   el("live-state", t.paused ? "Paused." : isNight(t) ? "Night. The puppy is asleep." : isNapping(t) ? "Napping." : "Awake.");
   el("live-meters", metersHtml()); el("live-log", t.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")); el("live-ledger", ledgerHtml(false));
@@ -791,7 +908,7 @@ function vTrial() {
   if (!b) return `<h2>Run the trial</h2><p class="lede">Choose a breed first, so the puppy’s needs and costs match it.</p><button class="btn" data-go="match">Choose a breed</button><button class="btn ghost" data-pick="lab">Or try it with a Labrador</button>`;
   if (t.status === "idle") {
     const c = monthly(b);
-    return `<h2>Three days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">One puppy hour passes every few seconds. Keep its five needs met, deal with what comes up, and watch the cost ledger.</p></div></div>
+    return `<h2>Three days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">Keep its five needs met, deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.</p></div><h3>Speed</h3>${paceHtml("At " + pace().label.toLowerCase() + " speed, one puppy hour takes about " + Math.round(2.6 * pace().m) + " seconds. You can change it or pause at any time.")}</div>
       <div class="card"><h3>What this breed should cost each month</h3><table><tr><td>Food</td><td class="n">${money(c.food)}</td></tr><tr><td>Insurance</td><td class="n">${money(c.insurance)}</td></tr><tr><td>Grooming</td><td class="n">${money(c.grooming)}</td></tr><tr><td>Routine vet care</td><td class="n">${money(c.routine)}</td></tr><tr class="total"><td>About</td><td class="n">${money(c.total)}</td></tr></table><p class="small">Illustrative figures for the prototype.</p>${lifetimeHtml(b)}</div>
       ${houseHtml()}
       <button class="btn" data-act="tstart">Bring the puppy home</button>
@@ -808,6 +925,17 @@ function vTrial() {
       ${t.decision === "yes" ? `<button class="btn" data-go="learn">Go to the lessons</button>` : t.decision === "other" ? `<button class="btn" data-go="match">Back to the shortlist</button>` : ""}
       <button class="btn ghost" data-act="tstart">Run the trial again</button>`;
   }
+  if (t.tr) {
+    const tr = t.tr, last = tr.res[tr.res.length - 1];
+    const dots = Array.from({ length: TR_REPS }, (x, i) => `<span class="chip ${tr.res[i] === "hit" ? "good" : tr.res[i] ? "warn" : ""}">${i + 1}</span>`).join(" ");
+    if (tr.phase === "ready" || tr.phase === "between" || tr.phase === "done") {
+      const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
+      const intro = tr.phase === "ready" ? `<p>Say <b>“Yes!”</b> the moment its bottom touches the floor, then give the treat. A late “Yes!” rewards whatever the puppy is doing by then.</p>` : "";
+      const btn = tr.phase === "done" ? `<p><b>${tr.hits} of ${TR_REPS} on time.</b> ${tr.hits === TR_REPS ? "Spot on." : "Timing improves with practice. Short sessions of five minutes work best for puppies."}</p><button class="btn" data-act="trdone">Back to the puppy</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? "Start" : "Next sit"}</button>`;
+      return `<p class="small">Day ${t.day} · ${hh(t.hour)} · the clock is paused</p><div class="card stage"><h2>Training: catch the sit</h2><div class="puppy">${puppy(b, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml("Slow gives you more time to react.")}`;
+    }
+    return `<p class="small">Day ${t.day} · ${hh(t.hour)} · sit ${tr.rep + 1} of ${TR_REPS}</p><div class="card stage"><div class="puppy" id="tr-face">${puppy(b, "needy")}</div><p class="cap" id="tr-cap" aria-live="assertive">Sniffing about, nose to the floor…</p><div>${dots}</div></div><button class="btn big-yes" data-act="mark">Yes!</button>`;
+  }
   if (t.pending) {
     const ev = EVENTS.find((e) => e.id === t.pending);
     const body = t.result
@@ -815,8 +943,9 @@ function vTrial() {
       : `<div class="stack">${ev.opts.map((o, i) => `<button class="btn opt" data-ev="${i}">${esc(o.label)}</button>`).join("")}</div>`;
     return `<p class="small">Day ${t.day} · ${hh(t.hour)}</p><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "needy")}</div><h2 class="grow">${esc(ev.title)}</h2></div><p>${esc(ev.text())}</p>${body}</div>`;
   }
-  return `<div class="card"><div class="row"><div class="puppy" id="live-puppy">${puppy(b, liveMood())}</div><div class="grow stack"><div class="clock" id="live-clock">Day ${t.day} · ${hh(t.hour)}</div><p class="small" id="live-state">Awake.</p>
-      <div class="row"><button class="btn ghost" data-act="pause">${t.paused ? "Resume" : "Pause"}</button><button class="btn ghost" data-act="speed">${t.speed === 2 ? "Normal speed" : "Faster"}</button></div></div></div>
+  return `<div class="card"><div class="row"><div class="pwrap" id="live-wrap"><button class="puppy m-${liveMood()}" id="live-puppy" data-do="pet" aria-label="Stroke the puppy">${puppy(b, liveMood())}</button></div><div class="grow stack"><div class="clock" id="live-clock">Day ${t.day} · ${hh(t.hour)}</div><p class="small" id="live-state">Awake.</p>
+      <div class="row"><button class="btn ghost" data-act="pause">${t.paused ? "Resume" : "Pause"}</button>${t.paused ? `<button class="btn ghost" data-act="step">Next hour</button>` : ""}</div></div></div>
+      ${paceHtml("")}
       <div class="meters" id="live-meters">${metersHtml()}</div></div>
     ${shared() ? `<div class="card"><div class="row"><h3 class="grow">On duty</h3><p class="small">Tap to hand over</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : ""}
     <div class="actions"><button class="btn" data-do="feed">Feed</button><button class="btn" data-do="toilet">Toilet break</button><button class="btn" data-do="play">Play and walk</button><button class="btn" data-do="train">Train</button><button class="btn ghost" data-do="nap">Settle for a nap</button><button class="btn ghost" data-act="tend">End trial early</button></div>
@@ -826,6 +955,7 @@ function vTrial() {
 function vLearn() {
   const L = S.learn;
   if (L.open === "ad") return vAd();
+  if (L.open === "snack") return vSnack();
   if (L.open && LESSONS[L.open]) {
     const les = LESSONS[L.open], n = les.cards.length;
     if (L.card < n) { const c = les.cards[L.card]; return `<p class="small">Module ${L.open}: ${esc(MODULES[L.open - 1])} · card ${L.card + 1} of ${n}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * (L.card + 1) / (n + les.quiz.length))}%"></i></div><div class="card"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p></div><button class="btn" data-act="lnext">Next</button><button class="btn ghost" data-act="lclose">Back to lessons</button>`; }
@@ -838,11 +968,37 @@ function vLearn() {
   }
   const done = lessonsDone();
   const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
+  const snackCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Game: safe to eat?</h3><p class="small">Sort ten foods, by tapping or swiping.${S.snack.best ? " Best: " + S.snack.best + " of " + SNACKS.length + "." : ""}</p></div>${S.snack.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.snack.done ? "ghost" : ""}" data-lesson="snack">${S.snack.done ? "Play again" : "Start"}</button></div>`;
   const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-go="home">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
   return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}
     <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
-    <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : ""}`; }).join("")}</div>
+    <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : n === 6 ? snackCard : ""}`; }).join("")}</div>
     <p class="note">Draft content. A vet and a clinical animal behaviourist would review every card before launch.</p>`;
+}
+function vSnack() {
+  const K = S.snack; if (!K.order) { K.order = shuffle(SNACKS.map((x, i) => i)); K.i = 0; K.right = 0; K.picked = null; }
+  if (K.i >= SNACKS.length) {
+    return `<p class="small">Game · Food and dangers</p><h2>${K.right} of ${SNACKS.length} right</h2><div class="${K.right === SNACKS.length ? "ok" : "alert"}"><p>${K.right === SNACKS.length ? "Perfect. Keep the dangerous ones out of reach, not just off the menu." : "Worth another go. If a dog eats something toxic, call a vet straight away, even if it seems fine."}</p></div><button class="btn" data-act="snackagain">Play again</button><button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+  }
+  const it = SNACKS[K.order[K.i]], ans = K.picked;
+  const fb = ans == null ? "" : `<div class="${ans === it.safe ? "ok" : "alert"}"><p><b>${ans === it.safe ? "Right." : "Not quite."} ${it.safe ? "Safe in moderation." : "Not safe."}</b> ${esc(it.why)}</p></div><button class="btn" data-act="snacknext">${K.i + 1 < SNACKS.length ? "Next food" : "See your score"}</button>`;
+  return `<p class="small">Game · Food and dangers · ${K.i + 1} of ${SNACKS.length} · ${K.right} right</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * K.i / SNACKS.length)}%"></i></div>
+    <div class="card snack" id="snack-card"><p class="small">Can a dog eat…</p><h2>${esc(it.t)}</h2>${ans == null ? `<div class="hint"><span>← Not safe</span><span>Safe →</span></div>` : ""}</div>
+    ${ans == null ? `<div class="seg"><button class="btn opt" data-snack="0">Not safe</button><button class="btn opt" data-snack="1">Safe</button></div>` : fb}
+    <p class="note">Draft content for the prototype, to be checked by a vet.</p><button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+}
+function snackAnswer(safe) {
+  const K = S.snack; if (!K.order || K.picked != null || K.i >= SNACKS.length) return;
+  const it = SNACKS[K.order[K.i]]; K.picked = safe; if (safe === it.safe) { K.right++; addXp(2); fx("good"); } else fx("bad");
+  save(); render();
+}
+function snackDrag() {
+  const c = document.getElementById("snack-card"); if (!c || S.snack.picked != null) return;
+  let x0 = null, dx = 0;
+  c.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; c.classList.add("dragging"); c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; });
+  const end = () => { if (x0 == null) return; x0 = null; c.classList.remove("dragging"); if (Math.abs(dx) > 80) snackAnswer(dx > 0); else c.style.transform = ""; };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
 }
 function vAd() {
   const A = S.ad, flags = AD.filter((l) => l.flag).length;
@@ -870,7 +1026,7 @@ function vTest() {
     const clip = CLIPS[rd.clip], fr = clip.frames[rd.frame];
     return `<p class="small">Reading your dog · clip ${rd.clip + 1} of ${CLIPS.length}</p><h2>${esc(clip.title)}</h2>
       <div class="card stage"><div class="puppy" id="rd-face">${puppy(b, fr.f)}</div><p class="cap" id="rd-cap" aria-live="polite">${esc(fr.c)}</p></div>
-      <button class="btn" data-act="rdstep">Step in now</button>
+      <button class="btn" data-act="rdstep">Step in now</button>${paceHtml("")}
       <p class="small" id="rd-msg" aria-live="polite">${rd.early ? "Too early. Nothing has happened yet. That costs a point." : "Tap at the first warning sign. The earlier you spot it, the more you score."}</p>`;
   }
   if (rd.status === "review") {
@@ -897,8 +1053,9 @@ function vTest() {
   const rdRes = rd.status === "done" ? `<div class="${rd.passed ? "ok" : "alert"}"><p><b>${rd.passed ? "Passed" : "Not passed"}:</b> ${rd.score} of ${RD_MAX}.</p></div><table>${CLIPS.map((c, i) => `<tr><td>${esc(c.title)}</td><td class="n">${rd.scores[i]} of 5</td></tr>`).join("")}</table>` : "";
   const right = pool().filter((x) => P.right[x.id]).length;
   return `<h2>The test</h2><p class="lede">Three parts, modelled on the driving theory test. Pass all three to earn your P-plate.</p>
+    <div class="card"><h3>Speed for the timed parts</h3>${paceHtml("Slow gives more time in the hazard room and plays the scenes more slowly. It does not change the pass mark.")}</div>
     <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>Theory questions</h3><p class="small">${jur().uk ? "" : "Law questions use UK law for now. "}${MC_TOTAL} questions drawn from a bank of ${pool().length}, a different paper each time. Pass with ${MC_PASS}, and at least ${MC_BLOCK_PASS} of ${PER_BLOCK} in every topic.</p></div>${mc.passed ? `<span class="chip good">Passed</span>` : ""}</div>${mcRes}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? "Take it again" : "Start"}</button></div>
-    <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>Spot the hazards</h3><p class="small">40 seconds in a living room. Pass with a score of 5 or more.</p></div>${hz.passed ? `<span class="chip good">Passed</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? "Take it again" : "Start"}</button></div>
+    <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>Spot the hazards</h3><p class="small">${pace().hz} seconds in a living room at ${pace().label.toLowerCase()} speed. Pass with a score of 5 or more.</p></div>${hz.passed ? `<span class="chip good">Passed</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? "Take it again" : "Start"}</button></div>
     <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>Reading your dog</h3><p class="small">Three short scenes. Step in at the first warning sign: 5 points for the first sign, fewer the longer you wait. Pass with ${RD_PASS} of ${RD_MAX}.</p></div>${rd.passed ? `<span class="chip good">Passed</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? "Take it again" : "Start"}</button><p class="small">The full version uses filmed clips of real dogs.</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>Practice first</h3><p class="small">Every question is public, with the answer explained. Practice does not count towards your result.</p></div><span class="chip ${right ? "good" : ""}">${right} of ${pool().length}</span></div><button class="btn ghost" data-act="pracstart">Practise</button></div>`;
 }
@@ -930,6 +1087,8 @@ function render() {
   $("#view").innerHTML = VIEWS[S.view]();
   if (S.view === "trial") updateLive();
   syncTimer(); syncHz(); syncRd();
+  if (S.view === "trial" && S.trial.tr && ["ready", "between", "done"].indexOf(S.trial.tr.phase) < 0) { S.trial.tr.phase = "wait"; trShow(); trSchedule(); } else { clearTimeout(trTimer); trTimer = null; }
+  if (S.view === "learn" && S.learn.open === "snack") snackDrag();
 }
 function go(v) { S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
 
@@ -951,7 +1110,7 @@ function gradeMc() {
 function endHz() {
   const hz = S.test.hz; clearInterval(hzTimer); hzTimer = null;
   hz.score = hz.found.length - hz.wrong.length; const was = hz.passed; hz.passed = hz.score >= 5; hz.status = "done";
-  addXp(hz.found.length * 4 + (hz.passed && !was ? 50 : 0) + (hz.passed ? Math.round(hz.left / 4) : 0));
+  addXp(hz.found.length * 4 + (hz.passed && !was ? 50 : 0) + (hz.passed ? Math.round(Math.min(hz.left, 40) / 4) : 0));
   save(); render();
 }
 function syncHz() {
@@ -980,7 +1139,7 @@ function rdTick() {
 }
 function syncRd() {
   clearTimeout(rdTimer); rdTimer = null;
-  if (S.view === "test" && S.test.rd.status === "run") rdTimer = setTimeout(rdTick, RD_MS);
+  if (S.view === "test" && S.test.rd.status === "run") rdTimer = setTimeout(rdTick, RD_MS * pace().m);
 }
 function rdNext() {
   const rd = S.test.rd;
@@ -1001,6 +1160,8 @@ document.addEventListener("click", (e) => {
   if (d.ans != null) { const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render(); }
   if (d.pick) { const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) S.trial = newTrial(); save(); return go("trial"); }
   if (d.do) return act(d.do);
+  if (d.pace) { if (PACE[d.pace] && S.pace !== d.pace) { S.pace = d.pace; save(); render(); const n = $(`[data-pace="${d.pace}"]`); if (n) n.focus(); } return; }
+  if (d.snack != null) return snackAnswer(d.snack === "1");
   if (d.ev != null) return chooseEvent(+d.ev);
   if (d.dec) { S.trial.decision = d.dec; save(); return render(); }
   if (d.jstep) { S.jsteps[d.jstep] = !S.jsteps[d.jstep]; save(); return render(); }
@@ -1008,11 +1169,11 @@ document.addEventListener("click", (e) => {
   if (d.duty != null) { const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine("Hand-over. " + who(i) + (who(i) === "You" ? " are" : " is") + " now on duty."); } save(); return render(); }
   if (d.carerdel != null) { const H = S.house; if (H.people.length > 1) { H.people.splice(+d.carerdel, 1); H.duty = 0; } save(); return render(); }
   if (d.adline != null) { const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render(); }
-  if (d.lesson) { S.learn = Object.assign(S.learn, { open: d.lesson === "ad" ? "ad" : +d.lesson, card: 0, qi: 0, picked: null }); save(); render(); $("#view").scrollTop = 0; return; }
+  if (d.lesson) { if (d.lesson === "snack") S.snack.order = null; S.learn = Object.assign(S.learn, { open: d.lesson === "ad" || d.lesson === "snack" ? d.lesson : +d.lesson, card: 0, qi: 0, picked: null }); save(); render(); $("#view").scrollTop = 0; return; }
   if (d.lq != null) { const L = S.learn, q = LESSONS[L.open].quiz[L.qi]; if (L.picked != null) return; L.picked = +d.lq; if (L.picked === q.a && !L.done[L.open]) addXp(5); save(); return render(); }
   if (d.tq != null) { const mc = S.test.mc; mc.ans[mc.i] = +d.tq; mc.i++; if (mc.i >= mc.qs.length) gradeMc(); save(); return render(); }
   if (d.pq != null) { const P = S.prac, q = bankQ(P.cur); if (!q || P.picked != null) return; P.picked = +d.pq; P.tried++; if (P.picked === q.a && !P.right[q.id]) { P.right[q.id] = true; addXp(1); } save(); return render(); }
-  if (d.obj) { const hz = S.test.hz, o = OBJECTS.find((x) => x.id === d.obj); if (hz.found.includes(o.id) || hz.wrong.includes(o.id)) return; (o.hz ? hz.found : hz.wrong).push(o.id); if (hz.found.length === 6) return endHz(); save(); return render(); }
+  if (d.obj) { const hz = S.test.hz, o = OBJECTS.find((x) => x.id === d.obj); if (hz.found.includes(o.id) || hz.wrong.includes(o.id)) return; (o.hz ? hz.found : hz.wrong).push(o.id); fx(o.hz ? "good" : "bad"); if (hz.found.length === 6) return endHz(); save(); return render(); }
   const t = S.trial, L = S.learn, A = S.ad;
   switch (d.act) {
     case "rank": S.ranking = !S.ranking; break;
@@ -1023,7 +1184,13 @@ document.addEventListener("click", (e) => {
     case "tstart": startTrial(); break;
     case "tend": finishTrial(); return;
     case "pause": t.paused = !t.paused; break;
-    case "speed": t.speed = t.speed === 2 ? 1 : 2; break;
+    case "step": if (t.status === "running" && t.paused && !t.pending && !t.tr) { tick(); return; } break;
+    case "sound": S.sound = !S.sound; fx("good"); break;
+    case "trgo": if (t.tr) t.tr.phase = "wait"; break;
+    case "mark": return trMark();
+    case "trdone": return trFinish();
+    case "snacknext": S.snack.i++; S.snack.picked = null; if (S.snack.i >= SNACKS.length) { S.snack.best = Math.max(S.snack.best, S.snack.right); if (!S.snack.done) { S.snack.done = true; addXp(15); } } break;
+    case "snackagain": S.snack.order = null; break;
     case "evdone": t.pending = null; t.result = null; break;
     case "lnext": L.card++; break;
     case "lqnext": L.qi++; L.picked = null; if (L.qi >= LESSONS[L.open].quiz.length && !L.done[L.open]) { L.done[L.open] = true; addXp(20); } break;
@@ -1031,7 +1198,7 @@ document.addEventListener("click", (e) => {
     case "adcheck": A.checked = true; if (!A.done) { A.done = true; addXp(4 * AD.filter((l, i) => l.flag && A.picked.includes(i)).length); } break;
     case "adretry": A.checked = false; A.picked = []; break;
     case "mcstart": S.test.mc = Object.assign(S.test.mc, { status: "run", i: 0, ans: [], qs: drawTest() }); break;
-    case "hzstart": S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: 40 }); break;
+    case "hzstart": S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: pace().hz }); break;
     case "hzend": return endHz();
     case "rdstart": S.test.rd = Object.assign(S.test.rd, { status: "run", clip: 0, frame: 0, early: 0, picks: [], scores: [] }); break;
     case "rdstep": return rdStep();

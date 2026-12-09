@@ -100,3 +100,8 @@ The theory test's law questions still use UK law everywhere; places outside the 
 
 Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so the app looks right offline and inside the iPhone app. Both are under the SIL Open Font License 1.1 (see `www/fonts/OFL.txt`), which allows bundling them in an app, including a paid one.
 
+## Speed and play
+
+- **Speed:** Slow, Normal or Fast, on the Trial and Test screens. It stretches every timed part: the trial clock (about 4 seconds per puppy hour on Normal, 6.5 on Slow, 2 on Fast), the hazard room (90, 60 or 40 seconds) and the reading-your-dog scenes. Pausing the trial shows a **Next hour** button to step through by hand. Settings live in `PACE` in `www/index.html`.
+- **Interactive bits:** tap the puppy to stroke it; its face moves with its mood; care actions show what changed. **Train** opens a timing game (say "Yes!" the moment the puppy sits). Learn has a **Safe to eat?** game you can tap or swipe. Sound and vibration are off by default and switch on from Home.
+
