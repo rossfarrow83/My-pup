@@ -99,12 +99,13 @@ const URL = 'http://localhost:5179/';
   await p.click('button[data-jstep="g:see"]');
   await shot('pass'); await overflow('pass');
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('pass2');
-  for (const j of ['eng', 'wal', 'ni', 'de-ni', 'de-hb', 'at', 'ch-zh', 'us', 'other']) {
+  const allJ = await p.evaluate(() => JURIS.map((j) => j.id)); console.log('places', allJ.length);
+  for (const j of allJ) {
     await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', j);
     for (const v of ['learn', 'test', 'pass']) { await p.click(`.tab[data-go="${v}"]`); await overflow(v + '-' + j); }
   }
-  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'de-hb'); await p.click('.tab[data-go="learn"]'); await shot('rules-bremen');
-  await p.click('.tab[data-go="pass"]'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-bremen');
+  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'fr'); await p.click('.tab[data-go="learn"]'); await shot('rules-france');
+  await p.click('.tab[data-go="pass"]'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-france');
   await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'sco');
   const fontsOk = await p.evaluate(async () => { await document.fonts.ready; return ['Bricolage Grotesque', 'Atkinson Hyperlegible'].map((f) => document.fonts.check('16px "' + f + '"')); });
   console.log('fonts', JSON.stringify(fontsOk)); if (fontsOk.includes(false)) errs.push('FONTS not loaded');

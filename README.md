@@ -89,7 +89,7 @@ Progress is stored in the browser under the key `trialrun.v1`. New versions must
 
 ## Where you live
 
-The home screen asks where the buyer lives: England, Scotland, Wales, Northern Ireland, Lower Saxony, Bremen, Austria, Canton Zurich, the United States, or somewhere else. That choice changes two things:
+The home screen asks where the buyer lives, from 20 places: the four UK nations; Ireland, France, the Netherlands, Spain and Austria; Lower Saxony, Bremen, Berlin and North Rhine-Westphalia; the cantons of Zurich, Fribourg, Neuchâtel and Basel-Stadt; the United States; New Zealand; or somewhere else. The rules come from desk research in December 2026 and are in `JURIS` in `www/index.html`. That choice changes two things:
 
 - **Rules where you live**, a card on the Learn screen. Each rule is marked *Checked* or *To check*; none has been reviewed by a lawyer.
 - **Before the puppy comes home**, a checklist on the Pass screen. Everyone gets the general steps; some places add their own, such as Scotland's certificate signed by buyer and seller or Lower Saxony's dog-owner test and insurance.
