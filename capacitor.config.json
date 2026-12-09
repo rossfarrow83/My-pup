@@ -3,5 +3,18 @@
   "appName": "Trial Run",
   "webDir": "www",
   "backgroundColor": "#E9EEE8",
-  "ios": { "contentInset": "never" }
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_trialrun",
+      "iconColor": "#1B7A4B",
+      "presentationOptions": [
+        "banner",
+        "sound",
+        "list"
+      ]
+    }
+  }
 }
