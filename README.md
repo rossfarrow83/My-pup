@@ -103,5 +103,12 @@ Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so th
 ## Speed and play
 
 - **Speed:** Slow, Normal or Fast, on the Trial and Test screens. It stretches every timed part: the trial clock (about 4 seconds per puppy hour on Normal, 6.5 on Slow, 2 on Fast), the hazard room (90, 60 or 40 seconds) and the reading-your-dog scenes. Pausing the trial shows a **Next hour** button to step through by hand. Settings live in `PACE` in `www/index.html`.
-- **Interactive bits:** tap the puppy to stroke it; its face moves with its mood; care actions show what changed. **Train** opens a timing game (say "Yes!" the moment the puppy sits). Learn has a **Safe to eat?** game you can tap or swipe. Sound and vibration are off by default and switch on from Home.
+- **The room:** the trial shows a whole puppy in a small room. It walks to the bowl when hungry, waits by the garden door when it needs the toilet, sleeps in its bed, and leaves puddles and chewed things behind. Tap it to stroke it.
+- **Drag and drop:** drag the food bowl, garden door, ball, lead, treat or blanket onto the room. Tapping an item does the same, for keyboards and screen readers.
+- **Training game:** the treat opens "Catch the sit": say "Yes!" the moment the puppy sits.
+- **Walk game:** the lead opens six moments on a walk. Stop when it pulls, let it sniff, turn away from another dog or a chicken bone.
+- **Safe to eat?** A Learn game, by tapping or swiping.
+- **Daily check-in:** one question a day on Home, with a streak, and a calendar file for a daily 7pm reminder.
+- **Hand-over between phones:** in a shared household, pass the puppy to someone else's phone with a link. They take over from that hour and hand it back the same way. The trial state travels inside the link, compressed, so no server is involved; live sync needs the backend planned for Phase 1.
+- **Sound and vibration:** off by default; switch on from Home.
 

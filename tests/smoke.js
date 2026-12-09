@@ -26,6 +26,13 @@ const URL = 'http://localhost:5179/';
   const overflow = async (n) => { const o = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *')].some(e => e.getBoundingClientRect().right > window.innerWidth + 1)); if (o) errs.push('OVERFLOW ' + n); };
   await p.goto(URL);
   await p.selectOption('#juris', 'sco');
+  // daily check-in: today's answer starts a streak; an answer the day after a 4-day streak makes 5
+  { const a = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a}"]`);
+    const first = await p.evaluate(() => ({ streak: S.daily.streak, last: S.daily.last === today() }));
+    await shot('daily'); await overflow('daily');
+    await p.evaluate(() => { S.daily.last = yesterday(); S.daily.day = yesterday(); S.daily.streak = 4; render(); });
+    const a2 = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a2}"]`);
+    console.log('daily', JSON.stringify({ first, second: await p.evaluate(() => ({ streak: S.daily.streak, best: S.daily.best })) })); }
   await shot('home'); await overflow('home');
   await p.click('button[data-go="match"]');
   for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
@@ -38,12 +45,35 @@ const URL = 'http://localhost:5179/';
   await p.click('button[data-act="tstart"]');
   await p.click('button[data-act="pause"]');
   await p.click('button[data-pace="fast"]');
+  // drag the food bowl onto the room
+  { const it = await (await p.$('.item[data-do="feed"]')).boundingBox(), sc = await (await p.$('#scene')).boundingBox();
+    const f0 = await p.evaluate(() => S.trial.st.feeds); await p.evaluate(() => { S.trial.m.food = 40; });
+    await p.mouse.move(it.x + it.width / 2, it.y + it.height / 2); await p.mouse.down(); await p.mouse.move(sc.x + sc.width / 2, sc.y + sc.height / 2, { steps: 10 });
+    await shot('drag'); await p.mouse.up();
+    console.log('drag feeds', f0, '->', await p.evaluate(() => S.trial.st.feeds)); }
+  await shot('scene'); await overflow('scene');
   // pet the puppy, step one hour by hand, then the training game
-  await p.click('#live-puppy'); await p.click('#live-puppy');
+  await p.click('#live-dog'); await p.click('#live-dog');
   const petted = await p.evaluate(() => ({ fx: document.querySelectorAll('.fx').length, pet: S.trial.petHour >= 0 }));
   await p.click('button[data-act="step"]');
   const stepped = await p.evaluate(() => S.trial.hour);
   if (await p.evaluate(() => !!S.trial.pending)) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
+  // walk game: the right call at every moment except one
+  await p.click('button[data-do="walk"]');
+  await shot('walk-intro'); await overflow('walk-intro');
+  await p.click('button[data-act="walkgo"]');
+  for (let k = 0; k < 6; k++) {
+    await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
+    const cue = await p.evaluate(() => S.trial.walk.cues[S.trial.walk.i]);
+    const good = await p.evaluate((c) => WALK[c].good, cue);
+    if (k === 1) await shot('walk-cue');
+    await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
+    if (k === 2) await shot('walk-fb');
+  }
+  await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done');
+  const walk = await p.evaluate(() => S.trial.walk.res);
+  await p.click('button[data-act="walkdone"]');
+  console.log('walk', JSON.stringify({ walk, toilet: await p.evaluate(() => S.trial.m.toilet), walks: await p.evaluate(() => S.trial.st.walks) }));
   await p.click('button[data-do="train"]');
   await shot('train-intro'); await overflow('train-intro');
   for (let r = 0; r < 3; r++) {
@@ -56,6 +86,19 @@ const URL = 'http://localhost:5179/';
   await shot('train-done'); await overflow('train-done');
   const tr = await p.evaluate(() => ({ hits: S.trial.tr.hits, res: S.trial.tr.res }));
   await p.click('button[data-act="trdone"]');
+  // hand the puppy to Alex's phone, take over there, then take it back here
+  await p.click('button[data-handto="1"]');
+  const link = await p.inputValue('#hand-link');
+  await shot('handover'); await overflow('handover');
+  { const p2 = await mk(); await p2.goto(link); await p2.waitForSelector('button[data-act="take"]');
+    await p2.screenshot({ path: `${DIR}shot-take.png` });
+    const want = await p.evaluate(() => ({ day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds }));
+    await p2.click('button[data-act="take"]');
+    const got = await p2.evaluate(() => ({ view: S.view, day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds, duty: S.house.duty, people: S.house.people, paused: S.trial.paused }));
+    console.log('handover', link.length, 'chars', JSON.stringify({ want, got })); await p2.close(); }
+  await p.click('button[data-act="handback"]');
+  { const p3 = await mk(); await p3.goto(URL + '#take=zNotARealLink'); await p3.waitForFunction(() => /could not be read/.test(document.body.innerText));
+    console.log('bad link handled', await p3.evaluate(() => S.view)); await p3.close(); }
   await p.click('button[data-act="pause"]');
   console.log('play', JSON.stringify({ petted, stepped, tr, trains: await p.evaluate(() => S.trial.st.trains) }));
   let handed = false;

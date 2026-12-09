@@ -152,6 +152,42 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 .snack h2 { font-size: 26px; }
 .snack.dragging { transition: none; }
 .hint { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+/* Room scene, whole-body dog, drag tray and walk game */
+.scene { position: relative; height: 178px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(var(--green-soft) 0 64%, #D9C7A8 64% 100%); }
+:root[data-theme="dark"] .scene, .dark .scene { background: linear-gradient(var(--green-soft) 0 64%, #4A3F30 64% 100%); }
+@media (prefers-color-scheme: dark) { .scene { background: linear-gradient(var(--green-soft) 0 64%, #4A3F30 64% 100%); } }
+.scene.drop { outline: 3px dashed var(--sun); outline-offset: -3px; }
+.fix { position: absolute; bottom: 10px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; pointer-events: none; }
+.fix svg { display: block; margin: 0 auto 2px; }
+.dog { position: absolute; bottom: 8px; width: 96px; transform: translateX(-50%); transition: left 1.1s ease-in-out; background: none; border: 0; padding: 0; cursor: pointer; }
+.dog svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dog.flip svg { transform: scaleX(-1); }
+.dog:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 12px; }
+.bubble { position: absolute; left: 50%; top: -16px; transform: translateX(-10%); background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; font-size: 12px; font-weight: 800; padding: 1px 7px; white-space: nowrap; }
+.mess { position: absolute; bottom: 8px; font-size: 11px; font-weight: 700; color: var(--red); pointer-events: none; }
+.walking .leg-a { animation: legA 0.5s ease-in-out infinite; } .walking .leg-b { animation: legB 0.5s ease-in-out infinite; }
+.tail { transform-box: fill-box; transform-origin: 100% 100%; }
+.wag .tail { animation: wag 0.35s ease-in-out infinite; }
+.leg-a, .leg-b { transform-box: fill-box; transform-origin: 50% 0; }
+.tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.item { font: inherit; font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 4px 2px 6px; cursor: grab; touch-action: none; user-select: none; min-height: 58px; }
+.item svg { display: block; margin: 0 auto 1px; width: 34px; height: 27px; }
+.item:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.ghost-item { position: fixed; z-index: 50; pointer-events: none; opacity: 0.9; transform: translate(-50%, -60%) scale(1.15); }
+.street { position: relative; height: 150px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(#CFE3F2 0 55%, #B9C3BD 55% 100%); }
+.street .pave { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,0.12) 46px 48px); animation: pave 1.2s linear infinite; }
+.street.stopped .pave { animation-play-state: paused; }
+.street .dog { left: 62%; bottom: 14px; cursor: default; transition: left 0.6s; }
+.street .lead { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; pointer-events: none; }
+.street .other { position: absolute; bottom: 14px; right: -90px; width: 80px; transition: right 1.2s; }
+.street .other.in { right: 4%; }
+.street .spot { position: absolute; bottom: 30px; font-size: 11px; font-weight: 800; background: var(--surface); border-radius: 8px; padding: 2px 6px; border: 2px solid var(--ink); }
+.calls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@keyframes legA { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes legB { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes wag { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+@keyframes pave { from { background-position: 0 0; } to { background-position: -48px 0; } }
+@media (prefers-reduced-motion: reduce) { .walking .leg-a, .walking .leg-b, .wag .tail, .street .pave { animation: none; } .dog { transition: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes fidget { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03, 0.97); } }
@@ -544,9 +580,9 @@ const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["May
 
 /* ---------- State ---------- */
 const KEY = "trialrun.v1";
-const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
+const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {} });
 const DEF = () => ({ v: 1, view: "home", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
-  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 } });
+  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, daily: { day: null, q: null, o: null, picked: null, last: null, streak: 0, best: 0 }, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 } });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -562,7 +598,7 @@ function migrate(d) {
   if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
   if (!JURIS.some((j) => j.id === o.nation)) o.nation = "eng";
   if (!PACE[o.pace]) o.pace = "normal";
-  o.trial.tr = null;
+  o.trial.tr = null; if (o.trial.walk && o.trial.walk.phase === "run") { o.trial.walk.phase = "ready"; o.trial.walk.i = 0; o.trial.walk.res = []; o.trial.walk.answered = null; }
   for (const k in o.sco) if (o.sco[k] && o.jsteps["sco:" + k] == null) o.jsteps["sco:" + k] = true;
   return o;
 }
@@ -641,6 +677,175 @@ function puppy(b, mood) {
   return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.name)} puppy, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/><ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
 }
 
+/* ---------- Daily check-in ---------- */
+const pad2 = (n) => String(n).padStart(2, "0");
+const ymd = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const today = () => ymd(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
+function seeded(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function ensureDaily() {
+  const D = S.daily, day = today(); if (D.day === day && bankQ(D.q)) return;
+  const qs = pool().map((q) => q.id).sort(), r = seeded(day + S.nation);
+  D.day = day; D.q = qs[Math.floor(r() * qs.length)]; D.picked = null;
+  const o = bankQ(D.q).opts.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } D.o = o;
+}
+const streakNow = () => (S.daily.last === today() || S.daily.last === yesterday() ? S.daily.streak : 0);
+function dailyHtml() {
+  ensureDaily();
+  const D = S.daily, q = bankQ(D.q), st = streakNow(), doneToday = D.last === today();
+  const chip = `<span class="chip ${st ? "good" : ""}">${st ? st + "-day streak" : "No streak yet"}</span>`;
+  const head = `<div class="row"><div class="grow"><h3>Today’s puppy minute</h3><p class="small">${doneToday ? "Done for today. A new question tomorrow." : st ? "Answer today to keep your streak going." : "One question a day. Come back tomorrow to start a streak."}</p></div>${chip}</div>`;
+  const body = `<p><b>${esc(q.q)}</b></p><div class="stack">${D.o.map((oi) => `<button class="btn opt ${D.picked == null ? "" : oi === q.a ? "right" : oi === D.picked ? "wrong" : ""}" data-daily="${oi}" ${D.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}</button>`).join("")}</div>
+    ${D.picked == null ? "" : `<div class="${D.picked === q.a ? "ok" : "alert"}"><p><b>${D.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div>`}`;
+  const remind = `<button class="btn ghost" data-act="remind">Remind me every day</button><p class="small" id="remind-status">Adds a daily 7pm reminder to your calendar.${D.best > 1 ? " Best streak: " + D.best + " days." : ""}</p>`;
+  return `<div class="card">${head}${doneToday && D.picked == null ? "" : body}${remind}</div>`;
+}
+function answerDaily(oi) {
+  const D = S.daily, q = bankQ(D.q); if (!q || D.picked != null) return;
+  D.picked = oi; fx(oi === q.a ? "good" : "bad");
+  if (D.last !== today()) { D.streak = D.last === yesterday() ? D.streak + 1 : 1; D.last = today(); D.best = Math.max(D.best, D.streak); addXp(5 + Math.min(D.streak, 7) + (oi === q.a ? 3 : 0)); }
+  save(); render();
+}
+function downloadReminder() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Prototype//EN", "BEGIN:VEVENT", "UID:trialrun-daily-" + Date.now() + "@trialrun", "DTSTAMP:" + stamp,
+    "DTSTART:" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T190000", "DURATION:PT5M", "RRULE:FREQ=DAILY", "SUMMARY:Trial Run: today’s puppy minute",
+    "DESCRIPTION:One question a day keeps your streak going. " + HOSTED, "URL:" + HOSTED, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Today’s puppy minute", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-daily.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    const n = $("#remind-status"); if (n) n.textContent = "Calendar file downloaded. Open it to add the daily reminder.";
+  } catch (e) { const n = $("#remind-status"); if (n) n.textContent = "This browser could not create the file."; }
+}
+
+/* ---------- Hand-over to another phone (turn-based; live sync needs a backend) ---------- */
+const HOSTED = "https://rossfarrow83.github.io/My-pup/";
+const baseUrl = () => (/^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !window.Capacitor ? location.origin + location.pathname : HOSTED);
+let incoming = null;
+const b64u = (bytes) => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const unb64u = (str) => { const s = atob(str.replace(/-/g, "+").replace(/_/g, "/")); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+async function packHand(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (window.CompressionStream) { const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); return "z" + b64u(z); }
+  return "j" + b64u(raw);
+}
+async function unpackHand(code) {
+  let bytes = unb64u(code.slice(1));
+  if (code[0] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function validHand(d) {
+  const t = d && d.trial;
+  return !!(d && d.v === 1 && BREEDS.some((b) => b.id === d.breed) && Array.isArray(d.people) && d.people.length >= 2 && d.people.length <= 4 && d.people.every((n) => typeof n === "string" && n.length <= 20)
+    && Number.isInteger(d.to) && d.to >= 0 && d.to < d.people.length && Number.isInteger(d.from) && t && ["running", "done"].includes(t.status) && Number.isInteger(t.day) && t.day >= 1 && t.day <= 3 && Number.isInteger(t.hour) && t.hour >= 0 && t.hour < 24 && t.m && Array.isArray(t.ledger) && Array.isArray(t.log));
+}
+async function handOver(to) {
+  const t = S.trial, H = S.house;
+  const trial = JSON.parse(JSON.stringify(t)); trial.tr = null; trial.walk = null; trial.away = null; trial.log = trial.log.slice(0, 5);
+  const code = await packHand({ v: 1, from: H.duty, to, breed: S.breed, people: H.people.map((n, i) => n.trim() || who(i)), nation: S.nation, trial });
+  t.paused = true; t.away = { to, link: baseUrl() + "#take=" + code };
+  logLine("Handed over to " + who(to) + "’s phone."); save(); render();
+  const url = t.away.link;
+  if (navigator.share) { try { await navigator.share({ title: "Trial Run: your turn with the puppy", text: who(H.duty) + " has handed you the puppy. Open this on your phone to take over.", url }); } catch (e) { /* closed the share sheet */ } }
+}
+function handHtml() {
+  const t = S.trial;
+  if (t.away) return `<div class="card"><h3>The puppy is on ${esc(who(t.away.to))}’s phone</h3><p class="small">Send them this link if you have not already. When they hand the puppy back, open the link they send you.</p><input type="text" readonly id="hand-link" value="${esc(t.away.link)}" aria-label="Hand-over link"><div class="seg"><button class="btn" data-act="handcopy">Copy link</button><button class="btn ghost" data-act="handback">Take it back here</button></div><p class="small" id="hand-status"></p></div>`;
+  if (!shared() || t.status !== "running") return "";
+  const others = S.house.people.map((n, i) => i).filter((i) => i !== S.house.duty);
+  return `<div class="card"><h3>Hand over to another phone</h3><p class="small">Pass the puppy to someone else’s phone with a link. They carry on from this hour, then hand it back the same way.</p><div class="seg">${others.map((i) => `<button class="btn ghost" data-handto="${i}">To ${esc(who(i))}</button>`).join("")}</div></div>`;
+}
+function vTake() {
+  const d = incoming;
+  if (d === undefined) return `<h2>Opening the hand-over link…</h2>`;
+  if (!d) return `<h2>Hand-over link</h2><div class="alert"><p>This hand-over link could not be read. Ask for a fresh one.</p></div><button class="btn" data-go="home">Go to the start</button>`;
+  const b = BREEDS.find((x) => x.id === d.breed), mine = S.trial.status === "running";
+  return `<h2>Your turn with the puppy</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p><b>${esc(d.people[d.from] || "Someone")}</b> has handed you the ${esc(b.name)} puppy. It is day ${d.trial.day}, ${hh(d.trial.hour)}.</p></div>
+    <div class="card"><h3>Who are you?</h3><div class="seg">${d.people.map((n, i) => `<button class="btn opt ${i === (incoming.pick != null ? incoming.pick : d.to) ? "sel" : ""}" data-takeas="${i}">${esc(n)}</button>`).join("")}</div></div>
+    ${mine ? `<p class="note">This replaces the trial already running on this phone.</p>` : ""}
+    <button class="btn" data-act="take">Take over the puppy</button><button class="btn ghost" data-act="takeno">Not now</button>`;
+}
+function takeOver() {
+  const d = incoming; if (!d) return;
+  const me = d.pick != null ? d.pick : d.to;
+  S.breed = d.breed; S.house.people = d.people.slice(); S.house.duty = me; if (JURIS.some((j) => j.id === d.nation)) S.nation = d.nation;
+  S.trial = merge(newTrial(), d.trial); S.trial.paused = false; S.trial.away = null; S.trial.tr = null; S.trial.walk = null;
+  logLine(d.people[me] + " took over on their own phone.");
+  incoming = null; addXp(5); save();
+  try { history.replaceState(null, "", "#trial"); } catch (e) { /* ignore */ }
+  go("trial");
+}
+
+/* ---------- Whole-body dog, room scene and drag tray ---------- */
+function dogBody(b, pose) {
+  const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie";
+  const ear = b.ear === "bat" ? `<path d="M104 34 L100 10 L118 28 Z" fill="${c}"/><path d="M106 30 L104 16 L114 27 Z" fill="${dk}"/>`
+    : b.ear === "rose" ? `<path d="M102 36 Q96 22 114 28 Z" fill="${c}"/><path d="M102 36 Q96 22 114 28 Z" fill="${dk}"/>`
+    : `<ellipse cx="104" cy="48" rx="7" ry="15" fill="${c}" transform="rotate(14 104 48)"/><ellipse cx="104" cy="48" rx="7" ry="15" fill="${dk}" transform="rotate(14 104 48)"/>`;
+  const head = (hx, hy) => `<g transform="translate(${hx} ${hy})"><circle cx="112" cy="44" r="19" fill="${c}"/><ellipse cx="127" cy="52" rx="11" ry="8" fill="#F6EFE6"/><circle cx="136" cy="49" r="4" fill="#1B1B1B"/>${eyeShut ? `<path d="M113 41 Q117 45 121 41" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<circle cx="118" cy="40" r="3.6" fill="#1B1B1B"/><circle cx="119.2" cy="38.8" r="1.1" fill="#fff"/>`}${pose === "happy" || pose === "bow" ? `<path d="M124 58 Q129 62 134 58" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${ear}</g>`;
+  const leg = (x, y, h, cls) => `<rect class="${cls || ""}" x="${x}" y="${y}" width="9" height="${h}" rx="4.5" fill="${c}"/>`;
+  const tail = (x, y, up) => `<path class="tail" d="M${x} ${y} Q${x - 14} ${y - (up ? 22 : 4)} ${x - 18} ${y - (up ? 30 : -6)}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  let body;
+  if (pose === "lie") body = `${tail(40, 92, false)}<ellipse cx="74" cy="92" rx="38" ry="15" fill="${c}"/>${leg(96, 98, 10)}${leg(106, 99, 9)}${head(-4, 40)}`;
+  else if (pose === "sit") body = `${tail(42, 96, false)}<ellipse cx="66" cy="86" rx="26" ry="20" fill="${c}"/><ellipse cx="84" cy="70" rx="20" ry="22" fill="${c}"/>${leg(88, 80, 30)}${leg(98, 80, 30)}<ellipse cx="56" cy="102" rx="16" ry="8" fill="${c}"/>${head(-10, 4)}`;
+  else if (pose === "bow") body = `${tail(40, 58, true)}<ellipse cx="72" cy="74" rx="36" ry="18" fill="${c}" transform="rotate(14 72 74)"/>${leg(44, 70, 40)}${leg(54, 70, 38)}<rect x="88" y="100" width="34" height="9" rx="4.5" fill="${c}"/>${head(0, 42)}`;
+  else body = `${tail(40, 64, true)}<ellipse cx="72" cy="72" rx="36" ry="19" fill="${c}"/>${leg(44, 80, 30, "leg-a")}${leg(55, 80, 30, "leg-b")}${leg(88, 80, 30, "leg-b")}${leg(99, 80, 30, "leg-a")}${head(0, pose === "sniff" ? 34 : 6)}`;
+  const label = { stand: "standing", walk: "walking", sit: "sitting", lie: "lying down asleep", bow: "in a play bow", sniff: "sniffing the ground", happy: "standing, happy" }[pose] || "standing";
+  return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.name)} puppy, ${label}">${body}</svg>`;
+}
+const ICONS = {
+  feed: `<svg viewBox="0 0 40 32"><path d="M4 14 H36 L32 28 H8 Z" fill="#C9772B"/><ellipse cx="20" cy="14" rx="16" ry="4" fill="#7A4A1E"/></svg>`,
+  toilet: `<svg viewBox="0 0 40 32"><rect x="10" y="2" width="20" height="29" rx="2" fill="#8C6A4A"/><rect x="13" y="5" width="14" height="10" fill="#CFE3F2"/><circle cx="26" cy="20" r="1.8" fill="#F2C230"/></svg>`,
+  play: `<svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="12" fill="#D7E84B"/><path d="M9 11 Q20 18 31 11 M9 21 Q20 14 31 21" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+  walk: `<svg viewBox="0 0 40 32"><path d="M6 26 Q14 4 26 12 T34 8" stroke="#C8202F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="6" cy="26" r="4" fill="none" stroke="#C8202F" stroke-width="3"/></svg>`,
+  train: `<svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="8" rx="4" fill="#E8D3A8"/><circle cx="9" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="9" cy="20" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="20" r="4.5" fill="#E8D3A8"/></svg>`,
+  nap: `<svg viewBox="0 0 40 32"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#6E8FB5"/><ellipse cx="20" cy="19" rx="11" ry="4.5" fill="#A9C1DB"/></svg>`
+};
+const TRAY = [["feed", "Food bowl"], ["toilet", "Garden door"], ["play", "Ball"], ["walk", "Lead"], ["train", "Treat"], ["nap", "Blanket"]];
+let lastAct = null, dogX = 50;
+function dogPlace() {
+  const t = S.trial, m = t.m, now = Date.now();
+  if (lastAct && now < lastAct.until) return { feed: [27, "sit"], toilet: [84, "stand"], play: [52, "bow"], nap: [11, "lie"] }[lastAct.kind] || [dogX, "stand"];
+  if (isNight(t) || isNapping(t)) return [11, "lie"];
+  if (m.toilet < 30) return [84, "stand"];
+  if (m.food < 30) return [27, "sit"];
+  if (m.play < 30 || m.company < 30) return [45 + (t.hour % 3) * 8, "bow"];
+  return [[40, 56, 66, 48][t.hour % 4], t.hour % 2 ? "sit" : "stand"];
+}
+function sceneHtml() {
+  const t = S.trial, b = breed(), [x, pose] = dogPlace(), mood = liveMood();
+  const bubble = mood === "asleep" ? "z z" : t.m.toilet < 30 ? "Toilet!" : t.m.food < 30 ? "Hungry" : mood === "needy" ? "!" : "";
+  const mess = t.mess && absHour(t) < t.mess.until ? `<span class="mess" style="left:${t.mess.kind === "puddle" ? 64 : 36}%">${t.mess.kind === "puddle" ? "Puddle" : "Chewed " + esc(t.mess.what)}</span>` : "";
+  return `<span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:21%">${ICONS.feed}Bowl</span><span class="fix" style="right:3%">${ICONS.toilet}Garden</span>${mess}
+    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="Stroke the puppy" style="left:${x}%">${bubble ? `<span class="bubble">${bubble}</span>` : ""}${dogBody(b, pose)}</button>`;
+}
+function trayHtml() { return `<div class="tray" id="tray">${TRAY.map(([k, l]) => `<button class="item" data-do="${k}" aria-label="${l}: ${{ feed: "feed", toilet: "toilet break", play: "play", walk: "go for a walk", train: "training", nap: "settle for a nap" }[k]}">${ICONS[k]}${l}</button>`).join("")}</div><p class="small">Drag an item onto the puppy, or tap it.</p>`; }
+let suppressClick = false;
+function trayDrag() {
+  const tray = document.getElementById("tray"); if (!tray || tray.dataset.wired) return; tray.dataset.wired = "1";
+  tray.addEventListener("pointerdown", (e) => {
+    const it = e.target.closest(".item"); if (!it) return;
+    const x0 = e.clientX, y0 = e.clientY; let ghost = null, moved = false;
+    it.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+      if (!moved) { moved = true; ghost = it.cloneNode(true); ghost.className = "item ghost-item"; document.body.appendChild(ghost); }
+      ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+      const sc = document.getElementById("scene"); if (sc) { const r = sc.getBoundingClientRect(); sc.classList.toggle("drop", ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); }
+    };
+    const up = (ev) => {
+      it.removeEventListener("pointermove", move); it.removeEventListener("pointerup", up); it.removeEventListener("pointercancel", up);
+      if (ghost) ghost.remove();
+      const sc = document.getElementById("scene"); if (sc) sc.classList.remove("drop");
+      if (!moved) return;
+      suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
+      if (ev.type === "pointerup" && sc) { const r = sc.getBoundingClientRect(); if (ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) act(it.dataset.do); }
+    };
+    it.addEventListener("pointermove", move); it.addEventListener("pointerup", up); it.addEventListener("pointercancel", up);
+  });
+}
+
 /* ---------- Speed, sound and feedback ---------- */
 function paceHtml(note) {
   return `<div><div class="seg pace" role="group" aria-label="Speed">${Object.keys(PACE).map((k) => `<button class="btn opt ${S.pace === k ? "sel" : ""}" data-pace="${k}" aria-pressed="${S.pace === k}">${PACE[k].label}</button>`).join("")}</div>${note ? `<p class="small">${note}</p>` : ""}</div>`;
@@ -660,11 +865,12 @@ function fx(kind) {
   } catch (e) { /* no audio */ }
 }
 function floatFx(text, bad) {
-  const w = document.getElementById("live-wrap"); if (!w) return;
+  const w = document.getElementById("scene"); if (!w) return;
   const n = document.createElement("span"); n.className = "fx" + (bad ? " bad" : ""); n.textContent = text; n.setAttribute("aria-hidden", "true");
+  const d = document.getElementById("live-dog"); n.style.left = Math.min(78, Math.max(22, d ? parseFloat(d.style.left) : 50)) + "%";
   w.appendChild(n); setTimeout(() => n.remove(), 1300);
 }
-function wiggle() { const n = document.getElementById("live-puppy"); if (!n) return; n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); }
+function wiggle() { const n = document.getElementById("live-dog"); if (!n) return; n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); }
 
 /* ---------- Trial simulation ---------- */
 const absHour = (t) => (t.day - 1) * 24 + t.hour;
@@ -673,8 +879,8 @@ const isNapping = (t) => t.napUntil != null && absHour(t) < t.napUntil;
 const hh = (h) => String(h).padStart(2, "0") + ":00";
 function cost(label, amount) { const t = S.trial; t.ledger.push({ d: t.day, label, amount }); }
 function logLine(text) { const t = S.trial; t.log.unshift("Day " + t.day + ", " + hh(t.hour) + ": " + text); t.log = t.log.slice(0, 5); }
-function accident(where) { const t = S.trial; t.st.accidents++; t.m.toilet = 60; cost("Cleaning up an accident", 2); logLine("Accident " + where + ". House training takes a step back."); }
-function chew() { const t = S.trial; const items = [["a shoe", 40], ["a phone charger", 15], ["a cushion", 20]]; const it = items[t.st.chews % 3]; t.st.chews++; t.lastChew = absHour(t); t.m.play = Math.min(100, t.m.play + 20); cost("Replacing " + it[0], it[1]); logLine("Bored and lonely, the puppy chewed " + it[0] + "."); }
+function accident(where) { const t = S.trial; t.mess = { kind: "puddle", until: absHour(t) + 2 }; t.st.accidents++; t.m.toilet = 60; cost("Cleaning up an accident", 2); logLine("Accident " + where + ". House training takes a step back."); }
+function chew() { const t = S.trial; const items = [["a shoe", 40], ["a phone charger", 15], ["a cushion", 20]]; const it = items[t.st.chews % 3]; t.mess = { kind: "chew", what: it[0].replace(/^a /, ""), until: absHour(t) + 3 }; t.st.chews++; t.lastChew = absHour(t); t.m.play = Math.min(100, t.m.play + 20); cost("Replacing " + it[0], it[1]); logLine("Bored and lonely, the puppy chewed " + it[0] + "."); }
 const EVENTS = [
   { id: "insure", day: 1, hour: 9, title: "Insurance", text: () => "A lifetime policy for this breed is quoted at " + money(20 + breed().health * 8) + " a month.", opts: [
     { label: "Take the cover", good: true, run: (t) => { t.insured = true; cost("Insurance, first month", 20 + breed().health * 8); }, res: "You are covered. Vet bills later in the trial will cost you the excess only." },
@@ -712,7 +918,7 @@ function credit(k) { const t = S.trial, i = S.house.duty; if (!t.by[i]) t.by[i] 
 function startTrial() { S.house.people = S.house.people.map((n) => n.trim()); S.trial = newTrial(); const t = S.trial; t.status = "running"; cost("Bed, crate, bowls, lead and toys", 150); logLine("The puppy is home. Toilet first, then breakfast."); }
 function act(kind) {
   const t = S.trial, m = t.m, b = breed();
-  if (t.status !== "running" || t.pending || isNight(t)) return;
+  if (t.status !== "running" || t.pending || isNight(t) || t.away) return;
   if (isNapping(t) && kind !== "wake") { logLine("The puppy is asleep. Let sleeping dogs lie."); floatFx("Shh, asleep", true); updateLive(); return; }
   if (kind === "pet") {
     wiggle(); fx("tap");
@@ -720,12 +926,14 @@ function act(kind) {
     t.petHour = absHour(t); m.company = Math.min(100, m.company + 5); floatFx("♥ Company +5"); updateLive(); save(); return;
   }
   if (kind === "train") { t.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; save(); render(); return; }
+  if (kind === "walk") { t.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null }; save(); render(); return; }
+  if (["feed", "toilet", "play", "nap"].includes(kind)) lastAct = { kind, until: Date.now() + 1800 };
   const before = Object.assign({}, m);
   if (kind === "feed") {
     if (m.food > 80) { logLine("Not hungry yet. Extra meals lead to an overweight dog."); }
     else { if (m.food < 60) addXp(2); m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts"); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[b.size]); logLine("Fed. Puppies often need the toilet soon after eating."); }
   } else if (kind === "toilet") { if (m.toilet < 60) addXp(2); m.toilet = 100; m.company = Math.min(100, m.company + 8); t.st.toilets++; credit("acts"); logLine("Toilet break outside, with praise."); }
-  else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 35); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 15); m.toilet = Math.max(0, m.toilet - 10); t.st.plays++; credit("acts"); logLine("Play and a short walk."); }
+  else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 30); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 12); m.toilet = Math.max(0, m.toilet - 10); t.st.plays++; credit("acts"); logLine("A game with the ball."); }
   else if (kind === "nap") { t.napUntil = absHour(t) + 2; logLine("Settled for a nap."); }
   const names = { food: "Food", toilet: "Toilet", play: "Play", company: "Company", rest: "Rest" };
   const up = Object.keys(names).filter((k) => m[k] - before[k] >= 10).map((k) => names[k] + " +" + (m[k] - before[k]));
@@ -766,6 +974,59 @@ function chooseEvent(i) {
   if (o.good != null) fx(o.good ? "good" : "bad");
   save(); render();
 }
+/* Walk game: a quick call at each moment. Stop when it pulls, let it sniff, turn away from trouble. */
+const WALK = {
+  loose: { cap: "Trotting beside you, lead loose.", good: "keep", pose: "walk", fb: { keep: "Good. Keep walking and praise the loose lead.", stop: "No need to stop. Walking on rewards the loose lead.", sniff: "It was not asking to sniff. Keep walking while the lead is loose.", away: "Nothing to avoid. Keep walking and praise it." } },
+  pull: { cap: "It lunges ahead. The lead goes tight.", good: "stop", pose: "walk", fb: { stop: "Right. Stand still until the lead goes slack, then walk on. Pulling stops working.", keep: "Walking on while it pulls teaches it that pulling gets it there faster.", sniff: "Letting it sniff now rewards the pulling.", away: "Turning can help, but first stop: the lead must be slack before you move on." } },
+  sniff: { cap: "It finds a lamp post and wants a good sniff.", good: "sniff", pose: "sniff", fb: { sniff: "Yes. Sniffing is how dogs read the world, and it tires them out in a good way.", keep: "Dragging it on misses the best part of a walk for a dog. Give it time to sniff.", stop: "Stopping is fine, but let it actually sniff.", away: "There is nothing to avoid here. Let it sniff." } },
+  dog: { cap: "Another dog is coming. Your puppy goes stiff and stares.", good: "away", pose: "stand", other: true, fb: { away: "Right. Calmly turn and walk away to give it space. A stiff stare is a warning sign.", keep: "Walking straight on towards a stiff, staring puppy risks a scuffle.", stop: "Standing still lets the tension build. Turn and move away calmly.", sniff: "Not now. A stiff stare means it is uncomfortable, not curious." } },
+  bone: { cap: "It is nosing at a chicken bone on the pavement.", good: "away", pose: "sniff", spot: "Chicken bone", fb: { away: "Right. Move it on before it grabs it. Cooked bones splinter.", keep: "It may snatch the bone as you pass. Move it away first.", stop: "Stopping gives it time to eat the bone.", sniff: "Not this time. Cooked bones are dangerous." } }
+};
+const WALK_CALLS = [["keep", "Keep walking"], ["stop", "Stop and wait"], ["sniff", "Let it sniff"], ["away", "Turn away"]];
+const walkCues = () => ["loose"].concat(shuffle(["pull", "sniff", "dog", "bone", "pull"]));
+function walkShow() {
+  const w = S.trial.walk; if (!w || w.phase !== "run") return;
+  const cue = WALK[w.cues[w.i]], st = document.getElementById("street"); if (!st) return;
+  const k = w.cues[w.i], tight = k === "pull" && !w.answered;
+  st.classList.toggle("stopped", !!w.answered && w.answered !== "keep");
+  document.getElementById("walk-dog").innerHTML = dogBody(breed(), w.answered === "stop" ? "sit" : cue.pose);
+  document.getElementById("walk-dog").style.left = tight ? "74%" : "60%";
+  document.getElementById("walk-lead").innerHTML = tight ? `<line x1="0" y1="40" x2="${74 - 6}" y2="78" stroke="#C8202F" stroke-width="2.5"/>` : `<path d="M0 40 Q 34 98 ${60 - 6} 78" stroke="#8A5A2B" stroke-width="2.5" fill="none"/>`;
+  document.getElementById("walk-other").classList.toggle("in", !!cue.other);
+  const sp = document.getElementById("walk-spot"); sp.textContent = cue.spot || (k === "sniff" ? "Lamp post" : ""); sp.style.display = cue.spot || k === "sniff" ? "" : "none";
+  document.getElementById("walk-cap").textContent = cue.cap;
+  const t = S.trial; document.getElementById("walk-head").textContent = "Day " + t.day + " · " + hh(t.hour) + " · moment " + (w.i + 1) + " of " + w.cues.length;
+  document.getElementById("walk-dots").innerHTML = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
+  document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}</p></div>` : "";
+  document.querySelectorAll("[data-call]").forEach((n) => { n.disabled = !!w.answered; });
+}
+function walkSchedule() {
+  clearTimeout(trTimer); trTimer = null;
+  const w = S.trial.walk; if (S.view !== "trial" || !w || w.phase !== "run") return;
+  const m = pace().m;
+  trTimer = setTimeout(() => w.answered ? walkNext() : walkCall("keep", true), (w.answered ? 1700 : 2600) * m);
+}
+function walkCall(k, timedOut) {
+  const w = S.trial.walk; if (!w || w.phase !== "run" || w.answered) return;
+  const cue = WALK[w.cues[w.i]]; w.answered = k; w.res.push(k === cue.good);
+  fx(k === cue.good ? "good" : "bad");
+  if (timedOut && k !== cue.good) w.res[w.res.length - 1] = false;
+  walkShow(); walkSchedule(); save();
+}
+function walkNext() {
+  const w = S.trial.walk; w.answered = null; w.i++;
+  if (w.i >= w.cues.length) { w.phase = "done"; clearTimeout(trTimer); save(); render(); return; }
+  walkShow(); walkSchedule(); save();
+}
+function walkFinish() {
+  const t = S.trial, m = t.m, w = t.walk; if (!w) return;
+  const good = w.res.filter(Boolean).length;
+  addXp(3 + good * 2); m.play = Math.min(100, m.play + 40); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 20); m.toilet = 100; m.food = Math.max(0, m.food - 5);
+  t.st.plays++; t.st.walks = (t.st.walks || 0) + 1; credit("acts");
+  logLine("Walk: " + good + " of " + w.cues.length + " calls right, and a toilet stop on the way.");
+  t.walk = null; lastAct = { kind: "toilet", until: Date.now() + 1500 }; save(); render(); floatFx("Play +40 · Toilet done", good < 4);
+}
+
 /* Training game: say "Yes!" the moment the puppy sits. Marker timing is the core skill of reward-based training. */
 const TR_REPS = 3;
 function trSchedule() {
@@ -810,7 +1071,7 @@ function trialTotals() {
 function syncTimer() {
   clearTimeout(timer); timer = null;
   const t = S.trial;
-  if (S.view === "trial" && t.status === "running" && !t.pending && !t.paused && !t.tr) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
+  if (S.view === "trial" && t.status === "running" && !t.pending && !t.paused && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
 
 /* ---------- Views ---------- */
@@ -841,6 +1102,7 @@ function vHome() {
   return `<h1>Live with the dog before you get the dog</h1>
     <p class="lede">Four steps to do before a puppy comes home. Each one earns points.</p>
     <div class="card"><div class="row"><h3 class="grow">Course progress</h3><b>${pct}%</b></div><div class="progress" role="img" aria-label="${pct}% of the course done"><i style="width:${pct}%"></i></div></div>
+    ${dailyHtml()}
     <div class="stack">${steps.map((s, i) => `<div class="card"><div class="row"><div class="step-n">${i + 1}</div><div class="grow"><h3>${s[0]}</h3><p class="small">${esc(s[1])}</p></div>${s[2] ? `<span class="chip good">${esc(s[2])}</span>` : ""}</div><button class="btn ${s[2] === "Done" ? "ghost" : ""}" data-go="${s[3]}">${s[4]}</button></div>`).join("")}</div>
     <div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select><p class="small">The rules for ${esc(jur().name)} are on the Learn tab${jur().steps ? ", and its handover steps are on the Pass tab" : ""}. ${jur().uk ? "" : "Law questions in the test are UK-based for now."}</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div></div>
@@ -882,8 +1144,15 @@ function liveMood() { const t = S.trial; if (isNight(t) || isNapping(t)) return 
 function updateLive() {
   const t = S.trial; if (S.view !== "trial" || t.status !== "running" || t.pending) return;
   const el = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
-  el("live-puppy", puppy(breed(), liveMood()));
-  const lp = document.getElementById("live-puppy"); if (lp) { const keep = lp.classList.contains("wiggle") ? " wiggle" : ""; lp.className = "puppy m-" + liveMood() + keep; }
+  const sc = document.getElementById("scene");
+  if (sc) {
+    const [x, pose] = dogPlace(), d = document.getElementById("live-dog"), mood = liveMood();
+    const bubble = mood === "asleep" ? "z z" : t.m.toilet < 30 ? "Toilet!" : t.m.food < 30 ? "Hungry" : mood === "needy" ? "!" : "";
+    if (d) { d.classList.toggle("flip", x < dogX - 0.5); d.classList.toggle("wag", pose === "bow" || mood === "happy"); d.style.left = x + "%"; d.classList.toggle("walking", x !== dogX); d.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(breed(), x !== dogX ? (pose === "lie" ? "lie" : "walk") : pose); if (x !== dogX) setTimeout(() => { const n = document.getElementById("live-dog"); if (n) { n.classList.remove("walking"); n.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(breed(), pose); } }, 1100); }
+    dogX = x;
+    sc.querySelectorAll(".mess").forEach((n) => n.remove());
+    if (t.mess && absHour(t) < t.mess.until) sc.insertAdjacentHTML("afterbegin", `<span class="mess" style="left:${t.mess.kind === "puddle" ? 64 : 36}%">${t.mess.kind === "puddle" ? "Puddle" : "Chewed " + esc(t.mess.what)}</span>`);
+  }
   el("live-clock", "Day " + t.day + " · " + hh(t.hour));
   el("live-state", t.paused ? "Paused." : isNight(t) ? "Night. The puppy is asleep." : isNapping(t) ? "Napping." : "Awake.");
   el("live-meters", metersHtml()); el("live-log", t.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")); el("live-ledger", ledgerHtml(false));
@@ -901,14 +1170,14 @@ function sharesHtml() {
   const total = rows.reduce((s, r) => s + r.all, 0), top = rows.slice().sort((x, y) => y.all - x.all)[0];
   const share = total ? Math.round(100 * top.all / total) : 0;
   const msg = !total ? "" : share > 100 / rows.length + 20 ? esc(top.name) + " did " + share + "% of the work. Agree how you will share it before a real puppy arrives. " : "The work was shared fairly evenly. ";
-  return `<div class="card"><h3>Who did what</h3><table><tr><td></td><td class="n">Care</td><td class="n">Nights</td><td class="n">Decisions</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}In the full version each person plays on their own phone.</p></div>`;
+  return `<div class="card"><h3>Who did what</h3><table><tr><td></td><td class="n">Care</td><td class="n">Nights</td><td class="n">Decisions</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}Hand-over links pass the puppy between phones. The full version will sync live.</p></div>`;
 }
 function vTrial() {
   const t = S.trial, b = breed();
   if (!b) return `<h2>Run the trial</h2><p class="lede">Choose a breed first, so the puppy’s needs and costs match it.</p><button class="btn" data-go="match">Choose a breed</button><button class="btn ghost" data-pick="lab">Or try it with a Labrador</button>`;
   if (t.status === "idle") {
     const c = monthly(b);
-    return `<h2>Three days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">Keep its five needs met, deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.</p></div><h3>Speed</h3>${paceHtml("At " + pace().label.toLowerCase() + " speed, one puppy hour takes about " + Math.round(2.6 * pace().m) + " seconds. You can change it or pause at any time.")}</div>
+    return `<h2>Three days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">Keep its five needs met by dragging the bowl, lead, ball and the rest onto the puppy. Deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.</p></div><h3>Speed</h3>${paceHtml("At " + pace().label.toLowerCase() + " speed, one puppy hour takes about " + Math.round(2.6 * pace().m) + " seconds. You can change it or pause at any time.")}</div>
       <div class="card"><h3>What this breed should cost each month</h3><table><tr><td>Food</td><td class="n">${money(c.food)}</td></tr><tr><td>Insurance</td><td class="n">${money(c.insurance)}</td></tr><tr><td>Grooming</td><td class="n">${money(c.grooming)}</td></tr><tr><td>Routine vet care</td><td class="n">${money(c.routine)}</td></tr><tr class="total"><td>About</td><td class="n">${money(c.total)}</td></tr></table><p class="small">Illustrative figures for the prototype.</p>${lifetimeHtml(b)}</div>
       ${houseHtml()}
       <button class="btn" data-act="tstart">Bring the puppy home</button>
@@ -918,12 +1187,22 @@ function vTrial() {
     const { spent, care } = trialTotals(), s = t.st;
     const dec = t.decision ? `<div class="ok"><p>${t.decision === "yes" ? "You are going ahead with this breed. Next: the lessons and the test." : t.decision === "other" ? "Pick another breed and run the trial again." : "Deciding not yet is a good result. It is the decision this trial exists to inform."}</p></div>` : "";
     return `<h2>Trial complete</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "happy")}</div><div class="grow"><h3>Three days with a ${esc(b.name)}</h3><p class="small">Needs met for ${care}% of waking hours</p></div></div>
-      <table><tr><td>Meals given</td><td class="n">${s.feeds}</td></tr><tr><td>Toilet breaks</td><td class="n">${s.toilets}</td></tr><tr><td>Play sessions and walks</td><td class="n">${s.plays}</td></tr><tr><td>Training sessions</td><td class="n">${s.trains}</td></tr><tr><td>Night wakings handled well</td><td class="n">${s.nightOk} of 2</td></tr><tr><td>Accidents indoors</td><td class="n">${s.accidents}</td></tr><tr><td>Things chewed</td><td class="n">${s.chews}</td></tr><tr><td>Hazards handled well</td><td class="n">${s.hazOk} of ${s.hazOk + s.hazBad}</td></tr></table></div>
+      <table><tr><td>Meals given</td><td class="n">${s.feeds}</td></tr><tr><td>Toilet breaks</td><td class="n">${s.toilets}</td></tr><tr><td>Games and walks</td><td class="n">${s.plays}</td></tr><tr><td>Training sessions</td><td class="n">${s.trains}</td></tr><tr><td>Night wakings handled well</td><td class="n">${s.nightOk} of 2</td></tr><tr><td>Accidents indoors</td><td class="n">${s.accidents}</td></tr><tr><td>Things chewed</td><td class="n">${s.chews}</td></tr><tr><td>Hazards handled well</td><td class="n">${s.hazOk} of ${s.hazOk + s.hazBad}</td></tr></table></div>
       ${sharesHtml()}
       <div class="card"><h3>What three days cost</h3>${ledgerHtml(true)}<p class="small">Illustrative figures. ${t.insured ? "You took insurance." : "You had no insurance."}</p>${lifetimeHtml(b)}</div>
       <div class="card"><h3>Do you still want this breed?</h3><div class="stack"><button class="btn opt ${t.decision === "yes" ? "sel" : ""}" data-dec="yes">Yes, carry on</button><button class="btn opt ${t.decision === "other" ? "sel" : ""}" data-dec="other">Try another breed</button><button class="btn opt ${t.decision === "no" ? "sel" : ""}" data-dec="no">Not yet</button></div>${dec}</div>
       ${t.decision === "yes" ? `<button class="btn" data-go="learn">Go to the lessons</button>` : t.decision === "other" ? `<button class="btn" data-go="match">Back to the shortlist</button>` : ""}
       <button class="btn ghost" data-act="tstart">Run the trial again</button>`;
+  }
+  if (t.walk) {
+    const w = t.walk, good = w.res.filter(Boolean).length;
+    const dots = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
+    if (w.phase === "ready") return `<p class="small">Day ${t.day} · ${hh(t.hour)} · the clock is paused</p><div class="card stage"><h2>Walk time</h2><div class="puppy" style="width:150px">${dogBody(b, "walk")}</div><p>Six moments on a short walk. Pick the right call each time, before the moment passes. Doing nothing counts as “Keep walking”.</p><button class="btn" data-act="walkgo">Clip on the lead</button></div>${paceHtml("Slow gives you more time for each call.")}`;
+    if (w.phase === "done") return `<p class="small">Day ${t.day} · ${hh(t.hour)}</p><div class="card stage"><h2>Home again</h2><div class="puppy" style="width:150px">${dogBody(b, "lie")}</div><div>${dots}</div><p><b>${good} of ${w.cues.length} calls right.</b> ${good >= 5 ? "A calm, well-read walk." : "Short, calm walks with plenty of sniffing beat long marches for a young puppy."}</p><button class="btn" data-act="walkdone">Back home</button></div>`;
+    return `<p class="small" id="walk-head">Day ${t.day} · ${hh(t.hour)} · moment ${w.i + 1} of ${w.cues.length}</p>
+      <div class="street" id="street"><div class="pave"></div><svg class="lead" id="walk-lead" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="spot" id="walk-spot" style="left:78%;display:none"></span><div class="dog walking wag" id="walk-dog">${dogBody(b, "walk")}</div><div class="other walking" id="walk-other">${dogBody({ name: "Another dog", coat: "#5B5B5B", ear: "drop" }, "walk")}</div></div>
+      <p class="cap" id="walk-cap" aria-live="assertive"></p><div id="walk-dots">${dots}</div>
+      <div class="calls">${WALK_CALLS.map(([k, l]) => `<button class="btn" data-call="${k}">${l}</button>`).join("")}</div><div id="walk-fb" aria-live="polite"></div>`;
   }
   if (t.tr) {
     const tr = t.tr, last = tr.res[tr.res.length - 1];
@@ -943,14 +1222,15 @@ function vTrial() {
       : `<div class="stack">${ev.opts.map((o, i) => `<button class="btn opt" data-ev="${i}">${esc(o.label)}</button>`).join("")}</div>`;
     return `<p class="small">Day ${t.day} · ${hh(t.hour)}</p><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "needy")}</div><h2 class="grow">${esc(ev.title)}</h2></div><p>${esc(ev.text())}</p>${body}</div>`;
   }
-  return `<div class="card"><div class="row"><div class="pwrap" id="live-wrap"><button class="puppy m-${liveMood()}" id="live-puppy" data-do="pet" aria-label="Stroke the puppy">${puppy(b, liveMood())}</button></div><div class="grow stack"><div class="clock" id="live-clock">Day ${t.day} · ${hh(t.hour)}</div><p class="small" id="live-state">Awake.</p>
-      <div class="row"><button class="btn ghost" data-act="pause">${t.paused ? "Resume" : "Pause"}</button>${t.paused ? `<button class="btn ghost" data-act="step">Next hour</button>` : ""}</div></div></div>
+  return `<div class="card"><div class="scene" id="scene">${sceneHtml()}</div>${trayHtml()}<div class="row"><div class="grow"><div class="clock" id="live-clock">Day ${t.day} · ${hh(t.hour)}</div><p class="small" id="live-state">Awake.</p></div>
+      <button class="btn ghost" data-act="pause">${t.paused ? "Resume" : "Pause"}</button>${t.paused ? `<button class="btn ghost" data-act="step">Next hour</button>` : ""}</div>
       ${paceHtml("")}
       <div class="meters" id="live-meters">${metersHtml()}</div></div>
-    ${shared() ? `<div class="card"><div class="row"><h3 class="grow">On duty</h3><p class="small">Tap to hand over</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : ""}
-    <div class="actions"><button class="btn" data-do="feed">Feed</button><button class="btn" data-do="toilet">Toilet break</button><button class="btn" data-do="play">Play and walk</button><button class="btn" data-do="train">Train</button><button class="btn ghost" data-do="nap">Settle for a nap</button><button class="btn ghost" data-act="tend">End trial early</button></div>
+    ${handHtml()}
+    ${shared() && !t.away ? `<div class="card"><div class="row"><h3 class="grow">On duty</h3><p class="small">Tap to hand over</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : ""}
     <div class="card"><h3>What just happened</h3><div class="log" id="live-log" aria-live="polite">${t.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")}</div></div>
-    <div class="card"><h3>Cost ledger</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>`;
+    <div class="card"><h3>Cost ledger</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>
+    <button class="btn ghost" data-act="tend">End trial early</button>`;
 }
 function vLearn() {
   const L = S.learn;
@@ -1080,14 +1360,17 @@ function vPass() {
       <p class="small">This records knowledge and completed preparation. It is not proof of suitability and not an official licence. The buyer profile is self-declared.</p></div>
     ${ready ? `<button class="btn" data-act="copy">Copy a message for a breeder or rescue</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${stepsCard}`;
 }
-const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass };
+const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass, take: vTake };
 function render() {
   if (!VIEWS[S.view]) S.view = "home";
   updateTop(); tabs();
   $("#view").innerHTML = VIEWS[S.view]();
   if (S.view === "trial") updateLive();
   syncTimer(); syncHz(); syncRd();
-  if (S.view === "trial" && S.trial.tr && ["ready", "between", "done"].indexOf(S.trial.tr.phase) < 0) { S.trial.tr.phase = "wait"; trShow(); trSchedule(); } else { clearTimeout(trTimer); trTimer = null; }
+  if (S.view === "trial" && S.trial.tr && ["ready", "between", "done"].indexOf(S.trial.tr.phase) < 0) { S.trial.tr.phase = "wait"; trShow(); trSchedule(); }
+  else if (S.view === "trial" && S.trial.walk && S.trial.walk.phase === "run") { walkShow(); walkSchedule(); }
+  else { clearTimeout(trTimer); trTimer = null; }
+  if (S.view === "trial") trayDrag();
   if (S.view === "learn" && S.learn.open === "snack") snackDrag();
 }
 function go(v) { S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
@@ -1159,7 +1442,11 @@ document.addEventListener("click", (e) => {
   if (d.go) return go(d.go);
   if (d.ans != null) { const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render(); }
   if (d.pick) { const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) S.trial = newTrial(); save(); return go("trial"); }
-  if (d.do) return act(d.do);
+  if (d.do) { if (suppressClick) return; return act(d.do); }
+  if (d.call) return walkCall(d.call);
+  if (d.daily != null) return answerDaily(+d.daily);
+  if (d.handto != null) { handOver(+d.handto); return; }
+  if (d.takeas != null) { if (incoming) incoming.pick = +d.takeas; return render(); }
   if (d.pace) { if (PACE[d.pace] && S.pace !== d.pace) { S.pace = d.pace; save(); render(); const n = $(`[data-pace="${d.pace}"]`); if (n) n.focus(); } return; }
   if (d.snack != null) return snackAnswer(d.snack === "1");
   if (d.ev != null) return chooseEvent(+d.ev);
@@ -1183,10 +1470,17 @@ document.addEventListener("click", (e) => {
     case "careradd": if (S.house.people.length < 4) S.house.people.push(""); break;
     case "tstart": startTrial(); break;
     case "tend": finishTrial(); return;
-    case "pause": t.paused = !t.paused; break;
+    case "pause": if (t.away) return; t.paused = !t.paused; break;
     case "step": if (t.status === "running" && t.paused && !t.pending && !t.tr) { tick(); return; } break;
     case "sound": S.sound = !S.sound; fx("good"); break;
     case "trgo": if (t.tr) t.tr.phase = "wait"; break;
+    case "walkgo": if (t.walk) { t.walk.phase = "run"; t.walk.i = 0; t.walk.answered = null; } break;
+    case "walkdone": return walkFinish();
+    case "remind": return downloadReminder();
+    case "handback": t.away = null; logLine("Took the puppy back on this phone."); break;
+    case "handcopy": { const v = t.away && t.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(v).then(() => { st.textContent = "Copied. Send it in a message."; }, () => { st.textContent = "Select the link above and copy it."; }); } catch (err) { st.textContent = "Select the link above and copy it."; } return; }
+    case "take": return takeOver();
+    case "takeno": incoming = null; try { history.replaceState(null, "", "#home"); } catch (err) { /* ignore */ } return go("home");
     case "mark": return trMark();
     case "trdone": return trFinish();
     case "snacknext": S.snack.i++; S.snack.picked = null; if (S.snack.i >= SNACKS.length) { S.snack.best = Math.max(S.snack.best, S.snack.right); if (!S.snack.done) { S.snack.done = true; addXp(15); } } break;
@@ -1227,12 +1521,19 @@ document.addEventListener("change", (e) => {
   S.nation = e.target.value; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null;
   save(); render(); const el = $("#juris"); if (el) el.focus();
 });
-window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VIEWS[v] && v !== S.view) go(v); });
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (VIEWS[v] && v !== "take" && v !== S.view) go(v); });
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
   if (saved) S = migrate(saved);
-  const v = location.hash.slice(1); if (VIEWS[v]) S.view = v;
+  const v = location.hash.slice(1);
+  if (v.startsWith("take=")) {
+    S.view = "take"; incoming = undefined; render();
+    unpackHand(v.slice(5)).then((d) => { incoming = validHand(d) ? d : null; }, () => { incoming = null; }).then(() => { if (S.view === "take") render(); });
+    return;
+  }
+  if (VIEWS[v] && v !== "take") S.view = v;
+  if (S.view === "take") S.view = "home";
   render();
 }
 /* Hosted web build only: install metadata and offline cache. Skipped in the Claude artifact preview (which blocks these files) and in the native app wrapper (which ships them locally). */
