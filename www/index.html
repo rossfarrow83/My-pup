@@ -712,6 +712,16 @@ function downloadReminder() {
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Prototype//EN", "BEGIN:VEVENT", "UID:trialrun-daily-" + Date.now() + "@trialrun", "DTSTAMP:" + stamp,
     "DTSTART:" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T190000", "DURATION:PT5M", "RRULE:FREQ=DAILY", "SUMMARY:Trial Run: today’s puppy minute",
     "DESCRIPTION:One question a day keeps your streak going. " + HOSTED, "URL:" + HOSTED, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Today’s puppy minute", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const status = (m) => { const n = $("#remind-status"); if (n) n.textContent = m; };
+  if (window.claude && typeof window.claude.use === "function") {
+    /* Inside the Claude preview, files are offered through its downloads capability. */
+    window.claude.use("downloads").then((dl) => {
+      if (!dl) return status("Saving files is not available here. Open the website version to add the reminder.");
+      return dl.save({ filename: "trial-run-daily.ics", data: ics }).then(() => status("Calendar file saved. Open it to add the daily reminder."),
+        (e) => status(e && e.code === "declined" ? "No file saved." : "The file could not be saved here. Try the website version."));
+    });
+    return;
+  }
   try {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-daily.ics";
     document.body.appendChild(a); a.click(); a.remove();
