@@ -198,6 +198,8 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 .cap { font-size: 18px; min-height: 4.4em; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
+<script src="config.js"></script>
+<script src="js/telemetry.js"></script>
 </head>
 <body>
 <div id="app">
@@ -206,6 +208,7 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div>
 <script>
+const track = (name, props) => { try { window.TRTelemetry && TRTelemetry.track(name, props); } catch (e) { /* analytics must never break the app */ } };
 "use strict";
 /* ---------- Data (prototype content: draft, not yet vet-reviewed; costs illustrative) ---------- */
 const BREEDS = [
@@ -1072,7 +1075,7 @@ function trFinish() {
   logLine("Training: " + tr.hits + " of " + TR_REPS + " sits marked on time.");
   t.tr = null; save(); render(); floatFx("Company +15 · " + tr.hits + "/" + TR_REPS + " on time", tr.hits < 2);
 }
-function finishTrial() { const t = S.trial; t.status = "done"; t.pending = null; t.result = null; addXp(40); save(); render(); }
+function finishTrial() { const t = S.trial; t.status = "done"; track("trial_finished", { day: t.day || 0, household: S.house.people.filter(Boolean).length || 1 }); t.pending = null; t.result = null; addXp(40); save(); render(); }
 function trialTotals() {
   const t = S.trial, spent = t.ledger.reduce((s, l) => s + l.amount, 0);
   const care = t.st.wakeHours ? Math.round(100 * t.st.okHours / t.st.wakeHours) : 0;
@@ -1397,12 +1400,12 @@ function drawTest() {
 function gradeMc() {
   const mc = S.test.mc; mc.blocks = [0, 0, 0, 0]; mc.score = 0;
   mc.qs.forEach((it, i) => { const q = bankQ(it.id); if (q && mc.ans[i] === q.a) { mc.score++; mc.blocks[q.b]++; } });
-  const was = mc.passed; mc.passed = mc.score >= MC_PASS && mc.blocks.every((n) => n >= MC_BLOCK_PASS); mc.status = "done"; mc.total = mc.qs.length;
+  const was = mc.passed; mc.passed = mc.score >= MC_PASS && mc.blocks.every((n) => n >= MC_BLOCK_PASS); mc.status = "done"; mc.total = mc.qs.length; track("test_theory_done", { passed: !!mc.passed, score: mc.score });
   addXp(mc.score * 2 + (mc.passed && !was ? 50 : 0));
 }
 function endHz() {
   const hz = S.test.hz; clearInterval(hzTimer); hzTimer = null;
-  hz.score = hz.found.length - hz.wrong.length; const was = hz.passed; hz.passed = hz.score >= 5; hz.status = "done";
+  hz.score = hz.found.length - hz.wrong.length; const was = hz.passed; hz.passed = hz.score >= 5; hz.status = "done"; track("test_hazard_done", { passed: !!hz.passed, score: hz.score });
   addXp(hz.found.length * 4 + (hz.passed && !was ? 50 : 0) + (hz.passed ? Math.round(Math.min(hz.left, 40) / 4) : 0));
   save(); render();
 }
@@ -1437,7 +1440,7 @@ function syncRd() {
 function rdNext() {
   const rd = S.test.rd;
   if (rd.clip + 1 < CLIPS.length) { rd.clip++; rd.frame = 0; rd.early = 0; rd.status = "run"; return; }
-  rd.score = rd.scores.reduce((s, n) => s + n, 0); const was = rd.passed; rd.passed = rd.score >= RD_PASS; rd.status = "done";
+  rd.score = rd.scores.reduce((s, n) => s + n, 0); const was = rd.passed; rd.passed = rd.score >= RD_PASS; rd.status = "done"; track("test_reading_done", { passed: !!rd.passed, score: rd.score });
   addXp(rd.score * 3 + (rd.passed && !was ? 50 : 0));
 }
 function pracNext() {
