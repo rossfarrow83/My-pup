@@ -68,7 +68,7 @@ The iOS project was generated on Linux and has not yet been built on a Mac, so t
 ### Before submitting to the App Store
 
 - An Apple Developer Program membership is required.
-- Apple can reject apps that are only a wrapped website. Plan at least one native feature first: night-waking notifications for the real-time trial are the obvious one.
+- Apple can reject apps that are only a wrapped website. The live trial's local notifications are the first native feature; check them on a real iPhone before submitting.
 - Replace the placeholder icon and splash screen in `ios/App/App/Assets.xcassets`.
 
 ## Android
@@ -111,4 +111,17 @@ Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so th
 - **Daily check-in:** one question a day on Home, with a streak, and a calendar file for a daily 7pm reminder.
 - **Hand-over between phones:** in a shared household, pass the puppy to someone else's phone with a link. They take over from that hour and hand it back the same way. The trial state travels inside the link, compressed, so no server is involved; live sync needs the backend planned for Phase 1.
 - **Sound and vibration:** off by default; switch on from Home.
+
+## Live trial
+
+On the Trial screen, choose **Quick trial** (three puppy days in a few minutes, as before) or **Live trial**: the same puppy on the real clock for 3 or 7 days and nights.
+
+- **Moments:** each day (with quiet hours ending at 07:00) runs 07:00 toilet, 07:30 breakfast, 08:00 toilet, 10:30 training, 12:00 lunch, 12:30 toilet, 15:00 short walk, 17:00 dinner, 17:30 toilet, 19:00 training, a last toilet trip half an hour before quiet hours, and one night toilet trip at a random time between 02:00 and 03:00. The three morning moments move with the end of quiet hours. Each moment has a 20 or 30 minute window. Answering in time (from the Today panel, or by using the matching item in the room) counts as done; missing it has the quick trial's consequence: an accident, a hungry or bored puppy, or a puppy crying in the night. The routine is a draft for vet review and lives in `MOMENTS` in `www/index.html`.
+- **While the app is closed:** nothing runs. When it opens, `liveAdvance()` replays every hour (with the quick trial's `tick()`) and every window that closed, in time order, and stops at the planned end, so a phone left for weeks catches up in a few milliseconds. The diary records what happened with real times, for example "02:10 Woke and cried. Nobody came."
+- **Quiet hours:** nothing is scheduled in them except the night toilet trip, and the app says why.
+- **Today panel:** what is happening now with a countdown, what is next, what was missed, and a summary each morning of the day before (moments on time, sleep, accidents, money spent, and who did what).
+- **Households:** "Who covers what" gives the morning, daytime, evening and night moments to named people. Names appear on reminders, in the diary and in the summaries. Hand-over links are switched off in a live trial, with an explanation.
+- **Reminders:** in the iOS and Android apps, `@capacitor/local-notifications` schedules a notification for each upcoming moment (60 at a time, refreshed whenever the app comes to the front) after the app explains why and the phone asks permission. They are cancelled when the trial ends or is reset. On the web, browser notifications work only while a tab is open, and **Add the schedule to my calendar** downloads an `.ics` file. Inside the Claude preview, notifications are not offered.
+- **Android:** the status bar icon is `android/app/src/main/res/drawable/ic_stat_trialrun.xml`. Without the "Alarms and reminders" permission, Android may deliver reminders a few minutes late; the app offers a button to fix that.
+- **Test:** `tests/live.js` uses Playwright's fake clock and a stand-in notifications plugin.
 
