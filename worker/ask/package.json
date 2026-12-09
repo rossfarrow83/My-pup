@@ -1,0 +1,24 @@
+{
+  "name": "trial-run-ask-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker behind Trial Run's \"Ask about your puppy\" box. Calls the Claude API; the key is a Worker secret.",
+  "type": "module",
+  "scripts": {
+    "course": "node ../../scripts/extract-course.mjs",
+    "dev": "wrangler dev",
+    "deploy": "npm run course && wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "evals": "node evals/run.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

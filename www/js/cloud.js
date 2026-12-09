@@ -1,0 +1,629 @@
+/* Trial Run accounts and sync (Supabase).
+
+   What this file does
+   - Adds optional accounts (email magic link), saves progress online, shares households and issues
+     certificates that anyone can check.
+   - It is OFF until supabaseUrl and supabaseAnonKey are filled in www/config.js. While off, every
+     function below does nothing and the app keeps working offline exactly as before.
+
+   How to use it (for the developer wiring it in)
+   - Load order: config.js, then vendor/supabase.js, then js/cloud.js, then the app.
+   - Everything hangs off window.TRCloud. Every function returns a Promise that never rejects:
+       success  -> { ok: true, ...data }
+       problem  -> { ok: false, error: { code: "offline", message: "A sentence you can show people." } }
+     So the app can always do:  const r = await TRCloud.x(); if (!r.ok) showMessage(r.error.message);
+   - user() and onChange() are ordinary (not async) and never throw either.
+
+   Privacy
+   - Nothing here writes to the console. Error objects carry a short code and a friendly sentence,
+     never an email address, name or the server's raw message.
+   - Progress is sent with hand-over links removed (any field called "away", and any text that is a
+     "#take=" link), because those links contain a copy of the puppy trial meant for one other phone.
+
+   Database side: supabase/migrations/0001_init.sql. Set-up steps: supabase/README.md. */
+(function () {
+  "use strict";
+
+  var cfg = window.TR_CONFIG || {};
+  var enabled = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+
+  // localStorage keys. The app itself saves under "trialrun.v1"; this file never overwrites that.
+  var BACKUP_KEY = "trialrun.v1.backup";      // the copy that lost a merge, kept so nothing is ever lost
+  var CHANGED_KEY = "trialrun.v1.changedAt";  // when progress last changed on this device
+  var AUTH_KEY = "trialrun.auth";             // where supabase-js keeps the sign-in session
+
+  var PUSH_DELAY = 3000;   // wait for 3 quiet seconds before uploading progress...
+  var PUSH_MAX_WAIT = 15000; // ...but never hold changes back for more than 15 seconds
+  var TIMEOUT = 15000;     // give up on a request after 15 seconds
+
+  var MESSAGES = {
+    disabled: "Accounts are not switched on in this version.",
+    library_missing: "Sign-in did not load. Check your connection and reload the page.",
+    offline: "You seem to be offline. Your progress is still saved on this device.",
+    network: "We could not reach the server. Your progress is still saved on this device.",
+    signed_out: "Please sign in first.",
+    session_expired: "Your sign-in has expired. Please sign in again.",
+    invalid_email: "That email address does not look right.",
+    too_many_requests: "Too many tries. Please wait a minute and try again.",
+    link_expired: "That sign-in link has expired or was already used. Ask for a new one.",
+    link_other_browser: "Open the sign-in link in the same browser you asked for it from, or ask for a new link here.",
+    invalid_code: "That code is not right, or it has expired. Ask for a new one.",
+    invite_invalid: "That invite code was not found. Check it and try again.",
+    invite_expired: "That invite has expired. Ask for a new one.",
+    invite_used: "That invite has already been used. Ask for a new one.",
+    household_full: "That household is already full.",
+    too_many_households: "You are already in as many households as allowed.",
+    not_household_owner: "Only the person who set up the household can invite people.",
+    name_required: "Add your first name first.",
+    too_many_certificates: "You have issued as many certificates as allowed.",
+    not_signed_in: "Please sign in first.",
+    invalid_input: "Something in that form is not right. Check it and try again.",
+    storage_full: "This device's storage is full, so we kept the progress on this device and did not download your account's copy.",
+    not_allowed: "That is not allowed.",
+    unknown: "Something went wrong. Your progress is still saved on this device."
+  };
+
+  var client = null;          // the Supabase client, once init() has run
+  var currentUser = null;     // the raw Supabase user, or null
+  var listeners = [];         // onChange callbacks
+  var initPromise = null;
+
+  var pending = null;         // progress waiting to upload: { state, waiters: [resolve, ...] }
+  var pushTimer = null;
+  var firstQueuedAt = 0;
+
+  /* ---------- Small helpers ---------- */
+
+  function fail(code) {
+    if (!MESSAGES[code]) code = "unknown";
+    return { ok: false, error: { code: code, message: MESSAGES[code] } };
+  }
+
+  function isOffline() {
+    return !!(window.navigator && window.navigator.onLine === false);
+  }
+
+  // Turns any error from Supabase, the network or the database into one of the codes above.
+  function classify(err) {
+    if (!err) return "unknown";
+    if (isOffline()) return "offline";
+    var msg = String(err.message || err.error_description || err.msg || "").trim();
+    var code = String(err.code || err.error_code || "");
+    var status = Number(err.status || err.statusCode || 0);
+    if (Object.prototype.hasOwnProperty.call(MESSAGES, msg)) return msg;   // our own database errors, e.g. "invite_used"
+    if (err.name === "AbortError" || err.name === "AuthRetryableFetchError" ||
+        /failed to fetch|networkerror|load failed|fetch failed|network request failed|timed? ?out/i.test(msg)) return "network";
+    if (status === 429 || /rate limit|security purposes|too many/i.test(msg) || /rate_limit/.test(code)) return "too_many_requests";
+    if (code === "otp_expired" || /token has expired|otp.*(expired|invalid)|invalid.*otp/i.test(msg)) return "invalid_code";
+    if (/code verifier|pkce/i.test(msg)) return "link_other_browser";
+    if (code === "email_address_invalid" || /invalid.*email|email.*invalid|unable to validate email/i.test(msg)) return "invalid_email";
+    if (status === 401 || code === "PGRST301" || code === "PGRST303" || /jwt/i.test(msg)) return "session_expired";
+    if (code === "42501" || status === 403) return "not_allowed";
+    if (code === "23514" || code === "22001" || code === "22P02" || code === "23502") return "invalid_input";
+    return "unknown";
+  }
+
+  // Short text, trimmed, or null when empty.
+  function clip(value, max) {
+    if (value == null) return null;
+    var s = String(value).trim().slice(0, max);
+    return s || null;
+  }
+
+  function validEmail(email) {
+    return typeof email === "string" && email.trim().length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
+  }
+
+  function normaliseCode(code) {
+    return String(code == null ? "" : code).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 32);
+  }
+
+  function store(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function read(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function forget(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* nothing stored */ }
+  }
+
+  // The public address used in invite and certificate links.
+  function siteBase() {
+    var loc = window.location || {};
+    return cfg.siteUrl || ((loc.origin || "") + (loc.pathname || "/"));
+  }
+
+  // Where the magic link should bring people back to. On the website: the page they are on, so the link
+  // works on localhost, previews and every domain (each must be in Supabase's Redirect URLs list).
+  // In the native app the page address is not a web address, so use the public site instead.
+  function redirectUrl() {
+    var loc = window.location || {};
+    var web = /^https?:$/.test(loc.protocol || "") && !window.Capacitor;
+    return web ? loc.origin + loc.pathname : (cfg.siteUrl || ((loc.origin || "") + (loc.pathname || "/")));
+  }
+
+  function summary(u) {
+    return u ? { id: u.id, email: u.email || null } : null;
+  }
+
+  // A copy of the progress object that is safe to upload: plain JSON, with hand-over links removed.
+  var HANDOVER_LINK = /[#?&]take=/;
+  var DROP = {};
+  function scrub(value, depth) {
+    if (depth > 60) throw new Error("too deep");
+    if (typeof value === "string") return HANDOVER_LINK.test(value) ? DROP : value;
+    if (Array.isArray(value)) {
+      var arr = [];
+      for (var i = 0; i < value.length; i++) { var x = scrub(value[i], depth + 1); if (x !== DROP) arr.push(x); }
+      return arr;
+    }
+    if (value && typeof value === "object") {
+      var out = {};
+      for (var k in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, k) || k === "away") continue;
+        var y = scrub(value[k], depth + 1);
+        if (y !== DROP) out[k] = y;
+      }
+      return out;
+    }
+    return value;
+  }
+  function cleanState(state) {
+    // The JSON round trip drops functions and undefined, and fails on loops (caught by the caller).
+    return scrub(JSON.parse(JSON.stringify(state)), 0);
+  }
+
+  // Same content? Compares with keys sorted, because the database may store keys in another order.
+  function stable(value) {
+    if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
+    if (value && typeof value === "object") {
+      return "{" + Object.keys(value).sort().map(function (k) { return JSON.stringify(k) + ":" + stable(value[k]); }).join(",") + "}";
+    }
+    return JSON.stringify(value);
+  }
+
+  // A fetch that gives up after TIMEOUT, so a bad connection never leaves a button spinning forever.
+  function timedFetch(input, init) {
+    var f = window.fetch.bind(window);
+    if (typeof AbortController === "undefined") return f(input, init);
+    var ctl = new AbortController();
+    var opts = Object.assign({}, init || {});
+    if (opts.signal) {
+      if (opts.signal.aborted) ctl.abort();
+      else opts.signal.addEventListener("abort", function () { ctl.abort(); });
+    }
+    opts.signal = ctl.signal;
+    var timer = setTimeout(function () { ctl.abort(); }, TIMEOUT);
+    return f(input, opts).then(function (res) { clearTimeout(timer); return res; },
+      function (err) { clearTimeout(timer); throw err; });
+  }
+
+  function notify(event) {
+    var u = summary(currentUser);
+    listeners.slice().forEach(function (cb) {
+      // Run outside Supabase's own callback: calling Supabase from inside it can stall sign-in.
+      setTimeout(function () { try { cb(u, event); } catch (e) { /* a broken listener must not break sign-in */ } }, 0);
+    });
+  }
+
+  function setUser(u, event) {
+    var before = currentUser ? currentUser.id : null;
+    currentUser = u || null;
+    var after = currentUser ? currentUser.id : null;
+    if (before !== after) notify(event || (after ? "SIGNED_IN" : "SIGNED_OUT"));
+  }
+
+  // Removes sign-in leftovers from the address bar (keeping the app's own #route), and reports why a
+  // magic link did not work:
+  // - Supabase adds ?error=...&error_description=... when a link has expired or was already used;
+  // - a ?code=... that is still there after start-up means the link was opened in a different browser
+  //   from the one that asked for it, so it cannot be used here (PKCE sign-in).
+  function tidyAddress(checkCode) {
+    var loc = window.location;
+    if (!loc || typeof URL === "undefined") return null;
+    var found = null;
+    try {
+      var url = new URL(loc.href);
+      var hash = new URLSearchParams((url.hash || "").replace(/^#/, ""));
+      var keys = ["error", "error_code", "error_description"];
+      var inQuery = keys.some(function (k) { return url.searchParams.has(k); });
+      var inHash = keys.some(function (k) { return hash.has(k); });
+      if (inQuery || inHash) {
+        found = "link_expired";
+        keys.forEach(function (k) { url.searchParams.delete(k); });
+        if (inHash) url.hash = "";
+      }
+      if (checkCode && url.searchParams.has("code")) {
+        found = found || "link_other_browser";
+        url.searchParams.delete("code");
+        url.searchParams.delete("sb_flow_id");
+      }
+      if (url.toString() !== loc.href && window.history && window.history.replaceState) {
+        window.history.replaceState(window.history.state, "", url.toString());
+      }
+    } catch (e) { /* old browser: leave the address alone */ }
+    return found;
+  }
+
+  /* ---------- Start-up ---------- */
+
+  // Creates the Supabase client, restores a saved sign-in, and finishes a magic-link sign-in if the page
+  // was opened from one. Safe to call more than once. Resolves to { ok, user, linkError? }.
+  function init() {
+    if (!enabled) return Promise.resolve(fail("disabled"));
+    if (initPromise) return initPromise;
+    var lib = window.supabase;   // from vendor/supabase.js
+    if (!lib || typeof lib.createClient !== "function") return Promise.resolve(fail("library_missing"));
+    initPromise = (async function () {
+      var linkError = tidyAddress(false);
+      client = lib.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+        auth: {
+          flowType: "pkce",            // the magic link comes back as ?code=..., which leaves the app's #routes alone
+          detectSessionInUrl: true,    // finish the sign-in automatically when the page opens from the link
+          persistSession: true,
+          autoRefreshToken: true,
+          storageKey: AUTH_KEY
+        },
+        global: { fetch: timedFetch }
+      });
+      client.auth.onAuthStateChange(function (event, session) { setUser(session && session.user, event); });
+      if (typeof client.auth.initialize === "function") {
+        var started = await client.auth.initialize();
+        if (started && started.error && !linkError) {
+          var c = classify(started.error);
+          linkError = c === "link_other_browser" ? c : (c === "network" || c === "offline" ? c : "link_expired");
+        }
+      }
+      var got = await client.auth.getSession();
+      setUser(got && got.data && got.data.session ? got.data.session.user : null, "INITIAL_SESSION");
+      var leftover = tidyAddress(true);   // after Supabase has used (and removed) any valid ?code=
+      linkError = linkError || leftover;
+      var result = { ok: true, user: summary(currentUser) };
+      if (linkError) result.linkError = fail(linkError).error;
+      if (currentUser && pending && !pushTimer) schedulePush();
+      return result;
+    })().catch(function (e) {
+      initPromise = null; client = null;   // let a later call start again, e.g. once back online
+      return fail(classify(e));
+    });
+    return initPromise;
+  }
+
+  // Wraps every public function: off when disabled, waits for init(), checks sign-in and connection,
+  // and turns anything unexpected into a friendly error instead of throwing.
+  function guarded(body, needs) {
+    needs = needs || {};
+    return function () {
+      var args = arguments;
+      if (!enabled) return Promise.resolve(fail("disabled"));
+      return init().then(function (started) {
+        if (!client) return started && !started.ok ? started : fail("library_missing");
+        if (needs.user && !currentUser) return fail("signed_out");
+        if (needs.network !== false && isOffline()) return fail("offline");
+        return body.apply(null, args);
+      }).catch(function (e) { return fail(classify(e)); });
+    };
+  }
+
+  /* ---------- Sign-in ---------- */
+
+  // Emails a magic link (and, if the email template includes it, a six-digit code).
+  var signIn = guarded(async function (email) {
+    if (!validEmail(email)) return fail("invalid_email");
+    var res = await client.auth.signInWithOtp({
+      email: email.trim(),
+      options: { emailRedirectTo: redirectUrl(), shouldCreateUser: true }
+    });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true };
+  });
+
+  // For the native app, where the link opens in Safari: sign in with the code from the same email.
+  var verifyCode = guarded(async function (email, code) {
+    if (!validEmail(email)) return fail("invalid_email");
+    var token = String(code == null ? "" : code).replace(/\s/g, "");
+    if (!/^\d{6,10}$/.test(token)) return fail("invalid_code");
+    var res = await client.auth.verifyOtp({ email: email.trim(), token: token, type: "email" });
+    if (res && res.error) { var c = classify(res.error); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
+    if (res && res.data && res.data.user) setUser(res.data.user, "SIGNED_IN");
+    return { ok: true, user: summary(currentUser) };
+  });
+
+  // Signs out on this device only. Uploads any waiting progress first. Progress on the device is kept.
+  var signOut = guarded(async function () {
+    if (pending) await flushPush();
+    var res = await client.auth.signOut({ scope: "local" });
+    if (res && res.error) return fail(classify(res.error));
+    setUser(null, "SIGNED_OUT");
+    return { ok: true };
+  }, { network: false });
+
+  function user() {
+    try { return summary(currentUser); } catch (e) { return null; }
+  }
+
+  // Calls cb(user, event) whenever someone signs in or out. Returns a function that stops it.
+  function onChange(cb) {
+    if (typeof cb !== "function") return function () {};
+    listeners.push(cb);
+    return function () { listeners = listeners.filter(function (x) { return x !== cb; }); };
+  }
+
+  /* ---------- Profile and consent ---------- */
+
+  var saveProfile = guarded(async function (p) {
+    p = p || {};
+    if (typeof p.adult_confirmed !== "boolean") return fail("invalid_input");
+    var row = {
+      id: currentUser.id,
+      first_name: clip(p.first_name, 40),
+      nation: clip(p.nation, 20),
+      plans_when: clip(p.plans_when, 40),
+      adult_confirmed: p.adult_confirmed
+    };
+    var res = await client.from("profiles").upsert(row, { onConflict: "id" });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true };
+  }, { user: true });
+
+  // kind: "marketing", "terms" or "privacy". wording: the exact sentence the person agreed to.
+  // To withdraw consent, record the same kind again with granted = false.
+  var recordConsent = guarded(async function (kind, granted, wording) {
+    if (["marketing", "terms", "privacy"].indexOf(kind) < 0 || typeof granted !== "boolean") return fail("invalid_input");
+    var text = clip(wording, 2000);
+    if (!text) return fail("invalid_input");
+    var res = await client.from("consents").insert({ user_id: currentUser.id, kind: kind, granted: granted, wording: text });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true };
+  }, { user: true });
+
+  /* ---------- Progress sync ---------- */
+
+  function markLocalChange() { store(CHANGED_KEY, new Date().toISOString()); }
+
+  function schedulePush() {
+    if (!firstQueuedAt) firstQueuedAt = Date.now();
+    var wait = Math.max(0, Math.min(PUSH_DELAY, firstQueuedAt + PUSH_MAX_WAIT - Date.now()));
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(flushPush, wait);
+  }
+
+  async function uploadNow(state) {
+    try {
+      var started = await init();
+      if (!client) return started && !started.ok ? started : fail("library_missing");
+      if (!currentUser) return fail("signed_out");
+      if (isOffline()) return fail("offline");
+      var res = await client.from("progress")
+        .upsert({ user_id: currentUser.id, state: state, client_version: typeof state.v === "number" ? state.v : null }, { onConflict: "user_id" })
+        .select("updated_at")
+        .single();
+      if (res && res.error) return fail(classify(res.error));
+      return { ok: true, updated_at: res && res.data ? res.data.updated_at : null };
+    } catch (e) {
+      return fail(classify(e));
+    }
+  }
+
+  // Sends whatever is waiting now, instead of after the 3-second pause.
+  async function flushPush() {
+    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = 0;
+    var job = pending; pending = null;
+    if (!job) return { ok: true };
+    var result = await uploadNow(job.state);
+    // No connection: keep the latest copy and try again when the device is back online.
+    if (!result.ok && (result.error.code === "offline" || result.error.code === "network") && !pending) {
+      pending = { state: job.state, waiters: [] };
+    }
+    job.waiters.forEach(function (resolve) { resolve(result); });
+    return result;
+  }
+
+  // Call this every time the app saves (from save()). Uploads after 3 quiet seconds. Resolves when the
+  // upload has happened (or failed), with { ok, updated_at } or a friendly error.
+  function pushProgress(stateObj) {
+    if (!enabled) return Promise.resolve(fail("disabled"));
+    var state;
+    try { state = cleanState(stateObj); } catch (e) { return Promise.resolve(fail("invalid_input")); }
+    if (!state || typeof state !== "object" || Array.isArray(state)) return Promise.resolve(fail("invalid_input"));
+    markLocalChange();
+    return new Promise(function (resolve) {
+      if (!pending) pending = { state: null, waiters: [] };
+      pending.state = state;
+      pending.waiters.push(resolve);
+      schedulePush();
+    });
+  }
+
+  // The copy saved in the account: { ok: true, state, updated_at }. state is null if there is none yet.
+  var pullProgress = guarded(async function () {
+    var res = await client.from("progress").select("state, updated_at").eq("user_id", currentUser.id).maybeSingle();
+    if (res && res.error) return fail(classify(res.error));
+    var row = res && res.data;
+    return { ok: true, state: row ? row.state : null, updated_at: row ? row.updated_at : null };
+  }, { user: true });
+
+  function keepBackup(state, from) {
+    return store(BACKUP_KEY, JSON.stringify({
+      saved_at: new Date().toISOString(),
+      from: from,   // "this device" or "account"
+      note: "This copy lost a merge when signing in. It is kept so nothing is lost.",
+      state: state
+    }));
+  }
+
+  // Run after someone signs in (and at start-up while signed in). Decides which copy to use:
+  // - nothing in the account yet: upload this device's copy;
+  // - the account copy is newer: use it, and keep this device's copy under "trialrun.v1.backup";
+  // - this device's copy is newer: upload it, and keep the account copy under "trialrun.v1.backup".
+  // Resolves to { ok: true, source: "local" | "server" | "same" | "none", state, backup }.
+  // When source is "server", the app should replace its state with result.state and save it.
+  // On any error the app should simply carry on with its own copy.
+  // options.localUpdatedAt can override when this device's copy last changed (ISO date).
+  var mergeOnFirstSignIn = guarded(async function (localState, options) {
+    var remote = await pullProgress();
+    if (!remote.ok) return remote;
+    var local = null;
+    if (localState) { try { local = cleanState(localState); } catch (e) { return fail("invalid_input"); } }
+
+    if (!remote.state) {
+      if (!local) return { ok: true, source: "none", state: null, backup: false };
+      pending = { state: local, waiters: pending ? pending.waiters : [] };
+      var up = await flushPush();
+      if (!up.ok) return up;
+      return { ok: true, source: "local", state: localState, backup: false };
+    }
+    if (!local) return { ok: true, source: "server", state: remote.state, updated_at: remote.updated_at, backup: false };
+    if (stable(local) === stable(cleanState(remote.state))) return { ok: true, source: "same", state: localState, backup: false };
+
+    var localAt = (options && options.localUpdatedAt) || read(CHANGED_KEY);
+    var serverAt = Date.parse(remote.updated_at);
+    var serverNewer = !localAt || isNaN(Date.parse(localAt)) || (!isNaN(serverAt) && serverAt > Date.parse(localAt));
+
+    if (serverNewer) {
+      // Keep the device copy (including anything not uploaded, such as hand-over links) before replacing it.
+      if (!keepBackup(localState, "this device")) return fail("storage_full");
+      return { ok: true, source: "server", state: remote.state, updated_at: remote.updated_at, backup: true };
+    }
+    if (!keepBackup(remote.state, "account")) return fail("storage_full");
+    pending = { state: local, waiters: pending ? pending.waiters : [] };
+    var pushed = await flushPush();
+    if (!pushed.ok) return pushed;
+    return { ok: true, source: "local", state: localState, backup: true };
+  }, { user: true });
+
+  /* ---------- Households ---------- */
+
+  // Creates a household with the caller as its owner. Resolves to { ok, household_id }.
+  var createHousehold = guarded(async function (name, displayName) {
+    var res = await client.rpc("create_household", { p_name: clip(name, 60) || "Our household", p_display_name: clip(displayName, 40) });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, household_id: res.data };
+  }, { user: true });
+
+  // Makes a single-use invite code (valid 7 days) for the household the caller owns.
+  // Resolves to { ok, code, expires_at, link }. The link opens the app with #join=CODE.
+  var createInvite = guarded(async function (householdId) {
+    var hid = householdId;
+    if (!hid) {
+      var mine = await client.from("household_members").select("household_id")
+        .eq("user_id", currentUser.id).eq("role", "owner").order("joined_at", { ascending: true }).limit(1);
+      if (mine && mine.error) return fail(classify(mine.error));
+      hid = mine && mine.data && mine.data[0] ? mine.data[0].household_id : null;
+      if (!hid) return fail("not_household_owner");
+    }
+    var res = await client.from("household_invites").insert({ household_id: hid }).select("code, expires_at").single();
+    if (res && res.error) {
+      var c = classify(res.error);
+      return fail(c === "not_allowed" ? "not_household_owner" : c);
+    }
+    return { ok: true, code: res.data.code, expires_at: res.data.expires_at, link: siteBase() + "#join=" + res.data.code };
+  }, { user: true });
+
+  // Joins a household with an invite code. Resolves to { ok, household_id, name }.
+  var acceptInvite = guarded(async function (code, displayName) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return fail("invite_invalid");
+    var res = await client.rpc("accept_invite", { code: c, p_display_name: clip(displayName, 40) });
+    if (res && res.error) return fail(classify(res.error));
+    var row = Array.isArray(res.data) ? res.data[0] : res.data;
+    if (!row) return fail("invite_invalid");
+    return { ok: true, household_id: row.household_id, name: row.household_name };
+  }, { user: true });
+
+  // Lists the caller's households and their members.
+  // Resolves to { ok, household, households }: household is the first one (or null), and each is
+  // { id, name, my_role, members: [{ user_id, display_name, role, joined_at, is_me }] }.
+  var listHousehold = guarded(async function () {
+    var res = await client.from("household_members")
+      .select("household_id, user_id, role, display_name, joined_at, households(name)")
+      .order("joined_at", { ascending: true });
+    if (res && res.error) return fail(classify(res.error));
+    var byId = {}, order = [];
+    (res.data || []).forEach(function (m) {
+      var h = byId[m.household_id];
+      if (!h) {
+        h = byId[m.household_id] = { id: m.household_id, name: m.households ? m.households.name : null, my_role: null, members: [] };
+        order.push(h);
+      }
+      var me = m.user_id === currentUser.id;
+      if (me) h.my_role = m.role;
+      h.members.push({ user_id: m.user_id, display_name: m.display_name, role: m.role, joined_at: m.joined_at, is_me: me });
+    });
+    var mineOnly = order.filter(function (h) { return h.my_role; });
+    return { ok: true, household: mineOnly[0] || null, households: mineOnly };
+  }, { user: true });
+
+  /* ---------- Certificates ---------- */
+
+  // Records a pass certificate. parts: small summary, e.g. { mc: 42, hz: 31, rd: 9 }.
+  // Resolves to { ok, code, link }. Print the code (and a QR code of the link) on the certificate.
+  var issueCertificate = guarded(async function (details) {
+    details = details || {};
+    var first = clip(details.first_name, 40);
+    if (!first) return fail("name_required");
+    var res = await client.rpc("issue_certificate", { p_first_name: first, p_nation: clip(details.nation, 20), p_parts: details.parts || {} });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, code: res.data, link: siteBase() + "#verify=" + res.data };
+  }, { user: true });
+
+  // Checks a certificate code. Works without signing in.
+  // Resolves to { ok, valid, first_initial, nation, issued_at }.
+  var verifyCertificate = guarded(async function (code) {
+    var c = normaliseCode(code);
+    if (!c) return { ok: true, valid: false, first_initial: null, nation: null, issued_at: null };
+    var res = await client.rpc("verify_certificate", { code: c });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    return { ok: true, valid: row.valid === true, first_initial: row.first_initial || null, nation: row.nation || null, issued_at: row.issued_at || null };
+  });
+
+  /* ---------- Right to erasure ---------- */
+
+  // Deletes the account and everything stored online about it, then signs out on this device.
+  // Progress saved on this device is NOT touched: ask the person whether to clear that too.
+  var deleteAccount = guarded(async function () {
+    clearTimeout(pushTimer); pushTimer = null; firstQueuedAt = 0;
+    var dropped = pending; pending = null;
+    if (dropped) dropped.waiters.forEach(function (resolve) { resolve(fail("signed_out")); });
+    var res = await client.rpc("delete_my_account");
+    if (res && res.error) return fail(classify(res.error));
+    try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* the account is already gone */ }
+    forget(CHANGED_KEY);
+    setUser(null, "SIGNED_OUT");
+    return { ok: true };
+  }, { user: true });
+
+  /* ---------- Upload waiting progress at the right moments ---------- */
+  if (enabled && typeof window.addEventListener === "function") {
+    window.addEventListener("online", function () { if (pending) flushPush(); });
+    window.addEventListener("pagehide", function () { if (pending) flushPush(); });
+    var doc = window.document;
+    if (doc && typeof doc.addEventListener === "function") {
+      doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "hidden" && pending) flushPush(); });
+    }
+  }
+
+  window.TRCloud = {
+    enabled: enabled,
+    init: init,
+    signIn: signIn,
+    verifyCode: verifyCode,
+    signOut: signOut,
+    user: user,
+    onChange: onChange,
+    saveProfile: saveProfile,
+    recordConsent: recordConsent,
+    pushProgress: pushProgress,
+    pullProgress: pullProgress,
+    mergeOnFirstSignIn: mergeOnFirstSignIn,
+    createHousehold: createHousehold,
+    createInvite: createInvite,
+    acceptInvite: acceptInvite,
+    listHousehold: listHousehold,
+    issueCertificate: issueCertificate,
+    verifyCertificate: verifyCertificate,
+    deleteAccount: deleteAccount
+  };
+})();

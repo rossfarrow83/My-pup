@@ -1,0 +1,34 @@
+# Cloudflare Worker for Trial Run's "Ask about your puppy".
+# No secrets in this file. The Anthropic key is a Worker secret:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+name = "trial-run-ask"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Keep console logs (one JSON line per question: question text, place, safety flag, model, tokens, latency;
+# never the IP address) for a few days in the Cloudflare dashboard under Workers > trial-run-ask > Logs.
+[observability]
+enabled = true
+
+[vars]
+# Browser origins allowed to call the Worker (comma-separated, no trailing slash).
+# Add "capacitor://localhost" if the iOS app should use Ask too.
+ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
+# Questions per visitor per hour.
+RATE_LIMIT_PER_HOUR = "20"
+# Claude effort: "medium" (default) or "low". See README.
+EFFORT = "medium"
+
+# Per-visitor hourly counter. Create it with:
+#   npx wrangler kv namespace create RATE_LIMIT
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# Optional, off by default: also write each log line to Workers Analytics Engine so it can be queried with SQL.
+# Uncomment to turn on. Nothing else needs to change.
+# [[analytics_engine_datasets]]
+# binding = "ASK_ANALYTICS"
+# dataset = "trial_run_ask"
