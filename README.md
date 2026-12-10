@@ -14,6 +14,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `capacitor.config.json`, `ios/` | Wraps the same web app as a native iOS app you open in Xcode |
 | `scripts/build-ios.sh`, `.github/workflows/ios.yml` | Builds the iOS app from the command line, on your Mac or on GitHub |
 | `tests/smoke.js` | A browser click-through of the whole app |
+| `tests/road.js` | The first run, the Road, lesson cards, skills, the growing puppy, the share card and media sections |
 
 ## Run it on your computer
 
@@ -82,6 +83,14 @@ npm run android
 ## Tests
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
+
+## The road to your P-plate
+
+New visitors (nothing saved in the browser) get a short first run: name the puppy (a name is suggested; it can be skipped), pick one of four looks, and the puppy appears in its room. A few seconds later it needs a wee: drag it to the garden door, or tap the door. That earns the first points and a small paw burst, then "Save your puppy" opens the account card when accounts are switched on, or carries on. People with saved progress never see it; **Replay the intro** is on the Me tab.
+
+The **Road** is the main screen: ten stops from choosing a dog to the P-plate, each made of things that already exist in the app (lessons, games, the trial, the three test parts, the certificate). `STOPS` and `ITEMS` in `www/index.html` hold the mapping. Stops show as done, next, in progress or coming up. Later stops can be opened and used at any time, with a "Do the next step first" nudge; the test and certificate rules are still the real gate. The **Next step** button always goes to the first unfinished thing. When everything is passed, the L-plate on the last stop flips over to a P-plate.
+
+Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy** (the room, the trial and the games), **Learn** (lessons, practice, rules, the AI box) and **Me** (puppy name and look, plate progress, household, account, settings, replay and reset). Old links keep working: `#match`, `#trial`, `#learn`, `#test`, `#pass`, `#take=` and `#invite=`; `#home` opens the Road.
 
 ## Saved progress
 

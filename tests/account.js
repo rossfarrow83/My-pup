@@ -53,13 +53,16 @@ const STUB = `(function () {
   await p.goto(URL + '#learn');
   check(await p.locator('#ask-box').count() === 0, 'no AI question box while the AI service is off');
   await p.goto(URL + '#invite=ABCD1234');
-  check(await p.evaluate(() => location.hash) === '#home' && await p.locator('#view h1').count() === 1, 'invite link with accounts off just opens Home');
+  check(await p.evaluate(() => location.hash) === '#road' && await p.locator('#view h1').count() === 1, 'invite link with accounts off just opens the Road');
   await p.context().close();
 
   // 2. Accounts on (stand-in service)
   p = await mk(true);
   await p.goto(URL);
-  check(await p.locator('#acct').count() === 1, 'account card shows when accounts are on');
+  // The first run's "Save your puppy" opens the account card when accounts are on
+  await p.click('button[data-act="obname"]'); await p.click('button[data-look="0"]'); await p.click('button[data-act="obdoor"]');
+  await p.click('button[data-act="obsave"]');
+  check(await p.evaluate(() => S.view) === 'me' && await p.locator('#acct').count() === 1, 'account card shows when accounts are on (Me tab, reached from "Save your puppy")');
   await p.fill('#acct-email', 'nope');
   await p.click('button[data-act="asend"]');
   check(/does not look right/.test(await p.textContent('#acct-msg')), 'bad email gets a plain message');
@@ -85,7 +88,7 @@ const STUB = `(function () {
   await p.evaluate(() => { location.hash = '#invite=XYZ98765'; });
   await p.waitForFunction(() => /joined The Smiths/.test((document.querySelector('#acct-msg') || {}).textContent || ''));
   check((await p.evaluate(() => window.__cloudLog)).includes('accept:XYZ98765'), 'invite link joins the household');
-  check(await p.evaluate(() => location.hash) === '#home', 'invite code is removed from the address');
+  check(await p.evaluate(() => location.hash) === '#me', 'invite code is removed from the address');
   // certificate: force a passed state, then issue a code
   await p.evaluate(() => {
     S.breed = BREEDS[0].id; S.name = 'Sam Lee'; S.trial.status = 'done';
@@ -100,7 +103,7 @@ const STUB = `(function () {
     check(/TRC-7K2P-9QXM/.test(await p.textContent('.certqr')), 'certificate shows the check code and a QR code');
   } else errs.push('could not force a passed state for the certificate test');
   // delete account
-  await p.evaluate(() => go('home'));
+  await p.evaluate(() => go('me'));
   await p.click('button[data-act="adelete"]');
   await p.waitForSelector('#acct-email');
   check(await p.evaluate(() => S.certOnline === null) && /Account deleted/.test(await p.textContent('#acct-msg')), 'deleting the account signs out and forgets the certificate code');

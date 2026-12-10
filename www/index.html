@@ -215,6 +215,84 @@ details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
 details > summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 h2:focus { outline: none; }
+h1:focus, h3:focus { outline: none; }
+/* ---------- The road to your P-plate: slim top bar, four tabs, first run, road, stops ---------- */
+header.top { padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 6px; gap: 10px; }
+header.top .brand b { font-size: 18px; }
+header.top .brand span { font-size: 12px; }
+.mark { width: 36px; height: 36px; flex: none; display: block; }
+.mark svg, .flip svg { display: block; width: 100%; height: 100%; }
+nav.tabs { grid-template-columns: repeat(4, 1fr); }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; padding: 6px 2px; min-height: 52px; }
+.tab svg { width: 24px; height: 24px; display: block; }
+#app.intro nav.tabs, #app.intro header.top .xp { display: none; }
+/* Plate flip: the L-plate turns over to show the P-plate */
+.flip { width: 64px; height: 64px; perspective: 420px; flex: none; }
+.flip-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.3, 1.35, .5, 1); }
+.flip.on .flip-in { transform: rotateY(180deg); }
+.flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip .back { transform: rotateY(180deg); }
+.flip.big { width: 132px; height: 132px; }
+/* First run */
+.intro-wrap { display: flex; flex-direction: column; gap: 14px; }
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.look { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 8px 6px 10px; cursor: pointer; min-height: 120px; }
+.look svg { display: block; width: 100%; max-width: 130px; height: auto; margin: 0 auto 4px; }
+.look:focus-visible, .stop-btn:focus-visible, .door:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.look[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
+.scene.ob { height: 230px; }
+.door { position: absolute; right: 3%; bottom: 10px; font: inherit; font-size: 12px; font-weight: 800; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px 6px; cursor: pointer; z-index: 2; }
+.door svg { display: block; width: 44px; height: 35px; margin: 0 auto 2px; }
+.door.hot { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.scene .dog.drag { transition: none; z-index: 3; cursor: grabbing; }
+.dog.pop svg { animation: pop .5s ease-out; }
+.coach { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 10px 12px; font-weight: 700; }
+.coach .small { color: inherit; opacity: .85; font-weight: 400; }
+.need svg { animation: fidget .7s ease-in-out infinite; }
+.burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.burst i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; animation: burst 1s ease-out forwards; }
+.burst i.paw { width: 18px; height: 16px; border-radius: 50% 50% 45% 45%; }
+.toast { position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.toast[hidden] { display: none; }
+.xpchip { display: inline-block; background: var(--sun); color: #17201B; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+/* Road */
+.road-head { display: flex; gap: 12px; align-items: center; }
+.road { position: relative; list-style: none; margin: 0; padding: 4px 0 8px; }
+.road > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stop { position: relative; height: 92px; }
+.stop.end { height: 150px; }
+.stop-btn { position: absolute; inset: 4px 0; display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0 6px; border-radius: 14px; }
+.stop.r .stop-btn { flex-direction: row-reverse; text-align: right; }
+.pin { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 22px; border: 3px solid var(--ink); background: var(--surface); color: var(--ink); position: relative; z-index: 1; }
+.pin svg { width: 26px; height: 26px; }
+.s-done .pin { background: var(--green); color: var(--on-green); border-color: var(--green); }
+.s-part .pin { border-color: var(--green); }
+.s-next .pin { border-color: var(--red); box-shadow: 0 0 0 6px var(--red-soft); }
+.s-locked .pin { color: var(--muted); border-color: var(--line); border-style: dashed; }
+.stop-lab { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; min-width: 0; max-width: 64%; position: relative; z-index: 1; }
+.stop-lab b { display: block; font-family: var(--display); font-size: 16px; line-height: 1.15; }
+.stop-lab span { display: block; font-size: 12px; color: var(--muted); }
+.s-next .stop-lab { border-color: var(--red); }
+.s-locked .stop-lab b { color: var(--muted); }
+.nextbar { position: sticky; bottom: -24px; margin: 0 -16px -24px; padding: 10px 16px calc(14px); background: linear-gradient(transparent, var(--paper) 30%); z-index: 4; }
+.nextbar .btn { width: 100%; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.items li { display: flex; align-items: center; gap: 10px; }
+.items li .grow { flex: 1; min-width: 0; }
+.items .btn { min-height: 44px; padding: 8px 12px; }
+.road-bed { stroke: #9AA69F; stroke-width: 30; fill: none; stroke-linecap: round; }
+.road-done { stroke: var(--green); stroke-opacity: .45; stroke-width: 30; fill: none; stroke-linecap: round; }
+.road-line { stroke: #FFFFFF; stroke-width: 2.5; stroke-dasharray: 10 12; fill: none; }
+:root[data-theme="dark"] .road-bed { stroke: #3B4741; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .road-bed { stroke: #3B4741; } }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes burst { 0% { transform: translate(0, 0) scale(.6); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .flip-in { transition: none; }
+  .dog.pop svg, .need svg { animation: none; }
+  .burst { display: none; }
+  .scene .dog { transition: none; }
+}
 </style>
 <script src="config.js"></script>
 <script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
@@ -230,6 +308,7 @@ h2:focus { outline: none; }
   <main id="view" tabindex="-1"></main>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 const track = (name, props) => { try { window.TRTelemetry && TRTelemetry.track(name, props); } catch (e) { /* analytics must never break the app */ } };
 "use strict";
@@ -603,15 +682,54 @@ const OBJECTS = [
   { id: "toy", label: "Chew toy", hz: false, x: 35.5, y: 80, why: "Something the puppy is allowed to chew." }
 ];
 const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["Maya", 150], ["Sam", 95], ["Ewa", 60]];
+/* ---------- The road to your P-plate: puppy looks, stops and marks ---------- */
+const LOOKS = [
+  { id: "golden", name: "Golden, floppy ears", coat: "#E3C078", ear: "drop" },
+  { id: "choc", name: "Chocolate, floppy ears", coat: "#8A4B2A", ear: "drop" },
+  { id: "bw", name: "Black and white, folded ears", coat: "#3A3A3A", ear: "rose", patch: true },
+  { id: "fawn", name: "Fawn, pointed ears", coat: "#C8A27A", ear: "bat" }
+];
+const PUP_NAMES = ["Biscuit", "Pickle", "Maple", "Bramble", "Olive", "Pepper", "Scout", "Hazel", "Juniper", "Toffee"];
+/* Ten stops. Each item is something that already exists in the app; a stop is done when all its items are. */
+const STOPS = [
+  { id: 1, t: "Choose your dog", d: "Seven questions about your life, then a shortlist of breeds whose needs you can meet. Two short lessons on timing and choosing well.", items: ["match", "l1", "l2"] },
+  { id: 2, t: "Bringing them home", d: "Where to get a puppy safely and legally, and the warning signs in an advert.", items: ["l3", "ad"] },
+  { id: 3, t: "Feeding and toilet", d: "What a puppy can and cannot eat, and the first toilet trip.", items: ["wee", "l6", "snack"] },
+  { id: 4, t: "Sleep and the first night", d: "The first nights, toilet training and teaching a puppy that being alone is safe.", items: ["l5"] },
+  { id: 5, t: "Play, training and walks", d: "How puppies learn, what a day needs, and two games: catch the sit and a short walk.", items: ["l8", "l10", "sit", "walk"] },
+  { id: 6, t: "Health and safety", d: "Vets and vaccines, reading your dog, when to phone the vet, and the long view.", items: ["l7", "l9", "l11", "l12"] },
+  { id: 7, t: "The law where you live", d: "Your legal duties as an owner, and the rules for where you live.", items: ["place", "l4"] },
+  { id: 8, t: "The trial", d: "Look after a simulated puppy: three fast days, or a live trial on the real clock.", items: ["trial"] },
+  { id: 9, t: "The test", d: "Three parts, modelled on the driving theory test: theory questions, spot the hazards, and reading your dog.", items: ["mc", "hz", "rd"] },
+  { id: 10, t: "Your P-plate", d: "Your prepared buyer record, to show a breeder or rescue.", items: ["cert"] }
+];
+/* The mark: an L-plate that flips over to a P-plate (Paw Permit concept 2, drawn square). */
+const PLATE_BOX = "M16 8H50A10 10 0 0 1 60 18V52A10 10 0 0 1 50 62H16A10 10 0 0 1 6 52V18A10 10 0 0 1 16 8Z";
+const PLATE_L = "M17 18H27V38H41V48H17Z";
+const PLATE_P = "M21.5 19H32.38A11.2 11.2 0 0 1 32.38 41.4H32V51H21.5ZM32 27.4V33H32.38A2.8 2.8 0 0 0 32.38 27.4Z";
+const plateSvg = (k, label) => `<svg viewBox="3 5 60 60" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><path d="${PLATE_BOX}" fill="#FFFFFF" stroke="#17201B" stroke-width="5"/><path d="${k === "P" ? PLATE_P : PLATE_L}" fill="${k === "P" ? "#2F6B4F" : "#C8202F"}" fill-rule="evenodd"/></svg>`;
+const flipHtml = (on, cls, label) => `<div class="flip ${cls || ""} ${on ? "on" : ""}" role="img" aria-label="${label || (on ? "P-plate: passed" : "L-plate: learner owner")}"><div class="flip-in"><div class="face front">${plateSvg("L")}</div><div class="face back">${plateSvg("P")}</div></div></div>`;
+const TAB_ICONS = {
+  road: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22 C8 16 16 15 16 10 S10 4 10 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>`,
+  trial: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.2" fill="currentColor"/><ellipse cx="5.6" cy="10" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="9.4" cy="6.2" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="14.6" cy="6.2" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="18.4" cy="10" rx="2" ry="2.6" fill="currentColor"/></svg>`,
+  learn: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 C6 4.5 9 4.8 12 6.5 C15 4.8 18 4.5 21 5.5 V19 C18 18 15 18.3 12 20 C9 18.3 6 18 3 19 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M12 6.5 V20" stroke="currentColor" stroke-width="2"/></svg>`,
+  me: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21 C5 15.5 19 15.5 20 21" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+};
+const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
 
 /* ---------- State ---------- */
 const KEY = "trialrun.v1";
 const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {}, mode: "quick", live: null, abs: 0 });
 /* A live trial's own state, kept inside S.trial.live. Moments hold only ids, times and outcomes; their wording comes from MOMENTS. */
 const LIVE_DEF = () => ({ id: "", days: 3, start: 0, end: 0, h0: 0, last: 0, quiet: { from: 23, to: 7 }, cover: { morning: 0, day: 0, evening: 0, night: 0 }, moments: [], diary: [], queue: [], seen: [], sums: [], seenSum: 0, ds: {}, rem: { native: "off", web: "off", inexact: false }, ended: null });
-const DEF = () => ({ v: 1, view: "home", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
+const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
   nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, daily: { day: null, q: null, o: null, picked: null, last: null, streak: 0, best: 0 }, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 },
-  liveSetup: { mode: "quick", days: 3, from: 23, to: 7, cover: { morning: 0, day: 0, evening: 0, night: 0 }, remNative: "off", remWeb: "off" } });
+  liveSetup: { mode: "quick", days: 3, from: 23, to: 7, cover: { morning: 0, day: 0, evening: 0, night: 0 }, remNative: "off", remWeb: "off" },
+  /* The road to your P-plate (v2 fields). look -1 means "draw the breed's own coat", as before the first run existed. */
+  ver: 2, pup: { name: "", look: -1 }, onboard: { done: false, step: "name", t0: 0, first: 0, wee: false, replay: false, sug: "" },
+  road: { done: {}, trialDone: false, place: false, flipSeen: false, seeded: false }, stop: null,
+  best: { sit: -1, walk: -1, toilets: 0, feeds: 0, acc: null, nightOk: 0, nightClean: false, nightLive: false } });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -639,6 +757,15 @@ function migrate(d) {
   if (o.trial.mode !== "live") o.trial.mode = "quick";
   else if (!o.trial.live || !Array.isArray(o.trial.live.moments) || !(o.trial.live.end > 0) || !o.trial.live.quiet) o.trial = newTrial();
   else o.trial.live = merge(LIVE_DEF(), o.trial.live);
+  /* The road (v2): people who saved before the first run existed never see it; Home is now the Road. */
+  if (!d || !d.onboard) { o.onboard.done = true; o.onboard.step = "done"; }
+  if (o.view === "home") o.view = "road";
+  if (o.view === "intro" && o.onboard.done && !o.onboard.replay) o.view = "road";
+  if (o.trial.status === "done") { o.road.trialDone = true; bestFromTrial(o.best, o.trial); }
+  if (!(Number.isInteger(o.pup.look) && o.pup.look >= -1 && o.pup.look < LOOKS.length)) o.pup.look = -1;
+  if (typeof o.pup.name !== "string") o.pup.name = ""; o.pup.name = o.pup.name.slice(0, 20);
+  if (!o.road.done || typeof o.road.done !== "object") o.road.done = {};
+  o.ver = 2;
   return o;
 }
 let S = DEF();
@@ -713,7 +840,7 @@ function puppy(b, mood) {
     : mood === "asleep" ? "" : line("M53 78 L67 78");
   const label = { happy: "relaxed", needy: "needs something", asleep: "asleep", away: "head turned away", lick: "licking its lips", yawn: "yawning", whale: "stiff, whites of the eyes showing", stiff: "still and tense", hyper: "overexcited", growl: "growling, teeth showing" }[mood];
   const turn = mood === "away" ? ` transform="rotate(-11 60 60)"` : "";
-  return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.name)} puppy, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/><ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
+  return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.label || b.name + " puppy")}, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/>${b.patch ? `<path d="M55 24 Q60 20 65 24 L63 62 L57 62 Z" fill="#F6EFE6"/>` : ""}<ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
 }
 
 /* ---------- Daily check-in ---------- */
@@ -809,7 +936,7 @@ function handHtml() {
 function vTake() {
   const d = incoming;
   if (d === undefined) return `<h2>Opening the hand-over link…</h2>`;
-  if (!d) return `<h2>Hand-over link</h2><div class="alert"><p>This hand-over link could not be read. Ask for a fresh one.</p></div><button class="btn" data-go="home">Go to the start</button>`;
+  if (!d) return `<h2>Hand-over link</h2><div class="alert"><p>This hand-over link could not be read. Ask for a fresh one.</p></div><button class="btn" data-go="road">Go to the start</button>`;
   const b = BREEDS.find((x) => x.id === d.breed), mine = S.trial.status === "running";
   return `<h2>Your turn with the puppy</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p><b>${esc(d.people[d.from] || "Someone")}</b> has handed you the ${esc(b.name)} puppy. It is day ${d.trial.day}, ${hh(d.trial.hour)}.</p></div>
     <div class="card"><h3>Who are you?</h3><div class="seg">${d.people.map((n, i) => `<button class="btn opt ${i === (incoming.pick != null ? incoming.pick : d.to) ? "sel" : ""}" data-takeas="${i}">${esc(n)}</button>`).join("")}</div></div>
@@ -830,20 +957,26 @@ function takeOver() {
 
 /* ---------- Whole-body dog, room scene and drag tray ---------- */
 function dogBody(b, pose) {
-  const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie";
+  const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie", cream = "#F6EFE6";
+  /* Optional extras from the chosen look and accessories: a white blaze and chest, a collar, a bandana. */
+  const extras = (b.patch ? `<ellipse cx="113" cy="33" rx="4" ry="9" fill="${cream}"/><ellipse cx="104" cy="62" rx="9" ry="7" fill="${cream}"/>` : "")
+    + (b.bandana ? `<path d="M95 55 L119 61 L104 77 Z" fill="${b.bandana}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>` : "")
+    + (b.collar ? `<path d="M95 54 Q105 64 120 60" stroke="${b.collar}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="106" cy="63" r="2.6" fill="#F2C230"/>` : "");
   const ear = b.ear === "bat" ? `<path d="M104 34 L100 10 L118 28 Z" fill="${c}"/><path d="M106 30 L104 16 L114 27 Z" fill="${dk}"/>`
     : b.ear === "rose" ? `<path d="M102 36 Q96 22 114 28 Z" fill="${c}"/><path d="M102 36 Q96 22 114 28 Z" fill="${dk}"/>`
     : `<ellipse cx="104" cy="48" rx="7" ry="15" fill="${c}" transform="rotate(14 104 48)"/><ellipse cx="104" cy="48" rx="7" ry="15" fill="${dk}" transform="rotate(14 104 48)"/>`;
-  const head = (hx, hy) => `<g transform="translate(${hx} ${hy})"><circle cx="112" cy="44" r="19" fill="${c}"/><ellipse cx="127" cy="52" rx="11" ry="8" fill="#F6EFE6"/><circle cx="136" cy="49" r="4" fill="#1B1B1B"/>${eyeShut ? `<path d="M113 41 Q117 45 121 41" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<circle cx="118" cy="40" r="3.6" fill="#1B1B1B"/><circle cx="119.2" cy="38.8" r="1.1" fill="#fff"/>`}${pose === "happy" || pose === "bow" ? `<path d="M124 58 Q129 62 134 58" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${ear}</g>`;
+  const head = (hx, hy) => `<g transform="translate(${hx} ${hy})"><circle cx="112" cy="44" r="19" fill="${c}"/><ellipse cx="127" cy="52" rx="11" ry="8" fill="#F6EFE6"/><circle cx="136" cy="49" r="4" fill="#1B1B1B"/>${eyeShut ? `<path d="M113 41 Q117 45 121 41" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<circle cx="118" cy="40" r="3.6" fill="#1B1B1B"/><circle cx="119.2" cy="38.8" r="1.1" fill="#fff"/>`}${pose === "happy" || pose === "bow" || pose === "paw" ? `<path d="M124 58 Q129 62 134 58" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${ear}${extras}</g>`;
   const leg = (x, y, h, cls) => `<rect class="${cls || ""}" x="${x}" y="${y}" width="9" height="${h}" rx="4.5" fill="${c}"/>`;
   const tail = (x, y, up) => `<path class="tail" d="M${x} ${y} Q${x - 14} ${y - (up ? 22 : 4)} ${x - 18} ${y - (up ? 30 : -6)}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   let body;
   if (pose === "lie") body = `${tail(40, 92, false)}<ellipse cx="74" cy="92" rx="38" ry="15" fill="${c}"/>${leg(96, 98, 10)}${leg(106, 99, 9)}${head(-4, 40)}`;
+  else if (pose === "down") body = `${tail(40, 92, false)}<ellipse cx="74" cy="92" rx="38" ry="15" fill="${c}"/><rect x="96" y="98" width="24" height="9" rx="4.5" fill="${c}"/><rect x="100" y="101" width="24" height="8" rx="4" fill="${c}"/>${head(-6, 30)}`;
+  else if (pose === "paw") body = `${tail(42, 96, false)}<ellipse cx="66" cy="86" rx="26" ry="20" fill="${c}"/><ellipse cx="84" cy="70" rx="20" ry="22" fill="${c}"/>${leg(88, 80, 30)}<rect x="100" y="70" width="9" height="28" rx="4.5" fill="${c}" transform="rotate(-62 104 74)"/><ellipse cx="56" cy="102" rx="16" ry="8" fill="${c}"/>${head(-10, 4)}`;
   else if (pose === "sit") body = `${tail(42, 96, false)}<ellipse cx="66" cy="86" rx="26" ry="20" fill="${c}"/><ellipse cx="84" cy="70" rx="20" ry="22" fill="${c}"/>${leg(88, 80, 30)}${leg(98, 80, 30)}<ellipse cx="56" cy="102" rx="16" ry="8" fill="${c}"/>${head(-10, 4)}`;
   else if (pose === "bow") body = `${tail(40, 58, true)}<ellipse cx="72" cy="74" rx="36" ry="18" fill="${c}" transform="rotate(14 72 74)"/>${leg(44, 70, 40)}${leg(54, 70, 38)}<rect x="88" y="100" width="34" height="9" rx="4.5" fill="${c}"/>${head(0, 42)}`;
   else body = `${tail(40, 64, true)}<ellipse cx="72" cy="72" rx="36" ry="19" fill="${c}"/>${leg(44, 80, 30, "leg-a")}${leg(55, 80, 30, "leg-b")}${leg(88, 80, 30, "leg-b")}${leg(99, 80, 30, "leg-a")}${head(0, pose === "sniff" ? 34 : 6)}`;
-  const label = { stand: "standing", walk: "walking", sit: "sitting", lie: "lying down asleep", bow: "in a play bow", sniff: "sniffing the ground", happy: "standing, happy" }[pose] || "standing";
-  return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.name)} puppy, ${label}">${body}</svg>`;
+  const label = { stand: "standing", walk: "walking", sit: "sitting", lie: "lying down asleep", bow: "in a play bow", sniff: "sniffing the ground", happy: "standing, happy", down: "lying down, watching", paw: "sitting, offering a paw" }[pose] || "standing";
+  return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.label || b.name + " puppy")}, ${label}">${body}</svg>`;
 }
 const ICONS = {
   feed: `<svg viewBox="0 0 40 32"><path d="M4 14 H36 L32 28 H8 Z" fill="#C9772B"/><ellipse cx="20" cy="14" rx="16" ry="4" fill="#7A4A1E"/></svg>`,
@@ -869,7 +1002,7 @@ function sceneHtml() {
   const bubble = mood === "asleep" ? "z z" : t.m.toilet < 30 ? "Toilet!" : t.m.food < 30 ? "Hungry" : mood === "needy" ? "!" : "";
   const mess = t.mess && absHour(t) < t.mess.until ? `<span class="mess" style="left:${t.mess.kind === "puddle" ? 64 : 36}%">${t.mess.kind === "puddle" ? "Puddle" : "Chewed " + esc(t.mess.what)}</span>` : "";
   return `<span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:21%">${ICONS.feed}Bowl</span><span class="fix" style="right:3%">${ICONS.toilet}Garden</span>${mess}
-    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="Stroke the puppy" style="left:${x}%">${bubble ? `<span class="bubble">${bubble}</span>` : ""}${dogBody(b, pose)}</button>`;
+    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="Stroke the puppy" style="left:${x}%;width:${dogW()}px">${bubble ? `<span class="bubble">${bubble}</span>` : ""}${dogBody(pupDog(), pose)}</button>`;
 }
 function trayHtml() { return `<div class="tray" id="tray">${TRAY.map(([k, l]) => `<button class="item" data-do="${k}" aria-label="${l}: ${{ feed: "feed", toilet: "toilet break", play: "play", walk: "go for a walk", train: "training", nap: "settle for a nap" }[k]}">${ICONS[k]}${l}</button>`).join("")}</div><p class="small">Drag an item onto the puppy, or tap it.</p>`; }
 let suppressClick = false;
@@ -1061,7 +1194,7 @@ function walkShow() {
   const cue = WALK[w.cues[w.i]], st = document.getElementById("street"); if (!st) return;
   const k = w.cues[w.i], tight = k === "pull" && !w.answered;
   st.classList.toggle("stopped", !!w.answered && w.answered !== "keep");
-  document.getElementById("walk-dog").innerHTML = dogBody(breed(), w.answered === "stop" ? "sit" : cue.pose);
+  document.getElementById("walk-dog").innerHTML = dogBody(pupDog(), w.answered === "stop" ? "sit" : cue.pose);
   document.getElementById("walk-dog").style.left = tight ? "74%" : "60%";
   document.getElementById("walk-lead").innerHTML = tight ? `<line x1="0" y1="40" x2="${74 - 6}" y2="78" stroke="#C8202F" stroke-width="2.5"/>` : `<path d="M0 40 Q 34 98 ${60 - 6} 78" stroke="#8A5A2B" stroke-width="2.5" fill="none"/>`;
   document.getElementById("walk-other").classList.toggle("in", !!cue.other);
@@ -1093,6 +1226,8 @@ function walkNext() {
 function walkFinish() {
   const t = S.trial, m = t.m, w = t.walk; if (!w) return;
   const good = w.res.filter(Boolean).length;
+  if (t.status !== "running") { addXp(3 + good * 2); gameDone("walk", good); t.walk = null; save(); return render(); }
+  gameDone("walk", good);
   addXp(3 + good * 2); m.play = Math.min(100, m.play + 40); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 20); m.toilet = 100; m.food = Math.max(0, m.food - 5);
   t.st.plays++; t.st.walks = (t.st.walks || 0) + 1; credit("acts", w.who);
   logLine("Walk: " + good + " of " + w.cues.length + " calls right, and a toilet stop on the way.");
@@ -1112,7 +1247,7 @@ function trSchedule() {
 function trShow() {
   const tr = S.trial.tr, face = document.getElementById("tr-face"), cap = document.getElementById("tr-cap"); if (!tr || !face) return;
   const mood = tr.phase === "sit" ? "happy" : tr.phase === "up" ? "hyper" : "needy";
-  face.innerHTML = puppy(breed(), mood); face.classList.toggle("sit", tr.phase === "sit");
+  face.innerHTML = puppy(pupDog(), mood); face.classList.toggle("sit", tr.phase === "sit");
   cap.textContent = tr.phase === "sit" ? "Sitting!" : tr.phase === "up" ? "Up again and bouncing" : "Sniffing about, nose to the floor…";
 }
 function trMark() {
@@ -1130,11 +1265,13 @@ function trResult(kind) {
 }
 function trFinish() {
   const t = S.trial, m = t.m, tr = t.tr; if (!tr) return;
+  gameDone("sit", tr.hits);
+  if (t.status !== "running") { addXp(3 + tr.hits * 2); t.tr = null; save(); return render(); }
   addXp(3 + tr.hits * 2); m.company = Math.min(100, m.company + 15); t.st.trains++; credit("acts", tr.who); cost("Training treats", 0.1);
   logLine("Training: " + tr.hits + " of " + TR_REPS + " sits marked on time.");
   t.tr = null; save(); render(); floatFx("Company +15 · " + tr.hits + "/" + TR_REPS + " on time", tr.hits < 2);
 }
-function finishTrial() { const t = S.trial; if (isLive(t)) liveWrapUp(); t.status = "done"; track("trial_finished", { day: t.day || 0, household: S.house.people.filter(Boolean).length || 1, mode: t.mode || "quick" }); t.pending = null; t.result = null; addXp(40); save(); render(); }
+function finishTrial() { const t = S.trial; if (isLive(t)) liveWrapUp(); t.status = "done"; S.road.trialDone = true; bestFromTrial(S.best, t); track("trial_finished", { day: t.day || 0, household: S.house.people.filter(Boolean).length || 1, mode: t.mode || "quick" }); t.pending = null; t.result = null; addXp(40); save(); render(); }
 function trialTotals() {
   const t = S.trial, spent = t.ledger.reduce((s, l) => s + l.amount, 0);
   const care = t.st.wakeHours ? Math.round(100 * t.st.okHours / t.st.wakeHours) : 0;
@@ -1145,7 +1282,8 @@ function syncTimer() {
   const t = S.trial;
   if (S.view === "trial" && t.status === "running" && !isLive(t) && !t.pending && !t.paused && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
-const clockText = () => { const t = S.trial; return isLive(t) ? "Day " + t.day + " of " + t.live.days + " · " + hm(Date.now()) : "Day " + t.day + " · " + hh(t.hour); };
+const clockNow = () => { const t = S.trial; return isLive(t) ? "Day " + t.day + " of " + t.live.days + " · " + hm(Date.now()) : "Day " + t.day + " · " + hh(t.hour); };
+const clockText = () => (S.trial.status === "running" ? clockNow() : "Practice game");
 /* ---------- Live trial: the same puppy, on the real clock ----------
    The person picks 3 or 7 days. Moments (meals, toilet trips, training, a walk and one night trip) open at real times,
    each with a short window to respond. Nothing runs while the app is closed: when it opens, liveAdvance() replays
@@ -1280,7 +1418,7 @@ function liveRespond(id, opt) {
     const opts = nightOpts(), o = opts[opt] || opts[0];
     if (o.good === false && opt === 1) { x.st = "missed"; x.who = i; logLine("Woke and cried. Left to cry" + byWho(i) + "."); }
     else { liveDone(x, i); x.bad = o.good === false; logLine(d.label + ": done" + byWho(i) + (x.bad ? ", with a game. Expect more wakings." : ". Calm and quiet, then back to bed.")); }
-    o.run(t); credit("nights", i); if (o.good) addXp(15); fx(o.good ? "good" : "bad");
+    o.run(t); credit("nights", i); if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad");
   } else {
     liveDone(x, i); logLine(d.label + ": done" + byWho(i) + "."); addXp(3); fx("good");
     if (x.kind === "meal") { m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts", i); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[breed().size]); }
@@ -1419,7 +1557,7 @@ function liveBeat() {
   if (changed || opened) {
     save();
     const busy = S.view === "trial" && (t.tr || t.walk);
-    if (!busy && (S.view === "trial" || S.view === "home")) render(); else updateTop();
+    if (!busy && (S.view === "trial" || S.view === "road")) render(); else updateTop();
   }
   liveTicker(now);
 }
@@ -1510,44 +1648,311 @@ function liveHomeHtml() {
   return `<div class="card"><div class="row"><h3 class="grow">Live trial</h3><span class="chip">Day ${t.day} of ${L.days}</span></div><p>${open ? `<b>Now: ${esc(mdef(open).label)}</b>, until ${hm(winEnd(open))}.` : next ? `Next: ${esc(mdef(next).label)} at ${hm(next.at)}.` : "Nothing more before the trial ends."}</p><button class="btn" data-go="trial">Open the trial</button></div>`;
 }
 
-/* ---------- Views ---------- */
-function updateTop() {
-  const passed = allPassed();
-  $("#top").innerHTML = `<div class="plate ${passed ? "p" : ""}" aria-label="${passed ? "P plate: passed" : "L plate: learner owner"}">${passed ? "P" : "L"}</div>
-    <div class="brand"><b>Trial Run</b><span>${passed ? "Passed" : "Learner owner"}${breed() ? " · " + esc(breed().name) : ""}</span></div>
-    <div class="xp" aria-label="${S.xp} points">${S.xp} pts</div>`;
+/* ---------- The road to your P-plate ----------
+   First run (name, look, first wee), the Road with ten stops and a Next step button, the Me tab, and the Puppy tab's home room.
+   Stops are built from what already exists (lessons, games, trial, test, certificate); the test and certificate rules stay the real gate. */
+const RM = () => { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
+const pname = () => S.pup.name || "your puppy";
+const Pname = () => S.pup.name || "Your puppy";
+function bestFromTrial(B, t) {
+  const st = t.st || {};
+  B.toilets = Math.max(B.toilets || 0, st.toilets || 0); B.feeds = Math.max(B.feeds || 0, st.feeds || 0);
+  B.acc = B.acc == null ? st.accidents || 0 : Math.min(B.acc, st.accidents || 0);
+  B.nightOk = Math.max(B.nightOk || 0, st.nightOk || 0);
+  if ((st.nightOk || 0) > 0 && !st.nightBad) B.nightClean = true;
 }
-function tabs() {
-  const items = [["home", "Home"], ["trial", "Trial"], ["learn", "Learn"], ["test", "Test"], ["pass", "Pass"]];
-  $("#tabs").innerHTML = items.map(([id, l]) => `<button class="tab" data-go="${id}" ${S.view === id || (id === "home" && S.view === "match") ? 'aria-current="page"' : ""}>${l}</button>`).join("");
+function gameDone(kind, score) { S.best[kind] = Math.max(S.best[kind] == null ? -1 : S.best[kind], score); }
+/* The puppy as drawn: the breed's body and needs, with the look chosen in the first run (if any). */
+function pupDog() {
+  const b = breed() || BREEDS[0], lk = LOOKS[S.pup.look];
+  return Object.assign({}, b, lk ? { coat: lk.coat, ear: lk.ear, patch: !!lk.patch } : {}, { label: S.pup.name || (breed() ? b.name + " puppy" : "Your puppy") }, pupExtras());
 }
-function vHome() {
-  const t = S.trial, lessons = lessonsDone(), tp = (S.test.mc.passed ? 1 : 0) + (S.test.hz.passed ? 1 : 0) + (S.test.rd.passed ? 1 : 0);
-  const pct = Math.round(100 * ((breed() ? 1 : 0) + (t.status === "done" ? 1 : 0) + lessons / 12 + tp / 3) / 4);
-  const steps = [
-    ["Choose a breed", breed() ? breed().name : "Seven questions about your life", breed() ? "Done" : "", "match", breed() ? "Change" : "Start"],
-    ["Run the trial", isLive(t) && t.status === "running" ? "A live trial on the real clock" + (shared() ? ", shared between " + S.house.people.length + " of you" : "") : shared() ? "Three fast days, shared between " + S.house.people.length + " of you" : "Three fast days with a simulated puppy, or a live trial over real days", t.status === "done" ? "Done" : t.status === "running" ? "Day " + t.day + " of " + (isLive(t) ? t.live.days : 3) : "", "trial", t.status === "running" ? "Continue" : t.status === "done" ? "Review" : "Start"],
-    ["Learn", "Twelve short lessons and one exercise", lessons === 12 ? "Done" : lessons ? lessons + " of 12" : "", "learn", "Open"],
-    ["Pass the test", "Theory, hazards and reading your dog", tp === 3 ? "Done" : tp ? tp + " of 3 parts" : "", "test", "Open"]
-  ];
+function pupExtras() { return {}; }
+const dogW = () => 96;
+const certReady = () => allPassed() && S.trial.status === "done";
+const ITEMS = {
+  match: { t: "Breed matcher", done: () => S.match.done && !!S.breed, attrs: 'data-go="match"' },
+  wee: { t: "First toilet trip", done: () => !!S.onboard.wee || S.best.toilets > 0 || (S.trial.st && S.trial.st.toilets > 0), attrs: 'data-act="intro"' },
+  ad: { t: "Spot the dodgy advert", done: () => !!S.ad.done, attrs: 'data-lesson="ad"' },
+  snack: { t: "Game: Safe to eat?", done: () => !!S.snack.done, attrs: 'data-lesson="snack"' },
+  sit: { t: "Game: Catch the sit", done: () => S.best.sit >= 0, attrs: 'data-act="gamesit"' },
+  walk: { t: "Game: A short walk", done: () => S.best.walk >= 0, attrs: 'data-act="gamewalk"' },
+  place: { t: "Where you live", done: () => !!S.road.place, attrs: 'data-stop="7"' },
+  trial: { t: "Quick or live trial", done: () => !!S.road.trialDone, attrs: 'data-go="trial"' },
+  mc: { t: "Test part 1: Theory questions", done: () => !!S.test.mc.passed, attrs: 'data-go="test"' },
+  hz: { t: "Test part 2: Spot the hazards", done: () => !!S.test.hz.passed, attrs: 'data-go="test"' },
+  rd: { t: "Test part 3: Reading your dog", done: () => !!S.test.rd.passed, attrs: 'data-go="test"' },
+  cert: { t: "Your prepared buyer record", done: () => certReady(), attrs: 'data-go="pass"' }
+};
+MODULES.forEach((m, i) => { ITEMS["l" + (i + 1)] = { t: "Lesson: " + m, done: () => !!S.learn.done[i + 1], attrs: `data-lesson="${i + 1}"` }; });
+function stopInfo(st) {
+  const its = st.items.map((k) => Object.assign({ k }, ITEMS[k], { ok: !!ITEMS[k].done() }));
+  const n = its.filter((x) => x.ok).length;
+  return { st, its, n, done: n === its.length || !!S.road.done[st.id] };
+}
+function roadState() {
+  const R = STOPS.map(stopInfo), next = R.findIndex((x) => !x.done);
+  R.forEach((x, i) => {
+    x.state = x.done ? "done" : i === next ? "next" : x.n ? "part" : "locked";
+    x.sub = x.done ? "Done" : i === next ? (x.n ? x.n + " of " + x.its.length + " done · next step" : "Next step") : x.n ? x.n + " of " + x.its.length + " done" : "Coming up · tap to look";
+  });
+  return R;
+}
+const stopsDone = () => STOPS.filter((st) => stopInfo(st).done).length;
+/* Exactly the next thing to do: the first unfinished item of the first unfinished stop. */
+function nextStep() {
+  const R = roadState(), x = R.find((y) => !y.done);
+  if (!x) return { label: certReady() ? "See your P-plate" : "Open your record", attrs: 'data-go="pass"', stop: 10 };
+  const it = x.its.find((y) => !y.ok) || x.its[0];
+  let label = it.t;
+  if (it.k === "trial" && S.trial.status === "running") label = "Carry on with the trial";
+  if (it.k === "cert") label = "Your prepared buyer record";
+  return { label, attrs: it.attrs, stop: x.st.id, item: it.k };
+}
+const nextBtn = (cls) => { const n = nextStep(); return `<button class="btn ${cls || ""}" ${n.attrs} data-next="1">Next step: ${esc(n.label)}</button>`; };
+/* ---------- Feedback: toasts and the first-run celebration ---------- */
+let toastQ = [], toastT = null;
+function toast(msg) {
+  toastQ.push(msg); if (toastT) return;
+  const show = () => {
+    const n = document.getElementById("toast"); if (!n) return;
+    const m = toastQ.shift(); if (m == null) { n.hidden = true; toastT = null; return; }
+    n.textContent = m; n.hidden = false; toastT = setTimeout(show, 3200);
+  };
+  show();
+}
+function celebrate(host) {
+  if (!S.sound) { try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ } }
+  else fx("good");
+  if (RM() || !host) return;
+  const b = document.createElement("div"); b.className = "burst"; b.setAttribute("aria-hidden", "true");
+  const cols = ["#C8202F", "#2F6B4F", "#F2C230", "#17201B"];
+  for (let i = 0; i < 18; i++) {
+    const n = document.createElement("i"), a = (i / 18) * Math.PI * 2, r = 60 + Math.random() * 50;
+    n.style.setProperty("--x", Math.round(Math.cos(a) * r) + "px"); n.style.setProperty("--y", Math.round(Math.sin(a) * r - 20) + "px");
+    n.style.background = cols[i % 4]; if (i % 3 === 0) n.className = "paw"; b.appendChild(n);
+  }
+  host.appendChild(b); setTimeout(() => b.remove(), 1300);
+}
+/* Stops are marked done once (so the puppy never gets younger), with an event and a toast. Saves loaded for the first time are marked quietly. */
+function progressCheck() {
+  let changed = false;
+  const quiet = !S.road.seeded;
+  STOPS.forEach((st) => {
+    if (S.road.done[st.id] || !st.items.every((k) => ITEMS[k].done())) return;
+    S.road.done[st.id] = Date.now(); changed = true;
+    if (!quiet) { track("stop_completed", { stop: st.id }); toast(stopToast(st)); }
+  });
+  if (quiet) { S.road.seeded = true; changed = true; }
+  progressMore(quiet) && (changed = true);
+  if (changed) save();
+}
+function stopToast(st) { return "Stop " + st.id + " done: " + st.t + "."; }
+function progressMore() { return false; }
+
+/* ---------- First run: name, look, first wee ---------- */
+let obTimer = null, obSuppress = false;
+function vIntro() {
+  const O = S.onboard, pd = pupDog(), skip = `<button class="btn ghost" data-act="obskip">Skip the intro</button>`;
+  if (O.step === "look") return `<div class="intro-wrap"><p class="small">Step 2 of 3</p><h1>Pick a look</h1><p class="lede">Tap the puppy you would like to look after${S.pup.name ? ", " + esc(S.pup.name) : ""}.</p>
+    <div class="looks" role="group" aria-label="Puppy looks">${LOOKS.map((lk, i) => `<button class="look" data-look="${i}" aria-pressed="${S.pup.look === i}">${dogBody(Object.assign({}, BREEDS[0], lk, { label: lk.name }), "sit")}<span>${esc(lk.name)}</span></button>`).join("")}</div>${skip}</div>`;
+  if (O.step === "room" || O.step === "yay") {
+    const yay = O.step === "yay";
+    return `<div class="intro-wrap"><p class="small">Step 3 of 3</p><h1>${esc(Pname())} is home</h1><p class="lede">Eight weeks old, and everything is new.</p>
+      <div class="scene ob" id="ob-scene"><span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:25%">${ICONS.feed}Bowl</span>
+        <button class="door ${yay ? "" : O.cue ? "hot" : ""}" id="ob-door" data-act="obdoor" aria-label="Garden door: take ${esc(pname())} out for a wee">${ICONS.toilet}Garden door</button>
+        <button class="dog ${yay ? "wag" : O.cue ? "need" : "pop"}" id="ob-dog" data-act="obdog" style="left:${yay ? 60 : 42}%;width:110px" aria-label="${esc(Pname())}${yay ? ", happy" : ". Drag to the garden door"}">${O.cue && !yay ? `<span class="bubble">Wee!</span>` : ""}${dogBody(pd, yay ? "happy" : O.cue ? "sniff" : "sit")}</button></div>
+      ${yay ? `<div class="card" id="ob-yay-card"><h2 id="ob-yay" tabindex="-1">Nice. That’s the first thing every new owner learns.</h2><p>Puppies need the toilet after waking, after eating, after play, and about every hour in between.</p>${O.xpNow ? `<p><span class="xpchip">+10 points</span></p>` : ""}
+        <button class="btn" data-act="obsave">Save your puppy</button><button class="btn ghost" data-act="obdone">Not now</button></div>`
+      : `<div class="coach" id="ob-coach" role="status" aria-live="polite" ${O.cue ? "" : "hidden"}>${O.cue ? coachText() : ""}</div>${skip}`}</div>`;
+  }
+  return `<div class="intro-wrap"><p class="small">Step 1 of 3</p><h1>Name your puppy</h1><p class="lede">You will look after it from eight weeks old, all the way to your P-plate. No sign-up, nothing to read first.</p>
+    <div class="stack" style="gap:6px"><label for="ob-name">Puppy’s name</label><input type="text" id="ob-name" value="${esc(S.pup.name || O.sug)}" maxlength="20" autocomplete="off" autocapitalize="words"></div>
+    <button class="btn" data-act="obname">Next</button><button class="btn ghost" data-act="obnameskip">No name for now</button>${skip}</div>`;
+}
+const coachText = () => `${esc(Pname())} needs a wee. Drag the puppy to the garden door.<p class="small">Or tap the door.</p>`;
+function introCue() {
+  const O = S.onboard; if (S.view !== "intro" || O.step !== "room" || O.cue) return;
+  O.cue = true;
+  const dog = $("#ob-dog"), door = $("#ob-door"), c = $("#ob-coach");
+  if (dog) { dog.classList.remove("pop"); dog.classList.add("need"); dog.innerHTML = `<span class="bubble">Wee!</span>` + dogBody(pupDog(), "sniff"); }
+  if (door) door.classList.add("hot");
+  if (c) { c.hidden = false; c.innerHTML = coachText(); }
+  fx("event");
+}
+function introWire() {
+  const O = S.onboard;
+  if (!O.t0) { O.t0 = Date.now(); if (!O.replay) track("onboarding_start"); save(); }
+  if (O.step === "name") { const n = $("#ob-name"); if (n && !O.sug && !S.pup.name) { O.sug = PUP_NAMES[Math.floor(Math.random() * PUP_NAMES.length)]; n.value = O.sug; } }
+  if (O.step === "yay") { const sc = $("#ob-scene"); if (O.burst) { O.burst = false; celebrate(sc); } const h = $("#ob-yay"); if (h) h.focus({ preventScroll: false }); return; }
+  if (O.step !== "room") return;
+  clearTimeout(obTimer); if (!O.cue) obTimer = setTimeout(introCue, 3000);
+  const sc = $("#ob-scene"), dog = $("#ob-dog"), door = $("#ob-door"); if (!sc || !dog || dog.dataset.wired) return; dog.dataset.wired = "1";
+  dog.addEventListener("pointerdown", (e) => {
+    const r = sc.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY; let moved = false;
+    try { dog.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+    const over = () => { const a = dog.getBoundingClientRect(), b = door.getBoundingClientRect(); return a.right > b.left + 6 && a.left < b.right - 6 && a.bottom > b.top + 6 && a.top < b.bottom - 6; };
+    const move = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+      moved = true; dog.classList.add("drag");
+      dog.style.left = Math.max(8, Math.min(92, ((ev.clientX - r.left) / r.width) * 100)) + "%";
+      dog.style.bottom = Math.max(8, Math.min(r.height - 70, r.bottom - ev.clientY - 30)) + "px";
+      door.classList.toggle("hot", over() || O.cue);
+    };
+    const up = () => {
+      dog.removeEventListener("pointermove", move); dog.removeEventListener("pointerup", up); dog.removeEventListener("pointercancel", up);
+      dog.classList.remove("drag"); if (!moved) return;
+      obSuppress = true; setTimeout(() => { obSuppress = false; }, 0);
+      if (over()) weeDone(); else { dog.style.left = "42%"; dog.style.bottom = ""; }
+    };
+    dog.addEventListener("pointermove", move); dog.addEventListener("pointerup", up); dog.addEventListener("pointercancel", up);
+  });
+}
+function weeDone() {
+  const O = S.onboard; if (O.step !== "room") return;
+  clearTimeout(obTimer);
+  if (!O.first && O.t0) { O.first = Date.now(); track("onboarding_first_action", { seconds: Math.round((O.first - O.t0) / 1000) }); }
+  O.xpNow = !O.wee; if (!O.wee) { O.wee = true; addXp(10); }
+  O.step = "yay"; O.cue = false; O.burst = true; save(); render();
+}
+function finishIntro(wantsSave) {
+  const O = S.onboard, replay = O.replay;
+  O.done = true; O.step = "done"; O.replay = false; O.cue = false;
+  track("onboarding_done", { replay: !!replay, saved: !!wantsSave });
+  if (wantsSave && cloudOn() && !TRCloud.user()) { go("me"); const n = $("#acct-email"); if (n) n.focus(); return; }
+  go("road");
+  if (wantsSave) toast(cloudOn() ? "Saved. You are signed in." : "Saved on this phone. Next: choose your dog.");
+}
+
+/* ---------- Road ---------- */
+function vRoad() {
+  const R = roadState(), done = R.filter((x) => x.done).length, passed = certReady();
+  const banner = !S.onboard.done ? `<div class="card"><h3>Meet your puppy</h3><p class="small">Name it, pick a look and take it out for its first wee. About 20 seconds.</p><button class="btn" data-act="intro">Start</button></div>` : "";
+  const row = (x, i) => {
+    const end = x.st.id === 10, pin = end ? flipHtml(passed && S.road.flipSeen, "big", passed ? "P-plate: passed" : "L-plate, still to pass") : `<span class="pin" aria-hidden="true">${x.state === "done" ? ICON_TICK : x.st.id}</span>`;
+    return `<li class="stop ${i % 2 ? "r" : ""} s-${x.state} ${end ? "end" : ""}"><button class="stop-btn" data-stop="${x.st.id}" aria-label="Stop ${x.st.id}, ${esc(x.st.t)}: ${esc(x.sub)}">${pin}<span class="stop-lab"><b>${esc(x.st.t)}</b><span>${esc(x.sub)}</span></span></button></li>`;
+  };
+  return `<div class="road-head"><div class="grow"><h1>The road to your P-plate</h1><p class="lede" id="road-sum">${roadLede(done)}</p></div></div>
+    ${banner}${liveHomeHtml()}${roadExtras()}
+    <div class="road" id="road"><svg aria-hidden="true"></svg><ol class="items" style="gap:0">${R.map(row).join("")}</ol></div>
+    ${roadBelow()}
+    ${dailyHtml()}
+    <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative.</p>
+    <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <div class="nextbar">${nextBtn()}</div>`;
+}
+function roadLede(done) { return done === 10 ? "All ten stops done." : done + " of 10 stops done."; }
+function roadExtras() { return ""; }
+function roadBelow() { return ""; }
+function drawRoad() {
+  const box = $("#road"); if (!box) return;
+  const svg = box.querySelector("svg"), r = box.getBoundingClientRect(); if (!r.width) return;
+  const pts = [...box.querySelectorAll(".pin, .flip")].map((n) => { const b = n.getBoundingClientRect(); return [Math.round(b.left - r.left + b.width / 2), Math.round(b.top - r.top + b.height / 2)]; });
+  if (pts.length < 2) return;
+  const path = (k) => { let d = "M" + pts[0][0] + " " + pts[0][1]; for (let i = 1; i <= k; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y1 - y0) / 2; d += ` C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`; } return d; };
+  const R = roadState(); let k = -1; while (k + 1 < R.length && R[k + 1].done) k++;
+  svg.setAttribute("viewBox", `0 0 ${Math.round(r.width)} ${Math.round(r.height)}`);
+  svg.innerHTML = `<path class="road-bed" d="${path(pts.length - 1)}"/>${k > 0 ? `<path class="road-done" d="${path(k)}"/>` : ""}<path class="road-line" d="${path(pts.length - 1)}"/>`;
+  const end = box.querySelector(".stop.end .flip");
+  if (end && certReady() && !S.road.flipSeen) { S.road.flipSeen = true; save(); setTimeout(() => end.classList.add("on"), RM() ? 0 : 450); }
+}
+window.addEventListener("resize", () => { if (S.view === "road") drawRoad(); });
+function vStop() {
+  const st = STOPS.find((x) => x.id === S.stop); if (!st) { S.view = "road"; return vRoad(); }
+  const R = roadState(), x = R[st.id - 1], nx = nextStep();
+  const locked = x.state === "locked";
+  const btn = (it) => it.k === "place" ? "" : `<button class="btn ${it.ok || locked ? "ghost" : ""}" ${it.attrs}>${it.ok ? "Review" : it.k === "trial" && S.trial.status === "running" ? "Carry on" : "Start"}</button>`;
+  const rows = x.its.map((it) => `<li><span class="pin" style="width:34px;height:34px;border-width:2px;font-size:14px;${it.ok ? "" : "background:var(--surface)"}" aria-hidden="true">${it.ok ? ICON_TICK : ""}</span><span class="grow"><b>${esc(it.t)}</b><span class="small" style="display:block">${it.ok ? "Done" : "Not done yet"}</span></span>${btn(it)}</li>`).join("");
+  const extra = st.id === 7 ? placeHtml() : st.id === 8 ? liveHomeHtml() : st.id === 10 ? `<div class="card stage">${flipHtml(certReady(), "big")}<p>${certReady() ? "You passed. Your L-plate is now a P-plate." : "Finish the trial and pass all three parts of the test to turn the L-plate over."}</p></div>` : "";
+  return `<button class="btn ghost" data-go="road" style="align-self:flex-start">Back to the road</button>
+    <div class="row"><span class="pin" aria-hidden="true" style="${x.state === "done" ? "" : ""}">${x.state === "done" ? ICON_TICK : st.id}</span><div class="grow"><p class="small">Stop ${st.id} of 10 · ${{ done: "Done", next: "Next step", part: "In progress", locked: "Coming up" }[x.state]}</p><h2>${esc(st.t)}</h2></div></div>
+    <p class="lede">${esc(st.d)}</p>
+    ${locked ? `<div class="alert"><p><b>Do the next step first.</b> This stop comes later on the road. You can still look around and start anything here.</p>${nextBtn()}</div>` : ""}
+    <div class="card"><h3>On this stop</h3><ul class="items">${rows}</ul></div>${extra}
+    ${locked ? "" : `<div class="nextbar">${nextBtn()}</div>`}`;
+}
+function placeHtml() {
+  const J = jur();
+  return `<div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select>
+    <p class="small">The rules for ${esc(J.name)} are below and on the Learn tab${J.steps ? ", and its handover steps are on your record" : ""}. ${J.uk ? "" : "Law questions in the test are UK-based for now."}</p>
+    ${S.road.place ? "" : `<button class="btn" data-act="place">This is where I live</button>`}
+    <ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- Me ---------- */
+function vMe() {
+  const done = stopsDone(), passed = certReady();
   let rank = "";
   if (S.ranking) {
     const rows = COHORT.concat([[S.name || "You", S.xp, true]]).sort((a, b) => b[1] - a[1]);
     rank = `<table>${rows.map((r, i) => `<tr><td>${i + 1}. ${r[2] ? "<b>" + esc(r[0]) + " (you)</b>" : esc(r[0])}</td><td class="n">${r[1]} pts</td></tr>`).join("")}</table><p class="small">Sample cohort for the prototype. Points come from effort, not test scores.</p>`;
   }
-  return `<h1>Live with the dog before you get the dog</h1>
-    <p class="lede">Four steps to do before a puppy comes home. Each one earns points.</p>
-    <div class="card"><div class="row"><h3 class="grow">Course progress</h3><b>${pct}%</b></div><div class="progress" role="img" aria-label="${pct}% of the course done"><i style="width:${pct}%"></i></div></div>
-    ${liveHomeHtml()}
-    ${dailyHtml()}
-    <div class="stack">${steps.map((s, i) => `<div class="card"><div class="row"><div class="step-n">${i + 1}</div><div class="grow"><h3>${s[0]}</h3><p class="small">${esc(s[1])}</p></div>${s[2] ? `<span class="chip good">${esc(s[2])}</span>` : ""}</div><button class="btn ${s[2] === "Done" ? "ghost" : ""}" data-go="${s[3]}">${s[4]}</button></div>`).join("")}</div>
-    <div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select><p class="small">The rules for ${esc(jur().name)} are on the Learn tab${jur().steps ? ", and its handover steps are on the Pass tab" : ""}. ${jur().uk ? "" : "Law questions in the test are UK-based for now."}</p></div>
-    <div class="card"><div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div></div>
-    <div class="card"><div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
-    <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only.</p>
+  return `<h1>Me</h1>
+    <div class="card"><h3>Your puppy</h3><label for="me-pup">Name</label><input type="text" id="me-pup" value="${esc(S.pup.name)}" maxlength="20" placeholder="No name yet" autocomplete="off">
+      <p class="small" style="margin-top:4px"><b>Look</b></p><div class="looks" role="group" aria-label="Puppy looks">${LOOKS.map((lk, i) => `<button class="look" data-look="${i}" aria-pressed="${S.pup.look === i}">${dogBody(Object.assign({}, BREEDS[0], lk, { label: lk.name }), "sit")}<span>${esc(lk.name)}</span></button>`).join("")}</div>
+      ${S.pup.look >= 0 ? `<button class="btn ghost" data-look="-1">Use the breed’s own coat</button>` : ""}${meExtrasPup()}</div>
+    <div class="card"><div class="row">${flipHtml(passed)}<div class="grow"><h3>Your plate</h3><p class="small">${done} of 10 road stops done. ${passed ? "Passed: your L-plate is a P-plate." : "Finish the trial and pass all three parts of the test to turn your L-plate into a P-plate."}</p></div></div>
+      <div class="progress" role="img" aria-label="${done} of 10 stops done"><i style="width:${done * 10}%"></i></div><button class="btn ghost" data-go="pass">See your record</button></div>
+    ${meExtras()}
+    ${houseHtml()}
     ${acctCard()}
-    <button class="btn ghost" data-act="reset">Start again from scratch</button>
+    <div class="card"><h3>Settings</h3>${placeHtml().replace(/^<div class="card">|<\/div>$/g, "")}
+      <div class="row"><div class="grow"><h3>Sound and vibration</h3><p class="small">Little sounds when you care for the puppy, and a buzz on your phone when something happens.</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? "On" : "Off"}</button></div>
+      <div class="row"><div class="grow"><h3>Weekly ranking</h3><p class="small">Optional. Compare effort with a small group.</p></div><button class="btn ghost" data-act="rank">${S.ranking ? "Leave" : "Join"}</button></div>${rank}</div>
+    <div class="card"><h3>Start over</h3><button class="btn ghost" data-act="intro">Replay the intro</button><button class="btn ghost" data-act="reset">Start again from scratch</button><p class="small">Replaying the intro keeps your progress. Starting again clears everything on this phone.</p></div>
+    <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only${cloudOn() ? ", unless you sign in" : ""}.</p>
     <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>`;
+}
+function meExtras() { return ""; }
+function meExtrasPup() { return ""; }
+
+/* ---------- Puppy tab: the home room and games around the trial ---------- */
+function homeRoomHtml() {
+  const pd = pupDog();
+  return `<div class="card"><div class="row"><h3 class="grow">${esc(Pname())}</h3>${pupAgeChip()}</div>
+    <div class="scene" id="home-scene"><span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:24%">${ICONS.feed}Bowl</span><span class="fix" style="right:3%">${ICONS.toilet}Garden</span>
+      <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${esc(Pname())}. Tap to ${homeTapVerb()}">${dogBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
+}
+function pupAgeChip() { return ""; }
+function homeDogCls() { return "wag"; }
+function homePose() { return "sit"; }
+function homeTapVerb() { return "say hello"; }
+function homeRoomBelow() { return ""; }
+function gamesHtml() {
+  const row = (t, d, attrs, chip) => `<li><span class="grow"><b>${t}</b><span class="small" style="display:block">${d}</span></span>${chip ? `<span class="chip good">${chip}</span>` : ""}<button class="btn ghost" ${attrs}>Play</button></li>`;
+  return `<div class="card"><h3>Games</h3><ul class="items">
+    ${row("Catch the sit", "Say “Yes!” the moment the puppy sits.", 'data-act="gamesit"', S.best.sit >= 0 ? "Best " + S.best.sit + " of " + TR_REPS : "")}
+    ${row("A short walk", "Six moments on a walk. Make the right call.", 'data-act="gamewalk"', S.best.walk >= 0 ? "Best " + S.best.walk + " of 6" : "")}
+    ${row("Safe to eat?", "Sort ten foods by tapping or swiping.", 'data-lesson="snack"', S.snack.done ? "Best " + S.snack.best + " of " + SNACKS.length : "")}
+    ${row("Spot the dodgy advert", "Find the warning signs in a puppy advert.", 'data-lesson="ad"', S.ad.done ? "Done" : "")}</ul>
+    <p class="small">During a trial, drag the treat or the lead onto the puppy to play the first two.</p></div>`;
+}
+function vPuppy() {
+  const t = S.trial;
+  if (t.tr || t.walk || t.status === "running") return vTrial();
+  if (t.status === "done") return vTrial() + gamesHtml();
+  return homeRoomHtml() + vTrial() + gamesHtml();
+}
+function homeWire() {}
+function homeTap() { const n = $("#home-dog"); if (!n) return; n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); fx("tap"); }
+function openLesson() {}
+function focusView() {
+  const h = document.querySelector("#view h1, #view h2"); if (!h) return;
+  if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+  try { h.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
+}
+/* ---------- Views ---------- */
+function updateTop() {
+  const passed = allPassed();
+  $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? "P-plate: passed" : "L-plate: learner owner")}</div>
+    <div class="brand"><b>Trial Run</b><span>${passed ? "Passed" : "Learner owner"}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
+    <div class="xp" aria-label="${S.xp} points">${S.xp} pts</div>`;
+}
+/* Four tabs. Older screens keep their own names (and deep links) and sit under one of the four. */
+const TABS = [["road", "Road"], ["trial", "Puppy"], ["learn", "Learn"], ["me", "Me"]];
+const tabOf = (v) => (v === "trial" || v === "take" ? "trial" : v === "learn" || (v === "test" && S.prac.on) ? "learn" : v === "me" ? "me" : "road");
+function tabs() {
+  $("#tabs").innerHTML = TABS.map(([id, l]) => `<button class="tab" data-go="${id}" ${tabOf(S.view) === id ? 'aria-current="page"' : ""}>${TAB_ICONS[id]}<span>${l}</span></button>`).join("");
 }
 function vMatch() {
   const M = S.match;
@@ -1587,7 +1992,7 @@ function updateLive() {
   if (sc) {
     const [x, pose] = dogPlace(), d = document.getElementById("live-dog"), mood = liveMood();
     const bubble = mood === "asleep" ? "z z" : t.m.toilet < 30 ? "Toilet!" : t.m.food < 30 ? "Hungry" : mood === "needy" ? "!" : "";
-    if (d) { d.classList.toggle("flip", x < dogX - 0.5); d.classList.toggle("wag", pose === "bow" || mood === "happy"); d.style.left = x + "%"; d.classList.toggle("walking", x !== dogX); d.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(breed(), x !== dogX ? (pose === "lie" ? "lie" : "walk") : pose); if (x !== dogX) setTimeout(() => { const n = document.getElementById("live-dog"); if (n) { n.classList.remove("walking"); n.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(breed(), pose); } }, 1100); }
+    if (d) { d.classList.toggle("flip", x < dogX - 0.5); d.classList.toggle("wag", pose === "bow" || mood === "happy"); d.style.left = x + "%"; d.classList.toggle("walking", x !== dogX); d.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(pupDog(), x !== dogX ? (pose === "lie" ? "lie" : "walk") : pose); if (x !== dogX) setTimeout(() => { const n = document.getElementById("live-dog"); if (n) { n.classList.remove("walking"); n.innerHTML = (bubble ? `<span class="bubble">${bubble}</span>` : "") + dogBody(pupDog(), pose); } }, 1100); }
     dogX = x;
     sc.querySelectorAll(".mess").forEach((n) => n.remove());
     if (t.mess && absHour(t) < t.mess.until) sc.insertAdjacentHTML("afterbegin", `<span class="mess" style="left:${t.mess.kind === "puddle" ? 64 : 36}%">${t.mess.kind === "puddle" ? "Puddle" : "Chewed " + esc(t.mess.what)}</span>`);
@@ -1613,14 +2018,38 @@ function sharesHtml() {
   return `<div class="card"><h3>Who did what</h3><table><tr><td></td><td class="n">Care</td><td class="n">Nights</td><td class="n">Decisions</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}${isLive(t) ? "In a live trial, “Who covers what” decides whose turn each moment is." : "Hand-over links pass the puppy between phones. The full version will sync live."}</p></div>`;
 }
 function vTrial() {
-  const t = S.trial, b = breed(), live = isLive(t);
-  if (!b) return `<h2>Run the trial</h2><p class="lede">Choose a breed first, so the puppy’s needs and costs match it.</p><button class="btn" data-go="match">Choose a breed</button><button class="btn ghost" data-pick="lab">Or try it with a Labrador</button>`;
+  const t = S.trial, b = breed(), live = isLive(t), pd = pupDog();
+  /* The training and walk games can also be played outside a running trial (from the Puppy tab's games). */
+  const practice = t.status !== "running";
+  if (!b && !t.tr && !t.walk) return `<h2>Run the trial</h2><p class="lede">Choose a breed first, so the puppy’s needs and costs match it.</p><button class="btn" data-go="match">Choose a breed</button><button class="btn ghost" data-pick="lab">Or try it with a Labrador</button>`;
+  const paused = live || practice ? "" : " · the clock is paused";
+  if (t.walk) {
+    const w = t.walk, good = w.res.filter(Boolean).length;
+    const dots = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
+    if (w.phase === "ready") return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>Walk time</h2><div class="puppy" style="width:150px">${dogBody(pd, "walk")}</div><p>Six moments on a short walk. Pick the right call each time, before the moment passes. Doing nothing counts as “Keep walking”.</p><button class="btn" data-act="walkgo">Clip on the lead</button></div>${paceHtml("Slow gives you more time for each call.")}`;
+    if (w.phase === "done") return `<p class="small">${clockText()}</p><div class="card stage"><h2>Home again</h2><div class="puppy" style="width:150px">${dogBody(pd, "lie")}</div><div>${dots}</div><p><b>${good} of ${w.cues.length} calls right.</b> ${good >= 5 ? "A calm, well-read walk." : "Short, calm walks with plenty of sniffing beat long marches for a young puppy."}</p><button class="btn" data-act="walkdone">Back home</button></div>`;
+    return `<p class="small" id="walk-head">${clockText()} · moment ${w.i + 1} of ${w.cues.length}</p>
+      <div class="street" id="street"><div class="pave"></div><svg class="lead" id="walk-lead" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="spot" id="walk-spot" style="left:78%;display:none"></span><div class="dog walking wag" id="walk-dog">${dogBody(pd, "walk")}</div><div class="other walking" id="walk-other">${dogBody({ name: "Another dog", coat: "#5B5B5B", ear: "drop" }, "walk")}</div></div>
+      <p class="cap" id="walk-cap" aria-live="assertive"></p><div id="walk-dots">${dots}</div>
+      <div class="calls">${WALK_CALLS.map(([k, l]) => `<button class="btn" data-call="${k}">${l}</button>`).join("")}</div><div id="walk-fb" aria-live="polite"></div>`;
+  }
+  if (t.tr) {
+    const tr = t.tr, last = tr.res[tr.res.length - 1];
+    const dots = Array.from({ length: TR_REPS }, (x, i) => `<span class="chip ${tr.res[i] === "hit" ? "good" : tr.res[i] ? "warn" : ""}">${i + 1}</span>`).join(" ");
+    if (tr.phase === "ready" || tr.phase === "between" || tr.phase === "done") {
+      const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
+      const intro = tr.phase === "ready" ? `<p>Say <b>“Yes!”</b> the moment its bottom touches the floor, then give the treat. A late “Yes!” rewards whatever the puppy is doing by then.</p>` : "";
+      const btn = tr.phase === "done" ? `<p><b>${tr.hits} of ${TR_REPS} on time.</b> ${tr.hits === TR_REPS ? "Spot on." : "Timing improves with practice. Short sessions of five minutes work best for puppies."}</p><button class="btn" data-act="trdone">Back to the puppy</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? "Start" : "Next sit"}</button>`;
+      return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>Training: catch the sit</h2><div class="puppy">${puppy(pd, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml("Slow gives you more time to react.")}`;
+    }
+    return `<p class="small">${clockText()} · sit ${tr.rep + 1} of ${TR_REPS}</p><div class="card stage"><div class="puppy" id="tr-face">${puppy(pd, "needy")}</div><p class="cap" id="tr-cap" aria-live="assertive">Sniffing about, nose to the floor…</p><div>${dots}</div></div><button class="btn big-yes" data-act="mark">Yes!</button>`;
+  }
   if (t.status === "idle") {
     const c = monthly(b), LS = S.liveSetup, lv = LS.mode === "live";
     const modes = `<div class="card"><h3>How do you want to run it?</h3><div class="stack" role="group" aria-label="Kind of trial">
       <button class="btn opt ${lv ? "" : "sel"}" data-mode="quick" aria-pressed="${!lv}"><b>Quick trial</b><span class="why">Three puppy days in a few minutes. Pause or change the speed at any time.</span></button>
       <button class="btn opt ${lv ? "sel" : ""}" data-mode="live" aria-pressed="${lv}"><b>Live trial</b><span class="why">The same puppy on the real clock, for 3 or 7 days and nights, with reminders.</span></button></div></div>`;
-    return `<h2>${lv && LS.days === 7 ? "Seven" : "Three"} days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(b, "happy")}</div><p class="grow">Keep its five needs met by dragging the bowl, lead, ball and the rest onto the puppy. Deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.</p></div>${lv ? "" : `<h3>Speed</h3>${paceHtml("At " + pace().label.toLowerCase() + " speed, one puppy hour takes about " + Math.round(2.6 * pace().m) + " seconds. You can change it or pause at any time.")}`}</div>
+    return `<h2>${lv && LS.days === 7 ? "Seven" : "Three"} days with a ${esc(b.name)} puppy</h2><div class="card"><div class="row"><div class="puppy">${puppy(pd, "happy")}</div><p class="grow">Keep its five needs met by dragging the bowl, lead, ball and the rest onto the puppy. Deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.</p></div>${lv ? "" : `<h3>Speed</h3>${paceHtml("At " + pace().label.toLowerCase() + " speed, one puppy hour takes about " + Math.round(2.6 * pace().m) + " seconds. You can change it or pause at any time.")}`}</div>
       ${modes}${lv ? liveSetupHtml() : ""}
       <div class="card"><h3>What this breed should cost each month</h3><table><tr><td>Food</td><td class="n">${money(c.food)}</td></tr><tr><td>Insurance</td><td class="n">${money(c.insurance)}</td></tr><tr><td>Grooming</td><td class="n">${money(c.grooming)}</td></tr><tr><td>Routine vet care</td><td class="n">${money(c.routine)}</td></tr><tr class="total"><td>About</td><td class="n">${money(c.total)}</td></tr></table><p class="small">Illustrative figures for the prototype.</p>${lifetimeHtml(b)}</div>
       ${houseHtml()}${lv ? coverHtml(LS.cover) : ""}
@@ -1632,7 +2061,7 @@ function vTrial() {
     const span = L && L.days === 7 ? "Seven" : "Three";
     const ran = L ? L.moments.filter((x) => x.st !== "due") : [], met = ran.filter((x) => x.st === "done").length, nights = L ? ran.filter((x) => x.kind === "night").length : 2;
     const dec = t.decision ? `<div class="ok"><p>${t.decision === "yes" ? "You are going ahead with this breed. Next: the lessons and the test." : t.decision === "other" ? "Pick another breed and run the trial again." : "Deciding not yet is a good result. It is the decision this trial exists to inform."}</p></div>` : "";
-    return `<h2>Trial complete</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "happy")}</div><div class="grow"><h3>${span} days with a ${esc(b.name)}</h3><p class="small">Needs met for ${care}% of waking hours${L ? ". A live trial on the real clock." : ""}</p></div></div>
+    return `<h2>Trial complete</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(pd, "happy")}</div><div class="grow"><h3>${span} days with a ${esc(b.name)}</h3><p class="small">Needs met for ${care}% of waking hours${L ? ". A live trial on the real clock." : ""}</p></div></div>
       <table>${L ? `<tr><td>Moments answered on time</td><td class="n">${met} of ${ran.length}</td></tr>` : ""}<tr><td>Meals given</td><td class="n">${s.feeds}</td></tr><tr><td>Toilet breaks</td><td class="n">${s.toilets}</td></tr><tr><td>Games and walks</td><td class="n">${s.plays}</td></tr><tr><td>Training sessions</td><td class="n">${s.trains}</td></tr><tr><td>Night wakings handled well</td><td class="n">${s.nightOk} of ${nights}</td></tr><tr><td>Accidents indoors</td><td class="n">${s.accidents}</td></tr><tr><td>Things chewed</td><td class="n">${s.chews}</td></tr><tr><td>Hazards handled well</td><td class="n">${s.hazOk} of ${s.hazOk + s.hazBad}</td></tr></table></div>
       ${sharesHtml()}
       ${L ? daysHtml() : ""}
@@ -1642,35 +2071,13 @@ function vTrial() {
       ${t.decision === "yes" ? `<button class="btn" data-go="learn">Go to the lessons</button>` : t.decision === "other" ? `<button class="btn" data-go="match">Back to the shortlist</button>` : ""}
       <button class="btn ghost" data-act="tsetup">Run the trial again</button>`;
   }
-  const paused = live ? "" : " · the clock is paused";
-  if (t.walk) {
-    const w = t.walk, good = w.res.filter(Boolean).length;
-    const dots = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
-    if (w.phase === "ready") return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>Walk time</h2><div class="puppy" style="width:150px">${dogBody(b, "walk")}</div><p>Six moments on a short walk. Pick the right call each time, before the moment passes. Doing nothing counts as “Keep walking”.</p><button class="btn" data-act="walkgo">Clip on the lead</button></div>${paceHtml("Slow gives you more time for each call.")}`;
-    if (w.phase === "done") return `<p class="small">${clockText()}</p><div class="card stage"><h2>Home again</h2><div class="puppy" style="width:150px">${dogBody(b, "lie")}</div><div>${dots}</div><p><b>${good} of ${w.cues.length} calls right.</b> ${good >= 5 ? "A calm, well-read walk." : "Short, calm walks with plenty of sniffing beat long marches for a young puppy."}</p><button class="btn" data-act="walkdone">Back home</button></div>`;
-    return `<p class="small" id="walk-head">${clockText()} · moment ${w.i + 1} of ${w.cues.length}</p>
-      <div class="street" id="street"><div class="pave"></div><svg class="lead" id="walk-lead" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="spot" id="walk-spot" style="left:78%;display:none"></span><div class="dog walking wag" id="walk-dog">${dogBody(b, "walk")}</div><div class="other walking" id="walk-other">${dogBody({ name: "Another dog", coat: "#5B5B5B", ear: "drop" }, "walk")}</div></div>
-      <p class="cap" id="walk-cap" aria-live="assertive"></p><div id="walk-dots">${dots}</div>
-      <div class="calls">${WALK_CALLS.map(([k, l]) => `<button class="btn" data-call="${k}">${l}</button>`).join("")}</div><div id="walk-fb" aria-live="polite"></div>`;
-  }
-  if (t.tr) {
-    const tr = t.tr, last = tr.res[tr.res.length - 1];
-    const dots = Array.from({ length: TR_REPS }, (x, i) => `<span class="chip ${tr.res[i] === "hit" ? "good" : tr.res[i] ? "warn" : ""}">${i + 1}</span>`).join(" ");
-    if (tr.phase === "ready" || tr.phase === "between" || tr.phase === "done") {
-      const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
-      const intro = tr.phase === "ready" ? `<p>Say <b>“Yes!”</b> the moment its bottom touches the floor, then give the treat. A late “Yes!” rewards whatever the puppy is doing by then.</p>` : "";
-      const btn = tr.phase === "done" ? `<p><b>${tr.hits} of ${TR_REPS} on time.</b> ${tr.hits === TR_REPS ? "Spot on." : "Timing improves with practice. Short sessions of five minutes work best for puppies."}</p><button class="btn" data-act="trdone">Back to the puppy</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? "Start" : "Next sit"}</button>`;
-      return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>Training: catch the sit</h2><div class="puppy">${puppy(b, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml("Slow gives you more time to react.")}`;
-    }
-    return `<p class="small">${clockText()} · sit ${tr.rep + 1} of ${TR_REPS}</p><div class="card stage"><div class="puppy" id="tr-face">${puppy(b, "needy")}</div><p class="cap" id="tr-cap" aria-live="assertive">Sniffing about, nose to the floor…</p><div>${dots}</div></div><button class="btn big-yes" data-act="mark">Yes!</button>`;
-  }
   const today = live ? `<section class="card" id="today" aria-labelledby="today-h">${todayInner()}</section>` : "";
   if (t.pending) {
     const ev = EVENTS.find((e) => e.id === t.pending);
     const body = t.result
       ? `<div class="${t.result.good === false ? "alert" : "ok"}"><p><b>${t.result.good === true ? "Good choice." : t.result.good === false ? "That went badly." : "Noted."}</b> ${esc(t.result.text)}</p></div><button class="btn" data-act="evdone">Carry on</button>`
       : `<div class="stack">${ev.opts.map((o, i) => `<button class="btn opt" data-ev="${i}">${esc(o.label)}</button>`).join("")}</div>`;
-    return `${today}<p class="small">${live ? "Waiting for you" : "Day " + t.day + " · " + hh(t.hour)}</p><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(b, "needy")}</div><h2 class="grow">${esc(ev.title)}</h2></div><p>${esc(ev.text())}</p>${body}</div>`;
+    return `${today}<p class="small">${live ? "Waiting for you" : "Day " + t.day + " · " + hh(t.hour)}</p><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(pd, "needy")}</div><h2 class="grow">${esc(ev.title)}</h2></div><p>${esc(ev.text())}</p>${body}</div>`;
   }
   const duty = shared() && !t.away && !live ? `<div class="card"><div class="row"><h3 class="grow">On duty</h3><p class="small">Tap to hand over</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : "";
   return `${today}<div class="card"><div class="scene" id="scene">${sceneHtml()}</div>${trayHtml()}<div class="row"><div class="grow"><div class="clock" id="live-clock">${clockText()}</div><p class="small" id="live-state">Awake.</p></div>
@@ -1701,7 +2108,7 @@ function vLearn() {
   const done = lessonsDone();
   const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
   const snackCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Game: safe to eat?</h3><p class="small">Sort ten foods, by tapping or swiping.${S.snack.best ? " Best: " + S.snack.best + " of " + SNACKS.length + "." : ""}</p></div>${S.snack.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.snack.done ? "ghost" : ""}" data-lesson="snack">${S.snack.done ? "Play again" : "Start"}</button></div>`;
-  const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-go="home">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
+  const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-stop="7">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
   return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}<div id="ask-box"></div>
     <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
     <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : n === 6 ? snackCard : ""}`; }).join("")}</div>
@@ -1744,7 +2151,7 @@ function vAd() {
     ${A.checked ? `<button class="btn ghost" data-act="adretry">Try again</button>` : `<button class="btn" data-act="adcheck">Check my answers</button>`}<button class="btn ghost" data-act="lclose">Back to lessons</button>`;
 }
 function vTest() {
-  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, P = S.prac, b = breed() || BREEDS[0];
+  const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, P = S.prac, b = pupDog();
   if (mc.status === "run" && mc.qs) {
     const it = mc.qs[mc.i], q = bankQ(it.id);
     return `<p class="small">${BLOCKS[q.b]} · question ${mc.i + 1} of ${mc.qs.length}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * mc.i / mc.qs.length)}%"></i></div><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${it.o.map((oi) => `<button class="btn opt" data-tq="${oi}">${esc(q.opts[oi])}</button>`).join("")}</div></div><p class="small">No feedback until the end, as in a real theory test.</p>`;
@@ -1852,11 +2259,11 @@ async function afterSignIn() {
 }
 function cloudStart() {
   if (cloudStarted || !cloudOn()) return; cloudStarted = true;
-  TRCloud.onChange((u, ev) => { if (!u) acct.house = null; if (S.view === "home" || S.view === "pass") render(); });
+  TRCloud.onChange((u, ev) => { if (!u) acct.house = null; if (["road", "me", "pass"].includes(S.view)) render(); });
   TRCloud.init().then(async (r) => {
     if (r.linkError) acct.msg = r.linkError.message;
     if (r.ok && r.user) await afterSignIn();
-    if (S.view === "home" || S.view === "pass") render();
+    if (["road", "me", "pass"].includes(S.view)) render();
   });
 }
 async function acctDo(kind) {
@@ -1882,10 +2289,15 @@ async function acctDo(kind) {
   if (r && !r.ok) acct.msg = r.error.message;
   render();
 }
-const VIEWS = { home: vHome, match: vMatch, trial: vTrial, learn: vLearn, test: vTest, pass: vPass, take: vTake };
+const VIEWS = { road: vRoad, home: vRoad, match: vMatch, trial: vPuppy, learn: vLearn, test: vTest, pass: vPass, take: vTake, me: vMe, stop: vStop, intro: vIntro };
 function render() {
-  if (!VIEWS[S.view]) S.view = "home";
+  if (S.view === "home") S.view = "road";
+  if (!VIEWS[S.view]) S.view = "road";
+  if (S.view === "intro" && S.onboard.done && !S.onboard.replay) S.view = "road";
+  if (S.view !== "intro") clearTimeout(obTimer);
+  progressCheck();
   updateTop(); tabs();
+  $("#app").classList.toggle("intro", S.view === "intro");
   $("#view").innerHTML = VIEWS[S.view]();
   { const askBox = $("#ask-box"); if (askBox && !(window.TRAsk && TRAsk.mount(askBox, { nation: S.nation }))) askBox.remove(); }
   if (S.view === "trial") updateLive();
@@ -1895,8 +2307,14 @@ function render() {
   else { clearTimeout(trTimer); trTimer = null; }
   if (S.view === "trial") trayDrag();
   if (S.view === "learn" && S.learn.open === "snack") snackDrag();
+  if (S.view === "road" || S.view === "stop") drawRoad();
+  if (S.view === "intro") introWire();
+  if (S.view === "trial") homeWire();
+  afterRender();
 }
-function go(v) { S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
+function afterRender() {}
+function setHash(v) { if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
+function go(v) { if (v === "home") v = "road"; S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; setHash(v); focusView(); }
 
 /* ---------- Tests ---------- */
 function drawTest() {
@@ -1939,7 +2357,7 @@ function rdTick() {
   const rd = S.test.rd, clip = CLIPS[rd.clip]; rd.frame++;
   if (rd.frame >= clip.frames.length - 1) return rdEnd(null);
   const fr = clip.frames[rd.frame], face = $("#rd-face"), cap = $("#rd-cap");
-  if (face) face.innerHTML = puppy(breed() || BREEDS[0], fr.f);
+  if (face) face.innerHTML = puppy(pupDog(), fr.f);
   if (cap) cap.textContent = fr.c;
   save(); syncRd();
 }
@@ -1963,6 +2381,8 @@ function pracNext() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.go) return go(d.go);
+  if (d.stop) { S.stop = +d.stop; return go("stop"); }
+  if (d.look != null) { const i = +d.look; if (i >= -1 && i < LOOKS.length) S.pup.look = i; if (S.view === "intro" && S.onboard.step === "look" && i >= 0) { S.onboard.step = "room"; S.onboard.cue = false; save(); render(); return focusView(); } save(); render(); const f = $(`[data-look="${i}"]`); if (f) f.focus(); return; }
   if (d.moment) return liveRespond(d.moment, d.night != null ? +d.night : 0);
   if (d.mode) { if (S.liveSetup.mode !== d.mode && ["quick", "live"].includes(d.mode)) { S.liveSetup.mode = d.mode; save(); render(); } const n = $(`[data-mode="${d.mode}"]`); if (n) n.focus(); return; }
   if (d.days) { const n = +d.days; if ([3, 7].includes(n)) { S.liveSetup.days = n; save(); render(); const f = $(`[data-days="${n}"]`); if (f) f.focus(); } return; }
@@ -1982,7 +2402,7 @@ document.addEventListener("click", (e) => {
   if (d.duty != null) { const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine("Hand-over. " + who(i) + (who(i) === "You" ? " are" : " is") + " now on duty."); } save(); return render(); }
   if (d.carerdel != null) { const H = S.house, k = +d.carerdel, C = S.liveSetup.cover; if (H.people.length > 1) { H.people.splice(k, 1); H.duty = 0; for (const g in C) C[g] = C[g] === k ? 0 : C[g] > k ? C[g] - 1 : C[g]; } save(); return render(); }
   if (d.adline != null) { const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render(); }
-  if (d.lesson) { if (d.lesson === "snack") S.snack.order = null; S.learn = Object.assign(S.learn, { open: d.lesson === "ad" || d.lesson === "snack" ? d.lesson : +d.lesson, card: 0, qi: 0, picked: null }); save(); render(); $("#view").scrollTop = 0; return; }
+  if (d.lesson) { if (d.lesson === "snack") S.snack.order = null; S.learn = Object.assign(S.learn, { open: d.lesson === "ad" || d.lesson === "snack" ? d.lesson : +d.lesson, card: 0, qi: 0, picked: null }); openLesson(); S.view = "learn"; S.prac.on = false; save(); render(); $("#view").scrollTop = 0; setHash("learn"); focusView(); return; }
   if (d.lq != null) { const L = S.learn, q = LESSONS[L.open].quiz[L.qi]; if (L.picked != null) return; L.picked = +d.lq; if (L.picked === q.a && !L.done[L.open]) addXp(5); save(); return render(); }
   if (d.tq != null) { const mc = S.test.mc; mc.ans[mc.i] = +d.tq; mc.i++; if (mc.i >= mc.qs.length) gradeMc(); save(); return render(); }
   if (d.pq != null) { const P = S.prac, q = bankQ(P.cur); if (!q || P.picked != null) return; P.picked = +d.pq; P.tried++; if (P.picked === q.a && !P.right[q.id]) { P.right[q.id] = true; addXp(1); } save(); return render(); }
@@ -1990,7 +2410,20 @@ document.addEventListener("click", (e) => {
   const t = S.trial, L = S.learn, A = S.ad;
   switch (d.act) {
     case "rank": S.ranking = !S.ranking; break;
-    case "reset": if (isLive(S.trial)) liveCancel(); try { localStorage.removeItem(KEY); } catch (err) { /* nothing stored */ } S = DEF(); break;
+    case "reset": if (typeof window.confirm === "function" && !window.confirm("Start again from scratch? This clears your puppy and all progress on this phone.")) return; if (isLive(S.trial)) liveCancel(); try { localStorage.removeItem(KEY); } catch (err) { /* nothing stored */ } S = DEF(); S.view = "intro"; S.road.seeded = true; break;
+    case "obname": { const n = $("#ob-name"); S.pup.name = ((n && n.value) || "").trim().slice(0, 20); S.onboard.step = "look"; save(); render(); return focusView(); }
+    case "obnameskip": S.pup.name = ""; S.onboard.step = "look"; save(); render(); return focusView();
+    case "obskip": S.onboard.done = true; S.onboard.step = "done"; S.onboard.replay = false; track("onboarding_done", { skipped: true }); return go("road");
+    case "obdoor": return weeDone();
+    case "obdog": if (obSuppress) return; { const c = $("#ob-coach"); if (c) { c.hidden = false; c.innerHTML = `Drag ${esc(pname())} to the garden door.<p class="small">Or tap the door.</p>`; } } return;
+    case "obsave": return finishIntro(true);
+    case "obdone": return finishIntro(false);
+    case "intro": Object.assign(S.onboard, { step: "name", replay: S.onboard.done, done: false, cue: false, sug: S.onboard.sug || "" }); return go("intro");
+    case "place": S.road.place = true; break;
+    case "gamesit": S.trial.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; return go("trial");
+    case "gamewalk": S.trial.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null }; return go("trial");
+    case "homepet": return homeTap();
+    case "pracgo": go("test"); S.prac.on = true; pracNext(); save(); render(); return focusView();
     case "mback": S.match.step = Math.max(0, S.match.step - 1); break;
     case "mredo": S.match.done = false; S.match.step = 0; break;
     case "careradd": if (S.house.people.length < 4) S.house.people.push(""); break;
@@ -2014,7 +2447,7 @@ document.addEventListener("click", (e) => {
     case "handback": t.away = null; logLine("Took the puppy back on this phone."); break;
     case "handcopy": { const v = t.away && t.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(v).then(() => { st.textContent = "Copied. Send it in a message."; }, () => { st.textContent = "Select the link above and copy it."; }); } catch (err) { st.textContent = "Select the link above and copy it."; } return; }
     case "take": return takeOver();
-    case "takeno": incoming = null; try { history.replaceState(null, "", "#home"); } catch (err) { /* ignore */ } return go("home");
+    case "takeno": incoming = null; try { history.replaceState(null, "", "#road"); } catch (err) { /* ignore */ } return go("road");
     case "mark": return trMark();
     case "trdone": return trFinish();
     case "snacknext": S.snack.i++; S.snack.picked = null; if (S.snack.i >= SNACKS.length) { S.snack.best = Math.max(S.snack.best, S.snack.right); if (!S.snack.done) { S.snack.done = true; addXp(15); } } break;
@@ -2047,7 +2480,8 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => {
   const el = e.target;
-  if (el.id === "owner-name") { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || "Your name"; save(); }
+  if (el.id === "me-pup") { S.pup.name = el.value.trim().slice(0, 20); updateTop(); save(); }
+  else if (el.id === "owner-name") { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || "Your name"; save(); }
   else if (el.dataset && el.dataset.carer != null) { const i = +el.dataset.carer; S.house.people[i] = el.value; save(); document.querySelectorAll(`select[data-cover] option[value="${i}"]`).forEach((o) => { o.textContent = who(i); }); }
 });
 document.addEventListener("change", (e) => {
@@ -2060,19 +2494,19 @@ document.addEventListener("change", (e) => {
     save(); render(); const f = $("#" + tg.id); if (f) f.focus(); return;
   }
   if (e.target.id !== "juris") return;
-  S.nation = e.target.value; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null;
+  S.nation = e.target.value; S.road.place = true; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null;
   save(); render(); const el = $("#juris"); if (el) el.focus();
 });
-window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (VIEWS[v] && v !== "take" && v !== S.view) go(v); });
+window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
   if (saved) S = migrate(saved);
-  const v = location.hash.slice(1);
+  let v = location.hash.slice(1); if (v === "home") v = "road";
   cloudStart();
   if (v.startsWith("invite=")) {
-    pendingInvite = decodeURIComponent(v.slice(7)).slice(0, 40); S.view = "home";
-    try { history.replaceState(null, "", "#home"); } catch (e) { /* ignore */ }
+    pendingInvite = decodeURIComponent(v.slice(7)).slice(0, 40); S.view = cloudOn() ? "me" : "road";
+    try { history.replaceState(null, "", "#" + S.view); } catch (e) { /* ignore */ }
     if (!cloudOn()) pendingInvite = "";
     else if (TRCloud.user()) joinInvite().then(loadHouse).then(render);
     render(); return;
@@ -2082,8 +2516,10 @@ function start(data) {
     unpackHand(v.slice(5)).then((d) => { incoming = validHand(d) ? d : null; }, () => { incoming = null; }).then(() => { if (S.view === "take") render(); });
     return;
   }
-  if (VIEWS[v] && v !== "take") S.view = v;
-  if (S.view === "take") S.view = "home";
+  /* New people (nothing saved) start with the first run, unless a link sent them somewhere else. */
+  if (VIEWS[v] && v !== "take" && v !== "intro") S.view = v;
+  else if (!saved && !S.onboard.done) S.view = "intro";
+  if (S.view === "take") S.view = "road";
   liveResume();
   render();
 }

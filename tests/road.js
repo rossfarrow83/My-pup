@@ -1,0 +1,171 @@
+/* The road to your P-plate: first run, the Road and its Next step, tabs and deep links, lesson cards, the skill board
+   and spaced review, the growing puppy and its tricks, badges, the share card, streak pauses, media sections,
+   reduced motion and narrow screens. Run with: NODE_PATH=$(npm root -g) node tests/road.js */
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
+fs.mkdirSync(DIR, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+const PORT = 5185, URL = `http://localhost:${PORT}/`;
+/* A save from before the road existed: breed chosen, a finished quick trial, two lessons, theory passed. */
+const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step: 0, a: { alone: 1, ex: 1, home: 1, groom: 0, budget: 1, exp: 0, kids: 1 }, done: true }, breed: 'lab',
+  trial: { status: 'done', day: 3, hour: 22, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 7, toilets: 9, plays: 4, trains: 2, accidents: 1, chews: 0, nightOk: 2, nightBad: 0, hazOk: 2, hazBad: 0, okHours: 30, wakeHours: 40 }, fired: [] },
+  learn: { done: { 1: true, 2: true }, open: null, card: 0, qi: 0, picked: null }, nation: 'eng',
+  test: { mc: { status: 'done', i: 20, ans: [], passed: true, score: 18, blocks: [5, 4, 4, 5], qs: [], total: 20 } } };
+
+(async () => {
+  await new Promise((r) => server.listen(PORT, r));
+  const b = await chromium.launch();
+  const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
+  const mk = async (opts, save) => {
+    const ctx = await b.newContext(Object.assign({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London' }, opts || {}));
+    /* Seed a save once per context (a reload keeps whatever the app saved since) */
+    if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
+    /* Count analytics events without sending anything */
+    await ctx.addInitScript(() => { window.__ev = []; let real; Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => window.__ev.push([n, p || {}]); } }); });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
+    p.on('dialog', (d) => d.accept());
+    return p;
+  };
+  const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *, #tabs *, #top *')].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > window.innerWidth + 1; }));
+  const events = (p) => p.evaluate(() => window.__ev);
+
+  /* ---------- 1. First run: three taps, first action well within 20 seconds, celebration ---------- */
+  let p = await mk();
+  const t0 = Date.now();
+  await p.goto(URL);
+  check(await p.evaluate(() => S.view) === 'intro' && await p.locator('#ob-name').count() === 1, 'a new visitor starts with the first run, at "Name your puppy"');
+  check((await p.inputValue('#ob-name')).length > 0, 'the name field has a suggested name');
+  check(await p.locator('#tabs .tab').evaluateAll((ns) => ns.every((n) => n.offsetParent === null)), 'the tab bar is out of the way during the first run');
+  await p.fill('#ob-name', 'Biscuit');
+  await p.click('button[data-act="obname"]');                                   // tap 1
+  check(await p.locator('button.look').count() === 4, 'four looks to pick from');
+  const coats = await p.locator('button.look svg ellipse').evaluateAll((ns) => [...new Set(ns.map((n) => n.getAttribute('fill')))]);
+  await p.click('button[data-look="2"]');                                       // tap 2
+  check(await p.evaluate(() => S.pup.name === 'Biscuit' && S.pup.look === 2 && S.onboard.step === 'room'), 'name and look are kept, and the puppy appears in its room');
+  check(await p.locator('#ob-dog svg').evaluate((n) => n.innerHTML.includes('#3A3A3A')) && coats.length >= 4, 'the drawing uses the chosen look');
+  await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 });
+  const cueAt = (Date.now() - t0) / 1000;
+  check(/Drag the puppy to the garden door/.test(await p.textContent('#ob-coach')) && await p.locator('#ob-dog .bubble').count() === 1, 'the puppy needs a wee, with a coach mark (' + cueAt.toFixed(1) + ' s)');
+  check(cueAt < 20, 'the first action is possible within 20 seconds');
+  // drag the puppy to the garden door                                          // tap 3
+  { const d = await (await p.$('#ob-dog')).boundingBox(), dr = await (await p.$('#ob-door')).boundingBox();
+    await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.mouse.move(dr.x + dr.width / 2, dr.y + dr.height / 2, { steps: 12 }); await p.mouse.up(); }
+  await p.waitForSelector('#ob-yay');
+  check(await p.locator('.burst').count() === 1, 'a small paw burst celebrates the first wee');
+  check(/That’s the first thing every new owner learns/.test(await p.textContent('#ob-yay')) && await p.locator('button[data-act="obsave"]').count() === 1, 'then "Nice. That’s the first thing every new owner learns." and "Save your puppy"');
+  check(await p.evaluate(() => document.activeElement && document.activeElement.id) === 'ob-yay', 'focus moves to the message');
+  check(await p.evaluate(() => S.xp) === 10, 'the first wee earns points');
+  await p.screenshot({ path: DIR + 'road-firstrun-yay.png' });
+  let ev = await events(p);
+  const first = ev.find((e) => e[0] === 'onboarding_first_action');
+  check(ev.some((e) => e[0] === 'onboarding_start') && first && first[1].seconds < 20, 'onboarding_start and onboarding_first_action (seconds since start) are recorded', first);
+  await p.click('button[data-act="obsave"]');
+  check(await p.evaluate(() => S.view) === 'road' && (await events(p)).some((e) => e[0] === 'onboarding_done'), 'with accounts off, "Save your puppy" carries on to the Road');
+  check(JSON.stringify(await events(p)).indexOf('Biscuit') < 0, 'no names or personal data in analytics events');
+  // a reload does not show the first run again
+  await p.reload();
+  check(await p.evaluate(() => S.view) === 'road', 'after the first run, the Road is the main screen');
+  await p.context().close();
+
+  /* ---------- 2. An old save skips the first run and lands on the Road with its progress ---------- */
+  p = await mk({}, OLD_SAVE);
+  await p.goto(URL);
+  let st = await p.evaluate(() => ({ view: S.view, done: S.onboard.done, look: S.pup.look, road: roadState().map((x) => x.state), next: nextStep(), xp: S.xp, ev: window.__ev.filter((e) => e[0] === 'stop_completed').length }));
+  check(st.view === 'road' && st.done && st.look === -1, 'an old save skips the first run and opens on the Road', st);
+  check(st.road[0] === 'done' && st.road[7] === 'done' && st.road[1] === 'next', 'its progress shows on the road: stop 1 and the trial done, stop 2 next', st.road);
+  check(st.next.label === 'Lesson: Getting your pet safely and legally' && /data-lesson="3"/.test(st.next.attrs), 'Next step goes to the first unfinished thing', st.next);
+  check(st.ev === 0, 'stops already done in an old save are marked quietly, without events');
+  await p.context().close();
+
+  /* ---------- 3. Road stops and Next step routing for a few states ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done', wee: true } });
+  await p.goto(URL);
+  check(await p.locator('#road .stop').count() === 10, 'ten stops on the road');
+  check(await p.locator('#road svg path.road-bed').count() === 1, 'a winding road is drawn behind the stops');
+  st = await p.evaluate(() => nextStep());
+  check(st.label === 'Breed matcher', 'a fresh start: Next step is the breed matcher', st);
+  await p.click('.nextbar button');
+  check(await p.evaluate(() => S.view) === 'match', 'Next step opens the matcher');
+  for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+  await p.click('button[data-pick="lab"]');
+  await p.click('.tab[data-go="road"]');
+  st = await p.evaluate(() => ({ n: nextStep(), s1: roadState()[0].state }));
+  check(st.n.label === 'Lesson: Is now the right time?' && st.s1 === 'next', 'after the matcher, Next step is stop 1’s first lesson', st);
+  await p.evaluate(() => { S.learn.done[1] = S.learn.done[2] = true; save(); render(); });
+  st = await p.evaluate(() => ({ n: nextStep(), states: roadState().map((x) => x.state), ev: window.__ev.filter((e) => e[0] === 'stop_completed').map((e) => e[1].stop) }));
+  check(st.states[0] === 'done' && st.states[1] === 'next' && st.ev.join() === '1', 'finishing stop 1 records stop_completed and moves on', st);
+  // a locked stop can be previewed, with a nudge
+  await p.click('[data-stop="6"]');
+  check(await p.evaluate(() => S.view) === 'stop' && /Do the next step first/.test(await p.locator('#view').innerText()) && await p.locator('#view .items [data-lesson="7"]').count() === 1, 'a locked stop can be previewed, with "Do the next step first" and its items still open');
+  await p.click('#view .alert button[data-next]');
+  check(await p.evaluate(() => S.view === 'learn' && S.learn.open === 3), 'the nudge’s Next step button goes to the next thing (lesson 3)');
+  // later states: trial running, then the test, then the record
+  await p.evaluate(() => { [3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach((n) => { S.learn.done[n] = true; }); S.ad.done = S.snack.done = true; S.best.sit = 2; S.best.walk = 5; S.road.place = true; S.trial.status = 'running'; save(); go('road'); });
+  st = await p.evaluate(() => nextStep());
+  check(st.label === 'Carry on with the trial' && /data-go="trial"/.test(st.attrs), 'with a trial running, Next step carries on with it', st);
+  await p.evaluate(() => { S.trial.status = 'done'; S.road.trialDone = true; save(); render(); });
+  st = await p.evaluate(() => nextStep());
+  check(st.item === 'mc' && /data-go="test"/.test(st.attrs), 'then the test', st);
+  await p.evaluate(() => { ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; S.test[k].status = 'done'; }); save(); render(); });
+  st = await p.evaluate(() => ({ n: nextStep(), done: stopsDone() }));
+  check(st.n.label === 'See your P-plate' && st.done === 10, 'with everything passed, Next step shows the P-plate', st);
+  await p.waitForTimeout(1500);
+  check(await p.locator('#road .stop.end .flip.on').count() === 1, 'the end stop’s L-plate has flipped to a P-plate');
+  await p.evaluate(() => document.querySelector('#road .stop.end').scrollIntoView({ block: 'center' }));
+  await p.screenshot({ path: DIR + 'road-plate.png' });
+  await p.context().close();
+
+  /* ---------- 4. Tabs, deep links and focus ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL);
+  check(await p.locator('#tabs .tab').allTextContents().then((t) => t.join(',')) === 'Road,Puppy,Learn,Me', 'four tabs: Road, Puppy, Learn, Me');
+  for (const [tab, view] of [['trial', 'trial'], ['learn', 'learn'], ['me', 'me'], ['road', 'road']]) {
+    await p.click(`.tab[data-go="${tab}"]`);
+    const s = await p.evaluate(() => ({ view: S.view, cur: [...document.querySelectorAll('.tab[aria-current="page"]')].map((n) => n.dataset.go), focus: document.activeElement && document.activeElement.tagName, hash: location.hash }));
+    check(s.view === view && s.cur.join() === tab && /^H[12]$/.test(s.focus) && s.hash === '#' + view, `tab ${tab}: view, aria-current, focus on the heading, address`, s);
+  }
+  check(await p.locator('#tabs .tab').evaluateAll((ns) => ns.every((n) => n.tagName === 'BUTTON')), 'tabs are real buttons');
+  for (const [hash, view, tab] of [['match', 'match', 'road'], ['trial', 'trial', 'trial'], ['learn', 'learn', 'learn'], ['test', 'test', 'road'], ['pass', 'pass', 'road'], ['home', 'road', 'road']]) {
+    const q = await mk();
+    await q.goto(URL + '#' + hash);
+    const s = await q.evaluate(() => ({ view: S.view, cur: document.querySelector('.tab[aria-current="page"]').dataset.go }));
+    check(s.view === view && s.cur === tab, `deep link #${hash} opens ${view} under the ${tab} tab, even for a new visitor`, s);
+    await q.context().close();
+  }
+  { const q = await mk(); await q.goto(URL + '#take=zNotARealLink'); await q.waitForFunction(() => /could not be read/.test(document.body.innerText)); check(true, 'deep link #take= still opens the hand-over screen'); await q.context().close(); }
+  { const q = await mk(); await q.goto(URL + '#invite=ABCD1234'); check(await q.evaluate(() => location.hash) === '#road', 'deep link #invite= with accounts off opens the Road'); await q.context().close(); }
+  await p.context().close();
+
+  /* ---------- 5. Reduced motion: no flips or confetti ---------- */
+  p = await mk({ reducedMotion: 'reduce' });
+  await p.goto(URL);
+  await p.click('button[data-act="obname"]'); await p.click('button[data-look="0"]'); await p.click('button[data-act="obdoor"]');
+  check(await p.locator('.burst').count() === 0 && await p.locator('#ob-yay').count() === 1, 'with reduced motion: the celebration message, without the paw burst');
+  await p.evaluate(() => { S.trial.status = 'done'; ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; }); S.road.flipSeen = false; S.onboard.done = true; save(); go('road'); });
+  const tr = await p.locator('#road .flip-in').evaluate((n) => getComputedStyle(n).transitionDuration);
+  check(await p.locator('#road .flip.on').count() === 1 && /^0s/.test(tr), 'with reduced motion the plate shows the P side at once, no flip animation', tr);
+  await p.context().close();
+
+  /* ---------- 6. 320 px wide: nothing runs off the side ---------- */
+  p = await mk({ viewport: { width: 320, height: 640 } });
+  await p.goto(URL);
+  check(!(await overflow(p)), 'no sideways overflow at 320px: first run');
+  await p.click('button[data-act="obname"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: looks');
+  await p.click('button[data-look="3"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: room');
+  await p.click('button[data-act="obdoor"]'); await p.click('button[data-act="obdone"]');
+  for (const v of ['road', 'trial', 'learn', 'me']) { await p.click(`.tab[data-go="${v}"]`); check(!(await overflow(p)), 'no sideways overflow at 320px: ' + v); }
+  for (const n of [1, 7, 10]) { await p.evaluate((n) => { S.stop = n; go('stop'); }, n); check(!(await overflow(p)), 'no sideways overflow at 320px: stop ' + n); }
+  await p.context().close();
+
+  console.log('errors', JSON.stringify(errs));
+  await b.close(); server.close();
+  process.exit(errs.length ? 1 : 0);
+})();

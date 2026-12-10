@@ -149,8 +149,8 @@ const NATIVE = () => {
     const row = day1.locator('li', { hasText: 'Woke and cried' });
     check(await row.locator('time').textContent() === st.nightHm && /^Woke and cried\. Nobody came\./.test(await row.locator('span').textContent()), 'the diary shows "' + st.nightHm + ' Woke and cried. Nobody came." under day 1'); }
   await narrow(p, 'catchup');
-  await p.click('.tab[data-go="home"]');
-  check(/Live trial/.test(await p.locator('#view').innerText()) && /Day 2 of 3/.test(await p.locator('#view').innerText()), 'Home shows the live trial');
+  await p.click('.tab[data-go="road"]');
+  check(/Live trial/.test(await p.locator('#view').innerText()) && /Day 2 of 3/.test(await p.locator('#view').innerText()), 'the Road shows the live trial');
   await p.click('.tab[data-go="trial"]');
 
   // Leave the phone for three weeks: the trial ends at its planned end, and reminders are cancelled
@@ -170,7 +170,7 @@ const NATIVE = () => {
   await p.screenshot({ path: `${DIR}live-done.png` });
   await narrow(p, 'done');
   await p.click('button[data-dec="yes"]');
-  await p.click('.tab[data-go="pass"]');
+  await p.click('.tab[data-go="road"]'); await p.click('[data-stop="10"]'); await p.click('#view .items [data-go="pass"]');
   check(/live trial over 3 real days/.test(await p.locator('.cert').innerText()), 'the certificate record mentions the live trial');
   await p.context().close();
 

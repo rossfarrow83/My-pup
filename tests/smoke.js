@@ -23,9 +23,16 @@ const URL = 'http://localhost:5179/';
   };
   let p = await mk();
   const shot = (n, full) => p.screenshot({ path: `${DIR}shot-${n}.png`, fullPage: false });
+  /* Screens now sit under four tabs (Road, Puppy, Learn, Me). The test and the record are stops 9 and 10 on the Road. */
+  const nav = async (v) => {
+    if (v === 'test' || v === 'pass') { await p.click('.tab[data-go="road"]'); await p.click(`[data-stop="${v === 'test' ? 9 : 10}"]`); await p.click(`#view .items [data-go="${v}"] >> nth=0`); }
+    else await p.click(`.tab[data-go="${v}"]`);
+  };
   const overflow = async (n) => { const o = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *')].some(e => e.getBoundingClientRect().right > window.innerWidth + 1)); if (o) errs.push('OVERFLOW ' + n); };
   await p.goto(URL);
-  await p.selectOption('#juris', 'sco');
+  // a new visitor gets the first run; skip it here (tests/road.js covers it)
+  await p.click('button[data-act="obskip"]');
+  await nav('me'); await p.selectOption('#juris', 'sco'); await nav('road');
   // daily check-in: today's answer starts a streak; an answer the day after a 4-day streak makes 5
   { const a = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a}"]`);
     const first = await p.evaluate(() => ({ streak: S.daily.streak, last: S.daily.last === today() }));
@@ -34,6 +41,7 @@ const URL = 'http://localhost:5179/';
     const a2 = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a2}"]`);
     console.log('daily', JSON.stringify({ first, second: await p.evaluate(() => ({ streak: S.daily.streak, best: S.daily.best })) })); }
   await shot('home'); await overflow('home');
+  await nav('me'); await overflow('me'); await nav('road');
   await p.click('button[data-go="match"]');
   for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
   await p.click('button[data-pick="cockapoo"]');
@@ -141,7 +149,7 @@ const URL = 'http://localhost:5179/';
   await p.click('button[data-act="adcheck"]');
   await shot('ad'); await overflow('ad');
   await p.click('button[data-act="lclose"]');
-  await p.click('.tab[data-go="test"]');
+  await nav('test');
   await shot('test'); await overflow('test');
   await p.click('button[data-act="pracstart"]');
   for (let i = 0; i < 3; i++) { const a = await p.evaluate(() => bankQ(S.prac.cur).a); await p.click(`button[data-pq="${i === 1 ? (a + 1) % 4 : a}"]`); if (i === 1) await shot('practice'); await p.click('button[data-act="pracnext"]'); }
@@ -169,7 +177,7 @@ const URL = 'http://localhost:5179/';
   await p.click('button[data-act="rdnext"]');
   console.log('rd', await p.evaluate(() => JSON.stringify(S.test.rd)));
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('testdone');
-  await p.click('.tab[data-go="pass"]');
+  await nav('pass');
   await p.fill('#owner-name', 'Sam Example');
   await p.click('button[data-jstep="sco:visit"]');
   await p.click('button[data-jstep="g:see"]');
@@ -177,18 +185,18 @@ const URL = 'http://localhost:5179/';
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('pass2');
   const allJ = await p.evaluate(() => JURIS.map((j) => j.id)); console.log('places', allJ.length);
   for (const j of allJ) {
-    await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', j);
-    for (const v of ['learn', 'test', 'pass']) { await p.click(`.tab[data-go="${v}"]`); await overflow(v + '-' + j); }
+    await nav('me'); await p.selectOption('#juris', j);
+    for (const v of ['learn', 'test', 'pass']) { await nav(v); await overflow(v + '-' + j); }
   }
-  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'fr'); await p.click('.tab[data-go="learn"]'); await shot('rules-france');
-  await p.click('.tab[data-go="pass"]'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-france');
-  await p.click('.tab[data-go="home"]'); await p.selectOption('#juris', 'sco');
+  await nav('me'); await p.selectOption('#juris', 'fr'); await nav('learn'); await shot('rules-france');
+  await nav('pass'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-france');
+  await nav('me'); await p.selectOption('#juris', 'sco');
   const fontsOk = await p.evaluate(async () => { await document.fonts.ready; return ['Bricolage Grotesque', 'Atkinson Hyperlegible'].map((f) => document.fonts.check('16px "' + f + '"')); });
   console.log('fonts', JSON.stringify(fontsOk)); if (fontsOk.includes(false)) errs.push('FONTS not loaded');
   console.log('final', await p.evaluate(() => JSON.stringify({ all: allPassed(), xp: S.xp, code: S.code, lessons: lessonsDone() })));
 
   // missed clip path: let one clip run out
-  await p.click('.tab[data-go="test"]');
+  await nav('test');
   await p.click('button[data-act="rdstart"]');
   await p.waitForFunction(() => S.test.rd.status === 'review', null, { timeout: 30000 });
   console.log('missed', await p.evaluate(() => JSON.stringify({ pick: S.test.rd.picks, sc: S.test.rd.scores })));
@@ -205,7 +213,9 @@ const URL = 'http://localhost:5179/';
   });
   await p.goto(URL);
   await p.screenshot({ path: `${DIR}shot-legacy-test.png` });
-  for (const v of ['home', 'trial', 'learn', 'pass', 'test']) await p.click(`.tab[data-go="${v}"]`);
+  const legacyIntro = await p.evaluate(() => ({ view: S.view, done: S.onboard.done }));
+  if (legacyIntro.view !== 'test' || !legacyIntro.done) errs.push('LEGACY save should skip the first run and keep its view ' + JSON.stringify(legacyIntro));
+  for (const v of ['road', 'trial', 'learn', 'me', 'pass', 'test']) await nav(v);
   console.log('legacy', await p.evaluate(() => JSON.stringify({ nation: S.nation, jsteps: S.jsteps, name: S.name, xp: S.xp, mc: S.test.mc.passed, tot: S.test.mc.total, hz: S.test.hz.passed, rd: S.test.rd.status, lessons: lessonsDone(), code: S.code, house: S.house })));
   await p.click('button[data-act="mcstart"]');
   console.log('legacy retake qs', await p.evaluate(() => S.test.mc.qs.length));
@@ -225,6 +235,7 @@ const URL = 'http://localhost:5179/';
   await p.context().setOffline(true);
   await p.reload();
   const offline = await p.evaluate(() => !!document.querySelector('#view h1'));
+  // the first run is what a new visitor sees, online or off
   console.log('hosted', JSON.stringify(Object.assign(meta, { offline })));
   if (!meta.manifest || !offline) errs.push('HOSTED build check failed');
   console.log('errors', JSON.stringify(errs));

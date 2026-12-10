@@ -31,6 +31,8 @@ jobs:
         run: node tests/account.js
       - name: Live trial on the real clock (fake clock, stand-in notifications)
         run: node tests/live.js
+      - name: The road to your P-plate (first run, road, lesson cards, skills, puppy, share card, media)
+        run: node tests/road.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
 
