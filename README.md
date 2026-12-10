@@ -15,6 +15,9 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `scripts/build-ios.sh`, `.github/workflows/ios.yml` | Builds the iOS app from the command line, on your Mac or on GitHub |
 | `tests/smoke.js` | A browser click-through of the whole app |
 | `tests/road.js` | The first run, the Road, lesson cards, skills, the growing puppy, the share card and media sections |
+| `www/data/local-links.json`, `www/data/partners.json` | Official local registers and directories per place, and approved partners (ships empty) |
+| `tests/local.js` | Local help, partners and puppy prep circles (meet-ups) with a stand-in accounts service |
+| `supabase/migrations/0002_community.sql`, `supabase/tests/` | The meet-up tables and rules, and a script that checks them on a local PostgreSQL |
 
 ## Run it on your computer
 
@@ -96,11 +99,11 @@ Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy**
 
 **Skill board.** Six skills (Toilet, Feeding, Sleep, Play and training, Health and safety, Law) each go bronze, silver and gold from lessons, games, the trial and right answers in that area (`SKILLS`). The full board is in Me, with a summary on the Road. Wrong answers in lessons, practice, the test and the daily question are tagged by skill and come back in **Puppy remembers** and as the daily question after 1, 3 and 7 days, until answered right on two review days.
 
-**The puppy grows up.** It is 8 weeks old at the start and 16 weeks at the end of the road, gets a little bigger and calmer, and learns tricks (sit, down, come, paw, settle on a mat) as skills reach the right level: tap it to see one. Collars, a bandana and a bed unlock with stops. Thirteen badges mark understanding milestones, on a shelf in Me. **Share your progress** (in Me) draws the puppy, the road and the plate into a picture to share or download; it shows the puppy's name only, unless the person chooses to add their first name.
+**The puppy grows up.** It is 8 weeks old at the start and 16 weeks at the end of the road, gets a little bigger and calmer, and learns tricks (sit, down, come, paw, settle on a mat) as skills reach the right level: tap it to see one. Collars, a bandana and a bed unlock with stops. Fourteen badges mark understanding milestones, on a shelf in Me (a fifteenth, "Joined a prep circle", appears only while meet-ups are switched on). **Share your progress** (in Me) draws the puppy, the road and the plate into a picture to share or download; it shows the puppy's name only, unless the person chooses to add their first name.
 
 **How rewards work** (also a note in Me): rewards come from understanding, not time; nothing is for sale and nothing skips a step; no loot boxes; streaks pause instead of breaking, with one free pause a week; rewards never count towards passing.
 
-**Analytics events** (sent only when analytics keys are set, and never with names or other personal data): `onboarding_start`, `onboarding_first_action` (seconds since start), `onboarding_done`, `stop_completed` (stop id), `lesson_card_completed`, `lesson_completed`, `skill_level` (skill, level), `share_card` (how it was shared), `review_done`.
+**Analytics events** (sent only when analytics keys are set, and never with names or other personal data): `onboarding_start`, `onboarding_first_action` (seconds since start), `onboarding_done`, `stop_completed` (stop id), `lesson_card_completed`, `lesson_completed`, `skill_level` (skill, level), `share_card` (how it was shared), `review_done`, `local_area_set` (no area), `local_link_opened` (link type only), `meetup_created` (format only), `meetup_joined`, `report_sent` (meet-up or person only).
 
 ## Videos and audio episodes
 
@@ -139,6 +142,92 @@ Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy**
 ```
 
 (The real file must be plain JSON, without the comments.) Videos load only when their card is shown, never autoplay and have captions on. The episode player has speed from 0.75× to 2×, 15-second skips, a transcript button, and remembers where you stopped. The service worker never pre-caches media: files load from the network, and a copy is kept for offline use only after someone presses play, in a separate cache of at most six files (30 MB each, 80 MB in all), oldest out first.
+
+## Local help and puppy prep circles
+
+A **Local help** screen (`#local`) opens from a card on the Road, straight after stop 2, and from a card in Me. It has five parts.
+
+**Your area.** A postcode district (like EH6) or a town. A full UK postcode is cut to its district before it is saved. It is kept in the browser with the rest of the progress (`S.local.area`) and is never sent anywhere by the app. It only leaves the phone as a search term in a link the person taps, and only for links that name a confirmed search parameter (none do yet; see below).
+
+**Find help near you.** Links to official registers and recognised directories for the place chosen in Settings, grouped by type: vets, trainers and behaviourists, classes and clubs, dog-owner tests, rescue and rehoming, council and licences, insurance guidance, and finding a puppy responsibly. Opening one of the vet links unlocks **I've found a vet I'd use**, which earns the **Found my local vet** badge. Nobody pays to be on this list.
+
+The links live in `www/data/local-links.json`, loaded like the media manifest: not in the Claude artifact preview or when the app is opened as a file. If the file cannot load, the card says so and everything else on the screen still works. Format:
+
+```jsonc
+{
+  "version": 1,
+  "checked": "2026-12-10",              // when the links were last checked; shown in the app
+  "how_checked": "...",                 // one sentence on how; shown in the app
+  "sets": {                             // groups of links shared by several places
+    "uk": [
+      {
+        "type": "vet",                  // vet, trainer, class, test, rescue, council, insurance or breeder
+        "name": "Find a Vet",
+        "by": "Royal College of Veterinary Surgeons (RCVS)",
+        "url": "https://findavet.rcvs.org.uk/find-a-vet-practice/",   // https only
+        "note": "The vets' regulator. Search for practices by town or postcode.",
+        "search": true,                 // the site has a location search: the app says "Search there for EH6"
+        "query": { "param": "location" } // OPTIONAL, and only once the parameter is confirmed: opens with the area filled in
+      }
+    ]
+  },
+  "places": {                           // one entry per place id in JURIS
+    "sco": { "sets": ["uk"], "links": [ /* links only for this place */ ] }
+  }
+}
+```
+
+Rules for adding a link: official bodies, regulators, public registers, government pages and recognised professional or welfare bodies only. No businesses, no breeders, no adverts. Open the page yourself before adding it. Add `query` only after checking the site's search really takes that parameter. Update `checked`. Links with an unknown type or a non-https address are dropped by the app.
+
+The links were checked on 10 December 2026 by web search on each organisation's own website. The pages themselves were not opened, because the network used for the work blocked them, and no search parameter could be confirmed, so no link has `query`. Check each page before launch. There are no checked links yet for France, the Netherlands, Spain, North Rhine-Westphalia or "Somewhere else"; those places see a short note instead.
+
+**How to choose.** Short cards for a vet, a trainer or behaviourist, a puppy class, a rescue and breeder checks. The advice comes from the lessons (reward-based training, see the puppy with its mother, never pay first, and so on). No new statistics.
+
+**Puppy prep circles.** Two kinds of small meet-up, with written guidance that always shows: **Before your puppy** (no dogs; a cafe, library or community hall) and **Puppy walks and play** (only puppies whose vet says they are ready; public open spaces; short; small groups; lead on unless the area is secure; read the dogs; give space; pick up). Finding, setting up and joining meet-ups needs accounts, so it is hidden until `www/config.js` has the Supabase keys, like the account card. With accounts on:
+
+- People must be signed in and confirm "I am 18 or over" and a first name (saved on their profile). Only the first word of the first name is ever shown.
+- Meet-ups are listed by area (district or town), never by exact location.
+- Organisers give a title, the kind, date and time (at least an hour ahead, within 60 days), length, **the name of a public place** and the area, and the most people (2 to 12, including them). They must accept the organiser code of conduct (`CONDUCT` in `www/index.html`; its version is `CONDUCT_VERSION`, which must match `conduct_version()` in the database).
+- Phone numbers, emails, links, house-number addresses, full postcodes and phrases like "my house" are refused in every text field, first in the app and again in the database.
+- Attendee first names are shown only to people who have joined the same meet-up. Before joining you see a count.
+- Anyone can report a meet-up or a person (a reason and an optional note), and block a person: you then stop seeing each other's meet-ups. Organisers can cancel. An admin can hide a meet-up.
+- Limits: 3 new meet-ups a week, 10 upcoming meet-ups joined, 10 reports a day.
+- Joining a meet-up earns the **Joined a prep circle** badge.
+
+The database side is `supabase/migrations/0002_community.sql`; see `supabase/README.md`.
+
+**Before switching meet-ups on**, you need a moderation process and a **named moderator**: someone who reads reports every day, hides meet-ups, removes people and knows when to involve the police or a welfare body. Also have the code of conduct, the privacy notice and the terms reviewed (see the list in `supabase/README.md`). Until then, leave the accounts keys empty or remove the meet-up part.
+
+**Partners and perks.** A **Partners** card lists approved partners from `www/data/partners.json`. The file ships empty (`"partners": []`) and the card is hidden while it is empty. There are no example partners. Format:
+
+```jsonc
+{
+  "version": 1,
+  "partners": [
+    {
+      "name": "Example Training",          // up to 80 characters
+      "type": "trainer",                   // vet, trainer, class, insurance, rescue, walker, daycare, groomer, shop or other
+      "area": "Edinburgh",                 // or "National"
+      "offer": "10% off a six-week puppy course.",
+      "url": "https://example.org/offer",  // https only
+      "paid": true,                        // they pay us to be listed: shows "Paid partnership"
+      "referral": false,                   // we may earn a fee from the link: shows "Referral link — we may earn a fee"
+      "why": ["ABTC-registered trainer."], // shown first under "Why they're here", above the standard criteria
+      "places": ["sco"],                   // optional: only show for these place ids
+      "until": "2027-06-30"                // optional: hide after this date
+    }
+  ]
+}
+```
+
+Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why they're here** with our vetting criteria (`PARTNER_CRITERIA`):
+
+- reward-based methods only: no shock, spray or prong collars and no punishment-based training;
+- registered professionals where a register exists (for example the RCVS for vets, the ABTC for trainers and behaviourists);
+- good welfare standards, checked before listing and again every year;
+- never breeders or puppy sellers.
+
+**No breeders or puppy sellers as partners**, ever, and the app drops any entry that looks like one. Two reasons. Welfare: the app teaches people to check sellers for themselves (see the mother, never pay first, walk away from warning signs), and a listing from us would look like a shortcut past those checks. Conflict of interest: if we were paid when someone bought a puppy, we would gain from more puppies being sold, faster, which works against a course whose job is to help people decide carefully, including deciding not to get a dog yet.
 
 ## Saved progress
 

@@ -1,4 +1,4 @@
-# Supabase: accounts, progress sync, households and certificates
+# Supabase: accounts, progress sync, households, certificates and meet-ups
 
 Trial Run works fully without this. Until a Supabase address and key are put in `www/config.js`, the app
 never contacts Supabase and stores progress on the device only, exactly as before.
@@ -17,9 +17,13 @@ Supabase library in `www/vendor/supabase.js`.
 | `household_invites` | Single-use invite codes, valid for 7 days | The household owner |
 | `certificates` | One row per pass certificate | Only that person. Anyone with a code can check it, but sees only the first initial, nation, date and whether it is valid |
 | `waitlist` | Sign-ups from the public waitlist form | Nobody through the app. Read it in the Supabase dashboard |
+| `meetups` (0002) | Puppy prep circles: title, kind, date and time, a named public place, an area (postcode district or town), 2 to 12 people, cancelled or not, and an admin `hidden` flag | Signed-in adults, only through `list_meetups()` for the area they ask for. The organiser can read and edit their own rows |
+| `meetup_attendees` (0002) | Who is going, with their first name only | Fellow attendees see first names only, through `list_meetups()`. Each person can read their own rows |
+| `reports` (0002) | Reports about a meet-up or a person: reason, optional note, status | Nobody through the app. The moderator reads them in the dashboard |
+| `blocks` (0002) | People someone has blocked | Only the person who blocked |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
-policies in `migrations/0001_init.sql` allow.
+policies in `migrations/0001_init.sql` and `migrations/0002_community.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -39,6 +43,8 @@ Pick one way.
 2. Paste the whole of `supabase/migrations/0001_init.sql` and choose **Run**.
 3. It should finish with "Success. No rows returned". Run it only once: a second run stops with
    "relation already exists", which is harmless.
+4. When you are ready for meet-ups (see "Before you switch meet-ups on" below), do the same with
+   `supabase/migrations/0002_community.sql`. It must run after 0001.
 
 **Option B: Supabase command-line tool (for a developer)**
 
@@ -52,6 +58,8 @@ The project ref is the part of the project URL before `.supabase.co`.
 
 After either option, **Table Editor** lists the eight tables, each marked with RLS on. **Database → Functions**
 lists `accept_invite`, `create_household`, `delete_my_account`, `issue_certificate` and `verify_certificate`.
+After 0002 there are twelve tables, and the functions include `list_meetups`, `create_meetup`, `join_meetup`,
+`leave_meetup`, `cancel_meetup`, `report_meetup`, `report_user`, `block_user` and `purge_old_meetups`.
 
 ## 3. Turn on email magic-link sign-in
 
@@ -142,6 +150,46 @@ and ideally email people a warning a month before.
 -- To stop it later: select cron.unschedule('trialrun-retention-24-months');
 ```
 
+## 7. Later: remove old meet-ups after 90 days
+
+`0002_community.sql` ends with a second optional nightly job, commented out in the same way. It runs
+`purge_old_meetups()`, which deletes meet-ups that started more than 90 days ago, with their attendee lists.
+Reports keep their text but lose the link to the meet-up. Agree how long to keep reports with whoever does
+safeguarding before adding a line for them; the migration has a suggested line, commented out.
+
+## Testing the rules on your own computer
+
+`supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles
+(`supabase/tests/supabase-shim.sql`), then both migrations, then `supabase/tests/rls_check.sql`: 70 checks
+of the 18+ gate, text rules, area filtering, names only after joining, organiser-only changes, the hidden
+flag, rate limits, reports, blocks, leaving, cancelling, the 90-day purge and account deletion. It needs
+PostgreSQL 15 or later and a superuser, and it creates and drops a database called `trialrun_rls_test`:
+
+```
+PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
+```
+
+It ends with "All community RLS checks passed." Never point it at a real project.
+
+## Before you switch meet-ups on
+
+Meet-ups put strangers in touch, so the app keeps them off until accounts are on, and they should stay off
+until all of this is in place:
+
+1. **A moderation process and a named moderator.** One named person (and a back-up) who reads new
+   reports every day, hides meet-ups, removes people, replies to the person who reported, and knows when to
+   pass something to the police or a welfare body. Write the process down: how fast reports are read, what
+   gets a meet-up hidden or an account removed, and how decisions are recorded.
+2. **Legal and safeguarding review** of the organiser code of conduct (`CONDUCT` in `www/index.html`), the
+   privacy notice (areas, first names, attendance, reports and blocks are new personal data), the terms
+   (meet-ups are arranged by members, not by us) and the 18+ rule (it is self-declared; there is no age check).
+3. **Insurance and liability**: whether the company's cover extends to meet-ups arranged through the app,
+   especially walks with puppies.
+4. **How long to keep reports.** Today a report is deleted if the person who made it deletes their account,
+   and loses its link if the person reported deletes theirs. Decide whether that is right, and set the reports
+   line in the nightly job.
+5. Run `0002_community.sql`, then try the whole flow on a test project with two accounts.
+
 ## Admin tasks in the dashboard
 
 - **Revoke a certificate**: Table Editor → `certificates` → set `revoked` to true. It then shows as
@@ -149,4 +197,10 @@ and ideally email people a warning a month before.
 - **Export the waitlist**: Table Editor → `waitlist` → Export to CSV. Remove duplicate emails, and only
   email people whose `marketing_consent` is true.
 - **Handle an erasure request by email**: Authentication → Users → find the person → Delete user. Also
-  delete their rows in `waitlist`.
+  delete their rows in `waitlist`. Their meet-ups, attendance and blocks go with the account.
+- **Read reports**: Table Editor → `reports`, newest first. `meetup_id` and `reported_user_id` say what and
+  who it is about. Set `status` to `reviewed` or `actioned` when done.
+- **Hide a meet-up**: Table Editor → `meetups` → set `hidden` to true. It disappears from every list
+  (the organiser still sees it) and nobody new can join. Only the dashboard can change this flag.
+- **Remove a person** after a serious report: Authentication → Users → Delete user. Everything they
+  created goes with them; reports they made are deleted too, so copy anything you need to keep first.
