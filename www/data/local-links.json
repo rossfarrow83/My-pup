@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "checked": "2026-12-10",
+  "how_checked": "Each address was found by web search on the organisation's own website. The pages were not opened, because the network we checked from blocks them. No link has a search term added: we could not confirm any site's search parameters. Check again before relying on a link.",
+  "sets": {
+    "uk": [
+      { "type": "vet", "name": "Find a Vet", "by": "Royal College of Veterinary Surgeons (RCVS)", "url": "https://findavet.rcvs.org.uk/find-a-vet-practice/", "search": true, "note": "The vets' regulator. Search for practices by town or postcode." },
+      { "type": "vet", "name": "Choosing a vet", "by": "British Veterinary Association (BVA)", "url": "https://www.bva.co.uk/pet-owners-and-breeders/choosing-a-vet/", "note": "Advice on what to look for in a practice." },
+      { "type": "trainer", "name": "Find a practitioner", "by": "Animal Behaviour and Training Council (ABTC)", "url": "https://abtc.org.uk/", "note": "Registers of trainers and behaviourists who meet its standards." },
+      { "type": "trainer", "name": "Find a trainer", "by": "Association of Pet Dog Trainers (APDT UK)", "url": "https://www.apdt.co.uk/find-a-trainer", "search": true, "note": "Search by postcode. Members sign up to a reward-based code of practice." },
+      { "type": "trainer", "name": "Find a qualified trainer", "by": "Institute of Modern Dog Trainers (IMDT)", "url": "https://imdt.uk.com/find-a-qualified-imdt-trainer", "search": true, "note": "Search by postcode." },
+      { "type": "class", "name": "Find a Club", "by": "The Kennel Club", "url": "https://www.thekennelclub.org.uk/fac", "note": "Training clubs, including ones that run Good Citizen Dog Training Scheme classes." },
+      { "type": "rescue", "name": "Find a rescue", "by": "Association of Dogs and Cats Homes (ADCH)", "url": "https://adch.org.uk/", "note": "Rescues that meet the association's standards." },
+      { "type": "rescue", "name": "Rehoming", "by": "Dogs Trust", "url": "https://www.dogstrust.org.uk/rehoming/dogs/", "note": "Dogs looking for homes at its rehoming centres." },
+      { "type": "insurance", "name": "Do you need pet insurance?", "by": "MoneyHelper (government-backed, free and impartial)", "url": "https://www.moneyhelper.org.uk/en/everyday-money/insurance/do-you-need-pet-insurance", "note": "How policies differ and what to check. Not a seller of insurance." },
+      { "type": "breeder", "name": "Choosing a pet", "by": "British Veterinary Association (BVA)", "url": "https://www.bva.co.uk/pet-owners-and-breeders/choosing-a-pet/", "note": "Advice on finding a puppy responsibly." }
+    ],
+    "eng-wal": [
+      { "type": "rescue", "name": "Find a pet", "by": "RSPCA", "url": "https://www.rspca.org.uk/findapet", "search": true, "note": "Animals for adoption. You can filter by location." },
+      { "type": "council", "name": "Find your local council", "by": "GOV.UK", "url": "https://www.gov.uk/find-local-council", "search": true, "note": "Enter your postcode. Your council's website covers dog wardens and stray dogs." },
+      { "type": "council", "name": "Report a stray dog", "by": "GOV.UK", "url": "https://www.gov.uk/report-stray-dog", "search": true, "note": "Finds the right council from your postcode." }
+    ]
+  },
+  "places": {
+    "eng": {
+      "sets": ["uk", "eng-wal"],
+      "links": [
+        { "type": "rescue", "name": "Adopt a pet", "by": "Blue Cross", "url": "https://www.bluecross.org.uk/pet", "note": "Pets looking for homes." },
+        { "type": "rescue", "name": "Dogs for rehoming", "by": "Battersea", "url": "https://www.battersea.org.uk/dogs/dog-rehoming-gallery", "note": "Dogs at its rehoming centres." }
+      ]
+    },
+    "wal": { "sets": ["uk", "eng-wal"], "links": [] },
+    "sco": {
+      "sets": ["uk"],
+      "links": [
+        { "type": "council", "name": "Find your local council", "by": "mygov.scot", "url": "https://www.mygov.scot/find-your-local-council", "search": true, "note": "Your council's website covers dog wardens and stray dogs." }
+      ]
+    },
+    "ni": {
+      "sets": ["uk"],
+      "links": [
+        { "type": "council", "name": "Dog licensing and microchipping", "by": "nidirect", "url": "https://www.nidirect.gov.uk/articles/dog-licensing-and-microchipping", "note": "You need a dog licence from your council. This page explains how." }
+      ]
+    },
+    "ie": {
+      "sets": [],
+      "links": [
+        { "type": "vet", "name": "Find a registered vet practice", "by": "gov.ie", "url": "https://www.gov.ie/en/service/find-a-registered-veterinary-premises-practitioner-or-nurse", "note": "How to find a registered vet practice, vet or vet nurse." },
+        { "type": "vet", "name": "Veterinary Council of Ireland", "by": "Veterinary Council of Ireland", "url": "https://vci.ie", "note": "The vets' regulator in Ireland." },
+        { "type": "council", "name": "Dog licence", "by": "gov.ie", "url": "https://www.gov.ie/en/service/1059161009-dog-licence", "note": "Every dog needs a licence. This page explains how to get one." },
+        { "type": "rescue", "name": "Dogs Trust Ireland", "by": "Dogs Trust Ireland", "url": "https://www.dogstrust.ie/", "note": "Rehoming in Ireland." }
+      ]
+    },
+    "de-ni": {
+      "sets": [],
+      "links": [
+        { "type": "council", "name": "Niedersächsisches Hunderegister", "by": "Land Niedersachsen", "url": "https://www.hunderegister-nds.de", "note": "The official register. Every dog in Lower Saxony must be registered." },
+        { "type": "test", "name": "Questions on the dog law (FAQ, PDF, German)", "by": "LAVES, the state food and animal safety office", "url": "https://www.laves.niedersachsen.de/download/156936/FAQs.pdf", "note": "Explains the dog-owner test (Sachkundenachweis) and who keeps the list of recognised examiners." },
+        { "type": "vet", "name": "Tierärztekammer Niedersachsen", "by": "The vets' chamber for Lower Saxony", "url": "https://www.tknds.de", "note": "The professional body for vets in the state." }
+      ]
+    },
+    "de-hb": {
+      "sets": [],
+      "links": [
+        { "type": "test", "name": "Sachkunde zur Haltung von Hunden", "by": "Service Bremen", "url": "https://www.service.bremen.de/dienstleistungen/sachkunde-zur-haltung-von-hunden-nachweisen-210372", "note": "How to prove you know how to keep a dog (in German)." },
+        { "type": "test", "name": "Recognised examiners (PDF, German)", "by": "LMTVet Bremen", "url": "https://www.lmtvet.bremen.de/sixcms/media.php/13/Liste%20anerkannter%20Sachkundepr%C3%BCfer.pdf", "note": "The official list of recognised examiners." }
+      ]
+    },
+    "de-be": {
+      "sets": [],
+      "links": [
+        { "type": "test", "name": "Exemption from the lead rule", "by": "Service Berlin", "url": "https://service.berlin.de/dienstleistung/121822/", "note": "How the dog-owner knowledge test works in Berlin (in German)." },
+        { "type": "council", "name": "Hundehaltung: questions and answers", "by": "Senate of Berlin", "url": "https://www.berlin.de/sen/verbraucherschutz/aufgaben/hundehaltung/artikel.1485419.php", "note": "The official guide to keeping a dog in Berlin (in German)." }
+      ]
+    },
+    "de-nw": { "sets": [], "links": [] },
+    "at": {
+      "sets": [],
+      "links": [
+        { "type": "test", "name": "tierwissen.at", "by": "Official platform for the Sachkundenachweis", "url": "https://www.tierwissen.at", "note": "The nationwide dog-owner knowledge course (in German)." },
+        { "type": "test", "name": "Course providers in Vienna", "by": "Stadt Wien", "url": "https://www.wien.gv.at/zusammenleben/sachkundenachweis-hunde-exoten-anbieter", "note": "Vienna only." },
+        { "type": "vet", "name": "Österreichische Tierärztekammer", "by": "The Austrian vets' chamber", "url": "https://www.tieraerztekammer.at", "note": "The professional body for vets. It keeps a public list of vets." }
+      ]
+    },
+    "ch-zh": {
+      "sets": [],
+      "links": [
+        { "type": "council", "name": "Hunde", "by": "Kanton Zürich", "url": "https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde.html", "note": "The canton's rules and guidance for dog owners (in German)." },
+        { "type": "trainer", "name": "Hundeausbildnerinnen und -ausbildner", "by": "Kanton Zürich", "url": "https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde/hundeausbildnerinnen-und--ausbildner.html", "note": "The canton's list of recognised dog trainers (in German)." }
+      ]
+    },
+    "ch-fr": {
+      "sets": [],
+      "links": [
+        { "type": "council", "name": "Nouveau détenteur de chien", "by": "État de Fribourg", "url": "https://www.fr.ch/vie-quotidienne/animaux-de-compagnie/chiens/nouveau-detenteur-ou-nouvelle-detentrice-de-chiens", "note": "What new owners must do (in French and German)." },
+        { "type": "trainer", "name": "Éducatrices et éducateurs canins", "by": "État de Fribourg", "url": "https://www.fr.ch/vie-quotidienne/animaux-de-compagnie/chiens/educatrices-et-educateurs-canins", "note": "Recognised dog educators for the canton's courses." }
+      ]
+    },
+    "ch-ne": {
+      "sets": [],
+      "links": [
+        { "type": "class", "name": "Dog course programme (PDF, French)", "by": "Service de la consommation et des affaires vétérinaires (SCAV)", "url": "https://www.ne.ch/autorites/DDTE/SCAV/animaux/Documents/ProgrammeCoursChiens.pdf", "note": "The canton's programme for dog-owner courses." }
+      ]
+    },
+    "ch-bs": {
+      "sets": [],
+      "links": [
+        { "type": "class", "name": "Hundekurse", "by": "Veterinäramt Basel-Stadt", "url": "https://www.bs.ch/gd/veterinaeramt/hundehaltende/hundekurse", "note": "The courses dog owners need in Basel-Stadt (in German)." }
+      ]
+    },
+    "us": {
+      "sets": [],
+      "links": [
+        { "type": "vet", "name": "Hospital locator", "by": "American Animal Hospital Association (AAHA)", "url": "https://www.aaha.org/your-pet/hospital-locator/", "search": true, "note": "Lists AAHA-accredited practices only. Many good practices are not accredited." },
+        { "type": "trainer", "name": "Certified dog trainer directory", "by": "Certification Council for Professional Dog Trainers (CCPDT)", "url": "https://www.ccpdt.org/dog-owners/certified-dog-trainer-directory/", "note": "Trainers who hold its certification." },
+        { "type": "trainer", "name": "Directory", "by": "American Veterinary Society of Animal Behavior (AVSAB)", "url": "https://avsab.org/directory/", "note": "Vets and others who work on behaviour." },
+        { "type": "insurance", "name": "Pet insurance", "by": "National Association of Insurance Commissioners (NAIC)", "url": "https://content.naic.org/insurance-topics/pet-insurance", "note": "Guidance from state insurance regulators. Not a seller of insurance." },
+        { "type": "council", "name": "Local governments", "by": "USA.gov", "url": "https://www.usa.gov/local-governments", "note": "Find your city or county for dog licences and animal control." }
+      ]
+    },
+    "nz": {
+      "sets": [],
+      "links": [
+        { "type": "vet", "name": "Find a practice", "by": "Veterinary Council of New Zealand", "url": "https://www.vetcouncil.org.nz/Web/Find_A_Practice.aspx", "note": "The vets' regulator. Search registered practices." },
+        { "type": "vet", "name": "Find a vet or specialist", "by": "Veterinary Council of New Zealand", "url": "https://vetcouncil.org.nz/Web/Public_Information/Find_a_Vet_or_Specialist.aspx", "note": "Check that a vet is registered." }
+      ]
+    },
+    "fr": { "sets": [], "links": [] },
+    "nl": { "sets": [], "links": [] },
+    "es": { "sets": [], "links": [] },
+    "other": { "sets": [], "links": [] }
+  }
+}

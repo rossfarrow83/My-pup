@@ -430,10 +430,11 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.goto(URL);
   await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => null);
   if (!(await p.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller)))) { await p.reload(); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }); }
-  let cache = await p.evaluate(async () => ({ names: await caches.keys(), shell: (await (await caches.open('trialrun-shell-6')).keys()).map((r) => new URL(r.url).pathname) }));
-  check(cache.names.includes('trialrun-shell-6') && cache.shell.includes('/media/manifest.json') && !cache.shell.some((u) => /\.(wav|mp3|mp4|m4a|webm)$/.test(u)), 'the offline cache (trialrun-shell-6) holds the manifest but no media', cache);
+  const SHELL_CACHE = /const CACHE = "([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))[1];
+  let cache = await p.evaluate(async (n) => ({ names: await caches.keys(), shell: (await (await caches.open(n)).keys()).map((r) => new URL(r.url).pathname) }), SHELL_CACHE);
+  check(cache.names.includes(SHELL_CACHE) && cache.shell.includes('/media/manifest.json') && cache.shell.includes('/data/local-links.json') && cache.shell.includes('/data/partners.json') && !cache.shell.some((u) => /\.(wav|mp3|mp4|m4a|webm)$/.test(u)), 'the offline cache (' + SHELL_CACHE + ') holds the manifest and the local lists, but no media', cache);
   await p.evaluate(() => fetch('media/test-ep.wav').then((r) => r.arrayBuffer()));
-  cache = await p.evaluate(async () => ({ shell: (await (await caches.open('trialrun-shell-6')).keys()).map((r) => new URL(r.url).pathname), media: await caches.has('trialrun-media') ? (await (await caches.open('trialrun-media')).keys()).length : 0 }));
+  cache = await p.evaluate(async (n) => ({ shell: (await (await caches.open(n)).keys()).map((r) => new URL(r.url).pathname), media: await caches.has('trialrun-media') ? (await (await caches.open('trialrun-media')).keys()).length : 0 }), SHELL_CACHE);
   check(!cache.shell.includes('/media/test-ep.wav') && cache.media === 0, 'loading a media file does not cache it', cache);
   await p.evaluate(() => mediaCache('media/test-ep.wav', ['media/test-ep.txt']));
   await p.waitForFunction(async () => (await caches.has('trialrun-media')) && (await (await caches.open('trialrun-media')).keys()).length === 2, null, { timeout: 10000 });

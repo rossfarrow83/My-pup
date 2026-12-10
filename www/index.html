@@ -388,6 +388,30 @@ label.check input { width: 22px; height: 22px; }
 .pctl .btn { margin: 0; min-height: 44px; padding: 6px 14px; flex: 0 0 auto; }
 .pctl .sel { width: auto; min-height: 44px; }
 .tx { white-space: pre-wrap; font-size: 15px; max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--paper); }
+/* Local and community */
+.linkbtn { font: inherit; font-size: inherit; font-weight: 700; background: none; border: 0; padding: 6px 2px; color: var(--ink); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.linkbtn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+h4 { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0; }
+#local-area .pair { grid-template-columns: 1fr auto; }
+.lgroup { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+ul.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.links li, ul.partners li { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+ul.links a, ul.partners a { color: var(--ink); font-weight: 700; padding: 4px 0; }
+ul.links a:focus-visible, ul.partners a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+ul.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+ul.partners .row, .meetup .row { flex-wrap: wrap; gap: 6px; }
+.fmt { border-left: 4px solid var(--green); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
+.sub { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+ul.meetups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.meetup { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+ul.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+ul.people li { display: flex; align-items: center; gap: 8px; }
+ul.people .grow { flex: 1; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input[type="datetime-local"], textarea { font: inherit; width: 100%; max-width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea:focus-visible, input[type="datetime-local"]:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+li.road-li { padding: 6px 0; }
+.road-side { position: relative; z-index: 1; }
 </style>
 <script src="config.js"></script>
 <script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
@@ -883,7 +907,9 @@ const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false, match:
   road: { done: {}, trialDone: false, place: false, flipSeen: false, seeded: false }, stop: null,
   best: { sit: -1, walk: -1, toilets: 0, feeds: 0, acc: null, nightOk: 0, nightClean: false, nightLive: false },
   qr: {}, review: {}, revCleared: 0, rev: null, skillLv: {}, skillSeeded: false, badges: {}, badgesSeeded: false, share: { withName: false, me: "" },
-  media: { cur: null, pos: {}, rate: 1, tx: false } });
+  media: { cur: null, pos: {}, rate: 1, tx: false },
+  /* Local help: the area stays on this phone. vetOpened: opened a vet finder; vet: marked "I've found a vet I'd use"; circle: joined a prep circle. */
+  local: { area: "", vetOpened: false, vet: false, circle: false, conduct: "" } });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -928,6 +954,7 @@ function migrate(d) {
   if (!o.learn.tr || o.learn.tr.n !== o.learn.open) { o.learn.tr = null; if (typeof o.learn.open === "number") { o.learn.card = 0; o.learn.picked = null; } }
   if (o.learn.open === "review" && !(o.rev && Array.isArray(o.rev.ids))) o.learn.open = null;
   for (const id in o.review) { const it = o.review[id]; if (!it || typeof it.due !== "string") delete o.review[id]; }
+  { const L = o.local; if (typeof L.area !== "string") L.area = ""; L.area = L.area.slice(0, 40); for (const k of ["vetOpened", "vet", "circle"]) L[k] = L[k] === true; if (L.vet && !L.vetOpened) L.vetOpened = true; if (typeof L.conduct !== "string") L.conduct = ""; }
   o.ver = 2;
   return o;
 }
@@ -2122,8 +2149,12 @@ const BADGES = [
   { id: "rules", t: "Knows the rules", d: "Gold in Law.", ok: () => skillLevel("law") >= 3 },
   { id: "remembered", t: "Remembered", d: "Cleared a question you once found hard.", ok: () => S.revCleared > 0 },
   { id: "halfway", t: "Halfway", d: "Five stops done on the road.", ok: () => stopsDone() >= 5 },
-  { id: "pplate", t: "P-plate", d: "Finished the trial and passed all three parts of the test.", ok: () => certReady() }
+  { id: "pplate", t: "P-plate", d: "Finished the trial and passed all three parts of the test.", ok: () => certReady() },
+  { id: "localvet", t: "Found my local vet", d: "Opened a vet finder and found a vet you'd use.", ok: () => !!S.local.vet },
+  /* Only while meet-ups are switched on (accounts on). */
+  { id: "circle", t: "Joined a prep circle", d: "Joined a puppy prep circle near you.", ok: () => cloudOn() && !!S.local.circle, shown: () => cloudOn() }
 ];
+const shownBadges = () => BADGES.filter((x) => !x.shown || x.shown());
 function pupExtras() {
   const P = S.pup, col = ACC.find((a) => a.kind === "collar" && a.id === P.collar && accOn(a)), band = ACC.find((a) => a.id === "bandana");
   return { collar: col ? col.c : "", bandana: P.bandana && accOn(band) ? band.c : "" };
@@ -2166,9 +2197,9 @@ function badgeSvg(on) {
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L29 8 L36 7 L38 14 L44 18 L41 24 L44 30 L38 34 L36 41 L29 40 L24 45 L19 40 L12 41 L10 34 L4 30 L7 24 L4 18 L10 14 L12 7 L19 8 Z" fill="${on ? "#2F6B4F" : "none"}" stroke="${on ? "#2F6B4F" : "currentColor"}" stroke-width="2"/>${on ? `<path d="M15 24 L21 30 L33 17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="24" cy="24" r="4" fill="currentColor" opacity=".4"/>`}</svg>`;
 }
 function badgeShelfHtml() {
-  const got = BADGES.filter((x) => S.badges[x.id]).length;
-  return `<div class="card" id="badges"><div class="row"><h3 class="grow">Badges</h3><span class="chip ${got ? "good" : ""}">${got} of ${BADGES.length}</span></div><p class="small">Each badge marks something you understood or did well. None are for time spent.</p>
-    <ul class="shelf">${BADGES.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? "Earned" : "Not earned yet"}</span></li>`; }).join("")}</ul></div>`;
+  const B = shownBadges(), got = B.filter((x) => S.badges[x.id]).length;
+  return `<div class="card" id="badges"><div class="row"><h3 class="grow">Badges</h3><span class="chip ${got ? "good" : ""}">${got} of ${B.length}</span></div><p class="small">Each badge marks something you understood or did well. None are for time spent.</p>
+    <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? "Earned" : "Not earned yet"}</span></li>`; }).join("")}</ul></div>`;
 }
 function rewardsNoteHtml() {
   return `<div class="card" id="rewards"><details><summary>How rewards work</summary>
@@ -2479,7 +2510,7 @@ function vRoad() {
   };
   return `<div class="road-head"><div class="grow"><h1>The road to your P-plate</h1><p class="lede" id="road-sum">${roadLede(done)}</p></div><button class="road-pup" data-go="trial" aria-label="Go to ${esc(Pname())}">${dogBody(pupDog(), pupWeeks() >= 14 ? "sit" : "stand")}</button></div>
     ${banner}${liveHomeHtml()}${roadExtras()}
-    <div class="road" id="road"><svg aria-hidden="true"></svg><ol class="items" style="gap:0">${R.map(row).join("")}</ol></div>
+    <div class="road" id="road"><svg aria-hidden="true"></svg><ol class="items" style="gap:0">${R.map((x, i) => row(x, i) + (x.st.id === 2 ? `<li class="road-li">${localRoadCard()}</li>` : "")).join("")}</ol></div>
     ${roadBelow()}
     ${dailyHtml()}
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative.</p>
@@ -2524,6 +2555,306 @@ function placeHtml() {
     <ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul></div>`;
 }
 
+/* ---------- Local and community ---------- */
+/* Near you: official registers and directories for where you live (www/data/local-links.json), "How to choose" cards
+   built from the lessons, puppy prep circles (meet-ups, only when accounts are on) and partners (www/data/partners.json,
+   hidden while empty). The area someone types stays on this phone. It only leaves it as a search term in a link they tap,
+   and only for sites where data/local-links.json names a confirmed search parameter. */
+let LOCAL, PARTNERS = [], localFrom = "road";
+const LOCAL_TYPES = [
+  ["vet", "Vets"], ["trainer", "Trainers and behaviourists"], ["class", "Classes and clubs"], ["test", "Dog-owner tests and courses"],
+  ["rescue", "Rescue and rehoming"], ["council", "Council, licences and strays"], ["insurance", "Insurance guidance"], ["breeder", "Finding a puppy responsibly"]
+];
+const PARTNER_TYPES = ["vet", "trainer", "class", "insurance", "rescue", "walker", "daycare", "groomer", "shop", "other"];
+/* What we ask of every partner (shown under "Why they're here" and in README.md). */
+const PARTNER_CRITERIA = [
+  "Reward-based methods only. No shock, spray or prong collars, and no punishment-based training.",
+  "Registered professionals where a register exists, such as the RCVS for vets or the ABTC for trainers and behaviourists.",
+  "Good welfare standards, checked by us before listing and again every year.",
+  "Never breeders or puppy sellers."
+];
+/* "EH6 4AB" -> "EH6". Mirrors area_key() in supabase/migrations/0002_community.sql, so the exact place is never kept. */
+function areaKey(raw) {
+  const v = String(raw == null ? "" : raw).slice(0, 60).toUpperCase().replace(/[^A-Z0-9ÄÖÜÉÈÊÀÂÎÔÛÇ' -]/g, " ").replace(/\s+/g, " ").trim();
+  const m = /^([A-Z]{1,2}[0-9][A-Z0-9]?) ?[0-9][A-Z]{2}$/.exec(v);
+  return (m ? m[1] : v).slice(0, 40);
+}
+/* Phone numbers, emails, links and exact addresses. The same checks as has_contact_details() in the database. */
+const CONTACT_RX = [
+  /(\+|\b0)[0-9]([ ().-]?[0-9]){8,}/, /\b\(?[2-9][0-9]{2}\)?[ .-]?[0-9]{3}[ .-]?[0-9]{4}\b/, /[^\s@]+@[^\s@]+\.[a-z]{2,}/i, /(https?:\/\/|www\.)/i,
+  /\b[0-9]{1,4}[a-z]?,?\s+([a-z'-]+\s+){0,2}(street|st|road|rd|avenue|ave|lane|ln|close|drive|dr|crescent|court|terrace|gardens|grove|mews|square|strasse|straße|gasse|allee|rue)(?![a-zß])/i,
+  /(straße|strasse|gasse|allee|weg)\s*[0-9]{1,4}\b/i, /\b(flat|apartment|apt|unit)\s*[0-9]/i, /\b[a-z]{1,2}[0-9][a-z0-9]?\s*[0-9][abd-hjlnp-uw-z]{2}\b/i,
+  /\bmy\s+(house|home|flat|place|garden|address)\b/i
+];
+const hasContact = (t) => CONTACT_RX.some((rx) => rx.test(String(t || "")));
+const CONTACT_MSG = "Please take out phone numbers, email addresses, links and exact addresses. Use the name of a public place instead.";
+
+function localPreview() { return !!(window.claude || /claude/i.test(location.hostname) || !/^https?:$/.test(location.protocol) && !window.Capacitor); }
+function loadLocal() {
+  /* Like the media manifest: not in the Claude preview (external files are blocked there) or when opened as a file. */
+  if (localPreview()) { LOCAL = null; return; }
+  const get = (f) => fetch(f, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([get("data/local-links.json"), get("data/partners.json")]).then(([l, p]) => {
+    LOCAL = localClean(l); PARTNERS = partnersClean(p);
+    if (S.view === "local") { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; }
+  });
+}
+const httpsUrl = (u) => typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) && u.length < 400;
+const str = (x, n) => (typeof x === "string" ? x.trim().slice(0, n) : "");
+function linkClean(x) {
+  if (!x || !httpsUrl(x.url) || !LOCAL_TYPES.some((t) => t[0] === x.type) || !str(x.name, 120)) return null;
+  const q = x.query && typeof x.query.param === "string" && /^[A-Za-z0-9_.-]{1,40}$/.test(x.query.param) ? { param: x.query.param } : null;
+  return { type: x.type, name: str(x.name, 120), by: str(x.by, 160), url: x.url, note: str(x.note, 300), query: q, search: x.search === true || !!q };
+}
+function localClean(d) {
+  if (!d || typeof d !== "object" || !d.places || typeof d.places !== "object") return null;
+  const sets = d.sets && typeof d.sets === "object" ? d.sets : {}, places = {};
+  for (const id in d.places) {
+    const p = d.places[id] || {}, from = Array.isArray(p.sets) ? p.sets.filter((s) => Array.isArray(sets[s])).flatMap((s) => sets[s]) : [];
+    places[id] = from.concat(Array.isArray(p.links) ? p.links : []).map(linkClean).filter(Boolean);
+  }
+  return { checked: str(d.checked, 10), how: str(d.how_checked, 400), places };
+}
+function partnersClean(d) {
+  const list = d && Array.isArray(d.partners) ? d.partners : [];
+  return list.map((x) => {
+    if (!x || !httpsUrl(x.url) || !str(x.name, 80) || !str(x.offer, 300)) return null;
+    /* Never breeders or puppy sellers, whatever the file says. */
+    if (!PARTNER_TYPES.includes(x.type) || /\b(breeders?|breeding|puppies for sale|puppy sales?|stud dogs?|sell(s|ing)? (puppies|dogs))\b/i.test([x.name, x.offer, x.type].join(" "))) return null;
+    if (x.until && !(new Date(x.until) > new Date())) return null;
+    return { name: str(x.name, 80), type: x.type, area: str(x.area, 60) || "National", offer: str(x.offer, 300), url: x.url,
+      paid: x.paid === true, referral: x.referral === true, why: Array.isArray(x.why) ? x.why.map((w) => str(w, 200)).filter(Boolean).slice(0, 6) : [],
+      places: Array.isArray(x.places) ? x.places.filter((p) => typeof p === "string") : null };
+  }).filter(Boolean);
+}
+function localUrl(l) {
+  const a = S.local.area;
+  if (!l.query || !a) return l.url;
+  return l.url + (l.url.includes("?") ? "&" : "?") + encodeURIComponent(l.query.param) + "=" + encodeURIComponent(a);
+}
+
+function localRoadCard() {
+  const L = S.local;
+  return `<div class="card road-side" id="road-local"><div class="row"><h3 class="grow">Local help</h3>${L.vet ? `<span class="chip good">Vet found</span>` : ""}</div>
+    <p class="small">Official registers for vets, reward-based trainers and puppy classes near you, and how to choose.</p><button class="btn ghost" data-go="local">Find help near you</button></div>`;
+}
+function localMeCard() {
+  return `<div class="card" id="me-local"><h3>Local help</h3><p class="small">${S.local.area ? "Your area: <b>" + esc(S.local.area) + "</b>. Saved on this phone only." : "Find vets, trainers, classes and rescues near you."}</p><button class="btn ghost" data-go="local">Open Local</button></div>`;
+}
+
+function vLocal() {
+  const J = jur();
+  return `<button class="btn ghost" data-go="${localFrom}" style="align-self:flex-start">Back</button>
+    <div><h1>Local help</h1><p class="lede">Find trustworthy help near you, and meet other new owners safely.</p></div>
+    ${localAreaHtml(J)}${localFindHtml(J)}${localChooseHtml()}${circlesHtml()}${partnersHtml()}
+    <p class="note">We do not run or check the businesses listed in these directories. Links open each organisation's own website.</p>`;
+}
+function localAreaHtml(J) {
+  const a = S.local.area;
+  return `<div class="card" id="local-area"><label for="local-area-in"><h3>Your area</h3></label>
+    <p class="small">A postcode district, like EH6, or a town. It stays on this phone. If you type a full postcode we keep only the first part.</p>
+    <div class="pair"><input type="text" id="local-area-in" maxlength="40" autocomplete="off" placeholder="Postcode district or town" value="${esc(a)}"><button class="btn" data-act="localarea">Save</button></div>
+    <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `Saved: <b>${esc(a)}</b>. <button class="linkbtn" data-act="localclear">Clear it</button>` : ""}</p>
+    <p class="small">Links below are for <b>${esc(J.name)}</b>. You can change where you live in <button class="linkbtn" data-go="me">Me, Settings</button>.</p></div>`;
+}
+function localFindHtml(J) {
+  const L = S.local;
+  let body;
+  if (LOCAL === undefined) body = `<p class="small">Loading the list...</p>`;
+  else if (LOCAL === null) body = `<p class="small">The list of official links cannot load here. In the app it shows registers and directories for vets, trainers, classes and rescues where you live. For now, the How to choose cards below still apply.</p>`;
+  else {
+    const links = LOCAL.places[J.id] || [];
+    if (!links.length) body = `<p class="small">We have not checked official links for ${esc(J.name)} yet. A good place to start is the official register of vets where you live, and your local council's website.</p>`;
+    else body = LOCAL_TYPES.filter(([t]) => links.some((l) => l.type === t)).map(([t, label]) => `<div class="lgroup" data-type="${t}"><h4>${esc(label)}</h4><ul class="links">${links.filter((l) => l.type === t).map((l) => {
+      const q = l.query && L.area;
+      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` Search there for <b>${esc(L.area)}</b>.` : ""}${q ? ` Opens with <b>${esc(L.area)}</b> filled in.` : ""}</span></li>`;
+    }).join("")}</ul>${t === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">Links checked ${esc(LOCAL.checked)}. ${esc(LOCAL.how)}</p>` : "");
+  }
+  return `<div class="card" id="local-find"><h3>Find help near you</h3><p class="small">Official and recognised registers and directories. None of them pay to be here.</p>${body}</div>`;
+}
+function localVetHtml() {
+  const L = S.local;
+  if (L.vet) return `<p class="ok small" id="local-vet"><b>You've found a vet you'd use.</b> Register before your puppy comes home, and save the practice's out-of-hours number.</p>`;
+  return `<div id="local-vet" class="stack" style="gap:6px"><button class="btn ghost" data-act="localvet" ${L.vetOpened ? "" : "disabled"}>I've found a vet I'd use</button><p class="small">${L.vetOpened ? "Found one? Mark it here." : "Open a vet finder above first."}</p></div>`;
+}
+const CHOOSE = [
+  ["vet", "A vet", ["Register before the puppy comes home, and book a health check for the first week.", "Check the practice is on the official register (the finder above).", "Ask what happens out of hours, and save that number today.", "There is no NHS for pets. Ask about costs, and decide on insurance before the puppy comes home.", "Only a vet can diagnose and treat your dog."]],
+  ["trainer", "A trainer or behaviourist", ["Choose reward-based training. The British Veterinary Association recommends it.", "Walk away from shock collars, shouting or \"showing the dog who is boss\".", "For behaviour problems, look for someone registered with the Animal Behaviour and Training Council (in the UK).", "A sudden change in behaviour can be a sign of pain. See the vet first."]],
+  ["class", "A puppy class", ["Classes can start at seven to eight weeks, at least seven days after a first vaccine (American Veterinary Society of Animal Behavior). Ask your vet what is safe where you live.", "Look for small, calm classes that reward what the puppy gets right.", "Ask to watch a class before you book."]],
+  ["rescue", "A rescue", ["A good rescue asks about your home and your life. Checking you is a good sign.", "Ask what they know about the dog's health, history and behaviour.", "If it ever does not work out, go back to the rescue. Never pass a dog on through an advert."]],
+  ["breeder", "Breeder checks", ["See the puppy with its mother, where it was bred.", "The puppy should be at least eight weeks old and microchipped.", "Never pay before you have seen the puppy. Action Fraud gives this advice.", "Ask what health tests both parents have had.", "Use The Puppy Contract questions, and a contract.", "Warning signs: several breeds for sale, no mother to see, or a handover in a car park or at motorway services."]]
+];
+function localChooseHtml() {
+  return `<div class="card" id="local-choose"><h3>How to choose</h3><p class="small">From the lessons in the app.</p>
+    ${CHOOSE.map(([id, t, tips]) => `<details data-choose="${id}"><summary>${esc(t)}</summary><ul class="small rules-list">${tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* Puppy prep circles. The guidance always shows; finding and joining meet-ups needs accounts (TRCloud.enabled). */
+const CONDUCT_VERSION = "2026-12";
+const CONDUCT = [
+  "Meet only in a busy public place, such as a cafe, library, community hall or park. Never at a home.",
+  "Everyone must be 18 or over.",
+  "First names only. Do not ask for or share phone numbers, addresses or social media in the app.",
+  "Nothing for sale. No selling puppies, dogs, products or services.",
+  "For walks: only puppies whose vet says they are ready. Leads on unless the area is secure and everyone agrees. Pick up after the dogs.",
+  "Keep it small and short. Cancel in the app if plans change.",
+  "Be kind. Nobody has to share more than they want to. Report anything that worries you."
+];
+const FORMATS = { before: "Before your puppy", walk: "Puppy walks and play" };
+const REASONS = [["unsafe", "Something felt unsafe"], ["home_address", "It is at a home, or asks for one"], ["contact_details", "Asks for or shares contact details"], ["under_18", "Someone may be under 18"], ["harassment", "Harassment or abuse"], ["dog_welfare", "Worried about a dog's welfare"], ["spam", "Selling, or spam"], ["other", "Something else"]];
+let comm = { profile: undefined, list: null, listArea: "", loading: false, busy: false, msg: "", create: false, report: null };
+
+function circlesHtml() {
+  return `<div class="card" id="circles"><h3>Puppy prep circles</h3><p class="small">Small meet-ups with other people getting ready for a puppy. Two kinds:</p>
+    <div class="fmt" id="fmt-before"><h4>${FORMATS.before}</h4><p class="small">No dogs. Meet in a cafe, library or community hall. Share checklists, compare notes on breeders and rescues, and try the app together. An hour is plenty.</p></div>
+    <div class="fmt" id="fmt-walk"><h4>${FORMATS.walk}</h4><p class="small">Only for puppies whose vet says they are ready to go out and meet other dogs. Public open spaces, small groups, short sessions.</p>
+      <ul class="small rules-list"><li>Lead on, unless you are in a secure, fenced area.</li><li>Read the dogs. Lip licking, yawning or turning away means "give me space". Take a break.</li><li>Ask before your puppy says hello to another dog. Give space to dogs and people who want it.</li><li>Pick up after your dog.</li><li>Ask before giving treats to someone else's dog.</li></ul></div>
+    <details><summary>Staying safe</summary><ul class="small rules-list"><li>Adults only (18 or over).</li><li>Public places only. Never meet at someone's home, and never give out your address.</li><li>First names only. Keep phone numbers and addresses out of the app.</li><li>Tell someone where you are going.</li><li>Leave if you feel uneasy, and report it.</li></ul></details>
+    ${cloudOn() ? meetupsHtml() : `<p class="note" id="circles-off">Finding and joining meet-ups in the app is not switched on yet.</p>`}</div>`;
+}
+const commMsg = () => `<p class="small" id="comm-msg" role="status" aria-live="polite">${esc(comm.msg)}</p>`;
+function meetupsHtml() {
+  if (!TRCloud.user()) return `<p class="small">Sign in to see meet-ups near you.</p><button class="btn ghost" data-go="me">Sign in on the Me tab</button>`;
+  const P = comm.profile;
+  if (P === undefined) return `<p class="small">Loading...</p>${commMsg()}`;
+  if (!P || !P.adult_confirmed || !P.first_name) return `<div id="comm-gate" class="stack"><h4>Before you join</h4><p class="small">Meet-ups are for adults. Only your first name is shown, and only to people who join the same meet-up.</p>
+    <label for="comm-first">Your first name</label><input type="text" id="comm-first" maxlength="30" autocomplete="given-name" value="${esc((P && P.first_name) || (S.name || "").trim().split(/\s+/)[0] || "")}">
+    <label class="check"><input type="checkbox" id="comm-adult"> I am 18 or over</label><button class="btn" data-mt="gate">Continue</button>${commMsg()}</div>`;
+  if (!S.local.area) return `<p class="small">Add your area above to see meet-ups near you.</p>`;
+  const list = comm.list && comm.listArea === S.local.area ? comm.list : null;
+  return `<div id="meetups" class="stack"><div class="row"><h4 class="grow">Near ${esc(S.local.area)}</h4><button class="btn ghost" data-mt="new" aria-expanded="${comm.create}">Set up a meet-up</button></div>
+    ${comm.create ? createHtml() : ""}${comm.report ? reportHtml() : ""}${commMsg()}
+    ${list === null ? `<p class="small">Loading meet-ups...</p>` : list.length ? `<ul class="meetups">${list.map(meetupHtml).join("")}</ul>` : `<p class="small" id="no-meetups">No meet-ups near ${esc(S.local.area)} yet. You could set one up.</p>`}</div>`;
+}
+const whenText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+function meetupHtml(m) {
+  const off = m.status !== "open", full = m.going >= m.max_people;
+  const people = m.joined && m.attendees ? `<ul class="people">${m.attendees.map((a) => `<li><span class="grow">${esc(a.first_name)}${a.organiser ? " (organiser)" : ""}${a.me ? " (you)" : ""}</span>${a.me ? "" : `<button class="linkbtn" data-mt="reportuser" data-id="${esc(m.id)}" data-att="${esc(a.id)}">Report</button><button class="linkbtn" data-mt="block" data-id="${esc(m.id)}" data-att="${esc(a.id)}">Block</button>`}</li>`).join("")}</ul>`
+    : `<p class="small">${m.going} going. You'll see first names once you join.</p>`;
+  const acts = off ? "" : m.mine ? `<button class="btn ghost" data-mt="cancel" data-id="${esc(m.id)}">Cancel meet-up</button>`
+    : m.joined ? `<button class="btn ghost" data-mt="leave" data-id="${esc(m.id)}">Leave</button>` : `<button class="btn" data-mt="join" data-id="${esc(m.id)}" ${full ? "disabled" : ""}>${full ? "Full" : "Join"}</button>`;
+  return `<li class="meetup" data-meetup="${esc(m.id)}"><div class="row"><b class="grow">${esc(m.title)}</b><span class="chip ${off ? "warn" : ""}">${off ? "Cancelled" : esc(FORMATS[m.format] || "")}</span></div>
+    <p class="small">${esc(whenText(m.starts_at))}, ${m.duration_minutes} min · ${esc(m.venue)}, ${esc(m.area)} · up to ${m.max_people} people</p>${people}
+    <div class="acts">${acts}${m.mine ? "" : `<button class="linkbtn" data-mt="reportmeetup" data-id="${esc(m.id)}">Report meet-up</button>${m.joined ? "" : `<button class="linkbtn" data-mt="block" data-id="${esc(m.id)}">Block organiser</button>`}`}</div></li>`;
+}
+function createHtml() {
+  const min = new Date(Date.now() + 2 * 3600e3), pad = (n) => String(n).padStart(2, "0");
+  const local = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":00";
+  return `<div class="stack sub" id="comm-create"><h4>Set up a meet-up</h4>
+    <label for="mu-title">Title</label><input type="text" id="mu-title" maxlength="80" placeholder="Before your puppy: checklists and coffee">
+    <label for="mu-format">Kind</label><select id="mu-format" class="sel"><option value="before">${FORMATS.before} (no dogs)</option><option value="walk">${FORMATS.walk}</option></select>
+    <label for="mu-when">Date and time</label><input type="datetime-local" id="mu-when" value="${local(min)}">
+    <label for="mu-mins">How long</label><select id="mu-mins" class="sel">${[30, 45, 60, 90, 120].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${n} minutes</option>`).join("")}</select>
+    <label for="mu-venue">Name of a public place</label><input type="text" id="mu-venue" maxlength="80" placeholder="For example: Leith Library, or the park's main gate">
+    <p class="small"><b>Never a home address.</b> Use a named public place. No house numbers, phone numbers or links.</p>
+    <label for="mu-area">Area</label><input type="text" id="mu-area" maxlength="40" value="${esc(S.local.area)}">
+    <label for="mu-max">Most people, including you</label><select id="mu-max" class="sel">${Array.from({ length: 11 }, (x, i) => i + 2).map((n) => `<option value="${n}" ${n === 6 ? "selected" : ""}>${n}</option>`).join("")}</select>
+    <details open><summary>Organiser code of conduct</summary><ul class="small rules-list">${CONDUCT.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></details>
+    <label class="check"><input type="checkbox" id="mu-conduct"> I agree to the organiser code of conduct</label>
+    <button class="btn" data-mt="create">Create meet-up</button><button class="btn ghost" data-mt="new">Not now</button></div>`;
+}
+function reportHtml() {
+  const R = comm.report;
+  return `<div class="stack sub" id="comm-report"><h4>${R.att ? "Report a person" : "Report this meet-up"}</h4><p class="small">A moderator reads every report. The person is not told who reported them.</p>
+    <label for="rp-reason">What is wrong?</label><select id="rp-reason" class="sel">${REASONS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select>
+    <label for="rp-note">Anything else (optional)</label><textarea id="rp-note" maxlength="500" rows="3"></textarea>
+    <button class="btn" data-mt="sendreport">Send report</button><button class="btn ghost" data-mt="closereport">Cancel</button></div>`;
+}
+/* Loads the profile and the area's meet-ups when the Local view shows them. */
+function localWire() {
+  if (!cloudOn() || !TRCloud.user() || comm.loading) return;
+  if (comm.profile === undefined) {
+    comm.loading = true;
+    TRCloud.getProfile().then((r) => { comm.loading = false; comm.profile = r.ok ? r.profile : null; if (!r.ok) comm.msg = r.error.message; if (S.view === "local") render(); });
+    return;
+  }
+  if (comm.profile && comm.profile.adult_confirmed && comm.profile.first_name && S.local.area && comm.listArea !== S.local.area) loadMeetups();
+}
+function loadMeetups() {
+  const area = S.local.area; comm.loading = true; comm.listArea = area; comm.list = null;
+  return TRCloud.listMeetups(area).then((r) => {
+    comm.loading = false;
+    if (area !== S.local.area) { if (S.view === "local") render(); return; }   /* the area changed meanwhile: load the new one */
+    comm.list = r.ok ? r.meetups : []; if (!r.ok) comm.msg = r.error.message;
+    if (S.view === "local") { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; }
+  });
+}
+const val = (id) => (($("#" + id) || {}).value || "").trim();
+async function commDo(kind, id, att) {
+  if (!cloudOn() || comm.busy) return;
+  const say = (m) => { comm.msg = m; const el = $("#comm-msg"); if (el) el.textContent = m; };
+  const keep = (sel) => { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; const f = sel && $(sel); if (f) f.focus(); };
+  if (kind === "new") { comm.create = !comm.create; comm.report = null; comm.msg = ""; return keep(comm.create ? "#mu-title" : "[data-mt=new]"); }
+  if (kind === "closereport") { comm.report = null; comm.msg = ""; return keep(); }
+  if (kind === "reportmeetup" || kind === "reportuser") { comm.report = { id, att: kind === "reportuser" ? att : null }; comm.create = false; comm.msg = ""; return keep("#rp-reason"); }
+  let r = { ok: true }, reload = false;
+  comm.busy = true;
+  try {
+    switch (kind) {
+      case "gate": {
+        const first = val("comm-first").split(/\s+/)[0] || "", adult = !!($("#comm-adult") || {}).checked;
+        if (!adult) { say("Puppy prep circles are for adults only. Everything else in the app is open to you."); return; }
+        if (!/^[\p{L}'-]{1,30}$/u.test(first)) { say("Add your first name, using letters only."); return; }
+        const P = comm.profile || {};
+        say("Saving...");
+        r = await TRCloud.saveProfile({ first_name: first, nation: P.nation || S.nation, plans_when: P.plans_when || null, adult_confirmed: true });
+        if (r.ok) { comm.profile = Object.assign({}, P, { first_name: first, adult_confirmed: true }); comm.msg = ""; comm.listArea = ""; }
+        break;
+      }
+      case "create": {
+        const m = { title: val("mu-title"), format: val("mu-format"), starts_at: new Date(val("mu-when")), duration_minutes: +val("mu-mins"), venue: val("mu-venue"), area: areaKey(val("mu-area")), max_people: +val("mu-max") };
+        if (!($("#mu-conduct") || {}).checked) { say("Please read and accept the organiser code of conduct first."); return; }
+        if (m.title.length < 3 || m.venue.length < 3) { say("Add a title and the name of a public place."); return; }
+        if (m.area.length < 2) { say("Add the area: a postcode district or a town."); return; }
+        if (hasContact(m.title) || hasContact(m.venue) || hasContact(m.area)) { say(CONTACT_MSG); return; }
+        if (isNaN(m.starts_at) || m.starts_at < Date.now() + 3600e3) { say("Pick a time at least an hour from now."); return; }
+        say("Creating...");
+        r = await TRCloud.createMeetup(Object.assign(m, { conduct_version: CONDUCT_VERSION }));
+        if (r.ok) { comm.create = false; comm.msg = "Your meet-up is listed. You can cancel it at any time."; S.local.conduct = CONDUCT_VERSION; reload = true; track("meetup_created", { format: m.format }); }
+        break;
+      }
+      case "join": say("Joining..."); r = await TRCloud.joinMeetup(id); if (r.ok) { comm.msg = "You've joined. You can now see who is going."; S.local.circle = true; reload = true; track("meetup_joined"); } break;
+      case "leave": say("Leaving..."); r = await TRCloud.leaveMeetup(id); if (r.ok) { comm.msg = "You've left the meet-up."; reload = true; } break;
+      case "cancel": if (!window.confirm("Cancel this meet-up? People who joined will see it is cancelled.")) return;
+        say("Cancelling..."); r = await TRCloud.cancelMeetup(id); if (r.ok) { comm.msg = "Meet-up cancelled."; reload = true; } break;
+      case "block": if (!window.confirm("Block this person? You will stop seeing each other's meet-ups. They are not told.")) return;
+        say("Blocking..."); r = await TRCloud.blockUser(id, att || null); if (r.ok) { comm.msg = "Blocked. You won't see each other's meet-ups."; reload = true; } break;
+      case "sendreport": {
+        const R = comm.report; if (!R) return;
+        const reason = val("rp-reason"), note = val("rp-note");
+        say("Sending...");
+        r = R.att ? await TRCloud.reportUser(R.id, R.att, reason, note) : await TRCloud.reportMeetup(R.id, reason, note);
+        if (r.ok) { comm.report = null; comm.msg = "Thank you. A moderator will look at your report."; track("report_sent", { kind: R.att ? "person" : "meetup" }); }
+        break;
+      }
+    }
+  } finally { comm.busy = false; }
+  if (r && !r.ok) { comm.msg = r.error.message; if (r.error.code === "adult_required" || r.error.code === "name_required") comm.profile = null; }
+  save();
+  if (reload) { comm.listArea = ""; await loadMeetups(); }
+  keep();
+}
+function localDo(kind) {
+  const L = S.local;
+  if (kind === "localarea") {
+    const a = areaKey(val("local-area-in"));
+    if (a.length < 2) { const m = $("#local-area-msg"); if (m) m.textContent = "Type a postcode district, like EH6, or a town."; return; }
+    if (a !== L.area) { L.area = a; comm.list = null; comm.listArea = ""; track("local_area_set"); }
+  } else if (kind === "localclear") { L.area = ""; comm.list = null; comm.listArea = ""; }
+  else if (kind === "localvet") { if (!L.vetOpened) return; L.vet = true; }
+  save(); const y = $("#view").scrollTop; render(); $("#view").scrollTop = y;
+  const f = $(kind === "localvet" ? "#local-vet" : "#local-area-in"); if (f) { if (kind === "localvet") f.setAttribute("tabindex", "-1"); f.focus(); }
+}
+
+function partnersHtml() {
+  const list = PARTNERS.filter((p) => !p.places || p.places.includes(S.nation));
+  if (!list.length) return "";
+  return `<div class="card" id="partners"><h3>Partners and perks</h3><p class="small">Businesses we have checked. Some pay us or pay us a fee when you use their link; each one says so.</p>
+    <ul class="partners">${list.map((p) => `<li><div class="row"><b class="grow">${esc(p.name)}</b>${p.paid ? `<span class="chip warn">Paid partnership</span>` : ""}${p.referral ? `<span class="chip warn">Referral link — we may earn a fee</span>` : ""}</div>
+      <p class="small">${esc(p.type)} · ${esc(p.area)}</p><p>${esc(p.offer)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer${p.paid || p.referral ? " sponsored" : ""}" data-ltype="partner">Visit ${esc(p.name)}</a>
+      <details><summary>Why they're here</summary><ul class="small rules-list">${(p.why.length ? p.why : []).concat(PARTNER_CRITERIA).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details></li>`).join("")}</ul></div>`;
+}
+
 /* ---------- Me ---------- */
 function vMe() {
   const done = stopsDone(), passed = certReady();
@@ -2539,6 +2870,7 @@ function vMe() {
     <div class="card"><div class="row">${flipHtml(passed)}<div class="grow"><h3>Your plate</h3><p class="small">${done} of 10 road stops done. ${passed ? "Passed: your L-plate is a P-plate." : "Finish the trial and pass all three parts of the test to turn your L-plate into a P-plate."}</p></div></div>
       <div class="progress" role="img" aria-label="${done} of 10 stops done"><i style="width:${done * 10}%"></i></div><button class="btn ghost" data-go="pass">See your record</button></div>
     ${meExtras()}
+    ${localMeCard()}
     ${houseHtml()}
     ${acctCard()}
     <div class="card"><h3>Settings</h3>${placeHtml().replace(/^<div class="card">|<\/div>$/g, "")}
@@ -2587,7 +2919,7 @@ function updateTop() {
 }
 /* Four tabs. Older screens keep their own names (and deep links) and sit under one of the four. */
 const TABS = [["road", "Road"], ["trial", "Puppy"], ["learn", "Learn"], ["me", "Me"]];
-const tabOf = (v) => (v === "trial" || v === "take" ? "trial" : v === "learn" || (v === "test" && S.prac.on) ? "learn" : v === "me" ? "me" : "road");
+const tabOf = (v) => (v === "trial" || v === "take" ? "trial" : v === "learn" || (v === "test" && S.prac.on) ? "learn" : v === "me" || (v === "local" && localFrom === "me") ? "me" : "road");
 function tabs() {
   $("#tabs").innerHTML = TABS.map(([id, l]) => `<button class="tab" data-go="${id}" ${tabOf(S.view) === id ? 'aria-current="page"' : ""}>${TAB_ICONS[id]}<span>${l}</span></button>`).join("");
 }
@@ -2890,11 +3222,11 @@ async function afterSignIn() {
 }
 function cloudStart() {
   if (cloudStarted || !cloudOn()) return; cloudStarted = true;
-  TRCloud.onChange((u, ev) => { if (!u) acct.house = null; if (["road", "me", "pass"].includes(S.view)) render(); });
+  TRCloud.onChange((u, ev) => { if (!u) acct.house = null; Object.assign(comm, { profile: undefined, list: null, listArea: "", report: null, create: false }); if (["road", "me", "pass", "local"].includes(S.view)) render(); });
   TRCloud.init().then(async (r) => {
     if (r.linkError) acct.msg = r.linkError.message;
     if (r.ok && r.user) await afterSignIn();
-    if (["road", "me", "pass"].includes(S.view)) render();
+    if (["road", "me", "pass", "local"].includes(S.view)) render();
   });
 }
 async function acctDo(kind) {
@@ -2920,7 +3252,7 @@ async function acctDo(kind) {
   if (r && !r.ok) acct.msg = r.error.message;
   render();
 }
-const VIEWS = { road: vRoad, home: vRoad, match: vMatch, trial: vPuppy, learn: vLearn, test: vTest, pass: vPass, take: vTake, me: vMe, stop: vStop, intro: vIntro };
+const VIEWS = { road: vRoad, home: vRoad, match: vMatch, trial: vPuppy, learn: vLearn, test: vTest, pass: vPass, take: vTake, me: vMe, stop: vStop, intro: vIntro, local: vLocal };
 function render() {
   if (S.view === "home") S.view = "road";
   if (!VIEWS[S.view]) S.view = "road";
@@ -2943,6 +3275,7 @@ function render() {
   if (S.view === "road" || S.view === "stop") drawRoad();
   if (S.view === "intro") introWire();
   if (S.view === "trial") homeWire();
+  if (S.view === "local") localWire();
   afterRender();
 }
 function afterRender() {}
@@ -3013,7 +3346,8 @@ function pracNext() {
 /* ---------- Events ---------- */
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.go) { if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go); }
+  if (d.mt) return commDo(d.mt, d.id, d.att);
+  if (d.go) { if (d.go === "local") localFrom = S.view === "me" ? "me" : S.view === "local" ? localFrom : "road"; if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go); }
   if (d.stop) { S.stop = +d.stop; return go("stop"); }
   if (d.trick) return doTrick(d.trick);
   if (d.ep) { const ep = MEDIA.episodes.find((x) => x.id === d.ep); if (!ep || S.media.cur === ep.id) return; S.media.cur = ep.id; save(); render(); const f = $("#ep-audio"); if (f) f.focus(); return; }
@@ -3077,6 +3411,7 @@ document.addEventListener("click", (e) => {
     case "ics": return liveIcs();
     case "sumok": if (isLive(t)) { const last = t.live.sums[t.live.sums.length - 1]; t.live.seenSum = last ? last.d : 0; } break;
     case "sound": S.sound = !S.sound; fx("good"); break;
+    case "localarea": case "localclear": case "localvet": return localDo(d.act);
     case "asend": case "acode": case "aagain": case "ahouse": case "ainvite": case "aout": case "adelete": case "acert": return acctDo(d.act);
     case "trgo": if (t.tr) t.tr.phase = "wait"; break;
     case "walkgo": if (t.walk) { t.walk.phase = "run"; t.walk.i = 0; t.walk.answered = null; } break;
@@ -3122,6 +3457,13 @@ document.addEventListener("click", (e) => {
   save(); render();
   if (["rdstart", "rdnext", "pracnext", "mcstart", "lnext", "lqnext"].includes(d.act)) $("#view").scrollTop = 0;
 });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-ltype]"); if (!a) return;
+  const type = a.dataset.ltype;
+  track("local_link_opened", { type });
+  if (type === "vet" && !S.local.vetOpened) { S.local.vetOpened = true; save(); const v = $("#local-vet"); if (v) v.outerHTML = localVetHtml(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target && e.target.id === "local-area-in") { e.preventDefault(); localDo("localarea"); } });
 document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.id === "me-pup") { S.pup.name = el.value.trim().slice(0, 20); updateTop(); save(); }
@@ -3151,6 +3493,7 @@ function start(data) {
   if (saved) S = migrate(saved);
   let v = location.hash.slice(1); if (v === "home") v = "road";
   cloudStart();
+  if (LOCAL === undefined) loadLocal();
   if (v.startsWith("invite=")) {
     pendingInvite = decodeURIComponent(v.slice(7)).slice(0, 40); S.view = cloudOn() ? "me" : "road";
     try { history.replaceState(null, "", "#" + S.view); } catch (e) { /* ignore */ }

@@ -1,7 +1,7 @@
 /* Offline support for the hosted web version. Network first, so a new deploy shows up on the next load;
    the cache is only used when the network is unavailable. Bump CACHE when the list of shell files changes. */
-const CACHE = "trialrun-shell-6";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2", "config.js", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html", "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json"];
+const CACHE = "trialrun-shell-7";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2", "config.js", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html", "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "data/local-links.json", "data/partners.json"];
 /* Videos and audio episodes are never pre-cached and never go into the shell cache. A copy is kept only after
    someone presses play (the page asks for it), in a separate cache with a size limit, oldest out first. */
 const MEDIA = "trialrun-media", MEDIA_MAX_FILES = 6, MEDIA_MAX_FILE = 30 * 1024 * 1024, MEDIA_MAX_TOTAL = 80 * 1024 * 1024;
