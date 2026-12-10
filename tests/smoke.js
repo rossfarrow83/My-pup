@@ -126,12 +126,26 @@ const URL = 'http://localhost:5179/';
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 420)); await shot('trialdone'); await overflow('trialdone');
   await p.click('button[data-dec="yes"]');
   await p.click('button[data-go="learn"]');
-  // all twelve lessons, answering correctly
+  // all twelve lessons, as card decks: read each card, do the thing to try by tapping, answer the check correctly
   for (let n = 1; n <= 12; n++) {
     await p.click(`button[data-lesson="${n}"]`);
-    const info = await p.evaluate((n) => ({ c: LESSONS[n].cards.length, a: LESSONS[n].quiz.map(q => q.a) }), n);
-    for (let i = 0; i < info.c; i++) await p.click('button[data-act="lnext"]');
-    for (const a of info.a) { await p.click(`button[data-lq="${a}"]`); if (n === 7) await shot('lesson'); await p.click('button[data-act="lqnext"]'); }
+    const info = await p.evaluate((n) => ({ d: deck(n).map((c) => c.k), T: TRY[n], a: checkQ(n).a }), n);
+    if (info.d.length < 5 || info.d.length > 7) errors.push(`lesson ${n} has ${info.d.length} cards`);
+    for (const k of info.d) {
+      if (k === 'try') {
+        const T = info.T;
+        if (T.kind === 'sort') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-sort="${i}:${T.items[i][1]}"]`);
+        if (T.kind === 'feel') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-feel="${i}:${T.items[i][2]}"]`);
+        if (T.kind === 'spot') for (let i = 0; i < T.items.length; i++) if (T.items[i][1]) await p.click(`button[data-spot="${i}"]`);
+        if (T.kind === 'order') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-ord="${i}"]`);
+        else await p.click('button[data-act="trycheck"]');
+        if (!/All right/.test(await p.locator('#dcard').innerText())) errors.push(`lesson ${n}: thing to try not all right`);
+        await overflow('lesson' + n + '-try');
+      }
+      if (k === 'check') { await p.click(`button[data-lq="${info.a}"]`); if (n === 7) await shot('lesson'); }
+      await p.click('button[data-act="lnext"]');
+    }
+    if (!(await p.evaluate((n) => !!S.learn.done[n], n))) errors.push(`lesson ${n} not marked done`);
     await overflow('lesson' + n);
     await p.click('button[data-act="lclose"]');
   }

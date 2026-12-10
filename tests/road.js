@@ -165,6 +165,104 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   for (const n of [1, 7, 10]) { await p.evaluate((n) => { S.stop = n; go('stop'); }, n); check(!(await overflow(p)), 'no sideways overflow at 320px: stop ' + n); }
   await p.context().close();
 
+
+  /* ---------- 7. Lessons as cards: buttons, keyboard, swipe, something to try, one check ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL + '#learn');
+  await p.click('button[data-lesson="6"]');
+  const D6 = await p.evaluate(() => deck(6).map((c) => c.k));
+  const card = () => p.evaluate(() => S.learn.card);
+  check(D6.length >= 5 && D6.length <= 7 && await p.locator('.dots i').count() === D6.length && D6.includes('eyes') && D6.includes('try') && D6[D6.length - 1] === 'check', 'a lesson is 5 to 7 cards with progress dots, a puppy’s-eye card, something to try and a check at the end', D6);
+  check(/vet/.test(await p.locator('#view .note').innerText()), 'lesson cards are marked as draft for vet review');
+  await p.click('button[data-act="lnext"]'); check(await card() === 1, 'Next button moves on a card');
+  await p.click('button[data-act="lprev"]'); check(await card() === 0, 'Back button moves back');
+  await p.keyboard.press('ArrowRight'); check(await card() === 1, 'right arrow key moves on');
+  await p.keyboard.press('ArrowLeft'); check(await card() === 0, 'left arrow key moves back');
+  const swipe = async (dx) => { const r = await (await p.$('#dcard')).boundingBox(), y = r.y + r.height - 30, x = r.x + r.width / 2;
+    await p.mouse.move(x - dx / 2, y); await p.mouse.down(); await p.mouse.move(x + dx / 2, y, { steps: 8 }); await p.mouse.up(); };
+  await swipe(-180); check(await card() === 1, 'swiping left moves on');
+  await swipe(180); check(await card() === 0, 'swiping right moves back');
+  while ((await p.evaluate(() => deck(6)[S.learn.card].k)) !== 'eyes') await p.click('button[data-act="lnext"]');
+  { const t = await p.locator('#dcard').innerText(); check(/Through your puppy’s eyes/i.test(t) && /\bI\b/.test(t) && await p.locator('#dcard svg').count() === 1, 'a "Through your puppy’s eyes" card, in the puppy’s own words, with the puppy'); }
+  await p.screenshot({ path: DIR + 'road-lesson-eyes.png' });
+  check(await p.locator('#dcard video, #dcard .vid').count() === 0, 'no video player shows while a card has no video');
+  while ((await p.evaluate(() => deck(6)[S.learn.card].k)) !== 'try') await p.click('button[data-act="lnext"]');
+  check(await p.locator('button[data-act="lnext"]').isDisabled(), 'the thing to try has to be tried before moving on');
+  const T6 = await p.evaluate(() => TRY[6]);
+  const bad = T6.items.map((x, i) => (x[1] ? i : -1)).filter((i) => i >= 0), fine = T6.items.findIndex((x) => !x[1]);
+  await p.click(`button[data-spot="${fine}"]`); for (const i of bad.slice(1)) await p.click(`button[data-spot="${i}"]`);
+  await p.screenshot({ path: DIR + 'road-lesson-try.png' });
+  await p.click('button[data-act="trycheck"]');
+  check(new RegExp(`${T6.items.length - 2} of ${T6.items.length} right`).test(await p.locator('#dcard').innerText()), 'tapping the hazards in a picture gives a score with each one explained');
+  await p.click('button[data-act="tryagain"]');
+  for (const i of bad) await p.click(`button[data-spot="${i}"]`);
+  await p.click('button[data-act="trycheck"]');
+  check(/All right/.test(await p.locator('#dcard').innerText()) && !(await p.locator('button[data-act="lnext"]').isDisabled()), 'trying again and getting it all right lets you move on');
+  await p.click('button[data-act="lnext"]');
+  const q6 = await p.evaluate(() => ({ a: checkQ(6).a, n: checkQ(6).opts.length, id: 'L6.' + checkIndex(6) }));
+  await p.click(`button[data-lq="${(q6.a + 1) % q6.n}"]`);
+  check(/Not quite/.test(await p.locator('#dcard').innerText()) && await p.evaluate((id) => !!S.review[id] && S.review[id].sk === 'feeding', q6.id), 'a wrong check answer is explained, tagged by skill and kept for Puppy remembers', q6);
+  await p.click('button[data-act="lnext"]');
+  check(/Lesson complete/.test(await p.locator('#view').innerText()) && await p.evaluate(() => !!S.learn.done[6]), 'finishing the last card completes the lesson');
+  ev = await events(p);
+  check(ev.filter((e) => e[0] === 'lesson_card_completed' && e[1].lesson === 6).length >= D6.length && ev.some((e) => e[0] === 'lesson_completed' && e[1].lesson === 6), 'lesson_card_completed and lesson_completed are recorded');
+  // drag-to-sort works as well as tapping (lesson 8)
+  await p.click('.tab[data-go="learn"]'); await p.click('button[data-lesson="8"]');
+  while ((await p.evaluate(() => deck(8)[S.learn.card].k)) !== 'try') await p.click('button[data-act="lnext"]');
+  { const it = await (await p.$('[data-drag="0"]')).boundingBox(), bin = await (await p.$('.bin[data-bin="1"]')).boundingBox();
+    await p.mouse.move(it.x + 10, it.y + it.height / 2); await p.mouse.down(); await p.mouse.move(bin.x + bin.width / 2, bin.y + bin.height / 2, { steps: 10 }); await p.mouse.up(); }
+  check(await p.evaluate(() => S.learn.tr.a[0] === 1), 'an item can be dragged into a group');
+  await p.setViewportSize({ width: 320, height: 640 }); check(!(await overflow(p)), 'no sideways overflow at 320px: a lesson card to try');
+  // a card with a video: lazy, captions on, no autoplay
+  await p.evaluate(() => { CARD_MEDIA['l8-c1'] = { src: 'media/none.mp4', captions: 'media/none.vtt', poster: '', duration: 42, title: 'Test clip' }; S.learn.open = 8; openLesson(); S.learn.card = 0; render(); });
+  { const v = await p.evaluate(() => { const n = document.querySelector('#dcard video'); return n && { pre: n.getAttribute('preload'), auto: n.autoplay, track: !!n.querySelector('track[default][kind="captions"]'), src: n.getAttribute('src') }; });
+    check(v && v.pre === 'none' && !v.auto && v.track && v.src === 'media/none.mp4', 'a card with a video gets a player: not preloaded, no autoplay, captions on', v); }
+  await p.context().close();
+
+  /* ---------- 8. Skill board and Puppy remembers (spaced: 1, 3, 7 days) ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.clock.install({ time: new Date('2026-12-10T10:00:00') });
+  await p.goto(URL);
+  await p.click('.tab[data-go="me"]');
+  check(await p.locator('#skills > ul > li').count() === 6 && /Not started/.test(await p.locator('#skills').innerText()), 'the skill board in Me lists six skills, none started');
+  await p.evaluate(() => { S.learn.done[6] = true; S.snack.done = true; save(); render(); });
+  let sk = await p.evaluate(() => ({ lv: skillLevel('feeding'), ev: skillEv('feeding').length }));
+  check(sk.lv === 1 && /Bronze/.test(await p.locator('#skills').innerText()), 'a lesson and a game in an area earn bronze', sk);
+  ev = await events(p);
+  check(ev.some((e) => e[0] === 'skill_level' && e[1].skill === 'feeding' && e[1].level === 'bronze'), 'skill_level is recorded');
+  await p.evaluate(() => { S.snack.best = 10; ['h1', 'h2', 'h4'].forEach((id) => (S.qr[id] = true)); S.best.feeds = 9; S.best.acc = 0; S.trial.status = 'done'; S.road.trialDone = true; save(); render(); });
+  sk = await p.evaluate(() => ({ lv: skillLevel('feeding'), miss: skillEv('feeding').filter((x) => !x[1]).map((x) => x[0]) }));
+  check(sk.lv === 3, 'everything in an area earns gold', sk);
+  await p.screenshot({ path: DIR + 'road-skills.png', fullPage: false });
+  await p.click('.tab[data-go="road"]');
+  check(await p.locator('.skillsum > div').count() === 6, 'a skills summary on the Road');
+  // a wrong practice answer comes back the next day, then after 3 and 7 days, until right twice
+  await p.click('.tab[data-go="learn"]'); await p.click('button[data-act="pracgo"]');
+  const pq = await p.evaluate(() => ({ id: S.prac.cur, a: bankQ(S.prac.cur).a }));
+  await p.click(`button[data-pq="${(pq.a + 1) % 3}"]`);
+  let it = await p.evaluate((id) => S.review[id], pq.id);
+  check(it && it.due === '2026-12-11', 'a wrong practice answer is due again tomorrow', it);
+  await p.click('.tab[data-go="road"]');
+  check(await p.locator('.card.rev').count() === 0, 'not on the same day');
+  await p.clock.setSystemTime(new Date('2026-12-11T09:00:00'));
+  await p.reload();
+  check(await p.locator('.card.rev').count() === 1 && /Puppy remembers/.test(await p.locator('.card.rev').innerText()), 'next day: "Puppy remembers" on the Road');
+  check(await p.evaluate((id) => S.daily.q === id, pq.id) && /From Puppy remembers/.test(await p.locator('#view').innerText()), 'and it is today’s daily question');
+  await p.click('button[data-act="revgo"]');
+  check(await p.evaluate(() => S.view === 'learn' && S.learn.open === 'review' && S.rev.ids.length >= 1), 'the review opens in Learn');
+  await p.click(`button[data-rq="${pq.a}"]`);
+  await p.click('button[data-act="revnext"]');
+  it = await p.evaluate((id) => S.review[id], pq.id);
+  check(it && it.n === 1 && it.due === '2026-12-14', 'right once: comes back 3 days later', it);
+  check((await events(p)).some((e) => e[0] === 'review_done'), 'review_done is recorded');
+  await p.clock.setSystemTime(new Date('2026-12-14T09:00:00'));
+  await p.reload();
+  await p.click('.tab[data-go="road"]');
+  check(await p.evaluate((id) => S.daily.q === id, pq.id), 'due again on day 3, as the daily question');
+  await p.click(`button[data-daily="${pq.a}"]`);
+  check(await p.evaluate((id) => !S.review[id] && S.revCleared === 1, pq.id), 'right twice on review days: cleared');
+  await p.context().close();
+
   console.log('errors', JSON.stringify(errs));
   await b.close(); server.close();
   process.exit(errs.length ? 1 : 0);

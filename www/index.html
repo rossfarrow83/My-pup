@@ -61,6 +61,7 @@ header.top { display: flex; align-items: center; gap: 12px; padding: calc(14px +
 .brand span { font-size: 13px; color: var(--muted); }
 .xp { background: var(--sun); color: #17201B; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 main { flex: 1; overflow-y: auto; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+main > * { flex-shrink: 0; }
 h1 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; margin: 6px 0 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; text-wrap: balance; }
 h3 { font-family: var(--display); font-weight: 700; font-size: 17px; margin: 0; }
@@ -252,7 +253,7 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 5; }
 .burst i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; animation: burst 1s ease-out forwards; }
 .burst i.paw { width: 18px; height: 16px; border-radius: 50% 50% 45% 45%; }
-.toast { position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.toast { pointer-events: none; position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 .toast[hidden] { display: none; }
 .xpchip { display: inline-block; background: var(--sun); color: #17201B; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
 /* Road */
@@ -293,6 +294,55 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
   .burst { display: none; }
   .scene .dog { transition: none; }
 }
+/* Lesson cards */
+.kicker:focus, .dcard [role=status]:focus { outline: none; }
+.kicker { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--green); margin: 0 0 6px; }
+.dcard { flex-shrink: 0; min-height: 300px; touch-action: pan-y; transition: transform .15s ease; }
+.dcard h2 { margin-top: 0; }
+.dcard.eyes { background: var(--green-soft); }
+.eyes-pup { width: 120px; margin: 4px auto 8px; }
+.eyes-t { font-size: 18px; line-height: 1.5; font-style: italic; }
+.dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 10px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+.dots i.past { background: var(--green); opacity: .5; }
+.dots i.on { background: var(--green); width: 22px; border-radius: 6px; }
+.deck-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.deck-nav .btn { margin: 0; }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+.bin { border: 2px dashed var(--line); border-radius: 10px; padding: 10px; font-weight: 700; font-size: 14px; text-align: center; }
+.bin span { display: block; font-size: 22px; font-family: var(--display); }
+.bin.over { border-color: var(--green); background: var(--green-soft); }
+.sortrow { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; }
+.sortrow.right, .feelrow.right { border-color: var(--green); background: var(--green-soft); }
+.sortrow.wrong, .feelrow.wrong { border-color: var(--red); background: var(--red-soft); }
+.chiptext { font-weight: 700; cursor: grab; touch-action: none; user-select: none; }
+.ghost-item { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -120%); background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 10px; max-width: 70vw; }
+.sortrow .btn.opt { min-height: 40px; padding: 6px 10px; font-size: 14px; margin: 0; }
+.room.kitchen { height: 300px; background: linear-gradient(#F6EFE2 0 55%, #D9CBB3 55% 100%); }
+.ordlist { padding-left: 22px; margin: 6px 0 10px; }
+.ordlist li { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.ordlist li.right { color: var(--green); font-weight: 700; }
+.ordlist li.wrong { color: var(--red); font-weight: 700; }
+.feelrow { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.feelrow .puppy { width: 84px; }
+.feelrow .btn.opt { min-height: 40px; padding: 6px 8px; font-size: 14px; margin: 0; }
+.vid { margin: 10px 0 0; }
+.vid video { width: 100%; border-radius: 10px; background: #000; display: block; }
+/* Skill board */
+.skills { list-style: none; padding: 0; margin: 0; }
+.skills > li { border-top: 1px solid var(--line); }
+.skills summary { display: flex; gap: 10px; align-items: center; }
+.ev { list-style: none; padding: 0 0 0 4px; margin: 0; }
+.ev li { padding: 3px 0 3px 22px; position: relative; font-size: 14px; }
+.ev li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); }
+.ev li.ok::before { background: var(--green); border-color: var(--green); }
+.medal { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; font-size: 13px; flex: none; border: 2px solid var(--line); color: var(--muted); }
+.medal.l1 { background: #E7C3A0; border-color: #A0643A; color: #5A3315; }
+.medal.l2 { background: #E3E6E8; border-color: #8C949A; color: #3B4246; }
+.medal.l3 { background: #F5DC7A; border-color: #B8901C; color: #5C4600; }
+.skillsum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.skillsum > div { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.card.rev { border-color: var(--red); }
 </style>
 <script src="config.js"></script>
 <script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
@@ -703,6 +753,63 @@ const STOPS = [
   { id: 9, t: "The test", d: "Three parts, modelled on the driving theory test: theory questions, spot the hazards, and reading your dog.", items: ["mc", "hz", "rd"] },
   { id: 10, t: "Your P-plate", d: "Your prepared buyer record, to show a breeder or rescue.", items: ["cert"] }
 ];
+/* ---------- Lesson cards (draft for vet review) ----------
+   Each lesson becomes about seven cards: its four idea cards, one "Through your puppy's eyes" card, one thing to try,
+   and one check question. Wording comes from the lesson content above; nothing here adds new facts or figures. */
+const EYES = {
+  1: { at: 1, mood: "needy", t: "I need someone every day: for company, for walks, and to let me out for the toilet. If I am left alone for hours, I do not know you are coming back. I get lonely and bored. If you cannot be there yet, waiting is kind to me too." },
+  2: { at: 2, mood: "happy", t: "My breed is only part of who I am. My parents, my first weeks and the way you treat me shape the dog I become. Come and meet me, and my mum if you can." },
+  3: { at: 1, mood: "happy", t: "Until I am at least eight weeks old, I need my mum and my brothers and sisters. Meeting me with her, where I was born, shows you how I have been cared for." },
+  4: { at: 2, mood: "happy", t: "I do not know about roads, or that I could get lost. My tag, my microchip and my lead are how people get me home safely while I am still learning." },
+  5: { at: 2, mood: "needy", t: "Last night was my first away from my mum. It was dark and new, and I could not hold my wee all night. When I cry, I need the toilet, or I need to know I am not alone. When I have an accident indoors, I am not being naughty: I do not know the rules yet. Calm trips outside, and praise when I go there, teach me." },
+  6: { at: 1, mood: "happy", t: "Chocolate and grapes smell good to me. I cannot tell that they could make me ill, so I will eat whatever I can reach. Please keep them, and your medicines, well out of my way." },
+  7: { at: 1, mood: "needy", t: "The vet’s is full of new smells and strangers. A calm voice and a treat help me feel brave. Those first checks and vaccines protect me while I am small." },
+  8: { at: 1, mood: "away", t: "Everything is new to me: the hoover, buses, hats, other dogs. If I meet them calmly, a little at a time, with treats and a way to back off, I learn the world is safe. If it is all too much, too fast, I can get frightened." },
+  9: { at: 2, mood: "hyper", t: "When I play, I use my mouth, just as I did with my brothers and sisters. When I get overtired and wound up, my nips get harder and I cannot stop. End the game calmly before that, and offer me a chew or a nap." },
+  10: { at: 2, mood: "needy", t: "I chew because it feels good and it is how I explore. If I am bored or lonely, I will find something to chew, and it might be your shoe. Give me chews and puzzles that are mine, and swap, do not shout, when I get it wrong." },
+  11: { at: 1, mood: "needy", t: "I cannot tell you when something hurts. I might eat less, move differently, or snap when you touch a sore spot. Those are my ways of telling you, so please notice, and take me to the vet." },
+  12: { at: 2, mood: "asleep", t: "When I am old I will slow down. I may need a softer bed, shorter walks and more patience. I will still want to be with you." }
+};
+/* Things to try. sort: put each item in one of two groups. spot: tap every item that is a problem (pic = laid out as a room).
+   order: tap the steps in order (items are listed in the right order here and shuffled on screen). feel: say what the puppy is feeling. */
+const TRY = {
+  1: { kind: "sort", q: "Ready for a dog now, or better to wait?", bins: ["Ready", "Better to wait"], items: [["Someone is home, or a walker is booked, on working days", 0], ["The dog would be alone all day, with nobody to visit", 1], ["Your tenancy or lease allows a dog", 0], ["Not everyone at home wants a dog", 1], ["The money for food, insurance and vet bills is there", 0]],
+    why: "A dog needs time, money, a home that allows it and a household that wants it. If one of those is missing this year, waiting is the responsible choice." },
+  2: { kind: "sort", q: "What can a breed tell you?", bins: ["Breed can tell you", "Meet the dog to find out"], items: [["Adult size", 0], ["How much grooming the coat needs", 0], ["Health problems the breed is prone to", 0], ["Personality", 1], ["How this puppy reacts to you", 1]],
+    why: "Breed tells you about size, coat and health risks. It explains only about 9% of the behaviour differences between dogs, so judge the dog in front of you." },
+  3: { kind: "spot", q: "You are buying a puppy. Tap every warning sign.", items: [["The seller suggests meeting in a car park", 1, "You need to see the puppy where it was bred."], ["You see the puppy with its mother, where it was bred", 0, "This is the single best check."], ["The puppy is six weeks old", 1, "A puppy must be at least eight weeks old before it leaves its mother."], ["The seller wants a deposit before you have seen the puppy", 1, "Action Fraud advises against paying before you have seen the animal."], ["The puppy is microchipped", 0, "A legal requirement by eight weeks old."], ["The seller gives you a contract to read", 0, "A contract, such as The Puppy Contract, is a good sign."]] },
+  4: { kind: "sort", q: "Which of these does the law require?", bins: ["Required by law", "Not required"], items: [["A microchip by eight weeks old", 0], ["A collar and tag with your name and address, in public", 0], ["Keeping your dog under control, including at home", 0], ["Clearing up after your dog in public", 0], ["Walks off the lead every day", 1], ["Training classes", 1]],
+    why: "The microchip, the tag, keeping your dog under control and clearing up after it are legal duties. Off-lead walks and classes can be good for a dog, but the law does not require them." },
+  5: { kind: "order", q: "It is 3am and the puppy is crying. Put the night trip in order.", items: ["The puppy wakes and cries", "Take it outside, calmly and quietly", "Praise it for going in the right place", "Straight back to bed, with no play"],
+    why: "Most young puppies cannot hold on all night. A calm, boring trip out, then straight back to bed, teaches that night time is for sleeping." },
+  6: { kind: "spot", pic: true, q: "Tap everything in this kitchen that could hurt a puppy.", items: [["Chocolate bar", 1, "Chocolate is toxic to dogs.", 3, 6], ["Bowl of grapes", 1, "Grapes and raisins are toxic to dogs.", 35.5, 6], ["Carrot sticks", 0, "A safe snack, cut small.", 68, 6], ["Sugar-free gum", 1, "It may contain xylitol, which is toxic to dogs.", 3, 38], ["Ibuprofen on the table", 1, "Human painkillers can poison a dog.", 35.5, 38], ["Water bowl", 0, "Fresh water should always be down.", 68, 38], ["Onion on the board", 1, "Onions and garlic are toxic to dogs.", 3, 70], ["Chew toy", 0, "Something the puppy is allowed to chew.", 35.5, 70]] },
+  7: { kind: "order", q: "Put the first vet steps in order.", items: ["Register with a vet, before the puppy comes home", "First vaccine, at eight to nine weeks", "Repeat doses, until 16 weeks or older", "Boosters, on the schedule your vet sets"],
+    why: "Register first, then follow your vet’s vaccine schedule. Only a vet can set it." },
+  8: { kind: "sort", q: "Reward-based, or not recommended?", bins: ["Reward-based", "Not recommended"], items: [["Say “Yes!” and give a treat the moment it sits", 0], ["A shock collar", 1], ["Shouting so it knows it was wrong", 1], ["Turn away from jumping up, and reward four paws on the floor", 0], ["Showing the dog who is boss", 1]],
+    why: "The British Veterinary Association recommends reward-based training. Reward the behaviour you want. Prevent or ignore what you do not." },
+  9: { kind: "feel", q: "What is the puppy feeling?", opts: ["Relaxed", "Uncomfortable: give it space"], items: [["happy", "Loose body, soft face, chewing a toy", 0], ["lick", "Licks its lips while it is being hugged", 1], ["away", "Turns its head away from a reaching hand", 1], ["whale", "Goes stiff, with the whites of its eyes showing", 1]],
+    why: "Lip licking, turning away, going stiff and showing the whites of the eyes all mean: give me space." },
+  10: { kind: "sort", q: "A wet day indoors. What tires a dog out in a good way?", bins: ["Helps", "Does not help"], items: [["A food puzzle", 0], ["A short training game", 0], ["A good sniff on a short walk", 0], ["Leaving the television on", 1], ["Skipping a meal", 1]],
+    why: "Sniffing, food puzzles, chews and short training sessions are mental work, and mental work counts as exercise." },
+  11: { kind: "spot", q: "Tap every sign that means: phone the vet now.", items: [["Struggling to breathe", 1, "Phone straight away, day or night."], ["Collapses", 1, "Phone straight away, day or night."], ["Retching with a swollen belly", 1, "This can be an emergency."], ["Has eaten chocolate", 1, "Call without waiting for symptoms."], ["Eating, drinking and sleeping as normal", 0, "Knowing your dog’s normal is how you spot a change."], ["Has a fit", 1, "Phone straight away, day or night."]] },
+  12: { kind: "sort", q: "You can no longer keep your dog. Which routes are responsible?", bins: ["Responsible", "Not responsible"], items: [["Contact the breeder", 0], ["Contact a rescue", 0], ["Give it to the first person who answers an advert", 1], ["Leave it somewhere it will be found", 1]],
+    why: "A breeder or rescue will check the next home. Never abandon a dog." }
+};
+/* Skill areas. Lesson check questions and question-bank questions are tagged so wrong answers can come back. */
+const LSK = { 1: "play", 2: "health", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
+const QSK = { h1: "feeding", h2: "feeding", h4: "feeding", h3: "health", h5: "health", h6: "health", h7: "health", h8: "health", b1: "health", b4: "health", b5: "health", b7: "health", b2: "play", b3: "play", b6: "play", b8: "play" };
+const SK_NAMES = { toilet: "Toilet", feeding: "Feeding", sleep: "Sleep", play: "Play and training", health: "Health and safety", law: "Law" };
+const LEVELS = ["Not started", "Bronze", "Silver", "Gold"];
+/* What earns each level: bronze at a third of the list, silver at two thirds, gold for all of it. Only understanding counts, never time spent. */
+const SKILLS = [
+  { id: "toilet", ev: () => [["Lesson: Home and first weeks", !!S.learn.done[5]], ["Took your puppy out for its first wee", !!S.onboard.wee || S.best.toilets > 0], ["Answered a toilet question right", !!(S.qr["L5.0"] || S.qr["L5.1"])], ["Finished a trial with 6 or more toilet trips", S.best.toilets >= 6], ["Finished a trial with no more than one accident", S.best.acc != null && S.best.acc <= 1]] },
+  { id: "feeding", ev: () => [["Lesson: Food and dangers", !!S.learn.done[6]], ["Played Safe to eat?", !!S.snack.done], ["Safe to eat?: 9 or more right", S.snack.best >= 9], ["3 food questions right", qRight("feeding") >= 3], ["Finished a trial with 6 or more meals given", S.best.feeds >= 6]] },
+  { id: "sleep", ev: () => [["Lesson: Home and first weeks", !!S.learn.done[5]], ["Handled a night waking calmly in a trial", S.best.nightOk > 0], ["Finished a trial without leaving the puppy to cry", !!S.best.nightClean], ["Did the 2am trip in a live trial", !!S.best.nightLive]] },
+  { id: "play", ev: () => [["Lesson: How your pet learns", !!S.learn.done[8]], ["Lesson: Daily life", !!S.learn.done[10]], ["Catch the sit: 2 or more on time", S.best.sit >= 2], ["A short walk: 5 or more calls right", S.best.walk >= 5], ["3 training and behaviour questions right", qRight("play") >= 3]] },
+  { id: "health", ev: () => [["Lesson: Health basics", !!S.learn.done[7]], ["Lesson: Reading your pet", !!S.learn.done[9]], ["Lesson: When something is wrong", !!S.learn.done[11]], ["Passed Spot the hazards", !!S.test.hz.passed], ["Passed Reading your dog", !!S.test.rd.passed], ["4 health and safety questions right", qRight("health") >= 4]] },
+  { id: "law", ev: () => [["Lesson: Getting your pet safely and legally", !!S.learn.done[3]], ["Lesson: The law and your duty of care", !!S.learn.done[4]], ["Found every warning sign in the dodgy advert", !!S.ad.best], ["Passed the theory questions", !!S.test.mc.passed], ["4 law and buying questions right", qRight("law") >= 4]] }
+];
+const REVIEW_GAPS = [1, 3, 7];
 /* The mark: an L-plate that flips over to a P-plate (Paw Permit concept 2, drawn square). */
 const PLATE_BOX = "M16 8H50A10 10 0 0 1 60 18V52A10 10 0 0 1 50 62H16A10 10 0 0 1 6 52V18A10 10 0 0 1 16 8Z";
 const PLATE_L = "M17 18H27V38H41V48H17Z";
@@ -723,13 +830,14 @@ const KEY = "trialrun.v1";
 const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {}, mode: "quick", live: null, abs: 0 });
 /* A live trial's own state, kept inside S.trial.live. Moments hold only ids, times and outcomes; their wording comes from MOMENTS. */
 const LIVE_DEF = () => ({ id: "", days: 3, start: 0, end: 0, h0: 0, last: 0, quiet: { from: 23, to: 7 }, cover: { morning: 0, day: 0, evening: 0, night: 0 }, moments: [], diary: [], queue: [], seen: [], sums: [], seenSum: 0, ds: {}, rem: { native: "off", web: "off", inexact: false }, ended: null });
-const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
+const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null, seen: {}, tr: null, tryOk: {} }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
   nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, daily: { day: null, q: null, o: null, picked: null, last: null, streak: 0, best: 0 }, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 },
   liveSetup: { mode: "quick", days: 3, from: 23, to: 7, cover: { morning: 0, day: 0, evening: 0, night: 0 }, remNative: "off", remWeb: "off" },
   /* The road to your P-plate (v2 fields). look -1 means "draw the breed's own coat", as before the first run existed. */
   ver: 2, pup: { name: "", look: -1 }, onboard: { done: false, step: "name", t0: 0, first: 0, wee: false, replay: false, sug: "" },
   road: { done: {}, trialDone: false, place: false, flipSeen: false, seeded: false }, stop: null,
-  best: { sit: -1, walk: -1, toilets: 0, feeds: 0, acc: null, nightOk: 0, nightClean: false, nightLive: false } });
+  best: { sit: -1, walk: -1, toilets: 0, feeds: 0, acc: null, nightOk: 0, nightClean: false, nightLive: false },
+  qr: {}, review: {}, revCleared: 0, rev: null, skillLv: {}, skillSeeded: false });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 function merge(def, src) {
   if (src == null) return def;
@@ -765,6 +873,10 @@ function migrate(d) {
   if (!(Number.isInteger(o.pup.look) && o.pup.look >= -1 && o.pup.look < LOOKS.length)) o.pup.look = -1;
   if (typeof o.pup.name !== "string") o.pup.name = ""; o.pup.name = o.pup.name.slice(0, 20);
   if (!o.road.done || typeof o.road.done !== "object") o.road.done = {};
+  /* Lessons are now cards: an old save that was part-way through a lesson starts it again from the first card. */
+  if (!o.learn.tr || o.learn.tr.n !== o.learn.open) { o.learn.tr = null; if (typeof o.learn.open === "number") { o.learn.card = 0; o.learn.picked = null; } }
+  if (o.learn.open === "review" && !(o.rev && Array.isArray(o.rev.ids))) o.learn.open = null;
+  for (const id in o.review) { const it = o.review[id]; if (!it || typeof it.due !== "string") delete o.review[id]; }
   o.ver = 2;
   return o;
 }
@@ -850,25 +962,26 @@ const today = () => ymd(new Date());
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
 function seeded(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
 function ensureDaily() {
-  const D = S.daily, day = today(); if (D.day === day && bankQ(D.q)) return;
-  const qs = pool().map((q) => q.id).sort(), r = seeded(day + S.nation);
-  D.day = day; D.q = qs[Math.floor(r() * qs.length)]; D.picked = null;
-  const o = bankQ(D.q).opts.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } D.o = o;
+  const D = S.daily, day = today(); if (D.day === day && qOf(D.q)) return;
+  /* A question from Puppy remembers that is due today comes first; otherwise one from the bank, the same all day. */
+  const qs = pool().map((q) => q.id).sort(), r = seeded(day + S.nation), due = reviewDue();
+  D.day = day; D.q = due.length ? due[0] : qs[Math.floor(r() * qs.length)]; D.picked = null;
+  const o = qOf(D.q).opts.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } D.o = o;
 }
 const streakNow = () => (S.daily.last === today() || S.daily.last === yesterday() ? S.daily.streak : 0);
 function dailyHtml() {
   ensureDaily();
-  const D = S.daily, q = bankQ(D.q), st = streakNow(), doneToday = D.last === today();
+  const D = S.daily, q = qOf(D.q), st = streakNow(), doneToday = D.last === today();
   const chip = `<span class="chip ${st ? "good" : ""}">${st ? st + "-day streak" : "No streak yet"}</span>`;
   const head = `<div class="row"><div class="grow"><h3>Today’s puppy minute</h3><p class="small">${doneToday ? "Done for today. A new question tomorrow." : st ? "Answer today to keep your streak going." : "One question a day. Come back tomorrow to start a streak."}</p></div>${chip}</div>`;
-  const body = `<p><b>${esc(q.q)}</b></p><div class="stack">${D.o.map((oi) => `<button class="btn opt ${D.picked == null ? "" : oi === q.a ? "right" : oi === D.picked ? "wrong" : ""}" data-daily="${oi}" ${D.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}</button>`).join("")}</div>
+  const body = `${S.review[D.q] ? `<p class="small">From Puppy remembers: one you found hard before.</p>` : ""}<p><b>${esc(q.q)}</b></p><div class="stack">${D.o.map((oi) => `<button class="btn opt ${D.picked == null ? "" : oi === q.a ? "right" : oi === D.picked ? "wrong" : ""}" data-daily="${oi}" ${D.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}</button>`).join("")}</div>
     ${D.picked == null ? "" : `<div class="${D.picked === q.a ? "ok" : "alert"}"><p><b>${D.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div>`}`;
   const remind = `<button class="btn ghost" data-act="remind">Remind me every day</button><p class="small" id="remind-status">Adds a daily 7pm reminder to your calendar.${D.best > 1 ? " Best streak: " + D.best + " days." : ""}</p>`;
   return `<div class="card">${head}${doneToday && D.picked == null ? "" : body}${remind}</div>`;
 }
 function answerDaily(oi) {
-  const D = S.daily, q = bankQ(D.q); if (!q || D.picked != null) return;
-  D.picked = oi; fx(oi === q.a ? "good" : "bad");
+  const D = S.daily, q = qOf(D.q); if (!q || D.picked != null) return;
+  D.picked = oi; fx(oi === q.a ? "good" : "bad"); noteAnswer(D.q, oi === q.a);
   if (D.last !== today()) { D.streak = D.last === yesterday() ? D.streak + 1 : 1; D.last = today(); D.best = Math.max(D.best, D.streak); addXp(5 + Math.min(D.streak, 7) + (oi === q.a ? 3 : 0)); }
   save(); render();
 }
@@ -1710,6 +1823,216 @@ function nextStep() {
   return { label, attrs: it.attrs, stop: x.st.id, item: it.k };
 }
 const nextBtn = (cls) => { const n = nextStep(); return `<button class="btn ${cls || ""}" ${n.attrs} data-next="1">Next step: ${esc(n.label)}</button>`; };
+/* ---------- Lesson decks ---------- */
+const CARD_MEDIA = {}; /* card id -> video, filled from www/media/manifest.json */
+function deck(n) {
+  const L = LESSONS[n]; if (!L) return [];
+  const ideas = L.cards.map((c, i) => ({ id: "l" + n + "-c" + (i + 1), k: "idea", t: c[0], b: c[1] }));
+  const E = EYES[n], out = ideas.slice(0, E.at).concat([{ id: "l" + n + "-eyes", k: "eyes", t: "Through your puppy’s eyes", b: E.t, mood: E.mood }], ideas.slice(E.at),
+    [{ id: "l" + n + "-try", k: "try", t: "Try it" }, { id: "l" + n + "-check", k: "check", t: "Quick check" }]);
+  out.forEach((c) => { if (CARD_MEDIA[c.id]) c.video = CARD_MEDIA[c.id]; });
+  return out;
+}
+const checkIndex = (n) => (S.learn.seen[n] || 0) % LESSONS[n].quiz.length;
+const checkQ = (n) => LESSONS[n].quiz[checkIndex(n)];
+function openLesson() {
+  const L = S.learn; L.tr = { n: L.open, a: {}, sel: [], seq: [], checked: false, ord: null };
+  if (TRY[L.open] && TRY[L.open].kind === "order") L.tr.ord = shuffle(TRY[L.open].items.map((x, i) => i));
+}
+const fmtDur = (s) => { s = Math.round(+s || 0); return Math.floor(s / 60) + ":" + pad2(s % 60); };
+/* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when the card is shown. */
+function videoHtml(v) {
+  if (!v || !v.src) return "";
+  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || "Short video")}">${v.captions ? `<track kind="captions" srclang="en" label="English" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || "Video")} · ${fmtDur(v.duration)}${v.captions ? " · captions on" : ""}</figcaption>` : ""}</figure>`;
+}
+function videoWire() {
+  document.querySelectorAll("#view video[data-src]").forEach((vd) => {
+    if (vd.dataset.wired) return; vd.dataset.wired = "1";
+    vd.autoplay = false; vd.src = vd.dataset.src;
+    const cap = () => { for (const tt of vd.textTracks || []) if (tt.kind === "captions" || tt.kind === "subtitles") tt.mode = "showing"; };
+    cap(); vd.addEventListener("loadedmetadata", cap);
+    vd.addEventListener("play", () => mediaCache(vd.dataset.src), { once: true });
+  });
+}
+function mediaCache() { /* set up with the media framework */ }
+function tryDone(T, tr) {
+  if (T.kind === "sort") return T.items.every((x, i) => tr.a[i] != null);
+  if (T.kind === "feel") return T.items.every((x, i) => tr.a[i] != null);
+  if (T.kind === "order") return tr.seq.length === T.items.length;
+  return tr.sel.length > 0;
+}
+function tryScore(T, tr) {
+  if (T.kind === "sort") return T.items.filter((x, i) => tr.a[i] === x[1]).length;
+  if (T.kind === "feel") return T.items.filter((x, i) => tr.a[i] === x[2]).length;
+  if (T.kind === "order") return tr.seq.filter((x, i) => x === i).length;
+  return T.items.filter((x, i) => !!x[1] === tr.sel.includes(i)).length;
+}
+function tryHtml(n) {
+  const T = TRY[n], tr = S.learn.tr, ck = tr.checked, total = T.items.length, sc = ck ? tryScore(T, tr) : 0;
+  let body = "";
+  if (T.kind === "sort") {
+    body = `<p class="small">Tap a group for each one, or drag it onto a group.</p><div class="bins" aria-hidden="true">${T.bins.map((bn, k) => `<div class="bin" data-bin="${k}">${esc(bn)}<span>${T.items.filter((x, i) => tr.a[i] === k).length}</span></div>`).join("")}</div>
+      <div class="stack">${T.items.map((x, i) => { const st = ck ? (tr.a[i] === x[1] ? "right" : "wrong") : ""; return `<div class="sortrow ${st}" data-row="${i}"><span class="chiptext" data-drag="${i}">${esc(x[0])}</span>
+        <div class="seg" role="group" aria-label="${esc(x[0])}">${T.bins.map((bn, k) => `<button class="btn opt ${tr.a[i] === k ? "sel" : ""}" data-sort="${i}:${k}" aria-pressed="${tr.a[i] === k}" ${ck ? "disabled" : ""}>${esc(bn)}</button>`).join("")}</div>
+        ${ck && tr.a[i] !== x[1] ? `<span class="why">Belongs in: ${esc(T.bins[x[1]])}</span>` : ""}</div>`; }).join("")}</div>`;
+  } else if (T.kind === "spot") {
+    const cell = (x, i) => { const on = tr.sel.includes(i), cls = ck ? (!!x[1] === on ? (on ? "right" : "") : "wrong") : on ? (T.pic ? "found" : "sel") : ""; return `<button class="${T.pic && !ck ? "obj" : "btn opt"} ${cls}" ${T.pic && !ck ? `style="left:${x[3]}%;top:${x[4]}%"` : ""} data-spot="${i}" aria-pressed="${on}" ${ck ? "disabled" : ""}>${esc(x[0])}${ck ? `<span class="why"><b>${x[1] ? (on ? "Spotted." : "Missed.") : on ? "Fine, in fact." : "Fine."}</b> ${esc(x[2])}</span>` : ""}</button>`; };
+    body = T.pic && !ck ? `<div class="room kitchen">${T.items.map(cell).join("")}</div>` : `<div class="stack">${T.items.map(cell).join("")}</div>`;
+  } else if (T.kind === "order") {
+    const left = tr.ord.filter((i) => !tr.seq.includes(i));
+    body = `<ol class="ordlist">${tr.seq.map((i, k) => `<li class="${ck ? (i === k ? "right" : "wrong") : ""}">${esc(T.items[i])}</li>`).join("")}</ol>
+      ${ck ? "" : `<div class="stack">${left.map((i) => `<button class="btn opt" data-ord="${i}">${esc(T.items[i])}</button>`).join("")}</div>${tr.seq.length ? `<button class="btn ghost" data-act="tryagain">Start again</button>` : ""}`}
+      ${ck && sc < total ? `<p class="small"><b>The right order:</b> ${T.items.map((x, k) => k + 1 + ". " + esc(x)).join(" ")}</p>` : ""}`;
+  } else if (T.kind === "feel") {
+    body = `<div class="stack">${T.items.map((x, i) => `<div class="feelrow ${ck ? (tr.a[i] === x[2] ? "right" : "wrong") : ""}"><div class="puppy">${puppy(pupDog(), x[0])}</div><div class="stack" style="gap:6px"><p class="small"><b>${esc(x[1])}</b></p>
+      <div class="seg" role="group" aria-label="${esc(x[1])}">${T.opts.map((o, k) => `<button class="btn opt ${tr.a[i] === k ? "sel" : ""}" data-feel="${i}:${k}" aria-pressed="${tr.a[i] === k}" ${ck ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div></div></div>`).join("")}</div>`;
+  }
+  const res = ck ? `<div class="${sc === total ? "ok" : "alert"}" role="status"><p><b>${sc === total ? "All right." : sc + " of " + total + " right."}</b> ${esc(T.why || "Each one is explained above.")}</p></div>${sc < total ? `<button class="btn ghost" data-act="tryagain">Try again</button>` : ""}`
+    : T.kind === "order" ? "" : `<button class="btn" data-act="trycheck" ${tryDone(T, tr) ? "" : "disabled"}>Check</button>`;
+  return `<p class="kicker">Try it</p><h2>${esc(T.q)}</h2>${body}${res}`;
+}
+function vDeck(n) {
+  const L = S.learn, D = deck(n);
+  if (L.card >= D.length) {
+    const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
+    return `<p class="small">Lesson ${n} · ${esc(MODULES[n - 1])}</p><h2>Lesson complete</h2><div class="ok"><p>${esc(MODULES[n - 1])} is done. ${lessonsDone()} of 12 lessons finished.</p></div>
+      ${next ? `<button class="btn" data-lesson="${next}">Next lesson: ${esc(MODULES[next - 1])}</button>` : `<button class="btn" data-go="test">Go to the test</button>`}
+      <button class="btn ghost" data-go="road">Back to the road</button><button class="btn ghost" data-act="lclose">All lessons</button>`;
+  }
+  const i = Math.max(0, L.card), c = D[i], q = checkQ(n);
+  let body;
+  if (c.k === "idea") body = `<p class="kicker">${esc(MODULES[n - 1])}</p><h2>${esc(c.t)}</h2><p>${esc(c.b)}</p>${videoHtml(c.video)}`;
+  else if (c.k === "eyes") body = `<p class="kicker">Through your puppy’s eyes</p><div class="puppy eyes-pup">${puppy(pupDog(), c.mood)}</div><p class="eyes-t">${esc(c.b)}</p>${videoHtml(c.video)}`;
+  else if (c.k === "try") body = tryHtml(n);
+  else body = `<p class="kicker">Quick check</p><h2>${esc(q.q)}</h2><div class="stack">${q.opts.map((o, k) => `<button class="btn opt ${L.picked == null ? "" : k === q.a ? "right" : k === L.picked ? "wrong" : ""}" data-lq="${k}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && k === q.a ? " (correct)" : ""}</button>`).join("")}</div>
+    ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}${L.picked === q.a ? "" : " This one will come back in Puppy remembers."}</p></div>`}`;
+  const canNext = c.k === "try" ? !!L.tr.checked : c.k === "check" ? L.picked != null : true;
+  return `<div class="row"><p class="small grow">Lesson ${n} of 12 · card ${i + 1} of ${D.length}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">Close</button></div>
+    <div class="dots" aria-hidden="true">${D.map((x, k) => `<i class="${k === i ? "on" : k < i ? "past" : ""}"></i>`).join("")}</div>
+    <section class="card dcard ${c.k}" id="dcard" aria-roledescription="card" aria-label="Card ${i + 1} of ${D.length}">${body}</section>
+    <div class="deck-nav"><button class="btn ghost" data-act="lprev" ${i === 0 ? "disabled" : ""}>Back</button><button class="btn" data-act="lnext" ${canNext ? "" : "disabled"}>${i === D.length - 1 ? "Finish lesson" : "Next"}</button></div>
+    <p class="small" style="text-align:center">Swipe, or use the arrow keys.</p>
+    <p class="note">Draft lesson content, to be reviewed by a vet and a clinical animal behaviourist before launch.</p>`;
+}
+function deckMove(d) {
+  const L = S.learn, n = L.open; if (!LESSONS[n]) return;
+  const D = deck(n), c = D[L.card];
+  if (d < 0) { if (L.card > 0) { L.card = Math.min(L.card, D.length) - 1; save(); render(); deckFocus(); } return; }
+  if (!c) return;
+  if (c.k === "try" && !L.tr.checked) return;
+  if (c.k === "check" && L.picked == null) return;
+  track("lesson_card_completed", { lesson: n, card: L.card + 1, kind: c.k });
+  L.card++;
+  if (L.card >= D.length) finishLesson(n);
+  save(); render(); deckFocus();
+}
+function finishLesson(n) {
+  const L = S.learn;
+  if (!L.done[n]) { L.done[n] = true; addXp(20); }
+  L.seen[n] = (L.seen[n] || 0) + 1; L.picked = null;
+  track("lesson_completed", { lesson: n });
+}
+function deckFocus() { const h = $("#dcard h2") || $("#dcard .kicker") || $("#view h2"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } $("#view").scrollTop = 0; }
+function deckWire() {
+  const c = document.getElementById("dcard"); if (!c || c.dataset.wired) return; c.dataset.wired = "1";
+  let x0 = null, y0 = 0, dx = 0;
+  c.addEventListener("pointerdown", (e) => { if (e.target.closest("button, a, video, [data-drag]")) return; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  c.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; if (Math.abs(dx) > Math.abs(e.clientY - y0) && !RM()) c.style.transform = `translateX(${dx / 3}px)`; });
+  const end = () => { if (x0 == null) return; x0 = null; c.style.transform = ""; if (dx < -60) deckMove(1); else if (dx > 60) deckMove(-1); };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end); c.addEventListener("pointerleave", end);
+  /* Sorting by drag: drag an item's text onto one of the two groups */
+  c.querySelectorAll("[data-drag]").forEach((it) => {
+    it.addEventListener("pointerdown", (e) => {
+      const i = +it.dataset.drag; let ghost = null; const bins = [...c.querySelectorAll(".bin")];
+      try { it.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ }
+      const hit = (ev) => bins.find((bn) => { const r = bn.getBoundingClientRect(); return ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom; });
+      const move = (ev) => { if (!ghost) { ghost = it.cloneNode(true); ghost.className = "chiptext ghost-item"; document.body.appendChild(ghost); } ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px"; bins.forEach((bn) => bn.classList.toggle("over", bn === hit(ev))); };
+      const up = (ev) => { it.removeEventListener("pointermove", move); it.removeEventListener("pointerup", up); it.removeEventListener("pointercancel", up); if (ghost) ghost.remove(); bins.forEach((bn) => bn.classList.remove("over")); const bn = ghost && hit(ev); if (bn && !S.learn.tr.checked) { S.learn.tr.a[i] = +bn.dataset.bin; save(); render(); } };
+      it.addEventListener("pointermove", move); it.addEventListener("pointerup", up); it.addEventListener("pointercancel", up);
+    });
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { if (e.key === "Enter" && e.target.id === "ob-name") { e.preventDefault(); const b = $('[data-act="obname"]'); if (b) b.click(); } return; }
+  if (S.view !== "learn" || !LESSONS[S.learn.open] || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); deckMove(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); deckMove(-1); }
+});
+function tryAct(d) {
+  const L = S.learn, T = TRY[L.open], tr = L.tr; if (!T || tr.checked) return false;
+  if (d.sort) { const [i, k] = d.sort.split(":").map(Number); tr.a[i] = k; }
+  else if (d.spot != null) { const i = +d.spot; tr.sel = tr.sel.includes(i) ? tr.sel.filter((x) => x !== i) : tr.sel.concat(i); }
+  else if (d.ord != null) { const i = +d.ord; if (!tr.seq.includes(i)) tr.seq.push(i); if (tr.seq.length === T.items.length) tryCheck(); }
+  else if (d.feel) { const [i, k] = d.feel.split(":").map(Number); tr.a[i] = k; }
+  else return false;
+  save(); render();
+  const f = d.sort ? $(`[data-sort="${d.sort}"]`) : d.feel ? $(`[data-feel="${d.feel}"]`) : d.spot != null ? $(`[data-spot="${d.spot}"]`) : null; if (f) f.focus();
+  return true;
+}
+function tryCheck() {
+  const L = S.learn, T = TRY[L.open], tr = L.tr; if (!T || tr.checked || !tryDone(T, tr)) return;
+  tr.checked = true; const all = tryScore(T, tr) === T.items.length;
+  if (all && !L.tryOk[L.open]) { L.tryOk[L.open] = true; addXp(3); }
+  fx(all ? "good" : "bad");
+}
+
+/* ---------- Questions, skills and Puppy remembers ---------- */
+function qOf(id) {
+  const m = /^L(\d+)\.(\d)$/.exec(id || "");
+  if (m) { const L = LESSONS[+m[1]], q = L && L.quiz[+m[2]]; return q ? Object.assign({ id, b: -1 }, q) : null; }
+  const q = bankQ(id); return q || null;
+}
+const skOfQ = (id) => { const m = /^L(\d+)\./.exec(id || ""); return m ? LSK[+m[1]] : QSK[id] || (/^[ls]\d/.test(id || "") ? "law" : null); };
+const qRight = (sk) => Object.keys(S.qr).filter((id) => skOfQ(id) === sk).length;
+const addDays = (ymdStr, n) => { const [y, m, d] = ymdStr.split("-").map(Number); return ymd(new Date(y, m - 1, d + n)); };
+/* Every answer passes through here. A wrong answer comes back after 1 day; each review when due moves it on to 3, then 7 days;
+   two right answers on review days clear it. Answering early does not count, so the spacing holds. */
+function noteAnswer(id, right) {
+  if (!qOf(id)) return;
+  const R = S.review, td = today(), it = R[id];
+  if (right) S.qr[id] = true;
+  if (!it) { if (!right) R[id] = { sk: skOfQ(id), due: addDays(td, 1), step: 0, n: 0, last: td }; return; }
+  if (it.due > td || it.last === td) return;
+  it.last = td; if (right) it.n++;
+  if (it.n >= 2) { delete R[id]; S.revCleared = (S.revCleared || 0) + 1; return; }
+  it.step = Math.min(it.step + 1, REVIEW_GAPS.length - 1); it.due = addDays(td, REVIEW_GAPS[it.step]);
+}
+const reviewDue = () => Object.keys(S.review).filter((id) => S.review[id].due <= today() && S.review[id].last !== today() && qOf(id)).sort((a, b) => (S.review[a].due < S.review[b].due ? -1 : 1));
+function skillEv(sk) { return SKILLS.find((x) => x.id === sk).ev(); }
+function skillLevel(sk) {
+  const ev = skillEv(sk), n = ev.length, k = ev.filter((x) => x[1]).length;
+  return k >= n ? 3 : k >= Math.ceil((2 * n) / 3) ? 2 : k >= Math.ceil(n / 3) ? 1 : 0;
+}
+function skillNeed(sk, lv) { const n = skillEv(sk).length; return [0, Math.ceil(n / 3), Math.ceil((2 * n) / 3), n][lv]; }
+const medal = (lv, big) => `<span class="medal l${lv} ${big ? "big" : ""}" aria-hidden="true">${["–", "B", "S", "G"][lv]}</span>`;
+function skillBoardHtml() {
+  return `<div class="card" id="skills"><h3>Skill board</h3><p class="small">Bronze, silver and gold come from what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts.</p>
+    <ul class="skills">${SKILLS.map((x) => { const ev = x.ev(), lv = skillLevel(x.id), k = ev.filter((e) => e[1]).length;
+      return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]} · ${k} of ${ev.length}</span></span></summary>
+        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "ok" : ""}"><span class="sr">${e[1] ? "Done: " : "Not yet: "}</span>${esc(e[0])}</li>`).join("")}</ul>
+        <p class="small">${lv < 3 ? LEVELS[lv + 1] + " at " + skillNeed(x.id, lv + 1) + " of " + ev.length + "." : "Gold. Well done."}</p></details></li>`; }).join("")}</ul></div>`;
+}
+function skillSumHtml() {
+  return `<div class="card"><div class="row"><h3 class="grow">Skills</h3><button class="btn ghost" data-go="me" style="min-height:40px;padding:6px 12px">Skill board</button></div>
+    <div class="skillsum">${SKILLS.map((x) => { const lv = skillLevel(x.id); return `<div>${medal(lv)}<span><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]}</span></span></div>`; }).join("")}</div></div>`;
+}
+function reviewCardHtml() {
+  const due = reviewDue(); if (!due.length) return "";
+  return `<div class="card rev"><div class="row"><div class="grow"><h3>Puppy remembers</h3><p class="small">${due.length === 1 ? "One question" : due.length + " questions"} you found hard, back for another go. A minute or two.</p></div><span class="chip warn">${due.length}</span></div><button class="btn" data-act="revgo">Look again</button></div>`;
+}
+function vReview() {
+  const V = S.rev || {};
+  if (!V.ids || !V.ids.length) return `<h2>Puppy remembers</h2><div class="ok"><p>Nothing to look at again today.</p></div><button class="btn ghost" data-act="lclose">Back to Learn</button>`;
+  if (V.i >= V.ids.length) return `<h2>Puppy remembers</h2><div class="ok"><p><b>${V.right} of ${V.ids.length} right.</b> Questions you get right on two review days are cleared. The rest come back in a few days.</p></div><button class="btn" data-go="road">Back to the road</button><button class="btn ghost" data-act="lclose">Back to Learn</button>`;
+  const id = V.ids[V.i], q = qOf(id);
+  return `<div class="row"><h2 class="grow">Puppy remembers</h2><span class="chip">${V.i + 1} of ${V.ids.length}</span></div><p class="small">${esc(SK_NAMES[skOfQ(id)] || "")}</p>
+    <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${V.o.map((oi) => `<button class="btn opt ${V.picked == null ? "" : oi === q.a ? "right" : oi === V.picked ? "wrong" : ""}" data-rq="${oi}" ${V.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${V.picked != null && oi === q.a ? " (correct)" : ""}</button>`).join("")}</div>
+    ${V.picked == null ? "" : `<div class="${V.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${V.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div><button class="btn" data-act="revnext">${V.i + 1 < V.ids.length ? "Next" : "Finish"}</button>`}</div>`;
+}
+function revStart() {
+  const ids = reviewDue().slice(0, 5);
+  S.rev = { ids, i: 0, picked: null, right: 0, o: ids.length ? shuffle(qOf(ids[0]).opts.map((x, k) => k)) : [] };
+  S.learn.open = "review"; S.view = "learn"; save(); render(); setHash("learn"); focusView();
+}
 /* ---------- Feedback: toasts and the first-run celebration ---------- */
 let toastQ = [], toastT = null;
 function toast(msg) {
@@ -1722,8 +2045,8 @@ function toast(msg) {
   show();
 }
 function celebrate(host) {
-  if (!S.sound) { try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ } }
-  else fx("good");
+  try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ }
+  fx("good"); /* fx() is silent unless sound is on */
   if (RM() || !host) return;
   const b = document.createElement("div"); b.className = "burst"; b.setAttribute("aria-hidden", "true");
   const cols = ["#C8202F", "#2F6B4F", "#F2C230", "#17201B"];
@@ -1748,7 +2071,14 @@ function progressCheck() {
   if (changed) save();
 }
 function stopToast(st) { return "Stop " + st.id + " done: " + st.t + "."; }
-function progressMore() { return false; }
+function progressMore(quiet) {
+  const q = quiet || !S.skillSeeded; let changed = !S.skillSeeded; S.skillSeeded = true;
+  SKILLS.forEach((x) => {
+    const lv = skillLevel(x.id), was = S.skillLv[x.id] || 0;
+    if (lv > was) { S.skillLv[x.id] = lv; changed = true; if (!q) { track("skill_level", { skill: x.id, level: LEVELS[lv].toLowerCase() }); toast(SK_NAMES[x.id] + ": " + LEVELS[lv].toLowerCase() + "."); } }
+  });
+  return changed;
+}
 
 /* ---------- First run: name, look, first wee ---------- */
 let obTimer = null, obSuppress = false;
@@ -1842,8 +2172,8 @@ function vRoad() {
     <div class="nextbar">${nextBtn()}</div>`;
 }
 function roadLede(done) { return done === 10 ? "All ten stops done." : done + " of 10 stops done."; }
-function roadExtras() { return ""; }
-function roadBelow() { return ""; }
+function roadExtras() { return reviewCardHtml(); }
+function roadBelow() { return skillSumHtml(); }
 function drawRoad() {
   const box = $("#road"); if (!box) return;
   const svg = box.querySelector("svg"), r = box.getBoundingClientRect(); if (!r.width) return;
@@ -1903,7 +2233,8 @@ function vMe() {
     <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative. Progress is kept in this browser only${cloudOn() ? ", unless you sign in" : ""}.</p>
     <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>`;
 }
-function meExtras() { return ""; }
+function meExtras() { return skillBoardHtml(); }
+function listenHtml() { return ""; }
 function meExtrasPup() { return ""; }
 
 /* ---------- Puppy tab: the home room and games around the trial ---------- */
@@ -1935,7 +2266,6 @@ function vPuppy() {
 }
 function homeWire() {}
 function homeTap() { const n = $("#home-dog"); if (!n) return; n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); fx("tap"); }
-function openLesson() {}
 function focusView() {
   const h = document.querySelector("#view h1, #view h2"); if (!h) return;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
@@ -2095,23 +2425,17 @@ function vLearn() {
   const L = S.learn;
   if (L.open === "ad") return vAd();
   if (L.open === "snack") return vSnack();
-  if (L.open && LESSONS[L.open]) {
-    const les = LESSONS[L.open], n = les.cards.length;
-    if (L.card < n) { const c = les.cards[L.card]; return `<p class="small">Module ${L.open}: ${esc(MODULES[L.open - 1])} · card ${L.card + 1} of ${n}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * (L.card + 1) / (n + les.quiz.length))}%"></i></div><div class="card"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p></div><button class="btn" data-act="lnext">Next</button><button class="btn ghost" data-act="lclose">Back to lessons</button>`; }
-    const q = les.quiz[L.qi];
-    if (!q) {
-      const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
-      return `<h2>Lesson complete</h2><div class="ok"><p>Module ${L.open}, ${esc(MODULES[L.open - 1])}, is done. ${lessonsDone()} of 12 lessons finished.</p></div>${next ? `<button class="btn" data-lesson="${next}">Next: ${esc(MODULES[next - 1])}</button>` : `<button class="btn" data-go="test">Go to the test</button>`}<button class="btn ghost" data-act="lclose">Back to lessons</button>`;
-    }
-    return `<p class="small">Quick check ${L.qi + 1} of ${les.quiz.length}</p><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt ${L.picked == null ? "" : i === q.a ? "right" : i === L.picked ? "wrong" : ""}" data-lq="${i}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && i === q.a ? " (correct)" : ""}</button>`).join("")}</div>${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}"><p><b>${L.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}</p></div><button class="btn" data-act="lqnext">Next</button>`}</div>`;
-  }
+  if (L.open === "review") return vReview();
+  if (L.open && LESSONS[L.open]) { if (!L.tr || L.tr.n !== L.open) openLesson(); return vDeck(L.open); }
   const done = lessonsDone();
   const adCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Exercise: spot the dodgy advert</h3><p class="small">Find the warning signs in a puppy advert.</p></div>${S.ad.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.ad.done ? "ghost" : ""}" data-lesson="ad">${S.ad.done ? "Review" : "Start"}</button></div>`;
   const snackCard = `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>Game: safe to eat?</h3><p class="small">Sort ten foods, by tapping or swiping.${S.snack.best ? " Best: " + S.snack.best + " of " + SNACKS.length + "." : ""}</p></div>${S.snack.done ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${S.snack.done ? "ghost" : ""}" data-lesson="snack">${S.snack.done ? "Play again" : "Start"}</button></div>`;
   const J = jur(), rulesCard = `<div class="card"><div class="row"><h3 class="grow">Rules where you live: ${esc(J.name)}</h3><button class="btn ghost" data-stop="7">Change</button></div><ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul><p class="small">From the prototype research, December 2026. Laws change: the full version shows who checked each rule and when.</p></div>`;
-  return `<h2>Lessons</h2><p class="lede">Twelve short lessons, each with a two-question check. About three minutes each.</p>${rulesCard}<div id="ask-box"></div>
+  const pracCard = `<div class="card"><div class="row"><div class="grow"><h3>Practice questions</h3><p class="small">Every test question is public, with the answer explained. Practice does not count towards your result.</p></div><span class="chip ${pool().filter((x) => S.prac.right[x.id]).length ? "good" : ""}">${pool().filter((x) => S.prac.right[x.id]).length} of ${pool().length}</span></div><button class="btn ghost" data-act="pracgo">Practise</button></div>`;
+  return `<h2>Learn</h2><p class="lede">Twelve short lessons of about 90 seconds each: a few cards, something to try, and one question.</p>${reviewCardHtml()}
     <div class="progress" role="img" aria-label="${done} of 12 lessons done"><i style="width:${Math.round(100 * done / 12)}%"></i></div>
-    <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><h3 class="grow">${esc(m)}</h3>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : n === 6 ? snackCard : ""}`; }).join("")}</div>
+    <div class="stack">${MODULES.map((m, i) => { const n = i + 1, d = S.learn.done[n]; return `<div class="card"><div class="row"><div class="step-n" style="font-size:20px">${n}</div><div class="grow"><h3>${esc(m)}</h3><p class="small">${esc(SK_NAMES[LSK[n]])} · ${deck(n).length} cards</p></div>${d ? `<span class="chip good">Done</span>` : ""}</div><button class="btn ${d ? "ghost" : ""}" data-lesson="${n}">${d ? "Review" : "Start"}</button></div>${n === 3 ? adCard : n === 6 ? snackCard : ""}`; }).join("")}</div>
+    ${pracCard}${rulesCard}<div id="ask-box"></div>${listenHtml()}
     <p class="note">Draft content. A vet and a clinical animal behaviourist would review every card before launch.</p>`;
 }
 function vSnack() {
@@ -2307,6 +2631,7 @@ function render() {
   else { clearTimeout(trTimer); trTimer = null; }
   if (S.view === "trial") trayDrag();
   if (S.view === "learn" && S.learn.open === "snack") snackDrag();
+  if (S.view === "learn" && LESSONS[S.learn.open]) { deckWire(); videoWire(); }
   if (S.view === "road" || S.view === "stop") drawRoad();
   if (S.view === "intro") introWire();
   if (S.view === "trial") homeWire();
@@ -2327,7 +2652,7 @@ function drawTest() {
 }
 function gradeMc() {
   const mc = S.test.mc; mc.blocks = [0, 0, 0, 0]; mc.score = 0;
-  mc.qs.forEach((it, i) => { const q = bankQ(it.id); if (q && mc.ans[i] === q.a) { mc.score++; mc.blocks[q.b]++; } });
+  mc.qs.forEach((it, i) => { const q = bankQ(it.id); if (q && mc.ans[i] === q.a) { mc.score++; mc.blocks[q.b]++; } if (q) noteAnswer(q.id, mc.ans[i] === q.a); });
   const was = mc.passed; mc.passed = mc.score >= MC_PASS && mc.blocks.every((n) => n >= MC_BLOCK_PASS); mc.status = "done"; mc.total = mc.qs.length; track("test_theory_done", { passed: !!mc.passed, score: mc.score });
   addXp(mc.score * 2 + (mc.passed && !was ? 50 : 0));
 }
@@ -2380,7 +2705,7 @@ function pracNext() {
 /* ---------- Events ---------- */
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.go) return go(d.go);
+  if (d.go) { if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go); }
   if (d.stop) { S.stop = +d.stop; return go("stop"); }
   if (d.look != null) { const i = +d.look; if (i >= -1 && i < LOOKS.length) S.pup.look = i; if (S.view === "intro" && S.onboard.step === "look" && i >= 0) { S.onboard.step = "room"; S.onboard.cue = false; save(); render(); return focusView(); } save(); render(); const f = $(`[data-look="${i}"]`); if (f) f.focus(); return; }
   if (d.moment) return liveRespond(d.moment, d.night != null ? +d.night : 0);
@@ -2403,9 +2728,11 @@ document.addEventListener("click", (e) => {
   if (d.carerdel != null) { const H = S.house, k = +d.carerdel, C = S.liveSetup.cover; if (H.people.length > 1) { H.people.splice(k, 1); H.duty = 0; for (const g in C) C[g] = C[g] === k ? 0 : C[g] > k ? C[g] - 1 : C[g]; } save(); return render(); }
   if (d.adline != null) { const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render(); }
   if (d.lesson) { if (d.lesson === "snack") S.snack.order = null; S.learn = Object.assign(S.learn, { open: d.lesson === "ad" || d.lesson === "snack" ? d.lesson : +d.lesson, card: 0, qi: 0, picked: null }); openLesson(); S.view = "learn"; S.prac.on = false; save(); render(); $("#view").scrollTop = 0; setHash("learn"); focusView(); return; }
-  if (d.lq != null) { const L = S.learn, q = LESSONS[L.open].quiz[L.qi]; if (L.picked != null) return; L.picked = +d.lq; if (L.picked === q.a && !L.done[L.open]) addXp(5); save(); return render(); }
+  if (d.lq != null) { const L = S.learn, n = L.open, q = checkQ(n); if (L.picked != null) return; L.picked = +d.lq; const ok = L.picked === q.a; if (ok && !L.done[n]) addXp(5); noteAnswer("L" + n + "." + checkIndex(n), ok); fx(ok ? "good" : "bad"); save(); render(); const f = $("#dcard [role=status]"); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); } return; }
+  if (d.sort || d.spot != null || d.ord != null || d.feel) { if (S.view === "learn" && LESSONS[S.learn.open]) tryAct(d); return; }
+  if (d.rq != null) { const V = S.rev, id = V.ids[V.i], q = qOf(id); if (V.picked != null || !q) return; V.picked = +d.rq; const ok = V.picked === q.a; if (ok) V.right++; noteAnswer(id, ok); fx(ok ? "good" : "bad"); save(); return render(); }
   if (d.tq != null) { const mc = S.test.mc; mc.ans[mc.i] = +d.tq; mc.i++; if (mc.i >= mc.qs.length) gradeMc(); save(); return render(); }
-  if (d.pq != null) { const P = S.prac, q = bankQ(P.cur); if (!q || P.picked != null) return; P.picked = +d.pq; P.tried++; if (P.picked === q.a && !P.right[q.id]) { P.right[q.id] = true; addXp(1); } save(); return render(); }
+  if (d.pq != null) { const P = S.prac, q = bankQ(P.cur); if (!q || P.picked != null) return; P.picked = +d.pq; P.tried++; if (P.picked === q.a && !P.right[q.id]) { P.right[q.id] = true; addXp(1); } noteAnswer(q.id, P.picked === q.a); save(); return render(); }
   if (d.obj) { const hz = S.test.hz, o = OBJECTS.find((x) => x.id === d.obj); if (hz.found.includes(o.id) || hz.wrong.includes(o.id)) return; (o.hz ? hz.found : hz.wrong).push(o.id); fx(o.hz ? "good" : "bad"); if (hz.found.length === 6) return endHz(); save(); return render(); }
   const t = S.trial, L = S.learn, A = S.ad;
   switch (d.act) {
@@ -2453,10 +2780,14 @@ document.addEventListener("click", (e) => {
     case "snacknext": S.snack.i++; S.snack.picked = null; if (S.snack.i >= SNACKS.length) { S.snack.best = Math.max(S.snack.best, S.snack.right); if (!S.snack.done) { S.snack.done = true; addXp(15); } } break;
     case "snackagain": S.snack.order = null; break;
     case "evdone": t.pending = null; t.result = null; livePop(); break;
-    case "lnext": L.card++; break;
-    case "lqnext": L.qi++; L.picked = null; if (L.qi >= LESSONS[L.open].quiz.length && !L.done[L.open]) { L.done[L.open] = true; addXp(20); } break;
+    case "lnext": return deckMove(1);
+    case "lprev": return deckMove(-1);
+    case "trycheck": tryCheck(); save(); render(); { const f = $("#dcard [role=status]"); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); } } return;
+    case "tryagain": openLesson(); break;
     case "lclose": L.open = null; break;
-    case "adcheck": A.checked = true; if (!A.done) { A.done = true; addXp(4 * AD.filter((l, i) => l.flag && A.picked.includes(i)).length); } break;
+    case "revgo": return revStart();
+    case "revnext": { const V = S.rev; V.i++; V.picked = null; if (V.i < V.ids.length) V.o = shuffle(qOf(V.ids[V.i]).opts.map((x, k) => k)); else track("review_done", { count: V.ids.length, right: V.right }); save(); render(); return focusView(); }
+    case "adcheck": A.checked = true; if (AD.every((l, i) => l.flag === A.picked.includes(i))) A.best = true; if (!A.done) { A.done = true; addXp(4 * AD.filter((l, i) => l.flag && A.picked.includes(i)).length); } break;
     case "adretry": A.checked = false; A.picked = []; break;
     case "mcstart": S.test.mc = Object.assign(S.test.mc, { status: "run", i: 0, ans: [], qs: drawTest() }); break;
     case "hzstart": S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: pace().hz }); break;
