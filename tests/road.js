@@ -263,6 +263,114 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(await p.evaluate((id) => !S.review[id] && S.revCleared === 1, pq.id), 'right twice on review days: cleared');
   await p.context().close();
 
+
+  /* ---------- 9. The puppy grows from 8 to 16 weeks, with tricks and accessories ---------- */
+  const ALL_DONE = () => { S.match.done = true; S.breed = 'lab'; for (let i = 1; i <= 12; i++) S.learn.done[i] = true; S.ad.done = S.ad.best = true; S.snack.done = true; S.snack.best = 10;
+    Object.assign(S.best, { sit: 3, walk: 6, nightOk: 2, nightClean: true, toilets: 9, feeds: 9, acc: 0 }); S.road.place = true; S.trial.status = 'done'; S.road.trialDone = true;
+    ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; S.test[k].status = 'done'; }); Object.keys(QSK).forEach((id) => (S.qr[id] = true));
+    for (let i = 1; i <= 12; i++) { S.qr['L' + i + '.0'] = true; S.qr['L' + i + '.1'] = true; } ['l1', 'l2', 'l3', 's1', 's2'].forEach((id) => (S.qr[id] = true)); save(); render(); };
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 } });
+  await p.goto(URL + '#trial');
+  let pup = await p.evaluate(() => ({ age: document.querySelector('#pup-age').textContent, w: document.querySelector('#home-dog').getBoundingClientRect().width, cls: document.querySelector('#home-dog').className, locked: document.querySelectorAll('.tricks button[disabled]').length }));
+  check(pup.age === '8 weeks old' && /zoomies/.test(pup.cls) && pup.locked === 5, 'at the start the puppy is 8 weeks old, has zoomies, and all five tricks are locked', pup);
+  await p.click('#home-dog');
+  check(/wiggle/.test(await p.getAttribute('#home-dog', 'class')), 'with no tricks yet, tapping the puppy just says hello');
+  await p.evaluate(() => { S.learn.done[8] = true; S.best.sit = 2; save(); render(); });
+  check(await p.locator('[data-trick="sit"]').isEnabled() && await p.locator('.tricks button[disabled]').count() === 5 - await p.evaluate(() => TRICKS.filter(trickOn).length), 'tricks unlock with skills: sit comes with bronze in Play and training');
+  await p.evaluate(ALL_DONE);
+  pup = await p.evaluate(() => ({ age: document.querySelector('#pup-age').textContent, w: document.querySelector('#home-dog').getBoundingClientRect().width, cls: document.querySelector('#home-dog').className, label: document.querySelector('#home-dog svg').getAttribute('aria-label'), on: document.querySelectorAll('.tricks button:not([disabled])').length }));
+  check(pup.age === '16 weeks old' && pup.w > 110 && !/zoom/.test(pup.cls) && /sitting/.test(pup.label) && pup.on === 5, 'with every stop done the puppy is 16 weeks old, bigger and calmer (sitting, no zoomies), with all five tricks', pup);
+  await p.click('#home-dog');
+  check(/trick/.test(await p.getAttribute('#home-dog', 'class')) && /Biscuit sits/.test(await p.textContent('#trick-status')), 'tapping the puppy shows off a trick');
+  await p.click('[data-trick="paw"]');
+  check(/offering a paw/.test(await p.getAttribute('#home-dog svg', 'aria-label')) && /gives a paw/.test(await p.textContent('#trick-status')), 'each trick can be picked and has its own pose');
+  await p.waitForTimeout(700);
+  await p.screenshot({ path: DIR + 'road-puppy16.png' });
+  await p.click('.tab[data-go="road"]');
+  check(/16 weeks old/.test(await p.textContent('#road-sum')), 'the puppy’s age shows on the Road too');
+  await p.click('.tab[data-go="me"]');
+  check(await p.locator('[data-acc]:not([disabled])').count() === 5, 'with every stop done, every accessory is unlocked');
+  await p.click('[data-acc="bandana"]'); await p.click('[data-acc="blue"]');
+  check(await p.evaluate(() => S.pup.bandana && S.pup.collar === 'blue' && pupDog().bandana === '#F2C230'), 'accessories are worn by the puppy drawing');
+  check(/never for sale/.test(await p.locator('#view').innerText()), 'accessories are never for sale');
+  await p.context().close();
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL + '#me');
+  check(await p.locator('[data-acc="red"]:not([disabled])').count() === 1 && await p.locator('[data-acc="bandana"][disabled]').count() === 1, 'early on, only the red collar is available; the rest unlock with stops');
+  await p.context().close();
+
+  /* ---------- 10. Badges for understanding ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL + '#me');
+  check(await p.locator('#badges .shelf li').count() >= 10 && await p.locator('#badges .shelf li.on').count() === 0, 'a badge shelf in Me, empty to start');
+  await p.evaluate(() => { S.best.nightLive = true; S.test.rd.passed = true; save(); render(); });
+  check(await p.evaluate(() => !!S.badges.nightshift && !!S.badges.readsigns) && /New badge: Night shift/.test(await p.textContent('#toast')), 'doing the 2am trip in a live trial earns "Night shift", with a message');
+  check(/Night shift/.test(await p.locator('#badges .shelf li.on').allTextContents().then((t) => t.join('|'))) && await p.locator('#badges .shelf li.on').count() === 2, 'earned badges show on the shelf');
+  { const rw = await p.textContent('#rewards'); check(/How rewards work/.test(rw) && /nothing to buy/i.test(rw) && /pay to skip/.test(rw) && /loot boxes/.test(rw) && /one free pause a week/.test(rw), 'a "How rewards work" note in Me'); }
+  await p.locator('#badges').scrollIntoViewIfNeeded();
+  await p.screenshot({ path: DIR + 'road-badges.png' });
+  await p.context().close();
+  // an old save earns its badges quietly on first load
+  p = await mk({}, OLD_SAVE);
+  await p.goto(URL);
+  check(await p.evaluate(() => !!S.badges.firstwee) && await p.locator('#toast:not([hidden])').count() === 0, 'an old save gets the badges it has already earned, without a burst of messages');
+  await p.context().close();
+
+  /* ---------- 11. Share card ---------- */
+  p = await mk({ permissions: ['clipboard-read', 'clipboard-write'] }, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 }, name: 'Sam Jones' });
+  await p.addInitScript(() => { window.__shared = []; navigator.canShare = (d) => !!(d && d.files); navigator.share = async (d) => { window.__shared.push({ files: d.files.map((f) => [f.name, f.type, f.size]), text: d.text, url: d.url }); }; });
+  await p.goto(URL + '#me');
+  await p.evaluate(() => { S.match.done = true; S.breed = 'lab'; S.learn.done[1] = S.learn.done[2] = true; save(); render(); });
+  check(await p.isChecked('#share-only'), '"Use puppy’s name only" is on by default');
+  const left = await p.evaluate(() => 10 - stopsDone());
+  check(new RegExp(`Biscuit and I are ${left} stops from our P-plate`).test(await p.textContent('#share-line')), 'the share line: "Biscuit and I are N stops from our P-plate"');
+  await p.click('button[data-act="share"]');
+  await p.waitForSelector('#share-img');
+  const img = await p.evaluate(() => { const i = document.querySelector('#share-img'); return { w: i.naturalWidth, h: i.naturalHeight }; });
+  check(img.w === 1080 && img.h === 1350, 'the share card is drawn as a picture', img);
+  await p.click('#share-go');
+  let sh = await p.evaluate(() => window.__shared);
+  check(sh.length === 1 && sh[0].files[0][1] === 'image/png' && sh[0].files[0][2] > 20000 && !/Sam/.test(sh[0].text), 'with file sharing, the picture goes to the share sheet, with only the puppy’s name', sh);
+  check((await events(p)).some((e) => e[0] === 'share_card' && e[1].method === 'share'), 'share_card is recorded');
+  { const src = await p.getAttribute('#share-img', 'src'); const data = await p.evaluate(async (u) => { const bl = await (await fetch(u)).blob(); return new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(bl); }); }, src);
+    fs.writeFileSync(DIR + 'road-share-card.png', Buffer.from(data.split(',')[1], 'base64')); }
+  await p.click('#share-only');
+  check(await p.inputValue('#share-me') === 'Sam' && new RegExp(`Sam and Biscuit are ${left} stops from their P-plate`).test(await p.textContent('#share-line')), 'turning it off offers a first name only (never the surname)');
+  await p.click('button[data-act="share"]'); await p.waitForSelector('#share-go'); await p.click('#share-go');
+  sh = await p.evaluate(() => window.__shared);
+  check(/Sam and Biscuit/.test(sh[1].text) && !/Jones/.test(JSON.stringify(sh)) && !/Sam|Biscuit/.test(JSON.stringify(await events(p))), 'the first name goes on the card only when chosen, and never into analytics');
+  await p.context().close();
+  p = await mk({ permissions: ['clipboard-read', 'clipboard-write'] }, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 } });
+  await p.addInitScript(() => { navigator.canShare = undefined; navigator.share = undefined; });
+  await p.goto(URL + '#me');
+  await p.click('button[data-act="share"]'); await p.waitForSelector('#share-img');
+  check(await p.locator('#share-dl[download]').count() === 1 && await p.locator('#share-copy').count() === 1, 'without file sharing: download the picture, or copy the link');
+  await p.click('#share-copy');
+  await p.waitForFunction(() => /\S/.test(document.querySelector('#share-st').textContent));
+  check(/Link copied/.test(await p.textContent('#share-st')) && /github\.io/.test(await p.evaluate(() => navigator.clipboard.readText())), 'copying the link puts the site address on the clipboard');
+  await p.context().close();
+
+  /* ---------- 12. Streaks pause instead of breaking ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.clock.install({ time: new Date('2026-12-07T10:00:00') }); // a Monday
+  await p.goto(URL);
+  const answerDaily = async () => { const a = await p.evaluate(() => qOf(S.daily.q).a); await p.click(`button[data-daily="${a}"]`); };
+  await answerDaily();
+  await p.clock.setSystemTime(new Date('2026-12-08T10:00:00')); await p.reload(); await answerDaily();
+  check(await p.evaluate(() => S.daily.streak) === 2, 'two days in a row: a 2-day streak');
+  await p.clock.setSystemTime(new Date('2026-12-10T10:00:00')); await p.reload(); // Wednesday missed
+  let txt = await p.locator('#view').innerText();
+  check(/Your streak is paused/.test(txt) && /2-day streak, paused/.test(txt), 'a missed day shows "Your streak is paused"');
+  await p.screenshot({ path: DIR + 'road-streak-paused.png' });
+  await answerDaily();
+  check(await p.evaluate(() => S.daily.streak) === 3, 'answering the next day carries the streak on (the week’s free pause is used)');
+  await p.clock.setSystemTime(new Date('2026-12-12T10:00:00')); await p.reload(); // Friday missed, same week
+  txt = await p.locator('#view').innerText();
+  check(/A fresh start today/.test(txt) && !/lost|broke|broken|failed|shame/i.test(txt), 'a second miss in the same week is a fresh start, with no shaming words');
+  const xp0 = await p.evaluate(() => S.xp); await answerDaily();
+  check(await p.evaluate(() => S.daily.streak) === 1 && await p.evaluate(() => S.xp) - xp0 === 7, 'points for the daily question come from the answer, not the streak length');
+  await p.context().close();
+
   console.log('errors', JSON.stringify(errs));
   await b.close(); server.close();
   process.exit(errs.length ? 1 : 0);
