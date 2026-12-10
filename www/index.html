@@ -335,7 +335,7 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .ev { list-style: none; padding: 0 0 0 4px; margin: 0; }
 .ev li { padding: 3px 0 3px 22px; position: relative; font-size: 14px; }
 .ev li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); }
-.ev li.ok::before { background: var(--green); border-color: var(--green); }
+.ev li.got::before { background: var(--green); border-color: var(--green); }
 .medal { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; font-size: 13px; flex: none; border: 2px solid var(--line); color: var(--muted); }
 .medal.l1 { background: #E7C3A0; border-color: #A0643A; color: #5A3315; }
 .medal.l2 { background: #E3E6E8; border-color: #8C949A; color: #3B4246; }
@@ -373,6 +373,8 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .shelf svg { width: 42px; height: 42px; }
 .shelf b { font-size: 14px; color: var(--ink); }
 .shelf li:not(.on) b { color: var(--muted); }
+a.btn { display: block; text-decoration: none; }
+#share-out .btn { width: 100%; margin-top: 8px; }
 .share-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 6px 0; }
 label.check { display: flex; gap: 10px; align-items: center; font-weight: 700; min-height: 44px; }
 label.check input { width: 22px; height: 22px; }
@@ -2060,7 +2062,7 @@ function skillBoardHtml() {
   return `<div class="card" id="skills"><h3>Skill board</h3><p class="small">Bronze, silver and gold come from what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts.</p>
     <ul class="skills">${SKILLS.map((x) => { const ev = x.ev(), lv = skillLevel(x.id), k = ev.filter((e) => e[1]).length;
       return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]} · ${k} of ${ev.length}</span></span></summary>
-        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "ok" : ""}"><span class="sr">${e[1] ? "Done: " : "Not yet: "}</span>${esc(e[0])}</li>`).join("")}</ul>
+        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? "Done: " : "Not yet: "}</span>${esc(e[0])}</li>`).join("")}</ul>
         <p class="small">${lv < 3 ? LEVELS[lv + 1] + " at " + skillNeed(x.id, lv + 1) + " of " + ev.length + "." : "Gold. Well done."}</p></details></li>`; }).join("")}</ul></div>`;
 }
 function skillSumHtml() {
@@ -2206,7 +2208,7 @@ async function shareCanvas(withName) {
   g.fillStyle = "#F3F5F0"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#E2E9E0"; g.fillRect(0, 0, W, 520);
   /* the puppy */
-  try { const im = await loadImg(svgUrl(dogBody(pupDog(), certReady() ? "sit" : "bow"), 640, 448)); g.drawImage(im, (W - 640) / 2, 56, 640, 448); } catch (e) { /* the card still works without the drawing */ }
+  try { const im = await loadImg(svgUrl(dogBody(pupDog(), certReady() ? "sit" : "stand"), 560, 392)); g.drawImage(im, (W - 560) / 2 + 40, 112, 560, 392); } catch (e) { /* the card still works without the drawing */ }
   g.fillStyle = "#D9C7A8"; g.fillRect(0, 500, W, 20);
   /* the plate */
   const plate = (x, y, s, k) => { g.save(); g.translate(x, y); g.scale(s, s); g.translate(-3, -5); g.fillStyle = "#FFFFFF"; g.strokeStyle = "#17201B"; g.lineWidth = 5; const p = new Path2D(PLATE_BOX); g.fill(p); g.stroke(p); g.fillStyle = k === "P" ? "#2F6B4F" : "#C8202F"; g.fill(new Path2D(k === "P" ? PLATE_P : PLATE_L)); g.restore(); };
@@ -2363,6 +2365,9 @@ function celebrate(host) {
     n.style.setProperty("--x", Math.round(Math.cos(a) * r) + "px"); n.style.setProperty("--y", Math.round(Math.sin(a) * r - 20) + "px");
     n.style.background = cols[i % 4]; if (i % 3 === 0) n.className = "paw"; b.appendChild(n);
   }
+  /* centred on the puppy when there is one */
+  const dog = host.querySelector(".dog");
+  if (dog) { const h = host.getBoundingClientRect(), d = dog.getBoundingClientRect(); b.style.left = Math.round(d.left - h.left + d.width / 2) + "px"; b.style.top = Math.round(d.top - h.top + d.height / 3) + "px"; }
   host.appendChild(b); setTimeout(() => b.remove(), 1300);
 }
 /* Stops are marked done once (so the puppy never gets younger), with an event and a toast. Saves loaded for the first time are marked quietly. */
@@ -2381,7 +2386,8 @@ function progressCheck() {
 function stopToast(st) { return "Stop " + st.id + " done: " + st.t + ". " + Pname() + " is now " + ageText(pupWeeks()) + "."; }
 function progressMore(quiet) {
   const q = quiet || !S.skillSeeded; let changed = !S.skillSeeded || !S.badgesSeeded; S.skillSeeded = true;
-  if (badgeCheck(quiet || !S.badgesSeeded)) changed = true; S.badgesSeeded = true;
+  /* no badge messages during the first run: its own celebration is enough */
+  if (badgeCheck(quiet || !S.badgesSeeded || S.view === "intro")) changed = true; S.badgesSeeded = true;
   SKILLS.forEach((x) => {
     const lv = skillLevel(x.id), was = S.skillLv[x.id] || 0;
     if (lv > was) { S.skillLv[x.id] = lv; changed = true; if (!q) { track("skill_level", { skill: x.id, level: LEVELS[lv].toLowerCase() }); toast(SK_NAMES[x.id] + ": " + LEVELS[lv].toLowerCase() + "."); } }
