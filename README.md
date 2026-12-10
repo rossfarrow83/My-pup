@@ -92,6 +92,54 @@ The **Road** is the main screen: ten stops from choosing a dog to the P-plate, e
 
 Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy** (the room, the trial and the games), **Learn** (lessons, practice, rules, the AI box) and **Me** (puppy name and look, plate progress, household, account, settings, replay and reset). Old links keep working: `#match`, `#trial`, `#learn`, `#test`, `#pass`, `#take=` and `#invite=`; `#home` opens the Road.
 
+**Lessons as cards.** Each of the twelve lessons is a deck of seven cards: the lesson's own idea cards, a **Through your puppy's eyes** card (the puppy explains, in its own words, why it cries at night, chews, has accidents, nips in play or is wary of new things), one thing to try (sort into two groups, tap the hazards in a picture, put a routine in order, or say what the puppy is feeling) and one check question with its explanation. Swipe, use the Back and Next buttons, or the arrow keys. The wording comes from the existing lesson content (`LESSONS`); the new parts are `EYES` and `TRY`. All of it is draft content for vet review.
+
+**Skill board.** Six skills (Toilet, Feeding, Sleep, Play and training, Health and safety, Law) each go bronze, silver and gold from lessons, games, the trial and right answers in that area (`SKILLS`). The full board is in Me, with a summary on the Road. Wrong answers in lessons, practice, the test and the daily question are tagged by skill and come back in **Puppy remembers** and as the daily question after 1, 3 and 7 days, until answered right on two review days.
+
+**The puppy grows up.** It is 8 weeks old at the start and 16 weeks at the end of the road, gets a little bigger and calmer, and learns tricks (sit, down, come, paw, settle on a mat) as skills reach the right level: tap it to see one. Collars, a bandana and a bed unlock with stops. Thirteen badges mark understanding milestones, on a shelf in Me. **Share your progress** (in Me) draws the puppy, the road and the plate into a picture to share or download; it shows the puppy's name only, unless the person chooses to add their first name.
+
+**How rewards work** (also a note in Me): rewards come from understanding, not time; nothing is for sale and nothing skips a step; no loot boxes; streaks pause instead of breaking, with one free pause a week; rewards never count towards passing.
+
+**Analytics events** (sent only when analytics keys are set, and never with names or other personal data): `onboarding_start`, `onboarding_first_action` (seconds since start), `onboarding_done`, `stop_completed` (stop id), `lesson_card_completed`, `lesson_completed`, `skill_level` (skill, level), `share_card` (how it was shared), `review_done`.
+
+## Videos and audio episodes
+
+`www/media/manifest.json` lists short videos for lesson cards and audio episodes (podcasts, panel discussions) for the **Listen** section in Learn. It ships empty, so nothing is shown: no player, no Listen section, no placeholders. Add files to `www/media/` and list them like this:
+
+```jsonc
+{
+  "version": 1,
+  "videos": [
+    {
+      "id": "night-1",
+      "title": "The first night, in 40 seconds",
+      "duration": 40,                    // seconds
+      "skill": "sleep",                  // toilet, feeding, sleep, play, health or law
+      "lesson": 5,
+      "card": "l5-eyes",                 // which card it sits on: l<lesson>-c<n>, l<lesson>-eyes, l<lesson>-try or l<lesson>-check
+      "src": "media/night-1.mp4",
+      "poster": "media/night-1.jpg",
+      "captions": "media/night-1.vtt"    // WebVTT; shown by default
+    }
+  ],
+  "episodes": [
+    {
+      "id": "panel-first-week",
+      "title": "Panel: the first week at home",
+      "duration": 1260,
+      "skill": "toilet",
+      "lessons": [5, 6],
+      "who": "A vet nurse, a trainer and a new owner",
+      "summary": "What the first seven days are really like.",
+      "src": "media/panel-first-week.mp3",
+      "transcript": "media/panel-first-week.txt"   // plain text or WebVTT; or put the text in "transcriptText"
+    }
+  ]
+}
+```
+
+(The real file must be plain JSON, without the comments.) Videos load only when their card is shown, never autoplay and have captions on. The episode player has speed from 0.75× to 2×, 15-second skips, a transcript button, and remembers where you stopped. The service worker never pre-caches media: files load from the network, and a copy is kept for offline use only after someone presses play, in a separate cache of at most six files (30 MB each, 80 MB in all), oldest out first.
+
 ## Saved progress
 
 Progress is stored in the browser under the key `trialrun.v1`. New versions must keep loading what earlier versions saved: add fields with defaults in `DEF()` and handle old shapes in `migrate()`.

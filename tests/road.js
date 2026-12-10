@@ -6,7 +6,18 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
+/* Test media: a 40-second silent WAV (with range support, as real media hosts have), a transcript, and an optional stub manifest */
+let stubManifest = null;
+const wav = (() => { const n = 8000 * 40, b = Buffer.alloc(44 + n, 128); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40); return b; })();
+const TEST_MEDIA = { '/media/test-ep.wav': ['audio/wav', wav], '/media/big.wav': ['audio/wav', Buffer.alloc(31 * 1024 * 1024, 128)], '/media/test-ep.txt': ['text/plain', Buffer.from('Welcome to the panel. Today: the first week at home.')], '/media/test.vtt': ['text/vtt', Buffer.from('WEBVTT\n\n00:00.000 --> 00:05.000\nThe first night.\n')] };
 const server = http.createServer((req, res) => {
+  const u = req.url.split('?')[0];
+  if (u === '/media/manifest.json' && stubManifest) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(stubManifest)); }
+  if (TEST_MEDIA[u]) {
+    const [type, buf] = TEST_MEDIA[u], m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+    if (m) { const s = m[1] ? +m[1] : 0, e = m[2] ? Math.min(+m[2], buf.length - 1) : buf.length - 1; res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${s}-${e}/${buf.length}`, 'Content-Length': e - s + 1, 'Accept-Ranges': 'bytes' }); return res.end(buf.subarray(s, e + 1)); }
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': buf.length, 'Accept-Ranges': 'bytes' }); return res.end(buf);
+  }
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
@@ -369,6 +380,71 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(/A fresh start today/.test(txt) && !/lost|broke|broken|failed|shame/i.test(txt), 'a second miss in the same week is a fresh start, with no shaming words');
   const xp0 = await p.evaluate(() => S.xp); await answerDaily();
   check(await p.evaluate(() => S.daily.streak) === 1 && await p.evaluate(() => S.xp) - xp0 === 7, 'points for the daily question come from the answer, not the streak length');
+  await p.context().close();
+
+
+  /* ---------- 13. Media: hidden with an empty manifest, shown when it lists files ---------- */
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL + '#learn');
+  await p.waitForTimeout(500);
+  check(await p.locator('#listen').count() === 0 && await p.evaluate(() => MEDIA.episodes.length === 0 && Object.keys(CARD_MEDIA).length === 0), 'with the shipped (empty) manifest there is no Listen section');
+  await p.click('button[data-lesson="5"]');
+  check(await p.locator('#dcard video').count() === 0, 'and no video on lesson cards');
+  await p.context().close();
+  stubManifest = { version: 1,
+    videos: [{ id: 'v-night', title: 'The first night', duration: 40, skill: 'sleep', lesson: 5, card: 'l5-c1', src: 'media/test-ep.wav', poster: '', captions: 'media/test.vtt' }],
+    episodes: [{ id: 'ep1', title: 'Panel: the first week', duration: 40, skill: 'toilet', lessons: [5], summary: 'A vet nurse and a trainer talk through the first week.', src: 'media/test-ep.wav', transcript: 'media/test-ep.txt' }] };
+  p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
+  await p.goto(URL + '#learn');
+  await p.waitForSelector('#listen');
+  check(/Panel: the first week/.test(await p.textContent('#listen')), 'with episodes in the manifest, Listen appears in Learn');
+  await p.click('button[data-ep="ep1"]');
+  await p.waitForFunction(() => { const a = document.querySelector('#ep-audio'); return a && a.readyState >= 1; });
+  await p.selectOption('#ep-rate', '1.5');
+  check(await p.evaluate(() => document.querySelector('#ep-audio').playbackRate === 1.5 && S.media.rate === 1.5), 'speed can be set from 0.75× to 2×', await p.locator('#ep-rate option').allTextContents());
+  check((await p.locator('#ep-rate option').allTextContents()).join() === '0.75×,1×,1.25×,1.5×,1.75×,2×', 'speed choices 0.75× to 2×');
+  await p.click('button[data-act="epfwd"]'); await p.click('button[data-act="epfwd"]');
+  await p.waitForFunction(() => document.querySelector('#ep-audio').currentTime >= 29);
+  await p.click('button[data-act="epback"]');
+  await p.waitForFunction(() => Math.abs(document.querySelector('#ep-audio').currentTime - 15) < 1.5);
+  check(true, 'skip forward and back 15 seconds');
+  await p.evaluate(() => { const a = document.querySelector('#ep-audio'); a.currentTime = 22; });
+  await p.waitForFunction(() => S.media.pos.ep1 === 22);
+  await p.click('button[data-act="eptx"]');
+  await p.waitForFunction(() => /Welcome to the panel/.test(document.querySelector('#ep-tx').textContent));
+  check(await p.getAttribute('button[data-act="eptx"]', 'aria-expanded') === 'true', 'the transcript can be shown');
+  await p.click('button[data-act="eptx"]');
+  check(await p.locator('#ep-tx').isHidden(), 'and hidden again');
+  await p.reload();
+  await p.waitForSelector('#ep-audio');
+  await p.waitForFunction(() => { const a = document.querySelector('#ep-audio'); return a.readyState >= 1 && Math.abs(a.currentTime - 22) < 1; });
+  check(/Stopped at 0:22/.test(await p.textContent('#listen')), 'the place in an episode is remembered after a reload');
+  await p.click('.tab[data-go="learn"]'); await p.click('button[data-lesson="5"]');
+  { const v = await p.evaluate(() => { const n = document.querySelector('#dcard video'); return n && { src: n.getAttribute('src'), pre: n.getAttribute('preload'), auto: n.autoplay, cap: n.textTracks.length && n.textTracks[0].mode }; });
+    check(v && v.src === 'media/test-ep.wav' && v.pre === 'none' && !v.auto && v.cap === 'showing', 'a video listed for a card appears on that card: lazy, no autoplay, captions showing', v); }
+  await p.context().close();
+  stubManifest = null;
+
+  /* ---------- 14. Offline cache stays small: media is not pre-cached, only kept after play, within limits ---------- */
+  p = await mk();
+  await p.goto(URL);
+  await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => null);
+  if (!(await p.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller)))) { await p.reload(); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }); }
+  let cache = await p.evaluate(async () => ({ names: await caches.keys(), shell: (await (await caches.open('trialrun-shell-6')).keys()).map((r) => new URL(r.url).pathname) }));
+  check(cache.names.includes('trialrun-shell-6') && cache.shell.includes('/media/manifest.json') && !cache.shell.some((u) => /\.(wav|mp3|mp4|m4a|webm)$/.test(u)), 'the offline cache (trialrun-shell-6) holds the manifest but no media', cache);
+  await p.evaluate(() => fetch('media/test-ep.wav').then((r) => r.arrayBuffer()));
+  cache = await p.evaluate(async () => ({ shell: (await (await caches.open('trialrun-shell-6')).keys()).map((r) => new URL(r.url).pathname), media: await caches.has('trialrun-media') ? (await (await caches.open('trialrun-media')).keys()).length : 0 }));
+  check(!cache.shell.includes('/media/test-ep.wav') && cache.media === 0, 'loading a media file does not cache it', cache);
+  await p.evaluate(() => mediaCache('media/test-ep.wav', ['media/test-ep.txt']));
+  await p.waitForFunction(async () => (await caches.has('trialrun-media')) && (await (await caches.open('trialrun-media')).keys()).length === 2, null, { timeout: 10000 });
+  check(true, 'after play, the file (and its transcript) is kept in a separate media cache');
+  await p.evaluate(() => mediaCache('media/big.wav'));
+  await p.waitForTimeout(1500);
+  check(await p.evaluate(async () => (await (await caches.open('trialrun-media')).keys()).every((r) => !/big\.wav/.test(r.url))), 'files over the size limit are not kept');
+  await p.context().setOffline(true);
+  const off = await p.evaluate(async () => { const r = await fetch('media/test-ep.wav', { headers: { Range: 'bytes=0-99' } }); return [r.status, (await r.arrayBuffer()).byteLength]; });
+  check(off[0] === 206 && off[1] === 100, 'offline, a kept file still plays (range requests answered from the media cache)', off);
+  await p.context().setOffline(false);
   await p.context().close();
 
   console.log('errors', JSON.stringify(errs));
