@@ -20,6 +20,9 @@
    - Progress is sent with hand-over links removed (any field called "away", and any text that is a
      "#take=" link), because those links contain a copy of the puppy trial meant for one other phone.
 
+   Puppy prep circles (meet-ups) use supabase/migrations/0002_community.sql. Attendees appear by first
+   name only, and only to people who have joined the same meet-up.
+
    Database side: supabase/migrations/0001_init.sql. Set-up steps: supabase/README.md. */
 (function () {
   "use strict";
@@ -60,6 +63,18 @@
     invalid_input: "Something in that form is not right. Check it and try again.",
     storage_full: "This device's storage is full, so we kept the progress on this device and did not download your account's copy.",
     not_allowed: "That is not allowed.",
+    adult_required: "Puppy prep circles are for adults. Confirm you are 18 or over first.",
+    area_required: "Add your area first: a postcode district, like EH6, or a town.",
+    conduct_required: "Please read and accept the organiser code of conduct first.",
+    contact_details: "Please take out phone numbers, email addresses, links and exact addresses. Use the name of a public place instead.",
+    bad_time: "Pick a time at least an hour from now and within the next 60 days.",
+    too_many_meetups: "You can set up 3 meet-ups a week. Please try again in a few days.",
+    meetup_not_found: "That meet-up was not found. It may have been removed.",
+    meetup_closed: "That meet-up has been cancelled.",
+    meetup_full: "That meet-up is full.",
+    too_many_joins: "You have joined 10 upcoming meet-ups, which is the most allowed.",
+    organiser_cannot_leave: "You are the organiser. Cancel the meet-up instead.",
+    too_many_reports: "You have sent a lot of reports today. Please try again tomorrow.",
     unknown: "Something went wrong. Your progress is still saved on this device."
   };
 
@@ -601,6 +616,134 @@
     return { ok: true, valid: row.valid === true, first_initial: row.first_initial || null, nation: row.nation || null, issued_at: row.issued_at || null };
   });
 
+  /* ---------- Puppy prep circles (meet-ups) ---------- */
+
+  // The organiser code of conduct the app shows. Must match conduct_version() in 0002_community.sql.
+  var CONDUCT_VERSION = "2026-12";
+  var FORMATS = ["before", "walk"];
+  var REASONS = ["unsafe", "home_address", "contact_details", "under_18", "harassment", "dog_welfare", "spam", "other"];
+
+  // The same checks as has_contact_details() in 0002_community.sql, so people get a clear message before
+  // anything is sent. The database runs them again.
+  var CONTACT_PATTERNS = [
+    /(\+|\b0)[0-9]([ ().-]?[0-9]){8,}/,                                         // phone numbers: 07700 900123, +44 ...
+    /\b\(?[2-9][0-9]{2}\)?[ .-]?[0-9]{3}[ .-]?[0-9]{4}\b/,                     // 555-123-4567
+    /[^\s@]+@[^\s@]+\.[a-z]{2,}/i,                                              // email addresses
+    /(https?:\/\/|www\.)/i,                                                     // web links
+    /\b[0-9]{1,4}[a-z]?,?\s+([a-z'-]+\s+){0,2}(street|st|road|rd|avenue|ave|lane|ln|close|drive|dr|crescent|court|terrace|gardens|grove|mews|square|strasse|straße|gasse|allee|rue)(?![a-zß])/i,
+    /(straße|strasse|gasse|allee|weg)\s*[0-9]{1,4}\b/i,                         // Hauptstraße 12
+    /\b(flat|apartment|apt|unit)\s*[0-9]/i,                                     // Flat 3
+    /\b[a-z]{1,2}[0-9][a-z0-9]?\s*[0-9][abd-hjlnp-uw-z]{2}\b/i,                 // a full UK postcode
+    /\bmy\s+(house|home|flat|place|garden|address)\b/i                          // "my house"
+  ];
+  function hasContactDetails(text) {
+    var t = String(text == null ? "" : text);
+    if (!t) return false;
+    for (var i = 0; i < CONTACT_PATTERNS.length; i++) if (CONTACT_PATTERNS[i].test(t)) return true;
+    return false;
+  }
+
+  // An area as the database matches it: capitals, single spaces; a full UK postcode becomes its district.
+  function areaKey(raw) {
+    var v = String(raw == null ? "" : raw).slice(0, 60).toUpperCase()
+      .replace(/[^A-Z0-9ÄÖÜÉÈÊÀÂÎÔÛÇ' -]/g, " ").replace(/\s+/g, " ").trim();
+    var m = /^([A-Z]{1,2}[0-9][A-Z0-9]?) ?[0-9][A-Z]{2}$/.exec(v);
+    return (m ? m[1] : v).slice(0, 40);
+  }
+
+  function meetupRow(r) {
+    return {
+      id: r.id, title: r.title, format: r.format, starts_at: r.starts_at, duration_minutes: r.duration_minutes,
+      venue: r.venue, area: r.area, max_people: r.max_people, going: r.going, joined: r.joined === true,
+      mine: r.mine === true, status: r.status,
+      // First names of fellow attendees, only for meet-ups you have joined (null otherwise).
+      attendees: Array.isArray(r.attendees) ? r.attendees.map(function (a) {
+        return { id: a.id, first_name: a.first_name, organiser: a.organiser === true, me: a.me === true };
+      }) : null
+    };
+  }
+
+  function rpcVoid(name, args) {
+    return client.rpc(name, args).then(function (res) {
+      if (res && res.error) return fail(classify(res.error));
+      return { ok: true };
+    });
+  }
+
+  // Your own profile: { ok, profile: { first_name, adult_confirmed, nation, plans_when } or null }.
+  var getProfile = guarded(async function () {
+    var res = await client.from("profiles").select("first_name, adult_confirmed, nation, plans_when").eq("id", currentUser.id).maybeSingle();
+    if (res && res.error) return fail(classify(res.error));
+    var p = res ? res.data : null;
+    return { ok: true, profile: p ? { first_name: p.first_name || null, adult_confirmed: p.adult_confirmed === true, nation: p.nation || null, plans_when: p.plans_when || null } : null };
+  }, { user: true });
+
+  // Meet-ups in an area (postcode district or town), soonest first.
+  var listMeetups = guarded(async function (area) {
+    var k = areaKey(area);
+    if (k.length < 2) return fail("area_required");
+    var res = await client.rpc("list_meetups", { p_area: k });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, area: k, meetups: (res.data || []).map(meetupRow) };
+  }, { user: true });
+
+  // m: { title, format ("before" or "walk"), starts_at (Date or ISO text), venue, area, max_people (2-12),
+  //      duration_minutes (15-120, default 60), conduct_version (must be TRCloud.CONDUCT_VERSION) }
+  var createMeetup = guarded(async function (m) {
+    m = m || {};
+    if (m.conduct_version !== CONDUCT_VERSION) return fail("conduct_required");
+    var title = clip(m.title, 80), venue = clip(m.venue, 80), area = areaKey(m.area);
+    var when = m.starts_at instanceof Date ? m.starts_at : new Date(m.starts_at);
+    var max = Number(m.max_people), mins = m.duration_minutes == null ? 60 : Number(m.duration_minutes);
+    if (area.length < 2) return fail("area_required");
+    if (!title || title.length < 3 || !venue || venue.length < 3 || FORMATS.indexOf(m.format) < 0 ||
+        !(max >= 2 && max <= 12 && Math.floor(max) === max) || !(mins >= 15 && mins <= 120) || isNaN(when.getTime())) return fail("invalid_input");
+    if (hasContactDetails(title) || hasContactDetails(venue) || hasContactDetails(area)) return fail("contact_details");
+    var res = await client.rpc("create_meetup", {
+      p_title: title, p_format: m.format, p_starts_at: when.toISOString(), p_venue: venue, p_area: area,
+      p_max_people: max, p_conduct_version: CONDUCT_VERSION, p_duration_minutes: Math.round(mins)
+    });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, id: res.data };
+  }, { user: true });
+
+  function badId(id) { return !id || typeof id !== "string"; }
+
+  var joinMeetup = guarded(function (id) {
+    if (badId(id)) return fail("invalid_input");
+    return rpcVoid("join_meetup", { p_meetup: id });
+  }, { user: true });
+
+  var leaveMeetup = guarded(function (id) {
+    if (badId(id)) return fail("invalid_input");
+    return rpcVoid("leave_meetup", { p_meetup: id });
+  }, { user: true });
+
+  // Organiser only. The meet-up stays listed as cancelled for the people who had joined.
+  var cancelMeetup = guarded(function (id) {
+    if (badId(id)) return fail("invalid_input");
+    return rpcVoid("cancel_meetup", { p_meetup: id });
+  }, { user: true });
+
+  // reason: one of TRCloud.REPORT_REASONS. note: optional, up to 500 characters.
+  var reportMeetup = guarded(function (id, reason, note) {
+    if (badId(id) || REASONS.indexOf(reason) < 0) return fail("invalid_input");
+    return rpcVoid("report_meetup", { p_meetup: id, p_reason: reason, p_note: clip(note, 500) });
+  }, { user: true });
+
+  // attendeeId: an attendee id from listMeetups() (only there once you have joined), or null for the organiser.
+  var reportUser = guarded(function (meetupId, attendeeId, reason, note) {
+    if (badId(meetupId) || REASONS.indexOf(reason) < 0) return fail("invalid_input");
+    return rpcVoid("report_user", { p_meetup: meetupId, p_attendee: attendeeId || null, p_reason: reason, p_note: clip(note, 500) });
+  }, { user: true });
+
+  // Blocks the organiser (attendeeId null) or an attendee: you stop seeing each other's meet-ups, and you
+  // leave any meet-up of theirs you had joined.
+  var blockUser = guarded(function (meetupId, attendeeId) {
+    if (badId(meetupId)) return fail("invalid_input");
+    return rpcVoid("block_user", { p_meetup: meetupId, p_attendee: attendeeId || null });
+  }, { user: true });
+
   /* ---------- Right to erasure ---------- */
 
   // Deletes the account and everything stored online about it, then signs out on this device.
@@ -644,6 +787,19 @@
     listHousehold: listHousehold,
     issueCertificate: issueCertificate,
     verifyCertificate: verifyCertificate,
-    deleteAccount: deleteAccount
+    deleteAccount: deleteAccount,
+    getProfile: getProfile,
+    listMeetups: listMeetups,
+    createMeetup: createMeetup,
+    joinMeetup: joinMeetup,
+    leaveMeetup: leaveMeetup,
+    cancelMeetup: cancelMeetup,
+    reportMeetup: reportMeetup,
+    reportUser: reportUser,
+    blockUser: blockUser,
+    hasContactDetails: hasContactDetails,
+    areaKey: areaKey,
+    CONDUCT_VERSION: CONDUCT_VERSION,
+    REPORT_REASONS: REASONS.slice()
   };
 })();

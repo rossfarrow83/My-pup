@@ -93,7 +93,7 @@ function load({ config = ON, client = null, online = true, storage = fakeStorage
   const cloud = {};
   for (const [k, v] of Object.entries(win.TRCloud)) {
     if (typeof v !== 'function') cloud[k] = v;
-    else if (k === 'onChange') cloud[k] = v;
+    else if (k === 'onChange' || k === 'hasContactDetails' || k === 'areaKey') cloud[k] = v;
     else if (k === 'user') cloud[k] = () => plain(v());
     else cloud[k] = (...a) => { const r = v(...a); assert.ok(r && typeof r.then === 'function', k + ' returns a promise'); return r.then(plain); };
   }
@@ -121,7 +121,10 @@ test('disabled: every function is a harmless no-op', async () => {
       cloud.saveProfile({ first_name: 'A', adult_confirmed: true }), cloud.recordConsent('terms', true, 'I agree'),
       cloud.pushProgress({ v: 1 }), cloud.pullProgress(), cloud.mergeOnFirstSignIn({ v: 1 }),
       cloud.createHousehold('Us'), cloud.createInvite(), cloud.acceptInvite('ABCDEFGHJK'), cloud.listHousehold(),
-      cloud.issueCertificate({ first_name: 'A' }), cloud.verifyCertificate('ABC'), cloud.deleteAccount()
+      cloud.issueCertificate({ first_name: 'A' }), cloud.verifyCertificate('ABC'), cloud.deleteAccount(),
+      cloud.getProfile(), cloud.listMeetups('EH6'), cloud.createMeetup({ title: 'Walk' }), cloud.joinMeetup('m1'),
+      cloud.leaveMeetup('m1'), cloud.cancelMeetup('m1'), cloud.reportMeetup('m1', 'spam'), cloud.reportUser('m1', 'a1', 'spam'),
+      cloud.blockUser('m1', 'a1')
     ]);
     for (const r of results) isFriendly(r, 'disabled');
     assert.equal(cloud.user(), null);
@@ -531,4 +534,116 @@ test('a waiting upload is dropped if a different person signs in, and signOut se
   assert.equal((await p).ok, true);
   assert.equal(upserts(client).length, 1, 'signing out uploads the waiting copy first');
   assert.equal(upserts(client)[0].ops[0][1].user_id, 'user-2');
+});
+
+/* ---------- Puppy prep circles (meet-ups) ---------- */
+
+const MEETUP = { title: 'Before your puppy: checklists', format: 'before', starts_at: '2026-12-20T10:00:00Z', venue: 'Leith Library', area: 'eh6 4ab', max_people: 6, conduct_version: '2026-12' };
+
+test('meet-ups: contact details and addresses are spotted before anything is sent', () => {
+  const { cloud } = load({ client: mockClient({ user: ALICE }) });
+  for (const t of ['Call 07700 900123', '+44 7700 900123', '555-123-4567', 'EH6 4AB', '12 High Street', '4 Elm Rd', 'Hauptstraße 12',
+    'my house', 'Flat 3', 'a@b.com', 'www.example.com', 'https://x.org', '0131 496 0000']) {
+    assert.equal(cloud.hasContactDetails(t), true, t);
+  }
+  for (const t of ['Puppy walk 10.12.2026 10.30', 'Meet near SW1 3pm', 'Inverleith Park, main gate', 'Leith Library',
+    '6 puppies walk together', 'Café Rouge, 2 floors', 'Sat 10am at the bandstand', 'Walk 5 dogs on Elm Road', '', null]) {
+    assert.equal(cloud.hasContactDetails(t), false, String(t));
+  }
+  assert.equal(cloud.areaKey('eh6 4ab'), 'EH6');
+  assert.equal(cloud.areaKey(' Leith '), 'LEITH');
+  assert.equal(cloud.areaKey('St. Albans'), 'ST ALBANS');
+  assert.equal(cloud.CONDUCT_VERSION, '2026-12');
+  assert.ok(cloud.REPORT_REASONS.includes('home_address'));
+});
+
+test('meet-ups: list by area, attendee names only when the server sends them', async () => {
+  const client = mockClient({
+    user: ALICE,
+    responses: {
+      'rpc:list_meetups': { data: [
+        { id: 'm1', title: 'Prep chat', format: 'before', starts_at: '2026-12-20T10:00:00Z', duration_minutes: 60, venue: 'Leith Library', area: 'EH6', max_people: 6, going: 2, joined: false, mine: false, status: 'open', attendees: null },
+        { id: 'm2', title: 'Puppy walk', format: 'walk', starts_at: '2026-12-21T10:00:00Z', duration_minutes: 45, venue: 'Leith Links', area: 'EH6', max_people: 4, going: 2, joined: true, mine: false, status: 'open',
+          attendees: [{ id: 'a1', first_name: 'Sam', organiser: true, me: false }, { id: 'a2', first_name: 'Alice', organiser: false, me: true }] }
+      ], error: null }
+    }
+  });
+  const { cloud } = load({ client });
+  isFriendly(await cloud.listMeetups('  '), 'area_required');
+  assert.equal(client.calls.length, 0, 'nothing sent without an area');
+  const r = await cloud.listMeetups('eh6 4ab');
+  assert.equal(r.ok, true);
+  assert.equal(r.area, 'EH6');
+  assert.deepEqual(copy(client.calls[0].args), { p_area: 'EH6' }, 'only the district is sent, never the full postcode');
+  assert.equal(r.meetups[0].attendees, null);
+  assert.deepEqual(r.meetups[1].attendees.map((a) => a.first_name), ['Sam', 'Alice']);
+  assert.equal(r.meetups[1].joined, true);
+});
+
+test('meet-ups: create checks the form and the code of conduct first', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'rpc:create_meetup': { data: 'm9', error: null } } });
+  const { cloud } = load({ client });
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { conduct_version: null })), 'conduct_required');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { venue: '12 Ferry Road' })), 'contact_details');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { title: 'Text me 07700 900123' })), 'contact_details');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { max_people: 13 })), 'invalid_input');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { max_people: 1 })), 'invalid_input');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { format: 'party' })), 'invalid_input');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { starts_at: 'not a date' })), 'invalid_input');
+  isFriendly(await cloud.createMeetup(Object.assign({}, MEETUP, { area: '' })), 'area_required');
+  assert.equal(client.calls.length, 0, 'nothing sent while the form is wrong');
+  assert.deepEqual(await cloud.createMeetup(MEETUP), { ok: true, id: 'm9' });
+  assert.deepEqual(copy(client.calls[0].args), {
+    p_title: 'Before your puppy: checklists', p_format: 'before', p_starts_at: '2026-12-20T10:00:00.000Z', p_venue: 'Leith Library',
+    p_area: 'EH6', p_max_people: 6, p_conduct_version: '2026-12', p_duration_minutes: 60
+  });
+});
+
+test('meet-ups: join, leave, cancel, report and block send the right calls', async () => {
+  const client = mockClient({ user: ALICE });
+  const { cloud } = load({ client });
+  assert.deepEqual(await cloud.joinMeetup('m1'), { ok: true });
+  assert.deepEqual(await cloud.leaveMeetup('m1'), { ok: true });
+  assert.deepEqual(await cloud.cancelMeetup('m2'), { ok: true });
+  assert.deepEqual(await cloud.reportMeetup('m1', 'unsafe', '  Venue looked like a home address  '), { ok: true });
+  assert.deepEqual(await cloud.reportUser('m1', 'a1', 'harassment'), { ok: true });
+  assert.deepEqual(await cloud.reportUser('m1', null, 'other', 'x'.repeat(900)), { ok: true });
+  assert.deepEqual(await cloud.blockUser('m1', 'a1'), { ok: true });
+  isFriendly(await cloud.reportMeetup('m1', 'because'), 'invalid_input');
+  isFriendly(await cloud.joinMeetup(''), 'invalid_input');
+  const sent = copy(client.calls).map((c) => [c.rpc, c.args]);
+  assert.deepEqual(sent.slice(0, 6), [
+    ['join_meetup', { p_meetup: 'm1' }],
+    ['leave_meetup', { p_meetup: 'm1' }],
+    ['cancel_meetup', { p_meetup: 'm2' }],
+    ['report_meetup', { p_meetup: 'm1', p_reason: 'unsafe', p_note: 'Venue looked like a home address' }],
+    ['report_user', { p_meetup: 'm1', p_attendee: 'a1', p_reason: 'harassment', p_note: null }],
+    ['report_user', { p_meetup: 'm1', p_attendee: null, p_reason: 'other', p_note: 'x'.repeat(500) }]
+  ]);
+  assert.deepEqual(sent[6], ['block_user', { p_meetup: 'm1', p_attendee: 'a1' }]);
+  assert.equal(sent.length, 7);
+});
+
+test('meet-ups: database refusals become friendly messages', async () => {
+  const codes = ['adult_required', 'name_required', 'meetup_full', 'meetup_closed', 'meetup_not_found', 'too_many_meetups', 'too_many_joins',
+    'too_many_reports', 'organiser_cannot_leave', 'bad_time', 'contact_details', 'conduct_required', 'not_allowed'];
+  for (const code of codes) {
+    const client = mockClient({ user: ALICE, responses: { 'rpc:join_meetup': { data: null, error: { message: code, code: 'P0001' } } } });
+    const { cloud } = load({ client });
+    const r = await cloud.joinMeetup('m1');
+    isFriendly(r, code);
+    assert.ok(!r.error.message.includes('P0001'));
+  }
+  const signedOut = load({ client: mockClient({ user: null }) });
+  isFriendly(await signedOut.cloud.listMeetups('EH6'), 'signed_out');
+  isFriendly(await signedOut.cloud.getProfile(), 'signed_out');
+});
+
+test('getProfile reads only your own profile', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'profiles:select': { data: { first_name: 'Alice', adult_confirmed: true, nation: 'sco', plans_when: null }, error: null } } });
+  const { cloud } = load({ client });
+  assert.deepEqual(await cloud.getProfile(), { ok: true, profile: { first_name: 'Alice', adult_confirmed: true, nation: 'sco', plans_when: null } });
+  assert.deepEqual(copy(client.calls[0].ops[1]), ['eq', 'id', 'user-1']);
+  const empty = load({ client: mockClient({ user: ALICE }) });
+  assert.deepEqual(await empty.cloud.getProfile(), { ok: true, profile: null });
 });
