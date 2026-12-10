@@ -1,4 +1,5 @@
 name: iOS build
+# Builds the iPhone app for the Simulator on every change to the app or its wrapper.
 on:
   push:
     branches: [main]
