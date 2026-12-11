@@ -82,6 +82,8 @@ jobs:
         run: node tests/live-households.js
       - name: Live household calls in the accounts module
         run: node --test tests/live-cloud.test.js
+      - name: Usage statistics (consent, event catalogue, no personal data in payloads, admin Insights tab; stand-in PostHog and Supabase)
+        run: node tests/analytics.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
@@ -103,7 +105,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Migrations 0001 to 0011 and every RLS check (community, payments, partners, admin, emails, insurer, store, live households)
+      - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics)
         run: bash supabase/tests/run.sh
 
   ask:
