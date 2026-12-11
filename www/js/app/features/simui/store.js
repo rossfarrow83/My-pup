@@ -1,0 +1,240 @@
+/* The sim trial's lifecycle and saving (flag sim2). The engine (features/sim) is pure; this module owns the one
+   running Sim, keeps it in S.sim (core/state.js, saved under trialrun.v1), and does the bookkeeping the screens
+   share: key days and time skips, the day-start snapshot used by rewinds and "What if?", undo, live catch-up,
+   and the final score. No DOM here.
+
+   S.sim = { phase, mode, difficulty, seed, save, dayStart, dayStartT, dayLearn, plan, skip, result, paused,
+             session, settings, coach, counts, live, restored, saveFailed }
+   phase: idle (setup screen) | play | planner | skip (the "What happened" card) | debrief | result */
+import { t } from "../../core/i18n.js";
+import { S, save } from "../../core/state.js";
+import { bestFromTrial } from "../progress.js";
+import {
+  DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsForDay, nextKeyDay, planPolicy, prepareData,
+  replayFrom, runPolicy, scoreTrial, snapshotLearning, startQuickTrial
+} from "../sim/index.js";
+
+/* Engine wording goes through the app's t(), so a translated strings-sim.json is used when there is one. */
+export const simWords = (key, vars) => t(key, vars);
+let DATA = null;
+export const simData = () => DATA || (DATA = prepareData(SIM_DATA));
+/* Interface numbers (tuning.json item "ui", tagged GA). */
+export const UI = () => simData().T.ui;
+
+export const SETTINGS_DEF = () => ({
+  indicators: "auto", hints: "some", timingAssist: false, holdMs: 400, describe: false, captions: true, haptics: false,
+  leftHanded: false, oneHanded: false, motion: "system", autoPause: true, latencyMs: 0, simple: false
+});
+const newSimS = () => ({
+  v: 1, phase: "idle", mode: "quick", difficulty: "realistic", seed: 0, save: null, dayStart: null, dayStartT: 0, dayLearn: null,
+  plan: Object.assign({}, DEFAULT_PLAN), skip: null, result: null, paused: true, session: null, settings: SETTINGS_DEF(),
+  coach: {}, counts: { undos: 0, hints: 0, whyTaps: 0, whatIf: 0, lessons: 0 }, live: null, restored: false, saveFailed: false, saveSeq: 0
+});
+/* S.sim, created on first use, with any settings added since it was saved. */
+export function simS() {
+  if (!S.sim || typeof S.sim !== "object") S.sim = newSimS();
+  const st = S.sim, def = newSimS();
+  for (const k of Object.keys(def)) if (st[k] === undefined) st[k] = def[k];
+  st.settings = Object.assign(SETTINGS_DEF(), st.settings || {});
+  return st;
+}
+
+/* ---------- The running Sim ---------- */
+let SIM = null;
+const CREATED = [];
+/* fn(sim) runs for every Sim this module creates or loads, so screens can listen to its events. */
+export function onSimCreated(fn) { CREATED.push(fn); }
+function adopt(sim) { SIM = sim; for (const fn of CREATED) fn(sim); return sim; }
+export function sim() {
+  const st = S.sim;
+  if (!st || !st.save) { SIM = null; return null; }
+  if (SIM && SIM.__save === st.save) return SIM;
+  try { adopt(deserialize(st.save, { words: simWords })); }
+  catch (e) {
+    /* The save cannot be read: go back to the start of the day, else to the setup screen (spec 8.12). */
+    try { adopt(deserialize(st.dayStart, { words: simWords })); st.save = st.dayStart; st.restored = true; }
+    catch (e2) { st.save = null; st.dayStart = null; st.phase = "idle"; SIM = null; return null; }
+  }
+  SIM.__save = st.save;
+  return SIM;
+}
+export function dropSim() { SIM = null; }
+
+/* ---------- Saving: about every two seconds while playing, at once on pause, hide and screen changes ---------- */
+let lastSave = 0;
+export function persist(force) {
+  const st = S.sim;
+  if (!st) return;
+  const now = Date.now();
+  if (!force && now - lastSave < UI().saveEverySeconds * 1000) return;
+  lastSave = now;
+  if (SIM) { st.save = SIM.serialize(); SIM.__save = st.save; }
+  st.saveSeq = (st.saveSeq || 0) + 1;
+  save();
+  /* core save() swallows storage errors; check the write landed, so the player can be told (spec 8.12). */
+  try { const raw = localStorage.getItem("trialrun.v1"); st.saveFailed = !raw || raw.indexOf('"saveSeq":' + st.saveSeq + ",") < 0; } catch (e) { st.saveFailed = true; }
+}
+
+/* ---------- Starting ---------- */
+const newSeed = () => (Math.floor(Math.random() * 0x7fffffff) ^ Date.now()) >>> 0;
+export function startSimTrial({ mode = "quick", difficulty = "realistic", breed = "default", name = "", days = 3 } = {}) {
+  const st = simS();
+  const seed = newSeed();
+  const diff = mode === "live" ? "live" : difficulty;
+  let s;
+  if (mode === "live") {
+    const now = new Date(), startMinute = now.getHours() * 60 + now.getMinutes();
+    s = createSim({ seed, mode: "live", difficulty: "live", breed, name, startMinute, month: now.getMonth() + 1, words: simWords });
+    st.live = { startedAt: Date.now() - now.getSeconds() * 1000, days, lastSeenT: 0, debriefDay: -1, answered: [] };
+  } else {
+    s = startQuickTrial({ seed, difficulty: diff, breed, name, month: new Date().getMonth() + 1, words: simWords });
+    st.live = null;
+  }
+  Object.assign(st, { phase: "play", mode, difficulty: diff, seed, result: null, skip: null, paused: mode !== "live", restored: false, counts: { undos: 0, hints: 0, whyTaps: 0, whatIf: 0, lessons: 0 } });
+  adopt(s);
+  markDayStart();
+  persist(true);
+  return s;
+}
+
+/* The key day's start (or a live day's start): the snapshot that rewinds and "What if?" replay from. The input
+   record is trimmed here, so the save stays small: only today's commands are needed to replay today. */
+export function markDayStart() {
+  const st = S.sim, s = SIM.s;
+  s.inputs = [];
+  st.dayStartT = s.t;
+  st.dayLearn = snapshotLearning(SIM);
+  st.dayCost = { playerMinutes: s.playerMinutes || 0, sleepLost: s.playerSleepLostMinutes || 0 };
+  st.dayStart = SIM.serialize();
+}
+export const dayEndT = () => (S.sim ? S.sim.dayStartT + 1440 : 0);
+/* "End the day now": the rest of the day runs on the player's routine plan (the one the skips use), minute by
+   minute, so the debrief covers a whole day. The plan's actions are recorded like the player's, so What if? replays them. */
+export function finishDayWithPlan() {
+  if (!SIM) return 0;
+  const left = dayEndT() - SIM.s.t;
+  if (left > 0) runPolicy(SIM, planPolicy(Object.assign({}, DEFAULT_PLAN, S.sim.plan)), left);
+  persist(true);
+  return Math.max(0, left);
+}
+
+/* ---------- Key days and time skips (quick trial) ---------- */
+export function isLastKeyDay() { const ks = SIM.D.keyDays; return (SIM.s.keyDay || 1) >= Math.max(...ks.map((k) => k.index)); }
+export function runSkip(plan) {
+  const st = S.sim;
+  st.plan = Object.assign({}, DEFAULT_PLAN, plan || st.plan);
+  const t0 = performance.now();
+  const r = nextKeyDay(SIM, st.plan);
+  const ms = Math.round(performance.now() - t0);
+  if (!r) return finishSimTrial();
+  st.skip = { keyDay: r.keyDay.index, ageDays: r.keyDay.ageDays, summary: r.summary, ms };
+  st.phase = "skip";
+  markDayStart();
+  persist(true);
+  return st.skip;
+}
+
+/* ---------- Live trial (spec 3.12): the same model on the real clock ---------- */
+export function liveNowT() { const L = S.sim && S.sim.live; return L ? Math.max(0, Math.floor((Date.now() - L.startedAt) / 60000)) : 0; }
+export function liveEndT() { const L = S.sim.live; return L.days * 1440; }
+/* Plays the model forward to now after the app was closed. Returns what happened, for the "While you were away" card. */
+export function liveResumeSim() {
+  const st = S.sim; if (!SIM || st.mode !== "live") return null;
+  const target = Math.min(liveNowT(), liveEndT()), from = SIM.s.t, wakings0 = SIM.s.stats.nightWakings;
+  if (target <= from) return null;
+  const t0 = performance.now();
+  liveCatchUp(SIM, target, [], st.plan.moments ? st.plan : null);
+  const ms = Math.round(performance.now() - t0);
+  const log = SIM.s.log.filter((e) => e.t > from);
+  const sum = { from, to: SIM.s.t, ms, accidents: log.filter((e) => e.type === "accident" || e.type === "accidentHidden").length, weesOutside: log.filter((e) => e.type === "weeOutside").length, nightWakings: SIM.s.stats.nightWakings - wakings0, minutes: SIM.s.t - from };
+  st.live.lastSeenT = SIM.s.t;
+  persist(true);
+  return sum;
+}
+export function liveMoments() { return SIM ? momentsForDay(SIM, S.sim.plan.moments ? S.sim.plan : null) : []; }
+
+/* ---------- Gentle: go back an hour (spec 3.10), replaying today's commands from the day start ---------- */
+export function canRewind() { return !!(SIM && S.sim.dayStart && S.sim.mode !== "live" && SIM.canRewind() && SIM.s.t > S.sim.dayStartT); }
+export function rewind() {
+  const st = S.sim;
+  if (!canRewind()) return false;
+  const target = Math.max(st.dayStartT, SIM.s.t - UI().rewindMinutes), used = SIM.s.rewinds.day;
+  const inputs = SIM.s.inputs.filter((r) => r.t < target);
+  const r = replayFrom(st.dayStart, inputs, target, { words: simWords });
+  r.muted = 0;
+  r.s.rewinds.day = used + 1;
+  adopt(r);
+  persist(true);
+  return true;
+}
+
+/* ---------- Undo for care actions (spec 7.5): restore the snapshot taken just before, for 5 seconds ---------- */
+let undoSnap = null;
+export function snapForUndo(label) { if (SIM) undoSnap = { save: SIM.serialize(), at: Date.now(), label }; }
+export function undoInfo() { return undoSnap && Date.now() - undoSnap.at < UI().undoSeconds * 1000 ? undoSnap : null; }
+export function clearUndo() { undoSnap = null; }
+export function undo() {
+  const u = undoInfo(); if (!u) return false;
+  undoSnap = null;
+  adopt(deserialize(u.save, { words: simWords }));
+  S.sim.counts.undos++;
+  persist(true);
+  return true;
+}
+
+/* ---------- "What if?" (spec 8.9): replay today with one decision changed, on the same seed ---------- */
+export function todaysDecisions() {
+  if (!SIM || !S.sim.dayStart) return [];
+  const from = S.sim.dayStartT;
+  return SIM.s.decisions.filter((d) => d.t >= from && !d.auto && !d.expired).map((d) => {
+    const def = SIM.D.cards[d.card];
+    return { t: d.t, card: d.card, option: d.option, title: def.card.title, options: def.card.options.map((o) => ({ id: o.id, label: o.label })) };
+  });
+}
+function dayStats(sm, fromT) {
+  const s = sm.s, log = s.log.filter((e) => e.t >= fromT);
+  const d = s.days.length && s.days[s.days.length - 1].endT >= fromT + 1 ? s.days[s.days.length - 1] : s.day;
+  const money = s.ledger.filter((l) => l.t >= fromT).reduce((a, l) => a + l.amount, 0);
+  return {
+    accidents: log.filter((e) => e.type === "accident" || e.type === "accidentHidden").length,
+    weesOutside: log.filter((e) => e.type === "weeOutside").length,
+    welfare: d.awakeMinutes ? Math.round(100 * d.welfareOkAwake / d.awakeMinutes) : 100,
+    calm: d.minutes ? Math.round(100 - d.stressSum / d.minutes) : 100,
+    money: Math.round(money),
+    notes: log.filter((e) => e.type === "condition" || e.type === "recovering").length
+  };
+}
+export function whatIf(decisionT, card, altOption) {
+  const st = S.sim, untilT = SIM.s.t;
+  let swapped = false;
+  const inputs = SIM.s.inputs.map((r) => { if (swapped || r.t !== decisionT || r.a.type !== "decide") return r; swapped = true; return { t: r.t, a: Object.assign({}, r.a, { option: altOption }) }; });
+  const t0 = performance.now();
+  const alt = replayFrom(st.dayStart, inputs, untilT, { words: simWords });
+  const ms = Math.round(performance.now() - t0);
+  const def = SIM.D.cards[card], o = def.card.options.find((x) => x.id === altOption);
+  st.counts.whatIf++;
+  return { actual: dayStats(SIM, st.dayStartT), alt: dayStats(alt, st.dayStartT), why: o ? o.why : "", lesson: o ? o.lesson : null, ms };
+}
+
+/* ---------- Finishing: score against the careful carer, and keep the old trial fields meaningful ---------- */
+export function finishSimTrial() {
+  const st = S.sim;
+  const t0 = performance.now();
+  const r = scoreTrial(SIM);
+  const ms = Math.round(performance.now() - t0);
+  const all = SIM.s.stats;
+  st.result = { lines: r.lines, grades: r.grades, days: r.days, mode: r.mode, difficulty: st.difficulty, ms, at: Date.now(), totals: { meals: all.meals, weesOutside: all.weesOutside, accidents: all.accidents, nightCalm: all.nightCalm, nightWakings: all.nightWakings, vetCalls: all.vetCalls } };
+  st.phase = "result";
+  /* The Road, badges, skills and the certificate read S.trial and S.best: fill them from the sim totals (spec 9.5). */
+  const tt = S.trial;
+  tt.status = "done"; tt.mode = "quick"; tt.live = null; tt.sim = true;
+  tt.st = Object.assign({}, tt.st, { feeds: all.meals, toilets: all.weesOutside, accidents: all.accidents, nightOk: all.nightCalm, nightBad: Math.max(0, all.nightWakings - all.nightCalm), chews: all.chewedItems || 0, plays: 0, trains: 0, hazOk: 0, hazBad: all.hazardsFound || 0 });
+  tt.ledger = SIM.s.ledger.map((l) => ({ label: l.label, amount: l.amount }));
+  bestFromTrial(S.best, tt);
+  if (st.mode === "live" && all.nightCalm > 0) S.best.nightLive = true;
+  S.road.trialDone = true;
+  persist(true);
+  return st.result;
+}
+export function endTrialNow() { if (SIM && S.sim.phase !== "result") finishSimTrial(); }
+export function resetTrial() { const st = simS(); Object.assign(st, { phase: "idle", save: null, dayStart: null, result: null, skip: null, live: null, paused: true }); SIM = null; persist(true); }
