@@ -7,7 +7,7 @@ The engine behind the realistic trial. The design is in `docs/simulation-spec.md
 - **Tests:** `tests/sim/*.test.mjs`. Run them with `node --test tests/sim/*.test.mjs`. They need Node 18 or later and nothing else.
 - **Playground:** `tools/sim-playground.html`. Serve the repository root (for example `npx serve .`) and open `/tools/sim-playground.html`. It runs a day with a policy and prints the log, or runs a whole quick trial and prints the score. It is a tuning aid, not part of the app.
 
-The app's screens for it are in `www/js/app/features/simui/`, behind the `sim2` flag. See "The app screens" near the end.
+The app's screens for it are in `www/js/app/features/simui/`, behind the `sim2` flag, which is **on by default**: the simulation is the trial for everyone starting one. See "The app screens" near the end, and "The default trial, and switching it off".
 
 ## What it does
 
@@ -255,7 +255,7 @@ Each property test prints a `# name {json}` line with its measured numbers.
 
 ## The app screens (`features/simui/`, flag `sim2`)
 
-The engine is wired into the app behind the `sim2` flag (off by default, in `core/flags.js` and `www/config.js`). With the flag off nothing changes. With it on, the Puppy tab's trial view becomes the simulation for new trials. A trial that was already running in `S.trial` finishes in the old view. A person who chose a kitten (`cats` flag) keeps the kitten trial.
+The engine is wired into the app behind the `sim2` flag, **on by default** (`sim2: true` in `www/config.js` and in `DEFAULTS` in `core/flags.js`). With it on, the Puppy tab's trial view is the simulation for new trials. A trial that was already running in `S.trial` (an hour-by-hour quick or live trial from before the switch) finishes in the old view. A person who chose a kitten (`cats` flag) keeps the kitten trial. With `sim2: false`, everything is as before the simulation: the hour-by-hour trial, and none of the simulation is loaded.
 
 | Module | What it does |
 |---|---|
@@ -290,7 +290,7 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 
 **Telemetry** (no names, free text or wall-clock times): `sim_session_start`, `sim_session_end`, `sim_scene_summary`, `sim_scene_extra`, `sim_accident`, `sim_decision`, `sim_vet_call`, `sim_mark`, `sim_hint`, `sim_debrief`, `sim_setting`, `sim_perf`.
 
-**Tests.** `tests/sim-ui.js` (Playwright, sim2 on; port 5211 or `SIM_UI_PORT`; screenshots to `tests/shots/sim/` or `SIM_SHOTS`), in CI after the engine's node tests; it also covers live reminders and the kitten's. `tests/sim-default.js` runs the key flows with sim2 on.
+**Tests.** `tests/sim-ui.js` (Playwright, sim2 on; port 5211 or `SIM_UI_PORT`; screenshots to `tests/shots/sim/` or `SIM_SHOTS`), in CI after the engine's node tests; it also covers live reminders and the kitten's. `tests/sim-default.js` runs the key flows with the shipped config, the upgrade from hour-by-hour saves, and `sim2: false`. `tests/lib/sim.js` plays a quick trial from the set-up screen to the result for the suites whose main flow goes through the trial (smoke, de, cy).
 
 ### Loading only when used
 
@@ -306,25 +306,32 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 
 `features/sim/evidence.js` (`simEvidence(player, carer)`) lists what a finished trial earned, from played time only: outdoor preference at least the careful carer's, no punished accident, a gradual food change, every meal on time on a key day (food-pack times within the plan's 30-minute slip), a calm first night, a key day with the sleep the puppy needs (or as much as the carer's puppy), the sit lure faded, mouthing redirected three times without telling off, every hazard fixed, every health card answered well, phoning the vet when needed. `finishSimTrial` keeps each in `S.best.simEv`; `simui/skills.js` shows them on the skills board in place of the old trial's "finished a trial with..." items, and adds two badges (Puppy-proofed, Kind teacher). The old fields (`S.trial`, `S.best`, `S.road.trialDone`) are still filled, so the Road, the other badges and the certificate work as before, and the certificate's "needs met" is the simulation's welfare share. A level already reached is never lost when evidence is replaced (`skills.js`).
 
-### Making sim2 the default
+### The default trial, and switching it off
 
-The change is one line: in `www/config.js`, `sim2: false` becomes `sim2: true` (and, so that builds without a config agree, the same in `DEFAULTS` in `www/js/app/core/flags.js`). Nothing else is needed: `tests/sim-default.js` runs the course, payments gates, certificate, old saves (finished, quick or live trials still running, skill levels) and the suites that do not drive the old trial screen with the flag on. German and Welsh are translated (draft, waiting for native-speaker review).
+The simulation is the default trial: `sim2: true` in `www/config.js`, and the same in `DEFAULTS` in `www/js/app/core/flags.js`, so a build whose config leaves the flag out gets the simulation too.
 
-After switching, these update with it: `tests/smoke.js`, `road.js`, `live.js`, `payments.js`, `de.js` and the first part of `live-households.js` drive the hour-by-hour trial screen and need their trial steps moved to the simulation's (or the flag set off in those tests).
+- **New trials** are the simulation. The Road's trial stop, the certificate's trial line ("needs met" is the simulation's welfare share) and the skills board (the simulation's evidence and its two badges, `simui/skills.js`) all read what `finishSimTrial` leaves in `S.trial`, `S.best` and `S.road.trialDone`.
+- **Trials already under way** keep going: an hour-by-hour quick or live trial in a save (`S.trial.status === "running"`) finishes in the old trial view, with its own reminders and hand-over link; after that, the Trial tab offers the simulation. A finished hour-by-hour trial keeps its certificate and "needs met" figure, and skill levels already reached are never lost. `tests/sim-default.js` checks each of these.
+- **Switching it off:** set `sim2: false` under `flags` in `www/config.js` (and reload). New trials are then the hour-by-hour trial again and none of the simulation's modules are fetched (`tests/structure.js` checks both ways). A simulation trial already in a save is not lost: it stays in `S.sim` and comes back when the flag is switched on again; the person sees the hour-by-hour trial in the meantime.
+- **Tests that are about the hour-by-hour trial** set `sim2: false` themselves, the way tests override the config: `tests/live.js` (all of it), `live-households.js` parts 1 to 3, the "hour-by-hour" blocks of `smoke.js`, `de.js`, `cy.js` and `payments.js` (3b), section 1 of `structure.js`, and the "flag off" checks in `sim-ui.js` and `sim-default.js`. Every other suite runs with the shipped config, so with the simulation. To run a whole suite against the hour-by-hour trial, set `TR_FLAGS='{"sim2":false}'` (`tests/lib/ready.js`).
 
-Old trial code that can be deleted once no saves have an hour-by-hour trial running (it finishes in the old view; a few weeks after the switch):
+### Retiring the hour-by-hour trial later
+
+The old trial code stays for now, for saves with an hour-by-hour trial still running and for anyone who switches `sim2` off. Once no save can have one running (a live trial lasts at most 7 days, so a few weeks after the switch is enough, and once nobody needs `sim2: false`), it can go:
 
 - `www/js/app/features/trial/quick.js`, `events.js`, `live.js`, `view.js`, `live-view.js` (the simulation still uses `features/puppy/room.js` for the home room and games);
 - `www/js/app/features/handover.js` (the one-phone hand-over of an hour-by-hour trial) and the `OLD` host in `features/live/sync.js`;
 - the old trial's wording in `strings.json` (`trial.*`), except `trial.reminders.*` and `trial.live-view.*` keys the Reminders card still uses. Keep `content/en/live-schedule.json`: the push worker (`worker/push/src/messages.ts`) takes its moment labels from it, and the simulation's moment keys are the same (`wake`, `breakfast`, ... `night`; a forecast night waking `-nightN` falls back to the `night` label).
+- the `sim2` flag itself (and the "off" paths in `simui/load.js`, `simui/view.js` and `simui/skills.js`), with the hour-by-hour blocks of the tests listed above.
 
-Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the kitten trial use), `features/progress.js` `bestFromTrial` and the `S.trial` fields the certificate reads, or move them first.
+Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the kitten trial use), `features/progress.js` `bestFromTrial` and the `S.trial` fields the certificate reads, or move them first. Keep `migrate()` able to read an old `S.trial` (finished trials stay on certificates).
 
 ### Still to do
 
 - **Native-speaker review** of the German and Welsh simulation wording (`strings-sim.json`, `strings-kitten-live.json`, `content/<locale>/sim/`); when the English changes, the structure test fails until the translations follow.
 - **The certificate's live line** ("live trial over N real days") is shown for an hour-by-hour live trial only; a simulation live trial reads as a trial.
-- **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`.
+- **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`. The "Live sharing is not available right now" panel (`live.fallback.text`) still suggests a hand-over link in the quick trial, which the simulation does not have.
+- **The go-ahead question.** The hour-by-hour trial ends with "Do you still want this breed?" (`S.trial.decision`); the simulation's result does not ask it.
 
 ## Changes from the spec, and what is not built yet
 

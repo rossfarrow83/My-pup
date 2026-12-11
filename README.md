@@ -312,6 +312,10 @@ The theory test's law questions still use UK law everywhere; places outside the 
 
 Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so the app looks right offline and inside the iPhone app. Both are under the SIL Open Font License 1.1 (see `www/fonts/OFL.txt`), which allows bundling them in an app, including a paid one.
 
+## The puppy trial
+
+The trial is the **realistic puppy simulation**: key days played minute by minute with a debrief, a planner and skips in between (quick), or the same puppy on the real clock for 3 or 7 days (live). It is the `sim2` flag, on by default; set `sim2: false` under `flags` in `www/config.js` to go back to the hour-by-hour trial. An hour-by-hour trial already under way in someone's saved progress finishes as it started. How it works, how it is tested and how the old trial will be retired: `docs/SIMULATION-ENGINE.md`. The next two sections describe the hour-by-hour trial.
+
 ## Speed and play
 
 - **Speed:** Slow, Normal or Fast, on the Trial and Test screens. It stretches every timed part: the trial clock (about 4 seconds per puppy hour on Normal, 6.5 on Slow, 2 on Fast), the hazard room (90, 60 or 40 seconds) and the reading-your-dog scenes. Pausing the trial shows a **Next hour** button to step through by hand. Settings live in `PACE` in `www/js/app/core/pace.js`.

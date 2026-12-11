@@ -174,7 +174,7 @@ A badge without a rule is not shown.
 `build-single` inlines English only.
 
 **Add a feature flag.**
-1. Add it to `DEFAULTS` in `core/flags.js`, with its safe value (almost always `false`) and a comment.
+1. Add it to `DEFAULTS` in `core/flags.js`, with its safe value (almost always `false`) and a comment. When a flagged feature launches, its default can become `true` in both places while `false` still switches it off: `sim2` (the realistic simulation, the default trial; `docs/SIMULATION-ENGINE.md`) is the one so far.
 2. Add the same value under `flags` in `www/config.js`.
 3. Read it with `flag("name")`. Keep the off path exactly as it was.
 

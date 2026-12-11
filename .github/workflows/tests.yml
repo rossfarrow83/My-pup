@@ -40,13 +40,13 @@ jobs:
         run: npm run build:single
       - name: Structure (modules, content ids and review status, wording keys and translations, single file offline)
         run: node tests/structure.js
-      - name: Click-through test of the app
+      - name: Click-through test of the app (the simulation's quick trial; the hour-by-hour trial with sim2 off)
         run: node tests/smoke.js
       - name: Waitlist, privacy, terms and certificate check pages
         run: node tests/pages.js
       - name: Account features with a stand-in service
         run: node tests/account.js
-      - name: Live trial on the real clock (fake clock, stand-in notifications)
+      - name: Hour-by-hour live trial on the real clock (sim2 off; fake clock, stand-in notifications)
         run: node tests/live.js
       - name: The road to your P-plate (first run, road, lesson cards, skills, puppy, share card, media)
         run: node tests/road.js
@@ -60,7 +60,7 @@ jobs:
         run: node --test tests/sim/*.test.mjs
       - name: Puppy simulation in the app (sim2 on; buttons, gestures, debrief, What if?, planner, accessibility, 320px, slowed-CPU frame rate)
         run: node tests/sim-ui.js
-      - name: The simulation as the default (sim2 on; the course, payments gates, certificate, old saves, other suites)
+      - name: The simulation as the default trial (shipped config; the course, payments gates, certificate, old saves, sim2 off)
         run: node tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js

@@ -44,7 +44,7 @@ updates this one without the score, sounds or games of answering it here.
 ### With the realistic simulation (sim2)
 
 `features/live/sync.js` works through a **host**: the live trial on this phone. The hour-by-hour trial is the
-default host; with `sim2` on, `features/simui/share.js` is the host for a simulation live trial (an hour-by-hour
+default host; with `sim2` on (the default), `features/simui/share.js` is the host for a simulation live trial (an hour-by-hour
 trial still running on the phone keeps the old host until it ends). Nothing on the server changes:
 
 - the moments sent to `live_start()` are the simulation's planned routine moments still to come (same keys as

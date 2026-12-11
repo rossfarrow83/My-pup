@@ -100,7 +100,7 @@ preferring it for services. If a partner needs a formal statement, the Commissio
    `cats.over.<key>` entry in English for every key that mentions a puppy, which Welsh then translates, rather than a
    Welsh pattern. `tests/cy.js` counts what is left.
 
-9. **The puppy simulation** (`sim2` flag, off): translated (`strings-sim.json` and `content/cy/sim/`), draft like
+9. **The puppy simulation** (`sim2` flag, on by default: the default trial): translated (`strings-sim.json` and `content/cy/sim/`), draft like
    everything else. Its wording was still changing when it was translated: when the English changes, the structure
    test fails until the Welsh is updated.
 
