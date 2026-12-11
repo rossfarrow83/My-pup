@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the migrations and the RLS checks on a throwaway local PostgreSQL database: the community checks, the
-# entitlement (payments) checks, the partner checks, the admin and moderation checks, the email checks and the
-# insurer checks.
+# entitlement (payments) checks, the partner checks, the admin and moderation checks, the email checks, the
+# insurer checks, and the store readiness checks.
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -28,3 +28,5 @@ fresh
 check supabase/tests/email_check.sql
 fresh
 check supabase/tests/insurer_check.sql
+fresh
+check supabase/tests/store_check.sql          # store readiness: AI answer reports, the review demo account, moderator alerts
