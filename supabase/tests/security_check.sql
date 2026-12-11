@@ -157,6 +157,20 @@ select test.expect_error($$ insert into public.push_subscriptions (user_id, plat
                             values ('0f000000-0000-0000-0000-000000000011', 'web', 'https://attacker.example/x', repeat('k', 87), 'authsecret1') $$,
   '23514', 'the table refuses other hosts too, whoever writes');
 
+\echo '--- the subject access export includes live household data (0011)'
+set role authenticated;
+select test.as_user(:'ADM');
+create temporary table sar as select public.admin_export_user(:'A', 'SAR-SEC-001') as j;
+reset role;
+select test.ok((select jsonb_array_length(j -> 'live_households' -> 'push_devices') = 5 from sar), 'an admin''s export lists the person''s push devices');
+select test.ok((select (j -> 'live_households') ? 'live_actions' and (j -> 'live_households') ? 'push_prefs' from sar), 'and their live trial actions and reminder choices');
+select test.ok((select position('fcm.googleapis.com' in j::text) = 0 from sar), 'but not the push addresses themselves');
+select test.ok((select (j ? 'emails') and (j ? 'insurance') and (j ? 'ai_answer_reports') from sar), 'everything 0010 exported is still there');
+set role authenticated;
+select test.as_user(:'MOD');
+select test.expect_error(format('select public.admin_export_user(%L, %L)', :'A', 'SAR'), 'not_admin', 'moderators still cannot export');
+reset role;
+
 \echo '--- the waitlist cannot be used to send emails in bulk'
 set role anon;
 insert into public.waitlist (email, marketing_consent, consent_wording) values ('victim@example.org', false, 'w');

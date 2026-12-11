@@ -14,6 +14,8 @@
 --      invites, so the same address could get 10 a day.
 --   5. Sequences: the audit and event id sequences are the server's (Supabase's default privileges grant them to anon
 --      and authenticated).
+--   6. Subject access: the admin export (admin_export_user, last defined in 0010) also includes the person's live
+--      household data from 0011 (live_export_for: their actions in shared trials, reminder choices, push devices).
 -- Every function here pins search_path and is revoked from public, anon and authenticated (they run as triggers or
 -- inside push_subscribe()).
 
@@ -121,6 +123,28 @@ create trigger scheduled_sends_invite_limit before insert on public.scheduled_se
 
 -- 5. ------------------------------------------------------------------------------------------------
 revoke all on all sequences in schema public from anon, authenticated;
+
+-- 6. ------------------------------------------------------------------------------------------------
+-- As 0010, plus 'live_households'. Privileges are kept (create or replace).
+create or replace function public.admin_export_user(p_user uuid, p_reason text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  out jsonb;
+begin
+  out := public.admin_export_user_core(p_user, p_reason);   -- checks admin, requires a reason, writes the audit log
+  return out || jsonb_build_object(
+    'emails', coalesce(public.email_export_for(p_user), '{}'::jsonb),
+    'insurance', coalesce(public.insurer_export_for(p_user), '{}'::jsonb),
+    'ai_answer_reports', (select coalesce(jsonb_agg(jsonb_build_object('reference', r.reference, 'reason', r.reason, 'note', r.note,
+        'question', r.question, 'answer', r.answer, 'status', r.status, 'created_at', r.created_at) order by r.created_at), '[]'::jsonb)
+      from public.ai_answer_reports r where r.reporter_id = p_user),
+    'live_households', coalesce(public.live_export_for(p_user), '{}'::jsonb));
+end;
+$$;
 
 -- ---------------------------------------------------------------------------------------------------
 revoke execute on function public.push_endpoint_ok(text), public.waitlist_before_insert(),
