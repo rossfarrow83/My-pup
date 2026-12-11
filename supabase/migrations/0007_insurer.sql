@@ -86,7 +86,8 @@ create table public.insurer_referrals (
   insurer_id    text not null references public.partners_insurers (id),
   forwarded_at  timestamptz not null,
   insurer_ref   text check (char_length(insurer_ref) <= 120),   -- the insurer's own reference, if it gave one
-  withdrawn_at  timestamptz,
+  withdrawn_at  timestamptz,                             -- the person withdrew consent
+  withdrawal_sent_at timestamptz,                         -- ...and the insurer was told (the Worker retries until it is)
   fee_status    text not null default 'unreconciled' check (fee_status in ('unreconciled', 'payable', 'paid', 'not_payable', 'disputed')),
   fee_pence     integer check (fee_pence >= 0),
   fee_note      text check (char_length(fee_note) <= 300),

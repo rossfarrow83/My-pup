@@ -1,0 +1,29 @@
+# Cloudflare Worker for the Trial Run insurer hand-off (worker/insurer). OFF. Read docs/insurer-handoff.md first:
+# introducing people to an insurer may be a regulated activity (FCA), and this must not go live before the legal
+# review listed there.
+# No secrets in this file. Set them once with:
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put ADMIN_TOKEN        (for GET /admin/referrals; openssl rand -base64 32)
+#   npx wrangler secret put INSURER_KEYS       (JSON: {"<insurer id>": "<API key the insurer gave you>"})
+#   npx wrangler secret put RESEND_API_KEY     (only for insurers that take leads by email)
+name = "trial-run-insurer"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Every 15 minutes: retry leads that could not be delivered, retry withdrawal notices, purge old lead details.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
+
+[vars]
+# The kill switch for new leads. Withdrawals keep working when it is off.
+INSURER_LEADS = "off"
+# "on" (the default): only signed-in people can share, so they can withdraw from any device and leads are harder
+# to fake. "off" allows device-only use (the withdraw token stays on the device).
+REQUIRE_SIGN_IN = "on"
+ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
+SUPABASE_URL = ""
+# Sender for insurers that take leads by email, on your own verified domain.
+LEADS_FROM = ""
