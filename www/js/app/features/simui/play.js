@@ -46,7 +46,7 @@ export function playHtml() {
   const head = `<div class="sim-status" id="sim-status">${statusInner(v)}</div>`;
   const scene = `<div class="sim-stage ${st.settings.leftHanded ? "lefty" : ""}" id="sim-stage">
     <div class="sim-scene" id="sim-scene" data-room="${esc(v.player.room)}"><div id="sim-room">${roomInner(v)}</div>
-      <div class="sim-pup" id="sim-pup" role="button" tabindex="0" aria-label="${esc(pupLabel(v))}" style="width:${pupWidth(v.puppy)}px">${rigSvg(pupDog(), "")}<span class="sim-bubble" id="sim-bubble" hidden></span></div>
+      <div class="sim-pup" id="sim-pup" role="button" tabindex="0" aria-label="${esc(pupLabel(v))}" style="width:${pupWidth(v.puppy)}px">${rigSvg(pupDog(), "")}<span class="sim-bubble" id="sim-bubble" aria-hidden="true" hidden></span></div>
       <div class="sim-caption" id="sim-caption" aria-hidden="true"></div>
       <div class="sim-tapwhat" id="sim-tapwhat" aria-hidden="true" hidden></div>
       <div class="sim-noise" id="sim-noise">${esc(noiseCaption(v))}</div>
@@ -345,9 +345,9 @@ export function refresh(force) {
   if (pup) {
     const visible = v.puppy.room === room || v.clock.isNight;
     pup.hidden = !visible;
-    pup.setAttribute("aria-label", pupLabel(v));
     const bub = document.getElementById("sim-bubble"), b = v.indicators.bubbles[0];
-    if (bub) { bub.hidden = !b && !(v.puppy.asleep && v.indicators.level !== "off"); bub.textContent = b ? b.text : v.puppy.asleep ? "z z" : ""; }
+    pup.setAttribute("aria-label", pupLabel(v) + (b ? " " + b.text : ""));
+    if (bub) { bub.hidden = !b && !(v.puppy.asleep && v.indicators.level !== "off"); bub.dataset.say = b ? b.text : v.puppy.asleep ? "z z" : ""; }   /* drawn by CSS (css/a11y.css): the label says what the puppy needs */
     if (P.rig) P.rig.update(Object.assign({}, v.puppy, P.rigOverride ? { pose: P.rigOverride, signals: [] } : {}, P.rigLayers ? { layers: Object.assign({}, v.puppy.layers, P.rigLayers) } : {}), performance.now(), UI().signalRepeatSeconds);
     P.xTarget = visible ? pupX(v.clock.isNight ? "bedroom" : room, v) : P.x;
   }

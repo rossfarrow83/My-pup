@@ -8,3 +8,9 @@
 .btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 /* Hidden from view, read by screen readers (also in sim.css, which loads only with the simulation). */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The simulation's bubble: same treatment, and drawn on the surface colour so it stays readable in dark mode (1.4.3). */
+.sim-bubble[data-say]::after { content: attr(data-say); }
+.sim-bubble { background: var(--surface); color: var(--ink); }
+/* The simulation's action bar sticks to the bottom of the screen. On a short screen (a landscape phone, or zoomed to
+   200%) it would cover most of the room, so it scrolls with the page instead (1.4.10 Reflow). */
+@media (max-height: 560px) { .sim-bar { position: static; } }
