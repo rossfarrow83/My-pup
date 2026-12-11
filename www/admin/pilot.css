@@ -1,0 +1,8 @@
+/* The Pilot tab (js/admin/pilot.js): wide tables scroll sideways inside their card, and the feedback list. */
+.ascroll { overflow-x: auto; max-width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+ol.pifb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.pifb-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.pifb-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.pifb-pic { max-width: min(100%, 420px); max-height: 420px; border-radius: 8px; border: 1px solid var(--line); object-fit: contain; background: #fff; }
+#pi-made textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; width: 100%; }
