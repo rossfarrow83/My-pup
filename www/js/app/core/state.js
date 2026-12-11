@@ -35,7 +35,10 @@ export const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false,
 export function merge(def, src) {
   if (src == null) return def;
   const o = Object.assign({}, def);
-  for (const k in src) o[k] = def[k] && typeof def[k] === "object" && !Array.isArray(def[k]) ? merge(def[k], src[k]) : src[k];
+  for (const k in src) {
+    if (k === "__proto__" || k === "constructor" || k === "prototype") continue;   /* never a prototype from saved data */
+    o[k] = def[k] && typeof def[k] === "object" && !Array.isArray(def[k]) ? merge(def[k], src[k]) : src[k];
+  }
   return o;
 }
 export function migrate(d) {

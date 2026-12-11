@@ -22,7 +22,8 @@ import { flag } from "../../core/flags.js";
 import { hasT, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
-import { LIVE_DEF, S, merge, newTrial, save } from "../../core/state.js";
+import { LIVE_DEF, S, save } from "../../core/state.js";
+import { cleanTrial } from "../../core/untrusted.js";
 import { acct, cloudOn } from "../account.js";
 import { COVER, coverOf, liveEffect, liveExt, liveResume, mdef } from "../trial/live.js";
 import { credit, finishTrial, isLive, logLine } from "../trial/quick.js";
@@ -153,8 +154,9 @@ export async function lhJoin() {
   if (!d.trial.snapshot) { RT.msg = t("live.msg.waiting_for_snapshot", { name: lhName(d.trial.started_by) }); lhPaint(); return false; }
   if (isLive(S.trial) && S.trial.status === "running") liveCancel();
   LH.me = d.me; LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.started_by = d.trial.started_by;
-  const snap = d.trial.snapshot, tt = merge(newTrial(), snap);
-  tt.mode = "live"; tt.live = merge(LIVE_DEF(), snap.live || {}); tt.live.rem = { native: "off", web: "off", inexact: false };
+  /* Any member can store any snapshot: cleaned before it becomes this phone's trial (core/untrusted.js). */
+  const tt = cleanTrial(d.trial.snapshot);
+  tt.mode = "live"; tt.live = tt.live || LIVE_DEF(); tt.live.rem = { native: "off", web: "off", inexact: false };
   tt.tr = null; tt.walk = null; tt.away = null; tt.paused = false;
   S.trial = tt; if (d.trial.config && d.trial.config.breed) S.breed = d.trial.config.breed;
   LH.trial = d.trial.id; LH.lid = tt.live.id; LH.seq = d.trial.snapshot_seq; LH.snapSeq = d.trial.snapshot_seq; LH.queue = []; LH.mine = []; LH.endSent = false;

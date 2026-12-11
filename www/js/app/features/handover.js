@@ -3,7 +3,8 @@ import { t } from "../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { baseUrl } from "../core/site.js";
-import { S, addXp, merge, newTrial, save } from "../core/state.js";
+import { S, addXp, save } from "../core/state.js";
+import { cleanTrial, safeText } from "../core/untrusted.js";
 import { $, esc } from "../core/ui.js";
 import { b64u, unb64u } from "../core/util.js";
 import { shared, who } from "./household.js";
@@ -19,9 +20,23 @@ export async function packHand(obj) {
   if (window.CompressionStream) { const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); return "z" + b64u(z); }
   return "j" + b64u(raw);
 }
+/* A real link is a few kilobytes. Anything much bigger, before or after unpacking, is refused (a small link can
+   unpack to gigabytes). */
+const MAX_LINK = 64 * 1024, MAX_UNPACKED = 512 * 1024;
 export async function unpackHand(code) {
+  if (code.length > MAX_LINK) throw new Error("too_big");
   let bytes = unb64u(code.slice(1));
-  if (code[0] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  if (code[0] === "z") {
+    const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = [];
+    let n = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      n += value.length; if (n > MAX_UNPACKED) { rd.cancel().catch(() => {}); throw new Error("too_big"); }
+      parts.push(value);
+    }
+    bytes = new Uint8Array(n); let at = 0; for (const p of parts) { bytes.set(p, at); at += p.length; }
+  }
+  if (bytes.length > MAX_UNPACKED) throw new Error("too_big");
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 export function validHand(d) {
@@ -60,9 +75,10 @@ export function takeOver() {
   const d = incoming; if (!d) return;
   const me = d.pick != null ? d.pick : d.to;
   if (isLive(S.trial)) liveCancel();
-  S.breed = d.breed; S.house.people = d.people.slice(); S.house.duty = me; if (JURIS.some((j) => j.id === d.nation)) S.nation = d.nation;
-  S.trial = merge(newTrial(), d.trial); S.trial.mode = "quick"; S.trial.live = null; S.trial.paused = false; S.trial.away = null; S.trial.tr = null; S.trial.walk = null;
-  logLine(t("handover.took_over_on_their_own", { v1: d.people[me] }));
+  /* Everything in the link was written by whoever made it: cleaned before it is kept (core/untrusted.js). */
+  S.breed = d.breed; S.house.people = d.people.map(safeText); S.house.duty = me; if (JURIS.some((j) => j.id === d.nation)) S.nation = d.nation;
+  S.trial = cleanTrial(d.trial); S.trial.mode = "quick"; S.trial.live = null; S.trial.paused = false; S.trial.away = null; S.trial.tr = null; S.trial.walk = null;
+  logLine(t("handover.took_over_on_their_own", { v1: S.house.people[me] }));
   incoming = null; addXp(5); save();
   try { history.replaceState(null, "", "#trial"); } catch (e) { /* ignore */ }
   go("trial");
