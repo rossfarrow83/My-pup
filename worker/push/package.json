@@ -1,0 +1,19 @@
+{
+  "name": "trial-run-push-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker for live household reminders: a cron reads due moments from Supabase and sends Web Push (VAPID), with APNs and FCM adapters for the apps. Off until PUSH_SENDING is \"on\". Every key is a Worker secret.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,43 @@
+# Cloudflare Worker for live household reminders (worker/push). See README.md and docs/live-households.md.
+# No secrets in this file. Every key is a Worker secret, set once with:
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put VAPID_PRIVATE_KEY        (Web Push: the private half of the VAPID key pair, base64url)
+#   npx wrangler secret put APNS_KEY                 (iPhone app: the .p8 key from Apple, the whole PEM text)
+#   npx wrangler secret put FCM_SERVICE_ACCOUNT      (Android app: the Firebase service account JSON, the whole file)
+name = "trial-run-push"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Every minute: remind whoever should be reminded about moments that are open now.
+# 03:41 UTC daily: delete live trial data past its retention period (purge_old_live_data()).
+[triggers]
+crons = ["* * * * *", "41 3 * * *"]
+
+# Logs: one JSON line per run (counts and outcomes only). Never names, endpoints, tokens or IP addresses.
+[observability]
+enabled = true
+
+[vars]
+# The master switch. "off" (the default) sends nothing and claims nothing. "log" works out who would be reminded
+# and logs the counts, but sends nothing. "on" sends. Turning it back to "off" stops everything at once.
+PUSH_SENDING = "off"
+# The Supabase project address (public). The service role key is a secret, above.
+SUPABASE_URL = ""
+# Web Push: the public half of the VAPID key pair (the same value as vapidPublicKey in www/config.js), and a
+# contact for the push services: "mailto:" an address you read, or an https: page. Both are required to send.
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = ""
+# Minutes after a moment opens before the others in the household are reminded too, if it is still not done.
+# Never later than half the moment's window. Everyone is reminded at once if nobody on duty can be reached.
+ESCALATE_AFTER_MIN = "10"
+# Most reminders sent in one run (each one is a request; the free Workers plan allows 50 per run). The rest go a
+# minute later.
+MAX_SENDS = "40"
+# iPhone app (APNs, token-based auth). See README.md: untested here, and APNs needs HTTP/2.
+APNS_KEY_ID = ""
+APNS_TEAM_ID = ""
+# The app's bundle id (appId in www/brand.json once it is real), and "production" or "sandbox".
+APNS_TOPIC = ""
+APNS_ENV = "production"
+# Android app (FCM HTTP v1). The Firebase project id; the service account JSON is a secret, above.
+FCM_PROJECT_ID = ""

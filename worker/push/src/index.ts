@@ -1,0 +1,132 @@
+/* Trial Run push Worker: reminders for shared live trials (the liveHouseholds flag). See README.md and
+   docs/live-households.md for set-up.
+
+   Cron (wrangler.toml):
+     "* * * * *"   live_push_due(now) -> plan (duty first, then the others) -> live_push_claim (so nobody is
+                   reminded twice, even by overlapping runs) -> send to each device -> push_report
+     "41 3 * * *"  purge_old_live_data(): the retention in docs/live-households.md
+   GET /health -> {ok, sending}
+
+   Nothing is sent unless PUSH_SENDING = "on" (and the Supabase settings and at least one adapter are set up).
+   Logs hold counts and outcomes only: never names, endpoints, tokens or IP addresses. */
+import { apnsAdapter, fcmAdapter, webAdapter, type PushAdapter, type SendOutcome } from "./adapters";
+import { compose } from "./messages";
+import { fit, plan, type DueRow, type Sub } from "./plan";
+import { rpc, type Db, type Fetch } from "./supabase";
+
+export interface Env {
+  /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
+  SUPABASE_SERVICE_ROLE_KEY?: string;
+  /** Secret. Web Push: the VAPID private key (base64url, 32 bytes). */
+  VAPID_PRIVATE_KEY?: string;
+  /** Secret. APNs: the .p8 key's PEM text. */
+  APNS_KEY?: string;
+  /** Secret. FCM: the service account JSON. */
+  FCM_SERVICE_ACCOUNT?: string;
+  SUPABASE_URL?: string;
+  PUSH_SENDING?: string;
+  VAPID_PUBLIC_KEY?: string;
+  VAPID_SUBJECT?: string;
+  ESCALATE_AFTER_MIN?: string;
+  MAX_SENDS?: string;
+  APNS_KEY_ID?: string;
+  APNS_TEAM_ID?: string;
+  APNS_TOPIC?: string;
+  APNS_ENV?: string;
+  FCM_PROJECT_ID?: string;
+}
+
+export interface Deps { fetch: Fetch; now: () => Date; adapters?: PushAdapter[] }
+
+export interface RunResult { mode: string; due: number; planned: number; claimed: number; sent: number; ok: number; failed: number; gone: number; skipped: number }
+
+const log = (line: Record<string, unknown>) => console.log(JSON.stringify(line));
+const mode = (env: Env) => (env.PUSH_SENDING === "on" ? "on" : env.PUSH_SENDING === "log" ? "log" : "off");
+const db = (env: Env, deps: Deps): Db => ({ url: env.SUPABASE_URL || "", key: env.SUPABASE_SERVICE_ROLE_KEY || "", fetch: deps.fetch });
+const num = (v: string | undefined, d: number) => { const n = Number(v); return v != null && v !== "" && Number.isFinite(n) ? n : d; };
+
+export function adaptersFor(env: Env, fetch: Fetch): PushAdapter[] {
+  return [
+    webAdapter({ publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY, subject: env.VAPID_SUBJECT }, fetch),
+    apnsAdapter({ keyId: env.APNS_KEY_ID, teamId: env.APNS_TEAM_ID, topic: env.APNS_TOPIC, env: env.APNS_ENV, key: env.APNS_KEY }, fetch),
+    fcmAdapter({ projectId: env.FCM_PROJECT_ID, serviceAccount: env.FCM_SERVICE_ACCOUNT }, fetch)
+  ];
+}
+
+/** Runs at most `limit` sends at a time. */
+async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  const next = async (): Promise<void> => { while (i < items.length) { const x = items[i++]; await fn(x); } };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, next));
+}
+
+export async function sendDue(env: Env, deps: Deps): Promise<RunResult> {
+  const m = mode(env);
+  const r: RunResult = { mode: m, due: 0, planned: 0, claimed: 0, sent: 0, ok: 0, failed: 0, gone: 0, skipped: 0 };
+  if (m === "off") return r;
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) { log({ at: "push", outcome: "not_configured" }); return { ...r, mode: "not_configured" }; }
+  const now = deps.now(), d = db(env, deps);
+  const adapters = deps.adapters || adaptersFor(env, deps.fetch);
+  const byPlatform = new Map(adapters.map((a) => [a.platform, a]));
+  const usable = (s: Sub) => { const a = byPlatform.get(s.platform); return !!a && a.ready(); };
+
+  const rows = ((await rpc(d, "live_push_due", { p_now: now.toISOString() })) || []) as DueRow[];
+  r.due = rows.length;
+  /* Only devices an adapter that is set up can reach count: someone on duty with only an iPhone, while APNs is not
+     set up, cannot be reached, so the others are reminded at once. */
+  const planned = plan(rows.map((x) => ({ ...x, subs: (Array.isArray(x.subs) ? x.subs : []).filter(usable) })), now, num(env.ESCALATE_AFTER_MIN, 10));
+  const batch = fit(planned, Math.max(1, num(env.MAX_SENDS, 40)));
+  r.planned = batch.length;
+  if (m === "log" || !batch.length) { log({ at: "push", ...r }); return r; }
+
+  const claimed = ((await rpc(d, "live_push_claim", { p_rows: batch.map((p) => ({ trial_id: p.trial_id, moment_id: p.moment_id, user_id: p.user_id, stage: p.stage })) })) || []) as { trial_id: string; moment_id: string; user_id: string }[];
+  const mine = new Set(claimed.map((c) => `${c.trial_id}|${c.moment_id}|${c.user_id}`));
+  const go = batch.filter((p) => mine.has(`${p.trial_id}|${p.moment_id}|${p.user_id}`));
+  r.claimed = go.length;
+
+  const ok: string[] = [], failed: string[] = [], gone: string[] = [];
+  const jobs = go.flatMap((p) => { const msg = compose(p); return p.subs.map((s) => ({ s, msg })); });
+  await pool(jobs, 6, async ({ s, msg }) => {
+    let out: SendOutcome;
+    try { out = await byPlatform.get(s.platform)!.send(s, msg, now); } catch (e) { out = "failed"; }
+    r.sent++;
+    if (out === "ok") ok.push(s.id); else if (out === "gone") gone.push(s.id); else if (out === "failed") failed.push(s.id); else r.skipped++;
+  });
+  r.ok = ok.length; r.failed = failed.length; r.gone = gone.length;
+  if (ok.length || failed.length || gone.length) {
+    try { await rpc(d, "push_report", { p_ok: ok, p_failed: failed, p_gone: gone }); }
+    catch (e) { log({ at: "push_report", outcome: "error", error: String((e as Error).message || e) }); }
+  }
+  log({ at: "push", ...r });
+  return r;
+}
+
+/** Retention: runs whenever Supabase is set up, whatever PUSH_SENDING says. */
+export async function purge(env: Env, deps: Deps): Promise<boolean> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return false;
+  await rpc(db(env, deps), "purge_old_live_data", {});
+  log({ at: "purge", outcome: "ok" });
+  return true;
+}
+
+export async function scheduled(cron: string, env: Env, deps: Deps): Promise<void> {
+  if (cron === "41 3 * * *") { await purge(env, deps); return; }
+  await sendDue(env, deps);
+}
+
+export async function handle(req: Request, env: Env): Promise<Response> {
+  const url = new URL(req.url);
+  if (req.method === "GET" && url.pathname === "/health") {
+    return new Response(JSON.stringify({ ok: true, sending: mode(env) }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  }
+  return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+}
+
+const live = (): Deps => ({ fetch: (i, init) => fetch(i, init), now: () => new Date() });
+
+export default {
+  fetch: (req: Request, env: Env) => handle(req, env),
+  scheduled: (ev: ScheduledController, env: Env, ctx: ExecutionContext) => {
+    ctx.waitUntil(scheduled(ev.cron, env, live()).catch((e) => log({ at: "cron", outcome: "error", error: String((e as Error).message || e) })));
+  }
+};
