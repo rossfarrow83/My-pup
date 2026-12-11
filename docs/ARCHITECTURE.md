@@ -8,8 +8,8 @@ The aim of the layout is that several large features can be built at the same ti
 
 1. `www/index.html` loads the stylesheets (`css/brand.css` first, then one file per area).
 2. It then runs the classic scripts: `config.js` (deployment settings and feature flags), `js/cloud.js` (accounts), `js/qr.js`, `js/telemetry.js` and `js/ask.js` (the question box).
-3. Then `js/app/main.js`, a module, runs. Importing it evaluates every app module. Each module registers what it provides (see the registration API below). After that, `main.js` exposes `window.TR` and its aliases (see Test hooks below).
-4. `loadContent()` (`core/content.js`) fetches `brand.json` and `content/<locale>/meta.json` and `strings.json`, plus every content file a module asked for with `onContent(name, fn)`. While it runs, the page shows "Loading…". If something cannot be loaded, it shows a "Try again" card instead.
+3. Then `js/app/main.js`, a module, runs. Importing it evaluates every app module, except the flag-gated ones that are switched off, which are not fetched at all (see Lazy loading below). Each module registers what it provides (see the registration API below). After that, `main.js` exposes `window.TR` and its aliases (see Test hooks below).
+4. The flag-gated modules that are switched on load (`core/lazy.js`), then `loadContent()` (`core/content.js`) fetches `brand.json` and `content/<locale>/meta.json` and `strings.json`, plus every content file a module asked for with `onContent(name, fn)`. While it runs, the page shows "Loading…". If something cannot be loaded, it shows a "Try again" card instead.
 5. `boot()` in `main.js` then:
    - creates the state (`initState()`);
    - installs the shared event listeners (`core/events.js`);
@@ -39,7 +39,8 @@ The aim of the layout is that several large features can be built at the same ti
 
 | Module | What it does |
 |---|---|
-| `main.js` | Entry point. One import line per module (and empty slots for upcoming workstreams), start-up, the PWA hooks, `window.TR`. |
+| `main.js` | Entry point. One import line per module, or one `later(...)` line per flag-gated module (and empty slots for upcoming workstreams), start-up, the PWA hooks, `window.TR`. |
+| `core/lazy.js` | `later(when, name, load)` and `loadLater()`: flag-gated modules, fetched and run only when switched on. |
 | **core/** | Shared by everything. A feature may import these, never the other way round, except where a core module needs a feature's data (see below). |
 | `core/registry.js` | The registration API. Imports nothing, so it is always ready. |
 | `core/events.js` | The single delegated `click`, `input` and `change` listeners that dispatch to registered handlers. |
@@ -134,7 +135,7 @@ Also, in other core modules:
 **Add a feature.**
 1. Create `www/js/app/features/<name>.js` (or a folder).
 2. In it, call `registerView`, `registerAction` and the others at the top level. Put its wording in `strings.json` (keys `<name>.*`), or call `addStrings("<name>")` and keep it in `strings-<name>.json`.
-3. Add one line in your slot in `main.js`: `import * as myFeature from "./features/<name>.js"; M.myFeature = myFeature;`
+3. Add one line in your slot in `main.js`: `import * as myFeature from "./features/<name>.js"; M.myFeature = myFeature;`. If it is behind a flag that is off by default, use `later(on("myFlag"), "myFeature", () => import("./features/<name>.js"));` instead (see Lazy loading).
 4. If it needs styles, add `www/css/<name>.css` and a `<link>` under your heading in `index.html`.
 5. Run `npm run sw`, which adds the new files to the offline list.
 
@@ -178,8 +179,19 @@ A badge without a rule is not shown.
 1. Add it to `DEFAULTS` in `core/flags.js`, with its safe value (almost always `false`) and a comment. When a flagged feature launches, its default can become `true` in both places while `false` still switches it off: `sim2` (the realistic simulation, the default trial; `docs/SIMULATION-ENGINE.md`) is the one so far.
 2. Add the same value under `flags` in `www/config.js`.
 3. Read it with `flag("name")`. Keep the off path exactly as it was.
+4. If the feature's modules do nothing with the flag off, load them with `later(...)` in `main.js` (see Lazy loading), so the first screen does not wait for them.
 
 Flags are read once at start-up.
+
+## Lazy loading
+
+The first screen should not wait for features that are switched off. `main.js` lists each flag-gated module as `later(when, name, () => import("./features/..."))` instead of an `import` line: payments, the partner portal, review mode, the kitten course (all but `cats/species.js` and `cats/drawing.js`), the live households panel and reminders, usage statistics, the insurer hand-off, emails, store readiness, backer rewards and the pilot kit. `when()` is the flag, plus whatever else switches the module on with the flag off: accounts or a joined group (partner portal, so people can stop sharing), launch mode (review mode's placeholders), a kitten page load (`catMode`), PostHog's key (usage statistics), a native app build (`store/native.js`).
+
+`loadLater()` (`core/lazy.js`) fetches every module wanted at once (a `modulepreload` hint each), runs them one at a time in the order `main.js` lists them, and adds them to `window.TR`. Then the content loads, and the simulation runs (`simui/load.js` waits for `laterLoaded`). So every module registers its views, hooks, link routes, content and wording in the same order as when they were all imported up front, and before the first render. Two consequences for code:
+- A module that always loads must not import a flag-gated one (that would fetch it anyway). Share what both need through the registry, or move it into a module that always loads (`live/sync.js`, `cats/species.js` and `test/marking.js` always load for this reason).
+- Content filters run in their `order` (`addContentFilter(fn, order)`), not in load order: launch mode's placeholders (10) come before the kitten course's file swap (500).
+
+With every flag off nothing is fetched and nothing waits. The single-file build bundles the `import()`s like any other import, so every module is in it. `npm run sw` lists them for offline use like every other file in `js/app`. `tests/structure.js` checks that no flag-gated module is fetched with the shipped flags and that each one loads with every flag on; `tests/perf.js` checks the speed budget of the first screen (`index.html` also has fetch hints for its scripts, because its Content-Security-Policy `<meta>` turns off the browser's look-ahead scanner).
 
 **Review content.** Every content item has a `status`: `draft`, then `in_review`, then `approved`. It also has `reviewer` (initials and role only, like "AB (vet)") and `reviewedAt` (ISO date). Statuses change only through `scripts/content-review.mjs` (export packs for reviewers, import their sheets), which also writes `content/review-log.json`; CI fails if an `approved` item has no matching approval of its current wording. Items may cite `sources` (`[{ title, url }]`). Which reviewers an item needs and whether it blocks launch is in `features/review-plan.js`. The `reviewMode` flag allows review mode in the app (`?review=1`), and `launchMode` in `config.js` holds back unapproved safety-critical content. See `docs/content-review.md`.
 
@@ -208,7 +220,7 @@ Not covered by `brand.json`, to do by hand:
 ## Parallel work: who owns which files
 
 Each workstream works mostly in files it creates. Shared files have fixed places to add to:
-- **`main.js`:** one import line under your heading. The headings are separated by blank lines, so separate branches do not edit adjacent lines.
+- **`main.js`:** one import (or `later(...)`) line under your heading. The headings are separated by blank lines, so separate branches do not edit adjacent lines.
 - **`index.html`:** one `<link>` under your heading.
 - **Wording:** your own `strings-<name>.json` through `addStrings`, rather than editing the middle of `strings.json`.
 - **`config.js` and `core/flags.js`:** one flag line each.
