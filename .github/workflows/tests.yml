@@ -60,6 +60,8 @@ jobs:
         run: node --test tests/sim/*.test.mjs
       - name: Puppy simulation in the app (sim2 on; buttons, gestures, debrief, What if?, planner, accessibility, 320px, slowed-CPU frame rate)
         run: node tests/sim-ui.js
+      - name: The simulation as the default (sim2 on; the course, payments gates, certificate, old saves, other suites)
+        run: node tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
