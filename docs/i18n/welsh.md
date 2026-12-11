@@ -91,7 +91,7 @@ preferring it for services. If a partner needs a formal statement, the Commissio
    answers in English); app store listings; the `about` notes in the content files (developer notes, not shown).
    The Supabase sign-in email templates (`worker/email/auth-templates/`) are one English file each: the Welsh
    wording is in `emails/auth_*.json`, but Supabase sends one template for everyone.
-7. **Number wording** that is not a plural key yet, listed below.
+7. **Sentences still built from pieces**, listed below (the counts are all plural keys now).
 8. **The kitten course in Welsh** (behind the `cats` flag): all its content and `strings-cats.json` are in Welsh, but
    with a kitten the English swaps "puppy" for "kitten" in the rest of the interface wording by pattern
    (`cats/species.js`, `kittenWords`), which does nothing to the Welsh: about 100 keys still say "ci bach" (puppy) in
@@ -146,14 +146,18 @@ the live trial's game and calm lines (`trial.live.done_game`, `done_calm`), the 
 `tap_to_say_hello`) and the kitten's tricks (`cats.room.trick_done`, so the Welsh can start with "Mae"). English
 output is unchanged.
 
+**Fixed in the loose-ends work (feat/loose-ends):** plural keys (all six forms) for `circles.min_up_to_people`,
+`trial.live-view.min`, `util.h_min`, `util.min_s` (the countdowns: "2 funud 30 eiliad", "2 awr 02 funud"),
+`games.sit.training_of_sits_marked_on` ("2 o 3 gwaith"), `games.walk.walk_of_calls_right_and`,
+`trial.view.of_calls_right` ("4 o 6 phenderfyniad", "1 o 2 benderfyniad") and, in the kitten course,
+`cats.trial.n_days` ("2 ddiwrnod") and `cats.trial.min`; whole sentences in place of a number word for the trial's
+days (`trial.view.three_days_with_a_puppy`, `seven_days_with_a_puppy`, `three_days_with_a`, `seven_days_with_a`,
+`what_three_days_cost`, `what_seven_days_cost`) and the kitten course's (`cats.trial.days_with_3`, `days_with_7`,
+`title_days_3`, `title_days_7`). `onboarding.10_points` stays as it is: it is always ten ("+10 pwynt"). `tests/cy.js`
+checks the mutated forms. English output is unchanged.
+
 **Still built from pieces or counted in code (a German-style fix is still needed):**
 
-- *Counts that should be plural keys:* `onboarding.10_points`, `circles.min_up_to_people`, `trial.live-view.min`,
-  `util.h_min`, `util.min_s`, `trial.view.days_with_a_puppy`, `trial.view.days_with_a`, `trial.view.what_days_cost`
-  (these three take a number word, "Three" or "Seven"), `games.sit.training_of_sits_marked_on`,
-  `games.walk.walk_of_calls_right_and`, `trial.view.of_calls_right`, and in the kitten course `cats.trial.days_with`,
-  `cats.trial.n_days`, `cats.trial.title_days`. The Welsh avoids the mutation by putting the number after a label or
-  using "{n} o {m}"; a plural key would read better.
 - *Sentences from pieces:* `local.links_checked` (filled with the English `how_checked` from the links data);
   `trial.live.by`, `your_turn`, `s_turn`; `trial.reminders.your_turn` / `s_turn`;
   `places.and_its_handover_steps_are`; `test.view.law_questions_use_uk_law`; `puppy.tricks.in`; `road.is`;

@@ -47,7 +47,7 @@ export function trFinish() {
   gameDone("sit", tr.hits);
   if (tt.status !== "running") { addXp(3 + tr.hits * 2); tt.tr = null; save(); return render(); }
   addXp(3 + tr.hits * 2); m.company = Math.min(100, m.company + 15); tt.st.trains++; credit("acts", tr.who); cost(t("games.sit.training_treats"), 0.1);
-  logLine(t("games.sit.training_of_sits_marked_on", { hits: tr.hits, TR_REPS }));
+  logLine(t("games.sit.training_of_sits_marked_on", { hits: tr.hits, count: TR_REPS }));
   tt.tr = null; save(); render(); floatFx(t("games.sit.company_15_on_time", { hits: tr.hits, TR_REPS }), tr.hits < 2);
 }
 registerAction("gamesit", (d, b, e) => {

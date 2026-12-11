@@ -57,7 +57,7 @@ export function meetupHtml(m) {
   const acts = off ? "" : m.mine ? `<button class="btn ghost" data-mt="cancel" data-id="${esc(m.id)}">${t("circles.cancel_meet_up")}</button>`
     : m.joined ? `<button class="btn ghost" data-mt="leave" data-id="${esc(m.id)}">${t("circles.leave")}</button>` : `<button class="btn" data-mt="join" data-id="${esc(m.id)}" ${full ? "disabled" : ""}>${full ? t("circles.full") : t("circles.join")}</button>`;
   return `<li class="meetup" data-meetup="${esc(m.id)}"><div class="row"><b class="grow">${esc(m.title)}</b><span class="chip ${off ? "warn" : ""}">${off ? t("circles.cancelled") : esc(FORMATS[m.format] || "")}</span></div>
-    <p class="small">${t("circles.min_up_to_people", { v1: esc(whenText(m.starts_at)), duration_minutes: m.duration_minutes, venue: esc(m.venue), area: esc(m.area), max_people: m.max_people })}</p>${people}
+    <p class="small">${t("circles.min_up_to_people", { v1: esc(whenText(m.starts_at)), count: m.duration_minutes, venue: esc(m.venue), area: esc(m.area), max_people: m.max_people })}</p>${people}
     <div class="acts">${acts}${m.mine ? "" : `<button class="linkbtn" data-mt="reportmeetup" data-id="${esc(m.id)}">${t("circles.report_meet_up")}</button>${m.joined ? "" : `<button class="linkbtn" data-mt="block" data-id="${esc(m.id)}">${t("circles.block_organiser")}</button>`}`}</div></li>`;
 }
 export function createHtml() {

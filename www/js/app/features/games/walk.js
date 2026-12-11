@@ -66,7 +66,7 @@ export function walkFinish() {
   gameDone("walk", good);
   addXp(3 + good * 2); m.play = Math.min(100, m.play + 40); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 20); m.toilet = 100; m.food = Math.max(0, m.food - 5);
   tt.st.plays++; tt.st.walks = (tt.st.walks || 0) + 1; credit("acts", w.who);
-  logLine(t("games.walk.walk_of_calls_right_and", { good, length: w.cues.length }));
+  logLine(t("games.walk.walk_of_calls_right_and", { good, count: w.cues.length }));
   tt.walk = null; setLastAct({ kind: "toilet", until: Date.now() + 1500 }); save(); render(); floatFx(t("games.walk.play_40_toilet_done"), good < 4);
 }
 registerClick((d) => d.call, (d, b, e) => {

@@ -26,8 +26,14 @@
     "one": "Und noch eine Sache. Deine Abzeichen und Fähigkeiten findest du unter „Ich“.",
     "other": "Und noch {count} Sachen. Deine Abzeichen und Fähigkeiten findest du unter „Ich“."
   },
-  "util.h_min": "{h} Std. {mi} Min.",
-  "util.min_s": "{mi} Min. {se} Sek.",
+  "util.h_min": {
+    "one": "{h} Std. {mi} Min.",
+    "other": "{h} Std. {mi} Min."
+  },
+  "util.min_s": {
+    "one": "{mi} Min. {se} Sek.",
+    "other": "{mi} Min. {se} Sek."
+  },
   "account.save_your_progress_online": "Fortschritt online sichern",
   "account.optional_sign_in_with_your": "Freiwillig. Melde dich mit deiner E-Mail-Adresse an, damit dein Fortschritt bei einem neuen Handy erhalten bleibt und du ihn mit deinem Haushalt teilen kannst. Ohne Passwort.",
   "account.emailed_sign_in_link": "Wir haben einen Anmeldelink an <b>{email}</b> geschickt. Öffne ihn auf diesem Gerät oder gib den Code aus der E-Mail ein.",
@@ -181,7 +187,10 @@
   "circles.full": "Voll",
   "circles.join": "Mitmachen",
   "circles.cancelled": "Abgesagt",
-  "circles.min_up_to_people": "{v1}, {duration_minutes} Min. · {venue}, {area} · bis zu {max_people} Personen",
+  "circles.min_up_to_people": {
+    "one": "{v1}, {count} Min. · {venue}, {area} · bis zu {max_people} Personen",
+    "other": "{v1}, {count} Min. · {venue}, {area} · bis zu {max_people} Personen"
+  },
   "circles.report_meet_up": "Treffen melden",
   "circles.block_organiser": "Organisator:in blockieren",
   "circles.title": "Titel",
@@ -299,11 +308,17 @@
   "games.sit.too_late_it_had_already": "Zu spät. Er war schon wieder aufgestanden, also belohnt das Leckerli das Aufstehen.",
   "games.sit.missed_watch_for_the_bottom": "Verpasst. Achte darauf, wann der Po den Boden berührt, und sag dann sofort „Yes!“.",
   "games.sit.training_treats": "Trainingsleckerlis",
-  "games.sit.training_of_sits_marked_on": "Training: {hits} von {TR_REPS} Sitz rechtzeitig markiert.",
+  "games.sit.training_of_sits_marked_on": {
+    "one": "Training: {hits} von {count} Sitz rechtzeitig markiert.",
+    "other": "Training: {hits} von {count} Sitz rechtzeitig markiert."
+  },
   "games.sit.company_15_on_time": "Gesellschaft +15 · {hits}/{TR_REPS} rechtzeitig",
   "games.walk.lamp_post": "Laternenpfahl",
   "games.walk.moment_of": "{v1} · Moment {v2} von {length}",
-  "games.walk.walk_of_calls_right_and": "Spaziergang: {good} von {length} Entscheidungen richtig, dazu eine Pipi-Pause unterwegs.",
+  "games.walk.walk_of_calls_right_and": {
+    "one": "Spaziergang: {good} von {count} Entscheidung richtig, dazu eine Pipi-Pause unterwegs.",
+    "other": "Spaziergang: {good} von {count} Entscheidungen richtig, dazu eine Pipi-Pause unterwegs."
+  },
   "games.walk.play_40_toilet_done": "Spiel +40 · Pipi erledigt",
   "handover.handed_over_to_s_phone": "An das Handy von {to} übergeben.",
   "handover.your_turn_with_the_puppy": "{brand}: Du bist mit dem Welpen dran",
@@ -844,7 +859,10 @@
   },
   "trial.live-view.nothing_chewed": "nichts angeknabbert",
   "trial.live-view.spent": "{sleep} {v1}, {v2}. {spent} ausgegeben.",
-  "trial.live-view.min": "{v1} Min.",
+  "trial.live-view.min": {
+    "one": "{count} Min.",
+    "other": "{count} Min."
+  },
   "trial.live-view.night_toilet_trip_some_time": "Pipi-Runde in der Nacht, irgendwann vor 3:00 Uhr",
   "trial.live-view.20_min": "20 Min.",
   "trial.live-view.live_trial": "Live-Probelauf",
@@ -1007,7 +1025,10 @@
   "trial.view.clip_on_the_lead": "Leine anleinen",
   "trial.view.slow_gives_you_more_time": "„Langsam“ gibt dir mehr Zeit für jede Entscheidung.",
   "trial.view.home_again": "Wieder zu Hause",
-  "trial.view.of_calls_right": "{good} von {length} Entscheidungen richtig.",
+  "trial.view.of_calls_right": {
+    "one": "{good} von {count} Entscheidung richtig.",
+    "other": "{good} von {count} Entscheidungen richtig."
+  },
   "trial.view.a_calm_well_read_walk": "Ein ruhiger Spaziergang, auf dem du deinen Hund gut gelesen hast.",
   "trial.view.short_calm_walks_with_plenty": "Für einen jungen Welpen sind kurze, ruhige Spaziergänge mit viel Schnüffeln besser als lange Märsche.",
   "trial.view.back_home": "Zurück nach Hause",
@@ -1031,9 +1052,8 @@
   "trial.view.three_puppy_days_in_a": "Drei Welpentage in ein paar Minuten. Du kannst jederzeit pausieren oder das Tempo ändern.",
   "trial.view.live_trial": "Live-Probelauf",
   "trial.view.the_same_puppy_on_the": "Derselbe Welpe in Echtzeit, 3 oder 7 Tage und Nächte lang, mit Erinnerungen.",
-  "trial.view.seven": "Sieben",
-  "trial.view.three": "Drei",
-  "trial.view.days_with_a_puppy": "{v1} Tage mit einem Welpen ({name})",
+  "trial.view.three_days_with_a_puppy": "Drei Tage mit einem Welpen ({name})",
+  "trial.view.seven_days_with_a_puppy": "Sieben Tage mit einem Welpen ({name})",
   "trial.view.keep_its_five_needs_met": "Erfüll seine fünf Bedürfnisse, indem du Napf, Leine, Ball und den Rest auf den Welpen ziehst. Kümmere dich um das, was passiert, und behalte die Kostenübersicht im Blick. Tippe den Welpen an, um ihn zu streicheln.",
   "trial.view.speed": "Tempo",
   "trial.view.at_speed_one_puppy_hour": "Bei Tempo „{v1}“ dauert eine Welpenstunde etwa {v2} Sekunden. Du kannst es jederzeit ändern oder pausieren.",
@@ -1051,7 +1071,8 @@
   "trial.view.pick_another_breed_and_run": "Wähl eine andere Rasse und mach den Probelauf nochmal.",
   "trial.view.deciding_not_yet_is_a": "„Noch nicht“ zu entscheiden ist ein gutes Ergebnis. Genau für diese Entscheidung gibt es den Probelauf.",
   "trial.view.trial_complete": "Probelauf abgeschlossen",
-  "trial.view.days_with_a": "{span} Tage mit einem Welpen ({name})",
+  "trial.view.three_days_with_a": "Drei Tage mit einem Welpen ({name})",
+  "trial.view.seven_days_with_a": "Sieben Tage mit einem Welpen ({name})",
   "trial.view.a_live_trial_on_the": ". Ein Live-Probelauf in Echtzeit.",
   "trial.view.needs_met_for_of_waking": "Bedürfnisse in {care} % der Wachzeit erfüllt{v1}",
   "trial.view.moments_answered_on_time": "Pünktlich erledigte Momente",
@@ -1066,7 +1087,8 @@
   "trial.view.things_chewed": "Angeknabberte Sachen",
   "trial.view.hazards_handled_well": "Gefahren gut gelöst",
   "trial.view.of_3": "{hazOk} von {v1}",
-  "trial.view.what_days_cost": "Was {v1} Tage gekostet haben",
+  "trial.view.what_three_days_cost": "Was drei Tage gekostet haben",
+  "trial.view.what_seven_days_cost": "Was sieben Tage gekostet haben",
   "trial.view.you_took_insurance": "Du hast eine Versicherung abgeschlossen.",
   "trial.view.you_had_no_insurance": "Du hattest keine Versicherung.",
   "trial.view.illustrative_figures": "Beispielwerte. {v1}",

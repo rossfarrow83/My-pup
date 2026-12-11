@@ -250,6 +250,9 @@ const playSimQuickTrial = require('./lib/sim');
   const form = (k, n) => DE_STR[k][n === 1 ? 'one' : 'other'];
   check(pl[0][0] === form('trial.live-view.accidents', 1).replace('{count}', 1) && pl[1][0] === form('trial.live-view.accidents', 2).replace('{count}', 2) && pl[2][0] === form('trial.live-view.accidents', 0).replace('{count}', 0), 'plural wording: 1 takes "one", 0 and 2 take "other"', pl.map((x) => x[0]));
   check(pl[0][2] !== pl[1][2] && !/\{count\}/.test(pl.flat().join()), 'whole-sentence plurals have no leftover placeholders', pl.map((x) => x[2]));
+  /* Counts that used to be built from a number word ("Drei" mid-sentence kept its capital) are whole sentences now. */
+  const days = await p.evaluate(() => [t('trial.view.what_three_days_cost'), t('trial.view.of_calls_right', { good: 4, count: 6 }), t('trial.view.of_calls_right', { good: 1, count: 1 })]);
+  check(days[0] === 'Was drei Tage gekostet haben' && /von 6 Entscheidungen/.test(days[1]) && /von 1 Entscheidung richtig/.test(days[2]), 'counted wording: "drei" lower case mid-sentence; one and other forms for decisions', days);
   const money = await p.evaluate(() => ['de-ni', 'at', 'ch-zh'].map((pl) => { setPlace(pl); const r = [formatMoney(1234.5), formatNumber(1234.5), formatDate(Date.UTC(2027, 2, 14), { day: 'numeric', month: 'long', year: 'numeric' }), LOCALE.currency]; setPlace(S.nation); return r; }));
   const sp = (s) => s.replace(/[  ]/g, ' ');
   check(/^1\.234,50 €$/.test(sp(money[0][0])), 'Germany: money in € as 1.234,50 €', money[0]);

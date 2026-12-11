@@ -26,8 +26,14 @@
     "one": "And one more thing. See Me for your badges and skills.",
     "other": "And {count} more things. See Me for your badges and skills."
   },
-  "util.h_min": "{h} h {mi} min",
-  "util.min_s": "{mi} min {se} s",
+  "util.h_min": {
+    "one": "{h} h {mi} min",
+    "other": "{h} h {mi} min"
+  },
+  "util.min_s": {
+    "one": "{mi} min {se} s",
+    "other": "{mi} min {se} s"
+  },
   "account.save_your_progress_online": "Save your progress online",
   "account.optional_sign_in_with_your": "Optional. Sign in with your email to keep your progress if you change phone and to share a household. No password.",
   "account.emailed_sign_in_link": "We've emailed a sign-in link to <b>{email}</b>. Open it on this device, or type the code from the email.",
@@ -181,7 +187,10 @@
   "circles.full": "Full",
   "circles.join": "Join",
   "circles.cancelled": "Cancelled",
-  "circles.min_up_to_people": "{v1}, {duration_minutes} min · {venue}, {area} · up to {max_people} people",
+  "circles.min_up_to_people": {
+    "one": "{v1}, {count} min · {venue}, {area} · up to {max_people} people",
+    "other": "{v1}, {count} min · {venue}, {area} · up to {max_people} people"
+  },
   "circles.report_meet_up": "Report meet-up",
   "circles.block_organiser": "Block organiser",
   "circles.title": "Title",
@@ -299,11 +308,17 @@
   "games.sit.too_late_it_had_already": "Too late. It had already stood up, so the treat rewards standing up.",
   "games.sit.missed_watch_for_the_bottom": "Missed. Watch for the bottom touching the floor, then say “Yes!” straight away.",
   "games.sit.training_treats": "Training treats",
-  "games.sit.training_of_sits_marked_on": "Training: {hits} of {TR_REPS} sits marked on time.",
+  "games.sit.training_of_sits_marked_on": {
+    "one": "Training: {hits} of {count} sit marked on time.",
+    "other": "Training: {hits} of {count} sits marked on time."
+  },
   "games.sit.company_15_on_time": "Company +15 · {hits}/{TR_REPS} on time",
   "games.walk.lamp_post": "Lamp post",
   "games.walk.moment_of": "{v1} · moment {v2} of {length}",
-  "games.walk.walk_of_calls_right_and": "Walk: {good} of {length} calls right, and a toilet stop on the way.",
+  "games.walk.walk_of_calls_right_and": {
+    "one": "Walk: {good} of {count} call right, and a toilet stop on the way.",
+    "other": "Walk: {good} of {count} calls right, and a toilet stop on the way."
+  },
   "games.walk.play_40_toilet_done": "Play +40 · Toilet done",
   "handover.handed_over_to_s_phone": "Handed over to {to}’s phone.",
   "handover.your_turn_with_the_puppy": "{brand}: your turn with the puppy",
@@ -844,7 +859,10 @@
   },
   "trial.live-view.nothing_chewed": "nothing chewed",
   "trial.live-view.spent": "{sleep} {v1}, {v2}. {spent} spent.",
-  "trial.live-view.min": "{v1} min",
+  "trial.live-view.min": {
+    "one": "{count} min",
+    "other": "{count} min"
+  },
   "trial.live-view.night_toilet_trip_some_time": "Night toilet trip, some time before 03:00",
   "trial.live-view.20_min": "20 min",
   "trial.live-view.live_trial": "Live trial",
@@ -1007,7 +1025,10 @@
   "trial.view.clip_on_the_lead": "Clip on the lead",
   "trial.view.slow_gives_you_more_time": "Slow gives you more time for each call.",
   "trial.view.home_again": "Home again",
-  "trial.view.of_calls_right": "{good} of {length} calls right.",
+  "trial.view.of_calls_right": {
+    "one": "{good} of {count} call right.",
+    "other": "{good} of {count} calls right."
+  },
   "trial.view.a_calm_well_read_walk": "A calm, well-read walk.",
   "trial.view.short_calm_walks_with_plenty": "Short, calm walks with plenty of sniffing beat long marches for a young puppy.",
   "trial.view.back_home": "Back home",
@@ -1031,9 +1052,8 @@
   "trial.view.three_puppy_days_in_a": "Three puppy days in a few minutes. Pause or change the speed at any time.",
   "trial.view.live_trial": "Live trial",
   "trial.view.the_same_puppy_on_the": "The same puppy on the real clock, for 3 or 7 days and nights, with reminders.",
-  "trial.view.seven": "Seven",
-  "trial.view.three": "Three",
-  "trial.view.days_with_a_puppy": "{v1} days with a {name} puppy",
+  "trial.view.three_days_with_a_puppy": "Three days with a {name} puppy",
+  "trial.view.seven_days_with_a_puppy": "Seven days with a {name} puppy",
   "trial.view.keep_its_five_needs_met": "Keep its five needs met by dragging the bowl, lead, ball and the rest onto the puppy. Deal with what comes up, and watch the cost ledger. Tap the puppy to stroke it.",
   "trial.view.speed": "Speed",
   "trial.view.at_speed_one_puppy_hour": "At {v1} speed, one puppy hour takes about {v2} seconds. You can change it or pause at any time.",
@@ -1051,7 +1071,8 @@
   "trial.view.pick_another_breed_and_run": "Pick another breed and run the trial again.",
   "trial.view.deciding_not_yet_is_a": "Deciding not yet is a good result. It is the decision this trial exists to inform.",
   "trial.view.trial_complete": "Trial complete",
-  "trial.view.days_with_a": "{span} days with a {name}",
+  "trial.view.three_days_with_a": "Three days with a {name}",
+  "trial.view.seven_days_with_a": "Seven days with a {name}",
   "trial.view.a_live_trial_on_the": ". A live trial on the real clock.",
   "trial.view.needs_met_for_of_waking": "Needs met for {care}% of waking hours{v1}",
   "trial.view.moments_answered_on_time": "Moments answered on time",
@@ -1066,7 +1087,8 @@
   "trial.view.things_chewed": "Things chewed",
   "trial.view.hazards_handled_well": "Hazards handled well",
   "trial.view.of_3": "{hazOk} of {v1}",
-  "trial.view.what_days_cost": "What {v1} days cost",
+  "trial.view.what_three_days_cost": "What three days cost",
+  "trial.view.what_seven_days_cost": "What seven days cost",
   "trial.view.you_took_insurance": "You took insurance.",
   "trial.view.you_had_no_insurance": "You had no insurance.",
   "trial.view.illustrative_figures": "Illustrative figures. {v1}",

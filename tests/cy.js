@@ -114,6 +114,11 @@ async function audit(p, label) {
     }
     if (keys.length) { console.log('   plural samples:'); for (const k of keys.slice(0, 4)) console.log('   ', k, JSON.stringify(out[k].map(([n, , s]) => n + ': ' + s))); }
     check(!bad.length, `${keys.length} plural keys pick the Welsh form for 0, 1, 2, 3, 6, 7 and 11`, bad.slice(0, 5));
+    /* Counts that were numbers in a fixed sentence: the noun now mutates after 2 (munud > funud, diwrnod > ddiwrnod),
+       3 and 6 (penderfyniad > phenderfyniad), and the countdowns follow the minutes (welsh.md). */
+    const counted = await p.evaluate(() => ({ min2: TRI18n.t('trial.live-view.min', { count: 2 }), min20: TRI18n.t('trial.live-view.min', { count: 20 }), left: TR.left(150000), leftH: TR.left(2 * 3600000 + 2 * 60000), calls6: TRI18n.t('trial.view.of_calls_right', { good: 4, count: 6 }), calls2: TRI18n.t('trial.view.of_calls_right', { good: 1, count: 2 }), sits3: TRI18n.t('games.sit.training_of_sits_marked_on', { hits: 2, count: 3 }), circle: TRI18n.t('circles.min_up_to_people', { v1: 'Dydd Sadwrn', count: 2, venue: 'Parc', area: 'Caerdydd', max_people: 6 }), three: TRI18n.t('trial.view.three_days_with_a_puppy', { name: 'Labrador' }) }));
+    check(counted.min2 === '2 funud' && counted.min20 === '20 munud' && counted.left === '2 funud 30 eiliad' && counted.leftH === '2 awr 02 funud', 'Welsh counts: minutes mutate after 2, in the schedule and the countdowns', counted);
+    check(/4 o 6 phenderfyniad/.test(counted.calls6) && /1 o 2 benderfyniad/.test(counted.calls2) && /2 o 3 gwaith/.test(counted.sits3) && /2 funud/.test(counted.circle) && counted.three === 'Tri diwrnod yng nghwmni ci bach Labrador', 'Welsh counts: decisions, sits, circles and the trial\'s days read as whole Welsh phrases', counted);
     await p.context().close(); }
 
   /* Language: a Welsh browser gets Welsh on first visit, with html lang="cy"; the picker in Me switches both ways */
@@ -322,6 +327,8 @@ async function audit(p, label) {
     await p.evaluate(() => TR.go('learn')); await p.click('button[data-lesson="1"]'); await audit(p, 'kitten lesson 1 320');
     check(/Ymrwymiad hir|Ydy cath/.test(await p.locator('#view').innerText()), 'kitten lesson 1 opens in Welsh');
     console.log(`   kitten mode: "ci bach" (puppy) still in the interface wording ${ci} times on road, learn, trial and me`);
+    const kc = await p.evaluate(() => [TRI18n.t('cats.trial.n_days', { count: 2 }), TRI18n.t('cats.trial.n_days', { count: 7 }), TRI18n.t('cats.trial.title_days_7'), TRI18n.t('cats.trial.min', { count: 45 })]);
+    check(kc[0] === '2 ddiwrnod' && kc[1] === '7 diwrnod' && kc[2] === 'Saith diwrnod cath fach' && kc[3] === '45 mun', 'kitten course in Welsh: day counts and titles are plural keys and whole phrases', kc);
     await p.context().close(); }
 
   /* The puppy simulation in Welsh (sim2, the default trial): its wording comes from content/cy/sim/ and strings-sim.json */

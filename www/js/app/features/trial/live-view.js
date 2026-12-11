@@ -22,7 +22,7 @@ export function sumHtml(s) {
 /* ---------- Live trial views ---------- */
 export function scheduleHtml(Q) {
   const rows = MOMENTS.filter((M) => M.at).map((M) => { const a = M.at(Q); return [a[0] % 24 * 60 + a[1], pad2(a[0] % 24) + ":" + pad2(a[1]), M.label, M.win]; }).sort((a, b) => a[0] - b[0]);
-  return `<ul class="sched">${rows.map((r) => `<li><span class="tm">${r[1]}</span><span class="lb">${esc(r[2])}</span><span class="small">${t("trial.live-view.min", { v1: r[3] })}</span></li>`).join("")}<li><span class="tm">02:00</span><span class="lb">${t("trial.live-view.night_toilet_trip_some_time")}</span><span class="small">${t("trial.live-view.20_min")}</span></li></ul>`;
+  return `<ul class="sched">${rows.map((r) => `<li><span class="tm">${r[1]}</span><span class="lb">${esc(r[2])}</span><span class="small">${t("trial.live-view.min", { count: r[3] })}</span></li>`).join("")}<li><span class="tm">02:00</span><span class="lb">${t("trial.live-view.night_toilet_trip_some_time")}</span><span class="small">${t("trial.live-view.20_min")}</span></li></ul>`;
 }
 export function liveSetupHtml() {
   const LS = S.liveSetup, opt = (v, lab, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${lab}</option>`;

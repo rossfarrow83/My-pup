@@ -20,7 +20,7 @@ export const MIN = 60000;
 export const HOUR = 3600000;
 export const hm = (ms) => { const d = new Date(ms); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); };
 export const longDate = (ms) => formatDate(ms, { weekday: "long", day: "numeric", month: "long" });
-export const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60; return h ? t("util.h_min", { h, mi: pad2(mi) }) : mi ? t("util.min_s", { mi, se: pad2(se) }) : se + " s"; };
+export const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60; return h ? t("util.h_min", { h, mi: pad2(mi), count: mi }) : mi ? t("util.min_s", { mi, count: mi, se: pad2(se) }) : se + " s"; };
 export const fmtDur = (s) => { s = Math.round(+s || 0); return Math.floor(s / 60) + ":" + pad2(s % 60); };
 export const addDays = (ymdStr, n) => { const [y, m, d] = ymdStr.split("-").map(Number); return ymd(new Date(y, m - 1, d + n)); };
 
