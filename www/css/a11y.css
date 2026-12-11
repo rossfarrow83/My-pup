@@ -1,0 +1,6 @@
+/* Accessibility (WCAG 2.2 AA): small fixes on top of the area stylesheets. See docs/accessibility.md. */
+/* Speech bubbles over the puppy and kitten repeat what the meters and the coach text already say, so they are drawn
+   from data-say and hidden from screen readers; the button keeps its own name (2.5.3 Label in Name). */
+.bubble[data-say]::after { content: attr(data-say); }
+/* "Through your puppy's eyes" sits on the soft green card: a darker green keeps the small kicker at 4.5:1 (1.4.3). */
+.dcard.eyes .kicker { color: #17663F; color: color-mix(in srgb, var(--green) 78%, var(--ink)); }
