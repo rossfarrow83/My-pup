@@ -334,6 +334,8 @@ select test.ok((select j -> 'account' ->> 'email' = 'bob@example.com' and j -> '
                   and jsonb_array_length(j -> 'certificates') = 1 and jsonb_array_length(j -> 'waitlist') = 1 and jsonb_array_length(j -> 'meetups_joined') = 1
                   and jsonb_array_length(j -> 'reports_made') = 1 and jsonb_array_length(j -> 'concerns_submitted') = 1 and jsonb_array_length(j -> 'entitlements') = 2 from sar),
   'the data export holds the account, progress, certificates, waitlist, meet-ups, reports, concerns and passes');
+select test.ok((select j ? 'emails' and j ? 'insurance' from sar), 'the data export also holds the email and insurance sections (0008)');
+select test.ok((select (public.admin_waitlist(false) -> 0) ? 'confirmed_at'), 'the waitlist view shows when each address was confirmed');
 select test.as_user(:'MOD');
 select test.expect_error(format('select public.admin_export_user(%L, %L)', :'A', 'SAR'), 'not_admin', 'moderators cannot export data');
 select test.as_user(:'ADM');

@@ -88,7 +88,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Migrations 0001 to 0007 and every RLS check (community, payments, partners, admin, emails, insurer)
+      - name: Migrations 0001 to 0008 and every RLS check (community, payments, partners, admin, emails, insurer)
         run: bash supabase/tests/run.sh
 
   ask:

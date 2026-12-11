@@ -254,8 +254,8 @@ function vWaitlist() {
   return `<div class="row wrap"><h2 class="grow">Waitlist</h2><label class="choice"><input type="checkbox" id="w-consent" ${ST.consentOnly ? "checked" : ""}> Only people who agreed to marketing emails</label></div>
     <p class="small">The CSV holds only people who agreed to marketing, one row per email address, and is safe to open in a spreadsheet. Each download is recorded with its purpose.</p>${msgHtml()}
     ${rows === null ? `<p class="loading" role="status">Loading…</p>` : `<div class="acts"><button class="btn" data-act="w-csv">Download CSV (agreed to marketing)…</button><span class="small" id="w-count">${rows.length} sign-up(s) shown</span></div>
-      <table class="atable" id="w-table"><thead><tr><th scope="col">Email</th><th scope="col">First name</th><th scope="col">Place</th><th scope="col">Getting a dog</th><th scope="col">Marketing</th><th scope="col">Signed up</th></tr></thead>
-      <tbody>${rows.map((w) => `<tr><td>${esc(w.email)}</td><td>${esc(w.first_name || "")}</td><td>${esc(w.nation || "")}</td><td>${esc(w.plans_when || "")}</td><td>${w.marketing_consent ? "Yes" : "No"}</td><td>${esc(day(w.created_at))}</td></tr>`).join("") || `<tr><td colspan="6">Nobody yet</td></tr>`}</tbody></table>`}`;
+      <table class="atable" id="w-table"><thead><tr><th scope="col">Email</th><th scope="col">First name</th><th scope="col">Place</th><th scope="col">Getting a dog</th><th scope="col">Marketing</th><th scope="col">Email confirmed</th><th scope="col">Signed up</th></tr></thead>
+      <tbody>${rows.map((w) => `<tr><td>${esc(w.email)}</td><td>${esc(w.first_name || "")}</td><td>${esc(w.nation || "")}</td><td>${esc(w.plans_when || "")}</td><td>${w.marketing_consent ? "Yes" : "No"}</td><td>${w.confirmed_at ? esc(day(w.confirmed_at)) : "Not yet"}</td><td>${esc(day(w.created_at))}</td></tr>`).join("") || `<tr><td colspan="7">Nobody yet</td></tr>`}</tbody></table>`}`;
 }
 function vAudit() {
   const items = ST.audit;
