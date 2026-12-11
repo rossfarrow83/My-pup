@@ -4,9 +4,9 @@ import { render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { esc, focusView, fx } from "../../core/ui.js";
 import { addDays, shuffle, today, track } from "../../core/util.js";
-import { LESSONS } from "./lessons.js";
 import { LSK, QSK, SK_NAMES } from "../skills.js";
 import { bankQ } from "../test/theory.js";
+import { LESSONS } from "./lessons.js";
 
 export const REVIEW_GAPS = [1, 3, 7];
 

@@ -1,12 +1,12 @@
 /* The road to your P-plate: ten stops built from things that exist elsewhere in the app, and the Next step button. */
+import { onContent } from "../core/content.js";
 import { flipHtml } from "../core/mark.js";
-import { onAfterRender, onBoot, registerClick, registerView } from "../core/registry.js";
+import { ROAD_ITEMS, ROAD_STOPS, onAfterRender, onBoot, registerClick, registerView } from "../core/registry.js";
 import { go } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, ICON_TICK, RM, esc } from "../core/ui.js";
 import { certReady } from "./certificate.js";
 import { dailyHtml } from "./daily.js";
-import { MODULES } from "./learn/lessons.js";
 import { reviewCardHtml } from "./learn/review.js";
 import { localRoadCard } from "./local.js";
 import { placeHtml } from "./places.js";
@@ -15,34 +15,20 @@ import { Pname, ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { skillSumHtml } from "./skills.js";
 import { liveHomeHtml } from "./trial/live-view.js";
 
-/* Ten stops. Each item is something that already exists in the app; a stop is done when all its items are. */
-export const STOPS = [
-  { id: 1, t: "Choose your dog", d: "Seven questions about your life, then a shortlist of breeds whose needs you can meet. Two short lessons on timing and choosing well.", items: ["match", "l1", "l2"] },
-  { id: 2, t: "Bringing them home", d: "Where to get a puppy safely and legally, and the warning signs in an advert.", items: ["l3", "ad"] },
-  { id: 3, t: "Feeding and toilet", d: "What a puppy can and cannot eat, and the first toilet trip.", items: ["wee", "l6", "snack"] },
-  { id: 4, t: "Sleep and the first night", d: "The first nights, toilet training and teaching a puppy that being alone is safe.", items: ["l5"] },
-  { id: 5, t: "Play, training and walks", d: "How puppies learn, what a day needs, and two games: catch the sit and a short walk.", items: ["l8", "l10", "sit", "walk"] },
-  { id: 6, t: "Health and safety", d: "Vets and vaccines, reading your dog, when to phone the vet, and the long view.", items: ["l7", "l9", "l11", "l12"] },
-  { id: 7, t: "The law where you live", d: "Your legal duties as an owner, and the rules for where you live.", items: ["place", "l4"] },
-  { id: 8, t: "The trial", d: "Look after a simulated puppy: three fast days, or a live trial on the real clock.", items: ["trial"] },
-  { id: 9, t: "The test", d: "Three parts, modelled on the driving theory test: theory questions, spot the hazards, and reading your dog.", items: ["mc", "hz", "rd"] },
-  { id: 10, t: "Your P-plate", d: "Your prepared buyer record, to show a breeder or rescue.", items: ["cert"] }
-];
-export const ITEMS = {
-  match: { t: "Breed matcher", done: () => S.match.done && !!S.breed, attrs: 'data-go="match"' },
-  wee: { t: "First toilet trip", done: () => !!S.onboard.wee || S.best.toilets > 0 || (S.trial.st && S.trial.st.toilets > 0), attrs: 'data-act="intro"' },
-  ad: { t: "Spot the dodgy advert", done: () => !!S.ad.done, attrs: 'data-lesson="ad"' },
-  snack: { t: "Game: Safe to eat?", done: () => !!S.snack.done, attrs: 'data-lesson="snack"' },
-  sit: { t: "Game: Catch the sit", done: () => S.best.sit >= 0, attrs: 'data-act="gamesit"' },
-  walk: { t: "Game: A short walk", done: () => S.best.walk >= 0, attrs: 'data-act="gamewalk"' },
-  place: { t: "Where you live", done: () => !!S.road.place, attrs: 'data-stop="7"' },
-  trial: { t: "Quick or live trial", done: () => !!S.road.trialDone, attrs: 'data-go="trial"' },
-  mc: { t: "Test part 1: Theory questions", done: () => !!S.test.mc.passed, attrs: 'data-go="test"' },
-  hz: { t: "Test part 2: Spot the hazards", done: () => !!S.test.hz.passed, attrs: 'data-go="test"' },
-  rd: { t: "Test part 3: Reading your dog", done: () => !!S.test.rd.passed, attrs: 'data-go="test"' },
-  cert: { t: "Your prepared buyer record", done: () => certReady(), attrs: 'data-go="pass"' }
-};
-onBoot(() => MODULES.forEach((m, i) => { ITEMS["l" + (i + 1)] = { t: "Lesson: " + m, done: () => !!S.learn.done[i + 1], attrs: `data-lesson="${i + 1}"` }; }), 10);
+/* The ten stops (content/en/road.json), plus any a feature adds with registerRoadStop. Each item on a stop is a
+   road item that its feature registers with registerRoadItem(id, { done, attrs }); its title comes from road.json.
+   A stop is done when all its items are. */
+export const STOPS = [];
+let ROAD_WORDS = { items: [], roadItems: [] };
+onContent("road", (c) => { ROAD_WORDS = c; });
+export const ITEMS = {};
+onBoot(() => {
+  const titles = {}; for (const x of ROAD_WORDS.roadItems) titles[x.id] = x.title;
+  for (const [id, r] of Object.entries(ROAD_ITEMS)) ITEMS[id] = { t: r.title || titles[id] || id, done: r.done, attrs: r.attrs };
+  const stops = ROAD_WORDS.items.map((s) => ({ id: s.n, t: s.title, d: s.description, items: s.items.slice() }));
+  for (const s of ROAD_STOPS) stops.push({ id: s.n, t: s.title, d: s.description, items: s.items.slice() });
+  STOPS.push(...stops.sort((a, b) => a.id - b.id));
+}, 5);
 export function stopInfo(st) {
   const its = st.items.map((k) => Object.assign({ k }, ITEMS[k], { ok: !!ITEMS[k].done() }));
   const n = its.filter((x) => x.ok).length;

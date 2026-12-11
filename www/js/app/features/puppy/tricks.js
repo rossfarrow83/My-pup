@@ -1,18 +1,16 @@
 /* Tricks the puppy learns as skills level up. Tap the puppy to see one. */
+import { onContent } from "../../core/content.js";
 import { registerAction, registerClick } from "../../core/registry.js";
 import { $, fx } from "../../core/ui.js";
+import { LEVELS, SK_NAMES, skillLevel } from "../skills.js";
 import { dogBody } from "./drawing.js";
 import { Pname, pupDog } from "./growth.js";
 import { homeDogCls, homePose } from "./room.js";
-import { LEVELS, SK_NAMES, skillLevel } from "../skills.js";
 
-export const TRICKS = [
-  { id: "sit", t: "Sit", pose: "sit", sk: "play", lv: 1, say: "sits" },
-  { id: "down", t: "Down", pose: "down", sk: "play", lv: 2, say: "lies down" },
-  { id: "come", t: "Come", pose: "stand", sk: "law", lv: 1, say: "comes when called" },
-  { id: "paw", t: "Paw", pose: "paw", sk: "play", lv: 3, say: "gives a paw" },
-  { id: "settle", t: "Settle on a mat", pose: "lie", sk: "sleep", lv: 1, say: "settles on the mat" }
-];
+/* How each trick looks and when it unlocks (a skill level). Names and wording: content/en/puppy.json. */
+const TRICK_RULES = { sit: { pose: "sit", sk: "play", lv: 1 }, down: { pose: "down", sk: "play", lv: 2 }, come: { pose: "stand", sk: "law", lv: 1 }, paw: { pose: "paw", sk: "play", lv: 3 }, settle: { pose: "lie", sk: "sleep", lv: 1 } };
+export const TRICKS = [];
+onContent("puppy", (c) => { for (const x of c.tricks) if (TRICK_RULES[x.id]) TRICKS.push(Object.assign({ id: x.id, t: x.name }, TRICK_RULES[x.id], { say: x.say })); });
 export const trickOn = (tk) => skillLevel(tk.sk) >= tk.lv;
 export const trickNeed = (tk) => LEVELS[tk.lv].toLowerCase() + " in " + SK_NAMES[tk.sk];
 export let trickT = null, trickI = 0;

@@ -1,0 +1,301 @@
+{
+  "type": "skills",
+  "version": 1,
+  "about": "Six skills. Each goes bronze, silver and gold as its evidence is done (a third, two thirds, all). The check for each evidence id is registered in code (registerSkillSource).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Not started",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silver",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Toilet",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lesson: Home and first weeks",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Took your puppy out for its first wee",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Answered a toilet question right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Finished a trial with 6 or more toilet trips",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Finished a trial with no more than one accident",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Feeding",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Lesson: Food and dangers",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Played Safe to eat?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Safe to eat?: 9 or more right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "3 food questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Finished a trial with 6 or more meals given",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lesson: Home and first weeks",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Handled a night waking calmly in a trial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "Finished a trial without leaving the puppy to cry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-live",
+          "label": "Did the 2am trip in a live trial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Play and training",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Lesson: How your pet learns",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Lesson: Daily life",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Catch the sit: 2 or more on time",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "A short walk: 5 or more calls right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "3 training and behaviour questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Health and safety",
+      "evidence": [
+        {
+          "id": "lesson-7",
+          "label": "Lesson: Health basics",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-9",
+          "label": "Lesson: Reading your pet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Lesson: When something is wrong",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Passed Spot the hazards",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Passed Reading your dog",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "4 health and safety questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Lesson: Getting your pet safely and legally",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-4",
+          "label": "Lesson: The law and your duty of care",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Found every warning sign in the dodgy advert",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Passed the theory questions",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "4 law and buying questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

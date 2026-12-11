@@ -1,6 +1,7 @@
 /* Entry point: loads every module, wires the shared event listeners and starts the app.
    A new feature is one more import line below (in its own slot, so parallel branches do not touch the same
    lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md. */
+import { loadContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
 import { VIEWS, runHooks } from "./core/registry.js";
@@ -12,58 +13,92 @@ import { loadMedia } from "./features/learn/media.js";
 import { LOCAL, loadLocal } from "./features/local.js";
 import { liveResume } from "./features/trial/live.js";
 
-import * as debug from "./core/debug.js";
-import * as events from "./core/events.js";
-import * as format from "./core/format.js";
-import * as mark from "./core/mark.js";
-import * as pace from "./core/pace.js";
-import * as registry from "./core/registry.js";
-import * as router from "./core/router.js";
-import * as site from "./core/site.js";
-import * as state from "./core/state.js";
-import * as ui from "./core/ui.js";
-import * as util from "./core/util.js";
-import * as account from "./features/account.js";
-import * as badges from "./features/badges.js";
-import * as certificate from "./features/certificate.js";
-import * as circles from "./features/circles.js";
-import * as daily from "./features/daily.js";
-import * as gamesAdvert from "./features/games/advert.js";
-import * as gamesFood from "./features/games/food.js";
-import * as gamesSit from "./features/games/sit.js";
-import * as gamesWalk from "./features/games/walk.js";
-import * as handover from "./features/handover.js";
-import * as household from "./features/household.js";
-import * as learnCards from "./features/learn/cards.js";
-import * as learnLessons from "./features/learn/lessons.js";
-import * as learnMedia from "./features/learn/media.js";
-import * as learnPractice from "./features/learn/practice.js";
-import * as learnReview from "./features/learn/review.js";
-import * as learnTry from "./features/learn/try.js";
-import * as local from "./features/local.js";
-import * as match from "./features/match.js";
-import * as me from "./features/me.js";
-import * as onboarding from "./features/onboarding.js";
-import * as places from "./features/places.js";
-import * as progress from "./features/progress.js";
-import * as puppyAccessories from "./features/puppy/accessories.js";
-import * as puppyDrawing from "./features/puppy/drawing.js";
-import * as puppyGrowth from "./features/puppy/growth.js";
-import * as puppyRoom from "./features/puppy/room.js";
-import * as puppyTricks from "./features/puppy/tricks.js";
-import * as road from "./features/road.js";
-import * as share from "./features/share.js";
-import * as skills from "./features/skills.js";
-import * as testHazards from "./features/test/hazards.js";
-import * as testReading from "./features/test/reading.js";
-import * as testTheory from "./features/test/theory.js";
-import * as testView from "./features/test/view.js";
-import * as trialEvents from "./features/trial/events.js";
-import * as trialLiveView from "./features/trial/live-view.js";
-import * as trialLive from "./features/trial/live.js";
-import * as trialQuick from "./features/trial/quick.js";
-import * as trialReminders from "./features/trial/reminders.js";
-import * as trialView from "./features/trial/view.js";
+/* Every module, loaded in this order, and collected in M for the window.TR debug namespace (core/debug.js).
+   One line per module: a new feature adds one line in the slots further down. */
+const M = {};
+
+import * as brand from "./core/brand.js"; M.brand = brand;
+import * as content from "./core/content.js"; M.content = content;
+import * as debug from "./core/debug.js"; M.debug = debug;
+import * as events from "./core/events.js"; M.events = events;
+import * as flags from "./core/flags.js"; M.flags = flags;
+import * as format from "./core/format.js"; M.format = format;
+import * as i18n from "./core/i18n.js"; M.i18n = i18n;
+import * as mark from "./core/mark.js"; M.mark = mark;
+import * as pace from "./core/pace.js"; M.pace = pace;
+import * as registry from "./core/registry.js"; M.registry = registry;
+import * as router from "./core/router.js"; M.router = router;
+import * as site from "./core/site.js"; M.site = site;
+import * as state from "./core/state.js"; M.state = state;
+import * as ui from "./core/ui.js"; M.ui = ui;
+import * as util from "./core/util.js"; M.util = util;
+
+import * as account from "./features/account.js"; M.account = account;
+import * as badges from "./features/badges.js"; M.badges = badges;
+import * as certificate from "./features/certificate.js"; M.certificate = certificate;
+import * as circles from "./features/circles.js"; M.circles = circles;
+import * as daily from "./features/daily.js"; M.daily = daily;
+import * as gamesAdvert from "./features/games/advert.js"; M.gamesAdvert = gamesAdvert;
+import * as gamesFood from "./features/games/food.js"; M.gamesFood = gamesFood;
+import * as gamesSit from "./features/games/sit.js"; M.gamesSit = gamesSit;
+import * as gamesWalk from "./features/games/walk.js"; M.gamesWalk = gamesWalk;
+import * as handover from "./features/handover.js"; M.handover = handover;
+import * as household from "./features/household.js"; M.household = household;
+import * as learnCards from "./features/learn/cards.js"; M.learnCards = learnCards;
+import * as learnLessons from "./features/learn/lessons.js"; M.learnLessons = learnLessons;
+import * as learnMedia from "./features/learn/media.js"; M.learnMedia = learnMedia;
+import * as learnPractice from "./features/learn/practice.js"; M.learnPractice = learnPractice;
+import * as learnReview from "./features/learn/review.js"; M.learnReview = learnReview;
+import * as learnTry from "./features/learn/try.js"; M.learnTry = learnTry;
+import * as local from "./features/local.js"; M.local = local;
+import * as match from "./features/match.js"; M.match = match;
+import * as me from "./features/me.js"; M.me = me;
+import * as onboarding from "./features/onboarding.js"; M.onboarding = onboarding;
+import * as places from "./features/places.js"; M.places = places;
+import * as progress from "./features/progress.js"; M.progress = progress;
+import * as puppyAccessories from "./features/puppy/accessories.js"; M.puppyAccessories = puppyAccessories;
+import * as puppyDrawing from "./features/puppy/drawing.js"; M.puppyDrawing = puppyDrawing;
+import * as puppyGrowth from "./features/puppy/growth.js"; M.puppyGrowth = puppyGrowth;
+import * as puppyRoom from "./features/puppy/room.js"; M.puppyRoom = puppyRoom;
+import * as puppyTricks from "./features/puppy/tricks.js"; M.puppyTricks = puppyTricks;
+import * as road from "./features/road.js"; M.road = road;
+import * as share from "./features/share.js"; M.share = share;
+import * as skills from "./features/skills.js"; M.skills = skills;
+import * as testHazards from "./features/test/hazards.js"; M.testHazards = testHazards;
+import * as testReading from "./features/test/reading.js"; M.testReading = testReading;
+import * as testTheory from "./features/test/theory.js"; M.testTheory = testTheory;
+import * as testView from "./features/test/view.js"; M.testView = testView;
+import * as trialEvents from "./features/trial/events.js"; M.trialEvents = trialEvents;
+import * as trialLiveView from "./features/trial/live-view.js"; M.trialLiveView = trialLiveView;
+import * as trialLive from "./features/trial/live.js"; M.trialLive = trialLive;
+import * as trialQuick from "./features/trial/quick.js"; M.trialQuick = trialQuick;
+import * as trialReminders from "./features/trial/reminders.js"; M.trialReminders = trialReminders;
+import * as trialView from "./features/trial/view.js"; M.trialView = trialView;
+
+/* ---------- Slots for upcoming workstreams ----------
+   Each workstream adds its own import lines under its own heading, so parallel branches do not edit the same
+   lines. Keep a blank line either side of each group. See docs/ARCHITECTURE.md, "Parallel work". */
+
+/* payments */
+
+/* partner portal */
+
+/* content review */
+
+/* locales (German, Welsh) */
+
+/* cats */
+
+/* realtime households */
+
+/* moderation and admin */
+
+/* insurer hand-off */
+
+/* emails */
+
+/* accessibility */
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
@@ -103,11 +138,28 @@ function installPwa() {
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => { /* offline cache is optional */ }); });
 }
 
-exposeDebug({ debug, events, format, mark, pace, registry, router, site, state, ui, util, account, badges, certificate, circles, daily, gamesAdvert, gamesFood, gamesSit, gamesWalk, handover, household, learnCards, learnLessons, learnMedia, learnPractice, learnReview, learnTry, local, match, me, onboarding, places, progress, puppyAccessories, puppyDrawing, puppyGrowth, puppyRoom, puppyTricks, road, share, skills, testHazards, testReading, testTheory, testView, trialEvents, trialLiveView, trialLive, trialQuick, trialReminders, trialView });
-initState();
-installEvents();
-runHooks("boot");
-window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
+exposeDebug(M);
+/* Start-up: content first (core/content.js), then state, events and every feature's boot hook, then the first
+   render. window.TR.ready turns true once the app is on screen (the browser tests wait for it). */
+function boot() {
+  initState();
+  installEvents();
+  runHooks("boot");
+  window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+  window.TR.ready = true;
+}
+
+/* If the content files cannot be loaded (offline before the first visit was cached, or a broken deploy). This
+   wording is fixed here because the wording file may be what failed to load. */
+function loadFailed(err) {
+  console.error(err);
+  const v = document.getElementById("view");
+  v.innerHTML = '<div class="card"><h2>Could not load the course</h2><p>Check your connection and try again.</p><button class="btn" data-retry>Try again</button></div>';
+  v.querySelector("[data-retry]").addEventListener("click", () => location.reload());
+  window.TR.ready = "failed";
+}
+
 installPwa();
-if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
-if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+loadContent().then(boot, loadFailed);

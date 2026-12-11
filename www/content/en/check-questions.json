@@ -1,0 +1,367 @@
+{
+  "type": "check-questions",
+  "version": 1,
+  "about": "One check question per lesson card deck, two per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Puppy remembers).",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Which is the best reason to wait before getting a dog?",
+      "opts": [
+        "The dog would be alone all day with nobody arranged to visit",
+        "You have not chosen a name yet",
+        "You have never owned a dog before"
+      ],
+      "a": 0,
+      "why": "First-time owners can do well. A dog left alone all day cannot.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "PDSA’s minimum lifetime cost for a dog starts at about:",
+      "opts": [
+        "£600",
+        "£6,200",
+        "£62,000"
+      ],
+      "a": 1,
+      "why": "At least £6,200, rising to at least £18,800 depending on breed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "How much of the behaviour difference between individual dogs does breed explain?",
+      "opts": [
+        "About 9%",
+        "About 50%",
+        "About 90%"
+      ],
+      "a": 0,
+      "why": "About 9%, in a 2022 study published in Science.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Which question matters most for a puppy’s future health?",
+      "opts": [
+        "What colour will it be?",
+        "What health tests have both parents had?",
+        "How popular is the breed?"
+      ],
+      "a": 1,
+      "why": "Parental health tests are the best evidence you can ask for.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "A seller offers to meet you halfway in a car park to hand over the puppy. What do you do?",
+      "opts": [
+        "Agree, it saves a journey",
+        "Decline and ask to visit where the puppy was bred",
+        "Ask for a discount"
+      ],
+      "a": 1,
+      "why": "You need to see the puppy with its mother, where it was bred.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "How old must a puppy be before it leaves its mother?",
+      "opts": [
+        "At least 6 weeks",
+        "At least 8 weeks",
+        "At least 12 weeks"
+      ],
+      "a": 1,
+      "why": "Eight weeks is the legal minimum.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Your dog is microchipped. Does it still need a collar and tag in public?",
+      "opts": [
+        "No, the chip is enough",
+        "Yes, showing the owner’s name and address",
+        "Only when it is off the lead"
+      ],
+      "a": 1,
+      "why": "The collar and tag rule applies to microchipped dogs too.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Where can a dog be ‘dangerously out of control’ in law?",
+      "opts": [
+        "Only in public parks",
+        "Only on the street",
+        "Anywhere, including your own home"
+      ],
+      "a": 2,
+      "why": "The law applies everywhere, including private homes.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Your puppy has an accident on the carpet. What do you do?",
+      "opts": [
+        "Tell it off so it learns",
+        "Clean up calmly and take it out more often",
+        "Rub its nose in it"
+      ],
+      "a": 1,
+      "why": "Punishment teaches a puppy to hide when it needs to go. More trips outside is what works.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "When is a puppy most likely to need the toilet?",
+      "opts": [
+        "After waking, eating and playing",
+        "Only first thing in the morning",
+        "Only after a long walk"
+      ],
+      "a": 0,
+      "why": "Those three moments are the ones to plan around.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Which of these is safe to share with a dog?",
+      "opts": [
+        "A few raisins",
+        "A piece of carrot",
+        "Sugar-free chewing gum"
+      ],
+      "a": 1,
+      "why": "Raisins and xylitol are both toxic. Carrot is fine.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Your puppy has eaten chocolate and seems fine. What now?",
+      "opts": [
+        "Wait and watch for a day",
+        "Call your vet straight away",
+        "Give it water and a walk"
+      ],
+      "a": 1,
+      "why": "Call the vet without waiting for symptoms.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Who sets your puppy’s vaccination schedule?",
+      "opts": [
+        "The breeder",
+        "Your vet",
+        "An online forum"
+      ],
+      "a": 1,
+      "why": "Schedules depend on the puppy’s age, history and local disease risk.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "What is the best age to neuter a dog?",
+      "opts": [
+        "Six months for every dog",
+        "It depends on breed and sex, so ask your vet",
+        "It never matters"
+      ],
+      "a": 1,
+      "why": "Research on 35 breeds found the answer differs between them.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Which training method do UK veterinary bodies recommend?",
+      "opts": [
+        "Reward-based training",
+        "Shock collars",
+        "Showing the dog who is boss"
+      ],
+      "a": 0,
+      "why": "The British Veterinary Association recommends positive, reward-based methods.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "When is a puppy’s main socialisation window?",
+      "opts": [
+        "The first three months of life",
+        "Six to twelve months",
+        "After its first birthday"
+      ],
+      "a": 0,
+      "why": "Much of it has passed by the time the puppy comes home, so the first weeks matter.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "A dog yawns, licks its lips and turns its head away while being hugged. It is most likely:",
+      "opts": [
+        "Tired",
+        "Uncomfortable and asking for space",
+        "Enjoying the hug"
+      ],
+      "a": 1,
+      "why": "These are early signs of stress.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Most bites to children come from:",
+      "opts": [
+        "Stray dogs",
+        "A dog the child knows",
+        "Guard dogs"
+      ],
+      "a": 1,
+      "why": "About 80% in one English study came from familiar dogs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "You work eight-hour days away from home. What needs to be in place?",
+      "opts": [
+        "Nothing, dogs sleep all day",
+        "A walker, day care or someone at home to break up the day",
+        "A bigger crate"
+      ],
+      "a": 1,
+      "why": "About four hours is the most a dog should routinely be left.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "A good way to tire out a clever dog on a wet day:",
+      "opts": [
+        "Food puzzles and short training games",
+        "Leaving the television on",
+        "Skipping its dinner"
+      ],
+      "a": 0,
+      "why": "Mental work counts as exercise.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Your dog is retching without bringing anything up, and its belly looks swollen. What do you do?",
+      "opts": [
+        "Wait until morning",
+        "Phone the vet immediately",
+        "Offer it water"
+      ],
+      "a": 1,
+      "why": "This can be an emergency. Phone straight away.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Your normally friendly dog starts snapping when touched. What is the first step?",
+      "opts": [
+        "Tell it off",
+        "See the vet, because pain may be the cause",
+        "Rehome it"
+      ],
+      "a": 1,
+      "why": "Rule out pain before treating it as a training problem.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "You can no longer keep your dog. What is the responsible route?",
+      "opts": [
+        "Contact the breeder or a rescue",
+        "Give it to the first person who answers an advert",
+        "Leave it somewhere it will be found"
+      ],
+      "a": 0,
+      "why": "A breeder or rescue will check the next home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "What usually happens to a dog’s costs in old age?",
+      "opts": [
+        "They fall",
+        "They stay the same",
+        "They often rise"
+      ],
+      "a": 2,
+      "why": "Older dogs tend to need more vet care.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

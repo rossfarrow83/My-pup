@@ -33,6 +33,7 @@ async function test(name, fn) {
 async function open(config, viewport = VIEWPORTS[0], stubs = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
+  require('./lib/ready')(p);
   const log = { errors: [], calls: [], external: [] };
   p.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
   p.on('console', (m) => {
@@ -131,8 +132,8 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     const { p, ctx } = await open(FAKE);
     await p.goto(BASE + 'join.html');
     const opts = await p.$$eval('#nation option', (os) => os.map((o) => o.value + '=' + o.textContent));
-    const app = fs.readFileSync(path.join(ROOT, 'js/app/features/places.js'), 'utf8'); // the places now live in their own module
-    const juris = [...app.matchAll(/\{ id: "([^"]+)", name: "([^"]+)", region: "([^"]+)"/g)].map((m) => m[1] + '=' + m[2]);
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/places.json'), 'utf8')); // the app's places are content now
+    const juris = places.items.map((j) => j.id + '=' + j.name);
     assert.deepStrictEqual(opts.slice(1), juris);
     await ctx.close();
   });

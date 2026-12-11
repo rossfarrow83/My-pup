@@ -1,33 +1,22 @@
 /* Lessons as swipeable cards: idea cards, Through your puppy's eyes, one thing to try and a check question. */
+import { onContent } from "../../core/content.js";
 import { RENDER, onAfterRender, onBoot, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, RM, esc, fx } from "../../core/ui.js";
 import { shuffle, track } from "../../core/util.js";
+import { puppy } from "../puppy/drawing.js";
+import { pupDog } from "../puppy/growth.js";
 import { LESSONS, MODULES, lessonsDone } from "./lessons.js";
 import { videoHtml, videoWire } from "./media.js";
 import { noteAnswer } from "./review.js";
 import { TRY, tryHtml } from "./try.js";
-import { puppy } from "../puppy/drawing.js";
-import { pupDog } from "../puppy/growth.js";
 
 /* ---------- Lesson cards (draft for vet review) ----------
    Each lesson becomes about seven cards: its four idea cards, one "Through your puppy's eyes" card, one thing to try,
    and one check question. Wording comes from the lesson content above; nothing here adds new facts or figures. */
-export const EYES = {
-  1: { at: 1, mood: "needy", t: "I need someone every day: for company, for walks, and to let me out for the toilet. If I am left alone for hours, I do not know you are coming back. I get lonely and bored. If you cannot be there yet, waiting is kind to me too." },
-  2: { at: 2, mood: "happy", t: "My breed is only part of who I am. My parents, my first weeks and the way you treat me shape the dog I become. Come and meet me, and my mum if you can." },
-  3: { at: 1, mood: "happy", t: "Until I am at least eight weeks old, I need my mum and my brothers and sisters. Meeting me with her, where I was born, shows you how I have been cared for." },
-  4: { at: 2, mood: "happy", t: "I do not know about roads, or that I could get lost. My tag, my microchip and my lead are how people get me home safely while I am still learning." },
-  5: { at: 2, mood: "needy", t: "Last night was my first away from my mum. It was dark and new, and I could not hold my wee all night. When I cry, I need the toilet, or I need to know I am not alone. When I have an accident indoors, I am not being naughty: I do not know the rules yet. Calm trips outside, and praise when I go there, teach me." },
-  6: { at: 1, mood: "happy", t: "Chocolate and grapes smell good to me. I cannot tell that they could make me ill, so I will eat whatever I can reach. Please keep them, and your medicines, well out of my way." },
-  7: { at: 1, mood: "needy", t: "The vet’s is full of new smells and strangers. A calm voice and a treat help me feel brave. Those first checks and vaccines protect me while I am small." },
-  8: { at: 1, mood: "away", t: "Everything is new to me: the hoover, buses, hats, other dogs. If I meet them calmly, a little at a time, with treats and a way to back off, I learn the world is safe. If it is all too much, too fast, I can get frightened." },
-  9: { at: 2, mood: "hyper", t: "When I play, I use my mouth, just as I did with my brothers and sisters. When I get overtired and wound up, my nips get harder and I cannot stop. End the game calmly before that, and offer me a chew or a nap." },
-  10: { at: 2, mood: "needy", t: "I chew because it feels good and it is how I explore. If I am bored or lonely, I will find something to chew, and it might be your shoe. Give me chews and puzzles that are mine, and swap, do not shout, when I get it wrong." },
-  11: { at: 1, mood: "needy", t: "I cannot tell you when something hurts. I might eat less, move differently, or snap when you touch a sore spot. Those are my ways of telling you, so please notice, and take me to the vet." },
-  12: { at: 2, mood: "asleep", t: "When I am old I will slow down. I may need a softer bed, shorter walks and more patience. I will still want to be with you." }
-};
+export const EYES = {};
+onContent("lessons", (c) => { c.items.forEach((l) => { EYES[l.n] = { at: l.eyes.at, mood: l.eyes.mood, t: l.eyes.text }; }); });
 /* ---------- Lesson decks ---------- */
 export const CARD_MEDIA = {};
  /* card id -> video, filled from www/media/manifest.json */

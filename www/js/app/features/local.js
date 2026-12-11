@@ -1,4 +1,5 @@
 /* Local help: your area, official links, how to choose, partners. */
+import { onContent } from "../core/content.js";
 import { onBoot, registerAction, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -13,18 +14,10 @@ import { jur } from "./places.js";
    hidden while empty). The area someone types stays on this phone. It only leaves it as a search term in a link they tap,
    and only for sites where data/local-links.json names a confirmed search parameter. */
 export let LOCAL, PARTNERS = [], localFrom = "road";
-export const LOCAL_TYPES = [
-  ["vet", "Vets"], ["trainer", "Trainers and behaviourists"], ["class", "Classes and clubs"], ["test", "Dog-owner tests and courses"],
-  ["rescue", "Rescue and rehoming"], ["council", "Council, licences and strays"], ["insurance", "Insurance guidance"], ["breeder", "Finding a puppy responsibly"]
-];
+export const LOCAL_TYPES = [];
 export const PARTNER_TYPES = ["vet", "trainer", "class", "insurance", "rescue", "walker", "daycare", "groomer", "shop", "other"];
 /* What we ask of every partner (shown under "Why they're here" and in README.md). */
-export const PARTNER_CRITERIA = [
-  "Reward-based methods only. No shock, spray or prong collars, and no punishment-based training.",
-  "Registered professionals where a register exists, such as the RCVS for vets or the ABTC for trainers and behaviourists.",
-  "Good welfare standards, checked by us before listing and again every year.",
-  "Never breeders or puppy sellers."
-];
+export const PARTNER_CRITERIA = [];
 /* "EH6 4AB" -> "EH6". Mirrors area_key() in supabase/migrations/0002_community.sql, so the exact place is never kept. */
 export function areaKey(raw) {
   const v = String(raw == null ? "" : raw).slice(0, 60).toUpperCase().replace(/[^A-Z0-9ÄÖÜÉÈÊÀÂÎÔÛÇ' -]/g, " ").replace(/\s+/g, " ").trim();
@@ -129,13 +122,12 @@ export function localVetHtml() {
   if (L.vet) return `<p class="ok small" id="local-vet"><b>You've found a vet you'd use.</b> Register before your puppy comes home, and save the practice's out-of-hours number.</p>`;
   return `<div id="local-vet" class="stack" style="gap:6px"><button class="btn ghost" data-act="localvet" ${L.vetOpened ? "" : "disabled"}>I've found a vet I'd use</button><p class="small">${L.vetOpened ? "Found one? Mark it here." : "Open a vet finder above first."}</p></div>`;
 }
-export const CHOOSE = [
-  ["vet", "A vet", ["Register before the puppy comes home, and book a health check for the first week.", "Check the practice is on the official register (the finder above).", "Ask what happens out of hours, and save that number today.", "There is no NHS for pets. Ask about costs, and decide on insurance before the puppy comes home.", "Only a vet can diagnose and treat your dog."]],
-  ["trainer", "A trainer or behaviourist", ["Choose reward-based training. The British Veterinary Association recommends it.", "Walk away from shock collars, shouting or \"showing the dog who is boss\".", "For behaviour problems, look for someone registered with the Animal Behaviour and Training Council (in the UK).", "A sudden change in behaviour can be a sign of pain. See the vet first."]],
-  ["class", "A puppy class", ["Classes can start at seven to eight weeks, at least seven days after a first vaccine (American Veterinary Society of Animal Behavior). Ask your vet what is safe where you live.", "Look for small, calm classes that reward what the puppy gets right.", "Ask to watch a class before you book."]],
-  ["rescue", "A rescue", ["A good rescue asks about your home and your life. Checking you is a good sign.", "Ask what they know about the dog's health, history and behaviour.", "If it ever does not work out, go back to the rescue. Never pass a dog on through an advert."]],
-  ["breeder", "Breeder checks", ["See the puppy with its mother, where it was bred.", "The puppy should be at least eight weeks old and microchipped.", "Never pay before you have seen the puppy. Action Fraud gives this advice.", "Ask what health tests both parents have had.", "Use The Puppy Contract questions, and a contract.", "Warning signs: several breeds for sale, no mother to see, or a handover in a car park or at motorway services."]]
-];
+export const CHOOSE = [];
+onContent("local", (c) => {
+  LOCAL_TYPES.push(...c.linkTypes.map((x) => [x.id, x.label]));
+  PARTNER_CRITERIA.push(...c.partnerCriteria.map((x) => x.text));
+  CHOOSE.push(...c.choose.map((x) => [x.id, x.title, x.tips]));
+});
 export function localChooseHtml() {
   return `<div class="card" id="local-choose"><h3>How to choose</h3><p class="small">From the lessons in the app.</p>
     ${CHOOSE.map(([id, t, tips]) => `<details data-choose="${id}"><summary>${esc(t)}</summary><ul class="small rules-list">${tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>`;

@@ -1,0 +1,54 @@
+{
+  "about": "The brand, in one place. The app reads this at start-up (product name, tagline, site address, the mark's colours). Static copies (page titles, manifest, theme colours, css/brand.css, capacitor.config.json) are written from it by `npm run brand`; CI checks they match. See docs/ARCHITECTURE.md, Rebrand.",
+  "name": "Trial Run",
+  "title": "Puppy Trial Run",
+  "tagline": "Live with the dog before you get the dog.",
+  "description": "Live with the dog before you get the dog. A learner-owner course, puppy simulation and test.",
+  "siteUrl": "https://rossfarrow83.github.io/My-pup/",
+  "appId": "com.example.trialrun",
+  "colours": {
+    "light": {
+      "paper": "#E9EEE8",
+      "surface": "#FBFCFA",
+      "ink": "#17201B",
+      "muted": "#55635B",
+      "line": "#D3DCD5",
+      "green": "#1B7A4B",
+      "on-green": "#FFFFFF",
+      "green-soft": "#DDEFE4",
+      "red": "#C8202F",
+      "red-soft": "#FBE4E6",
+      "sun": "#F2C230"
+    },
+    "dark": {
+      "paper": "#0F1512",
+      "surface": "#19221D",
+      "ink": "#E9EFEA",
+      "muted": "#A3B1A8",
+      "line": "#2E3A33",
+      "green": "#4CC38A",
+      "on-green": "#0E1512",
+      "green-soft": "#17382A",
+      "red": "#FF6B78",
+      "red-soft": "#3D1C20",
+      "sun": "#F2C230"
+    }
+  },
+  "fonts": {
+    "display": "'Bricolage Grotesque', 'Trebuchet MS', sans-serif",
+    "body": "'Atkinson Hyperlegible', Verdana, sans-serif"
+  },
+  "mark": {
+    "about": "The mark: an L-plate that flips over to a P-plate. Paths are SVG path data in a 60 by 60 box (viewBox 3 5 60 60).",
+    "plate": "#FFFFFF",
+    "outline": "#17201B",
+    "learner": "#C8202F",
+    "passed": "#2F6B4F",
+    "paths": {
+      "box": "M16 8H50A10 10 0 0 1 60 18V52A10 10 0 0 1 50 62H16A10 10 0 0 1 6 52V18A10 10 0 0 1 16 8Z",
+      "learner": "M17 18H27V38H41V48H17Z",
+      "passed": "M21.5 19H32.38A11.2 11.2 0 0 1 32.38 41.4H32V51H21.5ZM32 27.4V33H32.38A2.8 2.8 0 0 0 32.38 27.4Z"
+    }
+  },
+  "notificationColour": "#1B7A4B"
+}

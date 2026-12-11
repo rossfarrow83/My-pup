@@ -1,11 +1,11 @@
 /* Views, tabs and the top bar: go(view), render(), and the view registry (core/registry.js). */
+import { localFrom, setLocalFrom } from "../features/local.js";
+import { breed } from "../features/match.js";
+import { allPassed } from "../features/test/view.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
 import { S, save } from "./state.js";
 import { $, esc, focusView } from "./ui.js";
-import { localFrom, setLocalFrom } from "../features/local.js";
-import { breed } from "../features/match.js";
-import { allPassed } from "../features/test/view.js";
 
 export const TAB_ICONS = {
   road: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22 C8 16 16 15 16 10 S10 4 10 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>`,

@@ -1,0 +1,75 @@
+/* Content: everything people read that is not interface wording (lessons, questions, breeds, places, badges...).
+   It lives in www/content/<locale>/<name>.json, and every item has a stable id and a review status:
+   "draft" | "in_review" | "approved", with "reviewer" and "reviewedAt" (all current content is "draft").
+
+   A module says which content it needs with onContent(name, fn). At start-up loadContent() fetches every file
+   asked for, plus strings.json (interface wording) and meta.json (locale details), and then calls each fn with
+   that file's data, in the order the modules registered. Items missing from a translation fall back to English
+   one by one (matched by id), so a partly translated locale still works.
+
+   The single-file build (scripts/build-single.mjs) puts all English content in window.TR_CONTENT and the brand
+   in window.TR_BRAND, so nothing is fetched there. */
+import { setBrand } from "./brand.js";
+import { FLAGS } from "./flags.js";
+import { chooseLocale, setStrings } from "./i18n.js";
+
+const NEEDS = [];
+export const CONTENT = {};
+export function onContent(name, fn) { NEEDS.push({ name, fn }); }
+
+export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
+
+/* Translation over English, item by item. Arrays of objects with ids merge by id (English order); other values
+   are taken from the translation when it has them. */
+export function overlay(en, loc) {
+  if (loc == null) return en;
+  if (Array.isArray(en)) {
+    if (!Array.isArray(loc)) return en;
+    if (en.every((x) => x && typeof x === "object" && "id" in x)) {
+      const byId = new Map(loc.filter((x) => x && typeof x === "object").map((x) => [x.id, x]));
+      return en.map((x) => overlay(x, byId.get(x.id)));
+    }
+    return loc.length === en.length ? loc : en;
+  }
+  if (en && typeof en === "object") {
+    if (!loc || typeof loc !== "object") return en;
+    const o = {};
+    for (const k of Object.keys(en)) o[k] = overlay(en[k], loc[k]);
+    return o;
+  }
+  return typeof loc === typeof en ? loc : en;
+}
+
+function savedLocale() {
+  try { const d = JSON.parse(localStorage.getItem("trialrun.v1") || "null"); return d && typeof d.locale === "string" ? d.locale : ""; } catch (e) { return ""; }
+}
+
+export async function loadContent() {
+  const inline = window.TR_CONTENT || null;
+  const locale = chooseLocale(savedLocale(), FLAGS.locales);
+  const getJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const get = (loc, name) => (inline ? Promise.resolve((inline[loc] && inline[loc][name]) || null) : getJson(`content/${loc}/${name}.json`));
+  const names = ["meta", "strings"].concat([...new Set(NEEDS.map((n) => n.name))]);
+  const [brand, en, loc] = await Promise.all([
+    inline ? Promise.resolve(window.TR_BRAND || null) : getJson("brand.json"),
+    Promise.all(names.map((n) => get("en", n))),
+    locale === "en" ? Promise.resolve([]) : Promise.all(names.map((n) => get(locale, n)))
+  ]);
+  const lost = names.filter((n, i) => !en[i]);
+  if (!brand || lost.length) throw new Error("Could not load " + (brand ? "" : "brand.json ") + lost.join(", "));
+  names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); });
+  setBrand(brand);
+  setStrings(CONTENT.strings, en[1], Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
+  for (const { name, fn } of NEEDS) fn(CONTENT[name]);
+  return CONTENT;
+}
+
+/* Deep copies of content items without the review fields, for code that keeps the old shapes. */
+const REVIEW_FIELDS = ["status", "reviewer", "reviewedAt"];
+export function plain(item) {
+  if (Array.isArray(item)) return item.map(plain);
+  if (!item || typeof item !== "object") return item;
+  const o = {};
+  for (const k of Object.keys(item)) if (!REVIEW_FIELDS.includes(k)) o[k] = plain(item[k]);
+  return o;
+}

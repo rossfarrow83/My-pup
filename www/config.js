@@ -15,5 +15,15 @@ window.TR_CONFIG = {
   posthogHost: "https://eu.i.posthog.com",
   sentryDsn: "",
   // Public address of the site, used in certificate QR codes and invite links.
-  siteUrl: "https://rossfarrow83.github.io/My-pup/"
+  siteUrl: "https://rossfarrow83.github.io/My-pup/",
+  // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
+  flags: {
+    payments: false,
+    partnerPortal: false,
+    reviewMode: false,
+    cats: false,
+    locales: ["en"],
+    realtime: false,
+    insurer: false
+  }
 };

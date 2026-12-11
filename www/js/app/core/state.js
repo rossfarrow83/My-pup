@@ -1,12 +1,14 @@
 /* Saved progress: the state object S, its defaults (DEF), saving, and loading older saves (migrate).
    New fields get a default in DEF(); old shapes are handled in migrate(). Other modules replace S with setS(). */
-import { PACE } from "./pace.js";
 import { RATES } from "../features/learn/media.js";
 import { JURIS } from "../features/places.js";
 import { bestFromTrial } from "../features/progress.js";
 import { LOOKS } from "../features/puppy/growth.js";
 import { MC_TOTAL } from "../features/test/theory.js";
 import { QUIET_FROM, QUIET_TO } from "../features/trial/live.js";
+import { FLAGS } from "./flags.js";
+import { LOCALE } from "./i18n.js";
+import { PACE } from "./pace.js";
 
 /* ---------- State ---------- */
 export const KEY = "trialrun.v1";
@@ -23,7 +25,9 @@ export const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false,
   qr: {}, review: {}, revCleared: 0, rev: null, skillLv: {}, skillSeeded: false, badges: {}, badgesSeeded: false, share: { withName: false, me: "" },
   media: { cur: null, pos: {}, rate: 1, tx: false },
   /* Local help: the area stays on this phone. vetOpened: opened a vet finder; vet: marked "I've found a vet I'd use"; circle: joined a prep circle. */
-  local: { area: "", vetOpened: false, vet: false, circle: false, conduct: "" } });
+  local: { area: "", vetOpened: false, vet: false, circle: false, conduct: "" },
+  /* Interface and content language (core/i18n.js): chosen at start-up from the saved choice or the browser. */
+  locale: LOCALE.id });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 export function merge(def, src) {
   if (src == null) return def;
@@ -69,6 +73,7 @@ export function migrate(d) {
   if (o.learn.open === "review" && !(o.rev && Array.isArray(o.rev.ids))) o.learn.open = null;
   for (const id in o.review) { const it = o.review[id]; if (!it || typeof it.due !== "string") delete o.review[id]; }
   { const L = o.local; if (typeof L.area !== "string") L.area = ""; L.area = L.area.slice(0, 40); for (const k of ["vetOpened", "vet", "circle"]) L[k] = L[k] === true; if (L.vet && !L.vetOpened) L.vetOpened = true; if (typeof L.conduct !== "string") L.conduct = ""; }
+  if (typeof o.locale !== "string" || !FLAGS.locales.includes(o.locale)) o.locale = LOCALE.id;
   o.ver = 2;
   return o;
 }

@@ -1,4 +1,5 @@
 /* The Me tab: puppy, plate, settings, start over. */
+import { onContent } from "../core/content.js";
 import { flipHtml } from "../core/mark.js";
 import { RENDER, onInput, registerAction, registerView } from "../core/registry.js";
 import { updateTop } from "../core/router.js";
@@ -20,7 +21,8 @@ import { skillBoardHtml } from "./skills.js";
 import { isLive } from "./trial/quick.js";
 import { liveCancel } from "./trial/reminders.js";
 
-export const COHORT = [["Asha", 310], ["Tom", 265], ["Leila", 240], ["Dev", 180], ["Maya", 150], ["Sam", 95], ["Ewa", 60]];
+export const COHORT = [];
+onContent("cohort", (c) => { COHORT.push(...c.items.map((x) => [x.name, x.points])); });
 
 /* ---------- Me ---------- */
 export function vMe() {

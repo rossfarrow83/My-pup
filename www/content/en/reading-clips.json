@@ -1,0 +1,134 @@
+{
+  "type": "reading-clips",
+  "version": 1,
+  "about": "Reading your dog: three short scenes. first is the frame with the first warning sign; f is the puppy's face; s names the sign shown in the review.",
+  "items": [
+    {
+      "id": "hug",
+      "title": "The hug",
+      "first": 2,
+      "after": "Calmly call the child away and give the puppy space. Teach children not to hug dogs.",
+      "frames": [
+        {
+          "c": "The puppy is chewing a toy on the rug.",
+          "f": "happy"
+        },
+        {
+          "c": "A child comes in and sits down on the sofa.",
+          "f": "happy"
+        },
+        {
+          "c": "The child gets down and puts both arms around the puppy. It turns its head away.",
+          "f": "away",
+          "s": "Turning the head away"
+        },
+        {
+          "c": "The puppy licks its lips, then yawns.",
+          "f": "lick",
+          "s": "Lip licking and yawning"
+        },
+        {
+          "c": "It goes stiff. You can see the whites of its eyes.",
+          "f": "whale",
+          "s": "Stiff body, whites of the eyes showing"
+        },
+        {
+          "c": "It growls.",
+          "f": "growl",
+          "s": "Growling"
+        },
+        {
+          "c": "It snaps at the child’s arm.",
+          "f": "growl",
+          "s": "Snap"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "food-bowl",
+      "title": "The food bowl",
+      "first": 2,
+      "after": "Back away and let the puppy eat in peace. Do not take the bowl away to make a point. If the guarding continues, ask a qualified behaviourist.",
+      "frames": [
+        {
+          "c": "The puppy is eating its dinner.",
+          "f": "happy"
+        },
+        {
+          "c": "You walk past on the far side of the room. It keeps eating at the same pace.",
+          "f": "happy"
+        },
+        {
+          "c": "You walk towards the bowl. The puppy starts eating faster.",
+          "f": "stiff",
+          "s": "Eating faster as you come closer"
+        },
+        {
+          "c": "It stops eating and freezes with its head over the bowl.",
+          "f": "stiff",
+          "s": "Freezing over the food"
+        },
+        {
+          "c": "It watches you from the corner of its eye.",
+          "f": "whale",
+          "s": "A hard sideways stare"
+        },
+        {
+          "c": "It growls.",
+          "f": "growl",
+          "s": "Growling"
+        },
+        {
+          "c": "You reach down and it snaps at your hand.",
+          "f": "growl",
+          "s": "Snap"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game",
+      "title": "The game",
+      "first": 2,
+      "after": "End the game calmly before it boils over, then offer a chew or a nap. Overtired, overexcited puppies bite harder.",
+      "frames": [
+        {
+          "c": "You are playing tug. The puppy’s body is loose and wiggly.",
+          "f": "happy"
+        },
+        {
+          "c": "It lets go, bows, and bounces back for more.",
+          "f": "happy"
+        },
+        {
+          "c": "The game speeds up. It starts grabbing your sleeve instead of the toy.",
+          "f": "hyper",
+          "s": "Grabbing clothes, not the toy"
+        },
+        {
+          "c": "It is jumping at you and the nips are getting harder.",
+          "f": "hyper",
+          "s": "Jumping up, harder nips"
+        },
+        {
+          "c": "It ignores the toy and cannot settle.",
+          "f": "hyper",
+          "s": "Too wound up to listen"
+        },
+        {
+          "c": "It bites down hard on your arm.",
+          "f": "growl",
+          "s": "Hard bite"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

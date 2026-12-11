@@ -48,3 +48,21 @@ export function onBoot(fn, order = 500) { add(HOOKS.boot, { fn, order }); }
 export function onBeforeRender(fn, order = 500) { add(HOOKS.before, { fn, order }); }
 export function onAfterRender(fn, order = 500) { add(HOOKS.after, { fn, order }); }
 export function runHooks(kind) { for (const h of HOOKS[kind]) h.fn(); }
+
+/* Road, badges and skills. Each is keyed by an id that also appears in content/en (road.json, badges.json,
+   skills.json), which holds the words; the code here holds only the rule.
+
+   Road items  registerRoadItem(id, { done, attrs, title })   one tick-box on a stop. done() -> boolean; attrs are
+                                                the button's data-* attributes that open it. title overrides
+                                                road.json's roadItems title (lessons use their lesson title).
+   Road stops  registerRoadStop({ n, title, description, items })   an extra stop; stops are shown in n order.
+   Badges      registerBadge(id, { ok, shown })  ok() -> earned; shown() -> whether it is on the shelf at all.
+   Skills      registerSkillSource(skill, id, fn)   one piece of evidence for a skill; fn() -> boolean. */
+export const ROAD_ITEMS = {};
+export function registerRoadItem(id, item) { ROAD_ITEMS[id] = item; }
+export const ROAD_STOPS = [];
+export function registerRoadStop(stop) { ROAD_STOPS.push(stop); }
+export const BADGE_RULES = {};
+export function registerBadge(id, rule) { BADGE_RULES[id] = rule; }
+export const SKILL_SOURCES = {};
+export function registerSkillSource(skill, id, fn) { (SKILL_SOURCES[skill] = SKILL_SOURCES[skill] || {})[id] = fn; }

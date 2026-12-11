@@ -4,8 +4,8 @@ import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { focusView } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
-import { noteAnswer } from "./review.js";
 import { bankQ, pool } from "../test/theory.js";
+import { noteAnswer } from "./review.js";
 
 export function pracNext() {
   const P = S.prac, qs = pool().filter((q) => q.id !== P.cur), fresh = qs.filter((q) => !P.right[q.id]), from = fresh.length ? fresh : qs;

@@ -16,6 +16,7 @@ const URL = 'http://localhost:5179/';
   const mk = async () => {
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
+    require('./lib/ready')(p);
     await p.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.3; } catch (e) { /* not the app */ } }));
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_|net::/.test(m.text())) errs.push('CONSOLE ' + m.text()); });

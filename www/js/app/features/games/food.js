@@ -1,22 +1,13 @@
 /* Safe to eat? Sort foods by tapping or swiping. */
-import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
+import { onContent, plain } from "../../core/content.js";
+import { RENDER, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc, fx } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
 
-export const SNACKS = [
-  { t: "Chocolate", safe: false, why: "It contains theobromine, which is toxic to dogs. Dark and baking chocolate are the most dangerous." },
-  { t: "Plain cooked chicken, no bones", safe: true, why: "Fine as a treat or a bland meal, without skin, seasoning or bones." },
-  { t: "Grapes and raisins", safe: false, why: "They can cause sudden kidney failure, even in small amounts." },
-  { t: "Carrot sticks", safe: true, why: "A low-calorie chew. Cut them small for a puppy." },
-  { t: "Sugar-free gum or sweets with xylitol", safe: false, why: "Xylitol causes a dangerous drop in blood sugar and can damage the liver." },
-  { t: "Blueberries", safe: true, why: "A safe treat in small amounts." },
-  { t: "Onions and garlic", safe: false, why: "They damage red blood cells, raw or cooked, including in gravy and stuffing." },
-  { t: "Apple slices, without the core or pips", safe: true, why: "Fine in small amounts once the core and pips are removed." },
-  { t: "Cooked bones", safe: false, why: "They splinter easily and can tear the gut or cause a blockage." },
-  { t: "Macadamia nuts", safe: false, why: "They can cause weakness, tremors and a high temperature." }
-];
+export const SNACKS = [];
+onContent("game-food", (c) => { SNACKS.push(...c.items.map((x) => { const o = plain(x); delete o.id; return o; })); });
 export function vSnack() {
   const K = S.snack; if (!K.order) { K.order = shuffle(SNACKS.map((x, i) => i)); K.i = 0; K.right = 0; K.picked = null; }
   if (K.i >= SNACKS.length) {
@@ -52,3 +43,6 @@ registerAction("snackagain", (d, b, e) => {
   S.snack.order = null; return RENDER;
 });
 onAfterRender(() => { if (S.view === "learn" && S.learn.open === "snack") snackDrag(); }, 51);
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("snack", { done: () => !!S.snack.done, attrs: 'data-lesson="snack"' });

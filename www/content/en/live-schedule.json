@@ -1,0 +1,149 @@
+{
+  "type": "live-schedule",
+  "version": 1,
+  "about": "The live trial's routine: the wording of each moment, and the four parts of the day that can be given to different people. Times and windows are in code (features/trial/live.js).",
+  "cover": [
+    {
+      "id": "morning",
+      "name": "Morning",
+      "what": "Wake-up toilet trip, breakfast and the trip after it",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "day",
+      "name": "Daytime",
+      "what": "Morning training, lunch, the trip after lunch and the walk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "evening",
+      "name": "Evening",
+      "what": "Dinner, the trip after it, evening training and the last trip before bed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "name": "Night",
+      "what": "The toilet trip in the night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "wake",
+      "label": "Morning toilet trip",
+      "what": "The puppy has just woken up and needs to go out straight away.",
+      "button": "Take the puppy out",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breakfast",
+      "label": "Breakfast",
+      "what": "The first of three small meals.",
+      "button": "Give breakfast",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterbreakfast",
+      "label": "Toilet trip after breakfast",
+      "what": "Puppies often need to go soon after eating.",
+      "button": "Take the puppy out",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train1",
+      "label": "Short training session",
+      "what": "A few minutes is enough. Little and often works best.",
+      "button": "Start training",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunch",
+      "label": "Lunch",
+      "what": "The second small meal.",
+      "button": "Give lunch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterlunch",
+      "label": "Toilet trip after lunch",
+      "what": "Out to the garden, with praise for going in the right place.",
+      "button": "Take the puppy out",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Short walk",
+      "what": "Keep it short, with time to sniff. Ask your vet where it is safe to go before vaccinations are finished.",
+      "button": "Clip on the lead",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "what": "The last meal of the day.",
+      "button": "Give dinner",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterdinner",
+      "label": "Toilet trip after dinner",
+      "what": "Puppies often need to go soon after eating.",
+      "button": "Take the puppy out",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train2",
+      "label": "Short training session",
+      "what": "A few minutes is enough. Stop while it is still fun.",
+      "button": "Start training",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "label": "Last toilet trip before bed",
+      "what": "One more trip out, then settle the puppy for the night.",
+      "button": "Take the puppy out",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "label": "Night toilet trip",
+      "what": "The puppy has woken and is crying. A young puppy cannot hold on all night.",
+      "button": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

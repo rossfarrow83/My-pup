@@ -1,20 +1,18 @@
 /* Collars, a bandana and a bed. Cosmetic, unlocked by stops on the road. Nothing is for sale. */
+import { onContent } from "../../core/content.js";
 import { registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
+import { stopsDone } from "../road.js";
 import { bedSvg } from "./drawing.js";
 import { ageText, pupWeeks } from "./growth.js";
-import { stopsDone } from "../road.js";
 
 /* Accessories are cosmetic and unlock with stops on the road. Nothing is for sale. */
-export const ACC = [
-  { id: "red", kind: "collar", t: "Red collar", c: "#C8202F", need: 0 },
-  { id: "green", kind: "collar", t: "Green collar", c: "#2F6B4F", need: 2 },
-  { id: "blue", kind: "collar", t: "Blue collar", c: "#2D5DA8", need: 4 },
-  { id: "bandana", kind: "bandana", t: "Yellow bandana", c: "#F2C230", need: 6 },
-  { id: "bed", kind: "bed", t: "A comfy bed", need: 8 }
-];
+/* What each accessory is and how many stops unlock it. Names: content/en/puppy.json. */
+const ACC_RULES = { red: { kind: "collar", c: "#C8202F", need: 0 }, green: { kind: "collar", c: "#2F6B4F", need: 2 }, blue: { kind: "collar", c: "#2D5DA8", need: 4 }, bandana: { kind: "bandana", c: "#F2C230", need: 6 }, bed: { kind: "bed", need: 8 } };
+export const ACC = [];
+onContent("puppy", (c) => { for (const x of c.accessories) { const r = ACC_RULES[x.id]; if (!r) continue; const a = { id: x.id, kind: r.kind, t: x.name }; if (r.c) a.c = r.c; a.need = r.need; ACC.push(a); } });
 export const accOn = (a) => stopsDone() >= a.need;
 export function meExtrasPup() {
   const P = S.pup, n = stopsDone();

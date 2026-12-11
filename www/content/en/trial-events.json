@@ -1,0 +1,249 @@
+{
+  "type": "trial-events",
+  "version": 1,
+  "about": "Decisions during a trial. text may hold {cost} (a monthly price) or {hours}. The two 3am events share the night options. When each event happens and what each option does is in code (features/trial/events.js).",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Take them out calmly for the toilet, then back to bed",
+      "result": "Calm and boring is the aim. Most puppies cannot last the night at first.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Ignore the crying",
+      "result": "The puppy needed the toilet and had no choice.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Get up and play",
+      "result": "Play teaches the puppy that waking you is fun. Expect more wakings.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Insurance",
+      "text": "A lifetime policy for this breed is quoted at {cost} a month.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Take the cover",
+          "result": "You are covered. Vet bills later in the trial will cost you the excess only.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Skip insurance for now",
+          "result": "No cover. You will pay any vet bill in full.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "You have to go out",
+      "text": "On a normal weekday you are out for {hours} hours.",
+      "hours": {
+        "2": "4 to 6",
+        "3": "more than 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Book a dog walker (£15)",
+          "result": "The walker breaks up the day. This cost repeats every working day.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Leave the puppy alone",
+          "result": "Left that long, a puppy will toilet indoors and may chew out of distress.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Chocolate on the coffee table",
+      "text": "Someone has left an open bar of chocolate within reach.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Move it out of reach now",
+          "result": "Hazard removed. Chocolate is toxic to dogs.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Leave it, it is only a little",
+          "result": "The puppy ate it. The right response is to call your vet straight away, which is what just happened.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "3am: the puppy is crying",
+      "text": "It is the first night. The puppy has woken up and is whining.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "First vet visit",
+      "text": "Health check and vaccination are due. Ask your vet about the vaccine schedule, parasite control and neutering for this breed.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Go to the appointment (£75)",
+          "result": "Done. The vet has the puppy on record, which matters when something goes wrong.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "A child wants a hug",
+      "text": "A visiting child goes to hug the puppy while it is eating.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Step in and move the child away",
+          "result": "Right call. Dogs need space when eating, and young children should never be left alone with any dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Let them, the puppy must get used to it",
+          "result": "This is how bites happen. In one English study about 80% of child bite injuries came from a dog the child knew.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "3am again",
+      "text": "The puppy is awake and whining.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "The coat is starting to mat",
+      "text": "This coat needs a professional groomer every six to eight weeks.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Book the groomer (£45)",
+          "result": "Booked. This cost repeats for the dog’s whole life.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Skip it this time",
+          "result": "Matted coats pull on the skin and hurt. Grooming is not optional for this coat.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Caught chewing a cable",
+      "text": "The puppy has found a phone charger cable.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Swap it for a chew toy and tidy the cables",
+          "result": "Swap, then remove the temptation. That teaches what is allowed.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Tell the puppy off loudly",
+          "result": "Telling off teaches fear, not what to chew instead. Swap and tidy.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Upset stomach",
+      "text": "The puppy has been sick twice. The vet wants to see it today.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Go to the vet",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "You paid the £90 excess. Without insurance the bill would have been £220.",
+      "resultUninsured": "You paid the full £220. With insurance it would have been the £90 excess.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

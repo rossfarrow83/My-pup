@@ -104,6 +104,7 @@ const LINK_STUB = { version: 1, checked: '2026-12-10', how_checked: 'Test list.'
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => r.fulfill({ contentType: 'text/html', body: '<p>outside page</p>' }));
     ctx.on('request', (r) => sent.push(r.url() + ' ' + (r.postData() || '')));
     const p = await ctx.newPage();
+    require('./lib/ready')(p);
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
     p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
     p.on('dialog', (d) => d.accept());

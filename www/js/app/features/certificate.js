@@ -1,6 +1,6 @@
 /* Your prepared buyer record (the Pass screen) and the handover checklist. */
 import { money } from "../core/format.js";
-import { onInput, registerAction, registerClick, registerView } from "../core/registry.js";
+import { onInput, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
@@ -48,3 +48,6 @@ registerAction("copy", (d, b, e) => {
 });
 registerView("pass", vPass);
 onInput("#owner-name", (el) => { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || "Your name"; save(); });
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("cert", { done: () => certReady(), attrs: 'data-go="pass"' });

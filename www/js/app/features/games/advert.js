@@ -1,19 +1,12 @@
 /* Spot the dodgy advert. */
-import { RENDER, registerAction, registerClick } from "../../core/registry.js";
+import { onContent, plain } from "../../core/content.js";
+import { RENDER, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 
-export const AD = [
-  { t: "Cockapoo puppies, ready to leave now at 6 weeks old.", flag: true, why: "A puppy must be at least eight weeks old before it leaves its mother." },
-  { t: "We also have Frenchies, Dachshunds and Pomeranians available.", flag: true, why: "Several breeds from one seller suggests a dealer or a puppy farm." },
-  { t: "Microchipped, and you get the registration paperwork.", flag: false, why: "This is a legal requirement, and a good sign when it is offered up front." },
-  { t: "Mum is not here to see, she is staying with my sister.", flag: true, why: "You should always see the puppy with its mother, where it was bred." },
-  { t: "Can deliver, or meet you at the motorway services.", flag: true, why: "Handing over away from the home hides where the puppy was bred." },
-  { t: "First vaccination done, and you get the vet’s record.", flag: false, why: "Ask to see the record, with the vet practice’s name on it." },
-  { t: "£200 deposit by bank transfer secures your pup today.", flag: true, why: "Never pay before you have seen the puppy. Action Fraud gives this advice." },
-  { t: "We will ask you some questions about your home.", flag: false, why: "A seller who vets buyers cares where the puppy goes." }
-];
+export const AD = [];
+onContent("game-advert", (c) => { AD.push(...c.items.map((x) => { const o = plain(x); delete o.id; return o; })); });
 export function vAd() {
   const A = S.ad, flags = AD.filter((l) => l.flag).length;
   let res = "";
@@ -36,3 +29,6 @@ registerAction("adretry", (d, b, e) => {
   const A = S.ad;
   A.checked = false; A.picked = []; return RENDER;
 });
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("ad", { done: () => !!S.ad.done, attrs: 'data-lesson="ad"' });

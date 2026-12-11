@@ -42,6 +42,7 @@ const STUB = `(function () {
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 } });
     if (stub) await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
     const p = await ctx.newPage();
+    require('./lib/ready')(p);
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
     p.on('dialog', (d) => d.accept());
     return p;

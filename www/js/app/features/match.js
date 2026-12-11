@@ -1,6 +1,7 @@
 /* Choose your dog: the breed matcher, costs and the shortlist. */
+import { onContent, plain } from "../core/content.js";
 import { money, pounds } from "../core/format.js";
-import { RENDER, registerAction, registerClick, registerView } from "../core/registry.js";
+import { RENDER, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, newTrial, save } from "../core/state.js";
 import { esc } from "../core/ui.js";
@@ -9,25 +10,10 @@ import { isLive } from "./trial/quick.js";
 import { liveCancel } from "./trial/reminders.js";
 
 /* ---------- Data (prototype content: draft, not yet vet-reviewed; costs illustrative) ---------- */
-export const BREEDS = [
-  { id: "lab", name: "Labrador Retriever", size: "L", ex: 4, groom: 2, health: 2, coat: "#E3C078", ear: "drop", note: "Large, strong and food-motivated. Needs around two hours of exercise a day as an adult and sheds heavily." },
-  { id: "cockapoo", name: "Cockapoo", size: "M", ex: 3, groom: 5, health: 2, coat: "#C9905A", ear: "drop", note: "A crossbreed, so coat, size and energy vary between puppies. Most need professional grooming every six to eight weeks." },
-  { id: "frenchie", name: "French Bulldog", size: "S", ex: 2, groom: 1, health: 5, coat: "#C8A27A", ear: "bat", note: "Flat-faced, with a high risk of breathing problems. Life expectancy at birth is 4.5 years, against 11.2 for all dogs (Royal Veterinary College, 2022)." },
-  { id: "collie", name: "Border Collie", size: "M", ex: 5, groom: 3, health: 2, coat: "#3A3A3A", ear: "rose", note: "Bred to work all day. Needs two hours or more of exercise plus daily mental work." },
-  { id: "greyhound", name: "Greyhound", size: "L", ex: 2, groom: 1, health: 2, coat: "#8E9AA6", ear: "rose", note: "Often available from rescues. Calm indoors and happy with two shorter walks, but has a strong instinct to chase." },
-  { id: "cavalier", name: "Cavalier King Charles Spaniel", size: "S", ex: 2, groom: 3, health: 4, coat: "#A65A2E", ear: "drop", note: "Gentle and small. Heart disease is common in the breed, so ask about heart testing of both parents." },
-  { id: "staffie", name: "Staffordshire Bull Terrier", size: "M", ex: 3, groom: 1, health: 2, coat: "#7A6857", ear: "rose", note: "Muscular and people-focused. Needs an hour or more a day and steady, reward-based training." },
-  { id: "dachshund", name: "Miniature Dachshund", size: "S", ex: 2, groom: 1, health: 4, coat: "#8A4B2A", ear: "drop", note: "Small with a long back. Back problems are common in the breed, so stairs and jumping need managing." }
-];
-export const QUESTIONS = [
-  { id: "alone", q: "On a typical weekday, how long would the dog be alone?", opts: ["Under 2 hours", "2 to 4 hours", "4 to 6 hours", "More than 6 hours"] },
-  { id: "ex", q: "How much exercise can you honestly give every day?", opts: ["About 30 minutes", "About an hour", "About two hours", "More than two hours"] },
-  { id: "home", q: "What is your home like?", opts: ["Flat, no garden", "Home with a small garden", "Home with a large garden"] },
-  { id: "groom", q: "How do you feel about grooming?", opts: ["Happy to brush daily and pay a groomer", "A weekly brush is fine", "As little as possible"] },
-  { id: "budget", q: "What can you spend on the dog each month?", opts: ["Under £80", "£80 to £150", "More than £150"] },
-  { id: "exp", q: "Have you had a dog before?", opts: ["This would be my first", "Yes, I have"] },
-  { id: "kids", q: "Are there children under 10 at home?", opts: ["Yes", "No"] }
-];
+export const BREEDS = [];
+onContent("breeds", (c) => { BREEDS.push(...c.items.map(plain)); });
+export const QUESTIONS = [];
+onContent("matcher", (c) => { QUESTIONS.push(...c.items.map(plain)); });
 export const breed = () => BREEDS.find((b) => b.id === S.breed) || null;
 
 /* ---------- Costs and matching (illustrative model) ---------- */
@@ -88,3 +74,6 @@ registerAction("mredo", (d, b, e) => {
   S.match.done = false; S.match.step = 0; return RENDER;
 });
 registerView("match", vMatch);
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("match", { done: () => S.match.done && !!S.breed, attrs: 'data-go="match"' });

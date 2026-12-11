@@ -1,0 +1,631 @@
+{
+  "type": "lessons",
+  "version": 1,
+  "about": "The twelve lessons. Each has idea cards and one \"Through your puppy's eyes\" card (shown after card number eyes.at). skill tags wrong answers for Puppy remembers.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Is now the right time?",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Time, every day",
+          "text": "A dog needs company, exercise and toilet breaks every day of its life, which averages about 11 years. Ask who will do that on a working day, in winter, and when you are ill.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Money",
+          "text": "PDSA puts the minimum lifetime cost of a dog at £6,200 to £18,800 depending on breed. Battersea estimates about £1,800 to £2,000 a year. In PDSA’s 2025 survey, more than two in five owners said a pet cost more than they expected.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Home and household",
+          "text": "Check your tenancy or lease first. In England, tenants have been able to ask in writing to keep a pet since May 2026, and a landlord cannot unreasonably refuse. Everyone in the household needs to want the dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Not yet is a good answer",
+          "text": "If the time or the money is not there this year, waiting is the responsible choice. This course counts that as a success.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "I need someone every day: for company, for walks, and to let me out for the toilet. If I am left alone for hours, I do not know you are coming back. I get lonely and bored. If you cannot be there yet, waiting is kind to me too.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Choosing well",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "What breed can tell you",
+          "text": "Adult size, coat and grooming load, typical lifespan, and the health problems a breed is prone to. These are well documented.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "What breed cannot tell you",
+          "text": "Personality. A 2022 study in Science found that breed explains only about 9% of the behaviour differences between individual dogs. Judge the dog in front of you, and meet its parents if you can.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Health over looks",
+          "text": "Flat-faced breeds carry a high risk of breathing problems. A Royal Veterinary College study put French Bulldog life expectancy at birth at 4.5 years, against about 11.2 for dogs overall.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Crossbreeds are not a shortcut",
+          "text": "A Royal Veterinary College study of 9,402 dogs found cockapoos, labradoodles and cavapoos no healthier, and no less healthy, than their parent breeds. Ask what health tests both parents have had.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "My breed is only part of who I am. My parents, my first weeks and the way you treat me shape the dog I become. Come and meet me, and my mum if you can.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Getting your pet safely and legally",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "See the puppy with its mother",
+          "text": "Visit the place where the puppy was bred and see it with its mother. In England, Lucy’s Law bans third-party sales of puppies under six months, so you buy from the breeder or adopt from a rescue.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Eight weeks and microchipped",
+          "text": "A puppy must be at least eight weeks old before it leaves its mother, and must be microchipped by that age.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Never pay before you have seen the puppy",
+          "text": "Action Fraud advises against paying a deposit before you have checked the animal is genuine. In a 2022 Kennel Club survey, 31% of puppy buyers paid before seeing their puppy.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Use a contract",
+          "text": "The Puppy Contract lists the questions a buyer should ask. In Scotland, buyer and seller have both signed a certificate on every dog transfer since March 2026.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Until I am at least eight weeks old, I need my mum and my brothers and sisters. Meeting me with her, where I was born, shows you how I have been cared for.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "The law and your duty of care",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Five welfare needs",
+          "text": "Under the Animal Welfare Act 2006 you must meet your dog’s needs: a suitable place to live, a suitable diet, to be able to behave normally, appropriate company, and protection from pain, suffering, injury and disease.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Identification",
+          "text": "A puppy must be microchipped by eight weeks old. In public, a dog must also wear a collar with the owner’s name and address on a tag, even if it is microchipped.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Under control",
+          "text": "It is an offence for a dog to be dangerously out of control anywhere, including in your own home. If a dog injures someone, the owner can go to prison for up to five years.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Out and about",
+          "text": "Clean up after your dog: councils issue fixed penalties, typically £100. Keep your dog on a lead near farm animals. Since March 2026 the fine for a dog attacking or worrying livestock in England and Wales is unlimited.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "I do not know about roads, or that I could get lost. My tag, my microchip and my lead are how people get me home safely while I am still learning.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Home and first weeks",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Before the puppy arrives",
+          "text": "Get down to puppy height and look around. Move medicines, cleaning products, cables and anything small enough to swallow. Set up a quiet bed or crate where nobody disturbs the puppy.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "The first nights",
+          "text": "Expect broken sleep. Most young puppies cannot hold on all night, so take them out calmly, keep it boring, and go straight back to bed.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Toilet training",
+          "text": "Take the puppy out after waking, after eating, after play, and about every hour in between. Praise it for going in the right place. Never punish an accident: clean up and go out more often.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Alone time is taught",
+          "text": "Build up time alone in small steps from the first week, starting with a few minutes. A puppy that is never left does not learn that being alone is safe.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Last night was my first away from my mum. It was dark and new, and I could not hold my wee all night. When I cry, I need the toilet, or I need to know I am not alone. When I have an accident indoors, I am not being naughty: I do not know the rules yet. Calm trips outside, and praise when I go there, teach me.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Food and dangers",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Foods that are toxic to dogs",
+          "text": "Chocolate, grapes and raisins, onions and garlic, macadamia nuts, and xylitol, a sweetener found in some sugar-free gum and peanut butter.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "If your dog eats one of them",
+          "text": "Call your vet straight away. Do not wait for symptoms to appear.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Human medicines",
+          "text": "Painkillers such as ibuprofen and paracetamol can poison a dog. Keep every medicine shut away, well above nose height.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Meals and water",
+          "text": "Puppies need several small meals a day. Follow the feeding plan from your breeder or vet, and keep fresh water down at all times.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Chocolate and grapes smell good to me. I cannot tell that they could make me ill, so I will eat whatever I can reach. Please keep them, and your medicines, well out of my way.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Health basics",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Register with a vet first",
+          "text": "Register before the puppy comes home and book a health check for the first week. Only a vet can legally diagnose and treat your dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Vaccination",
+          "text": "Puppy vaccines usually start at eight to nine weeks, with repeat doses until 16 weeks or older. In the UK most core vaccines are then boosted at least every three years, and leptospirosis every year. Your vet sets the schedule.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Neutering: it depends",
+          "text": "A study of 35 breeds found that the effect of neutering age on joint problems and some cancers differs by breed and sex. For most breeds the age made no difference; for some it did. Ask your vet about your breed.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Paying for care",
+          "text": "There is no NHS for pets. You pay every vet bill yourself or through insurance. Decide before the puppy comes home, and check what a policy covers and for how long.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "The vet’s is full of new smells and strangers. A calm voice and a treat help me feel brave. Those first checks and vaccines protect me while I am small.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "How your pet learns",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "The early window",
+          "text": "The first three months of life are the main socialisation window. Calm, pleasant first meetings with people, sounds, surfaces and other animals in this period help shape the adult dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Before vaccines are finished",
+          "text": "The American Veterinary Society of Animal Behavior says puppy classes can start at seven to eight weeks, at least seven days after a first vaccine. Some vets are more cautious, so ask yours what is safe where you live.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Reward what you want",
+          "text": "The British Veterinary Association recommends reward-based training and wants electric shock collars banned. Reward the behaviour you want. Prevent or ignore what you do not.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Adolescence",
+          "text": "From around six months many dogs seem to forget their training for a while. It is a normal stage. Keep sessions short and keep rewarding.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Everything is new to me: the hoover, buses, hats, other dogs. If I meet them calmly, a little at a time, with treats and a way to back off, I learn the world is safe. If it is all too much, too fast, I can get frightened.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Reading your pet",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Look at the whole dog",
+          "text": "A wagging tail does not always mean a friendly dog. Read the whole body: ears, eyes, mouth, weight and tail together.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Early warning signs",
+          "text": "Lip licking, yawning, turning the head away, showing the whites of the eyes, and going stiff or still. Each one means: give me space.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Children and dogs",
+          "text": "Never leave a young child alone with any dog. In one English emergency-department study, about 80% of child bite injuries came from a dog the child knew.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Never punish a growl",
+          "text": "A growl is a warning. Punish it and you may lose the warning but keep the fear. Remove the cause and get qualified help.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 2,
+        "mood": "hyper",
+        "text": "When I play, I use my mouth, just as I did with my brothers and sisters. When I get overtired and wound up, my nips get harder and I cannot stop. End the game calmly before that, and offer me a chew or a nap.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Daily life",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Exercise fits the dog",
+          "text": "Needs vary with breed, age and health. A working breed may need two hours or more a day. A young puppy needs short outings, not long hikes. Ask your vet what suits your puppy’s age.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Brains need work too",
+          "text": "Sniffing on walks, food puzzles, chew toys and short training sessions tire a dog out in a good way. A bored dog finds its own entertainment.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Being left",
+          "text": "UK dog charities advise against routinely leaving a dog alone for more than about four hours. If your working day is longer, arrange a walker, day care or a neighbour before the dog arrives.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Travel",
+          "text": "In a car, restrain your dog with a harness, crate or guard. To take a dog from Great Britain to the EU you need an Animal Health Certificate for each trip, a microchip and a valid rabies vaccination.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "I chew because it feels good and it is how I explore. If I am bored or lonely, I will find something to chew, and it might be your shoe. Give me chews and puzzles that are mine, and swap, do not shout, when I get it wrong.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "When something is wrong",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Know your dog’s normal",
+          "text": "Learn how your dog normally eats, drinks, moves, toilets and sleeps. A change in any of these is often the first sign of illness or pain.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Call the vet now",
+          "text": "Phone your vet straight away, day or night, if your dog is struggling to breathe, collapses, has a fit, retches with a swollen belly, is hit by a car, or eats something toxic. Save your practice’s out-of-hours number today.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "An app cannot diagnose",
+          "text": "Only a vet can diagnose and treat. Symptom checkers, forums and this course cannot. If you are worried, phone the practice.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Behaviour problems",
+          "text": "A sudden change in behaviour can be a sign of pain, so start with the vet. For behaviour help, look for a professional registered with the Animal Behaviour and Training Council.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "I cannot tell you when something hurts. I might eat less, move differently, or snap when you touch a sore spot. Those are my ways of telling you, so please notice, and take me to the vet.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "The long view",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "A dog’s whole life",
+          "text": "Dogs live about 11 years on average, and many live longer. Plan house moves, new jobs, babies and holidays with the dog in the picture.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Old age",
+          "text": "Older dogs slow down and often need more vet care, softer beds, shorter walks and more patience. Costs usually rise in the later years.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Saying goodbye",
+          "text": "At the end of a dog’s life your vet will help you judge its quality of life and decide when it is time. Thinking about this in advance makes the day less hard.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "If it does not work out",
+          "text": "If you can no longer keep your dog, go back to the breeder or contact a rescue. Never abandon a dog, and never pass it on through an advert to someone you have not checked.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "asleep",
+        "text": "When I am old I will slow down. I may need a softer bed, shorter walks and more patience. I will still want to be with you.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

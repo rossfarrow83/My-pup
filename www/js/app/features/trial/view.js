@@ -1,7 +1,7 @@
 /* The Trial screen: meters, ledger, room and the result. */
 import { money } from "../../core/format.js";
 import { pace, paceHtml } from "../../core/pace.js";
-import { onAfterRender, registerClick } from "../../core/registry.js";
+import { onAfterRender, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
@@ -123,3 +123,6 @@ registerClick((d) => d.dec, (d, b, e) => {
   S.trial.decision = d.dec; save(); return render();
 }, 210);
 onAfterRender(() => { if (S.view === "trial") updateLive(); }, 20);
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("trial", { done: () => !!S.road.trialDone, attrs: 'data-go="trial"' });

@@ -1,0 +1,136 @@
+{
+  "type": "puppy",
+  "version": 1,
+  "about": "The puppy: looks to choose from, suggested names, tricks it learns (say completes \"<name> ...\") and accessories. How tricks and accessories unlock is in code.",
+  "looks": [
+    {
+      "id": "golden",
+      "name": "Golden, floppy ears",
+      "coat": "#E3C078",
+      "ear": "drop",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "name": "Chocolate, floppy ears",
+      "coat": "#8A4B2A",
+      "ear": "drop",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bw",
+      "name": "Black and white, folded ears",
+      "coat": "#3A3A3A",
+      "ear": "rose",
+      "patch": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fawn",
+      "name": "Fawn, pointed ears",
+      "coat": "#C8A27A",
+      "ear": "bat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "names": [
+    "Biscuit",
+    "Pickle",
+    "Maple",
+    "Bramble",
+    "Olive",
+    "Pepper",
+    "Scout",
+    "Hazel",
+    "Juniper",
+    "Toffee"
+  ],
+  "tricks": [
+    {
+      "id": "sit",
+      "name": "Sit",
+      "say": "sits",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "down",
+      "name": "Down",
+      "say": "lies down",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "come",
+      "name": "Come",
+      "say": "comes when called",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paw",
+      "name": "Paw",
+      "say": "gives a paw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "settle",
+      "name": "Settle on a mat",
+      "say": "settles on the mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "accessories": [
+    {
+      "id": "red",
+      "name": "Red collar",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "green",
+      "name": "Green collar",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "blue",
+      "name": "Blue collar",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bandana",
+      "name": "Yellow bandana",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "name": "A comfy bed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

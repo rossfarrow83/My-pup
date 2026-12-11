@@ -4,9 +4,9 @@ import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { fmtDur } from "../../core/util.js";
+import { SK_NAMES } from "../skills.js";
 import { CARD_MEDIA } from "./cards.js";
 import { LESSONS } from "./lessons.js";
-import { SK_NAMES } from "../skills.js";
 
 /* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when the card is shown. */
 export function videoHtml(v) {

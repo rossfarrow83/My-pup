@@ -36,6 +36,7 @@ const NATIVE = () => {
     const ctx = await b.newContext(Object.assign({ viewport: { width: 400, height: 820 }, timezoneId: 'Europe/London', acceptDownloads: true }, opts || {}));
     if (init) await ctx.addInitScript(init);
     const p = await ctx.newPage();
+    require('./lib/ready')(p);
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
     p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|net::/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
     p.on('dialog', (d) => d.accept());

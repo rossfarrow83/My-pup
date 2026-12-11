@@ -1,38 +1,28 @@
 /* The thing to try on each lesson: sort, spot, order or feel. */
+import { onContent } from "../../core/content.js";
 import { RENDER, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, esc, fx } from "../../core/ui.js";
-import { openLesson } from "./cards.js";
-import { LESSONS } from "./lessons.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
+import { openLesson } from "./cards.js";
+import { LESSONS } from "./lessons.js";
 
 /* Things to try. sort: put each item in one of two groups. spot: tap every item that is a problem (pic = laid out as a room).
    order: tap the steps in order (items are listed in the right order here and shuffled on screen). feel: say what the puppy is feeling. */
-export const TRY = {
-  1: { kind: "sort", q: "Ready for a dog now, or better to wait?", bins: ["Ready", "Better to wait"], items: [["Someone is home, or a walker is booked, on working days", 0], ["The dog would be alone all day, with nobody to visit", 1], ["Your tenancy or lease allows a dog", 0], ["Not everyone at home wants a dog", 1], ["The money for food, insurance and vet bills is there", 0]],
-    why: "A dog needs time, money, a home that allows it and a household that wants it. If one of those is missing this year, waiting is the responsible choice." },
-  2: { kind: "sort", q: "What can a breed tell you?", bins: ["Breed can tell you", "Meet the dog to find out"], items: [["Adult size", 0], ["How much grooming the coat needs", 0], ["Health problems the breed is prone to", 0], ["Personality", 1], ["How this puppy reacts to you", 1]],
-    why: "Breed tells you about size, coat and health risks. It explains only about 9% of the behaviour differences between dogs, so judge the dog in front of you." },
-  3: { kind: "spot", q: "You are buying a puppy. Tap every warning sign.", items: [["The seller suggests meeting in a car park", 1, "You need to see the puppy where it was bred."], ["You see the puppy with its mother, where it was bred", 0, "This is the single best check."], ["The puppy is six weeks old", 1, "A puppy must be at least eight weeks old before it leaves its mother."], ["The seller wants a deposit before you have seen the puppy", 1, "Action Fraud advises against paying before you have seen the animal."], ["The puppy is microchipped", 0, "A legal requirement by eight weeks old."], ["The seller gives you a contract to read", 0, "A contract, such as The Puppy Contract, is a good sign."]] },
-  4: { kind: "sort", q: "Which of these does the law require?", bins: ["Required by law", "Not required"], items: [["A microchip by eight weeks old", 0], ["A collar and tag with your name and address, in public", 0], ["Keeping your dog under control, including at home", 0], ["Clearing up after your dog in public", 0], ["Walks off the lead every day", 1], ["Training classes", 1]],
-    why: "The microchip, the tag, keeping your dog under control and clearing up after it are legal duties. Off-lead walks and classes can be good for a dog, but the law does not require them." },
-  5: { kind: "order", q: "It is 3am and the puppy is crying. Put the night trip in order.", items: ["The puppy wakes and cries", "Take it outside, calmly and quietly", "Praise it for going in the right place", "Straight back to bed, with no play"],
-    why: "Most young puppies cannot hold on all night. A calm, boring trip out, then straight back to bed, teaches that night time is for sleeping." },
-  6: { kind: "spot", pic: true, q: "Tap everything in this kitchen that could hurt a puppy.", items: [["Chocolate bar", 1, "Chocolate is toxic to dogs.", 3, 6], ["Bowl of grapes", 1, "Grapes and raisins are toxic to dogs.", 35.5, 6], ["Carrot sticks", 0, "A safe snack, cut small.", 68, 6], ["Sugar-free gum", 1, "It may contain xylitol, which is toxic to dogs.", 3, 38], ["Ibuprofen on the table", 1, "Human painkillers can poison a dog.", 35.5, 38], ["Water bowl", 0, "Fresh water should always be down.", 68, 38], ["Onion on the board", 1, "Onions and garlic are toxic to dogs.", 3, 70], ["Chew toy", 0, "Something the puppy is allowed to chew.", 35.5, 70]] },
-  7: { kind: "order", q: "Put the first vet steps in order.", items: ["Register with a vet, before the puppy comes home", "First vaccine, at eight to nine weeks", "Repeat doses, until 16 weeks or older", "Boosters, on the schedule your vet sets"],
-    why: "Register first, then follow your vet’s vaccine schedule. Only a vet can set it." },
-  8: { kind: "sort", q: "Reward-based, or not recommended?", bins: ["Reward-based", "Not recommended"], items: [["Say “Yes!” and give a treat the moment it sits", 0], ["A shock collar", 1], ["Shouting so it knows it was wrong", 1], ["Turn away from jumping up, and reward four paws on the floor", 0], ["Showing the dog who is boss", 1]],
-    why: "The British Veterinary Association recommends reward-based training. Reward the behaviour you want. Prevent or ignore what you do not." },
-  9: { kind: "feel", q: "What is the puppy feeling?", opts: ["Relaxed", "Uncomfortable: give it space"], items: [["happy", "Loose body, soft face, chewing a toy", 0], ["lick", "Licks its lips while it is being hugged", 1], ["away", "Turns its head away from a reaching hand", 1], ["whale", "Goes stiff, with the whites of its eyes showing", 1]],
-    why: "Lip licking, turning away, going stiff and showing the whites of the eyes all mean: give me space." },
-  10: { kind: "sort", q: "A wet day indoors. What tires a dog out in a good way?", bins: ["Helps", "Does not help"], items: [["A food puzzle", 0], ["A short training game", 0], ["A good sniff on a short walk", 0], ["Leaving the television on", 1], ["Skipping a meal", 1]],
-    why: "Sniffing, food puzzles, chews and short training sessions are mental work, and mental work counts as exercise." },
-  11: { kind: "spot", q: "Tap every sign that means: phone the vet now.", items: [["Struggling to breathe", 1, "Phone straight away, day or night."], ["Collapses", 1, "Phone straight away, day or night."], ["Retching with a swollen belly", 1, "This can be an emergency."], ["Has eaten chocolate", 1, "Call without waiting for symptoms."], ["Eating, drinking and sleeping as normal", 0, "Knowing your dog’s normal is how you spot a change."], ["Has a fit", 1, "Phone straight away, day or night."]] },
-  12: { kind: "sort", q: "You can no longer keep your dog. Which routes are responsible?", bins: ["Responsible", "Not responsible"], items: [["Contact the breeder", 0], ["Contact a rescue", 0], ["Give it to the first person who answers an advert", 1], ["Leave it somewhere it will be found", 1]],
-    why: "A breeder or rescue will check the next home. Never abandon a dog." }
-};
+export const TRY = {};
+onContent("lesson-try", (c) => {
+  for (const x of c.items) {
+    const T = { kind: x.kind };
+    if (x.pic) T.pic = true;
+    T.q = x.q; if (x.bins) T.bins = x.bins; if (x.opts) T.opts = x.opts;
+    T.items = x.kind === "sort" ? x.items.map((i) => [i.text, i.bin])
+      : x.kind === "spot" ? x.items.map((i) => ("x" in i ? [i.text, i.problem, i.why, i.x, i.y] : [i.text, i.problem, i.why]))
+      : x.kind === "feel" ? x.items.map((i) => [i.mood, i.text, i.answer]) : x.items.slice();
+    T.why = x.why; TRY[x.lesson] = T;
+  }
+});
 export function tryDone(T, tr) {
   if (T.kind === "sort") return T.items.every((x, i) => tr.a[i] != null);
   if (T.kind === "feel") return T.items.every((x, i) => tr.a[i] != null);

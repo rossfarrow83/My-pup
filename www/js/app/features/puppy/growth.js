@@ -1,19 +1,16 @@
 /* The puppy as drawn: breed, chosen look, name, age (8 to 16 weeks) and size. */
+import { onContent, plain } from "../../core/content.js";
 import { registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, focusView } from "../../core/ui.js";
 import { BREEDS, breed } from "../match.js";
-import { ACC, accOn } from "./accessories.js";
 import { stopsDone } from "../road.js";
+import { ACC, accOn } from "./accessories.js";
 
 /* ---------- The road to your P-plate: puppy looks, stops and marks ---------- */
-export const LOOKS = [
-  { id: "golden", name: "Golden, floppy ears", coat: "#E3C078", ear: "drop" },
-  { id: "choc", name: "Chocolate, floppy ears", coat: "#8A4B2A", ear: "drop" },
-  { id: "bw", name: "Black and white, folded ears", coat: "#3A3A3A", ear: "rose", patch: true },
-  { id: "fawn", name: "Fawn, pointed ears", coat: "#C8A27A", ear: "bat" }
-];
+export const LOOKS = [];
+onContent("puppy", (c) => { LOOKS.push(...c.looks.map(plain)); });
 export const pname = () => S.pup.name || "your puppy";
 export const Pname = () => S.pup.name || "Your puppy";
 /* The puppy as drawn: the breed's body and needs, with the look chosen in the first run (if any). */

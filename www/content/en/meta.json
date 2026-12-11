@@ -1,0 +1,9 @@
+{
+  "type": "meta",
+  "version": 1,
+  "about": "This locale: its name, the locale Intl uses for numbers and dates, and the currency prices are shown in.",
+  "id": "en",
+  "name": "English",
+  "intl": "en-GB",
+  "currency": "GBP"
+}

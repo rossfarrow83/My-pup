@@ -1,26 +1,25 @@
 /* Walk game: a quick call at each moment. Stop when it pulls, let it sniff, turn away from trouble. */
+import { onContent, plain } from "../../core/content.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc, floatFx, fx } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
-import { setTrTimer, trTimer } from "./sit.js";
 import { gameDone } from "../progress.js";
 import { dogBody } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 import { setLastAct } from "../puppy/room.js";
 import { clockText, credit, logLine } from "../trial/quick.js";
+import { setTrTimer, trTimer } from "./sit.js";
 
 /* Walk game: a quick call at each moment. Stop when it pulls, let it sniff, turn away from trouble. */
-export const WALK = {
-  loose: { cap: "Trotting beside you, lead loose.", good: "keep", pose: "walk", fb: { keep: "Good. Keep walking and praise the loose lead.", stop: "No need to stop. Walking on rewards the loose lead.", sniff: "It was not asking to sniff. Keep walking while the lead is loose.", away: "Nothing to avoid. Keep walking and praise it." } },
-  pull: { cap: "It lunges ahead. The lead goes tight.", good: "stop", pose: "walk", fb: { stop: "Right. Stand still until the lead goes slack, then walk on. Pulling stops working.", keep: "Walking on while it pulls teaches it that pulling gets it there faster.", sniff: "Letting it sniff now rewards the pulling.", away: "Turning can help, but first stop: the lead must be slack before you move on." } },
-  sniff: { cap: "It finds a lamp post and wants a good sniff.", good: "sniff", pose: "sniff", fb: { sniff: "Yes. Sniffing is how dogs read the world, and it tires them out in a good way.", keep: "Dragging it on misses the best part of a walk for a dog. Give it time to sniff.", stop: "Stopping is fine, but let it actually sniff.", away: "There is nothing to avoid here. Let it sniff." } },
-  dog: { cap: "Another dog is coming. Your puppy goes stiff and stares.", good: "away", pose: "stand", other: true, fb: { away: "Right. Calmly turn and walk away to give it space. A stiff stare is a warning sign.", keep: "Walking straight on towards a stiff, staring puppy risks a scuffle.", stop: "Standing still lets the tension build. Turn and move away calmly.", sniff: "Not now. A stiff stare means it is uncomfortable, not curious." } },
-  bone: { cap: "It is nosing at a chicken bone on the pavement.", good: "away", pose: "sniff", spot: "Chicken bone", fb: { away: "Right. Move it on before it grabs it. Cooked bones splinter.", keep: "It may snatch the bone as you pass. Move it away first.", stop: "Stopping gives it time to eat the bone.", sniff: "Not this time. Cooked bones are dangerous." } }
-};
-export const WALK_CALLS = [["keep", "Keep walking"], ["stop", "Stop and wait"], ["sniff", "Let it sniff"], ["away", "Turn away"]];
+export const WALK = {};
+export const WALK_CALLS = [];
+onContent("game-walk", (c) => {
+  for (const x of c.items) { const o = plain(x); delete o.id; WALK[x.id] = o; }
+  WALK_CALLS.push(...c.calls.map((x) => [x.id, x.label]));
+});
 export const walkCues = () => ["loose"].concat(shuffle(["pull", "sniff", "dog", "bone", "pull"]));
 export function walkShow() {
   const w = S.trial.walk; if (!w || w.phase !== "run") return;
@@ -79,3 +78,6 @@ registerAction("walkgo", (d, b, e) => {
 registerAction("walkdone", (d, b, e) => {
   return walkFinish();
 });
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("walk", { done: () => S.best.walk >= 0, attrs: 'data-act="gamewalk"' });

@@ -1,0 +1,29 @@
+/* Feature flags: switches for work that is built but not yet launched. Values come from window.TR_CONFIG.flags
+   in www/config.js, over the defaults below. A flag set to a value of the wrong type is ignored (with a warning).
+
+   To add a flag:
+   1. add it to DEFAULTS with its safe value (almost always false) and a one-line comment saying what it switches;
+   2. add it, set to the same value, under flags in www/config.js, so deployers can see it;
+   3. read it where needed with flag("name"), and keep the "off" path exactly as it was.
+   Flags are read once at start-up; changing config.js needs a reload. */
+const DEFAULTS = {
+  payments: false,       // paid course and checkout
+  partnerPortal: false,  // partners manage their own listings
+  reviewMode: false,     // show each content item's review status (draft, in review, approved) in the app
+  cats: false,           // the course for people about to get a cat
+  locales: ["en"],       // languages people can choose; each needs www/content/<locale>/
+  realtime: false,       // live household sync, instead of hand-over links
+  insurer: false,        // hand the prepared buyer record to an insurer
+};
+
+const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};
+const merged = Object.assign({}, DEFAULTS);
+for (const k of Object.keys(given)) {
+  const ok = k in DEFAULTS && (Array.isArray(DEFAULTS[k]) ? Array.isArray(given[k]) : typeof given[k] === typeof DEFAULTS[k]);
+  if (ok) merged[k] = given[k];
+  else console.warn("Trial Run: ignoring feature flag " + k + " (unknown, or the wrong type)");
+}
+if (!merged.locales.includes("en")) merged.locales = ["en"].concat(merged.locales);
+
+export const FLAGS = Object.freeze(merged);
+export const flag = (name) => FLAGS[name];

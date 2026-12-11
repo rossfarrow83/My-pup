@@ -1,0 +1,227 @@
+{
+  "type": "road",
+  "version": 1,
+  "about": "The road to your P-plate: ten stops, each made of items that exist elsewhere in the app. A stop's items are road item ids (lessons are l1 to l12). Item titles for lessons come from lessons.json.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Choose your dog",
+      "description": "Seven questions about your life, then a shortlist of breeds whose needs you can meet. Two short lessons on timing and choosing well.",
+      "items": [
+        "match",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Bringing them home",
+      "description": "Where to get a puppy safely and legally, and the warning signs in an advert.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Feeding and toilet",
+      "description": "What a puppy can and cannot eat, and the first toilet trip.",
+      "items": [
+        "wee",
+        "l6",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Sleep and the first night",
+      "description": "The first nights, toilet training and teaching a puppy that being alone is safe.",
+      "items": [
+        "l5"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Play, training and walks",
+      "description": "How puppies learn, what a day needs, and two games: catch the sit and a short walk.",
+      "items": [
+        "l8",
+        "l10",
+        "sit",
+        "walk"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Health and safety",
+      "description": "Vets and vaccines, reading your dog, when to phone the vet, and the long view.",
+      "items": [
+        "l7",
+        "l9",
+        "l11",
+        "l12"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "The law where you live",
+      "description": "Your legal duties as an owner, and the rules for where you live.",
+      "items": [
+        "place",
+        "l4"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "The trial",
+      "description": "Look after a simulated puppy: three fast days, or a live trial on the real clock.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "The test",
+      "description": "Three parts, modelled on the driving theory test: theory questions, spot the hazards, and reading your dog.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Your P-plate",
+      "description": "Your prepared buyer record, to show a breeder or rescue.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "match",
+      "title": "Breed matcher",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "First toilet trip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Spot the dodgy advert",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Game: Safe to eat?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "title": "Game: Catch the sit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "title": "Game: A short walk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Where you live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Quick or live trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Test part 1: Theory questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Test part 2: Spot the hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Test part 3: Reading your dog",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Your prepared buyer record",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

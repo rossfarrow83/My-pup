@@ -1,24 +1,14 @@
 /* Test part 2: spot the hazards in a room, against the clock. */
+import { onContent, plain } from "../../core/content.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { fx } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 
-export const OBJECTS = [
-  { id: "lead", label: "Lead on a hook", hz: false, x: 3, y: 4, why: "Out of reach and ready to use." },
-  { id: "pills", label: "Painkillers, low shelf", hz: true, x: 35.5, y: 6, why: "Human painkillers can poison a dog." },
-  { id: "door", label: "Front door open", hz: true, x: 68, y: 4, why: "A puppy can be on the road in seconds." },
-  { id: "choc", label: "Chocolate bar", hz: true, x: 3, y: 29, why: "Chocolate is toxic to dogs." },
-  { id: "carrot", label: "Carrot sticks", hz: false, x: 35.5, y: 31, why: "A safe snack." },
-  { id: "grapes", label: "Bowl of grapes", hz: true, x: 68, y: 29, why: "Grapes and raisins are toxic to dogs." },
-  { id: "cable", label: "Charger cable on floor", hz: true, x: 3, y: 54, why: "Chewing a live cable can burn or shock." },
-  { id: "bed", label: "Dog bed", hz: false, x: 35.5, y: 56, why: "A place to settle." },
-  { id: "gum", label: "Sugar-free gum, bag open", hz: true, x: 68, y: 54, why: "It may contain xylitol, which is toxic to dogs." },
-  { id: "water", label: "Water bowl", hz: false, x: 3, y: 80, why: "Fresh water should always be down." },
-  { id: "toy", label: "Chew toy", hz: false, x: 35.5, y: 80, why: "Something the puppy is allowed to chew." }
-];
+export const OBJECTS = [];
+onContent("hazards", (c) => { OBJECTS.push(...c.items.map(plain)); });
 export let hzTimer = null;
 export function endHz() {
   const hz = S.test.hz; clearInterval(hzTimer); hzTimer = null;
@@ -40,3 +30,6 @@ registerAction("hzend", (d, b, e) => {
   return endHz();
 });
 onAfterRender(syncHz, 31);
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("hz", { done: () => !!S.test.hz.passed, attrs: 'data-go="test"' });

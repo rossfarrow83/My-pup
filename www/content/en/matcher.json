@@ -1,0 +1,91 @@
+{
+  "type": "matcher-questions",
+  "version": 1,
+  "about": "The seven breed matcher questions. Option order matters: the matcher scores answers by position.",
+  "items": [
+    {
+      "id": "alone",
+      "q": "On a typical weekday, how long would the dog be alone?",
+      "opts": [
+        "Under 2 hours",
+        "2 to 4 hours",
+        "4 to 6 hours",
+        "More than 6 hours"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ex",
+      "q": "How much exercise can you honestly give every day?",
+      "opts": [
+        "About 30 minutes",
+        "About an hour",
+        "About two hours",
+        "More than two hours"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "q": "What is your home like?",
+      "opts": [
+        "Flat, no garden",
+        "Home with a small garden",
+        "Home with a large garden"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "q": "How do you feel about grooming?",
+      "opts": [
+        "Happy to brush daily and pay a groomer",
+        "A weekly brush is fine",
+        "As little as possible"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "budget",
+      "q": "What can you spend on the dog each month?",
+      "opts": [
+        "Under £80",
+        "£80 to £150",
+        "More than £150"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Have you had a dog before?",
+      "opts": [
+        "This would be my first",
+        "Yes, I have"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Are there children under 10 at home?",
+      "opts": [
+        "Yes",
+        "No"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

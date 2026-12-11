@@ -121,3 +121,5 @@ ul.rules .chip { margin-right: 4px; }
 .why { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
 .stage { align-items: center; text-align: center; }
 .stage .puppy { width: 170px; }
+/* Shown in #view until the content has loaded (js/app/main.js). */
+.loading { padding: 40px 18px; text-align: center; color: var(--muted); }

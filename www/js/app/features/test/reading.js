@@ -1,6 +1,7 @@
 /* Test part 3: reading your dog. Tap at the first warning sign. */
+import { onContent, plain } from "../../core/content.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
@@ -8,32 +9,10 @@ import { track } from "../../core/util.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 
-export const CLIPS = [
-  { title: "The hug", first: 2, after: "Calmly call the child away and give the puppy space. Teach children not to hug dogs.", frames: [
-    { c: "The puppy is chewing a toy on the rug.", f: "happy" },
-    { c: "A child comes in and sits down on the sofa.", f: "happy" },
-    { c: "The child gets down and puts both arms around the puppy. It turns its head away.", f: "away", s: "Turning the head away" },
-    { c: "The puppy licks its lips, then yawns.", f: "lick", s: "Lip licking and yawning" },
-    { c: "It goes stiff. You can see the whites of its eyes.", f: "whale", s: "Stiff body, whites of the eyes showing" },
-    { c: "It growls.", f: "growl", s: "Growling" },
-    { c: "It snaps at the child’s arm.", f: "growl", s: "Snap" }] },
-  { title: "The food bowl", first: 2, after: "Back away and let the puppy eat in peace. Do not take the bowl away to make a point. If the guarding continues, ask a qualified behaviourist.", frames: [
-    { c: "The puppy is eating its dinner.", f: "happy" },
-    { c: "You walk past on the far side of the room. It keeps eating at the same pace.", f: "happy" },
-    { c: "You walk towards the bowl. The puppy starts eating faster.", f: "stiff", s: "Eating faster as you come closer" },
-    { c: "It stops eating and freezes with its head over the bowl.", f: "stiff", s: "Freezing over the food" },
-    { c: "It watches you from the corner of its eye.", f: "whale", s: "A hard sideways stare" },
-    { c: "It growls.", f: "growl", s: "Growling" },
-    { c: "You reach down and it snaps at your hand.", f: "growl", s: "Snap" }] },
-  { title: "The game", first: 2, after: "End the game calmly before it boils over, then offer a chew or a nap. Overtired, overexcited puppies bite harder.", frames: [
-    { c: "You are playing tug. The puppy’s body is loose and wiggly.", f: "happy" },
-    { c: "It lets go, bows, and bounces back for more.", f: "happy" },
-    { c: "The game speeds up. It starts grabbing your sleeve instead of the toy.", f: "hyper", s: "Grabbing clothes, not the toy" },
-    { c: "It is jumping at you and the nips are getting harder.", f: "hyper", s: "Jumping up, harder nips" },
-    { c: "It ignores the toy and cannot settle.", f: "hyper", s: "Too wound up to listen" },
-    { c: "It bites down hard on your arm.", f: "growl", s: "Hard bite" }] }
-];
-export const RD_MAX = CLIPS.length * 5, RD_PASS = 10, RD_MS = 2600;
+export const CLIPS = [];
+onContent("reading-clips", (c) => { CLIPS.push(...c.items.map((x) => { const o = plain(x); delete o.id; return o; })); RD_MAX = CLIPS.length * 5; });
+export let RD_MAX = 0;
+export const RD_PASS = 10, RD_MS = 2600;
 export let rdTimer = null;
 export function rdEnd(pick) {
   const rd = S.test.rd, clip = CLIPS[rd.clip]; clearTimeout(rdTimer); rdTimer = null;
@@ -75,3 +54,6 @@ registerAction("rdnext", (d, b, e) => {
   rdNext(); return RENDER;
 }, { top: true });
 onAfterRender(syncRd, 32);
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("rd", { done: () => !!S.test.rd.passed, attrs: 'data-go="test"' });

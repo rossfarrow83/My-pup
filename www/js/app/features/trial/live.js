@@ -1,4 +1,5 @@
 /* The live trial: the same puppy on the real clock, for 3 or 7 days and nights. */
+import { onContent } from "../../core/content.js";
 import { onAfterRender, onBoot, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { LIVE_DEF, S, addXp, save } from "../../core/state.js";
@@ -13,21 +14,28 @@ import { liveCancel, liveListen, liveSchedule, lnPlugin, webNote, webShow } from
 
 export const NID = 41000;
 export const QUIET_FROM = [21, 22, 23, 0], QUIET_TO = [6, 7, 8];
-export const COVER = [["morning", "Morning", "Wake-up toilet trip, breakfast and the trip after it"], ["day", "Daytime", "Morning training, lunch, the trip after lunch and the walk"], ["evening", "Evening", "Dinner, the trip after it, evening training and the last trip before bed"], ["night", "Night", "The toilet trip in the night"]];
-export const MOMENTS = [
-  { k: "wake", kind: "toilet", g: "morning", at: (Q) => [Q.to, 0], win: 20, label: "Morning toilet trip", what: "The puppy has just woken up and needs to go out straight away.", btn: "Take the puppy out" },
-  { k: "breakfast", kind: "meal", g: "morning", at: (Q) => [Q.to, 30], win: 30, label: "Breakfast", what: "The first of three small meals.", btn: "Give breakfast" },
-  { k: "afterbreakfast", kind: "toilet", g: "morning", at: (Q) => [Q.to + 1, 0], win: 20, label: "Toilet trip after breakfast", what: "Puppies often need to go soon after eating.", btn: "Take the puppy out" },
-  { k: "train1", kind: "train", g: "day", at: () => [10, 30], win: 30, label: "Short training session", what: "A few minutes is enough. Little and often works best.", btn: "Start training" },
-  { k: "lunch", kind: "meal", g: "day", at: () => [12, 0], win: 30, label: "Lunch", what: "The second small meal.", btn: "Give lunch" },
-  { k: "afterlunch", kind: "toilet", g: "day", at: () => [12, 30], win: 20, label: "Toilet trip after lunch", what: "Out to the garden, with praise for going in the right place.", btn: "Take the puppy out" },
-  { k: "walk", kind: "walk", g: "day", at: () => [15, 0], win: 30, label: "Short walk", what: "Keep it short, with time to sniff. Ask your vet where it is safe to go before vaccinations are finished.", btn: "Clip on the lead" },
-  { k: "dinner", kind: "meal", g: "evening", at: () => [17, 0], win: 30, label: "Dinner", what: "The last meal of the day.", btn: "Give dinner" },
-  { k: "afterdinner", kind: "toilet", g: "evening", at: () => [17, 30], win: 20, label: "Toilet trip after dinner", what: "Puppies often need to go soon after eating.", btn: "Take the puppy out" },
-  { k: "train2", kind: "train", g: "evening", at: () => [19, 0], win: 30, label: "Short training session", what: "A few minutes is enough. Stop while it is still fun.", btn: "Start training" },
-  { k: "bed", kind: "toilet", g: "evening", at: (Q) => [(Q.from || 24) - 1, 30], win: 20, label: "Last toilet trip before bed", what: "One more trip out, then settle the puppy for the night.", btn: "Take the puppy out" },
-  { k: "night", kind: "night", g: "night", at: null, win: 20, label: "Night toilet trip", what: "The puppy has woken and is crying. A young puppy cannot hold on all night.", btn: "" }
+export const COVER = [];
+/* The routine: kind, part of the day, time (from the end of quiet hours Q.to or their start Q.from) and window in minutes.
+   The wording of each moment is in content/en/live-schedule.json. */
+const MOMENT_RULES = [
+  { k: "wake", kind: "toilet", g: "morning", at: (Q) => [Q.to, 0], win: 20 },
+  { k: "breakfast", kind: "meal", g: "morning", at: (Q) => [Q.to, 30], win: 30 },
+  { k: "afterbreakfast", kind: "toilet", g: "morning", at: (Q) => [Q.to + 1, 0], win: 20 },
+  { k: "train1", kind: "train", g: "day", at: () => [10, 30], win: 30 },
+  { k: "lunch", kind: "meal", g: "day", at: () => [12, 0], win: 30 },
+  { k: "afterlunch", kind: "toilet", g: "day", at: () => [12, 30], win: 20 },
+  { k: "walk", kind: "walk", g: "day", at: () => [15, 0], win: 30 },
+  { k: "dinner", kind: "meal", g: "evening", at: () => [17, 0], win: 30 },
+  { k: "afterdinner", kind: "toilet", g: "evening", at: () => [17, 30], win: 20 },
+  { k: "train2", kind: "train", g: "evening", at: () => [19, 0], win: 30 },
+  { k: "bed", kind: "toilet", g: "evening", at: (Q) => [(Q.from || 24) - 1, 30], win: 20 },
+  { k: "night", kind: "night", g: "night", at: null, win: 20 }
 ];
+export const MOMENTS = [];
+onContent("live-schedule", (c) => {
+  COVER.push(...c.cover.map((x) => [x.id, x.name, x.what]));
+  for (const r of MOMENT_RULES) { const x = c.items.find((w) => w.id === r.k); MOMENTS.push(Object.assign({}, r, { label: x.label, what: x.what, btn: x.button })); }
+});
 export const mdef = (x) => MOMENTS.find((M) => M.k === x.k) || MOMENTS[0];
 export const winEnd = (x) => x.at + x.win * MIN;
 export let liveAt = null, liveTimer = null, lnListening = false;

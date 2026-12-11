@@ -1,0 +1,441 @@
+{
+  "type": "lesson-try",
+  "version": 1,
+  "about": "The thing to try on each lesson. sort: put each item in a bin (bin is the index in bins). spot: tap every item that is a problem (problem 1 or 0; pic lays them out as a room at x, y). order: items listed in the right order (shuffled on screen). feel: say what the puppy is feeling (answer is the index in opts).",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Ready for a dog now, or better to wait?",
+      "bins": [
+        "Ready",
+        "Better to wait"
+      ],
+      "items": [
+        {
+          "text": "Someone is home, or a walker is booked, on working days",
+          "bin": 0
+        },
+        {
+          "text": "The dog would be alone all day, with nobody to visit",
+          "bin": 1
+        },
+        {
+          "text": "Your tenancy or lease allows a dog",
+          "bin": 0
+        },
+        {
+          "text": "Not everyone at home wants a dog",
+          "bin": 1
+        },
+        {
+          "text": "The money for food, insurance and vet bills is there",
+          "bin": 0
+        }
+      ],
+      "why": "A dog needs time, money, a home that allows it and a household that wants it. If one of those is missing this year, waiting is the responsible choice.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "What can a breed tell you?",
+      "bins": [
+        "Breed can tell you",
+        "Meet the dog to find out"
+      ],
+      "items": [
+        {
+          "text": "Adult size",
+          "bin": 0
+        },
+        {
+          "text": "How much grooming the coat needs",
+          "bin": 0
+        },
+        {
+          "text": "Health problems the breed is prone to",
+          "bin": 0
+        },
+        {
+          "text": "Personality",
+          "bin": 1
+        },
+        {
+          "text": "How this puppy reacts to you",
+          "bin": 1
+        }
+      ],
+      "why": "Breed tells you about size, coat and health risks. It explains only about 9% of the behaviour differences between dogs, so judge the dog in front of you.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "You are buying a puppy. Tap every warning sign.",
+      "items": [
+        {
+          "text": "The seller suggests meeting in a car park",
+          "problem": 1,
+          "why": "You need to see the puppy where it was bred."
+        },
+        {
+          "text": "You see the puppy with its mother, where it was bred",
+          "problem": 0,
+          "why": "This is the single best check."
+        },
+        {
+          "text": "The puppy is six weeks old",
+          "problem": 1,
+          "why": "A puppy must be at least eight weeks old before it leaves its mother."
+        },
+        {
+          "text": "The seller wants a deposit before you have seen the puppy",
+          "problem": 1,
+          "why": "Action Fraud advises against paying before you have seen the animal."
+        },
+        {
+          "text": "The puppy is microchipped",
+          "problem": 0,
+          "why": "A legal requirement by eight weeks old."
+        },
+        {
+          "text": "The seller gives you a contract to read",
+          "problem": 0,
+          "why": "A contract, such as The Puppy Contract, is a good sign."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "sort",
+      "q": "Which of these does the law require?",
+      "bins": [
+        "Required by law",
+        "Not required"
+      ],
+      "items": [
+        {
+          "text": "A microchip by eight weeks old",
+          "bin": 0
+        },
+        {
+          "text": "A collar and tag with your name and address, in public",
+          "bin": 0
+        },
+        {
+          "text": "Keeping your dog under control, including at home",
+          "bin": 0
+        },
+        {
+          "text": "Clearing up after your dog in public",
+          "bin": 0
+        },
+        {
+          "text": "Walks off the lead every day",
+          "bin": 1
+        },
+        {
+          "text": "Training classes",
+          "bin": 1
+        }
+      ],
+      "why": "The microchip, the tag, keeping your dog under control and clearing up after it are legal duties. Off-lead walks and classes can be good for a dog, but the law does not require them.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "It is 3am and the puppy is crying. Put the night trip in order.",
+      "items": [
+        "The puppy wakes and cries",
+        "Take it outside, calmly and quietly",
+        "Praise it for going in the right place",
+        "Straight back to bed, with no play"
+      ],
+      "why": "Most young puppies cannot hold on all night. A calm, boring trip out, then straight back to bed, teaches that night time is for sleeping.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "pic": true,
+      "q": "Tap everything in this kitchen that could hurt a puppy.",
+      "items": [
+        {
+          "text": "Chocolate bar",
+          "problem": 1,
+          "why": "Chocolate is toxic to dogs.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Bowl of grapes",
+          "problem": 1,
+          "why": "Grapes and raisins are toxic to dogs.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Carrot sticks",
+          "problem": 0,
+          "why": "A safe snack, cut small.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Sugar-free gum",
+          "problem": 1,
+          "why": "It may contain xylitol, which is toxic to dogs.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Ibuprofen on the table",
+          "problem": 1,
+          "why": "Human painkillers can poison a dog.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Water bowl",
+          "problem": 0,
+          "why": "Fresh water should always be down.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Onion on the board",
+          "problem": 1,
+          "why": "Onions and garlic are toxic to dogs.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Chew toy",
+          "problem": 0,
+          "why": "Something the puppy is allowed to chew.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "order",
+      "q": "Put the first vet steps in order.",
+      "items": [
+        "Register with a vet, before the puppy comes home",
+        "First vaccine, at eight to nine weeks",
+        "Repeat doses, until 16 weeks or older",
+        "Boosters, on the schedule your vet sets"
+      ],
+      "why": "Register first, then follow your vet’s vaccine schedule. Only a vet can set it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Reward-based, or not recommended?",
+      "bins": [
+        "Reward-based",
+        "Not recommended"
+      ],
+      "items": [
+        {
+          "text": "Say “Yes!” and give a treat the moment it sits",
+          "bin": 0
+        },
+        {
+          "text": "A shock collar",
+          "bin": 1
+        },
+        {
+          "text": "Shouting so it knows it was wrong",
+          "bin": 1
+        },
+        {
+          "text": "Turn away from jumping up, and reward four paws on the floor",
+          "bin": 0
+        },
+        {
+          "text": "Showing the dog who is boss",
+          "bin": 1
+        }
+      ],
+      "why": "The British Veterinary Association recommends reward-based training. Reward the behaviour you want. Prevent or ignore what you do not.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "What is the puppy feeling?",
+      "opts": [
+        "Relaxed",
+        "Uncomfortable: give it space"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Loose body, soft face, chewing a toy",
+          "answer": 0
+        },
+        {
+          "mood": "lick",
+          "text": "Licks its lips while it is being hugged",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Turns its head away from a reaching hand",
+          "answer": 1
+        },
+        {
+          "mood": "whale",
+          "text": "Goes stiff, with the whites of its eyes showing",
+          "answer": 1
+        }
+      ],
+      "why": "Lip licking, turning away, going stiff and showing the whites of the eyes all mean: give me space.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "A wet day indoors. What tires a dog out in a good way?",
+      "bins": [
+        "Helps",
+        "Does not help"
+      ],
+      "items": [
+        {
+          "text": "A food puzzle",
+          "bin": 0
+        },
+        {
+          "text": "A short training game",
+          "bin": 0
+        },
+        {
+          "text": "A good sniff on a short walk",
+          "bin": 0
+        },
+        {
+          "text": "Leaving the television on",
+          "bin": 1
+        },
+        {
+          "text": "Skipping a meal",
+          "bin": 1
+        }
+      ],
+      "why": "Sniffing, food puzzles, chews and short training sessions are mental work, and mental work counts as exercise.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tap every sign that means: phone the vet now.",
+      "items": [
+        {
+          "text": "Struggling to breathe",
+          "problem": 1,
+          "why": "Phone straight away, day or night."
+        },
+        {
+          "text": "Collapses",
+          "problem": 1,
+          "why": "Phone straight away, day or night."
+        },
+        {
+          "text": "Retching with a swollen belly",
+          "problem": 1,
+          "why": "This can be an emergency."
+        },
+        {
+          "text": "Has eaten chocolate",
+          "problem": 1,
+          "why": "Call without waiting for symptoms."
+        },
+        {
+          "text": "Eating, drinking and sleeping as normal",
+          "problem": 0,
+          "why": "Knowing your dog’s normal is how you spot a change."
+        },
+        {
+          "text": "Has a fit",
+          "problem": 1,
+          "why": "Phone straight away, day or night."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "You can no longer keep your dog. Which routes are responsible?",
+      "bins": [
+        "Responsible",
+        "Not responsible"
+      ],
+      "items": [
+        {
+          "text": "Contact the breeder",
+          "bin": 0
+        },
+        {
+          "text": "Contact a rescue",
+          "bin": 0
+        },
+        {
+          "text": "Give it to the first person who answers an advert",
+          "bin": 1
+        },
+        {
+          "text": "Leave it somewhere it will be found",
+          "bin": 1
+        }
+      ],
+      "why": "A breeder or rescue will check the next home. Never abandon a dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

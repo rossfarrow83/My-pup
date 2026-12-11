@@ -1,4 +1,5 @@
 /* Puppy prep circles (meet-ups). Hidden unless accounts are switched on. */
+import { onContent } from "../core/content.js";
 import { onAfterRender, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -9,17 +10,14 @@ import { CONTACT_MSG, areaKey, hasContact } from "./local.js";
 
 /* Puppy prep circles. The guidance always shows; finding and joining meet-ups needs accounts (TRCloud.enabled). */
 export const CONDUCT_VERSION = "2026-12";
-export const CONDUCT = [
-  "Meet only in a busy public place, such as a cafe, library, community hall or park. Never at a home.",
-  "Everyone must be 18 or over.",
-  "First names only. Do not ask for or share phone numbers, addresses or social media in the app.",
-  "Nothing for sale. No selling puppies, dogs, products or services.",
-  "For walks: only puppies whose vet says they are ready. Leads on unless the area is secure and everyone agrees. Pick up after the dogs.",
-  "Keep it small and short. Cancel in the app if plans change.",
-  "Be kind. Nobody has to share more than they want to. Report anything that worries you."
-];
-export const FORMATS = { before: "Before your puppy", walk: "Puppy walks and play" };
-export const REASONS = [["unsafe", "Something felt unsafe"], ["home_address", "It is at a home, or asks for one"], ["contact_details", "Asks for or shares contact details"], ["under_18", "Someone may be under 18"], ["harassment", "Harassment or abuse"], ["dog_welfare", "Worried about a dog's welfare"], ["spam", "Selling, or spam"], ["other", "Something else"]];
+export const CONDUCT = [];
+export const FORMATS = {};
+export const REASONS = [];
+onContent("local", (c) => {
+  CONDUCT.push(...c.conduct.map((x) => x.text));
+  for (const x of c.formats) FORMATS[x.id] = x.label;
+  REASONS.push(...c.reasons.map((x) => [x.id, x.label]));
+});
 export let comm = { profile: undefined, list: null, listArea: "", loading: false, busy: false, msg: "", create: false, report: null };
 
 export function circlesHtml() {

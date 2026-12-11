@@ -5,12 +5,12 @@ import { ICON_LOCK, esc } from "../../core/ui.js";
 import { SNACKS } from "../games/food.js";
 import { TR_REPS } from "../games/sit.js";
 import { breed } from "../match.js";
+import { absHour, act, isNapping, isNight } from "../trial/quick.js";
+import { liveMood, vTrial } from "../trial/view.js";
 import { ACC, accOn } from "./accessories.js";
 import { bedSvg, dogBody } from "./drawing.js";
 import { Pname, dogW, pupAgeChip, pupDog, pupWeeks } from "./growth.js";
 import { TRICKS, trickNeed, trickOn } from "./tricks.js";
-import { absHour, act, isNapping, isNight } from "../trial/quick.js";
-import { liveMood, vTrial } from "../trial/view.js";
 
 export const ICONS = {
   feed: `<svg viewBox="0 0 40 32"><path d="M4 14 H36 L32 28 H8 Z" fill="#C9772B"/><ellipse cx="20" cy="14" rx="16" ry="4" fill="#7A4A1E"/></svg>`,

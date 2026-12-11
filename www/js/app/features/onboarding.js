@@ -1,5 +1,6 @@
 /* First run: name, look, first wee. */
-import { onAfterRender, onBeforeRender, onBoot, registerAction, registerView } from "../core/registry.js";
+import { onContent } from "../core/content.js";
+import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, save } from "../core/state.js";
 import { $, RM, esc, focusView, fx, toast } from "../core/ui.js";
@@ -10,7 +11,8 @@ import { dogBody } from "./puppy/drawing.js";
 import { LOOKS, Pname, pname, pupDog } from "./puppy/growth.js";
 import { ICONS } from "./puppy/room.js";
 
-export const PUP_NAMES = ["Biscuit", "Pickle", "Maple", "Bramble", "Olive", "Pepper", "Scout", "Hazel", "Juniper", "Toffee"];
+export const PUP_NAMES = [];
+onContent("puppy", (c) => { PUP_NAMES.push(...c.names); });
 export function celebrate(host) {
   try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ }
   fx("good"); /* fx() is silent unless sound is on */
@@ -132,3 +134,6 @@ onAfterRender(() => { if (S.view === "intro") introWire(); }, 55);
 onBoot(() => document.addEventListener("keydown", (e) => {
   if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.key === "Enter" && e.target.id === "ob-name") { e.preventDefault(); const b = $('[data-act="obname"]'); if (b) b.click(); }
 }));
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("wee", { done: () => !!S.onboard.wee || S.best.toilets > 0 || (S.trial.st && S.trial.st.toilets > 0), attrs: 'data-act="intro"' });

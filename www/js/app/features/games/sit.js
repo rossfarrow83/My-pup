@@ -1,14 +1,14 @@
 /* Training game: say "Yes!" the moment the puppy sits. */
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { floatFx, fx } from "../../core/ui.js";
-import { walkSchedule, walkShow } from "./walk.js";
 import { gameDone } from "../progress.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 import { cost, credit, logLine } from "../trial/quick.js";
+import { walkSchedule, walkShow } from "./walk.js";
 
 export let trTimer = null;
 
@@ -70,3 +70,6 @@ onAfterRender(() => {
 }, 40);
 /* Other modules cannot assign to an imported binding, so they call these. */
 export function setTrTimer(v) { trTimer = v; }
+
+/* Its tick-box on the road (title: content/en/road.json roadItems). */
+registerRoadItem("sit", { done: () => S.best.sit >= 0, attrs: 'data-act="gamesit"' });

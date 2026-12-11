@@ -1,0 +1,287 @@
+{
+  "type": "local",
+  "version": 1,
+  "about": "Local help: link group names, partner vetting criteria, How to choose cards, the meet-up code of conduct, meet-up kinds and report reasons. The code of conduct's version is CONDUCT_VERSION in features/circles.js and must match conduct_version() in the database: change both when the rules change.",
+  "linkTypes": [
+    {
+      "id": "vet",
+      "label": "Vets",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "label": "Trainers and behaviourists",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "label": "Classes and clubs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "label": "Dog-owner tests and courses",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "label": "Rescue and rehoming",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "council",
+      "label": "Council, licences and strays",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance guidance",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "label": "Finding a puppy responsibly",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "partnerCriteria": [
+    {
+      "id": "criterion-1",
+      "text": "Reward-based methods only. No shock, spray or prong collars, and no punishment-based training.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-2",
+      "text": "Registered professionals where a register exists, such as the RCVS for vets or the ABTC for trainers and behaviourists.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-3",
+      "text": "Good welfare standards, checked by us before listing and again every year.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-4",
+      "text": "Never breeders or puppy sellers.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "choose": [
+    {
+      "id": "vet",
+      "title": "A vet",
+      "tips": [
+        "Register before the puppy comes home, and book a health check for the first week.",
+        "Check the practice is on the official register (the finder above).",
+        "Ask what happens out of hours, and save that number today.",
+        "There is no NHS for pets. Ask about costs, and decide on insurance before the puppy comes home.",
+        "Only a vet can diagnose and treat your dog."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "title": "A trainer or behaviourist",
+      "tips": [
+        "Choose reward-based training. The British Veterinary Association recommends it.",
+        "Walk away from shock collars, shouting or \"showing the dog who is boss\".",
+        "For behaviour problems, look for someone registered with the Animal Behaviour and Training Council (in the UK).",
+        "A sudden change in behaviour can be a sign of pain. See the vet first."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "title": "A puppy class",
+      "tips": [
+        "Classes can start at seven to eight weeks, at least seven days after a first vaccine (American Veterinary Society of Animal Behavior). Ask your vet what is safe where you live.",
+        "Look for small, calm classes that reward what the puppy gets right.",
+        "Ask to watch a class before you book."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "title": "A rescue",
+      "tips": [
+        "A good rescue asks about your home and your life. Checking you is a good sign.",
+        "Ask what they know about the dog's health, history and behaviour.",
+        "If it ever does not work out, go back to the rescue. Never pass a dog on through an advert."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "title": "Breeder checks",
+      "tips": [
+        "See the puppy with its mother, where it was bred.",
+        "The puppy should be at least eight weeks old and microchipped.",
+        "Never pay before you have seen the puppy. Action Fraud gives this advice.",
+        "Ask what health tests both parents have had.",
+        "Use The Puppy Contract questions, and a contract.",
+        "Warning signs: several breeds for sale, no mother to see, or a handover in a car park or at motorway services."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "conduct": [
+    {
+      "id": "rule-1",
+      "text": "Meet only in a busy public place, such as a cafe, library, community hall or park. Never at a home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-2",
+      "text": "Everyone must be 18 or over.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-3",
+      "text": "First names only. Do not ask for or share phone numbers, addresses or social media in the app.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-4",
+      "text": "Nothing for sale. No selling puppies, dogs, products or services.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-5",
+      "text": "For walks: only puppies whose vet says they are ready. Leads on unless the area is secure and everyone agrees. Pick up after the dogs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-6",
+      "text": "Keep it small and short. Cancel in the app if plans change.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-7",
+      "text": "Be kind. Nobody has to share more than they want to. Report anything that worries you.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "formats": [
+    {
+      "id": "before",
+      "label": "Before your puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Puppy walks and play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "reasons": [
+    {
+      "id": "unsafe",
+      "label": "Something felt unsafe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home_address",
+      "label": "It is at a home, or asks for one",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact_details",
+      "label": "Asks for or shares contact details",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "under_18",
+      "label": "Someone may be under 18",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "harassment",
+      "label": "Harassment or abuse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog_welfare",
+      "label": "Worried about a dog's welfare",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spam",
+      "label": "Selling, or spam",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "label": "Something else",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}
