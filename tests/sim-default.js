@@ -7,7 +7,7 @@
       skill levels reached are kept; a quick or live hour-by-hour trial that is still running (started with sim2 off)
       finishes in the old trial after the update, with its own reminders; then the simulation takes over.
    4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again.
-   Section 1 also checks the go-ahead question on the result.
+   Section 1 also checks the go-ahead question on the result and the certificate's line for a realistic trial.
    Every other suite runs with the shipped config, so with the simulation; the ones that are about the hour-by-hour
    trial set sim2: false themselves. The simulation's own screens (sim-ui.js) and shared households
    (live-households.js part 4) have their own suites.
@@ -95,6 +95,8 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     await p.evaluate(() => TR.go('pass'));
     const pass = await p.locator('#view').innerText();
     check(/TR-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(pass) && new RegExp('Needs met ' + st.care + '%').test(pass), 'the certificate issues a check code and shows the trial', pass.slice(0, 300));
+    check(/realistic trial: key days at 8, 10 and 13 weeks old/.test(pass) && !/live trial over/.test(pass), 'the certificate names the realistic trial and the key days played, not a live trial', pass.slice(0, 600));
+    check(await p.evaluate(() => JSON.stringify(TR.S.trial.simTrial)) === JSON.stringify({ mode: 'quick', weeks: [8, 10, 13] }), 'the key days are kept with the trial for the certificate');
     await p.evaluate(() => TR.go('me'));
     const me = await p.locator('#view').textContent();
     check(/Simulation: /.test(me) && /Puppy-proofed/.test(me) && /Kind teacher/.test(me), 'Me: the skills board lists the simulation\'s evidence, and its badges are on the shelf');

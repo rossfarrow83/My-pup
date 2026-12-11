@@ -119,6 +119,13 @@
     "one": "; Live-Probelauf über {count} echten Tag, {length} von {length2} Momenten pünktlich",
     "other": "; Live-Probelauf über {count} echte Tage, {length} von {length2} Momenten pünktlich"
   },
+  "certificate.sim_quick_1": "; realistischer Probelauf: Schlüsseltag mit {a} Wochen",
+  "certificate.sim_quick_2": "; realistischer Probelauf: Schlüsseltage mit {a} und {b} Wochen",
+  "certificate.sim_quick_3": "; realistischer Probelauf: Schlüsseltage mit {a}, {b} und {c} Wochen",
+  "certificate.sim_live": {
+    "one": "; realistischer Live-Probelauf über {count} echten Tag, {met} von {total} Routine-Momenten pünktlich",
+    "other": "; realistischer Live-Probelauf über {count} echte Tage, {met} von {total} Routine-Momenten pünktlich"
+  },
   "certificate.needs_met_of_waking_hours": "Bedürfnisse in {care} % der Wachzeit erfüllt; {spent} simulierte Kosten{v1}",
   "certificate.not_finished": "Nicht abgeschlossen",
   "certificate.household": "Haushalt",
@@ -132,6 +139,7 @@
   "certificate.message.quick": "Ich bereite mich auf einen Hund vor (Rasse: {v1}). Ich habe den {brand}-Wissenstest bestanden, {v2} der 12 Lektionen abgeschlossen und einen dreitägigen Welpen-Probelauf gemacht (Prüfcode {code}). Gern teile ich mein Käuferprofil und beantworte Ihre Fragen.",
   "certificate.message.3": "Ich bereite mich auf einen Hund vor (Rasse: {v1}). Ich habe den {brand}-Wissenstest bestanden, {v2} der 12 Lektionen abgeschlossen und einen dreitägigen Live-Probelauf mit einem Welpen gemacht (Prüfcode {code}). Gern teile ich mein Käuferprofil und beantworte Ihre Fragen.",
   "certificate.message.7": "Ich bereite mich auf einen Hund vor (Rasse: {v1}). Ich habe den {brand}-Wissenstest bestanden, {v2} der 12 Lektionen abgeschlossen und einen siebentägigen Live-Probelauf mit einem Welpen gemacht (Prüfcode {code}). Gern teile ich mein Käuferprofil und beantworte Ihre Fragen.",
+  "certificate.message.sim": "Ich bereite mich auf einen Hund vor (Rasse: {v1}). Ich habe den {brand}-Wissenstest bestanden, {v2} der 12 Lektionen abgeschlossen und die Schlüsseltage des realistischen Welpen-Probelaufs gespielt (Prüfcode {code}). Gern teile ich mein Käuferprofil und beantworte Ihre Fragen.",
   "certificate.copied_paste_it_into_your": "Kopiert. Füg den Text in deine erste Nachricht an die Verkäuferin oder den Verkäufer ein.",
   "circles.puppy_prep_circles": "Welpen-Treffs",
   "circles.small_meet_ups_with_other": "Kleine Treffen mit anderen, die sich auf einen Welpen vorbereiten. Es gibt zwei Arten:",

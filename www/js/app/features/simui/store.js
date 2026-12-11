@@ -290,6 +290,12 @@ export function finishSimTrial() {
   const played = playedDays(SIM.s), awake = played.reduce((a, d) => a + (d.awakeMinutes || 0), 0), ok = played.reduce((a, d) => a + (d.welfareOkAwake || 0), 0);
   tt.st = Object.assign({}, tt.st, { wakeHours: awake / 60, okHours: ok / 60, feeds: all.meals, toilets: all.weesOutside, accidents: all.accidents, nightOk: all.nightCalm, nightBad: Math.max(0, all.nightWakings - all.nightCalm), chews: all.chewedItems || 0, plays: 0, trains: 0, hazOk: 0, hazBad: all.hazardsFound || 0 });
   tt.ledger = SIM.s.ledger.map((l) => ({ label: l.label, amount: l.amount }));
+  /* What the certificate says about the trial (certificate.js trialLine): the key days played, by the puppy's age in
+     weeks, or the live trial's days and the routine moments answered in their window. */
+  if (st.mode === "live" && st.live) {
+    const ran = livePlanned(0, SIM.s.t).filter((x) => x.t + x.win <= SIM.s.t || x.done);
+    tt.simTrial = { mode: "live", days: st.live.days === 7 ? 7 : 3, met: ran.filter((x) => x.done).length, total: ran.length };
+  } else tt.simTrial = { mode: "quick", weeks: (SIM.s.keyDayAges || []).map((a) => Math.floor(a / 7)).slice(0, 3) };
   bestFromTrial(S.best, tt);
   if (st.mode === "live" && all.nightCalm > 0) S.best.nightLive = true;
   S.road.trialDone = true;

@@ -119,6 +119,13 @@
     "one": "; live trial over {count} real day, {length} of {length2} moments on time",
     "other": "; live trial over {count} real days, {length} of {length2} moments on time"
   },
+  "certificate.sim_quick_1": "; realistic trial: key day at {a} weeks old",
+  "certificate.sim_quick_2": "; realistic trial: key days at {a} and {b} weeks old",
+  "certificate.sim_quick_3": "; realistic trial: key days at {a}, {b} and {c} weeks old",
+  "certificate.sim_live": {
+    "one": "; realistic live trial over {count} real day, {met} of {total} routine moments on time",
+    "other": "; realistic live trial over {count} real days, {met} of {total} routine moments on time"
+  },
   "certificate.needs_met_of_waking_hours": "Needs met {care}% of waking hours; {spent} simulated spend{v1}",
   "certificate.not_finished": "Not finished",
   "certificate.household": "Household",
@@ -132,6 +139,7 @@
   "certificate.message.quick": "I am preparing to get a {v1}. I have passed the {brand} knowledge test, finished {v2} of its 12 lessons and run a three-day puppy trial (check code {code}). Happy to share my buyer profile and answer any questions.",
   "certificate.message.3": "I am preparing to get a {v1}. I have passed the {brand} knowledge test, finished {v2} of its 12 lessons and run a three-day live puppy trial (check code {code}). Happy to share my buyer profile and answer any questions.",
   "certificate.message.7": "I am preparing to get a {v1}. I have passed the {brand} knowledge test, finished {v2} of its 12 lessons and run a seven-day live puppy trial (check code {code}). Happy to share my buyer profile and answer any questions.",
+  "certificate.message.sim": "I am preparing to get a {v1}. I have passed the {brand} knowledge test, finished {v2} of its 12 lessons and played the realistic puppy trial's key days (check code {code}). Happy to share my buyer profile and answer any questions.",
   "certificate.copied_paste_it_into_your": "Copied. Paste it into your first message to the seller.",
   "circles.puppy_prep_circles": "Puppy prep circles",
   "circles.small_meet_ups_with_other": "Small meet-ups with other people getting ready for a puppy. Two kinds:",

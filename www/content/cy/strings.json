@@ -135,6 +135,17 @@
     "many": "; treial byw dros {count} diwrnod go iawn, {length} o {length2} adeg gofal ar amser",
     "other": "; treial byw dros {count} diwrnod go iawn, {length} o {length2} adeg gofal ar amser"
   },
+  "certificate.sim_quick_1": "; treial realistig: diwrnod allweddol yn {a} wythnos oed",
+  "certificate.sim_quick_2": "; treial realistig: diwrnodau allweddol yn {a} a {b} wythnos oed",
+  "certificate.sim_quick_3": "; treial realistig: diwrnodau allweddol yn {a}, {b} a {c} wythnos oed",
+  "certificate.sim_live": {
+    "zero": "; treial byw realistig dros {count} diwrnod go iawn, {met} o {total} adeg gofal ar amser",
+    "one": "; treial byw realistig dros {count} diwrnod go iawn, {met} o {total} adeg gofal ar amser",
+    "two": "; treial byw realistig dros {count} ddiwrnod go iawn, {met} o {total} adeg gofal ar amser",
+    "few": "; treial byw realistig dros {count} diwrnod go iawn, {met} o {total} adeg gofal ar amser",
+    "many": "; treial byw realistig dros {count} diwrnod go iawn, {met} o {total} adeg gofal ar amser",
+    "other": "; treial byw realistig dros {count} diwrnod go iawn, {met} o {total} adeg gofal ar amser"
+  },
   "certificate.needs_met_of_waking_hours": "Anghenion wedi’u diwallu am {care}% o’r oriau effro; gwariant efelychiedig: {spent}{v1}",
   "certificate.not_finished": "Heb ei orffen",
   "certificate.household": "Aelwyd",
@@ -148,6 +159,7 @@
   "certificate.message.quick": "Rwy’n paratoi i gael {v1}. Rwyf wedi pasio prawf gwybodaeth {brand}, wedi gorffen {v2} o’i 12 gwers ac wedi gwneud treial ci bach tri diwrnod (cod gwirio {code}). Rwy’n hapus i rannu proffil y prynwr ac i ateb unrhyw gwestiynau.",
   "certificate.message.3": "Rwy’n paratoi i gael {v1}. Rwyf wedi pasio prawf gwybodaeth {brand}, wedi gorffen {v2} o’i 12 gwers ac wedi gwneud treial ci bach byw tri diwrnod (cod gwirio {code}). Rwy’n hapus i rannu proffil y prynwr ac i ateb unrhyw gwestiynau.",
   "certificate.message.7": "Rwy’n paratoi i gael {v1}. Rwyf wedi pasio prawf gwybodaeth {brand}, wedi gorffen {v2} o’i 12 gwers ac wedi gwneud treial ci bach byw saith diwrnod (cod gwirio {code}). Rwy’n hapus i rannu proffil y prynwr ac i ateb unrhyw gwestiynau.",
+  "certificate.message.sim": "Rwy’n paratoi i gael {v1}. Rwyf wedi pasio prawf gwybodaeth {brand}, wedi gorffen {v2} o’i 12 gwers ac wedi chwarae diwrnodau allweddol y treial ci bach realistig (cod gwirio {code}). Rwy’n hapus i rannu proffil y prynwr ac i ateb unrhyw gwestiynau.",
   "certificate.copied_paste_it_into_your": "Wedi’i gopïo. Gludwch ef yn eich neges gyntaf i’r gwerthwr.",
   "circles.puppy_prep_circles": "Cylchoedd paratoi am gi bach",
   "circles.small_meet_ups_with_other": "Cyfarfodydd bach gyda phobl eraill sy’n paratoi am gi bach. Dau fath:",

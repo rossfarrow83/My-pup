@@ -18,6 +18,18 @@ import { allPassed } from "./test/view.js";
 import { isLive, trialTotals } from "./trial/quick.js";
 
 export const certReady = () => allPassed() && S.trial.status === "done";
+/* What kind of trial was run, after "Needs met ...": the hour-by-hour live trial's days and moments, or the realistic
+   simulation's key days (by age) or live days, which features/simui/store.js keeps in S.trial.simTrial. */
+export function trialLine(tt) {
+  if (isLive(tt)) return t("certificate.live_trial_over_real_days", { count: tt.live.days, length: tt.live.moments.filter((x) => x.st === "done").length, length2: tt.live.moments.filter((x) => x.st !== "due").length });
+  const st = tt.sim && tt.simTrial;
+  if (!st) return "";
+  if (st.mode === "live") return t("certificate.sim_live", { count: st.days, met: st.met, total: st.total });
+  const w = (st.weeks || []).slice(0, 3);
+  return w.length === 1 ? t("certificate.sim_quick_1", { a: w[0] }) : w.length === 2 ? t("certificate.sim_quick_2", { a: w[0], b: w[1] }) : w.length === 3 ? t("certificate.sim_quick_3", { a: w[0], b: w[1], c: w[2] }) : "";
+}
+/* Which message to a breeder fits the trial that was run (certificate.message.*). */
+const messageKind = (tt) => (isLive(tt) ? (tt.live.days === 7 ? "7" : "3") : tt.sim && tt.simTrial ? (tt.simTrial.mode === "live" ? (tt.simTrial.days === 7 ? "7" : "3") : "sim") : "quick");
 export function vPass() {
   const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, tt = S.trial, a = S.match.a, b = breed(), J = jur();
   const ready = allPassed() && tt.status === "done";
@@ -35,7 +47,7 @@ export function vPass() {
     <div><label for="owner-name">${t("certificate.name_on_the_certificate")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("certificate.your_name")}" autocomplete="name" maxlength="40"></div>
     <div class="cert">${ready ? "" : `<span class="sample">${t("certificate.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("certificate.prepared_buyer_record")}</h2><p class="small">${t("certificate.prototype_syllabus_v0_3", { name: esc(J.name), v1: J.region !== J.name && J.id !== "other" ? ", " + esc(J.region) : "" })}</p></div></div>
       <p><b id="cert-name">${esc(S.name || t("certificate.your_name"))}</b> ${t("certificate.passed_the_knowledge_test_on", { date })}</p>
-      <dl><dt>${t("certificate.breed_studied")}</dt><dd>${b ? esc(b.name) : t("certificate.not_chosen")}</dd><dt>${t("certificate.theory_questions")}</dt><dd>${mc.status === "done" ? t("certificate.of", { score: mc.score, total: mc.total }) : t("certificate.not_taken")}</dd><dt>${t("certificate.spot_the_hazards")}</dt><dd>${hz.status === "done" ? t("certificate.of_6_found", { length: hz.found.length }) : t("certificate.not_taken")}</dd><dt>${t("certificate.reading_your_dog")}</dt><dd>${rd.status === "done" ? t("certificate.of_2", { score: rd.score, RD_MAX }) : t("certificate.not_taken")}</dd><dt>${t("certificate.lessons_completed")}</dt><dd>${t("certificate.of_12", { v1: lessonsDone() })}</dd><dt>${t("certificate.puppy_trial")}</dt><dd>${tt.status === "done" ? t("certificate.needs_met_of_waking_hours", { care, spent: money(spent), v1: isLive(tt) ? t("certificate.live_trial_over_real_days", { count: tt.live.days, length: tt.live.moments.filter((x) => x.st === "done").length, length2: tt.live.moments.filter((x) => x.st !== "due").length }) : "" }) : t("certificate.not_finished")}</dd>${shared() ? `<dt>${t("certificate.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("certificate.handover_steps")}</dt><dd>${t("certificate.of_ticked", { ticks, length: allSteps.length })}</dd><dt>${t("certificate.check_code")}</dt><dd>${ready ? S.code : t("certificate.issued_when_you_pass")}</dd></dl>
+      <dl><dt>${t("certificate.breed_studied")}</dt><dd>${b ? esc(b.name) : t("certificate.not_chosen")}</dd><dt>${t("certificate.theory_questions")}</dt><dd>${mc.status === "done" ? t("certificate.of", { score: mc.score, total: mc.total }) : t("certificate.not_taken")}</dd><dt>${t("certificate.spot_the_hazards")}</dt><dd>${hz.status === "done" ? t("certificate.of_6_found", { length: hz.found.length }) : t("certificate.not_taken")}</dd><dt>${t("certificate.reading_your_dog")}</dt><dd>${rd.status === "done" ? t("certificate.of_2", { score: rd.score, RD_MAX }) : t("certificate.not_taken")}</dd><dt>${t("certificate.lessons_completed")}</dt><dd>${t("certificate.of_12", { v1: lessonsDone() })}</dd><dt>${t("certificate.puppy_trial")}</dt><dd>${tt.status === "done" ? t("certificate.needs_met_of_waking_hours", { care, spent: money(spent), v1: trialLine(tt) }) : t("certificate.not_finished")}</dd>${shared() ? `<dt>${t("certificate.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("certificate.handover_steps")}</dt><dd>${t("certificate.of_ticked", { ticks, length: allSteps.length })}</dd><dt>${t("certificate.check_code")}</dt><dd>${ready ? S.code : t("certificate.issued_when_you_pass")}</dd></dl>
       ${certStamp(ready)}<p class="small">${t("certificate.this_records_knowledge_and_completed")}</p></div>
     ${ready ? `<button class="btn" data-act="copy">${t("certificate.copy_a_message_for_a")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}${ready && flag("insurer") ? `<button class="btn ghost" data-act="insopen" id="ins-cert">${t("insurer.cert_button")}</button>` : ""}${stepsCard}`;
 }
@@ -44,7 +56,7 @@ registerClick((d) => d.jstep, (d, b, e) => {
 }, 220);
 registerAction("copy", (d, b, e) => {
   {
-      const b2 = breed(), days = isLive(S.trial) ? (S.trial.live.days === 7 ? "7" : "3") : "quick";
+      const b2 = breed(), days = messageKind(S.trial);
       const msg = t("certificate.message." + days, { v1: b2 ? b2.name : t("certificate.dog"), v2: lessonsDone(), code: S.code });
       const st = $("#copy-status");
       try { navigator.clipboard.writeText(msg).then(() => { st.textContent = t("certificate.copied_paste_it_into_your"); }, () => { st.textContent = msg; }); } catch (err) { st.textContent = msg; }
