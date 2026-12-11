@@ -28,6 +28,7 @@ jobs:
         run: |
           node scripts/sw-list.mjs --check
           node scripts/brand.mjs --check
+          node scripts/word-filter.mjs --check
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
@@ -58,6 +59,33 @@ jobs:
         run: node --test tests/content-review.test.js
       - name: Review mode and launch mode in the app
         run: node tests/review.js
+      - name: Admin and moderation console, support page, account deletion page, meetups flag (stand-in database)
+        run: node tests/admin.js
+      - name: Admin console data layer, CSV safety and the word filter file
+        run: node --test tests/admin-api.test.mjs
+
+  database:
+    name: Database rules (migrations and RLS checks on PostgreSQL 16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migrations 0001 to 0005 and every RLS check (community, payments, partners, admin)
+        run: bash supabase/tests/run.sh
 
   ask:
     name: AI question service
