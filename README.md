@@ -25,6 +25,10 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `tests/local.js` | Local help, partners and puppy prep circles (meet-ups) with a stand-in accounts service |
 | `supabase/migrations/0002_community.sql`, `supabase/tests/` | The meet-up tables and rules, and a script that checks them on a local PostgreSQL |
 | `www/js/app/features/payments/`, `www/content/en/access.json`, `prices.json`, `worker/payments/`, `supabase/migrations/0003_entitlements.sql` | Payments and the free tier, behind the `payments` flag (off): see `docs/payments.md` |
+| `www/partners/`, `www/js/app/features/partners/` | The partner portal for rescues, breeders and breed clubs, and partner invites in the app (behind the `partnerPortal` flag) |
+| `supabase/migrations/0004_partners.sql`, `www/data/partner-plans.json` | Partner organisations, invites, groups, consents and the audit log, and the partner plans |
+| `tests/partners.js` | The partner portal and partner invites with a stand-in accounts service |
+| `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md` | A one-page guide for partners, and the data-sharing agreement outline for the lawyer |
 
 ## Run it on your computer
 
@@ -94,7 +98,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `review.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
@@ -249,6 +253,22 @@ Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why 
 Off by default (`flags.payments` in `www/config.js`); with it off nothing changes. When on, the breed matcher (stop 1), the quick trial and the first three lessons are free, and two one-off passes unlock the rest: **Learner** (one person, £15) and **Household** (up to 4 people, £25), pay once, no subscription. Safety content is never locked: when to phone the vet, poisons, the rules where you live and the dodgy-advert check stay free. The certificate needs a pass.
 
 The website sells through Stripe Checkout via a Cloudflare Worker (`worker/payments/`); the iOS and Android apps sell through the App Store and Google Play with RevenueCat, and never show web prices, Stripe or a code box. Passes are shared between web and apps through the account. Set-up, prices per market, the store product steps and what needs a lawyer or accountant: `docs/payments.md`. Tests: `node tests/payments.js` and, in `worker/payments`, `npx vitest run`.
+
+## Partner portal (rescues, breeders, breed clubs)
+
+Behind the `partnerPortal` flag in `www/config.js` (off by default), and it needs accounts (Supabase) to be on. With the flag off nothing changes: the portal page says it is not open, and `#partner=` links are ignored. Plain-English guide for partners: `docs/partner-guide.md`.
+
+**The portal** is a separate page, `www/partners/` (desktop first, works on a phone), using the app's styles and wording files. Staff sign in with the same magic link, set up an organisation (name; rescue, breeder, breed club or council; area; website and charity or registration number, both optional) and add colleagues as owner or staff with single-use links. Every organisation starts **pending**: a banner says so and its invite links do not open until a Trial Run admin sets it to verified (or rejected) in the Supabase dashboard. Renaming it, or changing its type, sends it back to pending.
+
+**Invites.** Staff type a first name or their own reference. The default is a share link and QR code that stores no email; an email is saved only if the partner ticks that the person agreed. Each link is `<site>/#partner=CODE`, works once and lasts 90 days. Owners set the branding: a colour (refused unless white text on it has 4.5:1 contrast), a logo address and a welcome message of up to 280 characters (no contact details).
+
+**In the app.** The link opens a welcome screen: "Invited by Happy Paws Rescue" in the partner's colour, their message, and what this means. The first run shows the same band. Once signed in, the person joins the partner's group with sharing **off**, then sees exactly what sharing means: road stops done, test parts passed and the certificate code; never answers, the diary, household names or location. The exact wording is stored with the choice. Me lists their groups, with **Stop sharing** (which deletes what was shared) and **Leave group**. Logos are shown only when Trial Run hosts them (this site or the project's Supabase storage), because loading one from the partner's own site would tell them when someone opened the link; other logos show as initials. For breeders and breed clubs the welcome screen says that Trial Run does not check or recommend breeders. Partners from the portal never appear in the app's "Partners and perks" list.
+
+**The dashboard** lists everyone invited. Without sharing, a person shows only as Invited (the same whether or not they opened the link), Link expired or Cancelled. With sharing: Started, Stop X of 10, Test passed or Certificate issued. Totals (invited, started, finished) include everyone, but a small number that includes people not sharing shows as "fewer than 5". Filters, search, a CSV of the sharing people's shared fields only (each download recorded in the audit log), and a certificate check (`verify_certificate`).
+
+**Plans.** `www/data/partner-plans.json` (pilot free; rescue £480, breeder £120, breed club £120 and council £2,500 a year, with staff seats and invites a year) must match `partner_plans` in the migration; `tests/partners.js` checks. These prices are assumptions to test. Plans are sold on the web only, never in the store apps (see the store launch plan, sections 2.3, 3.6 and 3.7): `www/partners/billing.js` is the interface a payments branch implements (Stripe invoices or Checkout, partner pilot codes) by setting `window.TRPartnerBilling`; until then it says billing is not set up, and inside a store build it refuses everything. The app's `#partner=` link only joins a group: it never sells, unlocks or takes a code. Whether a partner-paid pass redeemed on the web may be used in the iOS app is a question for the lawyer before submission.
+
+**Data.** `supabase/migrations/0004_partners.sql` (see `supabase/README.md`); its rules are checked by `supabase/tests/partners_check.sql`. TRCloud has the partner functions (`www/js/cloud.js`). The data-sharing agreement outline for the lawyer is `docs/partner-data-sharing-outline.md`: the proposed position is that Trial Run and each partner are separate controllers for their own purposes, which needs legal review.
 
 ## Saved progress
 

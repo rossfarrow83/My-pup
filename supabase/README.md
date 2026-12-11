@@ -23,9 +23,17 @@ Supabase library in `www/vendor/supabase.js`.
 | `blocks` (0002) | People someone has blocked | Only the person who blocked |
 | `entitlements` (0003) | Passes: which pass (Learner or Household), where it was bought (Stripe, App Store, Google Play, partner, admin), the payment or store reference, market, price-test variant, granted and revoked dates. No card details | Only that person can read their own rows. **Nobody can write from the app**: only the payments Worker, with the service role key |
 | `payment_events` (0003) | Ids of Stripe and RevenueCat webhook events already handled, so a repeat changes nothing | Nobody through the app |
+| `partner_plans` (0004) | The partner plans: price, staff seats, invites a year | Anyone (it is the price list) |
+| `partner_orgs` (0004) | Partner organisations: name, type, area, website, registration number, verification (pending, verified, rejected), plan, branding | Its own staff. Verification and plan are changed only in the dashboard |
+| `partner_members`, `partner_staff_invites` (0004) | Staff (owner or staff, first name) and single-use colleague links | Staff of that organisation; links only its owners |
+| `partner_invites` (0004) | Invites for people about to adopt or buy: a first name or reference, and an email only if the person agreed | Staff of that organisation. Who accepted is never shown to them |
+| `cohort_memberships` (0004) | People who joined an organisation's group, and the progress they chose to share (stops done, test parts, certificate code) | The person. Staff see the progress only while it is shared, through `partner_dashboard()` |
+| `partner_consents` (0004) | Every "share my progress" choice and withdrawal, with the exact wording, version and time. Never changed | Only that person |
+| `partner_audit` (0004) | What happened in an organisation (invites, downloads, colleague changes) | Its owners see staff actions; consent changes only in the dashboard |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
-policies in `migrations/0001_init.sql`, `migrations/0002_community.sql` and `migrations/0003_entitlements.sql` allow.
+policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrations/0003_entitlements.sql` and
+`migrations/0004_partners.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -47,6 +55,8 @@ Pick one way.
    "relation already exists", which is harmless.
 4. When you are ready for meet-ups (see "Before you switch meet-ups on" below), do the same with
    `supabase/migrations/0002_community.sql`. It must run after 0001.
+5. When you are ready for the partner portal (the `partnerPortal` flag), run
+   `supabase/migrations/0004_partners.sql`. It must run after 0001 and 0002; it does not need 0003 (payments).
 
 **Option B: Supabase command-line tool (for a developer)**
 
@@ -62,6 +72,9 @@ After either option, **Table Editor** lists the eight tables, each marked with R
 lists `accept_invite`, `create_household`, `delete_my_account`, `issue_certificate` and `verify_certificate`.
 After 0002 there are twelve tables, and the functions include `list_meetups`, `create_meetup`, `join_meetup`,
 `leave_meetup`, `cancel_meetup`, `report_meetup`, `report_user`, `block_user` and `purge_old_meetups`.
+0004 adds eight tables (seven `partner_*` tables and `cohort_memberships`), and functions such as `create_partner_org`,
+`create_partner_invite`, `partner_dashboard`, `partner_counts`, `accept_partner_invite`, `set_partner_sharing`
+and `purge_old_partner_invites`.
 
 ## 3. Turn on email magic-link sign-in
 
@@ -170,22 +183,32 @@ The browser can only **read its own** passes. Inserts, updates and deletes are r
 `service_role`, which only the payments Worker holds, as a Cloudflare secret. Never put the service role key in
 `www/config.js` or anywhere in the app.
 
+## 9. Later: remove unused partner invites
+
+`0004_partners.sql` ends with a third optional nightly job, commented out in the same way. It runs
+`purge_old_partner_invites()`, which deletes invites nobody used, 12 months after they expired or were
+cancelled. Invites someone accepted stay while the organisation and the person's group membership exist.
+
 ## Testing the rules on your own computer
 
 `supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles
-(`supabase/tests/supabase-shim.sql`), then both migrations, then `supabase/tests/rls_check.sql`: 70 checks
+(`supabase/tests/supabase-shim.sql`), then every migration in order, then the checks. `partners_check.sql` has 107 checks of the partner portal: staff see only their own
+organisation and only shared progress, people see and withdraw their own consents, admin-only verification
+and plans, branding limits, rate and plan limits, small-number totals, and account deletion.
+`rls_check.sql` has 70 checks
 of the 18+ gate, text rules, area filtering, names only after joining, organiser-only changes, the hidden
 flag, rate limits, reports, blocks, leaving, cancelling, the 90-day purge and account deletion. It needs
-PostgreSQL 15 or later and a superuser, and it creates and drops a database called `trialrun_rls_test`:
+PostgreSQL 15 or later and a superuser, and it creates and drops a database called `trialrun_rls_test`
+(or `TEST_DB` if set):
 
 ```
 PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 ```
 
-It ends with "All community RLS checks passed." and then runs `0003_entitlements.sql` and
-`supabase/tests/entitlements_check.sql` (21 checks: people read only their own passes, cannot write any,
-one pass per payment, the Household pass covers at most 4), ending with "All entitlement RLS checks passed."
-Never point it at a real project.
+It runs `rls_check.sql` and `entitlements_check.sql` on one database (the second reuses the first's helpers),
+ending with "All community RLS checks passed." and "All entitlement RLS checks passed." (21 checks: people
+read only their own passes, cannot write any, one pass per payment, the Household pass covers at most 4), then
+`partners_check.sql` on a fresh database, ending with "All partner RLS checks passed." Never point it at a real project.
 
 ## Before you switch meet-ups on
 
@@ -218,5 +241,11 @@ until all of this is in place:
   who it is about. Set `status` to `reviewed` or `actioned` when done.
 - **Hide a meet-up**: Table Editor → `meetups` → set `hidden` to true. It disappears from every list
   (the organiser still sees it) and nobody new can join. Only the dashboard can change this flag.
+- **Verify a partner organisation**: Table Editor → `partner_orgs` → check the name, website and charity or
+  registration number (Charity Commission, OSCR or CCNI register; the council's licence list for breeders),
+  then set `verification` to `verified`, or to `rejected` with a short `verification_note` the partner sees.
+  Its invite links open only once verified. The change is recorded in `partner_audit`.
+- **Change a partner's plan** once paid or agreed: Table Editor → `partner_orgs` → set `plan` (pilot, rescue,
+  breeder, club or council) and `plan_until`. The payments branch will do this from Stripe with the service key.
 - **Remove a person** after a serious report: Authentication → Users → Delete user. Everything they
   created goes with them; reports they made are deleted too, so copy anything you need to keep first.
