@@ -766,6 +766,68 @@
    "reviewer": "",
    "reviewedAt": "",
    "note": "When thought bubbles and the Calm meter react (spec 6.3)."
+  },
+  {
+   "id": "ui",
+   "value": {
+    "simMinutesPerRealSecond": {
+     "slow": 0.5,
+     "normal": 1,
+     "fast": 2
+    },
+    "nightFastMinutesPerRealSecond": 30,
+    "napFastMinutesPerRealSecond": 8,
+    "sessionMinutes": [
+     2,
+     5,
+     15,
+     0
+    ],
+    "naturalBreakGraceSeconds": 60,
+    "holdMs": {
+     "default": 400,
+     "min": 200,
+     "max": 1000
+    },
+    "dragThresholdPx": 8,
+    "snapPx": 32,
+    "undoSeconds": 5,
+    "strokeSeconds": 3,
+    "liveRegionEverySeconds": 3,
+    "signalRepeatSeconds": 4,
+    "momentWindowSeconds": 4,
+    "timingAssistWindowMul": 2,
+    "latencyMaxMs": 120,
+    "saveEverySeconds": 2,
+    "rewindMinutes": 60,
+    "lure": {
+     "reps": 5,
+     "sitAfterLureMs": 900,
+     "holdMs": 1200,
+     "tooFastPxPerMs": 1.6,
+     "tooHighPx": 70
+    },
+    "walk": {
+     "moments": 6,
+     "momentEveryMs": 3200,
+     "leadPulseMs": 180
+    },
+    "flickPxPerMs": 0.6,
+    "hints": {
+     "urgentSimMinutes": 20,
+     "idleRealSeconds": 15,
+     "dropsOnNothing": 3,
+     "lateMarksRunning": 3,
+     "needAHandRealSeconds": 60,
+     "stepEveryRealSeconds": 10
+    }
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Interface settings for the sim screens (spec 7.1 to 7.9, 8.2 to 8.6): clock speed per Pace setting, fast-forward while both of you sleep, session lengths, hold length, drag and snap distances, undo time, how often the live region speaks, the marker window, lure and lead timing, and the stuck signals for hints. None of these affect the score."
   }
  ]
 }

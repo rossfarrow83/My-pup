@@ -1,5 +1,5 @@
 /* Wording for the engine's own lines (change lines, ledger labels, "What is it doing?"). The engine never
-   holds English text: it returns L("sim.line.x", vars) descriptors and turns them into text with the words
+   holds English text: it returns L(key, vars) descriptors and turns them into text with the words
    function it was given (the app passes core/i18n t(), so wording comes from content/<locale>/strings-sim.json).
    Without one, it uses the bundled English copy of strings-sim.json (defaults.generated.js), so Node tests
    and the playground read the same sentences. */

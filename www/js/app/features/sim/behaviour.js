@@ -138,6 +138,7 @@ function endBehaviour(sim, prev) {
   boutEnded(sim, prev);
   if (prev.id === "sleep") {
     const slept = s.t - prev.since;
+    if (slept > 0) logEvent(s, "slept", { from: prev.since, minutes: slept });
     s.last.wake = s.t;
     s.awakeSince = s.t;
     if (slept > N.wakePulseAfterSleepMinutes) addPulse(s, "bladder", N.wakeBladderPulse, 0, 1);

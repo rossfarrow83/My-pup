@@ -28,6 +28,8 @@ export function endActivity(sim, why) {
   const s = sim.s, a = s.activity, D = sim.D;
   if (!a) return;
   s.activity = null;
+  /* For the debrief timeline: what the puppy did with you, and when. */
+  logEvent(s, "activity", { kind: a.kind, from: a.since, minutes: s.t - a.since, weed: !!a.weed });
   if (a.kind === "trip") {
     if (!a.weed && a.needAtStart) { s.stats.tripsNoWee++; s.day.tripsNoWee++; sim.emergent("tripNoWee", { weather: s.world.weather.kind }); }
     if (!a.doorWasOpen) s.world.doors.gardenDoor.open = false;
