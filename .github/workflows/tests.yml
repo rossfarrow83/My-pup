@@ -91,6 +91,8 @@ jobs:
         run: node tests/analytics.js
       - name: Kickstarter backer rewards (flag off and on; backer CSV import and codes in the console, redeem, badge, credits, supporters.html, vote; stand-in Supabase)
         run: node tests/backers.js
+      - name: Pilot kit (pilot flag off and on; feedback with and without accounts, invite codes, admin Pilot tab and CSV; stand-in Supabase)
+        run: node tests/pilot.js
       - name: Security (hostile hand-over links and live snapshots, Content-Security-Policy)
         run: node tests/security.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
