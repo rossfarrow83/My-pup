@@ -12,7 +12,7 @@ import { ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
   DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
-  carerBaseline, replayFrom, runPolicy, scoreTrial, simEvidence, snapshotLearning, startQuickTrial
+  carerBaseline, playedDays, replayFrom, runPolicy, scoreTrial, simEvidence, snapshotLearning, startQuickTrial
 } from "../sim/index.js";
 
 /* Engine wording goes through the app's t(), so a translated strings-sim.json is used when there is one. */
@@ -268,7 +268,10 @@ export function finishSimTrial() {
   /* The Road, badges, skills and the certificate read S.trial and S.best: fill them from the sim totals (spec 9.5). */
   const tt = S.trial;
   tt.status = "done"; tt.mode = "quick"; tt.live = null; tt.sim = true;
-  tt.st = Object.assign({}, tt.st, { feeds: all.meals, toilets: all.weesOutside, accidents: all.accidents, nightOk: all.nightCalm, nightBad: Math.max(0, all.nightWakings - all.nightCalm), chews: all.chewedItems || 0, plays: 0, trains: 0, hazOk: 0, hazBad: all.hazardsFound || 0 });
+  /* "Needs met" on the certificate (trialTotals): the share of the puppy's awake minutes with no urgent need, over the
+     days played, as in the result's welfare line. */
+  const played = playedDays(SIM.s), awake = played.reduce((a, d) => a + (d.awakeMinutes || 0), 0), ok = played.reduce((a, d) => a + (d.welfareOkAwake || 0), 0);
+  tt.st = Object.assign({}, tt.st, { wakeHours: awake / 60, okHours: ok / 60, feeds: all.meals, toilets: all.weesOutside, accidents: all.accidents, nightOk: all.nightCalm, nightBad: Math.max(0, all.nightWakings - all.nightCalm), chews: all.chewedItems || 0, plays: 0, trains: 0, hazOk: 0, hazBad: all.hazardsFound || 0 });
   tt.ledger = SIM.s.ledger.map((l) => ({ label: l.label, amount: l.amount }));
   bestFromTrial(S.best, tt);
   if (st.mode === "live" && all.nightCalm > 0) S.best.nightLive = true;
