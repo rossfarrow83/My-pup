@@ -37,6 +37,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `worker/email/`, `www/content/en/emails/`, `www/email-preferences.html`, `supabase/migrations/0006_email.sql` | Lifecycle emails (waitlist double opt-in, welcome, reminders, certificate, invites), unsubscribe and preferences, behind the `emails` flag (off): see `docs/emails.md` |
 | `www/js/app/features/insurer.js`, `worker/insurer/`, `www/data/insurers.json`, `supabase/migrations/0007_insurer.sql` | "Thinking about pet insurance?": a neutral guide, then a partner offer only with explicit consent, behind the `insurer` flag (off, legal review first): see `docs/insurer-handoff.md` |
 | `tests/engage.js` | Emails and the insurer hand-off with stand-in Supabase and Workers (flags off and on) |
+| `www/content/de/`, `www/css/i18n.css`, `tests/de.js`, `docs/i18n/glossary-de.md` | German (Germany, Austria, Canton Zurich), all draft and off until `flags.locales` lists `"de"`: terms, tone and what still needs review |
 
 ## Run it on your computer
 

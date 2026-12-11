@@ -110,7 +110,9 @@ Also, in other core modules:
 - `onContent(name, fn)` (`core/content.js`): `fn(data)` receives `content/<locale>/<name>.json` once it has loaded.
 - `addStrings(name)` loads `strings-<name>.json` as well.
 - `whenStrings(fn)` (`core/i18n.js`) runs `fn` once the wording has loaded. Use it for wording kept in module-level constants.
-- `t(key, vars)` returns wording. `{name}` placeholders are filled from `vars`, and `{brand}` is always the product name.
+- `t(key, vars)` returns wording. `{name}` placeholders are filled from `vars`, and `{brand}` is always the product name. A key whose value is `{ one, other }` (or any `Intl.PluralRules` category) is plural: the form is picked by `vars.count`.
+- `midSentence(s)` lowercases a label used inside a sentence in English, and leaves it alone in German (nouns keep their capital; `midSentenceLowercase` in `meta.json`).
+- `formatMoney`, `formatNumber`, `formatDate` (`core/i18n.js`) follow the locale and where the person lives: `setPlace()` picks de-AT or de-CH (and CHF) and sets `<html lang>`.
 
 ## Test hooks: `window.TR`
 
@@ -153,7 +155,7 @@ A badge without a rule is not shown.
 
 **Add wording.**
 1. Use `t("<module>.<key>")` in code and add the key to `content/en/strings.json` (or your `strings-<name>.json`). Keep markup out of wording, except the simple tags the English already has.
-2. Do not build sentences from pieces. Use one key with `{placeholders}`.
+2. Do not build sentences from pieces. Use one key with `{placeholders}`, and a whole sentence per case where the wording changes ("You are on duty" and "{i} is on duty" are two keys). Counts use a plural key, never `n === 1 ? "stop" : "stops"`.
 3. Do not call `t()` at the top level of a module, because the wording has not loaded yet. Call it inside functions, or use `whenStrings`.
 
 `tests/structure.js` fails on a missing key, an unused key or a console warning about missing wording.
@@ -162,6 +164,7 @@ A badge without a rule is not shown.
 1. Create `www/content/<locale>/` with `meta.json` (`id`, `name`, `intl`, `currency`), `strings.json`, and any content files you have translated. Anything missing falls back to English: item by item, matched by `id`, and key by key for wording.
 2. Add the locale to `flags.locales` in `config.js`. The language picker in Me then appears, and the browser's language is used on first visit if it matches.
 3. Run `npm run sw`.
+4. `tests/structure.js` checks the folder against English (keys, items, placeholders, plural forms). Longer languages may need rules in `css/i18n.css`, scoped with `:lang()`. German: `tests/de.js` and `docs/i18n/glossary-de.md`.
 
 `build-single` inlines English only.
 
