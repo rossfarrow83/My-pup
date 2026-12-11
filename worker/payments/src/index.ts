@@ -34,6 +34,9 @@ export interface Env {
   PRICE_TEST?: string;
   STRIPE_AUTOMATIC_TAX?: string;
   STRIPE_TERMS_CONSENT?: string;
+  /** Optional Cloudflare rate limiting binding (wrangler.toml): limits /code, /redeem and /checkout per IP address, so
+      codes cannot be tried in bulk and Stripe's API limits are not used up. */
+  CODE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
 }
 
 export interface Deps { fetch: Fetch; now: () => Date; partners: PartnerCodes }
@@ -217,6 +220,11 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
     if (!allowed) return json({ error: "origin" }, 403, h);
     if (req.method !== routes[path]) return json({ error: "method" }, 405, { ...h, Allow: routes[path] + ", OPTIONS" });
     if (!configured) return json({ error: "not_configured" }, 503, h);
+    if (env.CODE_LIMITER && (path === "/code" || path === "/redeem" || path === "/checkout")) {
+      /* Keyed by the IP address, which is used for nothing else and never logged. A limiter error lets the request on. */
+      const r = await env.CODE_LIMITER.limit({ key: req.headers.get("CF-Connecting-IP") || "unknown" }).catch(() => ({ success: true }));
+      if (!r.success) { log({ event: "rate_limited", path }); return json({ ok: false, error: "too_many_requests" }, 429, h); }
+    }
     if (path === "/checkout") return await checkout(req, env, deps, h);
     if (path === "/session") return await session(url, env, deps, h);
     if (path === "/code") return await code(req, env, deps, h);

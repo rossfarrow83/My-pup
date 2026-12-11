@@ -256,6 +256,22 @@ describe("codes", () => {
     expect(res.status).toBe(404);
     expect(await res.json()).toEqual({ ok: false, error: "unknown_code" });
   });
+  it("with the CODE_LIMITER binding, code checks, redemptions and checkouts are limited per address", async () => {
+    fake.promos.PILOT50 = { id: "promo_123", active: true, coupon: { percent_off: 50 } };
+    const keys: string[] = [];
+    const limited = env({ CODE_LIMITER: { limit: async ({ key }: { key: string }) => { keys.push(key); return { success: false }; } } });
+    for (const path of ["/code", "/redeem", "/checkout"]) {
+      const req = post(path, { code: "pilot50" });
+      req.headers.set("CF-Connecting-IP", "203.0.113.9");
+      const res = await call(req, limited);
+      expect(res.status).toBe(429);
+      expect(await res.json()).toEqual({ ok: false, error: "too_many_requests" });
+    }
+    expect(fake.calls.length).toBe(0);
+    expect(keys).toEqual(["203.0.113.9", "203.0.113.9", "203.0.113.9"]);
+    const allowed = env({ CODE_LIMITER: { limit: async () => ({ success: true }) } });
+    expect((await call(post("/code", { code: "pilot50" }), allowed)).status).toBe(200);
+  });
   it("an expired promotion code is not accepted", async () => {
     fake.promos.OLD = { id: "promo_old", active: true, expires_at: Math.floor(NOW.getTime() / 1000) - 60, coupon: { percent_off: 50 } };
     expect((await call(post("/code", { code: "OLD" }))).status).toBe(404);
