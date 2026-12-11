@@ -25,12 +25,15 @@ export async function loadPlan() {
 }
 
 /* ---------- Content and the review log ---------- */
+export const CONTENT_FOLDERS = ["sim"];
 export function readContent(contentDir = CONTENT_DIR, locale = "en") {
   const dir = path.join(contentDir, locale), content = {}, files = {};
   if (!fs.existsSync(dir)) throw new Error("No content folder " + dir);
   for (const f of fs.readdirSync(dir).sort()) {
-    /* One level of folders too (content/en/sim/ages.json is "sim/ages"). */
+    /* Folders whose files are reviewed like the top level (content/en/sim/ages.json is "sim/ages"). Other folders,
+       such as emails/, are not part of the review plan. */
     if (fs.statSync(path.join(dir, f)).isDirectory()) {
+      if (!CONTENT_FOLDERS.includes(f)) continue;
       for (const g of fs.readdirSync(path.join(dir, f)).sort()) {
         if (!g.endsWith(".json")) continue;
         const name = f + "/" + g.slice(0, -5);
