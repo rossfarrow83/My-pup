@@ -53,3 +53,41 @@ export function focusView() {
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   try { h.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
 }
+
+/* ---------- Keeping focus across render() (WCAG 2.4.3, 2.1.1) ----------
+   render() replaces #view and the tab bar, which would drop keyboard and screen reader focus back to the top of the
+   page. focusKey() notes the focused control by its id or data-* attributes; restoreFocus() puts focus back on the
+   same control in the new screen. If that control is now disabled (an answered question), focus goes to the feedback
+   that follows it, or else to the next control; if it is gone, to the screen's heading. Code that moves focus itself
+   (after render, or in an onAfterRender hook) wins. */
+const SKIP_DATA = /^data-(wired)$/;
+export function focusKey() {
+  const a = document.activeElement;
+  if (!a || a === document.body || !a.closest || !a.closest("#view, #tabs")) return null;
+  if (a.matches("#view, #view h1, #view h2, #view .kicker, #view [role=status]")) return null;
+  let sel = a.tagName.toLowerCase();
+  if (a.id) sel = "#" + CSS.escape(a.id);
+  else for (const at of a.attributes) if (/^data-/.test(at.name) && !SKIP_DATA.test(at.name)) sel += `[${at.name}="${CSS.escape(at.value)}"]`;
+  if (sel === a.tagName.toLowerCase()) return null;
+  const all = [...document.querySelectorAll(sel)];
+  let caret = null; try { if (/^(INPUT|TEXTAREA)$/.test(a.tagName) && a.selectionStart != null) caret = [a.value, a.selectionStart, a.selectionEnd]; } catch (e) { /* no selection on this input type */ }
+  return { sel, i: Math.max(0, all.indexOf(a)), inView: !!a.closest("#view"), caret };
+}
+const FOCUSABLE = "button, [href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])";
+const usable = (n) => n && !n.disabled && n.getAttribute("aria-hidden") !== "true" && !n.closest("[hidden], [inert]") && n.getClientRects().length > 0;
+export function restoreFocus(k) {
+  if (!k) return;
+  const a = document.activeElement; if (a && a !== document.body && document.contains(a)) return;
+  const all = [...document.querySelectorAll(k.sel)], n = all[Math.min(k.i, all.length - 1)];
+  const put = (x) => { if (x.matches && !x.matches(FOCUSABLE) && !x.hasAttribute("tabindex")) x.setAttribute("tabindex", "-1"); try { x.focus({ preventScroll: true }); } catch (e) { /* old browser */ } };
+  if (usable(n)) { put(n); if (k.caret && n.value === k.caret[0]) try { n.setSelectionRange(k.caret[1], k.caret[2]); } catch (e) { /* not a text field */ } return; }
+  if (n) {
+    const view = document.getElementById("view"), walk = document.createTreeWalker(view || document.body, NodeFilter.SHOW_ELEMENT);
+    walk.currentNode = n; let x;
+    while ((x = walk.nextNode())) {
+      if (x.matches("[role=status], [role=alert], .ok, .alert") && x.getClientRects().length) return put(x);
+      if (x.matches(FOCUSABLE) && usable(x)) return put(x);
+    }
+  }
+  if (k.inView) focusView();
+}

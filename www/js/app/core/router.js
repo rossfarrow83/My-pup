@@ -6,7 +6,7 @@ import { t, whenStrings } from "./i18n.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
 import { S, save } from "./state.js";
-import { $, esc, focusView } from "./ui.js";
+import { $, esc, focusKey, focusView, restoreFocus } from "./ui.js";
 
 export const TAB_ICONS = {
   road: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22 C8 16 16 15 16 10 S10 4 10 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>`,
@@ -40,10 +40,12 @@ export function render() {
   if (S.view === "home") S.view = "road";
   if (!VIEWS[S.view]) S.view = "road";
   if (S.view === "intro" && S.onboard.done && !S.onboard.replay) S.view = "road";
+  const keep = focusKey();
   runHooks("before");
   updateTop(); tabs();
   $("#app").classList.toggle("intro", S.view === "intro");
   $("#view").innerHTML = VIEWS[S.view]();
   runHooks("after");
   afterRender();
+  restoreFocus(keep);
 }
