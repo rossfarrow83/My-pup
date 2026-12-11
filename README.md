@@ -34,6 +34,9 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `www/support.html`, `www/delete-account.html` | Support and reporting (with the "Report a concern" form), and deleting an account on the web |
 | `tests/admin.js`, `tests/admin-api.test.mjs` | The admin console, support page, deletion page and meetups flag with a stand-in database; the console's data layer and CSV safety |
 | `docs/moderation-policy.md` | The draft moderation policy (roles, response times, actions, appeals, records, Online Safety Act), for legal and safeguarding review |
+| `worker/email/`, `www/content/en/emails/`, `www/email-preferences.html`, `supabase/migrations/0006_email.sql` | Lifecycle emails (waitlist double opt-in, welcome, reminders, certificate, invites), unsubscribe and preferences, behind the `emails` flag (off): see `docs/emails.md` |
+| `www/js/app/features/insurer.js`, `worker/insurer/`, `www/data/insurers.json`, `supabase/migrations/0007_insurer.sql` | "Thinking about pet insurance?": a neutral guide, then a partner offer only with explicit consent, behind the `insurer` flag (off, legal review first): see `docs/insurer-handoff.md` |
+| `tests/engage.js` | Emails and the insurer hand-off with stand-in Supabase and Workers (flags off and on) |
 
 ## Run it on your computer
 
@@ -103,7 +106,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `engage.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
@@ -258,6 +261,10 @@ Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why 
 Off by default (`flags.payments` in `www/config.js`); with it off nothing changes. When on, the breed matcher (stop 1), the quick trial and the first three lessons are free, and two one-off passes unlock the rest: **Learner** (one person, £15) and **Household** (up to 4 people, £25), pay once, no subscription. Safety content is never locked: when to phone the vet, poisons, the rules where you live and the dodgy-advert check stay free. The certificate needs a pass.
 
 The website sells through Stripe Checkout via a Cloudflare Worker (`worker/payments/`); the iOS and Android apps sell through the App Store and Google Play with RevenueCat, and never show web prices, Stripe or a code box. Passes are shared between web and apps through the account. Set-up, prices per market, the store product steps and what needs a lawyer or accountant: `docs/payments.md`. Tests: `node tests/payments.js` and, in `worker/payments`, `npx vitest run`.
+
+## Emails and the insurer hand-off
+
+Both are built and off. **Emails** (`emails` flag, and `SENDING` in the email Worker): a Cloudflare Worker sends lifecycle emails from an outbox in Supabase through Resend or Postmark, checks preferences and the suppression list at the moment of sending, and gives every reminder, marketing and invite email a one-click unsubscribe. The waitlist gets a double opt-in, and `www/email-preferences.html` works from the link in any email without signing in. Set-up, the PECR and GDPR notes and the GetResponse note: `docs/emails.md`. **Insurer hand-off** (`insurer` flag): an optional "Thinking about pet insurance?" card at stop 10 and after passing, with neutral guidance first; a partner offer appears only if `www/data/insurers.json` lists one (it ships empty), clearly labelled as a paid partnership, and shares named fields only after an explicit tick. Introducing people to insurers may be FCA-regulated: read `docs/insurer-handoff.md` before anything else. Tests: `node tests/engage.js`, and `npx vitest run` in `worker/email` and `worker/insurer`.
 
 ## Partner portal (rescues, breeders, breed clubs)
 

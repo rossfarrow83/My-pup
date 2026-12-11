@@ -38,9 +38,19 @@ Supabase library in `www/vendor/supabase.js`.
 | `word_filter_terms`, `filter_reviews` (0005) | The word filter (block, review and allow terms, from `supabase/word-filter.json`), and meet-ups that hit a review term | Moderators and admins |
 | `admin_stats_*` views (0005) | Counts only (sign-ups per week, starts, completions, certificates, passes by product and channel, partner organisations by status, open reports): no names, emails or ids | Nobody directly; read through `admin_dashboard()` by moderators and admins |
 
+| `email_preferences` (0006) | Email choices per address (reminders, marketing, "never email me"), keyed by a hash of the address, with the wording and time of a marketing opt-in | The person, through the email Worker's signed links or `/me/prefs`. Nobody writes from the app |
+| `email_suppression` (0006) | Hashed addresses that must not be emailed: bounces, complaints, "never email me" | Nobody through the app. Only the email Worker |
+| `scheduled_sends` (0006) | The email outbox: which email, to whom, when, sent or skipped. One row per email (a unique key stops repeats) | Nobody through the app. `queue_email()` lets a signed-in person queue a few named emails about themselves |
+| `email_events` (0006) | Delivered, bounced, complained and similar events from the provider, address hashed | Nobody through the app |
+| `partners_insurers` (0007) | Insurers we have a signed referral agreement with. Ships empty | Nobody through the app (the public list is `www/data/insurers.json`) |
+| `insurer_consents` (0007) | Every "share my details with this insurer" consent and withdrawal, with the exact wording, version, fields and time. Never changed | The person who gave it |
+| `insurer_leads` (0007) | The details shared with an insurer (first name, email, puppy age, breed, postcode district), cleared after the retention period | Nobody through the app. Only the insurer Worker |
+| `insurer_referrals` (0007) | One row per lead sent, for fee reconciliation: insurer, status, when sent, withdrawal notice | Nobody through the app. Read it in the dashboard or the Worker's admin CSV |
+
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
-policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrations/0003_entitlements.sql` and
-`migrations/0004_partners.sql` and `migrations/0005_admin.sql` allow.
+policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrations/0003_entitlements.sql`,
+`migrations/0004_partners.sql`, `migrations/0005_admin.sql`, `migrations/0006_email.sql` and
+`migrations/0007_insurer.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -257,6 +267,19 @@ person, 3 an hour per reply email, and 60 an hour from everyone not signed in to
 can be added in front: set `concernUrl` in `www/config.js` to a Worker or Edge Function that checks the
 Turnstile token and then calls `submit_concern` (not built yet), and set `turnstileSiteKey`.
 
+## 11. Emails (0006) and the insurer hand-off (0007)
+
+Both are **off** and need nothing until you switch them on.
+
+- `0006_email.sql` (after 0001 to 0005) adds the four email tables, `confirmed_at` and a confirmation token to
+  `waitlist` (double opt-in), `queue_email()`, `confirm_waitlist()` and the outbox functions the email Worker
+  uses. A welcome email is only queued for accounts made in the last 2 days, so switching emails on does not
+  greet everyone who signed up earlier. Set-up: `docs/emails.md` and `worker/email/README.md`.
+- `0007_insurer.sql` (after 0006) adds the insurer tables. Only the insurer Worker, with the service role key,
+  writes leads and referrals. **Do not run it until the legal review in `docs/insurer-handoff.md` is done.**
+
+Each ends with an optional nightly clean-up job, commented out like the others.
+
 ## Testing the rules on your own computer
 
 `supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles
@@ -284,7 +307,8 @@ editing meet-ups, a ban surviving a new sign-up, the word filter (blocking, revi
 concern reports and their rate limits, partner verification and plans with seats, certificate and pass
 revocation, the subject access export, account deletion through the shared path, the waitlist, and views
 that hold counts only). Never point it at a real project. If other people use the same PostgreSQL server,
-set `TEST_DB` to a name of your own. CI runs all of this on PostgreSQL 16 (the `database` job in
+set `TEST_DB` to a name of your own. Then `email_check.sql` and `insurer_check.sql`, each on a fresh
+database, end with "All email RLS checks passed." and "All insurer RLS checks passed." CI runs all of this on PostgreSQL 16 (the `database` job in
 `.github/workflows/tests.yml`).
 
 ## Before you switch meet-ups on
@@ -316,7 +340,8 @@ reason. The dashboard ways below still work, but are not audited: prefer the con
 - **Revoke a certificate**: Table Editor → `certificates` → set `revoked` to true. It then shows as
   not valid when checked.
 - **Export the waitlist**: Table Editor → `waitlist` → Export to CSV. Remove duplicate emails, and only
-  email people whose `marketing_consent` is true.
+  email people whose `marketing_consent` is true. Once 0006 is run and emails are on, also only email rows
+  with a `confirmed_at` date (they confirmed their address), and skip anyone in `email_suppression`.
 - **Handle an erasure request by email**: Authentication → Users → find the person → Delete user. Also
   delete their rows in `waitlist`. Their meet-ups, attendance and blocks go with the account.
 - **Read reports**: Table Editor → `reports`, newest first. `meetup_id` and `reported_user_id` say what and

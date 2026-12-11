@@ -67,6 +67,8 @@ The aim of the layout is that several large features can be built at the same ti
 | `certificate.js` | The prepared buyer record (Pass screen) and handover checklist. |
 | `household.js`, `handover.js` | Who looks after the puppy; passing the trial to another phone in a link. |
 | `local.js`, `circles.js` | Local help and partners; puppy prep circles (meet-ups). |
+| `insurer.js` | "Thinking about pet insurance?" (insurer flag): neutral guide, a labelled partner offer with explicit consent, withdrawal in Me. |
+| `emails.js` | Emails card in Me and household invites by email (emails flag). |
 | `me.js`, `skills.js`, `badges.js`, `share.js`, `daily.js`, `progress.js` | The Me tab, the skill board, badges, the share card, Today's puppy minute, progress checks and their toasts. |
 | `language.js` | The language picker in Me, shown only when more than one locale is switched on. |
 | `review-plan.js`, `review-mode.js` | Content review: which reviewers each item needs and what blocks launch (shared with the scripts); review mode (badges, "Comment on this", "Show unreviewed only") and launch mode placeholders. |
@@ -212,8 +214,8 @@ Each workstream works mostly in files it creates. Shared files have fixed places
 | Cats | `features/cats/`, `content/en/cat-*.json` (breeds, lessons, hazards for cats), `strings-cats.json` | `cats` flag; `registerRoadStop` and `registerRoadItem` for cat-specific stops; `puppy/drawing.js` only if a cat drawing is added as a sibling module |
 | Realtime households | `features/realtime.js`, `js/cloud.js` (realtime channel), `supabase/migrations/00xx_realtime.sql` | `realtime` flag; `features/household.js` and `features/handover.js` (the hand-over path stays as the off path) |
 | Moderation and admin | `www/admin/` (the console page and its CSS), `www/js/admin/` (`console.js`, `api.js`, `util.js`, `guidance.js`), `www/support.html`, `www/js/support.js`, `www/delete-account.html`, `www/js/delete-account.js`, `supabase/migrations/0005_admin.sql`, `supabase/word-filter.json`, `supabase/word-filter.sql`, `scripts/word-filter.mjs`, `supabase/tests/admin_check.sql`, `tests/admin.js`, `tests/admin-api.test.mjs`, `docs/moderation-policy.md` | `meetups` flag; `features/circles.js` (the flag, the support link and the new error codes); `js/cloud.js` (`MESSAGES` only); `www/sw.js` (never caches `admin/`); `pages.css` (textarea, `.row`, `.btn.danger`) |
-| Insurer hand-off | `features/insurer.js`, `strings-insurer.json`, a Worker or Supabase function | `insurer` flag; `features/certificate.js` (one button, behind the flag) |
-| Emails | `supabase/templates/` or `worker/email/`, `content/en/emails/` | `js/cloud.js` only to trigger sends |
+| Insurer hand-off | `features/insurer.js`, `strings-insurer.json`, `content/en/insurer.json`, `data/insurers.json`, `worker/insurer/`, `supabase/migrations/0007_insurer.sql`, `docs/insurer-handoff.md` | `insurer` flag; `features/certificate.js` (one button, behind the flag); `config.js` `insurerUrl`; `css/engage.css` (shared with Emails) |
+| Emails | `worker/email/`, `content/en/emails/`, `features/emails.js`, `strings-emails.json`, `www/email-preferences.html`, `supabase/migrations/0006_email.sql`, `docs/emails.md` | `js/cloud.js` only to trigger sends; `join.html` (double opt-in, behind the flag); `emails` flag; `config.js` `emailUrl` |
 | Rebrand and store readiness | `www/brand.json`, `scripts/brand.mjs`, `www/icons/`, `ios/`, `android/`, store metadata | `npm run brand` outputs (`css/brand.css`, manifest, `index.html` head, `capacitor.config.json`) |
 | Accessibility | `css/a11y.css`, `tests/a11y.js` | small, reviewed edits across views (labels and roles in `strings.json` keys, focus handling in `core/ui.js`); coordinate before touching a feature another stream owns |
 
