@@ -65,7 +65,7 @@ The review plan is `www/js/app/features/review-plan.js` (shared by the app and t
 
 Run `npm run review:check` to see the counts per area. A new content file (for example the simulation's data) works straight away: its items block launch and go to a vet and a behaviourist, and `check` warns until you give the file an area in `review-plan.js`.
 
-Interface wording in `strings*.json` has no review fields and is not in the packs; read it through in the app with a native speaker before launch. Translations (`www/content/<locale>/`) carry their own statuses and also need a native speaker for every item (`--locale de`).
+Pass prices (`prices.json`) are business settings, not course content, and are not in the packs: `docs/payments.md` sends prices and the withdrawal terms to the accountant and lawyer. What is free (`access.json`) is in the app wording pack. Interface wording in `strings*.json` has no review fields and is not in the packs; read it through in the app with a native speaker before launch. Translations (`www/content/<locale>/`) carry their own statuses and also need a native speaker for every item (`--locale de`).
 
 ## Commands
 

@@ -39,7 +39,9 @@ export const AREAS = [
 export const AREA_IDS = AREAS.map((a) => a.id);
 
 /* Content files that hold no review units. */
-export const SKIP_FILES = ["meta", "review-log"];
+/* Not reviewed here: meta, the review log itself, and prices (business settings; the stores show their own prices,
+   and docs/payments.md sends prices and the withdrawal terms to the accountant and lawyer). */
+export const SKIP_FILES = ["meta", "review-log", "prices"];
 export const isSkipped = (name) => SKIP_FILES.includes(name) || /^strings(-[\w-]+)?$/.test(name);
 
 /* ---------- Units ---------- */
@@ -197,7 +199,7 @@ function defaultPlace(u) {
     case "trial-events": return { area: "play", roles: ["behaviourist"] };
     case "live-schedule": return { area: "sleep", roles: ["behaviourist"] };
     case "local": return { area: "local", roles: ["linkTypes", "formats", "reasons"].includes(k) ? ["native"] : ["vet"] };
-    case "badges": case "road": case "skills": case "puppy": case "cohort": return { area: "app", roles: ["native"] };
+    case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
     default: return { area: "other", roles: AREA_ROLES.other };
   }
 }

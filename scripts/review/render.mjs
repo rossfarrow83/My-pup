@@ -23,8 +23,8 @@ export function packList(P, content, units) {
 }
 
 /* ---------- Context: group and order inside a pack ---------- */
-const FILE_TITLES = { "game-food": "Game: Safe to eat?", "game-advert": "Game: Spot the dodgy advert", "game-walk": "Game: A short walk", hazards: "Test part 2: Spot the hazards", "reading-clips": "Test part 3: Reading your dog", breeds: "Breeds the matcher can suggest", matcher: "Breed matcher questions", badges: "Badges", road: "The road to your P-plate", skills: "The skill board", puppy: "The puppy", cohort: "Sample weekly ranking (prototype data)", local: "Local help", "live-schedule": "Live trial: the daily routine" };
-const FILE_RANK = ["lessons", "lesson-try", "check-questions", "question-bank", "hazards", "reading-clips", "places", "breeds", "matcher", "game-food", "game-advert", "game-walk", "trial-events", "live-schedule", "local", "road", "badges", "skills", "puppy", "cohort"];
+const FILE_TITLES = { "game-food": "Game: Safe to eat?", "game-advert": "Game: Spot the dodgy advert", "game-walk": "Game: A short walk", hazards: "Test part 2: Spot the hazards", "reading-clips": "Test part 3: Reading your dog", breeds: "Breeds the matcher can suggest", matcher: "Breed matcher questions", badges: "Badges", road: "The road to your P-plate", skills: "The skill board", puppy: "The puppy", cohort: "Sample weekly ranking (prototype data)", local: "Local help", access: "Payments: what is free (payments flag)", "live-schedule": "Live trial: the daily routine" };
+const FILE_RANK = ["lessons", "lesson-try", "check-questions", "question-bank", "hazards", "reading-clips", "places", "breeds", "matcher", "game-food", "game-advert", "game-walk", "trial-events", "live-schedule", "local", "road", "badges", "skills", "puppy", "cohort", "access"];
 const fileRank = (f) => { const i = FILE_RANK.indexOf(f); return i < 0 ? 99 : i; };
 
 export function context(u, content) {
@@ -136,6 +136,7 @@ export function view(u, content) {
     case "road": return u.key === "roadItems" ? { shows: "Road: a tick-box title", title: it.title } : { shows: "Road stop " + it.n, title: it.title, paras: [it.description] };
     case "skills": return u.key === "levels" ? { shows: "Skill level", title: it.title } : u.parent ? { shows: "Skill evidence (" + u.top.name + ")", title: it.label } : { shows: "Skill", title: it.name };
     case "puppy": return { shows: "The puppy: " + u.key, title: it.name, paras: it.say ? ["“Biscuit " + it.say + "”"] : [] };
+    case "access": return { shows: "Paywall: what is free and what needs a pass (payments flag)", title: it.title, paras: [it.note] };
     case "cohort": return { shows: "Sample ranking name (prototype data)", title: it.name, facts: [["Points", it.points]] };
     default: {
       const o = {}; for (const [k, v] of Object.entries(it)) if (!["id", "status", "reviewer", "reviewedAt", "sources"].includes(k) && (typeof v !== "object" || v === null)) o[k] = v;
