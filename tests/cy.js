@@ -28,7 +28,9 @@ const PHK = (v) => (v && typeof v === 'object' ? PH(forms(v).join(' ').replace(/
 const BRAND = read(path.join(ROOT, 'brand.json')).name;
 const fillIn = (text, vars) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 const CY_PLURAL = ['zero', 'one', 'two', 'few', 'many', 'other'];
-for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n))) {
+/* Not translated yet: the puppy simulation's wording (sim2 flag, off; still changing), as in tests/structure.js */
+const NOT_YET = /^strings-sim\.json$/;
+for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n) && !NOT_YET.test(n))) {
   const en = read(path.join(EN, f)), cy = fs.existsSync(path.join(CY, f)) ? read(path.join(CY, f)) : {};
   const missing = Object.keys(en).filter((k) => !(k in cy)), extra = Object.keys(cy).filter((k) => !(k in en));
   check(!missing.length && !extra.length, `cy/${f}: all ${Object.keys(en).length} keys translated, none extra`, { missing, extra });
@@ -40,8 +42,8 @@ for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n))) {
   const same = Object.keys(en).filter((k) => typeof en[k] === 'string' && cy[k] === en[k] && /[a-z]{3,} [a-z]{3,}/i.test(en[k]));
   console.log(`   cy/${f}: ${same.length} values identical to the English`, same.slice(0, 20));
 }
-const enFiles = fs.readdirSync(EN).filter((n) => n.endsWith('.json')), cyFiles = fs.readdirSync(CY).filter((n) => n.endsWith('.json'));
-check(enFiles.every((n) => cyFiles.includes(n)), 'every English content file has a Welsh file', enFiles.filter((n) => !cyFiles.includes(n)));
+const enFiles = fs.readdirSync(EN).filter((n) => n.endsWith('.json') && !NOT_YET.test(n)), cyFiles = fs.readdirSync(CY).filter((n) => n.endsWith('.json'));
+check(enFiles.every((n) => cyFiles.includes(n)), 'every English content file has a Welsh file (not yet: strings-sim.json)', enFiles.filter((n) => !cyFiles.includes(n)));
 check(read(path.join(CY, 'meta.json')).id === 'cy' && read(path.join(CY, 'meta.json')).intl === 'cy-GB', 'meta.json: id cy, intl cy-GB');
 { const notDraft = [];
   const walk = (o, where) => { if (Array.isArray(o)) o.forEach((x) => walk(x, where)); else if (o && typeof o === 'object') { if ('status' in o && o.status !== 'draft') notDraft.push(where + ':' + o.id); for (const v of Object.values(o)) walk(v, where); } };

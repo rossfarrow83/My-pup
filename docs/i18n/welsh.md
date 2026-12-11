@@ -96,6 +96,10 @@ preferring it for services. If a partner needs a formal statement, the Commissio
    `cats.over.<key>` entry in English for every key that mentions a puppy, which Welsh then translates, rather than a
    Welsh pattern. `tests/cy.js` counts what is left.
 
+9. **The puppy simulation** (`sim2` flag, off): its wording (`strings-sim.json`, 574 keys, about 2,500 English words)
+   and its data files (`www/content/en/sim/`) are not translated yet, because they are still changing. Keep `sim2`
+   off for Welsh until they are; `tests/structure.js` and `tests/cy.js` list `strings-sim.json` as not yet translated.
+
 ## Wording that needed a structural fix
 
 Welsh needs every sentence whole (word order, and mutations after "a", "i", "o", numbers and possessives) and plural
