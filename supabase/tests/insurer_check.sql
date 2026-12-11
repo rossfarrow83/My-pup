@@ -86,6 +86,14 @@ select test.as_user(:'B');
 select test.ok((select count(*) from public.insurer_consents) = 0 and (select count(*) from public.insurer_leads) = 0, 'Ben sees none of it');
 reset role;
 
+\echo '--- subject access export'
+select test.ok((public.insurer_export_for(:'A')->'consents'->0->>'wording') is not null
+  and jsonb_array_length(public.insurer_export_for(:'A')->'details_shared') = 1, 'an export holds her consent wording and the details shared');
+set role authenticated;
+select test.as_user(:'A');
+select test.expect_error($$ select public.insurer_export_for(auth.uid()) $$, '42501', 'the app cannot call the export itself');
+reset role;
+
 \echo '--- withdrawal, retention and erasure'
 set role service_role;
 insert into public.insurer_consents (insurer_id, user_id, email_hash, lead_id, granted, wording, version, fields)

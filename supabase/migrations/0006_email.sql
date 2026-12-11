@@ -1,4 +1,4 @@
--- Trial Run: lifecycle emails (behind the `emails` flag). Run after 0001. Partner invite emails also need 0004.
+-- Trial Run: lifecycle emails (behind the `emails` flag). Run after 0001 to 0005 (it uses email_hash() from 0005).
 --
 -- What this creates
 --   email_preferences   one row per email address (kept as a SHA-256 hash, never the address itself): reminders on or
@@ -11,7 +11,7 @@
 --                       preferences changed, waitlist confirmed). Holds the address hash only
 -- and adds to waitlist: confirmed_at, plus a single-use confirmation token (stored as a hash) for double opt-in.
 --
--- Security model (same approach as 0001 to 0004)
+-- Security model (same approach as 0001 to 0005)
 --   RLS is on for every new table. Nothing here is readable or writable with the public key, except:
 --   - a signed-in person can read their own email_preferences row (user_id = auth.uid());
 --   - confirm_waitlist(token) (anyone with the link from the confirmation email);
@@ -32,11 +32,8 @@ create extension if not exists pgcrypto with schema extensions;
 -- Helpers
 -- ---------------------------------------------------------------------------------------------------
 
--- The address as we keep it: SHA-256 of the trimmed, lower-cased address, in hex. The Worker computes the same.
-create or replace function public.email_hash(addr text)
-returns text language sql immutable set search_path = '' as $$
-  select encode(extensions.digest(lower(btrim(coalesce(addr, ''))), 'sha256'), 'hex')
-$$;
+-- The address as we keep it: public.email_hash(text) from 0005_admin.sql, SHA-256 of the trimmed, lower-cased
+-- address in hex (null for an empty one). The Worker computes the same. Reused here, not redefined.
 
 create or replace function public.email_category(tpl text)
 returns text language sql immutable set search_path = '' as $$
@@ -504,6 +501,24 @@ $$;
 create trigger auth_users_email_erasure before delete on auth.users
   for each row execute function public.auth_user_before_delete_email();
 
+-- Subject access: the email data held about one account, for a data export. Not callable from the app; the admin
+-- console's admin_export_user() (0005) can add it as an "emails" key. Addresses are only ever stored hashed, so
+-- this matches on the account and on the hash of its address.
+create or replace function public.email_export_for(p_uid uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  with u as (select x.id, public.email_hash(x.email) as h from auth.users x where x.id = p_uid)
+  select jsonb_build_object(
+    'preferences', (select jsonb_build_object('reminders', p.reminders, 'marketing', p.marketing, 'marketing_wording', p.marketing_wording,
+                      'marketing_source', p.marketing_source, 'marketing_at', p.marketing_at, 'updated_at', p.updated_at)
+                    from public.email_preferences p, u where p.user_id = u.id or p.email_hash = u.h limit 1),
+    'suppressed', (select jsonb_build_object('reason', s.reason, 'since', s.created_at) from public.email_suppression s, u where s.email_hash = u.h),
+    'emails', (select coalesce(jsonb_agg(jsonb_build_object('email', s.template, 'status', s.status, 'due_at', s.due_at, 'sent_at', s.sent_at)
+                 order by s.created_at), '[]'::jsonb) from public.scheduled_sends s, u where s.user_id = u.id),
+    'events', (select coalesce(jsonb_agg(jsonb_build_object('event', e.event, 'email', e.template, 'at', e.created_at) order by e.created_at), '[]'::jsonb)
+               from public.email_events e, u where e.email_hash = u.h))
+  from u;
+$$;
+
 
 -- ---------------------------------------------------------------------------------------------------
 -- Permissions
@@ -516,7 +531,7 @@ revoke execute on function public.email_hash(text), public.email_category(text),
   public.waitlist_after_insert(), public.queue_email(text, text, text, text), public.confirm_waitlist(text),
   public.consents_after_insert_email(), public.email_prefs_id(text, uuid), public.email_claim_due(integer),
   public.email_mark(uuid, text, text, text, text), public.email_reminder_candidates(), public.purge_old_email_data(),
-  public.auth_user_before_delete_email()
+  public.auth_user_before_delete_email(), public.email_export_for(uuid)
   from public, anon, authenticated;
 grant execute on function public.email_category(text)                    to anon, authenticated;  -- used by a table check
 grant execute on function public.queue_email(text, text, text, text)     to authenticated;

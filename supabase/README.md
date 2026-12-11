@@ -278,7 +278,10 @@ Both are **off** and need nothing until you switch them on.
 - `0007_insurer.sql` (after 0006) adds the insurer tables. Only the insurer Worker, with the service role key,
   writes leads and referrals. **Do not run it until the legal review in `docs/insurer-handoff.md` is done.**
 
-Each ends with an optional nightly clean-up job, commented out like the others.
+Each ends with an optional nightly clean-up job, commented out like the others. For subject access requests,
+`email_export_for(user_id)` and `insurer_export_for(user_id)` return what these tables hold about an account; they
+are closed to the app, and the admin console's `admin_export_user()` does not include them yet (one line each to
+add when emails or the insurer hand-off are switched on).
 
 ## Testing the rules on your own computer
 

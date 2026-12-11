@@ -126,10 +126,24 @@ begin
 end;
 $$;
 
+-- Subject access: the insurer data held about one account, for a data export. Not callable from the app; the admin
+-- console's admin_export_user() (0005) can add it as an "insurer" key.
+create or replace function public.insurer_export_for(p_uid uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'consents', (select coalesce(jsonb_agg(jsonb_build_object('insurer', c.insurer_id, 'granted', c.granted, 'wording', c.wording, 'version', c.version,
+                   'fields', c.fields, 'at', c.created_at) order by c.created_at), '[]'::jsonb) from public.insurer_consents c where c.user_id = p_uid),
+    'details_shared', (select coalesce(jsonb_agg(jsonb_build_object('insurer', l.insurer_id, 'first_name', l.first_name, 'email', l.email,
+                         'puppy_age_weeks', l.puppy_age_weeks, 'breed', l.breed, 'postcode_district', l.postcode_district, 'status', l.status,
+                         'forwarded_at', l.forwarded_at, 'at', l.created_at) order by l.created_at), '[]'::jsonb)
+                       from public.insurer_leads l where l.user_id = p_uid));
+$$;
+
 revoke all on public.partners_insurers, public.insurer_consents, public.insurer_leads, public.insurer_referrals from anon, authenticated;
 grant select (id, insurer_id, granted, wording, version, fields, created_at, lead_id) on public.insurer_consents to authenticated;
 grant select (id, insurer_id, status, forwarded_at, created_at) on public.insurer_leads to authenticated;
-revoke execute on function public.purge_old_insurer_leads(), public.insurer_consents_append_only() from public, anon, authenticated;
+revoke execute on function public.purge_old_insurer_leads(), public.insurer_consents_append_only(), public.insurer_export_for(uuid)
+  from public, anon, authenticated;
 
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then

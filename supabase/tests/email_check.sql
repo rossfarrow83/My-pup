@@ -209,6 +209,14 @@ select test.ok((select count(*) from public.email_claim_due(5) where template = 
 select test.ok((select attempts from public.scheduled_sends where template = 'stalled_1') = 2, 'counting the attempt');
 reset role;
 
+\echo '--- subject access export'
+select test.ok(jsonb_array_length(public.email_export_for(:'B')->'emails') >= 1 and (public.email_export_for(:'B') ? 'preferences'),
+  'an export lists the emails queued for Ben and his preferences');
+set role authenticated;
+select test.as_user(:'B');
+select test.expect_error($$ select public.email_export_for(auth.uid()) $$, '42501', 'the app cannot call the export itself');
+reset role;
+
 \echo '--- erasure'
 set role authenticated;
 select test.as_user(:'A');
