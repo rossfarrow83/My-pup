@@ -190,10 +190,10 @@
       <ul>
         <li><b>Technical data:</b> your IP address, browser and device type, and the pages and files you request. Our hosting, network and security providers process this to deliver Trial Run and block abuse. Our own servers’ logs do not keep IP addresses.</li>
         <li><b>Spam checks:</b> on the waitlist and “Report a concern” forms, Cloudflare Turnstile looks at signals from your browser to tell people from bots. <!-- LEGAL P22: Confirm what Turnstile processes and stores on the device, and whether it needs consent under PECR reg. 6. Our server checks the token without sending the IP address. --></li>
-        <li><b>Usage analytics:</b> which screens and features are used and where people get stuck, as event names with small, non-personal details (for example “paywall shown at stop 4”). It uses a random identifier kept in memory only, so it resets when you close the app or page. We never send your name, email address or account. Analytics is off unless we switch it on.</li>
+        <li><b>Usage statistics, only if you agree:</b> which steps, lessons and test parts you finish, pass or fail, and how long things take in seconds, as event names with small, non-personal details (for example “paywall shown at stop 4”), with whether you have a puppy or a kitten, the country or region you chose and your language. A random number made on your device when you agree stands in for you; it is not linked to your account and is deleted when you turn statistics off. We never send your name, your pet’s name, your email address, anything you type, where exactly you are or the time of day. The app asks once, after the first run, and you can change your mind in Me. Usage statistics are off unless we switch them on and you agree.</li>
         <li><b>Error reports:</b> if the app crashes, a report of what went wrong, your browser and device type and the page. They are set up to send no IP address or personal details. Error reports are off unless we switch them on.</li>
       </ul>
-      <!-- LEGAL P10: Analytics (PostHog, EU) keeps its id in memory only (no cookies or local storage) and autocapture and session recording are off. Confirm whether the PECR reg. 6 exemption or consent applies, and that "Discard client IP data" is on. Another workstream (feat/analytics) may change analytics; re-check this paragraph against www/js/telemetry.js before launch. -->
+      <!-- LEGAL P10: Usage statistics are opt-in for everyone (consent under PECR reg. 6 and the GDPR); the decisions are listed in docs/analytics.md ("Decisions for legal review"): holding first-run events in memory until the answer, the random install id kept on the device while statistics are on, proof of consent kept on the device only, the 13-month first-party store, PostHog (EU) if used, and Sentry outside the consent. Confirm "Discard client IP data" if PostHog is used. -->
       <p>We do not intend to collect special category data (such as health information about you), and we do not sell your personal information.</p>
 
       <h2 id="why">4. Why we use it and our lawful bases</h2>
@@ -218,7 +218,8 @@
             <tr><td>Hold invite references and staff accounts for partner organisations.</td><td>Legitimate interests (and the partner’s own basis for the details it gives us). <span class="ph">[Lawyer: confirm roles]</span></td></tr>
             <tr><td>Pass your details to an insurer.</td><td>Consent, which you can withdraw at any time.</td></tr>
             <tr><td>Keep the service secure, stop spam and abuse (spam checks, rate limits, the word filter), and fix errors.</td><td>Legitimate interests: keeping the service safe and working.</td></tr>
-            <tr><td>Understand how the course is used so we can improve it, including testing prices.</td><td>Legitimate interests: improving the course using data that does not name you. <span class="ph">[Lawyer: whether consent is needed, see section 9]</span></td></tr>
+            <tr><td>Usage statistics: understand how the course is used so we can improve it.</td><td>Consent, which you give in the app and can withdraw in Me at any time.</td></tr>
+            <tr><td>Testing prices.</td><td>Legitimate interests: improving the course using data that does not name you. <span class="ph">[Lawyer: whether consent is needed, see section 9]</span></td></tr>
             <tr><td>Keep records of consents, of what our staff do, and of requests you make; deal with legal claims.</td><td>Legal obligation (showing we follow data protection law); legitimate interests.</td></tr>
           </tbody>
         </table>
@@ -247,7 +248,7 @@
             <tr><td>Stripe</td><td>Taking card payments on the website, receipts and refunds</td><td>What you type on Stripe’s payment page (card details, email address), the pass, the price, your account number if signed in, and the record of the box you ticked.</td></tr>
             <tr><td>RevenueCat</td><td>Keeping track of passes bought in the iPhone and Android apps</td><td>Your account number (or a random identifier before you sign in), which pass you bought, and purchase details from Apple or Google.</td></tr>
             <tr><td>Apple and Google</td><td>App Store and Google Play purchases (under their own terms), and delivering reminders to iPhone and Android apps (Apple Push Notification service and Firebase Cloud Messaging). In browsers, your browser’s push service (for example Google, Mozilla or Apple) delivers reminders.</td><td>Purchases: what you buy through them. Reminders: your device’s push token and the reminder (first names and the moment). Browser reminders are encrypted so the push service cannot read them.</td></tr>
-            <tr><td>PostHog (EU hosting)</td><td>Product analytics, if switched on</td><td>Event names with small, non-personal details, a random identifier kept in memory, browser and device type, and approximate location from your IP address. <span class="ph">[Confirm “Discard client IP data” is on]</span></td></tr>
+            <tr><td>PostHog (EU hosting)</td><td>Usage statistics, if switched on and you agree</td><td>Event names with small, non-personal details, the random number made on your device when you agreed, browser and device type, and approximate location from your IP address. <span class="ph">[Confirm “Discard client IP data” is on]</span></td></tr>
             <tr><td>Sentry</td><td>Error reports, if switched on</td><td>Error details, browser and device type, and the page where it happened. No IP address. <span class="ph">[EU or US data region]</span></td></tr>
             <!-- LEGAL P27: The site is hosted on GitHub Pages today; confirm the launch host (a custom domain is needed for app links), its log retention and transfer mechanism. -->
             <tr><td>GitHub <span class="ph">[or current host]</span></td><td>Hosting the website</td><td>IP address and pages requested, in its server logs.</td></tr>
@@ -303,7 +304,8 @@
             <tr><td>Partner organisations, their staff and their activity log</td><td><span class="ph">[Not set yet]</span> Staff invitation links stop working after 7 days.</td></tr>
             <tr><td>Details passed to an insurer</td><td>Deleted 30 days after the insurer receives them, 7 days if they could not be delivered, or straight away if you withdraw.</td></tr>
             <tr><td>Insurer consent and withdrawal records</td><td>Kept as evidence of what you agreed, without your account after you delete it. <span class="ph">[Not set yet]</span></td></tr>
-            <tr><td>Analytics and error reports</td><td><span class="ph">[Set in PostHog and Sentry: confirm, for example 12 months and 90 days]</span></td></tr>
+            <tr><td>Usage statistics in our own database</td><td>13 months, or deleted straight away when you turn usage statistics off in the app.</td></tr>
+            <tr><td>Usage statistics in PostHog, if used, and error reports</td><td><span class="ph">[Set in PostHog and Sentry: confirm, for example 12 months and 90 days]</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -350,12 +352,13 @@
             <tr><td><span class="code">trialrun.insurer.v1</span></td><td>Whether you hid the insurance card, and the insurers you asked us to pass details to, with a code to withdraw.</td></tr>
             <tr><td><span class="code">trialrun.live.v1</span>, <span class="code">trialrun.push.v1</span></td><td>Shared live trial actions waiting to be sent when you are back online; whether reminders are on for this device.</td></tr>
             <tr><td><span class="code">trialrun.partners.join</span>, <span class="code">trialrun.partners.org</span></td><td>Partner portal only: an invite you are joining with and the organisation you last chose.</td></tr>
+            <tr><td><span class="code">trialrun.analytics.v1</span>, <span class="code">trialrun.analytics.marks.v1</span></td><td>Your answer about usage statistics (and when you gave it). Only while statistics are on: the random number that stands in for you, and which once-only steps were already counted.</td></tr>
             <tr><td>Offline copy (service worker)</td><td>The app’s own files, pictures and sounds, so it works offline.</td></tr>
             <tr><td>Session storage</td><td>Short-lived settings for this tab, deleted when you close it.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Our analytics, if switched on, keeps its random identifier in memory only, not in cookies or device storage. The spam check on our forms (Cloudflare Turnstile) looks at your browser to tell people from bots. <span class="ph">[Confirm what Turnstile stores on the device]</span></p>
+      <p>Usage statistics need your agreement before anything is stored for them or sent; the app remembers your answer so it does not ask again. The spam check on our forms (Cloudflare Turnstile) looks at your browser to tell people from bots. <span class="ph">[Confirm what Turnstile stores on the device]</span></p>
       <p>We do not use advertising or cross-site tracking cookies, and we do not sell or share your information for advertising. The iPhone app does not track you across other companies’ apps.</p>
       <p>To remove what is stored, clear the site’s data in your browser settings, or uninstall the app.</p>
 

@@ -223,7 +223,7 @@ These are the choices made, and the reasons, for the lawyer to confirm or change
    and no cookies, on the basis of legitimate interests (keeping the app working). Please confirm. A crash report can
    include the page address; a follow-up should strip the part after `#` (invite and hand-over codes) in Sentry's
    `beforeSend`.
-8. **The privacy notice** (`www/privacy.html`) needs a short "Usage statistics" section: what is sent, the install id,
-   consent and withdrawal in Me, 13 months, PostHog (if used) as a processor in the EU. The consent question links to
-   the privacy notice. The privacy page belongs to another workstream and is not changed here.
+8. **The privacy notice** (`www/privacy.html`) describes usage statistics as consent-based: what is sent, the random
+   install id, the choice in Me, 13 months in our own database, PostHog (if used) as a processor, and the two storage
+   keys. Its LEGAL P10 note (and `docs/legal-review-list.md`) points here.
 9. **Children.** The course is for adults (accounts confirm 18 or over); nothing here changes that.
