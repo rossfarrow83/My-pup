@@ -1,7 +1,8 @@
 /* Structure checks for the modular app (docs/ARCHITECTURE.md):
    1. every module in www/js/app loads, and the app starts, with no console errors or warnings;
    2. every content item has a stable id and a review status (draft, in_review, approved), reviewer and reviewedAt;
-   3. every wording key the code uses exists in content/en/strings.json;
+   3. every wording key the code uses exists in content/en/strings.json, and every translation (content/<locale>)
+      has every English key and item, with matching placeholders and the plural forms its language needs;
    4. the offline file list (sw.js) and the brand copies are up to date;
    5. the single-file build (dist/single/index.html) works with every network request blocked: it renders and the
       first run can be finished.
@@ -101,6 +102,57 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   const plurals = Object.entries(strings).filter(([, v]) => v && typeof v === 'object');
   const badPlurals = plurals.filter(([, v]) => typeof v.other !== 'string' || Object.keys(v).some((f) => !['zero', 'one', 'two', 'few', 'many', 'other'].includes(f)));
   check(badPlurals.length === 0, `plural wording has an "other" form and only Intl.PluralRules categories (${plurals.length} plural keys)`, badPlurals);
+
+  /* ---------- 3b. Translations (www/content/<locale>/) are complete and match English ---------- */
+  // Every key and every content item in English is translated, with the same placeholders, the same spaces at the
+  // ends (pieces are joined), the plural forms the language needs, and the same item ids (core/content.js overlay).
+  const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
+  const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
+  const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
+  const idsOf = (o, out = new Set(), where = '') => { if (Array.isArray(o)) o.forEach((x) => idsOf(x, out, where)); else if (o && typeof o === 'object') { if ('id' in o) { where += '>' + o.id; out.add(where); } for (const k of Object.keys(o)) idsOf(o[k], out, where); } return out; };
+  for (const loc of locales) {
+    const dir = path.join(ROOT, 'content', loc), probs = [];
+    const meta = fs.existsSync(path.join(dir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')) : null;
+    if (!meta || meta.id !== loc) probs.push('meta.json missing or its id is not ' + loc);
+    const cats = new Intl.PluralRules(loc).resolvedOptions().pluralCategories;
+    let keys = 0, files = 0;
+    for (const f of fs.readdirSync(path.join(ROOT, 'content/en')).filter((f) => f.endsWith('.json')).sort()) {
+      if (f === 'meta.json') continue;
+      const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en', f), 'utf8'));
+      if (!fs.existsSync(path.join(dir, f))) { probs.push(f + ' is not translated'); continue; }
+      const tr = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      files++;
+      if (/^strings(-[\w-]+)?\.json$/.test(f)) {
+        for (const k of Object.keys(tr)) if (!(k in en)) probs.push(f + ': ' + k + ' is not in English');
+        for (const [k, v] of Object.entries(en)) {
+          keys++;
+          const x = tr[k];
+          if (x === undefined) { probs.push(f + ': ' + k + ' is missing'); continue; }
+          const plural = v && typeof v === 'object';
+          if (plural !== !!(x && typeof x === 'object')) { probs.push(f + ': ' + k + (plural ? ' needs plural forms' : ' should be one string')); continue; }
+          if (plural) {
+            const want = new Set(Object.values(v).flatMap((s) => [...holes(s)])), got = new Set(Object.values(x).flatMap((s) => [...holes(s)]));
+            const lack = cats.filter((c) => typeof x[c] !== 'string'), extra = Object.keys(x).filter((c) => !cats.includes(c));
+            if (lack.length || extra.length) probs.push(f + ': ' + k + ' plural forms for ' + loc + ' are ' + cats.join(', ') + (lack.length ? ' (missing ' + lack + ')' : '') + (extra.length ? ' (not used: ' + extra + ')' : ''));
+            for (const h of got) if (!want.has(h)) probs.push(f + ': ' + k + ' has {' + h + '}, which English does not');
+            for (const h of want) if (h !== 'count' && !got.has(h)) probs.push(f + ': ' + k + ' drops {' + h + '}');
+            for (const c of Object.keys(x)) if (ends(x[c]) !== ends(v.other)) probs.push(f + ': ' + k + '#' + c + ' starts or ends with different spaces');
+          } else {
+            const a = [...holes(v)].sort().join(), b = [...holes(x)].sort().join();
+            if (a !== b) probs.push(f + ': ' + k + ' placeholders {' + b + '} instead of {' + a + '}');
+            if (typeof v === 'string' && ends(v) !== ends(x)) probs.push(f + ': ' + k + ' starts or ends with different spaces');
+          }
+        }
+      } else {
+        const body = (d) => Object.fromEntries(Object.entries(d).filter(([k]) => !['type', 'version', 'about'].includes(k)));
+        const a = idsOf(body(en)), b = idsOf(body(tr));
+        for (const id of a) if (!b.has(id)) probs.push(f + ': item ' + id + ' is missing');
+        for (const id of b) if (!a.has(id)) probs.push(f + ': item ' + id + ' is not in English');
+        keys += a.size;
+      }
+    }
+    check(probs.length === 0, `${loc}: every English wording key and content item is translated, with matching placeholders and plural forms (${files} files, ${keys} keys and items)`, probs);
+  }
 
   /* ---------- 4. Generated files are up to date ---------- */
   for (const [script, what] of [['scripts/sw-list.mjs', 'the offline file list in sw.js lists every file the app needs'], ['scripts/brand.mjs', 'brand copies (css/brand.css, manifest, index.html, capacitor.config.json) match brand.json']]) {

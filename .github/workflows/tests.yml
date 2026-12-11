@@ -32,10 +32,11 @@ jobs:
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
+          node scripts/content-review.mjs check --locale de
           node scripts/content-sources.mjs --summary
       - name: Build the single-file version (dist/single/index.html)
         run: npm run build:single
-      - name: Structure (modules, content ids and review status, wording keys, single file offline)
+      - name: Structure (modules, content ids and review status, wording keys and translations, single file offline)
         run: node tests/structure.js
       - name: Click-through test of the app
         run: node tests/smoke.js
@@ -67,6 +68,8 @@ jobs:
         run: node tests/cats.js
       - name: Emails and the insurer hand-off (flags off and on; stand-in Supabase, email and insurer Workers)
         run: node tests/engage.js
+      - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
+        run: node tests/de.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
