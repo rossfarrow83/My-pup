@@ -82,7 +82,22 @@
     too_many_joins: "You have joined 10 upcoming meet-ups, which is the most allowed.",
     organiser_cannot_leave: "You are the organiser. Cancel the meet-up instead.",
     too_many_reports: "You have sent a lot of reports today. Please try again tomorrow.",
-    unknown: "Something went wrong. Your progress is still saved on this device."
+    org_pending: "This organisation is still being checked by Trial Run, so its invite links do not open yet.",
+    org_rejected: "This organisation could not be verified, so it cannot invite people. Contact Trial Run if you think this is wrong.",
+    invite_revoked: "That invite was cancelled by the organisation that sent it.",
+    too_many_invites: "That is a lot of invites in a short time. Please wait an hour and try again.",
+    plan_limit: "Your plan's invites for this year are used up. See Plan to change it.",
+    plan_lapsed: "Your plan has ended, so new invites are paused. See Plan to renew it.",
+    seat_limit: "Your plan has no free staff seats. Remove a colleague or change your plan first.",
+    not_partner_member: "You are not a member of that organisation.",
+    not_partner_owner: "Only an owner of the organisation can do that.",
+    last_owner: "You are the only owner. Invite another owner before you leave.",
+    too_many_orgs: "You can own up to 3 organisations.",
+    too_many_cohorts: "You have joined as many organisations' groups as allowed.",
+    consent_required: "Please read what would be shared and choose again.",
+    email_consent: "Only add an email address if the person has agreed to give it. Tick the box to confirm, or leave the email out.",
+    colour_contrast: "That colour is too light for white text. Pick a darker one.",
+    unknown:"Something went wrong. Your progress is still saved on this device."
   };
 
   var client = null;          // the Supabase client, once init() has run
@@ -751,6 +766,277 @@
     return rpcVoid("block_user", { p_meetup: meetupId, p_attendee: attendeeId || null });
   }, { user: true });
 
+  /* ---------- Partner portal (supabase/migrations/0004_partners.sql) ----------
+     Rescues, breeders, breed clubs and councils invite people about to adopt or buy. Staff functions are used by
+     www/partners/; the person's functions by www/js/app/features/partners/. A partner sees a person's progress
+     only while that person shares it, and only: road stops done, test parts passed, certificate code. */
+
+  // Must match partner_share_version() in 0004_partners.sql. Bump both when the sharing wording changes.
+  var PARTNER_SHARE_VERSION = "2026-12";
+  var PARTNER_TYPES = ["rescue", "breeder", "club", "council"];
+  var TEST_PARTS = ["theory", "hazards", "reading"];
+
+  // The app's folder (where index.html is), also from inside www/partners/.
+  function appFolder() {
+    return cfg.siteUrl ? cfg.siteUrl.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : siteFolder().replace(/partners\/$/, "");
+  }
+  // The link a person opens: the app with #partner=CODE.
+  function partnerLink(code) { return appFolder() + "#partner=" + normaliseCode(code); }
+  // The link a colleague opens: the partner portal with #join=CODE.
+  function colleagueLink(code) { return appFolder() + "partners/#join=" + normaliseCode(code); }
+
+  // Contrast ratio of white text on a #RRGGBB colour (WCAG). Same sums as partner_colour_ok() in the database.
+  function contrastWithWhite(hex) {
+    if (typeof hex !== "string" || !/^#[0-9a-f]{6}$/i.test(hex)) return 0;
+    var lum = 0, w = [0.2126, 0.7152, 0.0722];
+    for (var i = 0; i < 3; i++) {
+      var v = parseInt(hex.substr(1 + i * 2, 2), 16) / 255;
+      v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      lum += w[i] * v;
+    }
+    return 1.05 / (lum + 0.05);
+  }
+  function partnerColourOk(hex) { return contrastWithWhite(hex) >= 4.5; }
+
+  function orgRow(o, role) {
+    o = o || {};
+    return {
+      id: o.id || o.org_id || null, name: o.name || o.org_name || null, type: o.type || o.org_type || null, area: o.area || null,
+      website: o.website || null, reg_number: o.reg_number || null, verification: o.verification || null,
+      verification_note: o.verification_note || null, plan: o.plan || null, plan_until: o.plan_until || null,
+      logo_url: o.logo_url || null, colour: o.colour || null, welcome: o.welcome || null, my_role: role || null
+    };
+  }
+
+  // Checks the editable details of an organisation; returns an error code, or null when fine.
+  // Only the fields present in o are checked, so it works for partial updates too.
+  function orgProblem(o, creating) {
+    var has = function (k) { return creating || Object.prototype.hasOwnProperty.call(o, k); };
+    if (has("name") && (!o.name || o.name.length < 2)) return "invalid_input";
+    if (has("type") && PARTNER_TYPES.indexOf(o.type) < 0) return "invalid_input";
+    if (has("area") && (!o.area || o.area.length < 2)) return "invalid_input";
+    if (has("website") && o.website && !/^https?:\/\/[^\s"<>']+$/.test(o.website)) return "invalid_input";
+    if (has("reg_number") && o.reg_number && !/^[A-Za-z0-9 /.-]+$/.test(o.reg_number)) return "invalid_input";
+    if (has("logo_url") && o.logo_url && !/^https:\/\/[^\s"<>']+$/.test(o.logo_url)) return "invalid_input";
+    if (has("colour") && o.colour && !partnerColourOk(o.colour)) return "colour_contrast";
+    if (hasContactDetails(o.name) || hasContactDetails(o.area) || hasContactDetails(o.welcome)) return "contact_details";
+    return null;
+  }
+  function orgFields(o, only) {
+    o = o || {};
+    var all = {
+      name: clip(o.name, 80), type: o.type, area: clip(o.area, 60), website: clip(o.website, 200), reg_number: clip(o.reg_number, 40),
+      logo_url: clip(o.logo_url, 300), colour: o.colour ? String(o.colour).trim().toUpperCase() : null, welcome: clip(o.welcome, 280)
+    };
+    if (!only) return all;
+    var out = {};
+    Object.keys(all).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = all[k]; });
+    return out;
+  }
+
+  // The organisations the caller belongs to: { ok, orgs: [{ id, name, type, area, website, reg_number, verification,
+  // verification_note, plan, plan_until, logo_url, colour, welcome, my_role }] }.
+  var partnerOrgs = guarded(async function () {
+    var res = await client.from("partner_members")
+      .select("role, joined_at, partner_orgs(id, name, type, area, website, reg_number, verification, verification_note, plan, plan_until, logo_url, colour, welcome)")
+      .eq("user_id", currentUser.id).order("joined_at", { ascending: true });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, orgs: (res.data || []).filter(function (m) { return m.partner_orgs; }).map(function (m) { return orgRow(m.partner_orgs, m.role); }) };
+  }, { user: true });
+
+  // o: { name, type ("rescue", "breeder", "club" or "council"), area, website?, reg_number? }. The caller becomes owner.
+  // The organisation starts as pending until Trial Run checks it. Resolves to { ok, id }.
+  var createPartnerOrg = guarded(async function (o, displayName) {
+    var f = orgFields(o);
+    var bad = orgProblem(f, true);
+    if (bad) return fail(bad);
+    var res = await client.rpc("create_partner_org", { p_name: f.name, p_type: f.type, p_area: f.area, p_website: f.website, p_reg_number: f.reg_number, p_display_name: clip(displayName, 40) });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, id: res.data };
+  }, { user: true });
+
+  // Owners change details and branding: any of name, type, area, website, reg_number, logo_url, colour (#RRGGBB, dark
+  // enough for white text), welcome (up to 280 characters, no contact details). Renaming a verified organisation
+  // sends it back to pending.
+  var updatePartnerOrg = guarded(async function (orgId, changes) {
+    if (badId(orgId)) return fail("invalid_input");
+    var f = orgFields(changes || {}, true);
+    if (!Object.keys(f).length) return { ok: true };
+    var bad = orgProblem(f, false);
+    if (bad) return fail(bad);
+    var res = await client.from("partner_orgs").update(f).eq("id", orgId).select("id");
+    if (res && res.error) return fail(classify(res.error));
+    if (!res || !res.data || !res.data.length) return fail("not_partner_owner");
+    return { ok: true };
+  }, { user: true });
+
+  // Colleagues: { ok, members: [{ user_id, display_name, role, joined_at, is_me }] }.
+  var listPartnerMembers = guarded(async function (orgId) {
+    if (badId(orgId)) return fail("invalid_input");
+    var res = await client.from("partner_members").select("user_id, display_name, role, joined_at").eq("org_id", orgId).order("joined_at", { ascending: true });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, members: (res.data || []).map(function (m) {
+      return { user_id: m.user_id, display_name: m.display_name || null, role: m.role, joined_at: m.joined_at, is_me: m.user_id === currentUser.id };
+    }) };
+  }, { user: true });
+
+  // Owners only: a single-use link (7 days) that adds a colleague. role: "staff" (default) or "owner".
+  // Resolves to { ok, code, expires_at, link }.
+  var invitePartnerColleague = guarded(async function (orgId, role) {
+    if (badId(orgId) || (role && ["staff", "owner"].indexOf(role) < 0)) return fail("invalid_input");
+    var res = await client.rpc("create_partner_staff_invite", { p_org: orgId, p_role: role || "staff" });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    if (!row.code) return fail("unknown");
+    return { ok: true, code: row.code, expires_at: row.expires_at, link: colleagueLink(row.code) };
+  }, { user: true });
+
+  // Join an organisation with a colleague link. Resolves to { ok, org_id, name }.
+  var joinPartnerOrg = guarded(async function (code, displayName) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return fail("invite_invalid");
+    var res = await client.rpc("accept_partner_staff_invite", { p_code: c, p_display_name: clip(displayName, 40) });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    if (!row.org_id) return fail("invite_invalid");
+    return { ok: true, org_id: row.org_id, name: row.org_name };
+  }, { user: true });
+
+  // Owners remove a colleague; anyone may remove themselves (leave).
+  var removePartnerMember = guarded(function (orgId, userId) {
+    if (badId(orgId) || badId(userId)) return fail("invalid_input");
+    return rpcVoid("remove_partner_member", { p_org: orgId, p_user: userId });
+  }, { user: true });
+
+  // An invite for someone about to adopt or buy. invite: { reference (their first name or your own reference, up to
+  // 60 characters), email (optional), emailConsent (true only if they agreed to give their email) }.
+  // With no email, the invite is a share link and QR code only, and stores no email. Resolves to { ok, code, expires_at, link }.
+  var createPartnerInvite = guarded(async function (orgId, invite) {
+    invite = invite || {};
+    if (badId(orgId)) return fail("invalid_input");
+    var ref = clip(invite.reference, 60), email = clip(invite.email, 254);
+    if (!ref) return fail("invalid_input");
+    if (hasContactDetails(ref)) return fail("contact_details");
+    if (email && invite.emailConsent !== true) return fail("email_consent");
+    if (email && !validEmail(email)) return fail("invalid_email");
+    var res = await client.rpc("create_partner_invite", { p_org: orgId, p_reference: ref, p_email: email, p_email_consent: !!email });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    if (!row.code) return fail("unknown");
+    return { ok: true, code: row.code, expires_at: row.expires_at, link: partnerLink(row.code) };
+  }, { user: true });
+
+  var revokePartnerInvite = guarded(function (code) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return fail("invite_invalid");
+    return rpcVoid("revoke_partner_invite", { p_code: c });
+  }, { user: true });
+
+  // The people an organisation invited, and totals.
+  // Resolves to { ok, people: [{ code, link, reference, email, created_at, expires_at, status, shared, sharing_since,
+  // stops_done, test_parts, certificate_code, progress_at }], counts: { invites, starts, completions } }.
+  // status: "invited", "expired" or "revoked" (the same whether or not the person opened the link), or "shared".
+  // Progress fields are null unless shared. A count is null when it is under 5 and includes people not sharing.
+  var partnerDashboard = guarded(async function (orgId) {
+    if (badId(orgId)) return fail("invalid_input");
+    var both = await Promise.all([client.rpc("partner_dashboard", { p_org: orgId }), client.rpc("partner_counts", { p_org: orgId })]);
+    var rows = both[0], counts = both[1];
+    if (rows && rows.error) return fail(classify(rows.error));
+    if (counts && counts.error) return fail(classify(counts.error));
+    var c = (Array.isArray(counts.data) ? counts.data[0] : counts.data) || {};
+    var num = function (x) { return typeof x === "number" ? x : null; };
+    return {
+      ok: true,
+      people: (rows.data || []).map(function (r) {
+        var shared = r.shared === true;
+        return {
+          code: r.code, link: partnerLink(r.code), reference: r.reference, email: r.email || null, created_at: r.created_at, expires_at: r.expires_at,
+          status: r.status, shared: shared, sharing_since: shared ? r.sharing_since || null : null,
+          stops_done: shared && typeof r.stops_done === "number" ? r.stops_done : null,
+          test_parts: shared && Array.isArray(r.test_parts) ? r.test_parts.filter(function (p) { return TEST_PARTS.indexOf(p) >= 0; }) : null,
+          certificate_code: shared ? r.certificate_code || null : null, progress_at: shared ? r.progress_at || null : null
+        };
+      }),
+      counts: { invites: num(c.invites) || 0, starts: num(c.starts), completions: num(c.completions) }
+    };
+  }, { user: true });
+
+  // Records a CSV download in the organisation's audit log.
+  var logPartnerExport = guarded(function (orgId, rows) {
+    if (badId(orgId)) return fail("invalid_input");
+    return rpcVoid("log_partner_export", { p_org: orgId, p_rows: Math.max(0, Math.floor(Number(rows) || 0)) });
+  }, { user: true });
+
+  // Owners: the organisation's recent activity. { ok, items: [{ action, detail, actor_id, created_at }] }.
+  var partnerActivity = guarded(async function (orgId) {
+    if (badId(orgId)) return fail("invalid_input");
+    var res = await client.from("partner_audit").select("action, detail, actor_id, created_at").eq("org_id", orgId)
+      .order("created_at", { ascending: false }).limit(50);
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, items: res.data || [] };
+  }, { user: true });
+
+  // What an invite link shows, before anyone signs in. Works without an account.
+  // Resolves to { ok, valid, reason, org: { name, type, logo_url, colour, welcome } or null }. reason is null when the link
+  // works, otherwise an error code (invite_invalid, invite_expired, invite_revoked, invite_used, org_pending).
+  var partnerInviteInfo = guarded(async function (code) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return { ok: true, valid: false, reason: "invite_invalid", org: null };
+    var res = await client.rpc("partner_invite_info", { p_code: c });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    var valid = row.valid === true;
+    return { ok: true, valid: valid, reason: valid ? null : row.reason || "invite_invalid",
+      org: row.org_name ? orgRow(row) : null };
+  });
+
+  // Join the group of the organisation that sent the invite. Sharing starts off.
+  // Resolves to { ok, org_id, org: { name, type, logo_url, colour, welcome }, sharing }.
+  var joinPartnerCohort = guarded(async function (code) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return fail("invite_invalid");
+    var res = await client.rpc("accept_partner_invite", { p_code: c });
+    if (res && res.error) return fail(classify(res.error));
+    var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
+    if (!row.org_id) return fail("invite_invalid");
+    return { ok: true, org_id: row.org_id, org: orgRow(row), sharing: row.sharing === true };
+  }, { user: true });
+
+  // Share (granted true) or stop sharing (false) progress with one organisation. wording: the exact words the person
+  // saw, which the database keeps with the time. Stopping deletes what was shared.
+  var setPartnerSharing = guarded(function (orgId, granted, wording) {
+    if (badId(orgId) || typeof granted !== "boolean") return fail("invalid_input");
+    var text = clip(wording, 2000);
+    if (!text) return fail("consent_required");
+    return rpcVoid("set_partner_sharing", { p_org: orgId, p_granted: granted, p_wording: text, p_version: PARTNER_SHARE_VERSION });
+  }, { user: true });
+
+  // Sends the shared progress, only while sharing is on: { stops_done (0-10), test_parts (some of "theory", "hazards",
+  // "reading"), certificate_code (the code from issueCertificate, or null) }. Nothing else is ever sent.
+  var sharePartnerProgress = guarded(function (orgId, p) {
+    p = p || {};
+    var stops = Number(p.stops_done);
+    if (badId(orgId) || !(stops >= 0 && stops <= 10 && Math.floor(stops) === stops)) return fail("invalid_input");
+    var parts = Array.isArray(p.test_parts) ? p.test_parts.filter(function (x) { return TEST_PARTS.indexOf(x) >= 0; }) : [];
+    var cert = p.certificate_code ? normaliseCode(p.certificate_code) || null : null;
+    return rpcVoid("share_partner_progress", { p_org: orgId, p_stops: stops, p_parts: parts, p_certificate: cert });
+  }, { user: true });
+
+  // The groups the caller has joined: { ok, cohorts: [{ org_id, org: {...}, joined_at, sharing, sharing_since }] }.
+  var myPartnerCohorts = guarded(async function () {
+    var res = await client.rpc("my_partner_cohorts");
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, cohorts: (res.data || []).map(function (r) {
+      return { org_id: r.org_id, org: orgRow(r), joined_at: r.joined_at, sharing: r.sharing === true, sharing_since: r.sharing_since || null };
+    }) };
+  }, { user: true });
+
+  // Leave a group. If sharing was on, a withdrawal (with the given wording) is recorded first.
+  var leavePartnerCohort = guarded(function (orgId, wording) {
+    if (badId(orgId)) return fail("invalid_input");
+    return rpcVoid("leave_partner_cohort", { p_org: orgId, p_wording: clip(wording, 2000) });
+  }, { user: true });
+
   /* ---------- Right to erasure ---------- */
 
   // Deletes the account and everything stored online about it, then signs out on this device.
@@ -837,6 +1123,31 @@
     householdPass: householdPass,
     accessToken: accessToken,
     CONDUCT_VERSION: CONDUCT_VERSION,
-    REPORT_REASONS: REASONS.slice()
+    REPORT_REASONS: REASONS.slice(),
+    // Partner portal
+    partnerOrgs: partnerOrgs,
+    createPartnerOrg: createPartnerOrg,
+    updatePartnerOrg: updatePartnerOrg,
+    listPartnerMembers: listPartnerMembers,
+    invitePartnerColleague: invitePartnerColleague,
+    joinPartnerOrg: joinPartnerOrg,
+    removePartnerMember: removePartnerMember,
+    createPartnerInvite: createPartnerInvite,
+    revokePartnerInvite: revokePartnerInvite,
+    partnerDashboard: partnerDashboard,
+    logPartnerExport: logPartnerExport,
+    partnerActivity: partnerActivity,
+    partnerInviteInfo: partnerInviteInfo,
+    joinPartnerCohort: joinPartnerCohort,
+    setPartnerSharing: setPartnerSharing,
+    sharePartnerProgress: sharePartnerProgress,
+    myPartnerCohorts: myPartnerCohorts,
+    leavePartnerCohort: leavePartnerCohort,
+    partnerLink: partnerLink,
+    colleagueLink: colleagueLink,
+    partnerColourOk: partnerColourOk,
+    contrastWithWhite: contrastWithWhite,
+    PARTNER_SHARE_VERSION: PARTNER_SHARE_VERSION,
+    PARTNER_TYPES: PARTNER_TYPES.slice()
   };
 })();

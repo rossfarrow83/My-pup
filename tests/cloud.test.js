@@ -93,7 +93,7 @@ function load({ config = ON, client = null, online = true, storage = fakeStorage
   const cloud = {};
   for (const [k, v] of Object.entries(win.TRCloud)) {
     if (typeof v !== 'function') cloud[k] = v;
-    else if (k === 'onChange' || k === 'hasContactDetails' || k === 'areaKey') cloud[k] = v;
+    else if (['onChange', 'hasContactDetails', 'areaKey', 'partnerLink', 'colleagueLink', 'partnerColourOk', 'contrastWithWhite'].includes(k)) cloud[k] = v;
     else if (k === 'user') cloud[k] = () => plain(v());
     else cloud[k] = (...a) => { const r = v(...a); assert.ok(r && typeof r.then === 'function', k + ' returns a promise'); return r.then(plain); };
   }
@@ -667,4 +667,181 @@ test('passes: householdPass asks the database, and accessToken never leaves the 
   const off = load({ config: null, client: mockClient({ user: ALICE }) });
   isFriendly(await off.cloud.householdPass(), 'disabled');
   isFriendly(await off.cloud.accessToken(), 'disabled');
+});
+
+/* ---------- Partner portal ---------- */
+
+const ORG_ROW = { id: 'org-1', name: 'Happy Paws Rescue', type: 'rescue', area: 'Edinburgh', website: 'https://happypaws.example', reg_number: 'SC012345',
+  verification: 'pending', verification_note: null, plan: 'pilot', plan_until: null, logo_url: null, colour: '#1B5E8C', welcome: null };
+
+test('partners: every function is a harmless no-op while accounts are off', async () => {
+  const client = mockClient({ user: ALICE });
+  const env = load({ config: { supabaseUrl: '', supabaseAnonKey: '' }, client });
+  const c = env.cloud;
+  const results = await Promise.all([
+    c.partnerOrgs(), c.createPartnerOrg({ name: 'X', type: 'rescue', area: 'Leith' }), c.updatePartnerOrg('o', { name: 'Y' }), c.listPartnerMembers('o'),
+    c.invitePartnerColleague('o'), c.joinPartnerOrg('ABCDEFGHJK'), c.removePartnerMember('o', 'u'), c.createPartnerInvite('o', { reference: 'Pat' }),
+    c.revokePartnerInvite('ABCDEFGHJK'), c.partnerDashboard('o'), c.logPartnerExport('o', 1), c.partnerActivity('o'), c.partnerInviteInfo('ABCDEFGHJK'),
+    c.joinPartnerCohort('ABCDEFGHJK'), c.setPartnerSharing('o', true, 'x'), c.sharePartnerProgress('o', { stops_done: 1 }), c.myPartnerCohorts(),
+    c.leavePartnerCohort('o')
+  ]);
+  for (const r of results) isFriendly(r, 'disabled');
+  assert.equal(client.calls.length, 0);
+});
+
+test('partners: links, colour contrast and constants', () => {
+  const { cloud } = load({ client: mockClient() });
+  assert.equal(cloud.partnerLink(' abcd-efgh-jk '), 'https://site.example/app/#partner=ABCDEFGHJK');
+  assert.equal(cloud.colleagueLink('ABCDEFGHJK'), 'https://site.example/app/partners/#join=ABCDEFGHJK');
+  const fromPortal = load({ client: mockClient(), config: Object.assign({}, ON, { siteUrl: '' }), href: 'https://host.example/tr/partners/#dash' });
+  assert.equal(fromPortal.cloud.partnerLink('ABCDEFGHJK'), 'https://host.example/tr/#partner=ABCDEFGHJK', 'without siteUrl, the app is the folder above the portal');
+  assert.equal(cloud.partnerColourOk('#767676'), true);
+  assert.equal(cloud.partnerColourOk('#777777'), false);
+  assert.equal(cloud.partnerColourOk('#1B5E8C'), true);
+  assert.equal(cloud.partnerColourOk('#FFEE88'), false);
+  assert.equal(cloud.partnerColourOk('red'), false);
+  assert.ok(Math.abs(cloud.contrastWithWhite('#000000') - 21) < 1e-9);
+  assert.equal(cloud.PARTNER_SHARE_VERSION, '2026-12', 'must match partner_share_version() in 0004_partners.sql');
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '0004_partners.sql'), 'utf8');
+  assert.ok(sql.includes("select '" + cloud.PARTNER_SHARE_VERSION + "'::text"), 'the database has the same wording version');
+  assert.deepEqual(copy(cloud.PARTNER_TYPES), ['rescue', 'breeder', 'club', 'council']);
+});
+
+test('partners: create and edit an organisation, checking the form first', async () => {
+  const client = mockClient({ user: ALICE, responses: {
+    'rpc:create_partner_org': { data: 'org-1', error: null },
+    'partner_orgs:update': (rec) => ({ data: rec.ops.some((o) => o[0] === 'eq' && o[2] === 'org-1') ? [{ id: 'org-1' }] : [], error: null }),
+    'partner_members:select': { data: [{ role: 'owner', joined_at: '2026-12-10T10:00:00Z', partner_orgs: ORG_ROW }, { role: 'staff', partner_orgs: null }], error: null }
+  } });
+  const { cloud } = load({ client });
+  isFriendly(await cloud.createPartnerOrg({ name: 'Happy Paws', type: 'shop', area: 'Leith' }), 'invalid_input');
+  isFriendly(await cloud.createPartnerOrg({ name: 'Call 07700 900123', type: 'rescue', area: 'Leith' }), 'contact_details');
+  isFriendly(await cloud.createPartnerOrg({ name: 'Happy Paws', type: 'rescue', area: 'Leith', website: 'javascript:alert(1)' }), 'invalid_input');
+  assert.equal(client.calls.length, 0, 'nothing sent while the form is wrong');
+  assert.deepEqual(await cloud.createPartnerOrg({ name: '  Happy Paws Rescue ', type: 'rescue', area: 'Edinburgh', website: 'https://happypaws.example', reg_number: 'SC012345' }, 'Olivia'), { ok: true, id: 'org-1' });
+  assert.deepEqual(copy(client.calls[0].args), { p_name: 'Happy Paws Rescue', p_type: 'rescue', p_area: 'Edinburgh', p_website: 'https://happypaws.example', p_reg_number: 'SC012345', p_display_name: 'Olivia' });
+
+  isFriendly(await cloud.updatePartnerOrg('org-1', { colour: '#FFEE88' }), 'colour_contrast');
+  isFriendly(await cloud.updatePartnerOrg('org-1', { welcome: 'Email us at hi@happypaws.example' }), 'contact_details');
+  isFriendly(await cloud.updatePartnerOrg('org-1', { logo_url: 'http://insecure.example/logo.png' }), 'invalid_input');
+  assert.deepEqual(await cloud.updatePartnerOrg('org-1', { colour: '#1b5e8c', welcome: ' Welcome! ' }), { ok: true });
+  const upd = copy(client.calls.find((c) => c.table === 'partner_orgs'));
+  assert.deepEqual(upd.ops[0], ['update', { colour: '#1B5E8C', welcome: 'Welcome!' }], 'only the fields given are sent, never verification or plan');
+  isFriendly(await cloud.updatePartnerOrg('org-2', { name: 'Not mine' }), 'not_partner_owner');
+
+  const orgs = await cloud.partnerOrgs();
+  assert.equal(orgs.ok, true);
+  assert.equal(orgs.orgs.length, 1);
+  assert.equal(orgs.orgs[0].name, 'Happy Paws Rescue');
+  assert.equal(orgs.orgs[0].my_role, 'owner');
+  assert.equal(orgs.orgs[0].verification, 'pending');
+});
+
+test('partners: colleagues', async () => {
+  const client = mockClient({ user: ALICE, responses: {
+    'rpc:create_partner_staff_invite': { data: [{ code: 'STAFFCODE1', expires_at: '2026-12-18T10:00:00Z' }], error: null },
+    'rpc:accept_partner_staff_invite': { data: [{ org_id: 'org-1', org_name: 'Happy Paws Rescue' }], error: null },
+    'partner_members:select': { data: [{ user_id: 'user-1', display_name: 'Alice', role: 'owner', joined_at: 'x' }, { user_id: 'user-2', display_name: null, role: 'staff', joined_at: 'y' }], error: null }
+  } });
+  const { cloud } = load({ client });
+  assert.deepEqual(await cloud.invitePartnerColleague('org-1'), { ok: true, code: 'STAFFCODE1', expires_at: '2026-12-18T10:00:00Z', link: 'https://site.example/app/partners/#join=STAFFCODE1' });
+  isFriendly(await cloud.invitePartnerColleague('org-1', 'admin'), 'invalid_input');
+  assert.deepEqual(await cloud.joinPartnerOrg('staff-code-1', 'Sam'), { ok: true, org_id: 'org-1', name: 'Happy Paws Rescue' });
+  isFriendly(await cloud.joinPartnerOrg('abc'), 'invite_invalid');
+  const m = await cloud.listPartnerMembers('org-1');
+  assert.deepEqual(m.members.map((x) => [x.display_name, x.role, x.is_me]), [['Alice', 'owner', true], [null, 'staff', false]]);
+  assert.deepEqual(await cloud.removePartnerMember('org-1', 'user-2'), { ok: true });
+  const sent = copy(client.calls).filter((c) => c.rpc).map((c) => [c.rpc, c.args]);
+  assert.deepEqual(sent, [
+    ['create_partner_staff_invite', { p_org: 'org-1', p_role: 'staff' }],
+    ['accept_partner_staff_invite', { p_code: 'STAFFCODE1', p_display_name: 'Sam' }],
+    ['remove_partner_member', { p_org: 'org-1', p_user: 'user-2' }]
+  ]);
+});
+
+test('partners: invites store an email only with consent; share links store none', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'rpc:create_partner_invite': { data: [{ code: 'PATCODE234', expires_at: '2027-03-10T10:00:00Z' }], error: null } } });
+  const { cloud } = load({ client });
+  isFriendly(await cloud.createPartnerInvite('org-1', { reference: '' }), 'invalid_input');
+  isFriendly(await cloud.createPartnerInvite('org-1', { reference: 'Pat 07700 900123' }), 'contact_details');
+  isFriendly(await cloud.createPartnerInvite('org-1', { reference: 'Pat', email: 'pat@example.com' }), 'email_consent');
+  isFriendly(await cloud.createPartnerInvite('org-1', { reference: 'Pat', email: 'not an email', emailConsent: true }), 'invalid_email');
+  assert.equal(client.calls.length, 0);
+  assert.deepEqual(await cloud.createPartnerInvite('org-1', { reference: ' Pat (Bramble) ' }),
+    { ok: true, code: 'PATCODE234', expires_at: '2027-03-10T10:00:00Z', link: 'https://site.example/app/#partner=PATCODE234' });
+  await cloud.createPartnerInvite('org-1', { reference: 'Quinn', email: 'quinn@example.com', emailConsent: true });
+  assert.deepEqual(copy(client.calls.map((c) => c.args)), [
+    { p_org: 'org-1', p_reference: 'Pat (Bramble)', p_email: null, p_email_consent: false },
+    { p_org: 'org-1', p_reference: 'Quinn', p_email: 'quinn@example.com', p_email_consent: true }
+  ]);
+  assert.deepEqual(await cloud.revokePartnerInvite('patcode234'), { ok: true });
+  assert.deepEqual(copy(client.calls[2]), { rpc: 'revoke_partner_invite', args: { p_code: 'PATCODE234' } });
+});
+
+test('partners: the dashboard keeps progress only for people who share it', async () => {
+  const client = mockClient({ user: ALICE, responses: {
+    'rpc:partner_dashboard': { data: [
+      { code: 'AAAAAAAAAA', reference: 'Pat', email: null, created_at: 'c1', expires_at: 'e1', status: 'shared', shared: true, sharing_since: 's1', stops_done: 7, test_parts: ['theory', 'hazards', 'diary'], certificate_code: 'CERT12345678', progress_at: 'p1' },
+      // A server that wrongly sent progress for someone not sharing: the client drops it anyway.
+      { code: 'BBBBBBBBBB', reference: 'Rae', email: 'rae@example.com', created_at: 'c2', expires_at: 'e2', status: 'invited', shared: false, stops_done: 3, test_parts: ['theory'], certificate_code: 'X', progress_at: 'p2' }
+    ], error: null },
+    'rpc:partner_counts': { data: [{ invites: 2, starts: null, completions: 1 }], error: null }
+  } });
+  const { cloud } = load({ client });
+  const d = await cloud.partnerDashboard('org-1');
+  assert.equal(d.ok, true);
+  assert.deepEqual(d.counts, { invites: 2, starts: null, completions: 1 });
+  assert.deepEqual([d.people[0].stops_done, d.people[0].test_parts, d.people[0].certificate_code], [7, ['theory', 'hazards'], 'CERT12345678']);
+  assert.deepEqual([d.people[1].stops_done, d.people[1].test_parts, d.people[1].certificate_code, d.people[1].progress_at, d.people[1].status], [null, null, null, null, 'invited']);
+  assert.equal(d.people[1].link, 'https://site.example/app/#partner=BBBBBBBBBB');
+  const refused = load({ client: mockClient({ user: ALICE, responses: { 'rpc:partner_dashboard': { data: null, error: { message: 'not_partner_member', code: 'P0001' } } } }) });
+  isFriendly(await refused.cloud.partnerDashboard('org-2'), 'not_partner_member');
+  assert.deepEqual(await cloud.logPartnerExport('org-1', 2.7), { ok: true });
+  assert.deepEqual(copy(client.calls.at(-1)), { rpc: 'log_partner_export', args: { p_org: 'org-1', p_rows: 2 } });
+});
+
+test('partners: a person opens an invite, joins, shares, stops sharing and leaves', async () => {
+  const client = mockClient({ user: ALICE, responses: {
+    'rpc:partner_invite_info': (rec) => ({ data: rec.args.p_code === 'PATCODE234'
+      ? [{ valid: true, reason: null, org_name: 'Happy Paws Rescue', org_type: 'rescue', logo_url: 'https://happypaws.example/logo.png', colour: '#1B5E8C', welcome: 'Hello!' }]
+      : [{ valid: false, reason: 'org_pending', org_name: null }], error: null }),
+    'rpc:accept_partner_invite': { data: [{ org_id: 'org-1', org_name: 'Happy Paws Rescue', org_type: 'rescue', logo_url: null, colour: '#1B5E8C', welcome: 'Hello!', sharing: false }], error: null },
+    'rpc:my_partner_cohorts': { data: [{ org_id: 'org-1', org_name: 'Happy Paws Rescue', org_type: 'rescue', joined_at: 'j', sharing: true, sharing_since: 's' }], error: null }
+  } });
+  const { cloud } = load({ client });
+  const info = await cloud.partnerInviteInfo('patcode234');
+  assert.deepEqual([info.valid, info.reason, info.org.name, info.org.colour, info.org.welcome], [true, null, 'Happy Paws Rescue', '#1B5E8C', 'Hello!']);
+  assert.deepEqual(await cloud.partnerInviteInfo('OTHERCODE2'), { ok: true, valid: false, reason: 'org_pending', org: null });
+  assert.deepEqual(await cloud.partnerInviteInfo('x'), { ok: true, valid: false, reason: 'invite_invalid', org: null });
+  const j = await cloud.joinPartnerCohort('PATCODE234');
+  assert.deepEqual([j.ok, j.org_id, j.org.name, j.sharing], [true, 'org-1', 'Happy Paws Rescue', false]);
+  isFriendly(await cloud.setPartnerSharing('org-1', true, '   '), 'consent_required');
+  assert.deepEqual(await cloud.setPartnerSharing('org-1', true, 'Happy Paws Rescue will see: road stops done.'), { ok: true });
+  assert.deepEqual(await cloud.sharePartnerProgress('org-1', { stops_done: 4, test_parts: ['theory', 'answers'], certificate_code: null, diary: ['secret'], household: ['Jo'] }), { ok: true });
+  isFriendly(await cloud.sharePartnerProgress('org-1', { stops_done: 11 }), 'invalid_input');
+  const mine = await cloud.myPartnerCohorts();
+  assert.deepEqual(mine.cohorts.map((c) => [c.org.name, c.sharing]), [['Happy Paws Rescue', true]]);
+  assert.deepEqual(await cloud.setPartnerSharing('org-1', false, 'Stop sharing'), { ok: true });
+  assert.deepEqual(await cloud.leavePartnerCohort('org-1', 'Left'), { ok: true });
+  const sent = copy(client.calls).filter((c) => c.rpc && !/info|cohorts/.test(c.rpc)).map((c) => [c.rpc, c.args]);
+  assert.deepEqual(sent, [
+    ['accept_partner_invite', { p_code: 'PATCODE234' }],
+    ['set_partner_sharing', { p_org: 'org-1', p_granted: true, p_wording: 'Happy Paws Rescue will see: road stops done.', p_version: '2026-12' }],
+    ['share_partner_progress', { p_org: 'org-1', p_stops: 4, p_parts: ['theory'], p_certificate: null }],
+    ['set_partner_sharing', { p_org: 'org-1', p_granted: false, p_wording: 'Stop sharing', p_version: '2026-12' }],
+    ['leave_partner_cohort', { p_org: 'org-1', p_wording: 'Left' }]
+  ], 'only stops, test parts and a certificate code are ever sent: no answers, diary or household');
+});
+
+test('partners: invite info works signed out; database refusals become friendly messages', async () => {
+  const client = mockClient({ user: null, responses: { 'rpc:partner_invite_info': { data: [{ valid: false, reason: 'invite_expired' }], error: null } } });
+  const { cloud } = load({ client });
+  assert.deepEqual(await cloud.partnerInviteInfo('PATCODE234'), { ok: true, valid: false, reason: 'invite_expired', org: null });
+  isFriendly(await cloud.joinPartnerCohort('PATCODE234'), 'signed_out');
+  for (const code of ['org_pending', 'org_rejected', 'invite_revoked', 'invite_used', 'invite_expired', 'too_many_invites', 'plan_limit', 'plan_lapsed', 'seat_limit',
+    'not_partner_member', 'not_partner_owner', 'last_owner', 'too_many_orgs', 'too_many_cohorts', 'consent_required', 'email_consent']) {
+    const c2 = mockClient({ user: ALICE, responses: { 'rpc:create_partner_invite': { data: null, error: { message: code, code: 'P0001' } } } });
+    const r = await load({ client: c2 }).cloud.createPartnerInvite('org-1', { reference: 'Pat' });
+    isFriendly(r, code);
+  }
 });
