@@ -307,6 +307,24 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   /* ---------- 7. Checks axe cannot make ---------- */
   const issues = new Map();
   const issue = (crit, what, where) => { const k = crit + ' ' + what; if (!issues.has(k)) issues.set(k, new Set()); issues.get(k).add(where); };
+
+  /* ---------- 5b. The pilot kit's Feedback button and dialog (pilot flag, no accounts: kept to send later) ---------- */
+  if (want('5b')) {
+    const p = await mk({ flags: { pilot: true } });
+    const inDialog = () => p.evaluate(() => { const a = document.activeElement, d = document.getElementById('pilot-fb'); return !!(a && d && d.contains(a)); });
+    await step(p, 'pilot-top-bar', async () => { await p.waitForSelector('.pfb-top'); });
+    await step(p, 'pilot-feedback-form', async () => { await p.click('.pfb-top'); await p.waitForSelector('#pilot-fb #pfb-what'); });
+    if (!(await inDialog())) issue('2.4.3', 'opening the feedback dialog does not put focus in it', 'pilot');
+    await p.keyboard.press('Tab');   /* to the rating, then the review button by keyboard */
+    await p.click('#pfb-what'); await p.keyboard.type('The timer was too fast for me.');
+    await step(p, 'pilot-feedback-review', async () => { await p.focus('[data-act="pfbreview"]'); await p.keyboard.press('Enter'); await p.waitForSelector('[data-act="pfbsend"]'); });
+    if (!(await inDialog())) issue('2.4.3', 'focus leaves the feedback dialog on Check', 'pilot');
+    await step(p, 'pilot-feedback-done', async () => { await p.focus('[data-act="pfbsend"]'); await p.keyboard.press('Enter'); await p.waitForSelector('#pilot-fb [data-act="pfbclose"]'); });
+    if (!(await inDialog())) issue('2.4.3', 'focus leaves the feedback dialog on Send', 'pilot');
+    await p.keyboard.press('Escape');
+    if (!(await p.evaluate(() => document.activeElement && document.activeElement.matches('.pfb-top')))) issue('2.4.3', 'closing the feedback dialog does not return focus to the Feedback button', 'pilot');
+    await p.context().close();
+  }
   /* Where focus is, whether it can be seen (an outline or ring) and whether something else covers it. */
   const focusInfo = (p) => p.evaluate(async () => {
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));   /* after the page has scrolled it into view */
@@ -606,7 +624,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   await b.close(); server.close();
 
   /* ---------- 8. The other suites' screens, through tests/lib/a11y-hook.js ---------- */
-  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy', 'backers', 'marking', 'pilot'];
+  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy', 'backers'];   /* not marking or pilot: their timed and request-counting steps cannot wait for the scans; the pilot dialog is section 5b */
   const fromSuites = [];
   if (!process.env.A11Y_QUICK && want('8')) {
     const out = path.join(require('os').tmpdir(), `a11y-${process.pid}.jsonl`);
