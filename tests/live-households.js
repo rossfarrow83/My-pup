@@ -155,7 +155,7 @@ const STUB = `(function () {
     pushUnsubscribe: function () { return ok(); }
   };
 })();`;
-const config = (live) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supabase.co", supabaseAnonKey: "public", siteUrl: "", flags: { liveHouseholds: ${live} } };`;
+const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supabase.co", supabaseAnonKey: "public", siteUrl: "", flags: Object.assign({ liveHouseholds: ${live} }, ${JSON.stringify(more || {})}) };`;
 
 (async () => {
   await new Promise((r) => web.listen(0, r));
@@ -163,11 +163,11 @@ const config = (live) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supaba
   const b = await chromium.launch();
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
   const fake = new Fake();
-  const phone = async (uid, live, time) => {
+  const phone = async (uid, live, time, more) => {
     const ctx = await b.newContext({ viewport: { width: 400, height: 860 }, timezoneId: 'Europe/London', serviceWorkers: 'block' });
     await ctx.addInitScript((u) => { window.__uid = u; }, uid);
     await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: config(live) }));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: config(live, more) }));
     await ctx.exposeBinding('__bus', (src, u, m, a) => fake.handle(src.page, u, m, a));
     const p = await ctx.newPage();
     require('./lib/ready')(p);
@@ -319,6 +319,64 @@ const config = (live) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supaba
   const wide = await solo.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!wide, 'nothing runs off the side of the screen');
   await solo.context().close(); await other.context().close();
+
+  /* 4. The realistic simulation (sim2): two phones share its live trial. Monday 14 December 2026, 07:58 London time. */
+  fake.realtime = true; fake.trial = null; fake.conns.clear();
+  {
+    const SIM = { sim2: true };
+    const sa = await phone(ADA, true, '2026-12-14T07:58:00', SIM), sb = await phone(BEN, true, '2026-12-14T07:58:00', SIM);
+    await sa.goto(URL + '#trial');
+    await sa.click('button[data-pick="lab"]').catch(() => {});
+    await sa.waitForSelector('[data-sim="start"]');
+    await sa.click('[data-sim-mode="live"]'); await sa.click('[data-sim-days="3"]').catch(() => {});
+    await until(sa, () => document.querySelector('#lh-panel [data-act="lhshareon"]'), null, 'sim: share choice on the set-up screen');
+    check(/Ada, Ben/.test(await sa.locator('#lh-panel').innerText()), 'sim2: the simulation set-up screen offers to share the live trial');
+    await sa.click('#lh-panel [data-act="lhshareon"]');
+    await sa.click('[data-sim="start"]'); await sa.waitForSelector('#sim-bar');
+    await until(sa, () => TR.LH.trial && TR.LH.snapSeq >= 1, null, 'sim: Ada shares the trial');
+    const sent = fake.trial ? { snap: !!(fake.trial.snapshot && fake.trial.snapshot.sim && fake.trial.snapshot.sim.save), size: JSON.stringify(fake.trial.snapshot || {}).length,
+      n: Object.keys(fake.trial.moments).length, night: Object.keys(fake.trial.moments).some((id) => /-night\d+$/.test(id)), ok: Object.keys(fake.trial.moments).every((id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/.test(id)), breed: fake.trial.config.breed } : null;
+    check(sent && sent.snap && sent.n > 10 && sent.night && sent.ok && sent.size < 300000 && sent.breed === 'lab', 'sim2: sharing sends the simulation\'s moments (with expected night wakings) and a snapshot under 300 KB', sent);
+    await sb.goto(URL + '#trial');
+    await until(sb, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'sim: join card');
+    await sb.click('button[data-act="lhjoin"]');
+    await until(sb, () => TR.lhLinked() && TR.RT.status === 'live' && S.sim && S.sim.phase === 'play', null, 'sim: Ben joins');
+    const pair = await Promise.all([sa, sb].map((p) => p.evaluate(() => ({ seed: S.sim.seed, start: S.sim.live.startedAt, lid: TR.LH.lid, mode: S.sim.mode }))));
+    check(pair[0].seed === pair[1].seed && pair[0].start === pair[1].start && pair[1].mode === 'live', 'sim2: both phones run the same simulated puppy from the same start', pair);
+    /* 08:00 breakfast or toilet trip opens: Ada answers it, Ben's phone follows. */
+    await both([sa, sb], '00:05:00');
+    await sa.evaluate(() => render());
+    const btn = sa.locator('[data-sim-moment]').first();
+    const k = (await btn.count()) ? await btn.getAttribute('data-sim-moment') : null;
+    check(!!k, 'sim2: a moment is open on Ada\'s phone with a "Do it now" button');
+    if (k) {
+      await btn.click();
+      const id = await sa.evaluate((k) => { const a = S.sim.live.answered.find((x) => x.k === k); return a && a.id; }, k);
+      await until(sb, (id) => S.sim.live.answered.some((a) => a.id === id), id, 'sim: Ben sees Ada\'s answer');
+      const got = await sb.evaluate((id) => S.sim.live.answered.find((a) => a.id === id), id);
+      check(got && got.who === 0 && fake.trial.log.filter((a) => a.moment_id === id).length === 1, 'sim2: Ada\'s answer reaches Ben\'s phone, credited to Ada, logged once on the server', got);
+    }
+    check(await sa.evaluate(() => TR.simReminderList().length > 0), 'sim2: the shared trial still has reminders from the simulation\'s moments');
+    await sa.click('[data-sim="endLive"]');
+    await until(sb, () => S.sim.phase === 'result', null, 'sim: end reaches Ben');
+    check(await sb.evaluate(() => S.sim.phase) === 'result' && fake.trial.status === 'ended', 'sim2: ending on Ada\'s phone ends the simulation on Ben\'s');
+    await sa.context().close(); await sb.context().close();
+    fake.conns.clear(); fake.trial = null;
+  }
+
+  /* 5. The kitten course: its live trial stays on this phone, and says so. */
+  {
+    const k = await phone(ADA, true, '2026-12-14T07:58:00', { cats: true });
+    await k.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', species: 'cat', speciesSet: true, match: { step: 0, a: {}, done: true }, pup: { name: 'Mog', look: 1 } })); });
+    await k.goto(URL + '#trial');
+    await k.click('button[data-mode="live"]');
+    await until(k, () => document.querySelector('#lh-panel'), null, 'kitten panel');
+    check(/stays on this phone|this phone/i.test(await k.locator('#lh-panel').innerText()) && await k.locator('#lh-panel [data-act="lhshareon"]').count() === 0, 'kitten course: the live trial says sharing is for the puppy trial, and offers no share button');
+    await k.click('button[data-act="tstart"]');
+    await k.waitForTimeout(400);
+    check(!fake.trial, 'kitten course: nothing is sent to the server');
+    await k.context().close();
+  }
 
   console.log('errors', JSON.stringify(errs));
   await b.close(); web.close();
