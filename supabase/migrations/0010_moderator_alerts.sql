@@ -104,3 +104,25 @@ revoke execute on function public.queue_moderator_alert(text, text), public.repo
   public.concern_reports_after_insert_alert(), public.ai_answer_reports_after_insert_alert()
   from public, anon, authenticated;
 -- email_category keeps the grants 0006 gave it (create or replace keeps privileges).
+
+-- ---------------------------------------------------------------------------------------------------
+-- Subject access: the admin export (0005, wrapped in 0008) also lists the AI answers a person reported (0009).
+-- Their own question, the answer and their note are theirs; resolved_by (a staff id) is left out.
+create or replace function public.admin_export_user(p_user uuid, p_reason text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  out jsonb;
+begin
+  out := public.admin_export_user_core(p_user, p_reason);   -- checks admin, requires a reason, writes the audit log
+  return out || jsonb_build_object(
+    'emails', coalesce(public.email_export_for(p_user), '{}'::jsonb),
+    'insurance', coalesce(public.insurer_export_for(p_user), '{}'::jsonb),
+    'ai_answer_reports', (select coalesce(jsonb_agg(jsonb_build_object('reference', r.reference, 'reason', r.reason, 'note', r.note,
+        'question', r.question, 'answer', r.answer, 'status', r.status, 'created_at', r.created_at) order by r.created_at), '[]'::jsonb)
+      from public.ai_answer_reports r where r.reporter_id = p_user));
+end;
+$$;
