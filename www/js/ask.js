@@ -215,6 +215,9 @@
     return L("ask.sorry_that_didnt_work_please", "Sorry, that didn't work. Please try again.");
   }
 
+  // Usage statistics (js/telemetry.js; sent only with consent): the outcome only, never the question or the answer.
+  function tel(props) { try { if (window.TRTelemetry) window.TRTelemetry.track("ai_question", props); } catch (e) { /* never break the box */ } }
+
   function ask() {
     var url = askUrl();
     var question = state.draft.trim();
@@ -253,10 +256,12 @@
         var sources = Array.isArray(body.sources) ? body.sources.filter(function (s) { return s && safeUrl(s.url); }).slice(0, 6) : [];
         var id = typeof body.id === "string" && /^[0-9a-f-]{36}$/.test(body.id) ? body.id : "";
         state.turns.push({ id: id, question: question, answer: body.answer, sources: sources, safety: safety });
+        tel({ result: "answered", safety: safety, turn: state.turns.length });
         while (state.turns.length > MAX_TURNS) state.turns.shift();
         state.draft = "";
       })
       .catch(function (err) {
+        tel({ result: err && err.name === "AbortError" ? "timeout" : "error", turn: state.turns.length });
         state.error = err && err.name === "AbortError"
           ? L("ask.that_took_too_long_please", "That took too long. Please try again.")
           : err && err.message && !/fetch|network|load failed/i.test(err.message)
