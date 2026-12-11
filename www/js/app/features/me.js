@@ -49,7 +49,7 @@ export function vMe() {
       <div class="row"><div class="grow"><h3>${t("me.weekly_ranking")}</h3><p class="small">${t("me.optional_compare_effort_with_a")}</p></div><button class="btn ghost" data-act="rank">${S.ranking ? t("me.leave") : t("me.join")}</button></div>${rank}</div>
     <div class="card"><h3>${t("me.start_over")}</h3><button class="btn ghost" data-act="intro">${t("me.replay_the_intro")}</button><button class="btn ghost" data-act="reset">${t("me.start_again_from_scratch")}</button><p class="small">${t("me.replaying_the_intro_keeps_your")}</p></div>
     <p class="note">${(cloudOn() ? t("me.prototype_lesson_and_test_content_cloud") : t("me.prototype_lesson_and_test_content"))}</p>
-    <p class="small sitelinks"><a href="join.html">${t("me.join_the_waitlist")}</a> · <a href="verify.html">${t("me.check_a_certificate")}</a> · <a href="privacy.html">${t("me.privacy")}</a> · <a href="terms.html">${t("me.terms")}</a></p>`;
+    <p class="small sitelinks"><a href="join.html">${t("me.join_the_waitlist")}</a> · <a href="verify.html">${t("me.check_a_certificate")}</a> · <a href="privacy.html">${t("me.privacy")}</a> · <a href="terms.html">${t("me.terms")}</a> · <a href="support.html">${t("a11y.support")}</a></p>`;
 }
 export function meExtras() { return skillBoardHtml() + badgeShelfHtml() + shareHtml() + rewardsNoteHtml(); }
 registerAction("rank", (d, b, e) => {
