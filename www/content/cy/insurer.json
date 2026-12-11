@@ -1,0 +1,124 @@
+{
+  "type": "insurer",
+  "version": 1,
+  "about": "Neutral guidance on pet insurance, shown before any partner offer (features/insurer.js, behind the insurer flag). General information, not advice: no insurer is named here. Needs review by someone qualified (see docs/insurer-handoff.md).",
+  "items": [
+    {
+      "id": "cover-accident",
+      "kind": "cover",
+      "title": "Damweiniau yn unig",
+      "text": "Yn talu tuag at driniaeth milfeddyg ar ôl damwain neu anaf, fel coes wedi torri neu hosan wedi’i llyncu. Dydy e ddim yn cynnwys salwch. Y math rhataf fel arfer.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-time-limited",
+      "kind": "cover",
+      "title": "Cyfnod cyfyngedig",
+      "text": "Yn yswirio pob salwch neu anaf am gyfnod penodol, yn aml 12 mis o’r adeg mae’n dechrau, hyd at derfyn. Ar ôl hynny, dydy’r un cyflwr ddim yn cael ei yswirio eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-max-benefit",
+      "kind": "cover",
+      "title": "Budd uchaf",
+      "text": "Yn talu hyd at swm penodol ar gyfer pob cyflwr, heb derfyn amser. Unwaith y bydd y swm hwnnw wedi’i ddefnyddio, dydy’r cyflwr ddim yn cael ei yswirio mwyach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-lifetime",
+      "kind": "cover",
+      "title": "Oes",
+      "text": "Yn talu hyd at derfyn bob blwyddyn, ac yn ailddechrau bob blwyddyn rydych chi’n adnewyddu, felly gall cyflwr hirdymor aros wedi’i yswirio cyhyd ag y byddwch chi’n cadw’r polisi heb fwlch. Y math drutaf fel arfer.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-limit",
+      "kind": "check",
+      "title": "Terfyn ffioedd milfeddyg",
+      "text": "Ydy’r terfyn ar gyfer pob cyflwr neu bob blwyddyn, ac ydy e’n ddigon ar gyfer costau milfeddyg lle rydych chi’n byw? Gall triniaeth gymhleth gostio miloedd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-excess",
+      "kind": "check",
+      "title": "Tâl dros ben a chyd-daliad",
+      "text": "Y tâl dros ben yw’r hyn rydych chi’n ei dalu tuag at bob hawliad. Mae rhai polisïau hefyd yn gwneud i chi dalu cyfran o bob bil (cyd-daliad), yn aml unwaith y bydd eich ci yn hŷn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-pre-existing",
+      "kind": "check",
+      "title": "Cyflyrau sy’n bodoli eisoes",
+      "text": "Fel arfer, dydy problemau a oedd yn dangos arwyddion cyn i’r polisi ddechrau ddim wedi’u cynnwys. Gofynnwch sut mae’r yswiriwr yn penderfynu hyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-waiting",
+      "kind": "check",
+      "title": "Cyfnodau aros",
+      "text": "Yn aml dim ond ar ôl cyfnod aros, tua 14 diwrnod fel arfer, y mae yswiriant salwch yn dechrau. Efallai y bydd damweiniau’n cael eu hyswirio’n gynt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-exclusions",
+      "kind": "check",
+      "title": "Beth sydd heb ei gynnwys",
+      "text": "Fel arfer, mae gofal arferol fel brechiadau, triniaeth chwain a llyngyr ac ysbaddu wedi’u heithrio. Gwiriwch ofal deintyddol, triniaeth ymddygiad a chyflyrau sy’n gyffredin yn eich brîd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-renewal",
+      "kind": "check",
+      "title": "Y pris wrth adnewyddu",
+      "text": "Mae prisiau fel arfer yn codi wrth i gi heneiddio, ac ar ôl hawliadau. Gofynnwch sut mae’r pris yn cael ei gyfrifo wrth adnewyddu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-liability",
+      "kind": "check",
+      "title": "Atebolrwydd trydydd parti",
+      "text": "A yw’r polisi’n talu os yw eich ci yn anafu rhywun neu’n difrodi eiddo. Mae rhai polisïau yswiriant cartref yn cynnwys hyn; gwiriwch eich un chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-switching",
+      "kind": "check",
+      "title": "Newid yn nes ymlaen",
+      "text": "Fel arfer, fydd polisi newydd ddim yn cynnwys cyflyrau sydd gan eich ci yn barod, felly gall newid yswiriwr yn nes ymlaen adael bylchau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-register",
+      "kind": "check",
+      "title": "Gan bwy rydych chi’n prynu",
+      "text": "Yn y DU, gwiriwch yr yswiriwr neu’r brocer ar gofrestr yr Awdurdod Ymddygiad Ariannol, a darllenwch grynodeb y polisi (yr IPID) cyn i chi brynu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
