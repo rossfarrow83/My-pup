@@ -37,6 +37,8 @@ const appJs = bundle.outputFiles[0].text;
 let html = read("index.html");
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => `<style>/* ${href} */\n${css(href)}</style>`);
 html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[^\n]*<\/script>\n/, "");
+/* The page's Content-Security-Policy allows only its own files and one hashed inline script; here everything is inline. */
+html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, "");
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => `<script>/* ${src} */\n${safeScript(read(src))}</script>`);
 html = html.replace('<script type="module" src="js/app/main.js"></script>', () =>
   `<script>window.TR_BRAND = ${safeScript(JSON.stringify(brand))};\nwindow.TR_CONTENT = ${safeScript(JSON.stringify(content))};</script>\n<script>/* js/app (bundled) */\n${safeScript(appJs)}</script>`);
