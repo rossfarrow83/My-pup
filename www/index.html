@@ -12,6 +12,14 @@
 <meta name="apple-mobile-web-app-title" content="Trial Run">
 <title>Puppy Trial Run</title>
 <meta name="claude:search" content="A clickable phone-sized prototype of a learner-owner app for people about to get a dog. You match a breed to your life, look after a simulated puppy for three fast days on your own or shared with your household, take twelve short lessons and a spot-the-dodgy-advert exercise, practise from a public question bank, then sit a three-part test: theory questions, spot the hazards, and reading your dog’s warning signs. Passing earns a prepared buyer record. A where-you-live setting covers the four UK nations and other places with owner rules, such as Lower Saxony, Bremen, Austria and Canton Zurich, with a handover checklist and local steps. Styled like a UK learner-driver L-plate that turns into a green P-plate. Also called a puppy simulator, pet owner theory test or pre-ownership course.">
+<!-- Fetch hints for the scripts below: the Content-Security-Policy <meta> stops the browser's look-ahead (preload) scanner, so
+     without these each script is only fetched once the one before it has run. -->
+<link rel="preload" href="js/cloud.js" as="script">
+<link rel="preload" href="vendor/qrcode-generator.js" as="script">
+<link rel="preload" href="js/qr.js" as="script">
+<link rel="preload" href="js/telemetry.js" as="script">
+<link rel="preload" href="js/ask.js" as="script">
+<link rel="modulepreload" href="js/app/main.js">
 <!-- Styles, in cascade order. Each feature area has its own file, so parallel work rarely touches the same one. -->
 <link rel="stylesheet" href="css/brand.css">
 <link rel="stylesheet" href="css/base.css">

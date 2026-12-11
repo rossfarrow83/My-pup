@@ -36,6 +36,8 @@ const appJs = bundle.outputFiles[0].text;
 
 let html = read("index.html");
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => `<style>/* ${href} */\n${css(href)}</style>`);
+/* Fetch hints for the scripts (index.html): here the scripts are inline, so there is nothing to fetch. */
+html = html.replace(/<!-- Fetch hints[\s\S]*?-->\n/, "").replace(/<link rel="(?:module)?preload" [^>]*>\n/g, "");
 html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[^\n]*<\/script>\n/, "");
 /* The page's Content-Security-Policy allows only its own files and one hashed inline script; here everything is inline. */
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, "");
