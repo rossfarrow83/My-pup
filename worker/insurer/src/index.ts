@@ -138,6 +138,7 @@ export async function deliver(env: Env, deps: Deps, ins: Insurer, row: Record<st
   return false;
 }
 
+const LEADS_PER_DAY = 3;
 async function createLead(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json({ error: "too_large" }, 413, h);
@@ -155,11 +156,23 @@ async function createLead(req: Request, env: Env, deps: Deps, h: Record<string, 
   const again = await rest(env, deps, "GET", `insurer_leads?request_id=eq.${p.requestId}&select=id,status`);
   if (Array.isArray(again) && again[0]) return json({ ok: true, lead_id: again[0].id, duplicate: true, forwarded: again[0].status === "forwarded" }, 200, h);
 
+  /* At most LEADS_PER_DAY a day per account and per address: the address is typed in the app, so without this one
+     account could pass on any number of other people's addresses. */
+  const since = encodeURIComponent(new Date(deps.now().getTime() - 86_400_000).toISOString());
+  const hash = await emailHash(p.email);
+  const [byUser, byEmail] = await Promise.all([
+    user ? rest(env, deps, "GET", `insurer_leads?user_id=eq.${user}&created_at=gt.${since}&select=id&limit=${LEADS_PER_DAY}`) : [],
+    rest(env, deps, "GET", `insurer_consents?email_hash=eq.${encodeURIComponent(hash)}&granted=is.true&created_at=gt.${since}&select=id&limit=${LEADS_PER_DAY}`)
+  ]);
+  if ((Array.isArray(byUser) && byUser.length >= LEADS_PER_DAY) || (Array.isArray(byEmail) && byEmail.length >= LEADS_PER_DAY)) {
+    return json({ error: "too_many_requests" }, 429, h);
+  }
+
   const leadId = deps.uuid ? deps.uuid() : crypto.randomUUID();
   const token = deps.token ? deps.token() : randomToken();
   const at = deps.now().toISOString();
   const [consent] = await rest(env, deps, "POST", "insurer_consents", {
-    insurer_id: ins.id, user_id: user, email_hash: await emailHash(p.email), lead_id: leadId, granted: true,
+    insurer_id: ins.id, user_id: user, email_hash: hash, lead_id: leadId, granted: true,
     wording: p.consent.wording, version: p.consent.version, fields: p.consent.fields, locale: p.locale
   }, "return=representation");
   const row = { id: leadId, insurer_id: ins.id, user_id: user, consent_id: consent.id, request_id: p.requestId, first_name: p.first_name, email: p.email, puppy_age_weeks: p.puppy_age_weeks, breed: p.breed, postcode_district: p.postcode_district, withdraw_token_hash: await sha256(token), attempts: 0 };

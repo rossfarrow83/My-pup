@@ -186,6 +186,25 @@ describe("POST /lead", () => {
     expect(fake.insurerCalls).toHaveLength(1);
   });
 
+  it("at most 3 leads a day per account, so one account cannot pass on other people's addresses in bulk", async () => {
+    for (let i = 1; i <= 3; i++) {
+      const res = await post("/lead", lead({ requestId: `req-bulk-000${i}`, email: `person${i}@example.org` }));
+      expect(res.status).toBe(200);
+    }
+    const res = await post("/lead", lead({ requestId: "req-bulk-0004", email: "person4@example.org" }));
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ error: "too_many_requests" });
+    expect(fake.leads.length).toBe(3);
+    expect(fake.insurerCalls.length).toBe(3);
+    expect((await post("/lead", lead({ requestId: "req-bulk-0002", email: "person2@example.org" }))).status).toBe(200);   // a double tap still answers
+  });
+  it("and at most 3 a day per address, signed in or not", async () => {
+    const env = { ...ENV, REQUIRE_SIGN_IN: "off" };
+    const anon = (id: string) => handle(new Request("https://insurer.example.workers.dev/lead", { method: "POST", headers: { Origin: ORIGIN, "Content-Type": "application/json" }, body: JSON.stringify(lead({ requestId: id })) }), env, deps);
+    for (const id of ["req-addr-0001", "req-addr-0002", "req-addr-0003"]) expect((await anon(id)).status).toBe(200);
+    expect((await anon("req-addr-0004")).status).toBe(429);
+    expect(fake.leads.length).toBe(3);
+  });
   it("checks origins", async () => {
     const res = await post("/lead", lead(), { Origin: "https://evil.example", Authorization: "Bearer good-token" });
     expect(res.status).toBe(403);
