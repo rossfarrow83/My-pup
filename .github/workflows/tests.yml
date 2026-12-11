@@ -76,6 +76,8 @@ jobs:
         run: node tests/de.js
       - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
         run: node tests/cy.js
+      - name: Store readiness (flags off and on; AI consent and reports, share sheet, app links, review demo, waitlist check)
+        run: node tests/store.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
@@ -97,7 +99,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Migrations 0001 to 0008 and every RLS check (community, payments, partners, admin, emails, insurer)
+      - name: Migrations 0001 to 0010 and every RLS check (community, payments, partners, admin, emails, insurer, store)
         run: bash supabase/tests/run.sh
 
   ask:
