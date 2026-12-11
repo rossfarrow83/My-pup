@@ -15,8 +15,9 @@
    - PostHog loads only after consent, keeps its id in memory (no cookies), and has the page address, referrer and
      other automatic properties removed before anything is sent (links can carry invite codes). Session recording
      and autocapture are off. Turn on "Discard client IP data" in the PostHog project settings as well.
-   - Sentry (errors only) sends no IP address or personal data (sendDefaultPii: false) and is not covered by the
-     usage consent; see docs/analytics.md. */
+   - Sentry (errors only) is not covered by the usage consent; see docs/analytics.md. Each report is rebuilt from an
+     allow-list and scrubbed before it is sent (below, "Error reports"): no IP address, no address query or #fragment,
+     no email, code, name or anything typed. */
 (function () {
   "use strict";
   var cfg = window.TR_CONFIG || {};
@@ -112,10 +113,162 @@
 
   if (consent() === "granted") startPosthog(record().id);
 
+  /* ---------- Error reports (Sentry): nothing personal leaves the device ----------
+     An allow-list, not a deny-list: a report is rebuilt from the few parts listed here (the error's type, message and
+     stack, the page without its query or #fragment, the browser and a short trail of navigation, taps and requests),
+     and everything else the SDK adds (user, IP, tags, extra data, headers, cookies, console messages, form values) is
+     dropped. The text that is kept is scrubbed too:
+     - addresses lose their query and fragment: hand-over links (#take=), invite, partner, pilot and backer codes,
+       sign-in links (?code=, token_hash, access_token) become "#take=[redacted]" and so on;
+     - email addresses, long tokens, codes such as ABCD2345XY, values after "name=" and long numbers are replaced;
+     - anything typed in a field on the page, and the names the app knows (yours, your household's, your puppy's,
+       your area, your account's email; set by features/privacy.js), is replaced wherever it appears.
+     Sentry SDK 11 no longer reads sendDefaultPii: its dataCollection option says what is collected, and is set to
+     nothing below (and infer_ip "never" is forced on each report). tests/privacy.js checks the reports really sent. */
+  var REDACTED = "[redacted]";
+  var sensitiveFns = [];
+  function textFields() {
+    var out = [];
+    try {
+      var els = document.querySelectorAll("input, textarea, [contenteditable]");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], t = (el.type || "").toLowerCase();
+        if (/^(checkbox|radio|button|submit|reset|range|color|file|hidden|image)$/.test(t)) continue;
+        out.push(el.isContentEditable ? el.textContent : el.value);
+      }
+    } catch (e) { /* no document */ }
+    return out;
+  }
+  function knownValues() {
+    var vals = textFields();
+    sensitiveFns.forEach(function (fn) { try { vals = vals.concat(fn() || []); } catch (e) { /* skip */ } });
+    try { var u = window.TRCloud && window.TRCloud.user && window.TRCloud.user(); if (u && u.email) vals.push(u.email); } catch (e) { /* skip */ }
+    var seen = {}, out = [];
+    vals.forEach(function (v) {
+      if (typeof v !== "string") return;
+      v = v.trim();
+      if (v.length < 2 || v.length > 200 || seen[v.toLowerCase()]) return;
+      seen[v.toLowerCase()] = true; out.push(v);
+      // each word of a name as well ("Zelda Quartermaine" -> "Zelda", "Quartermaine"), but not of addresses
+      if (/\s/.test(v) && v.length <= 80 && !/:\/\/|@/.test(v)) v.split(/[^0-9A-Za-zÀ-ɏͰ-ϿЀ-ӿ'-]+/).forEach(function (w) {
+        if (w.length >= 3 && !seen[w.toLowerCase()]) { seen[w.toLowerCase()] = true; out.push(w); }
+      });
+    });
+    return out.sort(function (a, b) { return b.length - a.length; });
+  }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  // A route without its value: "#me" stays, "#invite=ABCD2345XY" becomes "#invite=[redacted]", anything else goes.
+  function cleanHash(h) {
+    var m = /^#?([A-Za-z][A-Za-z0-9_-]{0,30})(=?)/.exec(h || "");
+    if (!m) return h ? "#" + REDACTED : "";
+    return "#" + m[1] + (m[2] || h.length > m[0].length + 1 ? "=" + REDACTED : "");
+  }
+  function cleanPath(p) {
+    return String(p || "").split("/").map(function (seg) {
+      return /@|%40/.test(seg) || /[A-Za-z0-9_-]{20,}/.test(seg) || /\d{6,}/.test(seg) || /^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{6,}$/.test(seg) ? REDACTED : seg;
+    }).join("/");
+  }
+  // An address keeps its origin and path; query values and the fragment's value are removed.
+  function cleanUrl(u) {
+    if (typeof u !== "string" || !u) return u;
+    var m = /^([a-z][a-z0-9+.-]*:\/\/[^/?#]*)?([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(u);
+    if (!m) return REDACTED;
+    var q = m[3] ? "?" + m[3].slice(1).split("&").map(function (kv) { var k = kv.split("=")[0]; return /^[A-Za-z0-9_.-]{1,40}$/.test(k) ? k + "=" + REDACTED : REDACTED; }).join("&") : "";
+    return (m[1] || "").replace(/\/\/[^@/]*@/, "//") + cleanPath(m[2]) + q + (m[4] ? cleanHash(m[4]) : "");
+  }
+  function scrubText(s, known) {
+    if (s == null) return s;
+    s = String(s).slice(0, 2000);
+    s = s.replace(/\b(?:https?|capacitor|file|blob|wss?):\/\/[^\s"'<>()`]+/gi, function (u) { return cleanUrl(u); });
+    s = s.replace(/(^|[\s"'(])((?:\.{0,2}\/)?[\w./-]*)(\?[^\s"'<>()#]*)?(#[^\s"'<>()]*)/g, function (all, pre, path, q, h) {
+      return pre + path + (q ? cleanUrl("x" + q).slice(1) : "") + cleanHash(h);
+    });
+    s = s.replace(/[?&][A-Za-z0-9_.-]{1,40}=[^&\s"'<>()#]*/g, function (kv) { return kv.split("=")[0] + "=" + REDACTED; });
+    s = s.replace(/[^\s@"'<>()[\]:;,]+@[^\s@"'<>()[\]:;,]+\.[A-Za-z]{2,}/g, "[email]");
+    s = s.replace(/\b([A-Za-z_][\w.-]{0,40})=(?!\[)[^\s&#"'<>(),;]+/g, "$1=" + REDACTED);   // refresh=..., code=... outside an address
+    s = s.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g, "[token]");
+    s = s.replace(/[A-Za-z0-9_-]{24,}/g, "[token]");
+    s = s.replace(/\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]{3,}(?:-[A-Z0-9]{3,})+\b|\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{6,}\b/g, "[code]");
+    s = s.replace(/\b(?=[\w-]*\d[\w-]*\d)(?=[\w-]*[A-Za-z])[A-Za-z0-9_-]{10,}\b/g, "[code]");
+    s = s.replace(/\+?\d[\d ()-]{5,}\d/g, "[number]");
+    (known || []).forEach(function (v) {
+      try { s = s.replace(new RegExp("(^|[^\\p{L}\\p{N}])" + escRe(v) + "(?=$|[^\\p{L}\\p{N}])", "giu"), "$1" + REDACTED); }
+      catch (e) { s = s.split(v).join(REDACTED); }
+    });
+    return s.slice(0, 500);
+  }
+  var IDENT = /^[A-Za-z_$<][\w$.<>\[\]\/ -]{0,99}$/;
+  function scrubFrame(f, known) {
+    var o = {};
+    if (typeof f.filename === "string") o.filename = cleanUrl(f.filename);
+    if (typeof f.abs_path === "string") o.abs_path = cleanUrl(f.abs_path);
+    if (typeof f.function === "string") o["function"] = IDENT.test(f["function"]) ? scrubText(f["function"], known) : "?";
+    ["lineno", "colno"].forEach(function (k) { if (typeof f[k] === "number") o[k] = f[k]; });
+    if (typeof f.in_app === "boolean") o.in_app = f.in_app;
+    return o;
+  }
+  function scrubException(x, known) {
+    var o = { type: typeof x.type === "string" && /^[A-Za-z_$][\w$.]{0,60}$/.test(x.type) ? x.type : "Error", value: scrubText(x.value, known) };
+    if (x.mechanism) o.mechanism = { type: String(x.mechanism.type || "generic").slice(0, 40), handled: x.mechanism.handled !== false };
+    if (x.stacktrace && Array.isArray(x.stacktrace.frames)) o.stacktrace = { frames: x.stacktrace.frames.slice(-50).map(function (f) { return scrubFrame(f || {}, known); }) };
+    return o;
+  }
+  // Breadcrumbs: only these kinds, with only these details. Console messages are never kept.
+  function scrubCrumb(b, known) {
+    if (!b || typeof b !== "object") return null;
+    var c = String(b.category || ""), o = { timestamp: b.timestamp, category: c };
+    if (b.level) o.level = String(b.level).slice(0, 10);
+    if (b.type) o.type = String(b.type).slice(0, 20);
+    var d = b.data || {};
+    if (c === "navigation") { o.data = { from: cleanUrl(String(d.from || "")), to: cleanUrl(String(d.to || "")) }; return o; }
+    if (c === "fetch" || c === "xhr") {
+      o.data = { method: String(d.method || "").slice(0, 10), url: cleanUrl(String(d.url || "")) };
+      if (typeof d.status_code === "number") o.data.status_code = d.status_code;
+      return o;
+    }
+    if (/^ui\./.test(c)) {
+      // "div#acct > button.btn[aria-label="Remove Ada"]": keep the tags, ids and classes, drop every attribute value
+      o.message = scrubText(String(b.message || "").replace(/\[[^\]]*\]/g, ""), known);
+      return o;
+    }
+    if (c === "sentry.event" || c === "sentry.transaction") { o.message = scrubText(b.message, known); return o; }
+    return null;
+  }
+  var KEEP = ["event_id", "timestamp", "level", "platform", "release", "environment", "dist", "logger"];
+  function scrubEvent(ev) {
+    if (!ev || typeof ev !== "object" || ev.type === "transaction") return null;
+    var known = knownValues(), out = {};
+    KEEP.forEach(function (k) { if (ev[k] !== undefined) out[k] = ev[k]; });
+    if (ev.sdk) out.sdk = { name: ev.sdk.name, version: ev.sdk.version, settings: { infer_ip: "never" } };
+    if (ev.message != null) out.message = scrubText(typeof ev.message === "string" ? ev.message : ev.message.formatted || ev.message.message, known);
+    if (ev.exception && Array.isArray(ev.exception.values)) out.exception = { values: ev.exception.values.slice(-5).map(function (x) { return scrubException(x || {}, known); }) };
+    var href = (ev.request && ev.request.url) || (window.location && location.href) || "";
+    out.request = { url: cleanUrl(href) };
+    var ua = ev.request && ev.request.headers && ev.request.headers["User-Agent"];
+    if (typeof ua === "string") out.request.headers = { "User-Agent": ua.slice(0, 300) };
+    if (ev.contexts && ev.contexts.trace) out.contexts = { trace: { trace_id: ev.contexts.trace.trace_id, span_id: ev.contexts.trace.span_id } };
+    if (Array.isArray(ev.breadcrumbs)) out.breadcrumbs = ev.breadcrumbs.map(function (b) { return scrubCrumb(b, known); }).filter(Boolean).slice(-30);
+    if (typeof ev.transaction === "string") out.transaction = cleanUrl(scrubText(ev.transaction, known));
+    return out;
+  }
   if (cfg.sentryDsn) {
     load("https://browser.sentry-cdn.com/11.24.0/bundle.min.js", function () {
       if (!window.Sentry || typeof window.Sentry.init !== "function") return;
-      window.Sentry.init({ dsn: cfg.sentryDsn, sendDefaultPii: false, tracesSampleRate: 0 });
+      var S = window.Sentry;
+      S.init({
+        dsn: cfg.sentryDsn,
+        sendDefaultPii: false,   // read by SDKs before 11
+        dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false,
+          graphQL: { document: false, variables: false }, genAI: { inputs: false, outputs: false }, mcp: { inputs: false, outputs: false },
+          databaseQueryData: false, queues: false, stackFrameVariables: false, frameContextLines: 0 },
+        tracesSampleRate: 0,
+        maxBreadcrumbs: 30,
+        // No session pings (they would carry an IP address marker); crash reports only.
+        integrations: function (list) { return list.filter(function (i) { return !/^(BrowserSession|Replay|Feedback)/.test(i.name); }); },
+        beforeBreadcrumb: function (b) { return scrubCrumb(b, knownValues()); },
+        beforeSend: function (ev) { try { return scrubEvent(ev); } catch (e) { return null; } },
+        beforeSendTransaction: function () { return null; }
+      });
     });
   }
 
@@ -154,10 +307,19 @@
       return consent();
     },
     // Set by the app (features/analytics): the catalogue filter, the context, and the first-party store.
+    // features/privacy.js adds sensitive: () => [names and other values to keep out of error reports].
     configure: function (o) {
       if (o && typeof o.clean === "function") clean = o.clean;
       if (o && typeof o.context === "function") context = o.context;
       if (o && o.sink && typeof o.sink.send === "function") sinks.push(o.sink);
+      if (o && typeof o.sensitive === "function") sensitiveFns.push(o.sensitive);
+    },
+    // The error report scrubber, for tests/privacy.js: scrub.event(sentryEvent), scrub.text("..."), scrub.url("...").
+    scrub: {
+      event: function (ev) { return scrubEvent(ev); },
+      crumb: function (b) { return scrubCrumb(b, knownValues()); },
+      text: function (s) { return scrubText(s, knownValues()); },
+      url: cleanUrl
     }
   };
 })();

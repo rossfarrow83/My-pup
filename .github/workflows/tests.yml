@@ -95,6 +95,8 @@ jobs:
         run: node tests/pilot.js
       - name: Security (hostile hand-over links and live snapshots, Content-Security-Policy)
         run: node tests/security.js
+      - name: Privacy (error reports carry no personal data, through the real Sentry SDK with a stubbed transport; Download my data)
+        run: node tests/privacy.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
         run: node tests/marking.js
 
