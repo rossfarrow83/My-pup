@@ -14,6 +14,7 @@ const DEFAULTS = {
   locales: ["en"],       // languages people can choose; each needs www/content/<locale>/
   realtime: false,       // live household sync, instead of hand-over links
   insurer: false,        // hand the prepared buyer record to an insurer
+  priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

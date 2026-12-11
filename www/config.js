@@ -16,6 +16,11 @@ window.TR_CONFIG = {
   sentryDsn: "",
   // Public address of the site, used in certificate QR codes and invite links.
   siteUrl: "https://rossfarrow83.github.io/My-pup/",
+  // Payments (only used when flags.payments is on). Every secret key lives in the payments Worker (worker/payments).
+  // paymentsUrl: the Worker's address. The RevenueCat keys are its public app-specific SDK keys, made to ship in apps.
+  paymentsUrl: "",
+  revenuecatIosKey: "",
+  revenuecatAndroidKey: "",
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,
@@ -24,6 +29,7 @@ window.TR_CONFIG = {
     cats: false,
     locales: ["en"],
     realtime: false,
-    insurer: false
+    insurer: false,
+    priceTest: false
   }
 };
