@@ -16,6 +16,18 @@ import { isLive } from "./quick.js";
    Web: the Notification API, only while a tab is open, plus a calendar file. Skipped quietly in the Claude preview. */
 export const lnPlugin = () => { try { const C = window.Capacitor; if (window.claude || !C || !C.Plugins || !C.Plugins.LocalNotifications) return null; if (typeof C.isNativePlatform === "function" && !C.isNativePlatform()) return null; return C.Plugins.LocalNotifications; } catch (e) { return null; } };
 export const webNote = () => { try { return !window.claude && !lnPlugin() && typeof window.Notification === "function" && typeof Notification.requestPermission === "function"; } catch (e) { return false; } };
+/* Another live trial can take over these reminders: the simulation's (features/simui/reminders.js, sim2 flag) or the
+   kitten's (features/cats/reminders.js). remExt.src() returns null while the hour-by-hour live trial (S.trial.live,
+   below) is the one on this phone, and otherwise
+     { id, rem, running, moments() }
+   rem: that trial's own reminder settings { native, web, inexact }, kept in its own save; running: true while it
+   runs; moments(): its moments still to come, [{ id, at (ms), win (minutes), title, body, what, label, forecast }],
+   in time order. A forecast moment (a night waking the model expects) is reminded but left out of the calendar file.
+   With no other trial (flags off), everything here is exactly as before. */
+export const remExt = { src: null };
+const other = () => { try { return remExt.src ? remExt.src() : null; } catch (e) { return null; } };
+/* The reminder settings of the live trial on this phone, or null when there is none. */
+function remOf() { const o = other(); if (o) return o.running ? o.rem : null; const tt = S.trial; return isLive(tt) ? tt.live.rem : null; }
 export let remChain = Promise.resolve();
 export const remDo = (fn) => (remChain = remChain.then(fn).catch(() => { /* reminders are optional: never break the trial */ }));
 export function noteText(x) {
@@ -32,6 +44,15 @@ export function liveSchedule() {
   return remDo(async () => {
     const ln = lnPlugin(), t = S.trial; if (!ln) return;
     await lnCancelOurs(ln);
+    const o = other();
+    if (o) {
+      if (!o.running || o.rem.native !== "on") return;
+      const now = Date.now(), list = o.moments().filter((x) => x.at > now).slice(0, 60);
+      if (!list.length) return;
+      const r = await ln.schedule({ notifications: list.map((x, i) => ({ id: NID + i, title: x.title, body: x.body, schedule: { at: new Date(x.at), allowWhileIdle: true }, extra: { moment: x.id } })) });
+      o.rem.inexact = !!(r && r.warning);
+      return;
+    }
     if (!isLive(t) || t.status !== "running" || t.live.rem.native !== "on") return;
     const L = t.live, now = Date.now(), list = L.moments.filter((x) => x.st === "due" && x.at > now).slice(0, 60);
     if (!list.length) return;
@@ -45,38 +66,43 @@ export function liveListen() {
   try { const r = ln.addListener("localNotificationActionPerformed", () => { if (S.view !== "trial") go("trial"); }); if (r && typeof r.catch === "function") r.catch(() => {}); } catch (e) { /* no listener: the reminder still opens the app */ }
 }
 export async function remindOn() {
-  const t = S.trial, ln = lnPlugin(); if (!isLive(t) || !ln) return;
-  const L = t.live;
-  try { const p = await ln.requestPermissions(); L.rem.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { L.rem.native = "denied"; }
-  S.liveSetup.remNative = L.rem.native === "on" ? "on" : "off";
+  const R = remOf(), ln = lnPlugin(); if (!R || !ln) return;
+  try { const p = await ln.requestPermissions(); R.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { R.native = "denied"; }
+  S.liveSetup.remNative = R.native === "on" ? "on" : "off";
   save(); render();
-  if (L.rem.native === "on") { await liveSchedule(); save(); if (S.view === "trial") render(); }
+  if (R.native === "on") { await liveSchedule(); save(); if (S.view === "trial") render(); }
 }
-export function remindOff() { const t = S.trial; if (!isLive(t)) return; t.live.rem.native = "off"; S.liveSetup.remNative = "off"; liveCancel(); save(); render(); }
+export function remindOff() { const R = remOf(); if (!R) return; R.native = "off"; S.liveSetup.remNative = "off"; liveCancel(); save(); render(); }
 export async function remindExact() { const ln = lnPlugin(); if (ln && typeof ln.changeExactNotificationSetting === "function") { try { await ln.changeExactNotificationSetting(); } catch (e) { /* settings screen not available */ } liveSchedule(); } }
 export async function remindWeb() {
-  const t = S.trial; if (!isLive(t) || !webNote()) return;
+  const R = remOf(); if (!R || !webNote()) return;
   let p = "denied";
   try { p = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); } catch (e) { p = "denied"; }
-  t.live.rem.web = p === "granted" ? "on" : p === "denied" ? "denied" : "off"; S.liveSetup.remWeb = t.live.rem.web === "on" ? "on" : "off";
+  R.web = p === "granted" ? "on" : p === "denied" ? "denied" : "off"; S.liveSetup.remWeb = R.web === "on" ? "on" : "off";
   save(); render();
 }
 export function webShow(x) {
-  const t = S.trial; if (!isLive(t) || t.live.rem.web !== "on" || !webNote() || Notification.permission !== "granted") return;
-  const n = noteText(x), opt = { body: n.body, tag: "trialrun-" + x.id };
+  const t = S.trial; if (!isLive(t)) return;
+  webShowNote(t.live.rem, noteText(x), "trialrun-" + x.id);
+}
+/* A browser notification now, if they are switched on for this trial (rem.web) and allowed. */
+export function webShowNote(R, n, tag) {
+  if (!R || R.web !== "on" || !webNote() || Notification.permission !== "granted") return;
+  const opt = { body: n.body, tag };
   try { new Notification(n.title, opt); }
   catch (e) { try { if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then((r) => r.showNotification(n.title, opt)).catch(() => {}); } catch (e2) { /* no notifications here */ } }
 }
 /* Every moment still to come, as a calendar file with an alert at the start of each. Times are local ("floating"). */
 export function liveIcs() {
-  const tt = S.trial; if (!isLive(tt)) return;
-  const L = tt.live, now = Date.now(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const tt = S.trial, o = other(); if (!o && !isLive(tt)) return;
+  if (o && !o.running) return;
+  const L = o ? { id: o.id } : tt.live, now = Date.now(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const loc = (ms) => { const d = new Date(ms); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00"; };
   const tx = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c);
   const fold = (l) => (l.length <= 70 ? l : l.match(/.{1,70}/g).join("\r\n "));
-  const ev = [], list = L.moments.filter((x) => x.st === "due" && winEnd(x) > now);
+  const ev = [], list = o ? o.moments().filter((x) => !x.forecast && x.at + x.win * 60000 > now) : L.moments.filter((x) => x.st === "due" && winEnd(x) > now);
   list.forEach((x) => {
-    const n = noteText(x), d = mdef(x);
+    const n = o ? x : noteText(x), d = o ? x : mdef(x);
     ev.push("BEGIN:VEVENT", "UID:trialrun-" + L.id + "-" + x.id + "@trialrun", "DTSTAMP:" + stamp, "DTSTART:" + loc(x.at), "DURATION:PT" + x.win + "M", "SUMMARY:" + tx(n.title), "DESCRIPTION:" + tx(n.body + " " + d.what), "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + tx(d.label), "END:VALARM", "END:VEVENT");
   });
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Prototype//EN", "X-WR-CALNAME:" + t("trial.reminders.ics_calendar_name")].concat(ev, ["END:VCALENDAR"]).map(fold).join("\r\n");
@@ -94,6 +120,22 @@ export function liveIcs() {
     document.body.appendChild(a); a.click(); a.remove();
     status(t("trial.reminders.calendar_file_downloaded_open_it", { length: list.length }));
   } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }
+}
+/* The Reminders card of a live trial: rem is its reminder settings. */
+export function reminderCardHtml(R) {
+  const ln = lnPlugin();
+  let body = "";
+  if (ln) {
+    body = R.native === "on" ? `<p class="small">${t("trial.live-view.on_your_phone_will_remind", { v1: R.inexact ? t("trial.live-view.your_phone_may_deliver_them") : "" })}</p>${R.inexact && typeof ln.changeExactNotificationSetting === "function" ? `<button class="btn ghost" data-act="remexact">${t("trial.live-view.allow_reminders_on_time")}</button>` : ""}<button class="btn ghost" data-act="remindoff">${t("trial.live-view.turn_off_reminders")}</button>`
+      : R.native === "denied" ? `<p class="small">${t("trial.live-view.reminders_are_off_because_your")}</p><button class="btn ghost" data-act="remindon">${t("trial.live-view.try_again")}</button>`
+      : `<p class="small">${t("trial.live-view.a_real_puppy_does_not")}</p><button class="btn" data-act="remindon">${t("trial.live-view.turn_on_reminders")}</button>`;
+  } else {
+    if (webNote()) body += R.web === "on" ? `<p class="small">${t("trial.live-view.browser_notifications_are_on_while")}</p>`
+      : R.web === "denied" ? `<p class="small">${t("trial.live-view.your_browser_blocked_notifications_for")}</p>`
+      : `<p class="small">${t("trial.live-view.your_browser_can_show_a")}</p><button class="btn ghost" data-act="remindweb">${t("trial.live-view.notify_me_while_this_page")}</button>`;
+    body += `<p class="small">${t("trial.live-view.to_be_reminded_when_this")}</p><button class="btn ghost" data-act="ics">${t("trial.live-view.add_the_schedule_to_my")}</button><p class="small" id="ics-status" role="status"></p>`;
+  }
+  return `<div class="card" id="rem-card"><h3>${t("trial.live-view.reminders")}</h3>${body}</div>`;
 }
 registerAction("remindon", (d, b, e) => {
   remindOn(); return;

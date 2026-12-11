@@ -10,7 +10,7 @@ import { isYou, shared, who } from "../household.js";
 import { nightOpts } from "./events.js";
 import { COVER, MOMENTS, QUIET_FROM, QUIET_TO, coverOf, dayDate, liveDay, liveOpen, mdef, turnOf, winEnd } from "./live.js";
 import { isLive, logLine } from "./quick.js";
-import { liveSchedule, lnPlugin, webNote } from "./reminders.js";
+import { liveSchedule, reminderCardHtml } from "./reminders.js";
 
 export function sumHtml(s) {
   const sleep = s.night == null ? "" : s.night ? (s.nightBad ? t("trial.live-view.sleep_up_at_to_play", { night: hm(s.night) }) : t("trial.live-view.sleep_up_at_for_the", { night: hm(s.night) })) : "Sleep: unbroken, but the puppy cried and nobody came.";
@@ -60,21 +60,8 @@ export function todayInner() {
     ${missed.length ? `<div class="alert"><p><b>${t("trial.live-view.missed_today", { length: missed.length })}</b> ${missed.length > 3 ? t("trial.live-view.the_latest") : ""}${missed.slice(-3).map((x) => esc(midSentence(mdef(x).label)) + " (" + hm(x.at) + ")").join(", ")}.</p></div>` : ""}
     ${rows ? `<h3>${t("trial.live-view.day_2", { d })}</h3><ul class="mlist">${rows}</ul>` : ""}`;
 }
-export function remindHtml() {
-  const L = S.trial.live, R = L.rem, ln = lnPlugin();
-  let body = "";
-  if (ln) {
-    body = R.native === "on" ? `<p class="small">${t("trial.live-view.on_your_phone_will_remind", { v1: R.inexact ? t("trial.live-view.your_phone_may_deliver_them") : "" })}</p>${R.inexact && typeof ln.changeExactNotificationSetting === "function" ? `<button class="btn ghost" data-act="remexact">${t("trial.live-view.allow_reminders_on_time")}</button>` : ""}<button class="btn ghost" data-act="remindoff">${t("trial.live-view.turn_off_reminders")}</button>`
-      : R.native === "denied" ? `<p class="small">${t("trial.live-view.reminders_are_off_because_your")}</p><button class="btn ghost" data-act="remindon">${t("trial.live-view.try_again")}</button>`
-      : `<p class="small">${t("trial.live-view.a_real_puppy_does_not")}</p><button class="btn" data-act="remindon">${t("trial.live-view.turn_on_reminders")}</button>`;
-  } else {
-    if (webNote()) body += R.web === "on" ? `<p class="small">${t("trial.live-view.browser_notifications_are_on_while")}</p>`
-      : R.web === "denied" ? `<p class="small">${t("trial.live-view.your_browser_blocked_notifications_for")}</p>`
-      : `<p class="small">${t("trial.live-view.your_browser_can_show_a")}</p><button class="btn ghost" data-act="remindweb">${t("trial.live-view.notify_me_while_this_page")}</button>`;
-    body += `<p class="small">${t("trial.live-view.to_be_reminded_when_this")}</p><button class="btn ghost" data-act="ics">${t("trial.live-view.add_the_schedule_to_my")}</button><p class="small" id="ics-status" role="status"></p>`;
-  }
-  return `<div class="card"><h3>${t("trial.live-view.reminders")}</h3>${body}</div>`;
-}
+/* The card itself is in reminders.js, shared with the other live trials. */
+export function remindHtml() { return reminderCardHtml(S.trial.live.rem); }
 export function daysHtml() {
   const L = S.trial.live; if (!L.sums.length) return "";
   return `<div class="card"><h3>${t("trial.live-view.day_by_day")}</h3>${L.sums.map((s) => `<div class="stack" style="gap:4px"><h3>${t("trial.live-view.day_3", { d: s.d, v1: esc(longDate(dayDate(L, s.d))) })}</h3>${sumHtml(s)}</div>`).join("")}</div>`;
