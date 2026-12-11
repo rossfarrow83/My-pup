@@ -20,7 +20,9 @@
     "review:import": "node scripts/content-review.mjs import",
     "review:check": "node scripts/content-review.mjs check",
     "review:refresh": "node scripts/content-review.mjs refresh",
-    "review:sources": "node scripts/content-sources.mjs"
+    "review:sources": "node scripts/content-sources.mjs",
+    "release": "node scripts/release.mjs",
+    "version:check": "node scripts/version.mjs --check"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

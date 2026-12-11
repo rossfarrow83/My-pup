@@ -26,12 +26,13 @@ jobs:
           npm ci --no-audit --no-fund
           npm i --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
-      - name: Generated files are up to date (offline file list, brand copies, word filter, theory answer key and pass rules)
+      - name: Generated files are up to date (offline file list, brand copies, word filter, theory answer key and pass rules, version copies)
         run: |
           node scripts/sw-list.mjs --check
           node scripts/brand.mjs --check
           node scripts/word-filter.mjs --check
           node scripts/answer-key.mjs --check
+          node scripts/version.mjs --check
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
@@ -65,6 +66,8 @@ jobs:
         run: node tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
+      - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo)
+        run: node --test tests/remote-flags.test.js tests/release.test.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
         run: node --test tests/content-review.test.js
       - name: Review mode and launch mode in the app
