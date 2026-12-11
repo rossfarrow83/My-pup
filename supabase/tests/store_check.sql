@@ -167,7 +167,7 @@ select test.expect_error($$ select public.queue_moderator_alert('concern', 'X') 
 reset role;
 
 
--- 0017: waitlist.source (the Kickstarter page's launch sign-up, saved by the email Worker with the service role).
+-- 0020: waitlist.source (the Kickstarter page's launch sign-up, saved by the email Worker with the service role).
 reset role;
 insert into public.waitlist (email, marketing_consent, consent_wording, source) values ('kick@example.com', false, 'Yes please', 'kickstarter');
 select test.ok((select source from public.waitlist where email = 'kick@example.com') = 'kickstarter', 'waitlist: a sign-up from the Kickstarter page keeps its source');

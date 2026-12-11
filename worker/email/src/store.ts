@@ -20,7 +20,7 @@
          live: docs/store-review.md); the concern goes through submit_concern() with the public key, exactly as the
          page would, so its checks and rate limits still apply.
          source (optional): which page the sign-up came from, one of WAITLIST_SOURCES ("kickstarter" from back.html's
-         "Tell me when it launches"). Saved in waitlist.source (0017_waitlist_source.sql); left out when not sent, so
+         "Tell me when it launches"). Saved in waitlist.source (0020_waitlist_source.sql); left out when not sent, so
          join.html's sign-ups are saved exactly as before. Anything else is refused with "invalid_input".
 
    Logs: the route and the outcome only. Never addresses, codes, tokens or IP addresses. */
@@ -105,7 +105,7 @@ export async function turnstileOk(token: unknown, action: string, env: StoreEnv,
 
 export const formsOn = (env: StoreEnv) => !!env.TURNSTILE_SECRET && !!env.SUPABASE_URL && !!env.SUPABASE_SERVICE_ROLE_KEY;
 
-/** Pages that may tag a waitlist sign-up. Keep in step with the check on waitlist.source (0017_waitlist_source.sql). */
+/** Pages that may tag a waitlist sign-up. Keep in step with the check on waitlist.source (0020_waitlist_source.sql). */
 export const WAITLIST_SOURCES = ["join", "kickstarter"];
 
 const EMAIL_RX = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:.]{2,}$/;
