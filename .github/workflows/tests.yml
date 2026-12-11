@@ -44,6 +44,8 @@ jobs:
         run: node tests/road.js
       - name: Local help and puppy prep circles (stand-in accounts service)
         run: node tests/local.js
+      - name: Payments and the free tier (flag on; stand-in Worker, Stripe and RevenueCat)
+        run: node tests/payments.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
 
@@ -60,4 +62,20 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npx vitest run
+
+  payments:
+    name: Payments Worker (Stripe and RevenueCat mocked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/payments
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
       - run: npx vitest run
