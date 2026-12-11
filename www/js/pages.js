@@ -1,7 +1,7 @@
 /* Shared helpers for the public pages (join.html, verify.html). Plain fetch, no SDK, nothing stored in the browser. */
 (function () {
   "use strict";
-  // Same places, ids and names as JURIS in www/index.html. Keep the two lists in step.
+  // Same places, ids and names as www/content/en/places.json. Keep the two lists in step (tests/pages.js checks).
   var PLACES = [
     ["United Kingdom", [["eng", "England"], ["sco", "Scotland"], ["wal", "Wales"], ["ni", "Northern Ireland"]]],
     ["Europe", [["ie", "Republic of Ireland"], ["fr", "France"], ["nl", "Netherlands"], ["es", "Spain"], ["at", "Austria"]]],

@@ -57,7 +57,7 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   const bad = [];
   for (const f of contentFiles) {
     const d = JSON.parse(fs.readFileSync(f, 'utf8')), name = rel(f);
-    if (/\/(strings|meta)\.json$/.test(name)) continue;
+    if (/\/(strings(-[\w-]+)?|meta)\.json$/.test(name)) continue;
     if (!Array.isArray(d.items)) { bad.push(name + ': no items list'); continue; }
     const ids = new Set();
     const one = (it, where) => {
@@ -75,7 +75,8 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   check(bad.length === 0, `every content item has an id, a review status, reviewer and reviewedAt (${items} items in ${contentFiles.length - 2} files)`, bad);
 
   /* ---------- 3. Wording keys used in code exist ---------- */
-  const strings = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings.json'), 'utf8'));
+  // strings.json plus any strings-<name>.json a workstream added with addStrings(name)
+  const strings = Object.assign({}, ...fs.readdirSync(path.join(ROOT, 'content/en')).filter((f) => /^strings(-[\w-]+)?\.json$/.test(f)).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en', f), 'utf8'))));
   const used = new Set(), prefixes = new Set();
   const sources = walk(APP, /\.js$/).concat([path.join(ROOT, 'js/ask.js')]);
   for (const f of sources) {

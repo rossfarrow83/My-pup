@@ -17,6 +17,11 @@ const NEEDS = [];
 export const CONTENT = {};
 export function onContent(name, fn) { NEEDS.push({ name, fn }); }
 
+/* Extra wording files: addStrings("payments") loads content/<locale>/strings-payments.json and merges it into the
+   wording, so a workstream keeps its interface wording in its own file (fewer merge conflicts in strings.json). */
+const STRING_FILES = [];
+export function addStrings(name) { STRING_FILES.push("strings-" + name); }
+
 export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
 
 /* Translation over English, item by item. Arrays of objects with ids merge by id (English order); other values
@@ -49,7 +54,7 @@ export async function loadContent() {
   const locale = chooseLocale(savedLocale(), FLAGS.locales);
   const getJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const get = (loc, name) => (inline ? Promise.resolve((inline[loc] && inline[loc][name]) || null) : getJson(`content/${loc}/${name}.json`));
-  const names = ["meta", "strings"].concat([...new Set(NEEDS.map((n) => n.name))]);
+  const names = [...new Set(["meta", "strings"].concat(STRING_FILES, NEEDS.map((n) => n.name)))];
   const [brand, en, loc] = await Promise.all([
     inline ? Promise.resolve(window.TR_BRAND || null) : getJson("brand.json"),
     Promise.all(names.map((n) => get("en", n))),
@@ -59,7 +64,8 @@ export async function loadContent() {
   if (!brand || lost.length) throw new Error("Could not load " + (brand ? "" : "brand.json ") + lost.join(", "));
   names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); });
   setBrand(brand);
-  setStrings(CONTENT.strings, en[1], Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
+  const merged = (list) => Object.assign({}, ...["strings"].concat(STRING_FILES).map((n) => list[names.indexOf(n)] || {}));
+  setStrings(merged(names.map((n) => CONTENT[n])), merged(en), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
   for (const { name, fn } of NEEDS) fn(CONTENT[name]);
   return CONTENT;
 }
