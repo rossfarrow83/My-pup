@@ -104,6 +104,7 @@ import * as catsTrial from "./features/cats/trial.js"; M.catsTrial = catsTrial;
 import * as catsRoom from "./features/cats/room.js"; M.catsRoom = catsRoom;
 import * as catsGames from "./features/cats/games.js"; M.catsGames = catsGames;
 import * as catsCert from "./features/cats/cert.js"; M.catsCert = catsCert;
+import * as catsReminders from "./features/cats/reminders.js"; M.catsReminders = catsReminders;
 
 /* realtime households */
 import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;
