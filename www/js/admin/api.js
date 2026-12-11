@@ -31,6 +31,8 @@ export const MESSAGES = {
   meetup_not_found: "That meet-up no longer exists.",
   not_allowed: "That is not allowed (for example on your own account, or on another admin).",
   too_many_requests: "Too many requests. Please wait a minute and try again.",
+  org_not_allowed: "That organisation cannot take this licence (a sponsored licence goes on a rescue).",
+  contact_details: "Names cannot contain email addresses, phone numbers or links.",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));

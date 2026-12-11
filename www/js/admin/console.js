@@ -4,7 +4,7 @@
    dashboard (supabase/README.md, "Admins"). Moderators get the dashboard, the report queue, concerns, reports about AI
    answers (with flags.aiConsent on), the word filter and the escalation guide; admins also get partners, people and
    data requests, the waitlist and the audit log. The database checks the role on every call; this page only decides
-   what to draw.
+   what to draw. With flags.backers on, admins also get the Kickstarter backers tab (js/admin/backers.js).
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -12,6 +12,7 @@
    Wording is English only and lives here (an internal tool). Data: js/admin/api.js. Escalation guide: js/admin/guidance.js. */
 import { pageApi } from "./api.js";
 import { ESCALATION, REASON_HINTS } from "./guidance.js";
+import { createBackers } from "./backers.js";
 import { createInsights } from "./insights.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
@@ -25,7 +26,7 @@ const CATEGORIES = { meetup: "A meet-up", person: "A person", safeguarding: "Saf
 const RESOLUTIONS = { dismissed: "Dismissed", hidden: "Meet-up hidden", warned: "Warned", suspended: "Suspended", banned: "Banned" };
 const TABS = [
   ["dashboard", "Dashboard", "moderator"], ["reports", "Reports", "moderator"], ["concerns", "Concerns", "moderator"], ["ai", "AI answers", "moderator", "aiConsent"], ["filter", "Word filter", "moderator"],
-  ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["insights", "Insights", "admin"], ["audit", "Audit log", "admin"],
+  ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["insights", "Insights", "admin"], ["backers", "Backers", "admin", "backers"], ["audit", "Audit log", "admin"],
   ["guide", "Escalation guide", "moderator"]
 ];
 
@@ -39,6 +40,8 @@ export const ST = {
 window.TRAdmin = { ST, API };   /* for tests and the console */
 /* The Insights tab (admins only): js/admin/insights.js. */
 const INS = createInsights({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml() });
+/* The Backers tab (admins only, with flags.backers): js/admin/backers.js. */
+const BKS = createBackers({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -291,7 +294,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: INS.view, audit: vAudit, guide: vGuide };
+  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: INS.view, backers: BKS.view, audit: vAudit, guide: vGuide };
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -314,13 +317,14 @@ async function load(tab = ST.tab) {
   if (tab === "waitlist") { const r = await API.waitlist(ST.consentOnly); ST.waitlist = r.ok ? r.rows : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "audit") { const r = await API.audit(200, ST.auditTarget || null); ST.audit = r.ok ? r.items : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "insights") return INS.load();
+  if (tab === "backers") return BKS.load();
   render();
 }
 function go(tab) {
   if (!TABS.some((x) => x[0] === tab && tabOk(x))) tab = "dashboard";
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
-  if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null;
+  if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -459,7 +463,7 @@ const ACTIONS = {
     flash("Downloaded " + out.rows + " row(s). The download is recorded in the audit log.", "good");
   }
 };
-Object.assign(ACTIONS, INS.actions);
+Object.assign(ACTIONS, INS.actions, BKS.actions);
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -486,9 +490,10 @@ const FORMS = {
   },
   audit: async () => { ST.auditTarget = val("au-target"); ST.audit = null; render(); await load("audit"); }
 };
-Object.assign(FORMS, INS.forms);
+Object.assign(FORMS, INS.forms, BKS.forms);
 function onChange(e) {
   const el = e.target;
+  if (ST.tab === "backers" && BKS.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }
