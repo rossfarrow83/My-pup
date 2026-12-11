@@ -43,6 +43,7 @@ import * as gamesFood from "./features/games/food.js"; M.gamesFood = gamesFood;
 import * as gamesSit from "./features/games/sit.js"; M.gamesSit = gamesSit;
 import * as gamesWalk from "./features/games/walk.js"; M.gamesWalk = gamesWalk;
 import * as handover from "./features/handover.js"; M.handover = handover;
+import * as language from "./features/language.js"; M.language = language;
 import * as household from "./features/household.js"; M.household = household;
 import * as learnCards from "./features/learn/cards.js"; M.learnCards = learnCards;
 import * as learnLessons from "./features/learn/lessons.js"; M.learnLessons = learnLessons;

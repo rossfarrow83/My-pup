@@ -1064,5 +1064,6 @@
   "ask.youre_offline_connect_to_the": "You're offline. Connect to the internet to ask a question.",
   "ask.that_took_too_long_please": "That took too long. Please try again.",
   "ask.couldnt_reach_the_question_service": "Couldn't reach the question service. Check your connection and try again.",
-  "ask.answers_can_be_wrong_dont": "Answers can be wrong. Don't type names, addresses or other personal details. Questions are logged without your IP address to help us improve answers."
+  "ask.answers_can_be_wrong_dont": "Answers can be wrong. Don't type names, addresses or other personal details. Questions are logged without your IP address to help us improve answers.",
+  "language.language": "Language"
 }

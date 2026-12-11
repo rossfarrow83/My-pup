@@ -10,6 +10,7 @@ import { acctCard, cloudOn } from "./account.js";
 import { badgeShelfHtml, rewardsNoteHtml } from "./badges.js";
 import { certReady } from "./certificate.js";
 import { houseHtml } from "./household.js";
+import { languageHtml } from "./language.js";
 import { localMeCard } from "./local.js";
 import { BREEDS } from "./match.js";
 import { placeHtml } from "./places.js";
@@ -44,7 +45,7 @@ export function vMe() {
     ${houseHtml()}
     ${acctCard()}
     <div class="card"><h3>${t("me.settings")}</h3>${placeHtml().replace(/^<div class="card">|<\/div>$/g, "")}
-      <div class="row"><div class="grow"><h3>${t("me.sound_and_vibration")}</h3><p class="small">${t("me.little_sounds_when_you_care")}</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? t("me.on") : t("me.off")}</button></div>
+      <div class="row"><div class="grow"><h3>${t("me.sound_and_vibration")}</h3><p class="small">${t("me.little_sounds_when_you_care")}</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? t("me.on") : t("me.off")}</button></div>${languageHtml()}
       <div class="row"><div class="grow"><h3>${t("me.weekly_ranking")}</h3><p class="small">${t("me.optional_compare_effort_with_a")}</p></div><button class="btn ghost" data-act="rank">${S.ranking ? t("me.leave") : t("me.join")}</button></div>${rank}</div>
     <div class="card"><h3>${t("me.start_over")}</h3><button class="btn ghost" data-act="intro">${t("me.replay_the_intro")}</button><button class="btn ghost" data-act="reset">${t("me.start_again_from_scratch")}</button><p class="small">${t("me.replaying_the_intro_keeps_your")}</p></div>
     <p class="note">${t("me.prototype_lesson_and_test_content", { v1: cloudOn() ? t("me.unless_you_sign_in") : "" })}</p>
