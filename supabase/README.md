@@ -53,6 +53,8 @@ Supabase library in `www/vendor/supabase.js`.
 | `pilot_members` (0018) | Which pilot group an account is in (one at most) | Each person reads only their own row; joining and leaving through `pilot_join()` and `pilot_leave()` |
 | `pilot_code_tries` (0018) | Wrong codes typed (account and time, not the code), for the rate limit; kept 2 days | Nobody |
 | `pilot_feedback` (0018) | "Send feedback": text, rating, screen and device details, optional picture, the sender's group. 12 months, pictures 90 days | The sender (read and delete) and admins (read). Sent only through `pilot_send_feedback()` |
+| `account_deletions` (0021) | One row per deleted account: the account's random id, when, and whether by the person or an admin. No name or email. Lets you delete an account again after restoring a backup | Nobody through the app |
+| `retention_settings`, `retention_runs` (0021) | The period for each clean-up (empty = off, the default) and what each daily run deleted (counts only) | Nobody through the app. Changed with SQL (section 15) |
 | `ai_answer_reports` (0009) | "Report this answer" under an AI helper answer: reason, optional note, the question and answer, the answer id, a reference, and who reported it if signed in | Nobody directly. Written through `report_ai_answer()`; moderators and admins read and close them in the console |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
@@ -359,6 +361,74 @@ set `pilot: true` in `www/config.js`. Admins make invite codes, see the weekly r
 console's Pilot tab; everything else (what people see, what is kept and for how long) is in `docs/pilot.md`. The
 purge (`pilot_purge()`) runs whenever someone sends feedback; to run it nightly as well, switch on the commented
 `cron.schedule` line at the end of the migration. The admin data export (`admin_export_user`) includes the pilot.
+
+## 15. Privacy: download my data, delete my data, retention clean-ups (0021)
+
+Run `supabase/migrations/0021_privacy.sql` after 0020. Nothing changes for people until the app version with "Download
+my data" ships, and **nothing is deleted on a schedule until you set a period** (below).
+
+**Download my data.** `export_my_data()` (signed in) returns everything the database holds about the caller as one JSON
+object (`trial-run-my-data-v1`); the app saves it with what the device keeps (Me, Your account, "Download my data").
+`admin_export_user()` (subject access requests in the console) now returns the same sections, plus reports other people
+made about the person. Sections, and the tables behind them:
+
+| Section | Tables |
+|---|---|
+| `account`, `profile`, `consents`, `progress` | `auth.users` (email, created, last sign-in), `profiles`, `consents`, `progress` |
+| `households`, `household_invites_created` | `households`, `household_members` (members as a count), `household_invites` (no codes) |
+| `certificates`, `test_attempts` | `certificates`, `test_attempts` |
+| `waitlist`, `emails` | `waitlist` (by email), `email_preferences`, `scheduled_sends`, `email_events`, `email_suppression` (by hash) |
+| `meetups_organised`, `meetups_joined`, `reports_made`, `blocks_made` (count), `concerns_submitted`, `sanctions` | `meetups`, `meetup_attendees`, `reports`, `blocks`, `concern_reports`, `community_sanctions`, `moderation_actions` |
+| `ai_answer_reports`, `entitlements` | `ai_answer_reports`, `entitlements` |
+| `partner_staff`, `partner_colleague_links_created` (count), `partner_groups`, `partner_consents`, `partner_invites_received` | `partner_orgs`, `partner_members`, `partner_staff_invites`, `cohort_memberships`, `partner_consents`, `partner_invites` |
+| `insurance` | `insurer_consents`, `insurer_leads` (`insurer_referrals` holds no personal data) |
+| `live_households` | `live_actions` (every start, moment, cover and swap they made in a shared trial: what `live_trials.started_by` and `live_moments.done_by` also record), `live_swaps`, `live_pings` (count), `push_subscriptions` (not the addresses), `push_prefs` |
+| `pilot` | `pilot_members` (with the group), `pilot_feedback`, `pilot_code_tries` (count) |
+| `backers` | `backers`, `backer_votes`, `backer_attempts` |
+| `staff` | `admin_users` |
+
+Left out of the person's own download, to protect others: reports about them, other people's blocks, partner
+invitations and the organisation activity log written by staff, and invitation emails sent to other people.
+`supabase/tests/privacy_check.sql` fails if a new column pointing at `auth.users` is not in one of these sections or
+the withheld list.
+
+**Delete my data.** `delete_user_data()` (used by `delete_my_account()` and the console) now also clears the email
+typed on support-page concerns and on partner invitations sent to the person, and adds a row to `account_deletions`.
+Households the person set up: if others remain, ownership passes to the member who joined first and, if the
+household's name contains the person's first or display name, it is renamed "Our household"; with nobody else, the
+household and everything shared in it is deleted. Kept without the account: AI answer report and concern text,
+their actions in a shared live trial (shown as "Someone"), sales and reward records, sanctions, the audit log.
+
+**Retention clean-ups (decision D10: periods not set yet).** `run_retention()` (service role, or pg_cron) deletes, for
+each item in `retention_settings` with a period, the rows older than that period; items with no period are skipped and
+reported as `"off"`. All items start with no period:
+
+| Item | Deletes |
+|---|---|
+| `waitlist_unconfirmed` | Waitlist sign-ups never confirmed, counted from sign-up (at least 8 days; switch on only once confirmation emails are sent) |
+| `household_invites`, `partner_staff_invites` | Codes and links, counted from when they were used or ran out |
+| `pilot_codes` | Pilot invite codes, counted from when they were cancelled or ran out (members keep their group) |
+| `pilot_feedback` | Pilot feedback, counted from when it was sent (0018 already deletes it at 12 months) |
+| `ai_answer_reports` | Closed AI answer reports, counted from closing |
+| `consent_history` | Consent answers replaced by a later answer of the same kind, counted from the later answer |
+| `account_deletions` | Deleted-account notes (keep at least as long as your backups) |
+| `moderation_reports`, `moderation_reports_escalated` | Closed reports and concerns (with their notes), counted from closing; escalated ones have their own period |
+
+Hand-over links are never stored; the AI question log is in Cloudflare's logs, not the database; usage statistics
+consent is kept on the device (`analytics_events` already has its 13-month purge).
+
+To switch one on, preview it first, then set the period and a note of the decision:
+
+```sql
+select public.retention_preview('household_invites', interval '90 days');   -- how many rows would go now
+update public.retention_settings set period = interval '90 days', note = 'D10, agreed <date>' where item = 'household_invites';
+select public.run_retention(true);    -- dry run: counts per item, deletes nothing
+```
+
+Set `period = null` to switch an item off again. The migration schedules `run_retention()` daily at 03:23 with pg_cron
+if the extension is installed (Database, Extensions); without it, call it from a Worker's daily job with the service
+role (`POST /rest/v1/rpc/run_retention`). Each run is logged in `retention_runs` (kept 2 years).
+`supabase/tests/retention_check.sql` checks each item deletes exactly the rows due, and nothing while off.
 
 ## Testing the rules on your own computer
 

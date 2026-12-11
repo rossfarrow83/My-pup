@@ -11,6 +11,11 @@ trials in the app, a Content-Security-Policy, and three new checks:
 - `tests/security.js` (Playwright: hostile hand-over links and live snapshots, and the CSP);
 - new cases in each Worker's vitest suite.
 
+**Privacy hardening** (findings 18 to 20, branch `feat/privacy`): migration `0021_privacy.sql` (download and delete
+my data across every table, retention clean-ups that stay off until periods are set), the Sentry scrubber in
+`www/js/telemetry.js`, and three more checks: `supabase/tests/privacy_check.sql`, `supabase/tests/retention_check.sql`
+and `tests/privacy.js` (the real Sentry SDK with a stubbed transport).
+
 Every confirmed issue below had a check that failed before its fix. "Hardening" means nothing was shown to be
 exploitable; the change or setting just narrows what could go wrong.
 
@@ -35,6 +40,9 @@ exploitable; the change or setting just narrows what could go wrong.
 | 15 | Hardening | CI | `actions/checkout` left the `GITHUB_TOKEN` in `.git/config` for later steps (npm install scripts, the test browser). | Fixed: `persist-credentials: false` everywhere (no workflow pushes) |
 | 16 | Hardening | App: CSP | No Content-Security-Policy, so any injection (like #1) could run inline script. | Added: a `<meta>` CSP on `index.html`, `admin/index.html`, `partners/index.html` (below) |
 | 17 | Medium (integrity) | Certificates | `issue_certificate()` trusted the app: the test ran and was marked on the phone, so anyone signed in could issue themselves a certificate (and a partner completion) by editing the saved progress. (Listed as accepted for the prototype in the first version of this review.) | Fixed for the theory questions on branch `feat/server-marking`, behind the `serverMarking` flag: `0017_server_marking.sql` keeps the answer key where no app role can read it, draws and marks attempts on the server (time-boxed, rate limited, answers only to the questions drawn), links each certificate to a passing attempt, and with `require_server_marking` on refuses a certificate without one. `verify_certificate()` and `verify.html` say whether a certificate was marked online. Checked by `supabase/tests/marking_check.sql` and `tests/marking.js`. **Owner action** 12 switches it on; what is still trusted is below |
+| 18 | Medium (privacy) | App: error reports | Sentry SDK 11 (the version `telemetry.js` loads) no longer reads `sendDefaultPii: false`. Its replacement, `dataCollection`, defaults to collecting user info, so with a DSN set every report asked Sentry to infer the sender's IP address (`sdk.settings.infer_ip: "auto"`, and `{{auto}}` on session pings), and page addresses kept their query string. Reports also carried the page's `#fragment` (invite, hand-over, pilot, backer and partner codes, sign-in tokens), console messages, error messages with names or emails, and clicked elements' `aria-label`s. Shown by `tests/privacy.js`, which runs the real SDK with a stubbed transport. | Fixed: every `dataCollection` option off, no session pings, and `beforeSend` / `beforeBreadcrumb` rebuild each report from an allow-list (error type, message and stack, page address without query values or fragment value, User-Agent, a trail of navigation, taps and requests) with emails, tokens, codes, long numbers, anything typed on the page and the names the app holds (`features/privacy.js`) replaced; `infer_ip` forced to `"never"`. Off until `sentryDsn` is set |
+| 19 | Low (privacy) | DB: subject access and erasure | No self-service export, and `admin_export_user` still missed tables added since 0012 (AI answer reports, test attempts, the pilot, backers, partner invitations received, emails and insurer records in one place). Deletion left the email typed on support-page concerns and on partner invitations sent to the person, and a household named after them kept the name. | Fixed in 0021: `export_my_data()` and the app's "Download my data"; `admin_export_user` returns the same sections; `delete_user_data()` clears those emails, renames such households and writes an `account_deletions` note. `supabase/tests/privacy_check.sql` fails if a new column pointing at `auth.users` is not exported or explicitly withheld, and if a deleted person's id, name or email is left anywhere but the records kept on purpose |
+| 20 | Info (privacy) | DB: retention | Several kinds of data had no deletion at all (expired invite and pilot codes, unconfirmed waitlist sign-ups, closed reports and concerns, AI answer reports, replaced consent answers). The periods are an open owner decision (D10). | Built, off: `run_retention()` in 0021 with one period per item in `retention_settings` (empty = off), scheduled daily by pg_cron if installed. `supabase/tests/retention_check.sql` checks each item deletes exactly the rows due and nothing while off. **Owner action** 13 |
 
 ### Accepted, or for the owner to decide
 
@@ -85,6 +93,10 @@ exploitable; the change or setting just narrows what could go wrong.
   (`store/links.js`); `verify.html?code=` validates the code and draws results with `textContent`; partner logos are
   only shown from trusted hosts; the only `postMessage` (to the service worker) carries media URLs from the same page.
 - **Uploads**: `cloud.js` uses PKCE, and removes hand-over links (and `state.local.area`) before saving progress.
+- **Download my data** (#19): `export_my_data()` reads only the caller's rows (`auth.uid()`), refuses the public key,
+  and leaves out other people's data (reports about the caller, other people's blocks, staff-written partner records).
+  The app builds the file on the device and leaves out the sign-in session. The retention functions run only as the
+  service role; their table and condition list is fixed text, never from a caller.
 - **Secrets**: none found in the repository or its history (keys in tests are generated at run time); `config.js`
   holds only public values.
 
@@ -135,3 +147,10 @@ the single-file build (everything is inline there). A `<meta>` policy cannot set
     accounts), and once that app version is what people use, `update public.marking_settings set require_server_marking =
     true;` (`supabase/README.md` section 13). Re-run `answer-key.sql` whenever the questions change (CI checks it is up to
     date). Decide whether the hazards, reading and trial parts need server checks before partners rely on certificates.
+13. **Retention** (#20, decision D10): run `0021_privacy.sql`; for each item in `retention_settings`, preview with
+    `retention_preview()`, then set its period (`supabase/README.md` section 15). Check pg_cron is installed (or call
+    `run_retention()` from a Worker's daily job), and keep `account_deletions` at least as long as backups. After
+    restoring a backup, delete again every account listed in `account_deletions` since the backup was taken.
+14. **Sentry** (#18): when setting `sentryDsn`, keep the SDK version in `telemetry.js` and the `@sentry/browser` dev
+    dependency the same (`tests/privacy.js` checks), and in Sentry's project settings also turn on "Prevent storing of
+    IP addresses" and data scrubbing, and set the data region and retention.

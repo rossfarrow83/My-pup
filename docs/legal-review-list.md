@@ -14,7 +14,7 @@ Company details are deliberately left as placeholders: the company is not formed
 filled in from guesswork (`[Company name]`, `[Company number]`, `[Registered address]`, `[ICO registration number]`,
 `[Contact email]`, `[VAT number, if registered]`, EU and Swiss representatives).
 
-Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018` (the pilot kit) and `0019` (Kickstarter backers), `www/js/cloud.js`, `www/js/telemetry.js`,
+Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018` (the pilot kit), `0019` (Kickstarter backers) and `0021` (privacy hardening), `www/js/cloud.js`, `www/js/telemetry.js`,
 `www/config.js`, `worker/ask`, `worker/email`, `worker/payments`, `worker/insurer`, `worker/push`, and
 `docs/emails.md`, `docs/insurer-handoff.md`, `docs/payments.md`, `docs/live-households.md`, `docs/store-review.md`,
 `docs/moderation-policy.md`, `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md`.
@@ -41,7 +41,7 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | P16 | Insurer hand-off: consent wording, controller-to-controller agreement, DPIA before any lead, FCA question (see T09), retention of `insurer_consents` (kept without the account id after deletion). See `docs/insurer-handoff.md`. |
 | P17 | International transfers: mechanism per provider (UK, EU and Swiss), the Supabase region (planned London), transfer risk assessments. |
 | P18 | Retention: see "Retention gaps" below. Several purge jobs only run if pg_cron is switched on. |
-| P19 | Rights: there is no self-service data export; the admin export (`admin_export_user`) does not include shared live trial data (`live_export_for`) or AI answer reports. Identity checks and response times. |
+| P19 | Rights: self-service export now exists (Me, "Download my data", `export_my_data` in 0021) and the admin export (`admin_export_user`) now covers every table, including shared live trial data and AI answer reports (see P37). Identity checks and response times. |
 | P20 | Minimum age for using the course without an account; whether the ICO Children's code applies (a cartoon puppy may appeal to children); the store listing's 18+ target audience; Online Safety Act children's access assessment. |
 | P21 | Automated steps (test marking, word filter refusals, suspension enforcement, partner totals): confirm none is an Art. 22 decision. |
 | P22 | Cloudflare Turnstile: what it processes and stores on the device, and PECR reg. 6. |
@@ -58,6 +58,11 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | P33 | Kickstarter backer data (`0019_backers.sql`, `docs/backers.md`): Kickstarter is a separate controller and gives us the backer report; the Art. 14 information backers need (privacy notice section 3, and the email with the code); basis for emailing the code (contract); minimisation (only backer number, reward, email and survey answers are imported; the rest of the CSV never leaves the admin's browser); household emails from the survey are used only in the codes CSV for the mailing and never stored: is emailing them a code a household invitation under P07? (P31 and P32 are used by the pilot kit branch.) |
 | P34 | Backer retention (`purge_backer_data`): emails 30 days after redemption and 18 months after import if never redeemed; redemption attempts 30 days; the reward record kept after account deletion without the account, name or email (no end date yet); votes kept without the account. Is 18 months right for unredeemed codes, and is keeping the reward record as evidence of fulfilment justified? |
 | P35 | Public credit names and `supporters.html` (the `backer_supporters` view): consent from the survey or the app, admin approval before showing (the word filter is a hint only), removal in the app at once; naming the rescue a sponsor chose (does the rescue need to agree to be named?); the sponsored licence is put on the rescue's account by an admin and nothing about the sponsor is shared with the rescue. Any issue with publishing backers' names on a service children may use (P20)? |
+| P36 | Retention periods (owner decision D10, still open). The clean-ups are built and **off** (`run_retention` in 0021; one row per item in `retention_settings`, period empty = off): waitlist sign-ups never confirmed; household invite codes, partner staff invitation links and pilot codes after use, expiry or cancellation; pilot feedback (0018 already deletes it at 12 months); AI answer reports after closing; consent answers replaced by a later one; deleted-account notes (`account_deletions`); closed reports and concerns with their notes, and escalated ones (police, council, welfare body) as a separate item. The privacy notice says "to be confirmed" for each. Decide each period and the basis for it; the database refuses less than a day or more than 20 years, and less than 8 days for unconfirmed sign-ups (the confirmation link lasts 7). |
+| P37 | Self-service download (`export_my_data`, 0021): one JSON file with every table that holds the person's data, and what the app keeps on the device (the sign-in session left out). It leaves out reports other people made about them (`reports_about_them`, which the admin export keeps) and who they blocked is given as a count only; household members' names appear only as the household they share. Is withholding reports about the person justified (Art. 15(4), rights of others), and is the format enough for portability (Art. 20)? Identity is the signed-in session. |
+| P38 | Deletion (`delete_user_data`, 0021 wrapping 0005): also clears the email typed on support-page concerns and partner invitations sent to the person, and writes a note (`account_deletions`: the random account id, when, and whether by the person or an admin) so a restored backup can be cleaned again. Kept after deletion without the account: the text of AI answer reports and concerns they wrote, and their actions in a shared live trial (shown as "Someone"). Is the note justified (and for how long, P36), and is keeping the report and concern text without the account enough? |
+| P39 | Error reports (Sentry, if switched on): sent without consent under legitimate interests, outside the usage-statistics consent (P10). Each report is rebuilt on the device from an allow-list (error type, message, stack, page address without the query or #fragment, browser) and emails, codes, tokens, names the app knows and anything typed are replaced; no IP address (`infer_ip` "never"), user, cookies or headers. Note: Sentry's SDK 11 ignores `sendDefaultPii` and by default asks Sentry to infer the IP address and sends query strings; that is now switched off. Is a balancing test needed, and should the notice name the Sentry data region? |
+| P40 | Household on deletion: a household the person set up passes to the member who joined first; if its name includes the deleted person's first or display name it is renamed "Our household"; a household with nobody else is deleted. Is this the right balance between the deleted person's erasure and the other members' interest in keeping their shared progress? |
 
 ## Terms of use (`www/terms.html`)
 
@@ -83,6 +88,10 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 
 What the code deletes automatically, and where nothing is set. "Job" says what runs the deletion.
 
+The clean-ups added in `0021_privacy.sql` all run from one function, `run_retention()`, scheduled daily by pg_cron
+when it is installed (or a Worker's daily job). Each is **off** until its period is set in `retention_settings`
+(decision D10, P36); `supabase/README.md` section 15 shows how to preview and switch one on.
+
 | Data | Set in code | Job |
 |---|---|---|
 | Meet-ups and attendees | 90 days after the start (`purge_old_meetups`) | **pg_cron only, commented out** in 0002: nothing runs it today |
@@ -90,32 +99,39 @@ What the code deletes automatically, and where nothing is set. "Job" says what r
 | Email outbox; email events; waitlist confirmation tokens | 90 days after handled; 24 months; 1 day after expiry (`purge_old_email_data`) | Email Worker daily cron, or pg_cron |
 | Insurer lead details | 30 days after delivery, 7 days if undelivered, at once on withdrawal (`purge_old_insurer_leads`) | Insurer Worker cron, or pg_cron |
 | Shared live trials; push devices | 30 days after the trial ends; 10 failures or 6 months unused (`purge_old_live_data`) | Push Worker daily cron, or pg_cron |
-| Household and partner staff invite codes | Expire after 7 days | **No deletion set** (rows stay until the account goes) |
-| Waitlist sign-ups | Deleted only when the same email creates an account and deletes it, or by hand | **No period set** |
-| Accounts, profiles, progress, certificates, consents | Until the account is deleted | **No inactivity deletion** (the old draft promised one after 24 months; it is not built) |
+| Household and partner staff invite codes | Expire after 7 days | Clean-up built, **off until D10** (`household_invites`, `partner_staff_invites` in `retention_settings`, 0021) |
+| Waitlist sign-ups | Deleted only when the same email creates an account and deletes it, or by hand | **No period set** for confirmed sign-ups; never-confirmed ones: clean-up built, **off until D10** (`waitlist_unconfirmed`) |
+| Accounts, profiles, progress, certificates, consents | Until the account is deleted | **No inactivity deletion** (the old draft promised one after 24 months; it is not built). Consent answers replaced by a later one: clean-up built, **off until D10** (`consent_history`) |
 | Email preferences for people without an account; suppression list (hashes) | None | **No period set** |
-| Reports about meet-ups and people | Deleted with the reporter's account | **No period set** (moderation policy proposes 2 years after closing) |
-| Concerns (support form, may hold an email address) | None | **No period set** (proposed 2 years) |
-| Moderation notes and actions | None | **No period set** (proposed 6 years if escalated, otherwise 2) |
+| Reports about meet-ups and people | Deleted with the reporter's account | Clean-up of closed reports built, **off until D10** (`moderation_reports`; escalated ones `moderation_reports_escalated`) |
+| Concerns (support form, may hold an email address) | None; the email is cleared when the person's account is deleted (0021) | Clean-up of closed concerns built, **off until D10** (same items as reports) |
+| Moderation notes and actions | Notes go with their report or concern | Other actions: **No period set** |
 | Sanctions, including the ban email hash | None | **No period set** |
 | Admin audit log | None (append-only) | **No period set** (proposed 6 years) |
-| AI answer reports | None | **No period set** |
+| AI answer reports | None | Clean-up of closed reports built, **off until D10** (`ai_answer_reports`) |
 | AI question log | Cloudflare Workers logs ("a few days"); optional Analytics Engine | Set by Cloudflare: **confirm** |
 | Pass records (`entitlements`, `payment_events`) | None; kept without the account after deletion | **No period set** (delete-account.html says "up to 6 years") |
 | Insurer consents and referrals | None (referrals hold no personal data) | **No period set** |
 | Partner organisations, staff, partner audit log | None | **No period set** |
 | PostHog and Sentry data | Set in their dashboards | **Confirm** |
-| Pilot feedback; feedback pictures; wrong pilot codes | 12 months; 90 days (picture removed, feedback kept); 2 days (`pilot_purge` in 0018) | Runs each time someone sends feedback; the **pg_cron line is commented out** in 0018, so with no feedback nothing is purged |
+| Pilot feedback; feedback pictures; wrong pilot codes | 12 months; 90 days (picture removed, feedback kept); 2 days (`pilot_purge` in 0018) | Runs each time someone sends feedback; the **pg_cron line is commented out** in 0018, so with no feedback nothing is purged. A daily clean-up with its own period is built, **off until D10** (`pilot_feedback`) |
 | Pilot group membership | Until the person leaves the group or deletes their account | Deleted with the account |
-| Pilot cohorts and invite codes | None | **No period set** (delete after the pilot ends) |
+| Pilot cohorts and invite codes | None | Codes: clean-up built, **off until D10** (`pilot_codes`); cohorts: **No period set** |
 | Kickstarter backer emails; redemption attempts | 30 days after redemption, 18 months after import if never redeemed; 30 days (`purge_backer_data`, 0019) | **pg_cron only, commented out** in 0019 (or a Worker's daily job); admins can delete every email sooner in the console |
+| Deleted-account notes (`account_deletions`, 0021: account id and when) | None | Clean-up built, **off until D10**; keep at least as long as backups (P38) |
+| Hand-over links (`#take=`) | Never stored: the trial is inside the link | Nothing to delete |
 | Kickstarter reward records, credit names, votes | Reward record kept after account deletion without the account; names until removed in the app or the account is deleted; votes kept without the account | **No period set** for the reward record (P34) |
 
 ## Things found in the code while writing (not changed here)
 
 - `state.local.area` is described as staying on the phone, but signed-in sync uploads it (P03).
 - The AI consent screen says questions **and answers** are logged; only questions are (P08).
-- `admin_export_user` does not include `live_export_for` or `ai_answer_reports` (P09, P19).
+- `admin_export_user` did not include `live_export_for` or `ai_answer_reports` (P09, P19): fixed in 0021, which also adds
+  every other table that holds a person's data (P37).
+- Sentry SDK 11 ignores `sendDefaultPii: false`; its defaults (`dataCollection.userInfo`) asked Sentry to infer the IP
+  address and sent query strings (invite and sign-in codes). Fixed in `www/js/telemetry.js` (P39).
+- Deleting an account left the email typed on support-page concerns and on partner invitations sent to that person,
+  and a household named after the person kept the name: fixed in 0021 (P38, P40).
 - `purge_old_meetups()` and `purge_old_partner_invites()` have no scheduler unless pg_cron is switched on (P18).
 - The admin Pilot report (`admin_pilot_report`, 0018) shows exact counts per pilot group, however small; partner
   totals hide anything under 5 (P31).

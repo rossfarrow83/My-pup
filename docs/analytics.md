@@ -230,10 +230,12 @@ These are the choices made, and the reasons, for the lawyer to confirm or change
    Withdrawal stops sending at once but does not delete what PostHog already holds for that install id; that needs a
    PostHog deletion (not automated) or a short PostHog retention setting. For these reasons the first-party store is
    recommended for the pilot, with PostHog left off.
-7. **Sentry (error reports)** is not covered by the usage consent: it reports crashes only, with `sendDefaultPii: false`
-   and no cookies, on the basis of legitimate interests (keeping the app working). Please confirm. A crash report can
-   include the page address; a follow-up should strip the part after `#` (invite and hand-over codes) in Sentry's
-   `beforeSend`.
+7. **Sentry (error reports)** is not covered by the usage consent: it reports crashes only, on the basis of legitimate
+   interests (keeping the app working). Please confirm. Each report is rebuilt on the device from an allow-list
+   (`www/js/telemetry.js`, "Error reports"): the page address without query values or the part after `#` (invite,
+   hand-over and sign-in codes), no IP address, user, cookies or headers but the browser's, no console messages, and
+   emails, codes, tokens, typed text and the names the app holds replaced. SDK 11 ignores `sendDefaultPii`, so its
+   `dataCollection` options are all off. `tests/privacy.js` checks what the real SDK would send (legal review P39).
 8. **The privacy notice** (`www/privacy.html`) describes usage statistics as consent-based: what is sent, the random
    install id, the choice in Me, 13 months in our own database, PostHog (if used) as a processor, and the two storage
    keys. Its LEGAL P10 note (and `docs/legal-review-list.md`) points here.
