@@ -33,6 +33,8 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     await ctx.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.15; } catch (e) { /* not the app */ } }));
     await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
     const p = await ctx.newPage();
+    // A fixed start time, so the live trial's schedule (and which moment is due) is the same whenever the test runs.
+    await p.clock.install({ time: new Date('2026-12-14T09:00:00') });
     require('./lib/ready')(p);
     p.asked = []; p.on('request', (r) => p.asked.push(r.url()));
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
@@ -254,6 +256,8 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     await p.click(`[data-kmoment="${k}"]`);
     check(await p.evaluate((k) => TR.S.cat.trial.live.moments.find((x) => x.id === k || x.k === k).st === 'done', k), 'a live moment is done on time');
     await shot(p, 'trial-live'); check(!(await overflow(p)), 'live trial fits');
+    /* A live event (for example insurance) may be waiting, depending on the hour: answer it first, as a person would. */
+    for (let i = 0; i < 6 && await p.locator('button[data-kev]').count(); i++) { await p.click('button[data-kev="0"]'); await p.click('button[data-act="kevdone"]'); }
     await p.click('button[data-act="tend"]');
     check(await p.evaluate(() => TR.S.cat.trial.status === 'done' && TR.S.cat.trial.mode === 'live'), 'the live trial can be ended');
   }

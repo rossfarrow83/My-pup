@@ -185,7 +185,7 @@ const config = (live) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supaba
 
   /* 1. Flag off: accounts on and in a household, but nothing changes. */
   {
-    const p = await phone(ADA, false);
+    const p = await phone(ADA, false, '2026-12-14T10:00:00'); // a fixed time: the rota shown depends on the hour
     await p.goto(URL + '#trial');
     await p.click('button[data-pick="lab"]');
     await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
@@ -194,7 +194,8 @@ const config = (live) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supaba
     check(await p.locator('#lh-panel').count() === 0, 'flag off: no household panel on the trial set-up');
     await p.click('button[data-act="tstart"]');
     await p.waitForTimeout(400);
-    check(await p.locator('#lh-panel').count() === 0 && await p.locator('#view select[data-cover]').count() === 4, 'flag off: the live trial screen is as before (own rota selectors, no panel)');
+    await decide(p); // a quick-trial decision can be waiting, depending on the hour; the rota shows once it is answered
+    { const n = await p.locator('#view select[data-cover]').count(); check(await p.locator('#lh-panel').count() === 0 && n === 4, 'flag off: the live trial screen is as before (own rota selectors, no panel)', { n, view: (await p.locator('#view').innerText()).slice(0, 300) }); }
     check(await p.evaluate(() => TR.liveExt.actor === null && TR.liveExt.told.length === 0 && TR.LH_ON === false), 'flag off: nothing hooks into the live trial');
     await p.evaluate(() => go('me'));
     check(await p.locator('#lh-push').count() === 0, 'flag off: no reminders card in Me');
