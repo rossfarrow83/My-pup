@@ -354,21 +354,23 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     const out = process.env.CATS_SHOTS;
     fs.mkdirSync(out, { recursive: true });
     const s = await mk({ scale: 2 });
+    const calm = () => s.waitForFunction(() => { const n = document.getElementById('toast'); return !n || n.hidden; }, null, { timeout: 15000 }).catch(() => {});
     await s.screenshot({ path: path.join(out, '01-species-choice.png') });
     await s.click('button[data-species="cat"]'); await s.waitForFunction(() => window.TR && TR.ready && TR.catMode, null, { timeout: 15000 });
     await s.click('button[data-act="obskip"]');
     await s.evaluate(() => { TR.S.pup.name = 'Miso'; TR.S.pup.look = 0; TR.S.learn.done = { 1: true, 2: true, 3: true, 4: true }; TR.S.cat.ctype.done = true; TR.save(); });
     await go(s, 'trial'); await s.click('button[data-ksig="tailup"]'); await s.evaluate(() => document.querySelector('#view').scrollTo(0, 0));
-    await s.screenshot({ path: path.join(out, '02-kitten-room.png') });
+    await calm(); await s.screenshot({ path: path.join(out, '02-kitten-room.png') });
     await go(s, 'trial'); await s.click('#k-games [data-lesson="cat-wand"]'); await s.click(`button[data-kgo="${GAMES.wand.steps[0].opts.findIndex((o) => o.good)}"]`);
-    await s.screenshot({ path: path.join(out, '03-wand-toy-game.png') });
+    await calm(); await s.screenshot({ path: path.join(out, '03-wand-toy-game.png') });
     await go(s, 'trial'); await s.click('button[data-mode="quick"]'); await s.click('button[data-act="tstart"]'); await s.click('button[data-act="pause"]');
-    for (let i = 0; i < 4; i++) await s.click('button[data-act="step"]');
+    for (let i = 0; i < 4; i++) { if (!(await s.locator('button[data-act="step"]').count())) break; await s.click('button[data-act="step"]'); }
+    if (await s.locator('button[data-kev]').count()) { await s.click('button[data-kev="0"]'); await s.click('button[data-act="kevdone"]'); }
     await s.evaluate(() => { TR.S.cat.trial.m.litter = 22; TR.S.cat.trial.m.food = 48; TR.render(); });
-    await s.screenshot({ path: path.join(out, '04-kitten-trial.png') });
+    await calm(); await s.screenshot({ path: path.join(out, '04-kitten-trial.png') });
     await go(s, 'learn'); await s.click('button[data-lesson="4"]');
     for (let i = 0; i < 2; i++) await s.click('button[data-act="lnext"]');
-    await s.screenshot({ path: path.join(out, '05-lesson-card.png') });
+    await calm(); await s.screenshot({ path: path.join(out, '05-lesson-card.png') });
     await s.context().close();
     console.log('screenshots in', out);
   }
