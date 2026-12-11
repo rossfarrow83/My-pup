@@ -25,7 +25,7 @@ scripted checks in `tests/a11y.js`. No screen reader testing on real devices yet
    still while axe runs, so timed screens are checked as they are.
 2. **The other suites' screens** (accounts and the email-code sign-in, households and live households, the admin
    console including Insights, the partner portal and partner invites, payments and the paywall, AI consent,
-   analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh, backer rewards, server-side marking): those suites are
+   analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh, backer rewards and the redeem form, server-side marking, the pilot kit and its feedback dialog): those suites are
    run again with `tests/lib/a11y-hook.js` loaded, which runs axe in both colour schemes and both widths after each
    of their steps, reusing their stand-ins for Supabase, Stripe, RevenueCat and the Workers. `A11Y_QUICK=1` skips
    this part; `A11Y_ONLY=7a,7h` runs only some sections.
@@ -91,7 +91,7 @@ listed below. N/A: nothing in the product it applies to.
 | 2.3.1 Three flashes | A | Pass | |
 | 2.4.1 Bypass blocks | A | Pass | The app has no repeated header block before the content; pages have a `main`. |
 | 2.4.2 Page titled | A | Pass | |
-| 2.4.3 Focus order | A | Fixed | As 2.1.1; opening a stop or lesson moves focus to its heading. |
+| 2.4.3 Focus order | A | Fixed | As 2.1.1; opening a stop or lesson moves focus to its heading; the pilot feedback dialog keeps focus when it is redrawn. |
 | 2.4.4 Link purpose (in context) | A | Pass | Downloads used a hidden link with no text in the page for a moment; now `hidden`. |
 | 2.4.5 Multiple ways | AA | Pass | Tabs, the Road and stop pages reach every part. |
 | 2.4.6 Headings and labels | AA | Pass | |
