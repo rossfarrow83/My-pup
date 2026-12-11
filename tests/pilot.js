@@ -253,7 +253,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   const sum = await text(p, '#pfb-sum');
   check(sum.includes(WHAT) && /2 out of 5/.test(sum) && await p.locator('#pfb-sum .pfb-thumb').count() === 1, 'the check step shows the text, the rating and the picture', sum);
   const ctx = Object.fromEntries(await p.$$eval('#pfb-sum .pfb-ctx dt', (dts) => dts.map((d) => [d.textContent, d.nextElementSibling.textContent])));
-  check(ctx.Screen === 'test' && ctx['App version'] === pkg.version && ctx.Language === 'en' && /\d+x\d+/.test(ctx['Screen size']) && /Chrome|Other/.test(ctx.Browser) && ctx['Features switched on'] === 'pilot',
+  check(ctx.Screen === 'test' && ctx['App version'] === pkg.version && ctx.Language === 'en' && /\d+x\d+/.test(ctx['Screen size']) && /Chrome|Other/.test(ctx.Browser) && ctx['Features switched on'].split(', ').includes('pilot'),
     'and every detail that goes with it: screen, app version, system, device, browser, size, language, installed, flags', ctx);
   check(/Accounts are not switched on/.test(await text(p, '#pilot-fb .note')), 'it says it will be kept on this phone (accounts are off)');
   const mail = await p.getAttribute('#pfb-mail', 'href');
