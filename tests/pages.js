@@ -349,6 +349,21 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     await ctx.close();
   });
 
+  await test('verify: says whether the theory questions were marked online (0017 server_marked)', async () => {
+    const { p, ctx } = await open(FAKE, VIEWPORTS[0], { [RPC]: rpc([{ first_initial: 'R', nation: 'sco', issued_at: '2026-12-09T10:00:00Z', valid: true, server_marked: true }]) });
+    await p.goto(BASE + 'verify.html?code=SERVER12');
+    await p.waitForSelector('#result');
+    assert.match(await p.textContent('#result'), /Theory questions marked online by Trial Run/);
+    assert.strictEqual(await p.getAttribute('#result', 'data-marked'), 'server');
+    await ctx.close();
+    const b = await open(FAKE, VIEWPORTS[0], { [RPC]: rpc([{ first_initial: 'R', nation: 'sco', issued_at: '2026-12-09T10:00:00Z', valid: true }]) });
+    await b.p.goto(BASE + 'verify.html?code=DEVICE12');
+    await b.p.waitForSelector('#result');
+    assert.match(await b.p.textContent('#result'), /marked on the owner's phone, not checked by Trial Run/);
+    assert.strictEqual(await b.p.getAttribute('#result', 'data-marked'), 'device');
+    await b.ctx.close();
+  });
+
   await test('verify: empty or malformed code is caught before any request', async () => {
     const { p, ctx, log } = await open(FAKE, VIEWPORTS[0], { [RPC]: rpc([]) });
     await p.goto(BASE + 'verify.html');
