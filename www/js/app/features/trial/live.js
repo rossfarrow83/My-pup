@@ -134,36 +134,50 @@ export function liveMiss(x) {
   else m.company = Math.max(0, m.company - 10);
 }
 export function liveDone(x, i) { x.st = "done"; x.doneAt = Date.now(); x.who = i; }
+/* Live households (features/live/, liveHouseholds flag) fill these in; with the flag off they stay empty.
+   actor(x): who is answering on this phone (otherwise whoever covers that part of the day).
+   told: functions called with (moment, who, opt) after this phone answers a moment. */
+export const liveExt = { actor: null, told: [] };
+const actorOf = (x) => (liveExt.actor ? liveExt.actor(x) : coverOf(x));
+const tell = (x, i, opt) => liveExt.told.forEach((f) => { try { f(x, i, opt); } catch (e) { /* sharing must never break the trial */ } });
 /* Answering a moment from the Today panel, inside its window. */
 export function liveRespond(id, opt) {
   const tt = S.trial; if (!isLive(tt)) return;
   const now = Date.now(); liveAdvance(now);
   const L = tt.live, x = L.moments.find((y) => y.id === id);
   if (tt.status !== "running" || !x || x.st !== "due" || now < x.at || tt.tr || tt.walk) { save(); render(); return; }
-  const m = tt.m, d = mdef(x), i = coverOf(x);
+  const i = actorOf(x);
+  liveEffect(x, i, opt, false); tell(x, i, opt);
+  save(); render();
+  if (!tt.tr && !tt.walk) { const h = $("#today-h"); if (h) h.focus(); }
+}
+/* What answering a moment does to the puppy. remote: another member answered it on their phone (no sound, no
+   points and no game here). */
+export function liveEffect(x, i, opt, remote) {
+  const tt = S.trial, m = tt.m, d = mdef(x);
   tt.napUntil = null;
   if (x.kind === "night") {
     const opts = nightOpts(), o = opts[opt] || opts[0];
     if (o.good === false && opt === 1) { x.st = "missed"; x.who = i; logLine(t("trial.live.woke_and_cried_left_to", { i: byWho(i) })); }
     else { liveDone(x, i); x.bad = o.good === false; logLine(t("trial.live.done", { label: d.label, i: byWho(i), v1: x.bad ? t("trial.live.with_a_game_expect_more") : t("trial.live.calm_and_quiet_then_back") })); }
-    o.run(tt); credit("nights", i); if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad");
+    o.run(tt); credit("nights", i); if (!remote) { if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad"); }
   } else {
-    liveDone(x, i); logLine(t("trial.live.done_2", { label: d.label, i: byWho(i) })); addXp(3); fx("good");
+    liveDone(x, i); logLine(t("trial.live.done_2", { label: d.label, i: byWho(i) })); if (!remote) { addXp(3); fx("good"); }
     if (x.kind === "meal") { m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); tt.st.feeds++; credit("acts", i); cost(t("trial.live.puppy_food"), { S: 0.6, M: 0.9, L: 1.4 }[breed().size]); }
     else if (x.kind === "toilet") { m.toilet = 100; m.company = Math.min(100, m.company + 8); tt.st.toilets++; credit("acts", i); }
+    else if (remote) { /* the training session or walk happens on their phone */ }
     else if (x.kind === "train") tt.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [], who: i };
     else if (x.kind === "walk") tt.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null, who: i };
   }
-  save(); render();
-  if (!tt.tr && !tt.walk) { const h = $("#today-h"); if (h) h.focus(); }
 }
 /* A care action from the tray during an open window counts as answering it. */
 export function liveTouch(kind) {
   const tt = S.trial, x = liveOpen({ feed: "meal", toilet: "toilet", train: "train", walk: "walk" }[kind]); if (!x) return;
-  const i = coverOf(x); liveDone(x, i);
+  const i = actorOf(x); liveDone(x, i);
   if (kind === "train" && tt.tr) tt.tr.who = i;
   if (kind === "walk" && tt.walk) tt.walk.who = i;
   logLine(t("trial.live.done_2", { label: mdef(x).label, i: byWho(i) }));
+  tell(x, i, 0);
 }
 export function liveDaySum(d) {
   const t = S.trial, L = t.live, ms = L.moments.filter((x) => x.st !== "due" && liveDay(L, x.at) === d), night = ms.find((x) => x.kind === "night"), by = {};
