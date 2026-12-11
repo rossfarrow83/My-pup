@@ -25,8 +25,10 @@ import { $, esc, toast } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { cloudOn } from "./account.js";
 import { badgeCheck } from "./badges.js";
-import { payOn, syncAccount } from "./payments/paywall.js";
-import { storeBuild } from "./payments/store.js";
+/* Namespace imports, so the app still loads when the payments code is taken out (tests/payments.js). */
+import * as paywall from "./payments/paywall.js";
+import * as store from "./payments/store.js";
+const storeBuild = () => !!store.storeBuild?.();
 import { SHARE_DRAW } from "./share.js";
 
 export const backersOn = () => flag("backers") === true;
@@ -178,7 +180,7 @@ registerAction("bkredeem", async (d) => {
       BK.ok = (x.already ? t("backers.already_yours") : t("backers.redeemed", { tier: esc(tierName(b.tier)) })) + " " + rewardLines(b).join(" ");
       if (!x.already) track("backer_code_redeemed", { tier: BACKER_TIERS.includes(b.tier) ? b.tier : "" });
       await loadStatus();
-      if (payOn() && b.pass) await syncAccount();
+      if (paywall.payOn?.() && b.pass) await paywall.syncAccount?.();
     } else if (x.error === "choose_org") {
       BK.orgs = Array.isArray(x.orgs) ? x.orgs.filter((o) => o && o.id && o.name) : [];
     } else {
