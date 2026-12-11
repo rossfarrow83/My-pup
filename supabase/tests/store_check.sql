@@ -166,4 +166,16 @@ set role anon;
 select test.expect_error($$ select public.queue_moderator_alert('concern', 'X') $$, '42501', 'the public key cannot queue alerts itself');
 reset role;
 
+
+-- 0017: waitlist.source (the Kickstarter page's launch sign-up, saved by the email Worker with the service role).
+reset role;
+insert into public.waitlist (email, marketing_consent, consent_wording, source) values ('kick@example.com', false, 'Yes please', 'kickstarter');
+select test.ok((select source from public.waitlist where email = 'kick@example.com') = 'kickstarter', 'waitlist: a sign-up from the Kickstarter page keeps its source');
+select test.expect_error($$ insert into public.waitlist (email, marketing_consent, consent_wording, source) values ('x@example.com', false, 'Yes', 'facebook') $$, '23514', 'waitlist: an unknown source is refused');
+set role anon;
+select test.expect_error($$ insert into public.waitlist (email, marketing_consent, consent_wording, source) values ('y@example.com', false, 'Yes', 'kickstarter') $$, '42501', 'waitlist: the public key cannot set source (only the Worker does)');
+insert into public.waitlist (email, marketing_consent, consent_wording) values ('z@example.com', false, 'Yes');
+reset role;
+select test.ok((select source from public.waitlist where email = 'z@example.com') is null, 'waitlist: join.html sign-ups are saved as before, with no source');
+
 \echo 'store checks passed'

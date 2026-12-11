@@ -11,7 +11,7 @@
          Needs the Cloudflare rate limiting binding REVIEW_LIMITER (wrangler.toml): without it the route is off, and if
          the limiter errors the try is refused.
 
-     POST /forms/waitlist  {email, first_name, nation, plans_when, marketing_consent, consent_wording, turnstile_token}
+     POST /forms/waitlist  {email, first_name, nation, plans_when, marketing_consent, consent_wording, source?, turnstile_token}
      POST /forms/concern   {p_category, p_about, p_details, p_email, turnstile_token}
          The waitlist (join.html) and "Report a concern" (support.html) forms, when config.js has a Turnstile site key
          and waitlistUrl or concernUrl pointing here. The Cloudflare Turnstile token is checked with Cloudflare
@@ -19,6 +19,9 @@
          The waitlist row is saved with the service role (so the public insert policy can be dropped once this is
          live: docs/store-review.md); the concern goes through submit_concern() with the public key, exactly as the
          page would, so its checks and rate limits still apply.
+         source (optional): which page the sign-up came from, one of WAITLIST_SOURCES ("kickstarter" from back.html's
+         "Tell me when it launches"). Saved in waitlist.source (0017_waitlist_source.sql); left out when not sent, so
+         join.html's sign-ups are saved exactly as before. Anything else is refused with "invalid_input".
 
    Logs: the route and the outcome only. Never addresses, codes, tokens or IP addresses. */
 import { safeEqual, type Fetch } from "./crypto";
@@ -102,6 +105,9 @@ export async function turnstileOk(token: unknown, action: string, env: StoreEnv,
 
 export const formsOn = (env: StoreEnv) => !!env.TURNSTILE_SECRET && !!env.SUPABASE_URL && !!env.SUPABASE_SERVICE_ROLE_KEY;
 
+/** Pages that may tag a waitlist sign-up. Keep in step with the check on waitlist.source (0017_waitlist_source.sql). */
+export const WAITLIST_SOURCES = ["join", "kickstarter"];
+
 const EMAIL_RX = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:.]{2,}$/;
 
 /** The waitlist form, after the Turnstile check. Mirrors the table's own checks (0001_init.sql) so bad input is
@@ -114,11 +120,15 @@ export async function waitlistForm(b: Record<string, any>, env: StoreEnv, fetch:
     plans_when: str(b.plans_when, 60) || null, marketing_consent: b.marketing_consent === true, consent_wording: str(b.consent_wording, 2100)
   };
   if (row.email.length > 254 || !EMAIL_RX.test(row.email)) return { status: 400, body: { error: "invalid_email" } };
+  if (b.source !== undefined && b.source !== null && b.source !== "") {
+    if (typeof b.source !== "string" || !WAITLIST_SOURCES.includes(b.source)) return { status: 400, body: { error: "invalid_input" } };
+    (row as Record<string, unknown>).source = b.source;
+  }
   if ((row.first_name && row.first_name.length > 40) || (row.nation && row.nation.length > 20) || (row.plans_when && row.plans_when.length > 40)
       || !row.consent_wording || row.consent_wording.length > 2000) return { status: 400, body: { error: "invalid_input" } };
   const d: Db = { url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY, fetch };
   await rest(d, "POST", "waitlist", row, "return=minimal");
-  log({ event: "form", form: "waitlist", outcome: "saved", marketing: row.marketing_consent });
+  log({ event: "form", form: "waitlist", outcome: "saved", marketing: row.marketing_consent, source: (row as Record<string, unknown>).source || "join" });
   return { status: 201, body: { ok: true } };
 }
 

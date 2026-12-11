@@ -202,6 +202,23 @@ describe("Turnstile-checked forms", () => {
     expect((await handle(req("/forms/waitlist", { ...WAIT, consent_wording: "" }), ENV, deps)).status).toBe(400);
     expect(fake.to("/rest/v1/waitlist").length).toBe(0);
   });
+  it("waitlist: an optional source tags the row (back.html sends \"kickstarter\"); without one the row is as before", async () => {
+    const res = await handle(req("/forms/waitlist", { email: "kit@example.org", marketing_consent: false, consent_wording: "Yes, send me occasional emails.", source: "kickstarter", turnstile_token: "tok" }), ENV, deps);
+    expect(res.status).toBe(201);
+    expect(JSON.parse(fake.to("/rest/v1/waitlist")[0].body)).toEqual({ email: "kit@example.org", first_name: null, nation: null, plans_when: null, marketing_consent: false, consent_wording: "Yes, send me occasional emails.", source: "kickstarter" });
+    expect((await handle(req("/forms/waitlist", { ...WAIT, source: "join" }), ENV, deps)).status).toBe(201);
+    expect(JSON.parse(fake.to("/rest/v1/waitlist")[1].body).source).toBe("join");
+    expect((await handle(req("/forms/waitlist", { ...WAIT, source: "" }), ENV, deps)).status).toBe(201);
+    expect("source" in JSON.parse(fake.to("/rest/v1/waitlist")[2].body)).toBe(false);
+  });
+  it("waitlist: an unknown or malformed source is refused and nothing is saved", async () => {
+    for (const source of ["facebook", "KICKSTARTER", "kickstarter ", 7, ["kickstarter"], { a: 1 }, "x".repeat(500)]) {
+      const res = await handle(req("/forms/waitlist", { ...WAIT, source }), ENV, deps);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "invalid_input" });
+    }
+    expect(fake.to("/rest/v1/waitlist").length).toBe(0);
+  });
   it("both forms are off until TURNSTILE_SECRET is set", async () => {
     const env = { ...ENV, TURNSTILE_SECRET: "" };
     expect((await handle(req("/forms/waitlist", WAIT), env, deps)).status).toBe(503);
