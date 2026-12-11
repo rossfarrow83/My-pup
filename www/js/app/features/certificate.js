@@ -42,7 +42,8 @@ registerClick((d) => d.jstep, (d, b, e) => {
 }, 220);
 registerAction("copy", (d, b, e) => {
   {
-      const b2 = breed(), msg = t("certificate.i_am_preparing_to_get", { v1: b2 ? b2.name : "dog", v2: lessonsDone(), v3: isLive(S.trial) ? t("certificate.day_live", { v1: S.trial.live.days === 7 ? "seven" : "three" }) : "three-day", code: S.code });
+      const b2 = breed(), days = isLive(S.trial) ? (S.trial.live.days === 7 ? "7" : "3") : "quick";
+      const msg = t("certificate.message." + days, { v1: b2 ? b2.name : t("certificate.dog"), v2: lessonsDone(), code: S.code });
       const st = $("#copy-status");
       try { navigator.clipboard.writeText(msg).then(() => { st.textContent = t("certificate.copied_paste_it_into_your"); }, () => { st.textContent = msg; }); } catch (err) { st.textContent = msg; }
       return;

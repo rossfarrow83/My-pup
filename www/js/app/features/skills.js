@@ -14,9 +14,10 @@ export const QSK = {};
 onContent("question-bank", (c) => { c.items.forEach((x) => { if (x.skill) QSK[x.id] = x.skill; }); });
 export const SK_NAMES = {};
 export const LEVELS = [];
+export const LEVEL_IDS = [];
 /* What earns each level: bronze at a third of the list, silver at two thirds, gold for all of it. Only understanding counts, never time spent. */
 export const SKILLS = [];
-onContent("skills", (c) => { LEVELS.push(...c.levels.map((x) => x.title)); for (const x of c.items) SK_NAMES[x.id] = x.name; SKILL_WORDS = c.items; });
+onContent("skills", (c) => { LEVELS.push(...c.levels.map((x) => x.title)); LEVEL_IDS.push(...c.levels.map((x) => x.id)); for (const x of c.items) SK_NAMES[x.id] = x.name; SKILL_WORDS = c.items; });
 let SKILL_WORDS = [];
 /* What counts as evidence for each skill, by the evidence ids in content/en/skills.json. Other features add theirs
    with registerSkillSource(skill, id, fn) from their own module. */

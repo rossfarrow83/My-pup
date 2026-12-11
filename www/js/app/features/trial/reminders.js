@@ -6,7 +6,7 @@ import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
-import { shared, who } from "../household.js";
+import { isYou, shared, who } from "../household.js";
 import { NID, coverOf, lnListening, mdef, setLnListening, winEnd } from "./live.js";
 import { isLive } from "./quick.js";
 
@@ -19,7 +19,7 @@ export const webNote = () => { try { return !window.claude && !lnPlugin() && typ
 export let remChain = Promise.resolve();
 export const remDo = (fn) => (remChain = remChain.then(fn).catch(() => { /* reminders are optional: never break the trial */ }));
 export function noteText(x) {
-  const d = mdef(x), i = coverOf(x), turn = shared() ? (who(i) === "You" ? t("trial.reminders.your_turn") : t("trial.reminders.s_turn", { i: who(i) })) : "";
+  const d = mdef(x), i = coverOf(x), turn = shared() ? (isYou(i) ? t("trial.reminders.your_turn") : t("trial.reminders.s_turn", { i: who(i) })) : "";
   return { title: t("trial.reminders.text", { label: d.label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), win: x.win }) };
 }
 export async function lnCancelOurs(ln) {

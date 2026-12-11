@@ -1,5 +1,5 @@
 /* Progress across the app: best results, stops completed, skill levels and badges, with their toasts. */
-import { t } from "../core/i18n.js";
+import { midSentence, t } from "../core/i18n.js";
 import { onBeforeRender } from "../core/registry.js";
 import { S, save } from "../core/state.js";
 import { toast } from "../core/ui.js";
@@ -7,7 +7,7 @@ import { track } from "../core/util.js";
 import { badgeCheck } from "./badges.js";
 import { Pname, ageText, pupWeeks } from "./puppy/growth.js";
 import { ITEMS, STOPS } from "./road.js";
-import { LEVELS, SKILLS, SK_NAMES, skillLevel } from "./skills.js";
+import { LEVELS, LEVEL_IDS, SKILLS, SK_NAMES, skillLevel } from "./skills.js";
 
 export function bestFromTrial(B, t) {
   const st = t.st || {};
@@ -37,7 +37,7 @@ export function progressMore(quiet) {
   if (badgeCheck(quiet || !S.badgesSeeded || S.view === "intro")) changed = true; S.badgesSeeded = true;
   SKILLS.forEach((x) => {
     const lv = skillLevel(x.id), was = S.skillLv[x.id] || 0;
-    if (lv > was) { S.skillLv[x.id] = lv; changed = true; if (!q) { track("skill_level", { skill: x.id, level: LEVELS[lv].toLowerCase() }); toast(SK_NAMES[x.id] + ": " + LEVELS[lv].toLowerCase() + "."); } }
+    if (lv > was) { S.skillLv[x.id] = lv; changed = true; if (!q) { track("skill_level", { skill: x.id, level: LEVEL_IDS[lv] }); toast(t("progress.skill_level", { skill: SK_NAMES[x.id], level: midSentence(LEVELS[lv]) })); } }
   });
   return changed;
 }

@@ -75,6 +75,10 @@ export function t(key, vars) {
   if (typeof s === "object") s = pluralOf(s, vars);
   return s.indexOf("{") < 0 ? s : fill(s, vars);
 }
+/* A label (a level, a part of the day, a moment) used in the middle of a sentence: English lowercases it
+   ("Toilet: silver."), German keeps its capital because those labels are nouns. Set by midSentenceLowercase in
+   content/<locale>/meta.json. */
+export const midSentence = (s) => (LOCALE.midSentenceLowercase === false ? String(s) : String(s).toLowerCase());
 export const hasT = (key) => key in strings || key in english;
 /* For the classic scripts (js/ask.js, js/cloud.js), which are not modules: they use this when it is there. */
 window.TRI18n = { t, has: hasT };

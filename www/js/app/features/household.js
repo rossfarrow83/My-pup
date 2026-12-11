@@ -7,6 +7,8 @@ import { esc } from "../core/ui.js";
 import { isLive, logLine } from "./trial/quick.js";
 
 export const who = (i) => S.house.people[i] || (i === 0 ? t("household.you") : t("household.person", { v1: i + 1 }));
+/* True when person i is shown as "You" (the first person, with no name given): sentences about them use "you". */
+export const isYou = (i) => who(i) === t("household.you");
 export const shared = () => S.house.people.length > 1;
 export function houseHtml() {
   const P = S.house.people;
@@ -24,7 +26,7 @@ export function sharesHtml() {
   return `<div class="card"><h3>${t("household.who_did_what")}</h3><table><tr><td></td><td class="n">${t("household.care")}</td><td class="n">${t("household.nights")}</td><td class="n">${t("household.decisions")}</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}${isLive(tt) ? t("household.in_a_live_trial_who") : t("household.hand_over_links_pass_the")}</p></div>`;
 }
 registerClick((d) => d.duty != null, (d, b, e) => {
-  const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine(t("household.hand_over_now_on_duty", { i: who(i), v1: who(i) === "You" ? t("household.are") : t("household.is") })); } save(); return render();
+  const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine(isYou(i) ? t("household.hand_over_you_are_on_duty") : t("household.hand_over_now_on_duty", { i: who(i) })); } save(); return render();
 }, 240);
 registerClick((d) => d.carerdel != null, (d, b, e) => {
   const H = S.house, k = +d.carerdel, C = S.liveSetup.cover; if (H.people.length > 1) { H.people.splice(k, 1); H.duty = 0; for (const g in C) C[g] = C[g] === k ? 0 : C[g] > k ? C[g] - 1 : C[g]; } save(); return render();

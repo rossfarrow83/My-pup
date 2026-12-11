@@ -1,12 +1,12 @@
 /* Live trial screens: setup, Today panel, schedule, diary and summaries. */
 import { money } from "../../core/format.js";
-import { t } from "../../core/i18n.js";
+import { midSentence, t } from "../../core/i18n.js";
 import { RENDER, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { hm, left, longDate, pad2 } from "../../core/util.js";
-import { shared, who } from "../household.js";
+import { isYou, shared, who } from "../household.js";
 import { nightOpts } from "./events.js";
 import { COVER, MOMENTS, QUIET_FROM, QUIET_TO, coverOf, dayDate, liveDay, liveOpen, mdef, turnOf, winEnd } from "./live.js";
 import { isLive, logLine } from "./quick.js";
@@ -14,7 +14,7 @@ import { liveSchedule, lnPlugin, webNote } from "./reminders.js";
 
 export function sumHtml(s) {
   const sleep = s.night == null ? "" : s.night ? (s.nightBad ? t("trial.live-view.sleep_up_at_to_play", { night: hm(s.night) }) : t("trial.live-view.sleep_up_at_for_the", { night: hm(s.night) })) : "Sleep: unbroken, but the puppy cried and nobody came.";
-  const missed = s.missed.length ? `<p class="small">${t("trial.live-view.missed", { v1: s.missed.map((k) => esc(mdef({ k }).label.toLowerCase())).join(", ") })}</p>` : "";
+  const missed = s.missed.length ? `<p class="small">${t("trial.live-view.missed", { v1: s.missed.map((k) => esc(midSentence(mdef({ k }).label))).join(", ") })}</p>` : "";
   const by = shared() ? `<p class="small">${Object.keys(s.by).map((i) => t("trial.live-view.of_on_time", { v1: esc(who(+i)), v2: s.by[i][0], v3: s.by[i][1] })).join(" · ")}</p>` : "";
   return `<p><b>${t("trial.live-view.of_moments_on_time", { met: s.met, total: s.total })}</b> ${t("trial.live-view.spent", { sleep, v1: s.acc ? t("trial.live-view.accidents", { count: s.acc }) : t("trial.live-view.no_accidents"), v2: s.chews ? t("trial.live-view.chewed", { count: s.chews }) : t("trial.live-view.nothing_chewed"), spent: money(s.spent) })}</p>${missed}${by}`;
 }
@@ -106,6 +106,6 @@ onChange("#q-from, #q-to", (tg) => { const v = +tg.value; if ((tg.id === "q-from
 onChange("[data-cover]", (tg) => {
   const g = tg.dataset.cover, i = +tg.value, tt = S.trial; if (!COVER.some((c) => c[0] === g) || S.house.people[i] == null) return;
   S.liveSetup.cover[g] = i;
-  if (isLive(tt) && tt.status === "running") { tt.live.cover[g] = i; logLine(t("trial.live-view.moments", { i: who(i), v1: who(i) === "You" ? t("trial.live-view.now_cover") : t("trial.live-view.now_covers"), v2: COVER.find((c) => c[0] === g)[1].toLowerCase() })); liveSchedule(); }
+  if (isLive(tt) && tt.status === "running") { tt.live.cover[g] = i; { const part = midSentence(COVER.find((c) => c[0] === g)[1]); logLine(isYou(i) ? t("trial.live-view.you_now_cover_moments", { part }) : t("trial.live-view.now_covers_moments", { i: who(i), part })); }; liveSchedule(); }
   save(); render(); const f = $("#" + tg.id); if (f) f.focus();
 });

@@ -7,7 +7,7 @@ import { LIVE_DEF, S, addXp, save } from "../../core/state.js";
 import { $, fx } from "../../core/ui.js";
 import { HOUR, MIN, hm, left, longDate, seeded, track, ymd } from "../../core/util.js";
 import { walkCues } from "../games/walk.js";
-import { shared, who } from "../household.js";
+import { isYou, shared, who } from "../household.js";
 import { breed } from "../match.js";
 import { EVENTS, nightOpts } from "./events.js";
 import { accident, clockText, cost, credit, finishTrial, isLive, isNight, logLine, tick } from "./quick.js";
@@ -70,7 +70,7 @@ export function liveClock(t, ms) {
 export const coverOf = (x) => { const i = (S.trial.live.cover || {})[x.g]; return S.house.people[i] != null ? i : 0; };
 export function liveWhoNow() { const t = S.trial, h = new Date(liveNow()).getHours(), g = isNight(t) ? "night" : h < 10 ? "morning" : h < 17 ? "day" : "evening", i = t.live.cover[g]; return S.house.people[i] != null ? i : 0; }
 export const byWho = (i) => (shared() ? t("trial.live.by", { i: who(i) }) : "");
-export const turnOf = (i) => (who(i) === "You" ? t("trial.live.your_turn") : t("trial.live.s_turn", { i: who(i) }));
+export const turnOf = (i) => (isYou(i) ? t("trial.live.your_turn") : t("trial.live.s_turn", { i: who(i) }));
 export function liveOpen(kind) { const t = S.trial; if (!isLive(t)) return null; const now = Date.now(); return t.live.moments.find((x) => x.st === "due" && (!kind || x.kind === kind) && now >= x.at && now < winEnd(x)) || null; }
 export function startLive() {
   const tt = S.trial, LS = S.liveSetup, now = Date.now(), s = new Date(now);
@@ -124,7 +124,7 @@ export function liveMiss(x) {
   x.st = "missed"; x.who = i;
   if (x.kind === "night") {
     tt.st.nightBad++;
-    logLine(t("trial.live.woke_and_cried_nobody_came", { v1: shared() ? t("trial.live.on_night_duty", { v1: who(i) === "You" ? t("trial.live.you_were") : t("trial.live.was", { i: who(i) }) }) : "" }), x.at);
+    logLine(!shared() ? t("trial.live.woke_and_cried_nobody_came") : isYou(i) ? t("trial.live.woke_and_cried_you_were_on_duty") : t("trial.live.woke_and_cried_was_on_duty", { i: who(i) }), x.at);
     accident(t("trial.live.in_the_crate_overnight")); return;
   }
   logLine(t("trial.live.missed", { label: d.label, v1: shared() ? " (" + turnOf(i) + ")" : "", v2: { meal: t("trial.live.a_hungry_puppy_cannot_settle"), train: t("trial.live.little_and_often_is_how"), walk: t("trial.live.a_bored_puppy_finds_its"), toilet: "" }[x.kind] }));
