@@ -1,0 +1,775 @@
+{
+  "type": "cat-question-bank",
+  "version": 1,
+  "about": "Kitten course (cats flag): the public theory question bank, same shape as question-bank.json. The test draws 5 per block. nation: only shown to people in that place. a is the index of the right option. Draft: needs vet, behaviourist and legal review.",
+  "blocks": [
+    {
+      "id": "law",
+      "title": "Y gyfraith",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "seller",
+      "title": "Dod o hyd i gath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "title": "Iechyd a bwyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Ymddygiad a diogelwch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "cl1",
+      "block": 0,
+      "skill": "law",
+      "q": "Erbyn pa oed mae’n rhaid i gath fach gael microsglodyn yn Lloegr?",
+      "opts": [
+        "20 wythnos",
+        "Wyth wythnos",
+        "Blwydd oed",
+        "Dim ond os yw’n mynd allan"
+      ],
+      "a": 0,
+      "why": "Ers 10 Mehefin 2024, rhaid i gathod yn Lloegr gael microsglodyn erbyn eu bod yn 20 wythnos oed.",
+      "sources": [
+        {
+          "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "The Microchipping of Cats (England) Regulations 2023",
+          "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl2",
+      "block": 0,
+      "skill": "law",
+      "q": "Yn Lloegr, beth all ddigwydd os nad oes gan eich cath ficrosglodyn?",
+      "opts": [
+        "Rydych chi’n cael 21 diwrnod i’w wneud, neu’n wynebu dirwy o hyd at £500",
+        "Dim: cyngor yn unig yw e",
+        "Mae’r gath yn cael ei chymryd ar unwaith",
+        "Rhaid i chi ei hailgartrefu"
+      ],
+      "a": 0,
+      "why": "Mae perchennog yn cael 21 diwrnod i roi microsglodyn i’r gath, neu gall gael dirwy o hyd at £500.",
+      "sources": [
+        {
+          "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl3",
+      "block": 0,
+      "skill": "law",
+      "q": "Beth mae’n rhaid i chi ei gadw’n gyfredol ar ôl i’ch cath gael microsglodyn?",
+      "opts": [
+        "Eich manylion cyswllt ar gronfa ddata’r microsglodyn",
+        "Batri’r sglodyn",
+        "Trwydded bapur",
+        "Dim byd"
+      ],
+      "a": 0,
+      "why": "Dim ond os oes gan y gronfa ddata eich manylion presennol y mae sglodyn yn helpu.",
+      "sources": [
+        {
+          "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "Cymdeithas Milfeddygol Prydain: polisi microsglodion i gathod",
+          "url": "https://www.bva.co.uk/take-action/our-policies/cat-microchipping/"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl4",
+      "block": 0,
+      "skill": "law",
+      "q": "O dan Gyfraith Lucy yn Lloegr, pwy all werthu cath fach o dan chwe mis oed i chi?",
+      "opts": [
+        "Y bridiwr, neu gall canolfan achub ei hailgartrefu",
+        "Siop anifeiliaid anwes",
+        "Unrhyw ddeliwr",
+        "Trydydd parti ar-lein"
+      ],
+      "a": 0,
+      "why": "Mae gwerthu cŵn bach a chathod bach o dan chwe mis oed drwy drydydd parti wedi’i wahardd yn Lloegr ers 6 Ebrill 2020.",
+      "sources": [
+        {
+          "title": "GOV.UK: Cyfraith Lucy",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl5",
+      "block": 0,
+      "skill": "law",
+      "q": "Ers pryd mae gwerthu cathod bach ifanc drwy drydydd parti wedi’i wahardd yng Nghymru a’r Alban?",
+      "opts": [
+        "2021",
+        "2010",
+        "2025",
+        "Mae’n cael ei ganiatáu yno"
+      ],
+      "a": 0,
+      "why": "Cyflwynodd y ddwy eu fersiwn eu hunain o Gyfraith Lucy yn 2021.",
+      "sources": [
+        {
+          "title": "GOV.UK: Cyfraith Lucy",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl6",
+      "block": 0,
+      "skill": "law",
+      "q": "Yn Lloegr, beth mae’n rhaid i hysbyseb gwerthwr trwyddedig ei ddangos?",
+      "opts": [
+        "Rhif ei drwydded",
+        "Pwysau’r gath fach",
+        "Llofnod milfeddyg",
+        "Dim byd yn benodol"
+      ],
+      "a": 0,
+      "why": "Mae rhif trwydded yn gadael i chi wirio’r gwerthwr gyda’r cyngor.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl7",
+      "block": 0,
+      "skill": "law",
+      "nation": "wal",
+      "q": "Ydy hi’n orfodol i gathod gael microsglodyn yng Nghymru heddiw?",
+      "opts": [
+        "Nac ydy, ddim eto",
+        "Ydy, erbyn wyth wythnos",
+        "Ydy, i gathod sy’n mynd allan yn unig",
+        "I gathod pedigri yn unig"
+      ],
+      "a": 0,
+      "why": "Ddim eto: mae Llywodraeth Cymru wedi dweud y bydd yn ystyried hyn. Gwiriwch cyn i chi gael eich cath fach.",
+      "sources": [
+        {
+          "title": "Senedd: cwestiwn ysgrifenedig am ficrosglodion i gathod yng Nghymru",
+          "url": "https://record.senedd.wales/WrittenQuestion/98429"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl8",
+      "block": 0,
+      "skill": "law",
+      "nation": "sco",
+      "q": "Ydy hi’n orfodol i gathod gael microsglodyn yn yr Alban heddiw?",
+      "opts": [
+        "Nac ydy, er ei fod yn cael ei argymell yn gryf",
+        "Ydy, erbyn 20 wythnos",
+        "Ydy, erbyn wyth wythnos",
+        "Mewn dinasoedd yn unig"
+      ],
+      "a": 0,
+      "why": "Ddim ar adeg ysgrifennu, ond sglodyn yw’r ffordd orau o hyd o gael cath sydd ar goll adref. Gwiriwch am newidiadau.",
+      "sources": [
+        {
+          "title": "Senedd yr Alban: deiseb PE2145, microsglodion gorfodol i gathod",
+          "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs1",
+      "block": 1,
+      "skill": "law",
+      "q": "Beth yw’r gwiriad gorau un wrth brynu cath fach?",
+      "opts": [
+        "Ei gweld gyda’i mam, lle cafodd ei geni",
+        "Llun o’r rhieni",
+        "Tystysgrif pedigri",
+        "Pris isel"
+      ],
+      "a": 0,
+      "why": "Mae cwrdd â’r gath fach gyda’i mam gartref yn dweud y mwyaf wrthych chi am sut cafodd ei magu.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs2",
+      "block": 1,
+      "skill": "law",
+      "q": "Mae’r gwerthwr yn cynnig dod â’r gath fach i faes parcio. Beth mae hynny’n ei awgrymu?",
+      "opts": [
+        "Efallai nad ydyn nhw eisiau i chi weld lle cafodd ei bridio",
+        "Gwasanaeth da i gwsmeriaid",
+        "Bridiwr trwyddedig",
+        "Dim byd"
+      ],
+      "a": 0,
+      "why": "Ewch bob amser i’r cartref lle cafodd y gath fach ei geni.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs3",
+      "block": 1,
+      "skill": "law",
+      "q": "Mae gan werthwr gathod bach o sawl brid yn barod nawr. Beth allai hynny ei olygu?",
+      "opts": [
+        "Deliwr neu fferm cathod bach",
+        "Bridiwr profiadol iawn",
+        "Dim byd",
+        "Canolfan achub"
+      ],
+      "a": 0,
+      "why": "Mae sawl brid ar yr un pryd yn arwydd rhybudd.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs4",
+      "block": 1,
+      "skill": "law",
+      "q": "Pa mor hen ddylai cath fach fod pan fydd hi’n gadael ei mam?",
+      "opts": [
+        "O leiaf wyth wythnos",
+        "Pedair wythnos",
+        "Pum wythnos",
+        "Chwe wythnos"
+      ],
+      "a": 0,
+      "why": "Mae Cats Protection yn cynghori o leiaf wyth wythnos.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs5",
+      "block": 1,
+      "skill": "law",
+      "q": "Pam gall cath achub lawn dwf fod yn addas i rywun prysur sy’n berchen ar gath am y tro cyntaf?",
+      "opts": [
+        "Mae ei chymeriad yn hysbys, felly gall gael ei pharu â chi",
+        "Does dim angen gofal arni",
+        "Does ganddi ddim anghenion yn y nos",
+        "Fydd byth angen y milfeddyg arni"
+      ],
+      "a": 0,
+      "why": "Gall y ganolfan achub eich paru â chath sy’n addas i’ch bywyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs6",
+      "block": 1,
+      "skill": "law",
+      "q": "Rhybuddiodd y Pwyllgor Lles Anifeiliaid am fridio cathod am beth?",
+      "opts": [
+        "Golwg eithafol, fel wynebau fflat iawn neu glustiau wedi’u plygu",
+        "Iechyd da",
+        "Natur dawel",
+        "Cotiau byr"
+      ],
+      "a": 0,
+      "why": "Gall bridio am nodweddion eithafol achosi poen a phroblemau iechyd.",
+      "sources": [
+        {
+          "title": "Animal Welfare Committee: Opinion on the welfare implications of current and emergent feline breeding practices",
+          "url": "https://www.gov.uk/government/publications/opinion-on-cat-breeding-practices/opinion-on-the-welfare-implications-of-current-and-emergent-feline-breeding-practices"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs7",
+      "block": 1,
+      "skill": "law",
+      "q": "Mae gwerthwr yn gofyn am flaendal cyn i chi weld y gath fach. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Cerdded i ffwrdd",
+        "Ei dalu",
+        "Talu drwy drosglwyddiad banc",
+        "Talu hanner"
+      ],
+      "a": 0,
+      "why": "Peidiwch byth â thalu cyn i chi weld y gath fach wyneb yn wyneb.",
+      "sources": [
+        {
+          "title": "Cats Protection: prynu cath fach",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs8",
+      "block": 1,
+      "skill": "law",
+      "q": "Rheol gyffredinol: pryd mae dwy gath fach yn gwneud synnwyr?",
+      "opts": [
+        "Dwy o’r un dorllwyth sy’n dod ymlaen, os ydych chi allan yn gweithio",
+        "Bob amser",
+        "Byth",
+        "I gathod dan do yn unig"
+      ],
+      "a": 0,
+      "why": "Gall cathod o’r un dorllwyth gadw cwmni i’w gilydd. Mae’n well gan lawer o gathod llawn dwf fyw ar eu pen eu hunain.",
+      "sources": [
+        {
+          "title": "International Cat Care: cartrefi â sawl cath",
+          "url": "https://icatcare.org/articles/multi-cat-households"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch1",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Faint o brydau bwyd mae Blue Cross yn eu hawgrymu i gath fach rhwng 8 a 12 wythnos oed?",
+      "opts": [
+        "Pedwar y dydd",
+        "Un y dydd",
+        "Dau y dydd",
+        "Faint bynnag mae hi eisiau, unwaith yr wythnos"
+      ],
+      "a": 0,
+      "why": "Ychydig ac yn aml: pedwar pryd, yna tri, yna dau wrth iddi dyfu.",
+      "sources": [
+        {
+          "title": "Blue Cross: bwyd cathod bach",
+          "url": "https://www.bluecross.org.uk/advice/cat/food-and-weight/kitten-food"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch2",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Beth ddylai cath fach ei yfed?",
+      "opts": [
+        "Dŵr ffres",
+        "Llaeth buwch",
+        "Te",
+        "Dim: mae bwyd yn ddigon"
+      ],
+      "a": 0,
+      "why": "Mae llawer o gathod yn methu treulio’r lactos mewn llaeth buwch.",
+      "sources": [
+        {
+          "title": "Cats Protection: ydy cathod yn anoddefgar i lactos?",
+          "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch3",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Pa flodau na ddylai byth fod mewn cartref gyda chath?",
+      "opts": [
+        "Lilïau",
+        "Rhosod",
+        "Blodau haul",
+        "Llygaid y dydd"
+      ],
+      "a": 0,
+      "why": "Gall pob rhan o lili, gan gynnwys y paill a’r dŵr yn y fâs, achosi methiant yr arennau.",
+      "sources": [
+        {
+          "title": "International Cat Care: gwenwyn lilïau",
+          "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch4",
+      "block": 2,
+      "skill": "health",
+      "q": "Pa un o’r rhain all ladd cath?",
+      "opts": [
+        "Triniaeth chwain i gŵn ar y croen sy’n cynnwys permethrin",
+        "Triniaeth chwain i gathod gan eich milfeddyg",
+        "Glaswellt cath",
+        "Dŵr ffres"
+      ],
+      "a": 0,
+      "why": "Peidiwch byth â defnyddio cynhyrchion chwain cŵn ar gathod.",
+      "sources": [
+        {
+          "title": "PDSA: gwenwyn permethrin mewn cathod",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch5",
+      "block": 2,
+      "skill": "health",
+      "q": "Pryd mae cath fach fel arfer yn cael ei brechiadau cyntaf?",
+      "opts": [
+        "Tua wyth i naw wythnos oed",
+        "Yn flwydd oed",
+        "Pan gaiff ei geni",
+        "Byth, os yw’n byw dan do"
+      ],
+      "a": 0,
+      "why": "Gydag ail ddos dair i bedair wythnos wedyn.",
+      "sources": [
+        {
+          "title": "PDSA: brechlynnau i gathod",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-vaccines"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch6",
+      "block": 2,
+      "skill": "health",
+      "q": "Pryd mae Cats Protection yn argymell ysbaddu?",
+      "opts": [
+        "Tua phedwar mis oed",
+        "Yn ddwy oed",
+        "Dim ond os yw’n mynd allan",
+        "Ar ôl ei thorllwyth cyntaf"
+      ],
+      "a": 0,
+      "why": "Mae ysbaddu tua phedwar mis oed yn atal torllwythi nad oes neb eu heisiau.",
+      "sources": [
+        {
+          "title": "Cats Protection: ysbaddu eich cath",
+          "url": "https://www.cats.org.uk/neutering-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch7",
+      "block": 2,
+      "skill": "health",
+      "q": "Oes angen triniaeth chwain a llyngyr ar gathod sy’n byw dan do?",
+      "opts": [
+        "Oes: gofynnwch i’ch milfeddyg beth a pha mor aml",
+        "Nac oes, byth",
+        "Dim ond unwaith yn eu bywyd",
+        "Dim ond os ydyn nhw’n cwrdd â chŵn"
+      ],
+      "a": 0,
+      "why": "Gall cathod dan do gael chwain a llyngyr o hyd.",
+      "sources": [
+        {
+          "title": "Cats Protection: oes angen triniaeth chwain a llyngyr ar gathod dan do?",
+          "url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch8",
+      "block": 2,
+      "skill": "health",
+      "q": "Mae eich cath fach yn straenio yn ei hambwrdd tŷ bach ond does dim yn dod allan. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Ffonio’r milfeddyg nawr",
+        "Aros diwrnod neu ddau",
+        "Newid y sbwriel",
+        "Rhoi llaeth iddi"
+      ],
+      "a": 0,
+      "why": "Gall straenio heb basio dim fod yn argyfwng.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb1",
+      "block": 3,
+      "skill": "play",
+      "q": "Beth yw’r ffordd orau o chwarae gyda chath fach?",
+      "opts": [
+        "Tegan gwialen, wedi’i symud fel ysglyfaeth",
+        "Eich dwylo",
+        "Eich traed o dan y dillad gwely",
+        "Chwarae garw"
+      ],
+      "a": 0,
+      "why": "Mae tegan gwialen yn cadw dwylo allan o’r chwarae, felly dydy hi ddim yn dysgu neidio ar bobl.",
+      "sources": [
+        {
+          "title": "International Cat Care: chwarae gyda’ch cath",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb2",
+      "block": 3,
+      "skill": "play",
+      "q": "Sut dylai sesiwn chwarae orffen?",
+      "opts": [
+        "Gyda dal, yna bwyd",
+        "Ar ganol yr helfa",
+        "Gyda dot laser",
+        "Drwy weiddi"
+      ],
+      "a": 0,
+      "why": "Hela, dal, bwyta: mae’r gath fach yn gorffen yn fodlon.",
+      "sources": [
+        {
+          "title": "International Cat Care: chwarae gyda’ch cath",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb3",
+      "block": 3,
+      "skill": "play",
+      "q": "Mae eich cath fach yn crafu’r soffa. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Ei harwain at ei phostyn gyda thegan, a’i chanmol yno",
+        "Chwistrellu dŵr arni",
+        "Gweiddi",
+        "Tynnu ei hewinedd"
+      ],
+      "a": 0,
+      "why": "Mae crafu’n normal: ailgyfeiriwch hi, peidiwch byth â’i chosbi.",
+      "sources": [
+        {
+          "title": "International Cat Care: gwneud eich cartref yn addas i gath",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb4",
+      "block": 3,
+      "skill": "health",
+      "q": "Mae cynffon eich cath fach yn chwipio wrth i chi ei mwytho. Beth mae hynny’n ei olygu?",
+      "opts": [
+        "Stopiwch: mae hi wedi cael digon",
+        "Mae hi eisiau mwy",
+        "Mae hi’n hapus",
+        "Mae hi’n oer"
+      ],
+      "a": 0,
+      "why": "Mae cynffon sy’n chwipio yn arwydd i roi lle iddi.",
+      "sources": [
+        {
+          "title": "International Cat Care: llyfryn cathod bach (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb5",
+      "block": 3,
+      "skill": "health",
+      "q": "Beth mae amrantiad araf gan gath fel arfer yn ei olygu?",
+      "opts": [
+        "Mae hi’n teimlo’n gartrefol gyda chi",
+        "Mae hi’n flin",
+        "Mae hi’n sâl",
+        "Mae eisiau bwyd arni"
+      ],
+      "a": 0,
+      "why": "Gallwch chi amrantu’n araf yn ôl.",
+      "sources": [
+        {
+          "title": "International Cat Care: llyfryn cathod bach (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb6",
+      "block": 3,
+      "skill": "sleep",
+      "q": "Mae eich cath fach newydd yn cuddio o dan y gwely. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Ei gadael, gyda bwyd, dŵr a hambwrdd gerllaw, a gadael iddi ddod allan",
+        "Ei thynnu allan am gwtsh",
+        "Ei chau mewn ystafell arall",
+        "Gwneud sŵn i’w denu allan"
+      ],
+      "a": 0,
+      "why": "Mae cuddio’n helpu cath i ymdopi. Bydd hi’n dod allan pan fydd hi’n teimlo’n ddiogel.",
+      "sources": [
+        {
+          "title": "Cats Protection: dod â chath fach newydd adref",
+          "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb7",
+      "block": 3,
+      "skill": "health",
+      "q": "Pryd mae cathod bach fwyaf agored i bobl newydd a chael eu trafod?",
+      "opts": [
+        "Tua dwy i saith wythnos oed",
+        "Chwech i ddeuddeg mis",
+        "Ar ôl blwyddyn",
+        "Dim ond pan fyddan nhw’n llawn dwf"
+      ],
+      "a": 0,
+      "why": "Dyma pam mae trafod gofalus cyn i chi fynd â hi adref yn bwysig.",
+      "sources": [
+        {
+          "title": "Cats Protection: cymdeithasoli cathod bach",
+          "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb8",
+      "block": 3,
+      "skill": "play",
+      "q": "Sut dylech chi gyflwyno cath fach i gi am y tro cyntaf?",
+      "opts": [
+        "Yn araf, y tu ôl i giât babi, gyda llwybr dianc uchel",
+        "Eu rhoi trwyn wrth drwyn",
+        "Eu gadael ar eu pen eu hunain gyda’i gilydd",
+        "Dal y gath fach yn dynn ger y ci"
+      ],
+      "a": 0,
+      "why": "Ystafelloedd ar wahân a chyfnewid arogl yn gyntaf, yna cyfarfodydd byr dan oruchwyliaeth.",
+      "sources": [
+        {
+          "title": "Cats Protection: cyflwyno cath newydd i’ch ci",
+          "url": "https://www.cats.org.uk/cats-blog/introducing-new-cat-to-your-dog"
+        },
+        {
+          "title": "International Cat Care: cyflwyno cathod a chŵn",
+          "url": "https://icatcare.org/articles/introducing-cats-and-dogs"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

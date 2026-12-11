@@ -1,0 +1,104 @@
+{
+  "type": "cat-types",
+  "version": 1,
+  "about": "Which cat suits you? (cats flag): five questions; each answer adds a note (empty for none) to the result. Notes are guidance, not a score. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "home",
+      "q": "Ble rydych chi’n byw?",
+      "opts": [
+        {
+          "text": "Fflat heb ffordd ddiogel allan",
+          "note": "Gall bywyd dan do fod yn addas i rai cathod, yn aml cath lawn dwf dawel. Cynlluniwch leoedd i ddringo, crafu, cuddio a chwarae."
+        },
+        {
+          "text": "Tŷ gydag ardd, i ffwrdd o ffyrdd prysur",
+          "note": "Gall mynd allan fod yn addas i gath hyderus unwaith y bydd wedi’i brechu, ei hysbaddu ac wedi cael microsglodyn. Cadwch hi i mewn yn y nos."
+        },
+        {
+          "text": "Ger ffordd brysur",
+          "note": "Mae ffyrdd yn risg i gathod. Meddyliwch am fywyd dan do neu ardd ddiogel."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "time",
+      "q": "Ar ddiwrnod gwaith, am faint fyddai’r gath ar ei phen ei hun?",
+      "opts": [
+        {
+          "text": "Anaml am fwy nag ychydig oriau",
+          "note": "Da i gath fach, sydd angen prydau bach yn aml."
+        },
+        {
+          "text": "Y rhan fwyaf o’r dydd",
+          "note": "Mae angen tua phedwar pryd y dydd ar gath fach ifanc. Rheol gyffredinol: efallai y byddai cath lawn dwf, neu ddwy o’r un dorllwyth sy’n dod ymlaen, yn fwy addas i chi."
+        },
+        {
+          "text": "I ffwrdd yn aml am ddyddiau neu nosweithiau",
+          "note": "Trefnwch rywun i warchod neu gathdy yn gyntaf. Efallai y bydd cath lawn dwf sydd wedi setlo’n ymdopi’n well na chath fach."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pets",
+      "q": "Anifeiliaid anwes eraill gartref?",
+      "opts": [
+        {
+          "text": "Dim",
+          "note": ""
+        },
+        {
+          "text": "Ci",
+          "note": "Dewiswch gath y gwyddys ei bod wedi ymlacio gyda chŵn, a’u cyflwyno i’w gilydd yn araf."
+        },
+        {
+          "text": "Cath arall",
+          "note": "Mae’n well gan lawer o gathod fyw ar eu pen eu hunain. Gofynnwch am gath sydd wedi byw’n hapus gydag eraill, a chynlluniwch hambyrddau, bowlenni a gwelyau ar wahân."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Plant ifanc gartref?",
+      "opts": [
+        {
+          "text": "Nac oes",
+          "note": ""
+        },
+        {
+          "text": "Oes",
+          "note": "Mae cath lawn dwf hyderus a goddefgar yn aml yn fwy addas na chath fach fach iawn. Dysgwch blant i adael i’r gath ddod atyn nhw."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Ydych chi wedi cael cath o’r blaen?",
+      "opts": [
+        {
+          "text": "Ydw",
+          "note": ""
+        },
+        {
+          "text": "Nac ydw, hon yw fy un gyntaf",
+          "note": "Gall canolfan achub eich paru â chath sy’n addas i rywun sy’n berchen ar gath am y tro cyntaf."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

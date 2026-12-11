@@ -1,0 +1,128 @@
+{
+  "type": "cat-hazards",
+  "version": 1,
+  "about": "Kitten course (cats flag): spot the hazards in a room. hz marks a hazard (six of them); x and y place it (per cent). Draft: needs vet review.",
+  "items": [
+    {
+      "id": "lilies",
+      "label": "Lilïau mewn fâs",
+      "hz": true,
+      "x": 3,
+      "y": 4,
+      "why": "Mae pob rhan o lili’n wenwynig iawn i gathod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "post",
+      "label": "Postyn crafu",
+      "hz": false,
+      "x": 35.5,
+      "y": 6,
+      "why": "Rhywle mae’n cael crafu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "label": "Ffenest llofft ar agor",
+      "hz": true,
+      "x": 68,
+      "y": 4,
+      "why": "Gall cathod bach syrthio neu wasgu allan. Cadwch hi ar gau neu rhowch rwyll arni.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pills",
+      "label": "Paracetamol ar y cownter",
+      "hz": true,
+      "x": 3,
+      "y": 29,
+      "why": "Mae paracetamol yn wenwynig iawn i gathod, ac mae cathod bach yn dringo. Cadwch bob meddyginiaeth dan glo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grass",
+      "label": "Glaswellt cathod",
+      "hz": false,
+      "x": 35.5,
+      "y": 31,
+      "why": "Diogel i’w gnoi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "label": "Triniaeth chwain i gŵn (spot-on)",
+      "hz": true,
+      "x": 68,
+      "y": 29,
+      "why": "Gall cynhyrchion sy’n cynnwys permethrin ladd cathod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ties",
+      "label": "Bandiau gwallt a llinyn",
+      "hz": true,
+      "x": 3,
+      "y": 54,
+      "why": "Gallan nhw gael eu llyncu a chau’r perfedd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "box",
+      "label": "Bocs cardbord",
+      "hz": false,
+      "x": 35.5,
+      "y": 56,
+      "why": "Lle da i guddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "washer",
+      "label": "Drws y peiriant golchi ar agor",
+      "hz": true,
+      "x": 68,
+      "y": 54,
+      "why": "Rheol gyffredinol: edrychwch yn y drwm cyn pob golchiad. Mae cathod yn hoffi mannau cynnes, tywyll.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "water",
+      "label": "Bowlen ddŵr",
+      "hz": false,
+      "x": 3,
+      "y": 80,
+      "why": "Dŵr ffres, i ffwrdd o’r bwyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tray",
+      "label": "Hambwrdd tŷ bach mewn cornel dawel",
+      "hz": false,
+      "x": 35.5,
+      "y": 80,
+      "why": "Y math iawn o le.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

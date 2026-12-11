@@ -1,0 +1,720 @@
+{
+  "type": "cat-games",
+  "version": 1,
+  "about": "Kitten games (cats flag): the litter tray game, Scratch here not there, the wand toy game and Reading your cat. Each has steps; a step is a scene (pose, mood, caption c) with a question and options (good marks the right one), or kind spot (tap all good places). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "litter",
+      "title": "Gêm yr hambwrdd tŷ bach",
+      "intro": "Rhowch yr hambyrddau yn eu lle, yna cadwch nhw’n lân.",
+      "end": "Lleoedd tawel i ffwrdd o fwyd, codi’r baw bob dydd, newid pethau’n araf, a dim dweud y drefn.",
+      "sources": [
+        {
+          "title": "Cats Protection: To pee or not to pee (hambyrddau tŷ bach)",
+          "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+        },
+        {
+          "title": "RSPCA: sbwriel cath a hambyrddau tŷ bach",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+        },
+        {
+          "title": "Battersea: hambyrddau tŷ bach cathod",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+        }
+      ],
+      "steps": [
+        {
+          "id": "place",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Cartref newydd gyda dau lawr ac un gath fach.",
+          "q": "Tapiwch y ddau le gorau i hambyrddau tŷ bach, yna gwiriwch.",
+          "kind": "spot",
+          "spots": [
+            {
+              "text": "Cornel dawel yn yr ystafell sbâr",
+              "good": true,
+              "why": "Preifat ac i ffwrdd o fwyd.",
+              "x": 3,
+              "y": 6
+            },
+            {
+              "text": "Wrth ymyl y powlenni bwyd",
+              "good": false,
+              "why": "Dydy cathod ddim yn hoffi mynd i’r tŷ bach yn agos at ble maen nhw’n bwyta.",
+              "x": 52,
+              "y": 6
+            },
+            {
+              "text": "Wrth y drws ffrynt",
+              "good": false,
+              "why": "Prysur a swnllyd.",
+              "x": 3,
+              "y": 40
+            },
+            {
+              "text": "Wrth ymyl y peiriant golchi",
+              "good": false,
+              "why": "Gall sŵn sydyn droi cath fach yn erbyn yr hambwrdd.",
+              "x": 52,
+              "y": 40
+            },
+            {
+              "text": "Landin tawel i fyny’r grisiau",
+              "good": true,
+              "why": "Rheol gyffredinol: un hambwrdd i bob cath ac un arall, ar loriau gwahanol.",
+              "x": 3,
+              "y": 74
+            },
+            {
+              "text": "Canol y gegin",
+              "good": false,
+              "why": "Prysur, ac yn agos at fwyd.",
+              "x": 52,
+              "y": 74
+            }
+          ],
+          "opts": [],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "scoop",
+          "pose": "sit",
+          "mood": "sideways",
+          "c": "Bore. Mae’r hambwrdd wedi’i ddefnyddio dros nos.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Codi’r baw nawr",
+              "good": true,
+              "why": "O leiaf unwaith y dydd. Efallai y bydd cathod yn osgoi hambwrdd brwnt."
+            },
+            {
+              "text": "Ei adael tan y penwythnos",
+              "good": false,
+              "why": "Gall hambwrdd brwnt wneud i gath fach fynd i rywle arall."
+            },
+            {
+              "text": "Arllwys sbwriel ffres ar ei ben",
+              "good": false,
+              "why": "Mae’r baw yn dal yno oddi tano."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wash",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Amser glanhau’r hambwrdd cyfan.",
+          "q": "Beth ydych chi’n ei ddefnyddio?",
+          "opts": [
+            {
+              "text": "Dŵr poeth a glanhawr ysgafn heb arogl, yna ei sychu",
+              "good": true,
+              "why": "Rheol gyffredinol: gall arogleuon cryf droi cath yn erbyn yr hambwrdd, ac mae rhai diheintyddion yn niweidiol i gathod."
+            },
+            {
+              "text": "Cannydd a ffresnydd aer cryf",
+              "good": false,
+              "why": "Gall arogleuon cryf droi cath yn erbyn ei hambwrdd."
+            },
+            {
+              "text": "Dim: does byth angen ei olchi",
+              "good": false,
+              "why": "Golchwch ef yn rheolaidd yn ogystal â chodi’r baw."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "change",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "Rydych chi eisiau rhoi cynnig ar sbwriel gwahanol.",
+          "q": "Sut ydych chi’n ei newid?",
+          "opts": [
+            {
+              "text": "Cymysgu’r sbwriel newydd i mewn ychydig ar y tro, dros sawl diwrnod",
+              "good": true,
+              "why": "Rheol gyffredinol: gall newidiadau sydyn droi cath yn erbyn ei hambwrdd."
+            },
+            {
+              "text": "Newid y cyfan ar unwaith",
+              "good": false,
+              "why": "Mae rhai cathod yn stopio defnyddio’r hambwrdd ar ôl newid sydyn."
+            },
+            {
+              "text": "Dewis un ag arogl cryf",
+              "good": false,
+              "why": "Mae’n well gan lawer o gathod sbwriel heb arogl."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "accident",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "Mae’r gath fach wedi gwneud pi-pi ar fat y bath.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Ei lanhau’n dda, gwirio’r hambwrdd, a mynd at y milfeddyg os yw’n digwydd eto",
+              "good": true,
+              "why": "Gall damweiniau fod yn arwydd o straen neu salwch."
+            },
+            {
+              "text": "Dweud y drefn wrthi a dangos y pwll iddi",
+              "good": false,
+              "why": "Mae cosb yn codi ofn ar gath fach, a gall wneud damweiniau’n fwy tebygol."
+            },
+            {
+              "text": "Symud yr hambwrdd wrth ymyl ei bwyd",
+              "good": false,
+              "why": "Mae’n well gan gathod gael eu hambwrdd i ffwrdd o fwyd."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratch",
+      "title": "Crafu yma, nid fan’na",
+      "intro": "Mae crafu’n normal. Eich gwaith chi yw dangos ble.",
+      "end": "Ailgyfeiriwch yn dawel at bostyn mae hi’n ei hoffi, rhowch byst lle mae hi eisoes yn crafu, a’i chanmol yno. Peidiwch byth â chosbi crafu.",
+      "sources": [
+        {
+          "title": "International Cat Care: gwneud eich cartref yn addas i gath",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        },
+        {
+          "title": "International Cat Care: chwarae gyda’ch cath",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "sofa",
+          "pose": "scratch",
+          "mood": "happy",
+          "c": "Mae’r gath fach yn dechrau crafu braich y soffa.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Tynnu tegan gwialen draw at ei phostyn, a’i chanmol pan fydd hi’n crafu yno",
+              "good": true,
+              "why": "Ailgyfeirio, yna gwobrwyo."
+            },
+            {
+              "text": "Gweiddi ‘na’",
+              "good": false,
+              "why": "Mae gweiddi’n codi ofn ar gath fach a dydy e ddim yn ei dysgu ble i grafu."
+            },
+            {
+              "text": "Chwistrellu dŵr arni",
+              "good": false,
+              "why": "Gall cosb niweidio’r berthynas rhyngoch chi a gwneud iddi grafu pan fyddwch chi allan."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "post",
+          "pose": "scratch",
+          "mood": "content",
+          "c": "Mae hi’n crafu ei phostyn ei hun.",
+          "q": "Beth nawr?",
+          "opts": [
+            {
+              "text": "Ei chanmol a rhoi trît",
+              "good": true,
+              "why": "Gwobrwywch y crafu rydych chi ei eisiau."
+            },
+            {
+              "text": "Symud y postyn i ystafell arall",
+              "good": false,
+              "why": "Mae pyst yn gweithio orau lle mae’r gath fach eisoes yn hoffi crafu."
+            },
+            {
+              "text": "Dim: dylai hi wybod erbyn hyn",
+              "good": false,
+              "why": "Mae gwobr yn helpu’r arfer i aros."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "curtain",
+          "pose": "stand",
+          "mood": "hyper",
+          "c": "Mae hi’n dringo’r llenni wrth y ffenest.",
+          "q": "Beth sy’n helpu?",
+          "opts": [
+            {
+              "text": "Rhoi coeden gath dal neu bostyn wrth y ffenest honno",
+              "good": true,
+              "why": "Mae hi eisiau uchder a golygfa. Rhowch le gwell iddi ddringo."
+            },
+            {
+              "text": "Ei thynnu i ffwrdd gerfydd croen ei gwar",
+              "good": false,
+              "why": "Mae trafod garw yn codi ofn ar gath fach."
+            },
+            {
+              "text": "Ei chau allan o’r ystafell am byth",
+              "good": false,
+              "why": "Rhowch yr hyn sydd ei angen arni yn lle hynny."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "mat",
+          "pose": "crouch",
+          "mood": "happy",
+          "c": "Mae hi wrth ei bodd yn crafu’r mat drws, yn gorwedd yn fflat.",
+          "q": "Beth sy’n helpu?",
+          "opts": [
+            {
+              "text": "Rhoi crafwr cardbord fflat yno",
+              "good": true,
+              "why": "Mae’n well gan rai cathod grafu arwynebau fflat."
+            },
+            {
+              "text": "Mynd â’r mat i ffwrdd, a dim byd arall",
+              "good": false,
+              "why": "Mae’r angen i grafu yno o hyd."
+            },
+            {
+              "text": "Torri ei hewinedd yn fyr iawn bob dydd",
+              "good": false,
+              "why": "Mae crafu’n ymwneud â mwy nag ewinedd: ymestyn ac arogl hefyd."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "declaw",
+          "pose": "sit",
+          "mood": "content",
+          "c": "Mae ffrind yn dweud y dylech chi gael tynnu ei hewinedd.",
+          "q": "Ydy hynny’n bosibl?",
+          "opts": [
+            {
+              "text": "Nac ydy: llawdriniaeth yw hi sy’n tynnu rhan o bob bys troed, a dydy hi ddim yn cael ei chaniatáu yn y DU ac eithrio am resymau meddygol",
+              "good": true,
+              "why": "Mae crafu’n ymddygiad normal. Rhowch y lleoedd iawn iddi wneud hynny."
+            },
+            {
+              "text": "Ydy, mae’n stopio’r crafu",
+              "good": false,
+              "why": "Mae tynnu ewinedd yn llawdriniaeth boenus a dydy hi ddim yn cael ei chaniatáu yn y DU ac eithrio am resymau meddygol."
+            },
+            {
+              "text": "I gathod dan do yn unig",
+              "good": false,
+              "why": "Dydy hi ddim yn cael ei chaniatáu er hwylustod, dan do nac yn yr awyr agored."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wand",
+      "title": "Gêm y tegan gwialen",
+      "intro": "Sesiwn chwarae fel mae heliwr yn ei hoffi: hela, dal, bwyta, ymolchi, cysgu.",
+      "end": "Symudwch y tegan fel ysglyfaeth, gadewch iddi neidio a dal, yna rhowch fwyd. Mae hi’n ymolchi ac yn cysgu. Cadwch y tegan ac unrhyw gortyn i ffwrdd ar ôl chwarae.",
+      "sources": [
+        {
+          "title": "International Cat Care: chwarae gyda’ch cath",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        },
+        {
+          "title": "Battersea: chwarae gyda’ch cath",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/playing-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "hunt",
+          "pose": "crouch",
+          "mood": "dilated",
+          "c": "Amser chwarae. Mae’r gath fach yn gwylio’r tegan.",
+          "q": "Sut ydych chi’n symud y tegan gwialen?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Fel llygoden: ei lithro i ffwrdd a thu ôl i gadair",
+              "good": true,
+              "why": "Mae ysglyfaeth yn symud i ffwrdd oddi wrth gath, nid tuag ati."
+            },
+            {
+              "text": "Ei hongian o flaen ei hwyneb",
+              "good": false,
+              "why": "Dydy ysglyfaeth byth yn rhedeg at gath. Efallai y bydd hi’n colli diddordeb."
+            },
+            {
+              "text": "Siglo’ch bysedd yn lle hynny",
+              "good": false,
+              "why": "Dydy dwylo ddim yn deganau: efallai y bydd hi’n dysgu neidio ar bobl."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "chase",
+          "pose": "lash",
+          "mood": "dilated",
+          "c": "Mae hi’n cwrcwd. Mae ei phen ôl yn siglo. Mae ei chynffon yn plycio.",
+          "q": "Beth nesaf?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Gadael i’r tegan wibio i ffwrdd, yna oedi fel ei bod yn gallu neidio",
+              "good": true,
+              "why": "Mae saib yn rhoi cyfle iddi neidio."
+            },
+            {
+              "text": "Ei gadw’n symud yn gyflym, heb stopio",
+              "good": false,
+              "why": "Mae angen cyfle arni i’w ddal."
+            },
+            {
+              "text": "Stopio a’i gadw i ffwrdd",
+              "good": false,
+              "why": "Mae hi newydd ddechrau arni."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "catch",
+          "pose": "pounce",
+          "mood": "hyper",
+          "c": "Mae hi’n neidio!",
+          "q": "Beth nawr?",
+          "stage": "catch",
+          "opts": [
+            {
+              "text": "Gadael iddi ddal y tegan a’i frathu",
+              "good": true,
+              "why": "Y dal sy’n gwneud y gêm yn foddhaol."
+            },
+            {
+              "text": "Ei chwipio i ffwrdd ar unwaith",
+              "good": false,
+              "why": "Mae peidio byth â dal yn rhwystredig."
+            },
+            {
+              "text": "Newid i ddot laser",
+              "good": false,
+              "why": "Does dim i’w ddal gyda laser."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eat",
+          "pose": "eat",
+          "mood": "content",
+          "c": "Mae hi’n cario’r tegan i ffwrdd yn falch.",
+          "q": "Beth nesaf?",
+          "stage": "eat",
+          "opts": [
+            {
+              "text": "Rhoi ei phryd bwyd, neu ychydig o drîts, nawr",
+              "good": true,
+              "why": "Hela, dal, bwyta: mae’r helfa’n gorffen gyda bwyd."
+            },
+            {
+              "text": "Dechrau helfa hir arall",
+              "good": false,
+              "why": "Mae sesiynau byr yn siwtio cathod. Gorffennwch gyda dal a phryd o fwyd."
+            },
+            {
+              "text": "Dim byd",
+              "good": false,
+              "why": "Mae bwyd ar ôl y dal yn cwblhau’r helfa."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "groom",
+          "pose": "groom",
+          "mood": "content",
+          "c": "Ar ôl bwyta, mae hi’n golchi ei hwyneb.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "stage": "groom",
+          "opts": [
+            {
+              "text": "Ei gadael i ymolchi mewn heddwch",
+              "good": true,
+              "why": "Mae ymolchi ar ôl bwyta yn rhan o’r cylch."
+            },
+            {
+              "text": "Ei chodi am gwtsh",
+              "good": false,
+              "why": "Gadewch iddi orffen. Bydd hi’n dod atoch chi."
+            },
+            {
+              "text": "Dechrau ei brwsio",
+              "good": false,
+              "why": "Wedyn. Gadewch iddi ymolchi nawr."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sleep",
+          "pose": "lie",
+          "mood": "asleep",
+          "c": "Mae hi’n cyrlio yn ei gwely.",
+          "q": "A nawr?",
+          "stage": "sleep",
+          "opts": [
+            {
+              "text": "Gadael iddi gysgu, a chadw’r tegan i ffwrdd",
+              "good": true,
+              "why": "Hela, dal, bwyta, ymolchi, cysgu. Cadwch deganau â chortyn i ffwrdd fel nad oes modd eu llyncu."
+            },
+            {
+              "text": "Ei deffro am gêm arall",
+              "good": false,
+              "why": "Mae cathod bach angen llawer o gwsg."
+            },
+            {
+              "text": "Gadael y tegan gwialen allan iddi",
+              "good": false,
+              "why": "Dylid cadw teganau â chortyn i ffwrdd ar ôl chwarae."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "read",
+      "title": "Deall eich cath",
+      "intro": "Chwe golygfa fer. Beth mae eich cath fach yn ei ddweud wrthych chi?",
+      "end": "Mae amrantu’n araf a chynffon i fyny yn gyfeillgar. Mae clustiau fflat, cwrcwd, cynffon wedi chwyddo neu gynffon sy’n chwipio yn golygu: rhowch le i mi.",
+      "sources": [
+        {
+          "title": "International Cat Care: llyfryn cathod bach (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "steps": [
+        {
+          "id": "blink",
+          "pose": "loaf",
+          "mood": "slowblink",
+          "c": "Mae eich cath fach yn gorwedd ar y soffa, ei phawennau wedi’u plygu oddi tani. Mae hi’n edrych arnoch chi ac yn cau ei llygaid yn araf.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Mae hi’n teimlo’n gartrefol ac yn ddiogel gyda chi",
+              "good": true,
+              "why": "Rhowch gynnig ar amrantu’n araf yn ôl."
+            },
+            {
+              "text": "Mae hi wedi blino arnoch chi",
+              "good": false,
+              "why": "Mae amrantiad araf yn arwydd cyfeillgar."
+            },
+            {
+              "text": "Mae hi’n sâl",
+              "good": false,
+              "why": "Ddim ar ei ben ei hun: dyma gath sydd wedi ymlacio."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tailup",
+          "pose": "tailup",
+          "mood": "happy",
+          "c": "Mae hi’n trotian tuag atoch chi gyda’i chynffon yn syth i fyny.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Helô cyfeillgar",
+              "good": true,
+              "why": "Cyfarchiad yw cynffon i fyny."
+            },
+            {
+              "text": "Mae hi ar fin ymosod",
+              "good": false,
+              "why": "Mae cynffon i fyny yn gyfeillgar."
+            },
+            {
+              "text": "Mae ofn arni",
+              "good": false,
+              "why": "Mae cath sydd ag ofn yn cadw ei chynffon yn isel neu wedi’i phlygu oddi tani."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "crouch",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "Mae ymwelydd yn cyrraedd. Mae’r gath fach yn cwrcwd yn isel gyda’i chlustiau’n fflat.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Mae ofn arni: gadewch iddi guddio",
+              "good": true,
+              "why": "Rhowch le iddi a rhywle i fynd."
+            },
+            {
+              "text": "Mae hi eisiau chwarae",
+              "good": false,
+              "why": "Ofn yw cwrcwd gyda chlustiau fflat."
+            },
+            {
+              "text": "Mae hi eisiau cwtsh",
+              "good": false,
+              "why": "Mae hi eisiau lle."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "puffed",
+          "pose": "puffed",
+          "mood": "hiss",
+          "c": "Mae ci’n cyfarth y tu allan. Mae ei chynffon yn chwyddo a’i chefn yn crymu.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Mae ofn mawr arni: rhowch le iddi a pheidiwch â’i chyffwrdd",
+              "good": true,
+              "why": "Gall cath sydd ag ofn daro allan os caiff ei thrafod."
+            },
+            {
+              "text": "Mae hi wedi cyffroi",
+              "good": false,
+              "why": "Ofn yw hyn."
+            },
+            {
+              "text": "Ei chodi i’w thawelu",
+              "good": false,
+              "why": "Efallai y bydd hi’n crafu neu’n brathu. Gadewch iddi dawelu ar ei phen ei hun."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lash",
+          "pose": "lash",
+          "mood": "stiff",
+          "c": "Rydych chi’n ei mwytho. Mae ei chynffon yn dechrau chwipio o ochr i ochr.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Mae hi wedi cael digon: stopiwch ei mwytho",
+              "good": true,
+              "why": "Stopiwch nawr, cyn iddi gnoi."
+            },
+            {
+              "text": "Ei mwytho’n gyflymach",
+              "good": false,
+              "why": "Mae hi’n dweud wrthych chi am stopio."
+            },
+            {
+              "text": "Mae hi’n canu grwndi, felly mae popeth yn iawn",
+              "good": false,
+              "why": "Gwyliwch y gynffon: mae’n dweud stop."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "belly",
+          "pose": "lie",
+          "mood": "content",
+          "c": "Mae hi’n rholio drosodd ac yn dangos ei bol.",
+          "q": "Beth mae hi’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "Mae hi’n teimlo’n ddiogel, ond mae’n debyg nad yw hi eisiau i chi rwbio’i bol",
+              "good": true,
+              "why": "Rheol gyffredinol: dydy’r rhan fwyaf o gathod ddim yn hoffi i rywun gyffwrdd â’u bol, hyd yn oed pan fyddan nhw’n ei ddangos."
+            },
+            {
+              "text": "Rhwbio’i bol",
+              "good": false,
+              "why": "Mae llawer o gathod yn cydio ac yn cicio pan fydd rhywun yn cyffwrdd â’u bol."
+            },
+            {
+              "text": "Mae hi’n sâl",
+              "good": false,
+              "why": "Ddim ar ei ben ei hun: dyma gath sydd wedi ymlacio."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

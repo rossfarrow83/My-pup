@@ -12,7 +12,8 @@
         "l1",
         "l2",
         "l3",
-        "trial"
+        "trial",
+        "ctype"
       ],
       "note": "Arhosfan 1 (y paru bridiau a gwersi 1 a 2), y daith gyntaf i’r tŷ bach, gwers 3 a’r treial cyflym (mae treial yn golygu’r treial cyflym; mae’r treial byw y tu ôl i’r giât fyw).",
       "status": "draft",
@@ -52,7 +53,11 @@
         "mc",
         "hz",
         "rd",
-        "cert"
+        "cert",
+        "cat-litter",
+        "cat-scratch",
+        "cat-wand",
+        "cat-read"
       ],
       "note": "Popeth arall: y gwersi eraill, y gemau, y treial byw, cwestiynau ymarfer, y prawf tair rhan a’r dystysgrif (mae angen tocyn bob amser ar gyfer y dystysgrif).",
       "status": "draft",

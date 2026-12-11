@@ -1,0 +1,367 @@
+{
+  "type": "cat-check-questions",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): two check questions per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Kitten remembers). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Am faint mae cathod yn aml yn byw?",
+      "opts": [
+        "Hyd at ganol eu harddegau, rhai dros 20",
+        "Tua phum mlynedd",
+        "Tua wyth mlynedd"
+      ],
+      "a": 0,
+      "why": "Mae PDSA yn cyfrif 12 i 14 mlynedd ar gyfartaledd, ac mae rhai cathod yn byw dros 20.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Beth sydd ddim wedi’i gynnwys yng nghost isaf cath gan PDSA?",
+      "opts": [
+        "Salwch, damweiniau ac argyfyngau",
+        "Bwyd",
+        "Sbwriel cath"
+      ],
+      "a": 0,
+      "why": "Dim ond y pethau sylfaenol y mae’r isafswm yn eu cynnwys. Mae triniaeth milfeddyg am salwch neu ddamweiniau’n ychwanegol, felly cynlluniwch am yswiriant neu gynilion.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Pam gall cath achub lawn dwf fod yn addas i rywun sy’n berchen ar gath am y tro cyntaf?",
+      "opts": [
+        "Mae ei chymeriad yn hysbys yn barod",
+        "Fydd byth angen milfeddyg arni",
+        "Fydd byth angen iddi chwarae"
+      ],
+      "a": 0,
+      "why": "Mae’r ganolfan achub yn adnabod y gath, felly gallwch chi ddewis un sy’n addas i’ch bywyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Rheol gyffredinol: pryd gall dwy gath fach fod yn well nag un?",
+      "opts": [
+        "Dwy o’r un dorllwyth sy’n dod ymlaen, os ydych chi allan yn gweithio",
+        "Bob amser, beth bynnag yw’r cathod",
+        "Byth"
+      ],
+      "a": 0,
+      "why": "Gall cathod o’r un dorllwyth sy’n dod ymlaen gadw cwmni i’w gilydd. Mae’n well gan lawer o gathod llawn dwf fod yr unig gath.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Pa mor hen ddylai cath fach fod cyn iddi adael ei mam?",
+      "opts": [
+        "O leiaf wyth wythnos",
+        "Pedair wythnos",
+        "Chwe wythnos"
+      ],
+      "a": 0,
+      "why": "Mae Cats Protection yn cynghori o leiaf wyth wythnos. Rhaid i werthwyr trwyddedig yn Lloegr beidio â gwerthu cathod bach iau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Mae gwerthwr eisiau blaendal cyn i chi weld y gath fach. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Peidio â thalu, a cherdded i ffwrdd",
+        "Talu: mae’n cadw’r gath fach",
+        "Talu hanner"
+      ],
+      "a": 0,
+      "why": "Peidiwch byth â thalu am gath fach nad ydych chi wedi’i gweld wyneb yn wyneb. Mae’n sgam cyffredin.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Rheol gyffredinol: sawl hambwrdd tŷ bach ar gyfer un gath?",
+      "opts": [
+        "Dau: un i bob cath, ac un arall",
+        "Un, yn y gegin",
+        "Dim, os gall hi fynd allan"
+      ],
+      "a": 0,
+      "why": "Un i bob cath ac un arall. Mae Cats Protection yn dweud mai rheol gyffredinol yw hon, nid tystiolaeth gadarn, ond mae’n help.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Pa flodau sy’n wenwynig iawn i gathod?",
+      "opts": [
+        "Lilïau",
+        "Rhosod",
+        "Blodau’r haul"
+      ],
+      "a": 0,
+      "why": "Gall pob rhan o lili, hyd yn oed y paill a dŵr y fâs, achosi methiant yr arennau mewn cathod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Mae eich cath fach yn cysgu ac rydych chi eisiau chwarae. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Gadael iddi gysgu, a chwarae pan fydd hi’n deffro",
+        "Ei deffro’n dyner",
+        "Ei chodi am gwtsh"
+      ],
+      "a": 0,
+      "why": "Mae angen llawer o gwsg ar gathod bach. Mae cath fach sydd wedi gorffwys yn dawelach pan fydd hi’n effro.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Mae’r gath fach yn fywiog am 4yb. Beth sy’n helpu fwyaf?",
+      "opts": [
+        "Chwarae a phryd bwyd cyn mynd i’r gwely, ac aros yn dawel ac yn ddiflas yn y nos",
+        "Codi a chwarae gyda hi",
+        "Ei chau allan"
+      ],
+      "a": 0,
+      "why": "Chwarae, yna bwyd, yna cysgu. Mae gemau yn y nos yn ei dysgu bod eich deffro chi’n hwyl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Ydy llaeth buwch yn ddiod dda i gath fach?",
+      "opts": [
+        "Nac ydy: rhowch ddŵr ffres",
+        "Ydy, bob dydd",
+        "Dim ond gyda phrydau bwyd"
+      ],
+      "a": 0,
+      "why": "Dydy llawer o gathod ddim yn gallu treulio lactos. Dŵr ffres yw’r unig ddiod sydd ei hangen ar gath fach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Mae paill lili ar ffwr eich cath fach. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Ffonio milfeddyg ar unwaith",
+        "Aros i weld a fydd hi’n mynd yn sâl",
+        "Ei frwsio i ffwrdd ac anghofio amdano"
+      ],
+      "a": 0,
+      "why": "Mae gwenwyn lili’n argyfwng. Mae triniaeth gynnar yn bwysig, felly ffoniwch cyn i unrhyw arwyddion ddangos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Ble dylai’r hambwrdd tŷ bach fynd?",
+      "opts": [
+        "Mewn man tawel i ffwrdd o’r bwyd a’r dŵr",
+        "Wrth ymyl y bowlen fwyd",
+        "Wrth y drws ffrynt"
+      ],
+      "a": 0,
+      "why": "Mae cathod yn hoffi tŷ bach preifat, i ffwrdd o lle maen nhw’n bwyta.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Mae eich cath fach wedi cael damwain ar y carped. Beth sy’n helpu?",
+      "opts": [
+        "Ei lanhau’n dda, a gwirio bod yr hambwrdd yn lân ac yn hawdd ei gyrraedd",
+        "Dweud y drefn wrthi",
+        "Rhwbio ei thrwyn ynddo"
+      ],
+      "a": 0,
+      "why": "Mae cosbi’n gwneud cath fach yn ofnus. Dewch o hyd i’r rheswm pam ei bod wedi osgoi’r hambwrdd, a holwch eich milfeddyg os yw’n dal i ddigwydd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Gyda beth ddylech chi chwarae?",
+      "opts": [
+        "Tegan gwialen",
+        "Eich bysedd",
+        "Eich traed o dan y cwilt"
+      ],
+      "a": 0,
+      "why": "Mae tegan gwialen yn cadw dwylo allan ohoni, felly dydy’r gath fach ddim yn dysgu neidio ar bobl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Sut dylai sesiwn chwarae orffen?",
+      "opts": [
+        "Gyda dal, yna pryd bwyd neu ddanteithyn",
+        "Gyda’r tegan yn cael ei gipio i ffwrdd ar ganol yr helfa",
+        "Gyda dot laser ar y wal"
+      ],
+      "a": 0,
+      "why": "Hela, dal, bwyta: mae’r gath fach yn gorffen yn fodlon ac yn gallu setlo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Pryd mae cathod bach fwyaf agored i bobl newydd ac i gael eu trin?",
+      "opts": [
+        "Rhwng tua dwy a saith wythnos oed",
+        "Ar ôl chwe mis",
+        "Dim ond pan fyddan nhw wedi tyfu"
+      ],
+      "a": 0,
+      "why": "Dyna pam mae trin tyner gan y bridiwr neu’r cartref maeth mor bwysig yn y cyfnod cynnar hwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Mae cynffon eich cath fach yn dechrau siglo tra byddwch chi’n ei mwytho. Beth mae’n ei olygu?",
+      "opts": [
+        "Mae hi wedi cael digon: stopiwch",
+        "Mae hi eisiau mwy",
+        "Mae eisiau bwyd arni"
+      ],
+      "a": 0,
+      "why": "Mae cynffon sy’n siglo’n arwydd i stopio a rhoi lle iddi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Pryd gall cath fach newydd fynd allan?",
+      "opts": [
+        "Pan fydd hi wedi’i brechu, ei hysbaddu ac wedi cael microsglodyn, a’ch milfeddyg yn dweud ei bod yn barod",
+        "Ar ei diwrnod cyntaf",
+        "Ar ôl wythnos, beth bynnag am ei brechiadau"
+      ],
+      "a": 0,
+      "why": "Cadwch hi i mewn nes ei bod wedi’i diogelu ac yn gwybod mai eich cartref chi yw ei chartref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Y cyfarfod cyntaf â’ch ci. Beth sydd fwyaf diogel?",
+      "opts": [
+        "Drwy giât babi, y ci ar dennyn, a’r gath fach yn gallu dringo’n uchel",
+        "Eu cau mewn ystafell gyda’i gilydd",
+        "Dal y gath fach i fyny at wyneb y ci"
+      ],
+      "a": 0,
+      "why": "Yn araf, dan oruchwyliaeth a gyda ffordd i’r gath fach ddianc.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Allwch chi ddefnyddio triniaeth chwain spot-on ci ar gath fach?",
+      "opts": [
+        "Na: mae rhai’n cynnwys permethrin, sy’n gallu lladd cathod",
+        "Gallwch, ychydig bach",
+        "Gallwch, os oedd y ci’n fach"
+      ],
+      "a": 0,
+      "why": "Defnyddiwch gynnyrch y mae eich milfeddyg yn ei argymell i gathod yn unig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Erbyn pa oed mae’n rhaid i gath gael microsglodyn yn Lloegr?",
+      "opts": [
+        "20 wythnos",
+        "Wyth wythnos",
+        "Blwydd oed"
+      ],
+      "a": 0,
+      "why": "Ers 10 Mehefin 2024, erbyn 20 wythnos oed, gyda’r manylion yn cael eu cadw’n gyfredol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Beth sydd ei angen ar gathod hŷn yn amlach fel arfer?",
+      "opts": [
+        "Archwiliadau milfeddyg",
+        "Baddonau",
+        "Mynd am dro ar harnais"
+      ],
+      "a": 0,
+      "why": "Mae archwiliadau rheolaidd yn dal problemau’n gynnar, pan maen nhw’n haws eu trin.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Allwch chi ddim cadw eich cath mwyach. Â phwy ydych chi’n cysylltu?",
+      "opts": [
+        "Y bridiwr neu ganolfan achub",
+        "Neb: ei gadael allan",
+        "Y person cyntaf sy’n ateb hysbyseb"
+      ],
+      "a": 0,
+      "why": "Bydd bridiwr neu ganolfan achub yn gwirio’r cartref nesaf. Peidiwch byth â gadael cath.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

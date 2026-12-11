@@ -1,0 +1,737 @@
+{
+  "type": "cat-places",
+  "version": 1,
+  "about": "Kitten course (cats flag): the 20 places in Where you live, same ids as places.json, with the rules for cats. checked 1 = found on an official or primary source, 0 = to check. Not reviewed by a lawyer.",
+  "general": [
+    {
+      "id": "see",
+      "text": "Gwelais y gath fach gyda’i mam, lle cafodd ei geni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "age",
+      "text": "Mae’r gath fach o leiaf wyth wythnos oed ac mae milfeddyg wedi’i harchwilio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pay",
+      "text": "Wnes i ddim talu dim byd cyn gweld y gath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "papers",
+      "text": "Mae gen i gofnod y milfeddyg ac, os oes ganddi ficrosglodyn, gwaith papur y microsglodyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Rydw i wedi cofrestru gyda milfeddyg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "room",
+      "text": "Mae ystafell ddiogel yn barod: bwyd, dŵr, hambwrdd tŷ bach, gwely, postyn crafu a lle i guddio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "eng",
+      "name": "Lloegr",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "eng-c1",
+          "text": "Rhaid i gathod gael microsglodyn erbyn eu bod yn 20 wythnos oed, ers 10 Mehefin 2024, a rhaid cadw eich manylion yn gyfredol ar gronfa ddata.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            },
+            {
+              "title": "The Microchipping of Cats (England) Regulations 2023",
+              "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c2",
+          "text": "Gall perchennog nad oes gan ei gath ficrosglodyn gael 21 diwrnod i wneud hynny, neu wynebu dirwy o hyd at £500.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c3",
+          "text": "Cyfraith Lucy, ers 6 Ebrill 2020: dim gwerthu cŵn bach na chathod bach o dan chwe mis oed drwy drydydd parti. Prynwch gan y bridiwr neu gan ganolfan achub.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Cyfraith Lucy",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c4",
+          "text": "Rhaid i werthwyr trwyddedig beidio â gwerthu cathod bach o dan wyth wythnos oed, a rhaid iddyn nhw ddangos rhif eu trwydded mewn hysbysebion.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c5",
+          "text": "Ers 1 Mai 2026, gall tenantiaid ofyn yn ysgrifenedig am gael cadw anifail anwes, a does dim hawl gan landlord i wrthod yn afresymol.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "chip",
+          "text": "Mae gan y gath fach ficrosglodyn, neu mae wedi’i drefnu cyn 20 wythnos, ac mae fy manylion ar y gronfa ddata",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "name": "Yr Alban",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "sco-c1",
+          "text": "Dydy hi ddim yn orfodol i gathod gael microsglodyn yn yr Alban.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Senedd yr Alban: deiseb PE2145, microsglodion gorfodol i gathod",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c2",
+          "text": "Mae Comisiwn Lles Anifeiliaid yr Alban wedi argymell gwneud microsglodion i gathod yn orfodol. Gwiriwch a yw’r rheolau wedi newid.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Senedd yr Alban: deiseb PE2145, microsglodion gorfodol i gathod",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c3",
+          "text": "Mae gwerthu cŵn bach a chathod bach drwy drydydd parti wedi’i wahardd ers 2021.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "GOV.UK: Cyfraith Lucy",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "name": "Cymru",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "wal-c1",
+          "text": "Cyfraith Lucy, ers 10 Medi 2021: dim gwerthu cŵn bach na chathod bach drwy drydydd parti. Prynwch gan y bridiwr, gyda’r fam yn bresennol, neu gan ganolfan achub.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Cyfraith Lucy",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-c2",
+          "text": "Dydy hi ddim yn orfodol eto i gathod gael microsglodyn yng Nghymru. Mae Llywodraeth Cymru wedi dweud y bydd yn ystyried hyn.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Senedd: cwestiwn ysgrifenedig am ficrosglodion i gathod yng Nghymru",
+              "url": "https://record.senedd.wales/WrittenQuestion/98429"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "name": "Gogledd Iwerddon",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "ni-c1",
+          "text": "Dydy hi ddim yn orfodol i gathod gael microsglodyn.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: ymgynghoriad ar ddiwygiadau arfaethedig i bolisi lles anifeiliaid yng Ngogledd Iwerddon",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c2",
+          "text": "Gofynnodd galwad am dystiolaeth yn 2026 ar ddiwygio lles anifeiliaid am gathod. Dydy’r canlyniad ddim wedi’i gyhoeddi.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: ymgynghoriad ar ddiwygiadau arfaethedig i bolisi lles anifeiliaid yng Ngogledd Iwerddon",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c3",
+          "text": "Dydy Cyfraith Lucy ddim mewn grym, felly gall gwerthwyr trydydd parti werthu cathod bach o hyd. Gofynnwch ble cafodd y gath fach ei bridio, a’i gweld gyda’i mam.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "name": "Gweriniaeth Iwerddon",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ie-c1",
+          "text": "Mae microsglodion yn orfodol i gŵn. Gwiriwch y rheolau presennol ar gyfer cathod.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-c2",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "name": "Ffrainc",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "fr-c1",
+          "text": "Ers 1 Hydref 2022, mae pawb sy’n cael ci neu gath, wedi’i brynu neu am ddim, yn llofnodi tystysgrif ymrwymiad a gwybodaeth yn gyntaf.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c2",
+          "text": "Does dim modd trosglwyddo’r anifail cyn i 7 diwrnod fynd heibio ers i chi lofnodi.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c3",
+          "text": "Rhaid i gathod gael eu hadnabod (microsglodyn neu datŵ) a’u cofrestru, erbyn tua saith mis oed fan bellaf, a chyn cael eu gwerthu neu eu rhoi. Mae ffynonellau’n wahanol ar y manylion.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c4",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "cert",
+          "text": "Rydw i wedi llofnodi’r dystysgrif ymrwymiad a gwybodaeth",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wait",
+          "text": "Mae o leiaf 7 diwrnod wedi mynd heibio ers i mi ei llofnodi",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Rhestr dros dro o ymchwil desg; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "name": "Yr Iseldiroedd",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nl-c1",
+          "text": "Dydy’r gyfraith ddim yn gofyn i gathod gael microsglodyn eto. Gwiriwch y cynlluniau presennol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-c2",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "name": "Sbaen",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "es-c1",
+          "text": "Mae cyfraith lles anifeiliaid 2023 yn gofyn i gathod gael microsglodyn a chael eu cofrestru. Mae rhai manylion yn dal i gael eu rhoi ar waith.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c2",
+          "text": "Mae’r gyfraith hefyd yn sefydlu cwrs am ddim i geidwaid cŵn; gwiriwch a oes unrhyw beth yn berthnasol i gathod.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c3",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Awstria",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "at-c1",
+          "text": "Rhaid i gathod sy’n mynd allan gael eu hysbaddu, oni bai eu bod yn cael eu cadw ar gyfer bridio cofrestredig.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: anifeiliaid anwes (cathod)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c2",
+          "text": "Rhaid i gathod bridio gael microsglodyn a chael eu cofrestru.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: anifeiliaid anwes (cathod)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c3",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "name": "Sacsoni Isaf",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-ni-c1",
+          "text": "Rhaid i gathod sy’n mynd allan gael eu hysbaddu, cael microsglodyn a chael eu cofrestru (rheol y dalaith ers 2023).",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-ni-c2",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "name": "Bremen",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-hb-c1",
+          "text": "Rhaid i gathod sy’n mynd allan gael eu hysbaddu. Mae rheolau ar ficrosglodion a chofrestru wedi’u cynllunio.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-hb-c2",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "name": "Berlin",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-be-c1",
+          "text": "Ers Mehefin 2022, rhaid i gathod sy’n cael mynd allan gael eu hysbaddu (rheoliad gwarchod cathod y ddinas).",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Senedd Berlin: rheoliad gwarchod cathod (2022)",
+              "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2022/pressemitteilung.1213197.php"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c2",
+          "text": "Rheolau microsglodion a chofrestru ar gyfer cathod sy’n mynd allan: i’w gwirio.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c3",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "name": "Gogledd Rhine-Westffalia",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-nw-c1",
+          "text": "Mae gan lawer o drefi eu rheolau eu hunain sy’n mynnu bod cathod sy’n mynd allan yn cael eu hysbaddu, yn cael microsglodyn ac yn cael eu cofrestru. Holwch eich tref.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-nw-c2",
+          "text": "Mae rheoliad newydd gan yr UE ar les ac olrhain cŵn a chathod yn cael ei gyflwyno’n raddol, gyda microsglodion a chofrestru. Gwiriwch y dyddiadau sy’n berthnasol.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "name": "Canton Zürich",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-zh-c1",
+          "text": "Mae microsglodion i gathod yn cael eu hargymell ond dydyn nhw ddim yn orfodol yn y Swistir. Gwiriwch am newidiadau.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "name": "Canton Fribourg",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-fr-c1",
+          "text": "Mae microsglodion i gathod yn cael eu hargymell ond dydyn nhw ddim yn orfodol yn y Swistir. Gwiriwch am newidiadau.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "name": "Canton Neuchâtel",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-ne-c1",
+          "text": "Mae microsglodion i gathod yn cael eu hargymell ond dydyn nhw ddim yn orfodol yn y Swistir. Gwiriwch am newidiadau.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "name": "Canton Basel-Stadt",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-bs-c1",
+          "text": "Mae microsglodion i gathod yn cael eu hargymell ond dydyn nhw ddim yn orfodol yn y Swistir. Gwiriwch am newidiadau.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "name": "Yr Unol Daleithiau",
+      "region": "Gogledd America",
+      "uk": false,
+      "rules": [
+        {
+          "id": "us-c1",
+          "text": "Taleithiau a dinasoedd sy’n gosod rheolau cathod. Mae llawer yn gofyn i gathod yn ogystal â chŵn gael brechiad y gynddaredd.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-c2",
+          "text": "Mae rhai dinasoedd yn gofyn i gathod gael trwydded neu ficrosglodyn.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "name": "Seland Newydd",
+      "region": "Oceania",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nz-c1",
+          "text": "Cynghorau lleol sy’n gosod rheolau cathod, ac mae rhai’n gofyn i gathod gael microsglodyn a chael eu cofrestru. Holwch eich cyngor.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "name": "Rhywle arall",
+      "region": "Arall",
+      "uk": false,
+      "rules": [
+        {
+          "id": "other-c1",
+          "text": "Dydy’r rheolau ar gyfer cathod lle rydych chi’n byw ddim wedi’u mapio eto. Mae’r gwersi’n dal yn berthnasol; holwch eich cyngor neu’ch llywodraeth am reolau microsglodion a phrynu.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

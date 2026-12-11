@@ -1,0 +1,231 @@
+{
+  "type": "cat-trial-events",
+  "version": 1,
+  "about": "Kitten trial (cats flag): decisions during the trial. text may hold {cost}. night holds the options for the night of zoomies. When each happens and what each option does is in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Aros yn y gwely, yn dawel ac yn ddiflas, a chwarae a bwydo cyn mynd i’r gwely yfory",
+      "result": "Cywir. Mae rasio gwyllt yn y nos yn normal. Mae sylw am 4yb yn ei dysgu bod eich deffro chi’n hwyl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Codi a chwarae gyda hi",
+      "result": "Mae chwarae’n dysgu’r gath fach mai amser chwarae yw’r nos. Disgwyliwch fwy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shout",
+      "label": "Gweiddi, neu ei chwistrellu â dŵr",
+      "result": "Mae cosbi’n codi ofn ar gath fach a dydy e ddim yn stopio’r rasio gwyllt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Yswiriant",
+      "text": "Yn y treial hwn, mae polisi oes i gath fach yn costio {cost} y mis.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Cymryd yr yswiriant",
+          "result": "Rydych chi wedi’ch yswirio. Dim ond y tâl-dros-ben y bydd biliau milfeddyg yn nes ymlaen yn y treial yn ei gostio i chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Peidio ag yswirio am y tro",
+          "result": "Dim yswiriant. Byddwch chi’n talu unrhyw fil milfeddyg yn llawn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lilies",
+      "title": "Tusw o flodau",
+      "text": "Mae ffrind yn cyrraedd gyda thusw croeso. Mae lilïau ynddo.",
+      "options": [
+        {
+          "id": "out",
+          "label": "Diolch iddyn nhw, a chadw’r lilïau allan o’r tŷ",
+          "result": "Cywir. Mae pob rhan o lili, hyd yn oed y paill a dŵr y fâs, yn wenwynig iawn i gathod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "shelf",
+          "label": "Eu rhoi ar silff uchel",
+          "result": "Mae cathod yn dringo, ac mae paill yn disgyn. Does dim lle diogel i lilïau mewn cartref gyda chath.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pollen",
+          "label": "Torri’r paill i ffwrdd a’u cadw",
+          "result": "Mae’r dail, y petalau a dŵr y fâs yn wenwynig hefyd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "Noson gynnes",
+      "text": "Mae’n boeth. Mae rhywun eisiau agor ffenest y llofft yn llydan.",
+      "options": [
+        {
+          "id": "mesh",
+          "label": "Ei hagor dim ond gyda sgrin rwyll ddiogel, neu gadw’r gath fach allan o’r ystafell",
+          "result": "Cywir. Gall cathod bach syrthio neu wasgu drwy ffenestri agored.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "open",
+          "label": "Ei hagor: mae cathod bob amser yn glanio ar eu traed",
+          "result": "Mae cathod yn syrthio o ffenestri a balconïau, a gallan nhw gael anaf difrifol.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Ymweliad cyntaf â’r milfeddyg",
+      "text": "Mae’r gath fach yn cael ei harchwiliad cyntaf a’i brechiad cyntaf heddiw. Sut ydych chi’n mynd â hi yno?",
+      "options": [
+        {
+          "id": "carrier",
+          "label": "Yn y cawell cario y mae wedi bod yn cysgu ynddo, wedi’i orchuddio â blanced",
+          "result": "Tawel a diogel. Mae gadael y cawell cario allan fel gwely’n gwneud teithiau at y milfeddyg yn haws.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "arms",
+          "label": "Ei chario yn eich breichiau",
+          "result": "Gall cath fach ofnus grafu a dianc. Defnyddiwch gawell cario diogel bob amser.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "label": "Estyn y cawell cario ar y funud olaf a’i gwthio i mewn",
+          "result": "Mae’n gweithio, ond mae’r gath fach yn dysgu bod y cawell cario’n golygu trwbl. Y tro nesaf, gadewch e allan fel gwely.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "Yr ymwelydd",
+      "text": "Mae ymwelydd eisiau gweld y gath fach. Mae hi wedi cuddio o dan y gwely.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Gadael iddi ddod allan yn ei hamser ei hun",
+          "result": "Cywir. Mae cuddio’n helpu cath fach i ymdopi. Bydd hi’n dod allan pan fydd hi’n teimlo’n ddiogel.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Ei thynnu allan yn dyner am gwtsh",
+          "result": "Mae cael ei thynnu allan o guddfan yn codi ofn ar gath fach, a gall hi grafu.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "string",
+      "title": "Chwarae gyda llinyn",
+      "text": "Mae’r gath fach yn taro band gwallt a darn o linyn ar draws y llawr.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Rhoi tegan gwialen yn eu lle, a chadw’r llinyn",
+          "result": "Cywir. Gall llinyn a bandiau gwallt gael eu llyncu a chau’r perfedd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Gadael iddi: mae’n cael hwyl",
+          "result": "Gall llinyn sydd wedi’i lyncu olygu llawdriniaeth. Chwaraewch gyda llinyn dim ond dan oruchwyliaeth, yna cadwch e.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "title": "Chwain",
+      "text": "Rydych chi’n gweld chwain ar y gath fach. Mae triniaeth chwain spot-on i gŵn yn y cwpwrdd.",
+      "options": [
+        {
+          "id": "vet",
+          "label": "Gofyn i’ch milfeddyg am gynnyrch i gathod",
+          "result": "Cywir. Gall cynhyrchion cŵn sy’n cynnwys permethrin ladd cathod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "label": "Defnyddio ychydig o’r un i gŵn",
+          "result": "Mae permethrin yn wenwynig iawn i gathod. Mae hyn yn argyfwng: ffoniwch filfeddyg nawr.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

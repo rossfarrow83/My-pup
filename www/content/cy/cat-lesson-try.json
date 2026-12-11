@@ -1,0 +1,482 @@
+{
+  "type": "cat-lesson-try",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): the thing to try on each lesson, same shape as lesson-try.json (sort, spot, order, feel; feel moods are the kitten's). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Yn barod am gath fach nawr, neu’n well aros?",
+      "bins": [
+        "Yn barod",
+        "Gwell aros"
+      ],
+      "items": [
+        {
+          "text": "Mae rhywun gartref ar gyfer prydau bwyd a chwarae bob dydd",
+          "bin": 0
+        },
+        {
+          "text": "I ffwrdd y rhan fwyaf o nosweithiau a phenwythnosau, heb neb i helpu",
+          "bin": 1
+        },
+        {
+          "text": "Mae eich tenantiaeth neu’ch les yn caniatáu cath",
+          "bin": 0
+        },
+        {
+          "text": "Mae gan rywun gartref alergedd ac maen nhw’n ansicr",
+          "bin": 1
+        },
+        {
+          "text": "Mae’r arian ar gyfer bwyd, yswiriant a biliau milfeddyg ar gael",
+          "bin": 0
+        }
+      ],
+      "why": "Mae cath angen amser bob dydd, arian, cartref sy’n ei chaniatáu a theulu sydd eisiau un. Os oes un o’r rhain ar goll, aros yw’r dewis caredig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Beth all canolfan achub ei ddweud wrthych chi am gath?",
+      "bins": [
+        "Gall y ganolfan achub ddweud wrthych chi",
+        "Byddwch chi’n dod i wybod dros amser"
+      ],
+      "items": [
+        {
+          "text": "A yw hi’n dod ymlaen gyda chathod eraill",
+          "bin": 0
+        },
+        {
+          "text": "Sut mae hi’n hoffi cael ei thrafod",
+          "bin": 0
+        },
+        {
+          "text": "Cofnod ei brechiadau a’i microsglodyn",
+          "bin": 0
+        },
+        {
+          "text": "Yn union sut bydd hi’n ymddwyn ar ei diwrnod cyntaf gyda chi",
+          "bin": 1
+        },
+        {
+          "text": "Pa mor hir bydd hi’n byw",
+          "bin": 1
+        }
+      ],
+      "why": "Mae canolfannau achub yn adnabod eu cathod yn dda, felly gofynnwch. Rhai pethau dim ond ar ôl i’r gath setlo y byddwch chi’n eu gwybod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Rydych chi’n prynu cath fach. Tapiwch bob arwydd rhybudd.",
+      "items": [
+        {
+          "text": "Mae’r gwerthwr yn awgrymu cwrdd mewn gorsaf wasanaethau",
+          "problem": 1,
+          "why": "Gwelwch y gath fach lle cafodd ei geni, gyda’i mam."
+        },
+        {
+          "text": "Rydych chi’n gweld y gath fach gyda’i mam, gartref",
+          "problem": 0,
+          "why": "Y gwiriad gorau un."
+        },
+        {
+          "text": "Mae’r gath fach yn chwe wythnos oed",
+          "problem": 1,
+          "why": "Dylai fod yn wyth wythnos oed o leiaf."
+        },
+        {
+          "text": "Mae’r gwerthwr eisiau blaendal cyn i chi ei gweld",
+          "problem": 1,
+          "why": "Sgam cyffredin: peidiwch byth â thalu gyntaf."
+        },
+        {
+          "text": "Mae gan y gwerthwr dorllwythi o sawl brid",
+          "problem": 1,
+          "why": "Arwydd o ddeliwr neu fferm cathod bach."
+        },
+        {
+          "text": "Mae’r gwerthwr yn holi am eich cartref ac anifeiliaid anwes eraill",
+          "problem": 0,
+          "why": "Arwydd da: maen nhw’n poeni i ble mae’r gath fach yn mynd."
+        }
+      ],
+      "why": "Cwrddwch â’r gath fach gyda’i mam lle cafodd ei geni, gwiriwch ei hoed, a pheidiwch byth â thalu cyn i chi ei gweld.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "spot",
+      "q": "Tapiwch bopeth yn yr ystafell hon a allai frifo cath fach.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Fâs o lilïau",
+          "problem": 1,
+          "why": "Mae pob rhan o lili, hyd yn oed y paill a’r dŵr yn y fâs, yn wenwynig iawn i gathod.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Postyn crafu",
+          "problem": 0,
+          "why": "Yn union beth sydd ei angen arni.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Ffenest ar agor i fyny’r grisiau",
+          "problem": 1,
+          "why": "Gall cathod bach gwympo neu wasgu allan. Cadwch ffenestri ar gau neu â rhwyd drostyn nhw.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Bandiau gwallt ar y llawr",
+          "problem": 1,
+          "why": "Gall cortyn a bandiau gwallt gael eu llyncu ac achosi rhwystr.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Bocs cardbord",
+          "problem": 0,
+          "why": "Lle da i guddio.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Cebl gwefru ffôn",
+          "problem": 1,
+          "why": "Gall cathod bach gnoi ceblau. Cadwch nhw o’r ffordd.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Powlen ddŵr",
+          "problem": 0,
+          "why": "Dŵr ffres, i ffwrdd o’r hambwrdd.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Paracetamol ar y bwrdd",
+          "problem": 1,
+          "why": "Mae paracetamol yn wenwynig iawn i gathod.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Lilïau, ffenestri agored, cortyn, ceblau a moddion pobl yw’r peryglon mawr. Mae bocsys a pholion crafu’n gwneud cartref yn ddiogel ac yn ddiddorol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "Mae’n noson gyntaf. Rhowch y drefn amser gwely yn ei threfn.",
+      "items": [
+        "Sesiwn chwarae gyda thegan gwialen",
+        "Gadael i’r gath fach ddal y tegan",
+        "Pryd o fwyd",
+        "Mae hi’n ymolchi, yna’n setlo i gysgu"
+      ],
+      "why": "Hela, dal, bwyta, ymolchi, cysgu: mae cath fach sydd wedi chwarae a bwyta yn fwy tebygol o gysgu drwy’r nos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "q": "Tapiwch bopeth yn y gegin hon a allai wenwyno cath fach.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Lilïau mewn fâs",
+          "problem": 1,
+          "why": "Gwenwynig iawn i gathod, hyd yn oed y paill.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Glaswellt cath",
+          "problem": 0,
+          "why": "Diogel i’w gnoi.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Winwns a garlleg",
+          "problem": 1,
+          "why": "Gwenwynig i gathod, yn amrwd neu wedi’u coginio.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Paracetamol",
+          "problem": 1,
+          "why": "Gwenwynig iawn i gathod.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Cyw iâr plaen wedi’i goginio",
+          "problem": 0,
+          "why": "Iawn fel trît bach, heb esgyrn, croen na sesnin.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Triniaeth chwain i gŵn ar y croen",
+          "problem": 1,
+          "why": "Gall cynhyrchion â permethrin ladd cathod.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Powlen o ddŵr ffres",
+          "problem": 0,
+          "why": "Popeth sydd ei angen ar gath fach i’w yfed.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Gwydraid o laeth buwch",
+          "problem": 1,
+          "why": "Mae llawer o gathod yn methu treulio lactos: gall godi pwys ar eu stumog.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Cadwch lilïau, winwns, moddion pobl a chynhyrchion cŵn i ffwrdd o gath fach. Os yw’n bwyta neu’n llyfu un, ffoniwch filfeddyg ar unwaith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "sort",
+      "q": "Ble dylai’r hambwrdd tŷ bach fynd?",
+      "bins": [
+        "Lle da",
+        "Lle gwael"
+      ],
+      "items": [
+        {
+          "text": "Cornel dawel o’r ystafell ddiogel",
+          "bin": 0
+        },
+        {
+          "text": "Yn union wrth ymyl y bowlen fwyd",
+          "bin": 1
+        },
+        {
+          "text": "Cyntedd prysur wrth y drws ffrynt",
+          "bin": 1
+        },
+        {
+          "text": "Wrth ymyl peiriant golchi swnllyd",
+          "bin": 1
+        },
+        {
+          "text": "Ail hambwrdd ar lawr arall",
+          "bin": 0
+        }
+      ],
+      "why": "Tawel, preifat, i ffwrdd o fwyd a dŵr, a mwy nag un. Efallai y bydd cath yn osgoi hambwrdd mewn lle swnllyd neu brysur.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Chwarae da, neu ddim yn cael ei argymell?",
+      "bins": [
+        "Chwarae da",
+        "Ddim yn cael ei argymell"
+      ],
+      "items": [
+        {
+          "text": "Tegan gwialen wedi’i symud fel llygoden",
+          "bin": 0
+        },
+        {
+          "text": "Siglo’ch bysedd o dan flanced",
+          "bin": 1
+        },
+        {
+          "text": "Gadael iddi ddal y tegan ar y diwedd",
+          "bin": 0
+        },
+        {
+          "text": "Dot laser heb ddim i’w ddal",
+          "bin": 1
+        },
+        {
+          "text": "Gadael cortyn allan iddi chwarae ag ef ar ei phen ei hun",
+          "bin": 1
+        },
+        {
+          "text": "Gemau byr sawl gwaith y dydd",
+          "bin": 0
+        }
+      ],
+      "why": "Teganau gwialen, gemau byr a dal ar y diwedd. Cadwch ddwylo, laserau a chortyn rhydd allan ohoni.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Beth mae’r gath fach yn ei ddweud wrthych chi?",
+      "opts": [
+        "Wedi ymlacio",
+        "Anesmwyth: rhowch le iddi"
+      ],
+      "items": [
+        {
+          "mood": "slowblink",
+          "text": "Yn edrych arnoch chi ac yn amrantu’n araf",
+          "answer": 0
+        },
+        {
+          "mood": "earsflat",
+          "text": "Clustiau’n fflat, yn cwrcwd yn isel",
+          "answer": 1
+        },
+        {
+          "mood": "content",
+          "text": "Yn trotian draw atoch chi, cynffon i fyny",
+          "answer": 0
+        },
+        {
+          "mood": "hiss",
+          "text": "Yn hisian â’i cheg ar agor",
+          "answer": 1
+        },
+        {
+          "mood": "sideways",
+          "text": "Clustiau’n troi i’r ochr wrth i chi ei mwytho",
+          "answer": 1
+        }
+      ],
+      "why": "Mae amrantu’n araf a chynffon i fyny yn gyfeillgar. Mae clustiau fflat neu i’r ochr, cwrcwd a hisian i gyd yn golygu: rhowch le i mi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "order",
+      "q": "Cyflwyno eich cath fach i gi’r teulu. Rhowch y camau yn eu trefn.",
+      "items": [
+        "Y gath fach a’r ci mewn ystafelloedd ar wahân",
+        "Cyfnewid eu dillad gwely fel eu bod yn dysgu arogl ei gilydd",
+        "Cyfarfodydd byr drwy giât babi, y ci ar dennyn",
+        "Amser hirach dan oruchwyliaeth, gyda llwybr dianc uchel i’r gath fach"
+      ],
+      "why": "Yn araf a than oruchwyliaeth, ar gyflymder y gath fach. Mae rhai cathod a chŵn yn cymryd wythnosau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tapiwch bob arwydd sy’n golygu: ffoniwch y milfeddyg nawr.",
+      "items": [
+        {
+          "text": "Yn cael trafferth anadlu",
+          "problem": 1,
+          "why": "Ffoniwch ar unwaith, ddydd neu nos."
+        },
+        {
+          "text": "Yn llewygu",
+          "problem": 1,
+          "why": "Ffoniwch ar unwaith, ddydd neu nos."
+        },
+        {
+          "text": "Yn straenio yn yr hambwrdd heb ddim yn dod allan",
+          "problem": 1,
+          "why": "Gall hyn fod yn argyfwng."
+        },
+        {
+          "text": "Wedi llyfu paill lili oddi ar ei ffwr",
+          "problem": 1,
+          "why": "Ffoniwch cyn i unrhyw arwyddion ddangos."
+        },
+        {
+          "text": "Yn bwyta, yfed a defnyddio’r hambwrdd fel arfer",
+          "problem": 0,
+          "why": "Mae gwybod beth sy’n normal iddi yn eich helpu i sylwi ar newid."
+        },
+        {
+          "text": "Yn cysgu am amser hir ar ôl chwarae",
+          "problem": 0,
+          "why": "Normal i gath fach."
+        }
+      ],
+      "why": "Mae angen milfeddyg nawr ar gyfer trafferth anadlu, llewygu, straenio heb basio dim a gwenwyno posibl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "Allwch chi ddim cadw eich cath bellach. Pa ffyrdd sy’n gyfrifol?",
+      "bins": [
+        "Cyfrifol",
+        "Ddim yn gyfrifol"
+      ],
+      "items": [
+        {
+          "text": "Cysylltu â’r bridiwr",
+          "bin": 0
+        },
+        {
+          "text": "Cysylltu â chanolfan achub",
+          "bin": 0
+        },
+        {
+          "text": "Ei rhoi i’r person cyntaf sy’n ateb hysbyseb",
+          "bin": 1
+        },
+        {
+          "text": "Ei gadael allan a gobeithio y bydd rhywun yn ei chymryd i mewn",
+          "bin": 1
+        }
+      ],
+      "why": "Bydd bridiwr neu ganolfan achub yn gwirio’r cartref nesaf. Peidiwch byth â gadael cath.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

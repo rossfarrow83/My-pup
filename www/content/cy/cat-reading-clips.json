@@ -1,0 +1,115 @@
+{
+  "type": "cat-reading-clips",
+  "version": 1,
+  "about": "Reading your cat (cats flag): three short scenes. first is the frame with the first warning sign; f is the kitten's face; s names the sign shown in the review. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "stroke",
+      "title": "Mwytho ar y soffa",
+      "first": 2,
+      "after": "Stopiwch fwytho cyn gynted ag y mae’r gynffon yn dechrau siglo, a gadewch i’r gath fach ddewis pryd i ddod yn ôl. Mae mwytho byr ar y pen a’r bochau’n addas i’r rhan fwyaf o gathod.",
+      "frames": [
+        {
+          "c": "Mae’r gath fach yn neidio ar y soffa ac yn eistedd wrth eich ymyl.",
+          "f": "happy"
+        },
+        {
+          "c": "Rydych chi’n mwytho ei phen. Mae’n pwyso i mewn ac yn amrantu’n araf.",
+          "f": "slowblink"
+        },
+        {
+          "c": "Rydych chi’n mwytho ar hyd ei chefn. Mae blaen ei chynffon yn dechrau plycio.",
+          "f": "stiff",
+          "s": "Cynffon yn dechrau plycio"
+        },
+        {
+          "c": "Mae ei chlustiau’n troi i’r ochr ac mae ei chroen yn crychu.",
+          "f": "sideways",
+          "s": "Clustiau’n troi i’r ochr, croen yn crychu"
+        },
+        {
+          "c": "Mae’r gynffon yn taro’r soffa. Mae cannwyll ei llygaid yn mynd yn fawr.",
+          "f": "dilated",
+          "s": "Cynffon yn taro, cannwyll y llygaid yn fawr"
+        },
+        {
+          "c": "Mae’n troi ac yn cnoi eich llaw.",
+          "f": "hiss",
+          "s": "Cnoi"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "Yr ymwelydd",
+      "first": 1,
+      "after": "Gadewch i gath fach nerfus guddio a dod allan yn ei hamser ei hun. Gofynnwch i ymwelwyr ei hanwybyddu a gadael iddi ddod atyn nhw.",
+      "frames": [
+        {
+          "c": "Mae ymwelydd yn cyrraedd ac yn siarad yn uchel yn y cyntedd.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae’r gath fach yn stopio chwarae ac yn mynd yn isel yn ei chwrcwd.",
+          "f": "stiff",
+          "s": "Rhewi a mynd yn ei chwrcwd"
+        },
+        {
+          "c": "Mae ei chlustiau’n mynd yn fflat ac mae cannwyll ei llygaid yn mynd yn fawr.",
+          "f": "earsflat",
+          "s": "Clustiau’n fflat, cannwyll y llygaid yn fawr"
+        },
+        {
+          "c": "Mae’r ymwelydd yn plygu i’w chodi. Mae’n hisian.",
+          "f": "hiss",
+          "s": "Hisian"
+        },
+        {
+          "c": "Mae’n rhedeg o dan y gwely a dydy hi ddim yn dod allan.",
+          "f": "away",
+          "s": "Cuddio"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "Cath wrth y ffenest",
+      "first": 2,
+      "after": "Gall cath rwystredig daro allan at bwy bynnag sydd agosaf. Gadewch iddi dawelu, caewch y llenni am ychydig, a chwaraewch gyda thegan gwialen yn nes ymlaen.",
+      "frames": [
+        {
+          "c": "Mae’r gath fach yn eistedd ar sil y ffenest yn yr haul.",
+          "f": "content"
+        },
+        {
+          "c": "Mae cath y cymydog yn cerdded ar draws yr ardd.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae’r gath fach yn syllu’n galed. Mae ei chynffon yn chwipio o ochr i ochr.",
+          "f": "stiff",
+          "s": "Syllu’n galed, cynffon yn chwipio"
+        },
+        {
+          "c": "Mae’n chwyrnu’n isel ac mae ei ffwr yn dechrau codi.",
+          "f": "growl",
+          "s": "Chwyrnu, ffwr yn codi"
+        },
+        {
+          "c": "Rydych chi’n estyn i’w mwytho. Mae’n taro eich llaw â’i phawen.",
+          "f": "hiss",
+          "s": "Taro â’r bawen"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "type": "cat-game-advert",
+  "version": 1,
+  "about": "Spot the dodgy kitten advert (cats flag): the advert's lines, flagged when they are a warning sign. Draft: needs vet and legal review.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Cathod bach Ragdoll, yn barod i fynd nawr yn 6 wythnos oed.",
+      "flag": true,
+      "why": "Dylai cath fach fod o leiaf wyth wythnos oed cyn iddi adael ei mam.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Mae gennym ni Bengals, Sphynx a Scottish Folds ar gael hefyd.",
+      "flag": true,
+      "why": "Mae sawl brid gan un gwerthwr yn awgrymu deliwr neu fferm cathod bach. Mae clustiau wedi’u plygu yn dod gyda phroblemau poenus yn y cymalau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Gallwch chi weld y fam gyda’r cathod bach yn ein cartref.",
+      "flag": false,
+      "why": "Yr arwydd gorau un: ewch i’w gweld nhw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Gallwn ni ei danfon atoch chi, neu gyfarfod hanner ffordd mewn gorsaf wasanaethau.",
+      "flag": true,
+      "why": "Mae angen i chi weld lle cafodd y gath fach ei bridio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Mae blaendal bach yn sicrhau eich cath fach, drwy drosglwyddiad banc yn unig.",
+      "flag": true,
+      "why": "Peidiwch byth â thalu cyn gweld y gath fach. Mae’n anodd cael trosglwyddiadau banc yn ôl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Brechiad cyntaf wedi’i wneud, cofnod milfeddyg wedi’i gynnwys.",
+      "flag": false,
+      "why": "Arwydd da. Gwiriwch y cofnod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Rhif trwydded wedi’i ddangos, ac rydyn ni’n holi pob prynwr am eu cartref.",
+      "flag": false,
+      "why": "Mae gwerthwr trwyddedig sy’n gofyn cwestiynau yn poeni i ble mae’r gath fach yn mynd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Lliw prin iawn, felly mae’r pris yn uchel. Llawer o ddiddordeb, penderfynwch heddiw.",
+      "flag": true,
+      "why": "Mae pwysau i benderfynu’n gyflym yn arwydd o sgam.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

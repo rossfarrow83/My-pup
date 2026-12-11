@@ -1,0 +1,243 @@
+{
+  "type": "cat-road",
+  "version": 1,
+  "about": "The road to your P-plate for a kitten (cats flag): ten stops, each made of road item ids (lessons are l1 to l12; cat-* items are registered in features/cats/). Item titles for lessons come from cat-lessons.json.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Dewis eich cath",
+      "description": "Ydy cath yn iawn i chi nawr, a pha gath? Pum cwestiwn am eich bywyd, yna dwy wers fer.",
+      "items": [
+        "ctype",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Mabwysiadu neu brynu",
+      "description": "Gweld yr hysbyseb cath fach amheus, a dysgu sut mae ffermydd cathod bach a sgamiau’n gweithio.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Cartref yn barod, hambwrdd yn barod",
+      "description": "Paratoi’r cartref, yna’r daith gyntaf i’r hambwrdd tŷ bach a’r gêm hambyrddau.",
+      "items": [
+        "l4",
+        "wee",
+        "cat-litter"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Bwyd, iechyd a’r milfeddyg",
+      "description": "Beth i’w fwydo, beth sy’n gwenwyno cathod, gofal milfeddygol a’r darlun hirdymor.",
+      "items": [
+        "l6",
+        "l11",
+        "l12",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Y dyddiau cyntaf a deall eich cath",
+      "description": "Setlo, hyfforddiant hambwrdd, trin a beth mae eich cath fach yn ei ddweud wrthych chi.",
+      "items": [
+        "l5",
+        "l7",
+        "l9",
+        "cat-read"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Chwarae, crafu ac anifeiliaid eraill",
+      "description": "Chwarae sy’n addas i heliwr, crafu yn y lle iawn, dan do neu allan, ac anifeiliaid anwes eraill.",
+      "items": [
+        "l8",
+        "l10",
+        "cat-wand",
+        "cat-scratch"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "Y gyfraith lle rydych chi’n byw",
+      "description": "Microsglodion a’r rheolau ar gyfer prynu cath fach lle rydych chi’n byw.",
+      "items": [
+        "place"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "Y treial",
+      "description": "Tri diwrnod cath fach mewn ychydig funudau, neu dreial byw ar y cloc go iawn.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "Y prawf",
+      "description": "Cwestiynau theori, gweld y peryglon a deall eich cath.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Eich plât P",
+      "description": "Cofnod paratoi’r prynwr, yn barod ar gyfer bridiwr neu ganolfan achub.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "ctype",
+      "title": "Pa gath sy’n addas i chi?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "Taith gyntaf i’r hambwrdd tŷ bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Gweld yr hysbyseb cath fach amheus",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Ydy e’n ddiogel?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-litter",
+      "title": "Gêm yr hambwrdd tŷ bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-read",
+      "title": "Gêm Deall eich cath",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-wand",
+      "title": "Gêm y tegan gwialen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-scratch",
+      "title": "Crafu yma, nid fan’na",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Lle rydych chi’n byw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Treial cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Cwestiynau theori",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Gweld y peryglon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Deall eich cath",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Cofnod paratoi’r prynwr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

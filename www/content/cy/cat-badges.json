@@ -1,0 +1,135 @@
+{
+  "type": "cat-badges",
+  "version": 1,
+  "about": "Kitten course (cats flag): badges, in shelf order. Each marks something understood or done well; none for time spent. Rules: features/badges.js (shared ids) and features/cats/games.js (kitten ids).",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Taith gyntaf i’r hambwrdd",
+      "description": "Aethoch â’ch cath fach at yr hambwrdd tŷ bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cleantray",
+      "title": "Hambwrdd glân",
+      "description": "Rhoi’r hambwrdd tŷ bach yn y lle iawn a’i lanhau’n iawn yn y gêm hambyrddau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Bwyd diogel",
+      "description": "Lefel aur: Bwydo. Rydych chi’n gwybod beth sy’n gwenwyno cathod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fullhunt",
+      "title": "Yr helfa lawn",
+      "description": "Chwarae hela, dal, bwyta, ymolchi, cysgu gyda thegan gwialen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratchpost",
+      "title": "Y lle iawn i grafu",
+      "description": "Symud pob crafiad at y postyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "slowblink",
+      "title": "Amrantu’n araf",
+      "description": "Darllen pob golygfa yn y gêm Deall eich cath.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Yn darllen yr arwyddion",
+      "description": "Pasio Deall eich cath fach yn y prawf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Llygad barcud",
+      "description": "Pasio Gweld y peryglon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Heb gael eich twyllo",
+      "description": "Dod o hyd i bob arwydd rhybudd yn yr hysbyseb cath fach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nightcalm",
+      "title": "Tawel am 4yb",
+      "description": "Aros yn dawel ac yn ddiflas drwy’r rasio gwyllt yn y nos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Yn gwybod y rheolau",
+      "description": "Lefel aur: Y gyfraith a phrynu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Wedi cofio",
+      "description": "Clirio cwestiwn yn Cath fach yn cofio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Hanner ffordd",
+      "description": "Pum arhosfan wedi’u gwneud ar y Ffordd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "Plât P",
+      "description": "Wedi pasio: mae eich plât D bellach yn blât P.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Milfeddyg wedi’i ganfod",
+      "description": "Dod o hyd i filfeddyg y byddech chi’n ei ddefnyddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Cylch paratoi",
+      "description": "Ymuno â chylch paratoi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

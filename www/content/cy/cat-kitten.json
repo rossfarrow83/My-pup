@@ -1,0 +1,131 @@
+{
+  "type": "cat-kitten",
+  "version": 1,
+  "about": "The kitten (cats flag): looks (coat colour, pattern and eye colour), suggested names, tricks it learns (say completes \"<name> ...\") and accessories. How tricks unlock is in code (features/cats/room.js).",
+  "looks": [
+    {
+      "id": "tabby",
+      "name": "Tabi brown",
+      "coat": "#9C7B5B",
+      "pattern": "tabby",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ginger",
+      "name": "Sinsir",
+      "coat": "#D9873A",
+      "pattern": "tabby",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "black",
+      "name": "Du",
+      "coat": "#2E2B2B",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tux",
+      "name": "Du a gwyn",
+      "coat": "#2E2B2B",
+      "pattern": "tux",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grey",
+      "name": "Llwyd",
+      "coat": "#8E949A",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tortie",
+      "name": "Trilliw",
+      "coat": "#3B2E28",
+      "pattern": "tortie",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "names": [
+    "Miso",
+    "Picl",
+    "Luna",
+    "Taffi",
+    "Olwen",
+    "Pupur",
+    "Bisged",
+    "Mango",
+    "Smwt",
+    "Helyg"
+  ],
+  "tricks": [
+    {
+      "id": "name",
+      "name": "Dod at ei henw",
+      "say": "yn rhedeg atoch chi pan fyddwch chi’n galw ei henw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "touch",
+      "name": "Cyffwrdd â’r targed",
+      "say": "yn cyffwrdd â’ch bys gyda’i thrwyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrier",
+      "name": "Cawell cario",
+      "say": "yn cerdded i mewn i’w chawell cario am ddanteithyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "name": "Eistedd",
+      "say": "yn eistedd am ddanteithyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check",
+      "name": "Archwiliad iechyd",
+      "say": "yn aros yn dawel tra byddwch chi’n edrych ar ei phawennau a’i chlustiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "accessories": [
+    {
+      "id": "bed",
+      "name": "Gwely cath",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

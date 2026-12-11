@@ -1,0 +1,133 @@
+{
+  "type": "cat-game-food",
+  "version": 1,
+  "about": "Is it safe? (cats flag): ten foods, plants and products for a kitten. Draft: needs vet review.",
+  "items": [
+    {
+      "id": "lilies",
+      "t": "Lilïau (blodau, dail neu baill)",
+      "safe": false,
+      "why": "Gwenwynig iawn i gathod. Gall hyd yn oed paill sy’n cael ei lyfu oddi ar y ffwr, neu ddŵr y fâs, achosi methiant yr arennau.",
+      "sources": [
+        {
+          "title": "International Cat Care: gwenwyndra lilïau",
+          "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chicken",
+      "t": "Cyw iâr wedi’i goginio, plaen, heb esgyrn",
+      "safe": true,
+      "why": "Iawn fel danteithyn bach, heb groen, sesnin nac esgyrn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "onion",
+      "t": "Winwns neu garlleg",
+      "safe": false,
+      "why": "Gwenwynig i gathod, yn amrwd, wedi’u coginio neu’n bowdr.",
+      "sources": [
+        {
+          "title": "Cats Protection: cadw eich cath yn ddiogel (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "catgrass",
+      "t": "Glaswellt cathod",
+      "safe": true,
+      "why": "Diogel i gathod ei gnoi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paracetamol",
+      "t": "Paracetamol",
+      "safe": false,
+      "why": "Gwenwynig iawn i gathod. Peidiwch byth â rhoi meddyginiaethau pobl oni bai bod eich milfeddyg yn dweud.",
+      "sources": [
+        {
+          "title": "Cats Protection: cadw eich cath yn ddiogel (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "milk",
+      "t": "Llaeth buwch",
+      "safe": false,
+      "why": "Rheol gyffredinol: peidiwch â’i roi. Dydy llawer o gathod ddim yn gallu treulio’r lactos, a gall roi problem stumog iddyn nhw. Dŵr ffres sydd orau.",
+      "sources": [
+        {
+          "title": "Cats Protection: ydy cathod yn anoddefgar i lactos?",
+          "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "catnip",
+      "t": "Tegan catnip",
+      "safe": true,
+      "why": "Diogel. Dydy pob cath ddim yn ymateb iddo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chocolate",
+      "t": "Siocled",
+      "safe": false,
+      "why": "Mae’n cynnwys theobromin, sy’n wenwynig i gathod yn ogystal â chŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "t": "Triniaeth chwain i gŵn (spot-on)",
+      "safe": false,
+      "why": "Gall cynhyrchion cŵn sy’n cynnwys permethrin ladd cathod. Defnyddiwch gynnyrch i gathod y mae eich milfeddyg yn ei argymell yn unig.",
+      "sources": [
+        {
+          "title": "PDSA: gwenwyndra permethrin mewn cathod",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "antifreeze",
+      "t": "Gwrthrewydd",
+      "safe": false,
+      "why": "Gwenwynig iawn ac mae’n blasu’n felys. Sychwch unrhyw beth sy’n cael ei golli a’i gadw’n ddiogel.",
+      "sources": [
+        {
+          "title": "Cats Protection: cadw eich cath yn ddiogel (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "type": "cat-live-schedule",
+  "version": 1,
+  "about": "Kitten live trial (cats flag): the wording of each moment. Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "breakfast",
+      "label": "Brecwast",
+      "what": "Pryd bach o fwyd cathod bach. Mae angen ychydig ac yn aml ar gathod bach.",
+      "button": "Rhoi brecwast",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter1",
+      "label": "Gwirio’r hambwrdd yn y bore",
+      "what": "Glanhewch yr hambwrdd: mae’r gath fach wedi’i ddefnyddio dros nos.",
+      "button": "Glanhau’r hambwrdd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play1",
+      "label": "Sesiwn chwarae",
+      "what": "Deg munud gyda thegan gwialen: stelcian, rhedeg ar ei ôl, neidio, dal.",
+      "button": "Chwarae gyda’r tegan gwialen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunch",
+      "label": "Cinio",
+      "what": "Pryd bach arall. Dŵr ffres hefyd.",
+      "button": "Rhoi cinio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter2",
+      "label": "Gwirio’r hambwrdd yn y prynhawn",
+      "what": "Gwiriwch a glanhewch yr hambwrdd.",
+      "button": "Glanhau’r hambwrdd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play2",
+      "label": "Chwarae yn y prynhawn",
+      "what": "Gêm fer, sy’n gorffen gyda dal.",
+      "button": "Chwarae gyda’r tegan gwialen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dinner",
+      "label": "Swper",
+      "what": "Pryd gyda’r nos o fwyd cathod bach.",
+      "button": "Rhoi swper",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter3",
+      "label": "Gwirio’r hambwrdd gyda’r nos",
+      "what": "Glanhewch yr hambwrdd cyn mynd i’r gwely.",
+      "button": "Glanhau’r hambwrdd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bedtime",
+      "label": "Chwarae, yna tamaid i swper",
+      "what": "Sesiwn chwarae olaf, yna tamaid bach i swper: hela, dal, bwyta, ymolchi, cysgu.",
+      "button": "Chwarae, yna tamaid i swper",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "zoomies",
+      "label": "Rasio gwyllt yn y nos",
+      "what": "Mae’r gath fach yn rasio o gwmpas yr ystafell wely ac yn neidio ar eich traed.",
+      "button": "Aros yn dawel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "label": "Ymweliad cyntaf â’r milfeddyg",
+      "what": "Archwiliad iechyd a’r brechiad cyntaf. Mae’r cawell cario’n barod gyda blanced.",
+      "button": "I ffwrdd at y milfeddyg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

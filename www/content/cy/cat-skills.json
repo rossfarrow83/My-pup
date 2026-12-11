@@ -1,0 +1,301 @@
+{
+  "type": "cat-skills",
+  "version": 1,
+  "about": "Kitten course (cats flag): six skills, same ids as skills.json. Each goes bronze, silver and gold as its evidence is done. Evidence checks are registered in code (features/skills.js, features/cats/games.js).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Heb ddechrau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Efydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Arian",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Aur",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Hambwrdd",
+      "evidence": [
+        {
+          "id": "cat-lesson-7",
+          "label": "Gwers: Hyfforddiant hambwrdd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Mynd â’ch cath fach at yr hambwrdd tŷ bach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-game",
+          "label": "Rhoi’r hambwrdd yn ei le a’i lanhau yn y gêm hambyrddau",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-question",
+          "label": "Ateb cwestiwn am yr hambwrdd yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-litter",
+          "label": "Gorffen treial gan wirio’r hambwrdd o leiaf chwe gwaith",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Bwydo",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Gwers: Bwyd, dŵr a beth sy’n gwenwyno cathod",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Chwarae Ydy e’n ddiogel?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Cael 9 neu fwy yn gywir yn Ydy e’n ddiogel?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Ateb tri chwestiwn am fwydo yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-meals",
+          "label": "Gorffen treial gydag o leiaf wyth pryd bwyd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Setlo",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Gwers: Y dyddiau a’r nosweithiau cyntaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Gwers: Dan do, yn yr awyr agored ac anifeiliaid eraill",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-night-calm",
+          "label": "Aros yn dawel ac yn ddiflas yn ystod y rasio gwyllt yn y nos",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-hide-ok",
+          "label": "Gadael i gath fach sy’n cuddio ddod allan yn ei hamser ei hun",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Chwarae a hela",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Gwers: Chwarae a’r reddf hela",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-wand-game",
+          "label": "Gorffen gêm y tegan gwialen: hela, dal, bwyta, ymolchi, cysgu",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-scratch-game",
+          "label": "Symud pob crafiad yn Crafu yma, nid fan’na",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Ateb tri chwestiwn am chwarae yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-plays",
+          "label": "Gorffen treial gydag o leiaf chwe sesiwn chwarae",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Iechyd a diogelwch",
+      "evidence": [
+        {
+          "id": "lesson-9",
+          "label": "Gwers: Trin, cymdeithasoli a deall eich cath",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Gwers: Gofal milfeddygol, a phan fydd rhywbeth o’i le",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Pasio Gweld y peryglon",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Pasio Deall eich cath",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-read-game",
+          "label": "Darllen pob golygfa yn y gêm Deall eich cath",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Ateb pedwar cwestiwn am iechyd yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Y gyfraith a phrynu",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Gwers: Ffermydd cathod bach, sgamiau a’r gyfraith",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Dod o hyd i bob arwydd rhybudd yn yr hysbyseb cath fach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-place",
+          "label": "Dewis lle rydych chi’n byw a darllen ei reolau",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Pasio’r cwestiynau theori",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Ateb pedwar cwestiwn am y gyfraith yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

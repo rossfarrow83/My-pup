@@ -1,0 +1,971 @@
+{
+  "type": "cat-lessons",
+  "version": 1,
+  "about": "The twelve kitten lessons (cats flag). Same shape as lessons.json: idea cards and one \"Through your kitten's eyes\" card (shown after card number eyes.at). sources: where a card's facts come from. \"Rule of thumb\" marks advice that is a guide, not a measured fact. All draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Ydy cath yn iawn i chi nawr?",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Ymrwymiad hir",
+          "text": "Mae PDSA yn cymryd bod cath yn byw tua 12 i 14 blynedd ar gyfartaledd, ac mae rhai cathod yn byw y tu hwnt i 20. Meddyliwch ble byddwch chi ymhen 15 mlynedd: cartref, gwaith, teulu.",
+          "sources": [
+            {
+              "title": "PDSA: cost bod yn berchen ar gath",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            },
+            {
+              "title": "Blue Cross: gofalu am gathod hŷn",
+              "url": "https://www.bluecross.org.uk/advice/cat/caring-for-older-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Arian",
+          "text": "Mae PDSA yn amcangyfrif mai’r gost leiaf o ofalu am gath dros ei hoes yw £11,400 i £13,600, o leiaf £79 y mis. Dim ond y pethau sylfaenol yw hynny: mae salwch, damweiniau ac argyfyngau’n ychwanegol.",
+          "sources": [
+            {
+              "title": "PDSA: cost bod yn berchen ar gath",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Cartref a theulu",
+          "text": "Gwiriwch fod eich tenantiaeth neu’ch les yn caniatáu cath. Gofynnwch a oes gan unrhyw un gartref alergedd, ac a yw pawb eisiau cath. Mae cath angen gofal bob dydd: prydau bwyd, hambwrdd tŷ bach glân, chwarae a chwmni.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Mae ‘ddim eto’ yn ateb da",
+          "text": "Os nad yw’r amser neu’r arian ar gael eleni, aros yw’r dewis cyfrifol. Mae’r cwrs hwn yn cyfrif hynny’n llwyddiant.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Rydw i angen rhywun bob dydd: prydau bach, hambwrdd glân, gemau i hela a glin bob hyn a hyn. Efallai y bydda i’n byw am 15 mlynedd neu fwy. Os nad ydych chi’n gallu bod yno i mi eto, mae aros yn garedig i minnau hefyd.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Mabwysiadu neu brynu",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Edrychwch ar ganolfannau achub yn gyntaf",
+          "text": "Mae canolfannau achub fel Cats Protection, yr RSPCA, Blue Cross a Battersea yn ailgartrefu cathod bach a chathod llawn dwf. Mae milfeddyg yn archwilio eu cathod, ac maen nhw fel arfer wedi’u brechu, wedi cael microsglodyn ac wedi’u hysbaddu, neu mae hynny wedi’i drefnu.",
+          "sources": [
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Cath fach neu gath llawn dwf",
+          "text": "Mae cath fach yn waith caled, ac mae ei chymeriad fel oedolyn yn dal i ffurfio. Gall cath dawel llawn dwf fod yn addas i rywun sy’n berchen ar gath am y tro cyntaf, cartref prysur neu fflat. Dywedwch wrth y ganolfan achub am eich bywyd a gofynnwch pa gath fyddai’n addas.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Un gath fach neu ddwy",
+          "text": "Rheol gyffredinol: gall dwy gath fach o’r un dorllwyth sy’n dod ymlaen gadw cwmni i’w gilydd a chwarae, sy’n help os ydych chi allan yn gweithio. Mae llawer o gathod llawn dwf yn hapusach fel yr unig gath. Holwch am y cathod sydd o’ch blaen.",
+          "sources": [
+            {
+              "title": "International Cat Care: cartrefi â sawl cath",
+              "url": "https://icatcare.org/articles/multi-cat-households"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Os ydych chi’n prynu cath bedigri",
+          "text": "Dewiswch fridiwr sy’n dangos y gath fach gyda’i mam gartref i chi, sy’n ateb eich cwestiynau ac sy’n gofyn rhai i chi hefyd. Mae Pwyllgor Lles Anifeiliaid y llywodraeth wedi rhybuddio bod bridio am olwg eithafol, fel wynebau fflat iawn neu glustiau wedi’u plygu, yn niweidio cathod.",
+          "sources": [
+            {
+              "title": "Animal Welfare Committee: Opinion on the welfare implications of current and emergent feline breeding practices",
+              "url": "https://www.gov.uk/government/publications/opinion-on-cat-breeding-practices/opinion-on-the-welfare-implications-of-current-and-emergent-feline-breeding-practices"
+            },
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Mewn canolfan achub, mae pobl eisoes yn fy adnabod: ydw i’n hoffi cael fy nghodi, ydw i’n dod ymlaen gyda chathod eraill, ydw i’n hapus dan do. Gofynnwch iddyn nhw. Maen nhw eisiau i’r paru weithio gymaint â chi.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Ffermydd cathod bach, sgamiau a’r gyfraith",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Ffermydd cathod bach a delwyr",
+          "text": "Mae rhai cathod bach yn cael eu bridio mewn niferoedd mawr heb fawr o ofal ac yn cael eu gwerthu drwy hysbysebion. Arwyddion rhybudd: allwch chi ddim gweld y fam, mae’r gwerthwr eisiau cwrdd yn rhywle arall, mae ganddo sawl torllwyth neu frid, neu mae’r gath fach yn ymddangos yn ifanc iawn, yn dawel neu’n sâl.",
+          "sources": [
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Digon hen i adael",
+          "text": "Mae Cats Protection yn cynghori y dylai cath fach fod yn wyth wythnos oed o leiaf cyn iddi adael ei mam. Yn Lloegr, ni chaiff gwerthwyr trwyddedig werthu cathod bach o dan wyth wythnos oed.",
+          "sources": [
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Cyfraith Lucy",
+          "text": "Ers 6 Ebrill 2020 yn Lloegr, ac ers 2021 yng Nghymru a’r Alban, ni chaiff trydydd partïon fel siopau anifeiliaid anwes neu ddelwyr werthu cŵn bach a chathod bach o dan chwe mis oed. Prynwch gan y bridiwr, gyda’r fam yno, neu mabwysiadwch.",
+          "sources": [
+            {
+              "title": "GOV.UK: Cyfraith Lucy",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Sgamiau",
+          "text": "Peidiwch byth â thalu blaendal am gath fach nad ydych chi wedi’i gweld wyneb yn wyneb: mae rhai gwerthwyr yn cymryd arian am gathod bach nad ydyn nhw’n bodoli. Yn Lloegr, rhaid i hysbyseb gwerthwr trwyddedig ddangos rhif ei drwydded.",
+          "sources": [
+            {
+              "title": "Cats Protection: prynu cath fach",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Os ces i fy nghymryd oddi wrth fy mam yn rhy ifanc, neu fy nghadw mewn sied orlawn, efallai fy mod i’n sâl neu’n ofni pobl. Gofynnwch am gael fy ngweld gyda fy mam, lle ces i fy ngeni.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Paratoi eich cartref",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Ystafell ddiogel i ddechrau",
+          "text": "Dechreuwch eich cath fach mewn un ystafell dawel gyda bwyd, dŵr, hambwrdd tŷ bach, gwely, postyn crafu a rhywle i guddio. Gadewch iddi archwilio gweddill y cartref fesul tipyn, unwaith y bydd hi’n hyderus.",
+          "sources": [
+            {
+              "title": "Cats Protection: dod â chath fach newydd adref",
+              "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+            },
+            {
+              "title": "Cats Protection: dod â chath adref",
+              "url": "https://www.cats.org.uk/help-and-advice/home-and-environment/bringing-a-cat-home"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Hambyrddau tŷ bach",
+          "text": "Rheol gyffredinol: un hambwrdd tŷ bach i bob cath, ac un arall, mewn lleoedd tawel i ffwrdd o fwyd a dŵr. Mae Cats Protection yn dweud nad yw’r rheol hon yn seiliedig ar dystiolaeth gadarn, ond ei bod yn helpu i osgoi problemau.",
+          "sources": [
+            {
+              "title": "Cats Protection: To pee or not to pee (hambyrddau tŷ bach)",
+              "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+            },
+            {
+              "title": "RSPCA: sbwriel cath a hambyrddau tŷ bach",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            },
+            {
+              "title": "Battersea: hambyrddau tŷ bach cathod",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Crafu, cuddio, dringo",
+          "text": "Mae crafu’n normal: mae’n cadw’r ewinedd mewn cyflwr da ac yn gadael arogl. Rhowch bostyn cadarn sy’n ddigon tal iddi ymestyn yn llawn. Mae cathod hefyd angen lleoedd i guddio ac i wylio oddi uchod, fel bocs neu silff.",
+          "sources": [
+            {
+              "title": "International Cat Care: gwneud eich cartref yn addas i gath",
+              "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Gwneud y cartref yn ddiogel i gath",
+          "text": "Mae lilïau’n wenwynig iawn i gathod: gall pob rhan, hyd yn oed y paill neu’r dŵr yn y fâs, achosi methiant yr arennau. Cadwch nhw allan o’r cartref. Cadwch gortynnau, llinynnau a bandiau gwallt o’r ffordd, a chadwch ffenestri a balconïau ar gau neu â rhwyd drostyn nhw.",
+          "sources": [
+            {
+              "title": "International Cat Care: gwenwyn lilïau",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            },
+            {
+              "title": "Cats Protection: cadw eich cath yn ddiogel (2025)",
+              "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Mae popeth yma’n newydd ac yn fawr. Rydw i eisiau ystafell fach dawel yn gyntaf, gyda rhywle i guddio. Os ydw i’n gwybod fy mod i’n gallu cuddio, rydw i’n teimlo’n ddigon diogel i ddod allan.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Y dyddiau a’r nosweithiau cyntaf",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Tawel a llonydd i ddechrau",
+          "text": "Cadwch y dyddiau cyntaf yn dawel: ychydig o ymwelwyr, a neb yn cydio yn y gath fach. Eisteddwch ar y llawr a gadael iddi ddod atoch chi a ffroeni eich llaw.",
+          "sources": [
+            {
+              "title": "Cats Protection: dod â chath fach newydd adref",
+              "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Mae cathod bach yn cysgu llawer",
+          "text": "Mae cathod bach yn cysgu am ran fawr o’r dydd ac yn chwarae mewn pyliau byr. Rhowch wely cynnes iddi mewn lle tawel, a pheidiwch â’i deffro i chwarae.",
+          "sources": [
+            {
+              "title": "Cats Protection: gofalu am eich cath fach (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Yn y nos",
+          "text": "Mae cathod bach yn aml yn fywiog gyda’r wawr a’r cyfnos. Mae sesiwn chwarae ac yna pryd o fwyd cyn gwely yn ei helpu i setlo. Os yw hi’n chwarae yn y nos, arhoswch yn dawel ac yn ddiflas: dim gemau, dim dweud y drefn.",
+          "sources": [
+            {
+              "title": "International Cat Care: chwarae gyda’ch cath",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Plant",
+          "text": "Dangoswch i blant sut i fwytho’n dyner ag un llaw, gadael i’r gath fach gerdded i ffwrdd, a pheidio byth â’i chodi na’i deffro. Mae cathod bach yn fach ac yn hawdd eu brifo.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 2,
+        "mood": "asleep",
+        "text": "Rydw i’n cysgu am ran fawr o’r dydd. Pan fydda i’n deffro rydw i eisiau chwarae, bwyta, ymolchi a chysgu eto. Gadewch i mi gysgu, a bydda i’n dawelach pan fydda i’n effro.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Bwyd, dŵr a beth sy’n gwenwyno cathod",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Ychydig ac yn aml",
+          "text": "Mae gan gathod bach stumogau bach. Mae Blue Cross yn awgrymu pedwar pryd y dydd o 8 i 12 wythnos, tri tan tua chwe mis, yna dau. Defnyddiwch fwyd cyflawn i gathod bach a gofynnwch i’ch milfeddyg faint.",
+          "sources": [
+            {
+              "title": "Blue Cross: bwyd cathod bach",
+              "url": "https://www.bluecross.org.uk/advice/cat/food-and-weight/kitten-food"
+            },
+            {
+              "title": "Cats Protection: gofalu am eich cath fach (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Gwlyb neu sych",
+          "text": "Gall bwydydd cyflawn gwlyb a sych ddiwallu anghenion cath fach, ac mae llawer o berchnogion yn defnyddio ychydig o’r ddau. Newidiwch fwyd yn raddol, dros sawl diwrnod, er mwyn osgoi stumog anhwylus.",
+          "sources": [
+            {
+              "title": "Cats Protection: gofalu am eich cath fach (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Dŵr, nid llaeth",
+          "text": "Cadwch ddŵr ffres allan drwy’r amser, i ffwrdd o’r bwyd a’r hambwrdd tŷ bach. Peidiwch â rhoi llaeth buwch: mae llawer o gathod yn methu treulio’r lactos ynddo a gall godi pwys ar eu stumog.",
+          "sources": [
+            {
+              "title": "Cats Protection: ydy cathod yn anoddefgar i lactos?",
+              "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Gwenwynau",
+          "text": "Gall lilïau, paracetamol a thriniaethau chwain cŵn sy’n cynnwys permethrin i gyd wenwyno cathod, a hefyd gwrthrewydd. Os ydych chi’n meddwl bod eich cath fach wedi bwyta, llyfu neu gyffwrdd â rhywbeth gwenwynig, ffoniwch filfeddyg ar unwaith.",
+          "sources": [
+            {
+              "title": "International Cat Care: gwenwyn lilïau",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            },
+            {
+              "title": "PDSA: gwenwyn permethrin mewn cathod",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+            },
+            {
+              "title": "Cats Protection: cadw eich cath yn ddiogel (2025)",
+              "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 2,
+        "mood": "lick",
+        "text": "Heliwr ydw i: yn y gwyllt byddwn i’n bwyta llawer o brydau bach bob dydd. Mae ychydig ac yn aml yn fy siwtio i. A plîs, dim lilïau yn y tŷ: gall hyd yn oed llyfu paill oddi ar fy ffwr fy ngwneud i’n sâl iawn.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Dysgu defnyddio’r hambwrdd",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Mae’r rhan fwyaf o gathod bach yn dysgu gan eu mam",
+          "text": "Mae’r rhan fwyaf o gathod bach eisoes wedi dysgu defnyddio hambwrdd tŷ bach gan eu mam. Eich gwaith chi yw gwneud yr hambwrdd yn hawdd dod o hyd iddo ac yn braf i’w ddefnyddio.",
+          "sources": [
+            {
+              "title": "Cats Protection: gofalu am eich cath fach (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Ble, a pha sbwriel",
+          "text": "Rhowch hambyrddau mewn lleoedd tawel, i ffwrdd o fwyd, dŵr a drysau prysur. I ddechrau, defnyddiwch y sbwriel mae’r gath fach yn ei adnabod yn barod. Mae’n well gan lawer o gathod sbwriel heb arogl.",
+          "sources": [
+            {
+              "title": "Battersea: hambyrddau tŷ bach cathod",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+            },
+            {
+              "title": "RSPCA: sbwriel cath a hambyrddau tŷ bach",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Ei gadw’n lân",
+          "text": "Codwch y baw o leiaf unwaith y dydd a glanhau’r hambwrdd cyfan yn rheolaidd. Efallai y bydd cath yn osgoi hambwrdd brwnt ac yn mynd i rywle arall.",
+          "sources": [
+            {
+              "title": "RSPCA: sbwriel cath a hambyrddau tŷ bach",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Damweiniau",
+          "text": "Peidiwch byth â chosbi cath fach am ddamwain: gall wneud iddi eich ofni chi a’r hambwrdd. Glanhewch y fan yn dda, a gwiriwch yr hambwrdd. Os yw damweiniau’n dal i ddigwydd, ewch at eich milfeddyg: gall fod yn arwydd o salwch neu straen.",
+          "sources": [
+            {
+              "title": "Cats Protection: To pee or not to pee (hambyrddau tŷ bach)",
+              "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 1,
+        "mood": "sideways",
+        "text": "Rydw i’n hoffi i fy nhŷ bach fod yn breifat, yn lân ac i ffwrdd o fy mwyd. Os yw fy hambwrdd yn frwnt neu mewn lle prysur, efallai yr a’ i i rywle arall. Nid drygioni yw hynny.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Chwarae a’r reddf hela",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Wedi’i geni i hela",
+          "text": "Mae chwarae’n gadael i gath fach ymarfer hela: sleifio, erlid, neidio a dal. Gemau byr sawl gwaith y dydd sydd orau i gathod, ac mae llawer ar eu mwyaf awyddus gyda’r wawr a’r cyfnos.",
+          "sources": [
+            {
+              "title": "International Cat Care: chwarae gyda’ch cath",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Teganau gwialen, nid dwylo",
+          "text": "Defnyddiwch degan gwialen fel bod eich dwylo allan o gyrraedd. Gall cath fach sy’n dysgu neidio ar fysedd a thraed ddal i wneud hynny fel cath llawn dwf, gydag ewinedd mwy.",
+          "sources": [
+            {
+              "title": "International Cat Care: chwarae gyda’ch cath",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            },
+            {
+              "title": "Battersea: chwarae gyda’ch cath",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/playing-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Gorffen gyda dal",
+          "text": "Gadewch i’r gath fach ddal y tegan ar y diwedd, yna rhowch bryd o fwyd neu drît: hela, dal, bwyta. Gall dot laser rwystro cathod am nad oes dim i’w ddal. Cadwch gortyn, rhuban a gwlân i ffwrdd ar ôl chwarae.",
+          "sources": [
+            {
+              "title": "International Cat Care: chwarae gyda’ch cath",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Crafu yma, nid fan’na",
+          "text": "Os yw’r gath fach yn crafu’r soffa, peidiwch â gweiddi na chwistrellu dŵr. Arweiniwch hi’n dawel at ei phostyn gyda thegan gwialen a’i chanmol yno. Rhowch byst lle mae hi eisoes yn hoffi crafu.",
+          "sources": [
+            {
+              "title": "International Cat Care: gwneud eich cartref yn addas i gath",
+              "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 3,
+        "mood": "hyper",
+        "text": "Mae eich bysedd yn edrych fel ysglyfaeth i mi. Os ydych chi’n eu siglo, bydda i’n neidio. Rhowch degan i mi ei erlid, gadewch i mi ei ddal ar y diwedd, ac yna rhowch fwyd i mi. Wedyn galla i ymolchi a chysgu.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Trafod, cymdeithasoli a deall eich cath",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Cyfnod cynnar",
+          "text": "Mae cathod bach fwyaf agored i bobl newydd, cael eu trafod a synau yn eu hwythnosau cyntaf, tua dwy i saith wythnos oed, cyn i’r rhan fwyaf adael eu mam. Gofynnwch i’r bridiwr neu’r ganolfan achub sut cafodd y gath fach ei thrafod a beth mae hi wedi’i gyfarfod.",
+          "sources": [
+            {
+              "title": "Cats Protection: cymdeithasoli cathod bach",
+              "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+            },
+            {
+              "title": "International Cat Care: llyfryn cathod bach (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Daliwch ati, yn dyner",
+          "text": "Gartref, daliwch ati i gyflwyno pethau newydd yn dyner: trafod byr a thawel, synau bob dydd, ymwelwyr sy’n gadael iddi ddod atyn nhw. Gadewch iddi symud i ffwrdd bob amser.",
+          "sources": [
+            {
+              "title": "Cats Protection: cymdeithasoli cathod bach",
+              "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Arwyddion hapus",
+          "text": "Mae cynffon i fyny wrth iddi ddod atoch chi, amrantiad araf, corff meddal wedi ymlacio a rhwbio’i phen arnoch chi fel arfer yn golygu bod cath yn teimlo’n gyfforddus. Rhowch gynnig ar amrantu’n araf yn ôl.",
+          "sources": [
+            {
+              "title": "International Cat Care: llyfryn cathod bach (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Rhowch le i mi",
+          "text": "Mae clustiau wedi troi i’r ochr neu’n fflat, cynffon sy’n plycio neu’n chwipio, corff yn cwrcwd, canhwyllau llygaid mawr neu gynffon wedi chwyddo yn golygu stopio a rhoi lle iddi. Mae’n well gan lawer o gathod gael eu mwytho’n fyr ar y pen a’r bochau.",
+          "sources": [
+            {
+              "title": "International Cat Care: llyfryn cathod bach (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 2,
+        "mood": "slowblink",
+        "text": "Pan fydda i’n edrych arnoch chi ac yn cau fy llygaid yn araf, rydw i’n dweud wrthych chi fy mod i’n teimlo’n ddiogel. Amrantwch yn araf yn ôl. Pan fydd fy nghynffon yn dechrau chwipio, stopiwch fy mwytho: rydw i wedi cael digon am nawr.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Dan do, yn yr awyr agored ac anifeiliaid anwes eraill",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Ddim y tu allan eto",
+          "text": "Cadwch gath fach newydd dan do nes ei bod wedi’i brechu, wedi’i hysbaddu ac wedi cael microsglodyn, ac yn adnabod eich cartref fel ei chartref hi. Gall eich milfeddyg ddweud wrthych chi pryd mae hi’n barod.",
+          "sources": [
+            {
+              "title": "International Cat Care: llyfryn cathod bach (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            },
+            {
+              "title": "Cats Protection: cathod dan do ac yn yr awyr agored (2025)",
+              "url": "https://www.cats.org.uk/media/ed1bri0v/indoor-and-outdoor-cats-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Dan do neu yn yr awyr agored",
+          "text": "Mae mynd allan yn gadael i gath archwilio a dringo, ond mae peryglon fel ffyrdd. Mae cath dan do angen digon o chwarae, a lleoedd i ddringo a chrafu. Mae Cats Protection yn argymell cadw cathod i mewn yn y nos.",
+          "sources": [
+            {
+              "title": "Cats Protection: cathod dan do ac yn yr awyr agored (2025)",
+              "url": "https://www.cats.org.uk/media/ed1bri0v/indoor-and-outdoor-cats-2025.pdf"
+            },
+            {
+              "title": "Cats Protection: cathod yn y nos",
+              "url": "https://www.cats.org.uk/cats-at-night"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Mynd am dro mewn harnais",
+          "text": "Mae Cats Protection a Blue Cross yn cynghori na ddylai’r rhan fwyaf o gathod fynd am dro mewn harnais ac ar dennyn: mae llawer yn ei chael yn straen. Mae gardd ddiogel neu le diddorol dan do fel arfer yn well.",
+          "sources": [
+            {
+              "title": "Cats Protection: ddylwn i fynd â fy nghath am dro mewn harnais ac ar dennyn?",
+              "url": "https://www.cats.org.uk/cats-blog/should-i-walk-my-cat-on-a-harness-and-lead"
+            },
+            {
+              "title": "Blue Cross: mynd â chath am dro",
+              "url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/walking-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Cŵn a chathod eraill",
+          "text": "Cyflwynwch gath fach i gi neu gath arall yn araf: ystafelloedd ar wahân yn gyntaf, cyfnewid eu harogleuon, yna cyfarfodydd byr dan oruchwyliaeth drwy giât babi, gyda llwybr dianc uchel. Mae angen ei bwyd, ei dŵr, ei hambyrddau a’i gwelyau ei hun ar bob cath.",
+          "sources": [
+            {
+              "title": "Cats Protection: cyflwyno cath newydd i’ch ci",
+              "url": "https://www.cats.org.uk/cats-blog/introducing-new-cat-to-your-dog"
+            },
+            {
+              "title": "International Cat Care: cyflwyno cathod a chŵn",
+              "url": "https://icatcare.org/articles/introducing-cats-and-dogs"
+            },
+            {
+              "title": "International Cat Care: cartrefi â sawl cath",
+              "url": "https://icatcare.org/articles/multi-cat-households"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 3,
+        "mood": "stiff",
+        "text": "Mae ci mawr yn fy ffroeni i yn codi ofn arna i. Gadewch i mi wylio oddi uchod, y tu ôl i giât, nes i mi ddewis dod yn nes. A rhowch fy mhowlenni a fy hambwrdd fy hun i mi, i ffwrdd o gathod eraill.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Gofal milfeddyg, a phan fydd rhywbeth o’i le",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Cofrestru a brechu",
+          "text": "Cofrestrwch gyda milfeddyg cyn i’r gath fach ddod adref. Mae PDSA yn dweud bod y brechiadau cyntaf fel arfer tua wyth i naw wythnos oed, gydag ail ddos dair i bedair wythnos wedyn. Mae’r brechlynnau craidd yn amddiffyn rhag ffliw cath ac enteritis.",
+          "sources": [
+            {
+              "title": "PDSA: brechlynnau i gathod",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-vaccines"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Microsglodyn ac ysbaddu",
+          "text": "Yn Lloegr, rhaid i gathod gael microsglodyn erbyn eu bod yn 20 wythnos oed, ers 10 Mehefin 2024. Mae Cats Protection yn argymell ysbaddu tua phedwar mis oed, cyn y gall cath fach feichiogi.",
+          "sources": [
+            {
+              "title": "GOV.UK: microsglodion i gathod bellach yn orfodol",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            },
+            {
+              "title": "The Microchipping of Cats (England) Regulations 2023",
+              "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+            },
+            {
+              "title": "Cats Protection: ysbaddu eich cath",
+              "url": "https://www.cats.org.uk/neutering-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Chwain a llyngyr",
+          "text": "Gall hyd yn oed cathod dan do gael chwain a llyngyr. Gofynnwch i’ch milfeddyg pa driniaeth i’w defnyddio a pha mor aml. Peidiwch byth â defnyddio triniaeth chwain cŵn ar gath: gall y rhai sy’n cynnwys permethrin ladd cathod.",
+          "sources": [
+            {
+              "title": "Cats Protection: oes angen triniaeth chwain a llyngyr ar gathod dan do?",
+              "url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment"
+            },
+            {
+              "title": "PDSA: gwenwyn permethrin mewn cathod",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Ffoniwch y milfeddyg nawr",
+          "text": "Ffoniwch ar unwaith, ddydd neu nos, os yw eich cath fach yn cael trafferth anadlu, yn llewygu, yn straenio yn yr hambwrdd tŷ bach heb basio dim, efallai wedi bwyta neu lyfu rhywbeth gwenwynig fel paill lili, neu wedi cael damwain.",
+          "sources": [
+            {
+              "title": "International Cat Care: gwenwyn lilïau",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Mae cathod yn dda am guddio poen. Os bydda i’n stopio bwyta, yn cuddio’n fwy nag arfer, neu’n straenio yn fy hambwrdd, mae rhywbeth o’i le. Peidiwch ag aros: ffoniwch y milfeddyg.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Edrych ymhell: costau, yswiriant a henaint",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Yswiriant neu gynilion",
+          "text": "Gall triniaeth milfeddyg ar gyfer salwch neu ddamweiniau gostio llawer. Cymharwch bolisïau yswiriant, gan gynnwys sut maen nhw’n ymdrin â chyflyrau hirdymor, neu rhowch arian o’r neilltu bob mis.",
+          "sources": [
+            {
+              "title": "PDSA: canllaw i yswiriant cathod",
+              "url": "https://www.pdsa.org.uk/what-we-do/blog/a-guide-to-cat-insurance-how-to-find-the-best-policy-for-your-pet-and-budget"
+            },
+            {
+              "title": "PDSA: cost bod yn berchen ar gath",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Gwyliau a newidiadau",
+          "text": "Cynlluniwch pwy fydd yn gofalu am eich cath pan fyddwch chi i ffwrdd: gwarchodwr rydych chi’n ymddiried ynddo neu gartref cathod da. Archebwch yn gynnar ar gyfer adegau prysur.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Cathod hŷn",
+          "text": "Mae Blue Cross ac International Cat Care yn cynghori archwiliadau milfeddyg amlach i gathod hŷn. Cadwch lygad am newidiadau mewn yfed, pwysau, arferion tŷ bach neu symud, a gwnewch welyau, hambyrddau a lleoedd uchel yn hawdd eu cyrraedd.",
+          "sources": [
+            {
+              "title": "Blue Cross: gofalu am gathod hŷn",
+              "url": "https://www.bluecross.org.uk/advice/cat/caring-for-older-cats"
+            },
+            {
+              "title": "International Cat Care: ystyriaethau arbennig i gathod hŷn",
+              "url": "https://icatcare.org/articles/special-considerations-for-senior-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Os na allwch chi gadw eich cath",
+          "text": "Os bydd bywyd yn newid, cysylltwch â’r bridiwr neu ganolfan achub fel Cats Protection: byddan nhw’n helpu i ddod o hyd i gartref da. Peidiwch byth â gadael cath.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "content",
+        "text": "Wrth i mi fynd yn hŷn efallai y bydda i’n cysgu mwy, yn dringo llai ac angen hambwrdd ag ochr isel. Bydda i’n dal eisiau bod yn agos atoch chi.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
