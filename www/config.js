@@ -61,7 +61,7 @@ window.TR_CONFIG = {
     aiConsent: false,
     nativeShare: false,
     appLinks: false,
-    reviewerDemo: false
+    reviewerDemo: false,
     liveHouseholds: false
   }
 };
