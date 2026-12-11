@@ -26,8 +26,12 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   /* ---------- 1. Modules load and the app starts cleanly ---------- */
   await new Promise((r) => server.listen(PORT, r));
   const b = await chromium.launch();
+  const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
   {
+    /* sim2 is on by default (www/config.js); switched off here, so the old trial's modules run and the simulation's
+       stay unfetched, as for a deployer who sets sim2: false. */
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = false;' }));
     const p = await ctx.newPage(); require('./lib/ready')(p);
     const logs = [];
     p.on('pageerror', (e) => logs.push('PAGEERR ' + e.message));
@@ -54,11 +58,10 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
     check(await p.evaluate(() => { const before = TR.S; const copy = Object.assign({}, before); window.S = copy; const ok = TR.S === copy; TR.S = before; return ok && window.S === before; }), 'writing window.S or TR.S replaces the state through setS');
     await ctx.close();
   }
-  /* ---------- 1b. With sim2 on, the simulation modules load too, and every view still renders cleanly ---------- */
+  /* ---------- 1b. As shipped (sim2 on by default), the simulation modules load too, and every view still renders cleanly ---------- */
   {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-    const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = true;' }));
+    check(/\bsim2: true\b/.test(CONFIG), 'www/config.js ships with sim2 on (the simulation is the default trial)');
     const p = await ctx.newPage(); require('./lib/ready')(p);
     const logs = [], loaded = new Set();
     p.on('pageerror', (e) => logs.push('PAGEERR ' + e.message));

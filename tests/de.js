@@ -2,7 +2,8 @@
    release would: config.js is served with flags.locales = ["en", "de"] (and flags.payments for the paywall).
    Checks: a German browser gets German, and the Me language menu switches an English start to German; html lang
    follows the locale and the place (de, de-AT, de-CH); the main flows in German at 320px (first run, Road, a
-   lesson's cards, the quick trial, the test, the paywall, Local, Me) with no missing wording, no English text where
+   lesson's cards, the quick trial (the simulation, the default; the hour-by-hour trial too, with sim2 off), the test,
+   the paywall, Local, Me) with no missing wording, no English text where
    a German translation exists, nothing wider than the screen and nothing cut off; every view again at 390px;
    plural wording through Intl.PluralRules; money in € (Germany, Austria) and CHF (Zurich) through Intl.
    English is checked by every other suite; this one only checks that English stays English with German on.
@@ -44,6 +45,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'de', 'sim'))) { const
 const EN_STR = Object.assign({}, ...FILES.filter((f) => /^strings/.test(f)).map((f) => read('en', f)));
 const DE_STR = Object.assign({}, ...FILES.filter((f) => /^strings/.test(f) && fs.existsSync(path.join(ROOT, 'content', 'de', f))).map((f) => read('de', f)));
 const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json');
+const playSimQuickTrial = require('./lib/sim');
 
 (async () => {
   await new Promise((r) => server.listen(PORT, r));
@@ -179,28 +181,14 @@ const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json')
   }
   for (const g of ['snack', 'ad']) { await p.click(`button[data-lesson="${g}"]`); await settle(p); await screen(p, 'game ' + g); await p.click('button[data-act="lclose"]'); }
 
-  /* ---------- 4. The quick trial ---------- */
+  /* ---------- 4. The quick trial: the realistic simulation (sim2, the default), through to its result ---------- */
   await nav(p, 'trial');
   await screen(p, 'trial setup');
-  await p.click('button[data-act="tstart"]');
-  await p.click('button[data-act="pause"]');
-  await screen(p, 'trial running');
-  for (let i = 0; i < 30; i++) {
-    const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result }));
-    if (st.s === 'done') break;
-    if (st.pend) { await screen(p, 'trial event'); if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
-    await p.click('button[data-act="step"]');
-  }
-  await screen(p, 'trial after some hours');
-  await p.screenshot({ path: DIR + 'de-trial.png' });
-  const log = await p.locator('#live-log').innerText().catch(() => '');
-  check(log.length > 0 && !/\b(fed|woke|needs a wee)\b/i.test(log), 'the trial diary is German', log.slice(0, 120));
-  await p.click('button[data-act="tend"]');
-  await settle(p);
-  if (await p.evaluate(() => S.trial.status !== 'done')) await p.evaluate(() => { S.trial.status = 'done'; save(); render(); });
-  check(await p.evaluate(() => S.trial.status) === 'done', 'the quick trial can be ended');
-  await screen(p, 'trial result');
-  await p.screenshot({ path: DIR + 'de-trial-done.png', fullPage: true });
+  { const r = await playSimQuickTrial(p, (n) => screen(p, n));
+    await p.screenshot({ path: DIR + 'de-trial-done.png', fullPage: true });
+    check(r.status === 'done' && r.sim && r.roadDone, 'the simulation\'s quick trial runs to its result in German', r);
+    const res = await p.locator('.sim-result').innerText();
+    check(res.length > 0 && !/\b(meals|accidents|outside)\b/i.test(res), 'the result lines are German', res.slice(0, 120)); }
 
   /* ---------- 5. The test: theory, hazards, reading your dog ---------- */
   await nav(p, 'test');
@@ -300,7 +288,7 @@ const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json')
   check(await p.evaluate(() => TR.catMode), 'kitten course: the app starts in kitten mode');
   for (const v of await p.evaluate(() => Object.keys(TR.VIEWS).filter((v) => !['intro', 'take', 'paywall', 'paid', 'withdraw'].includes(v)))) { await p.evaluate((v) => { S.view = v; render(); }, v); await screen(p, 'kitten view ' + v); }
   await p.context().close();
-  p = await mk({ width: 390, flags: { sim2: true }, save: SAVE });
+  p = await mk({ width: 390, save: SAVE }); // the simulation is the default trial (sim2 on)
   await p.goto(URL);
   await nav(p, 'trial'); await settle(p); await screen(p, 'sim start');
   if (await p.locator('[data-sim="start"]').count()) {
@@ -308,6 +296,33 @@ const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json')
     await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]'); await p.waitForTimeout(1500); await screen(p, 'sim day');
     check(await p.evaluate(() => /[äöüß]|Welpe|Küche|Garten/.test(document.getElementById('view').innerText)), 'simulation: the room and its wording are in German');
   } else check(false, 'simulation: the trial view offers to start a key day');
+  await p.context().close();
+
+  /* ---------- 9c. The hour-by-hour quick trial in German (sim2 off: a trial started before the simulation became the
+     default finishes there, and a deployer can still choose it) ---------- */
+  p = await mk({ flags: { sim2: false }, save: SAVE });
+  await p.goto(URL);
+  await nav(p, 'trial');
+  await screen(p, 'trial setup');
+  await p.click('button[data-act="tstart"]');
+  await p.click('button[data-act="pause"]');
+  await screen(p, 'trial running');
+  for (let i = 0; i < 30; i++) {
+    const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result }));
+    if (st.s === 'done') break;
+    if (st.pend) { await screen(p, 'trial event'); if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
+    await p.click('button[data-act="step"]');
+  }
+  await screen(p, 'trial after some hours');
+  await p.screenshot({ path: DIR + 'de-trial-hourly.png' });
+  const log = await p.locator('#live-log').innerText().catch(() => '');
+  check(log.length > 0 && !/\b(fed|woke|needs a wee)\b/i.test(log), 'the hour-by-hour trial diary is German', log.slice(0, 120));
+  await p.click('button[data-act="tend"]');
+  await settle(p);
+  if (await p.evaluate(() => S.trial.status !== 'done')) await p.evaluate(() => { S.trial.status = 'done'; save(); render(); });
+  check(await p.evaluate(() => S.trial.status) === 'done', 'the hour-by-hour quick trial can be ended');
+  await screen(p, 'trial result');
+  await p.screenshot({ path: DIR + 'de-trial-hourly-done.png', fullPage: true });
   await p.context().close();
 
   /* ---------- 10. Switching language in Me; English stays English ---------- */

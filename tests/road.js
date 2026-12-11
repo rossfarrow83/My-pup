@@ -242,7 +242,8 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(sk.lv === 1 && /Bronze/.test(await p.locator('#skills').innerText()), 'a lesson and a game in an area earn bronze', sk);
   ev = await events(p);
   check(ev.some((e) => e[0] === 'skill_level' && e[1].skill === 'feeding' && e[1].level === 'bronze'), 'skill_level is recorded');
-  await p.evaluate(() => { S.snack.best = 10; ['h1', 'h2', 'h4'].forEach((id) => (S.qr[id] = true)); S.best.feeds = 9; S.best.acc = 0; S.trial.status = 'done'; S.road.trialDone = true; save(); render(); });
+  await p.evaluate(() => { S.snack.best = 10; ['h1', 'h2', 'h4'].forEach((id) => (S.qr[id] = true)); S.best.feeds = 9; S.best.acc = 0; S.trial.status = 'done'; S.road.trialDone = true;
+    S.best.simEv = { 'food-gradual': 1, 'meals-on-time': 1 }; save(); render(); }); // a trial with all its feeding evidence: the simulation's (sim2), or the old trial's (S.best)
   sk = await p.evaluate(() => ({ lv: skillLevel('feeding'), miss: skillEv('feeding').filter((x) => !x[1]).map((x) => x[0]) }));
   check(sk.lv === 3, 'everything in an area earns gold', sk);
   await p.screenshot({ path: DIR + 'road-skills.png', fullPage: false });
@@ -280,15 +281,19 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   const ALL_DONE = () => { S.match.done = true; S.breed = 'lab'; for (let i = 1; i <= 12; i++) S.learn.done[i] = true; S.ad.done = S.ad.best = true; S.snack.done = true; S.snack.best = 10;
     Object.assign(S.best, { sit: 3, walk: 6, nightOk: 2, nightClean: true, toilets: 9, feeds: 9, acc: 0 }); S.road.place = true; S.trial.status = 'done'; S.road.trialDone = true;
     ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; S.test[k].status = 'done'; }); Object.keys(QSK).forEach((id) => (S.qr[id] = true));
-    for (let i = 1; i <= 12; i++) { S.qr['L' + i + '.0'] = true; S.qr['L' + i + '.1'] = true; } ['l1', 'l2', 'l3', 's1', 's2'].forEach((id) => (S.qr[id] = true)); save(); render(); };
+    for (let i = 1; i <= 12; i++) { S.qr['L' + i + '.0'] = true; S.qr['L' + i + '.1'] = true; } ['l1', 'l2', 'l3', 's1', 's2'].forEach((id) => (S.qr[id] = true));
+    /* and the simulation (sim2, the default trial) finished with every piece of its skills evidence */
+    const E = window.TR.simEngine && TR.simEngine.EVIDENCE; if (E) S.best.simEv = Object.fromEntries(Object.values(E).flat().map((id) => [id, 1]));
+    save(); render(); };
   p = await mk({}, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 } });
   await p.goto(URL + '#trial');
   let pup = await p.evaluate(() => ({ age: document.querySelector('#pup-age').textContent, w: document.querySelector('#home-dog').getBoundingClientRect().width, cls: document.querySelector('#home-dog').className, locked: document.querySelectorAll('.tricks button[disabled]').length }));
   check(pup.age === '8 weeks old' && /zoomies/.test(pup.cls) && pup.locked === 5, 'at the start the puppy is 8 weeks old, has zoomies, and all five tricks are locked', pup);
   await p.click('#home-dog');
   check(/wiggle/.test(await p.getAttribute('#home-dog', 'class')), 'with no tricks yet, tapping the puppy just says hello');
-  await p.evaluate(() => { S.learn.done[8] = true; S.best.sit = 2; save(); render(); });
-  check(await p.locator('[data-trick="sit"]').isEnabled() && await p.locator('.tricks button[disabled]').count() === 5 - await p.evaluate(() => TRICKS.filter(trickOn).length), 'tricks unlock with skills: sit comes with bronze in Play and training');
+  /* Three pieces of Play evidence: bronze both with the simulation's two extra pieces (7 in all) and without them (5) */
+  await p.evaluate(() => { S.learn.done[8] = true; S.best.sit = 2; S.best.walk = 5; save(); render(); });
+  check(await p.evaluate(() => skillLevel('play')) === 1 && await p.locator('[data-trick="sit"]').isEnabled() && await p.locator('.tricks button[disabled]').count() === 5 - await p.evaluate(() => TRICKS.filter(trickOn).length), 'tricks unlock with skills: sit comes with bronze in Play and training');
   await p.evaluate(ALL_DONE);
   pup = await p.evaluate(() => ({ age: document.querySelector('#pup-age').textContent, w: document.querySelector('#home-dog').getBoundingClientRect().width, cls: document.querySelector('#home-dog').className, label: document.querySelector('#home-dog svg').getAttribute('aria-label'), on: document.querySelectorAll('.tricks button:not([disabled])').length }));
   check(pup.age === '16 weeks old' && pup.w > 110 && !/zoom/.test(pup.cls) && /sitting/.test(pup.label) && pup.on === 5, 'with every stop done the puppy is 16 weeks old, bigger and calmer (sitting, no zoomies), with all five tricks', pup);

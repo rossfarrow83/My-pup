@@ -9,12 +9,16 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 const URL = 'http://localhost:5179/';
+const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+const playSimQuickTrial = require('./lib/sim');
 (async () => {
   await new Promise((r) => server.listen(5179, r));
   const b = await chromium.launch();
   const errs = [];
-  const mk = async () => {
+  /* flags: feature flags served over www/config.js (the shipped config otherwise, where sim2, the simulation, is on). */
+  const mk = async (flags) => {
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 }, deviceScaleFactor: 1 });
+    if (flags) await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
     const p = await ctx.newPage();
     require('./lib/ready')(p);
     await p.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.3; } catch (e) { /* not the app */ } }));
@@ -46,92 +50,18 @@ const URL = 'http://localhost:5179/';
   await p.click('button[data-go="match"]');
   for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
   await p.click('button[data-pick="cockapoo"]');
-  await p.click('button[data-act="careradd"]');
-  await p.fill('input[data-carer="0"]', 'Sam');
-  await p.fill('input[data-carer="1"]', 'Alex');
-  await shot('trialidle'); await overflow('trialidle');
-  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('trialidle2');
-  await p.click('button[data-act="tstart"]');
-  await p.click('button[data-act="pause"]');
-  await p.click('button[data-pace="fast"]');
-  // drag the food bowl onto the room
-  { const it = await (await p.$('.item[data-do="feed"]')).boundingBox(), sc = await (await p.$('#scene')).boundingBox();
-    const f0 = await p.evaluate(() => S.trial.st.feeds); await p.evaluate(() => { S.trial.m.food = 40; });
-    await p.mouse.move(it.x + it.width / 2, it.y + it.height / 2); await p.mouse.down(); await p.mouse.move(sc.x + sc.width / 2, sc.y + sc.height / 2, { steps: 10 });
-    await shot('drag'); await p.mouse.up();
-    console.log('drag feeds', f0, '->', await p.evaluate(() => S.trial.st.feeds)); }
-  await shot('scene'); await overflow('scene');
-  // pet the puppy, step one hour by hand, then the training game
-  await p.click('#live-dog'); await p.click('#live-dog');
-  const petted = await p.evaluate(() => ({ fx: document.querySelectorAll('.fx').length, pet: S.trial.petHour >= 0 }));
-  await p.click('button[data-act="step"]');
-  const stepped = await p.evaluate(() => S.trial.hour);
-  if (await p.evaluate(() => !!S.trial.pending)) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
-  // walk game: the right call at every moment except one
-  await p.click('button[data-do="walk"]');
-  await shot('walk-intro'); await overflow('walk-intro');
-  await p.click('button[data-act="walkgo"]');
-  for (let k = 0; k < 6; k++) {
-    await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
-    const cue = await p.evaluate(() => S.trial.walk.cues[S.trial.walk.i]);
-    const good = await p.evaluate((c) => WALK[c].good, cue);
-    if (k === 1) await shot('walk-cue');
-    await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
-    if (k === 2) await shot('walk-fb');
-  }
-  await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done');
-  const walk = await p.evaluate(() => S.trial.walk.res);
-  await p.click('button[data-act="walkdone"]');
-  console.log('walk', JSON.stringify({ walk, toilet: await p.evaluate(() => S.trial.m.toilet), walks: await p.evaluate(() => S.trial.st.walks) }));
-  await p.click('button[data-do="train"]');
-  await shot('train-intro'); await overflow('train-intro');
-  for (let r = 0; r < 3; r++) {
-    await p.click('button[data-act="trgo"]');
-    if (r === 0) { await p.click('button[data-act="mark"]'); continue; } // too early on purpose
-    await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit');
-    if (r === 1) await shot('train-sit');
-    await p.click('button[data-act="mark"]');
-  }
-  await shot('train-done'); await overflow('train-done');
-  const tr = await p.evaluate(() => ({ hits: S.trial.tr.hits, res: S.trial.tr.res }));
-  await p.click('button[data-act="trdone"]');
-  // hand the puppy to Alex's phone, take over there, then take it back here
-  await p.click('button[data-handto="1"]');
-  const link = await p.inputValue('#hand-link');
-  await shot('handover'); await overflow('handover');
-  { const p2 = await mk(); await p2.goto(link); await p2.waitForSelector('button[data-act="take"]');
-    await p2.screenshot({ path: `${DIR}shot-take.png` });
-    const want = await p.evaluate(() => ({ day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds }));
-    await p2.click('button[data-act="take"]');
-    const got = await p2.evaluate(() => ({ view: S.view, day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds, duty: S.house.duty, people: S.house.people, paused: S.trial.paused }));
-    console.log('handover', link.length, 'chars', JSON.stringify({ want, got })); await p2.close(); }
-  await p.click('button[data-act="handback"]');
-  { const p3 = await mk(); await p3.goto(URL + '#take=zNotARealLink'); await p3.waitForFunction(() => /could not be read/.test(document.body.innerText));
-    console.log('bad link handled', await p3.evaluate(() => S.view)); await p3.close(); }
-  await p.click('button[data-act="pause"]');
-  console.log('play', JSON.stringify({ petted, stepped, tr, trains: await p.evaluate(() => S.trial.st.trains) }));
-  let handed = false;
-  for (let i = 0; i < 400; i++) {
-    const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
-    if (st.s === 'done') break;
-    if (st.pend) { if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
-    if (i === 6) { await shot('trial'); await overflow('trial'); }
-    if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); }
-    if (st.m.toilet < 45) await p.click('button[data-do="toilet"]');
-    if (st.m.food < 45) await p.click('button[data-do="feed"]');
-    if (st.m.play < 45) await p.click('button[data-do="play"]');
-    if (st.m.rest < 25) await p.click('button[data-do="nap"]');
-    await p.waitForTimeout(350);
-  }
-  console.log('trial', await p.evaluate(() => JSON.stringify({ by: S.trial.by, status: S.trial.status, total: trialTotals(), xp: S.xp })));
-  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 420)); await shot('trialdone'); await overflow('trialdone');
-  await p.click('button[data-dec="yes"]');
-  await p.click('button[data-go="learn"]');
+  // the trial is the realistic simulation (sim2, on by default); the hour-by-hour trial is further down, with sim2 off
+  if (!(await p.locator('[data-sim="start"]').count()) || await p.locator('button[data-act="tstart"]').count()) errs.push('SIM the Trial tab should be the simulation by default');
+  await shot('sim-idle'); await overflow('sim-idle');
+  { const r = await playSimQuickTrial(p, async (n) => { if (/key day|debrief|result/.test(n)) await shot(n.replace(/ /g, '-')); await overflow(n); });
+    console.log('sim trial', JSON.stringify(Object.assign(r, { total: await p.evaluate(() => trialTotals()) })));
+    if (!(r.status === 'done' && r.sim && r.roadDone && r.phase === 'result')) errs.push('SIM the simulation\'s quick trial should finish the trial for the Road ' + JSON.stringify(r)); }
+  await p.click('#view button[data-go="learn"]');
   // all twelve lessons, as card decks: read each card, do the thing to try by tapping, answer the check correctly
   for (let n = 1; n <= 12; n++) {
     await p.click(`button[data-lesson="${n}"]`);
     const info = await p.evaluate((n) => ({ d: deck(n).map((c) => c.k), T: TRY[n], a: checkQ(n).a }), n);
-    if (info.d.length < 5 || info.d.length > 7) errors.push(`lesson ${n} has ${info.d.length} cards`);
+    if (info.d.length < 5 || info.d.length > 7) errs.push(`lesson ${n} has ${info.d.length} cards`);
     for (const k of info.d) {
       if (k === 'try') {
         const T = info.T;
@@ -140,13 +70,13 @@ const URL = 'http://localhost:5179/';
         if (T.kind === 'spot') for (let i = 0; i < T.items.length; i++) if (T.items[i][1]) await p.click(`button[data-spot="${i}"]`);
         if (T.kind === 'order') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-ord="${i}"]`);
         else await p.click('button[data-act="trycheck"]');
-        if (!/All right/.test(await p.locator('#dcard').innerText())) errors.push(`lesson ${n}: thing to try not all right`);
+        if (!/All right/.test(await p.locator('#dcard').innerText())) errs.push(`lesson ${n}: thing to try not all right`);
         await overflow('lesson' + n + '-try');
       }
       if (k === 'check') { await p.click(`button[data-lq="${info.a}"]`); if (n === 7) await shot('lesson'); }
       await p.click('button[data-act="lnext"]');
     }
-    if (!(await p.evaluate((n) => !!S.learn.done[n], n))) errors.push(`lesson ${n} not marked done`);
+    if (!(await p.evaluate((n) => !!S.learn.done[n], n))) errs.push(`lesson ${n} not marked done`);
     await overflow('lesson' + n);
     await p.click('button[data-act="lclose"]');
   }
@@ -216,6 +146,97 @@ const URL = 'http://localhost:5179/';
   await p.waitForFunction(() => S.test.rd.status === 'review', null, { timeout: 30000 });
   console.log('missed', await p.evaluate(() => JSON.stringify({ pick: S.test.rd.picks, sc: S.test.rd.scores })));
   await shot('missed');
+
+  // the hour-by-hour trial, with the simulation switched off (sim2: false): anyone who started one before the
+  // simulation became the default finishes it there, and a deployer can still choose it
+  p = await mk({ sim2: false });
+  await p.goto(URL);
+  await p.click('button[data-act="obskip"]');
+  await nav('road');
+  await p.click('button[data-go="match"]');
+  for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+  await p.click('button[data-pick="cockapoo"]');
+  await p.click('button[data-act="careradd"]');
+  await p.fill('input[data-carer="0"]', 'Sam');
+  await p.fill('input[data-carer="1"]', 'Alex');
+  await shot('trialidle'); await overflow('trialidle');
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('trialidle2');
+  await p.click('button[data-act="tstart"]');
+  await p.click('button[data-act="pause"]');
+  await p.click('button[data-pace="fast"]');
+  // drag the food bowl onto the room
+  { const it = await (await p.$('.item[data-do="feed"]')).boundingBox(), sc = await (await p.$('#scene')).boundingBox();
+    const f0 = await p.evaluate(() => S.trial.st.feeds); await p.evaluate(() => { S.trial.m.food = 40; });
+    await p.mouse.move(it.x + it.width / 2, it.y + it.height / 2); await p.mouse.down(); await p.mouse.move(sc.x + sc.width / 2, sc.y + sc.height / 2, { steps: 10 });
+    await shot('drag'); await p.mouse.up();
+    console.log('drag feeds', f0, '->', await p.evaluate(() => S.trial.st.feeds)); }
+  await shot('scene'); await overflow('scene');
+  // pet the puppy, step one hour by hand, then the training game
+  await p.click('#live-dog'); await p.click('#live-dog');
+  const petted = await p.evaluate(() => ({ fx: document.querySelectorAll('.fx').length, pet: S.trial.petHour >= 0 }));
+  await p.click('button[data-act="step"]');
+  const stepped = await p.evaluate(() => S.trial.hour);
+  if (await p.evaluate(() => !!S.trial.pending)) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
+  // walk game: the right call at every moment except one
+  await p.click('button[data-do="walk"]');
+  await shot('walk-intro'); await overflow('walk-intro');
+  await p.click('button[data-act="walkgo"]');
+  for (let k = 0; k < 6; k++) {
+    await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
+    const cue = await p.evaluate(() => S.trial.walk.cues[S.trial.walk.i]);
+    const good = await p.evaluate((c) => WALK[c].good, cue);
+    if (k === 1) await shot('walk-cue');
+    await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
+    if (k === 2) await shot('walk-fb');
+  }
+  await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done');
+  const walk = await p.evaluate(() => S.trial.walk.res);
+  await p.click('button[data-act="walkdone"]');
+  console.log('walk', JSON.stringify({ walk, toilet: await p.evaluate(() => S.trial.m.toilet), walks: await p.evaluate(() => S.trial.st.walks) }));
+  await p.click('button[data-do="train"]');
+  await shot('train-intro'); await overflow('train-intro');
+  for (let r = 0; r < 3; r++) {
+    await p.click('button[data-act="trgo"]');
+    if (r === 0) { await p.click('button[data-act="mark"]'); continue; } // too early on purpose
+    await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit');
+    if (r === 1) await shot('train-sit');
+    await p.click('button[data-act="mark"]');
+  }
+  await shot('train-done'); await overflow('train-done');
+  const tr = await p.evaluate(() => ({ hits: S.trial.tr.hits, res: S.trial.tr.res }));
+  await p.click('button[data-act="trdone"]');
+  // hand the puppy to Alex's phone, take over there, then take it back here
+  await p.click('button[data-handto="1"]');
+  const link = await p.inputValue('#hand-link');
+  await shot('handover'); await overflow('handover');
+  /* Alex's phone has the shipped config (the simulation on): a hand-over of an hour-by-hour trial still works there */
+  { const p2 = await mk(); await p2.goto(link); await p2.waitForSelector('button[data-act="take"]');
+    await p2.screenshot({ path: `${DIR}shot-take.png` });
+    const want = await p.evaluate(() => ({ day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds }));
+    await p2.click('button[data-act="take"]');
+    const got = await p2.evaluate(() => ({ view: S.view, day: S.trial.day, hour: S.trial.hour, feeds: S.trial.st.feeds, duty: S.house.duty, people: S.house.people, paused: S.trial.paused }));
+    console.log('handover', link.length, 'chars', JSON.stringify({ want, got })); await p2.close(); }
+  await p.click('button[data-act="handback"]');
+  { const p3 = await mk(); await p3.goto(URL + '#take=zNotARealLink'); await p3.waitForFunction(() => /could not be read/.test(document.body.innerText));
+    console.log('bad link handled', await p3.evaluate(() => S.view)); await p3.close(); }
+  await p.click('button[data-act="pause"]');
+  console.log('play', JSON.stringify({ petted, stepped, tr, trains: await p.evaluate(() => S.trial.st.trains) }));
+  let handed = false;
+  for (let i = 0; i < 400; i++) {
+    const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
+    if (st.s === 'done') break;
+    if (st.pend) { if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
+    if (i === 6) { await shot('trial'); await overflow('trial'); }
+    if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); }
+    if (st.m.toilet < 45) await p.click('button[data-do="toilet"]');
+    if (st.m.food < 45) await p.click('button[data-do="feed"]');
+    if (st.m.play < 45) await p.click('button[data-do="play"]');
+    if (st.m.rest < 25) await p.click('button[data-do="nap"]');
+    await p.waitForTimeout(350);
+  }
+  console.log('trial', await p.evaluate(() => JSON.stringify({ by: S.trial.by, status: S.trial.status, total: trialTotals(), xp: S.xp })));
+  await p.evaluate(() => document.querySelector('#view').scrollTo(0, 420)); await shot('trialdone'); await overflow('trialdone');
+  await p.click('button[data-dec="yes"]');
 
   // saved progress from the previous version must still load
   p = await mk();

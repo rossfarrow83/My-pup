@@ -1,16 +1,18 @@
-/* The realistic simulation as the default (sim2 on for everyone): the key flows of the main suites with the flag on.
+/* The realistic simulation as the default trial (sim2 is on in www/config.js and in core/flags.js): the key flows
+   with the shipped config, and the upgrade from the hour-by-hour trial.
    1. A learner's whole course: lessons and tests, the simulation's quick trial through to its result, the Road,
       skills evidence and badges, and the certificate issued with a check code.
    2. Payments (payments flag): the quick trial stays free, the live trial opens the paywall at the same gate.
    3. Saves from before the simulation: a finished hour-by-hour trial keeps its certificate and its "needs met" line;
-      skill levels reached are kept; a quick or live hour-by-hour trial that is still running finishes in the old
-      trial, with its own reminders; then the simulation takes over.
-   4. The other suites that do not drive the old trial screen, run again with TR_FLAGS='{"sim2":true}'
-      (tests/lib/ready.js turns the flag on for their pages). SIM_DEFAULT_SUITES=0 skips this part.
-   The simulation's own screens (sim-ui.js) and shared households (live-households.js part 4) have their own suites.
+      skill levels reached are kept; a quick or live hour-by-hour trial that is still running (started with sim2 off)
+      finishes in the old trial after the update, with its own reminders; then the simulation takes over.
+   4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again.
+   Every other suite runs with the shipped config, so with the simulation; the ones that are about the hour-by-hour
+   trial set sim2: false themselves. The simulation's own screens (sim-ui.js) and shared households
+   (live-households.js part 4) have their own suites.
    Run with: NODE_PATH=$(npm root -g) node tests/sim-default.js */
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
@@ -37,8 +39,9 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
   const b = await chromium.launch();
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 400) : '')); else console.log('ok', m); };
 
-  /* One phone; flags can change between reloads (P.flags), to load an old save into the new default. */
-  const mk = async ({ flags = { sim2: true }, config = {}, save = SAVE, init = null } = {}) => {
+  /* One phone, with the shipped config unless flags say otherwise; flags can change between reloads (P.flags), to load
+     an old save into the new default. */
+  const mk = async ({ flags = {}, config = {}, save = SAVE, init = null } = {}) => {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London', locale: 'en-GB', serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     if (init) await ctx.addInitScript(init);
@@ -61,7 +64,7 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
   {
     const p = await mk();
     await p.goto(URL);
-    check(await p.evaluate(() => TR.simLoadedOk === true), 'sim2 on: the simulation loads');
+    check(await p.evaluate(() => TR.FLAGS.sim2 === true && TR.simLoadedOk === true), 'as shipped, sim2 is on and the simulation loads');
     await p.evaluate(ALL_TESTS);
     await p.evaluate(() => TR.go('trial'));
     await p.waitForSelector('[data-sim="start"]');
@@ -94,7 +97,7 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
 
   /* ---------- 2. Payments: the gates do not change ---------- */
   {
-    const p = await mk({ flags: { sim2: true, payments: true }, config: { paymentsUrl: 'https://pay.test' } });
+    const p = await mk({ flags: { payments: true }, config: { paymentsUrl: 'https://pay.test' } });
     await p.goto(URL + '#trial');
     await p.waitForSelector('[data-sim="start"]');
     await p.click('[data-sim-mode="live"]'); await p.waitForTimeout(300);
@@ -139,7 +142,7 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     await p.goto(URL + '#trial');
     await p.click('button[data-act="tstart"]');
     check(await p.evaluate(() => TR.S.trial.status === 'running' && TR.S.trial.mode === 'quick'), 'set-up: an hour-by-hour quick trial is running (sim2 off)');
-    p.P.flags = { sim2: true };
+    p.P.flags = {}; // the update: the shipped config, with the simulation on
     await p.reload();
     check(await p.evaluate(() => TR.simLoadedOk === true && TR.S.trial.status === 'running'), 'after the switch the old trial is still running');
     await p.evaluate(() => TR.go('trial'));
@@ -161,7 +164,7 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     await p.click('button[data-mode="live"]');
     await p.click('button[data-act="tstart"]');
     check(await p.evaluate(() => TR.S.trial.status === 'running' && TR.S.trial.mode === 'live'), 'set-up: an hour-by-hour live trial is running (sim2 off)');
-    p.P.flags = { sim2: true };
+    p.P.flags = {}; // the update: the shipped config, with the simulation on
     await p.reload();
     await p.evaluate(() => TR.go('trial'));
     for (let i = 0; i < 6 && await p.locator('button[data-ev]').count(); i++) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
@@ -174,24 +177,17 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     await p.context().close();
   }
 
-  await b.close(); server.close();
-
-  /* ---------- 4. The other suites, with sim2 on ---------- */
-  if (process.env.SIM_DEFAULT_SUITES !== '0') {
-    /* smoke, road, live, payments, de and the first part of live-households drive the hour-by-hour trial screen, so
-       their trial steps are covered above, in sim-ui.js and in live-households.js part 4 instead. */
-    const SUITES = ['account', 'review', 'engage', 'store', 'pages', 'local', 'partners', 'admin', 'cats'];
-    for (const s of SUITES) {
-      let r;
-      for (let i = 0; i < 6; i++) {
-        r = spawnSync(process.execPath, [path.join(__dirname, s + '.js')], { env: Object.assign({}, process.env, { TR_FLAGS: JSON.stringify({ sim2: true }) }), encoding: 'utf8', timeout: 900000 });
-        if (!/EADDRINUSE/.test((r.stdout || '') + (r.stderr || ''))) break;
-        await new Promise((res) => setTimeout(res, 20000));
-      }
-      const fails = ((r.stdout || '') + (r.stderr || '')).split('\n').filter((l) => /FAIL|Error/.test(l)).slice(0, 4);
-      check(r.status === 0, `suite ${s}.js passes with sim2 on`, fails);
-    }
+  /* ---------- 4. Switching it off: sim2: false brings back the hour-by-hour trial for new trials ---------- */
+  {
+    const p = await mk({ flags: { sim2: false } });
+    await p.goto(URL + '#trial');
+    check(await p.evaluate(() => TR.FLAGS.sim2 === false && !TR.simLoadedOk && !TR.S.sim), 'sim2: false: the simulation is not loaded');
+    check(await p.locator('button[data-act="tstart"]').count() === 1 && await p.locator('[data-sim="start"]').count() === 0, 'sim2: false: the Trial tab is the hour-by-hour trial');
+    noErrors(p, 'sim2 off');
+    await p.context().close();
   }
+
+  await b.close(); server.close();
 
   console.log('errors', JSON.stringify(errs));
   process.exit(errs.length ? 1 : 0);

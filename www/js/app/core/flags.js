@@ -2,7 +2,7 @@
    in www/config.js, over the defaults below. A flag set to a value of the wrong type is ignored (with a warning).
 
    To add a flag:
-   1. add it to DEFAULTS with its safe value (almost always false) and a one-line comment saying what it switches;
+   1. add it to DEFAULTS with its safe value (almost always false; sim2 is on by default, as a launched feature that can still be switched off) and a one-line comment saying what it switches;
    2. add it, set to the same value, under flags in www/config.js, so deployers can see it;
    3. read it where needed with flag("name"), and keep the "off" path exactly as it was.
    Flags are read once at start-up; changing config.js needs a reload. */
@@ -17,7 +17,8 @@ const DEFAULTS = {
   priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
   meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
   emails: false,         // lifecycle emails: waitlist double opt-in, email preferences in Me, household invites by email
-  sim2: false,           // the realistic minute-by-minute puppy simulation in the trial (features/sim, features/simui)
+  sim2: true,            // the realistic minute-by-minute puppy simulation for new trials (features/sim, features/simui); on by
+                         // default since launch: set sim2: false in config.js to bring back the old hour-by-hour trial
   aiConsent: false,      // store readiness: consent naming Anthropic before the first AI question, and "Report this answer"
   nativeShare: false,    // store readiness: the share card uses the native share sheet in the iOS and Android apps
   appLinks: false,       // store readiness: universal links and Android App Links open partner, invite and certificate links in the app

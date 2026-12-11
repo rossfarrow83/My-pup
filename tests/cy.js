@@ -1,5 +1,6 @@
 /* Welsh (cy): the wording and content files are complete and well formed, Welsh is chosen from the browser
-   language or the picker in Me, html lang is "cy", the main flows run in Welsh at 320 px and 390 px without
+   language or the picker in Me, html lang is "cy", the main flows (with the simulation, the default trial; the
+   hour-by-hour trial too, with sim2 off) run in Welsh at 320 px and 390 px without
    overflow or missing wording, plural forms follow Intl.PluralRules("cy") (zero, one, two, few, many, other),
    and English left on screen is reported (known leaks are listed in docs/i18n/welsh.md; a new one fails).
    "cy" is switched on only here, by serving config.js with flags.locales ["en", "cy"]; www/config.js is untouched.
@@ -18,6 +19,7 @@ const server = http.createServer((req, res) => {
 let URL = ''; // a free port, chosen when the server starts (other test files use fixed ports)
 const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + '\nwindow.TR_CONFIG.flags.locales = ["en", "cy"];';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const playSimQuickTrial = require('./lib/sim');
 const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 600) : '')); else console.log('ok', m); };
 
 /* ---------- 1. Files: every wording key and content file, placeholders, plural forms, review status ---------- */
@@ -168,40 +170,10 @@ async function audit(p, label) {
     for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
     await at('matcher results');
     await p.click('button[data-pick="cockapoo"]');
-    await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
-    await at('trial idle');
-    // quick trial: start, games, hand-over, run to the end
-    await p.click('button[data-act="tstart"]'); await p.click('button[data-act="pause"]'); await p.click('button[data-pace="fast"]');
-    await at('trial scene');
-    await p.click('button[data-do="walk"]'); await at('walk intro'); await p.click('button[data-act="walkgo"]');
-    for (let k = 0; k < 6; k++) {
-      await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
-      const good = await p.evaluate(() => WALK[S.trial.walk.cues[S.trial.walk.i]].good);
-      await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
-      if (k === 2) await at('walk feedback');
-    }
-    await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done'); await at('walk done'); await p.click('button[data-act="walkdone"]');
-    await p.click('button[data-do="train"]'); await at('train intro');
-    for (let r = 0; r < 3; r++) { await p.click('button[data-act="trgo"]'); if (r === 0) { await p.click('button[data-act="mark"]'); continue; } await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit'); await p.click('button[data-act="mark"]'); }
-    await at('train done'); await p.click('button[data-act="trdone"]');
-    await p.click('button[data-handto="1"]'); await at('hand-over link'); await p.click('button[data-act="handback"]');
-    await p.click('button[data-act="pause"]');
-    let handed = false;
-    const tap = (sel) => p.click(sel, { timeout: 3000 }).catch(() => {}); // a game or event can cover the care buttons for a moment
-    for (let i = 0; i < 400; i++) {
-      const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
-      if (st.s === 'done') break;
-      if (st.pend) { if (st.res) { await at('trial event result'); await p.click('button[data-act="evdone"]'); } else { await at('trial event'); await p.click('button[data-ev="0"]'); } continue; }
-      if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); await at('trial duty'); }
-      if (st.m.toilet < 45) await tap('button[data-do="toilet"]');
-      if (st.m.food < 45) await tap('button[data-do="feed"]');
-      if (st.m.play < 45) await tap('button[data-do="play"]');
-      if (st.m.rest < 25) await tap('button[data-do="nap"]');
-      await p.waitForTimeout(350);
-    }
-    check(await p.evaluate(() => S.trial.status) === 'done', `${W} px: the quick trial runs to the end in Welsh`);
-    await at('trial done'); await p.screenshot({ path: `${DIR}cy-trial-done-${W}.png` });
-    await p.click('button[data-dec="yes"]');
+    // the quick trial: the realistic simulation (sim2, the default), to its result; the hour-by-hour trial is below, with sim2 off
+    { const r = await playSimQuickTrial(p, at);
+      check(r.status === 'done' && r.sim && r.roadDone, `${W} px: the simulation's quick trial runs to its result in Welsh`, r);
+      await p.screenshot({ path: `${DIR}cy-trial-done-${W}.png` }); }
     // lessons: every card of lesson 1, 3 and 7, then the snack and advert games
     await nav('learn'); await at('learn');
     for (const n of [1, 3, 7]) {
@@ -261,9 +233,57 @@ async function audit(p, label) {
     await p.context().close();
   }
 
-  /* More screens at 320 px: the live trial, local help with a Cardiff postcode, and the paywall (payments flag on) */
+  /* The hour-by-hour quick trial in Welsh, at both widths, with the simulation switched off (sim2: false): a trial
+     started before the simulation became the default finishes there, and a deployer can still choose it */
+  for (const W of [320, 390]) {
+    const p = await mk({ viewport: { width: W, height: 740 } }, { v: 1, view: 'road', locale: 'cy', nation: 'wal', onboard: { done: true, step: 'done' }, pup: { name: 'Bisged', look: 1 } });
+    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = false;' }));
+    const at = (label) => audit(p, `hour-by-hour ${label} ${W}`);
+    await p.goto(URL);
+    await p.evaluate(() => { location.hash = 'match'; }); await p.waitForFunction(() => TR.S.view === 'match');
+    for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+    await p.click('button[data-pick="cockapoo"]');
+    await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
+    await at('trial idle');
+    // quick trial: start, games, hand-over, run to the end
+    await p.click('button[data-act="tstart"]'); await p.click('button[data-act="pause"]'); await p.click('button[data-pace="fast"]');
+    await at('trial scene');
+    await p.click('button[data-do="walk"]'); await at('walk intro'); await p.click('button[data-act="walkgo"]');
+    for (let k = 0; k < 6; k++) {
+      await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
+      const good = await p.evaluate(() => WALK[S.trial.walk.cues[S.trial.walk.i]].good);
+      await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
+      if (k === 2) await at('walk feedback');
+    }
+    await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done'); await at('walk done'); await p.click('button[data-act="walkdone"]');
+    await p.click('button[data-do="train"]'); await at('train intro');
+    for (let r = 0; r < 3; r++) { await p.click('button[data-act="trgo"]'); if (r === 0) { await p.click('button[data-act="mark"]'); continue; } await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit'); await p.click('button[data-act="mark"]'); }
+    await at('train done'); await p.click('button[data-act="trdone"]');
+    await p.click('button[data-handto="1"]'); await at('hand-over link'); await p.click('button[data-act="handback"]');
+    await p.click('button[data-act="pause"]');
+    let handed = false;
+    const tap = (sel) => p.click(sel, { timeout: 3000 }).catch(() => {}); // a game or event can cover the care buttons for a moment
+    for (let i = 0; i < 400; i++) {
+      const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
+      if (st.s === 'done') break;
+      if (st.pend) { if (st.res) { await at('trial event result'); await p.click('button[data-act="evdone"]'); } else { await at('trial event'); await p.click('button[data-ev="0"]'); } continue; }
+      if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); await at('trial duty'); }
+      if (st.m.toilet < 45) await tap('button[data-do="toilet"]');
+      if (st.m.food < 45) await tap('button[data-do="feed"]');
+      if (st.m.play < 45) await tap('button[data-do="play"]');
+      if (st.m.rest < 25) await tap('button[data-do="nap"]');
+      await p.waitForTimeout(350);
+    }
+    check(await p.evaluate(() => S.trial.status) === 'done', `${W} px: the hour-by-hour quick trial runs to the end in Welsh`);
+    await at('trial done'); await p.screenshot({ path: `${DIR}cy-trial-hourly-done-${W}.png` });
+    await p.click('button[data-dec="yes"]');
+    await p.context().close();
+  }
+
+  /* More screens at 320 px: the hour-by-hour live trial (sim2 off), local help with a Cardiff postcode, and the paywall (payments flag on) */
   { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'road', locale: 'cy', nation: 'wal', onboard: { done: true } });
     await p.context().route(/^https?:\/\/(?!localhost)/, (r) => r.fulfill({ contentType: 'text/html', body: '<p>outside page</p>' }));
+    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = false;' }));
     await p.goto(URL);
     const at = (label) => audit(p, `${label} 320`);
     await p.evaluate(() => { location.hash = 'match'; }); await p.waitForFunction(() => TR.S.view === 'match');
@@ -305,11 +325,12 @@ async function audit(p, label) {
     console.log(`   kitten mode: "ci bach" (puppy) still in the interface wording ${ci} times on road, learn, trial and me`);
     await p.context().close(); }
 
-  /* The puppy simulation in Welsh (sim2 flag on): its wording comes from content/cy/sim/ and strings-sim.json */
+  /* The puppy simulation in Welsh (sim2, the default trial): its wording comes from content/cy/sim/ and strings-sim.json */
   { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'trial', locale: 'cy', nation: 'wal', breed: 'lab', onboard: { done: true, step: 'done' }, match: { step: 0, a: {}, done: true }, pup: { name: 'Mali', look: 1 } });
-    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = true;' }));
     await p.goto(URL);
-    await p.evaluate(() => TR.go('trial')); await p.waitForTimeout(300); await audit(p, 'sim start 320');
+    await p.evaluate(() => TR.go('trial')); await p.waitForTimeout(300);
+    if (await p.locator('[data-sim-mode="live"]').count()) { await p.click('[data-sim-mode="live"]'); await audit(p, 'sim live setup 320'); await p.click('[data-sim-days="7"]'); await audit(p, 'sim live setup 7 days 320'); await p.click('[data-sim-mode="quick"]'); }
+    await audit(p, 'sim start 320');
     const start = await p.locator('[data-sim="start"]').count();
     if (start) {
       await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await audit(p, 'sim session 320');

@@ -188,19 +188,36 @@ const CLOUD = (passes, covered) => `(function () {
     check(await view(p) === 'paywall' && await p.locator('button[data-jstep]').count() > 3, 'the certificate needs a pass, but the handover checklist stays usable on its paywall');
     await p.click('button[data-jstep="g:see"]');
     check(await p.evaluate(() => TR.S.jsteps['g:see'] === true), 'ticking the checklist works without a pass');
+    /* The trial is the realistic simulation (sim2, on by default): its live choice carries data-mode="live" */
     await p.click('#tabs button[data-go="trial"]');
     await p.click('button[data-mode="live"]'); await settle(p);
     check(await view(p) === 'paywall' && (await events(p)).some(([n, x]) => n === 'paywall_shown' && x.gate === 'live' && x.stop === 8), 'choosing the live trial opens the paywall');
     await p.click('#tabs button[data-go="trial"]');
-    await p.click('button[data-act="tstart"]'); await settle(p);
-    check(await p.evaluate(() => TR.S.view === 'trial' && TR.S.trial.status === 'running' && TR.S.trial.mode === 'quick'), 'the quick trial is free and starts as before');
-    await p.evaluate(() => { TR.S.trial = TR.newTrial(); TR.save(); TR.render(); });
     await p.click('button[data-act="gamesit"]'); await settle(p);
     check(await view(p) === 'paywall', 'the stand-alone games need a pass');
+    await p.click('#tabs button[data-go="trial"]');
+    if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session', { timeout: 10000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'trial' && !!TR.S.sim && TR.S.sim.mode === 'quick' && TR.S.sim.phase !== 'idle') && await p.locator('#sim-session').count() === 1, 'the quick trial is free and starts as before');
     // Me
     await p.click('#tabs button[data-go="me"]');
     check(await p.locator('#pay-me').count() === 1 && /free version/.test(await p.locator('#pay-me').innerText()), 'Me: a "Your pass" card with Restore purchases');
     await p.screenshot({ path: DIR + 'payments-me-free.png' });
+    await p.context().close();
+  }
+
+  /* ---------- 3b. The hour-by-hour trial (sim2 off, for a trial started before the simulation): the same gates ---------- */
+  {
+    const p = await mk({ flags: { payments: true, sim2: false }, config: { paymentsUrl: PAY } });
+    await p.goto(URL + '#trial');
+    await p.click('button[data-mode="live"]'); await settle(p);
+    check(await view(p) === 'paywall' && (await events(p)).some(([n, x]) => n === 'paywall_shown' && x.gate === 'live' && x.stop === 8), 'sim2 off: choosing the hour-by-hour live trial opens the paywall');
+    await p.click('#tabs button[data-go="trial"]');
+    await p.click('button[data-act="tstart"]'); await settle(p);
+    check(await p.evaluate(() => TR.S.view === 'trial' && TR.S.trial.status === 'running' && TR.S.trial.mode === 'quick'), 'sim2 off: the hour-by-hour quick trial is free and starts as before');
+    await p.evaluate(() => { TR.S.trial = TR.newTrial(); TR.save(); TR.render(); });
+    await p.click('button[data-act="gamesit"]'); await settle(p);
+    check(await view(p) === 'paywall', 'sim2 off: the stand-alone games need a pass');
     await p.context().close();
   }
 

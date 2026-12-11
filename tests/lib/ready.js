@@ -1,8 +1,9 @@
 /* The app loads its content (www/content) before it draws anything, so "load" no longer means "on screen".
    ready(page) makes page.goto and page.reload also wait until the app says it is ready (window.TR.ready),
    on pages that have the app. Other pages (join.html, certificate.html, about:blank) return as before.
-   TR_FLAGS='{"sim2":true}' in the environment turns feature flags on for every page set up here (tests/sim-default.js
-   runs suites that way), over www/config.js; flags a test sets on TR_CONFIG.flags afterwards still win. */
+   TR_FLAGS='{"sim2":false}' in the environment sets feature flags for every page set up here, over www/config.js (for
+   example, to run a suite against the hour-by-hour trial now that the simulation is the default); flags a test sets on
+   TR_CONFIG.flags afterwards still win. */
 module.exports = function ready(p) {
   const wait = () => p.waitForFunction(() => !document.getElementById('app') || !!(window.TR && window.TR.ready), null, { timeout: 15000 }).catch(() => {});
   if (process.env.TR_FLAGS) {

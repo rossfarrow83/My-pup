@@ -57,7 +57,7 @@ window.TR_CONFIG = {
     priceTest: false,
     meetups: false,
     emails: false,
-    sim2: false,
+    sim2: true,
     aiConsent: false,
     nativeShare: false,
     appLinks: false,
