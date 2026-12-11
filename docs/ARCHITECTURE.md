@@ -62,6 +62,7 @@ The aim of the layout is that several large features can be built at the same ti
 | `places.js` | Where you live: the 20 places, rules, handover steps. |
 | `puppy/` | `drawing.js` (the puppy drawings), `growth.js` (age, size, look, name), `tricks.js`, `accessories.js`, `room.js` (the room, the drag tray, the Puppy tab). |
 | `trial/` | `quick.js` (the hour-by-hour simulation), `events.js` (decisions during a trial), `live.js` (the live trial on the real clock), `live-view.js`, `reminders.js` (notifications and calendar files), `view.js` (the Trial screen). |
+| `sim/`, `simui/` | The realistic puppy simulation (sim2 flag): the engine and its data, and its screens. `main.js` imports only `simui/load.js`, which loads the rest with a dynamic import when sim2 is on for a puppy (boot waits for it), so none of it is fetched otherwise. See `docs/SIMULATION-ENGINE.md`. |
 | `games/` | `sit.js`, `walk.js`, `food.js` (Safe to eat?), `advert.js` (Spot the dodgy advert). |
 | `learn/` | `lessons.js` (the Learn tab), `cards.js` (lesson cards), `try.js` (the thing to try), `review.js` (Puppy remembers), `practice.js`, `media.js` (videos and episodes). |
 | `test/` | `theory.js`, `hazards.js`, `reading.js` (the three parts), `view.js` (the Test screen, `allPassed`). |
