@@ -81,7 +81,7 @@ listed below. N/A: nothing in the product it applies to.
 | 1.4.3 Contrast (minimum) | AA | Fixed | "Through your puppy's eyes" kicker (4.46:1); Phone the vet and the bubble, captions, noise line and tap notes over the simulation's room were light text on white in dark mode; kitten stage chips; links in success boxes; review mode's In review label in dark mode; the waitlist button after joining (a regression in this branch, caught by the suite run). |
 | 1.4.4 Resize text | AA | Fixed | Road stop labels ran into the next stop with longer text; stops now grow. Checked at 200% zoom. |
 | 1.4.5 Images of text | AA | Pass | The plate letters are live text. |
-| 1.4.10 Reflow | AA | Pass | No sideways scrolling at 320 px. |
+| 1.4.10 Reflow | AA | Fixed | No sideways scrolling at 320 px. In the hour-by-hour trial the puppy at the garden end ran past the room's edge and its speech bubble was cut off; both now stay inside. The simulation's action bar scrolls with the page on short screens. |
 | 1.4.11 Non-text contrast | AA | Pass | Focus rings, borders on inputs and the plate outline. Chart colours on Insights are in `insights.js` with table views. |
 | 1.4.12 Text spacing | AA | Fixed | As 1.4.4 (road stops). |
 | 1.4.13 Content on hover or focus | AA | Pass | No hover-only content. |
