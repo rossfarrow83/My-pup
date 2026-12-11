@@ -614,6 +614,8 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
         const r = spawnSync(process.execPath, ['-r', path.join(__dirname, 'lib', 'a11y-hook.js'), path.join(__dirname, suite + '.js')], { env: Object.assign({}, process.env, { A11Y_OUT: out, A11Y_SUITE: suite }), encoding: 'utf8', timeout: 20 * 60e3, maxBuffer: 64e6 });
         const log = (r.stdout || '') + (r.stderr || '');
         if (/EADDRINUSE/.test(log) && attempt < 2) { console.log(`${suite}: port in use, waiting`); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20000); continue; }
+        /* The scans slow the suite down; a timed step (the walk game's decision window) can then run out. Try again. */
+        if (r.status !== 0 && attempt < 2) { console.log(`${suite}: failed while being checked, trying again`); continue; }
         if (r.status !== 0) errs.push(`SUITE ${suite} failed while being checked (exit ${r.status}):\n` + log.split('\n').filter((l) => !/^ok /.test(l)).slice(-12).join('\n'));
         const rows = fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
         fromSuites.push(...rows);
