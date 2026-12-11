@@ -1,0 +1,42 @@
+/* Kitten course (behind the `cats` flag). Only the cats workstream edits this file. */
+
+/* Species choice on first run and in Me */
+.species-pick { grid-template-columns: 1fr 1fr; }
+.species-pick .look svg { max-width: 140px; margin: 0 auto; }
+#species-card .seg { margin: 8px 0; }
+
+/* The kitten in the room: smaller than the puppy, tail animations instead of a wag */
+.dog.cat svg { overflow: visible; }
+.ctail { transform-box: fill-box; transform-origin: 0% 100%; }
+.dog.cat .ctail { animation: sway 2.6s ease-in-out infinite; }
+.dog.cat .ctail.up { animation: quiver 0.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.dog.cat .ctail.lash, .puppy .ctail.lash { animation: lash 0.45s ease-in-out infinite; }
+.dog.cat .ctail.puff { animation: none; }
+.dog.cat.zoomies { animation: zoomies 3.2s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes quiver { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes lash { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes zoomies { 0%, 100% { margin-left: 0; } 30% { margin-left: -28px; } 60% { margin-left: 26px; } }
+
+/* Body-language signals in the room */
+.signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.signals .sig { padding: 6px; min-height: 0; font-size: 13px; }
+.signals .sig.on { border-color: var(--green); background: var(--green-soft); }
+.sigpic { display: block; width: 100%; max-width: 92px; margin: 0 auto 4px; }
+.sigpic svg { display: block; width: 100%; height: auto; }
+
+/* Games */
+.stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.stages .chip.dim { opacity: 0.5; }
+.room.house { height: 340px; background: linear-gradient(#F3ECE0 0 60%, #D8CDBB 60% 100%); }
+.room.house .obj.found { background: var(--green-soft); border-color: var(--green); }
+.stage .puppy.kscene { width: 170px; }
+.stage .puppy.kface { width: 64px; }
+
+@media (max-width: 360px) {
+  .signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room.house .obj { width: 31%; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dog.cat .ctail, .dog.cat .ctail.up, .dog.cat .ctail.lash, .puppy .ctail.lash, .dog.cat.zoomies { animation: none; }
+}
