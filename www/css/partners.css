@@ -1,0 +1,17 @@
+/* Partner invites in the app (features/partners/): the "Invited by" band, the sharing screen and the Me card.
+   The band's colour (--pc) is the partner's, only when white text on it has at least 4.5:1 contrast. */
+.pband { --pc: #1B7A4B; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
+.pband p { font-size: 15px; line-height: 1.25; }
+.pband p span { opacity: 0.92; }
+.pband.small { padding: 8px 12px; }
+.pband.small .plogo { width: 32px; height: 32px; font-size: 14px; }
+.plogo { width: 44px; height: 44px; border-radius: 8px; background: #FFFFFF; object-fit: contain; flex: none; }
+.pinit { display: grid; place-items: center; color: var(--pc); font-weight: 800; font-family: var(--display); font-size: 17px; }
+.pmsg { margin: 0; }
+.pmsg blockquote { margin: 0; font-style: italic; }
+ul.pdo, ul.pdont { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+ul.pdo li::before { content: "\2713"; color: var(--green); font-weight: 800; margin-right: 8px; }
+ul.pdont li::before { content: "\2715"; color: var(--red); font-weight: 800; margin-right: 8px; }
+ul.pgroups { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+ul.pgroups li { display: flex; flex-direction: column; gap: 6px; }
+.intro-wrap > .pband { align-self: stretch; text-align: left; }

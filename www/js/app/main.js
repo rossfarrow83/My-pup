@@ -89,6 +89,8 @@ import * as paymentsWeb from "./features/payments/web.js"; M.paymentsWeb = payme
 import * as paymentsPaywall from "./features/payments/paywall.js"; M.paymentsPaywall = paymentsPaywall;
 
 /* partner portal */
+import * as partnersInvite from "./features/partners/invite.js"; M.partnersInvite = partnersInvite;
+import * as partnersProgress from "./features/partners/progress.js"; M.partnersProgress = partnersProgress;
 
 /* content review */
 import * as reviewMode from "./features/review-mode.js"; M.reviewMode = reviewMode;

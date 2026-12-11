@@ -8,7 +8,7 @@
    Flags are read once at start-up; changing config.js needs a reload. */
 const DEFAULTS = {
   payments: false,       // paid course and checkout
-  partnerPortal: false,  // partners manage their own listings
+  partnerPortal: false,  // partner portal (www/partners/) and #partner= invite links
   reviewMode: false,     // allow review mode (content status badges, "Comment on this"), switched on per tab with ?review=1
   cats: false,           // the course for people about to get a cat
   locales: ["en"],       // languages people can choose; each needs www/content/<locale>/
