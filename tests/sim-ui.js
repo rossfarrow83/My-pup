@@ -264,10 +264,26 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       for (let i = 1; i <= 10; i++) { await p.mouse.move(lureBtn.x + (sc.x - lureBtn.x) * i / 10, lureBtn.y + (sc.y - lureBtn.y) * i / 10); await p.waitForTimeout(16); }
       await p.mouse.up(); await p.waitForSelector('#sim-train', { timeout: 3000 }).catch(async () => console.log('lure drag: no training card;', await line(p), lureBtn, sc));
       check(true, 'dragging the treat from the bar into the room starts a training session');
-      const s2 = await box('#sim-scene');
-      await p.mouse.move(s2.x + 40, s2.y + 40); await p.mouse.down();
-      for (let i = 1; i <= 12; i++) { await p.mouse.move(s2.x + 40, s2.y + 40 - i * 4); await p.waitForTimeout(40); }
-      await p.mouse.up(); await p.waitForTimeout(950);
+      /* Start the lure on open floor: a point in the scene with no button under it or along its path
+         (on a slow CI machine the room tabs or the puppy can sit where a fixed offset lands). */
+      const spot = await p.evaluate(() => {
+        const sc = document.getElementById('sim-scene').getBoundingClientRect();
+        const clear = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('#sim-scene') && !el.closest('button'); };
+        for (let y = sc.bottom - 20; y > sc.top + 70; y -= 10) for (let x = sc.left + 30; x < sc.right - 30; x += 15) {
+          let ok = true; for (let d = 0; d <= 48 && ok; d += 8) ok = clear(x, y - d);
+          if (ok) return { x, y };
+        }
+        return null;
+      });
+      check(!!spot, 'the scene has open floor to lure on');
+      await p.mouse.move(spot.x, spot.y); await p.mouse.down();
+      for (let i = 1; i <= 12; i++) { await p.mouse.move(spot.x, spot.y - i * 4); await p.waitForTimeout(40); }
+      await p.mouse.up();
+      const phase = await p.evaluate(() => TR.simui && TR.simui.P && TR.simui.P.training ? TR.simui.P.training.phase : null);
+      if (phase === 'wait') console.log('lure drag not taken:', await p.locator('#sim-train-fb').innerText());
+      await p.waitForTimeout(950);
+      /* Space marks only when focus is not on another button (a focused button gets the key, as on any page). */
+      await p.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
       await p.keyboard.press('Space'); await p.waitForTimeout(150);
       const fb = await p.locator('#sim-train-fb').innerText();
       check(/Spot on|early|late|Missed/.test(fb), 'a lure drag then Space gives timing feedback', fb);
