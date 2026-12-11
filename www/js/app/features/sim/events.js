@@ -1,6 +1,7 @@
 /* Events and storylines (spec 5): scripted milestones with trigger windows, emergent events from the
    model, decision cards with costs and rubric grades, health conditions with kind resolutions, and the
    always-available "Phone the vet". No condition ever leads to death or visible injury. */
+import { L } from "./words.js";
 import { STREAMS, draw } from "./rng.js";
 import { addNeed, ageDays, dayIndex, logEvent, trialDay } from "./state.js";
 import { exposure } from "./learning.js";
@@ -196,7 +197,7 @@ export function resolveCondition(sim, id, via, e) {
   const bill = delayed ? def.delayedBill : def.bill;
   if ((via === "vet" || delayed) && bill) {
     const pay = s.health.insured ? Math.min(bill, sim.D.phoneVet.insuranceExcess) : bill;
-    sim.ledger("Vet treatment (placeholder)" + (s.health.insured ? ", insurance excess" : ""), pay);
+    sim.ledger(s.health.insured ? L("sim.ledger.vetTreatmentExcess") : L("sim.ledger.vetTreatment"), pay);
     vetVisit(sim, { minutes: delayed ? sim.D.T.vetTreatmentDelayedMinutes : sim.D.T.vetTreatmentMinutes, carried: true, treats: true, label: null, amount: 0, treatment: true });
   }
   if (e && e.label && e.amount) sim.ledger(e.label, e.amount);
@@ -221,7 +222,7 @@ export function conditionsTick(sim) {
 /* An off-screen vet visit: the puppy and player are out, handling is practised (or not). */
 export function vetVisit(sim, e) {
   const s = sim.s, D = sim.D, V = D.world.vetVisit;
-  if (e.amount) sim.ledger(e.label || "Vet visit (placeholder)", e.amount);
+  if (e.amount) sim.ledger(e.label || L("sim.ledger.vetVisit"), e.amount);
   const handled = (s.handling.body + s.handling.ears + s.handling.mouth + s.handling.still) / 4;
   exposure(sim, { category: "vetHandling", intensity: handled > D.T.vetHandledAbove ? V.handlingIntensity : V.unhandledIntensity, minutes: D.T.vetHandlingExposureMinutes, canRetreat: false, paired: !!e.treats, forced: false, carried: !!e.carried, source: "vet" });
   if (!s.night && !s.activity) sim.startActivity({ kind: "vet", minutes: e.minutes || D.T.actionDefaults.vetMinutes });
@@ -261,9 +262,9 @@ export function hazardFound(sim, h) {
   else if (def.kind === "swallow") {
     h.fixed = true;
     if (draw(s.seed, STREAMS.outcomes, s.t, 77) < D.T.swallowChance) startCondition(sim, "swallowedToy", vars);
-    else logEvent(s, "note", { text: "You took " + def.label + " away before anything was swallowed." });
+    else logEvent(s, "note", { text: sim.text(L("sim.note.tookAway", { hazard: def.label })) });
   } else {
     h.fixed = true;
-    logEvent(s, "note", { text: "Near miss: " + def.why });
+    logEvent(s, "note", { text: sim.text(L("sim.note.nearMiss", { why: def.why })) });
   }
 }

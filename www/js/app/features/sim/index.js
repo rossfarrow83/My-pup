@@ -1,6 +1,7 @@
 /* The puppy simulation engine (spec docs/simulation-spec.md, docs/SIMULATION-ENGINE.md).
    Pure ES modules: no DOM, no timers, no Math.random. The UI imports from here only. */
-export { createSim, deserialize, migrateSimState, replay, Sim } from "./engine.js";
+export { createSim, deserialize, migrateSimState, replay, replayFrom, Sim } from "./engine.js";
+export { L, englishWords, fillWords } from "./words.js";
 export { loadSimData, prepareData, DATA_FILES } from "./data.js";
 export { SIM_DATA } from "./defaults.generated.js";
 export { ACTIONS, availableActions } from "./actions.js";

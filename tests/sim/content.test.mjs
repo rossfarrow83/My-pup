@@ -82,7 +82,8 @@ test("the bundled defaults (defaults.generated.js) match the JSON files", () => 
 
 test("kindness: no death, injury or blood anywhere in the data, poses or texts", () => {
   /* Health facts may mention the body (e.g. "red blood cells"); nothing may describe the puppy dying or hurt. */
-  const text = JSON.stringify(Object.assign({}, raw, { sources: null })).toLowerCase();
+  const words = JSON.parse(readFileSync(root + "www/content/en/strings-sim.json", "utf8"));
+  const text = JSON.stringify(Object.assign({}, raw, { sources: null, words })).toLowerCase();
   for (const word of ["die", "dies", "died", "dying", "death", "dead", "injured", "injury", "injuries", "bleeding", "wound", "euthanasia", "put down", "broken bone", "limping"]) {
     assert.ok(!new RegExp("\\b" + word + "\\b").test(text), "content mentions " + word);
   }

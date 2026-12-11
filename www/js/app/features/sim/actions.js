@@ -9,6 +9,7 @@ import { startBehaviour } from "./behaviour.js";
 import { visitorLeaves } from "./world.js";
 import { interp } from "./curves.js";
 
+import { L } from "./words.js";
 const no = (reason, line) => ({ ok: false, reason, line });
 const home = (s) => !s.player.away && !s.player.asleep;
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
@@ -54,9 +55,9 @@ function takeOut(sim, a = {}) {
   const s = sim.s, D = sim.D, W = D.world.tripFailChance, n = s.needs;
   if (s.player.away) return no("away");
   if (s.activity && s.activity.kind !== "trip") return no("busy");
-  if (s.activity && s.activity.kind === "trip") return { ok: true, line: "Already outside." };
+  if (s.activity && s.activity.kind === "trip") return { ok: true, line: L("sim.line.alreadyOutside") };
   const night = s.night;
-  if (night && !s.nightAwake && !a.force) return no("asleep", "The puppy is asleep. Let it sleep.");
+  if (night && !s.nightAwake && !a.force) return no("asleep", L("sim.line.asleepNight"));
   if (s.beh.id === "sleep" && !night) sim.wake("takenOut");
   const together = a.together !== false || night;
   const helped = together || a.umbrella || a.shelter;
@@ -78,7 +79,7 @@ function takeOut(sim, a = {}) {
   startBehaviour(sim, "explore");
   s.beh.minUntil = s.t;
   sim.rt.startle = true;
-  return { ok: true, line: together ? "Out in the garden together." : "The garden door is open." };
+  return { ok: true, line: together ? L("sim.line.outTogether") : L("sim.line.doorOpen") };
 }
 
 /* ---------- The commands ---------- */
@@ -95,7 +96,7 @@ export const ACTIONS = {
     s.room = a.to; s.player.room = a.to;
     sim.helpful("carry");
     if (s.beh.id !== "sleep") { sim.rt.startle = true; s.beh.minUntil = s.t; }
-    return { ok: true, line: "Carried to the " + sim.D.rooms[a.to].label + "." };
+    return { ok: true, line: L("sim.line.carried", { room: sim.D.rooms[a.to].label }) };
   },
 
   takeOut,
@@ -106,15 +107,15 @@ export const ACTIONS = {
   feed(sim, a = {}) {
     const s = sim.s, D = sim.D;
     if (!home(s)) return no("notHome");
-    if (s.world.bowlFood > 0) return no("alreadyFed", "There is still food in the bowl.");
+    if (s.world.bowlFood > 0) return no("alreadyFed", L("sim.line.foodInBowl"));
     s.world.bowlFood = 1;
     s.world.mealInCrate = !!a.inCrate;
     s.player.room = "kitchen";
     s.food.mealsToday++;
     const sz = D.sizes[s.profile.size] || D.sizes.M;
-    sim.ledger("Puppy food", Math.round(sz.foodCostPerDay / sim.rt.age.meals * 100) / 100);
+    sim.ledger(L("sim.ledger.puppyFood"), Math.round(sz.foodCostPerDay / sim.rt.age.meals * 100) / 100);
     s.playerMinutes += D.T.playerMinutes.feed;
-    return { ok: true, line: s.needs.hunger < D.N.mealTooSoonBelow ? "Fed. It wasn't very hungry yet: extra meals add up." : "Fed. Puppies often need the toilet soon after eating." };
+    return { ok: true, line: s.needs.hunger < D.N.mealTooSoonBelow ? L("sim.line.fedNotHungry") : L("sim.line.fed") };
   },
   water(sim) { sim.s.world.waterDown = true; return { ok: true }; },
   closeBin(sim) { sim.s.world.binOpen = false; const h = sim.s.world.hazards.find((x) => x.id === "onionGravy"); if (h) h.fixed = true; return { ok: true }; },
@@ -130,12 +131,12 @@ export const ACTIONS = {
     const r = reward(sim, { kind, delaySec, marker: !!marker });
     s.trust = clamp(s.trust + sim.D.N.trustGainPerNeedMet, 0, 100);
     let line;
-    if (r.intended && r.intended.startsWith("pref:garden")) line = r.T >= 0.8 ? "Rewarded straight away, so the garden habit is stronger." : "A bit late: most of that reward went on what it did next.";
-    else if (r.after && r.wrongGain > r.gain) line = "Too late: the reward landed on what it was doing by then.";
+    if (r.intended && r.intended.startsWith("pref:garden")) line = r.T >= 0.8 ? L("sim.line.rewardOnTime") : L("sim.line.rewardBitLate");
+    else if (r.after && r.wrongGain > r.gain) line = L("sim.line.rewardLate");
     return { ok: true, line, result: r };
   },
-  attend(sim) { const key = attention(sim); return { ok: true, line: "Any attention, even a look or a word, rewards what it is doing.", habit: key }; },
-  ignore(sim) { const s = sim.s; s.beh.audience = true; s.beh.minUntil = s.t; return { ok: true, line: "Calm and boring: nothing to gain." }; },
+  attend(sim) { const key = attention(sim); return { ok: true, line: L("sim.line.attend"), habit: key }; },
+  ignore(sim) { const s = sim.s; s.beh.audience = true; s.beh.minUntil = s.t; return { ok: true, line: L("sim.line.ignore") }; },
   redirect(sim) {
     const s = sim.s, w = s.world;
     if (!home(s)) return no("notHome");
@@ -145,13 +146,13 @@ export const ACTIONS = {
     s.beh.audience = true; s.beh.minUntil = s.t;
     sim.rt.startle = true;
     sim.helpful("giveSpace");
-    return { ok: true, line: "Hands still, chew offered." };
+    return { ok: true, line: L("sim.line.redirect") };
   },
   giveChew(sim, a = {}) {
     const s = sim.s, w = s.world, room = a.room || s.room;
     if (!w.chewToys.some((c) => c.room === room)) w.chewToys.push({ room });
     w.chewOffered = s.t + sim.D.T.chewOfferedMinutes;
-    return { ok: true, line: "A chew toy is down." };
+    return { ok: true, line: L("sim.line.giveChew") };
   },
   putMat(sim, a = {}) { const s = sim.s; s.world.mat = { down: true, room: a.room || s.room }; return { ok: true }; },
   pickUpMat(sim) { sim.s.world.mat = { down: false, room: null }; return { ok: true }; },
@@ -161,13 +162,13 @@ export const ACTIONS = {
     if (!home(s) && !(s.night && s.nightAwake)) return no("notHome");
     toPuppy(s);
     const T = D.T;
-    if (sim.rt.ladder.shown >= T.strokeRefuseRung || s.needs.stress > T.strokeRefuseStressAbove) { sim.rt.trigger = Math.max(sim.rt.trigger, T.strokeRefuseTrigger); return { ok: true, line: "It moved away. Stop and give it space." }; }
+    if (sim.rt.ladder.shown >= T.strokeRefuseRung || s.needs.stress > T.strokeRefuseStressAbove) { sim.rt.trigger = Math.max(sim.rt.trigger, T.strokeRefuseTrigger); return { ok: true, line: L("sim.line.strokeRefused") }; }
     addNeed(s, "social", -D.N.socialFallStroke);
     s.needs.stress = Math.max(0, s.needs.stress - T.strokeStressDrop);
     s.trust = clamp(s.trust + T.strokeTrustGain, 0, 100);
     attention(sim);
     sim.helpful("stroke");
-    return { ok: true, line: "A slow stroke, then a pause to check it wants more." };
+    return { ok: true, line: L("sim.line.stroke") };
   },
   pat(sim) { const s = sim.s; if (!home(s)) return no("notHome"); toPuppy(s); addNeed(s, "arousal", sim.D.N.arousalPatPerMinute * sim.D.T.patArousalMinutes); addNeed(s, "social", -sim.D.T.patSocialDrop); attention(sim); return { ok: true }; },
 
@@ -175,27 +176,27 @@ export const ACTIONS = {
     const s = sim.s;
     if (!home(s)) return no("notHome");
     if (s.activity) return no("busy");
-    if (s.beh.id === "sleep") return no("asleep", "It is asleep. Let it sleep.");
+    if (s.beh.id === "sleep") return no("asleep", L("sim.line.asleep"));
     toPuppy(s);
     sim.startActivity({ kind: "play", minutes: a.minutes || sim.D.T.actionDefaults.playMinutes, toy: a.kind || "tug" });
-    return { ok: true, line: "A game with the " + (a.kind === "ball" ? "ball" : "tug toy") + "." };
+    return { ok: true, line: a.kind === "ball" ? L("sim.line.playBall") : L("sim.line.playTug") };
   },
   endPlay(sim) { if (sim.s.activity && sim.s.activity.kind === "play") { endActivity(sim, "ended"); return { ok: true }; } return no("notPlaying"); },
 
   train(sim, a = {}) {
-    const s = sim.s, L = sim.D.L;
+    const s = sim.s, LP = sim.D.L;
     if (!home(s)) return no("notHome");
     if (s.activity) return no("busy");
     if (s.beh.id === "sleep") return no("asleep");
     toPuppy(s);
     const reps = a.reps || sim.D.T.actionDefaults.trainReps;
     const r = trainCue(sim, Object.assign({}, a, { reps }));
-    sim.startActivity({ kind: "training", minutes: Math.max(1, Math.ceil(reps * L.cueSecondsPerRep / 60)) });
-    const late = (a.markerDelaySec || 0) > (L.momentHoldSec[a.cue || "sit"] || 1);
-    return { ok: true, result: r, line: late ? "Too late: it had already stood up, so the treat rewarded standing up." : r.performed ? "Marked and rewarded as it sat." : "It didn't follow the lure this time." };
+    sim.startActivity({ kind: "training", minutes: Math.max(1, Math.ceil(reps * LP.cueSecondsPerRep / 60)) });
+    const late = (a.markerDelaySec || 0) > (LP.momentHoldSec[a.cue || "sit"] || 1);
+    return { ok: true, result: r, line: late ? L("sim.line.trainLate") : r.performed ? L("sim.line.trainOnTime") : L("sim.line.trainMissed") };
   },
 
-  handle(sim, a = {}) { const s = sim.s; if (!home(s)) return no("notHome"); toPuppy(s); const r = handle(sim, a); if (r !== "pushedOn") sim.helpful("stopHandling"); return { ok: true, result: r, line: r === "pushedOn" ? "It was worried and you carried on. It will be warier next time." : r === "stoppedInTime" ? "You stopped when it looked worried. Good." : "Relaxed. Tiny treats help." }; },
+  handle(sim, a = {}) { const s = sim.s; if (!home(s)) return no("notHome"); toPuppy(s); const r = handle(sim, a); if (r !== "pushedOn") sim.helpful("stopHandling"); return { ok: true, result: r, line: r === "pushedOn" ? L("sim.line.handlePushedOn") : r === "stoppedInTime" ? L("sim.line.handleStopped") : L("sim.line.handleRelaxed") }; },
 
   leave(sim, a = {}) {
     const s = sim.s, D = sim.D;
@@ -211,7 +212,7 @@ export const ACTIONS = {
     if (a.lowKey === false) addNeed(s, "arousal", D.N.arousalFussSpike);
     aloneStart(sim, { minutes, prepared });
     if (s.beh.id !== "sleep") { sim.rt.startle = true; s.beh.minUntil = s.t; }
-    return { ok: true, line: "You head out. The pet camera is on." };
+    return { ok: true, line: L("sim.line.leave") };
   },
   comeBack(sim, a = {}) {
     const s = sim.s, D = sim.D, aw = s.player.away;
@@ -225,7 +226,7 @@ export const ACTIONS = {
     if (a.fuss) { addNeed(s, "arousal", D.N.arousalFussSpike); attention(sim); }
     sim.helpful("comeBack");
     let line = null;
-    if (r) line = r.cut ? "It was upset by the time you came back. Next time go back to the last time it coped." : r.grew ? "Home while it was still relaxed. Its time alone can grow a little." : "Home again.";
+    if (r) line = r.cut ? L("sim.line.backUpset") : r.grew ? L("sim.line.backCalm") : L("sim.line.backHome");
     return { ok: true, result: r, line };
   },
 
@@ -236,12 +237,12 @@ export const ACTIONS = {
     sim.helpful("interrupt");
     if (lm && lm.kind === "accident" && s.t - lm.t <= 1) s.needs.bladder = Math.max(s.needs.bladder, D.N.accidentLeavesBladder);
     const r = takeOut(sim, { together: true });
-    return { ok: r.ok, line: "\"Oops!\" Calmly carried out to finish in the garden." };
+    return { ok: r.ok, line: L("sim.line.interrupt") };
   },
-  tellOff(sim) { const r = punish(sim, "tellOff"); return { ok: true, result: r, line: "Told off. It looks away and licks its lips. It didn't learn where to go, only to worry." }; },
-  pushAway(sim) { const r = punish(sim, "pushAway"); return { ok: true, result: r, line: "Pushed away. That is still attention, and it frightened it." }; },
+  tellOff(sim) { const r = punish(sim, "tellOff"); return { ok: true, result: r, line: L("sim.line.tellOff") }; },
+  pushAway(sim) { const r = punish(sim, "pushAway"); return { ok: true, result: r, line: L("sim.line.pushAway") }; },
 
-  clean(sim, a = {}) { const spot = clean(sim, a.product || "ordinary"); sim.s.playerMinutes += sim.D.T.playerMinutes.clean; return { ok: true, line: a.product === "enzymatic" ? "Cleaned with a cleaner that removes the smell." : "Cleaned, but some smell may linger.", spot }; },
+  clean(sim, a = {}) { const spot = clean(sim, a.product || "ordinary"); sim.s.playerMinutes += sim.D.T.playerMinutes.clean; return { ok: true, line: a.product === "enzymatic" ? L("sim.line.cleanEnzymatic") : L("sim.line.cleanOrdinary"), spot }; },
 
   fixHazard(sim, a) {
     const s = sim.s, id = a.hazard || a.id, h = s.world.hazards.find((x) => x.id === id);
@@ -257,14 +258,14 @@ export const ACTIONS = {
   tidy(sim, a = {}) { for (const it of sim.s.world.items) if (!a.item || it.id === a.item) it.tidied = true; return { ok: true }; },
 
   crate(sim, a = {}) {
-    const s = sim.s, cr = s.crate, L = sim.D.L, T = sim.D.T;
+    const s = sim.s, cr = s.crate, LP = sim.D.L, T = sim.D.T;
     if (a.night) { cr.night = a.door === "closed"; return { ok: true }; }
     if (a.door === "closed") {
       if (cr.closed) return { ok: true };
       s.room = "kitchen";
       cr.closed = true; cr.closedSince = s.t; cr.closedUntil = a.minutes ? s.t + a.minutes : null; cr.distressLogged = false; cr.shutAsPunishment = !!a.punishment;
-      if (s.needs.stress > T.crateDistressStressAbove) cr.assoc = clamp(cr.assoc - L.bedAssocLoss.shutInDistressed, -1, 1);
-      if (a.punishment) cr.assoc = clamp(cr.assoc - L.bedAssocLoss.punishment, -1, 1);
+      if (s.needs.stress > T.crateDistressStressAbove) cr.assoc = clamp(cr.assoc - LP.bedAssocLoss.shutInDistressed, -1, 1);
+      if (a.punishment) cr.assoc = clamp(cr.assoc - LP.bedAssocLoss.punishment, -1, 1);
       return { ok: true };
     }
     if (!cr.closed) return { ok: true };
@@ -274,11 +275,11 @@ export const ACTIONS = {
     return { ok: true };
   },
   bedPlace(sim, a = {}) {
-    const s = sim.s, L = sim.D.L, steps = L.bedPlaceSteps;
+    const s = sim.s, LP = sim.D.L, steps = LP.bedPlaceSteps;
     if (!(a.place in steps)) return no("noPlace");
     const from = steps[s.bed.place], to = steps[a.place];
-    if (from !== to && (Math.abs(to - from) > L.bedMoveMaxStep || s.bed.nightsAtPlace < L.bedMoveMinNights) && s.bed.lastMoveNight > -99) s.bed.tooFast = true;
-    if (from !== to && Math.abs(to - from) > L.bedMoveMaxStep) s.bed.tooFast = true;
+    if (from !== to && (Math.abs(to - from) > LP.bedMoveMaxStep || s.bed.nightsAtPlace < LP.bedMoveMinNights) && s.bed.lastMoveNight > -99) s.bed.tooFast = true;
+    if (from !== to && Math.abs(to - from) > LP.bedMoveMaxStep) s.bed.tooFast = true;
     if (from !== to) { s.bed.place = a.place; s.bed.step = to; s.bed.nightsAtPlace = 0; s.bed.lastMoveNight = s.t; }
     return { ok: true };
   },
@@ -295,10 +296,10 @@ export const ACTIONS = {
     if (s.night && s.nightAwake) { nightHandled(s, a.brief !== false); s.nightComfortUntil = s.t + sim.D.T.nightComfortMinutes; }
     if (s.night) { s.playerSleepLostMinutes += sim.D.T.playerMinutes.comfortNight; if (a.brief === false) s.habits["nightWake|company"] = clamp((s.habits["nightWake|company"] || 0) + sim.D.T.nightCompanyHabitGain, 0, 1); }
     sim.helpful("comfort");
-    return { ok: true, line: "Brief, calm comfort." };
+    return { ok: true, line: L("sim.line.comfort") };
   },
-  ignoreCry(sim) { logEvent(sim.s, "ignoredCry", {}); return { ok: true, line: "Night crying is distress or a toilet need first, not attention-seeking." }; },
-  playAtNight(sim) { const s = sim.s, T = sim.D.T; if (s.nightAwake) nightHandled(s, false); s.habits["nightWake|company"] = clamp((s.habits["nightWake|company"] || 0) + T.nightPlayHabitGain, 0, 1); addNeed(s, "arousal", T.nightPlayArousal); s.playerSleepLostMinutes += T.playerMinutes.playAtNight; return { ok: true, line: "Playing at night teaches it that night waking is fun." }; },
+  ignoreCry(sim) { logEvent(sim.s, "ignoredCry", {}); return { ok: true, line: L("sim.line.ignoreCry") }; },
+  playAtNight(sim) { const s = sim.s, T = sim.D.T; if (s.nightAwake) nightHandled(s, false); s.habits["nightWake|company"] = clamp((s.habits["nightWake|company"] || 0) + T.nightPlayHabitGain, 0, 1); addNeed(s, "arousal", T.nightPlayArousal); s.playerSleepLostMinutes += T.playerMinutes.playAtNight; return { ok: true, line: L("sim.line.playAtNight") }; },
 
   expose(sim, a = {}) {
     const s = sim.s;
@@ -307,7 +308,7 @@ export const ACTIONS = {
     const r = exposure(sim, { category: a.category, intensity: a.intensity || 1, minutes, canRetreat: a.canRetreat !== false, paired: !!a.paired, forced: !!a.forced, carried: !!a.carried, source: "player" });
     if (!r) return no("noCategory");
     s.playerMinutes += minutes;
-    return { ok: true, result: r, line: r.quality > 0 ? "A good, calm meeting." : r.quality < 0 ? "That was too much for it. Next time, further away and shorter." : "It coped, just about." };
+    return { ok: true, result: r, line: r.quality > 0 ? L("sim.line.exposeGood") : r.quality < 0 ? L("sim.line.exposeTooMuch") : L("sim.line.exposeCoped") };
   },
   soundsPractice(sim, a = {}) { return ACTIONS.expose(sim, { category: a.category || "fireworksThunder", intensity: a.volume || 1, minutes: a.minutes, canRetreat: true, paired: true }); },
   carryOut(sim, a = {}) {
@@ -318,15 +319,15 @@ export const ACTIONS = {
     exposure(sim, { category: "traffic", intensity: busy ? 3 : 1, minutes, canRetreat: true, paired: a.treats !== false, carried: true, source: "outing" });
     sim.startActivity({ kind: "outing", minutes });
     s.playerMinutes += minutes;
-    return { ok: true, line: "Out in your arms, watching the world from a safe place." };
+    return { ok: true, line: L("sim.line.carryOut") };
   },
   walk(sim, a = {}) {
     const s = sim.s, D = sim.D, W = D.world.walk;
     if (!home(s) || s.activity) return no("busy");
     if (!s.flags.walkOk) {
-      if (!a.publicGround) return no("notYet", "Ask your vet when it is safe to walk on public ground.");
+      if (!a.publicGround) return no("notYet", L("sim.line.walkNotYet"));
       s.flags.publicBeforeOk = true;
-      logEvent(s, "note", { text: "Walked on public ground before the vet's OK." });
+      logEvent(s, "note", { text: sim.text(L("sim.note.walkedTooSoon")) });
     }
     const minutes = a.minutes || D.T.actionDefaults.walkMinutes, months = ageDays(s) / D.N.daysPerMonth;
     const guide = months * interp(D.ages.exerciseMinutesPerMonthOfAge, ageDays(s));
@@ -336,13 +337,13 @@ export const ACTIONS = {
     if (minutes > guide * W.tooLongFactor) { addNeed(s, "stress", D.T.walkTooLongStress); addNeed(s, "sleepPressure", D.T.walkTooLongSleepPressure); }
     sim.startActivity({ kind: "walk", minutes });
     s.playerMinutes += minutes;
-    return { ok: true, line: a.sniff ? "A slow walk with lots of sniffing." : "Out on the lead." };
+    return { ok: true, line: a.sniff ? L("sim.line.walkSniff") : L("sim.line.walk") };
   },
 
-  briefVisitor(sim) { if (!sim.s.visitor) return no("noVisitor"); sim.s.visitor.briefed = true; return { ok: true, line: "Visitors briefed: let it come to you." }; },
-  childJob(sim) { if (!sim.s.visitor) return no("noVisitor"); sim.s.visitor.childJob = true; sim.helpful("stepIn"); return { ok: true, line: "The child has a job: rolling the ball." }; },
-  stepIn(sim) { const s = sim.s; sim.rt.trigger = 0; if (s.visitor && s.visitor.child) s.visitor.childJob = true; sim.helpful("stepIn"); return { ok: true, line: "You stepped in early. Good." }; },
-  giveSpace(sim) { const s = sim.s; if (s.activity) { sim.helpful("giveSpace"); return { ok: true }; } const other = sim.rt.ctx.reach && sim.rt.ctx.reach.find((r) => r !== s.room && r !== "garden"); if (other) s.room = other; sim.helpful("giveSpace"); return { ok: true, line: "Space to move away." }; },
+  briefVisitor(sim) { if (!sim.s.visitor) return no("noVisitor"); sim.s.visitor.briefed = true; return { ok: true, line: L("sim.line.briefVisitor") }; },
+  childJob(sim) { if (!sim.s.visitor) return no("noVisitor"); sim.s.visitor.childJob = true; sim.helpful("stepIn"); return { ok: true, line: L("sim.line.childJob") }; },
+  stepIn(sim) { const s = sim.s; sim.rt.trigger = 0; if (s.visitor && s.visitor.child) s.visitor.childJob = true; sim.helpful("stepIn"); return { ok: true, line: L("sim.line.stepIn") }; },
+  giveSpace(sim) { const s = sim.s; if (s.activity) { sim.helpful("giveSpace"); return { ok: true }; } const other = sim.rt.ctx.reach && sim.rt.ctx.reach.find((r) => r !== s.room && r !== "garden"); if (other) s.room = other; sim.helpful("giveSpace"); return { ok: true, line: L("sim.line.giveSpace") }; },
   endVisit(sim) { if (!sim.s.visitor) return no("noVisitor"); visitorLeaves(sim, "ended"); sim.helpful("endVisit"); return { ok: true }; },
 
   vaccinate(sim, a = {}) {

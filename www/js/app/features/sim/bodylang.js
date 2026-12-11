@@ -1,5 +1,6 @@
 /* Body language and the plain view the UI draws (spec 6.2, 6.3, 7.8). No DOM. The view never contains
    hidden numbers except the optional meters at the "full" indicator level, and those use text bands. */
+import { L } from "./words.js";
 import { ageDays, ageWeeks, hhmm, minuteOfDay, trialDay } from "./state.js";
 
 /* Discomfort and the ladder rung (spec 6.2). Returns { rung, shown } where shown allows for skipped rungs. */
@@ -72,36 +73,40 @@ export function bodyLanguage(sim) {
 /* "What is it doing?" in words. Never reveals hidden numbers (spec 6.3). */
 export function describe(sim, bl) {
   const s = sim.s, D = sim.D, b = D.behaviourMap[s.beh.id];
-  const name = s.profile.name || "Your puppy";
+  const name = s.profile.name || sim.text(L("sim.describe.yourPuppy"));
   const room = D.rooms[s.room] ? D.rooms[s.room].label : s.room;
   let what = b ? b.label : s.beh.id;
-  if (s.beh.id === "chew" && s.beh.target) what = s.beh.target.kind === "toy" ? "chewing its chew toy" : "chewing " + (D.objects[s.beh.target.id] ? "the " + D.objects[s.beh.target.id].label : D.hazardMap[s.beh.target.id] ? D.hazardMap[s.beh.target.id].label : "something");
+  if (s.beh.id === "chew" && s.beh.target) {
+    const tg = s.beh.target;
+    what = sim.text(tg.kind === "toy" ? L("sim.describe.chewToy") : D.objects[tg.id] ? L("sim.describe.chewThe", { item: D.objects[tg.id].label }) : D.hazardMap[tg.id] ? L("sim.describe.chewing", { item: D.hazardMap[tg.id].label }) : L("sim.describe.chewSomething"));
+  }
   const sig = bl.signals.slice(0, 3).map((x) => x.caption);
   const said = sig.length ? sig.join(", ") : "";
-  return name + ", " + what + (s.room === "garden" ? " in the garden" : " in the " + room) + (said ? ". " + said.charAt(0).toUpperCase() + said.slice(1) : "") + ".";
+  const vars = { name, what, room, signals: said ? said.charAt(0).toUpperCase() + said.slice(1) : "" };
+  return sim.text(s.room === "garden" ? (said ? L("sim.describe.gardenSignals", vars) : L("sim.describe.garden", vars)) : (said ? L("sim.describe.roomSignals", vars) : L("sim.describe.room", vars)));
 }
 
-const METERS = [["hunger", "Food"], ["thirst", "Water"], ["bladder", "Toilet"], ["bowel", "Poo"], ["sleepPressure", "Sleep"], ["social", "Company"], ["boredom", "Play"], ["stress", "Calm"]];
+const METERS = [["hunger", L("sim.meter.hunger")], ["thirst", L("sim.meter.thirst")], ["bladder", L("sim.meter.bladder")], ["bowel", L("sim.meter.bowel")], ["sleepPressure", L("sim.meter.sleepPressure")], ["social", L("sim.meter.social")], ["boredom", L("sim.meter.boredom")], ["stress", L("sim.meter.stress")]];
 
 export function indicators(sim, level) {
-  const s = sim.s, D = sim.D, L = D.indicatorLevels[level] || D.indicatorLevels.hints, B = D.meterBands, n = s.needs;
+  const s = sim.s, D = sim.D, lv = D.indicatorLevels[level] || D.indicatorLevels.hints, B = D.meterBands, n = s.needs, I = D.T.indicatorThresholds;
   const band = (v) => (v >= B.high ? "urgent" : v >= B.medium ? "high" : v >= B.low ? "medium" : "low");
   const bubbles = [];
   const c = sim.rt.ctx;
-  const push = (id, urgent) => { if (L.bubbles === "all" || (L.bubbles === "urgent" && urgent)) bubbles.push({ id, text: D.bubbles[id].text }); };
+  const push = (id, urgent) => { if (lv.bubbles === "all" || (lv.bubbles === "urgent" && urgent)) bubbles.push({ id, text: D.bubbles[id].text }); };
   if (s.beh.id !== "sleep") {
     if (c.toiletNeed >= D.N.toiletUrgentAt) push("toilet", true); else if (c.toiletNeed >= D.N.toiletSubtleAt) push("toilet", false);
     if (n.sleepPressure > D.N.overtiredAbove) push("tired", true); else if (n.sleepPressure > D.N.tiredAbove) push("tired", false);
-    if ((sim.rt.ladder && sim.rt.ladder.shown >= 3) || n.stress > 60) push("tooMuch", true);
-    if (n.hunger > 80) push("hungry", true);
-    if (n.social > 80) push("lonely", true);
-    if (n.boredom > 80) push("bored", false);
+    if ((sim.rt.ladder && sim.rt.ladder.shown >= I.bubbleLadderRung) || n.stress > I.bubbleStressAbove) push("tooMuch", true);
+    if (n.hunger > I.bubbleNeedAbove) push("hungry", true);
+    if (n.social > I.bubbleNeedAbove) push("lonely", true);
+    if (n.boredom > I.bubbleNeedAbove) push("bored", false);
   }
   return {
-    level: L.id,
-    meters: L.meters ? METERS.map(([k, label]) => ({ id: k, label, band: k === "stress" ? (n.stress > 60 ? "worried" : n.stress > 30 ? "unsettled" : "calm") : band(n[k]) })) : null,
+    level: lv.id,
+    meters: lv.meters ? METERS.map(([k, label]) => ({ id: k, label: sim.text(label), band: k === "stress" ? (n.stress > I.stressWorriedAbove ? "worried" : n.stress > I.stressUnsettledAbove ? "unsettled" : "calm") : band(n[k]) })) : null,
     bubbles,
-    captions: L.captions
+    captions: lv.captions
   };
 }
 

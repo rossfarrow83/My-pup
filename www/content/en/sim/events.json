@@ -1,7 +1,27 @@
 {
  "type": "sim-events",
  "version": 1,
- "about": "Scripted milestones, emergent events, decision cards with rubrics, triage cards and health conditions (spec 5). Money is illustrative, as in today's ledger. Grades: best, good, poor, harmful, judged only on what the player could know when choosing. Lesson ids are placeholders to map to real lesson cards after the restructure. Effects ops: ledger, playerTime, set, add, flag, action, condition, resolveCondition, vetVisit, expose, visitor, followUp, log.",
+ "about": "Scripted milestones, emergent events, decision cards with rubrics, triage cards and health conditions (spec 5). Money is illustrative, as in today's ledger. Grades: best, good, poor, harmful, judged only on what the player could know when choosing. Lesson ids map to the app's lessons (1 to 12) through lessonMap; the debrief links each line to that lesson. Effects ops: ledger, playerTime, set, add, flag, action, condition, resolveCondition, vetVisit, expose, visitor, followUp, log.",
+ "lessonMap": {
+  "L2-first-days": 5,
+  "L3-hazards": 6,
+  "L3-puppy-proofing": 5,
+  "L4-sleep": 5,
+  "L5-toilet": 5,
+  "L6-feeding": 6,
+  "L7-health": 11,
+  "L7-vaccines": 7,
+  "L8-greeting": 8,
+  "L8-rewards": 8,
+  "L8-socialisation": 8,
+  "L9-chewing": 9,
+  "L9-children": 9,
+  "L9-mouthing": 9,
+  "L9-reading": 9,
+  "L10-exercise": 10,
+  "L10-travel": 10,
+  "L11-alone": 10
+ },
  "status": "draft",
  "director": {
   "id": "director",

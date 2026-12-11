@@ -17,6 +17,7 @@ import { cardView, conditionsTick, directorTick, hazardFound, planMilestones } f
 import { buildView, ladderRung } from "./bodylang.js";
 import { ACTIONS, availableActions, endActivity } from "./actions.js";
 import { hash32 } from "./rng.js";
+import { englishWords } from "./words.js";
 
 export function createSim(opts = {}) {
   const raw = opts.data || SIM_DATA;
@@ -28,6 +29,7 @@ export function createSim(opts = {}) {
   s.learningStart = learningSnapshot(s, D);
   const sim = new Sim(D, s);
   sim.rawData = raw;
+  if (typeof opts.words === "function") sim.words = opts.words;
   initWorld(s, D);
   planMilestones(sim);
   sim.refreshContext();
@@ -41,6 +43,7 @@ export function deserialize(saved, opts = {}) {
   const s = migrateSimState(JSON.parse(JSON.stringify(obj.state || obj)));
   const sim = new Sim(D, s);
   sim.rawData = raw;
+  if (typeof opts.words === "function") sim.words = opts.words;
   sim.refreshContext();
   return sim;
 }
@@ -57,6 +60,7 @@ export class Sim {
   constructor(D, s) {
     this.D = D;
     this.s = s;
+    this.words = englishWords;
     this.listeners = Object.create(null);
     this.muted = 0;
     const compiled = compileBehaviours(D);
@@ -285,7 +289,9 @@ export class Sim {
     s.beh.minUntil = s.t;
     logEvent(s, "woken", { reason });
   }
-  ledger(label, amount) { if (!amount) return; this.s.ledger.push({ t: this.s.t, label, amount }); }
+  ledger(label, amount) { if (!amount) return; this.s.ledger.push({ t: this.s.t, label: this.text(label), amount }); }
+  /* Wording: a plain string, or an L(key, vars) descriptor looked up with this.words (see words.js). */
+  text(x) { return x == null ? x : typeof x === "string" ? x : this.words(x.key, x.vars); }
   line(text) { this.rt.lines.push({ t: this.s.t, text }); if (this.rt.lines.length > this.D.T.liveLinesKept) this.rt.lines.shift(); this.emit("line", { t: this.s.t, text }); }
   emergent(id, vars) {
     const s = this.s, def = this.D.emergent[id];
@@ -314,6 +320,7 @@ export class Sim {
       s.inputs.push(JSON.parse(JSON.stringify(rec)));
     }
     const r = ACTIONS[action.type](this, action) || { ok: true };
+    if (r.line && typeof r.line === "object") { r.lineKey = r.line.key; r.line = this.text(r.line); }
     if (r.line) this.line(r.line);
     this.refreshContext();
     return r;
@@ -346,3 +353,28 @@ export function replay(opts, inputs, untilT) {
 
 export const isNight = (sim) => isNightClock(sim.D, minuteOfDay(sim.s));
 export { hash32 };
+
+/* Replays recorded inputs from a saved state (a key day's start, an hourly mark) up to untilT. Used for
+   rewinds and "What if?" (spec 8.9). When a card is open and the next input is not for now, onStuck(sim)
+   answers it (by default the first option), so a changed choice that brings a new card cannot stall. */
+export function replayFrom(saved, inputs, untilT, opts = {}) {
+  const sim = deserialize(saved, opts);
+  sim.muted++;
+  const stuck = opts.onStuck || ((x) => { const c = x.cardView(); if (c) x.act({ type: "decide", option: c.options[0].id }); });
+  const go = (to) => {
+    let guard = 0;
+    while (sim.s.t < to && guard++ < 100000) {
+      const r = sim.step(to - sim.s.t);
+      if (r.stoppedBy && sim.s.t < to) stuck(sim);
+    }
+  };
+  for (const rec of inputs) {
+    if (rec.t < sim.s.t) continue;
+    if (untilT != null && rec.t > untilT) break;
+    go(rec.t);
+    sim.act(rec.a);
+  }
+  if (untilT != null) go(untilT);
+  sim.muted--;
+  return sim;
+}

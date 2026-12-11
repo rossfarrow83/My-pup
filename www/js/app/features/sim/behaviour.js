@@ -1,6 +1,7 @@
 /* Behaviour selection by utility (spec 3.5), plus what each behaviour does minute by minute and the
    emergent events it causes (5.3). Weights and terms come from behaviours.json. Noise is seeded per
    minute and per behaviour, so the careful carer and the player face the same dice. */
+import { L } from "./words.js";
 import { STREAMS, draw, drawNormal } from "./rng.js";
 import { addNeed, habit, logEvent, setHabit } from "./state.js";
 import { chooseToiletSpot, reachable } from "./world.js";
@@ -158,12 +159,12 @@ function moveFor(sim, where) {
 }
 
 function onStart(sim, id) {
-  const s = sim.s, D = sim.D, N = D.N, c = sim.rt.ctx, L = D.L;
+  const s = sim.s, D = sim.D, N = D.N, c = sim.rt.ctx, LP = D.L;
   if (id === "sleep") {
     s.last.sleepStart = s.t;
     s.stats.naps++; s.day.naps++;
     napAfterTraining(s, D);
-    if (s.room === "kitchen" && !s.night) s.crate.assoc = clamp(s.crate.assoc + L.bedAssocGain.sleep, -1, 1);
+    if (s.room === "kitchen" && !s.night) s.crate.assoc = clamp(s.crate.assoc + LP.bedAssocGain.sleep, -1, 1);
   } else if (id === "toilet") {
     doToilet(sim);
   } else if (id === "eat") {
@@ -176,7 +177,7 @@ function onStart(sim, id) {
     addPulse(s, "bladder", N.mealBladderPulse, 0, N.pulseSpreadMinutes);
     if (sim.rt.diarrhoea) addPulse(s, "bowel", N.diarrhoeaBowelPulse, N.diarrhoeaBowelLagFrom, N.diarrhoeaBowelLagTo - N.diarrhoeaBowelLagFrom);
     else addPulse(s, "bowel", N.mealBowelPulse, N.mealBowelLagFrom, N.mealBowelLagTo - N.mealBowelLagFrom);
-    if (s.world.mealInCrate) s.crate.assoc = clamp(s.crate.assoc + L.bedAssocGain.meal, -1, 1);
+    if (s.world.mealInCrate) s.crate.assoc = clamp(s.crate.assoc + LP.bedAssocGain.meal, -1, 1);
     logEvent(s, "meal", { hungerBefore: Math.round(h) });
   } else if (id === "drink") {
     s.needs.thirst = 0;
@@ -185,7 +186,7 @@ function onStart(sim, id) {
   } else if (id === "seekFood") {
     if (c.binOpenReachable) {
       s.room = "kitchen";
-      credit(s, "binRaid", L.binRaidGain);
+      credit(s, "binRaid", LP.binRaidGain);
       addNeed(s, "hunger", -D.T.binRaidHungerDrop);
       s.stats.binRaids++; s.day.binRaids++;
       sim.emergent("binRaid", {});
@@ -269,7 +270,7 @@ function chooseChew(sim) {
     credit(s, "chew|household", D.L.selfRewardingChew);
     const o = D.objects[item.id];
     s.stats.chewedItems++; s.day.chewedItems++;
-    sim.ledger("Replacing the " + o.label, o.cost || 0);
+    sim.ledger(L("sim.ledger.replacing", { item: o.label }), o.cost || 0);
     sim.emergent("chewedItem", { item: o.label });
   }
 }

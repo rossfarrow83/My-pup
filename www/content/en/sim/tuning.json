@@ -750,6 +750,22 @@
    "reviewer": "",
    "reviewedAt": "",
    "note": "Brief calm comfort at night counts as company for this long."
+  },
+  {
+   "id": "indicatorThresholds",
+   "value": {
+    "bubbleNeedAbove": 80,
+    "bubbleStressAbove": 60,
+    "bubbleLadderRung": 3,
+    "stressWorriedAbove": 60,
+    "stressUnsettledAbove": 30
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "When thought bubbles and the Calm meter react (spec 6.3)."
   }
  ]
 }
