@@ -1,0 +1,19 @@
+{
+  "name": "trial-run-payments-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker for Trial Run passes: Stripe Checkout for the web, Stripe and RevenueCat webhooks that write entitlements to Supabase. Every key is a Worker secret.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

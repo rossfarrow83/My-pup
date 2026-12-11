@@ -1,0 +1,236 @@
+/* Trial Run payments Worker. See README.md for set-up.
+
+   From the web app (browser origins in ALLOWED_ORIGINS only):
+     POST /checkout  {pass, market, variant?, code?, consent: true, requestId}  -> {url, id}   a Stripe Checkout page
+     GET  /session?id=cs_...                                                    -> {paid, refunded, pass, market}
+     POST /code      {code, market, pass}                                       -> {ok, kind, percentOff?, amountOff?}
+     POST /redeem    {code}                    (signed in)                      -> {ok, pass}   partner free passes
+     POST /claim     {refs: [...]}             (signed in)                      -> {ok, claimed}
+   From Stripe and RevenueCat (no browser):
+     POST /webhooks/stripe        Stripe-Signature checked; writes or revokes entitlements
+     POST /webhooks/revenuecat    Authorization checked; writes or revokes entitlements
+
+   "Signed in" means an Authorization: Bearer <Supabase access token> header, which the Worker checks with Supabase.
+   Every key is a Worker secret. Logs never hold names, emails, card details, IP addresses or tokens. */
+import { checkoutMessage, consentText, CONSENT_VERSION } from "./consent";
+import { findCode, NO_PARTNER_CODES, normaliseCode, validCode, type PartnerCodes } from "./codes";
+import { isPass, priceFor, type Pass } from "./prices";
+import { rcAction, type RcEvent } from "./revenuecat";
+import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
+import { claim, eventSeen, grant, isUuid, recordEvent, revoke, userFromToken, type Db } from "./supabase";
+
+export interface Env {
+  /** Secret. Stripe secret key (sk_live_... or sk_test_...). */
+  STRIPE_SECRET_KEY: string;
+  /** Secret. The signing secret of the Stripe webhook endpoint (whsec_...). */
+  STRIPE_WEBHOOK_SECRET: string;
+  /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
+  SUPABASE_SERVICE_ROLE_KEY: string;
+  /** Secret. The exact Authorization header value set on the RevenueCat webhook. */
+  REVENUECAT_WEBHOOK_AUTH?: string;
+  SUPABASE_URL: string;
+  SITE_URL: string;
+  ALLOWED_ORIGINS: string;
+  PRICE_TEST?: string;
+  STRIPE_AUTOMATIC_TAX?: string;
+  STRIPE_TERMS_CONSENT?: string;
+}
+
+export interface Deps { fetch: Fetch; now: () => Date; partners: PartnerCodes }
+
+export const MAX_BODY = 8 * 1024;
+export const MAX_WEBHOOK_BODY = 256 * 1024;
+const PASS_NAME: Record<Pass, string> = { learner: "Learner pass", household: "Household pass" };
+const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/;
+const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/;
+const APP = "trial-run";
+
+const log = (line: Record<string, unknown>) => console.log(JSON.stringify(line));
+
+function json(body: unknown, status: number, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra } });
+}
+
+const origins = (env: Env) => (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
+const cors = (origin: string) => ({ "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Max-Age": "86400", Vary: "Origin" });
+const db = (env: Env, deps: Deps): Db => ({ url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY, fetch: deps.fetch });
+const bearer = (req: Request) => { const h = req.headers.get("Authorization") || ""; return h.startsWith("Bearer ") ? h.slice(7).trim() : ""; };
+
+async function readJson(req: Request, max: number): Promise<{ ok: true; body: Record<string, any> } | { ok: false; res: Response }> {
+  const raw = await req.text();
+  if (raw.length > max) return { ok: false, res: json({ error: "too_large" }, 413) };
+  try { const body = JSON.parse(raw); if (body && typeof body === "object" && !Array.isArray(body)) return { ok: true, body }; } catch { /* below */ }
+  return { ok: false, res: json({ error: "bad_json" }, 400) };
+}
+
+/* ---------- Browser endpoints ---------- */
+
+async function checkout(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const b = r.body;
+  if (b.consent !== true) return json({ error: "consent_required" }, 400, h);
+  if (typeof b.requestId !== "string" || !REQUEST_ID.test(b.requestId)) return json({ error: "bad_request" }, 400, h);
+  const priced = priceFor(b.market, b.pass, b.variant, env.PRICE_TEST === "on");
+  if (!priced) return json({ error: isPass(b.pass) ? "not_on_sale" : "bad_request" }, 400, h);
+  const user = await userFromToken(db(env, deps), bearer(req));
+  const kind = priced.market.withdrawal;
+  const consentAt = deps.now().toISOString();
+  const meta = { app: APP, pass: priced.pass, market: priced.market.id, variant: priced.variant || "", user_id: user || "", consent: `${kind}:${CONSENT_VERSION}`, consent_at: consentAt, consent_text: consentText(kind, priced.pass) };
+  const params: Record<string, unknown> = {
+    mode: "payment",
+    line_items: [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.amount, tax_behavior: "inclusive", product_data: { name: PASS_NAME[priced.pass], description: priced.pass === "household" ? "Pay once, no subscription. For up to 4 people in your household." : "Pay once, no subscription. For one person." } } }],
+    success_url: `${env.SITE_URL}?checkout={CHECKOUT_SESSION_ID}#paid`,
+    cancel_url: `${env.SITE_URL}?checkout=cancelled#paywall`,
+    client_reference_id: user || undefined,
+    metadata: meta,
+    payment_intent_data: { metadata: meta },
+    custom_text: { submit: { message: checkoutMessage(kind, priced.pass) } },
+    locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB",
+    submit_type: "pay"
+  };
+  if (env.STRIPE_AUTOMATIC_TAX === "on") params.automatic_tax = { enabled: true };
+  if (env.STRIPE_TERMS_CONSENT === "on") params.consent_collection = { terms_of_service: "required" };
+  const code = normaliseCode(b.code);
+  if (code) {
+    const found = await findCode(deps.fetch, env.STRIPE_SECRET_KEY, deps.partners, code, deps.now());
+    if (!found || found.kind !== "discount") return json({ error: "unknown_code" }, 400, h);
+    params.discounts = [found.promotionCode ? { promotion_code: found.promotionCode } : { coupon: found.coupon }];
+  } else params.allow_promotion_codes = true;
+  const s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "POST", "checkout/sessions", params, `checkout-${b.requestId}`);
+  log({ event: "checkout_created", pass: priced.pass, market: priced.market.id, variant: priced.variant, signed_in: !!user, code: !!code });
+  return json({ url: s.url, id: s.id }, 200, h);
+}
+
+async function session(url: URL, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const id = url.searchParams.get("id") || "";
+  if (!SESSION_ID.test(id)) return json({ error: "bad_request" }, 400, h);
+  let s: Record<string, any>;
+  try { s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "GET", `checkout/sessions/${id}`, { expand: ["payment_intent.latest_charge"] }); }
+  catch (e) { if (e instanceof StripeError && e.status === 404) return json({ error: "not_found" }, 404, h); throw e; }
+  const m = s.metadata || {};
+  if (m.app !== APP || !isPass(m.pass)) return json({ error: "not_found" }, 404, h);
+  const charge = s.payment_intent && s.payment_intent.latest_charge;
+  const refunded = !!(charge && (charge.refunded || charge.disputed));
+  const paid = s.payment_status === "paid" && !refunded;
+  return json({ paid, refunded, pass: m.pass, market: m.market || null }, 200, h);
+}
+
+async function code(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const c = normaliseCode(r.body.code);
+  if (!validCode(c)) return json({ ok: false, error: "unknown_code" }, 404, h);
+  const found = await findCode(deps.fetch, env.STRIPE_SECRET_KEY, deps.partners, c, deps.now());
+  log({ event: "code_checked", found: !!found, kind: found ? found.kind : null, partner: !!(found && found.partner) });
+  if (!found) return json({ ok: false, error: "unknown_code" }, 404, h);
+  return json({ ok: true, kind: found.kind, percentOff: found.percentOff ?? null, amountOff: found.amountOff ?? null, currency: found.currency ?? null, pass: found.pass ?? null }, 200, h);
+}
+
+async function redeem(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const user = await userFromToken(db(env, deps), bearer(req));
+  if (!user) return json({ ok: false, error: "signed_out" }, 401, h);
+  const c = normaliseCode(r.body.code);
+  const found = validCode(c) ? await findCode(deps.fetch, env.STRIPE_SECRET_KEY, deps.partners, c, deps.now()) : null;
+  if (!found || found.kind !== "free_pass" || !found.pass) return json({ ok: false, error: "unknown_code" }, 404, h);
+  if (!(await deps.partners.redeem(c, user))) return json({ ok: false, error: "code_used" }, 409, h);
+  await grant(db(env, deps), { user_id: user, pass: found.pass, source: "partner", source_ref: `${c}:${user}` });
+  log({ event: "partner_pass", pass: found.pass });
+  return json({ ok: true, pass: found.pass }, 200, h);
+}
+
+async function claimRefs(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const user = await userFromToken(db(env, deps), bearer(req));
+  if (!user) return json({ ok: false, error: "signed_out" }, 401, h);
+  const refs = (Array.isArray(r.body.refs) ? r.body.refs : []).filter((x: unknown): x is string => typeof x === "string" && (SESSION_ID.test(x) || /^\$RCAnonymousID:[A-Za-z0-9]{8,64}$/.test(x))).slice(0, 20);
+  const n = await claim(db(env, deps), user, refs);
+  log({ event: "claimed", refs: refs.length, claimed: n });
+  return json({ ok: true, claimed: n }, 200, h);
+}
+
+/* ---------- Webhooks ---------- */
+
+async function stripeWebhook(req: Request, env: Env, deps: Deps): Promise<Response> {
+  const raw = await req.text();
+  if (raw.length > MAX_WEBHOOK_BODY) return json({ error: "too_large" }, 413);
+  const ok = await verifyStripeSignature(req.headers.get("Stripe-Signature"), raw, env.STRIPE_WEBHOOK_SECRET, Math.floor(deps.now().getTime() / 1000));
+  if (!ok) { log({ event: "stripe_webhook_rejected" }); return json({ error: "bad_signature" }, 400); }
+  let ev: Record<string, any>;
+  try { ev = JSON.parse(raw); } catch { return json({ error: "bad_json" }, 400); }
+  if (typeof ev.id !== "string" || typeof ev.type !== "string") return json({ error: "bad_event" }, 400);
+  const d = db(env, deps);
+  if (await eventSeen(d, ev.id)) return json({ received: true, duplicate: true }, 200);
+  const o = (ev.data && ev.data.object) || {};
+  let outcome = "ignored";
+  if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
+    const m = o.metadata || {};
+    if (m.app === APP && isPass(m.pass) && o.payment_status === "paid") {
+      await grant(d, { user_id: isUuid(m.user_id) ? m.user_id : isUuid(o.client_reference_id) ? o.client_reference_id : null, pass: m.pass, source: "stripe", source_ref: o.id, payment_ref: typeof o.payment_intent === "string" ? o.payment_intent : null, claim_ref: o.id, market: m.market || null, price_variant: m.variant || null, sandbox: ev.livemode === false });
+      outcome = "granted";
+    }
+  } else if (ev.type === "charge.refunded") {
+    // Only a full refund takes the pass away; a partial goodwill refund leaves it.
+    if (o.refunded === true && typeof o.payment_intent === "string") outcome = (await revoke(d, { payment_ref: o.payment_intent }, "refund", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+  } else if (ev.type === "charge.dispute.created") {
+    if (typeof o.payment_intent === "string") outcome = (await revoke(d, { payment_ref: o.payment_intent }, "chargeback", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+  }
+  await recordEvent(d, ev.id, "stripe", ev.type);
+  log({ event: "stripe_webhook", type: ev.type, outcome, livemode: ev.livemode === true });
+  return json({ received: true }, 200);
+}
+
+async function revenuecatWebhook(req: Request, env: Env, deps: Deps): Promise<Response> {
+  const auth = req.headers.get("Authorization") || "";
+  if (!env.REVENUECAT_WEBHOOK_AUTH || !safeEqual(auth, env.REVENUECAT_WEBHOOK_AUTH)) { log({ event: "revenuecat_webhook_rejected" }); return json({ error: "unauthorised" }, 401); }
+  const r = await readJson(req, MAX_WEBHOOK_BODY); if (!r.ok) return r.res;
+  const e = r.body.event as RcEvent | undefined;
+  if (!e || typeof e.id !== "string" || typeof e.type !== "string") return json({ error: "bad_event" }, 400);
+  const d = db(env, deps);
+  if (await eventSeen(d, "rc:" + e.id)) return json({ received: true, duplicate: true }, 200);
+  const a = rcAction(e);
+  let outcome: string = a.kind;
+  if (a.kind === "grant") await grant(d, a.grant);
+  else if (a.kind === "revoke") outcome = (await revoke(d, { source: a.source, source_ref: a.source_ref }, "store_refund", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+  await recordEvent(d, "rc:" + e.id, "revenuecat", e.type);
+  log({ event: "revenuecat_webhook", type: e.type, outcome, why: a.kind === "ignore" ? a.why : undefined, sandbox: e.environment === "SANDBOX" });
+  return json({ received: true }, 200);
+}
+
+/* ---------- Routing ---------- */
+
+export async function handle(req: Request, env: Env, deps: Deps): Promise<Response> {
+  const url = new URL(req.url), path = url.pathname;
+  const configured = !!(env.STRIPE_SECRET_KEY && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+  const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");
+  const allowed = origin !== "" && origins(env).includes(origin);
+  const h: Record<string, string> = allowed ? cors(origin) : { Vary: "Origin" };
+  try {
+    if (path === "/webhooks/stripe" || path === "/webhooks/revenuecat") {
+      if (req.method !== "POST") return json({ error: "method" }, 405, { Allow: "POST" });
+      if (!configured || (path === "/webhooks/stripe" && !env.STRIPE_WEBHOOK_SECRET)) return json({ error: "not_configured" }, 503);
+      return path === "/webhooks/stripe" ? await stripeWebhook(req, env, deps) : await revenuecatWebhook(req, env, deps);
+    }
+    const routes: Record<string, string> = { "/checkout": "POST", "/session": "GET", "/code": "POST", "/redeem": "POST", "/claim": "POST" };
+    if (!routes[path]) return json({ error: "not_found" }, 404);
+    if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
+    if (!allowed) return json({ error: "origin" }, 403, h);
+    if (req.method !== routes[path]) return json({ error: "method" }, 405, { ...h, Allow: routes[path] + ", OPTIONS" });
+    if (!configured) return json({ error: "not_configured" }, 503, h);
+    if (path === "/checkout") return await checkout(req, env, deps, h);
+    if (path === "/session") return await session(url, env, deps, h);
+    if (path === "/code") return await code(req, env, deps, h);
+    if (path === "/redeem") return await redeem(req, env, deps, h);
+    return await claimRefs(req, env, deps, h);
+  } catch (e) {
+    const kind = e instanceof StripeError ? e.message : e instanceof Error && e.message.startsWith("db_") ? e.message : "internal";
+    console.error(JSON.stringify({ event: "payments_error", path, kind }));
+    // A webhook that fails gets a 500, so Stripe or RevenueCat retries it later.
+    return path.startsWith("/webhooks/") ? json({ error: "server" }, 500) : json({ error: "server" }, 502, h);
+  }
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    return handle(req, env, { fetch: (i, init) => fetch(i, init), now: () => new Date(), partners: NO_PARTNER_CODES });
+  }
+} satisfies ExportedHandler<Env>;

@@ -1,0 +1,31 @@
+# Cloudflare Worker for Trial Run passes (worker/payments). See README.md.
+# No secrets in this file. Every key is a Worker secret, set once with:
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put REVENUECAT_WEBHOOK_AUTH
+name = "trial-run-payments"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Logs: one JSON line per checkout, webhook and claim (event type, pass, market, outcome). Never names, emails,
+# card details, IP addresses or tokens.
+[observability]
+enabled = true
+
+[vars]
+# Browser origins allowed to start a checkout (comma-separated, no trailing slash). The iOS and Android apps never
+# call /checkout or /code (store builds have no web purchase), but they do call /claim after sign-in, so add
+# "capacitor://localhost,https://localhost" once the apps use accounts.
+ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
+# Where Stripe sends people back after paying or cancelling: the app's public address, ending in a slash.
+SITE_URL = "https://rossfarrow83.github.io/My-pup/"
+# The Supabase project address (public). The service role key is a secret, above.
+SUPABASE_URL = ""
+# "on" lets /checkout use the web price test variants in www/content/en/prices.json (priceTest). Keep it in step
+# with the priceTest flag in www/config.js.
+PRICE_TEST = "off"
+# "on" adds Stripe Tax (automatic_tax) to Checkout. Needs Stripe Tax set up in the dashboard first.
+STRIPE_AUTOMATIC_TAX = "off"
+# "on" makes Checkout ask people to accept the terms (needs a terms URL in the Stripe dashboard's public details).
+STRIPE_TERMS_CONSENT = "off"
