@@ -1,0 +1,21 @@
+{
+  "about": "App settings for the integration suite (tests/integration/README.md), applied by scripts/stage.mjs over www/config.js. The \"$IT_...\" values are set by journeys.mjs from the local stack: the local Supabase, the Workers in Miniflare. Nothing here is a real key.",
+  "banner": false,
+  "config": {
+    "siteUrl": "$IT_SITE_URL",
+    "supabaseUrl": "$IT_SUPABASE_URL",
+    "supabaseAnonKey": "$IT_SUPABASE_ANON_KEY",
+    "askUrl": "$IT_ASK_URL",
+    "paymentsUrl": "$IT_PAYMENTS_URL",
+    "emailUrl": "$IT_EMAIL_URL",
+    "remoteFlagsUrl": ""
+  },
+  "flags": {
+    "payments": true,
+    "liveHouseholds": true,
+    "serverMarking": true,
+    "backers": true,
+    "pilot": true,
+    "emails": true
+  }
+}

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# The integration suite (tests/integration/README.md): a real local Supabase (the Supabase CLI, in Docker) with every
+# migration and the test seed, the Workers in Miniflare with the third parties stubbed, and the web app in Chromium.
+#
+#   bash tests/integration/run.sh                  start the stack, run every journey, stop the stack
+#   KEEP_STACK=1 bash tests/integration/run.sh     leave the stack running afterwards (a second run reuses it)
+#   IT_ONLY=signin,household bash ...              only these journeys (see journeys.mjs)
+#   IT_HEADED=1 / IT_VERBOSE=1                     watch the browser / see the Workers' logs
+#
+# Needs Docker, Node.js 22 and the Chromium that Playwright installs (npx playwright install chromium, run in
+# tests/integration). The stack has its own project id and ports (553xx), so a Supabase you run for development is
+# left alone. Nothing here uses a real key or reaches a real provider.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$HERE/../.." && pwd)
+WORK="$HERE/.stack"
+cd "$HERE"
+
+[ -d node_modules ] || npm ci --no-audit --no-fund
+[ -d "$ROOT/node_modules/esbuild" ] || (cd "$ROOT" && npm ci --no-audit --no-fund)
+SUPA="$HERE/node_modules/.bin/supabase"
+if ! docker info >/dev/null 2>&1; then
+  echo "run.sh: Docker is not running. The Supabase CLI runs the local Supabase in containers." >&2
+  exit 2
+fi
+
+# The CLI's project folder, made fresh from the repository each run: the settings, every migration in order, the
+# seed files (word filter, answer key, test data) and the app's own sign-in email templates.
+rm -rf "$WORK/supabase"
+mkdir -p "$WORK/supabase/migrations" "$WORK/supabase/seed" "$WORK/supabase/templates"
+cp "$HERE/stack/config.jsonc" "$WORK/supabase/config.jsonc"
+cp "$ROOT"/supabase/migrations/*.sql "$WORK/supabase/migrations/"
+cp "$ROOT/supabase/word-filter.sql" "$WORK/supabase/seed/1-word-filter.sql"
+cp "$ROOT/supabase/answer-key.sql" "$WORK/supabase/seed/2-answer-key.sql"
+cp "$HERE/stack/seed.sql" "$WORK/supabase/seed/3-integration.sql"
+cp "$ROOT/worker/email/auth-templates/magic_link.html" "$ROOT/worker/email/auth-templates/confirm_signup.html" "$WORK/supabase/templates/"
+
+stop() {
+  local code=$?
+  if [ -z "${KEEP_STACK:-}" ]; then
+    echo "run.sh: stopping the local Supabase"
+    "$SUPA" stop --workdir "$WORK" --no-backup >/dev/null 2>&1 || true
+  else
+    echo "run.sh: KEEP_STACK is set, so the local Supabase is still running (stop it: $SUPA stop --workdir $WORK --no-backup)"
+  fi
+  exit $code
+}
+trap stop EXIT
+
+if [ -n "${KEEP_STACK:-}" ] && "$SUPA" status --workdir "$WORK" >/dev/null 2>&1; then
+  echo "run.sh: reusing the running local Supabase; resetting its database to the migrations and seed"
+  "$SUPA" db reset --workdir "$WORK"
+else
+  echo "run.sh: starting the local Supabase (the first run pulls its images, which takes a few minutes)"
+  # Only Postgres, the API gateway, PostgREST, Auth, Realtime and Mailpit: the rest is not used by the app.
+  "$SUPA" start --workdir "$WORK" -x studio,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
+fi
+
+# Where it is, under the names journeys.mjs reads (IT_API_URL="http://127.0.0.1:55321" and so on).
+eval "$("$SUPA" status --workdir "$WORK" -o env \
+  --override-name api.url=IT_API_URL,db.url=IT_DB_URL,mailpit.url=IT_MAIL_URL,auth.anon_key=IT_ANON_KEY,auth.service_role_key=IT_SERVICE_ROLE_KEY \
+  | grep -E '^IT_[A-Z_]+=' | sed 's/^/export /')"
+echo "run.sh: Supabase at $IT_API_URL, mail at ${IT_MAIL_URL:-?}"
+
+node "$HERE/journeys.mjs"

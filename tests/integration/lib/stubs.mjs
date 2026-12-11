@@ -1,0 +1,144 @@
+/* Stand-ins for the third parties the Workers call: Stripe, Anthropic (Claude), Resend and Postmark (email), and
+   Cloudflare Turnstile. Every request a Worker makes goes through outbound() (Miniflare's outboundService):
+   - Supabase (the local stack) is passed through to the real local server;
+   - the third parties above are answered here, from memory, and recorded;
+   - anything else is refused and recorded, so a test run can never reach a real provider.
+   The test keys below are made up. A real key never appears in this suite. */
+import crypto from "node:crypto";
+
+export const TEST_KEYS = Object.freeze({
+  STRIPE_SECRET_KEY: "sk_test_integration_not_a_real_key",
+  STRIPE_WEBHOOK_SECRET: "whsec_integration_not_a_real_secret",
+  REVENUECAT_WEBHOOK_AUTH: "Bearer rc_integration_not_a_real_secret",
+  ANTHROPIC_API_KEY: "sk-ant-integration-not-a-real-key",
+  RESEND_API_KEY: "re_integration_not_a_real_key",
+  UNSUBSCRIBE_SECRET: "integration-unsubscribe-secret-not-real",
+  TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA"
+});
+
+const id = (prefix, n = 24) => prefix + crypto.randomBytes(n).toString("base64url").replace(/[^A-Za-z0-9]/g, "").slice(0, n);
+
+/* Stripe's form encoding back into an object: a[b][c]=x and a[0][b]=y. */
+export function formDecode(text) {
+  const out = {};
+  for (const [rawKey, value] of new URLSearchParams(text)) {
+    const parts = rawKey.replace(/\]/g, "").split("[");
+    let o = out;
+    parts.forEach((p, i) => {
+      const last = i === parts.length - 1, nextIsIndex = !last && /^\d+$/.test(parts[i + 1]);
+      if (last) o[p] = value;
+      else o = o[p] = o[p] || (nextIsIndex ? [] : {});
+    });
+  }
+  return out;
+}
+
+/* The Stripe-Signature header for a webhook body: t=<unix>,v1=hex(HMAC-SHA256(secret, "t.body")). */
+export function stripeSignature(body, secret = TEST_KEYS.STRIPE_WEBHOOK_SECRET, t = Math.floor(Date.now() / 1000)) {
+  return `t=${t},v1=${crypto.createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}`;
+}
+
+const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+export function createStubs({ passThrough }) {
+  const log = { stripe: [], anthropic: [], email: [], turnstile: [], refused: [] };
+  const sessions = new Map();
+
+  /* ---------- Stripe (https://api.stripe.com/v1/...) ---------- */
+  async function stripe(req, url) {
+    const auth = req.headers.get("Authorization") || "";
+    const body = req.method === "POST" ? formDecode(await req.text()) : null;
+    log.stripe.push({ method: req.method, path: url.pathname, body, auth });
+    if (auth !== `Bearer ${TEST_KEYS.STRIPE_SECRET_KEY}`) return json(401, { error: { type: "invalid_request_error", code: "api_key_invalid" } });
+    const path = url.pathname.replace(/^\/v1\//, "");
+    if (req.method === "POST" && path === "checkout/sessions") {
+      const li = (body.line_items && body.line_items[0]) || {};
+      const pd = li.price_data || {};
+      const s = {
+        id: id("cs_test_", 40), object: "checkout.session", mode: body.mode, status: "open", payment_status: "unpaid",
+        url: "", success_url: body.success_url, cancel_url: body.cancel_url, client_reference_id: body.client_reference_id || null,
+        metadata: body.metadata || {}, currency: pd.currency, amount_total: Number(pd.unit_amount || 0), payment_intent: null, livemode: false
+      };
+      s.url = `https://checkout.stripe.com/c/pay/${s.id}`;
+      sessions.set(s.id, s);
+      return json(200, s);
+    }
+    const m = /^checkout\/sessions\/(cs_test_[A-Za-z0-9]+)$/.exec(path);
+    if (req.method === "GET" && m) {
+      const s = sessions.get(m[1]);
+      if (!s) return json(404, { error: { type: "invalid_request_error", code: "resource_missing" } });
+      const expand = [...url.searchParams.entries()].some(([k, v]) => k.startsWith("expand") && v === "payment_intent.latest_charge");
+      const pi = s.payment_intent && expand ? { id: s.payment_intent, object: "payment_intent", latest_charge: { id: s.charge, refunded: !!s.refunded, disputed: false } } : s.payment_intent;
+      return json(200, { ...s, payment_intent: pi });
+    }
+    // Promotion codes and coupons: none exist in this test account.
+    if (req.method === "GET" && /^(promotion_codes|coupons)/.test(path)) return json(200, { object: "list", data: [], has_more: false });
+    return json(404, { error: { type: "invalid_request_error", code: "resource_missing" } });
+  }
+
+  /* Pays a session, as the hosted Checkout page would: returns the webhook event Stripe would send. */
+  function pay(sessionId) {
+    const s = sessions.get(sessionId);
+    if (!s) throw new Error("stripe stub: no session " + sessionId);
+    Object.assign(s, { status: "complete", payment_status: "paid", payment_intent: id("pi_test_"), charge: id("ch_test_") });
+    return {
+      id: id("evt_test_"), object: "event", type: "checkout.session.completed", livemode: false, created: Math.floor(Date.now() / 1000),
+      data: { object: { ...s } }
+    };
+  }
+
+  /* ---------- Anthropic (https://api.anthropic.com/v1/messages) ---------- */
+  async function anthropic(req, url) {
+    const body = await req.json().catch(() => null);
+    /* The SDK sends the key as x-api-key or as Authorization: Bearer, depending on its version. */
+    const key = req.headers.get("x-api-key") || (req.headers.get("Authorization") || "").replace(/^Bearer /, "") || null;
+    log.anthropic.push({ path: url.pathname, model: body && body.model, key, question: body && JSON.stringify(body.messages || []).slice(-400) });
+    if (key !== TEST_KEYS.ANTHROPIC_API_KEY) return json(401, { type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } });
+    if (req.method !== "POST" || !/^\/v1\/messages$/.test(url.pathname)) return json(404, { type: "error", error: { type: "not_found_error", message: "Not found" } });
+    return json(200, {
+      id: id("msg_"), type: "message", role: "assistant", model: (body && body.model) || "claude-test",
+      content: [{ type: "text", text: "Integration stub answer: keep training sessions short, about five minutes, and end on a win.\n\nSAFETY: ok" }],
+      stop_reason: "end_turn", stop_sequence: null,
+      usage: { input_tokens: 10, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, server_tool_use: { web_search_requests: 0 } }
+    });
+  }
+
+  /* ---------- Email providers ---------- */
+  async function resend(req) {
+    const body = await req.json().catch(() => null);
+    log.email.push({ provider: "resend", auth: req.headers.get("Authorization"), body });
+    if (req.headers.get("Authorization") !== `Bearer ${TEST_KEYS.RESEND_API_KEY}`) return json(401, { name: "validation_error", message: "API key is invalid" });
+    return json(200, { id: id("re_") });
+  }
+  async function postmark(req) {
+    const body = await req.json().catch(() => null);
+    log.email.push({ provider: "postmark", body });
+    return json(200, { MessageID: id("pm-"), ErrorCode: 0, Message: "OK" });
+  }
+
+  /* ---------- Cloudflare Turnstile ---------- */
+  async function turnstile(req) {
+    log.turnstile.push({ at: Date.now() });
+    return json(200, { success: true, hostname: "127.0.0.1", "error-codes": [] });
+  }
+
+  /* Miniflare's outboundService: every fetch a Worker makes arrives here. */
+  async function outbound(req) {
+    const url = new URL(req.url);
+    if (passThrough(url)) {
+      const method = req.method, headers = new Headers(req.headers);
+      headers.delete("host"); headers.delete("content-length");
+      const body = method === "GET" || method === "HEAD" ? undefined : await req.arrayBuffer();
+      return fetch(url, { method, headers, body, redirect: "manual" });
+    }
+    if (url.hostname === "api.stripe.com") return stripe(req, url);
+    if (url.hostname === "api.anthropic.com") return anthropic(req, url);
+    if (url.hostname === "api.resend.com") return resend(req);
+    if (url.hostname === "api.postmarkapp.com") return postmark(req);
+    if (url.hostname === "challenges.cloudflare.com") return turnstile(req);
+    log.refused.push(req.method + " " + url.origin + url.pathname);
+    return json(599, { error: "integration_stub_refused", host: url.hostname });
+  }
+
+  return { outbound, pay, sessions, log };
+}

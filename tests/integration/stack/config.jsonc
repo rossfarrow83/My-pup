@@ -1,0 +1,69 @@
+// Supabase CLI settings for the integration suite only (tests/integration/README.md). run.sh copies this file to
+// tests/integration/.stack/supabase/config.jsonc, with every migration from supabase/migrations, the seed files and
+// the sign-in email templates, and starts it with `supabase start --workdir tests/integration/.stack`.
+// Its own project id and ports (553xx), so it never touches a Supabase you run for development (543xx).
+// Only what the app uses is switched on: Postgres, the API (PostgREST), Auth (GoTrue), Realtime and the local mail
+// catcher (Mailpit), where the tests read the sign-in codes. Nothing here is a real key.
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "trialrun-integration",
+  "api": {
+    "enabled": true,
+    "port": 55321,
+    "schemas": ["public", "graphql_public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000
+  },
+  "db": {
+    "port": 55322,
+    "shadow_port": 55320,
+    "major_version": 17,
+    "pooler": { "enabled": false },
+    "migrations": { "enabled": true },
+    // Seeded after the migrations, in this order: the word filter's terms, the theory answer key (both generated
+    // files from supabase/), then the integration data (a pilot code, a backer code, server marking required).
+    "seed": {
+      "enabled": true,
+      "sql_paths": ["./seed/1-word-filter.sql", "./seed/2-answer-key.sql", "./seed/3-integration.sql"]
+    }
+  },
+  "realtime": { "enabled": true },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": true, "port": 55324 },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+  "auth": {
+    "enabled": true,
+    // The staged web app that journeys.mjs serves.
+    "site_url": "http://localhost:55380/",
+    "additional_redirect_urls": ["http://localhost:55380/**"],
+    "jwt_expiry": 3600,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    // Every journey signs in by email code, several times, from one address: no limits that a test run could hit.
+    "rate_limit": {
+      "email_sent": 1000,
+      "sms_sent": 30,
+      "anonymous_users": 30,
+      "token_refresh": 1000,
+      "sign_in_sign_ups": 1000,
+      "token_verifications": 1000,
+      "web3": 30
+    },
+    "email": {
+      "enabled": true,
+      "double_confirm_changes": true,
+      "enable_confirmations": false,
+      "secure_password_change": false,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "otp_expiry": 3600,
+      // The app's own sign-in emails (worker/email/auth-templates), which carry the six-digit code ({{ .Token }}).
+      "template": {
+        "magic_link": { "subject": "Your Trial Run sign-in link", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Confirm your email for Trial Run", "content_path": "./supabase/templates/confirm_signup.html" }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "trial-run-integration-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Trial Run against a real local stack: Supabase (CLI, Docker), the Workers in Miniflare with Stripe, RevenueCat, the email provider and Anthropic stubbed, and the web app in Chromium. See README.md.",
+  "type": "module",
+  "scripts": {
+    "test": "bash run.sh"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
+    "miniflare": "5.20261208.1",
+    "pg": "8.23.1",
+    "playwright": "1.63.0",
+    "supabase": "3.6.0"
+  }
+}
