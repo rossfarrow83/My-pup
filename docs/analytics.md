@@ -176,8 +176,17 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `sim_setting` | `name` id, `value` id or num | A simulation setting changes. | features/simui/settings.js, practice.js |
 | `sim_debrief` | `opened` bool, `whyTaps` int, `whatIf` bool | "What if?" is opened in the debrief. | features/simui/view.js |
 | `sim_perf` | `device` id, `fpsMedian` num, `fpsP5` num, `catchUpMs` int | Frame rate at the end of a scene. | features/simui/view.js |
+| `pilot_feedback_opened` | `from` id | "Send feedback" opens (pilot flag): `top` (the top bar) or `me`. | features/pilot/feedback.js |
+| `pilot_feedback_sent` | `rating` int, `picture` bool, `queued` bool | Send is pressed on the check screen. Only the 1 to 5 rating (when chosen), whether a picture was attached and whether it waits on the phone. Never the text, the picture or the details. | features/pilot/feedback.js |
+| `pilot_joined` | `via` id | An account joins a pilot group: `link` (#pilot=) or `code` (typed in Me). Never the code or the group. | features/pilot/cohort.js |
+| `pilot_left` | none | Someone leaves their pilot group. | features/pilot/cohort.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
+
+The pilot events are added to `analytics_catalogue` by `supabase/migrations/0018_pilot.sql`. Feedback itself (what
+happened, the picture, the screen and device details) goes only to the `pilot_feedback` table when the person presses
+Send (`docs/pilot.md`), never through usage statistics; the pilot report's "usage in the last 7 days" counts these
+events for the whole pilot, not per group, because events are never linked to an account.
 
 ### Adding an event
 

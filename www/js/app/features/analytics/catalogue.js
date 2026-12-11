@@ -1,7 +1,7 @@
 /* The analytics event catalogue: every event the app may send, and the only properties each may carry.
-   docs/analytics.md lists the same events in words, and supabase/migrations/0014_analytics.sql holds the same list
-   for the first-party store (the server refuses anything else). tests/analytics.js checks that the three agree and
-   that every event the code sends is here.
+   docs/analytics.md lists the same events in words, and supabase/migrations/0014_analytics.sql (with later migrations'
+   additions, such as 0018's pilot events) holds the same list for the first-party store (the server refuses anything
+   else). tests/analytics.js checks that the three agree and that every event the code sends is here.
 
    Property types:
      int   a whole number (counts, seconds, scores, a lesson or stop number), between -1,000,000 and 1,000,000
@@ -84,7 +84,12 @@ export const ANALYTICS_EVENTS = {
   sim_hint: { trigger: D, level: I, resolved: B },
   sim_setting: { name: D, value: DN },
   sim_debrief: { opened: B, whyTaps: I, whatIf: B },
-  sim_perf: { device: D, fpsMedian: N, fpsP5: N, catchUpMs: I }
+  sim_perf: { device: D, fpsMedian: N, fpsP5: N, catchUpMs: I },
+  /* The closed pilot (pilot flag; supabase/migrations/0018_pilot.sql). Never the feedback's text, picture or code. */
+  pilot_feedback_opened: { from: D },
+  pilot_feedback_sent: { rating: I, picture: B, queued: B },
+  pilot_joined: { via: D },
+  pilot_left: {}
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;
