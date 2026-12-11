@@ -32,11 +32,13 @@ window.TR_CONFIG = {
   // Insurer hand-off (only used when flags.insurer is on): the insurer Worker's address (worker/insurer).
   // Keep it off until the legal review in docs/insurer-handoff.md is done.
   insurerUrl: "",
-  // Store readiness (docs/store-review.md). reviewUrl: the email Worker's address, used only with flags.reviewerDemo
-  // for the App Review demo sign-in. waitlistUrl: the same Worker, used by join.html only when turnstileSiteKey is
-  // also set, so the Turnstile token is checked on the server before the waitlist row is saved.
+  // Store readiness (docs/store-review.md). reviewUrl: the email Worker's /review/sign-in address, used only with
+  // flags.reviewerDemo for the App Review demo sign-in. waitlistUrl: the email Worker's /forms/waitlist address, used
+  // by join.html only when turnstileSiteKey is also set, so the Turnstile token is checked on the server before the
+  // waitlist row is saved. appLinkHosts: extra hosts (a custom domain) whose links the app opens with flags.appLinks.
   reviewUrl: "",
   waitlistUrl: "",
+  appLinkHosts: [],
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
