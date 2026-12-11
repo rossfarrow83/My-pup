@@ -63,6 +63,8 @@ jobs:
         run: node tests/admin.js
       - name: Admin console data layer, CSV safety and the word filter file
         run: node --test tests/admin-api.test.mjs
+      - name: The kitten course (cats flag on; species choice, kitten road, games, trial, test and certificate)
+        run: node tests/cats.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
