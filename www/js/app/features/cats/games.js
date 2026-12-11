@@ -40,7 +40,7 @@ export function vCatGame() {
       <button class="btn" data-act="kgagain">${t("cats.games.again")}</button><button class="btn ghost" data-go="trial">${t("cats.games.back")}</button><button class="btn ghost" data-go="road">${t("cats.games.road")}</button>`;
   }
   const st = G.steps[g.i], dots = `<div class="dots" aria-hidden="true">${G.steps.map((x, k) => `<i class="${k === g.i ? "on" : k < g.i ? "past" : ""}"></i>`).join("")}</div>`;
-  const stages = g.id === "wand" ? `<div class="stages" aria-label="${t("cats.games.cycle")}">${STAGES.map((s) => `<span class="chip ${s === st.stage ? "good" : STAGES.indexOf(s) < STAGES.indexOf(st.stage) ? "" : "dim"}">${t("cats.games.stage." + s)}</span>`).join("")}</div>` : "";
+  const stages = g.id === "wand" ? `<div class="stages" role="group" aria-label="${t("cats.games.cycle")}">${STAGES.map((s) => `<span class="chip ${s === st.stage ? "good" : STAGES.indexOf(s) < STAGES.indexOf(st.stage) ? "" : "dim"}"${s === st.stage ? ' aria-current="step"' : ""}>${t("cats.games.stage." + s)}</span>`).join("")}</div>` : "";
   let body;
   if (st.kind === "spot") {
     const cell = (x, k) => { const on = g.sel.includes(k), cls = g.checked ? (x.good === on ? (on ? "right" : "") : "wrong") : on ? "found" : "";

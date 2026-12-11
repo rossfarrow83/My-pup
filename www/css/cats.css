@@ -27,7 +27,7 @@
 
 /* Games */
 .stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-.stages .chip.dim { opacity: 0.5; }
+.stages .chip.dim { border-style: dashed; }
 .room.house { height: 340px; background: linear-gradient(#F3ECE0 0 60%, #D8CDBB 60% 100%); }
 .room.house .obj.found { background: var(--green-soft); border-color: var(--green); }
 .stage .puppy.kscene { width: 170px; }
