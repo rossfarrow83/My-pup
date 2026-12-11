@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<title>Admin – Trial Run</title>
+<!-- The admin and moderation console. Not in the service worker's offline list (scripts/sw-list.mjs) and never
+     linked from the app. Access is checked by the database on every call (supabase/migrations/0005_admin.sql). -->
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../config.js"></script>
+<script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="../vendor/supabase.js"><\/script>');</script>
+<script src="../js/cloud.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="admin">
+  <header class="atop">
+    <span class="plate" aria-hidden="true">L</span>
+    <div class="brand"><b>Trial Run</b><span>Admin and moderation</span></div>
+    <div class="who" id="who"></div>
+  </header>
+  <main id="main" tabindex="-1"><p class="loading" role="status">Loading…</p></main>
+</div>
+<script type="module" src="../js/admin/console.js"></script>
+</body>
+</html>
