@@ -8,8 +8,10 @@
       the test, the certificate) with visible focus that is not hidden (2.1.1, 2.4.3, 2.4.7, 2.4.11); no keyboard
       trap (2.1.2); focus on view change and in menus; No time limit (2.2.1); reduced motion (2.3.3); reflow at
       320 px and 200% zoom (1.4.4, 1.4.10); text spacing (1.4.12); live regions that are not chatty (4.1.3);
-      one h1, a main landmark and lang everywhere (1.3.1, 2.4.6, 3.1.1, 3.1.2); one-time codes (3.3.8); single-pointer
-      alternatives to every drag (2.5.7); the simulation's controls at least 24 px (2.5.8).
+      exactly one h1 on every screen audited in part 1, a main landmark and lang everywhere (1.3.1, 2.4.6, 3.1.1,
+      3.1.2); one-time codes (3.3.8); single-pointer alternatives to every drag (2.5.7); the simulation's controls at
+      least 24 px (2.5.8); toasts announced, never taking focus, never rushed (4.1.3, 2.2.1); videos only with
+      captions and a transcript (1.2.1 to 1.2.3).
    3. The other suites' screens (accounts, households, the admin console with Insights, the partner portal, payments,
       AI consent, analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh)
       checked with axe the same way, by running those suites with tests/lib/a11y-hook.js, which reuses their

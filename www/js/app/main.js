@@ -217,7 +217,7 @@ function boot() {
 function loadFailed(err) {
   console.error(err);
   const v = document.getElementById("view");
-  v.innerHTML = '<div class="card"><h2>Could not load the course</h2><p>Check your connection and try again.</p><button class="btn" data-retry>Try again</button></div>';
+  v.innerHTML = '<div class="card"><h1 class="h2">Could not load the course</h1><p>Check your connection and try again.</p><button class="btn" data-retry>Try again</button></div>';
   v.querySelector("[data-retry]").addEventListener("click", () => location.reload());
   window.TR.ready = "failed";
 }
