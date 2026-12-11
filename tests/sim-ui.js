@@ -254,11 +254,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForTimeout(200);
     /* Straight after the garden trip the puppy can still be walking back (activity "trip"), when it is hidden
        between rooms. Let the clock run until it is drawn in a room again, following it to whichever room that is. */
+    /* The room is paused here, so the walk back only finishes with the clock running: run it, then pause again. */
+    const heldForTrip = !(await p.locator('#sim-pup').boundingBox()) && (await p.evaluate(() => TR.simS().paused));
+    if (heldForTrip) await p.click('[data-sim="pause"]');
     for (let i = 0; i < 60 && !(await p.locator('#sim-pup').boundingBox()); i++) {
       await p.waitForTimeout(250);
       const r = await p.evaluate(() => TR.sim().getView().puppy.room);
       if (r && (await p.locator(`[data-sim-room="${r}"]`).count())) await p.click(`[data-sim-room="${r}"]`).catch(() => {});
     }
+    if (heldForTrip && !(await p.evaluate(() => TR.simS().paused))) await p.click('[data-sim="pause"]');
     if (!(await p.locator('#sim-pup').boundingBox())) console.log('puppy not visible:', here, await p.evaluate(() => [TR.P.room, getComputedStyle(document.getElementById('sim-pup')).display, TR.sim().getView().activity]));
     a = await box('#sim-pup');
     await p.mouse.move(a.x - 20, a.y); await p.mouse.down();
