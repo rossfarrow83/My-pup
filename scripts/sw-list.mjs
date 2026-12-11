@@ -17,7 +17,7 @@ const SW = path.join(WWW, "sw.js");
 const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2",
   "config.js", "brand.json", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html",
-  "support.html", "js/support.js", "delete-account.html", "js/delete-account.js",
+  "support.html", "js/support.js", "delete-account.html", "js/delete-account.js", "back.html", "back.css", "js/back.js", "data/backers.json",
   "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "data/local-links.json", "data/partners.json"];
 
 /* Folders whose files all go in. */

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "about": "The Kickstarter funding goal and reward tiers for back.html, tiers in the order they are shown. goal: the all-or-nothing funding goal in whole pounds (null hides it). English only, like the other public pages. price and normally are whole pounds (GBP). gets: one line per thing the backer receives. limit: how many of the tier there are (null for no limit). normally: the usual price, shown on early-bird and founding tiers (null for none); normallyFrom: true shows 'normally from'. delivery: the estimated delivery month and year, shown as 'Estimated delivery: ...'; text in [square brackets] is shown as a placeholder to fill in. Every reward is digital: nothing is posted. Edit this file to change the tiers; tests/pages.js checks the page shows exactly what is here.",
+  "currency": "GBP",
+  "goal": 30000,
+  "items": [
+    {
+      "id": "thank-you",
+      "price": 5,
+      "name": "Thank you",
+      "gets": ["Your name on our supporters page (optional)"],
+      "limit": null,
+      "normally": null,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "early-learner",
+      "price": 12,
+      "name": "Early bird Learner pass",
+      "gets": ["The full course for one person"],
+      "limit": 500,
+      "normally": 15,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "learner",
+      "price": 15,
+      "name": "Learner pass",
+      "gets": ["The full course for one person"],
+      "limit": null,
+      "normally": null,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "early-household",
+      "price": 20,
+      "name": "Early bird Household pass",
+      "gets": ["The full course for up to four people sharing one puppy"],
+      "limit": 300,
+      "normally": 25,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "household",
+      "price": 25,
+      "name": "Household pass",
+      "gets": ["The full course for up to four people sharing one puppy"],
+      "limit": null,
+      "normally": null,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "founding-household",
+      "price": 45,
+      "name": "Founding household",
+      "gets": [
+        "A Household pass",
+        "A founding-backer badge in the app",
+        "Your name in the credits",
+        "A vote on what we build next",
+        "Early access to test versions"
+      ],
+      "limit": null,
+      "normally": null,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "founding-licence",
+      "price": 99,
+      "name": "Rescue or breeder founding licence",
+      "gets": [
+        "A year's partner licence",
+        "Invite your adopters or buyers to the course",
+        "Check their certificates"
+      ],
+      "limit": null,
+      "normally": 120,
+      "normallyFrom": true,
+      "delivery": "[month year]"
+    },
+    {
+      "id": "sponsor-rescue",
+      "price": 250,
+      "name": "Sponsor a rescue",
+      "gets": [
+        "A year's partner licence, gifted to a UK rescue of your choice",
+        "Your name on our supporters page"
+      ],
+      "limit": null,
+      "normally": null,
+      "delivery": "[month year]"
+    }
+  ]
+}

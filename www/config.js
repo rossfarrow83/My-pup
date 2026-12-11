@@ -42,6 +42,11 @@ window.TR_CONFIG = {
   // Live households (only used when flags.liveHouseholds is on): the VAPID public key for Web Push reminders (worker/push).
   // It is public by design; the private key is a secret in the push Worker. Empty: browsers get no server reminders.
   vapidPublicKey: "",
+  // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
+  // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
+  // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
+  kickstarterUrl: "",
+  kickstarterLaunch: "",
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,

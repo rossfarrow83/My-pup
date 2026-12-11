@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- Scripts only from this site (and Cloudflare Turnstile when the launch sign-up is on); no inline script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Back Trial Run on Kickstarter: a learner-owner course for people about to get a puppy.">
+<title>Back Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="back.css">
+</head>
+<body>
+<!-- Not linked from the app yet: the owner links it at launch. Settings: kickstarterUrl and kickstarterLaunch in config.js.
+     Funding goal and reward tiers: data/backers.json. Script: js/back.js. Styles: back.css. -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap back">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-h">
+      <div class="hero-text">
+        <h1 id="page-h">Back Trial Run</h1>
+        <p class="lede big">A learner-owner course for people about to get a puppy: learn, look after a realistic simulated puppy, pass a test and earn your P-plate.</p>
+        <p>Your backing pays for a vet, an accredited behaviourist and a lawyer to check every lesson, so that people find out what a puppy really needs before one comes home, not after.</p>
+
+        <!-- With kickstarterUrl set in config.js: a plain link to the campaign. -->
+        <section id="cta-live" class="card cta" hidden aria-labelledby="cta-live-h">
+          <h2 id="cta-live-h">Our Kickstarter campaign</h2>
+          <p class="launch" hidden></p>
+          <p class="goal" hidden></p>
+          <a class="btn big" id="ks-link" href="#" rel="noopener">Back us on Kickstarter</a>
+          <p class="small">This opens our campaign page on Kickstarter, a separate website with its own terms. Pledges are made and paid there, not on this page. Trial Run is not made or endorsed by Kickstarter.</p>
+        </section>
+
+        <!-- Without kickstarterUrl: "launching soon" and the launch sign-up. -->
+        <section id="cta-soon" class="card cta" aria-labelledby="cta-soon-h">
+          <h2 id="cta-soon-h">Launching on Kickstarter during our pilot</h2>
+          <p class="goal" hidden></p>
+          <p>Leave your email and we will tell you the day the campaign opens, when the early-bird rewards are available.</p>
+
+          <noscript><div class="alert">The sign-up needs JavaScript. You can still <a href="./">try the course</a>.</div></noscript>
+
+          <!-- Shown while waitlistUrl and turnstileSiteKey are not both set in config.js. Nothing is sent from this page. -->
+          <div id="closed" hidden>
+            <h3>Sign-up is not open yet</h3>
+            <p id="closed-mail">We are not taking sign-ups on this page just yet. Email us at <a id="support-link" href="#">our support address</a> and we will tell you when the campaign launches.</p>
+            <p id="closed-later" hidden>We are not taking sign-ups on this page just yet. Please come back soon.</p>
+          </div>
+
+          <div id="done" class="ok" hidden tabindex="-1" aria-labelledby="done-h">
+            <h3 id="done-h">Thank you, we will tell you</h3>
+            <p id="done-msg"></p>
+            <p class="small">Changed your mind? Reply to any email from us, or contact us using the details in our <a href="privacy.html">privacy notice</a>, and we will remove you.</p>
+          </div>
+
+          <div id="summary" class="alert" hidden tabindex="-1" aria-labelledby="summary-h">
+            <h3 id="summary-h">There is a problem</h3>
+            <ul id="summary-list"></ul>
+          </div>
+
+          <div id="fail" class="alert" hidden role="alert"></div>
+
+          <form id="notify" hidden novalidate aria-labelledby="notify-h">
+            <h3 id="notify-h">Tell me when it launches</h3>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <span class="err" id="email-err" hidden></span>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required aria-describedby="email-err">
+            </div>
+
+            <div class="field">
+              <label for="first_name">First name (optional)</label>
+              <span class="err" id="first_name-err" hidden></span>
+              <input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="40" aria-describedby="first_name-err">
+            </div>
+
+            <div class="field">
+              <span class="err" id="adult-err" hidden></span>
+              <label class="choice" for="adult"><input type="checkbox" id="adult" name="adult" required aria-describedby="adult-err"> I am 18 or over</label>
+            </div>
+
+            <div class="field">
+              <label class="choice" for="marketing"><input type="checkbox" id="marketing" name="marketing"> <span id="marketing-text"></span></label>
+              <span class="hint">Optional. We will email you when the campaign launches whether or not you tick this.</span>
+            </div>
+
+            <div class="field" id="ts-field" hidden>
+              <span class="err" id="ts-err" hidden></span>
+              <div id="ts" class="ts" tabindex="-1" aria-label="Spam check"></div>
+            </div>
+
+            <p class="small">We use your email to tell you when the Kickstarter campaign launches and when Trial Run opens. Read our <a href="privacy.html">privacy notice</a> and <a href="terms.html">terms of use</a>.</p>
+
+            <button class="btn" type="submit" id="submit">Tell me when it launches</button>
+          </form>
+        </section>
+      </div>
+
+      <figure class="hero-media">
+        <!-- The loop plays only for people who have not asked for less motion; they, and anyone who presses Pause, see a still. -->
+        <picture>
+          <source srcset="media/puppy-game-still.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
+          <img id="loop" src="media/puppy-game-loop.gif" width="360" height="779" data-still="media/puppy-game-still.webp" data-loop="media/puppy-game-loop.gif"
+               alt="The puppy game on a phone: the learner carries Maple, a black cockapoo puppy, out to the garden, Maple has a wee on the grass, and the learner presses Yes! and gives a reward.">
+        </picture>
+        <figcaption>The puppy game: a toilet trip at the right moment, marked with “Yes!” and a reward.</figcaption>
+        <button class="btn ghost slim" type="button" id="motion" hidden aria-controls="loop">Pause the animation</button>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="see-h">
+      <h2 id="see-h">Learn, look after, pass</h2>
+      <ul class="shots">
+        <li><figure>
+          <img src="media/back-road.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="The Road screen: seven of ten stops done, from health and safety and the law where you live, with the trial next, then the test and a P-plate at the end.">
+          <figcaption><b>Learn.</b> Ten stops on the road from L-plate to P-plate: short lessons on toilet training, feeding, sleep, health and the law where you live.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="media/back-training.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="The puppy game: teaching a sit with a treat lure. Two goes are marked Spot on! for timing, above the Lure a sit, Lure a down and Yes! buttons and the puppy's food meter.">
+          <figcaption><b>Look after.</b> A realistic puppy that needs feeding, toilet trips, sleep, company and training, through the day and through the night.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="media/back-certificate.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="A Trial Run certificate, the prepared buyer record, with a green P-plate, the learner's test scores, puppy trial results and a check code.">
+          <figcaption><b>Pass.</b> Take the test and earn your P-plate: a certificate that a rescue or breeder can check.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="rewards-h">
+      <h2 id="rewards-h">Rewards</h2>
+      <p>Every reward is digital: nothing is posted, so there is no shipping to pay. Prices are in pounds and are what you pledge on Kickstarter.</p>
+      <noscript><p class="alert">Turn on JavaScript to see the rewards.</p></noscript>
+      <p id="tiers-fail" class="alert" hidden>We could not load the rewards just now. Please reload the page to try again.</p>
+      <ul class="tiers" id="tiers" aria-live="polite"></ul>
+    </section>
+
+    <section class="block" aria-labelledby="money-h">
+      <h2 id="money-h">Where the money goes</h2>
+      <ul class="money">
+        <li><b>Expert review</b> of every lesson, test question and puppy behaviour by a vet, an accredited behaviourist and a lawyer.</li>
+        <li><b>Native German and Welsh review</b>, so the course reads naturally in both languages.</li>
+        <li><b>Filmed body-language clips</b> of real puppies, so you learn to read a dog, not a drawing.</li>
+        <li><b>A closed pilot</b> with people about to get a puppy, and the rescues and breeders they get them from.</li>
+        <li><b>The app store launch</b> on iPhone and Android.</li>
+      </ul>
+      <p class="note">We will add the amounts for each once the quotes are in.</p>
+    </section>
+
+    <section class="block risks" aria-labelledby="risks-h">
+      <h2 id="risks-h">Risks</h2>
+      <ul>
+        <li>The course content is a draft until a vet, an accredited behaviourist and a lawyer have reviewed it. Their changes could move delivery dates.</li>
+        <li>Apple and Google review every app before it goes in their stores, and that review can delay the launch. The web version does not depend on it.</li>
+        <li>Trial Run is a working name and may change before launch.</li>
+      </ul>
+      <p class="strong">No money is taken on this page.</p>
+    </section>
+
+    <section class="block" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details class="faq">
+        <summary>What is Trial Run?</summary>
+        <p>A course for people about to get a puppy, like learning to drive before you buy a car. You learn the basics in short lessons, look after a realistic simulated puppy for a few days, then take a test. Pass and you earn your P-plate and a certificate.</p>
+      </details>
+      <details class="faq">
+        <summary>When do I get my reward?</summary>
+        <p>Each reward shows an estimated delivery month. Backers get the web version first, then the iPhone and Android apps once Apple and Google have approved them.</p>
+      </details>
+      <details class="faq">
+        <summary>Does it work on my phone?</summary>
+        <p>Yes. It runs in the web browser on any recent phone, tablet or computer, with no download needed, and it keeps working without a signal once it has loaded. iPhone and Android apps are planned too.</p>
+      </details>
+      <details class="faq">
+        <summary>What if the campaign does not reach its goal?</summary>
+        <p>Kickstarter is all-or-nothing: if we do not reach our goal<span class="goal-amount"></span>, nobody is charged.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it a replacement for a vet?</summary>
+        <p>No. Trial Run helps you get ready for a puppy and know when to get help. For advice about a real puppy’s health, always ask a vet.</p>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/back.js"></script>
+</body>
+</html>
