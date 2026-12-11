@@ -131,6 +131,12 @@ import * as emails from "./features/emails.js"; M.emails = emails;
 
 /* accessibility */
 
+/* store readiness */
+import * as storeAi from "./features/store/ai.js"; M.storeAi = storeAi;
+import * as storeReview from "./features/store/review.js"; M.storeReview = storeReview;
+import * as storeNative from "./features/store/native.js"; M.storeNative = storeNative;
+import * as storeLinks from "./features/store/links.js"; M.storeLinks = storeLinks;
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
