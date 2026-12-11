@@ -21,6 +21,9 @@ window.TR_CONFIG = {
   paymentsUrl: "",
   revenuecatIosKey: "",
   revenuecatAndroidKey: "",
+  // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
+  // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
+  launchMode: false,
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,

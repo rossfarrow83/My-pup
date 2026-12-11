@@ -1,0 +1,22 @@
+{
+  "review.launch.being_checked": "Being checked by a specialist. Back soon.",
+  "review.launch.question": "This question is being checked by a specialist and will be back soon.",
+  "review.launch.carry_on": "Carry on",
+  "review.status.draft": "Draft",
+  "review.status.in_review": "In review",
+  "review.status.approved": "Approved",
+  "review.blocks_launch": "Blocks launch",
+  "review.comment_on_this": "Comment on this",
+  "review.comment_on_item": "Copy {id} to comment on it",
+  "review.banner_title": "Review mode.",
+  "review.banner_counts": "{ok} of {total} items approved ({blockOk} of {block} that block launch).",
+  "review.banner_launch": "Launch mode: {n} items show a placeholder.",
+  "review.exit": "Leave review mode",
+  "review.show_unreviewed_only": "Show unreviewed only",
+  "review.unreviewed_count": "{open} of {total} lessons and games here still have unreviewed items.",
+  "review.copy_item": "Trial Run content item: {id}",
+  "review.copy_status": "Status: {status}. Reviewer needed: {who}.",
+  "review.copy_text": "Text: {text}",
+  "review.copy_comment": "My comment:",
+  "review.copied": "Copied {id}. Paste it into your email or sheet."
+}

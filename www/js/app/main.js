@@ -91,6 +91,7 @@ import * as paymentsPaywall from "./features/payments/paywall.js"; M.paymentsPay
 /* partner portal */
 
 /* content review */
+import * as reviewMode from "./features/review-mode.js"; M.reviewMode = reviewMode;
 
 /* locales (German, Welsh) */
 

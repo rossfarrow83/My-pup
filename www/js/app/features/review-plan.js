@@ -1,0 +1,234 @@
+/* The content review plan: which review area each content item belongs to, which kinds of reviewer must approve
+   it, and whether it blocks launch. Shared by the app (features/review-mode.js) and the reviewer tools
+   (scripts/content-review.mjs, scripts/content-sources.mjs), so this file imports nothing and uses no browser
+   globals. See docs/content-review.md.
+
+   A review unit is every object in a content file that has an id and a status (the same rule tests/structure.js
+   uses): top-level items, and nested ones such as lesson cards, place rules and trial-event options. Its ref is
+   the file name, then the path of ids down to it, with the key it sits under when it is nested:
+     lessons/lesson-5                     a lesson (its title)
+     lessons/lesson-5/cards/l5-c2         one of its cards
+     places/sco/steps/age                 a handover step for Scotland
+     question-bank/blocks/law             an entry in a list beside items
+   Refs are what reviewers see in the packs and sheets, and what "Comment on this" copies in the app.
+
+   Blocking: an item blocks launch when it needs a vet, a behaviourist or a lawyer (all user-facing health, safety,
+   behaviour and law content). Items that only need a native speaker (labels, titles, badge names) do not. */
+
+export const STATUSES = ["draft", "in_review", "approved"];
+export const ROLES = { vet: "Vet", behaviourist: "Behaviourist", legal: "Legal", native: "Native speaker" };
+export const ROLE_IDS = Object.keys(ROLES);
+export const SPECIALISTS = ["vet", "behaviourist", "legal"];
+const REVIEW_FIELDS = ["status", "reviewer", "reviewedAt"];
+
+/* Review areas, in pack order. Each becomes one review pack. */
+export const AREAS = [
+  { id: "toilet", title: "Toilet training" },
+  { id: "feeding", title: "Feeding and food dangers" },
+  { id: "sleep", title: "Sleep and the first nights" },
+  { id: "play", title: "Play, training and behaviour" },
+  { id: "health", title: "Health and safety" },
+  { id: "law", title: "The law: buying, owning and the rules for 20 places" },
+  { id: "breeds", title: "Choosing a dog: breeds and the breed matcher" },
+  { id: "games", title: "Games" },
+  { id: "test", title: "Test questions: theory, hazards and reading your dog" },
+  { id: "local", title: "Local help and meet-ups" },
+  { id: "app", title: "App wording: road, badges, skills and the puppy" },
+  { id: "other", title: "Not yet sorted into an area" }
+];
+export const AREA_IDS = AREAS.map((a) => a.id);
+
+/* Content files that hold no review units. */
+export const SKIP_FILES = ["meta", "review-log"];
+export const isSkipped = (name) => SKIP_FILES.includes(name) || /^strings(-[\w-]+)?$/.test(name);
+
+/* ---------- Units ---------- */
+const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+export const isUnit = (x) => isObj(x) && "id" in x && "status" in x;
+
+/* Every review unit in one content file, in reading order: { ref, file, id, key, item, parent, top }.
+   parent is the unit it is nested in (null at the top), top the top-level content item, key the field it sits under. */
+export function units(name, data) {
+  const out = [], seen = new Set();
+  const add = (item, ref, key, parent, top) => {
+    let r = ref, n = 2; while (seen.has(r)) r = ref + "~" + n++;
+    seen.add(r);
+    const u = { ref: r, file: name, id: item.id, key, item, parent, top: top || item };
+    out.push(u);
+    inner(item, u);
+  };
+  const inner = (obj, u) => {
+    for (const k of Object.keys(obj)) {
+      if (REVIEW_FIELDS.includes(k)) continue;
+      const v = obj[k];
+      if (isUnit(v)) add(v, u.ref + "/" + k + "/" + v.id, k, u, u.top);
+      else if (Array.isArray(v)) v.forEach((x) => { if (isUnit(x)) add(x, u.ref + "/" + k + "/" + x.id, k, u, u.top); else if (isObj(x)) inner(x, u); });
+      else if (isObj(v)) inner(v, u);
+    }
+  };
+  if (!data || typeof data !== "object") return out;
+  for (const it of data.items || []) if (isUnit(it)) add(it, name + "/" + it.id, "items", null, null);
+  for (const k of Object.keys(data)) {
+    if (k === "items" || !Array.isArray(data[k])) continue;
+    for (const x of data[k]) if (isUnit(x)) add(x, name + "/" + k + "/" + x.id, k, null, null);
+  }
+  return out;
+}
+
+/* The fields a reviewer approves: everything except the review fields and nested units (reviewed on their own). */
+export function own(item) {
+  const o = {};
+  for (const k of Object.keys(item).sort()) {
+    if (REVIEW_FIELDS.includes(k)) continue;
+    const v = item[k];
+    if (isUnit(v)) continue;
+    if (Array.isArray(v) && v.length && v.every(isUnit)) continue;
+    o[k] = v;
+  }
+  return o;
+}
+
+/* Stable JSON (sorted keys), so the version of a unit does not depend on key order. */
+export function stable(v) {
+  if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+  if (isObj(v)) return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}";
+  return JSON.stringify(v);
+}
+
+/* Every piece of reader-facing text in a unit's own fields (used for matching on screen and for word counts). */
+const CODE_KEYS = ["id", "kind", "skill", "mood", "pose", "coat", "ear", "good", "size", "nation", "f", "pic", "lesson", "block", "n", "at", "x", "y", "a", "bin", "problem", "answer", "flag", "safe", "hz", "checked", "uk", "first", "points", "patch", "url"];
+export function texts(item) {
+  const out = [];
+  const walk = (v, k) => {
+    if (CODE_KEYS.includes(k)) return;
+    if (typeof v === "string") { if (v.trim() && !/^[a-z][a-z0-9-]*$/.test(v)) out.push(v); }
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, ""));
+    else if (isObj(v)) for (const kk of Object.keys(v)) { if (!REVIEW_FIELDS.includes(kk) && !isUnit(v[kk]) && kk !== "sources") walk(v[kk], kk); }
+  };
+  walk(own(item), "");
+  return out;
+}
+export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean).length;
+
+/* ---------- Areas and reviewers ---------- */
+/* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
+const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
+const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], app: ["native"], other: ["vet", "behaviourist"] };
+
+/* Items placed by hand, by ref (or ref prefix ending in "/"), where the defaults would put them in the wrong pack
+   or miss a reviewer. Keyword rules below add reviewers on top of these. */
+const PLACE = {
+  "lessons/lesson-5/cards/l5-c2": { area: "sleep" },
+  "lessons/lesson-5/cards/l5-c4": { area: "sleep" },
+  "lessons/lesson-5/eyes/l5-eyes": { area: "sleep" },
+  "lesson-try/l5-try": { area: "sleep" },
+  "lessons/lesson-1/cards/l1-c2": { roles: ["vet"] },
+  "lessons/lesson-1/cards/l1-c1": { roles: ["vet", "behaviourist"] },
+  "lessons/lesson-9/": { roles: ["behaviourist"] },
+  "lessons/lesson-10/cards/l10-c1": { roles: ["vet", "behaviourist"] },
+  "lessons/lesson-12/cards/l12-c4": { roles: ["vet", "behaviourist"] },
+  "check-questions/L9.": { roles: ["behaviourist"] },
+  "lesson-try/l9-try": { roles: ["behaviourist"] },
+  "trial-events/insure": { area: "health" },
+  "trial-events/vet": { area: "health" },
+  "trial-events/stomach": { area: "health" },
+  "trial-events/groom": { area: "health", roles: ["vet"] },
+  "trial-events/child": { area: "health", roles: ["behaviourist"] },
+  "trial-events/choc": { area: "feeding", roles: ["vet"] },
+  "trial-events/alone": { area: "play" },
+  "trial-events/cable": { area: "play" },
+  "trial-events/night": { area: "sleep" },
+  "trial-events/night1": { area: "sleep" },
+  "trial-events/night2": { area: "sleep" },
+  "live-schedule/wake": { area: "toilet" },
+  "live-schedule/afterbreakfast": { area: "toilet" },
+  "live-schedule/afterlunch": { area: "toilet" },
+  "live-schedule/afterdinner": { area: "toilet" },
+  "live-schedule/breakfast": { area: "feeding", roles: ["vet"] },
+  "live-schedule/lunch": { area: "feeding", roles: ["vet"] },
+  "live-schedule/dinner": { area: "feeding", roles: ["vet"] },
+  "live-schedule/train1": { area: "play" },
+  "live-schedule/train2": { area: "play" },
+  "live-schedule/walk": { area: "play", roles: ["vet", "behaviourist"] },
+  "live-schedule/bed": { area: "sleep" },
+  "live-schedule/night": { area: "sleep" },
+  "live-schedule/cover/": { area: "sleep", roles: ["native"] },
+  "local/choose/vet": { roles: ["vet"] },
+  "local/choose/trainer": { roles: ["behaviourist"] },
+  "local/choose/class": { roles: ["vet", "behaviourist"] },
+  "local/choose/rescue": { roles: ["behaviourist"] },
+  "local/choose/breeder": { roles: ["vet", "legal"] },
+  "local/partnerCriteria/": { roles: ["legal"] },
+  "local/conduct/": { roles: ["legal"] }
+};
+function placed(ref) {
+  const out = {};
+  for (const [k, v] of Object.entries(PLACE)) if (ref === k || (k.endsWith("/") || k.endsWith(".") ? ref.startsWith(k) : ref.startsWith(k + "/"))) Object.assign(out, v);
+  return out;
+}
+
+/* Keyword rules: text that touches the law, health or behaviour also goes to that reviewer. They only ever add
+   a reviewer, never take one away, so a false match costs a few minutes and a miss cannot happen through them. */
+const KEYWORDS = {
+  legal: /\b(law|laws|legal|legally|illegal|offen[cs]es?|fines|fined|penalt(y|ies)|licen[cs]e[ds]?|banned|bans?|prison|regulations?|certificate|landlord|tenan(t|ts|cy)|act \d{4}|lucy|exemption|compulsory|fraud|contract)\b/i,
+  vet: /\b(toxic|poison\w*|vaccin\w*|disease|diagnos\w*|medicines?|painkillers?|ibuprofen|paracetamol|neuter\w*|parasites?|lifespan|life expectancy|breathing|sick|illness|ill|vomit\w*|symptoms?|meals?|diet|rabies|injur\w*|pain|kidney|liver|blood|xylitol|theobromine)\b/i,
+  behaviourist: /\b(behaviou?r\w*|growl\w*|bit(e|es|ing)|nip\w*|socialis\w*|training|reward\w*|fear\w*|frighten\w*|anxi\w*|stress\w*|alone|punish\w*)\b/i
+};
+
+/* Labels and names: wording only, so a native speaker checks them (unless keywords say otherwise). */
+function defaultPlace(u) {
+  const f = u.file, top = u.top, k = u.key;
+  const lessonArea = (n) => LESSON_AREA[n] || "other";
+  switch (f) {
+    case "lessons": { const area = lessonArea(top.n); return { area, roles: u.parent ? AREA_ROLES[area] : ["native"] }; }
+    case "lesson-try": case "check-questions": { const area = lessonArea(u.item.lesson); return { area, roles: AREA_ROLES[area] }; }
+    case "question-bank": {
+      if (k === "blocks") return { area: "test", roles: ["native"] };
+      return { area: "test", roles: [["legal"], ["legal", "vet"], ["vet"], ["behaviourist"]][u.item.block] || ["vet"] };
+    }
+    case "places": return { area: "law", roles: u.parent || k === "general" || u.item.stepsNote ? ["legal"] : ["native"] };
+    case "breeds": return { area: "breeds", roles: ["vet"] };
+    case "matcher": return { area: "breeds", roles: ["native"] };
+    case "game-food": return { area: "games", roles: ["vet"] };
+    case "game-advert": return { area: "games", roles: ["vet", "legal"] };
+    case "game-walk": return { area: "games", roles: k === "calls" ? ["native"] : ["behaviourist"] };
+    case "hazards": return { area: "test", roles: ["vet"] };
+    case "reading-clips": return { area: "test", roles: ["behaviourist"] };
+    case "trial-events": return { area: "play", roles: ["behaviourist"] };
+    case "live-schedule": return { area: "sleep", roles: ["behaviourist"] };
+    case "local": return { area: "local", roles: ["linkTypes", "formats", "reasons"].includes(k) ? ["native"] : ["vet"] };
+    case "badges": case "road": case "skills": case "puppy": case "cohort": return { area: "app", roles: ["native"] };
+    default: return { area: "other", roles: AREA_ROLES.other };
+  }
+}
+
+/* classify(unit, locale) -> { area, roles, blocking }. Non-English content also needs a native speaker. */
+export function classify(u, locale = "en") {
+  const d = defaultPlace(u), p = placed(u.ref);
+  const area = AREA_IDS.includes(p.area) ? p.area : d.area;
+  /* Trial events and the live schedule are placed by topic: unless roles are given, the area's reviewer checks them. */
+  const byArea = p.area && (u.file === "trial-events" || u.file === "live-schedule") ? AREA_ROLES[area] : null;
+  const roles = new Set(p.roles || byArea || d.roles);
+  const label = roles.size === 1 && roles.has("native");
+  if (!label) {
+    const txt = texts(u.item).join(" ");
+    for (const [role, rx] of Object.entries(KEYWORDS)) if (rx.test(txt)) roles.add(role);
+    if (roles.size > 1) roles.delete("native");
+  }
+  if (locale !== "en") roles.add("native");
+  const list = ROLE_IDS.filter((r) => roles.has(r));
+  return { area, roles: list, blocking: list.some((r) => SPECIALISTS.includes(r)) };
+}
+
+/* Every unit of every loaded content file, classified. content is { name: data }. */
+export function plan(content, locale = "en") {
+  const out = [];
+  for (const name of Object.keys(content).sort()) {
+    if (isSkipped(name) || !content[name]) continue;
+    for (const u of units(name, content[name])) out.push(Object.assign(u, classify(u, locale)));
+  }
+  return out;
+}
+
+/* Lowest status of a list ("draft" < "in_review" < "approved"). */
+export const lowest = (list) => STATUSES[Math.min(...list.map((s) => Math.max(0, STATUSES.indexOf(s))), 2)];

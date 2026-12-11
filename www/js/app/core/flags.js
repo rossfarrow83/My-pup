@@ -9,7 +9,7 @@
 const DEFAULTS = {
   payments: false,       // paid course and checkout
   partnerPortal: false,  // partners manage their own listings
-  reviewMode: false,     // show each content item's review status (draft, in review, approved) in the app
+  reviewMode: false,     // allow review mode (content status badges, "Comment on this"), switched on per tab with ?review=1
   cats: false,           // the course for people about to get a cat
   locales: ["en"],       // languages people can choose; each needs www/content/<locale>/
   realtime: false,       // live household sync, instead of hand-over links
