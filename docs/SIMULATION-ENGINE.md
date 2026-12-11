@@ -249,6 +249,7 @@ SIM_SEEDS=20 node --test tests/sim/*.test.mjs    # quick local run
 | `properties-behaviour.test.mjs` | Night waking and sleeping through. Sleep hours. Overtired mouthing. Alone tolerance. Socialisation in the sensitive period. Never dies or is injured |
 | `properties-scoring.test.mjs` | The careful carer passes. Luck does not change grades. Decisions are graded on the choice only. "Phone the vet" is never penalised. A whole quick trial |
 | `performance.test.mjs` | 7 days (10,080 steps) in well under a second, with the numbers printed |
+| `evidence.test.mjs` | Skills evidence: the careful carer earns it, neglect does not, telling off loses the kind-handling items, every hazard fixed is puppy-proofing |
 
 Each property test prints a `# name {json}` line with its measured numbers.
 
@@ -269,6 +270,9 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 | `settings.js` | Difficulty (Gentle, Realistic; Real-life live is the live mode), indicators (auto, always, hints only, off), hints, pace, motion, hold time, timing help, describe, captions, vibration, left-handed, one-handed, pause when I leave, simpler screen. Shown in play and in Me. Settings never change a grade. |
 | `feedback.js` | Live regions (polite and urgent), haptics (`@capacitor/haptics` on native, `navigator.vibrate` on the web, only when switched on), reduced motion, telemetry. |
 | `view.js` | Registers the trial view, clicks, keys and the Me card; mounts the loop after each render; sends the day's telemetry. |
+| `reminders.js`, `share.js` | Live trial reminders from the simulation's moments, answering moments, and the shared-household host (below). |
+| `skills.js` | The simulation's skills evidence and badges (below). |
+| `load.js`, `all.js` | Loading the simulation only when it is used (below). |
 
 **Numbers.** Every UI number is in `tuning.json` item `ui` (GA): speeds, session lengths, hold and drag thresholds, undo window, lure and walk timings, the hint ladder.
 
@@ -284,15 +288,42 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 
 **Telemetry** (no names, free text or wall-clock times): `sim_session_start`, `sim_session_end`, `sim_scene_summary`, `sim_scene_extra`, `sim_accident`, `sim_decision`, `sim_vet_call`, `sim_mark`, `sim_hint`, `sim_debrief`, `sim_setting`, `sim_perf`.
 
-**Tests.** `tests/sim-ui.js` (Playwright, sim2 on; port 5211 or `SIM_UI_PORT`; screenshots to `tests/shots/sim/` or `SIM_SHOTS`), in CI after the engine's node tests.
+**Tests.** `tests/sim-ui.js` (Playwright, sim2 on; port 5211 or `SIM_UI_PORT`; screenshots to `tests/shots/sim/` or `SIM_SHOTS`), in CI after the engine's node tests; it also covers live reminders and the kitten's. `tests/sim-default.js` runs the key flows with sim2 on.
+
+### Loading only when used
+
+`main.js` imports `features/simui/load.js`, not the simulation itself. With `sim2` on for a puppy, `load.js` asks for `strings-sim.json` and imports `simui/all.js` (every `features/sim` and `features/simui` module, about 160 KB with the bundled data) at the same time as the content loads, and the app boots once both are ready, so every simulation module registers before the first render as if it were imported up front. With `sim2` off, or in the kitten course, none of it is fetched (`tests/structure.js` checks both ways). If the import fails (offline before it was cached), the old trial carries on. `features/sim/migrate.js` (the save check `core/state.js` needs) is always loaded. The single-file build inlines the dynamic import.
+
+### Reminders and shared households
+
+- **Phone reminders** (`simui/reminders.js`). A sim live trial hands its moments to `features/trial/reminders.js` through `remExt.src`: the routine plan's moments still to come (`livePlanned`, store.js) plus the night wakings the model expects over the next two days (`forecastNightWakings`, a muted copy of the sim played forward with every moment answered). Ids, the 60-at-a-time limit, the web notifications and the calendar file (night forecasts left out) are those of the old live trial. On Android the plugin is wrapped by `features/store/native.js`, so every reminder is scheduled with `isExactNotification: false`. An hour-by-hour live trial still running keeps its own reminders. The live play screen shows the Reminders card.
+- **Answering a moment** (`simui/share.js`): "Do it now", or the same care from the action bar during the window, records it in `S.sim.live.answered`; it then drops out of the reminders.
+- **Shared households** (`liveHouseholds` flag, docs/live-households.md). `features/live/sync.js` talks to the live trial through a host; `simui/share.js` registers the simulation as `lhHosts.sim`. Sharing sends the planned moments and the forecast night wakings (at most 200, ids `YYYY-MM-DD-<key>` and `-nightN`) with a snapshot of the sim save (well under the 300 KB limit); the server's reminders and rota use them as for the old trial. Each phone runs the same seeded simulation and applies answers from other phones at their minute.
+
+### Skills evidence (spec 9.2)
+
+`features/sim/evidence.js` (`simEvidence(player, carer)`) lists what a finished trial earned, from played time only: outdoor preference at least the careful carer's, no punished accident, a gradual food change, every meal on time on a key day (food-pack times within the plan's 30-minute slip), a calm first night, a key day with the sleep the puppy needs (or as much as the carer's puppy), the sit lure faded, mouthing redirected three times without telling off, every hazard fixed, every health card answered well, phoning the vet when needed. `finishSimTrial` keeps each in `S.best.simEv`; `simui/skills.js` shows them on the skills board in place of the old trial's "finished a trial with..." items, and adds two badges (Puppy-proofed, Kind teacher). The old fields (`S.trial`, `S.best`, `S.road.trialDone`) are still filled, so the Road, the other badges and the certificate work as before, and the certificate's "needs met" is the simulation's welfare share. A level already reached is never lost when evidence is replaced (`skills.js`).
+
+### Making sim2 the default
+
+The change is one line: in `www/config.js`, `sim2: false` becomes `sim2: true` (and, so that builds without a config agree, the same in `DEFAULTS` in `www/js/app/core/flags.js`). Nothing else is needed: `tests/sim-default.js` runs the course, payments gates, certificate, old saves (finished, quick or live trials still running, skill levels) and the suites that do not drive the old trial screen with the flag on. Before switching, translate `strings-sim.json` (German and Welsh fall back to English until then).
+
+After switching, these update with it: `tests/smoke.js`, `road.js`, `live.js`, `payments.js`, `de.js` and the first part of `live-households.js` drive the hour-by-hour trial screen and need their trial steps moved to the simulation's (or the flag set off in those tests).
+
+Old trial code that can be deleted once no saves have an hour-by-hour trial running (it finishes in the old view; a few weeks after the switch):
+
+- `www/js/app/features/trial/quick.js`, `events.js`, `live.js`, `view.js`, `live-view.js` (the simulation still uses `features/puppy/room.js` for the home room and games);
+- `www/js/app/features/handover.js` (the one-phone hand-over of an hour-by-hour trial) and the `OLD` host in `features/live/sync.js`;
+- the old trial's wording in `strings.json` (`trial.*`), except `trial.reminders.*` and `trial.live-view.*` keys the Reminders card still uses. Keep `content/en/live-schedule.json`: the push worker (`worker/push/src/messages.ts`) takes its moment labels from it, and the simulation's moment keys are the same (`wake`, `breakfast`, ... `night`; a forecast night waking `-nightN` falls back to the `night` label).
+
+Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the kitten trial use), `features/progress.js` `bestFromTrial` and the `S.trial` fields the certificate reads, or move them first.
 
 ### Still to do
 
-- **Old trial code.** With `sim2` on, new trials no longer use `features/trial/quick.js`, `events.js`, `live.js`, `view.js` and `live-view.js`, but they stay for the flag-off path and for trials already running. Remove them once `sim2` is the default.
-- **Reminders.** `features/trial/reminders.js` still schedules from the old live moments. For sim live mode it should schedule from `momentsForDay()` and the model's night wakings.
-- **Skills board evidence (spec 9.2).** The result fills the old `S.best` fields, so existing badges work, but the new evidence (outdoor preference, meals on time, calm nights) is not yet a skill source.
 - **Wording still in data files.** Card text, options and "why" lines in `events.json`, labels in `rooms.json` and `bodylang.json` captions: translate them item by item in `content/<locale>/sim/`.
-- **The single-file build** inlines top-level content only; the sim uses the bundled `defaults.generated.js` there.
+- **Translations** of `strings-sim.json` (and `strings-kitten-live.json`) into German and Welsh.
+- **The certificate's live line** ("live trial over N real days") is shown for an hour-by-hour live trial only; a simulation live trial reads as a trial.
+- **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`.
 
 ## Changes from the spec, and what is not built yet
 
@@ -318,4 +349,3 @@ Not built yet:
 - **The fireworks-season chapter.** Sound practice and noise sensitivity exist, but there is no fireworks night event.
 - **Sound.** Noises are captioned, not played.
 - **Gamepad.** Keyboard, touch, mouse and screen readers are covered; gamepads are not.
-- **Native notifications for sim live mode** (see Still to do).

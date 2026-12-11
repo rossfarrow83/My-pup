@@ -41,6 +41,28 @@ updates this one without the score, sounds or games of answering it here.
 4. Realtime brings each new log row to the others at once. A phone that missed some (asleep, offline) notices the
    gap in sequence numbers and asks for the rest (`live_since()`).
 
+### With the realistic simulation (sim2)
+
+`features/live/sync.js` works through a **host**: the live trial on this phone. The hour-by-hour trial is the
+default host; with `sim2` on, `features/simui/share.js` is the host for a simulation live trial (an hour-by-hour
+trial still running on the phone keeps the old host until it ends). Nothing on the server changes:
+
+- the moments sent to `live_start()` are the simulation's planned routine moments still to come (same keys as
+  `live-schedule.json`, so the push Worker's wording is the same) and the night wakings the model expects
+  (`YYYY-MM-DD-nightN`, kind `night`), at most 200;
+- the snapshot holds the simulation save, seed, plan and answers; joining adopts it, and every phone runs the same
+  seeded puppy;
+- an answer from another phone is applied to the simulation at the minute it was given (the sim steps to that
+  minute, then does the moment's care), and credited to that person;
+- ending the trial on the owner's phone ends it for everyone, as before.
+
+### The kitten course
+
+The kitten live trial (`cats` flag) is not shared yet: in the kitten course the household panel says "Sharing with
+your household is for the puppy trial for now" and the trial stays on the phone, with phone reminders
+(`features/cats/reminders.js`) and its calendar link. Sharing it would need a kitten host like `simui/share.js`
+and the kitten's moment kinds (litter, play, vet) allowed by `live_start()` and labelled by the push Worker.
+
 ### Why two people feeding at once is counted once
 
 - The browser never writes the tables. `live_act()` locks the trial row, so actions on one trial are applied one
@@ -191,7 +213,8 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 
 - `node tests/live-households.js`: two browser contexts (two members) against a stubbed Realtime and Supabase
   layer: flag off changes nothing; each sees the other's actions; two simultaneous answers count once; the offline
-  queue syncs; the hand-over fallback works when realtime is unavailable.
+  queue syncs; the hand-over fallback works when realtime is unavailable; with `sim2`, two phones share the
+  simulation's live trial; in the kitten course nothing is shared and the panel says why.
 - `node --test tests/live-cloud.test.js`: `TRCloud`'s live calls and error codes.
 - `bash supabase/tests/run.sh` (as a PostgreSQL superuser): `live_check.sql`, in its own fresh database.
 - `cd worker/push && npm test`: who is reminded and when, the Web Push encryption against RFC 8291's example,
@@ -202,4 +225,5 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 - APNs and FCM adapters are untested against Apple and Google, and the app does not yet include
   `@capacitor/push-notifications` (see `worker/push/README.md`).
 - Reminder wording from the Worker is English only.
+- The kitten live trial is not shared (see above).
 - The panel's wording is in `strings-live.json` (English); other languages fall back to English until translated.
