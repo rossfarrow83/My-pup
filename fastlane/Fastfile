@@ -1,0 +1,102 @@
+# Store uploads for Trial Run (docs/release.md): a signed iOS build to TestFlight and a signed Android App Bundle to
+# Google Play's internal testing track. The release workflow (.github/workflows/release.yml) runs these on a version
+# tag; anyone with the keys can run them by hand from the repo folder after `npm ci && npx cap sync`:
+#
+#   bundle install
+#   bundle exec fastlane ios beta          # needs a Mac with Xcode
+#   bundle exec fastlane android internal  # needs Java 21 and the Android SDK
+#
+# Every key comes from an environment variable (the workflow maps GitHub secrets of the same names); none is ever in this
+# repo. Signing keys build the app; the upload keys are optional: without them the signed file is built and kept, and
+# the upload is skipped with a message. The version comes from package.json through scripts/version.mjs.
+require "base64"
+require "fileutils"
+
+ROOT = File.expand_path("..", __dir__)
+BUILD = File.join(ROOT, "build", "release")
+
+def env(name)
+  v = ENV[name].to_s.strip
+  v.empty? ? nil : v
+end
+
+def need(*names)
+  missing = names.reject { |n| env(n) }
+  UI.user_error!("Missing environment variables: #{missing.join(', ')} (docs/release.md lists them)") unless missing.empty?
+end
+
+def write_secret(name, file)
+  FileUtils.mkdir_p(File.dirname(file))
+  File.binwrite(file, Base64.decode64(env(name)))
+  File.chmod(0o600, file)
+  file
+end
+
+# The stores refuse example ids; the native projects still have com.example.trialrun until the rebrand sets the real one.
+def check_store_id(id, where)
+  UI.user_error!("The app id in #{where} is #{id}: set the real one before uploading (docs/release.md)") if id.nil? || id.start_with?("com.example.")
+end
+
+platform :ios do
+  desc "Signed App Store build (build/release/TrialRun.ipa), then TestFlight when the App Store Connect key is set"
+  lane :beta do
+    need("IOS_DIST_CERT_P12_BASE64", "IOS_DIST_CERT_PASSWORD", "IOS_PROVISIONING_PROFILE_BASE64")
+    project = File.join(ROOT, "ios/App/App.xcodeproj")
+    bundle_id = File.read(File.join(project, "project.pbxproj"))[/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/, 1]
+    setup_ci if ENV["CI"]   # a temporary keychain on the CI Mac
+
+    cert = write_secret("IOS_DIST_CERT_P12_BASE64", File.join(BUILD, "dist.p12"))
+    import_certificate(certificate_path: cert, certificate_password: env("IOS_DIST_CERT_PASSWORD"),
+                       keychain_name: ENV["CI"] ? "fastlane_tmp_keychain" : "login.keychain", keychain_password: "")
+    profile = write_secret("IOS_PROVISIONING_PROFILE_BASE64", File.join(BUILD, "profile.mobileprovision"))
+    install_provisioning_profile(path: profile)
+    info = FastlaneCore::ProvisioningProfile.parse(profile)
+    profile_name = info["Name"]
+    team_id = Array(info["TeamIdentifier"]).first
+
+    update_code_signing_settings(path: project, use_automatic_signing: false, targets: ["App"], team_id: team_id,
+                                 code_sign_identity: "Apple Distribution", profile_name: profile_name, bundle_identifier: bundle_id)
+    build_app(project: project, scheme: "App", configuration: "Release", export_method: "app-store",
+              output_directory: BUILD, output_name: "TrialRun.ipa", clean: true,
+              export_options: { provisioningProfiles: { bundle_id => profile_name } })
+
+    if env("ASC_KEY_ID") && env("ASC_ISSUER_ID") && env("ASC_KEY_P8_BASE64")
+      check_store_id(bundle_id, "ios/App/App.xcodeproj")
+      api_key = app_store_connect_api_key(key_id: env("ASC_KEY_ID"), issuer_id: env("ASC_ISSUER_ID"),
+                                          key_content: env("ASC_KEY_P8_BASE64"), is_key_content_base64: true)
+      upload_to_testflight(api_key: api_key, ipa: File.join(BUILD, "TrialRun.ipa"), skip_waiting_for_build_processing: true)
+    else
+      UI.important("No App Store Connect API key (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64): built and signed, not uploaded.")
+    end
+  end
+end
+
+platform :android do
+  desc "Signed release App Bundle (build/release/*.aab), then Google Play internal testing when the Play key is set"
+  lane :internal do
+    need("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD")
+    package_name = File.read(File.join(ROOT, "android/app/build.gradle"))[/applicationId\s+"([^"]+)"/, 1]
+    keystore = write_secret("ANDROID_KEYSTORE_BASE64", File.join(BUILD, "release.keystore"))
+    # The Android Gradle plugin's injected signing properties: no signing details in build.gradle.
+    gradle(project_dir: File.join(ROOT, "android"), task: "bundle", build_type: "Release", print_command: false,
+           properties: {
+             "android.injected.signing.store.file" => keystore,
+             "android.injected.signing.store.password" => env("ANDROID_KEYSTORE_PASSWORD"),
+             "android.injected.signing.key.alias" => env("ANDROID_KEY_ALIAS"),
+             "android.injected.signing.key.password" => env("ANDROID_KEY_PASSWORD")
+           })
+    aab = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    FileUtils.cp(aab, File.join(BUILD, "TrialRun.aab"))
+
+    if env("GOOGLE_PLAY_JSON_KEY")
+      check_store_id(package_name, "android/app/build.gradle")
+      # A new app on Google Play takes only draft releases until its first release is out; then set
+      # PLAY_RELEASE_STATUS=completed (a repository variable) so testers get each build straight away.
+      upload_to_play_store(package_name: package_name, track: "internal", aab: aab, json_key_data: env("GOOGLE_PLAY_JSON_KEY"),
+                           release_status: env("PLAY_RELEASE_STATUS") || "draft",
+                           skip_upload_metadata: true, skip_upload_changelogs: true, skip_upload_images: true, skip_upload_screenshots: true)
+    else
+      UI.important("No Google Play key (GOOGLE_PLAY_JSON_KEY): built and signed, not uploaded.")
+    end
+  end
+end

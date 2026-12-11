@@ -1,0 +1,2 @@
+# The app ids are read from the native projects in the Fastfile (ios/App/App.xcodeproj and android/app/build.gradle),
+# so a rebrand changes them in one place. Nothing secret here: keys come from environment variables (docs/release.md).

@@ -20,3 +20,8 @@ build-ios.log
 dist/
 # Review packs (npm run review:export without --out): send them from a private folder instead
 review-packs/
+# Signed release builds and decoded keys (fastlane/Fastfile)
+build/release/
+# Integration suite stack (tests/integration)
+tests/integration/.stack/
+tests/integration/node_modules/
