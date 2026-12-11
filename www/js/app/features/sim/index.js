@@ -7,6 +7,7 @@ export { SIM_DATA } from "./defaults.generated.js";
 export { ACTIONS, availableActions } from "./actions.js";
 export { observe, guidance, carerPolicy, planPolicy, neglectPolicy, runPolicy, DEFAULT_PLAN, keyDays, timeSkip, startQuickTrial, nextKeyDay, enterKeyDay, recordShape, minutesToDayStart, momentsForDay, momentsBetween, forecastNightWakings, liveCatchUp, snapshotLearning } from "./schedule.js";
 export { scoreTrial, carerBaseline, runQuickTrial, learningSnapshot, decisionsPart, playedDays, band } from "./scoring.js";
+export { simEvidence, EVIDENCE } from "./evidence.js";
 export { readyForTheWorld } from "./learning.js";
 export { sceneSummary, accidentEvents, decisionEvents, vetCallEvents, sessionStart } from "./telemetry.js";
 export { hhmm, ageDays, ageWeeks, dayIndex, minuteOfDay } from "./state.js";
