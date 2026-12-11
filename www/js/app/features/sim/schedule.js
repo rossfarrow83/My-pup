@@ -11,7 +11,7 @@
 import { STREAMS, draw } from "./rng.js";
 import { interp } from "./curves.js";
 import { ageDays, dayIndex, minuteOfDay, learningSnapshot, addLearning } from "./state.js";
-import { createSim } from "./engine.js";
+import { createSim, deserialize } from "./engine.js";
 import { bodyLanguage } from "./bodylang.js";
 
 const GRADE_ORDER = { best: 0, good: 1, poor: 2, harmful: 3 };
@@ -418,6 +418,32 @@ export function liveCatchUp(sim, untilT, answers = [], plan) {
   }
   if (s.t < untilT) sim.stepTo(untilT);
   return { applied, missed, t: s.t };
+}
+
+/* The planned moments from simulated minute fromT up to (not including) toT, over as many days as that spans: for
+   reminders and for sharing a live trial with the household. Same shape as momentsForDay(). */
+export function momentsBetween(sim, fromT, toT, plan) {
+  const s = sim.s, out = [];
+  const d0 = Math.floor((s.startMinute + fromT) / 1440), d1 = Math.floor((s.startMinute + toT) / 1440);
+  for (let d = d0; d <= d1; d++) for (const m of momentsForDayAt(sim.D, d * 1440 - s.startMinute, plan)) if (m.t >= fromT && m.t < toT) out.push(m);
+  return out.sort((a, b) => a.t - b.t);
+}
+
+/* When the model expects the puppy to wake in the night between now and untilT, if the person answers every planned
+   moment on time and each waking with a calm trip out: a copy of the sim is played forward that way, so the live
+   trial can remind people of the night wakings as well (spec 3.12). It is a forecast: what really happens is worked
+   out when the app next opens (liveCatchUp). Returns simulated minutes. The sim itself is not changed. */
+export function forecastNightWakings(sim, untilT, plan) {
+  const copy = deserialize(sim.serialize(), { data: sim.rawData });
+  copy.muted++;
+  const planned = momentsBetween(copy, copy.s.t, untilT, plan), out = [];
+  let seen = copy.s.stats.nightWakings, i = 0;
+  while (copy.s.t < untilT) {
+    while (i < planned.length && planned[i].t <= copy.s.t) { const mo = planned[i++]; if (mo.t === copy.s.t) copy.act(mo.command); }
+    copy.step(1);
+    if (copy.s.stats.nightWakings > seen) { seen = copy.s.stats.nightWakings; out.push(copy.s.t); copy.act({ type: "nightTrip", calm: true }); }
+  }
+  return out;
 }
 
 function momentsForDayAt(D, base, plan) {
