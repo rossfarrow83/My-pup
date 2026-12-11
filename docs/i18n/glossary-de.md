@@ -146,6 +146,10 @@ silently changing them:
 - **The puppy simulation** (`strings-sim.json` and `content/en/sim/`, behind the `sim2` flag): not translated
   yet while its wording settles. With `sim2` on, a German user would get the simulation in English. Keep `sim2`
   off for German until it is translated. `tests/structure.js` lists `strings-sim.json` as not translated yet.
+- **Store readiness** (`strings-store.json`: the AI helper consent screen and "Report this answer", behind the
+  `aiConsent` flag): not translated yet. The consent wording needs the lawyer's German review first, because it is
+  the record of what people agreed to. Keep `aiConsent` off for German until it is translated. `tests/structure.js`
+  lists `strings-store.json` as not translated yet.
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
   (`strings-emails.json`) are.
 - Internal notes: every file's `about`, `prices.json` names and notes, review-tool area titles and role names.

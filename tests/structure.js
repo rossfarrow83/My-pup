@@ -112,6 +112,7 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country), and the puppy simulation (sim2, off; its wording is still changing).
   // cy: the puppy simulation (sim2, off; its wording is still changing).
   const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim)\.json$/, cy: /^strings-sim\.json$/ };
+  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim|strings-store)\.json$/ };
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
