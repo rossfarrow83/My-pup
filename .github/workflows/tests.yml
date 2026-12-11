@@ -126,6 +126,35 @@ jobs:
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
         run: node tests/a11y.js
 
+  integration:
+    name: Integration (real local Supabase, Workers in Miniflare, the app in Chromium)
+    # tests/integration/README.md: Supabase CLI in Docker (migrations + test seed), the payments, ask and email Workers
+    # with Stripe, Anthropic and the email provider stubbed, and the journeys from sign-in to account deletion.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the app's build tools, the suite (Supabase CLI, Miniflare, pg, Playwright) and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix tests/integration --no-audit --no-fund
+          (cd tests/integration && npx playwright install --with-deps chromium)
+      - name: Journeys against the local stack (sign-in by emailed code, sync, households, live trial, marking and certificates, payments webhooks, pilot, backers, export and delete)
+        run: bash tests/integration/run.sh
+      - name: Screenshots of the pages at each failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-failures
+          path: tests/integration/.stack/shots/
+          if-no-files-found: ignore
+          retention-days: 7
+
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
     runs-on: ubuntu-latest
