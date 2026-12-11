@@ -106,6 +106,9 @@ import * as catsGames from "./features/cats/games.js"; M.catsGames = catsGames;
 import * as catsCert from "./features/cats/cert.js"; M.catsCert = catsCert;
 
 /* realtime households */
+import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;
+import * as livePush from "./features/live/push.js"; M.livePush = livePush;
+import * as livePanel from "./features/live/panel.js"; M.livePanel = livePanel;
 
 /* moderation and admin */
 
