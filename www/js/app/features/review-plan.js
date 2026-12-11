@@ -34,6 +34,10 @@ export const AREAS = [
   { id: "test", title: "Test questions: theory, hazards and reading your dog" },
   { id: "local", title: "Local help and meet-ups" },
   { id: "app", title: "App wording: road, badges, skills and the puppy" },
+  { id: "cat-choose", title: "Kittens: is a cat right for you, finding one, and the law" },
+  { id: "cat-care", title: "Kittens: home, food, health and safety" },
+  { id: "cat-behaviour", title: "Kittens: litter, play, handling and settling in" },
+  { id: "cat-app", title: "Kittens: app wording (road, badges, skills and the kitten)" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -115,7 +119,32 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 /* ---------- Areas and reviewers ---------- */
 /* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
-const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], app: ["native"], other: ["vet", "behaviourist"] };
+const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], app: ["native"], other: ["vet", "behaviourist"],
+  "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"] };
+/* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
+   Lessons by number: [area, reviewers]. */
+const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
+const CAT_EVENTS = { insure: "cat-care", lilies: "cat-care", window: "cat-care", vet: "cat-care", string: "cat-care", spoton: "cat-care", visitor: "cat-behaviour" };
+function catPlace(u) {
+  const f = u.file.slice(4), top = u.top, k = u.key;
+  const lesson = (n) => CAT_LESSON[n] || ["cat-care", ["vet", "behaviourist"]];
+  switch (f) {
+    case "lessons": { const [area, roles] = lesson(top.n); return { area, roles: u.parent ? roles : ["native"] }; }
+    case "lesson-try": case "check-questions": { const [area, roles] = lesson(u.item.lesson); return { area, roles }; }
+    case "question-bank":
+      if (k === "blocks") return { area: "cat-app", roles: ["native"] };
+      return [{ area: "cat-choose", roles: ["legal"] }, { area: "cat-choose", roles: ["legal", "vet"] }, { area: "cat-care", roles: ["vet"] }, { area: "cat-behaviour", roles: ["behaviourist"] }][u.item.block] || { area: "cat-care", roles: ["vet", "behaviourist"] };
+    case "places": return { area: "cat-choose", roles: u.parent || k === "general" || u.item.stepsNote ? ["legal"] : ["native"] };
+    case "game-advert": return { area: "cat-choose", roles: ["vet", "legal"] };
+    case "types": return { area: "cat-choose", roles: ["vet", "behaviourist"] };
+    case "game-food": case "hazards": return { area: "cat-care", roles: ["vet"] };
+    case "reading-clips": case "games": return { area: "cat-behaviour", roles: ["behaviourist"] };
+    case "trial-events": { const area = k === "night" ? "cat-behaviour" : CAT_EVENTS[top.id] || "cat-behaviour"; return { area, roles: AREA_ROLES[area] }; }
+    case "live-schedule": return { area: "cat-behaviour", roles: top.id === "vet" ? ["vet"] : ["behaviourist"] };
+    case "badges": case "road": case "skills": case "kitten": return { area: "cat-app", roles: ["native"] };
+    default: return { area: "other", roles: AREA_ROLES.other };
+  }
+}
 
 /* Items placed by hand, by ref (or ref prefix ending in "/"), where the defaults would put them in the wrong pack
    or miss a reviewer. Keyword rules below add reviewers on top of these. */
@@ -180,6 +209,7 @@ const KEYWORDS = {
 /* Labels and names: wording only, so a native speaker checks them (unless keywords say otherwise). */
 function defaultPlace(u) {
   const f = u.file, top = u.top, k = u.key;
+  if (f.startsWith("cat-")) return catPlace(u);
   const lessonArea = (n) => LESSON_AREA[n] || "other";
   switch (f) {
     case "lessons": { const area = lessonArea(top.n); return { area, roles: u.parent ? AREA_ROLES[area] : ["native"] }; }
