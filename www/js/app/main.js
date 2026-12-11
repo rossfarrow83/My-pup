@@ -112,6 +112,10 @@ import * as livePanel from "./features/live/panel.js"; M.livePanel = livePanel;
 
 /* moderation and admin */
 
+/* analytics (usage statistics with consent; docs/analytics.md) */
+import * as analyticsCatalogue from "./features/analytics/catalogue.js"; M.analyticsCatalogue = analyticsCatalogue;
+import * as analytics from "./features/analytics/index.js"; M.analytics = analytics;
+
 /* insurer hand-off */
 import * as insurer from "./features/insurer.js"; M.insurer = insurer;
 
