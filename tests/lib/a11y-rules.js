@@ -1,0 +1,29 @@
+/* Shared by tests/a11y.js and tests/lib/a11y-hook.js: the WCAG tags axe checks, and the documented allow-list.
+   The allow-list is short and each entry says why it is not a real failure:
+   1. target-size and label-content-name-mismatch on an element that is only partly scrolled into view inside its
+      scroll container (#view, a list) or the window: axe measures the hidden part as "obscured", or finds no
+      visible text. Seen on screen, the same element passes. Only elements that are actually clipped are skipped.
+   2. target-size on a thing in the simulation's room (.sim-obj): the puppy walks over them and can partly cover one.
+      Every one has an equivalent control on the action bar or in its More menu (feed, water, bin, doors, chew, mat,
+      ball, radio, crate, make safe, tidy), which is the "Equivalent" exception of 2.5.8. tests/a11y.js checks those
+      controls are at least 24 by 24 px. */
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+async function falsePositive(p, rule, node) {
+  if (rule === 'target-size' && /^<button class="sim-obj/.test(node.html)) return true;
+  if (rule !== 'target-size' && rule !== 'label-content-name-mismatch') return false;
+  if (node.target.length !== 1 || typeof node.target[0] !== 'string') return false;
+  return p.evaluate((sel) => {
+    const el = document.querySelector(sel); if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const out = (b) => r.top < b.top - 0.5 || r.bottom > b.bottom + 0.5 || r.left < b.left - 0.5 || r.right > b.right + 0.5;
+    if (out({ top: 0, left: 0, bottom: innerHeight, right: innerWidth })) return true;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (/(auto|scroll|hidden)/.test(s.overflowY + s.overflowX) && out(a.getBoundingClientRect())) return true;
+    }
+    return false;
+  }, node.target[0]).catch(() => false);
+}
+
+module.exports = { TAGS, falsePositive };

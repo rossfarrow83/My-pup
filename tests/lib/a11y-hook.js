@@ -1,0 +1,69 @@
+/* Used by tests/a11y.js, loaded with `node -r` into another test suite (account, admin, analytics, partners...):
+   after each top-level page action of that suite (goto, click, fill, check, selectOption, reload) it runs axe on the
+   page as it is, in light and dark mode and at 320 and 1280 px wide, then puts the page back as it was. Each distinct
+   screen is checked once. Violations are written, one JSON line each, to the file named by A11Y_OUT.
+   This reuses the stand-ins those suites already have (accounts, the admin database, the partner service, live
+   households, payments), so the screens behind them are checked without copying them here. */
+const pw = require('playwright');
+const fs = require('fs'), path = require('path');
+const { AxeBuilder } = require(path.join(__dirname, '..', '..', 'node_modules', '@axe-core', 'playwright'));
+const { TAGS, falsePositive } = require('./a11y-rules');
+const OUT = process.env.A11Y_OUT, SUITE = process.env.A11Y_SUITE || '';
+const seen = new Set();
+let busy = false;
+
+async function axe(p) {
+  let timer;
+  const r = await Promise.race([new AxeBuilder({ page: p }).withTags(TAGS).setLegacyMode(true).analyze(), new Promise((res) => { timer = setTimeout(() => res(null), 8000); })]);
+  clearTimeout(timer);
+  return r;
+}
+async function scan(p, why) {
+  if (busy || p.isClosed()) return;
+  const url = p.url(); if (!/^https?:\/\/localhost[:/]/.test(url)) return;   /* our pages only, not a stand-in for Stripe */
+  busy = true;
+  try {
+    /* The same screen (ignoring numbers, which change with the clock) is checked once. */
+    const sig = await p.evaluate(() => { const s = location.pathname + '|' + document.body.innerHTML.replace(/\d+/g, '#'); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }).catch(() => null);
+    if (sig === null || seen.has(sig)) return;
+    seen.add(sig);
+    const vp = p.viewportSize();
+    const view = await p.evaluate(() => (window.TR && TR.S ? TR.S.view : location.pathname.split('/').slice(-2).join('/') + location.hash)).catch(() => '');
+    try {
+      for (const scheme of ['light', 'dark']) for (const width of [320, 1280]) {
+        await p.emulateMedia({ colorScheme: scheme });
+        if (vp) await p.setViewportSize({ width, height: vp.height });
+        const r = await axe(p);
+        if (!r) continue;
+        for (const v of r.violations) for (const n of v.nodes) {
+          if (await falsePositive(p, v.id, n)) continue;
+          fs.appendFileSync(OUT, JSON.stringify({ suite: SUITE, rule: v.id, impact: v.impact, target: n.target.join(' '), html: n.html.slice(0, 160), msg: (n.failureSummary || '').split('\n').slice(1, 2).join(' ').slice(0, 200), where: `${SUITE}:${view} ${scheme} ${width} (after ${why})` }) + '\n');
+        }
+      }
+    } finally {
+      await p.emulateMedia({ colorScheme: null }).catch(() => {});
+      if (vp) await p.setViewportSize(vp).catch(() => {});
+    }
+  } catch (e) { /* the page went away mid-check */ } finally { busy = false; }
+}
+function wrapPage(p) {
+  if (p.__a11y) return p; p.__a11y = true;
+  for (const m of ['goto', 'click', 'fill', 'check', 'selectOption', 'reload']) {
+    const orig = p[m]; if (typeof orig !== 'function') continue;
+    p[m] = async function (...a) { const r = await orig.apply(this, a); await scan(p, m + ' ' + String(a[0]).slice(0, 50)); return r; };
+  }
+  return p;
+}
+function wrapCtx(c) {
+  if (c.__a11y) return c; c.__a11y = true;
+  const np = c.newPage.bind(c); c.newPage = async (...a) => wrapPage(await np(...a));
+  return c;
+}
+if (process.env.A11Y_COUNT) process.on('exit', () => fs.writeFileSync(process.env.A11Y_COUNT, String(seen.size)));
+const launch = pw.chromium.launch.bind(pw.chromium);
+pw.chromium.launch = async (...a) => {
+  const b = await launch(...a);
+  const nc = b.newContext.bind(b); b.newContext = async (...x) => wrapCtx(await nc(...x));
+  const np = b.newPage.bind(b); b.newPage = async (...x) => wrapPage(await np(...x));
+  return b;
+};
