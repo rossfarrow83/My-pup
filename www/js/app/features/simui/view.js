@@ -17,7 +17,7 @@ import { breed } from "../match.js";
 import { gamesHtml, homeRoomHtml } from "../puppy/room.js";
 import { accidentEvents, sceneSummary, sessionStart } from "../sim/index.js";
 import { command, objectTap, onKey, roomTap, suppressed, wireGestures } from "./controls.js";
-import { DB, debriefHtml, plannerHtml, resultHtml, runWhatIf, skipHtml } from "./debrief.js";
+import { DB, SIM_DECISIONS, debriefHtml, plannerHtml, resultHtml, runWhatIf, skipHtml } from "./debrief.js";
 import { inputMethod, simTrack, tel, watchInput } from "./feedback.js";
 import { dismissHint } from "./hints.js";
 import { P, doAct, frameStats, liveMomentsHtml, playHtml, rerender, startLoop, stopLoop } from "./play.js";
@@ -157,6 +157,8 @@ if (SIM_ON) {
   registerClick((d) => d.simWhatif != null, (d) => { runWhatIf(d.simWhatif); tel("sim_debrief", { opened: true, whyTaps: simS().counts.whyTaps || 0, whatIf: true }); render(); const n = document.getElementById("sim-wires"); if (n) n.focus(); }, 5);
   registerClick((d) => d.simSet != null, (d) => { applySetting(d.simSet); render(); const n = document.querySelector(`[data-sim-set="${d.simSet.split(":")[0]}:${d.simSet.split(":")[1]}"]`) || document.querySelector(`[data-sim-set^="${d.simSet.split(":")[0]}:"]`); if (n) n.focus(); }, 5);
   registerClick((d) => d.simMode != null, (d) => { simS().setup = Object.assign({ days: 3 }, simS().setup, { mode: d.simMode }); persist(true); render(); const n = document.querySelector(`[data-sim-mode="${d.simMode}"]`); if (n) n.focus(); }, 5);
+  /* The go-ahead question on the result (debrief.js): recorded as the hour-by-hour trial records it. */
+  registerClick((d) => d.simDec != null, (d) => { if (!SIM_DECISIONS.includes(d.simDec) || S.trial.status !== "done") return; S.trial.decision = d.simDec; persist(true); render(); const n = document.querySelector(`[data-sim-dec="${d.simDec}"]`); if (n) n.focus(); }, 5);
   registerClick((d) => d.simDays != null, (d) => { simS().setup.days = +d.simDays; persist(true); render(); }, 5);
   registerClick((d) => d.simMoment != null, (d) => { answerMoment(d.simMoment); render(); }, 5);
   registerClick((d) => d.prSig != null, (d) => prSignal(d.prSig), 5);

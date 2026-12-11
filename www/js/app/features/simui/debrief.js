@@ -182,5 +182,14 @@ export function resultHtml() {
   return `<h1 class="h2" tabindex="-1">${t("sim.ui.result_title")}</h1><div class="card"><h3>${st.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (st.difficulty === "gentle" ? "gentle" : "realistic")) })}</h3><ul class="sim-result">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
     <p class="small">${t("sim.ui.result_note")}</p></div>
     <div class="card"><table><tr><td>${t("sim.ui.res.meals")}</td><td class="n">${r.totals.meals}</td></tr><tr><td>${t("sim.ui.res.outside")}</td><td class="n">${r.totals.weesOutside}</td></tr><tr><td>${t("sim.ui.res.accidents")}</td><td class="n">${r.totals.accidents}</td></tr><tr><td>${t("sim.ui.res.nights")}</td><td class="n">${t("sim.ui.of", { a: r.totals.nightCalm, b: r.totals.nightWakings })}</td></tr></table></div>
-    <button class="btn" data-go="learn">${t("sim.ui.go_lessons")}</button><button class="btn ghost" data-sim="again">${t("sim.ui.run_again")}</button>`;
+    ${goAheadHtml()}
+    ${S.trial.decision === "other" ? `<button class="btn" data-go="match">${t("trial.view.back_to_the_shortlist")}</button>` : `<button class="btn" data-go="learn">${t("sim.ui.go_lessons")}</button>`}<button class="btn ghost" data-sim="again">${t("sim.ui.run_again")}</button>`;
+}
+/* The go-ahead question, as at the end of the hour-by-hour trial: "Do you still want this breed?" The answer is kept
+   where that trial keeps it (S.trial.decision: yes, other or no), so whatever reads it treats both trials alike. */
+export const SIM_DECISIONS = ["yes", "other", "no"];
+function goAheadHtml() {
+  const d = S.trial.decision, label = { yes: "trial.view.yes_carry_on", other: "trial.view.try_another_breed", no: "trial.view.not_yet" };
+  const note = d === "yes" ? t("trial.view.you_are_going_ahead_with") : d === "other" ? t("trial.view.pick_another_breed_and_run") : d === "no" ? t("trial.view.deciding_not_yet_is_a") : "";
+  return `<div class="card" id="sim-goahead"><h3 id="sim-goahead-h">${t("trial.view.do_you_still_want_this")}</h3><div class="stack" role="group" aria-labelledby="sim-goahead-h">${SIM_DECISIONS.map((k) => `<button class="btn opt ${d === k ? "sel" : ""}" data-sim-dec="${k}" aria-pressed="${d === k}">${t(label[k])}</button>`).join("")}</div>${note ? `<div class="ok" role="status"><p>${note}</p></div>` : ""}</div>`;
 }

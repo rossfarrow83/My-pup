@@ -284,7 +284,7 @@ export function finishSimTrial() {
   st.phase = "result";
   /* The Road, badges, skills and the certificate read S.trial and S.best: fill them from the sim totals (spec 9.5). */
   const tt = S.trial;
-  tt.status = "done"; tt.mode = "quick"; tt.live = null; tt.sim = true;
+  tt.status = "done"; tt.mode = "quick"; tt.live = null; tt.sim = true; tt.decision = null;
   /* "Needs met" on the certificate (trialTotals): the share of the puppy's awake minutes with no urgent need, over the
      days played, as in the result's welfare line. */
   const played = playedDays(SIM.s), awake = played.reduce((a, d) => a + (d.awakeMinutes || 0), 0), ok = played.reduce((a, d) => a + (d.welfareOkAwake || 0), 0);

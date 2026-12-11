@@ -7,6 +7,7 @@
       skill levels reached are kept; a quick or live hour-by-hour trial that is still running (started with sim2 off)
       finishes in the old trial after the update, with its own reminders; then the simulation takes over.
    4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again.
+   Section 1 also checks the go-ahead question on the result.
    Every other suite runs with the shipped config, so with the simulation; the ones that are about the hour-by-hour
    trial set sim2: false themselves. The simulation's own screens (sim-ui.js) and shared households
    (live-households.js part 4) have their own suites.
@@ -83,6 +84,14 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     const st = await p.evaluate(() => ({ trial: TR.S.trial.status, sim: TR.S.trial.sim, road: TR.S.road.trialDone, cert: TR.certReady(), care: TR.trialTotals().care, ev: TR.S.sim.result.evidence }));
     check(st.trial === 'done' && st.sim === true && st.road === true && st.cert === true, 'the simulation\'s result finishes the trial for the Road and the certificate', st);
     check(st.care > 0 && st.care <= 100, '"needs met" comes from the simulation\'s welfare share', st.care);
+    /* The go-ahead question, as at the end of the hour-by-hour trial, recorded in the same place (S.trial.decision). */
+    check(/Do you still want this breed\?/.test(await p.locator('#sim-goahead').innerText().catch(() => '')) && await p.evaluate(() => TR.S.trial.decision) === null, 'the result asks "Do you still want this breed?", with no answer yet');
+    await p.click('[data-sim-dec="other"]');
+    const dec = await p.evaluate(() => ({ d: TR.S.trial.decision, pressed: document.querySelector('[data-sim-dec="other"]').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.dataset.simDec, shortlist: !!document.querySelector('#view [data-go="match"]') }));
+    check(dec.d === 'other' && dec.pressed === 'true' && dec.focus === 'other' && dec.shortlist, '"Try another breed" is recorded as the old trial records it, keeps focus and offers the shortlist', dec);
+    await p.reload(); await p.evaluate(() => TR.go('trial'));
+    await p.click('[data-sim-dec="yes"]');
+    check(await p.evaluate(() => TR.S.trial.decision) === 'yes' && /going ahead/i.test(await p.locator('#sim-goahead').innerText()) && await p.locator('#view [data-go="learn"]').count() === 1, 'the answer survives a reload and can be changed; "Yes" points to the lessons');
     await p.evaluate(() => TR.go('pass'));
     const pass = await p.locator('#view').innerText();
     check(/TR-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(pass) && new RegExp('Needs met ' + st.care + '%').test(pass), 'the certificate issues a check code and shows the trial', pass.slice(0, 300));
