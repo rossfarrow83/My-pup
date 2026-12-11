@@ -14,7 +14,7 @@ Company details are deliberately left as placeholders: the company is not formed
 filled in from guesswork (`[Company name]`, `[Company number]`, `[Registered address]`, `[ICO registration number]`,
 `[Contact email]`, `[VAT number, if registered]`, EU and Swiss representatives).
 
-Sources the pages were written from: `supabase/migrations/0001` to `0011` and `0019` (Kickstarter backers), `www/js/cloud.js`, `www/js/telemetry.js`,
+Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018` (the pilot kit) and `0019` (Kickstarter backers), `www/js/cloud.js`, `www/js/telemetry.js`,
 `www/config.js`, `worker/ask`, `worker/email`, `worker/payments`, `worker/insurer`, `worker/push`, and
 `docs/emails.md`, `docs/insurer-handoff.md`, `docs/payments.md`, `docs/live-households.md`, `docs/store-review.md`,
 `docs/moderation-policy.md`, `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md`.
@@ -24,7 +24,7 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` and `0
 | No. | Question for the lawyer |
 |---|---|
 | P01 | Controller identity (company not formed). Is an EU representative needed (Art. 27, for the Germany and Austria pilots) and a Swiss representative (FADP Art. 14, for the Zurich pilot)? Is a data protection officer required or advisable? |
-| P02 | The notice describes features that are built but switched off (meet-ups, partner portal, insurer hand-off, shared live trials, payments, emails, analytics). Describe them now, or only once they are on? |
+| P02 | The notice describes features that are built but switched off (meet-ups, partner portal, insurer hand-off, shared live trials, payments, emails, analytics, the pilot kit). Describe them now, or only once they are on? |
 | P03 | Signing in uploads the whole saved state (`progress.state`): household first names, the puppy's name, diary entries and the area typed for local help (`state.local.area`). The code comment in `www/js/app/core/state.js` and `features/local.js` says the area "stays on this phone", which is not true once signed in. Minimise what is synced, or keep the notice's wording? |
 | P04 | Reports and concerns can contain special category data (Art. 9) and criminal offence data (Art. 10), for example safeguarding concerns about a child. Which DPA 2018 Schedule 1 conditions apply, and is an appropriate policy document needed? |
 | P05 | Waitlist: consent (it has double opt-in) or legitimate interests? |
@@ -53,6 +53,8 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` and `0
 | P28 | The public certificate check shows first initial, place and issue date to anyone with the code. Proportionate? Should withdrawn certificates keep a minimal record after account deletion ("withdrawn" rather than "not found")? |
 | P29 | Breach notification wording (UK, EU, Swiss). |
 | P30 | Basis for what is kept after account deletion: sales records, moderation records, ban hash, suppression list, insurer consents, admin audit log. |
+| P31 | Closed pilot groups (`0018_pilot.sql`, `docs/pilot.md`): basis for using synced progress to make weekly per-group totals (legitimate interests, or consent when joining); whether small groups need a minimum size before totals are shown (the admin report has none; partner totals use fewer-than-5); whether pilot participants need their own information sheet or agreement; the 2-day record of wrong codes (account and time, not the code) for the rate limit. |
+| P32 | Pilot feedback: free text and pictures may hold special category or third parties' data; device details (screen, app version, system, device kind, browser and main version, screen size, language, installed, flags) are read only when the person presses Send, with a box to leave them out: is that enough under PECR reg. 6?; retention 12 months, pictures 90 days (see "Retention gaps"); "Email us" sends to the support inbox, which has no retention set. |
 | P33 | Kickstarter backer data (`0019_backers.sql`, `docs/backers.md`): Kickstarter is a separate controller and gives us the backer report; the Art. 14 information backers need (privacy notice section 3, and the email with the code); basis for emailing the code (contract); minimisation (only backer number, reward, email and survey answers are imported; the rest of the CSV never leaves the admin's browser); household emails from the survey are used only in the codes CSV for the mailing and never stored: is emailing them a code a household invitation under P07? (P31 and P32 are used by the pilot kit branch.) |
 | P34 | Backer retention (`purge_backer_data`): emails 30 days after redemption and 18 months after import if never redeemed; redemption attempts 30 days; the reward record kept after account deletion without the account, name or email (no end date yet); votes kept without the account. Is 18 months right for unredeemed codes, and is keeping the reward record as evidence of fulfilment justified? |
 | P35 | Public credit names and `supporters.html` (the `backer_supporters` view): consent from the survey or the app, admin approval before showing (the word filter is a hint only), removal in the app at once; naming the rescue a sponsor chose (does the rescue need to agree to be named?); the sponsored licence is put on the rescue's account by an admin and nothing about the sponsor is shared with the rescue. Any issue with publishing backers' names on a service children may use (P20)? |
@@ -103,6 +105,9 @@ What the code deletes automatically, and where nothing is set. "Job" says what r
 | Insurer consents and referrals | None (referrals hold no personal data) | **No period set** |
 | Partner organisations, staff, partner audit log | None | **No period set** |
 | PostHog and Sentry data | Set in their dashboards | **Confirm** |
+| Pilot feedback; feedback pictures; wrong pilot codes | 12 months; 90 days (picture removed, feedback kept); 2 days (`pilot_purge` in 0018) | Runs each time someone sends feedback; the **pg_cron line is commented out** in 0018, so with no feedback nothing is purged |
+| Pilot group membership | Until the person leaves the group or deletes their account | Deleted with the account |
+| Pilot cohorts and invite codes | None | **No period set** (delete after the pilot ends) |
 | Kickstarter backer emails; redemption attempts | 30 days after redemption, 18 months after import if never redeemed; 30 days (`purge_backer_data`, 0019) | **pg_cron only, commented out** in 0019 (or a Worker's daily job); admins can delete every email sooner in the console |
 | Kickstarter reward records, credit names, votes | Reward record kept after account deletion without the account; names until removed in the app or the account is deleted; votes kept without the account | **No period set** for the reward record (P34) |
 
@@ -112,6 +117,8 @@ What the code deletes automatically, and where nothing is set. "Job" says what r
 - The AI consent screen says questions **and answers** are logged; only questions are (P08).
 - `admin_export_user` does not include `live_export_for` or `ai_answer_reports` (P09, P19).
 - `purge_old_meetups()` and `purge_old_partner_invites()` have no scheduler unless pg_cron is switched on (P18).
+- The admin Pilot report (`admin_pilot_report`, 0018) shows exact counts per pilot group, however small; partner
+  totals hide anything under 5 (P31).
 - `www/config.js` `supportEmail` and `support.html` / `delete-account.html` use `support@trialrun.example` as a
   placeholder address; the legal pages use `[Contact email]` instead.
 - The store listing answers in the business repository (`docs/store-listing.md`) were checked against this notice;

@@ -21,7 +21,7 @@ on for itself by serving a changed `config.js`, so the real file stays as it is 
 
 | | Count |
 |---|---|
-| Interface wording (all thirteen `strings*.json` files, including the simulation, store readiness, live households, usage statistics consent, kitten live trial and server-side marking wording added later) | all 2,633 keys, about 15,500 English words; plural keys have all six Welsh forms |
+| Interface wording (all fourteen `strings*.json` files, including the simulation, store readiness, live households, usage statistics consent, kitten live trial, server-side marking and pilot kit wording added later) | all 2,724 keys, about 15,500 English words; plural keys have all six Welsh forms |
 | Puppy course content (22 files: lessons, questions, try-its, games, breeds, places and their rules, local help, trial events, live schedule, road, badges, skills, puppy, cohort, access, prices) | 479 items, about 9,700 English words |
 | Kitten course (`cats` flag: the seventeen `cat-*.json` files) | 409 items, about 1,330 texts and 10,800 English words |
 | Pet insurance guide (`insurer.json`, `insurer` flag) | 13 items, about 340 English words |
@@ -106,6 +106,8 @@ preferring it for services. If a partner needs a formal statement, the Commissio
 10. **Server-side marking** (`serverMarking` flag, off): `strings-marking.json` (the notes on the Test screen, "Angen
     ei chadarnhau ar-lein" on the certificate, which is feminine after *tystysgrif*, and the server's error messages),
     draft like everything else. "marcio" for marking, "gweinydd" for the server. **Confirm** both.
+11. **The pilot kit** (`pilot` flag, off; `strings-pilot.json`): "Send feedback", pilot codes and the pilot card in
+    Me, draft like everything else. "Adborth" is used for feedback and "grŵp peilot" for a pilot group (cohort).
 
 ## Wording that needed a structural fix
 

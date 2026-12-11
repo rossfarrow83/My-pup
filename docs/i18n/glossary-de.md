@@ -169,6 +169,8 @@ These were English at first and are now German, all `draft` for the native speak
   founding-backer badge („Gründungsunterstützer“), the credits („Abspann“) and the founding backers' vote. The
   campaign's reward names stay recognisable from Kickstarter (English there), so the German tier names are
   descriptive; „Founding household“ is quoted in English once, as backers saw it.
+- **The pilot kit** (`strings-pilot.json`, behind the `pilot` flag): „Feedback senden“, Pilot-Codes and the pilot
+  card in „Ich“. „Pilotgruppe“ for a cohort, „Feedback“ (also plural „Feedbacks“, colloquial: check) for feedback.
 
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).

@@ -198,6 +198,17 @@
       </ul>
       <!-- LEGAL P16: Insurer hand-off (docs/insurer-handoff.md): consent wording, controller-to-controller agreement, DPIA before any lead is shared, FCA regulated-activity question, and retention of insurer_consents (kept without the account id after deletion). -->
 
+      <h3 id="c-pilot">The closed pilot (only if you are invited)</h3>
+      <ul>
+        <li><b>Pilot groups:</b> if you were invited to the pilot and enter your pilot code (or open your pilot link) while signed in, your account joins that pilot group, for example the people invited by one rescue. Each week the Trial Run team looks at totals for each group, worked out from the progress your account already saves: how many people joined, started and finished the trial, finished lessons, passed the test and have a certificate, and the last road stop they reached. The report shows numbers, not names; only Trial Run admins can see which group an account is in. Whoever gave you the code does not get any of this from us. You can leave the group in Me at any time.</li>
+        <li><b>Pilot codes:</b> to stop people guessing codes, we keep a record of wrong codes typed with your account (the time only, not the code) for 2 days. With accounts switched off, a code from a link waits on your phone until you can sign in.</li>
+        <li><b>Feedback, only when you press Send:</b> what you write, how it felt (1 to 5), a picture if you add one, and, if you leave that box ticked, details about the screen and your device: the screen’s name, the app version, the system (for example Android), the kind of device, the browser and its main version, the screen size, the language, whether the app is installed and which features are switched on. You see all of it before you send it. It is kept with your account and your pilot group, and only Trial Run admins can read it (they see it without your name). It is never part of usage statistics.</li>
+        <li><b>Pictures</b> are made smaller on your phone before you send them, which also removes hidden details such as where a photo was taken. Please do not send pictures or text with other people’s details in them.</li>
+        <li><b>Before you sign in</b>, or while accounts are switched off, feedback you send waits on your phone and is sent once you sign in. You can delete it in Me until then. If you choose “Email us” or copy it into a message, it reaches us as an ordinary email (see <a href="#keep">section 7</a>).</li>
+      </ul>
+      <!-- LEGAL P31: Pilot groups (supabase/migrations/0018_pilot.sql, docs/pilot.md): lawful basis for using synced progress to make per-group weekly totals (legitimate interests, or consent at the point of joining), whether small groups need a minimum size before totals are shown (the admin report has none, unlike partner totals' fewer-than-5 rule), whether pilot participants need a separate information sheet or agreement, and the 2-day record of wrong codes for the rate limit. -->
+      <!-- LEGAL P32: Pilot feedback: free text and pictures may contain special category or third parties' data; the device details are read from the browser only when the person sends (PECR reg. 6: is the Send press enough, or are they strictly necessary?); retention (12 months, pictures 90 days, run when feedback is sent or by the commented pg_cron job); feedback stays linked to the account so it can be exported and deleted with it. -->
+
       <h3 id="c-auto">Collected automatically</h3>
       <ul>
         <li><b>Technical data:</b> your IP address, browser and device type, and the pages and files you request. Our hosting, network and security providers process this to deliver Trial Run and block abuse. Our own servers’ logs do not keep IP addresses.</li>
@@ -232,6 +243,8 @@
             <tr><td>Hold invite references and staff accounts for partner organisations.</td><td>Legitimate interests (and the partner’s own basis for the details it gives us). <span class="ph">[Lawyer: confirm roles]</span></td></tr>
             <tr><td>Pass your details to an insurer.</td><td>Consent, which you can withdraw at any time.</td></tr>
             <tr><td>Keep the service secure, stop spam and abuse (spam checks, rate limits, the word filter), and fix errors.</td><td>Legitimate interests: keeping the service safe and working.</td></tr>
+            <tr><td>Run the closed pilot: pilot groups, pilot codes (and the limit on wrong codes), and the weekly totals for each group.</td><td>Legitimate interests: testing and improving the course with the people who agreed to take part. <span class="ph">[Lawyer: legitimate interests or consent]</span></td></tr>
+            <tr><td>Read and act on feedback you send in the pilot.</td><td>Legitimate interests: fixing what you tell us about and improving the course. You choose what to send and when. <span class="ph">[Lawyer: confirm]</span></td></tr>
             <tr><td>Usage statistics: understand how the course is used so we can improve it.</td><td>Consent, which you give in the app and can withdraw in Me at any time.</td></tr>
             <tr><td>Testing prices.</td><td>Legitimate interests: improving the course using data that does not name you. <span class="ph">[Lawyer: whether consent is needed, see section 9]</span></td></tr>
             <tr><td>Keep records of consents, of what our staff do, and of requests you make; deal with legal claims.</td><td>Legal obligation (showing we follow data protection law); legitimate interests.</td></tr>
@@ -319,6 +332,9 @@
             <tr><td>Partner organisations, their staff and their activity log</td><td><span class="ph">[Not set yet]</span> Staff invitation links stop working after 7 days.</td></tr>
             <tr><td>Details passed to an insurer</td><td>Deleted 30 days after the insurer receives them, 7 days if they could not be delivered, or straight away if you withdraw.</td></tr>
             <tr><td>Insurer consent and withdrawal records</td><td>Kept as evidence of what you agreed, without your account after you delete it. <span class="ph">[Not set yet]</span></td></tr>
+            <tr><td>Your pilot group membership</td><td>Until you leave the group or delete your account.</td></tr>
+            <tr><td>Wrong pilot codes typed (time only)</td><td>2 days.</td></tr>
+            <tr><td>Pilot feedback</td><td>12 months, and a picture 90 days, or deleted with your account. Feedback waiting on your phone is deleted once it is sent, or when you delete it in Me.</td></tr>
             <tr><td>Kickstarter backers’ email addresses</td><td>Deleted 30 days after the code is redeemed; for codes nobody redeems, 18 months after we import them. We may delete them all sooner once every code is sent.</td></tr>
             <tr><td>Kickstarter reward records (backer number, reward, the code’s hash, when and by which account it was redeemed)</td><td>Kept as the record of rewards delivered. If you delete your account, the record stays without your account, email or name. <span class="ph">[Not set yet: for example 6 years, like other sales records]</span></td></tr>
             <tr><td>Credit names, the rescue you sponsored, and founding backers’ votes</td><td>Until you remove your name in the app or delete your account. A vote stays counted, without your account, after you delete it.</td></tr>
@@ -373,6 +389,7 @@
             <tr><td><span class="code">trialrun.insurer.v1</span></td><td>Whether you hid the insurance card, and the insurers you asked us to pass details to, with a code to withdraw.</td></tr>
             <tr><td><span class="code">trialrun.live.v1</span>, <span class="code">trialrun.push.v1</span></td><td>Shared live trial actions waiting to be sent when you are back online; whether reminders are on for this device.</td></tr>
             <tr><td><span class="code">trialrun.partners.join</span>, <span class="code">trialrun.partners.org</span></td><td>Partner portal only: an invite you are joining with and the organisation you last chose.</td></tr>
+            <tr><td><span class="code">trialrun.pilot.v1</span></td><td>Pilot only: feedback you sent that is waiting to go (until you sign in), a pilot code from a link until you join, and the name of your pilot group.</td></tr>
             <tr><td><span class="code">trialrun.analytics.v1</span>, <span class="code">trialrun.analytics.marks.v1</span></td><td>Your answer about usage statistics (and when you gave it). Only while statistics are on: the random number that stands in for you, and which once-only steps were already counted.</td></tr>
             <tr><td>Offline copy (service worker)</td><td>The app’s own files, pictures and sounds, so it works offline.</td></tr>
             <tr><td>Session storage</td><td>Short-lived settings for this tab, deleted when you close it.</td></tr>
