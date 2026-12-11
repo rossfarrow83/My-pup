@@ -1126,6 +1126,126 @@
     return { ok: true };
   }, { user: true });
 
+  /* ---------- Live households (supabase/migrations/0011_live_households.sql, liveHouseholds flag) ----------
+     One shared live trial per household. Every change goes through live_act(), which applies it once and logs it;
+     devices hear about new log rows through Supabase Realtime (postgres changes on live_actions) and see who is online
+     through presence on the private channel "live:<household id>". Errors keep their own codes (LIVE_CODES), which the
+     app words itself (strings-live.json, live.error.*). Members appear by first name only. */
+  var LIVE_CODES = ["trial_running", "trial_ended", "trial_not_found", "not_household_member", "window_closed",
+    "moment_not_found", "bad_time", "swap_open", "swap_not_found", "too_many_trials", "realtime_unavailable"];
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  var CLIENT_ID = /^[A-Za-z0-9_-]{6,60}$/;
+
+  function liveFail(err) {
+    var msg = String(typeof err === "string" ? err : (err && (err.message || err.msg)) || "").trim();
+    if (LIVE_CODES.indexOf(msg) >= 0) return { ok: false, error: { code: msg, message: msg } };
+    return fail(typeof err === "string" ? err : classify(err));   // the shared codes (offline, network, not_allowed...)
+  }
+  function liveCall(name, args) {
+    return client.rpc(name, args).then(function (res) {
+      if (res && res.error) return liveFail(res.error);
+      return { ok: true, data: res ? res.data : null };
+    });
+  }
+
+  // Everything needed to join the household's running trial: { ok, data: { me, trial, members, moments, swaps, actions } }.
+  var liveLoad = guarded(function (householdId) {
+    if (!UUID.test(String(householdId || ""))) return Promise.resolve(fail("invalid_input"));
+    return liveCall("live_load", { p_household: householdId });
+  }, { user: true });
+
+  // Shares a live trial the app has just started: { ok, trial_id }.
+  // config { days, quiet: { from, to }, breed, lid }; moments [{ id, kind, g, at, win }]; cover { morning: userId, ... }.
+  var liveStart = guarded(function (householdId, config, moments, cover, clientId, actionId) {
+    if (!UUID.test(String(householdId || "")) || !CLIENT_ID.test(String(clientId || "")) || !CLIENT_ID.test(String(actionId || ""))) return Promise.resolve(fail("invalid_input"));
+    var list = (Array.isArray(moments) ? moments : []).map(function (x) { return { id: x.id, kind: x.kind, g: x.g, at: x.at, win: x.win }; });
+    return liveCall("live_start", { p_household: householdId, p_config: config || {}, p_moments: list, p_cover: cover || {},
+      p_client_id: clientId, p_client_action_id: actionId }).then(function (r) { return r.ok ? { ok: true, trial_id: r.data } : r; });
+  }, { user: true });
+
+  // One action: { kind, moment, payload, client_id, cid, at (ms) }. Resolves to { ok, result: { status, seq, ... } }.
+  var liveAct = guarded(function (trialId, a) {
+    a = a || {};
+    if (!UUID.test(String(trialId || "")) || !CLIENT_ID.test(String(a.client_id || "")) || !CLIENT_ID.test(String(a.cid || ""))) return Promise.resolve(fail("invalid_input"));
+    return liveCall("live_act", { p_trial: trialId, p_kind: String(a.kind || ""), p_moment: a.moment || null, p_payload: a.payload || {},
+      p_client_id: a.client_id, p_client_action_id: a.cid, p_occurred_at: new Date(a.at || Date.now()).toISOString() })
+      .then(function (r) { return r.ok ? { ok: true, result: r.data } : r; });
+  }, { user: true });
+
+  // What happened after seq `after`: { ok, data: { status, seq, cover, swaps, actions } }.
+  var liveSince = guarded(function (trialId, after) {
+    if (!UUID.test(String(trialId || ""))) return Promise.resolve(fail("invalid_input"));
+    return liveCall("live_since", { p_trial: trialId, p_after: Math.max(0, Math.floor(+after || 0)) });
+  }, { user: true });
+
+  // Saves this device's copy of the trial after applying the log up to seq: { ok, stored }.
+  var liveSnapshot = guarded(function (trialId, seq, state) {
+    if (!UUID.test(String(trialId || ""))) return Promise.resolve(fail("invalid_input"));
+    var clean;
+    try { clean = cleanState(state); } catch (e) { return Promise.resolve(fail("invalid_input")); }
+    return liveCall("live_save_snapshot", { p_trial: trialId, p_seq: Math.floor(+seq || 0), p_state: clean })
+      .then(function (r) { return r.ok ? { ok: true, stored: r.data === true } : r; });
+  }, { user: true });
+
+  // Listens to the household: handlers.action(row) for each new log row, handlers.presence([{ uid, name }]) when who is
+  // online changes, handlers.status("live" | "error" | "closed"). meta { name } is shared with the other members (a
+  // first name only; never a place). Resolves to { ok, close(), retrack(meta) }, or realtime_unavailable.
+  var liveConnect = guarded(function (householdId, meta, handlers) {
+    handlers = handlers || {};
+    var hid = String(householdId || "");
+    if (!UUID.test(hid)) return Promise.resolve(fail("invalid_input"));
+    if (typeof client.channel !== "function") return Promise.resolve(liveFail("realtime_unavailable"));
+    var call = function (name, value) { try { if (typeof handlers[name] === "function") handlers[name](value); } catch (e) { /* a broken handler must not stop the channel */ } };
+    var first = function (m) { return clip(String((m && m.name) || "").trim().split(/\s+/)[0], 20) || ""; };   // first names only
+    var info = { uid: currentUser.id, name: first(meta) };
+    var ch;
+    try {
+      if (client.realtime && typeof client.realtime.setAuth === "function") { var p = client.realtime.setAuth(); if (p && typeof p.catch === "function") p.catch(function () {}); }
+      ch = client.channel("live:" + hid, { config: { private: true, presence: { key: currentUser.id } } });
+      ch.on("postgres_changes", { event: "INSERT", schema: "public", table: "live_actions", filter: "household_id=eq." + hid }, function (p) {
+        var r = p && p.new; if (!r) return;
+        call("action", { seq: r.seq, actor: r.actor, kind: r.kind, moment_id: r.moment_id, payload: r.payload || {}, occurred_at: r.occurred_at, created_at: r.created_at, client_action_id: r.client_action_id });
+      });
+      ch.on("presence", { event: "sync" }, function () {
+        var state = ch.presenceState() || {}, out = [];
+        Object.keys(state).forEach(function (k) { var m = (state[k] || [])[0]; if (m && m.uid) out.push({ uid: m.uid, name: first(m) }); });
+        call("presence", out);
+      });
+      ch.subscribe(function (status) {
+        if (status === "SUBSCRIBED") { call("status", "live"); try { ch.track(info); } catch (e) { /* presence is a nicety */ } }
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") call("status", "error");
+        else if (status === "CLOSED") call("status", "closed");
+      });
+    } catch (e) { return Promise.resolve(liveFail("realtime_unavailable")); }
+    return Promise.resolve({
+      ok: true,
+      close: function () { try { client.removeChannel(ch); } catch (e) { /* already gone */ } },
+      retrack: function (m) { info.name = first(m); try { ch.track(info); } catch (e) { /* presence is a nicety */ } }
+    });
+  }, { user: true });
+
+  // Reminders from the server (worker/push). platform "web" with the browser's PushSubscription keys, or "apns" / "fcm"
+  // with the device token from the native app.
+  var pushSubscribe = guarded(function (platform, endpoint, p256dh, authKey) {
+    return liveCall("push_subscribe", { p_platform: String(platform || ""), p_endpoint: String(endpoint || "").slice(0, 1000),
+      p_p256dh: p256dh || null, p_auth: authKey || null }).then(function (r) { return r.ok ? { ok: true, id: r.data } : r; });
+  }, { user: true });
+  var pushUnsubscribe = guarded(function (endpoint) {
+    return liveCall("push_unsubscribe", { p_endpoint: String(endpoint || "").slice(0, 1000) }).then(function (r) { return r.ok ? { ok: true } : r; });
+  }, { user: true });
+  // { live_reminders, quiet_from, quiet_to, tz } or null when never set.
+  var pushPrefs = guarded(async function () {
+    var res = await client.from("push_prefs").select("live_reminders, quiet_from, quiet_to, tz").limit(1);
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, prefs: res.data && res.data[0] ? res.data[0] : null };
+  }, { user: true });
+  var pushSetPrefs = guarded(function (p) {
+    p = p || {};
+    var q = function (h) { return h == null || h === "" ? null : Math.max(0, Math.min(23, Math.floor(+h))); };
+    return liveCall("push_set_prefs", { p_live_reminders: p.live_reminders !== false, p_quiet_from: q(p.quiet_from), p_quiet_to: q(p.quiet_to),
+      p_tz: String(p.tz || "Europe/London").slice(0, 64) }).then(function (r) { return r.ok ? { ok: true } : r; });
+  }, { user: true });
+
   /* ---------- Upload waiting progress at the right moments ---------- */
   if (enabled && typeof window.addEventListener === "function") {
     window.addEventListener("online", function () { if (pending) flushPush(); });
@@ -1172,6 +1292,18 @@
     householdPass: householdPass,
     accessToken: accessToken,
     emailHouseholdInvite: emailHouseholdInvite,
+    // Live households
+    liveLoad: liveLoad,
+    liveStart: liveStart,
+    liveAct: liveAct,
+    liveSince: liveSince,
+    liveSnapshot: liveSnapshot,
+    liveConnect: liveConnect,
+    pushSubscribe: pushSubscribe,
+    pushUnsubscribe: pushUnsubscribe,
+    pushPrefs: pushPrefs,
+    pushSetPrefs: pushSetPrefs,
+    LIVE_CODES: LIVE_CODES.slice(),
     CONDUCT_VERSION: CONDUCT_VERSION,
     REPORT_REASONS: REASONS.slice(),
     // Partner portal
