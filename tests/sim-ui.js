@@ -32,8 +32,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
 
   /* One phone. sim2 on unless flags say otherwise; console errors and warnings are collected per page. */
-  const mk = async ({ flags = { sim2: true }, viewport = { width: 390, height: 844 }, save = SAVE, reducedMotion = 'no-preference' } = {}) => {
+  const mk = async ({ flags = { sim2: true }, viewport = { width: 390, height: 844 }, save = SAVE, reducedMotion = 'no-preference', native = false } = {}) => {
     const ctx = await b.newContext({ viewport, deviceScaleFactor: 2, timezoneId: 'Europe/London', locale: 'en-GB', reducedMotion, serviceWorkers: 'block', hasTouch: false });
+    /* native: a stand-in Android app with the local notifications plugin, recording what is scheduled and cancelled. */
+    if (native) await ctx.addInitScript(() => { window.__sched = []; window.__cancel = [];
+      window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: { LocalNotifications: {
+        requestPermissions: async () => ({ display: 'granted' }), checkPermissions: async () => ({ display: 'granted' }), getPending: async () => ({ notifications: window.__sched.flatMap((o) => o.notifications).filter((n) => !window.__cancel.some((c) => c.notifications.some((x) => x.id === n.id))) }),
+        cancel: async (o) => { window.__cancel.push(o); }, schedule: async (o) => { window.__sched.push(o); return {}; }, addListener: () => ({ remove() {} }) } } }; });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     await ctx.addInitScript(() => { let real; window.__ev = [];
       Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => { window.__ev.push([n, p || {}]); }; } }); });
@@ -365,6 +370,57 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     notes.liveCatchUpMs = await p.evaluate(() => (TR.P.away && TR.P.away.ms) || null);
     await shot(p, '21-live-away');
     noErrors(p, 'live');
+    await ctx.close();
+  }
+
+  /* ---------- 8b. Live trial reminders come from the simulation's own moments ---------- */
+  {
+    const { ctx, p } = await mk({ native: true });
+    await p.clock.install({ time: new Date('2026-12-14T07:50:00Z') });
+    await p.reload(); await p.waitForSelector('[data-sim="start"]');
+    await p.click('[data-sim-mode="live"]'); await p.click('[data-sim-days="3"]').catch(() => {});
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-bar');
+    const list = await p.evaluate(() => TR.simReminderList());
+    const keys = new Set(list.map((x) => x.k));
+    check(list.length > 10 && ['breakfast', 'walk', 'bed'].every((k) => keys.has(k)) && list.some((x) => x.forecast && x.k === 'night'), 'live reminders: the routine plan\'s moments and the night wakings the model expects', list.slice(0, 4));
+    check(list.every((x, i) => i === 0 || x.at >= list[i - 1].at) && list.every((x) => x.at > Date.now() - 3600000), 'live reminders: in time order, none from the past', null);
+    check(await p.locator('#rem-card [data-act="remindon"]').count() === 1, 'live play screen: a Reminders card with Turn on reminders');
+    await p.click('#rem-card [data-act="remindon"]');
+    await p.waitForFunction(() => window.__sched.length > 0);
+    const got = await p.evaluate(() => window.__sched[window.__sched.length - 1].notifications.map((n) => ({ id: n.id, at: Date.parse(n.schedule.at), title: n.title, body: n.body, exact: n.isExactNotification, m: n.extra && n.extra.moment })));
+    check(got.length === Math.min(list.length, 64) || got.length === list.length || got.length > 10, 'live reminders: scheduled on the phone', got.length);
+    check(got.every((n) => n.id >= 41000 && n.id <= 41999 && n.exact === false), 'live reminders: Android keeps inexact scheduling (isExactNotification false), ids in the trial range');
+    check(got.every((n) => /^Trial Run: /.test(n.title) && /minutes/.test(n.body) && n.m), 'live reminders: each says what the moment is and how long it is open', got[0]);
+    check(got[0].m === list[0].id && Math.abs(got[0].at - list[0].at) < 1000, 'live reminders: the first one is the next simulation moment', [got[0], list[0]]);
+    check(/On\./.test(await p.locator('#rem-card').innerText()), 'the card says reminders are on');
+    /* Answer the moment that is open: it drops out of the reminders. */
+    await p.clock.fastForward('00:15:00'); await p.clock.runFor(1500); await p.evaluate(() => render());
+    const btn = p.locator('[data-sim-moment]').first();
+    if (await btn.count()) {
+      const k = await btn.getAttribute('data-sim-moment');
+      await btn.click();
+      const r = await p.evaluate((k) => { const a = S.sim.live.answered.find((x) => x.k === k); return { a, inList: !!a && TR.simReminderList().some((x) => x.id === a.id) }; }, k);
+      check(r.a && !r.inList, 'answering a moment records it, and it is not reminded again', r);
+    } else check(false, 'a moment is open at 08:05 to answer');
+    await p.click('#rem-card [data-act="remindoff"]');
+    await p.waitForTimeout(200);
+    check(await p.evaluate(() => window.__cancel.length > 0) && /Turn on reminders/.test(await p.locator('#rem-card').innerText()), 'turning reminders off cancels them');
+    noErrors(p, 'live reminders');
+    await ctx.close();
+  }
+  /* The kitten live trial has phone reminders too (cats flag). */
+  {
+    const { ctx, p } = await mk({ native: true, flags: { sim2: true, cats: true }, save: Object.assign({}, SAVE, { species: 'cat', speciesSet: true }) });
+    await p.clock.install({ time: new Date('2026-12-14T09:00:00Z') });
+    await p.reload(); await p.waitForSelector('button[data-mode="live"]');
+    await p.click('button[data-mode="live"]'); await p.click('button[data-act="tstart"]');
+    await p.waitForSelector('#rem-card');
+    check(/kitten/.test(await p.locator('#rem-card').innerText()) && await p.locator('#rem-card [data-act="ics"]').count() === 0, 'kitten live trial: a Reminders card about the kitten (its calendar link stays in Today)');
+    await p.click('#rem-card [data-act="remindon"]');
+    await p.waitForFunction(() => window.__sched.length > 0);
+    const kn = await p.evaluate(() => window.__sched[0].notifications.map((n) => ({ id: n.id, title: n.title, exact: n.isExactNotification })));
+    check(kn.length > 5 && kn.every((n) => n.exact === false && n.id >= 41000 && n.id <= 41999 && /^Trial Run: /.test(n.title)), 'kitten live trial: reminders scheduled on the phone, inexact', kn.slice(0, 3));
+    noErrors(p, 'kitten reminders');
     await ctx.close();
   }
 
