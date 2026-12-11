@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<title>Email preferences – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Email preferences</h1>
+    <p class="lede">Choose which emails you get from Trial Run. You do not need to sign in: the link in our email is enough.</p>
+
+    <noscript><div class="alert">This page needs JavaScript. You can also reply to any email from us and ask to be unsubscribed.</div></noscript>
+
+    <section id="closed" class="card" hidden aria-labelledby="closed-h">
+      <h2 id="closed-h">Not available yet</h2>
+      <p>Email preferences are not switched on in this version. Reply to any email from us, or use the contact details in our <a href="privacy.html">privacy notice</a>, and we will change your choices by hand.</p>
+    </section>
+
+    <section id="bad" class="card" hidden aria-labelledby="bad-h">
+      <h2 id="bad-h">This link does not work</h2>
+      <p>Open the link from the bottom of one of our emails again. If it still does not work, reply to the email and we will unsubscribe you by hand.</p>
+    </section>
+
+    <section id="loading" class="card" hidden><p>Loading your choices…</p></section>
+
+    <!-- From an unsubscribe link: one button, nothing else to read. -->
+    <section id="quick" class="card" hidden tabindex="-1" aria-labelledby="quick-h">
+      <h2 id="quick-h"></h2>
+      <p id="quick-p"></p>
+      <button class="btn" type="button" id="quick-btn"></button>
+    </section>
+
+    <div id="status" class="ok" hidden role="status" tabindex="-1"></div>
+    <div id="fail" class="alert" hidden role="alert"></div>
+
+    <form id="prefs" class="card" hidden novalidate aria-labelledby="prefs-h">
+      <h2 id="prefs-h">Your choices</h2>
+      <p class="small">Emails about things you asked for, like confirming your email or your certificate, are not on this list: we only send them when you do something. Tick "Do not email me at all" to stop those too.</p>
+      <div class="field">
+        <label class="choice" for="reminders"><input type="checkbox" id="reminders" name="reminders"> Reminders: up to three short emails if I stop part-way through the course</label>
+      </div>
+      <div class="field">
+        <label class="choice" for="marketing"><input type="checkbox" id="marketing" name="marketing"> <span id="marketing-text"></span></label>
+      </div>
+      <div class="field">
+        <label class="choice" for="never"><input type="checkbox" id="never" name="never"> Do not email me at all</label>
+        <span class="hint">We keep a scrambled copy of your address (not the address itself) so that we never email it again.</span>
+      </div>
+      <button class="btn" type="submit" id="save">Save my choices</button>
+    </form>
+
+    <p class="small">How we use your email address: our <a href="privacy.html">privacy notice</a>.</p>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="join.html">Join the waitlist</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script>
+"use strict";
+(function () {
+  // The exact sentence shown next to the marketing box: the same as join.html and the app. Turning marketing on sends
+  // it to the email Worker, which stores it with the time as the record of consent.
+  var CONSENT = "Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.";
+  var QUICK = {
+    reminders: ["Turn off reminders", "We will stop the \"carry on\" reminder emails. Your progress stays saved.", "Turn off reminders", "Done. You will not get any more reminders."],
+    marketing: ["Stop news and offers", "We will stop sending you news, tips and offers.", "Unsubscribe", "Done. You are unsubscribed from news and offers."],
+    all: ["Stop reminders and news", "We will stop reminders and news. Emails about things you ask for, like your certificate, still come.", "Unsubscribe", "Done. You will not get reminders or news any more."],
+    never: ["Stop all emails", "We will not email this address again, about anything.", "Stop all emails", "Done. We will not email this address again."]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var c = window.TR_CONFIG || {};
+  var api = typeof c.emailUrl === "string" ? c.emailUrl.trim().replace(/\/+$/, "") : "";
+  var q = new URLSearchParams(location.search);
+  var token = (q.get("t") || "").trim().slice(0, 100), choice = q.get("c") || "";
+  // Keep the token out of the address bar, history and anything shared from this page.
+  if (token) { try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ } }
+  $("marketing-text").textContent = CONSENT;
+
+  if (!/^https:\/\/[^\s"<>]+$/.test(api) && !/^http:\/\/localhost(:\d+)?$/.test(api)) { $("closed").hidden = false; return; }
+  if (!/^[0-9a-f-]{36}\.[A-Za-z0-9_-]{10,60}$/.test(token)) { $("bad").hidden = false; return; }
+
+  function call(method, path, body) {
+    return fetch(api + path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "omit", cache: "no-store" })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { status: res.status, body: b }; }); });
+  }
+  var cur = {};
+  function show(p) {
+    cur = p || {};
+    $("reminders").checked = !!p.reminders; $("marketing").checked = !!p.marketing; $("never").checked = !!p.never;
+    $("prefs").hidden = false;
+  }
+  function done(msg) { var s = $("status"); s.textContent = msg; s.hidden = false; s.focus(); }
+  function fail(msg) { var f = $("fail"); f.textContent = msg; f.hidden = false; }
+  var NET = "We could not reach our server. Check your connection and try again, or reply to any email from us.";
+
+  $("loading").hidden = false;
+  call("GET", "/prefs?t=" + encodeURIComponent(token)).then(function (r) {
+    $("loading").hidden = true;
+    if (r.status === 400 || r.status === 404) { $("bad").hidden = false; return; }
+    if (r.status !== 200) { fail(NET); return; }
+    show(r.body);
+    var k = QUICK[choice === "invites" ? "never" : choice];
+    if (!k) return;
+    $("quick-h").textContent = k[0]; $("quick-p").textContent = k[1]; $("quick-btn").textContent = k[2];
+    $("quick").hidden = false; $("quick").focus();
+    $("quick-btn").addEventListener("click", function () {
+      var b = $("quick-btn"); b.disabled = true;
+      call("POST", "/unsubscribe", { t: token, c: choice === "invites" ? "never" : choice }).then(function (r2) {
+        if (r2.status !== 200) { b.disabled = false; fail(NET); return; }
+        $("quick").hidden = true; show(r2.body); done(k[3]);
+      }, function () { b.disabled = false; fail(NET); });
+    });
+  }, function () { $("loading").hidden = true; fail(NET); });
+
+  var busy = false;
+  $("prefs").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    busy = true; $("save").disabled = true; $("fail").hidden = true; $("status").hidden = true;
+    var never = $("never").checked;
+    var body = { t: token, never: never, reminders: never ? false : $("reminders").checked, marketing: never ? false : $("marketing").checked };
+    // Only send a new consent when marketing is being turned on; leaving it on keeps the original record.
+    if (body.marketing && cur.marketing) delete body.marketing;
+    else if (body.marketing) body.wording = CONSENT;
+    call("POST", "/prefs", body).then(function (r) {
+      if (r.status !== 200) { fail(NET); return; }
+      show(r.body);
+      done(r.body.never ? "Saved. We will not email this address again." : "Saved. Thank you.");
+    }, function () { fail(NET); }).finally(function () { busy = false; $("save").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

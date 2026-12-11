@@ -13,9 +13,10 @@ const DEFAULTS = {
   cats: false,           // the course for people about to get a cat
   locales: ["en"],       // languages people can choose; each needs www/content/<locale>/
   realtime: false,       // live household sync, instead of hand-over links
-  insurer: false,        // hand the prepared buyer record to an insurer
+  insurer: false,        // "Thinking about pet insurance?": neutral guide, then a partner offer only with explicit consent
   priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
   meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
+  emails: false,         // lifecycle emails: waitlist double opt-in, email preferences in Me, household invites by email
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

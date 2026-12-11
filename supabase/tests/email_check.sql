@@ -118,6 +118,13 @@ select test.expect_error(format('select public.queue_email(%L, %L)', 'certificat
 reset role;
 select test.ok((select count(*) from public.scheduled_sends where template = 'welcome') = 1, 'one welcome per account, however often it is asked for');
 select test.ok((select locale from public.scheduled_sends where template = 'welcome') = 'de', 'in the language they use');
+update auth.users set created_at = now() - interval '30 days' where id = :'C';
+set role authenticated;
+select test.as_user(:'C');
+select test.ok(not public.queue_email('welcome'), 'no welcome for an account made before emails were switched on');
+reset role;
+update auth.users set created_at = now() where id = :'C';
+select test.ok((select count(*) from public.scheduled_sends where template = 'welcome') = 1, '(nothing queued for it)');
 select test.ok((select count(*) from public.scheduled_sends where template = 'household_invite') = 1, 'one household invite per invite and address');
 select test.ok((select vars->>'inviter' from public.scheduled_sends where template = 'household_invite') = 'Ada', 'the inviter is named by first word only');
 update public.household_members set display_name = 'Visit evil.example now' where user_id = :'A';

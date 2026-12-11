@@ -190,6 +190,8 @@ begin
   if uid is null then raise exception 'not_signed_in'; end if;
 
   if p_template = 'welcome' then
+    -- Only for new accounts: people who signed up before emails were switched on are not welcomed months later.
+    if (select u.created_at from auth.users u where u.id = uid) < now() - interval '2 days' then return false; end if;
     insert into public.scheduled_sends (template, user_id, locale, dedupe_key, created_by)
       values ('welcome', uid, loc, 'welcome:' || uid, uid) on conflict (dedupe_key) do nothing;
     return true;

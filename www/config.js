@@ -26,6 +26,12 @@ window.TR_CONFIG = {
   // Optional: a Worker or Edge Function that checks the Cloudflare Turnstile token on support.html's "Report a concern" form
   // and then saves the report. Turnstile shows on that form only when both this and turnstileSiteKey are set.
   concernUrl: "",
+  // Emails (only used when flags.emails is on): the email Worker's address (worker/email), for the email preferences
+  // page and the Me screen. Provider keys live in the Worker.
+  emailUrl: "",
+  // Insurer hand-off (only used when flags.insurer is on): the insurer Worker's address (worker/insurer).
+  // Keep it off until the legal review in docs/insurer-handoff.md is done.
+  insurerUrl: "",
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
@@ -39,6 +45,7 @@ window.TR_CONFIG = {
     realtime: false,
     insurer: false,
     priceTest: false,
-    meetups: false
+    meetups: false,
+    emails: false
   }
 };

@@ -1,0 +1,19 @@
+{
+  "emails.me_title": "Emails",
+  "emails.me_lede": "Emails about things you do, like your certificate, always come. Choose the rest:",
+  "emails.loading": "Loading your email choices…",
+  "emails.failed": "We could not load your email choices just now. Try again later.",
+  "emails.never_note": "You asked us not to email you at all. Turn something on to start again.",
+  "emails.reminders": "Reminders: up to three short emails if I stop part-way through the course",
+  "emails.marketing_wording": "Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.",
+  "emails.saving": "Saving…",
+  "emails.saved": "Saved.",
+  "emails.save_failed": "We could not save that just now. Nothing changed. Try again later.",
+  "emails.invite_label": "Or email the link to them",
+  "emails.invite_button": "Email the invite",
+  "emails.invite_note": "We use this address only to send this one invite, then delete it.",
+  "emails.invite_bad_email": "That email address does not look right.",
+  "emails.invite_sending": "Sending…",
+  "emails.invite_sent": "Done. The invite is on its way.",
+  "emails.invite_failed": "We could not send the invite just now. You can still copy the link above."
+}

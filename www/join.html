@@ -32,6 +32,14 @@
       <a class="btn" href="./">Try the course</a>
     </section>
 
+    <!-- Double opt-in (only with flags.emails): the link in the confirmation email opens join.html?confirm=TOKEN.
+         Confirming takes a button press, so a mail scanner that opens the link confirms nothing. -->
+    <section id="confirm" class="card" hidden tabindex="-1" aria-labelledby="confirm-h">
+      <h2 id="confirm-h">Confirm your email</h2>
+      <p id="confirm-msg">Press the button to confirm your place on the Trial Run waitlist.</p>
+      <button class="btn" type="button" id="confirm-btn">Confirm my email</button>
+    </section>
+
     <section id="done" class="card ok" hidden tabindex="-1" aria-labelledby="done-h">
       <h2 id="done-h">You are on the list</h2>
       <p id="done-msg"></p>
@@ -117,6 +125,8 @@
   var CONSENT = "Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.";
   var PLANS = { next_month: 1, "1_3_months": 1, "3_12_months": 1, exploring: 1 };
   var cfg = TRPages.config();
+  // Lifecycle emails (www/config.js flags.emails): double opt-in for the waitlist. Off: this page works as before.
+  var EMAILS = !!(window.TR_CONFIG && window.TR_CONFIG.flags && window.TR_CONFIG.flags.emails === true);
   var $ = function (id) { return document.getElementById(id); };
   var form = $("join"), btn = $("submit");
   var tsToken = "", tsWidget = null;
@@ -130,7 +140,36 @@
   });
 
   if (!cfg.ready) { $("closed").hidden = false; return; }
-  form.hidden = false;
+
+  // join.html?confirm=TOKEN, from the confirmation email.
+  var confirmToken = EMAILS ? (new URLSearchParams(location.search).get("confirm") || "").trim() : "";
+  if (confirmToken) {
+    // Take the token out of the address bar (and so out of history, screenshots and shared links).
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
+    var cBox = $("confirm"), cBtn = $("confirm-btn"), cMsg = $("confirm-msg");
+    cBox.hidden = false; cBox.focus();
+    cBtn.addEventListener("click", function () {
+      cBtn.disabled = true; cBtn.textContent = "Confirming…";
+      TRPages.supabasePost(cfg, "/rest/v1/rpc/confirm_waitlist", { p_token: confirmToken.slice(0, 100) }).then(function (res) {
+        return res.ok ? res.json() : Promise.reject(res.status);
+      }).then(function (ok) {
+        if (ok === true) {
+          $("confirm-h").textContent = "Thank you, you are confirmed";
+          cMsg.textContent = "Your place on the waitlist is confirmed. We will email you when Trial Run opens.";
+          cBtn.hidden = true;
+        } else {
+          $("confirm-h").textContent = "That link has run out";
+          cMsg.textContent = "Confirmation links work for 7 days. Join again below and we will send you a new one.";
+          cBtn.hidden = true; form.hidden = false;
+        }
+      }).catch(function () {
+        cMsg.textContent = "We could not reach our server. Check your connection and try again.";
+        cBtn.disabled = false; cBtn.textContent = "Confirm my email";
+      });
+    });
+  } else {
+    form.hidden = false;
+  }
 
   // Cloudflare Turnstile, only when a site key is set.
   if (cfg.turnstileSiteKey) {
@@ -225,7 +264,9 @@
       // The table allows duplicate emails, so 409 should not happen. If a unique rule is ever added, treat 409 as success so the form does not reveal who has signed up.
       if (res.ok || res.status === 409) {
         form.hidden = true; $("summary").hidden = true;
-        $("done-msg").textContent = "Thanks, " + v.first_name + ". We will email " + v.email + " when Trial Run opens" + (v.marketing ? ", and now and then with news and tips." : ".");
+        $("done-msg").textContent = EMAILS
+          ? "Thanks, " + v.first_name + ". We have sent an email to " + v.email + ". Press the button in it to confirm your place: we will not email you again until you do."
+          : "Thanks, " + v.first_name + ". We will email " + v.email + " when Trial Run opens" + (v.marketing ? ", and now and then with news and tips." : ".");
         $("done").hidden = false; $("done").focus();
         return;
       }

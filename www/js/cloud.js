@@ -258,6 +258,7 @@
     var after = currentUser ? currentUser.id : null;
     if (before && before !== after) dropPending();   // never upload one person's progress into another's account
     if (before !== after) notify(event || (after ? "SIGNED_IN" : "SIGNED_OUT"));
+    if (after && before !== after && event === "SIGNED_IN") queueEmail("welcome");   // emails flag only; once per account
   }
 
   function dropPending() {
@@ -627,6 +628,7 @@
     if (!first) return fail("name_required");
     var res = await client.rpc("issue_certificate", { p_first_name: first, p_nation: clip(details.nation, 20), p_parts: details.parts || {} });
     if (res && res.error) return fail(classify(res.error));
+    queueEmail("certificate", res.data);   // emails flag only: "your certificate", with the check link
     return { ok: true, code: res.data, link: siteFolder() + "verify.html?code=" + encodeURIComponent(res.data) };
   }, { user: true });
 
@@ -926,6 +928,7 @@
     if (res && res.error) return fail(classify(res.error));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     if (!row.code) return fail("unknown");
+    if (email) queueEmail("partner_invite", row.code);   // emails flag only; the database checks the email consent again
     return { ok: true, code: row.code, expires_at: row.expires_at, link: partnerLink(row.code) };
   }, { user: true });
 
@@ -1081,6 +1084,37 @@
     return session && session.access_token ? { ok: true, token: session.access_token } : fail("signed_out");
   }, { user: true, network: false });
 
+  /* ---------- Emails (only with flags.emails in config.js) ---------- */
+  // Asks the database to queue a lifecycle email (queue_email in supabase/migrations/0006_email.sql). The email
+  // Worker sends it later, after checking preferences and the suppression list. Fire and forget: it never delays or
+  // fails the action that asked for it. Resolves to true when queued.
+  function emailsOn() { return !!(cfg.flags && cfg.flags.emails === true); }
+  function emailLocale() {
+    try {
+      var d = JSON.parse(read("trialrun.v1") || "null"), l = d && d.locale;
+      return typeof l === "string" && /^[a-z]{2}(-[a-z]{2})?$/.test(l) ? l : "en";
+    } catch (e) { return "en"; }
+  }
+  function queueEmail(template, ref, to) {
+    if (!emailsOn() || !client || !currentUser) return Promise.resolve(false);
+    try {
+      return Promise.resolve(client.rpc("queue_email", { p_template: template, p_ref: ref || null, p_to: to || null, p_locale: emailLocale() }))
+        .then(function (r) { return !!(r && !r.error && r.data === true); }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  // Emails a household invite code to someone (the owner typed their address). Resolves to { ok } or an error,
+  // e.g. invalid_email, invite_used, too_many_invites. The address is kept only until the email is sent.
+  var emailHouseholdInvite = guarded(async function (code, email) {
+    if (!emailsOn()) return fail("disabled");
+    var c = normaliseCode(code), to = clip(email, 254);
+    if (c.length < 6) return fail("invite_invalid");
+    if (!validEmail(to)) return fail("invalid_email");
+    var res = await client.rpc("queue_email", { p_template: "household_invite", p_ref: c, p_to: to, p_locale: emailLocale() });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true };
+  }, { user: true });
+
   /* ---------- Upload waiting progress at the right moments ---------- */
   if (enabled && typeof window.addEventListener === "function") {
     window.addEventListener("online", function () { if (pending) flushPush(); });
@@ -1125,6 +1159,7 @@
     listEntitlements: listEntitlements,
     householdPass: householdPass,
     accessToken: accessToken,
+    emailHouseholdInvite: emailHouseholdInvite,
     CONDUCT_VERSION: CONDUCT_VERSION,
     REPORT_REASONS: REASONS.slice(),
     // Partner portal
