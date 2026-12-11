@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.example.trialrun"],
+        "components": [
+          { "/": "/verify.html", "?": { "code": "*" }, "comment": "Certificate check" },
+          { "/": "/", "#": "partner=*", "comment": "Partner invitation" },
+          { "/": "/", "#": "invite=*", "comment": "Household invitation" },
+          { "/": "/", "#": "take=*", "comment": "Hand-over link" },
+          { "/": "/index.html", "#": "partner=*", "comment": "Partner invitation" },
+          { "/": "/index.html", "#": "invite=*", "comment": "Household invitation" },
+          { "/": "/index.html", "#": "take=*", "comment": "Hand-over link" }
+        ]
+      }
+    ]
+  }
+}
