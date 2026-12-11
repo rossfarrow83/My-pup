@@ -80,10 +80,25 @@ Turning `SENDING` back to `"off"` stops all sending at once; anything waiting ex
 | `GET/POST /prefs`, `POST /unsubscribe` | email-preferences.html | Read and change choices with the link's token |
 | `GET/POST /me/prefs` | the app's Me screen | The same, signed in (Supabase access token) |
 | `POST /webhooks/resend`, `/webhooks/postmark` | provider | Bounces, complaints, deliveries |
+| `POST /review/sign-in` | the app (`reviewerDemo` flag) | The App Review demo account: fixed code, then a one-time Supabase token hash (`src/store.ts`) |
+| `POST /forms/waitlist` | join.html (`waitlistUrl` + Turnstile) | Checks the Turnstile token, then saves the waitlist row |
+| `POST /forms/concern` | support.html (`concernUrl` + Turnstile) | Checks the Turnstile token, then calls `submit_concern()` |
 | `GET /health` | anyone | `{ok, sending, provider}` |
 
 `c` is `reminders`, `marketing`, `all` or `never` (never: the address goes on the suppression list as
 "do not contact"; invite emails use this, since the person has no account).
+
+### Store readiness (none of these sends an email)
+
+- **Moderator alerts.** `supabase/migrations/0010_moderator_alerts.sql` queues a `moderator_alert` (category `staff`) for
+  every new meet-up, person, concern or AI answer report. The row has no address: the Worker sends it to
+  `MODERATOR_EMAIL`, and skips it (`no_address`) while that is empty. It holds counts and a link to the admin console,
+  never report text, names or addresses.
+- **Demo sign-in.** Off unless `REVIEW_DEMO = "on"` and the secrets `REVIEW_DEMO_EMAIL` and `REVIEW_DEMO_CODE` (8 to 10
+  digits) are set. See `docs/store-review.md` for the whole set-up and the App Review notes.
+- **Turnstile.** `/forms/*` are off until `TURNSTILE_SECRET` is set; `/forms/concern` also needs `SUPABASE_ANON_KEY`.
+  The token is checked with Cloudflare (no IP address is sent) and must be for the right form (`action`), and for one
+  of `TURNSTILE_HOSTNAMES` when that is set.
 
 ## Wording
 
@@ -99,4 +114,5 @@ npm run auth-templates   # rebuilds auth-templates/*.html for Supabase
 ## Tests
 
 `npm test` (vitest, no network, no keys) and `npm run typecheck`. The SQL side has its own checks in
-`supabase/tests/email_check.sql` (run by `supabase/tests/run.sh`).
+`supabase/tests/email_check.sql` and, for the moderator alert, `supabase/tests/store_check.sql` (both run by
+`supabase/tests/run.sh`). `test/store.test.ts` covers the store readiness routes.

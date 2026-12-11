@@ -5,7 +5,8 @@ import { templatesUpToDate } from "./fsutil.mjs";
 const ALL_VARS = {
   name: "Rosie", puppy: "Biscuit", inviter: "Sam", org: "Happy Paws Rescue", siteUrl: "https://example.org/",
   confirmUrl: "https://example.org/join.html?confirm=abc", checkUrl: "https://example.org/verify.html?code=TR-1",
-  inviteUrl: "https://example.org/#invite=XYZ", code: "TR-1", pass: "Learner pass", amount: "£9", date: "1 May 2027", ref: "R1"
+  inviteUrl: "https://example.org/#invite=XYZ", code: "TR-1", pass: "Learner pass", amount: "£9", date: "1 May 2027", ref: "R1",
+  adminUrl: "https://example.org/admin/", count: "3", meetup: "1", person: "0", concern: "1", ai_answer: "1"
 };
 const links = { unsubscribe: "https://w.example.org/u/tok?c=reminders", preferences: "https://example.org/email-preferences.html?t=tok", privacy: "https://example.org/privacy.html" };
 const company = { name: "Trial Run Ltd", address: "1 High Street, Leeds" };

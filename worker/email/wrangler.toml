@@ -6,6 +6,10 @@
 #   npx wrangler secret put RESEND_WEBHOOK_SECRET       (whsec_..., from the Resend webhook)
 #   npx wrangler secret put POSTMARK_SERVER_TOKEN       (with EMAIL_PROVIDER = "postmark")
 #   npx wrangler secret put POSTMARK_WEBHOOK_AUTH       ("user:password" used in the Postmark webhook URL)
+# Store readiness (src/store.ts, docs/store-review.md), only when used:
+#   npx wrangler secret put REVIEW_DEMO_EMAIL           (the App Review demo account's address)
+#   npx wrangler secret put REVIEW_DEMO_CODE            (its fixed code: 8 to 10 random digits)
+#   npx wrangler secret put TURNSTILE_SECRET            (the Cloudflare Turnstile widget's secret key)
 name = "trial-run-email"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
@@ -36,10 +40,14 @@ COMPANY_ADDRESS = ""
 # The app's public address, ending in a slash (links in emails), and this Worker's own address (unsubscribe links).
 SITE_URL = "https://rossfarrow83.github.io/My-pup/"
 WORKER_URL = ""
-# Browser origins allowed to use /prefs, /unsubscribe and /me/prefs (comma-separated, no trailing slash).
+# Browser origins allowed to use /prefs, /unsubscribe, /me/prefs, /review/sign-in and /forms/* (comma-separated, no
+# trailing slash). For the App Review demo sign-in from the native apps, add capacitor://localhost (iOS) and
+# https://localhost (Android) while REVIEW_DEMO is on.
 ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
 # The Supabase project address (public). The service role key is a secret, above.
 SUPABASE_URL = ""
+# The Supabase public (anon) key, the same as in www/config.js. Used only by /forms/concern (submit_concern).
+SUPABASE_ANON_KEY = ""
 # "on" sends the three "carry on" reminders only to people with marketing consent. Off means they go to everyone
 # who signed up and has not turned reminders off. Ask the lawyer (docs/emails.md, "Reminders and PECR").
 REMINDERS_NEED_CONSENT = "off"
@@ -48,3 +56,16 @@ PASS_RECEIPTS = "off"
 # Postmark message streams: transactional, and the broadcast stream for marketing.
 POSTMARK_STREAM = "outbound"
 POSTMARK_BROADCAST_STREAM = "broadcast"
+# Moderator alerts (supabase/migrations/0010_moderator_alerts.sql): who gets the "new reports to check" email. Use a
+# role address (for example moderation@ on your domain), not a personal one. Empty: alerts are skipped.
+MODERATOR_EMAIL = ""
+# The App Review demo sign-in (/review/sign-in). "on" only while a version is in review; back to "off" afterwards.
+REVIEW_DEMO = "off"
+# Optional: the hostnames a Turnstile token must come from (comma-separated), for /forms/waitlist and /forms/concern.
+TURNSTILE_HOSTNAMES = ""
+
+# Optional: limit tries at the demo sign-in (Cloudflare Workers rate limiting). Uncomment and pick any namespace_id.
+# [[ratelimits]]
+# name = "REVIEW_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 10, period = 60 }

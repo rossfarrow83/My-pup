@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent to our own moderator (the email Worker's MODERATOR_EMAIL setting), never to a user, when a meet-up, a person, a concern or an AI answer is reported (supabase/migrations/0010_moderator_alerts.sql). It holds no report text, names or addresses: those stay in the admin console.",
+  "category": "staff",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: new reports to check ({count})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Please look at them within 24 hours.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "New reports are waiting",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "New since the last alert: {count}. Meet-ups: {meetup}. People: {person}. Concerns from the support page: {concern}. AI answers: {ai_answer}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Open the admin console to read them and decide what to do. Our target is to respond within 24 hours.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Open the admin console",
+      "url": "{adminUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "This email has no details of the reports on purpose. Sign in to the console to see them.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

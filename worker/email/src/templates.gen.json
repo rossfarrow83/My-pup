@@ -876,6 +876,11 @@
       "text": "Someone asked us to send you this one email. We have not added you to any mailing list."
      },
      {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "You are getting this because you are a moderator for {brand}. Who gets these is set in the email Worker (MODERATOR_EMAIL)."
+     },
+     {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders"
@@ -904,6 +909,47 @@
       "id": "privacy",
       "kind": "text",
       "text": "Privacy notice"
+     }
+    ]
+   },
+   "moderator_alert": {
+    "category": "staff",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: new reports to check ({count})"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Please look at them within 24 hours."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "New reports are waiting"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "New since the last alert: {count}. Meet-ups: {meetup}. People: {person}. Concerns from the support page: {concern}. AI answers: {ai_answer}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Open the admin console to read them and decide what to do. Our target is to respond within 24 hours."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Open the admin console",
+      "url": "{adminUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "This email has no details of the reports on purpose. Sign in to the console to see them."
      }
     ]
    },

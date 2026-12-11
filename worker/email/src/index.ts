@@ -17,6 +17,10 @@
    From the provider:
      POST /webhooks/resend     Svix signature checked
      POST /webhooks/postmark   HTTP basic auth checked
+   From the app and the website (store readiness, src/store.ts; browser origins in ALLOWED_ORIGINS only):
+     POST /review/sign-in {email, code}                    the App Review demo account (REVIEW_DEMO = "on")
+     POST /forms/waitlist {..., turnstile_token}           join.html, checked with Turnstile, then saved
+     POST /forms/concern  {..., turnstile_token}           support.html, checked with Turnstile, then submit_concern()
    GET /health
 
    Nothing is sent unless SENDING = "on" and EMAIL_PROVIDER names a provider whose key is set. Logs never hold
@@ -28,8 +32,9 @@ import { planReminders, type Candidate } from "./plan";
 import { render, isTemplate, CATEGORY } from "./render";
 import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
+import { concernForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
 
-export interface Env {
+export interface Env extends StoreEnv {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
   SUPABASE_SERVICE_ROLE_KEY: string;
   /** Secret. Signs the tokens in unsubscribe and preference links. A long random string; changing it breaks old links. */
@@ -57,11 +62,14 @@ export interface Env {
   SENDING?: string;
   REMINDERS_NEED_CONSENT?: string;
   PASS_RECEIPTS?: string;
+  /** The moderator's address for moderator alerts (supabase/migrations/0010_moderator_alerts.sql). Empty: no alerts. */
+  MODERATOR_EMAIL?: string;
 }
 
 export interface Deps { fetch: Fetch; now: () => Date; provider?: EmailProvider }
 
 export const MAX_BODY = 4 * 1024;
+export const MAX_FORM_BODY = 8 * 1024;
 export const MAX_WEBHOOK_BODY = 256 * 1024;
 export const BATCH = 25;
 
@@ -169,6 +177,7 @@ async function applyHook(d: Db, e: HookEvent): Promise<void> {
 
 /* ---------- Sending ---------- */
 
+const validAddress = (a?: string) => { const v = (a || "").trim(); return /^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(v) && v.length <= 254 ? v : null; };
 const configured = (env: Env) => !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 const sendingOn = (env: Env) => env.SENDING === "on" && configured(env) && !!env.EMAIL_FROM && !!env.SITE_URL;
 
@@ -185,6 +194,10 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     if (row.template === "certificate") vars.checkUrl = site + "verify.html?code=" + encodeURIComponent(row.ref);
     if (row.template === "household_invite") vars.inviteUrl = site + "#invite=" + encodeURIComponent(row.ref);
     if (row.template === "partner_invite") vars.inviteUrl = site + "#partner=" + encodeURIComponent(row.ref);
+  }
+  if (row.template === "moderator_alert") {
+    vars.adminUrl = site + "admin/";
+    for (const k of ["count", "meetup", "person", "concern", "ai_answer"]) vars[k] = /^\d{1,6}$/.test(String(vars[k] ?? "")) ? String(vars[k]) : "0";
   }
   const token = row.pref_id && env.UNSUBSCRIBE_SECRET ? await signPref(env.UNSUBSCRIBE_SECRET, row.pref_id) : null;
   const choice = UNSUB_CHOICE[row.category];
@@ -213,7 +226,9 @@ export async function sendDue(env: Env, deps: Deps): Promise<SendReport> {
   const provider = deps.provider || pickProvider(env, deps.fetch);
   const rows = ((await rpc(d, "email_claim_due", { p_limit: BATCH })) || []) as Claimed[];
   r.claimed = rows.length;
-  for (const row of rows) {
+  for (const claimed of rows) {
+    /* The moderator alert has no address in the database: it goes to MODERATOR_EMAIL (skipped when that is empty). */
+    const row: Claimed = claimed.template === "moderator_alert" ? { ...claimed, email: validAddress(env.MODERATOR_EMAIL), email_hash: null } : claimed;
     const mark = (p_status: string, p_reason?: string, p_provider_id?: string) =>
       rpc(d, "email_mark", { p_id: row.id, p_status, p_provider: provider.name, p_provider_id: p_provider_id ?? null, p_reason: p_reason ?? null });
     try {
@@ -304,6 +319,17 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
       if (!p) return json({ ok: true }, 200);   // already erased: nothing left to unsubscribe
       await unsubscribe(d, p, c, "one_click");
       return json({ ok: true }, 200);
+    }
+
+    /* Store readiness (src/store.ts): the App Review demo sign-in and the Turnstile-checked forms. */
+    const store: Record<string, typeof reviewSignIn> = { "/review/sign-in": reviewSignIn, "/forms/waitlist": waitlistForm, "/forms/concern": concernForm };
+    if (store[path]) {
+      if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
+      if (!allowed) return json({ error: "origin" }, 403, h);
+      if (req.method !== "POST") return json({ error: "method" }, 405, { ...h, Allow: "POST, OPTIONS" });
+      const b = await readJson(req, MAX_FORM_BODY); if (!b) return json({ error: "bad_json" }, 400, h);
+      const r = await store[path](b, env, deps.fetch);
+      return json(r.body, r.status, h);
     }
 
     const routes: Record<string, string[]> = { "/prefs": ["GET", "POST"], "/unsubscribe": ["POST"], "/me/prefs": ["GET", "POST"] };

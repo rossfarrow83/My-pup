@@ -7,7 +7,8 @@
               confirm this under PECR, see docs/emails.md) and stop once the person has passed. With
               REMINDERS_NEED_CONSENT = "on" they also need marketing consent.
    marketing  "your puppy misses you". Only with recorded marketing consent, never after passing.
-   invite     an email to someone who is not a user, asked for by a household owner or a partner. Sent once. */
+   invite     an email to someone who is not a user, asked for by a household owner or a partner. Sent once.
+   staff      to our own moderator (MODERATOR_EMAIL), never to a user: the moderator alert. Sent when an address is set. */
 import type { Category, Template } from "./render";
 
 export interface Claimed {
@@ -56,6 +57,8 @@ export function decide(row: Claimed, env: PolicyEnv): Decision {
       return { send: true };
     case "invite":
       if (!row.ref) return { send: false, reason: "no_invite" };
+      return { send: true };
+    case "staff":
       return { send: true };
     default:
       return { send: false, reason: "unknown_category" };

@@ -76,6 +76,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "You are getting this because you are a moderator for {brand}. Who gets these is set in the email Worker (MODERATOR_EMAIL).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders",

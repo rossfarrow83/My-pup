@@ -10,15 +10,16 @@
    layout tables, no images (so nothing is lost with images off), a dark-mode style, and a plain-text part. */
 import GEN from "./templates.gen.json";
 
-export type Category = "service" | "reminders" | "marketing" | "invite" | "auth";
-export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite"] as const;
+export type Category = "service" | "reminders" | "marketing" | "invite" | "staff" | "auth";
+export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert"] as const;
 export type Template = (typeof TEMPLATES)[number];
 /** Must match public.email_category() in supabase/migrations/0006_email.sql. */
 export const CATEGORY: Record<Template, Category> = {
   waitlist_confirm: "service", welcome: "service", pass_receipt: "service", certificate: "service",
   stalled_1: "reminders", stalled_2: "reminders", stalled_3: "reminders",
   reengage: "marketing",
-  household_invite: "invite", partner_invite: "invite"
+  household_invite: "invite", partner_invite: "invite",
+  moderator_alert: "staff"
 };
 export const isTemplate = (v: unknown): v is Template => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
 
