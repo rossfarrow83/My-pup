@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- Scripts only from this site; no inline script. Names are read from Supabase (connect-src https:). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The people who backed Trial Run on Kickstarter.">
+<title>Our supporters – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<!-- The Kickstarter supporters page (the backers flag; docs/backers.md). noindex until launch. Names come from the
+     backer_supporters view (supabase/migrations/0019_backers.sql): only names an admin approved, never emails, tiers
+     or amounts. With no backend, or the flag off, it says names appear after the campaign. Script: js/supporters.js. -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Our supporters</h1>
+    <p class="lede">Trial Run exists because these people backed it on Kickstarter. Thank you.</p>
+    <p class="small">Backers choose whether their name appears here, and we check every name before it does. Backed us and want yours added, changed or taken off? Do it in the app (Me, then Kickstarter backers), or contact us using the details in our <a href="privacy.html">privacy notice</a>.</p>
+
+    <noscript><div class="alert">This page needs JavaScript to show the names.</div></noscript>
+
+    <p id="status" class="small" role="status" aria-live="polite">Loading the names…</p>
+
+    <section id="later" class="card" hidden aria-labelledby="later-h">
+      <h2 id="later-h">Names appear here after the campaign</h2>
+      <p>Once the Kickstarter campaign is over and backers have chosen how their names should appear, you will find them here.</p>
+    </section>
+
+    <div id="fail" class="alert" hidden role="alert">We could not load the names just now. Please try again later.</div>
+
+    <section id="g-founding" class="card" hidden aria-labelledby="g-founding-h">
+      <h2 id="g-founding-h">Founding households</h2>
+      <ul class="names"></ul>
+    </section>
+    <section id="g-sponsor" class="card" hidden aria-labelledby="g-sponsor-h">
+      <h2 id="g-sponsor-h">Rescue sponsors</h2>
+      <p class="small">Each gave a year of Trial Run's partner tools to a UK rescue of their choice.</p>
+      <ul class="names"></ul>
+    </section>
+    <section id="g-thanks" class="card" hidden aria-labelledby="g-thanks-h">
+      <h2 id="g-thanks-h">Thank-you backers</h2>
+      <ul class="names"></ul>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/supporters.js"></script>
+</body>
+</html>

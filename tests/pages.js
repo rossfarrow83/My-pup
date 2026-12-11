@@ -19,7 +19,7 @@ const EMPTY = { supabaseUrl: '', supabaseAnonKey: '', askUrl: '', turnstileSiteK
 const FAKE = { ...EMPTY, supabaseUrl: SB, supabaseAnonKey: KEY, siteUrl: 'https://example.org/' };
 const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html'];
+const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html'];
 // The email Worker's /forms/waitlist in the tests (config.js waitlistUrl). Stubbed with stubs.worker.
 const WL = 'https://email.example.workers.dev/forms/waitlist';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, authorization, content-type, prefer', 'access-control-allow-methods': 'POST, OPTIONS' };
@@ -455,6 +455,7 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     assert.ok(r.imgs.length === 4 && r.imgs.every((n) => n > 40), 'four images, each with a real description: ' + r.imgs);
     assert.ok(r.levels.every((l, i) => i === 0 || l <= r.levels[i - 1] + 1), 'no skipped heading levels: ' + r.levels);
     assert.ok(r.foot.includes('privacy.html') && r.foot.includes('terms.html'), 'footer links to privacy and terms');
+    assert.ok(r.foot.includes('supporters.html'), 'footer links to the supporters page (supporters.html, the backers flag; tests/backers.js)');
     await ctx.close();
   });
 

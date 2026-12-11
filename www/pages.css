@@ -93,3 +93,6 @@ form.card fieldset .choice + .choice { margin-top: 0; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .btn.danger { background: var(--red); border-color: var(--red); color: var(--surface); }
 textarea { resize: vertical; min-height: 120px; }
+/* supporters.html */
+.names { list-style: none; padding: 0; margin: 0; columns: 2 14em; column-gap: 20px; }
+.names li { break-inside: avoid; padding: 4px 0; overflow-wrap: anywhere; }
