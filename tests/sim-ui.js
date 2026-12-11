@@ -114,8 +114,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(/garden/i.test(await line(p)), 'Take outside: the change line says what happened', await line(p));
     await wait(p, 200);
     await shot(p, '03-play-garden');
-    /* Run the held clock on until the day's first decision card (the same minute on every run) and answer it. */
-    for (let i = 0; i < 240 && !(await p.locator('#sim-card').count()); i++) await wait(p, 500);
+    /* Run the held clock on until the day's first decision card and answer it. When it comes varies from run to run
+       (anywhere from a few sim minutes to a couple of hours in), so allow up to six held-clock minutes. */
+    let cardWaits = 0;
+    for (; cardWaits < 720 && !(await p.locator('#sim-card').count()); cardWaits++) await wait(p, 500);
+    console.log('first decision card after', cardWaits, 'half-second steps, at sim minute', await p.evaluate(() => TR.sim().s.t));
     check(await p.locator('#sim-card').count() === 1, 'a decision card comes up during the day', await p.evaluate(() => TR.sim().s.t));
     if (await p.locator('#sim-card').count()) { await p.locator('#sim-card [data-sim-opt]').first().click(); await shot(p, '05b-decision-card'); await clearCard(p); }
     /* Run on (held clock) until the everyday buttons are back: the answer, a toilet moment or a game can take them off for a while. */
