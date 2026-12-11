@@ -2,9 +2,13 @@
    www/config.js); each needs www/content/<locale>/. Changing it saves S.locale and reloads, because content and
    wording are loaded once at start-up (core/content.js). */
 import { FLAGS } from "../core/flags.js";
-import { LOCALE, t } from "../core/i18n.js";
-import { onChange } from "../core/registry.js";
+import { LOCALE, setPlace, t } from "../core/i18n.js";
+import { onBeforeRender, onChange } from "../core/registry.js";
 import { S, save } from "../core/state.js";
+
+/* Numbers, dates and money follow where the person lives (de-AT in Austria, de-CH and CHF in Swiss cantons),
+   checked on every render because the place can change in Settings. */
+onBeforeRender(() => setPlace(S.nation), 5);
 
 const nameOf = (id) => { try { return new Intl.DisplayNames([id], { type: "language" }).of(id) || id; } catch (e) { return id; } };
 

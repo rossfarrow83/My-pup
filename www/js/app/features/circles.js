@@ -1,7 +1,7 @@
 /* Puppy prep circles (meet-ups). Only with the meetups flag on (www/config.js); finding and joining also need accounts. */
 import { onContent } from "../core/content.js";
 import { flag } from "../core/flags.js";
-import { t } from "../core/i18n.js";
+import { formatDateTime, t } from "../core/i18n.js";
 import { onAfterRender, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -49,7 +49,7 @@ export function meetupsHtml() {
     ${comm.create ? createHtml() : ""}${comm.report ? reportHtml() : ""}${commMsg()}
     ${list === null ? `<p class="small">${t("circles.loading_meet_ups")}</p>` : list.length ? `<ul class="meetups">${list.map(meetupHtml).join("")}</ul>` : `<p class="small" id="no-meetups">${t("circles.no_meet_ups_near_yet", { area: esc(S.local.area) })}</p>`}</div>`;
 }
-export const whenText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+export const whenText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : formatDateTime(d.getTime(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
 export function meetupHtml(m) {
   const off = m.status !== "open", full = m.going >= m.max_people;
   const people = m.joined && m.attendees ? `<ul class="people">${m.attendees.map((a) => `<li><span class="grow">${esc(a.first_name)}${a.organiser ? t("circles.organiser") : ""}${a.me ? t("circles.you") : ""}</span>${a.me ? "" : `<button class="linkbtn" data-mt="reportuser" data-id="${esc(m.id)}" data-att="${esc(a.id)}">${t("circles.report")}</button><button class="linkbtn" data-mt="block" data-id="${esc(m.id)}" data-att="${esc(a.id)}">${t("circles.block")}</button>`}</li>`).join("")}</ul>`

@@ -1,7 +1,7 @@
 /* Your prepared buyer record (the Pass screen) and the handover checklist. */
 import { money } from "../core/format.js";
 import { flag } from "../core/flags.js";
-import { t } from "../core/i18n.js";
+import { formatDate, t } from "../core/i18n.js";
 import { onInput, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -23,7 +23,7 @@ export function vPass() {
   if (ready && !S.code) { S.code = "TR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); S.passDate = Date.now(); save(); }
   const { spent, care } = trialTotals();
   const prof = S.match.done ? `<dt>${t("certificate.alone_on_weekdays")}</dt><dd>${QUESTIONS[0].opts[a.alone]}</dd><dt>${t("certificate.daily_exercise")}</dt><dd>${QUESTIONS[1].opts[a.ex]}</dd><dt>${t("certificate.home")}</dt><dd>${QUESTIONS[2].opts[a.home]}</dd><dt>${t("certificate.monthly_budget")}</dt><dd>${QUESTIONS[4].opts[a.budget]}</dd><dt>${t("certificate.experience")}</dt><dd>${a.exp ? t("certificate.has_had_a_dog_before") : t("certificate.first_dog")}</dd>` : `<dt>${t("certificate.buyer_profile")}</dt><dd>${t("certificate.answer_the_breed_questions_to")}</dd>`;
-  const date = new Date(S.passDate || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const date = formatDate(S.passDate || Date.now(), { day: "numeric", month: "long", year: "numeric" });
   const allSteps = GEN_STEPS.map(([k, l]) => ["g:" + k, l]).concat((J.steps || []).map(([k, l]) => [J.id + ":" + k, l]));
   const ticks = allSteps.filter(([k]) => S.jsteps[k]).length;
   const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;

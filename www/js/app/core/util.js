@@ -1,5 +1,5 @@
 /* Small helpers with no app state: dates, shuffling, base64, analytics events. */
-import { t } from "./i18n.js";
+import { formatDate, t } from "./i18n.js";
 export const track = (name, props) => { try { window.TRTelemetry && TRTelemetry.track(name, props); } catch (e) { /* analytics must never break the app */ } };
 export const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -19,7 +19,7 @@ export const unb64u = (str) => { const s = atob(str.replace(/-/g, "+").replace(/
 export const MIN = 60000;
 export const HOUR = 3600000;
 export const hm = (ms) => { const d = new Date(ms); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); };
-export const longDate = (ms) => new Date(ms).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+export const longDate = (ms) => formatDate(ms, { weekday: "long", day: "numeric", month: "long" });
 export const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60; return h ? t("util.h_min", { h, mi: pad2(mi) }) : mi ? t("util.min_s", { mi, se: pad2(se) }) : se + " s"; };
 export const fmtDur = (s) => { s = Math.round(+s || 0); return Math.floor(s / 60) + ":" + pad2(s % 60); };
 export const addDays = (ymdStr, n) => { const [y, m, d] = ymdStr.split("-").map(Number); return ymd(new Date(y, m - 1, d + n)); };
