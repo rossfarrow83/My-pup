@@ -1,0 +1,130 @@
+# Security review (December 2026)
+
+A review of the database (migrations 0001 to 0011), the five Cloudflare Workers (ask, payments, email, insurer,
+push), the web app and its admin and partner pages, the dependencies and the GitHub Actions workflows. Fixes are on
+branch `feat/security`: migration `0012_security.sql`, Worker changes with vitest tests, a cleaner for untrusted
+trials in the app, a Content-Security-Policy, and three new checks:
+
+- `supabase/tests/security_check.sql` (run by `supabase/tests/run.sh`, on a database with Supabase's default
+  privileges from `supabase/tests/supabase-defaults.sql`, so a forgotten `revoke` shows up as it would on a real
+  project);
+- `tests/security.js` (Playwright: hostile hand-over links and live snapshots, and the CSP);
+- new cases in each Worker's vitest suite.
+
+Every confirmed issue below had a check that failed before its fix. "Hardening" means nothing was shown to be
+exploitable; the change or setting just narrows what could go wrong.
+
+## Findings
+
+| # | Severity | Area | Issue | Status |
+|---|---|---|---|---|
+| 1 | **High** | App: hand-over links | A `#take=` link carries the whole trial, and `validHand()` checked only its shape. The trial screen writes some values without `esc()` (meter widths in a `style` attribute, counts, ledger amounts). A crafted link ran its own script as soon as the person tapped "Take over the puppy", with access to everything in the page, including the Supabase session in `localStorage`. Shown by `tests/security.js` (4 script runs on the trial screen, 15 across screens). | Fixed: `core/untrusted.js` (`cleanTrial`) in `handover.js`; also the CSP (#16) |
+| 2 | Medium | App and DB: live households | `live_save_snapshot()` lets any household member store any JSON (up to 300 KB) as the shared trial, and other members' phones merged it straight into `S.trial` (`live/sync.js`). Same effect as #1 on every phone that joins (40 script runs in the test). Needs a household member, so Medium. | Fixed on the client (`cleanTrial` in `lhJoin`). The server still stores any JSON: accepted, since every reader now cleans it |
+| 3 | Medium | Email Worker: review demo sign-in | With `REVIEW_DEMO = "on"`, the 8 to 10 digit code was protected only by an optional rate limiter (commented out in `wrangler.toml`), and a limiter error let the try through. Without it the code could be brute-forced in hours. | Fixed: the route is off without `REVIEW_LIMITER`, a limiter error refuses the try, the binding is on (10 a minute in all), docs suggest 10 digits |
+| 4 | Medium | DB: waitlist | `anon` can insert waitlist rows directly (the Turnstile path in the email Worker is optional), and each row queues a confirmation email (one a day per address, no overall cap). A script could send one to any number of addresses from Trial Run's domain (harm to them and to sender reputation). | Mitigated in 0012: through the public key, the same address is saved at most 3 times a day (extra rows dropped quietly, so nothing is revealed) and at most 300 sign-ups an hour in all (`too_many_requests`). The service role (Worker, after Turnstile) is not limited. **Owner action**: switch to the Turnstile path and drop the anon insert policy (see below); the global cap means a flood can block direct sign-ups for up to an hour |
+| 5 | Medium | Insurer Worker | The lead's email is typed in the app and not tied to the account, with no limit per account, so one account could pass any number of other people's addresses to the insurer as consented leads. | Fixed: at most 3 leads a day per account and per address (`429 too_many_requests`). **Owner decision**: whether the address must be the account's own |
+| 6 | Low | DB: admin audit log | The `admin_audit` select policy used `is_admin()`, which includes moderators, so a moderator could read the whole audit log (admin emails, reasons, details) with a direct query, although `admin_audit_log()` and `docs/moderation-policy.md` restrict it to admins. `admin_check.sql` asserted the moderator access; it now asserts the opposite. | Fixed in 0012 |
+| 7 | Low | DB and push Worker | `push_subscribe()` accepted any `https://` endpoint for Web Push, and the push Worker POSTs (with a VAPID token) to whatever is saved: a signed-in person could make the Worker send requests to any host (blind SSRF from Cloudflare). | Fixed: only FCM, Mozilla, Apple and WNS push hosts, on the default port with no user name, in `push_subscribe()`, a table constraint (existing rows that do not match are deleted) and the Worker |
+| 8 | Low | DB: household invite emails | One email per invite code and address, at most 10 a day per sender, but an owner can make any number of codes, so the same address could get 10 invite emails a day. | Fixed in 0012: at most 3 different invites from one person to the same address in 7 days (`too_many_invites`) |
+| 9 | Low | Payments Worker | `/code` needs no sign-in and asks Stripe for each code: promotion codes could be tried in bulk, using up Stripe API limits. `/checkout` and `/redeem` had no limit either. | Fixed: `CODE_LIMITER` binding, 20 a minute per IP for `/code`, `/redeem`, `/checkout` (on in `wrangler.toml`; fails open so payments keep working if the limiter errors) |
+| 10 | Low | App: `merge()` | `merge()` copied a `__proto__` key from its source, so data from a link or snapshot could set the prototype of the trial object (not `Object.prototype`, so no global pollution). | Fixed: `merge()` and `cleanTrial()` skip `__proto__`, `constructor`, `prototype` |
+| 11 | Low | App: hand-over links | A short link could decompress to gigabytes (memory exhaustion on the receiving phone). | Fixed: links over 64 KB, or over 512 KB unpacked, are refused while streaming |
+| 12 | Low (npm audit: high) | Dependencies | `tar` < 7.5 under `@capacitor/cli` (path traversal on extraction, npm advisory "high"). Only the build tool uses it, on its own templates, so practical exposure is low. | Fixed: `overrides` to `tar` 8.1.7; `npx cap` and template extraction checked. All five Workers: `npm audit` 0 vulnerabilities |
+| 13 | Low | Privacy: subject access | `admin_export_user` did not include what 0011 stores about a person (live trial actions, reminder choices, push devices). | Fixed in 0012 (`live_households`, without the push addresses themselves) |
+| 14 | Info | DB: sequences | With Supabase's default privileges, `anon` and `authenticated` had usage and update on `admin_audit_id_seq` and `partner_audit_id_seq` (not reachable through PostgREST). | Fixed in 0012 (revoked) |
+| 15 | Hardening | CI | `actions/checkout` left the `GITHUB_TOKEN` in `.git/config` for later steps (npm install scripts, the test browser). | Fixed: `persist-credentials: false` everywhere (no workflow pushes) |
+| 16 | Hardening | App: CSP | No Content-Security-Policy, so any injection (like #1) could run inline script. | Added: a `<meta>` CSP on `index.html`, `admin/index.html`, `partners/index.html` (below) |
+
+### Accepted, or for the owner to decide
+
+| Severity | Area | Note |
+|---|---|---|
+| Medium (integrity) | Certificates | `issue_certificate()` trusts the app: the test runs on the device, so anyone signed in can issue themselves a certificate (and a partner completion) without passing. The certificate proves a record was made, not that a proctored test was passed. Fine for a prototype; before certificates mean anything to breeders, rescues or partners, the server needs to check the answers. |
+| Low | Workers: origins | Production `ALLOWED_ORIGINS` in the ask, payments and email Workers includes `http://localhost:5173`. Origin checks only stop other websites in browsers (any script can send any Origin), so this is hygiene: remove it in production. |
+| Low | Ask Worker | Abuse is limited by a per-IP rate limit (20 an hour, KV, IP stored as an HMAC) and the Origin check. A distributed client can still spend AI budget: set a spending cap with the provider and a Cloudflare rate-limit rule (below). |
+| Low | Reports | The public-key report caps in `submit_concern()` and `report_ai_answer()` can be used up by one person (blocking reports for others for a while). Turnstile (below) fixes this. |
+| Low | Partner portal | A verified partner can change its logo and welcome text without being verified again. A moderation process question. |
+| Low | Partner counts | `partner_counts` rounds small numbers, but two looks at slightly different moments could tell one person apart. Accepted for the pilot. |
+| Low | Live snapshots | The server stores any JSON a member sends (#2): accepted, since readers clean it. |
+| Hardening | CSP | `style-src 'unsafe-inline'` (the app sets `style` attributes) and `connect-src https: wss:` (the Supabase and Worker addresses come from `config.js`). If `posthogHost` is self-hosted or changed, add its assets host to `script-src`. |
+| Hardening | CI | Actions are pinned to major tags (`@v4`), not commit SHAs; `npm i --no-save playwright` is unpinned; the Workers' lockfiles are out of step with their `package.json` (`npm ci` fails), which is why CI uses `npm install`. Pin by SHA (with Dependabot to update), sync the lockfiles and switch to `npm ci`. |
+
+## What was checked and found fine
+
+- **RLS and grants** (checked by `security_check.sql` with Supabase's defaults): every public table has RLS; every
+  `SECURITY DEFINER` function sets `search_path = ''`; the public key can run only `normalise_code`,
+  `verify_certificate`, `partner_share_version`, `partner_colour_ok`, `partner_invite_info`, `submit_concern`,
+  `email_category`, `confirm_waitlist` and `report_ai_answer`, and can only add waitlist rows (named columns) and read
+  the partner price list; signed-in people never get table-wide insert or update, nor truncate, trigger or references;
+  the admin statistics views are not readable through the API.
+- **Admin functions** all go through `require_admin()` with the right minimum role and a reason, and write the audit
+  log; `admin_audit` is append-only (also for the database owner); nobody can add themselves to `admin_users`.
+- **Households and partners**: members see only their own households, invites are single-use and expire, partner
+  staff see only their organisation, partner invite info for the public key shows only verified organisations.
+- **Realtime**: live channels are private (`live:<household id>`), and `realtime.messages` policies call
+  `live_topic_ok()`, which checks membership. Public channels must be switched off in the dashboard (below).
+- **Payments Worker**: Stripe signatures are checked in constant time with a 5-minute tolerance, each event id is
+  recorded once (replays do nothing), RevenueCat's Authorization header is compared in constant time, checkout
+  session ids are validated, errors say "server" without detail.
+- **Email Worker**: Resend (Svix) signatures with a timestamp tolerance, Postmark basic auth in constant time,
+  preference and unsubscribe links signed with HMAC, template variables escaped and button links restricted, Turnstile
+  checked with Cloudflare (success, action, optional hostnames), logs never hold addresses or tokens.
+- **Insurer Worker**: sign-in required by default, the exact consent wording is required, withdrawal tokens are
+  stored hashed, the referrals CSV needs the admin token (constant time), has no personal data and neutralises
+  formulas.
+- **Ask Worker**: inputs are trimmed and capped, source links are filtered to https on allowed hosts, answers are
+  drawn with text nodes (`ask.js`), not HTML.
+- **Admin console and partner portal**: every value from the database goes through `esc()`; CSV exports quote cells
+  and neutralise `= + - @`, tab and CR; the console sets `referrer` to `no-referrer`; the service worker never caches
+  `admin/` or cross-origin responses.
+- **Links**: `#partner=`, `#invite=` and app links are matched against strict patterns and the site's own hosts
+  (`store/links.js`); `verify.html?code=` validates the code and draws results with `textContent`; partner logos are
+  only shown from trusted hosts; the only `postMessage` (to the service worker) carries media URLs from the same page.
+- **Uploads**: `cloud.js` uses PKCE, and removes hand-over links (and `state.local.area`) before saving progress.
+- **Secrets**: none found in the repository or its history (keys in tests are generated at run time); `config.js`
+  holds only public values.
+
+## Content-Security-Policy
+
+`index.html` (and, without the analytics hosts, `admin/index.html` and `partners/index.html`):
+
+```
+default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost 'sha256-…' https://eu-assets.i.posthog.com
+https://us-assets.i.posthog.com https://browser.sentry-cdn.com; style-src 'self' capacitor://localhost 'unsafe-inline';
+img-src 'self' capacitor://localhost data: blob: https:; font-src 'self' capacitor://localhost data: https://fonts.gstatic.com;
+media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost https: wss:; worker-src 'self';
+manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+```
+
+The hash is of the one inline script (the line that loads `vendor/supabase.js`). **If you change that script, change
+the hash**: `tests/security.js` fails and prints the right one. `scripts/build-single.mjs` removes the policy from
+the single-file build (everything is inline there). A `<meta>` policy cannot set `frame-ancestors`; set
+`Content-Security-Policy: frame-ancestors 'none'` as a header where the host allows it (not on GitHub Pages).
+
+## Owner actions
+
+1. **Supabase, Realtime**: in Realtime settings, turn off public channel access ("allow public access" off / private
+   channels only), so only `live:<household>` channels with the `realtime.messages` policies can be used.
+2. **Supabase, Auth**: turn on leaked-password protection (if passwords are ever enabled); keep OTP expiry short and
+   the email rate limits on; make the redirect URL allow-list exact (no wildcards) so sign-in links cannot send people
+   elsewhere.
+3. **Admins**: require MFA for everyone in `admin_users` (Auth → MFA). The database does not yet check the session's
+   assurance level; once all admins use MFA, `require_admin()` can also require `auth.jwt()->>'aal' = 'aal2'`.
+4. **Turnstile**: set `TURNSTILE_SECRET`, `turnstileSiteKey` and `waitlistUrl`/`concernUrl`, then drop the
+   `"waitlist: anyone can join"` policy and the waitlist insert grant to `anon` (a new migration) so sign-ups only come
+   through the Worker. The 0012 caps then stop mattering.
+5. **Cloudflare**: deploy the email and payments Workers with the new rate limiting bindings (`REVIEW_LIMITER`,
+   `CODE_LIMITER`; pick `namespace_id`s unique to the account). Add WAF rate-limit rules for `/ask`, `/checkout`,
+   `/code`, `/forms/*` and `/review/sign-in`, and a spending cap with the AI provider.
+6. **App Review**: use a 10-digit `REVIEW_DEMO_CODE`, change it for each submission, and set `REVIEW_DEMO = "off"`
+   between reviews.
+7. **Origins**: remove `http://localhost:5173` from the production `ALLOWED_ORIGINS` of the ask, payments and email
+   Workers.
+8. **Keys**: no key was found in the repository, so nothing needs rotating because of this review. Rotate any key that
+   was ever pasted into a chat, an issue or a screenshot, and the Supabase service role key if it was ever in a
+   browser or `config.js`.
+9. **Native apps**: build the iOS and Android apps and check they start with the CSP (they serve the app from
+   `capacitor://localhost` and `https://localhost`, both allowed; this was not tested on devices here).
+10. **CI**: pin actions by commit SHA with Dependabot, sync the Worker lockfiles and use `npm ci`.
+11. **Insurer**: decide whether a lead's email must be the account's own.
+12. **Certificates**: before they are relied on by others, check test answers on the server (see above).
