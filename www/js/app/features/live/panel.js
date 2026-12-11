@@ -11,7 +11,7 @@ import { hm } from "../../core/util.js";
 import { liveWhoNow, mdef } from "../trial/live.js";
 import { isLive } from "../trial/quick.js";
 import { PUSH, pushHtml } from "./push.js";
-import { GROUPS, LH, ON, RT, answerSwap, askSwap, cancelSwap, eligible, houseMembers, isOwner, join, linked, meIdx, nameOf, partName, setCover, setPaint, setShare, share } from "./sync.js";
+import { LH_GROUPS, LH, LH_ON, RT, lhAnswerSwap, lhAskSwap, lhCancelSwap, lhEligible, lhMembers, lhIsOwner, lhJoin, lhLinked, lhMe, lhName, lhPart, lhSetCover, setLhPaint, setLhShare, lhShare } from "./sync.js";
 
 const statusChip = () => {
   const n = LH.queue.length;
@@ -22,15 +22,15 @@ const statusChip = () => {
 const msgHtml = () => `<p class="small" id="lh-msg" role="status" aria-live="polite">${esc(RT.msg || "")}</p>`;
 
 /* One line of the "who did what" timeline. */
-export function lineText(e) {
-  const p = e.payload || {}, who = nameOf(e.actor);
+export function lhLineText(e) {
+  const p = e.payload || {}, who = lhName(e.actor);
   switch (e.kind) {
     case "start": return t("live.line.start", { name: who });
     case "moment": { const k = String(e.moment || "").replace(/^\d{4}-\d{2}-\d{2}-/, ""); return t("live.line.moment", { name: who, label: mdef({ k }).label }); }
-    case "cover": return t("live.line.cover", { name: who, to: nameOf(p.to), part: partName(p.grp).toLowerCase() });
-    case "swap_request": return p.to ? t("live.line.swap_ask_one", { name: who, to: nameOf(p.to), part: partName(p.grp).toLowerCase() }) : t("live.line.swap_ask", { name: who, part: partName(p.grp).toLowerCase() });
-    case "swap_answer": return p.accept ? t("live.line.swap_yes", { name: who, part: partName(p.grp).toLowerCase() }) : t("live.line.swap_no", { name: who, part: partName(p.grp).toLowerCase() });
-    case "swap_cancel": return t("live.line.swap_cancel", { name: who, part: partName(p.grp).toLowerCase() });
+    case "cover": return t("live.line.cover", { name: who, to: lhName(p.to), part: lhPart(p.grp).toLowerCase() });
+    case "swap_request": return p.to ? t("live.line.swap_ask_one", { name: who, to: lhName(p.to), part: lhPart(p.grp).toLowerCase() }) : t("live.line.swap_ask", { name: who, part: lhPart(p.grp).toLowerCase() });
+    case "swap_answer": return p.accept ? t("live.line.swap_yes", { name: who, part: lhPart(p.grp).toLowerCase() }) : t("live.line.swap_no", { name: who, part: lhPart(p.grp).toLowerCase() });
+    case "swap_cancel": return t("live.line.swap_cancel", { name: who, part: lhPart(p.grp).toLowerCase() });
     case "end": return t("live.line.end", { name: who });
     default: return "";
   }
@@ -38,18 +38,18 @@ export function lineText(e) {
 
 function sharedHtml() {
   const tt = S.trial, running = tt.status === "running", me = LH.me;
-  const seen = new Set(), on = RT.online.filter((p) => !seen.has(p.uid) && seen.add(p.uid)).map((p) => (p.uid === me ? t("live.you") : nameOf(p.uid)));
-  const now = running ? liveWhoNow() : -1, nowName = now >= 0 ? (now === meIdx() ? t("live.you") : esc(S.house.people[now] || t("live.someone"))) : "";
-  const rota = GROUPS.map((g) => {
+  const seen = new Set(), on = RT.online.filter((p) => !seen.has(p.uid) && seen.add(p.uid)).map((p) => (p.uid === me ? t("live.you") : lhName(p.uid)));
+  const now = running ? liveWhoNow() : -1, nowName = now >= 0 ? (now === lhMe() ? t("live.you") : esc(S.house.people[now] || t("live.someone"))) : "";
+  const rota = LH_GROUPS.map((g) => {
     const uid = LH.cover[g], mine = uid === me, sw = LH.swaps.find((s) => s.grp === g);
     let act = "";
-    if (sw && sw.from === me) act = `<span class="small">${sw.to ? t("live.rota.asked_one", { name: esc(nameOf(sw.to)) }) : t("live.rota.asked")}</span> <button class="btn ghost" data-lhcancel="${esc(sw.id)}">${t("live.rota.take_back")}</button>`;
-    else if (sw && (!sw.to || sw.to === me)) act = `<span class="small">${t("live.rota.can_you", { name: esc(nameOf(sw.from)) })}</span> <button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="1">${t("live.rota.yes")}</button><button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="0">${t("live.rota.no")}</button>`;
-    else if (sw) act = `<span class="small">${t("live.rota.asked_other", { name: esc(nameOf(sw.from)), to: esc(nameOf(sw.to)) })}</span>`;
+    if (sw && sw.from === me) act = `<span class="small">${sw.to ? t("live.rota.asked_one", { name: esc(lhName(sw.to)) }) : t("live.rota.asked")}</span> <button class="btn ghost" data-lhcancel="${esc(sw.id)}">${t("live.rota.take_back")}</button>`;
+    else if (sw && (!sw.to || sw.to === me)) act = `<span class="small">${t("live.rota.can_you", { name: esc(lhName(sw.from)) })}</span> <button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="1">${t("live.rota.yes")}</button><button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="0">${t("live.rota.no")}</button>`;
+    else if (sw) act = `<span class="small">${t("live.rota.asked_other", { name: esc(lhName(sw.from)), to: esc(lhName(sw.to)) })}</span>`;
     else if (mine && running && LH.members.length > 1) act = `<button class="btn ghost" data-lhswap="${g}">${t("live.rota.ask_swap")}</button>`;
-    return `<li><span class="lb"><b>${esc(partName(g))}</b> · ${mine ? t("live.you") : esc(nameOf(uid))}</span>${act ? `<span>${act}</span>` : ""}</li>`;
+    return `<li><span class="lb"><b>${esc(lhPart(g))}</b> · ${mine ? t("live.you") : esc(lhName(uid))}</span>${act ? `<span>${act}</span>` : ""}</li>`;
   }).join("");
-  const lines = LH.timeline.slice(0, 8).map((e) => { const s = lineText(e); return s ? `<li><time>${hm(e.at)}</time><span>${esc(s)}</span></li>` : ""; }).join("");
+  const lines = LH.timeline.slice(0, 8).map((e) => { const s = lhLineText(e); return s ? `<li><time>${hm(e.at)}</time><span>${esc(s)}</span></li>` : ""; }).join("");
   return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.panel.title")}</h3>${statusChip()}</div>
     <p class="small">${on.length ? t("live.panel.online", { names: on.map(esc).join(", ") }) : t("live.panel.nobody_online")}</p>
     ${running && nowName ? `<p><b>${t("live.panel.on_duty_now", { name: nowName })}</b></p>` : ""}
@@ -61,19 +61,19 @@ function sharedHtml() {
 }
 
 /* The household panel for the Trial screen, or "" when there is nothing to say. */
-export function trialPanel() {
-  if (!eligible()) return "";
+export function lhTrialPanel() {
+  if (!lhEligible()) return "";
   const tt = S.trial, srv = RT.server && RT.server.trial;
-  if (linked()) return sharedHtml();
+  if (lhLinked()) return sharedHtml();
   if (srv && srv.status === "running") {
     const mine = isLive(tt) && tt.status === "running";
-    return `<div class="card" id="lh-panel"><h3>${t("live.join.title")}</h3><p class="small">${t("live.join.text", { name: esc(nameOf(srv.started_by)) })}</p>
+    return `<div class="card" id="lh-panel"><h3>${t("live.join.title")}</h3><p class="small">${t("live.join.text", { name: esc(lhName(srv.started_by)) })}</p>
       ${mine ? `<p class="note">${t("live.join.replaces")}</p>` : ""}<button class="btn" data-act="lhjoin">${t("live.join.button")}</button>${msgHtml()}</div>`;
   }
   if (RT.status === "fallback" || RT.status === "offline") {
     return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.fallback.title")}</h3>${statusChip()}</div><p class="small">${t("live.fallback.text")}</p>${msgHtml()}</div>`;
   }
-  const names = houseMembers().map((m) => m.name || t("live.someone"));
+  const names = lhMembers().map((m) => m.name || t("live.someone"));
   if (isLive(tt) && tt.status === "running" && RT.status === "live") {
     return `<div class="card" id="lh-panel"><h3>${t("live.share.title")}</h3><p class="small">${t("live.share.text", { names: esc(names.join(", ")) })}</p><button class="btn ghost" data-act="lhshare">${t("live.share.button")}</button>${msgHtml()}</div>`;
   }
@@ -93,53 +93,53 @@ function place() {
   const old = $("#lh-panel"); if (old) old.remove();
   if (S.view === "me") { placeMe(); return; }
   if (S.view !== "trial") return;
-  const html = trialPanel(); if (!html) return;
+  const html = lhTrialPanel(); if (!html) return;
   const today = $("#today"), start = $('#view [data-act="tstart"]'), hand = $("#view .card #hand-link"), view = $("#view");
   if (today) today.insertAdjacentHTML("afterend", html);
   else if (start) start.insertAdjacentHTML("beforebegin", html);
   else if (hand) hand.closest(".card").insertAdjacentHTML("beforebegin", html);
   else if (view && !S.trial.tr && !S.trial.walk) view.insertAdjacentHTML("beforeend", html);
-  if (linked()) {
+  if (lhLinked()) {
     document.querySelectorAll("#view select[data-cover]").forEach((sel) => {
-      const g = sel.dataset.cover, may = isOwner() || LH.cover[g] === LH.me;
+      const g = sel.dataset.cover, may = lhIsOwner() || LH.cover[g] === LH.me;
       sel.removeAttribute("data-cover"); sel.setAttribute("data-lhcover", g); sel.disabled = !may || RT.status !== "live";
     });
   }
 }
 function placeMe() {
   const old = $("#lh-push"); if (old) old.remove();
-  if (!eligible()) return;
+  if (!lhEligible()) return;
   const anchor = $("#acct"); if (!anchor) return;
   anchor.insertAdjacentHTML("afterend", pushHtml());
 }
 /* Redraws just the panel (presence and the queue change often). */
-function paint() {
-  if (S.view === "trial") { const p = $("#lh-panel"), html = trialPanel(); if (p && html) p.outerHTML = html; else if (!p && html) place(); }
+function lhPaint() {
+  if (S.view === "trial") { const p = $("#lh-panel"), html = lhTrialPanel(); if (p && html) p.outerHTML = html; else if (!p && html) place(); }
   if (S.view === "me" && PUSH.loaded) placeMe();
 }
 
-if (ON) {
-  setPaint(paint);
+if (LH_ON) {
+  setLhPaint(lhPaint);
   onAfterRender(place, 510);
   registerAction("lhjoin", () => {
     if (isLive(S.trial) && S.trial.status === "running" && typeof window.confirm === "function" && !window.confirm(t("live.join.confirm"))) return;
-    join().then((ok) => { if (ok) render(); });
+    lhJoin().then((ok) => { if (ok) render(); });
   });
-  registerAction("lhshare", () => { share(); });
-  registerAction("lhshareon", () => { setShare(true); return RENDER; });
-  registerAction("lhshareoff", () => { setShare(false); return RENDER; });
+  registerAction("lhshare", () => { lhShare(); });
+  registerAction("lhshareon", () => { setLhShare(true); return RENDER; });
+  registerAction("lhshareoff", () => { setLhShare(false); return RENDER; });
   registerAction("lhnames", () => {
-    const m = houseMembers(); if (!m.length) return;
+    const m = lhMembers(); if (!m.length) return;
     S.house.people = m.map((x) => x.name || t("live.someone")); S.house.duty = Math.max(0, m.findIndex((x) => x.is_me));
     for (const g in S.liveSetup.cover) if (S.house.people[S.liveSetup.cover[g]] == null) S.liveSetup.cover[g] = 0;
     return RENDER;
   });
-  registerClick((d) => d.lhswap != null, (d) => { if (GROUPS.includes(d.lhswap)) askSwap(d.lhswap, null); });
-  registerClick((d) => d.lhans != null, (d) => { answerSwap(d.lhans, d.yes === "1"); });
-  registerClick((d) => d.lhcancel != null, (d) => { cancelSwap(d.lhcancel); });
+  registerClick((d) => d.lhswap != null, (d) => { if (LH_GROUPS.includes(d.lhswap)) lhAskSwap(d.lhswap, null); });
+  registerClick((d) => d.lhans != null, (d) => { lhAnswerSwap(d.lhans, d.yes === "1"); });
+  registerClick((d) => d.lhcancel != null, (d) => { lhCancelSwap(d.lhcancel); });
   onChange("[data-lhcover]", (el) => {
     const g = el.dataset.lhcover, i = +el.value, m = LH.members[i];
-    if (!GROUPS.includes(g) || !m || m.id === LH.cover[g]) return;
-    setCover(g, m.id); RT.msg = t("live.msg.rota_sent"); paint();
+    if (!LH_GROUPS.includes(g) || !m || m.id === LH.cover[g]) return;
+    lhSetCover(g, m.id); RT.msg = t("live.msg.rota_sent"); lhPaint();
   });
 }

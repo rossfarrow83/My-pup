@@ -9,7 +9,7 @@ import { t } from "../../core/i18n.js";
 import { onChange, registerAction } from "../../core/registry.js";
 import { $, esc } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
-import { ON } from "./sync.js";
+import { LH_ON } from "./sync.js";
 
 const KEY = "trialrun.push.v1";
 const cfg = () => window.TR_CONFIG || {};
@@ -107,7 +107,7 @@ export function pushHtml() {
 }
 function draw() { const n = $("#lh-push"); if (n) n.outerHTML = pushHtml(); }
 
-if (ON) {
+if (LH_ON) {
   registerAction("lhpushon", () => { pushOn(); });
   registerAction("lhpushoff", () => { pushOff(); });
   onChange("#lh-rem", (el) => { savePrefs({ live_reminders: el.checked }); });
