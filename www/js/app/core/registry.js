@@ -66,3 +66,17 @@ export const BADGE_RULES = {};
 export function registerBadge(id, rule) { BADGE_RULES[id] = rule; }
 export const SKILL_SOURCES = {};
 export function registerSkillSource(skill, id, fn) { (SKILL_SOURCES[skill] = SKILL_SOURCES[skill] || {})[id] = fn; }
+
+/* Link routes: deep links that carry a value, such as #partner=CODE.
+   registerLinkRoute(name, fn)   when the app opens, or the address changes, with #name=value, fn(value) runs
+                                 instead of the usual routing. fn sets S.view (and may tidy the address); the
+                                 app then renders. The older #invite= and #take= links are handled in main.js. */
+export const LINK_ROUTES = {};
+export function registerLinkRoute(name, fn) { LINK_ROUTES[name] = fn; }
+export function runLinkRoute(hash) {
+  const m = /^([a-z][\w-]*)=(.*)$/.exec(hash || ""), fn = m && LINK_ROUTES[m[1]];
+  if (!fn) return false;
+  let value = m[2]; try { value = decodeURIComponent(value); } catch (e) { /* keep it as it came */ }
+  fn(value.slice(0, 200));
+  return true;
+}

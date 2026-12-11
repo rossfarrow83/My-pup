@@ -4,7 +4,7 @@
 import { loadContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
-import { VIEWS, runHooks } from "./core/registry.js";
+import { VIEWS, runHooks, runLinkRoute } from "./core/registry.js";
 import { go, render } from "./core/router.js";
 import { S, initState, loadSaved, migrate, setS } from "./core/state.js";
 import { cloudOn, cloudStart, joinInvite, loadHouse, setPendingInvite } from "./features/account.js";
@@ -114,6 +114,7 @@ function start(data) {
   let v = location.hash.slice(1); if (v === "home") v = "road";
   cloudStart();
   if (LOCAL === undefined) loadLocal();
+  if (runLinkRoute(v)) { liveResume(); render(); loadMedia(); return; }
   if (v.startsWith("invite=")) {
     setPendingInvite(decodeURIComponent(v.slice(7)).slice(0, 40)); S.view = cloudOn() ? "me" : "road";
     try { history.replaceState(null, "", "#" + S.view); } catch (e) { /* ignore */ }
@@ -153,7 +154,7 @@ function boot() {
   initState();
   installEvents();
   runHooks("boot");
-  window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
+  window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (runLinkRoute(v)) return render(); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
   window.TR.ready = true;

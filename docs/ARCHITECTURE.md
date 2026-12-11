@@ -100,6 +100,7 @@ Modules import each other directly (`import { S } from "../core/state.js"`). Cir
 | `registerRoadStop({ n, title, description, items })` | An extra stop. Stops are shown in `n` order. |
 | `registerBadge(id, { ok, shown })` | The rule for a badge in `badges.json`: `ok()` means earned, `shown()` decides whether it is on the shelf at all. |
 | `registerSkillSource(skill, id, fn)` | One piece of evidence for a skill. Its label is in `skills.json` (`evidence`). |
+| `registerLinkRoute(name, fn)` | A deep link that carries a value, such as `#partner=CODE`. `fn(value)` runs at start-up (or when the address changes) instead of the usual routing; it sets `S.view`, then the app renders. `#invite=` and `#take=` predate this and stay in `main.js`. |
 
 Also, in other core modules:
 - `onContent(name, fn)` (`core/content.js`): `fn(data)` receives `content/<locale>/<name>.json` once it has loaded.
