@@ -410,7 +410,8 @@ function afterMinute() {
   const wasAwake = P.v && P.v.puppy.awakeAtNight;
   refresh();
   const v = P.v;
-  if (v.decision) { persist(true); return true; }
+  /* A card stops the clock: draw it in front of the room now (refresh() only redraws the parts behind it). */
+  if (v.decision) { persist(true); if (!document.getElementById("sim-card")) rerender(); return true; }
   if (v.puppy.awakeAtNight && !wasAwake) { haptic("urgent"); announce(t("sim.ui.night_waking"), true); }
   if (!v.puppy.asleep && P.ff) P.ff = false;
   /* A wee or poo outside with you there: the clock waits a moment so it can be marked and rewarded. */

@@ -115,7 +115,7 @@ function carryTo(n) {
 }
 
 function pupGestures(pup) {
-  let st = null, lastTap = 0;
+  let st = null, lastTap = -Infinity;   /* not 0: performance.now() can itself be under 350 ms just after the page loads */
   pup.addEventListener("pointerdown", (e) => {
     if (e.button > 0 || P.training || P.walk) return;
     const U = UI(), hold = Math.max(U.holdMs.min, Math.min(U.holdMs.max, (S.sim.settings.holdMs || U.holdMs.default)));
@@ -165,7 +165,7 @@ function pupGestures(pup) {
     if (mode === "press" && e.type === "pointerup") {
       hush();
       const now = performance.now();
-      if (now - lastTap < 350) { lastTap = 0; command("pat"); return; }
+      if (now - lastTap < 350) { lastTap = -Infinity; command("pat"); return; }
       lastTap = now;
       tapWhat();
     }
