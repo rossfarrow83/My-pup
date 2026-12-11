@@ -98,6 +98,12 @@ import * as reviewMode from "./features/review-mode.js"; M.reviewMode = reviewMo
 /* locales (German, Welsh) */
 
 /* cats */
+import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;
+import * as catsDrawing from "./features/cats/drawing.js"; M.catsDrawing = catsDrawing;
+import * as catsTrial from "./features/cats/trial.js"; M.catsTrial = catsTrial;
+import * as catsRoom from "./features/cats/room.js"; M.catsRoom = catsRoom;
+import * as catsGames from "./features/cats/games.js"; M.catsGames = catsGames;
+import * as catsCert from "./features/cats/cert.js"; M.catsCert = catsCert;
 
 /* realtime households */
 
