@@ -1,0 +1,19 @@
+/* Payments (behind the payments flag): the paywall, pass cards, locks and the pass card in Me. */
+.pay-passes { display: grid; gap: 12px; }
+@media (min-width: 560px) { .pay-passes { grid-template-columns: 1fr 1fr; } }
+.pay-pass { gap: 8px; }
+.pay-pass.sel { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.pay-price { font-family: var(--display); font-weight: 800; font-size: 24px; white-space: nowrap; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.pay-price .small { font-family: inherit; font-weight: 700; font-size: 12px; color: var(--muted); }
+.pay-once { margin: 4px 0 0; }
+.pay-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.pay-tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; }
+.pay-tick input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }
+.pay-code summary { cursor: pointer; font-weight: 700; }
+.pay-code[open] summary { margin-bottom: 8px; }
+.pay-lock { display: inline-flex; vertical-align: -3px; margin-right: 4px; }
+.pay-lock svg { width: 16px; height: 16px; }
+.stop-lab .pay-lock { display: inline-flex; margin: 0 0 0 4px; }
+.stop-lab .pay-lock svg { width: 13px; height: 13px; }
+.pay-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 0; }

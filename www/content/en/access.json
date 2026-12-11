@@ -1,0 +1,63 @@
+{
+  "type": "access",
+  "version": 1,
+  "about": "What is free and what needs a pass, used only when the payments flag is on. Gate ids are road item ids from road.json (lessons are l1 to l12) plus live (starting a live trial), practice (practice questions) and test (the Test screen, which opens the paywall if any of mc, hz or rd needs a pass). Safety content is always free, whatever else is listed, and the app never puts it behind a pass. An id in no list is free. tests/payments.js checks every road item is in exactly one list.",
+  "items": [
+    {
+      "id": "free",
+      "title": "Free for everyone",
+      "gates": [
+        "match",
+        "wee",
+        "l1",
+        "l2",
+        "l3",
+        "trial"
+      ],
+      "note": "Stop 1 (the breed matcher and lessons 1 and 2), the first toilet trip, lesson 3 and the quick trial (trial means the quick trial; the live trial is the live gate).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "safety",
+      "title": "Always free: safety",
+      "gates": [
+        "l6",
+        "l11",
+        "ad",
+        "place"
+      ],
+      "note": "Lesson 6 (foods and medicines that poison dogs, and calling the vet straight away), lesson 11 (when to phone the vet now), Spot the dodgy advert, and the rules where you live. The handover checklist for your place (on the Pass screen) and the Ask box's emergency answer are free too.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pass",
+      "title": "With a pass",
+      "gates": [
+        "l4",
+        "l5",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l12",
+        "snack",
+        "sit",
+        "walk",
+        "live",
+        "practice",
+        "mc",
+        "hz",
+        "rd",
+        "cert"
+      ],
+      "note": "Everything else: the other lessons, the games, the live trial, practice questions, the three-part test and the certificate (the certificate always needs a pass).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
