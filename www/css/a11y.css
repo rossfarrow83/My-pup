@@ -23,3 +23,11 @@
 .stop.end .stop-btn { min-height: 142px; }
 /* Review mode's "In review" label is drawn on a pale yellow, so its text stays dark in dark mode too (1.4.3). */
 .rv-in_review .rv-st { color: #17201B; }
+/* The simulation's labels over the room (body-language captions, the noise line, "away", what a tap did) sat on a
+   fixed white, so in dark mode they were light text on white. They now use the surface colour of the theme; where
+   color-mix() is missing they stay white with dark text (1.4.3).  */
+.sim-caption:not(:empty), .sim-noise:not(:empty), .sim-away, .sim-tapwhat { color: #17201B; }
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .sim-caption:not(:empty), .sim-noise:not(:empty) { background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); }
+  .sim-away, .sim-tapwhat { background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); }
+}
