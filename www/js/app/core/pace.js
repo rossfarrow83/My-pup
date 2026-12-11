@@ -5,8 +5,10 @@ import { render } from "./router.js";
 import { S, save } from "./state.js";
 import { $ } from "./ui.js";
 
-/* Timed parts run at the chosen speed. The multiplier stretches every delay; the hazard room gets more seconds. */
-export const PACE = { slow: { m: 2.5, label: "", hz: 90 }, normal: { m: 1.5, label: "", hz: 60 }, fast: { m: 0.75, label: "", hz: 40 } };
+/* Timed parts run at the chosen speed. The multiplier stretches every delay; the hazard room gets more seconds.
+   untimed ("No time limit", WCAG 2.2.1): the trial clock moves only when you press Next hour, the walk and the reading
+   scenes wait for you, and the hazard room has no clock. Catching the sit stays timed (timing is the skill), at Slow. */
+export const PACE = { slow: { m: 2.5, label: "", hz: 90 }, normal: { m: 1.5, label: "", hz: 60 }, fast: { m: 0.75, label: "", hz: 40 }, untimed: { m: 2.5, label: "", hz: 0, untimed: true } };
 whenStrings(() => { for (const k in PACE) PACE[k].label = t("pace." + k); });
 export const pace = () => PACE[S.pace] || PACE.normal;
 

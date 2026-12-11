@@ -105,7 +105,7 @@ export function trialTotals() {
 export function syncTimer() {
   clearTimeout(timer); timer = null;
   const t = S.trial;
-  if (S.view === "trial" && t.status === "running" && !isLive(t) && !t.pending && !t.paused && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
+  if (S.view === "trial" && t.status === "running" && !isLive(t) && !t.pending && !t.paused && !pace().untimed && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
 export const clockNow = () => { const tt = S.trial; return isLive(tt) ? t("trial.quick.day_of", { day: tt.day, days: tt.live.days, v1: hm(Date.now()) }) : t("trial.quick.day_3", { day: tt.day, hour: hh(tt.hour) }); };
 export const clockText = () => (S.trial.status === "running" ? clockNow() : t("trial.quick.practice_game"));
@@ -129,6 +129,6 @@ registerAction("pause", (d, b, e) => {
 });
 registerAction("step", (d, b, e) => {
   const t = S.trial;
-  if (t.status === "running" && !isLive(t) && t.paused && !t.pending && !t.tr) { tick(); return; } return RENDER;
+  if (t.status === "running" && !isLive(t) && (t.paused || pace().untimed) && !t.pending && !t.tr) { tick(); return; } return RENDER;
 });
 onAfterRender(syncTimer, 30);

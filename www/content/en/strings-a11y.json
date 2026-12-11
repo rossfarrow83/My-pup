@@ -1,0 +1,6 @@
+{
+  "pace.untimed": "No time limit",
+  "a11y.hz_untimed": "A living room, with no time limit. Pass with a score of 5 or more.",
+  "a11y.next_moment": "Next moment",
+  "a11y.seconds_left": { "one": "{count} second left", "other": "{count} seconds left" }
+}

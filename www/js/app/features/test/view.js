@@ -1,6 +1,6 @@
 /* The Test screen. */
 import { midSentence, t } from "../../core/i18n.js";
-import { pace, paceHtml } from "../../core/pace.js";
+import { PACE, pace, paceHtml } from "../../core/pace.js";
 import { registerView } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
@@ -21,7 +21,7 @@ export function vTest() {
     return `<p class="small">${t("test.view.question_of", { v1: BLOCKS[q.b], v2: mc.i + 1, length: mc.qs.length })}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * mc.i / mc.qs.length)}%"></i></div><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${it.o.map((oi) => `<button class="btn opt" data-tq="${oi}">${esc(q.opts[oi])}</button>`).join("")}</div></div><p class="small">${t("test.view.no_feedback_until_the_end")}</p>`;
   }
   if (hz.status === "run") {
-    return `<div class="row"><h2 class="grow">${t("test.view.spot_the_hazards")}</h2><span class="clock" id="hz-time">${hz.left}s</span></div><p class="small">${t("test.view.tap_everything_that_is_dangerous")}</p>
+    return `<div class="row"><h2 class="grow">${t("test.view.spot_the_hazards")}</h2><span class="clock" id="hz-time">${hz.untimed ? PACE.untimed.label : hz.left + "s"}</span></div><p class="small">${t("test.view.tap_everything_that_is_dangerous")}</p>
       <div class="room">${OBJECTS.map((o) => `<button class="obj ${hz.found.includes(o.id) ? "found" : hz.wrong.includes(o.id) ? "safe" : ""}" style="left:${o.x}%;top:${o.y}%" data-obj="${o.id}">${esc(o.label)}${hz.found.includes(o.id) ? `<br>${t("test.view.hazard")}` : hz.wrong.includes(o.id) ? `<br>${t("test.view.safe")}` : ""}</button>`).join("")}</div>
       <button class="btn" data-act="hzend">${t("test.view.i_have_found_them_all")}</button>`;
   }
@@ -29,7 +29,7 @@ export function vTest() {
     const clip = CLIPS[rd.clip], fr = clip.frames[rd.frame];
     return `<p class="small">${t("test.view.reading_your_dog_clip_of", { v1: rd.clip + 1, length: CLIPS.length })}</p><h2>${esc(clip.title)}</h2>
       <div class="card stage"><div class="puppy" id="rd-face">${puppy(b, fr.f)}</div><p class="cap" id="rd-cap" aria-live="polite">${esc(fr.c)}</p></div>
-      <button class="btn" data-act="rdstep">${t("test.view.step_in_now")}</button>${paceHtml("")}
+      <button class="btn" data-act="rdstep">${t("test.view.step_in_now")}</button>${pace().untimed ? `<button class="btn ghost" data-act="rdframe">${t("a11y.next_moment")}</button>` : ""}${paceHtml("")}
       <p class="small" id="rd-msg" aria-live="polite">${rd.early ? t("test.view.too_early_nothing_has_happened") : t("test.view.tap_at_the_first_warning")}</p>`;
   }
   if (rd.status === "review") {
@@ -58,7 +58,7 @@ export function vTest() {
   return `<h2>${t("test.view.the_test")}</h2><p class="lede">${t("test.view.three_parts_modelled_on_the")}</p>
     <div class="card"><h3>${t("test.view.speed_for_the_timed_parts")}</h3>${paceHtml(t("test.view.slow_gives_more_time_in"))}</div>
     <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>${t("test.view.theory_questions")}</h3><p class="small">${t("test.view.questions_drawn_from_a_bank", { v1: jur().uk ? "" : t("test.view.law_questions_use_uk_law"), MC_TOTAL, length: pool().length, MC_PASS, MC_BLOCK_PASS, PER_BLOCK })}</p></div>${mc.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${mcRes}${mcNote()}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
-    <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>${t("test.view.spot_the_hazards")}</h3><p class="small">${t("test.view.seconds_in_a_living_room", { hz: pace().hz, v1: midSentence(pace().label) })}</p></div>${hz.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
+    <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>${t("test.view.spot_the_hazards")}</h3><p class="small">${(pace().untimed ? t("a11y.hz_untimed") : t("test.view.seconds_in_a_living_room", { hz: pace().hz, v1: midSentence(pace().label) }))}</p></div>${hz.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
     <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>${t("test.view.reading_your_dog")}</h3><p class="small">${t("test.view.three_short_scenes_step_in", { RD_PASS, RD_MAX })}</p></div>${rd.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button><p class="small">${t("test.view.the_full_version_uses_filmed")}</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>${t("test.view.practice_first")}</h3><p class="small">${t("test.view.every_question_is_public_with")}</p></div><span class="chip ${right ? "good" : ""}">${t("test.view.of_4", { right, length: pool().length })}</span></div><button class="btn ghost" data-act="pracstart">${t("test.view.practise")}</button></div>`;
 }

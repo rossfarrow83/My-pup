@@ -4,7 +4,8 @@ import { pace } from "../../core/pace.js";
 import { RENDER, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
-import { fx } from "../../core/ui.js";
+import { t } from "../../core/i18n.js";
+import { announce, fx } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 
 export const OBJECTS = [];
@@ -18,13 +19,14 @@ export function endHz() {
 }
 export function syncHz() {
   clearInterval(hzTimer); hzTimer = null;
-  if (S.view === "test" && S.test.hz.status === "run") hzTimer = setInterval(() => { const hz = S.test.hz; hz.left--; const n = document.getElementById("hz-time"); if (n) n.textContent = hz.left + "s"; if (hz.left <= 0) endHz(); }, 1000);
+  /* No time limit (left 0 from the start): no clock. Otherwise a screen reader hears the time at 30 and 10 seconds left. */
+  if (S.view === "test" && S.test.hz.status === "run" && !S.test.hz.untimed) hzTimer = setInterval(() => { const hz = S.test.hz; hz.left--; const n = document.getElementById("hz-time"); if (n) n.textContent = hz.left + "s"; if (hz.left === 30 || hz.left === 10) announce(t("a11y.seconds_left", { count: hz.left })); if (hz.left <= 0) endHz(); }, 1000);
 }
 registerClick((d) => d.obj, (d, b, e) => {
   const hz = S.test.hz, o = OBJECTS.find((x) => x.id === d.obj); if (hz.found.includes(o.id) || hz.wrong.includes(o.id)) return; (o.hz ? hz.found : hz.wrong).push(o.id); fx(o.hz ? "good" : "bad"); if (hz.found.length === 6) return endHz(); save(); return render();
 }, 330);
 registerAction("hzstart", (d, b, e) => {
-  S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: pace().hz }); return RENDER;
+  S.test.hz = Object.assign(S.test.hz, { status: "run", found: [], wrong: [], left: pace().hz, untimed: !!pace().untimed }); return RENDER;
 });
 registerAction("hzend", (d, b, e) => {
   return endHz();

@@ -127,6 +127,7 @@ import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 import * as emails from "./features/emails.js"; M.emails = emails;
 
 /* accessibility */
+import * as a11y from "./features/a11y.js"; M.a11y = a11y;
 
 /* server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql) */
 import * as testMarking from "./features/test/marking.js"; M.testMarking = testMarking;

@@ -35,7 +35,7 @@ export function walkShow() {
   document.getElementById("walk-cap").textContent = cue.cap;
   document.getElementById("walk-head").textContent = t("games.walk.moment_of", { v1: clockText(), v2: w.i + 1, length: w.cues.length });
   document.getElementById("walk-dots").innerHTML = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
-  document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}</p></div>` : "";
+  document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}</p></div>${pace().untimed ? `<button class="btn" data-act="walknext">${t("a11y.next_moment")}</button>` : ""}` : "";
   /* aria-disabled, not disabled: the pressed button keeps keyboard focus while the feedback shows (walkCall ignores repeats). */
   document.querySelectorAll("[data-call]").forEach((n) => { n.setAttribute("aria-disabled", String(!!w.answered)); });
 }
@@ -43,6 +43,8 @@ export function walkSchedule() {
   clearTimeout(trTimer); setTrTimer(null);
   const w = S.trial.walk; if (S.view !== "trial" || !w || w.phase !== "run") return;
   const m = pace().m;
+  /* No time limit: no call is made for you, and the next moment comes when you ask for it. */
+  if (pace().untimed) return;
   setTrTimer(setTimeout(() => w.answered ? walkNext() : walkCall("keep", true), (w.answered ? 1700 : 2600) * m));
 }
 export function walkCall(k, timedOut) {
@@ -76,6 +78,10 @@ registerAction("gamewalk", (d, b, e) => {
 registerAction("walkgo", (d, b, e) => {
   const t = S.trial;
   if (t.walk) { t.walk.phase = "run"; t.walk.i = 0; t.walk.answered = null; } return RENDER;
+});
+registerAction("walknext", (d, b, e) => {
+  const w = S.trial.walk; if (!w || w.phase !== "run" || !w.answered) return;
+  walkNext(); const c = document.querySelector("[data-call]"); if (c) c.focus();
 });
 registerAction("walkdone", (d, b, e) => {
   return walkFinish();

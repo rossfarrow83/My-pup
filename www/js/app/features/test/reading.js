@@ -37,7 +37,7 @@ export function rdTick() {
 }
 export function syncRd() {
   clearTimeout(rdTimer); rdTimer = null;
-  if (S.view === "test" && S.test.rd.status === "run") rdTimer = setTimeout(rdTick, RD_MS * pace().m);
+  if (S.view === "test" && S.test.rd.status === "run" && !pace().untimed) rdTimer = setTimeout(rdTick, RD_MS * pace().m);
 }
 export function rdNext() {
   const rd = S.test.rd;
@@ -50,6 +50,10 @@ registerAction("rdstart", (d, b, e) => {
 }, { top: true });
 registerAction("rdstep", (d, b, e) => {
   return rdStep();
+});
+/* No time limit: the scene moves on only when asked. */
+registerAction("rdframe", (d, b, e) => {
+  if (S.test.rd.status === "run") rdTick();
 });
 registerAction("rdnext", (d, b, e) => {
   rdNext(); return RENDER;
