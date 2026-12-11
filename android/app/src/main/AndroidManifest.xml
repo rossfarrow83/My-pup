@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="true"
@@ -39,9 +40,12 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Live trial reminders (@capacitor/local-notifications). The plugin declares these too; listed here so they are easy to find.
-         POST_NOTIFICATIONS is asked for at run time on Android 13+, after the app explains why.
-         SCHEDULE_EXACT_ALARM lets reminders arrive on time; without it Android may deliver them a few minutes late. -->
+         POST_NOTIFICATIONS is asked for at run time on Android 13+, after the app explains why. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- No exact alarms. Google Play only allows them for alarm clocks and calendars, and a practice reminder that
+         arrives a few minutes late is fine. The plugin declares SCHEDULE_EXACT_ALARM, so it is removed here, and the
+         app schedules with isExactNotification: false (www/js/app/features/store/native.js). docs/store-review.md -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
 </manifest>
