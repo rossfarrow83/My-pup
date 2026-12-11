@@ -21,10 +21,13 @@ on for itself by serving a changed `config.js`, so the real file stays as it is 
 
 | | Count |
 |---|---|
-| Interface wording (`strings.json`, `strings-payments.json`, `strings-review.json`, `strings-partners.json`) | all keys, about 9,000 English words |
-| Content (22 files: lessons, questions, try-its, games, breeds, places and their rules, local help, trial events, live schedule, road, badges, skills, puppy, cohort, access) | 479 items, about 1,130 texts and 9,600 English words |
-| `meta.json` | `cy`, `cy-GB`, GBP |
-| `prices.json` | market names only; prices, currencies and notes always come from the English file |
+| Interface wording (`strings.json`, `strings-payments.json`, `strings-review.json`, `strings-partners.json`, `strings-emails.json`, `strings-insurer.json`, `strings-cats.json`) | all 1,862 keys, about 11,400 English words; plural keys have all six Welsh forms |
+| Puppy course content (22 files: lessons, questions, try-its, games, breeds, places and their rules, local help, trial events, live schedule, road, badges, skills, puppy, cohort, access, prices) | 479 items, about 9,700 English words |
+| Kitten course (`cats` flag: the seventeen `cat-*.json` files) | 409 items, about 1,330 texts and 10,800 English words |
+| Pet insurance guide (`insurer.json`, `insurer` flag) | 13 items, about 340 English words |
+| Email templates (`emails/*.json`, 13 emails; `worker/email/src/templates.gen.json` rebuilt) | 107 items, about 970 English words |
+| `meta.json` | `cy`, `cy-GB`, GBP, labels lowercased mid-sentence (as in English) |
+| `prices.json` | market names, and the places lists copied from English (the translation check wants every plain list); prices, currencies and notes always come from the English file |
 
 Codes, ids, answers, numbers and media addresses are copied from the English. Developer notes (`about`) stay in
 English. The partner portal (`www/partners/`) still loads English only; its Welsh wording is ready for when it follows
@@ -32,12 +35,14 @@ the locale.
 
 ## Review
 
-- **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, one pack and sheet per area and place, briefs, the
-  reviewer guide), made with `node scripts/content-review.mjs export --locale cy --out <dir>`. The native speaker
-  needs all 474 items (about 11.5 hours by the script's estimate); the vet, behaviourist and lawyer need the Welsh of
-  their items too, or a bilingual colleague's check that the Welsh says the same as the approved English.
-- **Side by side:** `review-packs/cy/side-by-side/ui-wording.csv` (interface wording, which is not in the packs; plural
-  keys have one row per form) and `content.csv` (English and Welsh for every content text).
+- **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 35 packs and sheets per area and place, including four
+  kitten-course packs, plus briefs and the reviewer guide), made with
+  `node scripts/content-review.mjs export --locale cy --out <dir>`. The native speaker needs all 896 items (about 17.5
+  hours by the script's estimate); the vet (261 items), behaviourist (183) and lawyer (245) need the Welsh of their
+  items too, or a bilingual colleague's check that the Welsh says the same as the approved English.
+- **Side by side:** `review-packs/cy/side-by-side/ui-wording.csv` (all interface wording, which is not in the packs;
+  plural keys have one row per form) and `content.csv` (English and Welsh for every content text, including the email
+  templates and the insurance guide, which the packs do not cover).
 - **In the app:** read it through on a phone with Welsh switched on, in review mode (`?review=1`). `tests/cy.js`
   lists any English left on a Welsh screen.
 - Returned sheets are imported as usual with `--locale cy` (`docs/content-review.md`).
@@ -69,53 +74,63 @@ preferring it for services. If a partner needs a formal statement, the Commissio
    `www/data/partners.json` are one English file for every language. They need a Welsh version, and Welsh-language
    pages where the organisation has them (GOV.UK and many councils do, for example). For now English shows in Local
    help.
-5. **Code that still writes English** (these need a wording key; most come with the German work, see below):
-   the plate letters "L" and "P" in the mark, the certificate and the share card (Welsh learners have a **D** plate);
-   the plate labels for screen readers ("L-plate: learner owner", "P-plate: passed"); the puppy's mood in the room
-   ("relaxed", "asleep"); the room's labels "feed", "play", "training"; "Done: " on the skill board; "dog", "seven",
-   "three" and "three-day" in the message to a breeder; "line"/"lines", "tap"/"taps", "thing"/"things"; "Next: ... at
-   ..." in the live trial; comparisons with the English word "You" in the household and live trial code (they break
-   when "You" is translated); the media captions' `srclang="en"`.
+5. **Code that still writes English** (each needs a wording key; the German i18n work fixed the plate labels, the
+   message to a breeder, the chewed things, lines, taps and the "You" comparisons): the puppy's mood in
+   the room (`puppy/drawing.js`: "relaxed", "asleep", "yawning", "overexcited"); the room's item labels "feed",
+   "play", "training"; "Done: " on the skill board (`skills.js`, screen reader text); "Next: ... at ..." in the live
+   trial card (`trial/live-view.js`); the plate letter "L" drawn in the top bar, the certificate, the kitten record
+   and the share card (`router.js`, `certificate.js`, `cats/cert.js`, `share.js`: a Welsh learner has a **D** plate);
+   the media captions' `srclang="en"`. The certificate compares the saved region
+   with the English word "Other" (`certificate.js`), so the Welsh "Arall" shows as a region name: the code should
+   compare the region id instead.
 6. **Other English:** the brand name and tagline (`brand.json`); answers from "Ask about your puppy" (the AI service
-   answers in English); emails from the accounts service (sign-in links, invites); app store listings; the
-   `about` notes in the content files (developer notes, not shown).
+   answers in English); app store listings; the `about` notes in the content files (developer notes, not shown).
+   The Supabase sign-in email templates (`worker/email/auth-templates/`) are one English file each: the Welsh
+   wording is in `emails/auth_*.json`, but Supabase sends one template for everyone.
 7. **Number wording** that is not a plural key yet, listed below.
+8. **The kitten course in Welsh** (behind the `cats` flag): all its content and `strings-cats.json` are in Welsh, but
+   with a kitten the English swaps "puppy" for "kitten" in the rest of the interface wording by pattern
+   (`cats/species.js`, `kittenWords`), which does nothing to the Welsh: about 100 keys still say "ci bach" (puppy) in
+   kitten mode (for example "Eich ci bach" in Me, the live trial and hand-over wording). Welsh needs a real kitten
+   version of each (cath fach is feminine: "y gath fach", "ei chath fach", pronouns hi/iddi/amdani), so the fix is a
+   `cats.over.<key>` entry in English for every key that mentions a puppy, which Welsh then translates, rather than a
+   Welsh pattern. `tests/cy.js` counts what is left.
 
 ## Wording that needed a structural fix
 
 Welsh needs every sentence whole (word order, and mutations after "a", "i", "o", numbers and possessives) and plural
-forms for zero, one, two, few, many and other. When the Welsh was written, these English keys built sentences from
-pieces or chose singular/plural in code. The Welsh was written to work with the pieces (a colon, "{n} o {m}", a
-reordered sentence), but each should become one whole-sentence key or a plural key:
+forms for zero, one, two, few, many and other.
 
-**Plurals and counts**: `router.points`, `router.pts`, `me.pts`, `onboarding.10_points`, `ui.one_more_thing` /
-`ui.more_things` / `ui.and_see_me_for_your`, `daily.day_streak`, `daily.best_streak_days`, `circles.minutes`,
-`circles.min_up_to_people`, `learn.review.one_question` / `questions` / `you_found_hard_back_for`,
-`learn.lessons.cards`, `test.view.sign` / `signs` / `you_stepped_in_after_the`, `test.view.point` / `points` /
-`early_taps_cost`, `test.view.of_6_hazards_found_wrong`, `trial.live-view.accident` / `accidents`,
-`trial.live-view.days`, `trial.live-view.min`, `trial.live-view.chewed`, `trial.reminders.you_have_minutes`,
-`share.stop` / `stops`, `puppy.accessories.after_stops`, `util.h_min`, `util.min_s`,
-`certificate.live_trial_over_real_days`, `trial.view.days_with_a_puppy`, `trial.view.days_with_a`,
-`trial.view.what_days_cost`, `games.advert.and_harmless_flagged`, `trial.reminders.calendar_file_downloaded_open_it`,
-`games.sit.training_of_sits_marked_on`, `games.walk.walk_of_calls_right_and`, `trial.view.of_calls_right`.
+**Fixed by the German i18n work (on main), and the Welsh now uses the new keys:** plural keys with all six Welsh
+forms for `ui.and_see_me_for_your`, `daily.day_streak`, `daily.best_streak_days`,
+`learn.review.you_found_hard_back_for`, `test.view.you_stepped_in_after_the`, `test.view.early_taps_cost`,
+`test.view.of_6_hazards_found_wrong`, `trial.live-view.accidents`, `trial.live-view.chewed`,
+`games.advert.and_harmless_flagged`, `share.we_are_from_p_plate`, `share.they_are_from_p_plate`; whole sentences for
+the hand-over (`household.hand_over_now_on_duty`, `household.hand_over_you_are_on_duty`), night duty
+(`trial.live.woke_and_cried_*`), cover (`trial.live-view.you_now_cover_moments`, `now_covers_moments`), the P-plate
+share lines (`share.we_have_earned_p_plate`, `share.they_have_earned_p_plate`), the message to a breeder
+(`certificate.message.quick`, `.3`, `.7`), the chewed things (`trial.quick.shoe`, `phone_charger`, `cushion`) and the
+plate labels (`mark.*`). The Welsh no longer drops any placeholder.
 
-**Sentences from pieces**: `account.weve_emailed_a_sign_in` + `open_it_on_this_device`;
-`account.a_breeder_or_rescue_can` + `the_certificate_check_page` + `it_shows_your_first_initial`;
-`account.youve_joined` + `the_household`; `local.your_area` + `saved_on_this_phone_only`; `local.saved`;
-`local.links_below_are_for` + `you_can_change_where_you` + `me_settings`; `local.search_there_for`;
-`local.opens_with` + `filled_in`; `local.links_checked` (filled with the English `how_checked` from the links data);
-`handover.has_handed_you_the_puppy_2`; `household.are` / `is` + `hand_over_now_on_duty`;
-`trial.live.you_were` / `was` + `on_night_duty`; `trial.live-view.now_cover` / `now_covers` + `moments`;
-`trial.live.by`, `your_turn`, `s_turn`; `trial.reminders.your_turn` / `s_turn`; `daily.paused`;
-`games.advert.missed`, `flagged_by_mistake`; `onboarding.happy` + `drag_to_the_garden_door` (screen reader text);
-`trial.view.say` + `yes` + `the_moment_its_bottom_touches`; `trial.live.with_a_game_expect_more`, `calm_and_quiet_then_back`;
-`me.unless_you_sign_in`; `places.and_its_handover_steps_are`; `test.view.law_questions_use_uk_law`;
-`puppy.room.tap_to` + `show_a_trick` / `say_hello`; `puppy.tricks.in`; `road.is`; `progress.stop_done_is_now`;
-`share.and`, `and_i`, `have_earned_p_plate`, `are_from_p_plate` (the code passes the English "their"/"our");
-`test.view.seconds_in_a_living_room` and `trial.view.at_speed_one_puppy_hour` (the speed label is lowercased in code);
-`trial.live-view.missed`, `missed_today` (labels lowercased in code).
+**Still built from pieces or counted in code (a German-style fix is still needed):**
 
-**Placeholders the Welsh leaves out on purpose**, because the code fills them with English words:
-`games.advert.and_harmless_flagged` ({v1}: "line"/"lines"), `household.hand_over_now_on_duty` ({v1}: " is"/" are"),
-`share.have_earned_p_plate` and `share.are_from_p_plate` ({our}), `test.view.of_6_hazards_found_wrong` ({v1}:
-"tap"/"taps"), `trial.live-view.chewed` ({v1}: "thing"/"things"). `tests/cy.js` allows exactly these.
+- *Counts that should be plural keys:* `router.points`, `router.pts`, `me.pts`, `onboarding.10_points`,
+  `circles.minutes`, `circles.min_up_to_people`, `learn.lessons.cards`, `trial.live-view.days`,
+  `trial.live-view.min`, `trial.reminders.you_have_minutes`, `puppy.accessories.after_stops`, `util.h_min`,
+  `util.min_s`, `certificate.live_trial_over_real_days`, `trial.view.days_with_a_puppy`, `trial.view.days_with_a`,
+  `trial.view.what_days_cost`, `trial.reminders.calendar_file_downloaded_open_it`,
+  `games.sit.training_of_sits_marked_on`, `games.walk.walk_of_calls_right_and`, `trial.view.of_calls_right`. The
+  Welsh avoids the mutation by putting the number after a label or using "{n} o {m}"; a plural key would read better.
+- *Sentences from pieces:* `account.weve_emailed_a_sign_in` + `open_it_on_this_device`;
+  `account.a_breeder_or_rescue_can` + `the_certificate_check_page` + `it_shows_your_first_initial`;
+  `account.youve_joined` + `the_household`; `local.your_area` + `saved_on_this_phone_only`; `local.saved`;
+  `local.links_below_are_for` + `you_can_change_where_you` + `me_settings`; `local.search_there_for`;
+  `local.opens_with` + `filled_in`; `local.links_checked` (filled with the English `how_checked` from the links data);
+  `handover.has_handed_you_the_puppy_2`; `trial.live.by`, `your_turn`, `s_turn`; `trial.reminders.your_turn` /
+  `s_turn`; `daily.paused`; `games.advert.missed`, `flagged_by_mistake`; `onboarding.happy` +
+  `drag_to_the_garden_door` (screen reader text); `trial.view.say` + `yes` + `the_moment_its_bottom_touches`;
+  `trial.live.with_a_game_expect_more`, `calm_and_quiet_then_back`; `me.unless_you_sign_in`;
+  `places.and_its_handover_steps_are`; `test.view.law_questions_use_uk_law`; `puppy.room.tap_to` + `show_a_trick` /
+  `say_hello`; `puppy.tricks.in`; `road.is`; `progress.stop_done_is_now`; `share.and`, `and_i`;
+  `test.view.seconds_in_a_living_room` and `trial.view.at_speed_one_puppy_hour` (the speed label goes through
+  `midSentence`); `trial.live-view.missed`, `missed_today`.

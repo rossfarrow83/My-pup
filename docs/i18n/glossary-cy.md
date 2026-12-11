@@ -46,7 +46,7 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | English | Welsh | Notes |
 |---|---|---|
 | learner owner | perchennog sy’n dysgu | Literally "owner who is learning". **Confirm** against "perchennog dysgwr". |
-| L-plate | plât D | The Welsh learner plate is D for *dysgwr*; the app's metaphor carries straight over. **The drawn plate still shows "L"**: the letter is in the code, not the wording (see `welsh.md`). |
+| L-plate | plât D | The Welsh learner plate is D for *dysgwr*; the app's metaphor carries straight over. **The drawn plate still shows "L"** (top bar, certificate, share card, kitten record): the letter is in the code, not the wording; the screen reader label already says "Plât D" (see `welsh.md`). |
 | P-plate | plât P | There is no official Welsh P-plate (P-plates are voluntary in Great Britain). We kept P so "plât D → plât P" reads as progress. **Confirm** whether P reads naturally, or whether something like "plât P (wedi pasio)" is needed once. |
 | "the road to your P-plate" | y ffordd at eich plât P | |
 | Road (tab), stop | Y Ffordd, arhosfan (fem.; pl. arosfannau) | Tabs: Y Ffordd, Ci bach, Dysgu, Fi. |
@@ -88,12 +88,23 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | partner portal | porth partneriaid | |
 | grooming, groomer | trin côt, triniwr cŵn | |
 | upset stomach | problem stumog | |
+| kitten / cat | cath fach / cath | Feminine: "y gath fach", "ei chath fach", "hi", "iddi"; pl. cathod bach. |
+| litter tray, litter, scoop | hambwrdd tŷ bach (pl. hambyrddau), sbwriel cath, sgŵp sbwriel | **Confirm** "sbwriel cath" (cat litter) against "gwasarn". |
+| scratching post, wand toy, hiding box, carrier | postyn crafu, tegan gwialen, bocs cuddio, cawell cario | |
+| slow blink, stroke, groom (itself), crouch | amrantu’n araf, mwytho, ymolchi, cwrcwd | |
+| zoomies | rasio gwyllt | **Confirm.** |
+| kitten farm | fferm cathod bach | As "fferm cŵn bach". |
+| types of insurance cover | damweiniau yn unig, cyfnod cyfyngedig, budd uchaf, oes | **Confirm** with an insurer's Welsh documents if any. |
+| excess, co-payment, pre-existing condition | tâl dros ben, cyd-daliad, cyflwr sy’n bodoli eisoes | |
+| Financial Conduct Authority | yr Awdurdod Ymddygiad Ariannol | The FCA's own Welsh name. |
+| email greeting | Helo {name}, / Helo, | "Annwyl" is formal letter style; **confirm** for service emails. |
+| unsubscribe, email preferences | dad-danysgrifio, dewisiadau e-bost | |
 | onions | winwns | North Wales: nionod. **Confirm** which to use, or "winwns (nionod)". |
 
 ## Names and places
 
 - **Organisations** keep their own names when they have no official Welsh form: Kennel Club, The Puppy Contract,
-  PDSA, Battersea, Dogs Trust, RSPCA, Blue Cross, Action Fraud, Animal Behaviour and Training Council. Welsh forms are
+  Cats Protection, International Cat Care, PDSA, Battersea, Dogs Trust, RSPCA, Blue Cross, Action Fraud, Animal Behaviour and Training Council. Welsh forms are
   used where they exist or read naturally: Coleg Milfeddygol Brenhinol (RCVS), Cymdeithas Milfeddygol Prydain (BVA),
   GIG (NHS), TAW (VAT). **Confirm** the RCVS and BVA forms.
 - **Laws:** Deddf Lles Anifeiliaid 2006, Cyfraith Lucy, Cod Ymarfer Cymru ar gyfer Lles Cŵn.

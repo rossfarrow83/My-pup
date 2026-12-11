@@ -38,6 +38,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `www/js/app/features/insurer.js`, `worker/insurer/`, `www/data/insurers.json`, `supabase/migrations/0007_insurer.sql` | "Thinking about pet insurance?": a neutral guide, then a partner offer only with explicit consent, behind the `insurer` flag (off, legal review first): see `docs/insurer-handoff.md` |
 | `tests/engage.js` | Emails and the insurer hand-off with stand-in Supabase and Workers (flags off and on) |
 | `www/content/de/`, `www/css/i18n.css`, `tests/de.js`, `docs/i18n/glossary-de.md` | German (Germany, Austria, Canton Zurich), all draft and off until `flags.locales` lists `"de"`: terms, tone and what still needs review |
+| `www/content/cy/`, `tests/cy.js`, `docs/i18n/welsh.md`, `docs/i18n/glossary-cy.md` | Welsh (Cymraeg) for the Wales pilot: every wording key and content file (puppy and kitten courses, insurance guide, emails), all draft and off until `flags.locales` lists `"cy"`: style ("chi"), terms, review packs, Wales partners and what is left |
 
 ## Run it on your computer
 
@@ -107,7 +108,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `engage.js`, `cy.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `engage.js`, `de.js`, `cy.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
