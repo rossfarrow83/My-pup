@@ -144,6 +144,8 @@ import * as backers from "./features/backers.js"; M.backers = backers;
 import * as pilotStore from "./features/pilot/store.js"; M.pilotStore = pilotStore;
 import * as pilotFeedback from "./features/pilot/feedback.js"; M.pilotFeedback = pilotFeedback;
 import * as pilotCohort from "./features/pilot/cohort.js"; M.pilotCohort = pilotCohort;
+/* privacy: download my data; names kept out of error reports (docs/security-review.md) */
+import * as privacy from "./features/privacy.js"; M.privacy = privacy;
 
 
 function start(data) {

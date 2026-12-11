@@ -22,7 +22,7 @@ export function acctCard() {
   return `<div class="card" id="acct"><h3>${t("account.your_account")}</h3><p class="small">${t("account.signed_in_your_progress_saves")}</p>
     ${h ? `<p><b>${esc(h.name || t("account.your_household"))}:</b> ${h.members.map((m) => esc(m.display_name || t("account.someone")) + (m.is_me ? t("account.you") : "")).join(", ")}</p>${h.my_role === "owner" ? `<button class="btn ghost" data-act="ainvite">${t("account.invite_someone_to_the_household")}</button>` : ""}` : `<button class="btn ghost" data-act="ahouse">${t("account.set_up_a_household")}</button>`}
     ${acct.invite ? `<label for="acct-invite">${t("account.send_this_link_to_them")}</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
-    <button class="btn ghost" data-act="aout">${t("account.sign_out_on_this_device")}</button><button class="btn ghost" data-act="adelete">${t("account.delete_my_account")}</button>${acctMsg()}</div>`;
+    ${TRCloud.exportMyData ? `<button class="btn ghost" data-act="aexport">${t("privacy.download_my_data")}</button>` : ""}<button class="btn ghost" data-act="aout">${t("account.sign_out_on_this_device")}</button><button class="btn ghost" data-act="adelete">${t("account.delete_my_account")}</button>${acctMsg()}</div>`;
 }
 export function certOnline(ready) {
   if (!ready || !cloudOn()) return "";

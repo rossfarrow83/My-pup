@@ -1117,6 +1117,14 @@
     return { ok: true };
   }, { user: true });
 
+  // Download my data (supabase/migrations/0021_privacy.sql, export_my_data): everything the database holds about the
+  // signed-in person, as one JSON object. Resolves to { ok, data }.
+  var exportMyData = guarded(async function () {
+    var res = await client.rpc("export_my_data");
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, data: res ? res.data : null };
+  }, { user: true });
+
   /* ---------- Passes (payments; supabase/migrations/0003_entitlements.sql) ---------- */
   // Rows in entitlements are written only by the payments Worker (Stripe and RevenueCat webhooks). People can
   // read their own rows and nothing else.
@@ -1370,6 +1378,7 @@
     startTestAttempt: startTestAttempt,
     submitTestAttempt: submitTestAttempt,
     deleteAccount: deleteAccount,
+    exportMyData: exportMyData,
     getProfile: getProfile,
     listMeetups: listMeetups,
     createMeetup: createMeetup,
