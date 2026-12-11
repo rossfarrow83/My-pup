@@ -48,7 +48,7 @@ export function rigSvg(b, label) {
   const ear = b.ear === "bat" ? `<path d="M104 34 L100 10 L118 28 Z" fill="${c}"/><path d="M106 30 L104 16 L114 27 Z" fill="${dk}"/>`
     : b.ear === "rose" ? `<path d="M102 36 Q96 22 114 28 Z" fill="${c}"/><path d="M102 36 Q96 22 114 28 Z" fill="${dk}"/>`
     : `<ellipse cx="104" cy="48" rx="7" ry="15" fill="${c}" transform="rotate(14 104 48)"/><ellipse cx="104" cy="48" rx="7" ry="15" fill="${dk}" transform="rotate(14 104 48)"/>`;
-  return `<svg class="rig" viewBox="-6 -40 176 158" role="img" aria-label="${esc(label || "")}">
+  return `<svg class="rig" viewBox="-6 -40 176 158" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>
 <ellipse class="r-shadow" cx="76" cy="110" rx="46" ry="5" fill="rgba(0,0,0,.13)"/>
 <g class="r-all"><g class="r-lean">
  <g class="r-tail"><path d="M40 66 Q26 60 22 46" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/></g>

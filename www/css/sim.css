@@ -45,7 +45,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-showme { display: inline-block; animation: sim-nudge 1s ease-in-out infinite; }
 @keyframes sim-nudge { 50% { transform: translateY(-4px); } }
 .sim-bar { position: sticky; bottom: 0; z-index: 3; background: var(--paper); padding: 8px 0 4px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
-.sim-bar .vet { background: #fff; color: var(--ink); border-color: var(--red); }
+.sim-bar .vet { background: var(--surface); color: var(--ink); border-color: var(--red); }
 .sim-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sim-acts .btn { padding: 8px 4px; font-size: 14px; min-height: 48px; }
 .sim-bar .big-yes { grid-column: span 2; background: var(--sun); color: #17201B; border-color: #17201B; font-size: 18px; }
