@@ -1,0 +1,124 @@
+{
+  "type": "insurer",
+  "version": 1,
+  "about": "Neutral guidance on pet insurance, shown before any partner offer (features/insurer.js, behind the insurer flag). General information, not advice: no insurer is named here. Needs review by someone qualified (see docs/insurer-handoff.md).",
+  "items": [
+    {
+      "id": "cover-accident",
+      "kind": "cover",
+      "title": "Nur Unfälle",
+      "text": "Zahlt einen Teil der tierärztlichen Behandlung nach einem Unfall oder einer Verletzung, etwa bei einem gebrochenen Bein oder einer verschluckten Socke. Krankheiten sind nicht abgedeckt. Meist die günstigste Variante.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-time-limited",
+      "kind": "cover",
+      "title": "Zeitlich begrenzt",
+      "text": "Deckt jede Krankheit oder Verletzung für einen festen Zeitraum ab, oft 12 Monate ab Beginn, bis zu einer Höchstsumme. Danach ist dieselbe Erkrankung nicht mehr versichert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-max-benefit",
+      "kind": "cover",
+      "title": "Höchstbetrag pro Erkrankung",
+      "text": "Zahlt bis zu einem festen Betrag für jede Erkrankung, ohne zeitliche Grenze. Ist dieser Betrag aufgebraucht, ist die Erkrankung nicht mehr versichert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-lifetime",
+      "kind": "cover",
+      "title": "Lebenslang",
+      "text": "Zahlt jedes Jahr bis zu einer Höchstsumme, die mit jeder Verlängerung neu beginnt. So bleibt eine langfristige Erkrankung versichert, solange du die Versicherung ohne Unterbrechung behältst. Meist die teuerste Variante.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-limit",
+      "kind": "check",
+      "title": "Die Höchstsumme für Tierarztkosten",
+      "text": "Gilt die Grenze pro Erkrankung oder pro Jahr, und reicht sie für die Tierarztkosten bei dir vor Ort? Aufwendige Behandlungen können Tausende kosten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-excess",
+      "kind": "check",
+      "title": "Selbstbeteiligung und Eigenanteil",
+      "text": "Die Selbstbeteiligung zahlst du bei jedem Schadensfall selbst. Bei manchen Versicherungen zahlst du außerdem einen Anteil jeder Rechnung (Eigenanteil), oft sobald dein Hund älter ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-pre-existing",
+      "kind": "check",
+      "title": "Vorerkrankungen",
+      "text": "Beschwerden, die sich schon vor Versicherungsbeginn gezeigt haben, sind meist nicht versichert. Frag nach, wie der Versicherer das beurteilt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-waiting",
+      "kind": "check",
+      "title": "Wartezeiten",
+      "text": "Der Schutz bei Krankheit beginnt oft erst nach einer Wartezeit, häufig etwa 14 Tagen. Unfälle sind eventuell früher abgedeckt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-exclusions",
+      "kind": "check",
+      "title": "Was ausgeschlossen ist",
+      "text": "Vorsorge wie Impfungen, Floh- und Wurmbehandlung und Kastration ist meist ausgeschlossen. Prüf Zahnbehandlung, Verhaltenstherapie und Erkrankungen, die bei deiner Rasse häufig sind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-renewal",
+      "kind": "check",
+      "title": "Der Preis bei Verlängerung",
+      "text": "Die Preise steigen meist, wenn ein Hund älter wird, und nach Schadensfällen. Frag nach, wie der Preis bei der Verlängerung berechnet wird.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-liability",
+      "kind": "check",
+      "title": "Haftpflicht",
+      "text": "Ob die Versicherung zahlt, wenn dein Hund jemanden verletzt oder etwas beschädigt. Manche Hausversicherungen enthalten das; prüf deine.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-switching",
+      "kind": "check",
+      "title": "Später wechseln",
+      "text": "Eine neue Versicherung deckt Erkrankungen, die dein Hund schon hat, meist nicht ab. Ein späterer Wechsel kann also Lücken hinterlassen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-register",
+      "kind": "check",
+      "title": "Bei wem du abschließt",
+      "text": "In Großbritannien: Prüf den Versicherer oder Makler im Register der Financial Conduct Authority und lies vor dem Abschluss das Produktinformationsblatt (IPID).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
