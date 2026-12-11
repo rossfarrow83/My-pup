@@ -131,6 +131,9 @@ export async function lhShare() {
   if (!r.ok) { RT.msg = lhErr(r.error); lhPaint(); if (r.error && r.error.code === "trial_running") lhConnect(); return false; }
   LH.trial = r.trial_id; LH.lid = L.id; LH.seq = 0; LH.snapSeq = 0; LH.mine = [cid]; LH.queue = []; LH.timeline = []; LH.endSent = false;
   LH.members = mem.map((m) => ({ id: m.id, name: m.name, owner: m.owner })); LH.me = me; LH.cover = cover; LH.started_by = me;
+  /* The server's list is the one every phone uses, in its order. */
+  const got = await C.liveLoad(h.id);
+  if (got.ok && got.data.trial && got.data.trial.id === r.trial_id) { LH.members = got.data.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.cover = got.data.trial.cover || cover; }
   if (!LH.members.some((m) => m.id === me)) LH.members.push({ id: me, name: lhFirstName(S.name) || null, owner: false });
   /* The people on this phone become the household, in the server's order; credit so far follows each name. */
   const oldBy = tt.by;
@@ -168,6 +171,13 @@ export async function lhJoin() {
 }
 /* Stops following the shared trial on this phone. The trial carries on here, on its own. */
 export function lhLeave() { LH.trial = null; LH.lid = null; LH.queue = []; LH.swaps = []; lhKeep(); lhPaint(); }
+let refreshing = null;
+function refreshMembers() {
+  const C = api(); if (!C || !lhHouse() || refreshing) return;
+  refreshing = C.liveLoad(lhHouse().id).then((r) => {
+    if (r.ok && r.data.trial && r.data.trial.id === LH.trial) { LH.members = r.data.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); namesToPeople(); lhKeep(); save(); refresh(); }
+  }).finally(() => { refreshing = null; });
+}
 function namesToPeople() {
   S.house.people = LH.members.map((m) => m.name || t("live.someone"));
   const i = lhMe(); S.house.duty = i >= 0 ? i : 0;
@@ -243,7 +253,7 @@ export async function lhCatchUp() {
     LH.cover = d.cover || LH.cover; LH.swaps = d.swaps || []; coverFromServer();
     lhKeep();
     if (n) { save(); lhSnapshot(false); }
-    if (d.status === "ended" && lhLinked() && S.trial.status === "running") { finishTrial(); lhLeave(); return; }
+    if (d.status === "ended") { RT.server = null; if (lhLinked() && S.trial.status === "running") { finishTrial(); lhLeave(); return; } }
     if (!n || d.actions.length < 500) break;
   }
   refresh();
@@ -254,6 +264,8 @@ export function lhApply(a) {
   LH.timeline.unshift({ seq: a.seq, at: Date.parse(a.occurred_at) || Date.now(), actor: a.actor, kind: a.kind, moment: a.moment_id, payload: a.payload || {} });
   if (LH.timeline.length > 60) LH.timeline.length = 60;
   const tt = S.trial; if (!isLive(tt) || tt.live.id !== LH.lid) return;
+  /* Someone who joined the household after the trial started: add them now, and fetch their name. */
+  if (a.actor && lhIdx(a.actor) < 0 && LH.members.length < 6) { LH.members.push({ id: a.actor, name: null, owner: false }); namesToPeople(); refreshMembers(); }
   const p = a.payload || {}, i = Math.max(0, lhIdx(a.actor));
   if (a.kind === "moment") {
     if (LH.mine.includes(a.client_action_id)) return;
@@ -274,6 +286,7 @@ export function lhApply(a) {
   } else if (a.kind === "swap_answer" || a.kind === "swap_cancel") {
     LH.swaps = LH.swaps.filter((s) => s.id !== p.swap);
   } else if (a.kind === "end") {
+    RT.server = null;
     if (tt.status === "running") { logLine(t("live.diary.ended_by", { name: lhName(a.actor) })); finishTrial(); }
     LH.trial = null; LH.lid = null; LH.queue = [];
   }
@@ -335,6 +348,8 @@ if (LH_ON) {
     window.addEventListener("offline", () => { if (RT.status === "live" || RT.status === "connecting") { RT.status = "offline"; if (lhLinked()) startPolling(); lhPaint(); } });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lhEligible() && LH.trial) lhFlush().then(lhCatchUp); });
     if (window.TRCloud && typeof TRCloud.onChange === "function") TRCloud.onChange((u) => { if (!u) { lhDisconnect(); RT.server = null; } });
+    /* The household loads after sign-in without always re-rendering this screen: look again every few seconds. */
+    setInterval(() => { if (RT.status === "off" && lhEligible()) watch(); }, 3000);
   });
   onAfterRender(watch, 520);
 }
