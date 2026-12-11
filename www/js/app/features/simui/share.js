@@ -54,6 +54,8 @@ let answering = false;
 /* The "Do it now" button of a planned moment (k), inside its window. */
 export function answerMoment(k) {
   const m = sim(); if (!m || !isSimLive()) return null;
+  /* The button follows the real clock; the simulation may be a few ticks behind it (a timer not run yet): catch up. */
+  const now = Math.min(liveNowT(), liveEndT()); if (now > m.s.t) m.stepTo(now);
   const x = livePlanned(m.s.t - 60, m.s.t + 1).find((y) => y.k === k && !y.done && m.s.t >= y.t && m.s.t <= y.t + y.win);
   if (!x) return null;
   answering = true;
