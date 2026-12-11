@@ -22,6 +22,19 @@ const enc = new TextEncoder();
 
 /* ---------- Web Push ---------- */
 
+/** True for an address on a browser push service (FCM for Chrome, Edge, Samsung, Opera and Brave; Mozilla for Firefox;
+    Apple for Safari; WNS for older Edge), over https on the default port with no user name. Anything else is never
+    fetched: the address comes from the person's browser through push_subscribe(), so it is not trusted to name a host.
+    0012_security.sql checks the same when the subscription is saved. */
+export function pushServiceOk(endpoint: string): boolean {
+  let u: URL;
+  try { u = new URL(endpoint); } catch { return false; }
+  if (u.protocol !== "https:" || u.port !== "" || u.username !== "" || u.password !== "") return false;
+  const h = u.hostname;
+  return h === "fcm.googleapis.com" || h === "android.googleapis.com" || h === "updates.push.services.mozilla.com" ||
+    h === "web.push.apple.com" || /^[a-z0-9-]+(\.[a-z0-9-]+)*\.push\.apple\.com$/.test(h) || /^[a-z0-9-]+\.notify\.windows\.com$/.test(h);
+}
+
 export function webAdapter(keys: Partial<VapidKeys>, fetch: Fetch): PushAdapter {
   const ok = !!(keys.publicKey && keys.privateKey && keys.subject && /^(mailto:|https:)/.test(keys.subject));
   return {
@@ -29,7 +42,7 @@ export function webAdapter(keys: Partial<VapidKeys>, fetch: Fetch): PushAdapter 
     ready: () => ok,
     async send(sub, msg, now) {
       if (!ok) return "skipped";
-      if (!sub.p256dh || !sub.auth || !/^https:\/\//.test(sub.endpoint)) return "gone";
+      if (!sub.p256dh || !sub.auth || !pushServiceOk(sub.endpoint)) return "gone";
       let body: Uint8Array;
       try { body = await encrypt(enc.encode(JSON.stringify({ title: msg.title, body: msg.body, tag: msg.tag, url: msg.url })), sub.p256dh, sub.auth); }
       catch (e) { return "gone"; /* keys the browser could never have made: drop the subscription */ }

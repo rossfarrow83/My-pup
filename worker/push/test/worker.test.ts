@@ -15,7 +15,7 @@ const OPEN = "2026-12-14T12:00:00Z";
 const at = (min: number) => new Date(Date.parse(OPEN) + min * 60_000);
 
 interface Browser { id: string; ua: CryptoKeyPair; auth: Uint8Array; endpoint: string; p256dh: string }
-async function browser(id: string, host = "push.example"): Promise<Browser> {
+async function browser(id: string, host = "fcm.googleapis.com"): Promise<Browser> {
   const ua = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"])) as CryptoKeyPair;
   const p256dh = b64u((await crypto.subtle.exportKey("raw", ua.publicKey)) as ArrayBuffer);
   return { id, ua, auth: crypto.getRandomValues(new Uint8Array(16)), endpoint: `https://${host}/send/${id}`, p256dh };
@@ -63,7 +63,7 @@ class Fake {
       if (fn === "purge_old_live_data") { this.purged++; return ok(null); }
       return ok({ message: "no such function" }, 404);
     }
-    if (url.hostname === "push.example" || url.hostname === "other.push.example") {
+    if (url.hostname === "fcm.googleapis.com" || url.hostname === "updates.push.services.mozilla.com") {
       const id = url.pathname.split("/").pop()!;
       const b = this.browsers[id];
       const msg = JSON.parse(await decrypt(new Uint8Array(init.body as Uint8Array), b.ua, b.auth));
@@ -88,7 +88,7 @@ function rows(extra: Partial<DueRow> = {}): DueRow[] {
 beforeEach(async () => {
   fake = new Fake();
   keys = await vapid();
-  ada = await browser("ada-laptop"); adaPhone = await browser("ada-phone", "other.push.example"); ben = await browser("ben-laptop");
+  ada = await browser("ada-laptop"); adaPhone = await browser("ada-phone", "updates.push.services.mozilla.com"); ben = await browser("ben-laptop");
   fake.browsers = { [ada.id]: ada, [adaPhone.id]: adaPhone, [ben.id]: ben };
   fake.rows = rows();
   env = { SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", PUSH_SENDING: "on",
@@ -137,7 +137,7 @@ describe("a run", () => {
   it("the VAPID token names each push service's own origin", async () => {
     await sendDue(env, deps);
     const aud = fake.got.map((g) => JSON.parse(new TextDecoder().decode(unb64u(g.headers.Authorization.split(" ")[1].slice(2).split(".")[1]))).aud).sort();
-    expect(aud).toEqual(["https://other.push.example", "https://push.example"]);
+    expect(aud).toEqual(["https://fcm.googleapis.com", "https://updates.push.services.mozilla.com"]);
   });
 
   it("then the others after N minutes if it is still not done, and never anyone twice", async () => {
@@ -313,5 +313,24 @@ describe("Web Push adapter", () => {
     const msg = { title: "t", body: "b", tag: "x", url: "./#trial", ttl: 60 };
     expect(await a.send({ id: "1", platform: "web", endpoint: "https://push.example/1" }, msg, at(0))).toBe("gone");
     expect(await a.send({ id: "2", platform: "web", endpoint: "http://push.example/2", p256dh: "a", auth: "b" }, msg, at(0))).toBe("gone");
+  });
+
+  it("sends only to the browsers' push services, never to any other host (0012_security.sql checks this too)", async () => {
+    const k = await vapid();
+    const tried: string[] = [];
+    const a = webAdapter({ ...k, subject: "https://example.org/contact" }, async (u) => { tried.push(String(u)); return new Response("", { status: 201 }); });
+    const msg = { title: "t", body: "b", tag: "x", url: "./#trial", ttl: 60 };
+    const b = await browser("b1");
+    for (const endpoint of ["https://attacker.example/collect", "https://169.254.169.254/latest/meta-data", "https://localhost/x",
+      "https://fcm.googleapis.com.attacker.example/x", "https://fcm.googleapis.com@attacker.example/x", "https://fcm.googleapis.com:8443/x",
+      "https://evil.example/web.push.apple.com/x", "https://xnotify.windows.com/x"]) {
+      expect(await a.send({ ...sub(b), endpoint }, msg, at(0))).toBe("gone");
+    }
+    expect(tried).toEqual([]);
+    for (const endpoint of ["https://fcm.googleapis.com/fcm/send/abc", "https://updates.push.services.mozilla.com/wpush/v2/abc",
+      "https://web.push.apple.com/abc", "https://wns2-par02p.notify.windows.com/w/?token=abc", "https://android.googleapis.com/gcm/send/abc"]) {
+      expect(await a.send({ ...sub(b), endpoint }, msg, at(0))).toBe("ok");
+    }
+    expect(tried.length).toBe(5);
   });
 });
