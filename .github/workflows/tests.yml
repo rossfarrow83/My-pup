@@ -105,7 +105,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics)
+      - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics, security)
         run: bash supabase/tests/run.sh
 
   ask:

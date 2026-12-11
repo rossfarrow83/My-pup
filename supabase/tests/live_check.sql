@@ -252,7 +252,7 @@ select test.as_user(:'A');
 select test.expect_error($$ select public.push_subscribe('web', 'http://push.example/abc', repeat('k', 87), 'authsecret1') $$, 'invalid_input', 'web push needs an https address');
 select test.expect_error($$ select public.push_subscribe('web', 'https://push.example/abc', null, null) $$, 'invalid_input', 'and the browser''s keys');
 select test.expect_error($$ select public.push_subscribe('apns', 'token with spaces', null, null) $$, 'invalid_input', 'device tokens are checked');
-select test.put('subA', public.push_subscribe('web', 'https://push.example/device-1', repeat('k', 87), 'authsecret1')::text);
+select test.put('subA', public.push_subscribe('web', 'https://fcm.googleapis.com/fcm/send/device-1', repeat('k', 87), 'authsecret1')::text);
 select public.push_subscribe('apns', 'a1b2c3d4e5f6', null, null) \g /dev/null
 select test.ok((select count(*) from public.push_subscriptions) = 2, 'Ada sees her two devices');
 select test.expect_error($$ insert into public.push_subscriptions (user_id, platform, endpoint) values (auth.uid(), 'apns', 'deadbeef00') $$, '42501', 'devices are added only through push_subscribe()');
@@ -262,13 +262,13 @@ select public.push_set_prefs(true, 22::smallint, 7::smallint, 'Europe/London');
 select test.ok((select quiet_from = 22 and quiet_to = 7 from public.push_prefs), 'Ada keeps her own quiet hours');
 select test.as_user(:'B');
 select test.ok((select count(*) from public.push_subscriptions) = 0 and (select count(*) from public.push_prefs) = 0, 'Ben cannot see Ada''s devices or choices');
-select public.push_subscribe('web', 'https://push.example/device-1', repeat('j', 87), 'authsecret2') \g /dev/null
+select public.push_subscribe('web', 'https://fcm.googleapis.com/fcm/send/device-1', repeat('j', 87), 'authsecret2') \g /dev/null
 select test.ok((select count(*) from public.push_subscriptions) = 1, 'a device someone else signs in on moves to them');
 select test.as_user(:'A');
 select test.ok((select count(*) from public.push_subscriptions) = 1, 'and leaves the last person''s list');
 select public.push_unsubscribe('a1b2c3d4e5f6');
 select test.ok((select count(*) from public.push_subscriptions) = 0, 'unsubscribing removes the device');
-select public.push_subscribe('web', 'https://push.example/device-2', repeat('k', 87), 'authsecret3') \g /dev/null
+select public.push_subscribe('web', 'https://fcm.googleapis.com/fcm/send/device-2', repeat('k', 87), 'authsecret3') \g /dev/null
 select test.expect_error($$ select * from public.live_push_due() $$, '42501', 'the app cannot read who is due a reminder');
 select test.expect_error($$ select * from public.live_push_claim('[]') $$, '42501', 'or claim reminders');
 select test.expect_error($$ select * from public.live_pings $$, '42501', 'or read who was reminded');
@@ -292,10 +292,10 @@ select test.ok((select count(*) from public.live_push_claim(jsonb_build_array(js
 select test.ok((select count(*) from public.live_push_claim(jsonb_build_array(jsonb_build_object('trial_id', test.get('tid'), 'moment_id', test.mid('train1'), 'user_id', :'B', 'stage', 'duty')))) = 0,
   'an overlapping run cannot claim it again');
 select test.ok((select pinged from public.live_push_due() where user_id = :'B'::uuid and moment_id = test.mid('train1')) = 'duty', 'the next run sees he was reminded');
-select public.push_report(array[]::uuid[], array[]::uuid[], array[(select id from public.push_subscriptions where endpoint = 'https://push.example/device-1')]);
-select test.ok(not exists (select 1 from public.push_subscriptions where endpoint = 'https://push.example/device-1'), 'a device the push service says is gone is removed');
-select public.push_report(array[]::uuid[], array[(select id from public.push_subscriptions where endpoint = 'https://push.example/device-2')], array[]::uuid[]);
-select test.ok((select failures from public.push_subscriptions where endpoint = 'https://push.example/device-2') = 1, 'a failed send is counted');
+select public.push_report(array[]::uuid[], array[]::uuid[], array[(select id from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/device-1')]);
+select test.ok(not exists (select 1 from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/device-1'), 'a device the push service says is gone is removed');
+select public.push_report(array[]::uuid[], array[(select id from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/device-2')], array[]::uuid[]);
+select test.ok((select failures from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/device-2') = 1, 'a failed send is counted');
 select test.ok(jsonb_array_length(public.live_export_for(:'A'::uuid) -> 'live_actions') = (select count(*) from public.live_actions where actor = :'A'::uuid),
   'the subject access export lists a person''s actions');
 reset role;

@@ -143,6 +143,8 @@ select test.expect_error($$ delete from public.admin_audit $$, 'audit_append_onl
 select test.expect_error($$ truncate public.admin_audit $$, 'audit_append_only', 'or truncated');
 set role authenticated;
 select test.as_user(:'MOD');
+select test.ok((select count(*) from public.admin_audit) = 0, 'moderators cannot read the audit log (admins only, 0012)');
+select test.as_user(:'ADM');
 select test.ok((select count(*) from public.admin_audit) >= 4, 'admins can read the audit log');
 select test.expect_error($$ insert into public.admin_audit (action) values ('made up') $$, '42501', 'but nobody can write to it directly');
 reset role;
