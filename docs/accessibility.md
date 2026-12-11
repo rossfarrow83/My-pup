@@ -92,13 +92,13 @@ listed below. N/A: nothing in the product it applies to.
 | 2.4.5 Multiple ways | AA | Pass | Tabs, the Road and stop pages reach every part. |
 | 2.4.6 Headings and labels | AA | Pass | |
 | 2.4.7 Focus visible | AA | Pass | Checked at every Tab stop of the keyboard flow. |
-| 2.4.11 Focus not obscured (minimum) | AA | Fixed | The Road's Next step bar and the simulation's action bar stick to the bottom and could cover the focused control; the view now scrolls it clear (`features/a11y.js`). |
+| 2.4.11 Focus not obscured (minimum) | AA | Fixed | The Road's Next step bar and the simulation's action bar stick to the bottom and could cover the focused control; the view now scrolls it clear (`features/a11y.js`), and the simulation's bar no longer sticks while the game is paused. |
 | 2.5.1 Pointer gestures | A | Pass | Swipes (lesson cards, Safe to eat) have buttons. |
 | 2.5.2 Pointer cancellation | A | Pass | Actions run on click (up), drags can be dropped outside to cancel. |
-| 2.5.3 Label in name | A | Fixed | Speech bubbles were part of buttons' visible text but not their names; road stop text ran together; the episode skip buttons and review mode's Comment on this. |
+| 2.5.3 Label in name | A | Fixed | Speech bubbles were part of buttons' visible text but not their names; road stop text ran together; the episode skip buttons and review mode's Comment on this; the sleeping puppy's "z z" was SVG text inside the puppy button (now drawn as a path). |
 | 2.5.4 Motion actuation | A | N/A | |
 | 2.5.7 Dragging movements | AA | Pass | Every drag has a tap alternative: room trays (tap the item), the first run (tap the door), sorting (group buttons), the simulation (each draggable has a bar button). |
-| 2.5.8 Target size (minimum) | AA | Fixed | Contents links on privacy and terms were 18 px tall. The things in the simulation's room use the Equivalent exception. |
+| 2.5.8 Target size (minimum) | AA | Fixed | Contents links on privacy and terms were 18 px tall. At 320 px the simulation's sticky action bar covered the paused card's Carry on button; the bar now scrolls with the page while paused. The things in the simulation's room use the Equivalent exception. |
 | 3.1.1 Language of page | A | Pass | `lang` follows the app's language and place (`en`, `de`, `de-AT`, `de-CH`, `cy`). |
 | 3.1.2 Language of parts | AA | Fixed | The language menu names each language in itself; each option now has its `lang`. |
 | 3.2.1 On focus | A | Pass | |
