@@ -29,6 +29,16 @@ export function readContent(contentDir = CONTENT_DIR, locale = "en") {
   const dir = path.join(contentDir, locale), content = {}, files = {};
   if (!fs.existsSync(dir)) throw new Error("No content folder " + dir);
   for (const f of fs.readdirSync(dir).sort()) {
+    /* One level of folders too (content/en/sim/ages.json is "sim/ages"). */
+    if (fs.statSync(path.join(dir, f)).isDirectory()) {
+      for (const g of fs.readdirSync(path.join(dir, f)).sort()) {
+        if (!g.endsWith(".json")) continue;
+        const name = f + "/" + g.slice(0, -5);
+        files[name] = path.join(dir, f, g);
+        content[name] = JSON.parse(fs.readFileSync(files[name], "utf8"));
+      }
+      continue;
+    }
     if (!f.endsWith(".json")) continue;
     const name = f.slice(0, -5);
     files[name] = path.join(dir, f);

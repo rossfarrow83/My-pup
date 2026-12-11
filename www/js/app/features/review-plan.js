@@ -33,6 +33,7 @@ export const AREAS = [
   { id: "games", title: "Games" },
   { id: "test", title: "Test questions: theory, hazards and reading your dog" },
   { id: "local", title: "Local help and meet-ups" },
+  { id: "sim", title: "The puppy simulation (sim2)" },
   { id: "app", title: "App wording: road, badges, skills and the puppy" },
   { id: "cat-choose", title: "Kittens: is a cat right for you, finding one, and the law" },
   { id: "cat-care", title: "Kittens: home, food, health and safety" },
@@ -89,7 +90,18 @@ export function own(item) {
     const v = item[k];
     if (isUnit(v)) continue;
     if (Array.isArray(v) && v.length && v.every(isUnit)) continue;
-    o[k] = v;
+    o[k] = isObj(v) ? ownInner(v) : v;
+  }
+  return o;
+}
+/* Inside a plain object (one without its own review fields), units further down are reviewed on their own too. */
+function ownInner(obj) {
+  const o = {};
+  for (const k of Object.keys(obj)) {
+    const v = obj[k];
+    if (isUnit(v)) continue;
+    if (Array.isArray(v) && v.length && v.every(isUnit)) continue;
+    o[k] = isObj(v) ? ownInner(v) : v;
   }
   return o;
 }
@@ -102,7 +114,7 @@ export function stable(v) {
 }
 
 /* Every piece of reader-facing text in a unit's own fields (used for matching on screen and for word counts). */
-const CODE_KEYS = ["id", "kind", "skill", "mood", "pose", "coat", "ear", "good", "size", "nation", "f", "pic", "lesson", "block", "n", "at", "x", "y", "a", "bin", "problem", "answer", "flag", "safe", "hz", "checked", "uk", "first", "points", "patch", "url"];
+const CODE_KEYS = ["sourceIds", "tag", "id", "kind", "skill", "mood", "pose", "coat", "ear", "good", "size", "nation", "f", "pic", "lesson", "block", "n", "at", "x", "y", "a", "bin", "problem", "answer", "flag", "safe", "hz", "checked", "uk", "first", "points", "patch", "url"];
 export function texts(item) {
   const out = [];
   const walk = (v, k) => {
@@ -119,7 +131,7 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 /* ---------- Areas and reviewers ---------- */
 /* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
-const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], app: ["native"], other: ["vet", "behaviourist"],
+const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], other: ["vet", "behaviourist"],
   "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
@@ -206,11 +218,22 @@ const KEYWORDS = {
   behaviourist: /\b(behaviou?r\w*|growl\w*|bit(e|es|ing)|nip\w*|socialis\w*|training|reward\w*|fear\w*|frighten\w*|anxi\w*|stress\w*|alone|punish\w*)\b/i
 };
 
+/* The simulation's data files (content/<locale>/sim/, docs/SIMULATION-ENGINE.md): who checks each one. Numbers
+   about bodies and health go to a vet, behaviour and learning to a behaviourist; settings and labels to a native
+   speaker (keyword rules still add a specialist where the text needs one). */
+const SIM_ROLES = {
+  ages: ["vet", "behaviourist"], needs: ["vet", "behaviourist"], learning: ["behaviourist"], behaviours: ["behaviourist"],
+  bodylang: ["behaviourist"], social: ["behaviourist"], schedule: ["behaviourist"], events: ["vet", "behaviourist"],
+  hazards: ["vet"], traits: ["vet", "behaviourist"], "breeds-traits": ["vet"], tuning: ["vet", "behaviourist"],
+  rooms: ["native"], world: ["native"], difficulty: ["native"], scoring: ["native"], sources: ["native"]
+};
+
 /* Labels and names: wording only, so a native speaker checks them (unless keywords say otherwise). */
 function defaultPlace(u) {
   const f = u.file, top = u.top, k = u.key;
   if (f.startsWith("cat-")) return catPlace(u);
   const lessonArea = (n) => LESSON_AREA[n] || "other";
+  if (f.startsWith("sim/")) return { area: "sim", roles: SIM_ROLES[f.slice(4)] || AREA_ROLES.sim };
   switch (f) {
     case "lessons": { const area = lessonArea(top.n); return { area, roles: u.parent ? AREA_ROLES[area] : ["native"] }; }
     case "lesson-try": case "check-questions": { const area = lessonArea(u.item.lesson); return { area, roles: AREA_ROLES[area] }; }
