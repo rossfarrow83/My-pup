@@ -94,8 +94,13 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   check(lostPrefix.length === 0, 'every built key (t("prefix." + id)) has wording under its prefix', lostPrefix);
   const unused = Object.keys(strings).filter((k) => !used.has(k) && ![...prefixes].some((p) => k.startsWith(p)));
   check(unused.length === 0, 'no wording in strings.json is left unused', unused);
-  const braces = Object.entries(strings).filter(([, v]) => /\{(?!\w+\})|(^|[^}\w])\}/.test(v.replace(/\{\w+\}/g, '')));
+  // plural keys are objects of forms ({ one, other }); every form is checked like a plain string
+  const forms = Object.entries(strings).flatMap(([k, v]) => (v && typeof v === 'object' ? Object.entries(v).map(([f, x]) => [k + '#' + f, x]) : [[k, v]]));
+  const braces = forms.filter(([, v]) => typeof v !== 'string' || /\{(?!\w+\})|(^|[^}\w])\}/.test(v.replace(/\{\w+\}/g, '')));
   check(braces.length === 0, 'no stray { or } in wording (placeholders are {name})', braces);
+  const plurals = Object.entries(strings).filter(([, v]) => v && typeof v === 'object');
+  const badPlurals = plurals.filter(([, v]) => typeof v.other !== 'string' || Object.keys(v).some((f) => !['zero', 'one', 'two', 'few', 'many', 'other'].includes(f)));
+  check(badPlurals.length === 0, `plural wording has an "other" form and only Intl.PluralRules categories (${plurals.length} plural keys)`, badPlurals);
 
   /* ---------- 4. Generated files are up to date ---------- */
   for (const [script, what] of [['scripts/sw-list.mjs', 'the offline file list in sw.js lists every file the app needs'], ['scripts/brand.mjs', 'brand copies (css/brand.css, manifest, index.html, capacitor.config.json) match brand.json']]) {

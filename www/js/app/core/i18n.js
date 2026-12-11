@@ -4,12 +4,21 @@
    www/content/<locale>/strings.json; keys are grouped by the module that uses them (road.*, me.*, ...).
    The result is inserted as HTML, as the wording was before: keep markup out of translations except the simple
    tags the English already has (<b>, <i>, <br>), and never use a double quote in wording used inside an attribute.
-   Numbers, money and dates go through Intl with the locale's own conventions (content/<locale>/meta.json). */
+   Numbers, money and dates go through Intl with the locale's own conventions (content/<locale>/meta.json).
+
+   Plurals: a key whose value is an object ({ "one": "...", "other": "..." }, plus "zero", "two", "few" or "many"
+   where a language needs them) picks its form with Intl.PluralRules from vars.count, so each language can say
+   "1 stop" and "3 stops" its own way. Write the number in the text as {count}. Missing forms fall back to "other".
+
+   Never build a sentence from pieces: give each sentence its own key, with placeholders only for names, numbers
+   and dates, so translations can put the words in their own order. */
 import { BRAND } from "./brand.js";
 
 let strings = {}, english = {};
 const missing = new Set();
 export const LOCALE = { id: "en", intl: "en-GB", currency: "GBP", name: "English" };
+/* The locale's own settings from meta.json, before any regional variant (setPlace) is applied. */
+const BASE = { intl: "en-GB", currency: "GBP" };
 
 const whenSet = [];
 /* For wording kept in module-level constants (tab names, speed labels...): fn runs once the wording has loaded,
@@ -20,7 +29,38 @@ export function setStrings(current, en, meta) {
   english = en || {};
   strings = current || english;
   Object.assign(LOCALE, meta || {});
+  BASE.intl = LOCALE.intl; BASE.currency = LOCALE.currency;
+  setLang(LOCALE.id);
   for (const fn of whenSet) fn();
+}
+
+/* The page's lang attribute follows the locale (and its regional variant), so screen readers and hyphenation use
+   the right language. */
+function setLang(lang) { try { if (document.documentElement.lang !== lang) document.documentElement.lang = lang; } catch (e) { /* no document */ } }
+
+/* Regional variants: the same wording, with numbers, dates and money in the conventions of the country the person
+   lives in (Where you live in Settings). German-speaking places in Austria use de-AT; Swiss cantons use de-CH and
+   Swiss francs. English is never changed. Wording differences (Swiss ss for ß, Austrian words) are not handled
+   here: see docs/i18n/glossary-de.md. */
+const REGIONS = {
+  de: { AT: { intl: "de-AT" }, CH: { intl: "de-CH", currency: "CHF" } },
+};
+export const countryOf = (place) => (place === "at" ? "AT" : /^ch-/.test(place || "") ? "CH" : /^de-/.test(place || "") ? "DE" : "");
+export function setPlace(place) {
+  const r = (REGIONS[LOCALE.id] || {})[countryOf(place)] || null;
+  LOCALE.intl = (r && r.intl) || BASE.intl;
+  LOCALE.currency = (r && r.currency) || BASE.currency;
+  setLang(r && r.intl ? r.intl : LOCALE.id);
+}
+
+/* The plural form of an object value for vars.count, with the current locale's rules. */
+const rules = {};
+function pluralOf(forms, vars) {
+  const n = vars && vars.count != null ? Number(vars.count) : NaN;
+  let cat = "other";
+  if (Number.isFinite(n)) { try { cat = (rules[LOCALE.intl] = rules[LOCALE.intl] || new Intl.PluralRules(LOCALE.intl)).select(n); } catch (e) { cat = n === 1 ? "one" : "other"; } }
+  const s = forms[cat] != null ? forms[cat] : forms.other;
+  return s == null ? "" : String(s);
 }
 
 /* Fills {name} placeholders. Unknown placeholders are left as they are. */
@@ -32,6 +72,7 @@ export function t(key, vars) {
   let s = strings[key];
   if (s == null) s = english[key];
   if (s == null) { if (!missing.has(key)) { missing.add(key); console.warn("Missing wording: " + key); } return key; }
+  if (typeof s === "object") s = pluralOf(s, vars);
   return s.indexOf("{") < 0 ? s : fill(s, vars);
 }
 export const hasT = (key) => key in strings || key in english;
@@ -47,8 +88,9 @@ export function chooseLocale(saved, available) {
 }
 
 export const formatNumber = (n, opts) => new Intl.NumberFormat(LOCALE.intl, opts).format(n);
-/* Money with two decimals and no thousands separator, as the app has always shown it: £1234.50. */
-export const formatMoney = (n) => new Intl.NumberFormat(LOCALE.intl, { style: "currency", currency: LOCALE.currency, minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(Math.round(n * 100) / 100);
+/* Money with two decimals: £1234.50, 1.234,50 €, CHF 1’234.50. English keeps no thousands separator, as the app
+   has always shown it; other locales group thousands as their readers expect. */
+export const formatMoney = (n) => new Intl.NumberFormat(LOCALE.intl, { style: "currency", currency: LOCALE.currency, minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: LOCALE.id !== "en" }).format(Math.round(n * 100) / 100 + 0);
 /* Whole amounts with thousands separators: £6,200. */
 export const formatAmount = (n) => new Intl.NumberFormat(LOCALE.intl, { style: "currency", currency: LOCALE.currency, minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(n);
 export const formatDate = (ms, opts) => new Date(ms).toLocaleDateString(LOCALE.intl, opts);

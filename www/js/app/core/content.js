@@ -30,6 +30,9 @@ export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
 const FILTERS = [];
 export function addContentFilter(fn) { FILTERS.push(fn); }
 
+const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
+const isPlural = (o) => !!o && typeof o === "object" && !Array.isArray(o) && typeof o.other === "string" && Object.keys(o).every((k) => PLURAL_FORMS.includes(k));
+
 /* Translation over English, item by item. Arrays of objects with ids merge by id (English order); other values
    are taken from the translation when it has them. */
 export function overlay(en, loc) {
@@ -44,6 +47,8 @@ export function overlay(en, loc) {
   }
   if (en && typeof en === "object") {
     if (!loc || typeof loc !== "object") return en;
+    // plural wording ({ one, other }): a language may need other forms (zero, two, few, many), so take it whole
+    if (isPlural(en)) return isPlural(loc) ? loc : en;
     const o = {};
     for (const k of Object.keys(en)) o[k] = overlay(en[k], loc[k]);
     return o;
