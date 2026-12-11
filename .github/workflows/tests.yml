@@ -91,6 +91,8 @@ jobs:
         run: node tests/analytics.js
       - name: Security (hostile hand-over links and live snapshots, Content-Security-Policy)
         run: node tests/security.js
+      - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
+        run: node tests/marking.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
