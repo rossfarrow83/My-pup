@@ -8,5 +8,6 @@
   "sim.ui.set.keys.single": "On",
   "sim.ui.set.keys.modifier": "With Alt+Shift",
   "sim.ui.set.keys.off": "Off",
-  "sim.ui.set.keys_note": "Keys such as O (take out) and S (stroke) work while you are in the simulation. If they get in the way, for example with speech input, turn them off or use them with Alt+Shift. Escape (pause) and the buttons always work."
+  "sim.ui.set.keys_note": "Keys such as O (take out) and S (stroke) work while you are in the simulation. If they get in the way, for example with speech input, turn them off or use them with Alt+Shift. Escape (pause) and the buttons always work.",
+  "a11y.video_transcript": "Transcript of {title}"
 }

@@ -12,10 +12,19 @@ import { LESSONS } from "./lessons.js";
    locale's own language is named, from its meta.json). */
 const capLang = (v) => (v.captionsLang && v.captionsLang === LOCALE.id ? v.captionsLang : "en");
 
-/* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when the card is shown. */
+/* Captions and transcripts (WCAG 1.2.1, 1.2.2, 1.2.3): a video is shown only with a WebVTT captions track (a .vtt
+   file) and a transcript (a text or .vtt file), and an audio episode only with a transcript. mediaClean() leaves out
+   any manifest entry without them (and says which in the console); videoHtml() draws nothing for one either. */
+const given = (u) => okSrc(u) && u.trim() !== "";
+export const isVtt = (u) => given(u) && /\.vtt([?#].*)?$/i.test(u.trim());
+export const videoReady = (v) => !!(v && given(v.src) && isVtt(v.captions) && given(v.transcript));
+export const episodeReady = (x) => !!(x && given(x.src) && (given(x.transcript) || (typeof x.transcriptText === "string" && x.transcriptText.trim() !== "")));
+/* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when
+   the card is shown; the transcript is linked under the player. */
 export function videoHtml(v) {
-  if (!v || !v.src) return "";
-  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || t("learn.media.short_video"))}">${v.captions ? `<track kind="captions" srclang="${esc(capLang(v))}" label="${capLang(v) === "en" ? t("learn.media.english") : esc(LOCALE.name)}" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${v.captions ? t("learn.media.captions_on") : ""}</figcaption>` : ""}</figure>`;
+  if (!videoReady(v)) return "";
+  const title = v.title || t("learn.media.short_video");
+  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(title)}"><track kind="captions" srclang="${esc(capLang(v))}" label="${capLang(v) === "en" ? t("learn.media.english") : esc(LOCALE.name)}" src="${esc(v.captions)}" default></video><figcaption class="small">${v.duration ? `${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${t("learn.media.captions_on")} · ` : ""}<a href="${esc(v.transcript)}" target="_blank" rel="noopener" data-transcript>${t("a11y.video_transcript", { title: esc(title) })}</a></figcaption></figure>`;
 }
 export function videoWire() {
   document.querySelectorAll("#view video[data-src]").forEach((vd) => {
@@ -33,9 +42,10 @@ export let MEDIA = { videos: [], episodes: [] };
 export const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const okSrc = (u) => typeof u === "string" && u.length < 400 && !/^\s*(javascript|data):/i.test(u);
 export function mediaClean(m) {
-  const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.short_video")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: okSrc(x.captions) ? x.captions : "" };
+  const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.short_video")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: isVtt(x.captions) ? x.captions : "", transcript: okSrc(x.transcript) ? x.transcript : "" };
   const ep = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.episode")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lessons: Array.isArray(x.lessons) ? x.lessons.map(Number).filter((n) => LESSONS[n]) : [], summary: String(x.summary || "").slice(0, 400), who: String(x.who || "").slice(0, 200), src: x.src, transcript: okSrc(x.transcript) ? x.transcript : "", transcriptText: typeof x.transcriptText === "string" ? x.transcriptText.slice(0, 20000) : "" };
-  return { videos: (Array.isArray(m && m.videos) ? m.videos : []).map(vid).filter(Boolean), episodes: (Array.isArray(m && m.episodes) ? m.episodes : []).map(ep).filter(Boolean) };
+  const keep = (ok, what) => (x) => { if (x && !ok(x)) { try { console.warn(`media/manifest.json: ${what} "${x.id}" is not shown: it needs ${what === "video" ? "a WebVTT captions file (.vtt) and a transcript" : "a transcript"}`); } catch (e) { /* no console */ } } return !!x && ok(x); };
+  return { videos: (Array.isArray(m && m.videos) ? m.videos : []).map(vid).filter(keep(videoReady, "video")), episodes: (Array.isArray(m && m.episodes) ? m.episodes : []).map(ep).filter(keep(episodeReady, "episode")) };
 }
 export function loadMedia() {
   /* Not in the Claude preview (no external files there) or when opened as a file */

@@ -152,7 +152,8 @@ Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy**
       "card": "l5-eyes",                 // which card it sits on: l<lesson>-c<n>, l<lesson>-eyes, l<lesson>-try or l<lesson>-check
       "src": "media/night-1.mp4",
       "poster": "media/night-1.jpg",
-      "captions": "media/night-1.vtt"    // WebVTT; shown by default
+      "captions": "media/night-1.vtt",   // required: WebVTT (.vtt); shown by default
+      "transcript": "media/night-1.txt"  // required: linked under the player
     }
   ],
   "episodes": [
@@ -165,13 +166,13 @@ Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy**
       "who": "A vet nurse, a trainer and a new owner",
       "summary": "What the first seven days are really like.",
       "src": "media/panel-first-week.mp3",
-      "transcript": "media/panel-first-week.txt"   // plain text or WebVTT; or put the text in "transcriptText"
+      "transcript": "media/panel-first-week.txt"   // required: plain text or WebVTT; or put the text in "transcriptText"
     }
   ]
 }
 ```
 
-(The real file must be plain JSON, without the comments.) Videos load only when their card is shown, never autoplay and have captions on. The episode player has speed from 0.75× to 2×, 15-second skips, a transcript button, and remembers where you stopped. The service worker never pre-caches media: files load from the network, and a copy is kept for offline use only after someone presses play, in a separate cache of at most six files (30 MB each, 80 MB in all), oldest out first.
+(The real file must be plain JSON, without the comments.) A video without a WebVTT captions file and a transcript, or an episode without a transcript, is left out (the console says which), so nothing is published without them (WCAG 1.2, `docs/accessibility.md`). Videos load only when their card is shown, never autoplay and have captions on. The episode player has speed from 0.75× to 2×, 15-second skips, a transcript button, and remembers where you stopped. The service worker never pre-caches media: files load from the network, and a copy is kept for offline use only after someone presses play, in a separate cache of at most six files (30 MB each, 80 MB in all), oldest out first.
 
 ## Local help and puppy prep circles
 

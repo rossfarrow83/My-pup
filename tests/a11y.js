@@ -676,6 +676,33 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     }
   }
 
+  /* 7j. Video captions and transcripts (1.2.1, 1.2.2, 1.2.3): a video is shown only with a WebVTT captions track and a
+     transcript link, an audio episode only with a transcript (features/learn/media.js); the player passes axe. */
+  if (want('7j')) {
+    const p = await mk();
+    const r = await ev(p, () => {
+      const base = { id: 'v', title: 'The first night', card: 'l1-c1', lesson: 1, src: 'media/v.mp4' };
+      const kept = (x) => TR.mediaClean({ videos: [Object.assign({}, base, x)] }).videos.length === 1;
+      const ep = (x) => TR.mediaClean({ episodes: [Object.assign({ id: 'e', title: 'Panel', src: 'media/e.mp3' }, x)] }).episodes.length === 1;
+      const html = TR.videoHtml(Object.assign({}, base, { captions: 'media/v.vtt', transcript: 'media/v.txt' }));
+      return {
+        none: kept({}), noCaptions: kept({ transcript: 'media/v.txt' }), srt: kept({ captions: 'media/v.srt', transcript: 'media/v.txt' }), noTranscript: kept({ captions: 'media/v.vtt' }), both: kept({ captions: 'media/v.vtt', transcript: 'media/v.txt' }),
+        drawnWithout: TR.videoHtml(Object.assign({}, base, { captions: 'media/v.vtt' })) + TR.videoHtml(Object.assign({}, base, { transcript: 'media/v.txt' })),
+        track: /<track kind="captions"[^>]* src="media\/v\.vtt" default>/.test(html), link: /<a href="media\/v\.txt"[^>]*>[^<]+<\/a>/.test(html),
+        epNone: ep({}), epFile: ep({ transcript: 'media/e.txt' }), epText: ep({ transcriptText: 'Welcome to the panel.' })
+      };
+    });
+    if (r.none || r.noCaptions || r.srt || r.noTranscript || r.drawnWithout) issue('1.2.2', 'a video without a WebVTT captions track and a transcript can be shown: ' + JSON.stringify(r), 'media');
+    if (!r.both || !r.track || !r.link) issue('1.2.2', 'a video with captions and a transcript is not shown with its track and transcript link: ' + JSON.stringify(r), 'media');
+    if (r.epNone || !r.epFile || !r.epText) issue('1.2.1', 'an audio episode without a transcript can be shown, or one with a transcript is not: ' + JSON.stringify(r), 'media');
+    await step(p, 'lesson-card-video', async () => {
+      await p.waitForLoadState('networkidle');   /* media/manifest.json (empty) has loaded, so it does not clear the card's video */
+      await ev(p, () => { TR.CARD_MEDIA[TR.deck(1)[0].id] = { id: 'v', title: 'The first night', duration: 40, src: 'media/v.mp4', poster: '', captions: 'media/v.vtt', transcript: 'media/v.txt' }; });
+      await go(p, 'learn'); await p.click('button[data-lesson="1"]'); if (!(await p.locator('#dcard video track[kind="captions"][default]').count()) || !(await p.locator('#dcard figcaption a[data-transcript]').count())) throw new Error('no player with captions and a transcript link on the card');
+    });
+    await p.context().close();
+  }
+
   await b.close(); server.close();
 
   /* ---------- 8. The other suites' screens, through tests/lib/a11y-hook.js ---------- */

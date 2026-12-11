@@ -226,9 +226,9 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(await p.evaluate(() => S.learn.tr.a[0] === 1), 'an item can be dragged into a group');
   await p.setViewportSize({ width: 320, height: 640 }); check(!(await overflow(p)), 'no sideways overflow at 320px: a lesson card to try');
   // a card with a video: lazy, captions on, no autoplay
-  await p.evaluate(() => { CARD_MEDIA['l8-c1'] = { src: 'media/none.mp4', captions: 'media/none.vtt', poster: '', duration: 42, title: 'Test clip' }; S.learn.open = 8; openLesson(); S.learn.card = 0; render(); });
-  { const v = await p.evaluate(() => { const n = document.querySelector('#dcard video'); return n && { pre: n.getAttribute('preload'), auto: n.autoplay, track: !!n.querySelector('track[default][kind="captions"]'), src: n.getAttribute('src') }; });
-    check(v && v.pre === 'none' && !v.auto && v.track && v.src === 'media/none.mp4', 'a card with a video gets a player: not preloaded, no autoplay, captions on', v); }
+  await p.evaluate(() => { CARD_MEDIA['l8-c1'] = { src: 'media/none.mp4', captions: 'media/none.vtt', transcript: 'media/none.txt', poster: '', duration: 42, title: 'Test clip' }; S.learn.open = 8; openLesson(); S.learn.card = 0; render(); });
+  { const v = await p.evaluate(() => { const n = document.querySelector('#dcard video'); return n && { pre: n.getAttribute('preload'), auto: n.autoplay, track: !!n.querySelector('track[default][kind="captions"]'), src: n.getAttribute('src'), tx: !!n.closest('figure').querySelector('a[data-transcript][href="media/none.txt"]') }; });
+    check(v && v.pre === 'none' && !v.auto && v.track && v.tx && v.src === 'media/none.mp4', 'a card with a video gets a player: not preloaded, no autoplay, captions on, a transcript link', v); }
   await p.context().close();
 
   /* ---------- 8. Skill board and Puppy remembers (spaced: 1, 3, 7 days) ---------- */
@@ -398,7 +398,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(await p.locator('#dcard video').count() === 0, 'and no video on lesson cards');
   await p.context().close();
   stubManifest = { version: 1,
-    videos: [{ id: 'v-night', title: 'The first night', duration: 40, skill: 'sleep', lesson: 5, card: 'l5-c1', src: 'media/test-ep.wav', poster: '', captions: 'media/test.vtt' }],
+    videos: [{ id: 'v-night', title: 'The first night', duration: 40, skill: 'sleep', lesson: 5, card: 'l5-c1', src: 'media/test-ep.wav', poster: '', captions: 'media/test.vtt', transcript: 'media/test-ep.txt' }],
     episodes: [{ id: 'ep1', title: 'Panel: the first week', duration: 40, skill: 'toilet', lessons: [5], summary: 'A vet nurse and a trainer talk through the first week.', src: 'media/test-ep.wav', transcript: 'media/test-ep.txt' }] };
   p = await mk({}, { v: 1, onboard: { done: true, step: 'done' } });
   await p.goto(URL + '#learn');
