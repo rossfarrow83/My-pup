@@ -22,7 +22,20 @@
     var ts = typeof c.turnstileSiteKey === "string" ? c.turnstileSiteKey.trim() : "";
     var site = typeof c.siteUrl === "string" ? c.siteUrl.trim() : "";
     var ok = /^https:\/\/[^\s/]+$/.test(url) && key.length > 0;
-    return { ready: ok, supabaseUrl: ok ? url : "", anonKey: ok ? key : "", turnstileSiteKey: ts, siteUrl: site };
+    // waitlistUrl (the email Worker's /forms/waitlist) is used only together with a Turnstile site key: the Worker
+    // checks the token on the server before it saves the row (docs/store-review.md).
+    var wl = typeof c.waitlistUrl === "string" ? c.waitlistUrl.trim() : "";
+    if (!/^https:\/\/[^\s"<>]+$/.test(wl)) wl = "";
+    return { ready: ok, supabaseUrl: ok ? url : "", anonKey: ok ? key : "", turnstileSiteKey: ts, siteUrl: site, waitlistUrl: ts ? wl : "" };
+  }
+
+  // POST JSON to one of our Workers (no keys). Resolves to the Response; rejects on network failure or timeout.
+  function workerPost(url, body) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : 0;
+    return fetch(url, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", cache: "no-store", signal: ctl ? ctl.signal : undefined
+    }).finally(function () { clearTimeout(timer); });
   }
 
   // POST JSON to Supabase REST. Resolves to the Response; rejects on network failure or timeout.
@@ -51,5 +64,5 @@
     }
   }
 
-  window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, ukDate: ukDate };
+  window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, workerPost: workerPost, ukDate: ukDate };
 })();
