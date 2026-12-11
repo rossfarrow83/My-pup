@@ -19,10 +19,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install the test browser
+      - name: Install build tools (esbuild) and the test browser
         run: |
-          npm i --no-save playwright
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
+      - name: Generated files are up to date (offline file list, brand copies)
+        run: |
+          node scripts/sw-list.mjs --check
+          node scripts/brand.mjs --check
+      - name: Build the single-file version (dist/single/index.html)
+        run: npm run build:single
+      - name: Structure (modules, content ids and review status, wording keys, single file offline)
+        run: node tests/structure.js
       - name: Click-through test of the app
         run: node tests/smoke.js
       - name: Waitlist, privacy, terms and certificate check pages

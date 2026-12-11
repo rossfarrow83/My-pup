@@ -1,0 +1,27 @@
+/* Brand colours and fonts. Written by scripts/brand.mjs from www/brand.json: edit that file, then run npm run brand. */
+:root {
+  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is quiet cards on park-grey paper. */
+  --paper: #E9EEE8;
+  --surface: #FBFCFA;
+  --ink: #17201B;
+  --muted: #55635B;
+  --line: #D3DCD5;
+  --green: #1B7A4B;
+  --on-green: #FFFFFF;
+  --green-soft: #DDEFE4;
+  --red: #C8202F;
+  --red-soft: #FBE4E6;
+  --sun: #F2C230;
+  --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  --body: 'Atkinson Hyperlegible', Verdana, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33; --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33; --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+}

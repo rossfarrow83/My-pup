@@ -9,7 +9,12 @@
     "sync": "cap sync",
     "ios": "cap sync ios && cap open ios",
     "android": "cap sync android && cap open android",
-    "build:ios": "bash scripts/build-ios.sh"
+    "build:ios": "bash scripts/build-ios.sh",
+    "build:single": "node scripts/build-single.mjs",
+    "brand": "node scripts/brand.mjs",
+    "brand:check": "node scripts/brand.mjs --check",
+    "sw": "node scripts/sw-list.mjs",
+    "sw:check": "node scripts/sw-list.mjs --check"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -18,6 +23,7 @@
     "@capacitor/local-notifications": "^8.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.3"
+    "@capacitor/cli": "^8.6.3",
+    "esbuild": "^0.28.2"
   }
 }

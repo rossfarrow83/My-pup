@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/* Builds dist/single/index.html: the whole web app in one self-contained HTML file, for places that cannot load
+   other files (the Claude artifact preview). npm run build:single
+   Inlined: the stylesheets (with the fonts as base64), the classic scripts (config, accounts, QR, telemetry, the
+   question box), every app module bundled by esbuild into one script, the English content (window.TR_CONTENT)
+   and the brand (window.TR_BRAND). Left out: vendor/supabase.js (accounts need the network anyway) and the
+   files the app only fetches when online (data/*.json lists, media). Those parts show their offline states. */
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import * as esbuild from "esbuild";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const WWW = path.join(ROOT, "www");
+const OUT = path.join(ROOT, "dist/single/index.html");
+const read = (rel) => fs.readFileSync(path.join(WWW, rel), "utf8");
+const safeScript = (js) => js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
+
+/* Styles: fonts become data: URLs; the online fallback copies are dropped. */
+function css(rel) {
+  return read(rel)
+    .replace(/,\s*url\(https:\/\/[^)]+\)\s*format\('woff2'\)/g, "")
+    .replace(/url\(\.\.\/fonts\/([\w.-]+\.woff2)\)/g, (m, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(WWW, "fonts", f)).toString("base64")})`);
+}
+
+/* Content: every file in content/en, by name. */
+const content = { en: {} };
+for (const f of fs.readdirSync(path.join(WWW, "content/en")).sort()) if (f.endsWith(".json")) content.en[f.slice(0, -5)] = JSON.parse(read("content/en/" + f));
+const brand = JSON.parse(read("brand.json"));
+
+const bundle = await esbuild.build({
+  entryPoints: [path.join(WWW, "js/app/main.js")], bundle: true, format: "iife", target: "es2020", write: false,
+  legalComments: "none", charset: "utf8"
+});
+const appJs = bundle.outputFiles[0].text;
+
+let html = read("index.html");
+html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => `<style>/* ${href} */\n${css(href)}</style>`);
+html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[^\n]*<\/script>\n/, "");
+html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => `<script>/* ${src} */\n${safeScript(read(src))}</script>`);
+html = html.replace('<script type="module" src="js/app/main.js"></script>', () =>
+  `<script>window.TR_BRAND = ${safeScript(JSON.stringify(brand))};\nwindow.TR_CONTENT = ${safeScript(JSON.stringify(content))};</script>\n<script>/* js/app (bundled) */\n${safeScript(appJs)}</script>`);
+/* Check the page itself (not the inlined code) has no file references left. */
+{ const tags = html.replace(/<(script|style)>[\s\S]*?<\/\1>/g, ""); const left = tags.match(/<(link|script)\b[^>]*\s(href|src)="(?!data:|https?:)[^"]*"/); if (left) throw new Error("build-single: a local file reference is left in the page: " + left[0]); }
+
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, html);
+console.log(`dist/single/index.html: ${(html.length / 1024).toFixed(0)} KB`);

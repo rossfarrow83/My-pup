@@ -16,3 +16,5 @@ android/build/
 android/app/build/
 android/local.properties
 build-ios.log
+# Built by npm run build:single
+dist/
