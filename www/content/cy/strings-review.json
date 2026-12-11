@@ -1,0 +1,22 @@
+{
+  "review.launch.being_checked": "Mae arbenigwr yn gwirio hwn. Yn ôl cyn bo hir.",
+  "review.launch.question": "Mae arbenigwr yn gwirio’r cwestiwn hwn, a bydd yn ôl cyn bo hir.",
+  "review.launch.carry_on": "Parhau",
+  "review.status.draft": "Drafft",
+  "review.status.in_review": "Yn cael ei adolygu",
+  "review.status.approved": "Wedi’i gymeradwyo",
+  "review.blocks_launch": "Yn atal lansio",
+  "review.comment_on_this": "Rhoi sylw ar hwn",
+  "review.comment_on_item": "Copïo {id} i roi sylw arno",
+  "review.banner_title": "Modd adolygu.",
+  "review.banner_counts": "{ok} o {total} eitem wedi’u cymeradwyo ({blockOk} o {block} sy’n atal lansio).",
+  "review.banner_launch": "Modd lansio: mae {n} eitem yn dangos dalfan.",
+  "review.exit": "Gadael y modd adolygu",
+  "review.show_unreviewed_only": "Dangos eitemau heb eu hadolygu yn unig",
+  "review.unreviewed_count": "Mae gan {open} o {total} gwers a gêm yma eitemau heb eu hadolygu o hyd.",
+  "review.copy_item": "Eitem cynnwys Trial Run: {id}",
+  "review.copy_status": "Statws: {status}. Adolygydd sydd ei angen: {who}.",
+  "review.copy_text": "Testun: {text}",
+  "review.copy_comment": "Fy sylw:",
+  "review.copied": "Wedi copïo {id}. Gludwch ef yn eich e-bost neu’ch taflen."
+}
