@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Runs the migrations and the RLS checks on a throwaway local PostgreSQL database: the community checks, the
 # entitlement (payments) checks, the partner checks, the admin and moderation checks, the email checks, the
-# insurer checks, the store readiness checks, the live household checks, the usage statistics checks, the backer
-# rewards checks, then the security checks.
+# insurer checks, the store readiness checks, the live household checks, the usage statistics checks, the pilot kit
+# checks, the backer rewards checks, then the security checks.
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -41,6 +41,8 @@ fresh                                         # usage statistics (0014): strict 
 check supabase/tests/analytics_check.sql
 fresh                                         # server-side marking (0017): the answer key, attempts, pass rules, certificates
 check supabase/tests/marking_check.sql
+fresh                                         # the pilot kit (0018): invite codes, cohorts, feedback, the admins-only Pilot report
+check supabase/tests/pilot_check.sql
 fresh                                         # Kickstarter backer rewards (0019): hashed codes, rate limits, tiers, credits, the vote
 check supabase/tests/backers_check.sql
 fresh defaults                                # security: catalog checks with Supabase's default grants, and the 0012 fixes
