@@ -314,9 +314,11 @@ export function tapWhat() {
 
 /* ---------- Updating the page ---------- */
 /* Redrawing part of the screen would drop keyboard focus to the top of the page (2.4.3): it goes back to the same
-   control if it is still there, else to the first control on the action bar. */
+   control if it is still there, else to the first control on the action bar. Only keyboard focus (:focus-visible):
+   after a tap or a drag nothing is focused, so Space still marks the moment. */
+const kbFocus = (a) => { try { return !!a && a !== document.body && a.matches(":focus-visible"); } catch (e) { return false; } };
 function keepFocus(fn) {
-  const a = document.activeElement, k = a && a !== document.body ? focusKey() : null, inBar = !!(a && a.closest && a.closest("#sim-bar"));
+  const a = document.activeElement, k = kbFocus(a) ? focusKey() : null, inBar = !!(k && a.closest && a.closest("#sim-bar"));
   try { fn(); } finally {
     const now = document.activeElement;
     if (k && !(now && now !== document.body && document.contains(now))) {

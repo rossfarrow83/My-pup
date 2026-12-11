@@ -91,7 +91,7 @@ export function tap(missed) {
   } else queueSit();
   refresh();
 }
-/* Keyboard focus goes back to the same control after the redraw (2.4.3). */
-function refresh() { const host = document.getElementById("sim-practice"); if (host) { const k = focusKey(); host.innerHTML = practiceHtml(); PR.rig = null; mountPractice(); restoreFocus(k); } }
+/* Keyboard focus goes back to the same control after the redraw (2.4.3); not after a tap, so Space still marks. */
+function refresh() { const host = document.getElementById("sim-practice"); if (host) { let k = null; try { if (document.activeElement.matches(":focus-visible")) k = focusKey(); } catch (e) { /* old browser */ } host.innerHTML = practiceHtml(); PR.rig = null; mountPractice(); restoreFocus(k); } }
 export function closePractice() { if (PR.trainer) clearTimeout(PR.trainer.timer); PR.trainer = null; PR.on = false; if (PR.raf) cancelAnimationFrame(PR.raf); PR.raf = 0; }
 export const practiceOpen = () => PR.on && !!S;
