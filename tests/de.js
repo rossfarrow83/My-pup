@@ -39,6 +39,8 @@ for (const f of FILES) {
   if (/^strings/.test(f)) { for (const k of Object.keys(en)) { const a = en[k], b = de[k]; if (a && typeof a === 'object') for (const n of Object.keys(a)) addLeak(a[n], b && b[n], k, 12); else addLeak(a, b, k, 12); } }
   else for (const k of Object.keys(en)) if (!['type', 'version', 'about'].includes(k)) walkPair(en[k], de[k], f.replace('.json', '') + (k === 'items' ? '' : '.' + k));
 }
+/* The simulation's wording (content/<locale>/sim/, text fields only) */
+for (const f of fs.readdirSync(path.join(ROOT, 'content', 'de', 'sim'))) { const en = read('en', 'sim/' + f), de = read('de', 'sim/' + f); for (const k of Object.keys(de)) if (!['type', 'version', 'about'].includes(k)) walkPair(en[k], de[k], 'sim/' + f.replace('.json', '') + '.' + k); }
 const EN_STR = Object.assign({}, ...FILES.filter((f) => /^strings/.test(f)).map((f) => read('en', f)));
 const DE_STR = Object.assign({}, ...FILES.filter((f) => /^strings/.test(f) && fs.existsSync(path.join(ROOT, 'content', 'de', f))).map((f) => read('de', f)));
 const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json');
@@ -290,6 +292,22 @@ const DE_ROAD = read('de', 'road.json'), DE_LESSONS = read('de', 'lessons.json')
   await p.goto(URL);
   for (const v of await p.evaluate(() => Object.keys(TR.VIEWS).filter((v) => !['intro', 'take'].includes(v)))) { await p.evaluate((v) => { S.view = v; render(); }, v); await screen(p, '390 view ' + v); }
   for (let n = 1; n <= 12; n++) for (let c = 0; c < 7; c++) { await p.evaluate(([n, c]) => { S.view = 'learn'; S.learn.open = n; S.learn.card = Math.min(c, deck(n).length - 1); render(); }, [n, c]); await screen(p, `390 lesson ${n} card ${c + 1}`); }
+  await p.context().close();
+
+  /* ---------- 9b. The kitten course and the simulation in German ---------- */
+  p = await mk({ width: 390, flags: { cats: true }, save: Object.assign({}, SAVE, { species: 'cat', speciesSet: true, breed: null, pup: { name: 'Miso', look: 1 } }) });
+  await p.goto(URL);
+  check(await p.evaluate(() => TR.catMode), 'kitten course: the app starts in kitten mode');
+  for (const v of await p.evaluate(() => Object.keys(TR.VIEWS).filter((v) => !['intro', 'take', 'paywall', 'paid', 'withdraw'].includes(v)))) { await p.evaluate((v) => { S.view = v; render(); }, v); await screen(p, 'kitten view ' + v); }
+  await p.context().close();
+  p = await mk({ width: 390, flags: { sim2: true }, save: SAVE });
+  await p.goto(URL);
+  await nav(p, 'trial'); await settle(p); await screen(p, 'sim start');
+  if (await p.locator('[data-sim="start"]').count()) {
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await screen(p, 'sim session');
+    await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]'); await p.waitForTimeout(1500); await screen(p, 'sim day');
+    check(await p.evaluate(() => /[äöüß]|Welpe|Küche|Garten/.test(document.getElementById('view').innerText)), 'simulation: the room and its wording are in German');
+  } else check(false, 'simulation: the trial view offers to start a key day');
   await p.context().close();
 
   /* ---------- 10. Switching language in Me; English stays English ---------- */

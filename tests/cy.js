@@ -305,6 +305,20 @@ async function audit(p, label) {
     console.log(`   kitten mode: "ci bach" (puppy) still in the interface wording ${ci} times on road, learn, trial and me`);
     await p.context().close(); }
 
+  /* The puppy simulation in Welsh (sim2 flag on): its wording comes from content/cy/sim/ and strings-sim.json */
+  { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'trial', locale: 'cy', nation: 'wal', breed: 'lab', onboard: { done: true, step: 'done' }, match: { step: 0, a: {}, done: true }, pup: { name: 'Mali', look: 1 } });
+    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = true;' }));
+    await p.goto(URL);
+    await p.evaluate(() => TR.go('trial')); await p.waitForTimeout(300); await audit(p, 'sim start 320');
+    const start = await p.locator('[data-sim="start"]').count();
+    if (start) {
+      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await audit(p, 'sim session 320');
+      await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]'); await p.waitForTimeout(1500); await audit(p, 'sim day 320');
+    }
+    const SR = read(path.join(CY, 'sim', 'rooms.json'));
+    check(start && await p.evaluate((labels) => labels.some((l) => document.getElementById('view').innerHTML.toLowerCase().includes(l.toLowerCase())), SR.items.map((r) => r.label).filter(Boolean)), 'simulation in Welsh: a key day starts and its rooms have Welsh names');
+    await p.context().close(); }
+
   check(!missingWording.size, 'no missing wording', [...missingWording]);
   const report = [...leaks].map(([s, where]) => ({ s, where, known: isKnown(s) }));
   console.log(`English on screen in Welsh: ${report.length} pieces (${report.filter((x) => x.known).length} known)`);
