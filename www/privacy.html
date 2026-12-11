@@ -148,6 +148,17 @@
       </ul>
       <!-- LEGAL P11: The web price test keeps a random install id in local storage (trialrun.pay.v1) to choose a price variant. Check PECR reg. 6 (is it strictly necessary?) and consumer law (fairness and disclosure of personalised or tested prices, DMCC Act 2024 and the EU Consumer Rights Directive Art. 6(1)(ea)). -->
 
+      <h3 id="c-backers">If you backed us on Kickstarter</h3>
+      <p>After the campaign, Kickstarter gives us a report about our backers. From it we keep only what we need to send your reward:</p>
+      <ul>
+        <li><b>From Kickstarter:</b> your backer number, the reward you chose and your email address, so we can email you a code for it. We do not keep your Kickstarter name, address or the rest of the report.</li>
+        <li><b>From the reward survey, if you answered it:</b> the name you want shown in our credits and on our supporters page, and, for “Sponsor a rescue”, the rescue you chose. Email addresses you gave for other people in your household are used only to send them their invitation with your code, and are never stored in our database.</li>
+        <li><b>Your code:</b> we keep a scrambled copy (a hash) of it, not the code, and the last 4 characters to help if you contact us.</li>
+        <li><b>When you redeem it:</b> which account redeemed it and when, the pass it gave or the partner organisation a licence went on, and a record of attempts to redeem codes (the account and the time, not what was typed) to stop people guessing codes.</li>
+        <li><b>Founding backers:</b> your vote on what we build next (which option, linked to your reward), and your credit name if you choose to show one. We check every name before it is shown, and only the name (and the rescue, for sponsors) appears in public.</li>
+      </ul>
+      <!-- LEGAL P33: Kickstarter backer data (0019_backers.sql, docs/backers.md): Kickstarter is a separate controller and gives us the backer report; the Art. 14 information we owe backers (this section, and the email with the code); basis for using the email to send the code (contract: delivering the reward); minimisation (only backer number, reward, email and survey answers are imported; the console never sends the rest of the CSV); household emails from the survey are used only in the codes CSV for the mailing, never stored: check whether sending them a code is a household invitation under P07 and needs its own wording. -->
+
       <h3 id="c-meetups">Puppy prep circles (meet-ups)</h3>
       <ul>
         <li>If you organise a meet-up, we keep its title, type, date and time, length, the public place, the area (a postcode district or town, never an exact address), how many people can come, and which version of the code of conduct you accepted.</li>
@@ -215,6 +226,8 @@
             <tr><td>Sell and record passes, handle refunds, and keep the record of your agreement to start straight away.</td><td>Contract; legal obligation (tax and consumer law records).</td></tr>
             <tr><td>Run meet-ups.</td><td>Contract.</td></tr>
             <tr><td>Moderate meet-ups, handle reports and concerns, apply warnings, suspensions and bans, and keep the ban list.</td><td>Legitimate interests: keeping people and animals safe; legal obligation where online safety law requires it. <span class="ph">[Lawyer: Online Safety Act duties; conditions for special category and criminal offence data]</span></td></tr>
+            <tr><td>Kickstarter rewards: email you your code, give you the reward when you redeem it, and stop people guessing codes.</td><td>Contract: delivering the reward you pledged for.</td></tr>
+            <tr><td>Show your name in our credits and on our supporters page, and count your vote as a founding backer.</td><td>Consent: you choose whether to give a name or vote, and can remove your name in the app at any time. <span class="ph">[Lawyer: consent or contract]</span></td></tr>
             <tr><td>Share your progress with a partner organisation.</td><td>Consent, which you can withdraw at any time.</td></tr>
             <tr><td>Hold invite references and staff accounts for partner organisations.</td><td>Legitimate interests (and the partner’s own basis for the details it gives us). <span class="ph">[Lawyer: confirm roles]</span></td></tr>
             <tr><td>Pass your details to an insurer.</td><td>Consent, which you can withdraw at any time.</td></tr>
@@ -306,6 +319,10 @@
             <tr><td>Partner organisations, their staff and their activity log</td><td><span class="ph">[Not set yet]</span> Staff invitation links stop working after 7 days.</td></tr>
             <tr><td>Details passed to an insurer</td><td>Deleted 30 days after the insurer receives them, 7 days if they could not be delivered, or straight away if you withdraw.</td></tr>
             <tr><td>Insurer consent and withdrawal records</td><td>Kept as evidence of what you agreed, without your account after you delete it. <span class="ph">[Not set yet]</span></td></tr>
+            <tr><td>Kickstarter backers’ email addresses</td><td>Deleted 30 days after the code is redeemed; for codes nobody redeems, 18 months after we import them. We may delete them all sooner once every code is sent.</td></tr>
+            <tr><td>Kickstarter reward records (backer number, reward, the code’s hash, when and by which account it was redeemed)</td><td>Kept as the record of rewards delivered. If you delete your account, the record stays without your account, email or name. <span class="ph">[Not set yet: for example 6 years, like other sales records]</span></td></tr>
+            <tr><td>Credit names, the rescue you sponsored, and founding backers’ votes</td><td>Until you remove your name in the app or delete your account. A vote stays counted, without your account, after you delete it.</td></tr>
+            <tr><td>Attempts to redeem a backer code</td><td>30 days.</td></tr>
             <tr><td>Usage statistics in our own database</td><td>13 months, or deleted straight away when you turn usage statistics off in the app.</td></tr>
             <tr><td>Usage statistics in PostHog, if used, and error reports</td><td><span class="ph">[Set in PostHog and Sentry: confirm, for example 12 months and 90 days]</span></td></tr>
           </tbody>
@@ -313,6 +330,8 @@
       </div>
       <p>When you delete your account, everything kept with it is deleted straight away, except the records listed above as kept after deletion. Those no longer have your account linked to them.</p>
       <!-- LEGAL P30: Basis for what is kept after account deletion (sales records, moderation records, ban hash, suppression list, insurer consents, admin audit log). -->
+      <!-- LEGAL P34: Kickstarter backer retention (purge_backer_data in 0019, run daily by pg_cron or a Worker): emails 30 days after redemption and 18 months after import if never redeemed (the end of reward fulfilment), redemption attempts 30 days; the reward record kept after account deletion without the account, name or email, with no end date yet; votes kept without the account after deletion. Is 18 months right for backers who never redeem, and is keeping the reward record as evidence of fulfilment justified? -->
+      <!-- LEGAL P35: Public credit names and the supporters page (supporters.html, the backer_supporters view): consent from the survey answer or the app, admin approval before showing (the word filter is only a hint), withdrawal in the app removes the name at once; a sponsor's chosen rescue is named next to them (the rescue's own consent to be named?); the sponsored partner licence is put on the rescue's account by an admin, and nothing about the sponsor is shared with the rescue unless the sponsor asks. Also: does publishing names of people who backed a children-accessible service raise anything (P20)? -->
 
       <h2 id="rights">8. Your rights</h2>
       <p>You have the right to:</p>

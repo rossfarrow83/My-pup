@@ -14,7 +14,7 @@ Company details are deliberately left as placeholders: the company is not formed
 filled in from guesswork (`[Company name]`, `[Company number]`, `[Registered address]`, `[ICO registration number]`,
 `[Contact email]`, `[VAT number, if registered]`, EU and Swiss representatives).
 
-Sources the pages were written from: `supabase/migrations/0001` to `0011`, `www/js/cloud.js`, `www/js/telemetry.js`,
+Sources the pages were written from: `supabase/migrations/0001` to `0011` and `0019` (Kickstarter backers), `www/js/cloud.js`, `www/js/telemetry.js`,
 `www/config.js`, `worker/ask`, `worker/email`, `worker/payments`, `worker/insurer`, `worker/push`, and
 `docs/emails.md`, `docs/insurer-handoff.md`, `docs/payments.md`, `docs/live-households.md`, `docs/store-review.md`,
 `docs/moderation-policy.md`, `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md`.
@@ -53,6 +53,9 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011`, `www/
 | P28 | The public certificate check shows first initial, place and issue date to anyone with the code. Proportionate? Should withdrawn certificates keep a minimal record after account deletion ("withdrawn" rather than "not found")? |
 | P29 | Breach notification wording (UK, EU, Swiss). |
 | P30 | Basis for what is kept after account deletion: sales records, moderation records, ban hash, suppression list, insurer consents, admin audit log. |
+| P33 | Kickstarter backer data (`0019_backers.sql`, `docs/backers.md`): Kickstarter is a separate controller and gives us the backer report; the Art. 14 information backers need (privacy notice section 3, and the email with the code); basis for emailing the code (contract); minimisation (only backer number, reward, email and survey answers are imported; the rest of the CSV never leaves the admin's browser); household emails from the survey are used only in the codes CSV for the mailing and never stored: is emailing them a code a household invitation under P07? (P31 and P32 are used by the pilot kit branch.) |
+| P34 | Backer retention (`purge_backer_data`): emails 30 days after redemption and 18 months after import if never redeemed; redemption attempts 30 days; the reward record kept after account deletion without the account, name or email (no end date yet); votes kept without the account. Is 18 months right for unredeemed codes, and is keeping the reward record as evidence of fulfilment justified? |
+| P35 | Public credit names and `supporters.html` (the `backer_supporters` view): consent from the survey or the app, admin approval before showing (the word filter is a hint only), removal in the app at once; naming the rescue a sponsor chose (does the rescue need to agree to be named?); the sponsored licence is put on the rescue's account by an admin and nothing about the sponsor is shared with the rescue. Any issue with publishing backers' names on a service children may use (P20)? |
 
 ## Terms of use (`www/terms.html`)
 
@@ -100,6 +103,8 @@ What the code deletes automatically, and where nothing is set. "Job" says what r
 | Insurer consents and referrals | None (referrals hold no personal data) | **No period set** |
 | Partner organisations, staff, partner audit log | None | **No period set** |
 | PostHog and Sentry data | Set in their dashboards | **Confirm** |
+| Kickstarter backer emails; redemption attempts | 30 days after redemption, 18 months after import if never redeemed; 30 days (`purge_backer_data`, 0019) | **pg_cron only, commented out** in 0019 (or a Worker's daily job); admins can delete every email sooner in the console |
+| Kickstarter reward records, credit names, votes | Reward record kept after account deletion without the account; names until removed in the app or the account is deleted; votes kept without the account | **No period set** for the reward record (P34) |
 
 ## Things found in the code while writing (not changed here)
 
