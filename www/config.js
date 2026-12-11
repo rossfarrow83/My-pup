@@ -68,6 +68,7 @@ window.TR_CONFIG = {
     appLinks: false,
     reviewerDemo: false,
     liveHouseholds: false,
-    analytics: false
+    analytics: false,
+    serverMarking: false
   }
 };

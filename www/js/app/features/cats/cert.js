@@ -11,6 +11,7 @@ import { certReady } from "../certificate.js";
 import { shared, who } from "../household.js";
 import { lessonsDone } from "../learn/lessons.js";
 import { GEN_STEPS, jur } from "../places.js";
+import { certStamp } from "../test/marking.js";
 import { RD_MAX } from "../test/reading.js";
 import { CAT_TYPES } from "./games.js";
 import { catMode } from "./species.js";
@@ -32,7 +33,7 @@ export function vCatPass() {
     <div class="cert" id="k-cert">${ready ? "" : `<span class="sample">${t("cats.cert.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("cats.cert.title")}</h2><p class="small">${t("cats.cert.syllabus", { name: esc(J.name) })}</p></div></div>
       <p><b id="cert-name">${esc(S.name || t("cats.cert.your_name"))}</b> ${t("cats.cert.passed_on", { date })}</p>
       <dl><dt>${t("cats.cert.preparing_for")}</dt><dd>${t("cats.cert.a_kitten")}</dd><dt>${t("cats.cert.theory")}</dt><dd>${mc.status === "done" ? `${mc.score} / ${mc.total}` : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.hazards")}</dt><dd>${hz.status === "done" ? t("cats.cert.of_6", { n: hz.found.length }) : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.reading")}</dt><dd>${rd.status === "done" ? `${rd.score} / ${RD_MAX}` : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.lessons")}</dt><dd>${t("cats.cert.of_12", { n: lessonsDone() })}</dd><dt>${t("cats.cert.kitten_trial")}</dt><dd>${trialLine}</dd>${shared() ? `<dt>${t("cats.cert.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("cats.cert.handover")}</dt><dd>${t("cats.cert.ticked", { n: ticks, of: allSteps.length })}</dd><dt>${t("cats.cert.code")}</dt><dd>${ready ? S.code : t("cats.cert.issued")}</dd></dl>
-      <p class="small">${t("cats.cert.records")}</p></div>
+      ${certStamp(ready)}<p class="small">${t("cats.cert.records")}</p></div>
     ${ready ? `<button class="btn" data-act="copy">${t("cats.cert.copy")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}
     <div class="card"><h3>${t("cats.cert.before_home")}</h3><p class="small">${t("cats.cert.tick_these")}</p><div class="stack">${GEN_STEPS.map(([k, l]) => stepBtn(["g:" + k, l])).join("")}</div>${J.steps ? `<h3>${t("cats.cert.steps_in", { name: esc(J.name) })}</h3><p class="small">${esc(J.stepsNote || "")}</p><div class="stack">${J.steps.map(([k, l]) => stepBtn([J.id + ":" + k, l])).join("")}</div>` : ""}</div>`;
 }

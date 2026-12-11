@@ -501,7 +501,7 @@ test('certificates: issue, and verify without signing in', async () => {
     }
   });
   const { cloud } = load({ client });
-  assert.deepEqual(await cloud.verifyCertificate('abcd efgh jklm'), { ok: true, valid: true, first_initial: 'A', nation: 'eng', issued_at: '2026-12-09T10:00:00Z' });
+  assert.deepEqual(await cloud.verifyCertificate('abcd efgh jklm'), { ok: true, valid: true, first_initial: 'A', nation: 'eng', issued_at: '2026-12-09T10:00:00Z', server_marked: false });
   assert.equal((await cloud.verifyCertificate('WRONG')).valid, false);
   assert.equal((await cloud.verifyCertificate('')).valid, false);
   isFriendly(await cloud.issueCertificate({ first_name: 'Alice' }), 'signed_out');
@@ -511,6 +511,29 @@ test('certificates: issue, and verify without signing in', async () => {
   const r = await b.cloud.issueCertificate({ first_name: ' Alice ', nation: 'eng', parts: { mc: 42 } });
   assert.deepEqual(r, { ok: true, code: 'ABCDEFGHJKLM', link: 'https://site.example/app/verify.html?code=ABCDEFGHJKLM' });
   assert.deepEqual(copy(signedIn.calls[0].args), { p_first_name: 'Alice', p_nation: 'eng', p_parts: { mc: 42 } });
+});
+
+test('server marking: start and submit a theory attempt (0017)', async () => {
+  const ATT = '3f1c2b9e-1a2b-4c3d-8e9f-0a1b2c3d4e5f';
+  isFriendly(await load({ client: mockClient({ user: null }) }).cloud.startTestAttempt({ bank: 'dog', nation: 'eng' }), 'signed_out');
+  const client = mockClient({
+    user: ALICE,
+    responses: {
+      'rpc:start_test_attempt': { data: { attempt_id: ATT, question_ids: ['l1', 'l2', 'bad id!', 7], expires_at: '2026-12-11T12:00:00Z', resumed: false }, error: null },
+      'rpc:submit_test_attempt': (rec) => (rec.args.p_attempt === ATT
+        ? { data: { attempt_id: ATT, score: 18, total: 20, blocks: [5, 5, 5, 3], passed: true }, error: null }
+        : { data: null, error: { message: 'attempt_not_found', code: 'P0001' } })
+    }
+  });
+  const { cloud } = load({ client });
+  const s = await cloud.startTestAttempt({ bank: 'horse', nation: ' sco ' });
+  assert.deepEqual(copy(s), { ok: true, attempt_id: ATT, question_ids: ['l1', 'l2'], expires_at: '2026-12-11T12:00:00Z', resumed: false });
+  assert.deepEqual(copy(client.calls[0].args), { p_bank: 'dog', p_nation: 'sco' }, 'only the dog or cat bank is asked for');
+  const r = await cloud.submitTestAttempt(ATT, { l1: 0, l2: null, l3: 'x', 'no good': 1 });
+  assert.deepEqual(copy(r), { ok: true, score: 18, total: 20, blocks: [5, 5, 5, 3], passed: true });
+  assert.deepEqual(copy(client.calls[1].args), { p_attempt: ATT, p_answers: { l1: 0, l2: null, l3: null } });
+  isFriendly(await cloud.submitTestAttempt('not-a-uuid', {}), 'attempt_not_found');
+  isFriendly(await cloud.submitTestAttempt('00000000-0000-4000-8000-000000000000', {}), 'attempt_not_found');
 });
 
 test('deleteAccount removes the account, signs out and drops any waiting upload', async (t) => {

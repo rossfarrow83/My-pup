@@ -100,6 +100,13 @@
     consent_required: "Please read what would be shared and choose again.",
     email_consent: "Only add an email address if the person has agreed to give it. Tick the box to confirm, or leave the email out.",
     colour_contrast: "That colour is too light for white text. Pick a darker one.",
+    too_many_attempts: "That is a lot of tries at the test in a short time. Please wait an hour and try again.",
+    attempt_expired: "The time for that test ran out, so it was not marked. Start it again.",
+    attempt_closed: "Those answers have already been marked.",
+    attempt_not_found: "That test was not found. Start it again.",
+    invalid_answers: "Something in those answers is not right. Start the test again.",
+    marking_unavailable: "The test cannot be marked online at the moment. You can still practise.",
+    server_marking_required: "Take the theory questions online first, signed in. Your certificate needs a result marked by the server.",
     unknown:"Something went wrong. Your progress is still saved on this device."
   };
 
@@ -647,15 +654,51 @@
   }, { user: true });
 
   // Checks a certificate code. Works without signing in.
-  // Resolves to { ok, valid, first_initial, nation, issued_at }.
+  // Resolves to { ok, valid, first_initial, nation, issued_at, server_marked }. server_marked: the theory answers were
+  // marked by the server (0017_server_marking.sql), not on the person's phone.
   var verifyCertificate = guarded(async function (code) {
     var c = normaliseCode(code);
-    if (!c) return { ok: true, valid: false, first_initial: null, nation: null, issued_at: null };
+    if (!c) return { ok: true, valid: false, first_initial: null, nation: null, issued_at: null, server_marked: false };
     var res = await client.rpc("verify_certificate", { code: c });
     if (res && res.error) return fail(classify(res.error));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
-    return { ok: true, valid: row.valid === true, first_initial: row.first_initial || null, nation: row.nation || null, issued_at: row.issued_at || null };
+    return { ok: true, valid: row.valid === true, first_initial: row.first_initial || null, nation: row.nation || null, issued_at: row.issued_at || null,
+      server_marked: row.server_marked === true };
   });
+
+  /* ---------- Server-side marking of the theory questions (serverMarking flag; 0017_server_marking.sql) ---------- */
+
+  var ATTEMPT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var QUESTION_ID = /^[A-Za-z0-9_-]{1,40}$/;
+
+  // Starts a theory attempt drawn by the server, or gives back the one still open.
+  // details: { bank: "dog" or "cat", nation }. Resolves to { ok, attempt_id, question_ids, expires_at, resumed }.
+  var startTestAttempt = guarded(async function (details) {
+    details = details || {};
+    var bank = details.bank === "cat" ? "cat" : "dog";
+    var res = await client.rpc("start_test_attempt", { p_bank: bank, p_nation: clip(details.nation, 20) });
+    if (res && res.error) return fail(classify(res.error));
+    var d = res.data || {};
+    var ids = Array.isArray(d.question_ids) ? d.question_ids.filter(function (x) { return typeof x === "string" && QUESTION_ID.test(x); }) : [];
+    if (!ATTEMPT_ID.test(String(d.attempt_id || "")) || !ids.length) return fail("unknown");
+    return { ok: true, attempt_id: d.attempt_id, question_ids: ids, expires_at: d.expires_at || null, resumed: d.resumed === true };
+  }, { user: true });
+
+  // Sends the answers of an attempt for marking. answers: { "<question id>": <option index in the content file> or null }.
+  // Resolves to { ok, score, total, blocks (right answers per topic), passed }.
+  var submitTestAttempt = guarded(async function (attemptId, answers) {
+    if (!ATTEMPT_ID.test(String(attemptId || ""))) return fail("attempt_not_found");
+    var clean = {};
+    Object.keys(answers || {}).forEach(function (k) {
+      var v = answers[k];
+      if (QUESTION_ID.test(k)) clean[k] = Number.isInteger(v) && v >= 0 ? v : null;
+    });
+    var res = await client.rpc("submit_test_attempt", { p_attempt: attemptId, p_answers: clean });
+    if (res && res.error) return fail(classify(res.error));
+    var d = res.data || {};
+    if (!Number.isInteger(d.score) || !Array.isArray(d.blocks)) return fail("unknown");
+    return { ok: true, score: d.score, total: Number.isInteger(d.total) ? d.total : null, blocks: d.blocks.map(Number), passed: d.passed === true };
+  }, { user: true });
 
   /* ---------- Puppy prep circles (meet-ups) ---------- */
 
@@ -1279,6 +1322,8 @@
     listHousehold: listHousehold,
     issueCertificate: issueCertificate,
     verifyCertificate: verifyCertificate,
+    startTestAttempt: startTestAttempt,
+    submitTestAttempt: submitTestAttempt,
     deleteAccount: deleteAccount,
     getProfile: getProfile,
     listMeetups: listMeetups,

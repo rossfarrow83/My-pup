@@ -12,6 +12,7 @@ import { shared, who } from "./household.js";
 import { lessonsDone } from "./learn/lessons.js";
 import { QUESTIONS, breed } from "./match.js";
 import { GEN_STEPS, jur } from "./places.js";
+import { certStamp } from "./test/marking.js";
 import { RD_MAX } from "./test/reading.js";
 import { allPassed } from "./test/view.js";
 import { isLive, trialTotals } from "./trial/quick.js";
@@ -35,7 +36,7 @@ export function vPass() {
     <div class="cert">${ready ? "" : `<span class="sample">${t("certificate.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("certificate.prepared_buyer_record")}</h2><p class="small">${t("certificate.prototype_syllabus_v0_3", { name: esc(J.name), v1: J.region !== J.name && J.id !== "other" ? ", " + esc(J.region) : "" })}</p></div></div>
       <p><b id="cert-name">${esc(S.name || t("certificate.your_name"))}</b> ${t("certificate.passed_the_knowledge_test_on", { date })}</p>
       <dl><dt>${t("certificate.breed_studied")}</dt><dd>${b ? esc(b.name) : t("certificate.not_chosen")}</dd><dt>${t("certificate.theory_questions")}</dt><dd>${mc.status === "done" ? t("certificate.of", { score: mc.score, total: mc.total }) : t("certificate.not_taken")}</dd><dt>${t("certificate.spot_the_hazards")}</dt><dd>${hz.status === "done" ? t("certificate.of_6_found", { length: hz.found.length }) : t("certificate.not_taken")}</dd><dt>${t("certificate.reading_your_dog")}</dt><dd>${rd.status === "done" ? t("certificate.of_2", { score: rd.score, RD_MAX }) : t("certificate.not_taken")}</dd><dt>${t("certificate.lessons_completed")}</dt><dd>${t("certificate.of_12", { v1: lessonsDone() })}</dd><dt>${t("certificate.puppy_trial")}</dt><dd>${tt.status === "done" ? t("certificate.needs_met_of_waking_hours", { care, spent: money(spent), v1: isLive(tt) ? t("certificate.live_trial_over_real_days", { count: tt.live.days, length: tt.live.moments.filter((x) => x.st === "done").length, length2: tt.live.moments.filter((x) => x.st !== "due").length }) : "" }) : t("certificate.not_finished")}</dd>${shared() ? `<dt>${t("certificate.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("certificate.handover_steps")}</dt><dd>${t("certificate.of_ticked", { ticks, length: allSteps.length })}</dd><dt>${t("certificate.check_code")}</dt><dd>${ready ? S.code : t("certificate.issued_when_you_pass")}</dd></dl>
-      <p class="small">${t("certificate.this_records_knowledge_and_completed")}</p></div>
+      ${certStamp(ready)}<p class="small">${t("certificate.this_records_knowledge_and_completed")}</p></div>
     ${ready ? `<button class="btn" data-act="copy">${t("certificate.copy_a_message_for_a")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}${ready && flag("insurer") ? `<button class="btn ghost" data-act="insopen" id="ins-cert">${t("insurer.cert_button")}</button>` : ""}${stepsCard}`;
 }
 registerClick((d) => d.jstep, (d, b, e) => {

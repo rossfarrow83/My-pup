@@ -25,6 +25,7 @@ const DEFAULTS = {
   reviewerDemo: false,   // store readiness: the App Review demo account can sign in with its fixed code (config.js reviewUrl)
   liveHouseholds: false, // shared live trial across household members' phones, presence, duty rota and server reminders; needs accounts (docs/live-households.md)
   analytics: false,      // first-party usage statistics (Supabase analytics_ingest, 0014) for the pilot; still only with consent (docs/analytics.md)
+  serverMarking: false,  // theory questions drawn and marked on the server (0017), so certificates need a server-marked pass; needs accounts (supabase/README.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

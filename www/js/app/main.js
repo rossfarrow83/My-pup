@@ -128,6 +128,9 @@ import * as emails from "./features/emails.js"; M.emails = emails;
 
 /* accessibility */
 
+/* server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql) */
+import * as testMarking from "./features/test/marking.js"; M.testMarking = testMarking;
+
 /* store readiness */
 import * as storeAi from "./features/store/ai.js"; M.storeAi = storeAi;
 import * as storeReview from "./features/store/review.js"; M.storeReview = storeReview;

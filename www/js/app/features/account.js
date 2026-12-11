@@ -6,6 +6,7 @@ import { KEY, S, migrate, save, setS } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { comm } from "./circles.js";
+import { markCert } from "./test/marking.js";
 
 /* Accounts, sync, households and checkable certificates. Shown only when accounts are switched on in config.js (TRCloud.enabled). */
 export const cloudOn = () => !!(window.TRCloud && TRCloud.enabled);
@@ -25,6 +26,7 @@ export function acctCard() {
 }
 export function certOnline(ready) {
   if (!ready || !cloudOn()) return "";
+  const m = markCert(ready); if (m != null) return m;   /* serverMarking: the theory pass must be confirmed online first */
   const c = S.certOnline;
   if (c && c.link) { let qr = ""; try { qr = window.TRQR ? TRQR.svg(c.link, 160) : ""; } catch (e) { qr = ""; }
     return `<div class="card certqr">${qr}<div><h3>${t("account.check_code", { code: esc(c.code) })}</h3><p class="small">${t("account.breeder_can_check", { page: `<a href="${esc(c.link)}">${t("account.the_certificate_check_page")}</a>` })}</p></div></div>`; }

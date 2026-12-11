@@ -46,6 +46,7 @@
     <section class="card">
       <h2>What a certificate shows</h2>
       <p>A Trial Run certificate records that someone finished our online learner-owner course and passed its test. It is a course completion record, not a licence, a qualification or a legal document, and it does not replace any certificate or paperwork the law asks for where you live.</p>
+      <p>The theory questions of newer certificates are marked online by Trial Run, so they cannot be passed by changing the app. A check says whether that is the case. The other parts of the test (spotting hazards and reading a dog's body language) and the puppy trial are done in the app and recorded as the app reports them.</p>
       <p class="small">To protect the owner's privacy, a check shows only their first initial, where they live and the date the certificate was issued.</p>
     </section>
 
@@ -102,7 +103,12 @@
         var place = TRPages.placeName(r.nation) || String(r.nation || "").slice(0, 60);
         var when = TRPages.ukDate(r.issued_at);
         var parts = [initial ? initial + "." : "", place, when ? "issued " + when : ""].filter(Boolean);
-        card("good", "Genuine certificate", ["Valid certificate for " + parts.join(", ")]);
+        // Since 0017_server_marking.sql: were the theory answers marked by Trial Run's server, or on the owner's phone?
+        var marked = r.server_marked === true
+          ? "Theory questions marked online by Trial Run."
+          : "Theory questions marked on the owner's phone, not checked by Trial Run.";
+        var box = card("good", "Genuine certificate", ["Valid certificate for " + parts.join(", "), marked]);
+        box.setAttribute("data-marked", r.server_marked === true ? "server" : "device");
       } else if (r && r.issued_at) {
         // A real certificate that has been withdrawn: say so, but show none of its details.
         card("bad", "Not valid", ["This certificate has been withdrawn or is no longer valid."]);
