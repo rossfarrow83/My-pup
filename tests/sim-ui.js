@@ -290,6 +290,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const { ctx, p } = await mk({ reducedMotion: 'reduce' });
     await startDay(p);
     await p.evaluate(() => { const m = TR.sim(); m.s.needs.sleepPressure = 0; });
+    // Wait until the puppy has been drawn once, so the first reading is not taken before it exists.
+    await p.waitForFunction(() => { const el = document.querySelector('#sim-pup .r-body'); return el && el.getAttribute('transform'); }, null, { timeout: 5000 }).catch(() => {});
     const a = await p.getAttribute('#sim-pup .r-body', 'transform'); await p.waitForTimeout(400);
     const b2 = await p.getAttribute('#sim-pup .r-body', 'transform');
     check(a === b2, 'reduced motion: no breathing or bobbing on the puppy', [a, b2]);
