@@ -106,9 +106,6 @@ select test.none('views signed-in people or the public key can read:', array(
 select test.none('sequences the public key or signed-in people can use:', array(
   select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'public' and c.relkind = 'S'
-    -- Known exception, made after 0012: 0014's analytics_events_id_seq keeps Supabase's default grants. Not reachable
-    -- through PostgREST; the next migration should revoke it (docs/security-review.md), then remove this line.
-    and c.relname <> 'analytics_events_id_seq'
     and (has_sequence_privilege('anon', c.oid, 'usage,select,update') or has_sequence_privilege('authenticated', c.oid, 'usage,select,update'))
   order by 1),
   'nobody but the server can use or reset the audit and event sequences');
