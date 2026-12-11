@@ -31,3 +31,6 @@
   .sim-caption:not(:empty), .sim-noise:not(:empty) { background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); }
   .sim-away, .sim-tapwhat { background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); }
 }
+/* The puppy at the garden end of the old trial's room: its speech bubble opens to the left, as the kitten's does, so it
+   is not cut off by the edge of the room on a narrow screen (1.4.10). */
+.dog.right .bubble { left: auto; right: 40%; transform: none; }

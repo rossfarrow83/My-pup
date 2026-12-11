@@ -33,12 +33,20 @@ export function dogPlace() {
   if (m.play < 30 || m.company < 30) return [45 + (t.hour % 3) * 8, "bow"];
   return [[40, 56, 66, 48][t.hour % 4], t.hour % 2 ? "sit" : "stand"];
 }
+/* Where the dog is drawn: its place in the room (x, in %), kept far enough from the edges that the whole dog and its
+   speech bubble stay inside the scene on a narrow screen (WCAG 1.4.10). Uses the scene already on screen, if any. */
+export function fitX(x, w) {
+  const sc = document.getElementById("scene"), W = sc ? sc.clientWidth : 0;
+  if (!W) return x;
+  const m = Math.min(50, ((w / 2 + 2) / W) * 100);
+  return Math.round(Math.max(m, Math.min(100 - m, x)) * 10) / 10;
+}
 export function sceneHtml() {
   const tt = S.trial, b = breed(), [x, pose] = dogPlace(), mood = liveMood();
   const bubble = mood === "asleep" ? "z z" : tt.m.toilet < 30 ? t("puppy.room.toilet") : tt.m.food < 30 ? t("puppy.room.hungry") : mood === "needy" ? "!" : "";
   const mess = tt.mess && absHour(tt) < tt.mess.until ? `<span class="mess" style="left:${tt.mess.kind === "puddle" ? 64 : 36}%">${tt.mess.kind === "puddle" ? t("puppy.room.puddle") : t("puppy.room.chewed", { what: esc(tt.mess.what) })}</span>` : "";
   return `<span class="fix" style="left:3%">${t("puppy.room.bed", { nap: ICONS.nap })}</span><span class="fix" style="left:21%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>${mess}
-    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="${t("puppy.room.stroke_the_puppy")}" style="left:${x}%;width:${dogW()}px">${bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : ""}${dogBody(pupDog(), pose)}</button>`;
+    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}${x > 55 ? " right" : ""}" id="live-dog" data-do="pet" aria-label="${t("puppy.room.stroke_the_puppy")}" style="left:${fitX(x, dogW())}%;width:${dogW()}px">${bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : ""}${dogBody(pupDog(), pose)}</button>`;
 }
 export function trayHtml() { return `<div class="tray" id="tray">${TRAY.map(([k, l]) => `<button class="item" data-do="${k}" aria-label="${l}: ${{ feed: t("puppy.room.do_feed"), toilet: t("puppy.room.toilet_break"), play: t("puppy.room.do_play"), walk: t("puppy.room.go_for_a_walk"), train: t("puppy.room.do_training"), nap: t("puppy.room.settle_for_a_nap") }[k]}">${ICONS[k]}${l}</button>`).join("")}</div><p class="small">${t("puppy.room.drag_an_item_onto_the")}</p>`; }
 export let suppressClick = false;

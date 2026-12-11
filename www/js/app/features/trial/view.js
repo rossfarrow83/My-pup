@@ -13,7 +13,7 @@ import { houseHtml, shared, sharesHtml, who } from "../household.js";
 import { breed, lifetimeHtml, monthly } from "../match.js";
 import { dogBody, puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
-import { dogPlace, dogX, sceneHtml, setDogX, trayHtml } from "../puppy/room.js";
+import { dogPlace, dogX, fitX, sceneHtml, setDogX, trayHtml } from "../puppy/room.js";
 import { EVENTS } from "./events.js";
 import { coverHtml, daysHtml, diaryHtml, diaryInner, liveSetupHtml, remindHtml, todayInner } from "./live-view.js";
 import { absHour, clockText, hh, isLive, isNapping, isNight, trialTotals } from "./quick.js";
@@ -36,7 +36,7 @@ export function updateLive() {
   if (sc) {
     const [x, pose] = dogPlace(), d = document.getElementById("live-dog"), mood = liveMood();
     const bubble = mood === "asleep" ? "z z" : tt.m.toilet < 30 ? t("trial.view.toilet_2") : tt.m.food < 30 ? t("trial.view.hungry") : mood === "needy" ? "!" : "";
-    if (d) { d.classList.toggle("flip", x < dogX - 0.5); d.classList.toggle("wag", pose === "bow" || mood === "happy"); d.style.left = x + "%"; d.classList.toggle("walking", x !== dogX); d.innerHTML = (bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : "") + dogBody(pupDog(), x !== dogX ? (pose === "lie" ? "lie" : "walk") : pose); if (x !== dogX) setTimeout(() => { const n = document.getElementById("live-dog"); if (n) { n.classList.remove("walking"); n.innerHTML = (bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : "") + dogBody(pupDog(), pose); } }, 1100); }
+    if (d) { d.classList.toggle("flip", x < dogX - 0.5); d.classList.toggle("wag", pose === "bow" || mood === "happy"); d.classList.toggle("right", x > 55); d.style.left = fitX(x, d.offsetWidth) + "%"; d.classList.toggle("walking", x !== dogX); d.innerHTML = (bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : "") + dogBody(pupDog(), x !== dogX ? (pose === "lie" ? "lie" : "walk") : pose); if (x !== dogX) setTimeout(() => { const n = document.getElementById("live-dog"); if (n) { n.classList.remove("walking"); n.innerHTML = (bubble ? `<span class="bubble" aria-hidden="true" data-say="${bubble}"></span>` : "") + dogBody(pupDog(), pose); } }, 1100); }
     setDogX(x);
     sc.querySelectorAll(".mess").forEach((n) => n.remove());
     if (tt.mess && absHour(tt) < tt.mess.until) sc.insertAdjacentHTML("afterbegin", `<span class="mess" style="left:${tt.mess.kind === "puddle" ? 64 : 36}%">${tt.mess.kind === "puddle" ? t("trial.view.puddle") : t("trial.view.chewed", { what: esc(tt.mess.what) })}</span>`);
