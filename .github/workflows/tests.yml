@@ -65,6 +65,8 @@ jobs:
         run: node --test tests/admin-api.test.mjs
       - name: The kitten course (cats flag on; species choice, kitten road, games, trial, test and certificate)
         run: node tests/cats.js
+      - name: Emails and the insurer hand-off (flags off and on; stand-in Supabase, email and insurer Workers)
+        run: node tests/engage.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
@@ -86,7 +88,7 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Migrations 0001 to 0005 and every RLS check (community, payments, partners, admin)
+      - name: Migrations 0001 to 0007 and every RLS check (community, payments, partners, admin, emails, insurer)
         run: bash supabase/tests/run.sh
 
   ask:
@@ -111,6 +113,39 @@ jobs:
     defaults:
       run:
         working-directory: worker/payments
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+
+  email:
+    name: Email Worker (Supabase and the email provider mocked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/email
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/build-templates.mjs --check
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+
+  insurer:
+    name: Insurer hand-off Worker (Supabase and the insurer mocked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/insurer
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
