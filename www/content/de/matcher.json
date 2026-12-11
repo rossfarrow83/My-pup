@@ -1,0 +1,91 @@
+{
+  "type": "matcher-questions",
+  "version": 1,
+  "about": "The seven breed matcher questions. Option order matters: the matcher scores answers by position.",
+  "items": [
+    {
+      "id": "alone",
+      "q": "Wie lange wäre der Hund an einem normalen Werktag allein?",
+      "opts": [
+        "Unter 2 Stunden",
+        "2 bis 4 Stunden",
+        "4 bis 6 Stunden",
+        "Mehr als 6 Stunden"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ex",
+      "q": "Wie viel Bewegung kannst du ehrlich gesagt jeden Tag bieten?",
+      "opts": [
+        "Etwa 30 Minuten",
+        "Etwa eine Stunde",
+        "Etwa zwei Stunden",
+        "Mehr als zwei Stunden"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "q": "Wie wohnst du?",
+      "opts": [
+        "Wohnung ohne Garten",
+        "Haus mit kleinem Garten",
+        "Haus mit großem Garten"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "q": "Wie stehst du zur Fellpflege?",
+      "opts": [
+        "Gern täglich bürsten und den Hundesalon bezahlen",
+        "Einmal pro Woche bürsten ist okay",
+        "So wenig wie möglich"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "budget",
+      "q": "Wie viel kannst du jeden Monat für den Hund ausgeben?",
+      "opts": [
+        "Unter 80 €",
+        "80 bis 150 €",
+        "Mehr als 150 €"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Hattest du schon einmal einen Hund?",
+      "opts": [
+        "Das wäre mein erster",
+        "Ja"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Leben Kinder unter 10 bei dir?",
+      "opts": [
+        "Ja",
+        "Nein"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

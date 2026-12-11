@@ -1,0 +1,301 @@
+{
+  "type": "skills",
+  "version": 1,
+  "about": "Six skills. Each goes bronze, silver and gold as its evidence is done (a third, two thirds, all). The check for each evidence id is registered in code (registerSkillSource).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Nicht begonnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Stubenreinheit",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lektion: Zuhause und die ersten Wochen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Den Welpen zum ersten Pipi rausgebracht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Eine Frage zur Stubenreinheit richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Einen Probelauf mit 6 oder mehr Pipi-Runden abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Einen Probelauf mit höchstens einem Missgeschick abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Füttern",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Lektion: Futter und Gefahren",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "„Darf er das fressen?“ gespielt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "„Darf er das fressen?“: 9 oder mehr richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "3 Fragen zum Futter richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Einen Probelauf mit 6 oder mehr Mahlzeiten abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Schlaf",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lektion: Zuhause und die ersten Wochen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Im Probelauf nächtliches Aufwachen ruhig gelöst",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "Einen Probelauf abgeschlossen, ohne den Welpen weinen zu lassen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-live",
+          "label": "Im Live-Probelauf die Pipi-Runde um 2 Uhr gemacht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Spiel und Training",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Lektion: Wie dein Tier lernt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Lektion: Alltag",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Erwisch das Sitz: 2 oder mehr rechtzeitig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "Ein kurzer Spaziergang: 5 oder mehr Entscheidungen richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "3 Fragen zu Training und Verhalten richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Gesundheit und Sicherheit",
+      "evidence": [
+        {
+          "id": "lesson-7",
+          "label": "Lektion: Gesundheit – die Grundlagen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-9",
+          "label": "Lektion: Dein Tier lesen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Lektion: Wenn etwas nicht stimmt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "„Gefahren erkennen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "„Deinen Hund lesen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "4 Fragen zu Gesundheit und Sicherheit richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Recht",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Lektion: Ein Tier sicher und legal bekommen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-4",
+          "label": "Lektion: Das Recht und deine Fürsorgepflicht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Jedes Warnzeichen in der unseriösen Anzeige gefunden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Theoriefragen bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "4 Fragen zu Recht und Kauf richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "type": "lesson-try",
+  "version": 1,
+  "about": "The thing to try on each lesson. sort: put each item in a bin (bin is the index in bins). spot: tap every item that is a problem (problem 1 or 0; pic lays them out as a room at x, y). order: items listed in the right order (shuffled on screen). feel: say what the puppy is feeling (answer is the index in opts).",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Bereit für einen Hund oder lieber warten?",
+      "bins": [
+        "Bereit",
+        "Lieber warten"
+      ],
+      "items": [
+        {
+          "text": "An Arbeitstagen ist jemand zu Hause oder ein Gassi-Service gebucht",
+          "bin": 0
+        },
+        {
+          "text": "Der Hund wäre den ganzen Tag allein, ohne dass jemand vorbeikommt",
+          "bin": 1
+        },
+        {
+          "text": "Dein Mietvertrag erlaubt einen Hund",
+          "bin": 0
+        },
+        {
+          "text": "Nicht alle zu Hause wollen einen Hund",
+          "bin": 1
+        },
+        {
+          "text": "Das Geld für Futter, Versicherung und Tierarzt ist da",
+          "bin": 0
+        }
+      ],
+      "why": "Ein Hund braucht Zeit, Geld, ein Zuhause, in dem er erlaubt ist, und einen Haushalt, der ihn will. Fehlt dieses Jahr eins davon, ist Warten die verantwortungsvolle Wahl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Was kann dir eine Rasse verraten?",
+      "bins": [
+        "Verrät die Rasse",
+        "Zeigt erst das Kennenlernen"
+      ],
+      "items": [
+        {
+          "text": "Größe als erwachsener Hund",
+          "bin": 0
+        },
+        {
+          "text": "Wie viel Pflege das Fell braucht",
+          "bin": 0
+        },
+        {
+          "text": "Gesundheitsprobleme, zu denen die Rasse neigt",
+          "bin": 0
+        },
+        {
+          "text": "Persönlichkeit",
+          "bin": 1
+        },
+        {
+          "text": "Wie dieser Welpe auf dich reagiert",
+          "bin": 1
+        }
+      ],
+      "why": "Die Rasse sagt etwas über Größe, Fell und Gesundheitsrisiken. Sie erklärt aber nur etwa 9 % der Verhaltensunterschiede zwischen Hunden, also beurteile den Hund, der vor dir steht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Du kaufst einen Welpen. Tippe auf jedes Warnzeichen.",
+      "items": [
+        {
+          "text": "Die verkaufende Person schlägt ein Treffen auf einem Parkplatz vor",
+          "problem": 1,
+          "why": "Du musst den Welpen dort sehen, wo er aufgewachsen ist."
+        },
+        {
+          "text": "Du siehst den Welpen mit seiner Mutter, dort, wo er aufgewachsen ist",
+          "problem": 0,
+          "why": "Das ist der wichtigste Check überhaupt."
+        },
+        {
+          "text": "Der Welpe ist sechs Wochen alt",
+          "problem": 1,
+          "why": "Ein Welpe muss mindestens acht Wochen alt sein, bevor er von der Mutter getrennt wird."
+        },
+        {
+          "text": "Die verkaufende Person will eine Anzahlung, bevor du den Welpen gesehen hast",
+          "problem": 1,
+          "why": "Die Polizei rät davon ab, zu zahlen, bevor du das Tier gesehen hast."
+        },
+        {
+          "text": "Der Welpe ist gechippt",
+          "problem": 0,
+          "why": "In Großbritannien Pflicht bis zur achten Woche, auch in vielen anderen Ländern vorgeschrieben."
+        },
+        {
+          "text": "Du bekommst einen Vertrag zum Durchlesen",
+          "problem": 0,
+          "why": "Ein schriftlicher Kaufvertrag ist ein gutes Zeichen."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "sort",
+      "q": "Was davon schreibt das Gesetz in Großbritannien vor?",
+      "bins": [
+        "Gesetzlich vorgeschrieben",
+        "Nicht vorgeschrieben"
+      ],
+      "items": [
+        {
+          "text": "Ein Mikrochip bis zur achten Woche",
+          "bin": 0
+        },
+        {
+          "text": "In der Öffentlichkeit ein Halsband mit Marke, auf der Name und Adresse stehen",
+          "bin": 0
+        },
+        {
+          "text": "Den Hund unter Kontrolle halten, auch zu Hause",
+          "bin": 0
+        },
+        {
+          "text": "Hinterlassenschaften in der Öffentlichkeit wegräumen",
+          "bin": 0
+        },
+        {
+          "text": "Jeden Tag Spaziergänge ohne Leine",
+          "bin": 1
+        },
+        {
+          "text": "Hundeschule",
+          "bin": 1
+        }
+      ],
+      "why": "Mikrochip, Marke, den Hund unter Kontrolle halten und Kot wegräumen sind in Großbritannien gesetzliche Pflichten. Spaziergänge ohne Leine und Kurse können gut für einen Hund sein, aber das Gesetz verlangt sie nicht. Was bei dir gilt, steht unter „Regeln, wo du wohnst“.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "Es ist 3 Uhr nachts, und der Welpe weint. Bring die Nachtrunde in die richtige Reihenfolge.",
+      "items": [
+        "Der Welpe wacht auf und weint",
+        "Bring ihn ruhig und leise nach draußen",
+        "Lob ihn, wenn er an der richtigen Stelle macht",
+        "Direkt zurück ins Körbchen, ohne Spielen"
+      ],
+      "why": "Die meisten jungen Welpen können nicht die ganze Nacht einhalten. Eine ruhige, langweilige Runde nach draußen und dann direkt zurück ins Körbchen zeigt: Nachts wird geschlafen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "pic": true,
+      "q": "Tippe auf alles in dieser Küche, was einem Welpen schaden könnte.",
+      "items": [
+        {
+          "text": "Schokoriegel",
+          "problem": 1,
+          "why": "Schokolade ist für Hunde giftig.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Schale mit Weintrauben",
+          "problem": 1,
+          "why": "Weintrauben und Rosinen sind für Hunde giftig.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Karottensticks",
+          "problem": 0,
+          "why": "Ein unbedenklicher Snack, klein geschnitten.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Zuckerfreier Kaugummi",
+          "problem": 1,
+          "why": "Er kann Xylit enthalten, das für Hunde giftig ist.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Ibuprofen auf dem Tisch",
+          "problem": 1,
+          "why": "Schmerzmittel für Menschen können einen Hund vergiften.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Wassernapf",
+          "problem": 0,
+          "why": "Frisches Wasser sollte immer bereitstehen.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Zwiebel auf dem Brett",
+          "problem": 1,
+          "why": "Zwiebeln und Knoblauch sind für Hunde giftig.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Kauspielzeug",
+          "problem": 0,
+          "why": "Etwas, worauf der Welpe kauen darf.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "order",
+      "q": "Bring die ersten Schritte beim Tierarzt in die richtige Reihenfolge.",
+      "items": [
+        "Bei einer Tierarztpraxis anmelden, bevor der Welpe einzieht",
+        "Erste Impfung mit acht bis neun Wochen",
+        "Wiederholungsimpfungen bis zur 16. Woche oder länger",
+        "Auffrischungen nach dem Plan deiner Tierarztpraxis"
+      ],
+      "why": "Erst anmelden, dann dem Impfplan deiner Tierarztpraxis folgen. Nur die Tierarztpraxis kann ihn festlegen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Belohnungsbasiert oder nicht empfohlen?",
+      "bins": [
+        "Belohnungsbasiert",
+        "Nicht empfohlen"
+      ],
+      "items": [
+        {
+          "text": "„Yes!“ sagen und ein Leckerli geben, sobald er sitzt",
+          "bin": 0
+        },
+        {
+          "text": "Ein Stromhalsband",
+          "bin": 1
+        },
+        {
+          "text": "Anschreien, damit er weiß, dass es falsch war",
+          "bin": 1
+        },
+        {
+          "text": "Bei Anspringen wegdrehen und vier Pfoten auf dem Boden belohnen",
+          "bin": 0
+        },
+        {
+          "text": "Dem Hund zeigen, wer der Chef ist",
+          "bin": 1
+        }
+      ],
+      "why": "Die britische Tierärztevereinigung (BVA) empfiehlt belohnungsbasiertes Training. Belohne das Verhalten, das du willst. Verhindere oder ignoriere, was du nicht willst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Was fühlt der Welpe?",
+      "opts": [
+        "Entspannt",
+        "Unwohl: Gib ihm Abstand"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Lockerer Körper, weiches Gesicht, kaut auf einem Spielzeug",
+          "answer": 0
+        },
+        {
+          "mood": "lick",
+          "text": "Leckt sich über die Lippen, während er umarmt wird",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Dreht den Kopf von einer ausgestreckten Hand weg",
+          "answer": 1
+        },
+        {
+          "mood": "whale",
+          "text": "Erstarrt, das Weiße in den Augen ist zu sehen",
+          "answer": 1
+        }
+      ],
+      "why": "Lippenlecken, Wegdrehen, Erstarren und das Weiße in den Augen heißen alle: Gib mir Abstand.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "Ein verregneter Tag drinnen. Was macht einen Hund auf gute Art müde?",
+      "bins": [
+        "Hilft",
+        "Hilft nicht"
+      ],
+      "items": [
+        {
+          "text": "Ein Futterspiel",
+          "bin": 0
+        },
+        {
+          "text": "Ein kurzes Trainingsspiel",
+          "bin": 0
+        },
+        {
+          "text": "Ausgiebiges Schnüffeln auf einem kurzen Spaziergang",
+          "bin": 0
+        },
+        {
+          "text": "Den Fernseher laufen lassen",
+          "bin": 1
+        },
+        {
+          "text": "Eine Mahlzeit ausfallen lassen",
+          "bin": 1
+        }
+      ],
+      "why": "Schnüffeln, Futterspiele, Kauartikel und kurze Trainingseinheiten sind Kopfarbeit, und Kopfarbeit zählt als Auslastung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tippe auf jedes Zeichen, bei dem du sofort die Tierarztpraxis anrufen solltest.",
+      "items": [
+        {
+          "text": "Atemnot",
+          "problem": 1,
+          "why": "Ruf sofort an, Tag und Nacht."
+        },
+        {
+          "text": "Bricht zusammen",
+          "problem": 1,
+          "why": "Ruf sofort an, Tag und Nacht."
+        },
+        {
+          "text": "Würgt ohne Erfolg, der Bauch ist aufgebläht",
+          "problem": 1,
+          "why": "Das kann ein Notfall sein."
+        },
+        {
+          "text": "Hat Schokolade gefressen",
+          "problem": 1,
+          "why": "Ruf an, ohne auf Symptome zu warten."
+        },
+        {
+          "text": "Frisst, trinkt und schläft wie immer",
+          "problem": 0,
+          "why": "Wenn du weißt, was bei deinem Hund normal ist, erkennst du Veränderungen."
+        },
+        {
+          "text": "Hat einen Krampfanfall",
+          "problem": 1,
+          "why": "Ruf sofort an, Tag und Nacht."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "Du kannst deinen Hund nicht mehr behalten. Welche Wege sind verantwortungsvoll?",
+      "bins": [
+        "Verantwortungsvoll",
+        "Nicht verantwortungsvoll"
+      ],
+      "items": [
+        {
+          "text": "Die Züchterin oder den Züchter kontaktieren",
+          "bin": 0
+        },
+        {
+          "text": "Ein Tierheim oder einen Tierschutzverein kontaktieren",
+          "bin": 0
+        },
+        {
+          "text": "Ihn der ersten Person geben, die sich auf eine Anzeige meldet",
+          "bin": 1
+        },
+        {
+          "text": "Ihn irgendwo aussetzen, wo man ihn findet",
+          "bin": 1
+        }
+      ],
+      "why": "Zucht oder Tierschutzverein prüfen das nächste Zuhause. Setz einen Hund nie aus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

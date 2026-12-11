@@ -1,0 +1,149 @@
+{
+  "type": "live-schedule",
+  "version": 1,
+  "about": "The live trial's routine: the wording of each moment, and the four parts of the day that can be given to different people. Times and windows are in code (features/trial/live.js).",
+  "cover": [
+    {
+      "id": "morning",
+      "name": "Morgen",
+      "what": "Pipi-Runde nach dem Aufwachen, Frühstück und die Runde danach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "day",
+      "name": "Tag",
+      "what": "Training am Vormittag, Mittagessen, die Runde danach und der Spaziergang",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "evening",
+      "name": "Abend",
+      "what": "Abendessen, die Runde danach, Training am Abend und die letzte Runde vor dem Schlafen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "name": "Nacht",
+      "what": "Die Pipi-Runde in der Nacht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "wake",
+      "label": "Pipi-Runde am Morgen",
+      "what": "Der Welpe ist gerade aufgewacht und muss sofort raus.",
+      "button": "Mit dem Welpen rausgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breakfast",
+      "label": "Frühstück",
+      "what": "Die erste von drei kleinen Mahlzeiten.",
+      "button": "Frühstück geben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterbreakfast",
+      "label": "Pipi-Runde nach dem Frühstück",
+      "what": "Welpen müssen nach dem Fressen oft bald raus.",
+      "button": "Mit dem Welpen rausgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train1",
+      "label": "Kurzes Training",
+      "what": "Ein paar Minuten reichen. Kurz und oft funktioniert am besten.",
+      "button": "Training starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunch",
+      "label": "Mittagessen",
+      "what": "Die zweite kleine Mahlzeit.",
+      "button": "Mittagessen geben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterlunch",
+      "label": "Pipi-Runde nach dem Mittagessen",
+      "what": "Raus in den Garten, mit Lob, wenn er an der richtigen Stelle macht.",
+      "button": "Mit dem Welpen rausgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Kurzer Spaziergang",
+      "what": "Halt ihn kurz und lass Zeit zum Schnüffeln. Frag deine Tierarztpraxis, wohin ihr gehen könnt, solange die Impfungen nicht abgeschlossen sind.",
+      "button": "Leine anleinen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dinner",
+      "label": "Abendessen",
+      "what": "Die letzte Mahlzeit des Tages.",
+      "button": "Abendessen geben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterdinner",
+      "label": "Pipi-Runde nach dem Abendessen",
+      "what": "Welpen müssen nach dem Fressen oft bald raus.",
+      "button": "Mit dem Welpen rausgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train2",
+      "label": "Kurzes Training",
+      "what": "Ein paar Minuten reichen. Hör auf, solange es noch Spaß macht.",
+      "button": "Training starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "label": "Letzte Pipi-Runde vor dem Schlafen",
+      "what": "Noch einmal raus, dann den Welpen für die Nacht zur Ruhe bringen.",
+      "button": "Mit dem Welpen rausgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "label": "Pipi-Runde in der Nacht",
+      "what": "Der Welpe ist aufgewacht und weint. Ein junger Welpe kann nicht die ganze Nacht einhalten.",
+      "button": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

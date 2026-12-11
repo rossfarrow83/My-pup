@@ -1,0 +1,127 @@
+{
+  "type": "badges",
+  "version": 1,
+  "about": "Badges, in shelf order. Each marks something understood or done well; none for time spent. The rule for each id is registered in code (registerBadge).",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Erstes Pipi",
+      "description": "Hat den Welpen zur Gartentür gebracht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nightshift",
+      "title": "Nachtschicht",
+      "description": "Hat im Live-Probelauf die Pipi-Runde um 2 Uhr gemacht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Futter-Profi",
+      "description": "Gold in „Füttern“.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Zeichen erkannt",
+      "description": "„Deinen Hund lesen“ bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Adlerauge",
+      "description": "„Gefahren erkennen“ bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Nicht reingefallen",
+      "description": "Jedes Warnzeichen in der unseriösen Anzeige gefunden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "timing",
+      "title": "Gutes Timing",
+      "description": "Jedes Sitz rechtzeitig erwischt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "looselead",
+      "title": "Lockere Leine",
+      "description": "Auf einem kurzen Spaziergang jede Entscheidung richtig getroffen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gardendoor",
+      "title": "Gartentür",
+      "description": "Gold in „Stubenreinheit“.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Kennt die Regeln",
+      "description": "Gold in „Recht“.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Gut gemerkt",
+      "description": "Eine Frage geschafft, die dir mal schwerfiel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Halbzeit",
+      "description": "Fünf Stationen auf dem Weg geschafft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "P-Schild",
+      "description": "Den Probelauf abgeschlossen und alle drei Teile des Tests bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Meine Tierarztpraxis",
+      "description": "Eine Tierarztsuche geöffnet und eine Praxis gefunden, zu der du gehen würdest.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Beim Welpen-Treff",
+      "description": "Bei einem Welpen-Treff in deiner Nähe mitgemacht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

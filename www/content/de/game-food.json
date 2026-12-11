@@ -1,0 +1,97 @@
+{
+  "type": "game-food",
+  "version": 1,
+  "about": "Safe to eat? Ten foods.",
+  "items": [
+    {
+      "id": "chocolate",
+      "t": "Schokolade",
+      "safe": false,
+      "why": "Sie enthält Theobromin, das für Hunde giftig ist. Zartbitter- und Backschokolade sind am gefährlichsten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plain-cooked-chicken-no",
+      "t": "Gekochtes Hähnchen, ohne Knochen",
+      "safe": true,
+      "why": "In Ordnung als Leckerli oder Schonkost, ohne Haut, Gewürze und Knochen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grapes-and-raisins",
+      "t": "Weintrauben und Rosinen",
+      "safe": false,
+      "why": "Sie können schon in kleinen Mengen plötzliches Nierenversagen auslösen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrot-sticks",
+      "t": "Karottensticks",
+      "safe": true,
+      "why": "Ein kalorienarmer Kauspaß. Für einen Welpen klein schneiden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sugar-free-gum-or",
+      "t": "Zuckerfreier Kaugummi oder Süßigkeiten mit Xylit",
+      "safe": false,
+      "why": "Xylit lässt den Blutzucker gefährlich absinken und kann die Leber schädigen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "blueberries",
+      "t": "Heidelbeeren",
+      "safe": true,
+      "why": "In kleinen Mengen ein unbedenkliches Leckerli.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "onions-and-garlic",
+      "t": "Zwiebeln und Knoblauch",
+      "safe": false,
+      "why": "Sie schädigen die roten Blutkörperchen, roh oder gekocht, auch in Soßen und Füllungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "apple-slices-without-the",
+      "t": "Apfelstücke, ohne Kerngehäuse und Kerne",
+      "safe": true,
+      "why": "In kleinen Mengen in Ordnung, wenn Kerngehäuse und Kerne entfernt sind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cooked-bones",
+      "t": "Gekochte Knochen",
+      "safe": false,
+      "why": "Sie splittern leicht und können den Darm verletzen oder einen Verschluss verursachen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "macadamia-nuts",
+      "t": "Macadamianüsse",
+      "safe": false,
+      "why": "Sie können Schwäche, Zittern und Fieber auslösen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

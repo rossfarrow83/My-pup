@@ -1,0 +1,134 @@
+{
+  "type": "reading-clips",
+  "version": 1,
+  "about": "Reading your dog: three short scenes. first is the frame with the first warning sign; f is the puppy's face; s names the sign shown in the review.",
+  "items": [
+    {
+      "id": "hug",
+      "title": "Die Umarmung",
+      "first": 2,
+      "after": "Ruf das Kind ruhig weg und gib dem Welpen Abstand. Bring Kindern bei, Hunde nicht zu umarmen.",
+      "frames": [
+        {
+          "c": "Der Welpe kaut auf dem Teppich an einem Spielzeug.",
+          "f": "happy"
+        },
+        {
+          "c": "Ein Kind kommt herein und setzt sich aufs Sofa.",
+          "f": "happy"
+        },
+        {
+          "c": "Das Kind kniet sich hin und legt beide Arme um den Welpen. Er dreht den Kopf weg.",
+          "f": "away",
+          "s": "Kopf wegdrehen"
+        },
+        {
+          "c": "Der Welpe leckt sich über die Lippen, dann gähnt er.",
+          "f": "lick",
+          "s": "Lippenlecken und Gähnen"
+        },
+        {
+          "c": "Er erstarrt. Man sieht das Weiße in seinen Augen.",
+          "f": "whale",
+          "s": "Starrer Körper, das Weiße in den Augen ist zu sehen"
+        },
+        {
+          "c": "Er knurrt.",
+          "f": "growl",
+          "s": "Knurren"
+        },
+        {
+          "c": "Er schnappt nach dem Arm des Kindes.",
+          "f": "growl",
+          "s": "Schnappen"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "food-bowl",
+      "title": "Der Futternapf",
+      "first": 2,
+      "after": "Geh weg und lass den Welpen in Ruhe fressen. Nimm ihm den Napf nicht weg, um ein Exempel zu statuieren. Wenn er sein Futter weiter verteidigt, frag eine qualifizierte Fachperson für Tierverhalten.",
+      "frames": [
+        {
+          "c": "Der Welpe frisst sein Abendessen.",
+          "f": "happy"
+        },
+        {
+          "c": "Du gehst auf der anderen Seite des Zimmers vorbei. Er frisst im gleichen Tempo weiter.",
+          "f": "happy"
+        },
+        {
+          "c": "Du gehst auf den Napf zu. Der Welpe frisst schneller.",
+          "f": "stiff",
+          "s": "Schneller fressen, wenn du näher kommst"
+        },
+        {
+          "c": "Er hört auf zu fressen und erstarrt mit dem Kopf über dem Napf.",
+          "f": "stiff",
+          "s": "Erstarren über dem Futter"
+        },
+        {
+          "c": "Er beobachtet dich aus dem Augenwinkel.",
+          "f": "whale",
+          "s": "Harter Blick von der Seite"
+        },
+        {
+          "c": "Er knurrt.",
+          "f": "growl",
+          "s": "Knurren"
+        },
+        {
+          "c": "Du greifst hinunter, und er schnappt nach deiner Hand.",
+          "f": "growl",
+          "s": "Schnappen"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game",
+      "title": "Das Spiel",
+      "first": 2,
+      "after": "Beende das Spiel ruhig, bevor es überkocht, und biete dann etwas zum Kauen oder ein Nickerchen an. Übermüdete, überdrehte Welpen beißen fester zu.",
+      "frames": [
+        {
+          "c": "Ihr spielt Zerrspiel. Der Körper des Welpen ist locker und wackelig.",
+          "f": "happy"
+        },
+        {
+          "c": "Er lässt los, macht eine Spielverbeugung und springt zurück, um weiterzuspielen.",
+          "f": "happy"
+        },
+        {
+          "c": "Das Spiel wird schneller. Er schnappt nach deinem Ärmel statt nach dem Spielzeug.",
+          "f": "hyper",
+          "s": "Schnappt nach Kleidung, nicht nach dem Spielzeug"
+        },
+        {
+          "c": "Er springt an dir hoch, und das Zwicken wird fester.",
+          "f": "hyper",
+          "s": "Hochspringen, festeres Zwicken"
+        },
+        {
+          "c": "Er beachtet das Spielzeug nicht mehr und kommt nicht zur Ruhe.",
+          "f": "hyper",
+          "s": "Zu aufgedreht, um zuzuhören"
+        },
+        {
+          "c": "Er beißt fest in deinen Arm.",
+          "f": "growl",
+          "s": "Fester Biss"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

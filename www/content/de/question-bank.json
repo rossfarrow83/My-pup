@@ -1,0 +1,598 @@
+{
+  "type": "question-bank",
+  "version": 1,
+  "about": "The public theory question bank. The test draws 5 per block; practice and the daily question use the same bank. nation: only shown to people in that place. a is the index of the right option.",
+  "blocks": [
+    {
+      "id": "law",
+      "title": "Das Recht (Großbritannien)",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "seller",
+      "title": "Eine Bezugsquelle finden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "title": "Gesundheit und Futter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Verhalten und Sicherheit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "l1",
+      "block": 0,
+      "q": "Bis zu welchem Alter muss ein Welpe in England gechippt sein?",
+      "opts": [
+        "8 Wochen",
+        "12 Wochen",
+        "6 Monate",
+        "Nur, wenn er ins Ausland reist"
+      ],
+      "a": 0,
+      "why": "Acht Wochen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2",
+      "block": 0,
+      "q": "In der Öffentlichkeit muss die Marke am Halsband eines Hundes in Großbritannien Folgendes zeigen:",
+      "opts": [
+        "Den Namen des Hundes",
+        "Name und Adresse der Halterin oder des Halters",
+        "Die Chipnummer",
+        "Die Telefonnummer der Tierarztpraxis"
+      ],
+      "a": 1,
+      "why": "Name und Adresse der Halterin oder des Halters, auch wenn der Hund gechippt ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3",
+      "block": 0,
+      "q": "Der britische Animal Welfare Act 2006 nennt fünf Grundbedürfnisse. Welches davon gehört dazu?",
+      "opts": [
+        "Jeden Tag ohne Leine spazieren gehen",
+        "Versichert sein",
+        "Sich normal verhalten können",
+        "Eine Hundeschule besuchen"
+      ],
+      "a": 2,
+      "why": "Die fünf sind: Umgebung, Futter, normales Verhalten, Gesellschaft und Schutz vor Schmerzen und Krankheiten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4",
+      "block": 0,
+      "q": "Nach britischem Recht kann ein Hund „gefährlich außer Kontrolle“ sein:",
+      "opts": [
+        "Nur an einem öffentlichen Ort",
+        "Nur, wenn er jemanden beißt",
+        "Überall, auch im Zuhause der Halterin oder des Halters",
+        "Nur, wenn er zu einem verbotenen Typ gehört"
+      ],
+      "a": 2,
+      "why": "Das Gesetz gilt überall, auch in Privatwohnungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5",
+      "block": 0,
+      "q": "Wie hoch ist seit März 2026 in England und Wales das Höchstbußgeld, wenn dein Hund Nutztiere angreift oder hetzt?",
+      "opts": [
+        "100 £",
+        "1.000 £",
+        "5.000 £",
+        "Unbegrenzt"
+      ],
+      "a": 3,
+      "why": "Die Obergrenze von 1.000 £ wurde im März 2026 abgeschafft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6",
+      "block": 0,
+      "q": "Wer muss in Großbritannien wegräumen, wenn ein Hund an einem öffentlichen Ort sein Geschäft macht?",
+      "opts": [
+        "Die Gemeinde",
+        "Die Person, die den Hund führt",
+        "Niemand",
+        "Die Grundstückseigentümerin oder der Grundstückseigentümer"
+      ],
+      "a": 1,
+      "why": "Die Gemeinden können ein Bußgeld verhängen, meist 100 £.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7",
+      "block": 0,
+      "q": "Welcher dieser Hundetypen ist in Großbritannien verboten?",
+      "opts": [
+        "XL Bully",
+        "Rottweiler",
+        "Deutscher Schäferhund",
+        "Staffordshire Bullterrier"
+      ],
+      "a": 0,
+      "why": "Einen XL Bully zu verkaufen, zu verschenken, auszusetzen oder mit ihm zu züchten ist verboten. Die genauen Regeln unterscheiden sich zwischen den Landesteilen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8",
+      "block": 0,
+      "q": "Du wohnst in England zur Miete und möchtest einen Hund. Seit Mai 2026 gilt:",
+      "opts": [
+        "Du brauchst keine Erlaubnis",
+        "Du kannst schriftlich fragen, und die Vermieterseite darf nicht ohne guten Grund ablehnen",
+        "Die Vermieterseite muss immer Ja sagen",
+        "Haustiere sind in Mietwohnungen verboten"
+      ],
+      "a": 1,
+      "why": "Die Vermieterseite hat 28 Tage Zeit für eine Antwort.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9",
+      "block": 0,
+      "nation": "sco",
+      "q": "Was passiert in Schottland seit März 2026, wenn ein Hund den Besitzer wechselt?",
+      "opts": [
+        "Nichts Neues",
+        "Käufer und Verkäufer unterschreiben beide eine Bescheinigung",
+        "Die kaufende Person macht einen Test",
+        "Die Gemeinde prüft das Zuhause der kaufenden Person"
+      ],
+      "a": 1,
+      "why": "Beide unterschreiben eine Bescheinigung nach den Verhaltensregeln für neue Halter:innen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s1",
+      "block": 1,
+      "q": "Wo bekommst du nach „Lucy’s Law“ in England einen Welpen unter sechs Monaten?",
+      "opts": [
+        "In der Zoohandlung",
+        "Bei jedem Onlinehändler",
+        "Direkt bei der Zucht oder aus dem Tierschutz",
+        "Bei einem lizenzierten Zwischenhändler"
+      ],
+      "a": 2,
+      "why": "Der gewerbliche Verkauf über Zwischenhändler ist seit April 2020 verboten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s2",
+      "block": 1,
+      "q": "Die verkaufende Person will eine Anzahlung per Überweisung, bevor du den Welpen gesehen hast. Du solltest:",
+      "opts": [
+        "Zahlen, um dir den Welpen zu sichern",
+        "Jetzt die Hälfte zahlen",
+        "Erst zahlen, wenn du den Welpen mit seiner Mutter gesehen hast",
+        "Nach mehr Fotos fragen und dann zahlen"
+      ],
+      "a": 2,
+      "why": "Die Polizei rät davon ab, zu zahlen, bevor du das Tier gesehen hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s3",
+      "block": 1,
+      "q": "Was solltest du bei einem Besuch in der Zucht zu sehen bekommen?",
+      "opts": [
+        "Den Welpen allein in einem blitzsauberen Raum",
+        "Den Welpen mit seiner Mutter, dort, wo er aufgewachsen ist",
+        "Fotos der Eltern",
+        "Den Welpen, zu deinem Auto gebracht"
+      ],
+      "a": 1,
+      "why": "Die Mutter und das Zuhause zu sehen ist der wichtigste Check überhaupt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s4",
+      "block": 1,
+      "q": "Die verkaufende Person bietet an, den Welpen zu liefern, damit du nie vorbeikommen musst. Das ist:",
+      "opts": [
+        "Guter Service",
+        "Ein Warnzeichen",
+        "Bei Rassewelpen normal",
+        "Gesetzlich vorgeschrieben"
+      ],
+      "a": 1,
+      "why": "Du solltest den Welpen mit seiner Mutter dort sehen, wo er aufgewachsen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s5",
+      "block": 1,
+      "q": "Wie alt muss ein Welpe sein, bevor er von der Mutter getrennt werden darf?",
+      "opts": [
+        "6 Wochen",
+        "8 Wochen",
+        "10 Wochen",
+        "12 Wochen"
+      ],
+      "a": 1,
+      "why": "Mindestens acht Wochen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s6",
+      "block": 1,
+      "q": "Eine Anzeige bietet Welpen von fünf verschiedenen Rassen an. Das deutet hin auf:",
+      "opts": [
+        "Eine erfahrene Zucht",
+        "Möglicherweise Händler oder eine Welpenfabrik",
+        "Ein Tierheim",
+        "Einen Rassezuchtverein"
+      ],
+      "a": 1,
+      "why": "Verantwortungsvolle Züchter:innen haben selten viele Rassen gleichzeitig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s7",
+      "block": 1,
+      "q": "Was ist „The Puppy Contract“ aus Großbritannien?",
+      "opts": [
+        "Eine Erlaubnis, einen Hund zu halten",
+        "Ein kostenloser Fragenkatalog für Käufer:innen und ein Kaufvertrag",
+        "Eine Versicherung",
+        "Ein Trainingskurs"
+      ],
+      "a": 1,
+      "why": "Er gibt Käufer:innen die Fragen an die Hand, die sie stellen sollten, und einen Vertrag für den Kauf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s8",
+      "block": 1,
+      "q": "Welcher Anteil der Welpen in Großbritannien kommt laut veröffentlichten Schätzungen von lizenzierten Zuchten?",
+      "opts": [
+        "Weniger als ein Fünftel",
+        "Etwa die Hälfte",
+        "Etwa drei Viertel",
+        "Fast alle"
+      ],
+      "a": 0,
+      "why": "Die Schätzungen reichen von unter 12 % bis etwa 20 %, die meisten Verkäufer:innen werden also nie kontrolliert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s9",
+      "block": 1,
+      "q": "Eine verantwortungsvolle Zucht wird wahrscheinlich:",
+      "opts": [
+        "Dir Fragen zu deinem Zuhause und deiner Erfahrung stellen",
+        "Dir nicht erlauben, die Mutter zu sehen",
+        "Geld verlangen, bevor du vorbeikommst",
+        "Das ganze Jahr Welpen von mehreren Rassen haben"
+      ],
+      "a": 0,
+      "why": "Wenn dir Fragen gestellt werden, ist das ein gutes Zeichen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h1",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Was davon ist für Hunde giftig?",
+      "opts": [
+        "Karotte",
+        "Gekochtes Hähnchen ohne Gewürze",
+        "Gurke",
+        "Weintrauben und Rosinen"
+      ],
+      "a": 3,
+      "why": "Weintrauben und Rosinen sind für Hunde giftig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h2",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Dein Welpe hat gerade Schokolade gefressen. Was tust du?",
+      "opts": [
+        "Sofort die Tierarztpraxis anrufen",
+        "Abwarten, ob er sich übergibt",
+        "Ihm Milch geben",
+        "Einen langen Spaziergang machen"
+      ],
+      "a": 0,
+      "why": "Warte nicht auf Symptome.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h3",
+      "block": 2,
+      "skill": "health",
+      "q": "Wer darf rechtlich feststellen, was deinem Tier fehlt?",
+      "opts": [
+        "Die Zucht",
+        "Der Hundesalon",
+        "Eine App",
+        "Eine Tierärztin oder ein Tierarzt"
+      ],
+      "a": 3,
+      "why": "Nur eine Tierärztin oder ein Tierarzt darf Diagnosen stellen und behandeln.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h4",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Xylit, das für Hunde giftig ist, steckt in:",
+      "opts": [
+        "Manchen zuckerfreien Kaugummis und mancher Erdnussbutter",
+        "Karotten",
+        "Reis ohne Zusätze",
+        "Leitungswasser"
+      ],
+      "a": 0,
+      "why": "Lies das Etikett, bevor du etwas Zuckerfreies teilst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h5",
+      "block": 2,
+      "skill": "health",
+      "q": "Wann beginnen Welpenimpfungen meistens?",
+      "opts": [
+        "Mit 8 bis 9 Wochen",
+        "Mit 6 Monaten",
+        "Mit 1 Jahr",
+        "Nur, wenn der Welpe krank ist"
+      ],
+      "a": 0,
+      "why": "Dann folgen Wiederholungen bis zur 16. Woche oder länger. Den Plan legt deine Tierarztpraxis fest.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h6",
+      "block": 2,
+      "skill": "health",
+      "q": "Wie hoch war in einer Studie des Royal Veterinary College von 2022 die Lebenserwartung einer Französischen Bulldogge bei der Geburt?",
+      "opts": [
+        "4,5 Jahre",
+        "9 Jahre",
+        "11 Jahre",
+        "14 Jahre"
+      ],
+      "a": 0,
+      "why": "4,5 Jahre, gegenüber etwa 11,2 Jahren bei Hunden insgesamt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h7",
+      "block": 2,
+      "skill": "health",
+      "q": "Was sagt die Forschung zum besten Kastrationsalter?",
+      "opts": [
+        "Sechs Monate, bei jedem Hund",
+        "Es hängt von Rasse und Geschlecht ab, also frag deine Tierarztpraxis",
+        "Vor der 12. Woche",
+        "Das Alter spielt bei keiner Rasse eine Rolle"
+      ],
+      "a": 1,
+      "why": "Eine Studie über 35 Rassen fand große Unterschiede zwischen den Rassen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h8",
+      "block": 2,
+      "skill": "health",
+      "q": "Welches Schmerzmittel für Menschen darfst du einem Hund geben, ohne die Tierarztpraxis zu fragen?",
+      "opts": [
+        "Ibuprofen",
+        "Paracetamol",
+        "Aspirin",
+        "Keins davon"
+      ],
+      "a": 3,
+      "why": "Schmerzmittel für Menschen können einen Hund vergiften.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b1",
+      "block": 3,
+      "skill": "health",
+      "q": "Ein Hund erstarrt, leckt sich über die Lippen und dreht sich weg, als ein Kind ihn umarmt. Du solltest:",
+      "opts": [
+        "Dem Hund „Sitz“ sagen",
+        "Das Kind ruhig wegholen und dem Hund Abstand geben",
+        "Sie weitermachen lassen, damit sich der Hund daran gewöhnt",
+        "Den Hund festhalten"
+      ],
+      "a": 1,
+      "why": "Das sind frühe Warnzeichen. Schaff Abstand.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b2",
+      "block": 3,
+      "skill": "play",
+      "q": "Dein Welpe knurrt, wenn du zu seinem Futternapf gehst. Du solltest:",
+      "opts": [
+        "Den Napf wegnehmen, um zu zeigen, wer das Sagen hat",
+        "Ihn deutlich ausschimpfen",
+        "Ihm Abstand geben und eine qualifizierte Fachperson für Tierverhalten um Hilfe bitten",
+        "Ihn mit Gewalt aus der Hand füttern"
+      ],
+      "a": 2,
+      "why": "Konfrontation macht das Verteidigen von Futter schlimmer.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b3",
+      "block": 3,
+      "skill": "play",
+      "q": "Welche Trainingsmethode empfiehlt die britische Tierärztevereinigung?",
+      "opts": [
+        "Belohnungsbasiertes Training",
+        "Stromhalsbänder für sture Hunde",
+        "Anschreien, damit der Hund weiß, dass es falsch war",
+        "Futter entziehen"
+      ],
+      "a": 0,
+      "why": "Die British Veterinary Association empfiehlt belohnungsbasierte Methoden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b4",
+      "block": 3,
+      "skill": "health",
+      "q": "Was davon ist ein frühes Zeichen, dass sich ein Hund unwohl fühlt?",
+      "opts": [
+        "Lippenlecken und Gähnen, obwohl er nicht müde ist",
+        "Ein lockerer, wackeliger Körper",
+        "Eine Spielverbeugung",
+        "Sich im Gras auf dem Rücken wälzen"
+      ],
+      "a": 0,
+      "why": "Lippenlecken und Gähnen sind frühe Stresszeichen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b5",
+      "block": 3,
+      "skill": "health",
+      "q": "Die meisten Hundebisse bei Kindern kommen von:",
+      "opts": [
+        "Streunenden Hunden",
+        "Einem Hund, den das Kind kennt",
+        "Polizeihunden",
+        "Hunden, denen man im Park begegnet"
+      ],
+      "a": 1,
+      "why": "Etwa 80 %, laut einer englischen Studie in Notaufnahmen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b6",
+      "block": 3,
+      "skill": "play",
+      "q": "Wie viel der Verhaltensunterschiede zwischen einzelnen Hunden erklärt die Rasse?",
+      "opts": [
+        "Etwa 9 %",
+        "Etwa 40 %",
+        "Etwa 70 %",
+        "Fast alles"
+      ],
+      "a": 0,
+      "why": "Etwa 9 %, laut einer Studie in Science von 2022.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b7",
+      "block": 3,
+      "skill": "health",
+      "q": "Warum solltest du ein Knurren nie bestrafen?",
+      "opts": [
+        "Knurren ist harmlos",
+        "Du entfernst vielleicht die Warnung, aber nicht die Angst",
+        "Dann bellt der Hund stattdessen",
+        "Hunde hören Schreien nicht"
+      ],
+      "a": 1,
+      "why": "Ein Hund, der gelernt hat, nicht zu knurren, beißt vielleicht ohne Vorwarnung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b8",
+      "block": 3,
+      "skill": "play",
+      "q": "Das wichtigste Zeitfenster für die Sozialisierung eines Welpen ist:",
+      "opts": [
+        "Die ersten drei Lebensmonate",
+        "Sechs bis neun Monate",
+        "Das zweite Lebensjahr",
+        "Jederzeit, das macht keinen Unterschied"
+      ],
+      "a": 0,
+      "why": "Die ersten drei Monate, laut der American Veterinary Society of Animal Behavior.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

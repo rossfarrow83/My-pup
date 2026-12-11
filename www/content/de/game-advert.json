@@ -1,0 +1,79 @@
+{
+  "type": "game-advert",
+  "version": 1,
+  "about": "Spot the dodgy advert: the advert's lines, flagged when they are a warning sign.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Cockapoo-Welpen, schon mit 6 Wochen abgabebereit.",
+      "flag": true,
+      "why": "Ein Welpe muss mindestens acht Wochen alt sein, bevor er von der Mutter getrennt wird.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Wir haben auch Französische Bulldoggen, Dackel und Zwergspitze.",
+      "flag": true,
+      "why": "Mehrere Rassen bei einem Anbieter deuten auf Händler oder eine Welpenfabrik hin.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Gechippt, und du bekommst die Unterlagen zur Registrierung.",
+      "flag": false,
+      "why": "Das ist an vielen Orten Pflicht und ein gutes Zeichen, wenn es von sich aus angeboten wird.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Die Mutter ist gerade nicht da, sie ist bei meiner Schwester.",
+      "flag": true,
+      "why": "Du solltest den Welpen immer mit seiner Mutter sehen, dort, wo er aufgewachsen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Kann liefern oder dich an einer Autobahnraststätte treffen.",
+      "flag": true,
+      "why": "Eine Übergabe außerhalb des Zuhauses verschleiert, wo der Welpe aufgewachsen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Erste Impfung gemacht, und du bekommst den Impfnachweis.",
+      "flag": false,
+      "why": "Lass dir den Nachweis mit dem Namen der Tierarztpraxis zeigen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "200 € Anzahlung per Überweisung, dann ist der Welpe heute noch reserviert.",
+      "flag": true,
+      "why": "Zahl nie, bevor du den Welpen gesehen hast. Das rät auch die Polizei.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Wir stellen dir ein paar Fragen zu deinem Zuhause.",
+      "flag": false,
+      "why": "Wer die Käufer:innen prüft, dem ist wichtig, wohin der Welpe kommt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

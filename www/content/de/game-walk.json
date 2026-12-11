@@ -1,0 +1,114 @@
+{
+  "type": "game-walk",
+  "version": 1,
+  "about": "A short walk: what the puppy does at each moment (cap), the right call (good) and feedback for each call. spot labels something on the pavement.",
+  "calls": [
+    {
+      "id": "keep",
+      "label": "Weitergehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop",
+      "label": "Stehen bleiben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sniff",
+      "label": "Schnüffeln lassen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "away",
+      "label": "Wegdrehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "loose",
+      "cap": "Trabt neben dir her, die Leine ist locker.",
+      "good": "keep",
+      "pose": "walk",
+      "fb": {
+        "keep": "Gut. Geh weiter und lob die lockere Leine.",
+        "stop": "Kein Grund, stehen zu bleiben. Weitergehen belohnt die lockere Leine.",
+        "sniff": "Er wollte gar nicht schnüffeln. Geh weiter, solange die Leine locker ist.",
+        "away": "Hier gibt es nichts zu meiden. Geh weiter und lob ihn."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pull",
+      "cap": "Er stürmt nach vorn. Die Leine spannt sich.",
+      "good": "stop",
+      "pose": "walk",
+      "fb": {
+        "stop": "Richtig. Bleib stehen, bis die Leine locker ist, dann geh weiter. So lohnt sich Ziehen nicht.",
+        "keep": "Wenn du weitergehst, während er zieht, lernt er: Ziehen bringt mich schneller ans Ziel.",
+        "sniff": "Wenn er jetzt schnüffeln darf, belohnst du das Ziehen.",
+        "away": "Umdrehen kann helfen, aber erst stehen bleiben: Die Leine muss locker sein, bevor ihr weitergeht."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sniff",
+      "cap": "Er findet einen Laternenpfahl und will ausgiebig schnüffeln.",
+      "good": "sniff",
+      "pose": "sniff",
+      "fb": {
+        "sniff": "Ja. Mit Schnüffeln erkunden Hunde die Welt, und es macht sie auf gute Art müde.",
+        "keep": "Wer ihn weiterzieht, nimmt ihm das Beste am Spaziergang. Lass ihm Zeit zum Schnüffeln.",
+        "stop": "Stehen bleiben ist okay, aber lass ihn auch wirklich schnüffeln.",
+        "away": "Hier gibt es nichts zu meiden. Lass ihn schnüffeln."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog",
+      "cap": "Ein anderer Hund kommt. Dein Welpe erstarrt und starrt.",
+      "good": "away",
+      "pose": "stand",
+      "other": true,
+      "fb": {
+        "away": "Richtig. Dreh ruhig um und geh weg, um ihm Abstand zu geben. Starres Fixieren ist ein Warnzeichen.",
+        "keep": "Wer direkt auf einen erstarrten, fixierenden Welpen zugeht, riskiert eine Rauferei.",
+        "stop": "Stehen bleiben lässt die Spannung steigen. Dreh um und geh ruhig weg.",
+        "sniff": "Nicht jetzt. Starres Fixieren heißt, dass er sich unwohl fühlt, nicht, dass er neugierig ist."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bone",
+      "cap": "Er stupst einen Hähnchenknochen auf dem Gehweg an.",
+      "good": "away",
+      "pose": "sniff",
+      "spot": "Hähnchenknochen",
+      "fb": {
+        "away": "Richtig. Geh mit ihm weiter, bevor er ihn schnappt. Gekochte Knochen splittern.",
+        "keep": "Er schnappt sich den Knochen vielleicht im Vorbeigehen. Lenk ihn vorher weg.",
+        "stop": "Stehen bleiben gibt ihm Zeit, den Knochen zu fressen.",
+        "sniff": "Diesmal nicht. Gekochte Knochen sind gefährlich."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

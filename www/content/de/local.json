@@ -1,0 +1,287 @@
+{
+  "type": "local",
+  "version": 1,
+  "about": "Local help: link group names, partner vetting criteria, How to choose cards, the meet-up code of conduct, meet-up kinds and report reasons. The code of conduct's version is CONDUCT_VERSION in features/circles.js and must match conduct_version() in the database: change both when the rules change.",
+  "linkTypes": [
+    {
+      "id": "vet",
+      "label": "Tierarztpraxen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "label": "Hundeschulen und Verhaltensberatung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "label": "Kurse und Vereine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "label": "Sachkunde und Kurse für Halter:innen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "label": "Tierheime und Vermittlung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "council",
+      "label": "Behörden, Anmeldung und Fundtiere",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "insurance",
+      "label": "Infos zur Versicherung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "label": "Verantwortungsvoll einen Welpen finden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "partnerCriteria": [
+    {
+      "id": "criterion-1",
+      "text": "Nur belohnungsbasierte Methoden. Keine Strom-, Sprüh- oder Stachelhalsbänder und kein Training mit Strafe.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-2",
+      "text": "Registrierte Fachleute, wo es ein Register gibt, zum Beispiel die Tierärztekammer für Tierarztpraxen oder in Deutschland die Erlaubnis nach § 11 Tierschutzgesetz für Hundetrainer:innen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-3",
+      "text": "Gute Tierschutzstandards, von uns vor der Aufnahme und danach jedes Jahr geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-4",
+      "text": "Nie Züchter:innen oder Welpenverkäufer:innen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "choose": [
+    {
+      "id": "vet",
+      "title": "Eine Tierarztpraxis",
+      "tips": [
+        "Melde dich an, bevor der Welpe einzieht, und mach für die erste Woche einen Termin zum Gesundheitscheck.",
+        "Prüf, ob die Praxis im offiziellen Verzeichnis steht (die Suche oben).",
+        "Frag, was nachts und am Wochenende gilt, und speichere die Notdienstnummer noch heute.",
+        "Es gibt keine gesetzliche Krankenversicherung für Tiere. Frag nach den Kosten und entscheide über eine Versicherung, bevor der Welpe einzieht.",
+        "Nur eine Tierärztin oder ein Tierarzt darf deinen Hund untersuchen, diagnostizieren und behandeln."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "title": "Eine Hundeschule oder Verhaltensberatung",
+      "tips": [
+        "Wähl belohnungsbasiertes Training. Das empfiehlt auch die britische Tierärztevereinigung (BVA).",
+        "Geh, wenn mit Stromhalsband, Anschreien oder „Zeig dem Hund, wer der Chef ist“ gearbeitet wird.",
+        "Bei Verhaltensproblemen such dir eine Tierärztin oder einen Tierarzt mit Zusatzqualifikation Verhaltenstherapie oder eine qualifizierte Verhaltensberatung.",
+        "Eine plötzliche Verhaltensänderung kann ein Zeichen für Schmerzen sein. Geh zuerst zur Tierarztpraxis."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "title": "Ein Welpenkurs",
+      "tips": [
+        "Kurse können mit sieben bis acht Wochen beginnen, mindestens sieben Tage nach der ersten Impfung (American Veterinary Society of Animal Behavior). Frag deine Tierarztpraxis, was bei dir in der Gegend sicher ist.",
+        "Such kleine, ruhige Gruppen, in denen belohnt wird, was der Welpe richtig macht.",
+        "Frag, ob du dir eine Stunde ansehen darfst, bevor du buchst."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "title": "Ein Tierheim oder Tierschutzverein",
+      "tips": [
+        "Ein guter Tierschutzverein fragt nach deinem Zuhause und deinem Leben. Dass sie dich prüfen, ist ein gutes Zeichen.",
+        "Frag, was sie über Gesundheit, Vorgeschichte und Verhalten des Hundes wissen.",
+        "Wenn es einmal nicht klappt, wende dich wieder an den Verein. Gib einen Hund nie über eine Anzeige weiter."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "title": "Zucht prüfen",
+      "tips": [
+        "Sieh dir den Welpen mit seiner Mutter an, dort, wo er aufgewachsen ist.",
+        "Der Welpe sollte mindestens acht Wochen alt und gechippt sein.",
+        "Zahl nie, bevor du den Welpen gesehen hast. Das rät auch die Polizei.",
+        "Frag, welche Gesundheitstests beide Elterntiere hatten.",
+        "Nutz eine Checkliste mit Fragen an die Zucht und einen schriftlichen Kaufvertrag.",
+        "Warnzeichen: mehrere Rassen im Angebot, keine Mutter zu sehen oder eine Übergabe auf einem Parkplatz oder an einer Autobahnraststätte."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "conduct": [
+    {
+      "id": "rule-1",
+      "text": "Trefft euch nur an belebten öffentlichen Orten wie Café, Bibliothek, Gemeindesaal oder Park. Nie bei jemandem zu Hause.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-2",
+      "text": "Alle müssen 18 oder älter sein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-3",
+      "text": "Nur Vornamen. Frag in der App nicht nach Telefonnummern, Adressen oder Social-Media-Profilen und gib sie auch nicht weiter.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-4",
+      "text": "Nichts verkaufen. Keine Welpen, Hunde, Produkte oder Dienstleistungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-5",
+      "text": "Für Spaziergänge: nur Welpen, die laut Tierarztpraxis so weit sind. Leine dran, außer die Fläche ist sicher und alle sind einverstanden. Hundekot aufheben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-6",
+      "text": "Klein und kurz halten. Wenn sich Pläne ändern, sag in der App ab.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-7",
+      "text": "Sei freundlich. Niemand muss mehr erzählen, als er oder sie möchte. Melde alles, was dir Sorgen macht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "formats": [
+    {
+      "id": "before",
+      "label": "Vor dem Welpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Welpen-Spaziergang und Spiel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "reasons": [
+    {
+      "id": "unsafe",
+      "label": "Etwas wirkte unsicher",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home_address",
+      "label": "Findet in einer Wohnung statt oder fragt danach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact_details",
+      "label": "Fragt nach Kontaktdaten oder gibt sie weiter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "under_18",
+      "label": "Jemand ist vielleicht unter 18",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "harassment",
+      "label": "Belästigung oder Beleidigung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog_welfare",
+      "label": "Sorge um das Wohl eines Hundes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spam",
+      "label": "Verkauf oder Spam",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "label": "Etwas anderes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

@@ -1,0 +1,367 @@
+{
+  "type": "check-questions",
+  "version": 1,
+  "about": "One check question per lesson card deck, two per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Puppy remembers).",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Was ist der beste Grund, mit einem Hund noch zu warten?",
+      "opts": [
+        "Der Hund wäre den ganzen Tag allein, und niemand würde vorbeikommen",
+        "Du hast noch keinen Namen ausgesucht",
+        "Du hattest noch nie einen Hund"
+      ],
+      "a": 0,
+      "why": "Auch Ersthalter:innen machen das gut. Ein Hund, der den ganzen Tag allein ist, nicht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Die Mindestkosten über ein Hundeleben beginnen laut der britischen Organisation PDSA bei etwa:",
+      "opts": [
+        "600 £",
+        "6.200 £",
+        "62.000 £"
+      ],
+      "a": 1,
+      "why": "Mindestens 6.200 £, je nach Rasse mindestens 18.800 £.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Wie viel der Verhaltensunterschiede zwischen einzelnen Hunden erklärt die Rasse?",
+      "opts": [
+        "Etwa 9 %",
+        "Etwa 50 %",
+        "Etwa 90 %"
+      ],
+      "a": 0,
+      "why": "Etwa 9 %, laut einer Studie in Science von 2022.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Welche Frage ist für die spätere Gesundheit eines Welpen am wichtigsten?",
+      "opts": [
+        "Welche Farbe wird er haben?",
+        "Welche Gesundheitstests hatten beide Elterntiere?",
+        "Wie beliebt ist die Rasse?"
+      ],
+      "a": 1,
+      "why": "Gesundheitstests der Eltern sind der beste Nachweis, den du verlangen kannst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Die verkaufende Person will dir den Welpen auf halbem Weg auf einem Parkplatz übergeben. Was tust du?",
+      "opts": [
+        "Zustimmen, das spart Fahrerei",
+        "Ablehnen und darum bitten, den Ort zu besuchen, wo der Welpe aufgewachsen ist",
+        "Um einen Rabatt bitten"
+      ],
+      "a": 1,
+      "why": "Du musst den Welpen mit seiner Mutter dort sehen, wo er aufgewachsen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Wie alt muss ein Welpe sein, bevor er von der Mutter getrennt wird?",
+      "opts": [
+        "Mindestens 6 Wochen",
+        "Mindestens 8 Wochen",
+        "Mindestens 12 Wochen"
+      ],
+      "a": 1,
+      "why": "Acht Wochen sind das gesetzliche Minimum.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Dein Hund ist gechippt. Braucht er in Großbritannien in der Öffentlichkeit trotzdem Halsband und Marke?",
+      "opts": [
+        "Nein, der Chip reicht",
+        "Ja, mit Name und Adresse der Halterin oder des Halters",
+        "Nur, wenn er nicht angeleint ist"
+      ],
+      "a": 1,
+      "why": "Die Regel zu Halsband und Marke gilt dort auch für gechippte Hunde.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Wo kann ein Hund nach britischem Recht „gefährlich außer Kontrolle“ sein?",
+      "opts": [
+        "Nur in öffentlichen Parks",
+        "Nur auf der Straße",
+        "Überall, auch in deinem eigenen Zuhause"
+      ],
+      "a": 2,
+      "why": "Das Gesetz gilt überall, auch in Privatwohnungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Deinem Welpen passiert ein Missgeschick auf dem Teppich. Was tust du?",
+      "opts": [
+        "Schimpfen, damit er es lernt",
+        "Ruhig aufwischen und öfter mit ihm rausgehen",
+        "Seine Nase hineinstupsen"
+      ],
+      "a": 1,
+      "why": "Strafe bringt einem Welpen bei, sich zu verstecken, wenn er muss. Öfter rausgehen ist das, was hilft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Wann muss ein Welpe am ehesten raus?",
+      "opts": [
+        "Nach dem Aufwachen, Fressen und Spielen",
+        "Nur morgens als Erstes",
+        "Nur nach einem langen Spaziergang"
+      ],
+      "a": 0,
+      "why": "Nach diesen drei Momenten solltest du planen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Was davon darfst du mit einem Hund teilen?",
+      "opts": [
+        "Ein paar Rosinen",
+        "Ein Stück Karotte",
+        "Zuckerfreien Kaugummi"
+      ],
+      "a": 1,
+      "why": "Rosinen und Xylit sind beide giftig. Karotte ist in Ordnung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Dein Welpe hat Schokolade gefressen und wirkt fit. Was jetzt?",
+      "opts": [
+        "Einen Tag abwarten und beobachten",
+        "Sofort die Tierarztpraxis anrufen",
+        "Ihm Wasser geben und spazieren gehen"
+      ],
+      "a": 1,
+      "why": "Ruf die Tierarztpraxis an, ohne auf Symptome zu warten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Wer legt den Impfplan deines Welpen fest?",
+      "opts": [
+        "Die Zucht",
+        "Deine Tierarztpraxis",
+        "Ein Onlineforum"
+      ],
+      "a": 1,
+      "why": "Der Plan hängt von Alter, Vorgeschichte und den Krankheitsrisiken in deiner Gegend ab.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "In welchem Alter sollte man einen Hund am besten kastrieren?",
+      "opts": [
+        "Mit sechs Monaten, bei jedem Hund",
+        "Das hängt von Rasse und Geschlecht ab, also frag deine Tierarztpraxis",
+        "Das ist nie wichtig"
+      ],
+      "a": 1,
+      "why": "Eine Studie über 35 Rassen fand, dass die Antwort je nach Rasse verschieden ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Welche Trainingsmethode empfiehlt die britische Tierärztevereinigung?",
+      "opts": [
+        "Belohnungsbasiertes Training",
+        "Stromhalsbänder",
+        "Dem Hund zeigen, wer der Chef ist"
+      ],
+      "a": 0,
+      "why": "Die British Veterinary Association empfiehlt positive, belohnungsbasierte Methoden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Wann ist das wichtigste Zeitfenster für die Sozialisierung eines Welpen?",
+      "opts": [
+        "In den ersten drei Lebensmonaten",
+        "Mit sechs bis zwölf Monaten",
+        "Nach dem ersten Geburtstag"
+      ],
+      "a": 0,
+      "why": "Ein großer Teil davon ist vorbei, wenn der Welpe einzieht, deshalb zählen die ersten Wochen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Ein Hund gähnt, leckt sich über die Lippen und dreht den Kopf weg, während er umarmt wird. Wahrscheinlich ist er:",
+      "opts": [
+        "Müde",
+        "Unwohl und bittet um Abstand",
+        "Genießt die Umarmung"
+      ],
+      "a": 1,
+      "why": "Das sind frühe Stresszeichen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Die meisten Bisse bei Kindern kommen von:",
+      "opts": [
+        "Streunenden Hunden",
+        "Einem Hund, den das Kind kennt",
+        "Wachhunden"
+      ],
+      "a": 1,
+      "why": "Etwa 80 % kamen in einer englischen Studie von bekannten Hunden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Du arbeitest acht Stunden am Tag außer Haus. Was muss geregelt sein?",
+      "opts": [
+        "Nichts, Hunde schlafen den ganzen Tag",
+        "Ein Gassi-Service, eine Hundetagesstätte oder jemand zu Hause, der den Tag auflockert",
+        "Eine größere Box"
+      ],
+      "a": 1,
+      "why": "Etwa vier Stunden sind das Maximum, das ein Hund regelmäßig allein bleiben sollte.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Eine gute Art, einen klugen Hund an einem verregneten Tag auszulasten:",
+      "opts": [
+        "Futterspiele und kurze Trainingsspiele",
+        "Den Fernseher laufen lassen",
+        "Sein Abendessen ausfallen lassen"
+      ],
+      "a": 0,
+      "why": "Kopfarbeit zählt als Auslastung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Dein Hund würgt, ohne dass etwas kommt, und sein Bauch sieht aufgebläht aus. Was tust du?",
+      "opts": [
+        "Bis zum Morgen warten",
+        "Sofort die Tierarztpraxis anrufen",
+        "Ihm Wasser anbieten"
+      ],
+      "a": 1,
+      "why": "Das kann ein Notfall sein. Ruf sofort an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Dein sonst freundlicher Hund schnappt plötzlich, wenn man ihn anfasst. Was ist der erste Schritt?",
+      "opts": [
+        "Mit ihm schimpfen",
+        "Zur Tierarztpraxis, weil Schmerzen die Ursache sein können",
+        "Ihn abgeben"
+      ],
+      "a": 1,
+      "why": "Schließ Schmerzen aus, bevor du es als Trainingsproblem behandelst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Du kannst deinen Hund nicht mehr behalten. Was ist der verantwortungsvolle Weg?",
+      "opts": [
+        "Die Zucht oder einen Tierschutzverein kontaktieren",
+        "Ihn der ersten Person geben, die sich auf eine Anzeige meldet",
+        "Ihn irgendwo aussetzen, wo man ihn findet"
+      ],
+      "a": 0,
+      "why": "Zucht oder Tierschutzverein prüfen das nächste Zuhause.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Was passiert meist mit den Kosten für einen Hund im Alter?",
+      "opts": [
+        "Sie sinken",
+        "Sie bleiben gleich",
+        "Sie steigen oft"
+      ],
+      "a": 2,
+      "why": "Ältere Hunde brauchen meist mehr tierärztliche Betreuung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

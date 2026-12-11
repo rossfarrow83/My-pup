@@ -1,0 +1,128 @@
+{
+  "type": "hazards",
+  "version": 1,
+  "about": "Spot the hazards: things in the room. hz marks a hazard; x and y place it (per cent).",
+  "items": [
+    {
+      "id": "lead",
+      "label": "Leine am Haken",
+      "hz": false,
+      "x": 3,
+      "y": 4,
+      "why": "Außer Reichweite und griffbereit.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pills",
+      "label": "Schmerzmittel, unteres Regal",
+      "hz": true,
+      "x": 35.5,
+      "y": 6,
+      "why": "Schmerzmittel für Menschen können einen Hund vergiften.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "door",
+      "label": "Haustür offen",
+      "hz": true,
+      "x": 68,
+      "y": 4,
+      "why": "Ein Welpe kann in Sekunden auf der Straße sein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "label": "Schokoriegel",
+      "hz": true,
+      "x": 3,
+      "y": 29,
+      "why": "Schokolade ist für Hunde giftig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrot",
+      "label": "Karottensticks",
+      "hz": false,
+      "x": 35.5,
+      "y": 31,
+      "why": "Ein unbedenklicher Snack.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grapes",
+      "label": "Schale mit Weintrauben",
+      "hz": true,
+      "x": 68,
+      "y": 29,
+      "why": "Weintrauben und Rosinen sind für Hunde giftig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "label": "Ladekabel am Boden",
+      "hz": true,
+      "x": 3,
+      "y": 54,
+      "why": "Auf einem Kabel unter Strom zu kauen kann zu Verbrennungen oder Stromschlag führen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "label": "Hundebett",
+      "hz": false,
+      "x": 35.5,
+      "y": 56,
+      "why": "Ein Platz zum Ausruhen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gum",
+      "label": "Zuckerfreier Kaugummi, Packung offen",
+      "hz": true,
+      "x": 68,
+      "y": 54,
+      "why": "Er kann Xylit enthalten, das für Hunde giftig ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "water",
+      "label": "Wassernapf",
+      "hz": false,
+      "x": 3,
+      "y": 80,
+      "why": "Frisches Wasser sollte immer bereitstehen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toy",
+      "label": "Kauspielzeug",
+      "hz": false,
+      "x": 35.5,
+      "y": 80,
+      "why": "Etwas, worauf der Welpe kauen darf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

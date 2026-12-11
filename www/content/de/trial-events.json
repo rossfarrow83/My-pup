@@ -1,0 +1,249 @@
+{
+  "type": "trial-events",
+  "version": 1,
+  "about": "Decisions during a trial. text may hold {cost} (a monthly price) or {hours}. The two 3am events share the night options. When each event happens and what each option does is in code (features/trial/events.js).",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Ruhig zum Pipimachen rausbringen, dann zurück ins Körbchen",
+      "result": "Ruhig und langweilig ist das Ziel. Die meisten Welpen schaffen die Nacht anfangs nicht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Das Weinen ignorieren",
+      "result": "Der Welpe musste mal und hatte keine Wahl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Aufstehen und spielen",
+      "result": "Durch Spielen lernt der Welpe, dass es Spaß macht, dich zu wecken. Rechne mit mehr Aufwachen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Versicherung",
+      "text": "Eine lebenslange Krankenversicherung für diese Rasse kostet laut Angebot {cost} im Monat.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Versicherung abschließen",
+          "result": "Du bist versichert. Tierarztrechnungen später im Probelauf kosten dich nur die Selbstbeteiligung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Erst mal keine Versicherung",
+          "result": "Keine Versicherung. Du zahlst jede Tierarztrechnung komplett selbst.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "Du musst weg",
+      "text": "An einem normalen Werktag bist du {hours} Stunden weg.",
+      "hours": {
+        "2": "4 bis 6",
+        "3": "mehr als 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Gassi-Service buchen (15 €)",
+          "result": "Der Gassi-Service lockert den Tag auf. Diese Kosten fallen an jedem Arbeitstag an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Den Welpen allein lassen",
+          "result": "So lange allein macht ein Welpe drinnen, und vor Stress kaut er vielleicht etwas an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Schokolade auf dem Couchtisch",
+      "text": "Jemand hat eine offene Tafel Schokolade in Reichweite liegen lassen.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Sofort außer Reichweite bringen",
+          "result": "Gefahr beseitigt. Schokolade ist für Hunde giftig.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Liegen lassen, ist ja nur ein bisschen",
+          "result": "Der Welpe hat sie gefressen. Richtig ist, sofort die Tierarztpraxis anzurufen, und genau das ist gerade passiert.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "3 Uhr nachts: Der Welpe weint",
+      "text": "Es ist die erste Nacht. Der Welpe ist aufgewacht und fiept.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Erster Tierarztbesuch",
+      "text": "Gesundheitscheck und Impfung stehen an. Frag deine Tierarztpraxis nach dem Impfplan, nach Parasitenschutz und nach Kastration bei dieser Rasse.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Zum Termin gehen (75 €)",
+          "result": "Erledigt. Die Tierarztpraxis kennt den Welpen jetzt, und das ist wichtig, wenn etwas schiefgeht.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "Ein Kind will kuscheln",
+      "text": "Ein Kind zu Besuch will den Welpen umarmen, während er frisst.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Eingreifen und das Kind wegholen",
+          "result": "Richtig entschieden. Hunde brauchen beim Fressen Ruhe, und kleine Kinder sollten nie mit einem Hund allein sein.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Lassen, der Welpe muss sich daran gewöhnen",
+          "result": "So passieren Bisse. In einer englischen Studie kamen etwa 80 % der Bissverletzungen bei Kindern von einem Hund, den das Kind kannte.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "Wieder 3 Uhr nachts",
+      "text": "Der Welpe ist wach und fiept.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "Das Fell fängt an zu verfilzen",
+      "text": "Dieses Fell muss alle sechs bis acht Wochen in den Hundesalon.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Hundesalon buchen (45 €)",
+          "result": "Gebucht. Diese Kosten fallen das ganze Hundeleben lang an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Diesmal auslassen",
+          "result": "Verfilztes Fell zieht an der Haut und tut weh. Bei diesem Fell ist Pflege keine Option, sondern Pflicht.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Beim Kabelkauen erwischt",
+      "text": "Der Welpe hat ein Handy-Ladekabel gefunden.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Gegen ein Kauspielzeug tauschen und die Kabel wegräumen",
+          "result": "Tauschen, dann die Versuchung wegräumen. So lernt er, was erlaubt ist.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Den Welpen laut ausschimpfen",
+          "result": "Schimpfen lehrt Angst, nicht, worauf er stattdessen kauen darf. Tauschen und aufräumen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Magenverstimmung",
+      "text": "Der Welpe hat zweimal erbrochen. Die Tierarztpraxis will ihn heute noch sehen.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Zur Tierarztpraxis gehen",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "Du hast 90 € Selbstbeteiligung bezahlt. Ohne Versicherung hätte die Rechnung 220 € betragen.",
+      "resultUninsured": "Du hast die vollen 220 € bezahlt. Mit Versicherung wären es nur 90 € Selbstbeteiligung gewesen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

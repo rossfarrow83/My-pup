@@ -1,0 +1,63 @@
+{
+  "type": "access",
+  "version": 1,
+  "about": "What is free and what needs a pass, used only when the payments flag is on. Gate ids are road item ids from road.json (lessons are l1 to l12) plus live (starting a live trial), practice (practice questions) and test (the Test screen, which opens the paywall if any of mc, hz or rd needs a pass). Safety content is always free, whatever else is listed, and the app never puts it behind a pass. An id in no list is free. tests/payments.js checks every road item is in exactly one list.",
+  "items": [
+    {
+      "id": "free",
+      "title": "Kostenlos für alle",
+      "gates": [
+        "match",
+        "wee",
+        "l1",
+        "l2",
+        "l3",
+        "trial"
+      ],
+      "note": "Station 1 (der Rassen-Check und die Lektionen 1 und 2), der erste Gang zum Pipimachen, Lektion 3 und der Schnell-Probelauf („Probelauf“ meint hier den Schnell-Probelauf; der Live-Probelauf braucht einen Pass).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "safety",
+      "title": "Immer kostenlos: Sicherheit",
+      "gates": [
+        "l6",
+        "l11",
+        "ad",
+        "place"
+      ],
+      "note": "Lektion 6 (Lebensmittel und Medikamente, die für Hunde giftig sind, und sofort die Tierarztpraxis anrufen), Lektion 11 (wann du sofort anrufen solltest), „Finde die unseriöse Anzeige“ und die Regeln, wo du wohnst. Die Checkliste vor der Übernahme für deinen Wohnort (im Bericht) und die Notfallantwort im Fragefeld sind ebenfalls kostenlos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pass",
+      "title": "Mit Pass",
+      "gates": [
+        "l4",
+        "l5",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l12",
+        "snack",
+        "sit",
+        "walk",
+        "live",
+        "practice",
+        "mc",
+        "hz",
+        "rd",
+        "cert"
+      ],
+      "note": "Alles andere: die übrigen Lektionen, die Spiele, der Live-Probelauf, die Übungsfragen, der dreiteilige Test und das Zertifikat (für das Zertifikat brauchst du immer einen Pass).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

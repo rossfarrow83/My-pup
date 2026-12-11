@@ -1,0 +1,631 @@
+{
+  "type": "lessons",
+  "version": 1,
+  "about": "The twelve lessons. Each has idea cards and one \"Through your puppy's eyes\" card (shown after card number eyes.at). skill tags wrong answers for Puppy remembers.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Ist jetzt der richtige Zeitpunkt?",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Zeit, jeden Tag",
+          "text": "Ein Hund braucht jeden Tag seines Lebens Gesellschaft, Bewegung und Pipi-Runden, und das im Schnitt etwa 11 Jahre lang. Überleg, wer das an einem Arbeitstag, im Winter und wenn du krank bist, übernimmt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Geld",
+          "text": "Zahlen aus Großbritannien: Die Tierschutzorganisation PDSA schätzt die Mindestkosten über ein Hundeleben je nach Rasse auf 6.200 bis 18.800 £. Battersea rechnet mit etwa 1.800 bis 2.000 £ im Jahr. In einer PDSA-Umfrage von 2025 sagten mehr als zwei von fünf Halter:innen, ihr Tier habe mehr gekostet als erwartet. Rechne bei dir auch mit Hundesteuer und Haftpflichtversicherung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Zuhause und Haushalt",
+          "text": "Prüf zuerst deinen Mietvertrag oder frag bei der Vermieterin oder beim Vermieter nach. Ob und wie Hunde erlaubt sind, regeln Mietrecht und Vertrag, und das ist von Land zu Land verschieden. Alle im Haushalt müssen den Hund wollen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "„Noch nicht“ ist eine gute Antwort",
+          "text": "Wenn dieses Jahr Zeit oder Geld fehlen, ist Warten die verantwortungsvolle Wahl. Dieser Kurs zählt das als Erfolg.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Ich brauche jeden Tag jemanden: als Gesellschaft, für Spaziergänge und um mich zum Pipimachen rauszulassen. Wenn ich stundenlang allein bin, weiß ich nicht, dass du wiederkommst. Dann bin ich einsam und gelangweilt. Wenn du noch nicht da sein kannst, ist Warten auch für mich gut.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Gut auswählen",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Was dir die Rasse verrät",
+          "text": "Größe als erwachsener Hund, Fell und Pflegeaufwand, typische Lebenserwartung und die Gesundheitsprobleme, zu denen eine Rasse neigt. Das ist gut belegt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Was dir die Rasse nicht verrät",
+          "text": "Die Persönlichkeit. Eine Studie in der Fachzeitschrift Science fand 2022, dass die Rasse nur etwa 9 % der Verhaltensunterschiede zwischen einzelnen Hunden erklärt. Beurteile den Hund, der vor dir steht, und lern seine Eltern kennen, wenn du kannst.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Gesundheit vor Aussehen",
+          "text": "Kurzköpfige Rassen haben ein hohes Risiko für Atemprobleme. Laut einer Studie des Royal Veterinary College liegt die Lebenserwartung einer Französischen Bulldogge bei der Geburt bei 4,5 Jahren, gegenüber etwa 11,2 Jahren bei Hunden insgesamt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Mischlinge sind keine Abkürzung",
+          "text": "Eine Studie des Royal Veterinary College mit 9.402 Hunden fand Cockapoos, Labradoodles und Cavapoos nicht gesünder und nicht kränker als ihre Elternrassen. Frag, welche Gesundheitstests beide Elterntiere hatten.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Meine Rasse ist nur ein Teil von mir. Meine Eltern, meine ersten Wochen und wie du mit mir umgehst, machen mich zu dem Hund, der ich werde. Komm mich besuchen, und meine Mama auch, wenn es geht.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Ein Tier sicher und legal bekommen",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Sieh dir den Welpen mit seiner Mutter an",
+          "text": "Besuch den Ort, an dem der Welpe aufgewachsen ist, und sieh ihn mit seiner Mutter. In England verbietet „Lucy’s Law“ den Verkauf von Welpen unter sechs Monaten über Zwischenhändler. Kauf direkt bei der Zucht oder adoptier aus dem Tierschutz, egal wo du wohnst.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Acht Wochen alt und gechippt",
+          "text": "Ein Welpe muss mindestens acht Wochen alt sein, bevor er von der Mutter getrennt wird. In Großbritannien muss er bis dahin auch gechippt sein; ob und wann das bei dir Pflicht ist, steht unter „Regeln, wo du wohnst“.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Zahl nie, bevor du den Welpen gesehen hast",
+          "text": "Die Polizei rät davon ab, eine Anzahlung zu leisten, bevor du geprüft hast, dass es das Tier wirklich gibt. In einer Umfrage des britischen Kennel Club von 2022 hatten 31 % der Welpenkäufer:innen bezahlt, bevor sie ihren Welpen gesehen hatten.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Mit Vertrag kaufen",
+          "text": "Mach einen schriftlichen Kaufvertrag und nutz eine Checkliste mit den Fragen, die du stellen solltest. In Schottland unterschreiben Käufer und Verkäufer seit März 2026 bei jeder Abgabe eines Hundes eine Bescheinigung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Bis ich mindestens acht Wochen alt bin, brauche ich meine Mama und meine Geschwister. Wenn du mich mit ihr dort kennenlernst, wo ich geboren bin, siehst du, wie gut für mich gesorgt wurde.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Das Recht und deine Fürsorgepflicht",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Fünf Grundbedürfnisse",
+          "text": "In Großbritannien verlangt der Animal Welfare Act 2006, dass du die Bedürfnisse deines Hundes erfüllst: ein passendes Zuhause, passendes Futter, normales Verhalten, angemessene Gesellschaft und Schutz vor Schmerzen, Leiden, Verletzungen und Krankheiten. Auch in Deutschland, Österreich und der Schweiz verpflichtet dich das Tierschutzgesetz, deinen Hund artgerecht zu ernähren, zu pflegen und unterzubringen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Kennzeichnung",
+          "text": "In Großbritannien muss ein Welpe bis zur achten Woche gechippt sein. In der Öffentlichkeit muss ein Hund dort außerdem ein Halsband mit einer Marke tragen, auf der Name und Adresse stehen, auch wenn er gechippt ist. Was bei dir gilt, steht unter „Regeln, wo du wohnst“.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Unter Kontrolle",
+          "text": "In Großbritannien ist es überall eine Straftat, wenn ein Hund gefährlich außer Kontrolle ist, auch in deinem eigenen Zuhause. Verletzt ein Hund dort jemanden, drohen der Halterin oder dem Halter bis zu fünf Jahre Gefängnis. Auch anderswo haftest du für Schäden, die dein Hund verursacht.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Unterwegs",
+          "text": "Räum den Kot deines Hundes weg: In Großbritannien verhängen die Gemeinden dafür Bußgelder, meist 100 £, und auch bei uns kostet das vielerorts Bußgeld. Leine deinen Hund in der Nähe von Nutztieren an. In England und Wales ist das Bußgeld, wenn ein Hund Nutztiere angreift oder hetzt, seit März 2026 unbegrenzt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Ich kenne mich mit Straßen nicht aus und weiß nicht, dass ich mich verlaufen kann. Meine Marke, mein Chip und meine Leine sorgen dafür, dass ich sicher zu dir zurückkomme, solange ich noch lerne.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Zuhause und die ersten Wochen",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Bevor der Welpe einzieht",
+          "text": "Geh auf Welpenhöhe und sieh dich um. Räum Medikamente, Putzmittel, Kabel und alles weg, was klein genug zum Verschlucken ist. Richte ein ruhiges Körbchen oder eine Box ein, wo niemand den Welpen stört.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Die ersten Nächte",
+          "text": "Rechne mit unterbrochenem Schlaf. Die meisten jungen Welpen können nicht die ganze Nacht einhalten. Bring sie also ruhig raus, mach es langweilig und geh direkt zurück ins Bett.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Stubenreinheit",
+          "text": "Bring den Welpen nach dem Aufwachen, nach dem Fressen, nach dem Spielen und dazwischen etwa jede Stunde raus. Lob ihn, wenn er an der richtigen Stelle macht. Bestraf nie ein Missgeschick: Wisch es auf und geh öfter raus.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Alleinsein wird gelernt",
+          "text": "Üb das Alleinsein ab der ersten Woche in kleinen Schritten, anfangs nur ein paar Minuten. Ein Welpe, der nie allein ist, lernt nicht, dass Alleinsein sicher ist.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Letzte Nacht war meine erste ohne meine Mama. Es war dunkel und neu, und ich konnte mein Pipi nicht die ganze Nacht halten. Wenn ich weine, muss ich mal, oder ich muss wissen, dass ich nicht allein bin. Wenn mir drinnen etwas passiert, bin ich nicht frech: Ich kenne die Regeln noch nicht. Ruhige Runden nach draußen und Lob, wenn ich dort mache, bringen es mir bei.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Futter und Gefahren",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Was für Hunde giftig ist",
+          "text": "Schokolade, Weintrauben und Rosinen, Zwiebeln und Knoblauch, Macadamianüsse und Xylit, ein Süßstoff in manchen zuckerfreien Kaugummis und Erdnussbutter.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Wenn dein Hund etwas davon frisst",
+          "text": "Ruf sofort deine Tierarztpraxis an. Warte nicht, bis Symptome auftreten.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Medikamente für Menschen",
+          "text": "Schmerzmittel wie Ibuprofen und Paracetamol können einen Hund vergiften. Bewahr alle Medikamente verschlossen und weit über Nasenhöhe auf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Mahlzeiten und Wasser",
+          "text": "Welpen brauchen mehrere kleine Mahlzeiten am Tag. Halt dich an den Futterplan von der Zucht oder deiner Tierarztpraxis und stell immer frisches Wasser bereit.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Schokolade und Weintrauben riechen lecker. Ich weiß nicht, dass sie mich krank machen können, also fresse ich alles, was ich erreiche. Bitte halt sie und deine Medikamente weit von mir fern.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Gesundheit – die Grundlagen",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Zuerst bei einer Tierarztpraxis anmelden",
+          "text": "Melde dich an, bevor der Welpe einzieht, und mach für die erste Woche einen Termin zum Gesundheitscheck. Nur eine Tierärztin oder ein Tierarzt darf deinen Hund untersuchen, diagnostizieren und behandeln.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Impfungen",
+          "text": "Welpenimpfungen beginnen meist mit acht bis neun Wochen, mit Wiederholungen bis zur 16. Woche oder länger. In Großbritannien werden die meisten Grundimpfungen danach mindestens alle drei Jahre aufgefrischt, Leptospirose jedes Jahr. Den Impfplan legt deine Tierarztpraxis fest.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Kastration: Es kommt darauf an",
+          "text": "Eine Studie über 35 Rassen fand, dass sich das Kastrationsalter je nach Rasse und Geschlecht unterschiedlich auf Gelenkprobleme und manche Krebsarten auswirkt. Bei den meisten Rassen machte das Alter keinen Unterschied, bei manchen schon. Frag deine Tierarztpraxis nach deiner Rasse.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Die Kosten tragen",
+          "text": "Es gibt keine gesetzliche Krankenversicherung für Tiere. Jede Tierarztrechnung zahlst du selbst oder über eine Versicherung. Entscheide das, bevor der Welpe einzieht, und prüf, was eine Versicherung abdeckt und wie lange.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "In der Tierarztpraxis gibt es viele neue Gerüche und Fremde. Eine ruhige Stimme und ein Leckerli machen mich mutig. Die ersten Untersuchungen und Impfungen schützen mich, solange ich klein bin.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Wie dein Tier lernt",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Das frühe Zeitfenster",
+          "text": "Die ersten drei Lebensmonate sind die wichtigste Zeit für die Sozialisierung. Ruhige, angenehme erste Begegnungen mit Menschen, Geräuschen, Untergründen und anderen Tieren prägen in dieser Zeit den erwachsenen Hund.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Bevor die Impfungen abgeschlossen sind",
+          "text": "Die American Veterinary Society of Animal Behavior sagt, Welpenkurse können mit sieben bis acht Wochen beginnen, mindestens sieben Tage nach der ersten Impfung. Manche Tierarztpraxen sind vorsichtiger, also frag deine, was bei dir in der Gegend sicher ist.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Belohne, was du willst",
+          "text": "Die britische Tierärztevereinigung (BVA) empfiehlt belohnungsbasiertes Training und fordert ein Verbot von Stromhalsbändern. Belohne das Verhalten, das du willst. Verhindere oder ignoriere, was du nicht willst.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Pubertät",
+          "text": "Ab etwa sechs Monaten scheinen viele Hunde ihr Training eine Zeit lang zu vergessen. Das ist eine normale Phase. Halt die Einheiten kurz und belohne weiter.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Alles ist neu für mich: der Staubsauger, Busse, Hüte, andere Hunde. Wenn ich sie ruhig und nach und nach kennenlerne, mit Leckerlis und der Möglichkeit, auszuweichen, lerne ich, dass die Welt sicher ist. Wenn es zu viel und zu schnell ist, bekomme ich Angst.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Dein Tier lesen",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Sieh dir den ganzen Hund an",
+          "text": "Ein wedelnder Schwanz heißt nicht immer, dass ein Hund freundlich ist. Lies den ganzen Körper: Ohren, Augen, Maul, Gewichtsverteilung und Schwanz zusammen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Frühe Warnzeichen",
+          "text": "Lippenlecken, Gähnen, Kopf wegdrehen, das Weiße in den Augen zeigen, erstarren oder ganz still werden. Jedes davon heißt: Gib mir Abstand.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Kinder und Hunde",
+          "text": "Lass ein kleines Kind nie mit einem Hund allein. In einer englischen Studie in Notaufnahmen kamen etwa 80 % der Bissverletzungen bei Kindern von einem Hund, den das Kind kannte.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Bestraf nie ein Knurren",
+          "text": "Knurren ist eine Warnung. Wenn du es bestrafst, verschwindet vielleicht die Warnung, aber die Angst bleibt. Beseitige die Ursache und hol dir qualifizierte Hilfe.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 2,
+        "mood": "hyper",
+        "text": "Wenn ich spiele, benutze ich mein Maul, so wie mit meinen Geschwistern. Wenn ich übermüdet und aufgedreht bin, zwicke ich fester und kann nicht aufhören. Beende das Spiel vorher ruhig und gib mir etwas zum Kauen oder lass mich schlafen.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Alltag",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Bewegung passend zum Hund",
+          "text": "Der Bedarf hängt von Rasse, Alter und Gesundheit ab. Eine Arbeitsrasse braucht vielleicht zwei Stunden oder mehr am Tag. Ein junger Welpe braucht kurze Ausflüge, keine langen Wanderungen. Frag deine Tierarztpraxis, was zum Alter deines Welpen passt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Auch der Kopf braucht Arbeit",
+          "text": "Schnüffeln auf Spaziergängen, Futterspiele, Kauspielzeug und kurze Trainingseinheiten machen einen Hund auf gute Art müde. Ein gelangweilter Hund sucht sich selbst eine Beschäftigung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Allein bleiben",
+          "text": "Britische Tierschutzorganisationen raten davon ab, einen Hund regelmäßig länger als etwa vier Stunden allein zu lassen. Wenn dein Arbeitstag länger ist, organisier einen Gassi-Service, eine Hundetagesstätte oder Hilfe aus der Nachbarschaft, bevor der Hund einzieht.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Reisen",
+          "text": "Sichere deinen Hund im Auto mit Geschirr, Box oder Trenngitter. Für Reisen in andere Länder brauchst du je nach Ziel Papiere wie den EU-Heimtierausweis, einen Mikrochip und eine gültige Tollwutimpfung. Wer einen Hund von Großbritannien in die EU mitnimmt, braucht für jede Reise eine Tiergesundheitsbescheinigung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Ich kaue, weil es sich gut anfühlt und weil ich so die Welt erkunde. Wenn ich gelangweilt oder einsam bin, suche ich mir etwas zum Kauen, und das ist vielleicht dein Schuh. Gib mir Kauzeug und Spiele, die mir gehören, und tausch, statt zu schimpfen, wenn ich etwas falsch mache.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Wenn etwas nicht stimmt",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Kenn das Normale deines Hundes",
+          "text": "Lern, wie dein Hund normalerweise frisst, trinkt, sich bewegt, sein Geschäft macht und schläft. Eine Veränderung dabei ist oft das erste Zeichen für Krankheit oder Schmerzen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Jetzt die Tierarztpraxis anrufen",
+          "text": "Ruf sofort deine Tierarztpraxis an, Tag und Nacht, wenn dein Hund Atemnot hat, zusammenbricht, einen Krampfanfall hat, erfolglos würgt und einen aufgeblähten Bauch hat, von einem Auto angefahren wird oder etwas Giftiges frisst. Speicher noch heute die Notdienstnummer.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Eine App kann keine Diagnose stellen",
+          "text": "Nur eine Tierärztin oder ein Tierarzt kann Diagnosen stellen und behandeln. Symptom-Checker, Foren und dieser Kurs können das nicht. Wenn du dir Sorgen machst, ruf in der Praxis an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Verhaltensprobleme",
+          "text": "Eine plötzliche Verhaltensänderung kann ein Zeichen für Schmerzen sein, also fang bei der Tierarztpraxis an. Für Hilfe beim Verhalten such dir eine Tierärztin oder einen Tierarzt mit Zusatzqualifikation Verhaltenstherapie oder eine qualifizierte Verhaltensberatung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Ich kann dir nicht sagen, wenn mir etwas wehtut. Vielleicht fresse ich weniger, bewege mich anders oder schnappe, wenn du eine wunde Stelle berührst. So sage ich es dir, also achte bitte darauf und bring mich zur Tierarztpraxis.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Der Blick nach vorn",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Ein ganzes Hundeleben",
+          "text": "Hunde werden im Schnitt etwa 11 Jahre alt, viele auch älter. Plan Umzüge, neue Jobs, Kinder und Urlaube mit dem Hund.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Das Alter",
+          "text": "Ältere Hunde werden langsamer und brauchen oft mehr tierärztliche Betreuung, weichere Liegeplätze, kürzere Spaziergänge und mehr Geduld. Die Kosten steigen meist in den späteren Jahren.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Abschied nehmen",
+          "text": "Am Ende eines Hundelebens hilft dir deine Tierarztpraxis, die Lebensqualität einzuschätzen und zu entscheiden, wann es Zeit ist. Wenn du vorher darüber nachdenkst, wird der Tag weniger schwer.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Wenn es nicht klappt",
+          "text": "Wenn du deinen Hund nicht mehr behalten kannst, wende dich an die Zucht oder an einen Tierschutzverein. Setz einen Hund nie aus und gib ihn nie über eine Anzeige an jemanden weiter, den du nicht geprüft hast.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "asleep",
+        "text": "Wenn ich alt bin, werde ich langsamer. Vielleicht brauche ich ein weicheres Bett, kürzere Spaziergänge und mehr Geduld. Ich will trotzdem bei dir sein.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

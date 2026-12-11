@@ -1,0 +1,124 @@
+{
+  "type": "prices",
+  "version": 1,
+  "about": "Pass prices per market, used only when the payments flag is on. Amounts are in minor units (pence, cents, rappen) and include VAT: what the person pays. Each market is one country, because the App Store and Google Play allow one price per country; places are the place ids in places.json. In the iOS and Android apps the price shown always comes from the store, never from this file. otherPlaces: places in no market use the UK price (\"uk\") or see 'not on sale here yet' (\"none\"). priceTest: the web-only Learner pass price test (priceTest flag), one variant per install. The payments Worker reads this same file, so the app and the checkout never disagree. Prices are from the business plan (December 2026); review with the accountant before launch.",
+  "otherPlaces": "uk",
+  "priceTest": {
+    "test": "learner-uk-2027a",
+    "market": "uk",
+    "pass": "learner",
+    "variants": [
+      {
+        "key": "a",
+        "amount": 1000
+      },
+      {
+        "key": "b",
+        "amount": 1500
+      },
+      {
+        "key": "c",
+        "amount": 2000
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "uk",
+      "name": "Vereinigtes Königreich",
+      "country": "GB",
+      "currency": "GBP",
+      "onSale": true,
+      "places": [
+        "eng",
+        "sco",
+        "wal",
+        "ni"
+      ],
+      "learner": 1500,
+      "household": 2500,
+      "withdrawal": "uk",
+      "note": "UK four nations. Prices include VAT; the company charges none until VAT-registered (threshold £90,000).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de",
+      "name": "Deutschland",
+      "country": "DE",
+      "currency": "EUR",
+      "onSale": true,
+      "places": [
+        "de-ni",
+        "de-hb",
+        "de-be",
+        "de-nw"
+      ],
+      "learner": 1999,
+      "household": 2999,
+      "withdrawal": "eu",
+      "note": "One price for the whole of Germany. The model's lower 'rest of Germany' price (€14.99 and €24.99 from month 22) cannot be charged in the same store country as Lower Saxony and Bremen: decide before month 22 (one national price, or a separate product).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Österreich",
+      "country": "AT",
+      "currency": "EUR",
+      "onSale": true,
+      "places": [
+        "at"
+      ],
+      "learner": 1999,
+      "household": 2999,
+      "withdrawal": "eu",
+      "note": "Same as Germany.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch",
+      "name": "Schweiz",
+      "country": "CH",
+      "currency": "CHF",
+      "onSale": true,
+      "places": [
+        "ch-zh",
+        "ch-fr",
+        "ch-ne",
+        "ch-bs"
+      ],
+      "learner": 1990,
+      "household": 2990,
+      "withdrawal": "uk",
+      "note": "One price for all of Switzerland (the Zurich pilot sets it). Apple price points CHF 19.90 and 29.90 to check (fallback 19.00 or 20.00).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eu-later",
+      "name": "Andere EU-Länder",
+      "country": "",
+      "currency": "EUR",
+      "onSale": false,
+      "places": [
+        "ie",
+        "fr",
+        "nl",
+        "es"
+      ],
+      "learner": 0,
+      "household": 0,
+      "withdrawal": "eu",
+      "note": "Not on sale yet: web sales to EU consumers owe EU VAT from the first sale (non-Union OSS or a merchant of record). Open per country when that is set up.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

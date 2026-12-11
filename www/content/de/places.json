@@ -1,0 +1,826 @@
+{
+  "type": "places",
+  "version": 1,
+  "about": "The 20 places in Where you live. rules: checked 1 = found on an official or primary source, 0 = to check. steps: the place's own handover checklist (ids are kept in saved progress as place:step). Not reviewed by a lawyer.",
+  "general": [
+    {
+      "id": "see",
+      "text": "Ich habe den Welpen mit seiner Mutter gesehen, dort, wo er aufgewachsen ist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "age",
+      "text": "Der Welpe ist mindestens acht Wochen alt und gechippt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pay",
+      "text": "Ich habe nichts bezahlt, bevor ich den Welpen gesehen habe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "papers",
+      "text": "Ich habe den Impfnachweis und die Unterlagen zum Chip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Ich bin bei einer Tierarztpraxis angemeldet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "eng",
+      "name": "England",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "eng-r1",
+          "text": "Welpen müssen bis zur achten Woche gechippt sein.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r2",
+          "text": "Katzen müssen seit dem 10. Juni 2024 bis zur 20. Woche gechippt sein.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r3",
+          "text": "„Lucy’s Law“, seit dem 6. April 2020: kein Verkauf von Welpen oder Kätzchen unter sechs Monaten über Zwischenhändler. Kauf direkt bei der Zucht oder aus dem Tierschutz.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r4",
+          "text": "In der Öffentlichkeit muss ein Hund ein Halsband mit Marke tragen, auf der Name und Adresse der Halterin oder des Halters stehen, auch wenn er gechippt ist.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r5",
+          "text": "Seit dem 18. März 2026 ist das Bußgeld unbegrenzt, wenn ein Hund Nutztiere angreift oder hetzt (England und Wales).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r6",
+          "text": "Seit dem 1. Mai 2026 können Mieter:innen schriftlich um Erlaubnis für ein Haustier bitten, und die Vermieterseite darf nicht ohne guten Grund ablehnen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r7",
+          "text": "XL Bullys sind ein verbotener Hundetyp und brauchen eine Ausnahmebescheinigung.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "name": "Schottland",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "sco-r1",
+          "text": "Seit dem 18. März 2026 unterschreiben Käufer und Verkäufer bei jedem Besitzerwechsel eines Hundes eine Bescheinigung nach den Verhaltensregeln für neue Halter:innen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r2",
+          "text": "Nach diesen Regeln sollen Käufer:innen mindestens einmal mit vorbereiteten Fragen vorbeikommen und den Hund dort sehen, wo er lebt.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r3",
+          "text": "Ein Welpe sollte nicht vor der achten Woche von der Mutter getrennt werden.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r4",
+          "text": "XL Bullys: neue Ausnahmen nur per Gerichtsbeschluss; in der Öffentlichkeit Maulkorb und Leine.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "visit",
+          "text": "Ich habe die verkaufende Person mindestens einmal besucht, mit vorbereiteten Fragen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "home",
+          "text": "Ich habe den Hund dort gesehen, wo er lebt, und einen Welpen mit seiner Mutter",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "age",
+          "text": "Die verkaufende Person hat bestätigt, dass der Welpe mindestens acht Wochen alt und gechippt ist",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "code",
+          "text": "Ich habe die Verhaltensregeln für neue Halter:innen gelesen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sign",
+          "text": "Die verkaufende Person und ich haben beide die Bescheinigung unterschrieben",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Seit dem 18. März 2026 unterschreiben Käufer und Verkäufer beide eine Bescheinigung nach den Verhaltensregeln für neue Halter:innen. Vorläufige Checkliste auf Grundlage von Zusammenfassungen der Regeln; der amtliche Wortlaut ist nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "name": "Wales",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "wal-r1",
+          "text": "„Lucy’s Law“, seit dem 10. September 2021: kein Verkauf von Welpen oder Kätzchen über Zwischenhändler. Kauf direkt bei der Zucht, wo die Mutter dabei ist, oder aus dem Tierschutz.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r2",
+          "text": "Hunde müssen gechippt sein. Für Katzen ist der Chip in Wales noch keine Pflicht.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r3",
+          "text": "Der walisische Verhaltenskodex für das Wohl von Hunden gilt seit dem 12. November 2018.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r4",
+          "text": "Stromhalsbänder sind seit 2010 verboten.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r5",
+          "text": "Seit dem 18. März 2026 ist das Bußgeld unbegrenzt, wenn ein Hund Nutztiere angreift oder hetzt (England und Wales).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "name": "Nordirland",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "ni-r1",
+          "text": "Jeder Hund braucht eine Hundelizenz von der Gemeinde, 12,50 £ im Jahr. Die Gemeinde stellt sie erst aus, wenn der Hund gechippt ist.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r2",
+          "text": "„Lucy’s Law“ gilt noch nicht, deshalb dürfen Zwischenhändler weiter Welpen verkaufen. Frag, wo der Welpe aufgewachsen ist, und sieh ihn mit seiner Mutter.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r3",
+          "text": "XL Bullys brauchen eine Ausnahmebescheinigung und eine Hundelizenz.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r4",
+          "text": "Eine Konsultation von 2026 schlug vor, manche aversiven Trainingsgeräte zu verbieten und die Lizenzgebühr zu erhöhen. Das Ergebnis ist noch nicht veröffentlicht.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "licence",
+          "text": "Ich weiß, wie ich bei meiner Gemeinde eine Hundelizenz bekomme, und der Welpe ist gechippt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Checkliste aus der Recherche; der amtliche Wortlaut ist nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "name": "Irland",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ie-r1",
+          "text": "Alle Hundehalter:innen brauchen eine Hundelizenz: 20 € im Jahr oder 140 € für das ganze Hundeleben (Gebühren von 2022).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r2",
+          "text": "Hunde müssen gechippt sein.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r3",
+          "text": "Seit dem 1. Februar 2025 brauchst du eine Ausnahmebescheinigung, um einen XL Bully zu halten.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r4",
+          "text": "Es gibt keinen Kurs und keine Prüfung für neue Halter:innen. Die Tierschutzstrategie 2026–2030 macht verantwortungsvolle Tierhaltung zur Priorität.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "licence",
+          "text": "Ich weiß, wie ich eine Hundelizenz bekomme",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Checkliste aus der Recherche; der amtliche Wortlaut ist nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "name": "Frankreich",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "fr-r1",
+          "text": "Seit dem 1. Oktober 2022 unterschreibt jede Person, die einen Hund oder eine Katze bekommt, gekauft oder geschenkt, vorher eine Verpflichtungs- und Kenntnisbescheinigung.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-r2",
+          "text": "Das Tier darf frühestens 7 Tage nach der Unterschrift übergeben werden.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-r3",
+          "text": "Die Bescheinigung stellt eine geschulte Fachperson oder eine Tierarztpraxis aus, auch online.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "cert",
+          "text": "Ich habe die Verpflichtungs- und Kenntnisbescheinigung unterschrieben",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wait",
+          "text": "Seit meiner Unterschrift sind mindestens 7 Tage vergangen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Checkliste aus der Recherche; der amtliche Wortlaut ist nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "name": "Niederlande",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nl-r1",
+          "text": "Es gibt noch keinen Pflichtkurs für Hundehalter:innen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-r2",
+          "text": "Die Regierung plant einen freiwilligen Online-Theoriekurs für Menschen, die einen Hund bekommen, voraussichtlich ab 2027.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-r3",
+          "text": "Außerdem plant sie einen praktischen Pflichtkurs für Halter:innen von Hunden mit höherem Beißrisiko. Welche Hunde das sind, wird noch entschieden.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "name": "Spanien",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "es-r1",
+          "text": "Nach dem Tierschutzgesetz von 2023 brauchen Hundehalter:innen ein kostenloses Kurszertifikat von einer offiziellen Online-Plattform der Regierung.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-r2",
+          "text": "Das gilt noch nicht: Die Ausführungsbestimmungen sind nicht beschlossen, und die Plattform ist nicht online.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-r3",
+          "text": "Der offizielle Kurs wird kostenlos sein. Sei also vorsichtig bei kostenpflichtigen Kursen, die behaupten, das Zertifikat auszustellen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Österreich",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "at-r1",
+          "text": "Bevor du einen Hund bekommst, absolvierst du vier Stunden Theorieunterricht.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-r2",
+          "text": "Innerhalb von 12 Monaten absolvierst du zwei Stunden praktisches Training mit dem Hund.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "theory",
+          "text": "Ich habe den vierstündigen Theoriekurs abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufiger Schritt. Wortlaut nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "name": "Niedersachsen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-ni-r1",
+          "text": "Alle Hundehalter:innen müssen ihre Sachkunde in einer Prüfung nachweisen (Sachkundenachweis).",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-ni-r2",
+          "text": "Außerdem brauchen Hundehalter:innen eine Hundehaftpflichtversicherung.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "test",
+          "text": "Ich habe die theoretische Sachkundeprüfung bei einer anerkannten prüfenden Stelle gebucht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ins",
+          "text": "Ich habe eine Hundehaftpflichtversicherung abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Schritte. Die genauen Anforderungen und der Wortlaut sind nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "name": "Bremen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-hb-r1",
+          "text": "Seit dem 1. Juli 2026 musst du eine Theorieprüfung bestehen, bevor du einen Hund bekommst.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "test",
+          "text": "Ich habe die Theorieprüfung bestanden, bevor ich den Hund bekomme",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufiger Schritt. Die genauen Anforderungen und der Wortlaut sind nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "name": "Berlin",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-be-r1",
+          "text": "Mit einer freiwilligen Theorieprüfung ist dein Hund von der allgemeinen Leinenpflicht der Stadt befreit. Der Fragenkatalog ist veröffentlicht.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "name": "Nordrhein-Westfalen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-nw-r1",
+          "text": "Wer einen großen Hund (mindestens 40 cm Schulterhöhe oder 20 kg) oder einen Hund einer gelisteten Rasse hält, muss die Sachkunde nachweisen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-nw-r2",
+          "text": "Eine Pflicht für alle Hundehalter:innen wird diskutiert, ist aber noch kein Gesetz.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "name": "Kanton Zürich",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-zh-r1",
+          "text": "Seit dem 1. Juni 2025 muss jede Person, die einen Hund drei Monate oder länger hält, eine Ausbildung besuchen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-zh-r2",
+          "text": "Wer in den letzten zehn Jahren keinen Hund gehalten hat, muss außerdem einen Theoriekurs machen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-zh-r3",
+          "text": "Die Kurse dürfen nur Anbieter durchführen, die vom kantonalen Veterinäramt zugelassen sind.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "name": "Kanton Freiburg",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-fr-r1",
+          "text": "Neue Hundehalter:innen machen vor der Anschaffung einen Theoriekurs von mindestens 5 Stunden und danach eine praktische Prüfung mit dem Hund.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-fr-r2",
+          "text": "Davon befreit ist, wer in den letzten 10 Jahren einen Hund gehalten hat.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "theory",
+          "text": "Ich habe den Theoriekurs von mindestens 5 Stunden abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Checkliste aus der Recherche; der amtliche Wortlaut ist nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "name": "Kanton Neuenburg",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-ne-r1",
+          "text": "Neue Halter:innen ab 18 Jahren machen 2 Stunden Theorie und 6 Stunden Praxis, mit einer schriftlichen Prüfung am Ende.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-ne-r2",
+          "text": "Die Ausbildenden brauchen eine Bewilligung des Kantons.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "name": "Kanton Basel-Stadt",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-bs-r1",
+          "text": "Seit dem 1. April 2025 besuchen Ersthalter:innen einen praktischen Grundkurs mit etwa 8 Lektionen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "name": "Vereinigte Staaten",
+      "region": "Nordamerika",
+      "uk": false,
+      "rules": [
+        {
+          "id": "us-r1",
+          "text": "Das Hunderecht legen meist die Bundesstaaten und Städte fest, deshalb ist es sehr unterschiedlich.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-r2",
+          "text": "In den meisten Bundesstaaten ist eine Tollwutimpfung Pflicht.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-r3",
+          "text": "Die meisten Städte verlangen eine Hundelizenz, meist an die Tollwutimpfung gekoppelt.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "name": "Neuseeland",
+      "region": "Ozeanien",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nz-r1",
+          "text": "Hunde müssen bei der örtlichen Gemeinde registriert sein.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nz-r2",
+          "text": "Viele Gemeinden geben anerkannten verantwortungsvollen Halter:innen Rabatt auf die Registrierung. Aucklands kostenloser Test hat 20 Fragen, bestanden ist er mit 18, nach 12 Monaten als registrierte Halterin oder registrierter Halter.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "name": "Anderswo",
+      "region": "Sonstige",
+      "uk": false,
+      "rules": [
+        {
+          "id": "other-r1",
+          "text": "Die Regeln, wo du wohnst, sind noch nicht erfasst. Die Lektionen gelten trotzdem. Informier dich bei deiner Gemeinde oder Behörde über Anmeldung, Chip-Pflicht und Regeln beim Kauf.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

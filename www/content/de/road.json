@@ -1,0 +1,227 @@
+{
+  "type": "road",
+  "version": 1,
+  "about": "The road to your P-plate: ten stops, each made of items that exist elsewhere in the app. A stop's items are road item ids (lessons are l1 to l12). Item titles for lessons come from lessons.json.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Wähl deinen Hund",
+      "description": "Sieben Fragen zu deinem Leben, dann eine Auswahl an Rassen, deren Bedürfnisse du erfüllen kannst. Zwei kurze Lektionen zum richtigen Zeitpunkt und zur guten Wahl.",
+      "items": [
+        "match",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Der Welpe zieht ein",
+      "description": "Wo du einen Welpen sicher und legal bekommst, und die Warnzeichen in einer Anzeige.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Füttern und Pipi",
+      "description": "Was ein Welpe fressen darf und was nicht, und die erste Pipi-Runde.",
+      "items": [
+        "wee",
+        "l6",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Schlaf und die erste Nacht",
+      "description": "Die ersten Nächte, Stubenreinheit und wie ein Welpe lernt, dass Alleinsein sicher ist.",
+      "items": [
+        "l5"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Spiel, Training und Spaziergänge",
+      "description": "Wie Welpen lernen, was ein Tag braucht, und zwei Spiele: Erwisch das Sitz und ein kurzer Spaziergang.",
+      "items": [
+        "l8",
+        "l10",
+        "sit",
+        "walk"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Gesundheit und Sicherheit",
+      "description": "Tierarztpraxis und Impfungen, deinen Hund lesen, wann du sofort anrufen solltest, und der Blick nach vorn.",
+      "items": [
+        "l7",
+        "l9",
+        "l11",
+        "l12"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "Das Recht, wo du wohnst",
+      "description": "Deine rechtlichen Pflichten als Halter:in und die Regeln, wo du wohnst.",
+      "items": [
+        "place",
+        "l4"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "Der Probelauf",
+      "description": "Kümmere dich um einen simulierten Welpen: drei schnelle Tage oder ein Live-Probelauf in Echtzeit.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "Der Test",
+      "description": "Drei Teile nach dem Vorbild der Theorieprüfung beim Führerschein: Theoriefragen, Gefahren erkennen und deinen Hund lesen.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Dein P-Schild",
+      "description": "Dein Vorbereitungsbericht, zum Vorzeigen bei Züchter:innen oder im Tierschutz.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "match",
+      "title": "Rassen-Check",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "Erste Pipi-Runde",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Finde die unseriöse Anzeige",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Spiel: Darf er das fressen?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "title": "Spiel: Erwisch das Sitz",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "title": "Spiel: Ein kurzer Spaziergang",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Wo du wohnst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Schnell- oder Live-Probelauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Testteil 1: Theoriefragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Testteil 2: Gefahren erkennen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Testteil 3: Deinen Hund lesen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Dein Vorbereitungsbericht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
