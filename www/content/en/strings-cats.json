@@ -146,6 +146,7 @@
   "cats.room.tap": "{name}. Tap to say hello.",
   "cats.room.tap_for_trick": "Tap a trick to practise it with {name}.",
   "cats.room.tricks": "Tricks",
+  "cats.room.trick_done": "{name} {say}.",
   "cats.room.tricks_unlock": "Tricks unlock as your skills grow.",
   "cats.species.a_kitten": "A kitten",
   "cats.species.a_puppy": "A puppy",

@@ -70,7 +70,7 @@ function rerenderHome() {
   if (st) st.textContent = show ? show.text : "";
 }
 let trickI = 0;
-function doTrick(tk) { clearTimeout(showT); show = { pose: tk.pose, text: catName() + " " + tk.say + "." }; fx("good"); rerenderHome(); showT = setTimeout(() => { show = null; rerenderHome(); }, 2500); }
+function doTrick(tk) { clearTimeout(showT); show = { pose: tk.pose, text: t("cats.room.trick_done", { name: catName(), say: tk.say }) }; fx("good"); rerenderHome(); showT = setTimeout(() => { show = null; rerenderHome(); }, 2500); }
 
 if (catMode) {
   onBeforeRender(() => { catState(); if (S.cat.trial.status === "running" && catLive(S.cat.trial)) catLiveAdvance(Date.now()); }, 2);

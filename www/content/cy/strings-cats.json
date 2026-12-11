@@ -146,6 +146,7 @@
   "cats.room.tap": "{name}. Tapiwch i ddweud helô.",
   "cats.room.tap_for_trick": "Tapiwch dric i’w ymarfer gyda {name}.",
   "cats.room.tricks": "Triciau",
+  "cats.room.trick_done": "Mae {name} {say}.",
   "cats.room.tricks_unlock": "Mae triciau’n datgloi wrth i’ch sgiliau dyfu.",
   "cats.species.a_kitten": "Cath fach",
   "cats.species.a_puppy": "Ci bach",
