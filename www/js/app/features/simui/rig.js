@@ -71,7 +71,7 @@ export function rigSvg(b, label) {
   <g class="r-ear">${ear}</g>
  </g>
 </g></g>
-<g class="r-fx" aria-hidden="true"><text class="r-z" x="128" y="10" font-size="16" font-weight="700" fill="#6E8FB5" opacity="0">z z</text><path class="r-snap" d="M140 30 l10 -6 M141 40 l12 0 M140 50 l10 6" stroke="#C8202F" stroke-width="3" stroke-linecap="round" opacity="0"/></g>
+<g class="r-fx" aria-hidden="true"><path class="r-z" d="M128 2h8l-8 8h8M141 2h8l-8 8h8" fill="none" stroke="#6E8FB5" stroke-width="2.4" stroke-linejoin="round" opacity="0"/><path class="r-snap" d="M140 30 l10 -6 M141 40 l12 0 M140 50 l10 6" stroke="#C8202F" stroke-width="3" stroke-linecap="round" opacity="0"/></g>
 </svg>`;
 }
 
