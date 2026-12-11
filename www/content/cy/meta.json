@@ -1,9 +1,10 @@
 {
   "type": "meta",
   "version": 1,
-  "about": "This locale: its name, the locale Intl uses for numbers and dates, and the currency prices are shown in.",
+  "about": "This locale: its name, the locale Intl uses for numbers and dates, the currency prices are shown in, and whether labels used mid-sentence are lowercased (English yes; German no, because they are nouns).",
   "id": "cy",
   "name": "Cymraeg",
   "intl": "cy-GB",
-  "currency": "GBP"
+  "currency": "GBP",
+  "midSentenceLowercase": true
 }

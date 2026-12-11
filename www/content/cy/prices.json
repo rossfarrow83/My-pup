@@ -1,11 +1,17 @@
 {
   "type": "prices",
   "version": 1,
-  "about": "Welsh names for the price markets only. Prices, currencies, places and notes come from content/en/prices.json, so a price change never needs a Welsh edit.",
+  "about": "Welsh names for the price markets. Prices, currencies and notes come from content/en/prices.json, so a price change never needs a Welsh edit. The places lists are copied from English (the translation check wants every plain list, and the app takes a list from a translation only when it has the same length).",
   "items": [
     {
       "id": "uk",
       "name": "Y Deyrnas Unedig",
+      "places": [
+        "eng",
+        "sco",
+        "wal",
+        "ni"
+      ],
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -13,6 +19,12 @@
     {
       "id": "de",
       "name": "Yr Almaen",
+      "places": [
+        "de-ni",
+        "de-hb",
+        "de-be",
+        "de-nw"
+      ],
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -20,6 +32,9 @@
     {
       "id": "at",
       "name": "Awstria",
+      "places": [
+        "at"
+      ],
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -27,6 +42,12 @@
     {
       "id": "ch",
       "name": "Y Swistir",
+      "places": [
+        "ch-zh",
+        "ch-fr",
+        "ch-ne",
+        "ch-bs"
+      ],
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -34,6 +55,12 @@
     {
       "id": "eu-later",
       "name": "Gwledydd eraill yr UE",
+      "places": [
+        "ie",
+        "fr",
+        "nl",
+        "es"
+      ],
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
