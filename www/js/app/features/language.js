@@ -10,11 +10,12 @@ import { S, save } from "../core/state.js";
    checked on every render because the place can change in Settings. */
 onBeforeRender(() => setPlace(S.nation), 5);
 
+/* Each language is named in itself (Deutsch, Cymraeg), marked with its lang so screen readers say it right (3.1.2). */
 const nameOf = (id) => { try { return new Intl.DisplayNames([id], { type: "language" }).of(id) || id; } catch (e) { return id; } };
 
 export function languageHtml() {
   if (FLAGS.locales.length < 2) return "";
-  const opts = FLAGS.locales.map((id) => `<option value="${id}" ${id === LOCALE.id ? "selected" : ""}>${nameOf(id)}</option>`).join("");
+  const opts = FLAGS.locales.map((id) => `<option value="${id}" lang="${id}" ${id === LOCALE.id ? "selected" : ""}>${nameOf(id)}</option>`).join("");
   return `<div class="row"><div class="grow"><h3><label for="me-locale">${t("language.language")}</label></h3></div><select id="me-locale">${opts}</select></div>`;
 }
 
