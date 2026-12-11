@@ -94,10 +94,10 @@ function milestones() {
   const st = consentState();
   if (st === "declined" || !asking()) return;
   const marks = Object.assign(loadMarks(), memMarks), today = localDay(Date.now()), before = JSON.stringify(marks);
-  const once = (key, name, props) => { if (marks[key]) return; track(name, props); marks[key] = memMarks[key] = true; };
-  if (marks.opened !== today) { track("app_opened", { days: daysSinceFirst() }); marks.opened = memMarks.opened = today; }
-  if (allPassed()) once("test", "test_passed");
-  if (certReady()) once("cert", "certificate_earned");
+  const mark = (key, v) => { marks[key] = memMarks[key] = v; };
+  if (marks.opened !== today) { track("app_opened", { days: daysSinceFirst() }); mark("opened", today); }
+  if (allPassed() && !marks.test) { track("test_passed"); mark("test", true); }
+  if (certReady() && !marks.cert) { track("certificate_earned"); mark("cert", true); }
   if (st === "granted" && JSON.stringify(marks) !== before) saveMarks(marks);
 }
 
@@ -132,7 +132,7 @@ onAfterRender(() => {
   if (!asking()) return;
   const view = $("#view"); if (!view) return;
   if (S.view === "road" && S.onboard && S.onboard.done && consentState() === "unset" && !$("#an-ask")) {
-    const h = view.querySelector("h1"); if (h) h.insertAdjacentHTML("afterend", askCard()); else view.insertAdjacentHTML("afterbegin", askCard());
+    const head = view.querySelector(".road-head"); if (head) head.insertAdjacentHTML("afterend", askCard()); else view.insertAdjacentHTML("afterbegin", askCard());
   }
   if (S.view === "me" && !$("#an-me")) {
     const cards = view.querySelectorAll(":scope > .card"), last = cards[cards.length - 1];
