@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "about": "Plans for partner organisations. Prices and limits are assumptions to test in the pilot, not agreed prices. Keep in step with partner_plans in supabase/migrations/0004_partners.sql (tests/partners.js checks). Plans are sold on the web only, by invoice or Stripe Checkout, never in the iOS or Android apps (www/partners/billing.js). Names and descriptions are in content/en/strings-partners.json (portal.plan_name.<id>, portal.plan_about.<id>).",
+  "currency": "GBP",
+  "checked": "2026-12-11",
+  "plans": [
+    { "id": "pilot", "price_per_year": 0, "seats": 3, "invites_per_year": 60, "for": ["rescue", "breeder", "club", "council"] },
+    { "id": "rescue", "price_per_year": 480, "seats": 10, "invites_per_year": 600, "for": ["rescue"] },
+    { "id": "breeder", "price_per_year": 120, "seats": 2, "invites_per_year": 40, "for": ["breeder"] },
+    { "id": "club", "price_per_year": 120, "seats": 5, "invites_per_year": 150, "for": ["club"] },
+    { "id": "council", "price_per_year": 2500, "seats": 25, "invites_per_year": 5000, "for": ["council"] }
+  ]
+}

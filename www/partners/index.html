@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<title>Partner portal – Trial Run</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="partners.css">
+<script src="../config.js"></script>
+<script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl && TR_CONFIG.flags && TR_CONFIG.flags.partnerPortal) document.write('<script src="../vendor/supabase.js"><\/script>');</script>
+<script src="../js/cloud.js"></script>
+<script src="../vendor/qrcode-generator.js"></script>
+<script src="../js/qr.js"></script>
+<!-- payments: a script that sets window.TRPartnerBilling goes here (see billing.js) -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="portal">
+  <header class="ptop">
+    <span class="plate" aria-hidden="true">L</span>
+    <div class="brand"><b id="brand-name">Trial Run</b><span id="brand-sub">Partner portal</span></div>
+    <div class="who" id="who"></div>
+  </header>
+  <main id="main" tabindex="-1"><p class="loading" role="status">Loading…</p></main>
+</div>
+<script type="module" src="portal.js"></script>
+</body>
+</html>
