@@ -1,0 +1,20 @@
+{
+  "pace.untimed": "Dim terfyn amser",
+  "a11y.hz_untimed": "Ystafell fyw, heb derfyn amser. Pasiwch gyda sgôr o 5 neu fwy.",
+  "a11y.next_moment": "Y foment nesaf",
+  "a11y.seconds_left": {
+    "zero": "{count} eiliad ar ôl",
+    "one": "{count} eiliad ar ôl",
+    "two": "{count} eiliad ar ôl",
+    "few": "{count} eiliad ar ôl",
+    "many": "{count} eiliad ar ôl",
+    "other": "{count} eiliad ar ôl"
+  },
+  "a11y.support": "Cymorth a rhoi gwybod",
+  "sim.ui.set.keys": "Bysellau llythrennau",
+  "sim.ui.set.keys.single": "Ymlaen",
+  "sim.ui.set.keys.modifier": "Gydag Alt+Shift",
+  "sim.ui.set.keys.off": "I ffwrdd",
+  "sim.ui.set.keys_note": "Mae bysellau fel O (mynd ag ef allan) ac S (rhoi mwythau) yn gweithio tra byddwch chi yn yr efelychiad. Os ydyn nhw’n mynd yn y ffordd, er enghraifft gyda mewnbwn llais, trowch nhw i ffwrdd neu defnyddiwch nhw gydag Alt+Shift. Mae Escape (saib) a’r botymau’n gweithio bob amser.",
+  "a11y.video_transcript": "Trawsgrifiad: {title}"
+}

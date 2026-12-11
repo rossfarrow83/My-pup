@@ -1,0 +1,13 @@
+{
+  "pace.untimed": "Ohne Zeitlimit",
+  "a11y.hz_untimed": "Ein Wohnzimmer, ohne Zeitlimit. Bestanden ab 5 Punkten.",
+  "a11y.next_moment": "Nächster Moment",
+  "a11y.seconds_left": { "one": "Noch {count} Sekunde", "other": "Noch {count} Sekunden" },
+  "a11y.support": "Hilfe und Meldungen",
+  "sim.ui.set.keys": "Buchstabentasten",
+  "sim.ui.set.keys.single": "An",
+  "sim.ui.set.keys.modifier": "Mit Alt+Umschalt",
+  "sim.ui.set.keys.off": "Aus",
+  "sim.ui.set.keys_note": "Tasten wie O (nach draußen bringen) und S (streicheln) wirken, solange du in der Simulation bist. Wenn sie stören, zum Beispiel bei der Spracheingabe, schalte sie aus oder nutze sie mit Alt+Umschalt. Escape (Pause) und die Schaltflächen funktionieren immer.",
+  "a11y.video_transcript": "Abschrift: {title}"
+}

@@ -172,6 +172,12 @@ These were English at first and are now German, all `draft` for the native speak
 - **The pilot kit** (`strings-pilot.json`, behind the `pilot` flag): „Feedback senden“, Pilot-Codes and the pilot
   card in „Ich“. „Pilotgruppe“ for a cohort, „Feedback“ (also plural „Feedbacks“, colloquial: check) for feedback.
 
+- **Accessibility wording** (`strings-a11y.json`): „Ohne Zeitlimit“ (the No time limit speed), „Nächster Moment“,
+  „Noch {count} Sekunden“ (read out in the hazard room), „Hilfe und Meldungen“ for Support and reporting [confirm:
+  the link goes to the English support page], the simulation's „Buchstabentasten“ setting (An, Mit Alt+Umschalt, Aus;
+  „Umschalt“ as printed on German keyboards, as „Strg“ is used elsewhere) and „Abschrift: {title}“ for a video's
+  transcript link, as „Abschrift“ is for episodes.
+
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).
   „auswerten“ for marking, „Prüfcode“ for the check code, as elsewhere.
