@@ -601,6 +601,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
       const r = await ev(p, () => {
         const fill = (id, text) => { const n = document.getElementById(id); if (n) { n.hidden = false; n.textContent = text; } return n; };
         fill('sim-caption', 'Mouthing, tail low'); fill('sim-noise', 'A loud bang outside'); fill('sim-tapwhat', 'The bin: close it from More');
+        const pupEl = document.getElementById('sim-pup'); if (pupEl) pupEl.hidden = false;   /* the puppy may be in another room on a slow run; show it so its bubble can be measured */
         const bub = document.getElementById('sim-bubble'); if (bub) { bub.hidden = false; bub.dataset.say = 'Needs a wee'; }
         const rgba = (c) => { const m = (c.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number), k = /^color\(srgb/.test(c) ? 255 : 1; return [m[0] * k, m[1] * k, m[2] * k, m[3] == null ? 1 : m[3]]; };
         const over = (top, under) => top.slice(0, 3).map((v, i) => v * top[3] + under[i] * (1 - top[3])).concat(1);
