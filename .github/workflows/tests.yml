@@ -78,6 +78,10 @@ jobs:
         run: node tests/cy.js
       - name: Store readiness (flags off and on; AI consent and reports, share sheet, app links, review demo, waitlist check)
         run: node tests/store.js
+      - name: Live households (liveHouseholds flag; two members on a stand-in realtime service)
+        run: node tests/live-households.js
+      - name: Live household calls in the accounts module
+        run: node --test tests/live-cloud.test.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
@@ -157,6 +161,22 @@ jobs:
     defaults:
       run:
         working-directory: worker/insurer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+
+  push:
+    name: Push Worker (Supabase and the push services mocked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/push
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
