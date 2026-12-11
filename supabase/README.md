@@ -297,6 +297,15 @@ Both are safe to run before the flags are on (`docs/store-review.md`).
   address is the email Worker's `MODERATOR_EMAIL`; nothing is sent while that is empty.
 
 Checks: `supabase/tests/store_check.sql`. `admin_export_user()` does not include `ai_answer_reports` yet.
+## 12. Live households (0011)
+
+**Off** and needs nothing until the `liveHouseholds` flag is on. `0011_live_households.sql` (after 0001) adds the
+shared live trial (`live_trials`, `live_moments`, the append-only `live_actions` log, `live_swaps`), reminder devices
+and choices (`push_subscriptions`, `push_prefs`) and `live_pings`. Members read their household's rows; each person
+reads only their own devices and choices; nobody writes directly (every change goes through `live_act()` and the
+other functions). After running it, enable Realtime and run `select public.live_enable_realtime();`. Retention:
+`purge_old_live_data()`, run daily by the push Worker or the commented pg_cron line. Subject access:
+`live_export_for(user_id)`. Set-up: `docs/live-households.md` and `worker/push/README.md`.
 
 ## Testing the rules on your own computer
 
