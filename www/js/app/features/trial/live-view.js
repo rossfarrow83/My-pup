@@ -57,7 +57,7 @@ export function todayInner() {
     ${sum ? `<div class="ok"><h3>${t("trial.live-view.how_day_went", { d: sum.d })}</h3>${sumHtml(sum)}<button class="btn ghost" data-act="sumok">${t("trial.live-view.got_it")}</button></div>` : ""}
     ${open ? nowHtml(open) : ""}
     ${next ? `<div><p class="small">${t("trial.live-view.next")}</p><p><b>${t("trial.live-view.at", { label: esc(mdef(next).label), at: hm(next.at) })}</b>${shared() ? " · " + esc(who(coverOf(next))) : ""}</p><p class="small">${liveDay(L, next.at) !== d ? t("trial.live-view.day", { v1: liveDay(L, next.at) }) : ""}<span aria-hidden="true">${t("trial.live-view.opens_in")} <span class="cd" data-until="${next.at}">${left(next.at - now)}</span>.</span></p></div>` : `<p class="small">${t("trial.live-view.nothing_more_before_the_trial")}</p>`}
-    ${missed.length ? `<div class="alert"><p><b>${t("trial.live-view.missed_today", { length: missed.length })}</b> ${missed.length > 3 ? t("trial.live-view.the_latest") : ""}${missed.slice(-3).map((x) => esc(mdef(x).label.toLowerCase()) + " (" + hm(x.at) + ")").join(", ")}.</p></div>` : ""}
+    ${missed.length ? `<div class="alert"><p><b>${t("trial.live-view.missed_today", { length: missed.length })}</b> ${missed.length > 3 ? t("trial.live-view.the_latest") : ""}${missed.slice(-3).map((x) => esc(midSentence(mdef(x).label)) + " (" + hm(x.at) + ")").join(", ")}.</p></div>` : ""}
     ${rows ? `<h3>${t("trial.live-view.day_2", { d })}</h3><ul class="mlist">${rows}</ul>` : ""}`;
 }
 export function remindHtml() {

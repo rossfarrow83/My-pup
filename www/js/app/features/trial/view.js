@@ -1,6 +1,6 @@
 /* The Trial screen: meters, ledger, room and the result. */
 import { money } from "../../core/format.js";
-import { t } from "../../core/i18n.js";
+import { midSentence, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
 import { onAfterRender, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
@@ -78,7 +78,7 @@ export function vTrial() {
     const modes = `<div class="card"><h3>${t("trial.view.how_do_you_want_to")}</h3><div class="stack" role="group" aria-label="${t("trial.view.kind_of_trial")}">
       <button class="btn opt ${lv ? "" : "sel"}" data-mode="quick" aria-pressed="${!lv}"><b>${t("trial.view.quick_trial")}</b><span class="why">${t("trial.view.three_puppy_days_in_a")}</span></button>
       <button class="btn opt ${lv ? "sel" : ""}" data-mode="live" aria-pressed="${lv}"><b>${t("trial.view.live_trial")}</b><span class="why">${t("trial.view.the_same_puppy_on_the")}</span></button></div></div>`;
-    return `<h2>${t("trial.view.days_with_a_puppy", { v1: lv && LS.days === 7 ? t("trial.view.seven") : t("trial.view.three"), name: esc(b.name) })}</h2><div class="card"><div class="row"><div class="puppy">${puppy(pd, "happy")}</div><p class="grow">${t("trial.view.keep_its_five_needs_met")}</p></div>${lv ? "" : `<h3>${t("trial.view.speed")}</h3>${paceHtml(t("trial.view.at_speed_one_puppy_hour", { v1: pace().label.toLowerCase(), v2: Math.round(2.6 * pace().m) }))}`}</div>
+    return `<h2>${t("trial.view.days_with_a_puppy", { v1: lv && LS.days === 7 ? t("trial.view.seven") : t("trial.view.three"), name: esc(b.name) })}</h2><div class="card"><div class="row"><div class="puppy">${puppy(pd, "happy")}</div><p class="grow">${t("trial.view.keep_its_five_needs_met")}</p></div>${lv ? "" : `<h3>${t("trial.view.speed")}</h3>${paceHtml(t("trial.view.at_speed_one_puppy_hour", { v1: midSentence(pace().label), v2: Math.round(2.6 * pace().m) }))}`}</div>
       ${modes}${lv ? liveSetupHtml() : ""}
       <div class="card"><h3>${t("trial.view.what_this_breed_should_cost")}</h3><table><tr><td>${t("trial.view.food")}</td><td class="n">${money(c.food)}</td></tr><tr><td>${t("trial.view.insurance")}</td><td class="n">${money(c.insurance)}</td></tr><tr><td>${t("trial.view.grooming")}</td><td class="n">${money(c.grooming)}</td></tr><tr><td>${t("trial.view.routine_vet_care")}</td><td class="n">${money(c.routine)}</td></tr><tr class="total"><td>${t("trial.view.about")}</td><td class="n">${money(c.total)}</td></tr></table><p class="small">${t("trial.view.illustrative_figures_for_the_prototype")}</p>${lifetimeHtml(b)}</div>
       ${houseHtml()}${lv ? coverHtml(LS.cover) : ""}
@@ -94,7 +94,7 @@ export function vTrial() {
       <table>${L ? `<tr><td>${t("trial.view.moments_answered_on_time")}</td><td class="n">${t("trial.view.of", { met, length: ran.length })}</td></tr>` : ""}<tr><td>${t("trial.view.meals_given")}</td><td class="n">${s.feeds}</td></tr><tr><td>${t("trial.view.toilet_breaks")}</td><td class="n">${s.toilets}</td></tr><tr><td>${t("trial.view.games_and_walks")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("trial.view.training_sessions")}</td><td class="n">${s.trains}</td></tr><tr><td>${t("trial.view.night_wakings_handled_well")}</td><td class="n">${t("trial.view.of_2", { nightOk: s.nightOk, nights })}</td></tr><tr><td>${t("trial.view.accidents_indoors")}</td><td class="n">${s.accidents}</td></tr><tr><td>${t("trial.view.things_chewed")}</td><td class="n">${s.chews}</td></tr><tr><td>${t("trial.view.hazards_handled_well")}</td><td class="n">${t("trial.view.of_3", { hazOk: s.hazOk, v1: s.hazOk + s.hazBad })}</td></tr></table></div>
       ${sharesHtml()}
       ${L ? daysHtml() : ""}
-      <div class="card"><h3>${t("trial.view.what_days_cost", { v1: span.toLowerCase() })}</h3>${ledgerHtml(true)}<p class="small">${t("trial.view.illustrative_figures", { v1: tt.insured ? t("trial.view.you_took_insurance") : t("trial.view.you_had_no_insurance") })}</p>${lifetimeHtml(b)}</div>
+      <div class="card"><h3>${t("trial.view.what_days_cost", { v1: midSentence(span) })}</h3>${ledgerHtml(true)}<p class="small">${t("trial.view.illustrative_figures", { v1: tt.insured ? t("trial.view.you_took_insurance") : t("trial.view.you_had_no_insurance") })}</p>${lifetimeHtml(b)}</div>
       ${L ? diaryHtml(true) : ""}
       <div class="card"><h3>${t("trial.view.do_you_still_want_this")}</h3><div class="stack"><button class="btn opt ${tt.decision === "yes" ? "sel" : ""}" data-dec="yes">${t("trial.view.yes_carry_on")}</button><button class="btn opt ${tt.decision === "other" ? "sel" : ""}" data-dec="other">${t("trial.view.try_another_breed")}</button><button class="btn opt ${tt.decision === "no" ? "sel" : ""}" data-dec="no">${t("trial.view.not_yet")}</button></div>${dec}</div>
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("trial.view.go_to_the_lessons")}</button>` : tt.decision === "other" ? `<button class="btn" data-go="match">${t("trial.view.back_to_the_shortlist")}</button>` : ""}

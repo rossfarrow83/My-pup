@@ -12,6 +12,9 @@
   "router.puppy": "Puppy",
   "router.learn": "Learn",
   "router.me": "Me",
+  "router.sections": "Sections",
+  "mark.p_plate_passed": "P-plate: passed",
+  "mark.l_plate_learner_owner": "L-plate: learner owner",
   "ui.and_see_me_for_your": {
     "one": "And one more thing. See Me for your badges and skills.",
     "other": "And {count} more things. See Me for your badges and skills."
@@ -716,6 +719,8 @@
   "test.view.tap_everything_that_is_dangerous": "Tap everything that is dangerous for a puppy. There are six. A wrong tap costs a point.",
   "test.view.hazard": "Hazard",
   "test.view.safe": "Safe",
+  "test.view.is_hazard": "hazard",
+  "test.view.is_safe": "safe",
   "test.view.i_have_found_them_all": "I have found them all",
   "test.view.reading_your_dog_clip_of": "Reading your dog · clip {v1} of {length}",
   "test.view.step_in_now": "Step in now",

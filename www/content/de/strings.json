@@ -12,6 +12,9 @@
   "router.puppy": "Welpe",
   "router.learn": "Lernen",
   "router.me": "Ich",
+  "router.sections": "Bereiche",
+  "mark.p_plate_passed": "P-Schild: bestanden",
+  "mark.l_plate_learner_owner": "L-Schild: in Ausbildung",
   "ui.and_see_me_for_your": {
     "one": "Und noch eine Sache. Deine Abzeichen und Fähigkeiten findest du unter „Ich“.",
     "other": "Und noch {count} Sachen. Deine Abzeichen und Fähigkeiten findest du unter „Ich“."
@@ -715,6 +718,8 @@
   "test.view.tap_everything_that_is_dangerous": "Tippe auf alles, was für einen Welpen gefährlich ist. Es sind sechs Dinge. Ein falscher Tipp kostet einen Punkt.",
   "test.view.hazard": "Gefahr",
   "test.view.safe": "Sicher",
+  "test.view.is_hazard": "Gefahr",
+  "test.view.is_safe": "sicher",
   "test.view.i_have_found_them_all": "Ich habe alle gefunden",
   "test.view.reading_your_dog_clip_of": "Deinen Hund lesen · Szene {v1} von {length}",
   "test.view.step_in_now": "Jetzt eingreifen",

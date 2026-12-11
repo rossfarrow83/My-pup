@@ -17,7 +17,7 @@ export const TAB_ICONS = {
 /* ---------- Views ---------- */
 export function updateTop() {
   const passed = allPassed();
-  $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? "P-plate: passed" : "L-plate: learner owner")}</div>
+  $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? t("mark.p_plate_passed") : t("mark.l_plate_learner_owner"))}</div>
     <div class="brand"><b>${t("router.brand_name")}</b><span>${passed ? t("router.passed") : t("router.learner_owner")}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
     <div class="xp" aria-label="${t("router.points", { xp: S.xp })}">${t("router.pts", { xp: S.xp })}</div>`;
 }
@@ -27,6 +27,7 @@ whenStrings(() => { TABS.length = 0; TABS.push(["road", t("router.road")], ["tri
 /* The tab a view sits under, as registered with registerView(name, fn, { tab }). */
 export const tabOf = (v) => { const t = VIEW_TABS[v]; return (typeof t === "function" ? t() : t) || "road"; };
 export function tabs() {
+  $("#tabs").setAttribute("aria-label", t("router.sections"));
   $("#tabs").innerHTML = TABS.map(([id, l]) => `<button class="tab" data-go="${id}" ${tabOf(S.view) === id ? 'aria-current="page"' : ""}>${TAB_ICONS[id]}<span>${l}</span></button>`).join("");
 }
 export function afterRender() {}
