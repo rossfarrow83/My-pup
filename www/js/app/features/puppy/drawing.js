@@ -2,8 +2,15 @@
 import { t } from "../../core/i18n.js";
 import { esc } from "../../core/ui.js";
 
+/* A sibling drawing module can take over for another species (features/cats/drawing.js draws the kitten when the
+   cats flag is on and the person chose a kitten). It gives { face(b, mood), body(b, pose), bed() }; any it leaves
+   out stays the puppy's. With no sibling set, nothing changes. */
+let ALT = null;
+export function setAltDrawing(d) { ALT = d || null; }
+
 /* ---------- Puppy drawing ---------- */
 export function puppy(b, mood) {
+  if (ALT && ALT.face) return ALT.face(b, mood);
   const c = b.coat, ear = "rgba(0,0,0,0.22)";
   const ears = b.ear === "bat"
     ? `<path d="M30 36 L22 4 L52 22 Z" fill="${c}"/><path d="M90 36 L98 4 L68 22 Z" fill="${c}"/><path d="M31 30 L27 12 L44 23 Z" fill="${ear}"/><path d="M89 30 L93 12 L76 23 Z" fill="${ear}"/>`
@@ -35,6 +42,7 @@ export function puppy(b, mood) {
 
 /* ---------- Whole-body dog, room scene and drag tray ---------- */
 export function dogBody(b, pose) {
+  if (ALT && ALT.body) return ALT.body(b, pose);
   const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie", cream = "#F6EFE6";
   /* Optional extras from the chosen look and accessories: a white blaze and chest, a collar, a bandana. */
   const extras = (b.patch ? `<ellipse cx="113" cy="33" rx="4" ry="9" fill="${cream}"/><ellipse cx="104" cy="62" rx="9" ry="7" fill="${cream}"/>` : "")
@@ -56,4 +64,4 @@ export function dogBody(b, pose) {
   const label = { stand: "standing", walk: "walking", sit: "sitting", lie: t("puppy.drawing.lying_down_asleep"), bow: t("puppy.drawing.in_a_play_bow"), sniff: t("puppy.drawing.sniffing_the_ground"), happy: t("puppy.drawing.standing_happy"), down: t("puppy.drawing.lying_down_watching"), paw: t("puppy.drawing.sitting_offering_a_paw") }[pose] || "standing";
   return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.label || t("puppy.drawing.puppy", { name: b.name }))}, ${label}">${body}</svg>`;
 }
-export function bedSvg() { return `<svg viewBox="0 0 70 34" width="70" height="34" aria-hidden="true"><ellipse cx="35" cy="22" rx="33" ry="11" fill="#2F6B4F"/><ellipse cx="35" cy="19" rx="25" ry="7" fill="#E2E9E0"/></svg>`; }
+export function bedSvg() { if (ALT && ALT.bed) return ALT.bed(); return `<svg viewBox="0 0 70 34" width="70" height="34" aria-hidden="true"><ellipse cx="35" cy="22" rx="33" ry="11" fill="#2F6B4F"/><ellipse cx="35" cy="19" rx="25" ry="7" fill="#E2E9E0"/></svg>`; }
