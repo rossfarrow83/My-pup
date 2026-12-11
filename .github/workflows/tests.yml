@@ -99,6 +99,8 @@ jobs:
         run: node tests/privacy.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
         run: node tests/marking.js
+      - name: Speed budget of the first screen (4x slower CPU, Slow 4G, HTTP/2 with gzip; flag-gated modules not fetched)
+        run: node tests/perf.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
