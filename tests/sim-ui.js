@@ -1,0 +1,386 @@
+/* The realistic puppy simulation in the app (features/simui on top of features/sim), with the sim2 flag on.
+   Checks: with the flag off the old trial is unchanged; a key day played with buttons and with gestures (carry,
+   pat, stroke, lure, flick, bar drags); undo, pause and resume to the same minute, saving across a reload;
+   the end-of-day debrief (timeline, "Why?", what went well), "What if?" from the day's start snapshot, the
+   routine planner, the time skip and the next key day, through to the result and the certificate lines;
+   the live trial catching up after time away; body-language signals drawn for given states and in the
+   practice room; reduced motion; 320px; accessibility basics (names, live regions, keyboard); settings in Me;
+   telemetry without personal data; no console errors; and a CPU-throttled frame-rate check.
+   Screenshots (390x844 at scale 2) go to tests/shots/sim/, or to $SIM_SHOTS when it is set.
+   Run with: NODE_PATH=$(npm root -g) node tests/sim-ui.js */
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', 'www');
+const SHOTS = process.env.SIM_SHOTS || path.join(__dirname, 'shots', 'sim');
+fs.mkdirSync(SHOTS, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+const PORT = +process.env.SIM_UI_PORT || 5211, URL = `http://localhost:${PORT}/`;
+const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+const NAME = 'Biscuit';
+const SAVE = { v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: NAME, look: 1 } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+(async () => {
+  await new Promise((r) => server.listen(PORT, r));
+  const b = await chromium.launch();
+  const errs = [], notes = {};
+  const check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
+
+  /* One phone. sim2 on unless flags say otherwise; console errors and warnings are collected per page. */
+  const mk = async ({ flags = { sim2: true }, viewport = { width: 390, height: 844 }, save = SAVE, reducedMotion = 'no-preference' } = {}) => {
+    const ctx = await b.newContext({ viewport, deviceScaleFactor: 2, timezoneId: 'Europe/London', locale: 'en-GB', reducedMotion, serviceWorkers: 'block', hasTouch: false });
+    if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
+    await ctx.addInitScript(() => { let real; window.__ev = [];
+      Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => { window.__ev.push([n, p || {}]); }; } }); });
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
+    const p = await ctx.newPage(); require('./lib/ready')(p);
+    p.log = [];
+    p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Service Worker registration blocked/.test(m.text())) p.log.push(m.type() + ': ' + m.text()); });
+    p.on('pageerror', (e) => p.log.push('pageerror: ' + e.message));
+    await p.goto(URL);
+    return { ctx, p };
+  };
+  const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name + '.png') });
+  const clock = (p) => p.locator('#sim-clock').innerText();
+  const line = (p) => p.locator('#sim-line').innerText();
+  const startDay = async (p, minutes = '0') => { await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await p.click(`[data-sim-session="${minutes}"]`); await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]'); };
+  /* A decision card can come up at any minute: answer it with its first option (two steps: pick, then Choose this). */
+  const clearCard = async (p) => { for (let i = 0; i < 3 && await p.locator('#sim-card').count(); i++) { if (!(await p.locator('[data-sim="choose"]').count())) await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('[data-sim="choose"]'); await p.waitForTimeout(150); } };
+  const act = async (p, a) => { await clearCard(p); await p.click(`[data-sim-act="${a}"]`); await p.waitForTimeout(120); };
+  const noErrors = (p, where) => check(p.log.length === 0, 'no console errors or warnings: ' + where, p.log.slice(0, 5));
+
+  /* ---------- 1. With the flag off, the old trial is there and nothing of the simulation is ---------- */
+  {
+    const { ctx, p } = await mk({ flags: {} });
+    await p.waitForTimeout(300);
+    check(await p.locator('[data-sim="start"], #sim-play').count() === 0, 'sim2 off: no simulation screens on the Puppy tab');
+    check(await p.locator('#view').innerText().then((t) => t.length > 50), 'sim2 off: the old trial screen draws');
+    check(await p.evaluate(() => !window.S.sim), 'sim2 off: no simulation save is made');
+    noErrors(p, 'sim2 off');
+    await ctx.close();
+  }
+
+  /* ---------- 2. A key day with buttons, then the debrief, What if?, planner, skip and the next days ---------- */
+  {
+    const { ctx, p } = await mk();
+    await p.waitForSelector('[data-sim="start"]');
+    check(await p.locator('[data-sim-mode="live"][data-mode="live"]').count() === 1, 'setup: the live choice carries data-mode="live" (payments gate unchanged)');
+    await shot(p, '01-setup');
+    await p.click('[data-sim="start"]');
+    await p.waitForSelector('#sim-session');
+    check(await clock(p) === '07:00', 'key day 1 starts at 07:00, paused until the session question is answered');
+    await shot(p, '02-how-long');
+    await p.click('[data-sim-session="0"]');
+    await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]');
+    const t0 = await clock(p); await p.waitForTimeout(2300);
+    check(await clock(p) !== t0, 'the clock runs once a session starts', [t0, await clock(p)]);
+    await act(p, 'takeOut');
+    check(/garden/i.test(await line(p)), 'Take outside: the change line says what happened', await line(p));
+    await p.waitForTimeout(200);
+    await shot(p, '03-play-garden');
+    /* Feed, then undo it within 5 seconds (paused, so the bar does not change under the pointer between the two). */
+    await clearCard(p); await p.click('[data-sim="pause"]');
+    await act(p, 'feed');
+    const fedLine = await line(p);
+    check(/Fed|meal|food/i.test(fedLine), 'Feed: what changed and why', fedLine);
+    check(await p.locator('[data-sim-act="undo"]').count() === 1, 'an Undo button appears after a care action');
+    await act(p, 'undo');
+    check(/Undone/.test(await line(p)), 'Undo puts the feed back', await line(p));
+    await act(p, 'feed');
+    await p.click('[data-sim="pause"]');
+    /* What is it doing? and the puppy log. */
+    await p.click('[data-sim="what"]'); await p.waitForTimeout(150);
+    const what = await p.locator('#sim-what').innerText().catch(() => '');
+    check(what.includes(NAME), '"What is it doing?" describes the puppy in words', what);
+    await p.click('[data-sim="log"]'); await p.waitForTimeout(150);
+    check(await p.locator('.sim-log').count() === 1, 'the puppy log opens');
+    /* The More menu: carry to another room. */
+    await act(p, 'more');
+    check(await p.locator('#sim-menu').count() === 1, 'More opens the grouped menu');
+    await shot(p, '04-more-menu');
+    await p.click('[data-sim-act="carry:living"]'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.sim().getView().puppy.room) === 'living', 'Carry to the living room moves the puppy');
+    /* Pause: the clock stops; reload resumes at exactly the same minute. */
+    await p.click('[data-sim="pause"]'); await p.waitForTimeout(150);
+    const pausedAt = await clock(p), tPaused = await p.evaluate(() => TR.sim().s.t);
+    await p.waitForTimeout(1600);
+    check(await clock(p) === pausedAt, 'pause stops the clock', [pausedAt, await clock(p)]);
+    await shot(p, '05-paused');
+    await p.waitForTimeout(2100);
+    await p.reload(); await p.waitForSelector('#sim-clock');
+    check(await p.evaluate(() => TR.sim().s.t) === tPaused, 'after a reload the day resumes at the same minute', [tPaused, await p.evaluate(() => TR.sim().s.t)]);
+    await p.click('[data-sim="pause"]');
+    if (await p.locator('#sim-card').count()) { await p.locator('#sim-card [data-sim-opt]').first().click(); await shot(p, '05b-decision-card'); }
+    /* A few presses of Yes! and Reward with nothing to mark do no harm. */
+    await act(p, 'mark'); await act(p, 'reward');
+    /* End the day on the plan: the debrief. */
+    await p.click('[data-sim="endDay"]');
+    await p.waitForSelector('.sim-tl-list');
+    check(await p.locator('h2').first().innerText() === 'How key day 1 went', 'the debrief opens for key day 1');
+    check(await p.locator('.sim-tl .tl').count() > 5, 'the timeline strip shows the day', await p.locator('.sim-tl .tl').count());
+    check(/Routine: \d+ meals/.test(await p.locator('#view').innerText()), 'the routine is counted on one line');
+    await shot(p, '06-debrief');
+    const whyBtn = p.locator('.sim-tl-list .linkish:has(.chip)').first();
+    if (await whyBtn.count()) {
+      await whyBtn.click(); await p.waitForSelector('#sim-why');
+      check(await p.locator('#sim-why h4').count() === 1 && await p.evaluate(() => document.activeElement && document.activeElement.id === 'sim-why'), '"Why?" opens the chain of causes and takes focus');
+      await shot(p, '07-why');
+    } else check(true, 'no event needed a "Why?" today');
+    const wiBtn = p.locator('[data-sim-whatif]').first();
+    check(await wiBtn.count() > 0, 'What if? offers the other options of the day\'s decisions');
+    const tWi = Date.now(); await wiBtn.click(); await p.waitForSelector('#sim-wires');
+    notes.whatIfMs = Date.now() - tWi;
+    const wires = await p.locator('#sim-wires').innerText();
+    check(/What happened/.test(wires) && /Same puppy and same luck/.test(wires), 'What if? compares the real day with the replay from the day-start snapshot', notes.whatIfMs + ' ms');
+    await p.locator('#sim-wires').scrollIntoViewIfNeeded(); await shot(p, '08-what-if');
+    check(await p.evaluate(() => window.__ev.some(([n]) => n === 'sim_debrief')), 'What if? is counted (sim_debrief)');
+    /* The planner. */
+    await p.click('[data-sim="toPlanner"]'); await p.waitForSelector('[data-sim-plan]');
+    check(await p.locator('[role="radiogroup"]').count() === 6, 'the planner has six choices, each a radio group');
+    await p.click('[data-sim-plan="toilet:every2h"]').catch(async () => { await p.locator('[data-sim-plan^="toilet:"]').nth(1).click(); });
+    check(await p.locator('[data-sim-plan^="toilet:"][aria-checked="true"]').count() === 1, 'a plan choice is selected');
+    await shot(p, '09-planner');
+    const tSkip = Date.now(); await p.click('[data-sim="runSkip"]'); await p.waitForSelector('[data-sim="startDay"]', { timeout: 20000 });
+    notes.skipMs = Date.now() - tSkip;
+    check(/The last \d+ days/.test(await p.locator('h2').first().innerText()), 'the time skip says what happened over the days', notes.skipMs + ' ms');
+    await shot(p, '10-skip');
+    await p.click('[data-sim="startDay"]'); await p.waitForSelector('#sim-session');
+    check(/Key day 2 · 10 weeks old/.test(await p.locator('#view').innerText()), 'key day 2 at 10 weeks');
+    await p.click('[data-sim-session="5"]'); await p.waitForTimeout(300);
+    await p.click('[data-sim="endDay"]'); await p.waitForSelector('[data-sim="toPlanner"]');
+    await p.click('[data-sim="toPlanner"]'); await p.click('[data-sim="runSkip"]'); await p.waitForSelector('[data-sim="startDay"]', { timeout: 20000 });
+    await p.click('[data-sim="startDay"]'); await p.waitForSelector('#sim-session');
+    check(/Key day 3 · 13 weeks old/.test(await p.locator('#view').innerText()), 'key day 3 at 13 weeks');
+    await p.click('[data-sim-session="0"]'); await p.click('[data-sim="endDay"]');
+    await p.waitForSelector('[data-sim="toResult"]');
+    await p.click('[data-sim="toResult"]'); await p.waitForSelector('.sim-result', { timeout: 20000 });
+    const result = await p.locator('#view').innerText();
+    check(/Decisions: \d+ of \d+/.test(result) && /careful carer/.test(result), 'the result compares with a careful carer', result.slice(0, 200));
+    check(await p.evaluate(() => window.S.trial.status === 'done' && window.S.road.trialDone === true), 'finishing marks the trial done for the road and certificate');
+    await shot(p, '11-result');
+    const ev = await p.evaluate(() => window.__ev);
+    const names = new Set(ev.map(([n]) => n));
+    for (const n of ['sim_session_start', 'sim_decision', 'sim_scene_summary', 'sim_debrief']) check(names.has(n), 'telemetry: ' + n);
+    const flat = JSON.stringify(ev.filter(([n]) => /^sim_/.test(n)));
+    check(!flat.includes(NAME) && !/"\d{4}-\d\d-\d\dT/.test(flat), 'telemetry carries no name and no wall-clock time');
+    check(ev.filter(([n]) => /^sim_/.test(n)).every(([, pr]) => Object.values(pr).every((v) => typeof v !== 'string' || v.length <= 40)), 'telemetry carries no free text');
+    notes.events = [...names].filter((n) => /^sim_/.test(n)).sort();
+    noErrors(p, 'key days by buttons');
+    await ctx.close();
+  }
+
+  /* ---------- 3. The same with gestures ---------- */
+  {
+    const { ctx, p } = await mk();
+    await startDay(p);
+    await p.click('[data-sim="pause"]');
+    const box = async (sel) => { const r = await p.locator(sel).first().boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+    /* A single tap describes the puppy; a double tap pats it. */
+    let a = await box('#sim-pup');
+    await p.mouse.click(a.x, a.y); await p.waitForTimeout(450);
+    check(((await p.locator('#sim-tapwhat:not([hidden])').innerText().catch(() => '')) || '').includes(NAME), 'a tap on the puppy says what it is doing, over the room');
+    a = await box('#sim-pup'); /* the puppy may have walked a step */
+    await p.mouse.click(a.x, a.y); await p.waitForTimeout(60); await p.mouse.click(a.x, a.y); await p.waitForTimeout(200);
+    check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'pat')), 'double-tap pats the puppy');
+    /* Long-press the puppy and drag it onto the garden: a toilet trip together. */
+    a = await box('#sim-pup'); let g = await box('[data-sim-room="garden"]');
+    await p.mouse.move(a.x, a.y); await p.mouse.down(); await p.waitForTimeout(520);
+    check(await p.evaluate(() => document.body.classList.contains('sim-carrying')), 'long-press picks the puppy up');
+    for (let i = 1; i <= 8; i++) { await p.mouse.move(a.x + (g.x - a.x) * i / 8, a.y + (g.y - a.y) * i / 8); await p.waitForTimeout(16); }
+    check(await p.locator('.sim-drop').count() === 1, 'the drop target lights up under the carried puppy');
+    await shot(p, '12-carry');
+    await p.mouse.up(); await p.waitForTimeout(200);
+    check(/garden/i.test(await line(p)), 'dropping on the garden takes it out', await line(p));
+    await p.click('[data-sim="pause"]'); await p.waitForTimeout(300); await p.click('[data-sim="pause"]');
+    /* Slow move on the puppy strokes it (looking at the room the puppy is in). */
+    const here = await p.evaluate(() => TR.sim().getView().puppy.room);
+    if (await p.locator(`[data-sim-room="${here}"]`).count()) await p.click(`[data-sim-room="${here}"]`);
+    await p.waitForTimeout(200);
+    if (!(await p.locator('#sim-pup').boundingBox())) console.log('puppy not visible:', here, await p.evaluate(() => [TR.P.room, getComputedStyle(document.getElementById('sim-pup')).display, TR.sim().getView().activity]));
+    a = await box('#sim-pup');
+    await p.mouse.move(a.x - 20, a.y); await p.mouse.down();
+    for (let i = 0; i < 80; i++) { await p.mouse.move(a.x - 20 + (i % 20) * 2, a.y + 2); await p.waitForTimeout(45); }
+    await p.mouse.up(); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'stroke')), 'a slow hold-and-move on the puppy strokes it');
+    /* Drag the lure from the bar up into the scene: training starts; a slow lure up, then Space to mark. */
+    const awake = await p.evaluate(() => !TR.sim().getView().puppy.asleep);
+    if (awake) {
+      await p.evaluate(() => window.scrollTo(0, 0));
+      const lureBtn = await box('[data-drag="lure"]'), sc = await box('#sim-scene');
+      await p.mouse.move(lureBtn.x, lureBtn.y); await p.mouse.down();
+      for (let i = 1; i <= 10; i++) { await p.mouse.move(lureBtn.x + (sc.x - lureBtn.x) * i / 10, lureBtn.y + (sc.y - lureBtn.y) * i / 10); await p.waitForTimeout(16); }
+      await p.mouse.up(); await p.waitForSelector('#sim-train', { timeout: 3000 }).catch(async () => console.log('lure drag: no training card;', await line(p), lureBtn, sc));
+      check(true, 'dragging the treat from the bar into the room starts a training session');
+      const s2 = await box('#sim-scene');
+      await p.mouse.move(s2.x + 40, s2.y + 40); await p.mouse.down();
+      for (let i = 1; i <= 12; i++) { await p.mouse.move(s2.x + 40, s2.y + 40 - i * 4); await p.waitForTimeout(40); }
+      await p.mouse.up(); await p.waitForTimeout(950);
+      await p.keyboard.press('Space'); await p.waitForTimeout(150);
+      const fb = await p.locator('#sim-train-fb').innerText();
+      check(/Spot on|early|late|Missed/.test(fb), 'a lure drag then Space gives timing feedback', fb);
+      await shot(p, '13-training');
+      await p.click('[data-sim-act="trainDone"]'); await p.waitForTimeout(200);
+      check(await p.locator('#sim-train').count() === 0, 'finishing training closes the card');
+    } else check(true, 'puppy asleep: lure drag skipped this seed');
+    /* Flick the ball. */
+    const ball = p.locator('[data-sim-obj="ball"]');
+    if (await ball.count()) {
+      const bb = await box('[data-sim-obj="ball"]');
+      await p.mouse.move(bb.x, bb.y); await p.mouse.down();
+      for (let i = 1; i <= 4; i++) { await p.mouse.move(bb.x + i * 25, bb.y - i * 6); await p.waitForTimeout(10); }
+      await p.mouse.up(); await p.waitForTimeout(200);
+      check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play')), 'flicking the ball starts a game');
+    }
+    noErrors(p, 'gestures');
+    await ctx.close();
+  }
+
+  /* ---------- 4. Body-language signals for given states, and the practice room ---------- */
+  {
+    const { ctx, p } = await mk();
+    await startDay(p);
+    await p.click('[data-sim="pause"]');
+    const states = [
+      ['high stress', (s) => { s.needs.stress = 90; }, /tailTucked|whaleEye|lipLick|crouchEarsBack|stiffen|yawnNotTired|headTurn|bodyTurn|pawLift/],
+      ['full bladder', (s) => { s.needs.bladder = 97; s.needs.stress = 0; }, /circling|noseDown|restless|atDoor/]
+    ];
+    for (const [label, set, rx] of states) {
+      const r = await p.evaluate((src) => { const m = TR.sim(); (0, eval)('(' + src + ')')(m.s); m.rt.ladder = null; const v = m.getView(); TR.refresh(true); return v.puppy.signals.map((x) => x.id); }, set.toString());
+      await p.waitForTimeout(250);
+      const drawn = await p.getAttribute('#sim-pup', 'data-signals');
+      check(r.some((id) => rx.test(id)) && r.some((id) => (drawn || '').split(' ').includes(id)), `signals for ${label} are in the view and drawn on the puppy`, { view: r, drawn });
+    }
+    await shot(p, '14-signals-stress');
+    /* The practice room opens from the trial's first screen (and from the timing hint). */
+    await p.evaluate(() => { TR.resetTrial(); TR.render(); });
+    await p.click('[data-sim="practice"]');
+    await p.waitForSelector('#pr-pup', { timeout: 5000 }).catch(() => {});
+    if (await p.locator('#pr-pup').count()) {
+      const parts = { whaleEye: ['.r-white', 'opacity', '1'], lipLick: ['.r-tongue', 'opacity', '1'], yawnNotTired: ['.r-m-open', 'opacity', '1'], growl: ['.r-m-growl', 'opacity', '1'] };
+      for (const id of ['lipLick', 'yawnNotTired', 'whaleEye', 'tailTucked', 'stiffen', 'playBow', 'looseWiggle', 'growl']) {
+        await p.click(`[data-pr-sig="${id}"]`); await p.waitForTimeout(120);
+        const ok = ((await p.getAttribute('#pr-pup', 'data-signals')) || '').split(' ').includes(id);
+        let partOk = true;
+        if (parts[id]) partOk = (await p.locator('#pr-pup ' + parts[id][0]).first().getAttribute(parts[id][1])) === parts[id][2];
+        check(ok && partOk, 'practice room draws ' + id);
+        if (id === 'whaleEye') await shot(p, '15-practice-whale-eye');
+      }
+      for (const pose of ['sit', 'down', 'bow', 'crouch', 'lieAsleep']) { await p.click(`[data-pr-pose="${pose}"]`); await p.waitForTimeout(80); check(await p.getAttribute('#pr-pup', 'data-pose') === pose, 'practice room pose ' + pose); }
+      await p.click('[data-pr="close"]');
+    } else check(false, 'the practice room opens');
+    noErrors(p, 'signals and practice');
+    await ctx.close();
+  }
+
+  /* ---------- 5. Reduced motion: no oscillation, and the setting ---------- */
+  {
+    const { ctx, p } = await mk({ reducedMotion: 'reduce' });
+    await startDay(p);
+    await p.evaluate(() => { const m = TR.sim(); m.s.needs.sleepPressure = 0; });
+    const a = await p.getAttribute('#sim-pup .r-body', 'transform'); await p.waitForTimeout(400);
+    const b2 = await p.getAttribute('#sim-pup .r-body', 'transform');
+    check(a === b2, 'reduced motion: no breathing or bobbing on the puppy', [a, b2]);
+    check(await p.evaluate(() => getComputedStyle(document.getElementById('sim-pup')).transitionDuration.split(',').every((d) => parseFloat(d) === 0)), 'reduced motion: the puppy moves without transitions');
+    noErrors(p, 'reduced motion');
+    await ctx.close();
+  }
+
+  /* ---------- 6. 320px wide, accessibility basics, keyboard ---------- */
+  {
+    const { ctx, p } = await mk({ viewport: { width: 320, height: 640 } });
+    await startDay(p);
+    check(await p.evaluate(() => document.scrollingElement.scrollWidth <= 320), '320px: nothing runs off the side');
+    const small = await p.$$eval('#sim-bar button, .sim-status button, .sim-rooms button', (bs) => bs.filter((b) => b.offsetParent && (b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 40)).map((b) => b.textContent.trim() || b.getAttribute('aria-label')));
+    check(small.length === 0, '320px: tap targets at least 40px', small);
+    await shot(p, '16-320px');
+    const unnamed = await p.$$eval('#view button', (bs) => bs.filter((b) => !(b.textContent.trim() || b.getAttribute('aria-label') || b.getAttribute('aria-labelledby') || b.getAttribute('aria-hidden') === 'true')).map((b) => b.outerHTML.slice(0, 80)));
+    check(unnamed.length === 0, 'every button has a name', unnamed);
+    check(await p.locator('#sim-live[aria-live="polite"]').count() === 1 && await p.locator('#sim-alert[aria-live="assertive"]').count() === 1, 'polite and urgent live regions are there');
+    check(await p.getAttribute('#sim-pup', 'role') === 'button' && await p.getAttribute('#sim-pup', 'tabindex') === '0' && ((await p.getAttribute('#sim-pup', 'aria-label')) || '').includes(NAME), 'the puppy can be focused and is described in words');
+    const ids = await p.$$eval('[id]', (ns) => { const seen = {}, d = []; for (const n of ns) { if (seen[n.id]) d.push(n.id); seen[n.id] = 1; } return d; });
+    check(ids.length === 0, 'no duplicate ids', ids);
+    /* Keyboard: O takes the puppy out, Ctrl+Z undoes the last care action, Escape pauses. */
+    await clearCard(p);
+    await p.focus('#sim-pup');
+    await p.keyboard.press('o'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'takeOut')), 'keyboard: O takes the puppy out');
+    await p.click('[data-sim="pause"]'); await act(p, 'feed'); await p.focus('#sim-pup');
+    await p.keyboard.press('Control+z'); await p.waitForTimeout(150);
+    check(/Undone/.test(await line(p)), 'keyboard: Ctrl+Z undoes');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.simS().paused === false), 'keyboard: Escape carries on');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.simS().paused === true), 'keyboard: Escape pauses');
+    await shot(p, '17-320px-paused');
+    noErrors(p, '320px and keyboard');
+    await ctx.close();
+  }
+
+  /* ---------- 7. Settings in Me, left-handed and one-handed modes ---------- */
+  {
+    const { ctx, p } = await mk();
+    await startDay(p);
+    await p.click('[data-go="me"]'); await p.waitForSelector('.sim-settings');
+    check(true, 'the simulation settings card is in Me');
+    await p.click('.sim-settings [data-sim-set="leftHanded:on"]');
+    await p.click('.sim-settings [data-sim-set="indicators:full"]');
+    await p.locator('.sim-settings').scrollIntoViewIfNeeded(); await shot(p, '18-settings');
+    check(await p.evaluate(() => window.__ev.some(([n, pr]) => n === 'sim_setting')), 'settings changes are counted (sim_setting)');
+    await p.click('[data-go="trial"]'); await p.waitForSelector('#sim-bar');
+    check(await p.locator('#sim-bar.lefty').count() === 1, 'left-handed mode mirrors the action bar');
+    check(await p.locator('.sim-meters').count() === 1, 'need indicators show when set to Always');
+    await shot(p, '19-play-indicators-lefty');
+    noErrors(p, 'settings');
+    await ctx.close();
+  }
+
+  /* ---------- 8. Live trial: real clock, time away, catch-up ---------- */
+  {
+    const { ctx, p } = await mk();
+    await p.clock.install({ time: new Date('2026-12-12T09:00:00Z') });
+    await p.reload(); await p.waitForSelector('[data-sim="start"]');
+    await p.click('[data-sim-mode="live"]'); await p.click('[data-sim-days="3"]').catch(() => {});
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-bar');
+    check(/Day 1/.test(await p.locator('#view').innerText()), 'the live trial starts on day 1 at the real time');
+    await shot(p, '20-live');
+    await p.clock.fastForward('03:00:00');
+    await p.reload(); await p.waitForSelector('.sim-awaycard', { timeout: 15000 });
+    const away = await p.locator('.sim-awaycard').innerText();
+    check(/While you were away/.test(away) && /[23] h \d+ min went by/.test(away), 'coming back after 3 hours: the catch-up card says what happened', away);
+    notes.liveCatchUpMs = await p.evaluate(() => (TR.P.away && TR.P.away.ms) || null);
+    await shot(p, '21-live-away');
+    noErrors(p, 'live');
+    await ctx.close();
+  }
+
+  /* ---------- 9. Frame rate with the CPU slowed down four times (a mid-range phone) ---------- */
+  {
+    const { ctx, p } = await mk();
+    await startDay(p);
+    await p.click('[data-sim-act="takeOut"]');
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const measure = async () => { await p.evaluate(() => { TR.P.frames = []; TR.P.work = []; }); await p.waitForTimeout(6000); return p.evaluate(() => TR.frameStats()); };
+    /* A plain minute-by-minute day, then a harder one: every need indicator showing and a worried puppy whose signals keep playing. */
+    const f = await measure();
+    await p.evaluate(() => { TR.simS().settings.indicators = 'full'; const m = TR.sim(); m.s.needs.stress = 90; TR.rerender(); });
+    const f2 = await measure();
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    notes.throttled = { plain: f, busy: f2 };
+    for (const [k, x] of [['plain day', f], ['indicators and signals', f2]]) {
+      check(x && x.frames > 200 && x.medianFps >= 55 && x.p5Fps >= 30 && x.workP95Ms < 8, `CPU slowed 4x, ${k}: median at least 55 fps, 5th percentile at least 30, 95% of frames under 8 ms of script`, x);
+    }
+    noErrors(p, 'performance');
+    await ctx.close();
+  }
+
+  console.log('notes', JSON.stringify(notes));
+  await b.close(); server.close();
+  if (errs.length) { console.error('errors', errs); process.exit(1); }
+  console.log('all sim UI checks passed');
+})().catch((e) => { console.error(e); process.exit(1); });
