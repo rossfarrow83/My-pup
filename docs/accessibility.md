@@ -130,8 +130,6 @@ listed below. N/A: nothing in the product it applies to.
 - **Headings.** The Road, Me and Local start with an `h1`; the other screens start with an `h2` (focus goes to it
   when the screen opens). On the Puppy tab the puppy's name (`h3`) comes before the trial heading. Not a failure, but
   one `h1` per screen would be easier to move around by heading.
-- **Mixed English in labels.** The puppy room's tray buttons have "feed", "play" and "training" in English inside
-  their names in every language (`puppy/room.js`). For the translation work.
 - **New wording is English only**: `content/en/strings-a11y.json` (No time limit, Next moment, seconds left, Support
   and reporting) is listed as not translated yet in `tests/structure.js` and `tests/cy.js`.
 - **Videos.** None are published; each one needs a captions track (and episodes a transcript) before it is added.
