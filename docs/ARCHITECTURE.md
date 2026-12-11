@@ -70,13 +70,14 @@ The aim of the layout is that several large features can be built at the same ti
 | `me.js`, `skills.js`, `badges.js`, `share.js`, `daily.js`, `progress.js` | The Me tab, the skill board, badges, the share card, Today's puppy minute, progress checks and their toasts. |
 | `language.js` | The language picker in Me, shown only when more than one locale is switched on. |
 | `account.js` | The account card and wiring to `TRCloud` (`js/cloud.js`). |
+| `payments/` | Behind the `payments` flag (off: nothing loads or changes). `access.js` (free, safety and pass lists from `access.json`), `entitlements.js` (passes on the device, `trialrun.pay.v1`), `prices.js` (prices per market and the web price test), `store.js` (RevenueCat in the native apps, `storeBuild()`), `web.js` (the payments Worker: Stripe Checkout, codes, claims), `paywall.js` (the paywall, locks, the pass card in Me). See `docs/payments.md`. |
 
 Modules import each other directly (`import { S } from "../core/state.js"`). Circular imports are allowed and used: every cross-module use is inside a function, so it runs after all modules have loaded. Never read another module's data at the top level of your module. Use `onContent`, `onBoot` or `whenStrings` for that. Imported bindings are read-only: to replace a value another module owns, call its setter (`setS`, `setLocalFrom`...).
 
 `www/css/`:
 - `brand.css` is generated; do not edit it.
 - `base.css` holds the fonts, layout, cards, buttons and forms.
-- The rest go one per area: `trial.css`, `road.css`, `learn.css`, `me.css`, `listen.css`, `local.css`.
+- The rest go one per area: `trial.css`, `road.css`, `learn.css`, `me.css`, `listen.css`, `local.css`, `payments.css`.
 
 `www/content/<locale>/`:
 - One JSON file per content type, each `{ type, version, about, items: [...] }`.

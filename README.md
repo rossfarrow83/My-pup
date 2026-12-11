@@ -23,6 +23,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `www/data/local-links.json`, `www/data/partners.json` | Official local registers and directories per place, and approved partners (ships empty) |
 | `tests/local.js` | Local help, partners and puppy prep circles (meet-ups) with a stand-in accounts service |
 | `supabase/migrations/0002_community.sql`, `supabase/tests/` | The meet-up tables and rules, and a script that checks them on a local PostgreSQL |
+| `www/js/app/features/payments/`, `www/content/en/access.json`, `prices.json`, `worker/payments/`, `supabase/migrations/0003_entitlements.sql` | Payments and the free tier, behind the `payments` flag (off): see `docs/payments.md` |
 
 ## Run it on your computer
 
@@ -92,7 +93,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
@@ -241,6 +242,12 @@ Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why 
 - never breeders or puppy sellers.
 
 **No breeders or puppy sellers as partners**, ever, and the app drops any entry that looks like one. Two reasons. Welfare: the app teaches people to check sellers for themselves (see the mother, never pay first, walk away from warning signs), and a listing from us would look like a shortcut past those checks. Conflict of interest: if we were paid when someone bought a puppy, we would gain from more puppies being sold, faster, which works against a course whose job is to help people decide carefully, including deciding not to get a dog yet.
+
+## Payments and the free tier
+
+Off by default (`flags.payments` in `www/config.js`); with it off nothing changes. When on, the breed matcher (stop 1), the quick trial and the first three lessons are free, and two one-off passes unlock the rest: **Learner** (one person, £15) and **Household** (up to 4 people, £25), pay once, no subscription. Safety content is never locked: when to phone the vet, poisons, the rules where you live and the dodgy-advert check stay free. The certificate needs a pass.
+
+The website sells through Stripe Checkout via a Cloudflare Worker (`worker/payments/`); the iOS and Android apps sell through the App Store and Google Play with RevenueCat, and never show web prices, Stripe or a code box. Passes are shared between web and apps through the account. Set-up, prices per market, the store product steps and what needs a lawyer or accountant: `docs/payments.md`. Tests: `node tests/payments.js` and, in `worker/payments`, `npx vitest run`.
 
 ## Saved progress
 

@@ -21,9 +21,11 @@ Supabase library in `www/vendor/supabase.js`.
 | `meetup_attendees` (0002) | Who is going, with their first name only | Fellow attendees see first names only, through `list_meetups()`. Each person can read their own rows |
 | `reports` (0002) | Reports about a meet-up or a person: reason, optional note, status | Nobody through the app. The moderator reads them in the dashboard |
 | `blocks` (0002) | People someone has blocked | Only the person who blocked |
+| `entitlements` (0003) | Passes: which pass (Learner or Household), where it was bought (Stripe, App Store, Google Play, partner, admin), the payment or store reference, market, price-test variant, granted and revoked dates. No card details | Only that person can read their own rows. **Nobody can write from the app**: only the payments Worker, with the service role key |
+| `payment_events` (0003) | Ids of Stripe and RevenueCat webhook events already handled, so a repeat changes nothing | Nobody through the app |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
-policies in `migrations/0001_init.sql` and `migrations/0002_community.sql` allow.
+policies in `migrations/0001_init.sql`, `migrations/0002_community.sql` and `migrations/0003_entitlements.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -157,6 +159,17 @@ and ideally email people a warning a month before.
 Reports keep their text but lose the link to the meet-up. Agree how long to keep reports with whoever does
 safeguarding before adding a line for them; the migration has a suggested line, commented out.
 
+## 8. Payments: passes (0003)
+
+Run `supabase/migrations/0003_entitlements.sql` in the SQL editor, after 0001 and 0002, when you set up
+payments (see `docs/payments.md` and `worker/payments/README.md`). It adds `entitlements` and
+`payment_events`, and `household_pass_for_me()`, which says whether someone is covered by a Household pass
+held by them or by a member of their household (the holder and the first 3 others to join).
+
+The browser can only **read its own** passes. Inserts, updates and deletes are refused for everyone except the
+`service_role`, which only the payments Worker holds, as a Cloudflare secret. Never put the service role key in
+`www/config.js` or anywhere in the app.
+
 ## Testing the rules on your own computer
 
 `supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles
@@ -169,7 +182,10 @@ PostgreSQL 15 or later and a superuser, and it creates and drops a database call
 PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 ```
 
-It ends with "All community RLS checks passed." Never point it at a real project.
+It ends with "All community RLS checks passed." and then runs `0003_entitlements.sql` and
+`supabase/tests/entitlements_check.sql` (21 checks: people read only their own passes, cannot write any,
+one pass per payment, the Household pass covers at most 4), ending with "All entitlement RLS checks passed."
+Never point it at a real project.
 
 ## Before you switch meet-ups on
 
