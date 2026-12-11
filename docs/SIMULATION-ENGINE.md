@@ -7,7 +7,7 @@ The engine behind the realistic trial. The design is in `docs/simulation-spec.md
 - **Tests:** `tests/sim/*.test.mjs`. Run them with `node --test tests/sim/*.test.mjs`. They need Node 18 or later and nothing else.
 - **Playground:** `tools/sim-playground.html`. Serve the repository root (for example `npx serve .`) and open `/tools/sim-playground.html`. It runs a day with a policy and prints the log, or runs a whole quick trial and prints the score. It is a tuning aid, not part of the app.
 
-Nothing in the app imports the engine yet. The integration checklist at the end lists what to change.
+The app's screens for it are in `www/js/app/features/simui/`, behind the `sim2` flag. See "The app screens" near the end.
 
 ## What it does
 
@@ -53,7 +53,10 @@ sim.act({ type: "takeOut", together: true });          // a player command -> { 
 const view = sim.getView();                            // plain object for the UI (below)
 const saved = sim.serialize();                         // plain JSON, exact resume
 const again = deserialize(saved, { data });
+const alt = replayFrom(dayStartSave, inputs, untilT, { words }); // What if?: replay recorded inputs from a snapshot
 ```
+
+`createSim`, `deserialize` and `replayFrom` take `words(key, vars)` for the engine's own lines (the app passes `t()` from `core/i18n.js`). Without it, the bundled English copy of `strings-sim.json` is used.
 
 ### `createSim(opts)`
 
@@ -149,7 +152,7 @@ The full list, with the default for every parameter, is `ACTIONS` in `actions.js
 - **Puppy log.** "Minutes since the last wee" and so on: what a real owner would know. Show it as minutes or hours, not as needs.
 - **Rooms.** `puppy.room` and `player.room` are room ids from `rooms.json`. Each room lists its doors, toilet spots and objects. The existing `puppy/room.js` scene can draw one room at a time, with the puppy in it when `puppy.room === player.room`.
 - **Cards.** When `decision` is not null, show it. In quick and key-day modes, `step()` has already stopped. Answer with `act({ type: "decide", option })`. "Phone the vet" is always one of the options on a health card, and `phoneVet` is always in `actions`.
-- **Wording.** Labels, captions, card text and lines are English in the data files (and a few change lines in `actions.js`; see the checklist). The UI should not build sentences from the view's ids.
+- **Wording.** Change lines and descriptions come from `strings-sim.json`. Labels, captions and card text are still English in the data files. The UI should not build sentences from the view's ids.
 
 ### A frame loop
 
@@ -249,50 +252,47 @@ SIM_SEEDS=20 node --test tests/sim/*.test.mjs    # quick local run
 
 Each property test prints a `# name {json}` line with its measured numbers.
 
-## Integration checklist (after the restructure)
+## The app screens (`features/simui/`, flag `sim2`)
 
-The engine is behind a new flag and replaces the hour-by-hour trial only when the flag is on. The off path stays exactly as it is.
+The engine is wired into the app behind the `sim2` flag (off by default, in `core/flags.js` and `www/config.js`). With the flag off nothing changes. With it on, the Puppy tab's trial view becomes the simulation for new trials. A trial that was already running in `S.trial` finishes in the old view. A person who chose a kitten (`cats` flag) keeps the kitten trial.
 
-1. **Flag.** Add `sim2: false, // the realistic minute-by-minute puppy simulation` to `DEFAULTS` in `core/flags.js`, and the same under `flags` in `www/config.js`.
-2. **Module slot.** Add a `/* sim */` heading in `main.js`. Under it, add one import line per engine module, as the payments slot does, because `tests/structure.js` checks that every module in `www/js/app` is imported from `main.js`. The lines look like `import * as simEngine from "./features/sim/engine.js"; M.simEngine = simEngine;`, for each file in `features/sim/`, including `index.js` and `defaults.generated.js`. Then add a thin UI module, for example `features/trial/sim-view.js`, in the same slot. The engine itself registers nothing and touches no DOM. `features/sim/package.json` (`{"type":"module"}`) is only there so Node runs the tests. Browsers ignore it, and it is not in the offline list.
-3. **Content.**
-   - The engine can load its data itself, with `loadSimData()` or the bundled copy.
-   - To use the app's per-locale fallback instead, register `onContent("sim/<name>", ...)` for each name in `DATA_FILES` and pass the collected object to `createSim({ data })`. `core/content.js` fetches `content/<locale>/sim/<name>.json` unchanged.
-   - `scripts/build-single.mjs` only inlines `content/en/*.json` (not subfolders). In the single file, rely on the bundled `defaults.generated.js`, which esbuild includes. It adds about 145 KB unminified.
-4. **Content review.** `scripts/content-review.mjs` and `tests/structure.js` read only the top level of `content/en/`, so the sim files are not in the review packs yet. When they are, add the `sim/` files to `features/review-plan.js`:
-   - `ages`, `needs`, `learning`, `behaviours`, `bodylang`, `events` and `hazards` go to a vet and a behaviourist, and block launch;
-   - `rooms`, `world` and `schedule` labels go to a native speaker;
-   - `tuning`, `scoring` and `difficulty` are game settings, like `prices.json`.
+| Module | What it does |
+|---|---|
+| `store.js` | `S.sim`: the engine save, the day-start snapshot (rewind, What if?, failed-save fallback), the plan, settings and counts. Starts quick and live trials, runs skips (`nextKeyDay`), "Finish the day on your plan" (`runPolicy` with `planPolicy`), live catch-up, undo (5 s), rewind (1 hour back, Gentle), What if? (`replayFrom` the day start with one decision swapped) and scoring (`scoreTrial`, then fills the old `S.trial`, `S.best` and `S.road.trialDone` so the Road, badges and certificate keep working). Saves every 2 s and on pause, `visibilitychange` and `pagehide`, and checks the save landed. |
+| `rig.js` | The puppy as an SVG rig: poses blended with transforms only; layered signals (yawn, lip lick, blink, head and body turn, whale eye, tucked tail, paw lift, crouch, freeze, growl, play bow, loose wiggle, nose down, circling); breathing, wag, leg swing and bob. Reduced motion: instant changes, no cycles, signals held twice as long. The root carries `data-pose` and `data-signals` (what is showing now). |
+| `scene.js` | Kitchen, living room, hall, garden and (at night) bedroom: objects as buttons (bed, bowls, bin, doors, gate, radio, mat, chew, ball, chewable items), hazards with their fix, rain, night, visitors, noise captions, the rooms bar. |
+| `play.js` | The play screen and the `requestAnimationFrame` loop: 1 simulated minute a second at Normal pace (0.5 Slow, 2 Fast), 8 a second through naps and time away, 30 through quiet nights; it stops for cards, training, walks, pauses and the session question. After every action, a line says what changed and why, with small habit chips and a lesson link. Lure training with Yes! timing feedback (scaled by timing help and the measured screen delay); walks on the lead (six moments); toilet moments that wait for Yes!/Reward. |
+| `controls.js` | Every gesture is also a button and a key. Long-press the puppy (hold time in settings) to carry, with snapping drop targets; tap to describe (over the room, no layout shift); double-tap to pat; slow move to stroke; flick the ball to throw, back and forth to tug; drag the treat up or down to lure a sit or down; drag bar items (bowl, chew, ball, treat) into the room. Keys: O out, S stroke, T throw, G tug, D drop it, L train, R reward, V vet, P focus the puppy, Space Yes!, arrows lure, Esc pause, Ctrl+Z undo, F/A on walks. |
+| `hints.js` | Just-in-time coaching on the first key day, one step at a time, and help when stuck (an urgent need ignored, long idle, drops on nothing, late marks): look, then a hint, then "Show me". Hints setting: off, some, lots. |
+| `debrief.js` | End of day: the timeline strip and list (routine counted on one line), "Why?" chains for accidents and upsets, three things that went well and one to try (with lessons), habit changes, costs, What if? for each decision; then the planner (six choices used in the skip), the skip summary, the next key day, and the result. |
+| `practice.js` | A room where nothing counts: the signal gallery (with slow motion), poses, a timing trainer that measures screen delay (saved as `latencyMs`, at most 120 ms), and the gesture table. |
+| `settings.js` | Difficulty (Gentle, Realistic; Real-life live is the live mode), indicators (auto, always, hints only, off), hints, pace, motion, hold time, timing help, describe, captions, vibration, left-handed, one-handed, pause when I leave, simpler screen. Shown in play and in Me. Settings never change a grade. |
+| `feedback.js` | Live regions (polite and urgent), haptics (`@capacitor/haptics` on native, `navigator.vibrate` on the web, only when switched on), reduced motion, telemetry. |
+| `view.js` | Registers the trial view, clicks, keys and the Me card; mounts the loop after each render; sends the day's telemetry. |
 
-   `sources.json` items already have `title` and `url`, and every item's `seen` is `false` until someone opens the page.
-5. **Offline list.** Run `npm run sw`. `tests/structure.js` currently fails, as expected, because the new files are not yet in `sw.js` and the sim modules are not yet imported from `main.js`. Steps 2 and 5 fix both.
-6. **What it replaces.** Each existing piece keeps working while the flag is off.
+**Numbers.** Every UI number is in `tuning.json` item `ui` (GA): speeds, session lengths, hold and drag thresholds, undo window, lure and walk timings, the hint ladder.
 
-   | Existing code | Replaced by, when `sim2` is on |
-   |---|---|
-   | `features/trial/quick.js`: `tick()`, `act(kind)`, `accident`, `chew`, `isNight`, `isNapping`, the five meters `m.food`/`toilet`/`play`/`company`/`rest`, `syncTimer`, `trialTotals` | `sim.step()` driven by a frame loop at the Pace setting, `sim.act({ type })`, the model's own accidents and chewing, `getView().clock`, `getView().indicators`, `scoreTrial()` |
-   | `features/trial/events.js`: `EVENTS`, `chooseEvent`, `nightOpts`, the `evdone` action | Cards from `events.json` through `sim.cardView()` and `act({ type: "decide" })`. Night cards come from the model's night wakings. Grades come from the rubric |
-   | `features/trial/live.js`: `MOMENTS`, `liveBuild`, `liveAdvance`, `liveMiss`, `liveRespond`, `liveDaySum` | `momentsForDay()` (the editable routine plan), `liveCatchUp()` on resume, `sceneSummary()` for the day summary. Reminders (`features/trial/reminders.js`) keep scheduling from the planned moments, plus the model's night wakings |
-   | `features/trial/view.js`: `metersHtml`, `ledgerHtml`, `liveMood`, `updateLive`, `vTrial` | Draw from `getView()`: the pose, the signals and the indicator level. The ledger comes from `sim.s.ledger` |
-   | `features/trial/live-view.js`: diary and today lists | The day's log events, `sceneSummary()` and the planned moments |
-   | `features/puppy/room.js` (`sceneHtml`, `dogPlace`, `homePose`, the drag tray) and `features/puppy/drawing.js` (`puppy`, `dogBody`) | Keep the drawing. Map `puppy.pose` and `puppy.layers` onto `dogBody` variants, and map `world` (doors, mat, bowls, items, hazards) onto the scene. The tray's drag targets become `act` commands |
-   | `features/puppy/growth.js` (`pupWeeks`, `ageText`) | Unchanged. In the trial, show `getView().clock.ageWeeks` |
-   | `features/progress.js` `bestFromTrial`, `features/skills.js` trial evidence | Use the spec 9.2 evidence from `scoreTrial()` and the day records, for example an outdoor preference at least the carer's, or meals on time on one key day. Add new skill sources with `registerSkillSource`. Keep the old `S.best` fields filled from the sim totals (accidents, toilet trips, meals) so existing badges still work |
-   | `features/certificate.js` trial lines | `scoreTrial().lines` (plain sentences from `scoring.json` `lines`) |
+**Wording.** `content/en/strings-sim.json`, loaded with `addStrings("sim")`. The engine's own lines (`sim.line.*`, `sim.ledger.*`, `sim.note.*`, `sim.describe.*`, `sim.meter.*`) go through the app's `t()`; in Node the engine uses the bundled English copy (`words.js`). The UI's keys are `sim.ui.*` and `sim.reason.*`. Card titles, options and "why" texts are still in `events.json`.
 
-7. **Saves** (`core/state.js`, under the existing `trialrun.v1` key):
-   - Add `sim: null` at the end of `DEF()`. A running sim trial is stored as `S.sim = { save: sim.serialize(), plan, keyDay, snapshots: [...] }`, with up to three rolling snapshots (spec 8.6).
-   - In `migrate()`, keep `S.sim` only if `S.sim.save.format === "trialrun-sim"`, and run `migrateSimState` inside a `try`. On failure, set `S.sim = null` and leave `S.trial` untouched, so the old trial still works.
-   - Old quick trials in `S.trial` stay as they are. A trial that was running when the flag was turned on finishes in the old engine. New trials use the sim.
-   - `S.trial.status` and `S.road.trialDone` keep their meaning, so the Road and badges do not change.
-8. **Payments gates.** In `content/en/access.json`, `trial` (the quick trial) is free and `live` needs a pass. The sim quick trial should use the same `trial` gate, and sim live mode should use `live`. No new gate is needed.
-9. **Pause and resume.** Save `sim.serialize()` every simulated minute and on `visibilitychange` and `pagehide`. Quick and key-day modes pause on cards and when leaving the app. Live mode never pauses.
-10. **Telemetry.** Pass the objects from `sessionStart`, `sceneSummary`, `accidentEvents`, `decisionEvents` and `vetCallEvents` to the existing `track()` when telemetry is on. They hold simulated time and short ids only.
-11. **Wording.**
-   - The data files hold English labels and lines.
-   - `actions.js` builds a few change lines in English ("Stress down a little: ..."), and so does `describe()` in `bodylang.js`. Move these to `strings-sim.json` through `addStrings("sim")` before translation.
-   - For other locales, translate `content/<locale>/sim/*.json` item by item. Numbers fall back to English by id.
-12. **Accessibility.** `describe` gives a one-line description of the puppy for screen readers. The indicator level can always be raised in settings, and it never changes scores.
+**Quick trial (key days and skips).** `startSimTrial({ mode: "quick" })` makes key day 1 (8 weeks). Each key day is played live from 07:00 (or finished on the plan), then the debrief, the planner, `nextKeyDay(sim, plan)` (the plan runs minute by minute to the next key day: 10, then 13 weeks) and the skip summary. After key day 3, `scoreTrial` and the result.
+
+**Live trial.** `startSimTrial({ mode: "live", days })` starts at the real time of day. The clock follows the real clock; on return, `liveCatchUp` runs the missed minutes on the plan (with the moments the person answered) and a card says what happened. Today's moments show under the play area with "Do it now" during their window. Live never pauses for cards.
+
+**Saves.** `S.sim` holds the engine save (about 30 to 40 KB after a key day) and the day-start snapshot (about 7 KB). `migrate()` keeps a sim trial only if its save reads; otherwise it goes back to the day-start snapshot, and failing that the sim trial is dropped and `S.trial` carries on. Accounts upload the whole of `S`, so the sim save goes with it.
+
+**Payments.** Unchanged gates: the live choice and its start button carry `data-mode="live"` (the `live` gate); the quick trial uses the free `trial` gate.
+
+**Telemetry** (no names, free text or wall-clock times): `sim_session_start`, `sim_session_end`, `sim_scene_summary`, `sim_scene_extra`, `sim_accident`, `sim_decision`, `sim_vet_call`, `sim_mark`, `sim_hint`, `sim_debrief`, `sim_setting`, `sim_perf`.
+
+**Tests.** `tests/sim-ui.js` (Playwright, sim2 on; port 5211 or `SIM_UI_PORT`; screenshots to `tests/shots/sim/` or `SIM_SHOTS`), in CI after the engine's node tests.
+
+### Still to do
+
+- **Old trial code.** With `sim2` on, new trials no longer use `features/trial/quick.js`, `events.js`, `live.js`, `view.js` and `live-view.js`, but they stay for the flag-off path and for trials already running. Remove them once `sim2` is the default.
+- **Reminders.** `features/trial/reminders.js` still schedules from the old live moments. For sim live mode it should schedule from `momentsForDay()` and the model's night wakings.
+- **Skills board evidence (spec 9.2).** The result fills the old `S.best` fields, so existing badges work, but the new evidence (outdoor preference, meals on time, calm nights) is not yet a skill source.
+- **Wording still in data files.** Card text, options and "why" lines in `events.json`, labels in `rooms.json` and `bodylang.json` captions: translate them item by item in `content/<locale>/sim/`.
+- **The single-file build** inlines top-level content only; the sim uses the bundled `defaults.generated.js` there.
 
 ## Changes from the spec, and what is not built yet
 
@@ -316,6 +316,6 @@ Not built yet:
 
 - **The groomer milestone.** Handling tolerance is modelled, but there is no groomer card.
 - **The fireworks-season chapter.** Sound practice and noise sensitivity exist, but there is no fireworks night event.
-- **The UI.** Drawing, gestures, the planner screen, the debrief and "What if?" belong to the app. The engine provides what they need: `getView`, `replay` and the summaries.
-- **Rewind in Gentle.** `canRewind()` and the daily count are in place, but snapshot keeping is left to the UI.
-- **Telemetry for hints, marks, debrief, settings and performance** (`sim_hint`, `sim_mark`, `sim_debrief`, `sim_setting`, `sim_perf`). These are UI events.
+- **Sound.** Noises are captioned, not played.
+- **Gamepad.** Keyboard, touch, mouse and screen readers are covered; gamepads are not.
+- **Native notifications for sim live mode** (see Still to do).
