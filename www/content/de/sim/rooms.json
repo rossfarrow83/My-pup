@@ -1,0 +1,222 @@
+{
+  "type": "sim-rooms",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "doors": [
+    {
+      "id": "kitchenLiving",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Küchentür"
+    },
+    {
+      "id": "livingHall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Wohnzimmertür"
+    },
+    {
+      "id": "gardenDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gartentür"
+    },
+    {
+      "id": "stairsGate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Treppengitter"
+    }
+  ],
+  "spots": [
+    {
+      "id": "garden_grass",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "der Rasen"
+    },
+    {
+      "id": "garden_patio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "die Terrasse"
+    },
+    {
+      "id": "kitchen_floor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "der Küchenboden"
+    },
+    {
+      "id": "living_rug",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "der Wohnzimmerteppich"
+    },
+    {
+      "id": "behind_sofa",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "hinter dem Sofa"
+    },
+    {
+      "id": "hall_mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "die Fußmatte im Flur"
+    },
+    {
+      "id": "bedroom_floor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "der Schlafzimmerboden"
+    },
+    {
+      "id": "outAndAbout",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "draußen, unterwegs mit dir"
+    }
+  ],
+  "objects": [
+    {
+      "id": "foodBowl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Futternapf"
+    },
+    {
+      "id": "waterBowl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Wassernapf"
+    },
+    {
+      "id": "bin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mülleimer"
+    },
+    {
+      "id": "crate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Box"
+    },
+    {
+      "id": "bed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Körbchen"
+    },
+    {
+      "id": "mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Decke"
+    },
+    {
+      "id": "chewToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kauspielzeug"
+    },
+    {
+      "id": "tugToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Zerrspielzeug"
+    },
+    {
+      "id": "puzzleFeeder",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Futterspielzeug"
+    },
+    {
+      "id": "shoes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Schuhe"
+    },
+    {
+      "id": "cushion",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kissen"
+    },
+    {
+      "id": "remote",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Fernbedienung"
+    },
+    {
+      "id": "radio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Radio"
+    }
+  ],
+  "items": [
+    {
+      "id": "kitchen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Küche"
+    },
+    {
+      "id": "living",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Wohnzimmer"
+    },
+    {
+      "id": "hall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Flur"
+    },
+    {
+      "id": "garden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Garten"
+    },
+    {
+      "id": "bedroom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "dein Schlafzimmer"
+    }
+  ]
+}

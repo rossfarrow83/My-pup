@@ -5,7 +5,7 @@
    main.js starts loading the content and this at the same time, and boots once both are ready, so every simulation
    module has registered its views, clicks and hooks before the first render, as if it had been imported up front.
    If the modules cannot be loaded (offline before they were cached), the app carries on with the old trial. */
-import { addStrings } from "../../core/content.js";
+import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
 import { catMode } from "../cats/species.js";
@@ -15,8 +15,10 @@ export const SIM_WANTED = flag("sim2") === true && !catMode;
 if (SIM_WANTED) addStrings("sim");
 
 export let simLoadedOk = false;
-export const simLoaded = !SIM_WANTED ? Promise.resolve(false) : import("./all.js").then((m) => {
+export const simLoaded = !SIM_WANTED ? Promise.resolve(false) : import("./all.js").then(async (m) => {
   exposeDebug(m.MODULES);
+  /* the simulation's own wording in the current language (English if it cannot be loaded) */
+  await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Trial Run: the simulation's wording stays in English", e));
   simLoadedOk = true;
   return true;
 }, (e) => {

@@ -11,14 +11,24 @@ import { S, save } from "../../core/state.js";
 import { ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
-  DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
-  carerBaseline, playedDays, replayFrom, runPolicy, scoreTrial, simEvidence, snapshotLearning, startQuickTrial
+  DEFAULT_PLAN, SIM_DATA, SIM_TEXT_FILES, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
+  carerBaseline, localiseSimData, playedDays, replayFrom, runPolicy, scoreTrial, simDefaultData, simEvidence, snapshotLearning, startQuickTrial, useSimData
 } from "../sim/index.js";
 
 /* Engine wording goes through the app's t(), so a translated strings-sim.json is used when there is one. */
 export const simWords = (key, vars) => t(key, vars);
 let DATA = null;
-export const simData = () => DATA || (DATA = prepareData(SIM_DATA));
+export const simData = () => DATA || (DATA = prepareData(simDefaultData()));
+/* The simulation's own wording (card titles, options, hazards, rooms...) in the current language: the files in
+   content/<locale>/sim/ laid over the bundled English (features/sim/data.js, localiseSimData). load.js calls this once,
+   before the app starts; a file that cannot be fetched stays English. The single-file build is English only. */
+export async function loadSimText(locale) {
+  if (!locale || locale === "en" || window.TR_CONTENT) return;
+  const parts = await Promise.all(SIM_TEXT_FILES.map((f) => fetch(`content/${locale}/sim/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  const text = {};
+  SIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = parts[i]; });
+  if (Object.keys(text).length) { useSimData(localiseSimData(SIM_DATA, text)); DATA = null; }
+}
 /* Interface numbers (tuning.json item "ui", tagged GA). */
 export const UI = () => simData().T.ui;
 

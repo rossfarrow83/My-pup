@@ -1,0 +1,233 @@
+{
+  "type": "sim-bodylang",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "ladderRules": {
+    "id": "ladderRules",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "snapCutawayText": "Fe gnodd. Chafodd neb ei anafu y tro hwn."
+  },
+  "signals": [
+    {
+      "id": "yawnNotTired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn dylyfu gên, er nad yw wedi blino"
+    },
+    {
+      "id": "lipLick",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn llyfu ei weflau"
+    },
+    {
+      "id": "blink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn amrantu llawer"
+    },
+    {
+      "id": "headTurn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn troi ei ben i ffwrdd"
+    },
+    {
+      "id": "bodyTurn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn troi ei gorff i ffwrdd"
+    },
+    {
+      "id": "crouchEarsBack",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn cyrcydu gyda’i glustiau’n ôl"
+    },
+    {
+      "id": "pawLift",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn codi pawen"
+    },
+    {
+      "id": "tailTucked",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn rhoi ei gynffon rhwng ei goesau"
+    },
+    {
+      "id": "whaleEye",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn dangos gwyn ei lygaid"
+    },
+    {
+      "id": "stiffen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn mynd yn stiff ac yn llonydd"
+    },
+    {
+      "id": "growl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn chwyrnu"
+    },
+    {
+      "id": "airSnap",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn cnoi’r awyr, i ffwrdd oddi wrth bawb"
+    },
+    {
+      "id": "yawnTired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "dylyfu gên mawr cysglyd"
+    },
+    {
+      "id": "slowBlink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "amrantu araf a thrwm"
+    },
+    {
+      "id": "noseDown",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "trwyn i lawr, yn ffroeni’r llawr"
+    },
+    {
+      "id": "restless",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn crwydro’n aflonydd"
+    },
+    {
+      "id": "circling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn troi mewn cylchoedd"
+    },
+    {
+      "id": "atDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn aros wrth ddrws yr ardd"
+    },
+    {
+      "id": "whineSoft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "cwynfan tawel"
+    },
+    {
+      "id": "crying",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn crio"
+    },
+    {
+      "id": "looseWiggle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn llac ac yn sigledig"
+    },
+    {
+      "id": "playBow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "ymgrymu i chwarae: y blaen i lawr, y cefn i fyny"
+    },
+    {
+      "id": "grabbing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "llygaid mawr, yn cydio mewn dwylo a llewys"
+    },
+    {
+      "id": "jumpingUp",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn neidio i fyny"
+    },
+    {
+      "id": "quietOffColour",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "yn dawel a ddim yn hollol ei hun"
+    }
+  ],
+  "bubbles": [
+    {
+      "id": "toilet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Tŷ bach!"
+    },
+    {
+      "id": "tired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Wedi blino"
+    },
+    {
+      "id": "tooMuch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Gormod!"
+    },
+    {
+      "id": "hungry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Llwglyd"
+    },
+    {
+      "id": "lonely",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Ble rydych chi?"
+    },
+    {
+      "id": "bored",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Wedi diflasu"
+    }
+  ],
+  "items": []
+}

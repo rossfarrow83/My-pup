@@ -60,9 +60,12 @@ function savedLocale() {
   try { const d = JSON.parse(localStorage.getItem("trialrun.v1") || "null"); return d && typeof d.locale === "string" ? d.locale : ""; } catch (e) { return ""; }
 }
 
+/* The locale the content is loaded in: the saved choice, else the browser's language if offered, else English. */
+export const contentLocale = () => chooseLocale(savedLocale(), FLAGS.locales);
+
 export async function loadContent() {
   const inline = window.TR_CONTENT || null;
-  const locale = chooseLocale(savedLocale(), FLAGS.locales);
+  const locale = contentLocale();
   const getJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const get = (loc, name) => (inline ? Promise.resolve((inline[loc] && inline[loc][name]) || null) : getJson(`content/${loc}/${name}.json`));
   const names = [...new Set(["meta", "strings"].concat(STRING_FILES, NEEDS.map((n) => n.name)))];

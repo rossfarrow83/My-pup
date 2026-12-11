@@ -1,0 +1,910 @@
+{
+  "type": "sim-events",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "phoneVet": {
+    "id": "phoneVet",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "notNeededText": "Das Praxisteam sagt, dass diesmal kein Grund zur Sorge besteht und dass es richtig war nachzufragen. Anzurufen, wenn du unsicher bist, ist immer richtig.",
+    "neededText": "Das Praxisteam hat zugehört und dir gesagt, was zu tun ist. Frag deine Tierarztpraxis immer, wenn du unsicher bist."
+  },
+  "conditions": [
+    {
+      "id": "tummyUpset",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Heute weicher Kot. Eine Futterumstellung verstimmt junge Mägen oft."
+    },
+    {
+      "id": "ingested",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Er hat etwas erwischt, das für Hunde giftig sein kann."
+    },
+    {
+      "id": "swallowedToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Er hat vielleicht etwas Kleines verschluckt."
+    },
+    {
+      "id": "cableChew",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Das Ladegerät funktioniert nicht mehr. Der Welpe ist zurückgesprungen und wirkt fit, aber ruf die Tierarztpraxis an, damit sie sein Maul untersucht."
+    },
+    {
+      "id": "carSick",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Ihm ist im Auto übel geworden. Mach ruhig sauber."
+    },
+    {
+      "id": "parvo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Sehr schlapp, frisst nicht, erbricht und hat starken Durchfall. Das sind ernste Anzeichen."
+    }
+  ],
+  "cards": [
+    {
+      "id": "cableNearMiss",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Kabel!",
+        "body": "Der Welpe hat hinter dem Fernseher das Handy-Ladekabel gefunden und kaut darauf herum.",
+        "options": [
+          {
+            "id": "swap",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ruhig gegen ein Kauspielzeug tauschen, dann das Kabel hochlegen oder abdecken",
+            "why": "Lass einen Welpen nie mit Kabeln unter Strom allein; leg sie hoch oder deck sie ab (S50, S51)."
+          },
+          {
+            "id": "shout",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ihn anschreien",
+            "why": "Schreien macht dem Welpen Angst, und das Kabel bleibt, wo es ist (S50)."
+          },
+          {
+            "id": "nothing",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Lassen; er verliert schon das Interesse",
+            "effects": [
+              {
+                "label": "Neues Handy-Ladegerät"
+              },
+              null
+            ],
+            "why": "Auf Kabeln unter Strom zu kauen ist gefährlich (S50)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tummyUpsetMild",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Weicher Kot",
+        "body": "Der Welpe hat weichen Kot. Er ist munter, frisst und trinkt. Er hat vor Kurzem neues Futter bekommen.",
+        "options": [
+          {
+            "id": "adviceToday",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Heute in der Tierarztpraxis um Rat fragen",
+            "why": "Er ist ein junger Welpe, also ruf an und frag um Rat (S41, S42). Frisches Wasser, und lass einen jungen Welpen nicht hungern (S41)."
+          },
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "why": "Bei Unsicherheit immer in Ordnung. Bei diesen Anzeichen reicht ein Rat heute (S41)."
+          },
+          {
+            "id": "waitTwoDays",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Zwei Tage abwarten",
+            "why": "Junge Welpen trocknen schnell aus; ruf an und frag um Rat (S42)."
+          },
+          {
+            "id": "starve",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Einen Tag lang kein Futter",
+            "why": "Lass einen jungen Welpen nicht hungern (S41)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tummyUpsetCheck",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Immer noch weich",
+        "body": "Der Kot ist immer noch weich. Der Welpe ist etwas ruhiger als sonst.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "effects": [
+              {
+                "label": "Tierärztliche Beratung (Platzhalter)"
+              }
+            ],
+            "why": "Wenn es länger als einen Tag dauert oder der Welpe ruhiger wird, wende dich an die Tierarztpraxis (S41)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Weiter abwarten",
+            "why": "Welpen trocknen schnell aus (S42)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ateSomethingToxic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Er hat etwas gefressen",
+        "body": "Der Welpe hat {hazard} gefressen. Im Moment wirkt er fit.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen und sagen, was und wie viel",
+            "why": "Anzeichen können verzögert auftreten, also ruf sofort an (S45–S49)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Abwarten; er wirkt fit",
+            "why": "Anzeichen können verzögert auftreten. Ruf jetzt die Tierarztpraxis an (S45, S46)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ateSomethingToxicLater",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Still und frisst nicht",
+        "body": "Stunden später ist der Welpe still und hat kein Interesse an seinem Futter.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "why": "Ruf jetzt an. Bei Vergiftungen ist früher immer besser (S45)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Bis morgen früh warten",
+            "why": "Ruf jetzt die Tierarztpraxis an (S45)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swallowedSomething",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Hat er es verschluckt?",
+        "body": "Eben hatte der Welpe noch {hazard}. Jetzt findest du es nicht mehr.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "why": "Verschluckte Gegenstände können den Darm verstopfen. Achte auf Erbrechen, Appetitlosigkeit und Pressen (S52)."
+          },
+          {
+            "id": "waitSigns",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Auf Anzeichen warten",
+            "why": "Ruf die Tierarztpraxis an; dort sagt man dir, worauf du achten musst (S52)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swallowedSomethingLater",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Frisst nicht",
+        "body": "Der Welpe hat sich einmal übergeben und will nicht fressen.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "why": "Erbrechen und Appetitlosigkeit, nachdem er etwas verschluckt hat: Das muss jetzt in die Tierarztpraxis (S52)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Bis morgen warten",
+            "why": "Ruf jetzt die Tierarztpraxis an (S52)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chewedCable",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ein angekautes Kabel",
+        "body": "Das Ladegerät funktioniert nicht mehr. Der Welpe ist zurückgesprungen und wirkt fit.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen, damit sie sein Maul untersucht",
+            "why": "Nach dem Kauen auf einem Kabel unter Strom muss er in der Tierarztpraxis untersucht werden (S50)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Er wirkt fit; weitermachen",
+            "why": "Ruf die Tierarztpraxis an, damit sie ihn untersucht (S50)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carSickOnce",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Übelkeit im Auto",
+        "body": "Dem Welpen ist auf der Fahrt einmal übel geworden. Jetzt geht es ihm gut.",
+        "options": [
+          {
+            "id": "shorter",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ruhig sauber machen; nächstes Mal kürzere Fahrten, und beim nächsten Tierarztbesuch erwähnen",
+            "why": "Steigere dich langsam von kurzen Fahrten aus; frag in der Tierarztpraxis, wenn es immer wieder passiert (S65)."
+          },
+          {
+            "id": "phone",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "In der Tierarztpraxis um Rat fragen",
+            "why": "Bei Unsicherheit immer in Ordnung (S65)."
+          },
+          {
+            "id": "longer",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Gleich längere Fahrten, damit er sich daran gewöhnt",
+            "why": "Steigere dich langsam, angefangen bei fünf Minuten (S65)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parvoOwn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Sehr krank",
+        "body": "Der Welpe ist schlapp, frisst nicht, erbricht und hat starken Durchfall.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die Tierarztpraxis anrufen",
+            "why": "Welpen bauen schnell ab und trocknen schnell aus. Ruf sofort die Tierarztpraxis an (S43, S44). Nach einem Klinikaufenthalt kommt der Welpe nach Hause, um sich zu erholen."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Abwarten",
+            "why": "Ruf sofort die Tierarztpraxis an (S43, S44)."
+          }
+        ]
+      }
+    }
+  ],
+  "emergent": [
+    {
+      "id": "accident",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Missgeschick: {spot}.",
+      "debrief": "Das ist passiert, weil die Blase zu voll wurde, bevor es nach draußen ging. Die nächste Runde wäre {due} fällig gewesen."
+    },
+    {
+      "id": "accidentHidden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Du findest eine Pfütze hinter dem Sofa.",
+      "debrief": "Ein Welpe, der für Missgeschicke geschimpft wurde, lernt oft, dort zu machen, wo du es nicht siehst, nicht dort, wo du es willst."
+    },
+    {
+      "id": "accidentTummy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Ein Missgeschick, während sein Magen verstimmt ist. Dafür kann er nichts.",
+      "debrief": "Bei Magen-Darm-Problemen kündigt sich viel weniger an, deshalb gibt es mehr Missgeschicke. Das geht vorbei."
+    },
+    {
+      "id": "weeOutside",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Pipi im Garten.",
+      "debrief": "Sofort belohnt, wird die Garten-Gewohnheit stärker."
+    },
+    {
+      "id": "pooOutside",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Häufchen im Garten.",
+      "debrief": "Die meisten Welpen machen nach dem Fressen ein Häufchen."
+    },
+    {
+      "id": "tripNoWee",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Ohne Pipi wieder rein.",
+      "debrief": "Bei Regen oder Wind geh mit dem Welpen hinaus und nutze eine geschützte Stelle (S6)."
+    },
+    {
+      "id": "chewedItem",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Der Welpe hat etwas angekaut: {item}.",
+      "debrief": "Ihm war langweilig, und es lag etwas in Reichweite: {item}. Tauschen, dann wegräumen."
+    },
+    {
+      "id": "cryingBehindGate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Weint hinter dem Gitter.",
+      "debrief": "Er war länger allein, als er bisher aushält. Geh nächstes Mal zurück zu der Dauer, mit der er zuletzt zurechtkam, und steigere dich wieder."
+    },
+    {
+      "id": "zoomies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Wildes Herumrasen!",
+      "debrief": "Oft ein Zeichen, dass ein Welpe übermüdet ist."
+    },
+    {
+      "id": "hardMouthing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Kräftiges Knabbern an deinen Händen.",
+      "debrief": "Müde, aber aufgedreht: Bleib still, biete ein Kauspielzeug an und hilf ihm, ein Nickerchen zu machen."
+    },
+    {
+      "id": "binRaid",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Kopf im Mülleimer.",
+      "debrief": "Vorbeugen ist besser als Training: Halt den Mülleimer geschlossen."
+    },
+    {
+      "id": "hazardFound",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Der Welpe hat {hazard} gefunden.",
+      "debrief": "Es lag beim Welpensicher-Machen noch in Reichweite."
+    },
+    {
+      "id": "jumpingAtVisitors",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Springt am Besuch hoch.",
+      "debrief": "Jedes Mal, wenn Hochspringen Aufmerksamkeit bringt, wird es wahrscheinlicher. Sag dem Besuch, er soll warten, bis alle vier Pfoten auf dem Boden sind."
+    },
+    {
+      "id": "nightWaking",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Nachts wach und am Weinen.",
+      "debrief": "In diesem Alter normal: Die meisten Welpen schaffen die Nacht nicht (S5). Eine ruhige, langweilige Runde nach draußen ist die Antwort."
+    },
+    {
+      "id": "hidesFromPerson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Er hält Abstand zu dir.",
+      "debrief": "Schimpfen und Zwang lehren Angst, keine Manieren."
+    },
+    {
+      "id": "ladderSignal",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Hast du das gesehen? {signal}",
+      "debrief": "Erste Anzeichen von Unsicherheit. Gib ihm Platz, wenn du sie siehst, dann muss er nicht lauter werden."
+    }
+  ],
+  "items": [
+    {
+      "id": "comingHome",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Nach Hause kommen",
+        "body": "Der Welpe ist mit dir im Auto. Wie sollen die ersten Stunden laufen?",
+        "options": [
+          {
+            "id": "calm",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Für die Fahrt in einer Box gesichert. Ruhige erste Stunden, Besuch erst später, zuerst die Pipi-Stelle",
+            "effects": [
+              {
+                "label": "Körbchen, Box, Näpfe, Leine und Spielzeug"
+              },
+              null
+            ],
+            "why": "Ein ruhiger Start mit wenig Besuch hilft einem Welpen, sich einzuleben (S61, S63). Sichere Hunde im Fahrzeug (S66)."
+          },
+          {
+            "id": "party",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Für die Fahrt auf dem Schoß, dann eine Willkommensparty mit Freund:innen",
+            "effects": [
+              {
+                "label": "Körbchen, Box, Näpfe, Leine und Spielzeug"
+              },
+              null,
+              null,
+              null
+            ],
+            "why": "Ein trubeliger erster Tag ist viel für einen Welpen. Erst Ruhe, Menschen später (S61, S63)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insurance",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Versicherung",
+        "body": "Möchtest du eine Tierversicherung abschließen? Beides ist erlaubt; das Kassenbuch zeigt später die Vor- und Nachteile.",
+        "options": [
+          {
+            "id": "insure",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Versicherung abschließen",
+            "effects": [
+              null,
+              {
+                "label": "Versicherung, erster Monat"
+              }
+            ],
+            "why": "Eine Versicherung verteilt die Kosten hoher Tierarztrechnungen. Lies nach, was sie abdeckt."
+          },
+          {
+            "id": "save",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Stattdessen Geld zurücklegen",
+            "why": "Sparen kann funktionieren, wenn du eine hohe Rechnung kurzfristig bezahlen kannst."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstVet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Erster Tierarztbesuch",
+        "body": "Zeit für die erste Untersuchung. Wie gehst du hinein?",
+        "options": [
+          {
+            "id": "carryTreats",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ihn hineintragen, abseits von anderen Hunden sitzen, Leckerli mitnehmen und nach Impfungen, Entwurmung, Flöhen und Versicherung fragen",
+            "effects": [
+              {
+                "label": "Erste tierärztliche Untersuchung (Platzhalter)"
+              },
+              null,
+              null
+            ],
+            "why": "Tragen hält ihn vor den Impfungen vom Boden fern, und Leckerli machen den Besuch angenehm (S13). Die Tierarztpraxis legt den Impfplan fest (S28–S32)."
+          },
+          {
+            "id": "floor",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ihn im Wartezimmer herumlaufen lassen, damit er die anderen Hunde trifft",
+            "effects": [
+              {
+                "label": "Erste tierärztliche Untersuchung (Platzhalter)"
+              },
+              null,
+              null,
+              null
+            ],
+            "why": "Halte den Welpen vor den Impfungen an öffentlichen Orten vom Boden fern und erzwinge nie eine Begrüßung (S13, S31)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstNight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Erste Nacht",
+        "body": "Wo schläft der Welpe heute Nacht?",
+        "options": [
+          {
+            "id": "bedroom",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Vorerst in einem Körbchen neben deinem Bett",
+            "why": "Lass den Welpen anfangs in deinem Schlafzimmer schlafen und stell das Körbchen dann nach und nach um (S61, S63)."
+          },
+          {
+            "id": "kitchenCrate",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "In einer Box in der Küche eingesperrt, damit er lernt, allein zu sein",
+            "why": "Dogs Trust rät davon ab, einen Welpen nachts allein in eine Box zu sperren (S26). Ihn sich ausweinen zu lassen, wird nicht empfohlen (S62)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "foodChange",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Futterumstellung",
+        "body": "Das Futter von der Züchterin oder vom Züchter geht zur Neige. Wie stellst du um?",
+        "options": [
+          {
+            "id": "gradual",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Das neue Futter über etwa eine Woche unter das alte mischen",
+            "effects": [
+              {
+                "label": "Neues Welpenfutter"
+              },
+              null,
+              null
+            ],
+            "why": "Stell das Futter langsam um: eine Woche bis zehn Tage (Kennel Club) oder mindestens drei Tage (Blue Cross) (S41, S42)."
+          },
+          {
+            "id": "overnight",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ab heute Abend auf das neue Futter umstellen",
+            "effects": [
+              {
+                "label": "Neues Welpenfutter"
+              },
+              null,
+              null
+            ],
+            "why": "Eine plötzliche Umstellung verstimmt den Magen eines jungen Welpen oft (S40, S42)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "secondVaccine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Zweite Impfung",
+        "body": "Die Tierarztpraxis hat die zweite Impfung eingeplant.",
+        "options": [
+          {
+            "id": "goAsk",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Hingehen und fragen, ab wann der Welpe auf öffentlichen Wegen laufen darf",
+            "effects": [
+              {
+                "label": "Zweite Impfung (Platzhalter)"
+              },
+              null
+            ],
+            "why": "Deine Tierarztpraxis legt den Impfplan fest und sagt dir, ab wann Spaziergänge auf öffentlichen Wegen sicher sind (S28–S31)."
+          },
+          {
+            "id": "skip",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Auslassen; der Welpe wirkt gesund",
+            "why": "Impfungen schützen vor schweren Krankheiten wie Parvovirose (S43). Deine Tierarztpraxis legt den Impfplan fest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "visitorsAndChild",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Besuch",
+        "body": "Besuch kommt mit einem lebhaften sechsjährigen Kind vorbei, das den Welpen umarmen will.",
+        "options": [
+          {
+            "id": "brief",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Kurz einweisen: Lasst ihn von selbst kommen, setzt euch auf den Boden. Gib dem Kind eine Aufgabe, zum Beispiel einen Ball rollen, und lass dem Welpen einen Fluchtweg frei",
+            "why": "Lass den Welpen wählen, halte Besuche kurz und positiv und erzwinge nie eine Begrüßung (S13). Schreite früh ein, wenn du Signale siehst (S35)."
+          },
+          {
+            "id": "hug",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Das Kind darf ihn zum Kuscheln hochheben; Welpen lieben Kinder",
+            "why": "Hochgehoben und umarmt zu werden ist viel für einen Welpen. Achte auf Gähnen, Lippenlecken und Abwenden (S35)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fearPeriod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Plötzlich ängstlich",
+        "body": "Ein flatternder Müllbeutel im Garten hat den Welpen erschreckt. Er weicht zurück.",
+        "options": [
+          {
+            "id": "space",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ihm Platz geben, ihn aus der Entfernung schauen lassen und dabei Leckerli fallen lassen",
+            "why": "Gib ihm Platz und lass ihn in seinem Tempo näher kommen; verbinde es aus der Entfernung mit Leckerli (S13)."
+          },
+          {
+            "id": "carryTo",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ihn direkt zum Beutel tragen, damit er darüber hinwegkommt",
+            "why": "Einen ängstlichen Welpen näher heranzuzwingen macht Angst wahrscheinlicher, nicht weniger wahrscheinlich (S13)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstWalk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Erster Spaziergang",
+        "body": "Die Tierarztpraxis sagt, dass er jetzt auf öffentlichen Wegen laufen darf. Wie soll der erste Spaziergang aussehen?",
+        "options": [
+          {
+            "id": "short",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Kurz und langsam, viel schnüffeln, zuerst eine ruhige Straße. Aufhören, wenn er sich hinlegt oder zurückbleibt",
+            "why": "Der Kennel Club nennt fünf Minuten pro Lebensmonat, bis zu zweimal am Tag, nur als grobe Richtschnur (S33); die PDSA sagt, dass es für diese Regel keine wissenschaftlichen Belege gibt (S34)."
+          },
+          {
+            "id": "long",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Eine Stunde durch den belebten Park, damit er müde wird",
+            "why": "Zu viel, zu früh. Kurze Spaziergänge mit Zeit zum Schnüffeln passen zu einem jungen Welpen (S33, S34)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carJourney",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Eine Autofahrt",
+        "body": "Du musst quer durch die Stadt fahren.",
+        "options": [
+          {
+            "id": "short",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "In einer Box gesichert; erst eine kurze Fahrt, dann langsam steigern",
+            "why": "Fang mit kurzen, langsamen, sanften Fahrten an (S64, S65). Sichere Hunde im Fahrzeug (S66)."
+          },
+          {
+            "id": "long",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Die ganze Stunde auf dem Rücksitz",
+            "why": "Lange erste Fahrten können einem Welpen übel und Angst machen (S65), und Hunde müssen im Auto gesichert sein (S66)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parvoDrill",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Jemand aus der Nachbarschaft ruft an",
+        "body": "Der ungeimpfte Welpe dort ist schlapp, frisst nicht, erbricht und hat blutigen Durchfall. Was rätst du?",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Sofort die eigene Tierarztpraxis anrufen",
+            "why": "Das können Anzeichen von Parvovirose sein. Welpen bauen schnell ab und trocknen schnell aus: sofort die Tierarztpraxis anrufen (S43, S44)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Abwarten, wie es morgen früh ist",
+            "why": "Bei diesen Anzeichen ist Warten gefährlich. Sofort die Tierarztpraxis anrufen (S43, S44)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teethingWeek",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ein Zahn auf dem Teppich",
+        "body": "Du findest einen winzigen Milchzahn auf dem Teppich, und der Welpe kaut auf allem herum.",
+        "options": [
+          {
+            "id": "chews",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Viele geeignete Kauartikel, Tauschen bei allem, was er nicht haben soll, und mehr Ruhe",
+            "effects": [
+              {
+                "label": "Kauartikel"
+              },
+              null
+            ],
+            "why": "Ein Zahn auf dem Boden ist in diesem Alter normal (S20). Der Zahnwechsel dauert bis etwa zum 6. oder 7. Monat (S16, S20)."
+          },
+          {
+            "id": "tellOff",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Jedes Mal schimpfen, wenn er kaut",
+            "why": "Kauen ist im Zahnwechsel ein Bedürfnis. Gib ihm stattdessen die richtigen Dinge zum Kauen (S16)."
+          }
+        ]
+      }
+    }
+  ]
+}

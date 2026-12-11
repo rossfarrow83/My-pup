@@ -1,0 +1,162 @@
+{
+  "type": "sim-social",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "categories": [
+    {
+      "id": "calmAdults",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "oedolion tawel"
+    },
+    {
+      "id": "men",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "dynion"
+    },
+    {
+      "id": "childrenCalm",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "plant tawel"
+    },
+    {
+      "id": "childrenLively",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "plant bywiog"
+    },
+    {
+      "id": "hatsHoods",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "pobl mewn hetiau, cyflau, dillad llachar neu gydag ymbaréls"
+    },
+    {
+      "id": "walkingAids",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "pobl gyda chymhorthion cerdded, cadeiriau olwyn neu goetsis"
+    },
+    {
+      "id": "delivery",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "pobl yn danfon wrth y drws"
+    },
+    {
+      "id": "calmDogs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cŵn oedolion tawel"
+    },
+    {
+      "id": "puppies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cŵn bach eraill"
+    },
+    {
+      "id": "cats",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cathod"
+    },
+    {
+      "id": "traffic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "traffig"
+    },
+    {
+      "id": "appliances",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "offer y tŷ fel yr hwfer"
+    },
+    {
+      "id": "doorbell",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cloch y drws a chnocio"
+    },
+    {
+      "id": "fireworksThunder",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "recordiadau o dân gwyllt a tharanau"
+    },
+    {
+      "id": "car",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "teithio yn y car"
+    },
+    {
+      "id": "vetHandling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cael ei drin gan y milfeddyg"
+    },
+    {
+      "id": "grooming",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "trin côt"
+    },
+    {
+      "id": "surfaces",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "arwynebau newydd fel graean a gridiau metel"
+    },
+    {
+      "id": "carriedInPublic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cael ei gario mewn mannau prysur"
+    },
+    {
+      "id": "beingAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "bod ar ei ben ei hun"
+    },
+    {
+      "id": "novelObjects",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "pethau newydd rhyfedd, fel bag bin yn chwifio"
+    }
+  ],
+  "items": [
+    {
+      "id": "laterFearNote",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "value": "Mae astudiaethau wedi canfod bod cymdeithasoli cynnar gwael yn gysylltiedig ag ofn yn nes ymlaen. Amcangyfrif gêm yw hwn, nid rhagfynegiad."
+    }
+  ]
+}

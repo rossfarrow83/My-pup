@@ -1,0 +1,50 @@
+{
+  "type": "sim-scoring",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "gradeBands",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "value": [
+        {
+          "id": "asGood",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "text": "cystal â gofalwr gofalus"
+        },
+        {
+          "id": "close",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "text": "yn agos at ofalwr gofalus"
+        },
+        {
+          "id": "growing",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "text": "lle i dyfu"
+        }
+      ]
+    },
+    {
+      "id": "lines",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "value": {
+        "decisions": "Penderfyniadau: {good} o {n} yn dda neu’n orau.",
+        "welfareDays": "Lles: cystal â gofalwr gofalus ar {k} o {n} diwrnod.",
+        "welfare": "Lles: {band}.",
+        "responsiveness": "Deall eich ci bach: {band}.",
+        "learning": "Beth ddysgodd eich ci bach: {band}.",
+        "nights": "Deffro yn y nos wedi’i drin yn dawel: {k} o {n}.",
+        "vetCalls": "Fe wnaethoch chi ffonio’r milfeddyg pan nad oeddech chi’n siŵr. Dyna’r penderfyniad iawn bob amser."
+      }
+    }
+  ]
+}

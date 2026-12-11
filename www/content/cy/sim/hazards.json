@@ -1,0 +1,160 @@
+{
+  "type": "sim-hazards",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "chocolate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "bar o siocled",
+      "spot": "bwrdd coffi",
+      "fixLabel": "Ei roi’n uchel mewn cwpwrdd",
+      "why": "Mae siocled yn wenwynig i gŵn. Mae siocled tywyllach yn waeth."
+    },
+    {
+      "id": "grapes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "grawnwin a rhesins",
+      "spot": "ymyl y cownter",
+      "fixLabel": "Eu symud yn ôl ac i fyny",
+      "why": "Gall grawnwin a rhesins achosi methiant yr arennau, hyd yn oed mewn symiau bach, a gall arwyddion ddod yn hwyrach."
+    },
+    {
+      "id": "onionGravy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "grefi winwns yn y bin",
+      "spot": "y bin agored",
+      "fixLabel": "Cau’r bin",
+      "why": "Mae winwns a garlleg yn niweidio celloedd coch y gwaed mewn ci."
+    },
+    {
+      "id": "xylitolGum",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "gwm cnoi di-siwgr mewn bag llaw",
+      "spot": "bag llaw ar y llawr",
+      "fixLabel": "Hongian y bag",
+      "why": "Gall xylitol, mewn gwm cnoi a melysion di-siwgr, wneud i siwgr gwaed ci gwympo a niweidio’r afu. Cysylltwch â’r milfeddyg ar unwaith."
+    },
+    {
+      "id": "painkillers",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ibuprofen a pharasetamol",
+      "spot": "bwrdd wrth y gwely neu fag llaw",
+      "fixLabel": "Eu rhoi yn y cwpwrdd moddion",
+      "why": "Gall cyffuriau lladd poen pobl achosi wlserau stumog, niwed i’r arennau a niwed i’r afu mewn cŵn."
+    },
+    {
+      "id": "cables",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ceblau gwefrydd ffôn a lamp",
+      "spot": "y llawr y tu ôl i’r teledu",
+      "fixLabel": "Eu codi, eu gorchuddio neu eu datgysylltu",
+      "why": "Peidiwch byth â gadael ci bach ar ei ben ei hun gyda cheblau byw. Codwch nhw neu defnyddiwch orchuddion."
+    },
+    {
+      "id": "smallToys",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "teganau bach, Lego a batris",
+      "spot": "y llawr",
+      "fixLabel": "Eu cadw mewn bocs sydd ar gau",
+      "why": "Gall darnau bach a batris gael eu llyncu a blocio’r perfedd."
+    },
+    {
+      "id": "socks",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "sanau a theits",
+      "spot": "y llawr",
+      "fixLabel": "Cau’r fasged ddillad",
+      "why": "Gall sanau sydd wedi’u llyncu flocio’r perfedd. Gwyliwch am chwydu, colli chwant bwyd a straenio."
+    },
+    {
+      "id": "cleaningProducts",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cynhyrchion glanhau",
+      "spot": "o dan y sinc",
+      "fixLabel": "Gosod clo plant neu eu symud i fyny",
+      "why": "Gall cynhyrchion glanhau wenwyno a llosgi. Cadwch nhw dan glo."
+    },
+    {
+      "id": "frontDoorOpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "drws y ffrynt wedi’i adael ar agor",
+      "spot": "y cyntedd",
+      "fixLabel": "Ei gau a gosod giât",
+      "why": "Mae drws ffrynt agored yn gadael i gi bach gyrraedd y ffordd."
+    },
+    {
+      "id": "smallStuffedToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "tegan sy’n ddigon bach i’w lyncu",
+      "spot": "y bocs teganau",
+      "fixLabel": "Ei gyfnewid am un na all ffitio’n gyfan yn y geg",
+      "why": "Ni ddylai teganau ffitio’n gyfan yn y geg, a ddylen nhw ddim cynnwys darnau bach."
+    },
+    {
+      "id": "stairs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "grisiau agored",
+      "spot": "y grisiau",
+      "fixLabel": "Gosod giât",
+      "why": "Gall cŵn bach ifanc gwympo ar risiau. Gofynnwch i’ch milfeddyg am risiau ar gyfer bridiau â chefn hir."
+    }
+  ],
+  "fine": [
+    {
+      "id": "waterBowlFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y bowlen ddŵr",
+      "why": "Dylai dŵr fod ar gael bob amser."
+    },
+    {
+      "id": "chewToyFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "tegan cnoi",
+      "why": "Mae tegan cnoi diogel o’r maint cywir yn iawn."
+    },
+    {
+      "id": "bedFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "gwely’r ci bach",
+      "why": "Mae ei wely i fod yno."
+    },
+    {
+      "id": "carrotsFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ffyn moron mewn bocs sydd ar gau",
+      "why": "Wedi’i gadw ac yn ddiogel."
+    }
+  ]
+}

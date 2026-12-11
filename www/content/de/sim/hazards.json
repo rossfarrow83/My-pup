@@ -1,0 +1,160 @@
+{
+  "type": "sim-hazards",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "chocolate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "eine Tafel Schokolade",
+      "spot": "Couchtisch",
+      "fixLabel": "Oben in einen Schrank legen",
+      "why": "Schokolade ist für Hunde giftig. Je dunkler, desto schlimmer."
+    },
+    {
+      "id": "grapes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Weintrauben und Rosinen",
+      "spot": "die Kante der Arbeitsplatte",
+      "fixLabel": "Nach hinten und nach oben stellen",
+      "why": "Weintrauben und Rosinen können schon in kleinen Mengen Nierenversagen auslösen, und die Anzeichen können verzögert auftreten."
+    },
+    {
+      "id": "onionGravy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Zwiebelsoße im Mülleimer",
+      "spot": "der offene Mülleimer",
+      "fixLabel": "Mülleimer schließen",
+      "why": "Zwiebeln und Knoblauch schädigen die roten Blutkörperchen eines Hundes."
+    },
+    {
+      "id": "xylitolGum",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kaugummi ohne Zucker in einer Handtasche",
+      "spot": "eine Handtasche auf dem Boden",
+      "fixLabel": "Die Tasche aufhängen",
+      "why": "Xylit in zuckerfreiem Kaugummi und Süßigkeiten kann den Blutzucker eines Hundes abstürzen lassen und die Leber schädigen. Wende dich sofort an die Tierarztpraxis."
+    },
+    {
+      "id": "painkillers",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ibuprofen und Paracetamol",
+      "spot": "ein Nachttisch oder eine Handtasche",
+      "fixLabel": "In den Medikamentenschrank legen",
+      "why": "Schmerzmittel für Menschen können bei Hunden Magengeschwüre, Nieren- und Leberschäden verursachen."
+    },
+    {
+      "id": "cables",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kabel von Ladegerät und Lampe",
+      "spot": "der Boden hinter dem Fernseher",
+      "fixLabel": "Hochlegen, abdecken oder ausstecken",
+      "why": "Lass einen Welpen nie mit Kabeln unter Strom allein. Leg sie hoch oder deck sie ab."
+    },
+    {
+      "id": "smallToys",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "kleines Spielzeug, Lego und Batterien",
+      "spot": "der Boden",
+      "fixLabel": "In eine geschlossene Kiste räumen",
+      "why": "Kleinteile und Batterien können verschluckt werden und den Darm verstopfen."
+    },
+    {
+      "id": "socks",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Socken und Strumpfhosen",
+      "spot": "der Boden",
+      "fixLabel": "Den Wäschekorb schließen",
+      "why": "Verschluckte Socken können den Darm verstopfen. Achte auf Erbrechen, Appetitlosigkeit und Pressen."
+    },
+    {
+      "id": "cleaningProducts",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Putzmittel",
+      "spot": "unter der Spüle",
+      "fixLabel": "Eine Kindersicherung anbringen oder sie nach oben stellen",
+      "why": "Putzmittel können vergiften und verätzen. Halte sie weggeschlossen."
+    },
+    {
+      "id": "frontDoorOpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "die offen gelassene Haustür",
+      "spot": "der Flur",
+      "fixLabel": "Schließen und ein Gitter anbringen",
+      "why": "Durch eine offene Haustür kann ein Welpe auf die Straße gelangen."
+    },
+    {
+      "id": "smallStuffedToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ein Spielzeug, das klein genug zum Verschlucken ist",
+      "spot": "die Spielzeugkiste",
+      "fixLabel": "Gegen eines tauschen, das nicht ganz ins Maul passt",
+      "why": "Spielzeug darf nicht ganz ins Maul passen und sollte keine Kleinteile haben."
+    },
+    {
+      "id": "stairs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "die offene Treppe",
+      "spot": "die Treppe",
+      "fixLabel": "Ein Gitter anbringen",
+      "why": "Junge Welpen können auf der Treppe stürzen. Frag deine Tierarztpraxis nach Treppen für Rassen mit langem Rücken."
+    }
+  ],
+  "fine": [
+    {
+      "id": "waterBowlFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "der Wassernapf",
+      "why": "Wasser sollte immer bereitstehen."
+    },
+    {
+      "id": "chewToyFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ein Kauspielzeug",
+      "why": "Ein sicheres Kauspielzeug in der richtigen Größe ist in Ordnung."
+    },
+    {
+      "id": "bedFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "das Körbchen des Welpen",
+      "why": "Sein Körbchen gehört dorthin."
+    },
+    {
+      "id": "carrotsFine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Karottensticks in einer geschlossenen Dose",
+      "why": "Weggeschlossen und sicher."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "type": "sim-schedule",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "planOptions": {
+    "id": "planOptions",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "toilet": [
+      {
+        "id": "hourlyPlus",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Jede Stunde, außerdem nach dem Aufwachen, Fressen und Spielen"
+      },
+      {
+        "id": "twoHourly",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Alle zwei Stunden"
+      },
+      {
+        "id": "whenAsks",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Wenn er sich meldet"
+      }
+    ],
+    "alone": [
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Keins"
+      },
+      {
+        "id": "shortGrowing",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Kurz und wachsend"
+      },
+      {
+        "id": "longFromStart",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Von Anfang an lange"
+      }
+    ],
+    "newThings": [
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Keins"
+      },
+      {
+        "id": "gentle",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Ein oder zwei Dinge, behutsam"
+      },
+      {
+        "id": "lots",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Viel, alles auf einmal"
+      }
+    ],
+    "night": [
+      {
+        "id": "roomMovingSlowly",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Körbchen in deinem Zimmer, langsam umziehen"
+      },
+      {
+        "id": "kitchenStraightAway",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Gleich in die Küche"
+      }
+    ],
+    "training": [
+      {
+        "id": "shortTwice",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Ein paar Minuten zweimal am Tag"
+      },
+      {
+        "id": "oneLong",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Eine lange Einheit"
+      },
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Keins"
+      }
+    ],
+    "foodChange": [
+      {
+        "id": "gradual",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Langsam über eine Woche"
+      },
+      {
+        "id": "overnight",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Von heute auf morgen"
+      }
+    ]
+  },
+  "items": []
+}

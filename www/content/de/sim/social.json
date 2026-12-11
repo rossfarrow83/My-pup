@@ -1,0 +1,162 @@
+{
+  "type": "sim-social",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "categories": [
+    {
+      "id": "calmAdults",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ruhige Erwachsene"
+    },
+    {
+      "id": "men",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Männer"
+    },
+    {
+      "id": "childrenCalm",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ruhige Kinder"
+    },
+    {
+      "id": "childrenLively",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "lebhafte Kinder"
+    },
+    {
+      "id": "hatsHoods",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Menschen mit Hut, Kapuze, Warnweste oder Regenschirm"
+    },
+    {
+      "id": "walkingAids",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Menschen mit Gehhilfe, Rollstuhl oder Kinderwagen"
+    },
+    {
+      "id": "delivery",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Lieferdienste an der Tür"
+    },
+    {
+      "id": "calmDogs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ruhige erwachsene Hunde"
+    },
+    {
+      "id": "puppies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "andere Welpen"
+    },
+    {
+      "id": "cats",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Katzen"
+    },
+    {
+      "id": "traffic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Verkehr"
+    },
+    {
+      "id": "appliances",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Haushaltsgeräte wie der Staubsauger"
+    },
+    {
+      "id": "doorbell",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Türklingel und Klopfen"
+    },
+    {
+      "id": "fireworksThunder",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aufnahmen von Feuerwerk und Gewitter"
+    },
+    {
+      "id": "car",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Autofahren"
+    },
+    {
+      "id": "vetHandling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Anfassen in der Tierarztpraxis"
+    },
+    {
+      "id": "grooming",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Fellpflege"
+    },
+    {
+      "id": "surfaces",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "neue Untergründe wie Kies und Metallgitter"
+    },
+    {
+      "id": "carriedInPublic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Getragenwerden an belebten Orten"
+    },
+    {
+      "id": "beingAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Alleinsein"
+    },
+    {
+      "id": "novelObjects",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "seltsame neue Dinge, wie ein flatternder Müllbeutel"
+    }
+  ],
+  "items": [
+    {
+      "id": "laterFearNote",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "value": "Studien zeigen, dass schlechte frühe Sozialisierung mit späterer Angst zusammenhängt. Das ist eine Schätzung im Spiel, keine Vorhersage."
+    }
+  ]
+}

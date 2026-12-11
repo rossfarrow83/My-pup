@@ -1,0 +1,233 @@
+{
+  "type": "sim-bodylang",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "ladderRules": {
+    "id": "ladderRules",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "snapCutawayText": "Er hat geschnappt. Diesmal wurde niemand verletzt."
+  },
+  "signals": [
+    {
+      "id": "yawnNotTired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "gähnt, obwohl er nicht müde ist"
+    },
+    {
+      "id": "lipLick",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "leckt sich über die Lippen"
+    },
+    {
+      "id": "blink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "blinzelt viel"
+    },
+    {
+      "id": "headTurn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "wendet den Kopf ab"
+    },
+    {
+      "id": "bodyTurn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "wendet den Körper ab"
+    },
+    {
+      "id": "crouchEarsBack",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "duckt sich mit angelegten Ohren"
+    },
+    {
+      "id": "pawLift",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "hebt eine Pfote"
+    },
+    {
+      "id": "tailTucked",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "klemmt die Rute ein"
+    },
+    {
+      "id": "whaleEye",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "zeigt das Weiße in den Augen"
+    },
+    {
+      "id": "stiffen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "wird steif und still"
+    },
+    {
+      "id": "growl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "knurrt"
+    },
+    {
+      "id": "airSnap",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "schnappt in die Luft, von allen weg"
+    },
+    {
+      "id": "yawnTired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "ein großes, müdes Gähnen"
+    },
+    {
+      "id": "slowBlink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "langsames, schweres Blinzeln"
+    },
+    {
+      "id": "noseDown",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "Nase am Boden, schnüffelt"
+    },
+    {
+      "id": "restless",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "wandert unruhig umher"
+    },
+    {
+      "id": "circling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "dreht sich im Kreis"
+    },
+    {
+      "id": "atDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "wartet an der Gartentür"
+    },
+    {
+      "id": "whineSoft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "ein leises Fiepen"
+    },
+    {
+      "id": "crying",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "weint"
+    },
+    {
+      "id": "looseWiggle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "locker und wackelig"
+    },
+    {
+      "id": "playBow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "Spielverbeugung: vorne tief, hinten hoch"
+    },
+    {
+      "id": "grabbing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "große Augen, schnappt nach Händen und Ärmeln"
+    },
+    {
+      "id": "jumpingUp",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "springt hoch"
+    },
+    {
+      "id": "quietOffColour",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "caption": "still und nicht ganz er selbst"
+    }
+  ],
+  "bubbles": [
+    {
+      "id": "toilet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Pipi!"
+    },
+    {
+      "id": "tired",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Müde"
+    },
+    {
+      "id": "tooMuch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Zu viel!"
+    },
+    {
+      "id": "hungry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Hunger"
+    },
+    {
+      "id": "lonely",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Wo bist du?"
+    },
+    {
+      "id": "bored",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Langweilig"
+    }
+  ],
+  "items": []
+}

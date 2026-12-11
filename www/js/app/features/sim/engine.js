@@ -22,8 +22,14 @@ import { englishWords } from "./words.js";
 
 export { migrateSimState };
 
+/* The data a sim uses when none is given: the bundled English, or the same with a translation of its wording laid
+   over it (data.js, localiseSimData), which the app sets once at start-up before any sim is made. */
+let DEFAULT_DATA = SIM_DATA;
+export function useSimData(raw) { DEFAULT_DATA = raw || SIM_DATA; }
+export const simDefaultData = () => DEFAULT_DATA;
+
 export function createSim(opts = {}) {
-  const raw = opts.data || SIM_DATA;
+  const raw = opts.data || DEFAULT_DATA;
   const D = prepareData(raw);
   const s = createState(D, opts);
   /* The options, kept so the careful carer can replay the same puppy (spec 9.1). */
@@ -40,7 +46,7 @@ export function createSim(opts = {}) {
 }
 
 export function deserialize(saved, opts = {}) {
-  const raw = opts.data || SIM_DATA;
+  const raw = opts.data || DEFAULT_DATA;
   const D = prepareData(raw);
   const obj = typeof saved === "string" ? JSON.parse(saved) : saved;
   const s = migrateSimState(JSON.parse(JSON.stringify(obj.state || obj)));

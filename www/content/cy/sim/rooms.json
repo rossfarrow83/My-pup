@@ -1,0 +1,222 @@
+{
+  "type": "sim-rooms",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "doors": [
+    {
+      "id": "kitchenLiving",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "drws y gegin"
+    },
+    {
+      "id": "livingHall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "drws y lolfa"
+    },
+    {
+      "id": "gardenDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "drws yr ardd"
+    },
+    {
+      "id": "stairsGate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "giât y grisiau"
+    }
+  ],
+  "spots": [
+    {
+      "id": "garden_grass",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y glaswellt"
+    },
+    {
+      "id": "garden_patio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y patio"
+    },
+    {
+      "id": "kitchen_floor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "llawr y gegin"
+    },
+    {
+      "id": "living_rug",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ryg y lolfa"
+    },
+    {
+      "id": "behind_sofa",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y tu ôl i’r soffa"
+    },
+    {
+      "id": "hall_mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "mat y cyntedd"
+    },
+    {
+      "id": "bedroom_floor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "llawr yr ystafell wely"
+    },
+    {
+      "id": "outAndAbout",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y tu allan, tra oedd allan gyda chi"
+    }
+  ],
+  "objects": [
+    {
+      "id": "foodBowl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "bowlen fwyd"
+    },
+    {
+      "id": "waterBowl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "bowlen ddŵr"
+    },
+    {
+      "id": "bin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "bin"
+    },
+    {
+      "id": "crate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "crât"
+    },
+    {
+      "id": "bed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "gwely"
+    },
+    {
+      "id": "mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "mat"
+    },
+    {
+      "id": "chewToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "tegan cnoi"
+    },
+    {
+      "id": "tugToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "tegan tynnu"
+    },
+    {
+      "id": "puzzleFeeder",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "tegan bwydo pos"
+    },
+    {
+      "id": "shoes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "esgidiau"
+    },
+    {
+      "id": "cushion",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "clustog"
+    },
+    {
+      "id": "remote",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "teclyn teledu"
+    },
+    {
+      "id": "radio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "radio"
+    }
+  ],
+  "items": [
+    {
+      "id": "kitchen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cegin"
+    },
+    {
+      "id": "living",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "lolfa"
+    },
+    {
+      "id": "hall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cyntedd"
+    },
+    {
+      "id": "garden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "gardd"
+    },
+    {
+      "id": "bedroom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "eich ystafell wely"
+    }
+  ]
+}

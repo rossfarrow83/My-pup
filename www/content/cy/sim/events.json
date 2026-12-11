@@ -1,0 +1,910 @@
+{
+  "type": "sim-events",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "phoneVet": {
+    "id": "phoneVet",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "notNeededText": "Mae’r nyrs filfeddygol yn dweud nad oes dim i boeni amdano y tro hwn, a’ch bod chi’n iawn i wirio. Ffonio pan nad ydych chi’n siŵr yw’r peth iawn i’w wneud bob amser.",
+    "neededText": "Gwrandawodd tîm y milfeddyg a dweud wrthych chi beth i’w wneud. Gofynnwch i’ch milfeddyg pryd bynnag nad ydych chi’n siŵr."
+  },
+  "conditions": [
+    {
+      "id": "tummyUpset",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Baw meddal heddiw. Mae newid bwyd yn aml yn codi pwys ar stumogau ifanc."
+    },
+    {
+      "id": "ingested",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Cafodd afael ar rywbeth a all wenwyno cŵn."
+    },
+    {
+      "id": "swallowedToy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Efallai ei fod wedi llyncu rhywbeth bach."
+    },
+    {
+      "id": "cableChew",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Mae’r gwefrydd wedi stopio gweithio. Neidiodd y ci bach yn ôl ac mae’n ymddangos yn iawn, ond ffoniwch y milfeddyg i wirio ei geg."
+    },
+    {
+      "id": "carSick",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Roedd yn sâl yn y car. Glanhewch yn dawel."
+    },
+    {
+      "id": "parvo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Yn llipa iawn, ddim yn bwyta, yn chwydu a gyda dolur rhydd drwg. Mae’r rhain yn arwyddion difrifol."
+    }
+  ],
+  "cards": [
+    {
+      "id": "cableNearMiss",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Cebl!",
+        "body": "Mae’r ci bach wedi dod o hyd i gebl gwefrydd y ffôn y tu ôl i’r teledu ac mae’n ei gnoi.",
+        "options": [
+          {
+            "id": "swap",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ei gyfnewid yn dawel am degan cnoi, yna codi neu orchuddio’r cebl",
+            "why": "Peidiwch byth â gadael ci bach gyda cheblau byw; codwch nhw neu defnyddiwch orchuddion (S50, S51)."
+          },
+          {
+            "id": "shout",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Gweiddi arno",
+            "why": "Mae gweiddi’n dychryn y ci bach ac yn gadael y cebl lle mae (S50)."
+          },
+          {
+            "id": "nothing",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ei adael; bydd yn colli diddordeb",
+            "effects": [
+              {
+                "label": "Gwefrydd ffôn newydd"
+              },
+              null
+            ],
+            "why": "Mae cnoi ceblau byw yn beryglus (S50)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tummyUpsetMild",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Baw meddal",
+        "body": "Mae baw meddal gan y ci bach. Mae’n fywiog, yn bwyta ac yn yfed. Newidiodd ei fwyd yn ddiweddar.",
+        "options": [
+          {
+            "id": "adviceToday",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg am gyngor heddiw",
+            "why": "Ci bach ifanc yw e, felly ffoniwch am gyngor (S41, S42). Dŵr ffres, a pheidiwch â llwgu ci bach ifanc (S41)."
+          },
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "why": "Mae bob amser yn iawn pan nad ydych chi’n siŵr. Gyda’r arwyddion hyn, mae cyngor heddiw yn ddigon (S41)."
+          },
+          {
+            "id": "waitTwoDays",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros dau ddiwrnod i weld",
+            "why": "Mae cŵn bach ifanc yn dadhydradu’n gyflym; ffoniwch am gyngor (S42)."
+          },
+          {
+            "id": "starve",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Peidio â rhoi bwyd iddo am ddiwrnod",
+            "why": "Peidiwch â llwgu ci bach ifanc (S41)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tummyUpsetCheck",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yn dal yn feddal",
+        "body": "Mae’r baw’n dal yn feddal. Mae’r ci bach ychydig yn dawelach nag arfer.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "effects": [
+              {
+                "label": "Ymgynghoriad â’r milfeddyg (dros dro)"
+              }
+            ],
+            "why": "Os yw’n para mwy na diwrnod neu os yw’r ci bach yn mynd yn dawelach, cysylltwch â’r milfeddyg (S41)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Dal i aros",
+            "why": "Mae cŵn bach yn dadhydradu’n gyflym (S42)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ateSomethingToxic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Mae wedi bwyta rhywbeth",
+        "body": "Mae’r ci bach wedi bwyta {hazard}. Mae’n ymddangos yn iawn ar hyn o bryd.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr a dweud beth a faint",
+            "why": "Gall arwyddion ddod yn hwyrach, felly ffoniwch ar unwaith (S45–S49)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros i weld; mae’n ymddangos yn iawn",
+            "why": "Gall arwyddion ddod yn hwyrach. Ffoniwch y milfeddyg nawr (S45, S46)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ateSomethingToxicLater",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yn dawel a ddim yn bwyta",
+        "body": "Oriau’n ddiweddarach, mae’r ci bach yn dawel a heb ddiddordeb yn ei fwyd.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "why": "Ffoniwch nawr. Gyda gwenwyn, mae’n well bob amser i ffonio’n gynt (S45)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros tan y bore",
+            "why": "Ffoniwch y milfeddyg nawr (S45)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swallowedSomething",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "A wnaeth ei lyncu?",
+        "body": "Roedd gan y ci bach hwn eiliad yn ôl: {hazard}. Allwch chi ddim dod o hyd iddo nawr.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "why": "Gall gwrthrychau sydd wedi’u llyncu flocio’r perfedd. Gwyliwch am chwydu, colli chwant bwyd a straenio (S52)."
+          },
+          {
+            "id": "waitSigns",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros am arwyddion",
+            "why": "Ffoniwch y milfeddyg; byddan nhw’n dweud wrthych chi am beth i chwilio (S52)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swallowedSomethingLater",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ddim yn bwyta",
+        "body": "Mae’r ci bach wedi chwydu unwaith a dydy e ddim eisiau bwyta.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "why": "Mae chwydu a cholli chwant bwyd ar ôl llyncu rhywbeth yn golygu bod angen y milfeddyg nawr (S52)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros tan yfory",
+            "why": "Ffoniwch y milfeddyg nawr (S52)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chewedCable",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Cebl wedi’i gnoi",
+        "body": "Mae’r gwefrydd wedi stopio gweithio. Neidiodd y ci bach yn ôl ac mae’n ymddangos yn iawn.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr i wirio ei geg",
+            "why": "Mae angen i filfeddyg wirio ci bach sydd wedi cnoi cebl byw (S50)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Mae’n ymddangos yn iawn; parhau",
+            "why": "Ffoniwch y milfeddyg i wirio (S50)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carSickOnce",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yn sâl yn y car",
+        "body": "Roedd y ci bach yn sâl unwaith ar y daith. Mae’n iawn nawr.",
+        "options": [
+          {
+            "id": "shorter",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Glanhau’n dawel; teithiau byrrach y tro nesaf, a sôn amdano yn yr ymweliad nesaf â’r milfeddyg",
+            "why": "Adeiladwch o deithiau byr; gofynnwch i’r milfeddyg os yw’n dal i ddigwydd (S65)."
+          },
+          {
+            "id": "phone",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg am gyngor",
+            "why": "Mae bob amser yn iawn pan nad ydych chi’n siŵr (S65)."
+          },
+          {
+            "id": "longer",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Teithiau hirach ar unwaith er mwyn iddo arfer",
+            "why": "Adeiladwch yn araf o bum munud (S65)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parvoOwn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yn sâl iawn",
+        "body": "Mae’r ci bach yn llipa, ddim yn bwyta, yn chwydu ac mae ganddo ddolur rhydd drwg.",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio’r milfeddyg nawr",
+            "why": "Mae cŵn bach yn dirywio’n gyflym ac yn dadhydradu’n gyflym. Ffoniwch y milfeddyg ar unwaith (S43, S44). Ar ôl aros yn yr ysbyty, mae’r ci bach yn dod adref i wella."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Aros i weld",
+            "why": "Ffoniwch y milfeddyg ar unwaith (S43, S44)."
+          }
+        ]
+      }
+    }
+  ],
+  "emergent": [
+    {
+      "id": "accident",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Damwain: {spot}.",
+      "debrief": "Digwyddodd hyn oherwydd bod y bledren wedi mynd yn rhy llawn cyn taith allan. Dylai’r daith nesaf fod wedi bod {due}."
+    },
+    {
+      "id": "accidentHidden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Rydych chi’n dod o hyd i bwll y tu ôl i’r soffa.",
+      "debrief": "Mae ci bach sydd wedi cael ffrae am ddamweiniau yn aml yn dysgu mynd lle na allwch chi weld, nid lle rydych chi eisiau."
+    },
+    {
+      "id": "accidentTummy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Damwain, tra bo’i stumog yn anhwylus. Dydy hynny ddim yn fai arno.",
+      "debrief": "Mae stumog anhwylus yn rhoi llawer llai o rybudd, felly mae damweiniau’n cynyddu. Mae’n mynd heibio."
+    },
+    {
+      "id": "weeOutside",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Pi-pi yn yr ardd.",
+      "debrief": "Wedi’i wobrwyo ar unwaith, mae’r arfer o fynd yn yr ardd yn cryfhau."
+    },
+    {
+      "id": "pooOutside",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Baw yn yr ardd.",
+      "debrief": "Mae’r rhan fwyaf o gŵn bach yn baeddu ar ôl bwyta."
+    },
+    {
+      "id": "tripNoWee",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Yn ôl i mewn heb bi-pi.",
+      "debrief": "Mewn glaw neu wynt, ewch allan gyda’r ci bach a defnyddiwch le cysgodol (S6)."
+    },
+    {
+      "id": "chewedItem",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Mae’r ci bach wedi cnoi: {item}.",
+      "debrief": "Roedd wedi diflasu ac roedd hwn o fewn cyrraedd: {item}. Cyfnewidiwch, yna cadwch bethau o’r ffordd."
+    },
+    {
+      "id": "cryingBehindGate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Yn crio y tu ôl i’r giât.",
+      "debrief": "Cafodd ei adael yn hirach nag y gall ymdopi ag e eto. Y tro nesaf, ewch yn ôl at yr amser y llwyddodd i ymdopi ag ef ddiwethaf ac adeiladu eto."
+    },
+    {
+      "id": "zoomies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Rasio gwyllt!",
+      "debrief": "Arwydd yn aml fod ci bach wedi blino gormod."
+    },
+    {
+      "id": "hardMouthing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Cnoi caled ar eich dwylo.",
+      "debrief": "Wedi blino ond yn wyllt: arhoswch yn llonydd, cynigiwch degan cnoi, a helpwch e i gael cyntun."
+    },
+    {
+      "id": "binRaid",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Pen yn y bin.",
+      "debrief": "Mae rheoli’n well na hyfforddi: cadwch y bin ar gau."
+    },
+    {
+      "id": "hazardFound",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Mae’r ci bach wedi dod o hyd i {hazard}.",
+      "debrief": "Cafodd ei adael o fewn cyrraedd wrth wneud y cartref yn ddiogel i gi bach."
+    },
+    {
+      "id": "jumpingAtVisitors",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Yn neidio i fyny ar yr ymwelydd.",
+      "debrief": "Bob tro mae neidio’n cael sylw, mae’n dod yn fwy tebygol. Dywedwch wrth ymwelwyr am aros nes bod y pedair pawen ar y llawr."
+    },
+    {
+      "id": "nightWaking",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Yn effro ac yn crio yn y nos.",
+      "debrief": "Normal yn yr oedran hwn: dydy’r rhan fwyaf o gŵn bach ddim yn gallu para’r nos (S5). Taith dawel a diflas allan yw’r ateb."
+    },
+    {
+      "id": "hidesFromPerson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Mae’n cadw draw oddi wrthych chi.",
+      "debrief": "Mae rhoi ffrae a gorfodi pethau’n dysgu pryder, nid moesau."
+    },
+    {
+      "id": "ladderSignal",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "text": "Welsoch chi hynny? {signal}",
+      "debrief": "Arwyddion cynnar o bryder. Rhowch le iddo pan welwch chi nhw, fel nad oes angen iddo weiddi."
+    }
+  ],
+  "items": [
+    {
+      "id": "comingHome",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Dod adref",
+        "body": "Mae’r ci bach yn y car gyda chi. Sut bydd yr oriau cyntaf yn mynd?",
+        "options": [
+          {
+            "id": "calm",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Wedi’i ddiogelu mewn crât ar gyfer y daith. Oriau cyntaf tawel, ychydig o ymwelwyr yn nes ymlaen, y man tŷ bach yn gyntaf",
+            "effects": [
+              {
+                "label": "Gwely, crât, powlenni, tennyn a theganau"
+              },
+              null
+            ],
+            "why": "Mae dechrau tawel gydag ychydig o ymwelwyr yn helpu ci bach i setlo (S61, S63). Diogelwch gŵn mewn cerbydau (S66)."
+          },
+          {
+            "id": "party",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ar lin ar gyfer y daith, yna parti croeso gyda ffrindiau",
+            "effects": [
+              {
+                "label": "Gwely, crât, powlenni, tennyn a theganau"
+              },
+              null,
+              null,
+              null
+            ],
+            "why": "Mae diwrnod cyntaf prysur yn llawer i gi bach. Tawelwch yn gyntaf, pobl yn nes ymlaen (S61, S63)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insurance",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yswiriant",
+        "body": "Ydych chi eisiau cymryd yswiriant anifail anwes? Mae’r naill neu’r llall yn iawn; mae’r cyfriflyfr yn dangos y fantais a’r anfantais yn nes ymlaen.",
+        "options": [
+          {
+            "id": "insure",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Cymryd yswiriant",
+            "effects": [
+              null,
+              {
+                "label": "Yswiriant, y mis cyntaf"
+              }
+            ],
+            "why": "Mae yswiriant yn rhannu cost biliau milfeddyg mawr. Darllenwch beth mae’n ei gwmpasu."
+          },
+          {
+            "id": "save",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Rhoi arian o’r neilltu yn lle hynny",
+            "why": "Gall cynilo weithio, os gallwch chi dalu bil mawr ar fyr rybudd."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstVet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ymweliad cyntaf â’r milfeddyg",
+        "body": "Mae’n amser yr archwiliad cyntaf. Sut byddwch chi’n mynd i mewn?",
+        "options": [
+          {
+            "id": "carryTreats",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ei gario i mewn, eistedd i ffwrdd oddi wrth gŵn eraill, mynd â danteithion, a gofyn am frechiadau, triniaeth llyngyr, chwain ac yswiriant",
+            "effects": [
+              {
+                "label": "Archwiliad cyntaf gan y milfeddyg (dros dro)"
+              },
+              null,
+              null
+            ],
+            "why": "Mae ei gario’n ei gadw oddi ar y llawr cyn y brechiadau, ac mae danteithion yn gwneud yr ymweliad yn bleserus (S13). Y milfeddyg sy’n pennu amserlen y brechiadau (S28–S32)."
+          },
+          {
+            "id": "floor",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Gadael iddo grwydro o gwmpas yr ystafell aros i gwrdd â’r cŵn eraill",
+            "effects": [
+              {
+                "label": "Archwiliad cyntaf gan y milfeddyg (dros dro)"
+              },
+              null,
+              null,
+              null
+            ],
+            "why": "Cyn y brechiadau, cadwch y ci bach oddi ar y llawr mewn mannau cyhoeddus, a pheidiwch byth â gorfodi cyfarchion (S13, S31)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstNight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Y noson gyntaf",
+        "body": "Ble bydd y ci bach yn cysgu heno?",
+        "options": [
+          {
+            "id": "bedroom",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Mewn gwely wrth ymyl eich un chi, am y tro",
+            "why": "Cadwch y ci bach yn eich ystafell wely i ddechrau, yna symudwch y gwely’n raddol (S61, S63)."
+          },
+          {
+            "id": "kitchenCrate",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Wedi’i gau mewn crât yn y gegin er mwyn iddo ddysgu bod ar ei ben ei hun",
+            "why": "Mae Dogs Trust yn cynghori yn erbyn cau ci bach ar ei ben ei hun mewn crât yn y nos (S26). Dydy gadael iddo grio ddim yn cael ei gynghori (S62)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "foodChange",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Newid bwyd",
+        "body": "Mae bwyd y bridiwr yn dod i ben. Sut byddwch chi’n newid?",
+        "options": [
+          {
+            "id": "gradual",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Cymysgu’r bwyd newydd i mewn i’r hen dros tua wythnos",
+            "effects": [
+              {
+                "label": "Bwyd ci bach newydd"
+              },
+              null,
+              null
+            ],
+            "why": "Newidiwch y bwyd yn raddol: wythnos i ddeg diwrnod (Kennel Club) neu o leiaf dri diwrnod (Blue Cross) (S41, S42)."
+          },
+          {
+            "id": "overnight",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Newid i’r bwyd newydd o heno ymlaen",
+            "effects": [
+              {
+                "label": "Bwyd ci bach newydd"
+              },
+              null,
+              null
+            ],
+            "why": "Mae newid sydyn yn aml yn codi pwys ar stumog ci bach ifanc (S40, S42)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "secondVaccine",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Yr ail frechiad",
+        "body": "Mae’r milfeddyg wedi trefnu’r ail frechiad.",
+        "options": [
+          {
+            "id": "goAsk",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Mynd, a gofyn pryd gall y ci bach gerdded ar dir cyhoeddus",
+            "effects": [
+              {
+                "label": "Ail frechiad (dros dro)"
+              },
+              null
+            ],
+            "why": "Eich milfeddyg sy’n pennu’r amserlen ac sy’n dweud wrthych chi pryd mae teithiau cerdded ar dir cyhoeddus yn ddiogel (S28–S31)."
+          },
+          {
+            "id": "skip",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ei hepgor; mae’r ci bach yn ymddangos yn iach",
+            "why": "Mae brechiadau’n diogelu rhag clefydau difrifol fel parfofeirws (S43). Eich milfeddyg sy’n pennu’r amserlen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "visitorsAndChild",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ymwelwyr",
+        "body": "Mae ffrind yn dod draw gyda’i blentyn bywiog chwech oed, sydd eisiau cwtsio’r ci bach.",
+        "options": [
+          {
+            "id": "brief",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Esbonio iddyn nhw: gadael iddo ddod atyn nhw, eistedd ar y llawr. Rhoi gwaith i’r plentyn, fel rholio pêl, a chadw llwybr dianc y ci bach ar agor",
+            "why": "Gadewch i’r ci bach ddewis, cadwch ymweliadau’n fyr ac yn bositif, a pheidiwch byth â gorfodi cyfarchiad (S13). Ymyrrwch yn gynnar pan welwch chi arwyddion (S35)."
+          },
+          {
+            "id": "hug",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Gadael i’r plentyn ei godi am gwtsh; mae cŵn bach wrth eu bodd gyda phlant",
+            "why": "Mae cael ei godi a’i gwtsio yn llawer i gi bach. Gwyliwch am ddylyfu gên, llyfu gweflau a throi i ffwrdd (S35)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fearPeriod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Ofn sydyn",
+        "body": "Mae bag bin yn chwifio yn yr ardd wedi dychryn y ci bach. Mae’n cilio’n ôl.",
+        "options": [
+          {
+            "id": "space",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Rhoi lle iddo, gadael iddo edrych o bell, a gollwng danteithion pan fydd yn gwneud hynny",
+            "why": "Rhowch le iddo a gadewch iddo ddod yn nes yn ei amser ei hun; cyfunwch â danteithion o bell (S13)."
+          },
+          {
+            "id": "carryTo",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ei gario’n syth at y bag er mwyn iddo ddod drosto",
+            "why": "Mae gorfodi ci bach ofnus yn nes yn gwneud ofn yn fwy tebygol, nid yn llai (S13)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "firstWalk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Y tro cyntaf",
+        "body": "Mae’r milfeddyg yn dweud ei bod yn iawn cerdded ar dir cyhoeddus nawr. Sut bydd y tro cyntaf yn mynd?",
+        "options": [
+          {
+            "id": "short",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Byr ac araf, llawer o ffroeni, stryd dawel yn gyntaf. Stopio os yw’n gorwedd neu’n llusgo ar ôl",
+            "why": "Mae’r Kennel Club yn awgrymu pum munud am bob mis oed, hyd at ddwywaith y dydd, fel canllaw bras yn unig (S33); mae PDSA yn dweud nad oes tystiolaeth wyddonol dros y rheol honno (S34)."
+          },
+          {
+            "id": "long",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Awr o gwmpas y parc prysur i’w flino",
+            "why": "Gormod, yn rhy fuan. Mae teithiau byr gydag amser i ffroeni yn siwtio ci bach ifanc (S33, S34)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carJourney",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Taith yn y car",
+        "body": "Mae angen i chi yrru ar draws y dref.",
+        "options": [
+          {
+            "id": "short",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Wedi’i ddiogelu mewn crât; taith fer yn gyntaf, yna adeiladu",
+            "why": "Dechreuwch gyda theithiau byr, araf a thyner (S64, S65). Diogelwch gŵn mewn cerbydau (S66)."
+          },
+          {
+            "id": "long",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ar y sedd gefn am yr awr gyfan",
+            "why": "Gall teithiau cyntaf hir wneud ci bach yn sâl ac yn bryderus (S65), a rhaid diogelu cŵn mewn ceir (S66)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parvoDrill",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Mae cymydog yn ffonio",
+        "body": "Mae eu ci bach heb ei frechu yn llipa, ddim yn bwyta, yn chwydu a gyda dolur rhydd gwaedlyd. Beth ydych chi’n ei ddweud wrthyn nhw?",
+        "options": [
+          {
+            "id": "phoneNow",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Ffonio eu milfeddyg nawr",
+            "why": "Gall y rhain fod yn arwyddion o barfofeirws. Mae cŵn bach yn dirywio’n gyflym ac yn dadhydradu’n gyflym: ffoniwch y milfeddyg ar unwaith (S43, S44)."
+          },
+          {
+            "id": "wait",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Gweld sut mae yn y bore",
+            "why": "Mae aros yn beryglus gyda’r arwyddion hyn. Ffoniwch y milfeddyg ar unwaith (S43, S44)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teethingWeek",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "card": {
+        "title": "Dant ar y ryg",
+        "body": "Rydych chi’n dod o hyd i ddant babi bach ar y ryg, ac mae’r ci bach yn cnoi popeth.",
+        "options": [
+          {
+            "id": "chews",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Digon o bethau addas i’w cnoi, cyfnewid unrhyw beth na ddylai ei gael, a mwy o orffwys",
+            "effects": [
+              {
+                "label": "Pethau cnoi"
+              },
+              null
+            ],
+            "why": "Mae dant ar y llawr yn normal yn yr oedran hwn (S20). Mae torri dannedd yn para tan tua 6 i 7 mis oed (S16, S20)."
+          },
+          {
+            "id": "tellOff",
+            "status": "draft",
+            "reviewer": "",
+            "reviewedAt": "",
+            "label": "Rhoi ffrae iddo bob tro mae’n cnoi",
+            "why": "Mae cnoi yn angen wrth dorri dannedd. Rhowch y pethau cywir iddo eu cnoi yn lle hynny (S16)."
+          }
+        ]
+      }
+    }
+  ]
+}

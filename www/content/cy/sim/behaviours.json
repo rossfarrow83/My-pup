@@ -1,0 +1,188 @@
+{
+  "type": "sim-behaviours",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "sleep",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cysgu"
+    },
+    {
+      "id": "settle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn gorwedd, yn gorffwys"
+    },
+    {
+      "id": "toilet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn mynd i’r tŷ bach"
+    },
+    {
+      "id": "goToDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn aros wrth ddrws yr ardd"
+    },
+    {
+      "id": "goOut",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn trotian allan i’r ardd"
+    },
+    {
+      "id": "circle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn ffroeni ac yn troi mewn cylchoedd"
+    },
+    {
+      "id": "eat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn bwyta"
+    },
+    {
+      "id": "drink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn yfed"
+    },
+    {
+      "id": "seekFood",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn ffroeni o gwmpas am fwyd"
+    },
+    {
+      "id": "chew",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cnoi"
+    },
+    {
+      "id": "mouth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cnoi dwylo a llewys yn chwareus"
+    },
+    {
+      "id": "explore",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn crwydro ac yn ffroeni"
+    },
+    {
+      "id": "playAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn chwarae gyda thegan"
+    },
+    {
+      "id": "invitePlay",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn ymgrymu i chwarae o’ch blaen"
+    },
+    {
+      "id": "follow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn eich dilyn"
+    },
+    {
+      "id": "seekAttention",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn pawennu atoch am sylw"
+    },
+    {
+      "id": "cry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn crio"
+    },
+    {
+      "id": "zoomies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn rasio’n wyllt o gwmpas"
+    },
+    {
+      "id": "hide",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cuddio"
+    },
+    {
+      "id": "freeze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn rhewi"
+    },
+    {
+      "id": "greet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cyfarch"
+    },
+    {
+      "id": "playWithYou",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn chwarae gyda chi"
+    },
+    {
+      "id": "training",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn hyfforddi gyda chi"
+    },
+    {
+      "id": "carried",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "yn cael ei gario"
+    },
+    {
+      "id": "onWalk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "allan am dro"
+    },
+    {
+      "id": "away",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "allan gyda chi"
+    }
+  ]
+}

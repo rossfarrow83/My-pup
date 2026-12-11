@@ -1,0 +1,27 @@
+{
+  "type": "sim-difficulty",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "gentle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ysgafn"
+    },
+    {
+      "id": "realistic",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Realistig"
+    },
+    {
+      "id": "live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Bywyd go iawn (byw)"
+    }
+  ]
+}

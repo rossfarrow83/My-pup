@@ -1,0 +1,12 @@
+{
+  "type": "sim-traits",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "debriefLine": {
+    "id": "individualLine",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "text": "Mae eich ci bach yn unigolyn. Dim ond rhan o bwy ydyw yw’r brid."
+  },
+  "items": []
+}

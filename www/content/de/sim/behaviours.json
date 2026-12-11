@@ -1,0 +1,188 @@
+{
+  "type": "sim-behaviours",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "items": [
+    {
+      "id": "sleep",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "schläft"
+    },
+    {
+      "id": "settle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "liegt und ruht sich aus"
+    },
+    {
+      "id": "toilet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "macht sein Geschäft"
+    },
+    {
+      "id": "goToDoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "wartet an der Gartentür"
+    },
+    {
+      "id": "goOut",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "trabt hinaus in den Garten"
+    },
+    {
+      "id": "circle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "schnüffelt und dreht sich im Kreis"
+    },
+    {
+      "id": "eat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "frisst"
+    },
+    {
+      "id": "drink",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "trinkt"
+    },
+    {
+      "id": "seekFood",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "schnüffelt nach Futter"
+    },
+    {
+      "id": "chew",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "kaut"
+    },
+    {
+      "id": "mouth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "knabbert an Händen und Ärmeln"
+    },
+    {
+      "id": "explore",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "erkundet und schnüffelt"
+    },
+    {
+      "id": "playAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "spielt mit einem Spielzeug"
+    },
+    {
+      "id": "invitePlay",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "macht vor dir eine Spielverbeugung"
+    },
+    {
+      "id": "follow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "läuft dir hinterher"
+    },
+    {
+      "id": "seekAttention",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "stupst dich mit der Pfote an, um Aufmerksamkeit zu bekommen"
+    },
+    {
+      "id": "cry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "weint"
+    },
+    {
+      "id": "zoomies",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "rast wild herum"
+    },
+    {
+      "id": "hide",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "versteckt sich"
+    },
+    {
+      "id": "freeze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "erstarrt"
+    },
+    {
+      "id": "greet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "begrüßt"
+    },
+    {
+      "id": "playWithYou",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "spielt mit dir"
+    },
+    {
+      "id": "training",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "übt mit dir"
+    },
+    {
+      "id": "carried",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "wird getragen"
+    },
+    {
+      "id": "onWalk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ist draußen beim Spaziergang"
+    },
+    {
+      "id": "away",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ist mit dir draußen"
+    }
+  ]
+}

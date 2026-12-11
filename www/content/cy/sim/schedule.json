@@ -1,0 +1,135 @@
+{
+  "type": "sim-schedule",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "planOptions": {
+    "id": "planOptions",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "toilet": [
+      {
+        "id": "hourlyPlus",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Bob awr, ac ar ôl deffro, bwyta a chwarae"
+      },
+      {
+        "id": "twoHourly",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Bob dwy awr"
+      },
+      {
+        "id": "whenAsks",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Pan fydd yn gofyn"
+      }
+    ],
+    "alone": [
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Dim"
+      },
+      {
+        "id": "shortGrowing",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Byr ac yn tyfu"
+      },
+      {
+        "id": "longFromStart",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Hir o’r dechrau"
+      }
+    ],
+    "newThings": [
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Dim"
+      },
+      {
+        "id": "gentle",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Un neu ddau, yn dyner"
+      },
+      {
+        "id": "lots",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Llawer, i gyd ar unwaith"
+      }
+    ],
+    "night": [
+      {
+        "id": "roomMovingSlowly",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Gwely yn eich ystafell, yn symud yn araf"
+      },
+      {
+        "id": "kitchenStraightAway",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Yn syth i’r gegin"
+      }
+    ],
+    "training": [
+      {
+        "id": "shortTwice",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Ychydig funudau ddwywaith y dydd"
+      },
+      {
+        "id": "oneLong",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Un sesiwn hir"
+      },
+      {
+        "id": "none",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Dim"
+      }
+    ],
+    "foodChange": [
+      {
+        "id": "gradual",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Yn araf dros wythnos"
+      },
+      {
+        "id": "overnight",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": "",
+        "label": "Dros nos"
+      }
+    ]
+  },
+  "items": []
+}

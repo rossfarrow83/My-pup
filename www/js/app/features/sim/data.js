@@ -85,3 +85,42 @@ export async function loadSimData({ base = "content/en/sim/", fetchJson, fallbac
     return prepareData(fallback);
   }
 }
+
+/* Translations of the sim's own wording: content/<locale>/sim/<file>.json for each of SIM_TEXT_FILES (the files
+   with text people see: card titles, options and their "why", hazards, room and spot names, body-language captions,
+   bubbles, event lines and debriefs, plan options, result lines). A translation holds only the fields named in
+   SIM_TEXT_KEYS, at the same place as in the English: items in arrays matched by id (other arrays by position),
+   with their ids. Numbers, ids and rules always come from the English, so a translation can never change how the
+   puppy behaves; a field it lacks stays English. Developer notes (about, note), the sources list and the tuning
+   files are not translated. tests/structure.js checks every translation is complete. */
+export const SIM_TEXT_FILES = ["behaviours", "bodylang", "difficulty", "events", "hazards", "rooms", "schedule", "scoring", "social", "traits"];
+export const SIM_TEXT_KEYS = new Set(["label", "caption", "text", "title", "body", "why", "fixLabel", "spot", "debrief", "notNeededText", "neededText", "snapCutawayText",
+  // scoring.json "lines" (the trial summary) and social.json laterFearNote
+  "decisions", "welfareDays", "welfare", "responsiveness", "learning", "nights", "vetCalls", "value"]);
+
+/* en with the text fields of loc laid over it (a new object; en is not changed). */
+export function overlaySimText(en, loc, key) {
+  if (loc == null) return en;
+  // A "value" is text only when it is a sentence (effects also have values such as "gradual", which are rules).
+  if (typeof en === "string") return SIM_TEXT_KEYS.has(key) && typeof loc === "string" && (key !== "value" || /\s/.test(en)) ? loc : en;
+  if (Array.isArray(en)) {
+    if (!Array.isArray(loc)) return en;
+    const byId = en.length && en.every((x) => x && typeof x === "object" && "id" in x);
+    const m = byId ? new Map(loc.filter((x) => x && typeof x === "object").map((x) => [x.id, x])) : null;
+    return en.map((x, i) => overlaySimText(x, byId ? m.get(x.id) : loc[i], key));
+  }
+  if (en && typeof en === "object") {
+    if (!loc || typeof loc !== "object") return en;
+    const o = {};
+    for (const k of Object.keys(en)) o[k] = overlaySimText(en[k], loc[k], k);
+    return o;
+  }
+  return en;
+}
+
+/* The raw data with a translation's text: text is { <file>: <translation> } for any of SIM_TEXT_FILES. */
+export function localiseSimData(raw, text) {
+  const out = Object.assign({}, raw);
+  for (const f of SIM_TEXT_FILES) if (text && text[f]) out[f] = overlaySimText(raw[f], text[f], f);
+  return out;
+}
