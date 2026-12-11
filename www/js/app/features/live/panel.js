@@ -8,10 +8,9 @@ import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { hm } from "../../core/util.js";
-import { liveWhoNow, mdef } from "../trial/live.js";
-import { isLive } from "../trial/quick.js";
+import { catMode } from "../cats/species.js";
 import { PUSH, pushHtml } from "./push.js";
-import { LH_GROUPS, LH, LH_ON, RT, lhAnswerSwap, lhAskSwap, lhCancelSwap, lhEligible, lhMembers, lhIsOwner, lhJoin, lhLinked, lhMe, lhName, lhPart, lhSetCover, setLhPaint, setLhShare, lhShare } from "./sync.js";
+import { LH_GROUPS, LH, LH_ON, RT, lhHost, lhAnswerSwap, lhAskSwap, lhCancelSwap, lhEligible, lhMembers, lhIsOwner, lhJoin, lhLinked, lhMe, lhName, lhPart, lhSetCover, setLhPaint, setLhShare, lhShare } from "./sync.js";
 
 const statusChip = () => {
   const n = LH.queue.length;
@@ -26,7 +25,7 @@ export function lhLineText(e) {
   const p = e.payload || {}, who = lhName(e.actor);
   switch (e.kind) {
     case "start": return t("live.line.start", { name: who });
-    case "moment": { const k = String(e.moment || "").replace(/^\d{4}-\d{2}-\d{2}-/, ""); return t("live.line.moment", { name: who, label: mdef({ k }).label }); }
+    case "moment": { const k = String(e.moment || "").replace(/^\d{4}-\d{2}-\d{2}-/, ""); return t("live.line.moment", { name: who, label: lhHost().label(k) }); }
     case "cover": return t("live.line.cover", { name: who, to: lhName(p.to), part: lhPart(p.grp).toLowerCase() });
     case "swap_request": return p.to ? t("live.line.swap_ask_one", { name: who, to: lhName(p.to), part: lhPart(p.grp).toLowerCase() }) : t("live.line.swap_ask", { name: who, part: lhPart(p.grp).toLowerCase() });
     case "swap_answer": return p.accept ? t("live.line.swap_yes", { name: who, part: lhPart(p.grp).toLowerCase() }) : t("live.line.swap_no", { name: who, part: lhPart(p.grp).toLowerCase() });
@@ -37,9 +36,9 @@ export function lhLineText(e) {
 }
 
 function sharedHtml() {
-  const tt = S.trial, running = tt.status === "running", me = LH.me;
+  const H = lhHost(), running = H.running(), me = LH.me;
   const seen = new Set(), on = RT.online.filter((p) => !seen.has(p.uid) && seen.add(p.uid)).map((p) => (p.uid === me ? t("live.you") : lhName(p.uid)));
-  const now = running ? liveWhoNow() : -1, nowName = now >= 0 ? (now === lhMe() ? t("live.you") : esc(S.house.people[now] || t("live.someone"))) : "";
+  const now = running ? H.dutyNow() : -1, nowName = now >= 0 ? (now === lhMe() ? t("live.you") : esc(S.house.people[now] || t("live.someone"))) : "";
   const rota = LH_GROUPS.map((g) => {
     const uid = LH.cover[g], mine = uid === me, sw = LH.swaps.find((s) => s.grp === g);
     let act = "";
@@ -63,10 +62,12 @@ function sharedHtml() {
 /* The household panel for the Trial screen, or "" when there is nothing to say. */
 export function lhTrialPanel() {
   if (!lhEligible()) return "";
-  const tt = S.trial, srv = RT.server && RT.server.trial;
+  /* The kitten course: its live trial stays on this phone (see docs/live-households.md). */
+  if (catMode) return kittenHtml();
+  const H = lhHost(), srv = RT.server && RT.server.trial;
   if (lhLinked()) return sharedHtml();
   if (srv && srv.status === "running") {
-    const mine = isLive(tt) && tt.status === "running";
+    const mine = H.running();
     return `<div class="card" id="lh-panel"><h3>${t("live.join.title")}</h3><p class="small">${t("live.join.text", { name: esc(lhName(srv.started_by)) })}</p>
       ${mine ? `<p class="note">${t("live.join.replaces")}</p>` : ""}<button class="btn" data-act="lhjoin">${t("live.join.button")}</button>${msgHtml()}</div>`;
   }
@@ -74,10 +75,10 @@ export function lhTrialPanel() {
     return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.fallback.title")}</h3>${statusChip()}</div><p class="small">${t("live.fallback.text")}</p>${msgHtml()}</div>`;
   }
   const names = lhMembers().map((m) => m.name || t("live.someone"));
-  if (isLive(tt) && tt.status === "running" && RT.status === "live") {
+  if (H.running() && RT.status === "live") {
     return `<div class="card" id="lh-panel"><h3>${t("live.share.title")}</h3><p class="small">${t("live.share.text", { names: esc(names.join(", ")) })}</p><button class="btn ghost" data-act="lhshare">${t("live.share.button")}</button>${msgHtml()}</div>`;
   }
-  if (tt.status === "idle" && S.liveSetup.mode === "live") {
+  if (H.setupLive()) {
     const same = names.length === S.house.people.length && names.every((n, i) => n.toLowerCase() === String(S.house.people[i] || "").trim().toLowerCase());
     return `<div class="card" id="lh-panel"><h3>${t("live.share.title")}</h3>
       <div class="seg" role="group" aria-label="${t("live.share.title")}"><button class="btn opt ${LH.share ? "sel" : ""}" data-act="lhshareon" aria-pressed="${LH.share}">${t("live.share.on")}</button><button class="btn opt ${LH.share ? "" : "sel"}" data-act="lhshareoff" aria-pressed="${!LH.share}">${t("live.share.off")}</button></div>
@@ -87,6 +88,11 @@ export function lhTrialPanel() {
   return "";
 }
 
+/* In the kitten course, with a kitten live trial on show (setting one up or running one): sharing is for puppies. */
+function kittenHtml() {
+  const kt = S.cat && S.cat.trial, live = kt && ((kt.status === "idle" && S.liveSetup.mode === "live") || (kt.mode === "live" && kt.status === "running"));
+  return live ? `<div class="card" id="lh-panel"><h3>${t("kitten-live.share_title")}</h3><p class="small">${t("kitten-live.share_text")}</p></div>` : "";
+}
 /* Puts the panel in place after a render: under the Today panel in a running live trial, otherwise above the start
    button, otherwise at the end of the screen. Also routes the rota selectors through the server when shared. */
 function place() {
@@ -94,11 +100,11 @@ function place() {
   if (S.view === "me") { placeMe(); return; }
   if (S.view !== "trial") return;
   const html = lhTrialPanel(); if (!html) return;
-  const today = $("#today"), start = $('#view [data-act="tstart"]'), hand = $("#view .card #hand-link"), view = $("#view");
+  const today = $("#today") || $("#view .sim-today"), start = $('#view [data-act="tstart"]') || $('#view [data-sim="start"]'), hand = $("#view .card #hand-link"), view = $("#view");
   if (today) today.insertAdjacentHTML("afterend", html);
   else if (start) start.insertAdjacentHTML("beforebegin", html);
   else if (hand) hand.closest(".card").insertAdjacentHTML("beforebegin", html);
-  else if (view && !S.trial.tr && !S.trial.walk) view.insertAdjacentHTML("beforeend", html);
+  else if (view && !lhHost().busy()) view.insertAdjacentHTML("beforeend", html);
   if (lhLinked()) {
     document.querySelectorAll("#view select[data-cover]").forEach((sel) => {
       const g = sel.dataset.cover, may = lhIsOwner() || LH.cover[g] === LH.me;
@@ -122,7 +128,7 @@ if (LH_ON) {
   setLhPaint(lhPaint);
   onAfterRender(place, 510);
   registerAction("lhjoin", () => {
-    if (isLive(S.trial) && S.trial.status === "running" && typeof window.confirm === "function" && !window.confirm(t("live.join.confirm"))) return;
+    if (lhHost().running() && typeof window.confirm === "function" && !window.confirm(t("live.join.confirm"))) return;
     lhJoin().then((ok) => { if (ok) render(); });
   });
   registerAction("lhshare", () => { lhShare(); });

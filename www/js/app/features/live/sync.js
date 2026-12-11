@@ -25,7 +25,7 @@ import { render, updateTop } from "../../core/router.js";
 import { LIVE_DEF, S, save } from "../../core/state.js";
 import { cleanTrial } from "../../core/untrusted.js";
 import { acct, cloudOn } from "../account.js";
-import { COVER, coverOf, liveEffect, liveExt, liveResume, mdef } from "../trial/live.js";
+import { COVER, coverOf, liveEffect, liveExt, liveResume, liveWhoNow, mdef } from "../trial/live.js";
 import { credit, finishTrial, isLive, logLine } from "../trial/quick.js";
 import { liveCancel, liveSchedule } from "../trial/reminders.js";
 
@@ -45,7 +45,74 @@ export function lhKeep() { try { localStorage.setItem(LH_KEY, JSON.stringify(LH)
 export const RT = { status: "off", online: [], conn: null, server: null, msg: "", busy: false, retry: 0, timer: null, poller: null, lastSnap: 0, pending: null };
 
 export const lhFirstName = (s) => String(s || "").trim().split(/\s+/)[0].slice(0, 20);
-export const lhLinked = () => !!(LH.trial && isLive(S.trial) && S.trial.live.id === LH.lid);
+
+/* ---------- The live trial this phone shares ----------
+   The hour-by-hour live trial (features/trial/live.js, S.trial.live) by default. The simulation's live trial
+   (features/simui/share.js, sim2 flag) plugs in through lhHosts.sim; its here() says when it is the trial on this
+   phone. Both answer the same questions, so the server, the queue, the log and the panel are the same for both. */
+export const lhHosts = { sim: null };
+const OLD = {
+  kind: "trial",
+  lid: () => (isLive(S.trial) ? S.trial.live.id : null),
+  running: () => isLive(S.trial) && S.trial.status === "running",
+  done: () => S.trial.status === "done",
+  /* The set-up screen, with a live trial chosen. */
+  setupLive: () => S.trial.status === "idle" && S.liveSetup.mode === "live",
+  startedAt: () => S.trial.live.start,
+  endedEarly: () => { const L = S.trial.live; return (L.ended || Date.now()) < L.end - 60000; },
+  busy: () => !!(S.trial.tr || S.trial.walk),
+  log: (text, at) => logLine(text, at),
+  /* What live_start() needs: settings, the moments still to come, and the rota by person on this phone. */
+  shareArgs: () => { const L = S.trial.live; return { config: { days: L.days, quiet: L.quiet, breed: S.breed || "", lid: L.id }, moments: L.moments.filter((x) => x.st === "due" && x.at + x.win * 60000 > Date.now() - 3600000), cover: L.cover }; },
+  /* The people on this phone became the household (index by name -> index in LH.members): credit follows each name. */
+  remap: (to) => {
+    const tt = S.trial, oldBy = tt.by;
+    tt.by = {}; Object.keys(oldBy).forEach((i) => { const j = to(+i); if (j >= 0) { tt.by[j] = tt.by[j] || { acts: 0, nights: 0, calls: 0 }; for (const k in oldBy[i]) tt.by[j][k] += oldBy[i][k]; } });
+    tt.live.moments.forEach((x) => { if (x.who != null) x.who = Math.max(0, to(x.who)); });
+  },
+  canJoin: (snap) => !snap.sim,
+  join: (d) => {
+    if (isLive(S.trial) && S.trial.status === "running") liveCancel();
+    /* Any member can store any snapshot: cleaned before it becomes this phone's trial (core/untrusted.js). */
+    const tt = cleanTrial(d.trial.snapshot);
+    tt.mode = "live"; tt.live = tt.live || LIVE_DEF(); tt.live.rem = { native: "off", web: "off", inexact: false };
+    tt.tr = null; tt.walk = null; tt.away = null; tt.paused = false;
+    S.trial = tt; if (d.trial.config && d.trial.config.breed) S.breed = d.trial.config.breed;
+    return tt.live.id;
+  },
+  /* The server's moments are the last word on what was done and by whom. */
+  serverMoments: (list) => { const tt = S.trial; list.forEach((sm) => { const x = tt.live.moments.find((y) => y.id === sm.id); if (x && sm.status === "done" && x.st === "due") { x.st = "done"; x.who = Math.max(0, lhIdx(sm.done_by)); x.doneAt = Date.parse(sm.done_at) || Date.now(); } }); },
+  resume: () => liveResume(),
+  setCover: (g, i) => { S.trial.live.cover[g] = i; S.liveSetup.cover[g] = i; },
+  /* Someone else answered this moment first: it counts for them (j), not for whoever this phone thought. */
+  settle: (id, j) => {
+    const tt = S.trial, x = tt.live.moments.find((y) => y.id === id); if (!x || x.who === j) return null;
+    const k = x.kind === "night" ? "nights" : "acts", was = x.who;
+    if (was != null && tt.by[was] && tt.by[was][k] > 0) tt.by[was][k]--;
+    if (x.kind !== "train" && x.kind !== "walk") credit(k, j);
+    x.who = j;
+    return mdef(x).label;
+  },
+  /* A moment answered on another phone (i: their index, opt: the night choice, at: when). */
+  applyMoment: (id, i, opt, at, actor) => {
+    const tt = S.trial, x = tt.live.moments.find((y) => y.id === id); if (!x) return;
+    if (x.st === "due") { liveEffect(x, i, opt, true); if (x.st === "done") x.doneAt = at; }
+    else if (x.st === "missed" && !(x.kind === "night" && opt === 1)) {
+      /* This phone had given up on it before their answer arrived: it was done, in time, on their phone. */
+      x.st = "done"; x.who = i; x.doneAt = at; credit(x.kind === "night" ? "nights" : "acts", i);
+      logLine(t("live.diary.done_late", { label: mdef(x).label, name: lhName(actor) }), at);
+    } else if (x.st === "done" && x.who !== i) settle(x.id, actor);
+  },
+  finish: () => finishTrial(),
+  snapshot: () => { const copy = JSON.parse(JSON.stringify(S.trial)); copy.live.rem = { native: "off", web: "off", inexact: false }; copy.tr = null; copy.walk = null; return copy; },
+  reschedule: () => liveSchedule(),
+  /* Who is on duty now (an index in S.house.people), for the panel. */
+  dutyNow: () => liveWhoNow(),
+  label: (k) => mdef({ k }).label
+};
+/* The host for this phone right now. */
+export const lhHost = () => (lhHosts.sim && lhHosts.sim.here() ? lhHosts.sim : OLD);
+export const lhLinked = () => { const id = lhHost().lid(); return !!(LH.trial && id && id === LH.lid); };
 export const lhIdx = (uid) => LH.members.findIndex((m) => m.id === uid);
 export const lhMe = () => lhIdx(LH.me);
 export const lhName = (uid) => { const m = LH.members.find((x) => x.id === uid); return (m && m.name) || t("live.someone"); };
@@ -59,7 +126,7 @@ export const lhEligible = () => LH_ON && cloudOn() && !!api() && !!(TRCloud.user
 export const lhMembers = () => (lhHouse() ? lhHouse().members.slice(0, 6).map((m) => ({ id: m.user_id, name: lhFirstName(m.display_name) || null, owner: m.role === "owner", is_me: !!m.is_me })) : []);
 
 function refresh() {
-  if (["trial", "road", "me"].includes(S.view) && !(S.trial.tr || S.trial.walk)) render(); else updateTop();
+  if (["trial", "road", "me"].includes(S.view) && !lhHost().busy()) render(); else updateTop();
 }
 
 /* ---------- Connecting ---------- */
@@ -105,7 +172,7 @@ async function loaded(d) {
   LH.me = d.me || LH.me;
   RT.server = d.trial ? d : null;
   if (!d.trial) {
-    if (LH.trial && lhLinked()) { LH.trial = null; LH.lid = null; logLine(t("live.diary.stopped_sharing")); save(); }
+    if (LH.trial && lhLinked()) { LH.trial = null; LH.lid = null; lhHost().log(t("live.diary.stopped_sharing")); save(); }
     LH.trial = null; LH.members = lhMembers(); LH.swaps = []; lhKeep(); return;
   }
   LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner }));
@@ -120,28 +187,25 @@ async function loaded(d) {
 /* ---------- Starting, joining and leaving ---------- */
 /* Shares the live trial running on this phone with the household (live_start). */
 export async function lhShare() {
-  const C = api(), tt = S.trial, h = lhHouse();
-  if (!C || !h || !isLive(tt) || tt.status !== "running" || lhLinked() || RT.status !== "live") return false;
-  const L = tt.live, mem = lhMembers(), me = TRCloud.user().id;
+  const C = api(), h = lhHouse(), H = lhHost();
+  if (!C || !h || !H.running() || lhLinked() || RT.status !== "live") return false;
+  const A = H.shareArgs(), mem = lhMembers(), me = TRCloud.user().id;
   const byName = (i) => { const n = lhFirstName(S.house.people[i]).toLowerCase(); const m = mem.find((x) => x.name && x.name.toLowerCase() === n); return m ? m.id : me; };
-  const cover = {}; LH_GROUPS.forEach((g) => { cover[g] = byName(L.cover[g]); });
-  const moments = L.moments.filter((x) => x.st === "due" && x.at + x.win * 60000 > Date.now() - 3600000);
+  const cover = {}; LH_GROUPS.forEach((g) => { cover[g] = byName(A.cover[g]); });
   const cid = "start-" + lhId(12);
   RT.msg = "";
-  const r = await C.liveStart(h.id, { days: L.days, quiet: L.quiet, breed: S.breed || "", lid: L.id }, moments, cover, LH.cid, cid);
+  const r = await C.liveStart(h.id, A.config, A.moments, cover, LH.cid, cid);
   if (!r.ok) { RT.msg = lhErr(r.error); lhPaint(); if (r.error && r.error.code === "trial_running") lhConnect(); return false; }
-  LH.trial = r.trial_id; LH.lid = L.id; LH.seq = 0; LH.snapSeq = 0; LH.mine = [cid]; LH.queue = []; LH.timeline = []; LH.endSent = false;
+  LH.trial = r.trial_id; LH.lid = A.config.lid; LH.seq = 0; LH.snapSeq = 0; LH.mine = [cid]; LH.queue = []; LH.timeline = []; LH.endSent = false;
   LH.members = mem.map((m) => ({ id: m.id, name: m.name, owner: m.owner })); LH.me = me; LH.cover = cover; LH.started_by = me;
   /* The server's list is the one every phone uses, in its order. */
   const got = await C.liveLoad(h.id);
   if (got.ok && got.data.trial && got.data.trial.id === r.trial_id) { LH.members = got.data.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.cover = got.data.trial.cover || cover; }
   if (!LH.members.some((m) => m.id === me)) LH.members.push({ id: me, name: lhFirstName(S.name) || null, owner: false });
   /* The people on this phone become the household, in the server's order; credit so far follows each name. */
-  const oldBy = tt.by;
   namesToPeople();
-  tt.by = {}; Object.keys(oldBy).forEach((i) => { const j = lhIdx(byName(+i)); if (j >= 0) { tt.by[j] = tt.by[j] || { acts: 0, nights: 0, calls: 0 }; for (const k in oldBy[i]) tt.by[j][k] += oldBy[i][k]; } });
-  L.moments.forEach((x) => { if (x.who != null) x.who = Math.max(0, lhIdx(byName(x.who))); });
-  logLine(t("live.diary.shared", { names: LH.members.map((m) => m.name || t("live.someone")).join(", ") }));
+  H.remap((i) => lhIdx(byName(i)));
+  H.log(t("live.diary.shared", { names: LH.members.map((m) => m.name || t("live.someone")).join(", ") }));
   lhKeep(); save(); await lhCatchUp(); lhSnapshot(true); render();
   return true;
 }
@@ -152,22 +216,19 @@ export async function lhJoin() {
   if (!r.ok) { RT.msg = lhErr(r.error); lhPaint(); return false; }
   const d = r.data; if (!d.trial) { RT.server = null; lhPaint(); return false; }
   if (!d.trial.snapshot) { RT.msg = t("live.msg.waiting_for_snapshot", { name: lhName(d.trial.started_by) }); lhPaint(); return false; }
-  if (isLive(S.trial) && S.trial.status === "running") liveCancel();
+  /* A trial is joined with the same kind of live trial it was started with. */
+  const H = lhHosts.sim && lhHosts.sim.canJoin(d.trial.snapshot) ? lhHosts.sim : OLD.canJoin(d.trial.snapshot) ? OLD : null;
+  if (!H) { RT.msg = t("live.error.unknown"); lhPaint(); return false; }
   LH.me = d.me; LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.started_by = d.trial.started_by;
-  /* Any member can store any snapshot: cleaned before it becomes this phone's trial (core/untrusted.js). */
-  const tt = cleanTrial(d.trial.snapshot);
-  tt.mode = "live"; tt.live = tt.live || LIVE_DEF(); tt.live.rem = { native: "off", web: "off", inexact: false };
-  tt.tr = null; tt.walk = null; tt.away = null; tt.paused = false;
-  S.trial = tt; if (d.trial.config && d.trial.config.breed) S.breed = d.trial.config.breed;
-  LH.trial = d.trial.id; LH.lid = tt.live.id; LH.seq = d.trial.snapshot_seq; LH.snapSeq = d.trial.snapshot_seq; LH.queue = []; LH.mine = []; LH.endSent = false;
+  const lid = H.join(d);
+  LH.trial = d.trial.id; LH.lid = lid; LH.seq = d.trial.snapshot_seq; LH.snapSeq = d.trial.snapshot_seq; LH.queue = []; LH.mine = []; LH.endSent = false;
   LH.timeline = []; LH.cover = d.trial.cover || {}; LH.swaps = d.swaps || [];
   namesToPeople();
   for (const a of d.actions) lhApply(a);
-  /* The server's moments are the last word on what was done and by whom. */
-  d.moments.forEach((sm) => { const x = tt.live.moments.find((y) => y.id === sm.id); if (x && sm.status === "done" && x.st === "due") { x.st = "done"; x.who = Math.max(0, lhIdx(sm.done_by)); x.doneAt = Date.parse(sm.done_at) || Date.now(); } });
+  H.serverMoments(d.moments);
   coverFromServer();
-  logLine(t("live.diary.joined", { name: lhName(LH.me) }));
-  lhKeep(); liveResume(); save();
+  H.log(t("live.diary.joined", { name: lhName(LH.me) }));
+  lhKeep(); H.resume(); save();
   lhConnect();
   return true;
 }
@@ -186,8 +247,8 @@ function namesToPeople() {
   coverFromServer();
 }
 function coverFromServer() {
-  if (!isLive(S.trial)) return;
-  LH_GROUPS.forEach((g) => { const i = lhIdx(LH.cover[g]); if (i >= 0) { S.trial.live.cover[g] = i; S.liveSetup.cover[g] = i; } });
+  const H = lhHost(); if (!H.lid()) return;
+  LH_GROUPS.forEach((g) => { const i = lhIdx(LH.cover[g]); if (i >= 0) H.setCover(g, i); });
 }
 
 /* ---------- Sending: the queue ---------- */
@@ -226,17 +287,13 @@ export function lhFlush() {
 }
 /* Someone else answered this moment first: it counts for them, not for whoever this phone thought. */
 function settle(id, uid, name) {
-  const tt = S.trial; if (!isLive(tt)) return;
-  const x = tt.live.moments.find((y) => y.id === id), j = lhIdx(uid); if (!x || j < 0) return;
-  if (x.who !== j) {
-    const k = x.kind === "night" ? "nights" : "acts", was = x.who;
-    if (was != null && tt.by[was] && tt.by[was][k] > 0) tt.by[was][k]--;
-    if (x.kind !== "train" && x.kind !== "walk") credit(k, j);
-    x.who = j;
-    logLine(t("live.diary.already_done", { label: mdef(x).label, name: name || lhName(uid) }));
-    RT.msg = t("live.msg.already_done", { label: mdef(x).label, name: name || lhName(uid) });
-    save();
-  }
+  const H = lhHost(); if (!H.lid()) return;
+  const j = lhIdx(uid); if (j < 0) return;
+  const label = H.settle(id, j);
+  if (label == null) return;
+  H.log(t("live.diary.already_done", { label, name: name || lhName(uid) }));
+  RT.msg = t("live.msg.already_done", { label, name: name || lhName(uid) });
+  save();
 }
 
 /* ---------- Receiving ---------- */
@@ -255,7 +312,7 @@ export async function lhCatchUp() {
     LH.cover = d.cover || LH.cover; LH.swaps = d.swaps || []; coverFromServer();
     lhKeep();
     if (n) { save(); lhSnapshot(false); }
-    if (d.status === "ended") { RT.server = null; if (lhLinked() && S.trial.status === "running") { finishTrial(); lhLeave(); return; } }
+    if (d.status === "ended") { RT.server = null; if (lhLinked() && lhHost().running()) { lhHost().finish(); lhLeave(); return; } }
     if (!n || d.actions.length < 500) break;
   }
   refresh();
@@ -265,23 +322,16 @@ export function lhApply(a) {
   LH.seq = Math.max(LH.seq, a.seq);
   LH.timeline.unshift({ seq: a.seq, at: Date.parse(a.occurred_at) || Date.now(), actor: a.actor, kind: a.kind, moment: a.moment_id, payload: a.payload || {} });
   if (LH.timeline.length > 60) LH.timeline.length = 60;
-  const tt = S.trial; if (!isLive(tt) || tt.live.id !== LH.lid) return;
+  const H = lhHost(); if (!H.lid() || H.lid() !== LH.lid) return;
   /* Someone who joined the household after the trial started: add them now, and fetch their name. */
   if (a.actor && lhIdx(a.actor) < 0 && LH.members.length < 6) { LH.members.push({ id: a.actor, name: null, owner: false }); namesToPeople(); refreshMembers(); }
   const p = a.payload || {}, i = Math.max(0, lhIdx(a.actor));
   if (a.kind === "moment") {
     if (LH.mine.includes(a.client_action_id)) return;
-    const x = tt.live.moments.find((y) => y.id === a.moment_id); if (!x) return;
-    const at = Date.parse(a.occurred_at) || Date.now();
-    if (x.st === "due") { liveEffect(x, i, +p.opt || 0, true); if (x.st === "done") x.doneAt = at; }
-    else if (x.st === "missed" && !(x.kind === "night" && (+p.opt || 0) === 1)) {
-      /* This phone had given up on it before their answer arrived: it was done, in time, on their phone. */
-      x.st = "done"; x.who = i; x.doneAt = at; credit(x.kind === "night" ? "nights" : "acts", i);
-      logLine(t("live.diary.done_late", { label: mdef(x).label, name: lhName(a.actor) }), at);
-    } else if (x.st === "done" && x.who !== i) settle(x.id, a.actor);
+    H.applyMoment(a.moment_id, i, +p.opt || 0, Date.parse(a.occurred_at) || Date.now(), a.actor);
   } else if (a.kind === "cover" || (a.kind === "swap_answer" && p.accept)) {
     const g = p.grp, to = a.kind === "cover" ? p.to : a.actor;
-    if (LH_GROUPS.includes(g)) { LH.cover[g] = to; coverFromServer(); logLine(t("live.diary.covers", { name: lhName(to), part: lhPart(g) })); liveSchedule(); }
+    if (LH_GROUPS.includes(g)) { LH.cover[g] = to; coverFromServer(); H.log(t("live.diary.covers", { name: lhName(to), part: lhPart(g) })); H.reschedule(); }
     LH.swaps = LH.swaps.filter((s) => s.id !== p.swap && s.grp !== g);
   } else if (a.kind === "swap_request") {
     LH.swaps = LH.swaps.filter((s) => s.id !== p.swap).concat([{ id: p.swap, grp: p.grp, from: a.actor, to: p.to || null }]);
@@ -289,7 +339,7 @@ export function lhApply(a) {
     LH.swaps = LH.swaps.filter((s) => s.id !== p.swap);
   } else if (a.kind === "end") {
     RT.server = null;
-    if (tt.status === "running") { logLine(t("live.diary.ended_by", { name: lhName(a.actor) })); finishTrial(); }
+    if (H.running()) { H.log(t("live.diary.ended_by", { name: lhName(a.actor) })); H.finish(); }
     LH.trial = null; LH.lid = null; LH.queue = [];
   }
 }
@@ -302,8 +352,7 @@ export function lhSnapshot(force) {
   if (!force && (LH.seq - LH.snapSeq < SNAP_EVERY && Date.now() - RT.lastSnap < SNAP_GAP)) return;
   if (LH.seq <= LH.snapSeq) return;
   RT.lastSnap = Date.now();
-  const seq = LH.seq, copy = JSON.parse(JSON.stringify(S.trial));
-  copy.live.rem = { native: "off", web: "off", inexact: false }; copy.tr = null; copy.walk = null;
+  const seq = LH.seq, copy = lhHost().snapshot();
   C.liveSnapshot(LH.trial, seq, copy).then((r) => { if (r.ok && r.stored) { LH.snapSeq = seq; lhKeep(); } });
 }
 
@@ -321,18 +370,18 @@ function watch() {
   if (RT.status === "off") { RT.status = "idle"; lhConnect(); return; }
   /* "Run the trial again" or a hand-over replaced the shared trial on this phone: stop following it. */
   if (LH.trial && !lhLinked()) { LH.trial = null; LH.lid = null; LH.queue = []; lhKeep(); }
-  if (lhLinked() && S.trial.status === "done" && !LH.endSent) {
+  const H = lhHost();
+  if (lhLinked() && H.done() && !LH.endSent) {
     LH.endSent = true; lhKeep();
-    const L = S.trial.live;
-    if ((L.ended || Date.now()) < L.end - 60000) {
+    if (H.endedEarly()) {
       if (lhIsOwner()) lhEnqueue("end", null, {});
       else { RT.msg = t("live.msg.ended_here_only", { name: lhName(LH.started_by) }); lhLeave(); }
     }
   }
   /* A live trial just started on this phone, with sharing on: lhShare it. */
-  if (LH.share && RT.status === "live" && !RT.server && isLive(S.trial) && S.trial.status === "running" && !lhLinked()
-      && Date.now() - S.trial.live.start < 10 * 60000 && RT.pending !== S.trial.live.id) {
-    RT.pending = S.trial.live.id; lhShare();
+  if (LH.share && RT.status === "live" && !RT.server && H.running() && !lhLinked()
+      && Date.now() - H.startedAt() < 10 * 60000 && RT.pending !== H.lid()) {
+    RT.pending = H.lid(); lhShare();
   }
 }
 /* The household panel redraws itself in place when presence or the queue changes (features/live/panel.js sets this). */
