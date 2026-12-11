@@ -92,7 +92,7 @@ exploitable; the change or setting just narrows what could go wrong.
 default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost 'sha256-…' https://eu-assets.i.posthog.com
 https://us-assets.i.posthog.com https://browser.sentry-cdn.com; style-src 'self' capacitor://localhost 'unsafe-inline';
 img-src 'self' capacitor://localhost data: blob: https:; font-src 'self' capacitor://localhost data: https://fonts.gstatic.com;
-media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost https: wss:; worker-src 'self';
+media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost blob: data: https: wss:; worker-src 'self';
 manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
 ```
 
