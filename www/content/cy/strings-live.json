@@ -64,6 +64,8 @@
   "live.panel.sync_later": "Heb gysylltu. Daliwch ati: mae’r hyn rydych chi’n ei wneud yn cael ei gadw ar y ffôn hwn a’i rannu pan fydd y cysylltiad yn ôl.",
   "live.join.title": "Mae treial byw yn rhedeg yn eich aelwyd",
   "live.join.text": "{name} a’i dechreuodd. Ymunwch i rannu’r un ci bach, y rota a’r nodiadau atgoffa ar y ffôn hwn.",
+  "live.join.other_kitten": "{name} a ddechreuodd dreial cath fach. I ymuno ar y ffôn hwn, dewiswch gath fach yn Fi.",
+  "live.join.other_puppy": "{name} a ddechreuodd dreial ci bach. I ymuno ar y ffôn hwn, dewiswch gi bach yn Fi.",
   "live.join.replaces": "Mae hyn yn cymryd lle’r treial byw ar y ffôn hwn.",
   "live.join.button": "Ymuno â threial yr aelwyd",
   "live.join.confirm": "Ymuno â threial byw yr aelwyd? Mae’n cymryd lle’r treial byw ar y ffôn hwn.",

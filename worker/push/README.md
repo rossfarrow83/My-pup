@@ -26,8 +26,8 @@ GET  /health      {ok, sending}
 - **Limits.** At most `MAX_SENDS` sends a run (default 40, inside the free plan's 50 requests); the rest go a minute
   later. People on duty go first.
 - **Logs** hold counts and outcomes only: never names, endpoints, tokens or IP addresses.
-- **Wording** (`src/messages.ts`): English, from `www/content/en/live-schedule.json` (the moment's label) and
-  `www/brand.json`, matching the app's own reminders. First names only.
+- **Wording** (`src/messages.ts`): English, from `www/content/en/live-schedule.json` (the moment's label; for a
+  kitten's trial, `cat-live-schedule.json`) and `www/brand.json`, matching the app's own reminders. First names only.
 
 ## Adapters (`src/adapters.ts`)
 

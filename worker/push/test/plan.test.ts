@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compose, label, momentKey } from "../src/messages";
+import { compose, isKitten, label, momentKey } from "../src/messages";
 import { escalateAfter, fit, inQuiet, plan, type DueRow, type Ping } from "../src/plan";
 
 const T = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
@@ -103,5 +103,15 @@ describe("wording", () => {
     const m = compose({ ...base, kind: "night", moment_id: "2026-12-15-night", stage: "duty", duty_name: "Ben", has_duty: true });
     expect(m.title).toBe("Trial Run: " + label("2026-12-15-night", "night"));
     expect(m.body).toBe("Your turn. The puppy is awake and crying. You have 12 minutes.");
+  });
+  it("a kitten's moments use the kitten routine's labels (cat-live-schedule.json), and its night says no puppy is crying", () => {
+    expect(isKitten("2026-12-14-litter1", "litter") && isKitten("2026-12-15-zoomies", "night") && !isKitten("2026-12-14-breakfast", "meal")).toBe(true);
+    expect(label("2026-12-14-litter1", "litter")).toBe("Morning litter check");
+    expect(label("2026-12-14-play2", "play")).toBe("Afternoon play");
+    expect(label("2026-12-15-vet", "vet")).toBe("First vet visit");
+    expect(compose({ ...base, kind: "litter", moment_id: "2026-12-14-litter1", stage: "duty", duty_name: "Ben", has_duty: true }).title).toBe("Trial Run: Morning litter check");
+    const z = compose({ ...base, kind: "night", moment_id: "2026-12-15-zoomies", stage: "duty", duty_name: "Ben", has_duty: true });
+    expect(z.title).toBe("Trial Run: Night zoomies");
+    expect(z.body).toBe("Your turn. You have 12 minutes.");
   });
 });

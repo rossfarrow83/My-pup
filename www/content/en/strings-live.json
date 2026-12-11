@@ -64,6 +64,8 @@
   "live.panel.sync_later": "Not connected. Keep going: what you do is kept on this phone and shared when the connection is back.",
   "live.join.title": "Your household has a live trial running",
   "live.join.text": "{name} started it. Join it to share the same puppy, the rota and reminders on this phone.",
+  "live.join.other_kitten": "{name} started a kitten trial. To join it on this phone, choose a kitten in Me.",
+  "live.join.other_puppy": "{name} started a puppy trial. To join it on this phone, choose a puppy in Me.",
   "live.join.replaces": "This replaces the live trial on this phone.",
   "live.join.button": "Join the household's trial",
   "live.join.confirm": "Join the household's live trial? It replaces the live trial on this phone.",

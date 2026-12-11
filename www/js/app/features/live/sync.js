@@ -49,8 +49,9 @@ export const lhFirstName = (s) => String(s || "").trim().split(/\s+/)[0].slice(0
 /* ---------- The live trial this phone shares ----------
    The hour-by-hour live trial (features/trial/live.js, S.trial.live) by default. The simulation's live trial
    (features/simui/share.js, sim2 flag) plugs in through lhHosts.sim; its here() says when it is the trial on this
-   phone. Both answer the same questions, so the server, the queue, the log and the panel are the same for both. */
-export const lhHosts = { sim: null };
+   phone. The kitten's live trial (features/cats/share.js, cats flag, with a kitten) plugs in through lhHosts.kitten.
+   All answer the same questions, so the server, the queue, the log and the panel are the same for each. */
+export const lhHosts = { sim: null, kitten: null };
 const OLD = {
   kind: "trial",
   lid: () => (isLive(S.trial) ? S.trial.live.id : null),
@@ -70,7 +71,7 @@ const OLD = {
     tt.by = {}; Object.keys(oldBy).forEach((i) => { const j = to(+i); if (j >= 0) { tt.by[j] = tt.by[j] || { acts: 0, nights: 0, calls: 0 }; for (const k in oldBy[i]) tt.by[j][k] += oldBy[i][k]; } });
     tt.live.moments.forEach((x) => { if (x.who != null) x.who = Math.max(0, to(x.who)); });
   },
-  canJoin: (snap) => !snap.sim,
+  canJoin: (snap) => !snap.sim && !snap.kitten,
   join: (d) => {
     if (isLive(S.trial) && S.trial.status === "running") liveCancel();
     /* Any member can store any snapshot: cleaned before it becomes this phone's trial (core/untrusted.js). */
@@ -111,7 +112,7 @@ const OLD = {
   label: (k) => mdef({ k }).label
 };
 /* The host for this phone right now. */
-export const lhHost = () => (lhHosts.sim && lhHosts.sim.here() ? lhHosts.sim : OLD);
+export const lhHost = () => (lhHosts.kitten && lhHosts.kitten.here() ? lhHosts.kitten : lhHosts.sim && lhHosts.sim.here() ? lhHosts.sim : OLD);
 export const lhLinked = () => { const id = lhHost().lid(); return !!(LH.trial && id && id === LH.lid); };
 export const lhIdx = (uid) => LH.members.findIndex((m) => m.id === uid);
 export const lhMe = () => lhIdx(LH.me);
@@ -217,7 +218,8 @@ export async function lhJoin() {
   const d = r.data; if (!d.trial) { RT.server = null; lhPaint(); return false; }
   if (!d.trial.snapshot) { RT.msg = t("live.msg.waiting_for_snapshot", { name: lhName(d.trial.started_by) }); lhPaint(); return false; }
   /* A trial is joined with the same kind of live trial it was started with. */
-  const H = lhHosts.sim && lhHosts.sim.canJoin(d.trial.snapshot) ? lhHosts.sim : OLD.canJoin(d.trial.snapshot) ? OLD : null;
+  const snap = d.trial.snapshot, here = lhHost();
+  const H = here.kind === "kitten" ? (here.canJoin(snap) ? here : null) : lhHosts.sim && lhHosts.sim.canJoin(snap) ? lhHosts.sim : OLD.canJoin(snap) ? OLD : null;
   if (!H) { RT.msg = t("live.error.unknown"); lhPaint(); return false; }
   LH.me = d.me; LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.started_by = d.trial.started_by;
   const lid = H.join(d);

@@ -313,6 +313,27 @@ set role service_role;
 select test.ok((select count(*) from public.live_push_due()) = 0, 'no reminders for an ended trial');
 reset role;
 
+\echo '--- a kitten''s live trial (0021)'
+set role authenticated;
+select test.as_user(:'A');
+select test.put('kid', public.live_start(test.get('hid')::uuid, '{"days":3,"quiet":{"from":23,"to":7},"breed":"","lid":"k1t2n3","species":"cat"}',
+  jsonb_build_array(
+    test.mom('litter1', 'litter', 'morning', -5, 60),
+    test.mom('play1', 'play', 'day', 60, 60),
+    test.mom('bedtime', 'bedtime', 'evening', 600, 45),
+    test.mom('vet', 'vet', 'day', 1500, 60),
+    test.mom('zoomies', 'night', 'night', 1200, 20)),
+  jsonb_build_object('morning', :'A', 'day', :'A', 'evening', :'A', 'night', :'A'), 'device-a1', 'act-a-0040')::text);
+select test.ok((select count(*) from public.live_moments where trial_id = test.get('kid')::uuid) = 5, 'a kitten trial''s moments are stored (litter, play, bedtime, vet, night)');
+select test.ok((select config ->> 'species' from public.live_trials where id = test.get('kid')::uuid) = 'cat'
+  and (public.live_load(test.get('hid')::uuid) -> 'trial' -> 'config' ->> 'species') = 'cat', 'the species is kept in the settings, for the other phones');
+select test.ok(public.live_act(test.get('kid')::uuid, 'moment', test.mid('litter1'), '{}', 'device-a1', 'act-a-0041') ->> 'status' = 'applied', 'Ada does the morning litter check');
+select test.ok(public.live_act(test.get('kid')::uuid, 'end', null, '{}', 'device-a1', 'act-a-0042') ->> 'status' = 'applied', 'and ends the kitten trial');
+select test.expect_error($$ select public.live_start(test.get('hid')::uuid, '{"days":3,"quiet":{"from":23,"to":7},"species":"cat"}', jsonb_build_array(test.mom('litter1', 'hairball', 'morning', 5, 30)), '{}', 'device-a1', 'act-a-0043') $$,
+  'invalid_input', 'still only the routines'' kinds of moment');
+reset role;
+select test.ok((select config ->> 'species' from public.live_trials where id = test.get('tid')::uuid) = 'dog', 'a trial started without a species is a puppy''s');
+
 \echo '--- deleting an account keeps the household''s log, without the person'
 set role authenticated;
 select test.as_user(:'B');

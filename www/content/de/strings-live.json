@@ -64,6 +64,8 @@
   "live.panel.sync_later": "Nicht verbunden. Mach einfach weiter: Was du tust, bleibt auf diesem Handy und wird geteilt, sobald die Verbindung wieder da ist.",
   "live.join.title": "In deinem Haushalt läuft ein Live-Probelauf",
   "live.join.text": "{name} hat ihn gestartet. Tritt bei, um denselben Welpen, den Dienstplan und die Erinnerungen auf diesem Handy zu teilen.",
+  "live.join.other_kitten": "{name} hat einen Probelauf mit einem Kätzchen gestartet. Um auf diesem Handy mitzumachen, wähl unter „Ich“ ein Kätzchen.",
+  "live.join.other_puppy": "{name} hat einen Probelauf mit einem Welpen gestartet. Um auf diesem Handy mitzumachen, wähl unter „Ich“ einen Welpen.",
   "live.join.replaces": "Das ersetzt den Live-Probelauf auf diesem Handy.",
   "live.join.button": "Dem Probelauf des Haushalts beitreten",
   "live.join.confirm": "Dem Live-Probelauf des Haushalts beitreten? Er ersetzt den Live-Probelauf auf diesem Handy.",

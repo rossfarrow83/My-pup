@@ -14,6 +14,7 @@ one phone to the next, and the live trial's reminders are local notifications on
 | Where | What |
 |---|---|
 | `supabase/migrations/0011_live_households.sql` | Tables, row-level security, the functions every change goes through, Realtime rules, retention |
+| `supabase/migrations/0021_live_kittens.sql` | The kitten routine's kinds of moment, and the species kept in a trial's settings |
 | `supabase/tests/live_check.sql` | Checks of the rules (run by `supabase/tests/run.sh`) |
 | `www/js/cloud.js` | `TRCloud.liveLoad / liveStart / liveAct / liveSince / liveSnapshot / liveConnect` and `pushSubscribe / pushUnsubscribe / pushPrefs / pushSetPrefs` |
 | `www/js/app/features/live/sync.js` | The data flow: share, join, apply the log, offline queue, catch-up, snapshots, fallback |
@@ -58,10 +59,24 @@ trial still running on the phone keeps the old host until it ends). Nothing on t
 
 ### The kitten course
 
-The kitten live trial (`cats` flag) is not shared yet: in the kitten course the household panel says "Sharing with
-your household is for the puppy trial for now" and the trial stays on the phone, with phone reminders
-(`features/cats/reminders.js`) and its calendar link. Sharing it would need a kitten host like `simui/share.js`
-and the kitten's moment kinds (litter, play, vet) allowed by `live_start()` and labelled by the push Worker.
+With a kitten (`cats` flag), `features/cats/share.js` is the host (`lhHosts.kitten`): the household shares the
+kitten's live trial the same way, in kitten wording (`cats.over.live.*` in `strings-cats.json`).
+
+- The household in the kitten trial itself (`features/cats/trial.js`), with or without live households: "Who will
+  look after the kitten?" on the set-up screen, "On duty" in the quick trial, the rota for the four parts of the day
+  in the live trial (the parts' kitten wording is `cover` in `cat-live-schedule.json`), whose turn each moment is
+  (on the Today panel and in the phone reminders), credit by person, and "Who did what" at the end.
+- The moments sent to `live_start()` are the kitten routine's still to come: meals (`meal`), litter checks
+  (`litter`), play (`play`), the game and supper before bed (`bedtime`), the first vet visit (`vet`) and the night of
+  zoomies (`night`), ids `YYYY-MM-DD-key` as for the puppy. **Migration `0021_live_kittens.sql`** allows these kinds
+  and keeps `species: "cat"` in the trial's settings; run it after 0011 before sharing kitten trials.
+- The snapshot is the kitten trial (`S.cat.trial`), cleaned against the shape of a new kitten trial before another
+  phone adopts it (`cleanKitten`). An answer from another phone does the same care here, quietly, credited to them.
+  Decisions (lilies, the window...) and care from the tray between moments stay on the phone where they happen.
+- A phone with the other species (a puppy phone and a kitten trial, or the other way round) is told whose trial it
+  is and to choose that animal in Me to join (`live.join.other_kitten`, `other_puppy`), with no join button.
+- The push Worker labels the kitten's moments from `cat-live-schedule.json`; its night reminder does not say a puppy
+  is crying.
 
 ### Why two people feeding at once is counted once
 
@@ -156,7 +171,7 @@ the Supabase anon key are public by design; everything else is a Worker secret.
 ### 1. Database
 
 1. Run `supabase/migrations/0011_live_households.sql` in the Supabase SQL editor (after 0001; it does not need 0002
-   to 0010).
+   to 0010), then `0021_live_kittens.sql` (for the kitten course; harmless without it).
 2. **Realtime:** Supabase dashboard, Project Settings, Realtime: make sure Realtime is enabled and **turn off
    "Allow public access"** (so private channels need the rules in the migration). Then, in the SQL editor:
    `select public.live_enable_realtime();` It adds `live_actions` to the `supabase_realtime` publication and the
@@ -214,7 +229,8 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 - `node tests/live-households.js`: two browser contexts (two members) against a stubbed Realtime and Supabase
   layer: flag off changes nothing; each sees the other's actions; two simultaneous answers count once; the offline
   queue syncs; the hand-over fallback works when realtime is unavailable; with `sim2`, two phones share the
-  simulation's live trial; in the kitten course nothing is shared and the panel says why.
+  simulation's live trial; with a kitten, two phones share the kitten's live trial (and a puppy phone is told it
+  is a kitten trial).
 - `node --test tests/live-cloud.test.js`: `TRCloud`'s live calls and error codes.
 - `bash supabase/tests/run.sh` (as a PostgreSQL superuser): `live_check.sql`, in its own fresh database.
 - `cd worker/push && npm test`: who is reminded and when, the Web Push encryption against RFC 8291's example,
@@ -225,5 +241,4 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 - APNs and FCM adapters are untested against Apple and Google, and the app does not yet include
   `@capacitor/push-notifications` (see `worker/push/README.md`).
 - Reminder wording from the Worker is English only.
-- The kitten live trial is not shared (see above).
 - The panel's wording is in `strings-live.json` (English); other languages fall back to English until translated.

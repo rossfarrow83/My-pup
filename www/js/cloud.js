@@ -1212,7 +1212,7 @@
   }, { user: true });
 
   // Shares a live trial the app has just started: { ok, trial_id }.
-  // config { days, quiet: { from, to }, breed, lid }; moments [{ id, kind, g, at, win }]; cover { morning: userId, ... }.
+  // config { days, quiet: { from, to }, breed, lid, species }; moments [{ id, kind, g, at, win }]; cover { morning: userId, ... }.
   var liveStart = guarded(function (householdId, config, moments, cover, clientId, actionId) {
     if (!UUID.test(String(householdId || "")) || !CLIENT_ID.test(String(clientId || "")) || !CLIENT_ID.test(String(actionId || ""))) return Promise.resolve(fail("invalid_input"));
     var list = (Array.isArray(moments) ? moments : []).map(function (x) { return { id: x.id, kind: x.kind, g: x.g, at: x.at, win: x.win }; });

@@ -13,6 +13,7 @@ import { S } from "../../core/state.js";
 import { lnPlugin, liveListen, liveSchedule, remExt, reminderCardHtml, webNote, webShowNote } from "../trial/reminders.js";
 import { catMode } from "./species.js";
 import { shared, who } from "../household.js";
+import "./share.js";
 import { catCoverIdx, catExt, catIsMe, catLive, catMomentWords } from "./trial.js";
 
 const remDef = () => ({ native: "off", web: "off", inexact: false });

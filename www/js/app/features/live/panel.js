@@ -62,10 +62,13 @@ function sharedHtml() {
 /* The household panel for the Trial screen, or "" when there is nothing to say. */
 export function lhTrialPanel() {
   if (!lhEligible()) return "";
-  /* The kitten course: its live trial stays on this phone (see docs/live-households.md). */
-  if (catMode) return kittenHtml();
   const H = lhHost(), srv = RT.server && RT.server.trial;
   if (lhLinked()) return sharedHtml();
+  /* The household's trial is a kitten's and this phone has a puppy, or the other way round: say how to join. */
+  const cat = !!(srv && srv.config && srv.config.species === "cat");
+  if (srv && srv.status === "running" && cat !== catMode) {
+    return `<div class="card" id="lh-panel"><h3>${t("live.join.title")}</h3><p class="small">${cat ? t("live.join.other_kitten", { name: esc(lhName(srv.started_by)) }) : t("live.join.other_puppy", { name: esc(lhName(srv.started_by)) })}</p>${msgHtml()}</div>`;
+  }
   if (srv && srv.status === "running") {
     const mine = H.running();
     return `<div class="card" id="lh-panel"><h3>${t("live.join.title")}</h3><p class="small">${t("live.join.text", { name: esc(lhName(srv.started_by)) })}</p>
@@ -88,11 +91,6 @@ export function lhTrialPanel() {
   return "";
 }
 
-/* In the kitten course, with a kitten live trial on show (setting one up or running one): sharing is for puppies. */
-function kittenHtml() {
-  const kt = S.cat && S.cat.trial, live = kt && ((kt.status === "idle" && S.liveSetup.mode === "live") || (kt.mode === "live" && kt.status === "running"));
-  return live ? `<div class="card" id="lh-panel"><h3>${t("kitten-live.share_title")}</h3><p class="small">${t("kitten-live.share_text")}</p></div>` : "";
-}
 /* Puts the panel in place after a render: under the Today panel in a running live trial, otherwise above the start
    button, otherwise at the end of the screen. Also routes the rota selectors through the server when shared. */
 function place() {
@@ -106,9 +104,9 @@ function place() {
   else if (hand) hand.closest(".card").insertAdjacentHTML("beforebegin", html);
   else if (view && !lhHost().busy()) view.insertAdjacentHTML("beforeend", html);
   if (lhLinked()) {
-    document.querySelectorAll("#view select[data-cover]").forEach((sel) => {
-      const g = sel.dataset.cover, may = lhIsOwner() || LH.cover[g] === LH.me;
-      sel.removeAttribute("data-cover"); sel.setAttribute("data-lhcover", g); sel.disabled = !may || RT.status !== "live";
+    document.querySelectorAll("#view select[data-cover], #view select[data-kcover]").forEach((sel) => {
+      const g = sel.dataset.cover || sel.dataset.kcover, may = lhIsOwner() || LH.cover[g] === LH.me;
+      sel.removeAttribute("data-cover"); sel.removeAttribute("data-kcover"); sel.setAttribute("data-lhcover", g); sel.disabled = !may || RT.status !== "live";
     });
   }
 }

@@ -6,7 +6,8 @@
    Checks: flag off changes nothing; two members see each other's actions; simultaneous answers are counted once;
    answers made offline are queued and synced later; swap requests; ending for everyone; and the fallback to the
    one-phone hand-over flow when Realtime is unavailable. Parts 1 to 3 are the hour-by-hour live trial, so they switch
-   the realistic simulation off (sim2: false; it is on by default); part 4 is the simulation's live trial. */
+   the realistic simulation off (sim2: false; it is on by default); part 4 is the simulation's live trial; part 5 is
+   the kitten's live trial (cats flag). */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -393,18 +394,64 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     fake.conns.clear(); fake.trial = null;
   }
 
-  /* 5. The kitten course: its live trial stays on this phone, and says so. */
+  /* 5. The kitten course: two phones share the kitten's live trial (features/cats/share.js). Monday 14 December
+     2026, 07:58 London time: the morning litter check opens at 08:15. */
+  fake.realtime = true; fake.trial = null; fake.conns.clear();
   {
-    const k = await phone(ADA, true, '2026-12-14T07:58:00', { cats: true });
-    await k.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', species: 'cat', speciesSet: true, match: { step: 0, a: {}, done: true }, pup: { name: 'Mog', look: 1 } })); });
-    await k.goto(URL + '#trial');
-    await k.click('button[data-mode="live"]');
-    await until(k, () => document.querySelector('#lh-panel'), null, 'kitten panel');
-    check(/stays on this phone|this phone/i.test(await k.locator('#lh-panel').innerText()) && await k.locator('#lh-panel [data-act="lhshareon"]').count() === 0, 'kitten course: the live trial says sharing is for the puppy trial, and offers no share button');
-    await k.click('button[data-act="tstart"]');
-    await k.waitForTimeout(400);
-    check(!fake.trial, 'kitten course: nothing is sent to the server');
-    await k.context().close();
+    const KIT = { cats: true };
+    const kitSave = (name) => ({ v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', species: 'cat', speciesSet: true, pup: { name, look: 1 } });
+    const kphone = async (uid, save) => { const p = await phone(uid, true, '2026-12-14T07:58:00', KIT); await p.addInitScript((s) => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify(s)); }, save); return p; };
+    const ka = await kphone(ADA, kitSave('Mog'));
+    await ka.goto(URL + '#trial');
+    await ka.click('button[data-mode="live"]');
+    await until(ka, () => document.querySelector('#lh-panel [data-act="lhshareon"]'), null, 'kitten: share choice on the set-up screen');
+    const setup = await ka.locator('#lh-panel').innerText();
+    check(/Ada, Ben/.test(setup) && /same kitten/.test(setup) && !/puppy/i.test(setup), 'kitten: the set-up screen offers to share the kitten\'s live trial, in kitten wording', setup);
+    await ka.click('#lh-panel [data-act="lhshareon"]');
+    await ka.click('button[data-act="tstart"]');
+    await until(ka, () => TR.LH.trial && TR.LH.snapSeq >= 1, null, 'kitten: Ada shares the trial');
+    const sent = fake.trial ? { species: fake.trial.config.species, kinds: [...new Set(Object.values(fake.trial.moments).map((m) => m.id.replace(/^\d{4}-\d{2}-\d{2}-/, '')))], ok: Object.keys(fake.trial.moments).every((id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/.test(id)), snap: !!(fake.trial.snapshot && fake.trial.snapshot.kitten) } : null;
+    check(sent && sent.species === 'cat' && sent.ok && sent.snap && ['litter1', 'play1', 'vet', 'zoomies'].every((k) => sent.kinds.includes(k)), 'kitten: sharing sends the kitten routine (litter, play, vet, zoomies, dated ids), the species and a snapshot', sent);
+    check(await ka.evaluate(() => JSON.stringify(S.house.people)) === '["Ada","Ben"]', 'kitten: the household becomes the people looking after the kitten');
+    /* A phone with a puppy is told how to join, and offered no join button. */
+    { const pp = await phone(BEN, true, '2026-12-14T07:58:00', KIT);
+      await pp.goto(URL + '#trial'); await pp.click('button[data-pick="lab"]').catch(() => {});
+      await until(pp, () => document.querySelector('#lh-panel'), null, 'kitten: card on a puppy phone');
+      const txt = await pp.locator('#lh-panel').innerText();
+      check(/Ada started a kitten trial/.test(txt) && /choose a kitten in Me/.test(txt) && await pp.locator('#lh-panel [data-act="lhjoin"]').count() === 0, 'kitten: a phone with a puppy is told it is a kitten trial and how to join', txt);
+      await pp.context().close(); fake.conns.clear(); }
+    /* Any member can store any snapshot: markup in it must not reach the next phone. */
+    fake.trial.snapshot.kitten.log.unshift('<img src=x onerror=alert(1)>');
+    fake.trial.snapshot.kitten.live.moments.push({ id: 'x"><b>', k: '<b>', kind: 'meal', g: 'day', at: Date.now(), win: 30, st: 'due' });
+    const kb = await kphone(BEN, kitSave('Mog'));
+    await kb.goto(URL + '#trial');
+    await until(kb, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'kitten: join card');
+    check(/same kitten/.test(await kb.locator('#lh-panel').innerText()), 'kitten: Ben is offered the household\'s kitten trial');
+    await kb.click('button[data-act="lhjoin"]');
+    await until(kb, () => TR.lhLinked() && TR.RT.status === 'live' && S.cat.trial.status === 'running', null, 'kitten: Ben joins');
+    const pair = await Promise.all([ka, kb].map((p) => p.evaluate(() => ({ id: S.cat.trial.live.id, n: S.cat.trial.live.moments.length, people: S.house.people.join() }))));
+    check(pair[0].id === pair[1].id && pair[1].people === 'Ada,Ben', 'kitten: both phones have the same kitten trial and people', pair);
+    check(await kb.evaluate(() => !/[<>]/.test(JSON.stringify(S.cat.trial)) && S.cat.trial.live.moments.every((x) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/.test(x.id))), 'kitten: the joined snapshot is cleaned of markup and odd moments');
+    /* 08:15 the morning litter check opens: Ada answers it, Ben's phone follows. */
+    await both([ka, kb], '00:18:00');
+    for (const p of [ka, kb]) for (let i = 0; i < 6 && await p.locator('button[data-kev]').count(); i++) { await p.click('button[data-kev="0"]'); await p.click('button[data-act="kevdone"]'); }
+    const lit = await ka.evaluate(() => { const x = S.cat.trial.live.moments.find((y) => y.k === 'litter1'); return x && { id: x.id, st: x.st }; });
+    check(lit && lit.st === 'due' && await ka.locator(`[data-kmoment="${lit && lit.id}"]`).count() === 1, 'kitten: the morning litter check is open on Ada\'s phone', lit);
+    await ka.click(`[data-kmoment="${lit.id}"]`);
+    await until(kb, (id) => S.cat.trial.live.moments.find((x) => x.id === id).st === 'done', lit.id, 'kitten: Ben sees Ada\'s answer');
+    const got = await kb.evaluate((id) => ({ x: S.cat.trial.live.moments.find((y) => y.id === id), by: S.cat.trial.by, litter: S.cat.trial.m.litter }), lit.id);
+    check(got.x.who === 0 && got.by[0] && got.by[0].acts === 1 && got.litter === 100 && fake.trial.log.filter((a) => a.moment_id === lit.id).length === 1, 'kitten: Ada\'s answer reaches Ben\'s phone, credited to Ada, the tray scooped there too, logged once on the server', got);
+    await kb.evaluate(() => render());
+    check(/Ada: Morning litter check/.test(await kb.locator('#lh-panel').innerText()), 'kitten: and in Ben\'s "who did what"');
+    check(await kb.evaluate(() => TRI18n.t('live.fallback.text')).then((x) => /kitten/.test(x) && !/puppy/.test(x)), 'kitten: the panel\'s other wording is about the kitten too (live.fallback.text)');
+    /* Ada ends it for everyone. */
+    for (let i = 0; i < 6 && await ka.locator('button[data-kev]').count(); i++) { await ka.click('button[data-kev="0"]'); await ka.click('button[data-act="kevdone"]'); }
+    await ka.click('button[data-act="tend"]');
+    await until(kb, () => S.cat.trial.status === 'done', null, 'kitten: end reaches Ben');
+    check(await kb.evaluate(() => S.cat.trial.status) === 'done' && fake.trial.status === 'ended', 'kitten: ending on Ada\'s phone ends the kitten trial on Ben\'s');
+    check(/Who did what/.test(await kb.locator('#view').innerText()), 'kitten: the result says who did what');
+    await ka.context().close(); await kb.context().close();
+    fake.conns.clear(); fake.trial = null;
   }
 
   console.log('errors', JSON.stringify(errs));
