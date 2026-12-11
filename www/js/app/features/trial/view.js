@@ -5,7 +5,7 @@ import { pace, paceHtml } from "../../core/pace.js";
 import { onAfterRender, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { esc } from "../../core/ui.js";
+import { announceNew, esc } from "../../core/ui.js";
 import { TR_REPS } from "../games/sit.js";
 import { WALK_CALLS } from "../games/walk.js";
 import { handHtml } from "../handover.js";
@@ -43,7 +43,7 @@ export function updateLive() {
   }
   el("live-clock", clockText());
   el("live-state", tt.paused && !isLive(tt) ? t("trial.view.paused") : isNight(tt) ? t("trial.view.night_the_puppy_is_asleep") : isNapping(tt) ? t("trial.view.napping") : t("trial.view.awake"));
-  el("live-meters", metersHtml()); el("live-log", tt.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")); el("live-ledger", ledgerHtml(false));
+  el("live-meters", metersHtml()); el("live-log", tt.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")); announceNew("trial-log", tt.log[0]); el("live-ledger", ledgerHtml(false));
   if (isLive(tt)) { el("today", todayInner()); const dy = document.getElementById("live-diary"); if (dy) { const open = [...dy.querySelectorAll("details")].map((n) => n.open); dy.innerHTML = diaryInner(); if (open.length) dy.querySelectorAll("details").forEach((n, i) => { if (i < open.length) n.open = open[i]; }); } }
 }
 export function vTrial() {
@@ -110,13 +110,13 @@ export function vTrial() {
   }
   const duty = shared() && !tt.away && !live ? `<div class="card"><div class="row"><h3 class="grow">${t("trial.view.on_duty")}</h3><p class="small">${t("trial.view.tap_to_hand_over")}</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>` : "";
   return `${today}<div class="card"><div class="scene" id="scene">${sceneHtml()}</div>${trayHtml()}<div class="row"><div class="grow"><div class="clock" id="live-clock">${clockText()}</div><p class="small" id="live-state">${t("trial.view.awake")}</p></div>
-      ${live ? "" : `<button class="btn ghost" data-act="pause">${tt.paused ? t("trial.view.resume") : t("trial.view.pause")}</button>${tt.paused ? `<button class="btn ghost" data-act="step">${t("trial.view.next_hour")}</button>` : ""}`}</div>
+      ${live ? "" : `${pace().untimed ? "" : `<button class="btn ghost" data-act="pause">${tt.paused ? t("trial.view.resume") : t("trial.view.pause")}</button>`}${tt.paused || pace().untimed ? `<button class="btn ghost" data-act="step">${t("trial.view.next_hour")}</button>` : ""}`}</div>
       ${live ? "" : paceHtml("")}
       <div class="meters" id="live-meters">${metersHtml()}</div></div>
     ${live ? coverHtml(tt.live.cover) + remindHtml() : ""}
     ${handHtml()}
     ${duty}
-    ${live ? daysHtml() + diaryHtml() : `<div class="card"><h3>${t("trial.view.what_just_happened")}</h3><div class="log" id="live-log" aria-live="polite">${tt.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")}</div></div>`}
+    ${live ? daysHtml() + diaryHtml() : `<div class="card"><h3>${t("trial.view.what_just_happened")}</h3><div class="log" id="live-log">${tt.log.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("")}</div></div>`}
     <div class="card"><h3>${t("trial.view.cost_ledger")}</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>
     <button class="btn ghost" data-act="tend">${live ? t("trial.view.end_the_live_trial_now") : t("trial.view.end_trial_early")}</button>`;
 }

@@ -6,3 +6,5 @@
 .dcard.eyes .kicker { color: #17663F; color: color-mix(in srgb, var(--green) 78%, var(--ink)); }
 /* A button that is shown as unavailable but keeps keyboard focus (the walk game's calls while the feedback shows). */
 .btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+/* Hidden from view, read by screen readers (also in sim.css, which loads only with the simulation). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

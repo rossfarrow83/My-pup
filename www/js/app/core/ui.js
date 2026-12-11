@@ -91,3 +91,16 @@ export function restoreFocus(k) {
   }
   if (k.inView) focusView();
 }
+
+/* ---------- Screen reader announcements ----------
+   One polite live region for short messages that have no place on screen of their own (time left in the hazard
+   room, the newest line of the trial log). announceNew(key, text) says text only when it differs from the last one
+   said for that key, so a log redrawn every hour is not read out again. */
+const said = {};
+export function announce(msg) {
+  if (!msg) return;
+  let n = document.getElementById("a11y-live");
+  if (!n) { n = document.createElement("div"); n.id = "a11y-live"; n.className = "sr-only"; n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite"); document.body.appendChild(n); }
+  n.textContent = ""; setTimeout(() => { n.textContent = msg; }, 50);
+}
+export function announceNew(key, text) { if (!text || said[key] === text) return; const first = !(key in said); said[key] = text; if (!first) announce(text); }

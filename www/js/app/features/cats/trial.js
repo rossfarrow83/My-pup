@@ -9,7 +9,7 @@ import { pace, paceHtml } from "../../core/pace.js";
 import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
-import { $, esc, floatFx, fx } from "../../core/ui.js";
+import { $, announceNew, esc, floatFx, fx } from "../../core/ui.js";
 import { HOUR, MIN, hm, left, longDate, pad2, seeded, track, ymd } from "../../core/util.js";
 import { dogW, pupDog } from "../puppy/growth.js";
 import { QUIET_FROM, QUIET_TO } from "../trial/live.js";
@@ -365,7 +365,7 @@ export function catUpdate() {
   const sc = document.getElementById("scene"); if (sc) sc.innerHTML = sceneInner();
   const el = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
   el("live-clock", esc(catClock())); el("k-state", esc(catSignal())); el("live-meters", metersHtml()); el("live-ledger", ledgerHtml(false));
-  el("live-log", tt.log.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join(""));
+  el("live-log", tt.log.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join("")); announceNew("trial-log", tt.log[0]);
 }
 function scheduleHtml(Q) {
   const rows = MOMENT_RULES.map((M) => { const a = M.at(Q); return [a[0] % 24 * 60 + a[1], pad2(a[0] % 24) + ":" + pad2(a[1]), mword(M.k).label, M.win]; }).sort((a, b) => a[0] - b[0]);
@@ -420,9 +420,9 @@ export function vCatTrial() {
     return `${today}<p class="small">${live ? t("cats.trial.waiting") : esc(catClock())}</p><div class="card" id="k-event" data-kind="${R.night ? "night" : "day"}"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pd, tt.pending === "visitor" ? "earsflat" : tt.pending === "zoomies" ? "hyper" : "needy")}</div><h2 class="grow">${esc(W.title)}</h2></div><p>${esc(evText(tt.pending))}</p>${body}</div>`;
   }
   return `${today}<div class="card"><div class="scene" id="scene">${sceneInner()}</div>${catTrayHtml()}<div class="row"><div class="grow"><div class="clock" id="live-clock">${esc(catClock())}</div><p class="small" id="k-state" aria-live="polite">${esc(catSignal())}</p></div>
-      ${live ? "" : `<button class="btn ghost" data-act="pause">${tt.paused ? t("cats.trial.resume") : t("cats.trial.pause")}</button>${tt.paused ? `<button class="btn ghost" data-act="step">${t("cats.trial.next_hour")}</button>` : ""}`}</div>
+      ${live ? "" : `${pace().untimed ? "" : `<button class="btn ghost" data-act="pause">${tt.paused ? t("cats.trial.resume") : t("cats.trial.pause")}</button>`}${tt.paused || pace().untimed ? `<button class="btn ghost" data-act="step">${t("cats.trial.next_hour")}</button>` : ""}`}</div>
       ${live ? "" : paceHtml("")}<div class="meters" id="live-meters">${metersHtml()}</div></div>
-    <div class="card"><h3>${t("cats.trial.what_happened")}</h3><div class="log" id="live-log" aria-live="polite">${tt.log.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join("")}</div></div>
+    <div class="card"><h3>${t("cats.trial.what_happened")}</h3><div class="log" id="live-log">${tt.log.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join("")}</div></div>
     <div class="card"><h3>${t("cats.trial.ledger")}</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>
     <button class="btn ghost" data-act="tend">${live ? t("cats.trial.end_live") : t("cats.trial.end_early")}</button>`;
 }
@@ -432,7 +432,7 @@ let timer = null;
 function syncTimer() {
   clearTimeout(timer); timer = null;
   const tt = S.cat && S.cat.trial;
-  if (catMode && tt && S.view === "trial" && tt.status === "running" && !catLive(tt) && !tt.pending && !tt.paused) timer = setTimeout(tick, (catNight(tt) ? 450 : 2600) * pace().m);
+  if (catMode && tt && S.view === "trial" && tt.status === "running" && !catLive(tt) && !tt.pending && !tt.paused && !pace().untimed) timer = setTimeout(tick, (catNight(tt) ? 450 : 2600) * pace().m);
 }
 let dragging = false;
 export function catTrayDrag(id, onDrop) {
@@ -469,7 +469,7 @@ if (catMode) {
     catFinish();
   });
   registerAction("pause", () => { const tt = T(); if (catLive(tt)) return; tt.paused = !tt.paused; return RENDER; });
-  registerAction("step", () => { const tt = T(); if (tt.status === "running" && !catLive(tt) && tt.paused && !tt.pending) { tick(); return; } return RENDER; });
+  registerAction("step", () => { const tt = T(); if (tt.status === "running" && !catLive(tt) && (tt.paused || pace().untimed) && !tt.pending) { tick(); return; } return RENDER; });
   registerAction("kevdone", () => { const tt = T(); tt.pending = null; tt.result = null; livePop(); return RENDER; });
   registerClick((d) => d.kdo && S.cat && S.cat.trial.status === "running", (d) => { if (!dragging) catAct(d.kdo); }, 119);
   registerClick((d) => d.kev != null, (d) => catChoose(+d.kev), 200);
