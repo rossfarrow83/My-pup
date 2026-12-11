@@ -316,7 +316,7 @@ const ACTIONS = {
     const a = document.createElement("a"), date = new Date().toISOString().slice(0, 10);
     a.href = URL.createObjectURL(new Blob([out.text], { type: "text/csv;charset=utf-8" }));
     a.download = (o.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "partner") + "-shared-progress-" + date + ".csv";
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    a.hidden = true; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     await TRCloud.logPartnerExport(o.id, out.rows);
   },
   checkcert: async (b) => { await runCheck(b.dataset.code, "people"); },

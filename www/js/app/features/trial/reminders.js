@@ -116,7 +116,7 @@ export function liveIcs() {
     return;
   }
   try {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-live-trial.ics";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-live-trial.ics"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     status(t("trial.reminders.calendar_file_downloaded_open_it", { count: list.length }));
   } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }

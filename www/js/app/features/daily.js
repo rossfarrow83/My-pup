@@ -57,7 +57,7 @@ export function downloadReminder() {
     return;
   }
   try {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-daily.ics";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-daily.ics"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     const n = $("#remind-status"); if (n) n.textContent = t("daily.calendar_file_downloaded_open_it");
   } catch (e) { const n = $("#remind-status"); if (n) n.textContent = t("daily.this_browser_could_not_create"); }

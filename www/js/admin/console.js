@@ -355,7 +355,7 @@ async function done(r, okMsg, reload = true) {
 }
 function download(name, text, type) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.hidden = true;   /* never a nameless link in the tab order */
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 async function reloadPerson() {
