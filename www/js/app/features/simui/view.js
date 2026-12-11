@@ -12,6 +12,7 @@ import { VIEWS, onAfterRender, onBoot, onInput, registerClick, registerView } fr
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
+import { catMode } from "../cats/species.js";
 import { breed } from "../match.js";
 import { gamesHtml, homeRoomHtml } from "../puppy/room.js";
 import { accidentEvents, sceneSummary, sessionStart } from "../sim/index.js";
@@ -24,7 +25,8 @@ import { PR, closePractice, mountPractice, practiceHtml, prPose, prSignal, tap, 
 import { applySetting, setHold, settingsHtml } from "./settings.js";
 import { endTrialNow, finishDayWithPlan, liveMoments, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
 
-export const SIM_ON = flag("sim2");
+/* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. */
+export const SIM_ON = flag("sim2") && !catMode;
 if (SIM_ON) addStrings("sim");
 
 let oldTrial = null;

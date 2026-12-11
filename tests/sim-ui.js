@@ -64,6 +64,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     noErrors(p, 'sim2 off');
     await ctx.close();
   }
+  /* A person who chose a kitten (cats flag) keeps the kitten trial even with sim2 on. */
+  {
+    const { ctx, p } = await mk({ flags: { sim2: true, cats: true }, save: Object.assign({}, SAVE, { species: 'cat', speciesSet: true }) });
+    await p.waitForTimeout(300);
+    check(await p.locator('[data-sim="start"], #sim-play').count() === 0, 'sim2 with a kitten chosen: the kitten trial stays');
+    noErrors(p, 'sim2 with a kitten');
+    await ctx.close();
+  }
 
   /* ---------- 2. A key day with buttons, then the debrief, What if?, planner, skip and the next days ---------- */
   {

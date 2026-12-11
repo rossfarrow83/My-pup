@@ -464,7 +464,7 @@ function drawFrame(now, dt) {
   const w = sc.clientWidth || 360, pw = pup.offsetWidth || 90;
   const px = Math.round((P.x / 100) * w - pw / 2);
   const tf = `translate3d(${px}px,0,0)${P.flip ? " scaleX(-1)" : ""}`;
-  if (pup.__tf !== tf) { pup.style.transform = tf; pup.__tf = tf; }
+  if (pup.__tf !== tf) { pup.style.transform = tf; pup.__tf = tf; pup.classList.toggle("flipped", P.flip); }
   pup.classList.toggle("moving", moving && !R);
 }
 
