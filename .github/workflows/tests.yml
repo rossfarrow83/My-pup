@@ -42,7 +42,7 @@ jobs:
         run: node tests/structure.js
       - name: Click-through test of the app (the simulation's quick trial; the hour-by-hour trial with sim2 off)
         run: node tests/smoke.js
-      - name: Waitlist, privacy, terms and certificate check pages
+      - name: Waitlist, privacy, terms, certificate check and Kickstarter (back.html) pages
         run: node tests/pages.js
       - name: Account features with a stand-in service
         run: node tests/account.js

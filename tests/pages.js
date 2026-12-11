@@ -1,4 +1,4 @@
-// Browser checks for the public pages: join, verify, privacy, terms, and the QR helper.
+// Browser checks for the public pages: join, verify, privacy, terms, back (the Kickstarter page), and the QR helper.
 // Run: node tests/pages.js   (set JOIN_SHOT=/path/to/file.png to choose where the join screenshot goes)
 // Supabase and Cloudflare are never contacted: config.js is replaced per test and their endpoints are stubbed with page.route.
 const { chromium } = require('playwright');
@@ -6,7 +6,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), assert
 
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOT = process.env.JOIN_SHOT || path.join(__dirname, 'shots', 'pages-join.png');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -19,7 +19,9 @@ const EMPTY = { supabaseUrl: '', supabaseAnonKey: '', askUrl: '', turnstileSiteK
 const FAKE = { ...EMPTY, supabaseUrl: SB, supabaseAnonKey: KEY, siteUrl: 'https://example.org/' };
 const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html'];
+const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html'];
+// The email Worker's /forms/waitlist in the tests (config.js waitlistUrl). Stubbed with stubs.worker.
+const WL = 'https://email.example.workers.dev/forms/waitlist';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, authorization, content-type, prefer', 'access-control-allow-methods': 'POST, OPTIONS' };
 
 let BASE, browser, passed = 0;
@@ -30,8 +32,8 @@ async function test(name, fn) {
 }
 
 // A fresh page with a given config. Records console errors, page errors, Supabase calls and any other off-site request.
-async function open(config, viewport = VIEWPORTS[0], stubs = {}) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+async function open(config, viewport = VIEWPORTS[0], stubs = {}, ctxOpts = {}) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, ...ctxOpts });
   const p = await ctx.newPage();
   require('./lib/ready')(p);
   const log = { errors: [], calls: [], external: [] };
@@ -39,7 +41,7 @@ async function open(config, viewport = VIEWPORTS[0], stubs = {}) {
   p.on('console', (m) => {
     if (m.type() !== 'error') return;
     // Stubbed failures (500s, aborted requests) are expected to log a resource error; anything else is a real error.
-    if (/Failed to load resource/.test(m.text()) && (m.location().url || '').startsWith(SB)) return;
+    if (/Failed to load resource/.test(m.text()) && /^(https:\/\/fake-project\.supabase\.co|https:\/\/email\.example\.workers\.dev)/.test(m.location().url || '')) return;
     log.errors.push('console: ' + m.text());
   });
   await ctx.route('**/*', async (route) => {
@@ -55,6 +57,11 @@ async function open(config, viewport = VIEWPORTS[0], stubs = {}) {
       return h(route, req);
     }
     if (url.startsWith('https://challenges.cloudflare.com/') && stubs.turnstile) return stubs.turnstile(route, req);
+    if (url.startsWith(WL) && stubs.worker) {
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      log.calls.push({ path: url, method: req.method(), headers: req.headers(), body: req.postData() });
+      return stubs.worker(route, req);
+    }
     log.external.push(url);
     return route.abort();
   });
@@ -98,6 +105,7 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
         await test(`${page} ${vp.width}x${vp.height} (${cfgName} config): no errors, no overflow`, async () => {
           const { p, ctx, log } = await open(cfgName === 'empty' ? EMPTY : FAKE, vp);
           await p.goto(BASE + page, { waitUntil: 'load' });
+          if (page === 'back.html') await p.waitForSelector('.tier');
           await p.evaluate(() => document.fonts.ready);
           await noOverflow(p, page);
           assert.deepStrictEqual(log.errors, [], 'errors: ' + log.errors.join(' | '));
@@ -392,6 +400,233 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     assert.deepStrictEqual(log.errors, []);
     await ctx.close();
   });
+
+
+  // 5b. back.html: the Kickstarter page (not linked from the app; English only, like join.html).
+  const BACKERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'backers.json'), 'utf8'));
+  const KS = 'https://www.kickstarter.com/projects/trialrun/trial-run';
+  const TS_KEY = '1x00000000000000000000AA';
+  const LIVE = { ...EMPTY, supportEmail: 'hello@trialrun.example', turnstileSiteKey: TS_KEY, waitlistUrl: WL };
+  const tsPass = (route) => {
+    const onload = new URL(route.request().url()).searchParams.get('onload');
+    return route.fulfill({ contentType: 'text/javascript', body: `window.turnstile = { render: function (sel, o) { window.__ts = o; document.querySelector(sel).textContent = 'stub'; setTimeout(function () { o.callback('tok-ks'); }, 0); return 'w1'; }, reset: function () {} }; window[${JSON.stringify(onload)}]();` });
+  };
+  const created = (route) => route.fulfill({ status: 201, headers: { ...CORS, 'content-type': 'application/json' }, body: '{"ok":true}' });
+  const openBack = async (config, vp = VIEWPORTS[0], stubs = {}, ctxOpts = {}) => {
+    const o = await open(config, vp, stubs, ctxOpts);
+    await o.p.goto(BASE + 'back.html');
+    await o.p.waitForSelector('.tier');
+    if (stubs.turnstile) await o.p.waitForFunction(() => !!window.__ts);
+    return o;
+  };
+
+  await test('back: robots noindex, a Content-Security-Policy, not linked from the app, one h1 and every image described', async () => {
+    const html = fs.readFileSync(path.join(ROOT, 'back.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    assert.match(html, /<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/);
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'no inline script (the policy allows none)');
+    const app = [path.join(ROOT, 'index.html'), ...fs.readdirSync(path.join(ROOT, 'js', 'app'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => path.join(ROOT, 'js', 'app', f))];
+    const linking = app.filter((f) => /back\.html/.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f));
+    assert.deepStrictEqual(linking, [], 'the app does not link to back.html yet');
+    for (const f of ['join.html', 'privacy.html', 'terms.html', 'support.html', 'verify.html']) assert.ok(!/back\.html/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' does not link to back.html yet');
+    const { p, ctx } = await openBack(EMPTY, VIEWPORTS[1]);
+    const r = await p.evaluate(() => ({
+      h1: document.querySelectorAll('h1').length,
+      imgs: [...document.querySelectorAll('img')].map((i) => (i.getAttribute('alt') || '').length),
+      levels: [...document.querySelectorAll('h1, h2, h3')].filter((h) => h.offsetParent).map((h) => +h.tagName[1]),
+      foot: [...document.querySelectorAll('footer a')].map((a) => a.getAttribute('href'))
+    }));
+    assert.strictEqual(r.h1, 1);
+    assert.ok(r.imgs.length === 4 && r.imgs.every((n) => n > 40), 'four images, each with a real description: ' + r.imgs);
+    assert.ok(r.levels.every((l, i) => i === 0 || l <= r.levels[i - 1] + 1), 'no skipped heading levels: ' + r.levels);
+    assert.ok(r.foot.includes('privacy.html') && r.foot.includes('terms.html'), 'footer links to privacy and terms');
+    await ctx.close();
+  });
+
+  await test('back: the reward tiers and the goal come from data/backers.json', async () => {
+    const { p, ctx, log } = await openBack(EMPTY);
+    const tiers = await p.$$eval('#tiers > li', (ls) => ls.map((l) => ({ name: l.querySelector('h3').textContent, price: l.querySelector('.amount').textContent,
+      was: (l.querySelector('.was') || {}).textContent || '', gets: [...l.querySelectorAll('.gets li')].map((x) => x.textContent),
+      limit: (l.querySelector('.limit') || {}).textContent || '', delivery: l.querySelector('.delivery').textContent, ph: !!l.querySelector('.delivery .ph') })));
+    assert.strictEqual(tiers.length, BACKERS.items.length);
+    assert.strictEqual(tiers.length, 8);
+    BACKERS.items.forEach((t, i) => {
+      const got = tiers[i];
+      assert.strictEqual(got.name, t.name);
+      assert.strictEqual(got.price, '£' + t.price.toLocaleString('en-GB'));
+      assert.deepStrictEqual(got.gets, t.gets);
+      assert.strictEqual(got.was, t.normally ? (t.normallyFrom ? 'normally from £' : 'normally £') + t.normally : '');
+      assert.strictEqual(got.limit, t.limit ? 'Limited to ' + t.limit + ' backers' : '');
+      assert.strictEqual(got.delivery, 'Estimated delivery: ' + t.delivery);
+      assert.strictEqual(got.ph, /^\[.*\]$/.test(t.delivery), 'placeholder dates are marked');
+    });
+    assert.deepStrictEqual(tiers.map((t) => t.price), ['£5', '£12', '£15', '£20', '£25', '£45', '£99', '£250']);
+    assert.match(await p.textContent('#cta-soon .goal'), /Our goal is £30,000\. Kickstarter is all-or-nothing: if we do not reach it, nobody is charged\./);
+    assert.match(await p.textContent('.faq:nth-of-type(4)'), /goal of £30,000, nobody is charged/);
+    assert.match(await p.textContent('#rewards-h + p'), /nothing is posted/);
+    assert.deepStrictEqual(log.errors, []);
+    await ctx.close();
+  });
+
+  await test('back: if the reward list cannot load, the page says so', async () => {
+    const { p, ctx } = await open(EMPTY);
+    await p.route('**/data/backers.json', (r) => r.fulfill({ status: 500, body: '' }));
+    await p.goto(BASE + 'back.html');
+    await p.waitForSelector('#tiers-fail', { state: 'visible' });
+    assert.strictEqual(await p.$$eval('#tiers > li', (l) => l.length), 0);
+    await ctx.close();
+  });
+
+  await test('back: kickstarterUrl set: a plain link to the campaign, the launch date, and no sign-up', async () => {
+    const { p, ctx, log } = await openBack({ ...LIVE, kickstarterUrl: KS, kickstarterLaunch: '2027-03-01' }, VIEWPORTS[0], { worker: created });
+    assert.ok(await visible(p, '#cta-live'));
+    assert.strictEqual(await p.getAttribute('#ks-link', 'href'), KS);
+    assert.strictEqual((await p.textContent('#ks-link')).trim(), 'Back us on Kickstarter');
+    assert.strictEqual(await p.$$eval('#cta-live img, #cta-live svg', (e) => e.length), 0, 'a text button, no Kickstarter logo');
+    assert.match(await p.textContent('#cta-live'), /not made or endorsed by Kickstarter/);
+    assert.match(await p.textContent('#cta-live .launch'), /1 Mar 2027/);
+    assert.match(await p.textContent('#cta-live .goal'), /£30,000/);
+    for (const sel of ['#cta-soon', '#notify', '#closed']) assert.ok(!(await visible(p, sel)), sel + ' hidden');
+    assert.strictEqual(await p.$$eval('script[src*="challenges.cloudflare.com"]', (s) => s.length), 0, 'no spam check loaded');
+    assert.deepStrictEqual(log.calls, []);
+    assert.deepStrictEqual(log.external, [], 'nothing loaded from elsewhere');
+    assert.deepStrictEqual(log.errors, []);
+    await ctx.close();
+  });
+
+  await test('back: a kickstarterUrl that is not https is ignored', async () => {
+    for (const bad of ['javascript:alert(1)', 'http://www.kickstarter.com/x', 'https://www.kickstarter.com/" onclick="x']) {
+      const { p, ctx } = await openBack({ ...EMPTY, kickstarterUrl: bad });
+      assert.ok(!(await visible(p, '#cta-live')), bad);
+      assert.ok(await visible(p, '#cta-soon'), bad);
+      await ctx.close();
+    }
+  });
+
+  await test('back: empty config: "launching during our pilot", sign-up not open, support email offered, nothing sent', async () => {
+    const { p, ctx, log } = await openBack({ ...EMPTY, supportEmail: 'hello@trialrun.example' });
+    assert.strictEqual(await p.textContent('#cta-soon-h'), 'Launching on Kickstarter during our pilot');
+    assert.ok(await visible(p, '#closed'));
+    assert.ok(!(await visible(p, '#notify')), 'no form');
+    assert.ok(!(await visible(p, '#cta-live')));
+    assert.match(await p.getAttribute('#support-link', 'href'), /^mailto:hello@trialrun\.example\?subject=/);
+    assert.strictEqual(await p.textContent('#support-link'), 'hello@trialrun.example');
+    assert.strictEqual(await p.$$eval('script[src*="challenges.cloudflare.com"]', (s) => s.length), 0);
+    assert.deepStrictEqual(log.calls, []);
+    await ctx.close();
+    // No usable support address: no mailto, just "come back soon". A launch date replaces "during our pilot".
+    const b = await openBack({ ...EMPTY, supportEmail: '', kickstarterLaunch: '2027-03-01' });
+    assert.ok(await visible(b.p, '#closed-later'));
+    assert.ok(!(await visible(b.p, '#closed-mail')));
+    assert.strictEqual(await b.p.textContent('#cta-soon-h'), 'Launching on Kickstarter on 1 Mar 2027');
+    await b.ctx.close();
+    // A waitlistUrl without a Turnstile site key is not used (as on join.html).
+    const c = await openBack({ ...EMPTY, waitlistUrl: WL });
+    assert.ok(await visible(c.p, '#closed'));
+    assert.ok(!(await visible(c.p, '#notify')));
+    await c.ctx.close();
+  });
+
+  await test('back: sign-up posts to the email Worker with source "kickstarter", then shows success', async () => {
+    const { p, ctx, log } = await openBack(LIVE, VIEWPORTS[0], { turnstile: tsPass, worker: created });
+    assert.ok(await visible(p, '#notify'));
+    assert.ok(!(await visible(p, '#closed')));
+    assert.strictEqual(await p.evaluate(() => window.__ts.action), 'waitlist');
+    assert.strictEqual(await p.textContent('#marketing-text'), CONSENT, 'the same consent sentence as join.html');
+    await p.fill('#email', ' Kit@Example.org ');
+    await p.fill('#first_name', ' Kit ');
+    await p.check('#adult');
+    await p.click('#submit');
+    await p.waitForSelector('#done', { state: 'visible' });
+    assert.strictEqual(log.calls.length, 1);
+    assert.strictEqual(log.calls[0].method, 'POST');
+    assert.strictEqual(log.calls[0].path, WL);
+    assert.deepStrictEqual(JSON.parse(log.calls[0].body), { email: 'kit@example.org', first_name: 'Kit', marketing_consent: false, consent_wording: CONSENT, source: 'kickstarter', turnstile_token: 'tok-ks' });
+    assert.ok(!log.calls[0].headers['apikey'] && !log.calls[0].headers['authorization'], 'no keys sent to the Worker');
+    assert.match(await p.textContent('#done-msg'), /Thanks, Kit\. We will email kit@example\.org when the Kickstarter campaign launches\./);
+    assert.ok(!(await visible(p, '#notify')));
+    assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'done');
+    const stored = await p.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, cookie: document.cookie }));
+    assert.deepStrictEqual(stored, { ls: 0, ss: 0, cookie: '' }, 'nothing kept in the browser');
+    assert.deepStrictEqual(log.errors, []);
+    assert.deepStrictEqual(log.external, []);
+    await ctx.close();
+  });
+
+  await test('back: sign-up checks the email and age before sending anything', async () => {
+    const { p, ctx, log } = await openBack(LIVE, VIEWPORTS[0], { turnstile: tsPass, worker: created });
+    await p.click('#submit');
+    const items = await p.$$eval('#summary-list a', (as) => as.map((a) => a.getAttribute('href')));
+    assert.deepStrictEqual(items, ['#email', '#adult']);
+    assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'summary');
+    await p.fill('#email', 'kit@example');
+    await p.check('#adult');
+    await p.click('#submit');
+    assert.match(await p.textContent('#email-err'), /right format/);
+    assert.strictEqual(await p.getAttribute('#email', 'aria-invalid'), 'true');
+    assert.strictEqual(log.calls.length, 0, 'nothing sent');
+    await ctx.close();
+  });
+
+  for (const [label, handler, rx] of [
+    ['server error', (r) => r.fulfill({ status: 500, headers: CORS, body: '{"error":"server"}' }), /error 500\).*not saved/],
+    ['refused spam check', (r) => r.fulfill({ status: 403, headers: CORS, body: '{"error":"turnstile_failed"}' }), /spam check did not work/],
+    ['network failure', (r) => r.abort('internetdisconnected'), /could not reach our server/]
+  ]) {
+    await test(`back: sign-up ${label} shows a failure, never success`, async () => {
+      const { p, ctx, log } = await openBack(LIVE, VIEWPORTS[0], { turnstile: tsPass, worker: handler });
+      await p.fill('#email', 'kit@example.org');
+      await p.check('#adult');
+      await p.click('#submit');
+      await p.waitForSelector('#fail', { state: 'visible' });
+      assert.match(await p.textContent('#fail'), rx);
+      assert.ok(!(await visible(p, '#done')), 'no success');
+      assert.ok(await visible(p, '#notify'), 'form still there to retry');
+      assert.ok(!(await p.isDisabled('#submit')), 'button re-enabled');
+      assert.strictEqual(log.calls.length, 1);
+      assert.deepStrictEqual(log.errors, []);
+      await ctx.close();
+    });
+  }
+
+  await test('back: the game loop plays, can be paused, and is a still image with reduced motion', async () => {
+    const src = (p) => p.evaluate(() => { const i = document.getElementById('loop'); return i.currentSrc || i.src; });
+    const { p, ctx } = await openBack(EMPTY);
+    await p.waitForFunction(() => document.getElementById('loop').complete);
+    assert.match(await src(p), /media\/puppy-game-loop\.gif$/);
+    assert.strictEqual(await p.textContent('#motion'), 'Pause the animation');
+    await p.click('#motion');
+    assert.match(await src(p), /media\/puppy-game-still\.webp$/);
+    assert.strictEqual(await p.textContent('#motion'), 'Play the animation');
+    await p.click('#motion');
+    assert.match(await src(p), /puppy-game-loop\.gif$/);
+    await ctx.close();
+    const r = await openBack(EMPTY, VIEWPORTS[0], {}, { reducedMotion: 'reduce' });
+    await r.p.waitForFunction(() => document.getElementById('loop').complete);
+    assert.match(await src(r.p), /media\/puppy-game-still\.webp$/, 'reduced motion: the still');
+    assert.strictEqual(await r.p.textContent('#motion'), 'Play the animation');
+    await r.ctx.close();
+    // Without JavaScript the <picture> media query does the same.
+    const n = await browser.newContext({ viewport: VIEWPORTS[0], javaScriptEnabled: false, reducedMotion: 'reduce' });
+    const np = await n.newPage();
+    await np.goto(BASE + 'back.html');
+    await np.waitForFunction(() => document.getElementById('loop').complete).catch(() => {});
+    assert.match(await src(np), /puppy-game-still\.webp$/, 'no script, reduced motion: the still');
+    await n.close();
+    const sizes = ['puppy-game-loop.gif', 'puppy-game-still.webp', 'back-road.webp', 'back-training.webp', 'back-certificate.webp'].map((f) => fs.statSync(path.join(ROOT, 'media', f)).size);
+    assert.ok(sizes[0] < 400 * 1024 && sizes.slice(1).every((b) => b < 60 * 1024), 'images stay light: ' + sizes);
+  });
+
+  for (const [label, cfg, stubs] of [['empty config', EMPTY, {}], ['sign-up open', LIVE, { turnstile: tsPass, worker: created }], ['campaign live', { ...EMPTY, kickstarterUrl: KS, kickstarterLaunch: '2027-03-01' }, {}]]) {
+    await test(`back: no sideways scrolling at 320 wide (${label}), FAQ open`, async () => {
+      const { p, ctx, log } = await openBack(cfg, { width: 320, height: 640 }, stubs);
+      await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      await p.evaluate(() => document.fonts.ready);
+      await noOverflow(p, 'back.html 320 ' + label);
+      assert.deepStrictEqual(log.errors, []);
+      await ctx.close();
+    });
+  }
 
   // 6. Legal pages: the privacy notice names every outside service the code uses, and nothing is an unmarked placeholder.
   const REPO = path.join(__dirname, '..');

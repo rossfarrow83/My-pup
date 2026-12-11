@@ -4,13 +4,13 @@
    2. The same for a live household's shared snapshot (live_save_snapshot lets any member store any JSON), joined from
       another member's phone.
    3. Neither can change Object.prototype or the trial's prototype ("__proto__" keys).
-   4. The Content-Security-Policy on index.html, admin/index.html and partners/index.html: the hash of each page's
+   4. The Content-Security-Policy on index.html, admin/index.html, partners/index.html and back.html: the hash of each page's
       inline script matches, the app runs through its main screens without a single violation, and script that
       reaches the page some other way (an injected inline script, an inline event handler) does not run. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', 'www');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const web = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -139,7 +139,7 @@ const STUB = (snapshot) => `(function () {
 
   /* 4. Content-Security-Policy. */
   {
-    const pages = ['index.html', 'admin/index.html', 'partners/index.html'];
+    const pages = ['index.html', 'admin/index.html', 'partners/index.html', 'back.html'];
     for (const f of pages) {
       const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
       const meta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
@@ -162,7 +162,7 @@ const STUB = (snapshot) => `(function () {
     check(got.ready && got.inline === 0 && got.handler === 0, 'index.html: an injected inline script or event handler does not run', got);
     const v = await p.evaluate(() => (window.__csp || []).filter((x) => !/^script-src(-elem|-attr)? inline/.test(x)));
     check(v.length === 0, 'index.html: the app\'s own screens cause no violations', v);
-    for (const f of ['admin/index.html', 'partners/index.html']) {
+    for (const f of ['admin/index.html', 'partners/index.html', 'back.html']) {
       await p.goto(URL + f); await p.waitForTimeout(500);
       const v2 = await p.evaluate(() => window.__csp || []);
       check(v2.length === 0, f + ': loads with no violations', v2);
