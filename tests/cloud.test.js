@@ -169,6 +169,18 @@ test('pushProgress waits for 3 quiet seconds and sends only the latest copy', as
   for (const r of results) assert.deepEqual(r, { ok: true, updated_at: '2026-12-09T10:00:00Z' });
 });
 
+test('pushProgress never uploads the local-help area, which is promised to stay on the phone', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const client = mockClient({ user: ALICE, responses: { 'progress:upsert': { data: { updated_at: '2026-12-09T10:00:00Z' }, error: null } } });
+  const { cloud } = load({ client });
+  await cloud.init();
+  const p = cloud.pushProgress({ v: 1, local: { area: 'Leith', vet: true } });
+  t.mock.timers.tick(3000);
+  await p;
+  const [, row] = upserts(client)[0].ops[0];
+  assert.deepEqual(row.state.local, { vet: true });
+});
+
 test('pushProgress never holds changes back for more than 15 seconds', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   const client = mockClient({ user: ALICE });

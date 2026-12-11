@@ -5,7 +5,7 @@
   "store.ai_sent_place": "the place you chose in the app (for example Scotland), so the answer covers the right rules",
   "store.ai_sent_history": "up to four earlier questions and answers from this visit, so it can follow the conversation",
   "store.ai_not_sent": "We do not send your name, your email address or your account. Please do not type personal details in your question.",
-  "store.ai_log": "Our own server keeps a log of questions and answers, without your IP address, so we can spot wrong or unsafe answers.",
+  "store.ai_log": "Our own server keeps a log of the questions, without your IP address, so we can spot wrong or unsafe answers. It does not keep the answers unless you report one.",
   "store.ai_more": "More in our <a href=\"privacy.html\">privacy notice</a>.",
   "store.ai_not_vet": "Answers can be wrong and are not veterinary advice. For health worries, call your vet.",
   "store.ai_agree": "I agree: send my questions to Anthropic",

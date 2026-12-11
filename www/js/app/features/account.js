@@ -39,7 +39,7 @@ export async function joinInvite() {
 }
 export async function afterSignIn() {
   const r = await TRCloud.mergeOnFirstSignIn(S);
-  if (r.ok && r.source === "server" && r.state) { const v = S.view; setS(migrate(r.state)); S.view = v; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
+  if (r.ok && r.source === "server" && r.state) { const v = S.view, area = S.local && S.local.area; setS(migrate(r.state)); S.view = v; if (area && S.local) S.local.area = area; /* the area never leaves this phone */ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
   if (r.ok && r.backup) acct.msg = t("account.your_progress_is_synced_we");
   if (!r.ok) acct.msg = r.error.message;
   await joinInvite(); await loadHouse();

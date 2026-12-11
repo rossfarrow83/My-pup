@@ -216,7 +216,10 @@
   }
   function cleanState(state) {
     // The JSON round trip drops functions and undefined, and fails on loops (caught by the caller).
-    return scrub(JSON.parse(JSON.stringify(state)), 0);
+    var out = scrub(JSON.parse(JSON.stringify(state)), 0);
+    // The local-help area is promised to stay on this phone ("Saved on this phone only"), so it is never uploaded.
+    if (out && out.local && typeof out.local === "object" && "area" in out.local) delete out.local.area;
+    return out;
   }
 
   // Same content? Compares with keys sorted, because the database may store keys in another order.
