@@ -29,7 +29,7 @@ let show = null, showT = null;
 function homeHtml() {
   const on = CAT_TRICKS.filter(trickOn), sig = show && show.sig ? SIGNALS.find((s) => s[0] === show.sig) : null;
   const pose = show ? show.pose : homePose();
-  return `<div class="card"><div class="row"><h3 class="grow">${esc(catName())}</h3>${pupAgeChip()}</div>
+  return `<div class="card"><div class="row"><h1 class="h3 grow">${esc(catName())}</h1>${pupAgeChip()}</div>
     <div class="scene" id="home-scene">${fixturesHtml()}<button class="dog cat ${show ? "" : homeCls()}" id="home-dog" data-act="kpet" style="left:46%;width:${kW()}px" aria-label="${t("cats.room.tap", { name: esc(catName()) })}">${kittenBody(pupDog(), pose)}</button></div>
     <p class="small" id="k-home-status" role="status" aria-live="polite">${show ? esc(show.text) : on.length ? t("cats.room.tap_for_trick", { name: esc(catName()) }) : t("cats.room.tricks_unlock")}</p>
     <div class="tricks" role="group" aria-label="${t("cats.room.tricks")}">${CAT_TRICKS.map((tk) => (trickOn(tk) ? `<button class="btn ghost" data-ktrick="${tk.id}">${esc(tk.t)}</button>` : `<button class="btn ghost" disabled aria-label="${t("cats.room.locked", { t: esc(tk.t), need: esc(trickNeed(tk)) })}">${ICON_LOCK}${esc(tk.t)}</button>`)).join("")}</div>

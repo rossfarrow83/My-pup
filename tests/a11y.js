@@ -67,7 +67,16 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     while (!done) await p.clock.runFor(1).catch(() => {});
     return (await run).violations.length === 0;
   };
+  /* Problems found by the scripted checks, by WCAG criterion (section 7, and the one-h1 check in every audit). */
+  const issues = new Map();
+  const issue = (crit, what, where) => { const k = crit + ' ' + what; if (!issues.has(k)) issues.set(k, new Set()); issues.get(k).add(where); };
+  /* Every screen has exactly one h1, its main heading (1.3.1, 2.4.6): headings that are shown, not hidden ones. */
+  const oneH1 = async (p, label) => {
+    const n = await p.evaluate(() => [...document.querySelectorAll('h1')].filter((h) => h.getClientRects().length && !h.closest('[hidden], [aria-hidden="true"], [inert]')).map((h) => h.textContent.trim().slice(0, 40))).catch(() => null);
+    if (n && n.length !== 1) issue('1.3.1', `${n.length} h1 headings (a screen has exactly one)${n.length ? ': ' + n.join(' | ') : ''}`, label);
+  };
   const audit = async (p, label) => {
+    await oneH1(p, label);
     await freeze(p);
     for (const scheme of ['light', 'dark']) for (const width of [320, 1280]) {
       await p.emulateMedia({ colorScheme: scheme });
@@ -305,8 +314,6 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   }
 
   /* ---------- 7. Checks axe cannot make ---------- */
-  const issues = new Map();
-  const issue = (crit, what, where) => { const k = crit + ' ' + what; if (!issues.has(k)) issues.set(k, new Set()); issues.get(k).add(where); };
 
   /* ---------- 5b. The pilot kit's Feedback button and dialog (pilot flag, no accounts: kept to send later) ---------- */
   if (want('5b')) {
@@ -534,10 +541,10 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     const p = await mk({ flags: { locales: ['en', 'de', 'cy'] }, save: Object.assign({}, SAVE, { breed: 'lab' }) });
     for (const v of ['road', 'learn', 'trial', 'test', 'me', 'local', 'match', 'pass']) {
       await go(p, v);
-      /* Each screen has a main heading (h1 on the Road, Me and Local, h2 elsewhere), which focus goes to when the
-         screen opens; there is never more than one h1. */
-      const r = await ev(p, () => { const hs = [...document.querySelectorAll('#view h1, #view h2')].filter((h) => h.offsetParent); return { top: hs.length, h1: hs.filter((h) => h.tagName === 'H1').length, main: document.querySelectorAll('main, [role=main]').length, lang: document.documentElement.lang }; });
-      if (!r.top || r.h1 > 1) issue('1.3.1', `the screen has no main heading, or more than one h1 (${r.h1})`, v);
+      /* Each screen has exactly one h1, its main heading, which focus goes to when the screen opens (it comes before
+         any h2). Every screen audited in sections 1 to 6 is checked for one h1 too (oneH1). */
+      const r = await ev(p, () => { const hs = [...document.querySelectorAll('#view h1, #view h2')].filter((h) => h.getClientRects().length); return { first: hs.length ? hs[0].tagName : '', h1: hs.filter((h) => h.tagName === 'H1').length, main: document.querySelectorAll('main, [role=main]').length, lang: document.documentElement.lang }; });
+      if (r.h1 !== 1 || r.first !== 'H1') issue('1.3.1', `the screen does not start with one h1 (${r.h1} h1)`, v);
       if (r.main !== 1) issue('1.3.1', `${r.main} main landmarks`, v);
       if (!/^en/.test(r.lang)) issue('3.1.1', 'html lang is ' + r.lang, v);
     }

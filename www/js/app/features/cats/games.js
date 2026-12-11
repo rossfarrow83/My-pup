@@ -34,7 +34,7 @@ export function vCatGame() {
   const total = G.steps.length, pd = pupDog();
   if (g.i >= total) {
     const full = g.right === total;
-    return `<p class="small">${esc(G.title)}</p><h2>${t("cats.games.score", { n: g.right, of: total })}</h2><div class="${full ? "ok" : "alert"}" role="status"><p><b>${full ? t("cats.games.all_right") : t("cats.games.another_go")}</b> ${esc(G.end)}</p></div>
+    return `<p class="small">${esc(G.title)}</p><h1 class="h2">${t("cats.games.score", { n: g.right, of: total })}</h1><div class="${full ? "ok" : "alert"}" role="status"><p><b>${full ? t("cats.games.all_right") : t("cats.games.another_go")}</b> ${esc(G.end)}</p></div>
       <div class="card stage"><div class="puppy" style="width:150px">${kittenBody(pd, g.id === "wand" ? "lie" : full ? "loaf" : "sit")}</div></div>
       ${G.sources && G.sources.length ? `<p class="small">${t("cats.games.sources")} ${G.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ")}</p>` : ""}
       <button class="btn" data-act="kgagain">${t("cats.games.again")}</button><button class="btn ghost" data-go="trial">${t("cats.games.back")}</button><button class="btn ghost" data-go="road">${t("cats.games.road")}</button>`;
@@ -53,7 +53,7 @@ export function vCatGame() {
       <div class="stack">${o.map((k) => { const x = st.opts[k]; return `<button class="btn opt ${g.pick == null ? "" : x.good ? "right" : k === g.pick ? "wrong" : ""}" data-kgo="${k}" ${g.pick == null ? "" : "disabled"}>${esc(x.text)}</button>`; }).join("")}</div>
       ${g.pick == null ? "" : `<div class="${st.opts[g.pick].good ? "ok" : "alert"}" role="status"><p><b>${st.opts[g.pick].good ? t("cats.games.right") : t("cats.games.not_quite")}</b> ${esc(st.opts[g.pick].why)}${st.opts[g.pick].good ? "" : " " + esc(st.opts.find((x) => x.good).text) + "."}</p></div><button class="btn" data-act="kgnext">${g.i + 1 < total ? t("cats.games.next") : t("cats.games.see_score")}</button>`}`;
   }
-  return `<div class="row"><p class="small grow">${t("cats.games.step_of", { title: esc(G.title), n: g.i + 1, of: total })}</p><button class="btn ghost" data-go="trial" style="min-height:40px;padding:6px 12px">${t("cats.games.close")}</button></div>${dots}${g.i === 0 && g.pick == null && !g.sel.length ? `<p class="lede">${esc(G.intro)}</p>` : ""}${stages}${body}<p class="note">${t("cats.games.draft")}</p>`;
+  return `<h1 class="sr-only">${esc(G.title)}</h1><div class="row"><p class="small grow">${t("cats.games.step_of", { title: esc(G.title), n: g.i + 1, of: total })}</p><button class="btn ghost" data-go="trial" style="min-height:40px;padding:6px 12px">${t("cats.games.close")}</button></div>${dots}${g.i === 0 && g.pick == null && !g.sel.length ? `<p class="lede">${esc(G.intro)}</p>` : ""}${stages}${body}<p class="note">${t("cats.games.draft")}</p>`;
 }
 function finishGame() {
   const g = S.cat.g, G = CAT_GAMES[g.id], total = G.steps.length, R = S.cat.games[g.id] || { best: 0, of: total, done: false, full: false };
@@ -65,7 +65,7 @@ function finishGame() {
 export function vCatType() {
   const C = S.cat.ctype, all = CAT_TYPES.every((q) => C.a[q.id] != null);
   const notes = CAT_TYPES.map((q) => (C.a[q.id] != null ? q.opts[C.a[q.id]].note : "")).filter(Boolean);
-  return `<button class="btn ghost" data-go="road" style="align-self:flex-start">${t("cats.types.back")}</button><h2>${t("cats.types.title")}</h2><p class="lede">${t("cats.types.intro")}</p>
+  return `<button class="btn ghost" data-go="road" style="align-self:flex-start">${t("cats.types.back")}</button><h1 class="h2">${t("cats.types.title")}</h1><p class="lede">${t("cats.types.intro")}</p>
     ${CAT_TYPES.map((q) => `<div class="card"><h3>${esc(q.q)}</h3><div class="stack" role="group" aria-label="${esc(q.q)}">${q.opts.map((o, k) => `<button class="btn opt ${C.a[q.id] === k ? "sel" : ""}" data-ktype="${q.id}:${k}" aria-pressed="${C.a[q.id] === k}">${esc(o.text)}</button>`).join("")}</div></div>`).join("")}
     ${all ? `<div class="card" id="k-type-result"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pupDog(), "slowblink")}</div><h3 class="grow">${t("cats.types.result")}</h3></div><ul class="rules-list">${notes.map((n) => `<li>${esc(n)}</li>`).join("")}<li>${t("cats.types.always")}</li></ul><p class="small">${t("cats.types.guide")}</p></div><button class="btn" data-go="road">${t("cats.types.done")}</button>` : `<p class="small">${t("cats.types.answer_all")}</p>`}`;
 }

@@ -38,10 +38,10 @@ export function reviewCardHtml() {
 }
 export function vReview() {
   const V = S.rev || {};
-  if (!V.ids || !V.ids.length) return `<h2>${t("learn.review.puppy_remembers")}</h2><div class="ok"><p>${t("learn.review.nothing_to_look_at_again")}</p></div><button class="btn ghost" data-act="lclose">${t("learn.review.back_to_learn")}</button>`;
-  if (V.i >= V.ids.length) return `<h2>${t("learn.review.puppy_remembers")}</h2><div class="ok"><p><b>${t("learn.review.of_right", { right: V.right, length: V.ids.length })}</b> ${t("learn.review.questions_you_get_right_on")}</p></div><button class="btn" data-go="road">${t("learn.review.back_to_the_road")}</button><button class="btn ghost" data-act="lclose">${t("learn.review.back_to_learn")}</button>`;
+  if (!V.ids || !V.ids.length) return `<h1 class="h2">${t("learn.review.puppy_remembers")}</h1><div class="ok"><p>${t("learn.review.nothing_to_look_at_again")}</p></div><button class="btn ghost" data-act="lclose">${t("learn.review.back_to_learn")}</button>`;
+  if (V.i >= V.ids.length) return `<h1 class="h2">${t("learn.review.puppy_remembers")}</h1><div class="ok"><p><b>${t("learn.review.of_right", { right: V.right, length: V.ids.length })}</b> ${t("learn.review.questions_you_get_right_on")}</p></div><button class="btn" data-go="road">${t("learn.review.back_to_the_road")}</button><button class="btn ghost" data-act="lclose">${t("learn.review.back_to_learn")}</button>`;
   const id = V.ids[V.i], q = qOf(id);
-  return `<div class="row"><h2 class="grow">${t("learn.review.puppy_remembers")}</h2><span class="chip">${t("learn.review.of", { v1: V.i + 1, length: V.ids.length })}</span></div><p class="small">${esc(SK_NAMES[skOfQ(id)] || "")}</p>
+  return `<div class="row"><h1 class="h2 grow">${t("learn.review.puppy_remembers")}</h1><span class="chip">${t("learn.review.of", { v1: V.i + 1, length: V.ids.length })}</span></div><p class="small">${esc(SK_NAMES[skOfQ(id)] || "")}</p>
     <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${V.o.map((oi) => `<button class="btn opt ${V.picked == null ? "" : oi === q.a ? "right" : oi === V.picked ? "wrong" : ""}" data-rq="${oi}" ${V.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${V.picked != null && oi === q.a ? t("learn.review.correct") : ""}</button>`).join("")}</div>
     ${V.picked == null ? "" : `<div class="${V.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${V.picked === q.a ? t("learn.review.correct_2") : t("learn.review.not_quite")}</b> ${esc(q.why)}</p></div><button class="btn" data-act="revnext">${V.i + 1 < V.ids.length ? t("learn.review.next") : t("learn.review.finish")}</button>`}</div>`;
 }

@@ -165,7 +165,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* End the day on the plan: the debrief. */
     await p.click('[data-sim="endDay"]');
     await p.waitForSelector('.sim-tl-list');
-    check(await p.locator('h2').first().innerText() === 'How key day 1 went', 'the debrief opens for key day 1');
+    check(await p.locator('h1').first().innerText() === 'How key day 1 went', 'the debrief opens for key day 1');
     check(await p.locator('.sim-tl .tl').count() > 5, 'the timeline strip shows the day', await p.locator('.sim-tl .tl').count());
     check(/Routine: \d+ meals/.test(await p.locator('#view').innerText()), 'the routine is counted on one line');
     await shot(p, '06-debrief');
@@ -191,7 +191,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await shot(p, '09-planner');
     const tSkip = Date.now(); await p.click('[data-sim="runSkip"]'); await p.waitForSelector('[data-sim="startDay"]', { timeout: 20000 });
     notes.skipMs = Date.now() - tSkip;
-    check(/The last \d+ days/.test(await p.locator('h2').first().innerText()), 'the time skip says what happened over the days', notes.skipMs + ' ms');
+    check(/The last \d+ days/.test(await p.locator('h1').first().innerText()), 'the time skip says what happened over the days', notes.skipMs + ' ms');
     await shot(p, '10-skip');
     await p.click('[data-sim="startDay"]'); await p.waitForSelector('#sim-session');
     check(/Key day 2 · 10 weeks old/.test(await p.locator('#view').innerText()), 'key day 2 at 10 weeks');

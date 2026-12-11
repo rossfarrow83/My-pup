@@ -43,7 +43,7 @@ export function vSim() {
   switch (st.phase) {
     case "play": {
       if (st.mode === "live" && st.liveDebrief) return restored + debriefHtml(true);
-      return `${restored}${st.mode === "live" ? awayHtml() : ""}<div id="sim-play" class="sim-play">${playHtml()}</div>${st.mode === "live" ? liveMomentsHtml() + reminderHtml() : ""}${st.showSettings ? settingsHtml("trial") + `<button class="btn ghost" data-sim="closeSettings">${t("sim.ui.close_settings")}</button>` : ""}${st.mode === "live" ? `<button class="btn ghost" data-sim="endLive">${t("sim.ui.end_live")}</button>` : ""}`;
+      return `<h1 class="sr-only">${t("sim.ui.setup_title")}</h1>${restored}${st.mode === "live" ? awayHtml() : ""}<div id="sim-play" class="sim-play">${playHtml()}</div>${st.mode === "live" ? liveMomentsHtml() + reminderHtml() : ""}${st.showSettings ? settingsHtml("trial") + `<button class="btn ghost" data-sim="closeSettings">${t("sim.ui.close_settings")}</button>` : ""}${st.mode === "live" ? `<button class="btn ghost" data-sim="endLive">${t("sim.ui.end_live")}</button>` : ""}`;
     }
     case "debrief": return debriefHtml(false);
     case "planner": return plannerHtml();

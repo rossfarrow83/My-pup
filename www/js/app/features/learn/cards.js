@@ -39,7 +39,7 @@ export function vDeck(n) {
   const L = S.learn, D = deck(n);
   if (L.card >= D.length) {
     const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
-    return `<p class="small">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</p><h2>${t("learn.cards.lesson_complete")}</h2><div class="ok"><p>${t("learn.cards.is_done_of_12_lessons", { v1: esc(MODULES[n - 1]), v2: lessonsDone() })}</p></div>
+    return `<p class="small">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</p><h1 class="h2">${t("learn.cards.lesson_complete")}</h1><div class="ok"><p>${t("learn.cards.is_done_of_12_lessons", { v1: esc(MODULES[n - 1]), v2: lessonsDone() })}</p></div>
       ${next ? `<button class="btn" data-lesson="${next}">${t("learn.cards.next_lesson", { v1: esc(MODULES[next - 1]) })}</button>` : `<button class="btn" data-go="test">${t("learn.cards.go_to_the_test")}</button>`}
       <button class="btn ghost" data-go="road">${t("learn.cards.back_to_the_road")}</button><button class="btn ghost" data-act="lclose">${t("learn.cards.all_lessons")}</button>`;
   }
@@ -51,7 +51,7 @@ export function vDeck(n) {
   else body = `<p class="kicker">${t("learn.cards.quick_check")}</p><h2>${esc(q.q)}</h2><div class="stack">${q.opts.map((o, k) => `<button class="btn opt ${L.picked == null ? "" : k === q.a ? "right" : k === L.picked ? "wrong" : ""}" data-lq="${k}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && k === q.a ? t("learn.cards.correct") : ""}</button>`).join("")}</div>
     ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? t("learn.cards.correct_2") : t("learn.cards.not_quite")}</b> ${esc(q.why)}${L.picked === q.a ? "" : t("learn.cards.this_one_will_come_back")}</p></div>`}`;
   const canNext = c.k === "try" ? !!L.tr.checked : c.k === "check" ? L.picked != null : true;
-  return `<div class="row"><p class="small grow">${t("learn.cards.lesson_of_12_card_of", { n, v1: i + 1, length: D.length })}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">${t("learn.cards.close")}</button></div>
+  return `<h1 class="sr-only">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</h1><div class="row"><p class="small grow">${t("learn.cards.lesson_of_12_card_of", { n, v1: i + 1, length: D.length })}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">${t("learn.cards.close")}</button></div>
     <div class="dots" aria-hidden="true">${D.map((x, k) => `<i class="${k === i ? "on" : k < i ? "past" : ""}"></i>`).join("")}</div>
     <section class="card dcard ${c.k}" id="dcard" aria-roledescription="${t("learn.cards.card")}" aria-label="${t("learn.cards.card_of", { v1: i + 1, length: D.length })}">${body}</section>
     <div class="deck-nav"><button class="btn ghost" data-act="lprev" ${i === 0 ? "disabled" : ""}>${t("learn.cards.back")}</button><button class="btn" data-act="lnext" ${canNext ? "" : "disabled"}>${i === D.length - 1 ? t("learn.cards.finish_lesson") : t("learn.cards.next")}</button></div>
@@ -76,7 +76,7 @@ export function finishLesson(n) {
   L.seen[n] = (L.seen[n] || 0) + 1; L.picked = null;
   track("lesson_completed", { lesson: n });
 }
-export function deckFocus() { const h = $("#dcard h2") || $("#dcard .kicker") || $("#view h2"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } $("#view").scrollTop = 0; }
+export function deckFocus() { const h = $("#dcard h2") || $("#dcard .kicker") || $("#view h1, #view h2"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } $("#view").scrollTop = 0; }
 export function deckWire() {
   const c = document.getElementById("dcard"); if (!c || c.dataset.wired) return; c.dataset.wired = "1";
   let x0 = null, y0 = 0, dx = 0;

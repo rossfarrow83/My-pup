@@ -411,7 +411,8 @@ export function vCatTrial() {
       <div class="card"><h3>${t("cats.trial.still_want")}</h3><div class="stack"><button class="btn opt ${tt.decision === "yes" ? "sel" : ""}" data-kdec="yes">${t("cats.trial.dec_yes")}</button><button class="btn opt ${tt.decision === "no" ? "sel" : ""}" data-kdec="no">${t("cats.trial.dec_no")}</button></div>${dec}</div>
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("cats.trial.to_lessons")}</button>` : ""}<button class="btn ghost" data-act="tsetup">${t("cats.trial.again")}</button>`;
   }
-  const today = live ? todayHtml() : "";
+  /* The running trial has no heading on show: its h1 is for screen readers (one h1 per screen). */
+  const today = `<h1 class="sr-only">${live ? t("cats.trial.live") : t("cats.trial.quick")}</h1>` + (live ? todayHtml() : "");
   if (tt.pending) {
     const W = evWords(tt.pending), R = EVENT_RULES.find((e) => e.id === tt.pending) || { good: [] };
     const body = tt.result

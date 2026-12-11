@@ -17,7 +17,7 @@ const POSES_SHOWN = ["stand", "sit", "down", "bow", "lieAsleep", "squat", "crouc
 export function practiceHtml() {
   const D = simData(), sig = (id) => D.signals[id] || { caption: id };
   const T = PR.trainer;
-  return `<h2 tabindex="-1">${t("sim.ui.practice_title")}</h2><p class="lede">${t("sim.ui.practice_lede")}</p>
+  return `<h1 class="h2" tabindex="-1">${t("sim.ui.practice_title")}</h1><p class="lede">${t("sim.ui.practice_lede")}</p>
     <div class="card"><div class="sim-scene practice" id="pr-scene"><div class="sim-pup" id="pr-pup" role="img" aria-label="${esc(t("sim.ui.practice_pup"))}" style="width:130px;transform:translate3d(0,0,0)">${rigSvg(pupDog(), "")}</div><div class="sim-caption" id="pr-caption" aria-live="polite">${esc(PR.caption)}</div></div>
       <label class="row"><input type="checkbox" id="pr-slow" ${PR.slow ? "checked" : ""}> ${t("sim.ui.slow_motion")}</label></div>
     <div class="card"><h3>${t("sim.ui.practice_signals")}</h3><p class="small">${t("sim.ui.practice_signals_note")}</p><div class="sim-acts">${GALLERY.map((id) => `<button class="btn ghost" data-pr-sig="${id}">${esc(sig(id).caption)}</button>`).join("")}</div>

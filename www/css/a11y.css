@@ -34,3 +34,8 @@
 /* The puppy at the garden end of the old trial's room: its speech bubble opens to the left, as the kitten's does, so it
    is not cut off by the edge of the room on a narrow screen (1.4.10). */
 .dog.right .bubble { left: auto; right: 40%; transform: none; }
+/* One h1 per screen (1.3.1, 2.4.6). Screens whose main heading was an h2 now have <h1 class="h2">, and the Puppy tab's
+   puppy (or kitten) name, an h3 before, is <h1 class="h3">: drawn exactly as before. A screen with no heading on show
+   (the running trial, the simulation, a lesson card, a theory question) has an h1 for screen readers (sr-only). */
+h1.h2 { font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: normal; margin: 0; }
+h1.h3 { font-weight: 700; font-size: 17px; line-height: inherit; letter-spacing: normal; margin: 0; text-wrap: wrap; }

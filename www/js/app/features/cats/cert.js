@@ -27,7 +27,7 @@ export function vCatPass() {
   const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
   const prof = C.done ? CAT_TYPES.map((q) => `<dt>${esc(q.q)}</dt><dd>${esc(q.opts[C.a[q.id]].text)}</dd>`).join("") : `<dt>${t("cats.cert.profile")}</dt><dd>${t("cats.cert.answer_type")}</dd>`;
   const trialLine = done ? t("cats.cert.trial_line", { care, spent: money(spent), v1: catLive(kt) ? t("cats.cert.live_days", { n: kt.live.days }) : "" }) : t("cats.cert.not_finished");
-  return `<h2>${ready ? t("cats.cert.you_passed") : t("cats.cert.your_certificate")}</h2>
+  return `<h1 class="h2">${ready ? t("cats.cert.you_passed") : t("cats.cert.your_certificate")}</h1>
     ${ready ? "" : `<div class="card"><h3>${t("cats.cert.still_to_do")}</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">${t("cats.cert.done")}</span>` : `<button class="btn ghost" data-go="${n[2]}">${t("cats.cert.go")}</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">${t("cats.cert.name_on")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("cats.cert.your_name")}" autocomplete="name" maxlength="40"></div>
     <div class="cert" id="k-cert">${ready ? "" : `<span class="sample">${t("cats.cert.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("cats.cert.title")}</h2><p class="small">${t("cats.cert.syllabus", { name: esc(J.name) })}</p></div></div>

@@ -55,9 +55,9 @@ export function vTrial() {
   if (tt.walk) {
     const w = tt.walk, good = w.res.filter(Boolean).length;
     const dots = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
-    if (w.phase === "ready") return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>${t("trial.view.walk_time")}</h2><div class="puppy" style="width:150px">${dogBody(pd, "walk")}</div><p>${t("trial.view.six_moments_on_a_short")}</p><button class="btn" data-act="walkgo">${t("trial.view.clip_on_the_lead")}</button></div>${paceHtml(t("trial.view.slow_gives_you_more_time"))}`;
-    if (w.phase === "done") return `<p class="small">${clockText()}</p><div class="card stage"><h2>${t("trial.view.home_again")}</h2><div class="puppy" style="width:150px">${dogBody(pd, "lie")}</div><div>${dots}</div><p><b>${t("trial.view.of_calls_right", { good, length: w.cues.length })}</b> ${good >= 5 ? t("trial.view.a_calm_well_read_walk") : t("trial.view.short_calm_walks_with_plenty")}</p><button class="btn" data-act="walkdone">${t("trial.view.back_home")}</button></div>`;
-    return `<p class="small" id="walk-head">${t("trial.view.moment_of", { v1: clockText(), v2: w.i + 1, length: w.cues.length })}</p>
+    if (w.phase === "ready") return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h1 class="h2">${t("trial.view.walk_time")}</h1><div class="puppy" style="width:150px">${dogBody(pd, "walk")}</div><p>${t("trial.view.six_moments_on_a_short")}</p><button class="btn" data-act="walkgo">${t("trial.view.clip_on_the_lead")}</button></div>${paceHtml(t("trial.view.slow_gives_you_more_time"))}`;
+    if (w.phase === "done") return `<p class="small">${clockText()}</p><div class="card stage"><h1 class="h2">${t("trial.view.home_again")}</h1><div class="puppy" style="width:150px">${dogBody(pd, "lie")}</div><div>${dots}</div><p><b>${t("trial.view.of_calls_right", { good, length: w.cues.length })}</b> ${good >= 5 ? t("trial.view.a_calm_well_read_walk") : t("trial.view.short_calm_walks_with_plenty")}</p><button class="btn" data-act="walkdone">${t("trial.view.back_home")}</button></div>`;
+    return `<h1 class="sr-only">${t("trial.view.walk_time")}</h1><p class="small" id="walk-head">${t("trial.view.moment_of", { v1: clockText(), v2: w.i + 1, length: w.cues.length })}</p>
       <div class="street" id="street"><div class="pave"></div><svg class="lead" id="walk-lead" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="spot" id="walk-spot" style="left:78%;display:none"></span><div class="dog walking wag" id="walk-dog">${dogBody(pd, "walk")}</div><div class="other walking" id="walk-other">${dogBody({ name: t("trial.view.another_dog"), coat: "#5B5B5B", ear: "drop" }, "walk")}</div></div>
       <p class="cap" id="walk-cap" aria-live="assertive"></p><div id="walk-dots">${dots}</div>
       <div class="calls">${WALK_CALLS.map(([k, l]) => `<button class="btn" data-call="${k}">${l}</button>`).join("")}</div><div id="walk-fb" aria-live="polite"></div>`;
@@ -69,9 +69,9 @@ export function vTrial() {
       const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
       const intro = tr.phase === "ready" ? `<p>${t("trial.view.say_yes_the_moment")}</p>` : "";
       const btn = tr.phase === "done" ? `<p><b>${t("trial.view.of_on_time", { hits: tr.hits, TR_REPS })}</b> ${tr.hits === TR_REPS ? t("trial.view.spot_on") : t("trial.view.timing_improves_with_practice_short")}</p><button class="btn" data-act="trdone">${t("trial.view.back_to_the_puppy")}</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? t("trial.view.start") : t("trial.view.next_sit")}</button>`;
-      return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>${t("trial.view.training_catch_the_sit")}</h2><div class="puppy">${puppy(pd, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml(t("trial.view.slow_gives_you_more_time_2"))}`;
+      return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h1 class="h2">${t("trial.view.training_catch_the_sit")}</h1><div class="puppy">${puppy(pd, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml(t("trial.view.slow_gives_you_more_time_2"))}`;
     }
-    return `<p class="small">${t("trial.view.sit_of", { v1: clockText(), v2: tr.rep + 1, TR_REPS })}</p><div class="card stage"><div class="puppy" id="tr-face">${puppy(pd, "needy")}</div><p class="cap" id="tr-cap" aria-live="assertive">${t("trial.view.sniffing_about_nose_to_the")}</p><div>${dots}</div></div><button class="btn big-yes" data-act="mark">${t("trial.view.yes_2")}</button>`;
+    return `<h1 class="sr-only">${t("trial.view.training_catch_the_sit")}</h1><p class="small">${t("trial.view.sit_of", { v1: clockText(), v2: tr.rep + 1, TR_REPS })}</p><div class="card stage"><div class="puppy" id="tr-face">${puppy(pd, "needy")}</div><p class="cap" id="tr-cap" aria-live="assertive">${t("trial.view.sniffing_about_nose_to_the")}</p><div>${dots}</div></div><button class="btn big-yes" data-act="mark">${t("trial.view.yes_2")}</button>`;
   }
   if (tt.status === "idle") {
     const c = monthly(b), LS = S.liveSetup, lv = LS.mode === "live";
@@ -100,7 +100,8 @@ export function vTrial() {
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("trial.view.go_to_the_lessons")}</button>` : tt.decision === "other" ? `<button class="btn" data-go="match">${t("trial.view.back_to_the_shortlist")}</button>` : ""}
       <button class="btn ghost" data-act="tsetup">${t("trial.view.run_the_trial_again")}</button>`;
   }
-  const today = live ? `<section class="card" id="today" aria-labelledby="today-h">${todayInner()}</section>` : "";
+  /* The running trial has no heading on show: its h1 is for screen readers (one h1 per screen, docs/accessibility.md). */
+  const today = `<h1 class="sr-only">${live ? t("trial.view.live_trial") : t("trial.view.quick_trial")}</h1>` + (live ? `<section class="card" id="today" aria-labelledby="today-h">${todayInner()}</section>` : "");
   if (tt.pending) {
     const ev = EVENTS.find((e) => e.id === tt.pending);
     const body = tt.result

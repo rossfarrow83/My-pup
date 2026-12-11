@@ -129,7 +129,7 @@ function learnFilter(view) {
     slot.insertAdjacentHTML("beforeend", `<div class="rv-row">${badge(list)}</div>`);
     if (filterOn && done) card.hidden = true;
   }
-  const h = view.querySelector("h2");
+  const h = view.querySelector("h1, h2");
   const box = `<div class="rv-filter"><label><input type="checkbox" id="rv-unreviewed" ${filterOn ? "checked" : ""}> ${esc(t("review.show_unreviewed_only"))}</label><p class="small">${esc(t("review.unreviewed_count", { open, total: cards.length }))}</p></div>`;
   if (h) h.insertAdjacentHTML("afterend", box); else view.insertAdjacentHTML("afterbegin", box);
 }

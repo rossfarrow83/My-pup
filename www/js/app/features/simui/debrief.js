@@ -136,7 +136,7 @@ export function debriefHtml(live) {
   const wi = DB.whatIf;
   const whatIfCard = decisions.length ? `<div class="card"><h3>${t("sim.ui.whatif_title")}</h3><p class="small">${t("sim.ui.whatif_note")}</p>${decisions.map((d) => `<div class="sim-wi"><p><b>${esc(d.title)}</b></p><div class="stack">${d.options.filter((o) => o.id !== d.option).map((o) => `<button class="btn opt" data-sim-whatif="${d.t}|${esc(d.card)}|${esc(o.id)}">${t("sim.ui.whatif_try", { option: o.label })}</button>`).join("")}</div></div>`).join("")}
     ${wi ? `<div class="sim-wires" id="sim-wires" tabindex="-1"><table><tr><th></th><th>${t("sim.ui.whatif_actual")}</th><th>${t("sim.ui.whatif_alt")}</th></tr>${["accidents", "weesOutside", "welfare", "calm", "money"].map((k) => `<tr><td>${t("sim.ui.wi." + k)}</td><td class="n">${k === "money" ? money(wi.actual[k]) : wi.actual[k]}${k === "welfare" || k === "calm" ? "%" : ""}</td><td class="n">${k === "money" ? money(wi.alt[k]) : wi.alt[k]}${k === "welfare" || k === "calm" ? "%" : ""}</td></tr>`).join("")}</table><p>${esc(wi.why || "")}${wi.lesson ? lessonLink(wi.lesson) : ""}</p><p class="small">${t("sim.ui.whatif_same_seed")}</p></div>` : ""}</div>` : "";
-  return `<h2 tabindex="-1">${live ? t("sim.ui.debrief_live_title") : t("sim.ui.debrief_title", { n: m.s.keyDay || st.skip && st.skip.keyDay || 1 })}</h2>
+  return `<h1 class="h2" tabindex="-1">${live ? t("sim.ui.debrief_live_title") : t("sim.ui.debrief_title", { n: m.s.keyDay || st.skip && st.skip.keyDay || 1 })}</h1>
     <div class="card"><h3>${t("sim.ui.timeline_title")}</h3><div class="sim-tl"><div class="tl-axis" aria-hidden="true"><span>07:00</span><span>13:00</span><span>19:00</span><span>01:00</span></div>${strip}</div><p class="small">${esc(summary)}</p>${detail}<ul class="sim-tl-list">${list || `<li>${t("sim.ui.quiet_day")}</li>`}</ul></div>
     <div class="card"><h3>${t("sim.ui.went_well")}</h3><ul>${wt.well.length ? wt.well.map((x) => line(x, "well")).join("") : `<li>${t("sim.ui.quiet_day")}</li>`}</ul><h3>${t("sim.ui.try_tomorrow")}</h3><ul>${line(wt.tryOne, "try")}</ul></div>
     ${habitsHtml(st.dayLearn, now)}
@@ -155,7 +155,7 @@ const PLAN_KEYS = ["toilet", "alone", "newThings", "night", "training", "foodCha
 export function plannerHtml() {
   const st = simS(), m = sim(), opts = m.D.schedule.planOptions, next = m.D.keyDays.find((k) => k.index === (m.s.keyDay || 1) + 1);
   const weeks = next ? Math.round((next.ageDays - m.s.keyDayAges[m.s.keyDayAges.length - 1]) / 7) : 2;
-  return `<h2 tabindex="-1">${t("sim.ui.planner_title", { weeks })}</h2><p class="lede">${t("sim.ui.planner_lede")}</p>
+  return `<h1 class="h2" tabindex="-1">${t("sim.ui.planner_title", { weeks })}</h1><p class="lede">${t("sim.ui.planner_lede")}</p>
     ${PLAN_KEYS.map((k) => `<div class="card"><h3 id="plan-${k}">${t("sim.ui.plan." + k)}</h3><div class="stack" role="radiogroup" aria-labelledby="plan-${k}">${opts[k].map((o) => `<button class="btn opt ${st.plan[k] === o.id ? "sel" : ""}" role="radio" aria-checked="${st.plan[k] === o.id}" data-sim-plan="${k}:${esc(o.id)}">${esc(o.label)}</button>`).join("")}</div></div>`).join("")}
     <p class="note">${t("sim.ui.planner_note")}</p><button class="btn" data-sim="runSkip">${t("sim.ui.run_weeks", { weeks })}</button>`;
 }
@@ -165,7 +165,7 @@ export function skipHtml() {
   const st = simS(), sk = st.skip; if (!sk) return "";
   const s = sk.summary, r1 = (x) => Math.round(x), pct = (x) => Math.round(x * 100);
   const changes = s.habitChanges.map((c) => `<li>${esc(t("sim.ui.habit." + (HABIT_KEY[c.id] || "garden")))}: ${t("sim.ui.from_to", { a: pct(c.from), b: pct(c.to) })}</li>`).join("");
-  return `<h2 tabindex="-1">${t("sim.ui.skip_title", { days: Math.round(s.days) })}</h2><div class="card"><table>
+  return `<h1 class="h2" tabindex="-1">${t("sim.ui.skip_title", { days: Math.round(s.days) })}</h1><div class="card"><table>
     <tr><td>${t("sim.ui.skip.accidents")}</td><td class="n">${s.accidents}${s.hiddenAccidents ? " " + t("sim.ui.skip.hidden", { n: s.hiddenAccidents }) : ""}</td></tr>
     <tr><td>${t("sim.ui.skip.outside")}</td><td class="n">${s.weesOutside}</td></tr>
     <tr><td>${t("sim.ui.skip.nights")}</td><td class="n">${s.nightWakings}</td></tr>
@@ -179,7 +179,7 @@ export function skipHtml() {
 /* ---------- The result (spec 9.5): plain lines, no single number ---------- */
 export function resultHtml() {
   const st = simS(), r = st.result; if (!r) return "";
-  return `<h2 tabindex="-1">${t("sim.ui.result_title")}</h2><div class="card"><h3>${st.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (st.difficulty === "gentle" ? "gentle" : "realistic")) })}</h3><ul class="sim-result">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+  return `<h1 class="h2" tabindex="-1">${t("sim.ui.result_title")}</h1><div class="card"><h3>${st.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (st.difficulty === "gentle" ? "gentle" : "realistic")) })}</h3><ul class="sim-result">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
     <p class="small">${t("sim.ui.result_note")}</p></div>
     <div class="card"><table><tr><td>${t("sim.ui.res.meals")}</td><td class="n">${r.totals.meals}</td></tr><tr><td>${t("sim.ui.res.outside")}</td><td class="n">${r.totals.weesOutside}</td></tr><tr><td>${t("sim.ui.res.accidents")}</td><td class="n">${r.totals.accidents}</td></tr><tr><td>${t("sim.ui.res.nights")}</td><td class="n">${t("sim.ui.of", { a: r.totals.nightCalm, b: r.totals.nightWakings })}</td></tr></table></div>
     <button class="btn" data-go="learn">${t("sim.ui.go_lessons")}</button><button class="btn ghost" data-sim="again">${t("sim.ui.run_again")}</button>`;

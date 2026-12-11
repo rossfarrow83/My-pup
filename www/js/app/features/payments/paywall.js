@@ -106,8 +106,8 @@ function storeCards() {
 }
 export function vPaywall() {
   const g = PW.gate, st = g ? STOPS.find((s) => s.id === stopOfGate(g)) : null, have = payAccess();
-  const head = have.pass ? `<div class="ok"><p><b>${t("payments.you_have", { name: passName(have.pass) })}</b> ${t("payments.everything_open")}</p></div>`
-    : `<h2>${g ? t("payments.needs_a_pass") : t("payments.passes")}</h2><p class="lede">${st ? t("payments.reached_stop", { n: st.id, title: esc(st.t) }) : t("payments.lede")}</p>`;
+  const head = have.pass ? `<h1 class="sr-only">${t("payments.passes")}</h1><div class="ok"><p><b>${t("payments.you_have", { name: passName(have.pass) })}</b> ${t("payments.everything_open")}</p></div>`
+    : `<h1 class="h2">${g ? t("payments.needs_a_pass") : t("payments.passes")}</h1><p class="lede">${st ? t("payments.reached_stop", { n: st.id, title: esc(st.t) }) : t("payments.lede")}</p>`;
   const m = payMarket();
   const buy = have.pass ? "" : storeBuild() ? storeCards() : m ? webCards(m) : `<div class="alert"><p>${t("payments.not_on_sale", { place: esc(jur().name) })}</p></div>`;
   return `<button class="btn ghost" data-go="${esc(PW.from || "road")}" style="align-self:flex-start">${t("payments.back")}</button>
@@ -122,10 +122,10 @@ export function vPaywall() {
 /* ---------- After Stripe sends people back (#paid) ---------- */
 export function vPaid() {
   const s = PW.paid.state;
-  if (s === "ok") return `<h2>${t("payments.paid_heading")}</h2><div class="ok"><p><b>${t("payments.you_have", { name: passName(payAccess().pass || "learner") })}</b> ${t("payments.everything_open")}</p></div><p class="small">${t("payments.receipt_by_email")}</p>${cloudOn() && !signedIn() ? `<p class="small">${t("payments.sign_in_to_keep")}</p>` : ""}<button class="btn" data-go="road">${t("payments.carry_on")}</button>`;
-  if (s === "refunded") return `<h2>${t("payments.paid_problem")}</h2><div class="alert"><p>${t("payments.was_refunded")}</p></div><button class="btn ghost" data-go="road">${t("payments.back_to_road")}</button>`;
-  if (s === "failed") return `<h2>${t("payments.paid_problem")}</h2><div class="alert"><p>${t("payments.not_confirmed")}</p></div><button class="btn" data-act="paypaid">${t("payments.try_again")}</button><button class="btn ghost" data-go="road">${t("payments.back_to_road")}</button>`;
-  return `<h2>${t("payments.checking")}</h2><p class="lede" role="status">${t("payments.checking_payment")}</p>`;
+  if (s === "ok") return `<h1 class="h2">${t("payments.paid_heading")}</h1><div class="ok"><p><b>${t("payments.you_have", { name: passName(payAccess().pass || "learner") })}</b> ${t("payments.everything_open")}</p></div><p class="small">${t("payments.receipt_by_email")}</p>${cloudOn() && !signedIn() ? `<p class="small">${t("payments.sign_in_to_keep")}</p>` : ""}<button class="btn" data-go="road">${t("payments.carry_on")}</button>`;
+  if (s === "refunded") return `<h1 class="h2">${t("payments.paid_problem")}</h1><div class="alert"><p>${t("payments.was_refunded")}</p></div><button class="btn ghost" data-go="road">${t("payments.back_to_road")}</button>`;
+  if (s === "failed") return `<h1 class="h2">${t("payments.paid_problem")}</h1><div class="alert"><p>${t("payments.not_confirmed")}</p></div><button class="btn" data-act="paypaid">${t("payments.try_again")}</button><button class="btn ghost" data-go="road">${t("payments.back_to_road")}</button>`;
+  return `<h1 class="h2">${t("payments.checking")}</h1><p class="lede" role="status">${t("payments.checking_payment")}</p>`;
 }
 let paidRun = null;
 function confirmPaid() {
@@ -141,7 +141,7 @@ function confirmPaid() {
 
 /* ---------- The EU withdrawal function (placeholder) ---------- */
 export function vWithdraw() {
-  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("payments.back")}</button><h2>${t("payments.withdraw_heading")}</h2><div class="card"><p>${t("payments.withdraw_placeholder")}</p></div>`;
+  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("payments.back")}</button><h1 class="h2">${t("payments.withdraw_heading")}</h1><div class="card"><p>${t("payments.withdraw_placeholder")}</p></div>`;
 }
 
 /* ---------- Pass card in Me, locks on the Road and on buttons ---------- */
