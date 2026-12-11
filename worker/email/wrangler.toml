@@ -64,8 +64,9 @@ REVIEW_DEMO = "off"
 # Optional: the hostnames a Turnstile token must come from (comma-separated), for /forms/waitlist and /forms/concern.
 TURNSTILE_HOSTNAMES = ""
 
-# Optional: limit tries at the demo sign-in (Cloudflare Workers rate limiting). Uncomment and pick any namespace_id.
-# [[ratelimits]]
-# name = "REVIEW_LIMITER"
-# namespace_id = "1001"
-# simple = { limit = 10, period = 60 }
+# Limits tries at the demo sign-in (Cloudflare Workers rate limiting): 10 a minute in all. The demo sign-in is off
+# without this binding. namespace_id is any number unique to this account.
+[[ratelimits]]
+name = "REVIEW_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }

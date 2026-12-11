@@ -17,7 +17,7 @@ const ENV: Env = {
   UNSUBSCRIBE_SECRET: "unsubscribe-secret-for-tests-only", SITE_URL: "https://rossfarrow83.github.io/My-pup/", WORKER_URL: "https://email.example.workers.dev",
   ALLOWED_ORIGINS: ORIGIN + ",capacitor://localhost", EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", SENDING: "on",
   MODERATOR_EMAIL: "moderator@example.org",
-  REVIEW_DEMO: "on", REVIEW_DEMO_EMAIL: DEMO, REVIEW_DEMO_CODE: "4815162342",
+  REVIEW_DEMO: "on", REVIEW_DEMO_EMAIL: DEMO, REVIEW_DEMO_CODE: "4815162342", REVIEW_LIMITER: { limit: async () => ({ success: true }) },
   TURNSTILE_SECRET: "turnstile-secret"
 };
 
@@ -135,8 +135,19 @@ describe("App Review demo sign-in", () => {
     expect((await handle(req("/review/sign-in", null, ORIGIN, "GET"), ENV, deps)).status).toBe(405);
     expect((await handle(new Request("https://email.example.workers.dev/review/sign-in", { method: "OPTIONS", headers: { Origin: ORIGIN } }), ENV, deps)).status).toBe(204);
   });
-  it("uses the optional rate limiter", async () => {
+  it("uses the rate limiter", async () => {
     const env = { ...ENV, REVIEW_LIMITER: { limit: async () => ({ success: false }) } };
+    const res = await signIn({ email: DEMO, code: "4815162342" }, env);
+    expect(res.status).toBe(429);
+    expect(fake.calls.length).toBe(0);
+  });
+  it("is not there without the rate limiter (an 8-digit code could be guessed without it)", async () => {
+    const res = await signIn({ email: DEMO, code: "4815162342" }, { ...ENV, REVIEW_LIMITER: undefined });
+    expect(res.status).toBe(404);
+    expect(fake.calls.length).toBe(0);
+  });
+  it("refuses when the rate limiter fails, rather than letting every try through", async () => {
+    const env = { ...ENV, REVIEW_LIMITER: { limit: async () => { throw new Error("limiter down"); } } };
     const res = await signIn({ email: DEMO, code: "4815162342" }, env);
     expect(res.status).toBe(429);
     expect(fake.calls.length).toBe(0);

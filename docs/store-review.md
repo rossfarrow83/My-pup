@@ -30,9 +30,9 @@ link", then types the fixed code where the emailed code goes. The app first asks
 says the code is wrong, and the code is 8 to 10 digits, the app sends the address and code once to the email
 Worker's `/review/sign-in`. The Worker:
 
-- answers 404 unless `REVIEW_DEMO = "on"` and both secrets are set;
+- answers 404 unless `REVIEW_DEMO = "on"`, both secrets are set and the `REVIEW_LIMITER` rate limiting binding is there;
 - compares the address and the code with `REVIEW_DEMO_EMAIL` and `REVIEW_DEMO_CODE` in constant time, and answers
-  401 for anything else (optionally rate limited per IP with the `REVIEW_LIMITER` binding);
+  401 for anything else (10 tries a minute in all with the `REVIEW_LIMITER` binding; a limiter error refuses the try);
 - calls `review_demo_reset(email)` (service role only), which puts the demo account back to a known, part-way state:
   first name Alex, England, a Labrador, a puppy called Biscuit, the breed matcher and lessons 1 to 4 done;
 - asks Supabase Auth for a one-time sign-in token for that address (`generate_link`, service role) and returns only
@@ -50,11 +50,11 @@ Nothing in the app or the repository knows the address or the code. Everyone els
 4. Email Worker (`worker/email`):
    ```
    npx wrangler secret put REVIEW_DEMO_EMAIL     # the address from step 1
-   npx wrangler secret put REVIEW_DEMO_CODE      # 8 to 10 random digits, e.g. node -e "console.log(require('crypto').randomInt(10000000, 99999999))"
+   npx wrangler secret put REVIEW_DEMO_CODE      # 10 random digits (8 is the minimum), e.g. node -e "console.log(require('crypto').randomInt(1000000000, 9999999999))"
    ```
    In `wrangler.toml` set `REVIEW_DEMO = "on"` and add the app's origins to `ALLOWED_ORIGINS`:
-   `capacitor://localhost` (iOS) and `https://localhost` (Android). Optionally uncomment the `[[ratelimits]]`
-   `REVIEW_LIMITER` block. Deploy with `npx wrangler deploy`.
+   `capacitor://localhost` (iOS) and `https://localhost` (Android). Keep the `[[ratelimits]]` `REVIEW_LIMITER` block
+   (the demo sign-in is off without it). Deploy with `npx wrangler deploy`.
 5. `www/config.js`: `reviewUrl: "https://<your email Worker>/review/sign-in"` and `flags.reviewerDemo: true`. This
    also switches it on for the website, which is harmless: only the demo address with the demo code gets in.
 6. Build the app and try it on a real phone before you submit.

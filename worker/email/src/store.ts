@@ -8,7 +8,8 @@
          account back to its seeded state (review_demo_reset() in 0009_store.sql) and returns the token's hash, which
          the app exchanges for a session (supabase-js verifyOtp with token_hash). Nothing is emailed. Any other
          address or code gets the same "invalid_code" answer; with the switch off the route says "not_found".
-         Optional: a Cloudflare rate limiting binding REVIEW_LIMITER (wrangler.toml) limits tries.
+         Needs the Cloudflare rate limiting binding REVIEW_LIMITER (wrangler.toml): without it the route is off, and if
+         the limiter errors the try is refused.
 
      POST /forms/waitlist  {email, first_name, nation, plans_when, marketing_consent, consent_wording, turnstile_token}
      POST /forms/concern   {p_category, p_about, p_details, p_email, turnstile_token}
@@ -34,7 +35,7 @@ export interface StoreEnv {
   REVIEW_DEMO_EMAIL?: string;
   /** Secret. The fixed code: 8 to 10 digits, random. Shorter codes switch the route off. */
   REVIEW_DEMO_CODE?: string;
-  /** Optional Cloudflare rate limiting binding. */
+  /** Cloudflare rate limiting binding (wrangler.toml). The demo sign-in is off without it. */
   REVIEW_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
   /** Secret. The Turnstile widget's secret key. */
   TURNSTILE_SECRET?: string;
@@ -50,15 +51,16 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 
 /* ---------- App Review demo account ---------- */
 
+/* Needs the rate limiter too: without it an 8-digit code could be found by trying them all. */
 export const demoOn = (env: StoreEnv) =>
-  env.REVIEW_DEMO === "on" && !!env.REVIEW_DEMO_EMAIL && /^\d{8,10}$/.test(env.REVIEW_DEMO_CODE || "") && !!env.SUPABASE_URL && !!env.SUPABASE_SERVICE_ROLE_KEY;
+  env.REVIEW_DEMO === "on" && !!env.REVIEW_DEMO_EMAIL && /^\d{8,10}$/.test(env.REVIEW_DEMO_CODE || "") && !!env.SUPABASE_URL && !!env.SUPABASE_SERVICE_ROLE_KEY
+  && !!env.REVIEW_LIMITER;
 
 export async function reviewSignIn(b: Record<string, any>, env: StoreEnv, fetch: Fetch): Promise<Reply> {
   if (!demoOn(env)) return { status: 404, body: { error: "not_found" } };
-  if (env.REVIEW_LIMITER) {
-    const r = await env.REVIEW_LIMITER.limit({ key: "review-demo" }).catch(() => ({ success: true }));
-    if (!r.success) { log({ event: "review_demo", outcome: "rate_limited" }); return { status: 429, body: { error: "too_many_requests" } }; }
-  }
+  /* One key for everyone, so spreading tries over many addresses does not help. A limiter error counts as limited. */
+  const r = await env.REVIEW_LIMITER!.limit({ key: "review-demo" }).catch(() => ({ success: false }));
+  if (!r.success) { log({ event: "review_demo", outcome: "rate_limited" }); return { status: 429, body: { error: "too_many_requests" } }; }
   const email = str(b.email, 254).toLowerCase(), code = str(b.code, 20).replace(/\s/g, "");
   const want = (env.REVIEW_DEMO_EMAIL as string).trim().toLowerCase();
   const match = safeEqual(email, want) && safeEqual(code, env.REVIEW_DEMO_CODE as string);
