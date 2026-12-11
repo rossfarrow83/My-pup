@@ -8,7 +8,8 @@
    Same seed + same input log = same result on every device. */
 import { SIM_DATA } from "./defaults.generated.js";
 import { prepareData } from "./data.js";
-import { STATE_VERSION, ageDays, ageValues, checkInvariants, createState, dayIndex, isNightClock, learningSnapshot, logEvent, minuteOfDay, newStats } from "./state.js";
+import { migrateSimState, STATE_VERSION } from "./migrate.js";
+import { ageDays, ageValues, checkInvariants, createState, dayIndex, isNightClock, learningSnapshot, logEvent, minuteOfDay, newStats } from "./state.js";
 import { computeContext, initWorld, planDay, tickVisitor, tickWorld, visitorLeaves } from "./world.js";
 import { hourTick, updateNeeds, addPulse } from "./needs.js";
 import { behaviourTick, compileBehaviours, startBehaviour, utilities } from "./behaviour.js";
@@ -18,6 +19,8 @@ import { buildView, ladderRung } from "./bodylang.js";
 import { ACTIONS, availableActions, endActivity } from "./actions.js";
 import { hash32 } from "./rng.js";
 import { englishWords } from "./words.js";
+
+export { migrateSimState };
 
 export function createSim(opts = {}) {
   const raw = opts.data || SIM_DATA;
@@ -46,14 +49,6 @@ export function deserialize(saved, opts = {}) {
   if (typeof opts.words === "function") sim.words = opts.words;
   sim.refreshContext();
   return sim;
-}
-
-/* Saves from older engine versions are upgraded here (handled like migrate() in core/state.js). */
-export function migrateSimState(s) {
-  if (!s || typeof s !== "object" || !s.needs) throw new Error("Not a sim save");
-  if (s.v > STATE_VERSION) throw new Error("Save is from a newer version");
-  s.v = STATE_VERSION;
-  return s;
 }
 
 export class Sim {

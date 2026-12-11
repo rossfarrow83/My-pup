@@ -1,9 +1,10 @@
 /* Puppy state: profile and traits, needs, habits, ages and the clock (spec 3.2, 3.3).
    The state is one plain JSON object: no classes, no functions, no Dates. It is saved as-is in S.sim. */
 import { interp, inRanges } from "./curves.js";
+import { STATE_VERSION } from "./migrate.js";
 import { STREAMS, draw, seedFrom } from "./rng.js";
 
-export const STATE_VERSION = 1;
+export { STATE_VERSION };
 export const NEEDS = ["hunger", "thirst", "bladder", "bowel", "sleepPressure", "social", "boredom", "arousal", "stress"];
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 

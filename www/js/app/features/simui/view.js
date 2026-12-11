@@ -5,7 +5,6 @@
 
    Payments: the quick trial uses the existing "trial" gate (free) and live mode the "live" gate, through the
    same data-mode="live" attribute the old live trial uses, so the paywall needs no change. */
-import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { VIEWS, onAfterRender, onBoot, onInput, registerClick, registerView } from "../../core/registry.js";
@@ -25,9 +24,9 @@ import { PR, closePractice, mountPractice, practiceHtml, prPose, prSignal, tap, 
 import { applySetting, setHold, settingsHtml } from "./settings.js";
 import { endTrialNow, finishDayWithPlan, liveMoments, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
 
-/* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. */
+/* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. The wording file (strings-sim.json)
+   is asked for by load.js, which loads this module only in that case. */
 export const SIM_ON = flag("sim2") && !catMode;
-if (SIM_ON) addStrings("sim");
 
 let oldTrial = null;
 /* ---------- The view ---------- */

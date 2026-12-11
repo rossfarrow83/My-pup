@@ -4,7 +4,7 @@ import { RATES } from "../features/learn/media.js";
 import { JURIS } from "../features/places.js";
 import { bestFromTrial } from "../features/progress.js";
 import { LOOKS } from "../features/puppy/growth.js";
-import { migrateSimState } from "../features/sim/engine.js";
+import { migrateSimState } from "../features/sim/migrate.js";
 import { MC_TOTAL } from "../features/test/theory.js";
 import { QUIET_FROM, QUIET_TO } from "../features/trial/live.js";
 import { FLAGS } from "./flags.js";
