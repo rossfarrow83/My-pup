@@ -1,0 +1,19 @@
+{
+  "emails.me_title": "E-Mails",
+  "emails.me_lede": "E-Mails zu etwas, das du selbst tust, zum Beispiel zu deinem Zertifikat, kommen immer. Den Rest wählst du:",
+  "emails.loading": "Deine E-Mail-Einstellungen werden geladen …",
+  "emails.failed": "Deine E-Mail-Einstellungen konnten gerade nicht geladen werden. Versuch es später noch einmal.",
+  "emails.never_note": "Du hast uns gebeten, dir gar keine E-Mails zu schicken. Schalte etwas ein, um wieder welche zu bekommen.",
+  "emails.reminders": "Erinnerungen: bis zu drei kurze E-Mails, wenn ich den Kurs unterwegs liegen lasse",
+  "emails.marketing_wording": "Ja, schickt mir ab und zu E-Mails mit Neuigkeiten, Tipps und Angeboten von Trial Run. Ich kann mich jederzeit abmelden.",
+  "emails.saving": "Wird gespeichert …",
+  "emails.saved": "Gespeichert.",
+  "emails.save_failed": "Das konnte gerade nicht gespeichert werden. Es hat sich nichts geändert. Versuch es später noch einmal.",
+  "emails.invite_label": "Oder schick den Link per E-Mail",
+  "emails.invite_button": "Einladung per E-Mail senden",
+  "emails.invite_note": "Wir nutzen diese Adresse nur für diese eine Einladung und löschen sie danach.",
+  "emails.invite_bad_email": "Diese E-Mail-Adresse sieht nicht richtig aus.",
+  "emails.invite_sending": "Wird gesendet …",
+  "emails.invite_sent": "Erledigt. Die Einladung ist unterwegs.",
+  "emails.invite_failed": "Die Einladung konnte gerade nicht gesendet werden. Du kannst den Link oben trotzdem kopieren."
+}
