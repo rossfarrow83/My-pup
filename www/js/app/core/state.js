@@ -4,6 +4,7 @@ import { RATES } from "../features/learn/media.js";
 import { JURIS } from "../features/places.js";
 import { bestFromTrial } from "../features/progress.js";
 import { LOOKS } from "../features/puppy/growth.js";
+import { migrateSimState } from "../features/sim/engine.js";
 import { MC_TOTAL } from "../features/test/theory.js";
 import { QUIET_FROM, QUIET_TO } from "../features/trial/live.js";
 import { FLAGS } from "./flags.js";
@@ -27,7 +28,9 @@ export const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false,
   /* Local help: the area stays on this phone. vetOpened: opened a vet finder; vet: marked "I've found a vet I'd use"; circle: joined a prep circle. */
   local: { area: "", vetOpened: false, vet: false, circle: false, conduct: "" },
   /* Interface and content language (core/i18n.js): chosen at start-up from the saved choice or the browser. */
-  locale: LOCALE.id });
+  locale: LOCALE.id,
+  /* The realistic puppy simulation (flag sim2, features/simui/store.js): null until a sim trial starts. */
+  sim: null });
 /* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
 export function merge(def, src) {
   if (src == null) return def;
@@ -74,6 +77,13 @@ export function migrate(d) {
   for (const id in o.review) { const it = o.review[id]; if (!it || typeof it.due !== "string") delete o.review[id]; }
   { const L = o.local; if (typeof L.area !== "string") L.area = ""; L.area = L.area.slice(0, 40); for (const k of ["vetOpened", "vet", "circle"]) L[k] = L[k] === true; if (L.vet && !L.vetOpened) L.vetOpened = true; if (typeof L.conduct !== "string") L.conduct = ""; }
   if (typeof o.locale !== "string" || !FLAGS.locales.includes(o.locale)) o.locale = LOCALE.id;
+  /* A sim trial is kept only if its save can be read. If not, it goes back to the save from the start of that day,
+     and failing that the sim trial is dropped (its settings stay) and the old trial (S.trial) carries on untouched. */
+  if (o.sim != null && (typeof o.sim !== "object" || Array.isArray(o.sim))) o.sim = null;
+  if (o.sim && o.sim.save != null) {
+    const ok = (sv) => { try { if (!sv || sv.format !== "trialrun-sim") return false; migrateSimState(sv.state); return true; } catch (e) { return false; } };
+    if (!ok(o.sim.save)) { if (ok(o.sim.dayStart)) { o.sim.save = JSON.parse(JSON.stringify(o.sim.dayStart)); o.sim.restored = true; } else { o.sim.save = null; o.sim.dayStart = null; o.sim.phase = "idle"; } }
+  }
   o.ver = 2;
   return o;
 }

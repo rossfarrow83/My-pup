@@ -17,6 +17,7 @@ const DEFAULTS = {
   priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
   meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
   emails: false,         // lifecycle emails: waitlist double opt-in, email preferences in Me, household invites by email
+  sim2: false,           // the realistic minute-by-minute puppy simulation in the trial (features/sim, features/simui)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

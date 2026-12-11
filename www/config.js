@@ -46,6 +46,7 @@ window.TR_CONFIG = {
     insurer: false,
     priceTest: false,
     meetups: false,
-    emails: false
+    emails: false,
+    sim2: false
   }
 };
