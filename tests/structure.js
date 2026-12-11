@@ -108,19 +108,25 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   // ends (pieces are joined), the plural forms the language needs, and the same item ids (core/content.js overlay).
   // Pages outside the app that load English wording only are not translated: the partner portal (www/partners/).
   const ENGLISH_ONLY = /^portal\./;
+  // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md).
+  // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country).
+  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer)\.json$/ };
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
+  // Lists of plain values (gates, keywords...) are taken from a translation only when they have the same length.
+  const lists = (a, b, where, out) => { if (Array.isArray(a)) { if (a.length && a.every((x) => x === null || typeof x !== 'object')) { if (!Array.isArray(b) || b.length !== a.length) out.push(where + ' has ' + (Array.isArray(b) ? b.length : 'no') + ' entries, English ' + a.length); return; } const byId = a.length && a[0] && typeof a[0] === 'object' && 'id' in a[0]; a.forEach((x, i) => lists(x, Array.isArray(b) ? (byId ? b.find((y) => y && y.id === x.id) : b[i]) : undefined, where + (byId ? '>' + x.id : '[' + i + ']'), out)); } else if (a && typeof a === 'object' && b && typeof b === 'object') for (const k of Object.keys(a)) lists(a[k], b[k], where + '.' + k, out); };
   const idsOf = (o, out = new Set(), where = '') => { if (Array.isArray(o)) o.forEach((x) => idsOf(x, out, where)); else if (o && typeof o === 'object') { if ('id' in o) { where += '>' + o.id; out.add(where); } for (const k of Object.keys(o)) idsOf(o[k], out, where); } return out; };
   for (const loc of locales) {
     const dir = path.join(ROOT, 'content', loc), probs = [];
     const meta = fs.existsSync(path.join(dir, 'meta.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')) : null;
     if (!meta || meta.id !== loc) probs.push('meta.json missing or its id is not ' + loc);
     const cats = new Intl.PluralRules(loc).resolvedOptions().pluralCategories;
-    let keys = 0, files = 0;
+    let keys = 0, files = 0; const later = [];
     for (const f of fs.readdirSync(path.join(ROOT, 'content/en')).filter((f) => f.endsWith('.json')).sort()) {
       if (f === 'meta.json') continue;
       const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en', f), 'utf8'));
+      if (NOT_YET[loc] && NOT_YET[loc].test(f)) { later.push(f); continue; }
       if (!fs.existsSync(path.join(dir, f))) { probs.push(f + ' is not translated'); continue; }
       const tr = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       files++;
@@ -152,9 +158,10 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
         for (const id of a) if (!b.has(id)) probs.push(f + ': item ' + id + ' is missing');
         for (const id of b) if (!a.has(id)) probs.push(f + ': item ' + id + ' is not in English');
         keys += a.size;
+        lists(body(en), body(tr), f.replace('.json', ''), probs);
       }
     }
-    check(probs.length === 0, `${loc}: every English wording key and content item is translated, with matching placeholders and plural forms (${files} files, ${keys} keys and items)`, probs);
+    check(probs.length === 0, `${loc}: every English wording key and content item is translated, with matching placeholders and plural forms (${files} files, ${keys} keys and items${later.length ? '; not translated yet: ' + later.join(', ') : ''})`, probs);
   }
 
   /* ---------- 4. Generated files are up to date ---------- */
