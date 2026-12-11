@@ -2,6 +2,10 @@
    Plain script, no build step. Exposes window.TRAsk.
 
      TRAsk.mount(containerEl, { nation: "sco" })  -> true when mounted, false when switched off
+     TRAsk.setHooks({ gate, answerFooter })       -> optional, set by the app (features/store/ai.js, aiConsent flag)
+       gate()                  a DOM node to show instead of the question box (the consent screen), or null
+       answerFooter(turn, nation)  a DOM node to add under an answer ("Report this answer"), or null
+     TRAsk.refresh()                               -> redraws the box where it is mounted
 
    It is switched off (renders nothing, returns false) while TR_CONFIG.askUrl is empty, so the app works
    exactly as before until the Worker is deployed.
@@ -21,8 +25,9 @@
   var MAX_TURNS = 4;
   var TIMEOUT_MS = 90000;
 
+  var hooks = {}; // see setHooks above; empty unless the app sets them, and then the box is exactly as before
   var state = {
-    turns: [], // [{ question, answer, sources: [{title,url}], safety }], oldest first, at most MAX_TURNS
+    turns: [], // [{ id, question, answer, sources: [{title,url}], safety }], oldest first, at most MAX_TURNS
     draft: "",
     pending: null, // the question being asked, while waiting
     error: "",
@@ -143,6 +148,7 @@
         return h("li", null, [h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.title || s.url })]);
       })));
     }
+    if (typeof hooks.answerFooter === "function") { var foot = hooks.answerFooter(t, state.nation); if (foot) kids.push(foot); }
     return h("div", { class: "tr-ask-turn" }, kids);
   }
 
@@ -150,6 +156,8 @@
     var el = state.el;
     if (!el) return;
     el.textContent = "";
+    var gate = typeof hooks.gate === "function" ? hooks.gate() : null;
+    if (gate) { el.appendChild(gate); return; }
     var card = h("div", { class: "card tr-ask" });
     card.appendChild(h("h3", { text: L("ask.ask_about_your_puppy", "Ask about your puppy") }));
     card.appendChild(h("p", { class: "small", text: L("ask.short_answers_from_the_course", "Short answers from the course and trusted UK and Irish welfare and government sites.") }));
@@ -211,6 +219,7 @@
     var url = askUrl();
     var question = state.draft.trim();
     if (!url || !question || state.pending) return;
+    if (typeof hooks.gate === "function" && hooks.gate()) { render(); return; }   // no consent: nothing is sent
     if (question.length > MAX_LEN) return;
     if (navigator.onLine === false) { state.error = L("ask.youre_offline_connect_to_the", "You're offline. Connect to the internet to ask a question."); render(); return; }
 
@@ -242,7 +251,8 @@
       .then(function (body) {
         var safety = body.safety === "emergency" || body.safety === "vet" ? body.safety : "ok";
         var sources = Array.isArray(body.sources) ? body.sources.filter(function (s) { return s && safeUrl(s.url); }).slice(0, 6) : [];
-        state.turns.push({ question: question, answer: body.answer, sources: sources, safety: safety });
+        var id = typeof body.id === "string" && /^[0-9a-f-]{36}$/.test(body.id) ? body.id : "";
+        state.turns.push({ id: id, question: question, answer: body.answer, sources: sources, safety: safety });
         while (state.turns.length > MAX_TURNS) state.turns.shift();
         state.draft = "";
       })
@@ -273,6 +283,8 @@
       state.nation = opts && typeof opts.nation === "string" ? opts.nation : undefined;
       render();
       return true;
-    }
+    },
+    setHooks: function (h) { hooks = h && typeof h === "object" ? h : {}; },
+    refresh: function () { if (state.el && state.el.isConnected) render(); }
   };
 })();
