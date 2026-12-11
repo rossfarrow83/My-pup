@@ -165,6 +165,10 @@ These were English at first and are now German, all `draft` for the native speak
   households** (`strings-live.json`), **usage statistics consent** (`strings-analytics.json`) and the **kitten live
   trial** (`strings-kitten-live.json`). The two consent texts need the lawyer's German review before `aiConsent` or
   analytics are switched on for German, because they are the record of what people agreed to.
+- **Kickstarter backer rewards** (`strings-backers.json`, behind the `backers` flag): redeeming a backer code, the
+  founding-backer badge („Gründungsunterstützer“), the credits („Abspann“) and the founding backers' vote. The
+  campaign's reward names stay recognisable from Kickstarter (English there), so the German tier names are
+  descriptive; „Founding household“ is quoted in English once, as backers saw it.
 
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).

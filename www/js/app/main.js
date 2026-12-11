@@ -137,6 +137,9 @@ import * as storeReview from "./features/store/review.js"; M.storeReview = store
 import * as storeNative from "./features/store/native.js"; M.storeNative = storeNative;
 import * as storeLinks from "./features/store/links.js"; M.storeLinks = storeLinks;
 
+/* backer rewards (Kickstarter; docs/backers.md) */
+import * as backers from "./features/backers.js"; M.backers = backers;
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();

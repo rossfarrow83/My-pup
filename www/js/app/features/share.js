@@ -28,6 +28,8 @@ export function shareHtml() {
     <p class="small" id="share-line">“${esc(shareText(H.withName))}”</p>
     <button class="btn" data-act="share">${t("share.make_the_picture")}</button><div id="share-out" aria-live="polite"></div></div>`;
 }
+/* Other features draw on the card last: SHARE_DRAW.push((g, W, H) => ...) (features/backers.js adds a rosette). */
+export const SHARE_DRAW = [];
 export const svgUrl = (svg, w, h) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `));
 export function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
 export async function shareCanvas(withName) {
@@ -55,6 +57,7 @@ export async function shareCanvas(withName) {
   g.font = `400 34px ${body}`; g.fillStyle = "#4A564F"; g.fillText(t("share.of_10_stops_on_the", { done, v1: ageText(pupWeeks()) }), 80, y0 + 110);
   g.font = `700 34px ${body}`; g.fillStyle = "#17201B"; g.fillText(t("share.learn_to_own_a_dog"), 80, H - 120);
   g.font = `400 30px ${body}`; g.fillStyle = "#4A564F"; g.fillText(HOSTED.replace(/^https:\/\//, "").replace(/\/$/, ""), 80, H - 70);
+  for (const f of SHARE_DRAW) { try { f(g, W, H); } catch (e) { /* the card still works without it */ } }
   return c;
 }
 export async function makeShare() {

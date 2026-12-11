@@ -1,0 +1,16 @@
+/* Kickstarter backer rewards (features/backers.js; the backers flag) */
+.bk-rosette { flex: none; display: block; }
+#backer-me .row { gap: 12px; align-items: center; }
+#bk-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+#bk-orgs { border: 1px solid var(--line); }
+#bk-orgs legend { font-weight: 700; padding: 0 4px; }
+.bk-reward + .bk-reward { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.bk-credits { list-style: none; padding: 0; margin: 0; columns: 2 12em; column-gap: 16px; }
+.bk-credits li { break-inside: avoid; padding: 4px 0; overflow-wrap: anywhere; }
+.bk-results { list-style: none; padding: 0; margin: 0; }
+.bk-results li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.bk-results li.mine { font-weight: 700; }
+.bk-results .grow { flex: 1 1 12em; overflow-wrap: anywhere; }
+.bk-bar { flex: 0 0 90px; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bk-bar i { display: block; height: 100%; background: var(--green); }
+.bk-poll fieldset { border: 0; padding: 0; margin: 0 0 8px; }

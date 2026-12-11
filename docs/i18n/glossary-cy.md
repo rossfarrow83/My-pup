@@ -59,6 +59,7 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | on duty, hand-over | ar ddyletswydd, trosglwyddo | |
 | breed matcher | paru bridiau | |
 | breeder, rescue (centre), rehoming | bridiwr, canolfan achub, ailgartrefu | |
+| backer, founding backer, credits (Kickstarter) | cefnogwr, cefnogwr sefydlu, credydau | `strings-backers.json`, behind the `backers` flag. Draft, like the rest. **Confirm** "cefnogwr sefydlu" and "Aelwyd sefydlu" (the Founding household tier). |
 | vet, veterinary practice | milfeddyg, practis milfeddygol | |
 | behaviourist, trainer | ymddygiadwr, hyfforddwr | **Confirm** "ymddygiadwr". |
 | lead, collar, harness, muzzle | tennyn, coler, harnais, mwsel | |

@@ -26,6 +26,7 @@ const DEFAULTS = {
   liveHouseholds: false, // shared live trial across household members' phones, presence, duty rota and server reminders; needs accounts (docs/live-households.md)
   analytics: false,      // first-party usage statistics (Supabase analytics_ingest, 0014) for the pilot; still only with consent (docs/analytics.md)
   serverMarking: false,  // theory questions drawn and marked on the server (0017), so certificates need a server-marked pass; needs accounts (supabase/README.md)
+  backers: false,        // Kickstarter rewards: redeem backer codes, founding-backer badge, credits, the backers' vote, supporters.html; needs accounts (0019, docs/backers.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};
