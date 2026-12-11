@@ -163,6 +163,7 @@ describe("POST /checkout", () => {
     expect(p.get("success_url")).toBe("https://rossfarrow83.github.io/My-pup/?checkout={CHECKOUT_SESSION_ID}#paid");
     expect(p.get("cancel_url")).toBe("https://rossfarrow83.github.io/My-pup/?checkout=cancelled#paywall");
     expect(p.get("custom_text[submit][message]")).toMatch(/lose your 14-day right to cancel/);
+    expect(p.get("payment_intent_data[description]")).toMatch(/^Learner pass\. .*lose your 14-day right to cancel/);
     expect(p.get("metadata[consent]")).toBe("uk:2026-12-draft");
     expect(p.get("metadata[consent_at]")).toBe(NOW.toISOString());
     expect(p.get("payment_intent_data[metadata][pass]")).toBe("learner");

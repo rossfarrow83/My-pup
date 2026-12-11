@@ -83,7 +83,8 @@ async function checkout(req: Request, env: Env, deps: Deps, h: Record<string, st
     cancel_url: `${env.SITE_URL}?checkout=cancelled#paywall`,
     client_reference_id: user || undefined,
     metadata: meta,
-    payment_intent_data: { metadata: meta },
+    /* The payment description appears on Stripe's emailed receipt, so the confirmation repeats the consent (to check on a test receipt). */
+    payment_intent_data: { metadata: meta, description: `${PASS_NAME[priced.pass]}. ${consentText(kind, priced.pass)}` },
     custom_text: { submit: { message: checkoutMessage(kind, priced.pass) } },
     locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB",
     submit_type: "pay"
