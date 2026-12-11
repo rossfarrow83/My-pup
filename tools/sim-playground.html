@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim playground (for tuning)</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 1rem; max-width: 70rem; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; border: 1px solid #ccc; }
+  label { display: flex; flex-direction: column; font-size: 12px; }
+  pre { background: #f6f6f6; padding: .75rem; overflow: auto; max-height: 60vh; font-size: 12px; }
+  table { border-collapse: collapse; } td, th { padding: 2px 8px; border-bottom: 1px solid #eee; text-align: right; } th:first-child, td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<h1>Sim playground</h1>
+<p>Runs the engine with a policy and prints the log. Serve the repository root (for example <code>npx serve .</code>) and open <code>/tools/sim-playground.html</code>. Not part of the app.</p>
+<fieldset>
+  <label>Seed <input id="seed" type="number" value="1"></label>
+  <label>Age (days) <input id="age" type="number" value="56" min="49" max="400"></label>
+  <label>Difficulty <select id="diff"><option>gentle</option><option selected>realistic</option><option>live</option></select></label>
+  <label>Policy <select id="policy"><option value="carer">careful carer</option><option value="plan">routine plan (with slips)</option><option value="neglect">neglect (meals only)</option></select></label>
+  <label>Days <input id="days" type="number" value="1" min="1" max="14"></label>
+  <label>Breed <input id="breed" value="lab"></label>
+  <button id="go">Run</button>
+  <button id="trial">Quick trial + score</button>
+</fieldset>
+<h2>Summary</h2>
+<div id="sum"></div>
+<h2>Log</h2>
+<pre id="log"></pre>
+<script type="module">
+import { createSim, runPolicy, carerPolicy, planPolicy, neglectPolicy, DEFAULT_PLAN, runQuickTrial, scoreTrial, hhmm } from "../www/js/app/features/sim/index.js";
+const $ = (id) => document.getElementById(id);
+const policyOf = (k) => (k === "carer" ? carerPolicy() : k === "plan" ? planPolicy(DEFAULT_PLAN) : neglectPolicy());
+const esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+function table(rows) {
+  const keys = Object.keys(rows[0] || {});
+  return "<table><tr>" + keys.map((k) => "<th>" + esc(k) + "</th>").join("") + "</tr>" + rows.map((r) => "<tr>" + keys.map((k) => "<td>" + esc(typeof r[k] === "number" ? Math.round(r[k] * 100) / 100 : r[k]) + "</td>").join("") + "</tr>").join("") + "</table>";
+}
+function opts() { return { seed: +$("seed").value, ageDays: +$("age").value, difficulty: $("diff").value, breed: $("breed").value || undefined }; }
+$("go").onclick = () => {
+  const sim = createSim(opts());
+  const acts = [];
+  const t0 = performance.now();
+  runPolicy(sim, policyOf($("policy").value), +$("days").value * 1440, { onAct: (a, r) => acts.push({ t: sim.s.t, a, ok: r && r.ok }) });
+  const ms = performance.now() - t0;
+  const s = sim.s;
+  const days = s.days.concat(s.day.minutes ? [s.day] : []);
+  $("sum").innerHTML = "<p>" + Math.round(ms) + " ms for " + s.t + " minutes. Accidents " + s.stats.accidents + ", wees outside " + s.stats.weesOutside + ", night wakings " + s.stats.nightWakings + ".</p>" +
+    table(days.map((d) => ({ age: d.ageDays, accidents: d.accidents, hidden: d.hiddenAccidents, weesOut: d.weesOutside, nightWakings: d.nightWakings, welfareAwake: d.awakeMinutes ? d.welfareOkAwake / d.awakeMinutes : 0, sleepHours: (d.sleepMinutes || 0) / 60 })));
+  const at = (t) => "d" + (Math.floor((s.startMinute + t) / 1440) + 1) + " " + hhmm((s.startMinute + t) % 1440);
+  const lines = s.log.map((e) => at(e.t) + "  " + e.type + "  " + JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k]) => k !== "t" && k !== "type"))));
+  $("log").textContent = lines.join("\n") + "\n\n--- actions ---\n" + acts.slice(-400).map((x) => at(x.t) + "  " + JSON.stringify(x.a) + (x.ok ? "" : "  (refused)")).join("\n");
+};
+$("trial").onclick = () => {
+  const t0 = performance.now();
+  const sim = runQuickTrial(opts(), policyOf($("policy").value));
+  const score = scoreTrial(sim);
+  $("sum").innerHTML = "<p>" + Math.round(performance.now() - t0) + " ms (trial and careful-carer baseline).</p><p>" + score.lines.map(esc).join("<br>") + "</p>" + table(score.days) +
+    "<pre>" + esc(JSON.stringify({ grades: score.grades, parts: score.parts }, null, 1)) + "</pre>";
+  $("log").textContent = sim.s.decisions.map((d) => JSON.stringify(d)).join("\n");
+};
+</script>
+</body>
+</html>
