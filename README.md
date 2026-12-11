@@ -38,6 +38,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `www/js/app/features/insurer.js`, `worker/insurer/`, `www/data/insurers.json`, `supabase/migrations/0007_insurer.sql` | "Thinking about pet insurance?": a neutral guide, then a partner offer only with explicit consent, behind the `insurer` flag (off, legal review first): see `docs/insurer-handoff.md` |
 | `tests/engage.js` | Emails and the insurer hand-off with stand-in Supabase and Workers (flags off and on) |
 | `www/content/de/`, `www/css/i18n.css`, `tests/de.js`, `docs/i18n/glossary-de.md` | German (Germany, Austria, Canton Zurich), all draft and off until `flags.locales` lists `"de"`: terms, tone and what still needs review |
+| `www/js/app/features/test/marking.js`, `supabase/migrations/0017_server_marking.sql`, `scripts/answer-key.mjs`, `tests/marking.js` | Server-side marking of the theory questions, behind the `serverMarking` flag (off; needs accounts): the server draws and marks them, so a certificate code needs a pass the server marked. Switching on: `supabase/README.md` section 13 |
 | `www/content/cy/`, `tests/cy.js`, `docs/i18n/welsh.md`, `docs/i18n/glossary-cy.md` | Welsh (Cymraeg) for the Wales pilot: every wording key and content file (puppy and kitten courses, insurance guide, emails), all draft and off until `flags.locales` lists `"cy"`: style ("chi"), terms, review packs, Wales partners and what is left |
 
 ## Run it on your computer

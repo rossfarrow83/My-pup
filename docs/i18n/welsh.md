@@ -21,7 +21,7 @@ on for itself by serving a changed `config.js`, so the real file stays as it is 
 
 | | Count |
 |---|---|
-| Interface wording (all twelve `strings*.json` files, including the simulation, store readiness, live households, usage statistics consent and kitten live trial wording added later) | all 2,611 keys, about 15,500 English words; plural keys have all six Welsh forms |
+| Interface wording (all thirteen `strings*.json` files, including the simulation, store readiness, live households, usage statistics consent, kitten live trial and server-side marking wording added later) | all 2,633 keys, about 15,500 English words; plural keys have all six Welsh forms |
 | Puppy course content (22 files: lessons, questions, try-its, games, breeds, places and their rules, local help, trial events, live schedule, road, badges, skills, puppy, cohort, access, prices) | 479 items, about 9,700 English words |
 | Kitten course (`cats` flag: the seventeen `cat-*.json` files) | 409 items, about 1,330 texts and 10,800 English words |
 | Pet insurance guide (`insurer.json`, `insurer` flag) | 13 items, about 340 English words |
@@ -103,6 +103,9 @@ preferring it for services. If a partner needs a formal statement, the Commissio
 9. **The puppy simulation** (`sim2` flag, on by default: the default trial): translated (`strings-sim.json` and `content/cy/sim/`), draft like
    everything else. Its wording was still changing when it was translated: when the English changes, the structure
    test fails until the Welsh is updated.
+10. **Server-side marking** (`serverMarking` flag, off): `strings-marking.json` (the notes on the Test screen, "Angen
+    ei chadarnhau ar-lein" on the certificate, which is feminine after *tystysgrif*, and the server's error messages),
+    draft like everything else. "marcio" for marking, "gweinydd" for the server. **Confirm** both.
 
 ## Wording that needed a structural fix
 

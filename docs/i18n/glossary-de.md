@@ -166,6 +166,10 @@ These were English at first and are now German, all `draft` for the native speak
   trial** (`strings-kitten-live.json`). The two consent texts need the lawyer's German review before `aiConsent` or
   analytics are switched on for German, because they are the record of what people agreed to.
 
+- **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
+  „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).
+  „auswerten“ for marking, „Prüfcode“ for the check code, as elsewhere.
+
 ## Left in English
 
 - **Kitten mode, outside the kitten course:** with a kitten, English swaps "puppy" for "kitten" in the rest of the
