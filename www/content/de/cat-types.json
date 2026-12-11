@@ -1,0 +1,104 @@
+{
+  "type": "cat-types",
+  "version": 1,
+  "about": "Which cat suits you? (cats flag): five questions; each answer adds a note (empty for none) to the result. Notes are guidance, not a score. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "home",
+      "q": "Wo wohnst du?",
+      "opts": [
+        {
+          "text": "In einer Wohnung ohne sicheren Zugang nach draußen",
+          "note": "Ein Leben in der Wohnung kann zu manchen Katzen passen, oft zu einer ruhigen erwachsenen Katze. Plan Plätze zum Klettern, Kratzen, Verstecken und Spielen ein."
+        },
+        {
+          "text": "In einem Haus mit Garten, abseits von stark befahrenen Straßen",
+          "note": "Freigang kann zu einer selbstbewussten Katze passen, sobald sie geimpft, kastriert und gechippt ist. Behalt sie nachts drinnen."
+        },
+        {
+          "text": "An einer stark befahrenen Straße",
+          "note": "Straßen sind ein Risiko für Katzen. Denk über reine Wohnungshaltung oder einen gesicherten Garten nach."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "time",
+      "q": "Wie lange wäre die Katze an einem Arbeitstag allein?",
+      "opts": [
+        {
+          "text": "Selten länger als ein paar Stunden",
+          "note": "Gut für ein Kätzchen, das oft kleine Mahlzeiten braucht."
+        },
+        {
+          "text": "Den größten Teil des Tages",
+          "note": "Ein junges Kätzchen braucht etwa vier Mahlzeiten am Tag. Faustregel: Eine erwachsene Katze oder zwei Wurfgeschwister, die sich verstehen, passen vielleicht besser zu dir."
+        },
+        {
+          "text": "Oft tage- oder nächtelang weg",
+          "note": "Organisier zuerst eine Katzenbetreuung oder eine Katzenpension. Eine eingewöhnte erwachsene Katze kommt damit vielleicht besser zurecht als ein Kätzchen."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pets",
+      "q": "Andere Haustiere zu Hause?",
+      "opts": [
+        {
+          "text": "Keine",
+          "note": ""
+        },
+        {
+          "text": "Ein Hund",
+          "note": "Wähl eine Katze, die bekanntermaßen entspannt mit Hunden ist, und gewöhn sie langsam aneinander."
+        },
+        {
+          "text": "Eine andere Katze",
+          "note": "Viele Katzen leben lieber allein. Frag nach einer Katze, die schon gut mit anderen zusammengelebt hat, und plan getrennte Klos, Näpfe und Betten ein."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Kleine Kinder im Haushalt?",
+      "opts": [
+        {
+          "text": "Nein",
+          "note": ""
+        },
+        {
+          "text": "Ja",
+          "note": "Eine selbstbewusste, geduldige erwachsene Katze passt oft besser als ein winziges Kätzchen. Bring Kindern bei, die Katze zu sich kommen zu lassen."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Hattest du schon einmal eine Katze?",
+      "opts": [
+        {
+          "text": "Ja",
+          "note": ""
+        },
+        {
+          "text": "Nein, das ist meine erste",
+          "note": "Ein Tierschutzverein kann dir eine Katze vermitteln, die gut zu einem ersten Katzenhaushalt passt."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

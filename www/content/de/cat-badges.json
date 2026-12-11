@@ -1,0 +1,135 @@
+{
+  "type": "cat-badges",
+  "version": 1,
+  "about": "Kitten course (cats flag): badges, in shelf order. Each marks something understood or done well; none for time spent. Rules: features/badges.js (shared ids) and features/cats/games.js (kitten ids).",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Erster Gang zum Klo",
+      "description": "Du hast dein Kätzchen zum Katzenklo gebracht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cleantray",
+      "title": "Sauberes Klo",
+      "description": "Im Katzenklo-Spiel das Klo richtig aufgestellt und gereinigt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Futter-Profi",
+      "description": "Gold bei „Füttern“: Du weißt, was für Katzen giftig ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fullhunt",
+      "title": "Die ganze Jagd",
+      "description": "Mit der Katzenangel gespielt: jagen, fangen, fressen, putzen, schlafen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratchpost",
+      "title": "Richtiger Ort zum Kratzen",
+      "description": "Jedes Kratzen zum Kratzbaum umgelenkt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "slowblink",
+      "title": "Langsames Blinzeln",
+      "description": "Jede Szene im Spiel „Deine Katze lesen“ richtig gelesen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Liest die Zeichen",
+      "description": "„Deine Katze lesen“ im Test bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Adlerauge",
+      "description": "„Gefahren erkennen“ bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Nicht reingefallen",
+      "description": "Jedes Warnzeichen in der Kätzchen-Anzeige gefunden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nightcalm",
+      "title": "Ruhig um 4 Uhr",
+      "description": "Beim nächtlichen Toben ruhig und langweilig geblieben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Kennt die Regeln",
+      "description": "Gold bei „Recht und Kauf“.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Nicht vergessen",
+      "description": "Eine Frage bei „Das Kätzchen erinnert sich“ geschafft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Halbzeit",
+      "description": "Fünf Stationen auf dem Weg geschafft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "P-Schild",
+      "description": "Bestanden: Aus deinem L-Schild ist ein P-Schild geworden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Tierarztpraxis gefunden",
+      "description": "Eine Tierarztpraxis gefunden, zu der du gehen würdest.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Vorbereitungsgruppe",
+      "description": "Einer Vorbereitungsgruppe beigetreten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

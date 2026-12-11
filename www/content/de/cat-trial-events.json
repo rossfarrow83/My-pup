@@ -1,0 +1,231 @@
+{
+  "type": "cat-trial-events",
+  "version": 1,
+  "about": "Kitten trial (cats flag): decisions during the trial. text may hold {cost}. night holds the options for the night of zoomies. When each happens and what each option does is in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Im Bett bleiben, ruhig und langweilig, und morgen vor dem Schlafengehen spielen und füttern",
+      "result": "Richtig. Nächtliches Toben ist normal. Aufmerksamkeit um 4 Uhr lehrt das Kätzchen, dass es Spaß macht, dich zu wecken.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Aufstehen und mit ihm spielen",
+      "result": "Spielen lehrt das Kätzchen, dass die Nacht Spielzeit ist. Rechne mit mehr davon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shout",
+      "label": "Schimpfen oder es mit Wasser bespritzen",
+      "result": "Strafe macht einem Kätzchen Angst und stoppt das Toben nicht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Versicherung",
+      "text": "Eine lebenslange Versicherung für ein Kätzchen kostet in diesem Probelauf {cost} im Monat.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Versicherung abschließen",
+          "result": "Du bist versichert. Tierarztrechnungen später im Probelauf kosten dich nur die Selbstbeteiligung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Vorerst keine Versicherung",
+          "result": "Kein Versicherungsschutz. Du zahlst jede Tierarztrechnung voll.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lilies",
+      "title": "Ein Blumenstrauß",
+      "text": "Jemand aus deinem Freundeskreis bringt einen Willkommensstrauß mit. Es sind Lilien darin.",
+      "options": [
+        {
+          "id": "out",
+          "label": "Bedanken und die Lilien nicht ins Haus lassen",
+          "result": "Richtig. Jeder Teil einer Lilie, sogar die Pollen und das Vasenwasser, ist hochgiftig für Katzen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "shelf",
+          "label": "Auf ein hohes Regal stellen",
+          "result": "Katzen klettern, und Pollen fallen herunter. Für Lilien gibt es in einem Haushalt mit Katze keinen sicheren Platz.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pollen",
+          "label": "Die Pollen abschneiden und die Blumen behalten",
+          "result": "Auch Blätter, Blütenblätter und Vasenwasser sind giftig.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "Ein warmer Abend",
+      "text": "Es ist heiß. Jemand möchte das Fenster im Obergeschoss weit öffnen.",
+      "options": [
+        {
+          "id": "mesh",
+          "label": "Nur mit einem sicheren Netz öffnen oder das Kätzchen aus dem Zimmer lassen",
+          "result": "Richtig. Kätzchen können aus offenen Fenstern fallen oder sich hindurchquetschen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "open",
+          "label": "Öffnen: Katzen landen immer auf den Füßen",
+          "result": "Katzen fallen tatsächlich aus Fenstern und von Balkonen und können sich schwer verletzen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Erster Tierarztbesuch",
+      "text": "Das Kätzchen hat heute seinen ersten Gesundheitscheck und die erste Impfung. Wie bringst du es hin?",
+      "options": [
+        {
+          "id": "carrier",
+          "label": "In der Transportbox, in der es geschlafen hat, mit einer Decke darüber",
+          "result": "Ruhig und sicher. Wenn die Transportbox als Bett stehen bleibt, werden Tierarztbesuche leichter.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "arms",
+          "label": "Auf dem Arm tragen",
+          "result": "Ein verängstigtes Kätzchen kann kratzen und entwischen. Nimm immer eine sichere Transportbox.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "label": "Die Transportbox erst in letzter Minute holen und es hineinschieben",
+          "result": "Es klappt, aber das Kätzchen lernt, dass die Transportbox Ärger bedeutet. Lass sie nächstes Mal als Bett stehen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "Der Besuch",
+      "text": "Besuch möchte das Kätzchen sehen. Es hat sich unter dem Bett versteckt.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Es in seinem eigenen Tempo herauskommen lassen",
+          "result": "Richtig. Verstecken hilft einem Kätzchen, damit klarzukommen. Es kommt heraus, wenn es sich sicher fühlt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Es sanft zum Kuscheln herausziehen",
+          "result": "Aus dem Versteck gezogen zu werden macht einem Kätzchen Angst, und es kratzt vielleicht.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "string",
+      "title": "Spielen mit Schnur",
+      "text": "Das Kätzchen schubst ein Haargummi und ein Stück Schnur über den Boden.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Gegen eine Katzenangel tauschen und die Schnur wegräumen",
+          "result": "Richtig. Schnur und Haargummis können verschluckt werden und den Darm verstopfen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Lassen: Es hat Spaß",
+          "result": "Verschluckte Schnur kann eine Operation nötig machen. Spiel mit Schnur nur unter Aufsicht und räum sie danach weg.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "title": "Flöhe",
+      "text": "Du entdeckst Flöhe beim Kätzchen. Im Schrank liegt ein Spot-on gegen Flöhe für Hunde.",
+      "options": [
+        {
+          "id": "vet",
+          "label": "In der Tierarztpraxis nach einem Katzenprodukt fragen",
+          "result": "Richtig. Hundeprodukte mit Permethrin können Katzen töten.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "label": "Ein bisschen vom Hundeprodukt nehmen",
+          "result": "Permethrin ist sehr giftig für Katzen. Das ist ein Notfall: Ruf jetzt in einer Tierarztpraxis an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

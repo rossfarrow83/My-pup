@@ -1,0 +1,720 @@
+{
+  "type": "cat-games",
+  "version": 1,
+  "about": "Kitten games (cats flag): the litter tray game, Scratch here not there, the wand toy game and Reading your cat. Each has steps; a step is a scene (pose, mood, caption c) with a question and options (good marks the right one), or kind spot (tap all good places). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "litter",
+      "title": "Katzenklo-Spiel",
+      "intro": "Stell die Klos auf und halt sie sauber.",
+      "end": "Ruhige Orte weg vom Futter, jeden Tag ausgeschaufelt, Änderungen langsam, und kein Schimpfen.",
+      "sources": [
+        {
+          "title": "Cats Protection: Pinkeln oder nicht pinkeln (Katzenklos)",
+          "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+        },
+        {
+          "title": "RSPCA: Katzenstreu und Katzenklos",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+        },
+        {
+          "title": "Battersea: Katzenklos",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+        }
+      ],
+      "steps": [
+        {
+          "id": "place",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Ein neues Zuhause mit zwei Stockwerken und einem Kätzchen.",
+          "q": "Tipp die zwei besten Plätze für Katzenklos an und prüf dann.",
+          "kind": "spot",
+          "spots": [
+            {
+              "text": "Ruhige Ecke im Gästezimmer",
+              "good": true,
+              "why": "Ungestört und weg vom Futter.",
+              "x": 3,
+              "y": 6
+            },
+            {
+              "text": "Neben den Futternäpfen",
+              "good": false,
+              "why": "Katzen gehen nicht gern dort aufs Klo, wo sie fressen.",
+              "x": 52,
+              "y": 6
+            },
+            {
+              "text": "An der Haustür",
+              "good": false,
+              "why": "Belebt und laut.",
+              "x": 3,
+              "y": 40
+            },
+            {
+              "text": "Neben der Waschmaschine",
+              "good": false,
+              "why": "Ein plötzliches Geräusch kann einem Kätzchen das Klo verleiden.",
+              "x": 52,
+              "y": 40
+            },
+            {
+              "text": "Ein ruhiger Treppenabsatz oben",
+              "good": true,
+              "why": "Faustregel: ein Klo pro Katze plus eins, auf verschiedenen Stockwerken.",
+              "x": 3,
+              "y": 74
+            },
+            {
+              "text": "Mitten in der Küche",
+              "good": false,
+              "why": "Belebt und nah am Futter.",
+              "x": 52,
+              "y": 74
+            }
+          ],
+          "opts": [],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "scoop",
+          "pose": "sit",
+          "mood": "sideways",
+          "c": "Morgen. Das Klo wurde über Nacht benutzt.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Ausscheidungen jetzt ausschaufeln",
+              "good": true,
+              "why": "Mindestens einmal am Tag. Katzen meiden ein schmutziges Klo vielleicht."
+            },
+            {
+              "text": "Bis zum Wochenende liegen lassen",
+              "good": false,
+              "why": "Ein schmutziges Klo kann ein Kätzchen dazu bringen, woanders hinzugehen."
+            },
+            {
+              "text": "Frische Streu obendrauf schütten",
+              "good": false,
+              "why": "Die Ausscheidungen sind darunter immer noch da."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wash",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Zeit, das ganze Klo zu reinigen.",
+          "q": "Womit?",
+          "opts": [
+            {
+              "text": "Heißes Wasser und ein mildes, unparfümiertes Reinigungsmittel, dann trocknen",
+              "good": true,
+              "why": "Faustregel: Starke Gerüche können eine Katze abschrecken, und manche Desinfektionsmittel sind schädlich für Katzen."
+            },
+            {
+              "text": "Bleiche und ein starkes Raumspray",
+              "good": false,
+              "why": "Starke Gerüche können einer Katze das Klo verleiden."
+            },
+            {
+              "text": "Gar nicht: Es muss nie gewaschen werden",
+              "good": false,
+              "why": "Wasch es regelmäßig, zusätzlich zum Ausschaufeln."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "change",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "Du willst eine andere Streu ausprobieren.",
+          "q": "Wie stellst du um?",
+          "opts": [
+            {
+              "text": "Misch die neue Streu nach und nach über mehrere Tage unter",
+              "good": true,
+              "why": "Faustregel: Plötzliche Änderungen können einer Katze das Klo verleiden."
+            },
+            {
+              "text": "Alles auf einmal austauschen",
+              "good": false,
+              "why": "Manche Katzen benutzen das Klo nach einer plötzlichen Änderung nicht mehr."
+            },
+            {
+              "text": "Eine stark duftende Streu wählen",
+              "good": false,
+              "why": "Viele Katzen mögen unparfümierte Streu lieber."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "accident",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "Das Kätzchen hat auf die Badematte gepinkelt.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Gründlich sauber machen, das Klo prüfen und in die Tierarztpraxis gehen, wenn es wieder passiert",
+              "good": true,
+              "why": "Missgeschicke können ein Zeichen für Stress oder Krankheit sein."
+            },
+            {
+              "text": "Mit ihm schimpfen und ihm die Pfütze zeigen",
+              "good": false,
+              "why": "Strafe macht einem Kätzchen Angst und kann Missgeschicke wahrscheinlicher machen."
+            },
+            {
+              "text": "Das Klo neben sein Futter stellen",
+              "good": false,
+              "why": "Katzen haben ihr Klo lieber weg vom Futter."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratch",
+      "title": "Hier kratzen, nicht dort",
+      "intro": "Kratzen ist normal. Deine Aufgabe ist zu zeigen, wo.",
+      "end": "Lenk es ruhig zu einem Kratzbaum um, den es mag, stell Kratzbäume dorthin, wo es schon kratzt, und lob es dort. Bestraf Kratzen nie.",
+      "sources": [
+        {
+          "title": "International Cat Care: Ein katzenfreundliches Zuhause",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        },
+        {
+          "title": "International Cat Care: Mit deiner Katze spielen",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "sofa",
+          "pose": "scratch",
+          "mood": "happy",
+          "c": "Das Kätzchen fängt an, an der Sofalehne zu kratzen.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Mit der Katzenangel zum Kratzbaum locken und loben, wenn es dort kratzt",
+              "good": true,
+              "why": "Umlenken, dann belohnen."
+            },
+            {
+              "text": "„Nein!“ rufen",
+              "good": false,
+              "why": "Schreien macht einem Kätzchen Angst und lehrt es nicht, wo es kratzen darf."
+            },
+            {
+              "text": "Es mit Wasser bespritzen",
+              "good": false,
+              "why": "Strafe kann eure Bindung schädigen und dazu führen, dass es kratzt, wenn du weg bist."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "post",
+          "pose": "scratch",
+          "mood": "content",
+          "c": "Es kratzt an seinem eigenen Kratzbaum.",
+          "q": "Und jetzt?",
+          "opts": [
+            {
+              "text": "Loben und ein Leckerli geben",
+              "good": true,
+              "why": "Belohn das Kratzen, das du willst."
+            },
+            {
+              "text": "Den Kratzbaum in ein anderes Zimmer stellen",
+              "good": false,
+              "why": "Kratzbäume wirken am besten dort, wo das Kätzchen ohnehin gern kratzt."
+            },
+            {
+              "text": "Nichts: Das sollte es inzwischen wissen",
+              "good": false,
+              "why": "Eine Belohnung hilft, dass die Gewohnheit bleibt."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "curtain",
+          "pose": "stand",
+          "mood": "hyper",
+          "c": "Es klettert am Vorhang beim Fenster hoch.",
+          "q": "Was hilft?",
+          "opts": [
+            {
+              "text": "Einen hohen Kratzbaum an dieses Fenster stellen",
+              "good": true,
+              "why": "Es will Höhe und Aussicht. Gib ihm einen besseren Platz zum Klettern."
+            },
+            {
+              "text": "Es am Nackenfell herunterziehen",
+              "good": false,
+              "why": "Grobes Anfassen macht einem Kätzchen Angst."
+            },
+            {
+              "text": "Es für immer aus dem Zimmer aussperren",
+              "good": false,
+              "why": "Gib ihm stattdessen, was es braucht."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "mat",
+          "pose": "crouch",
+          "mood": "happy",
+          "c": "Es kratzt am liebsten an der flach liegenden Fußmatte.",
+          "q": "Was hilft?",
+          "opts": [
+            {
+              "text": "Ein flaches Kratzbrett aus Pappe dorthin legen",
+              "good": true,
+              "why": "Manche Katzen kratzen lieber an flachen Flächen."
+            },
+            {
+              "text": "Die Matte wegnehmen, sonst nichts",
+              "good": false,
+              "why": "Das Bedürfnis zu kratzen ist immer noch da."
+            },
+            {
+              "text": "Jeden Tag die Krallen sehr kurz schneiden",
+              "good": false,
+              "why": "Beim Kratzen geht es um mehr als die Krallen: auch ums Strecken und um Duftmarken."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "declaw",
+          "pose": "sit",
+          "mood": "content",
+          "c": "Jemand aus deinem Freundeskreis rät, ihm die Krallen entfernen zu lassen.",
+          "q": "Ist das eine Möglichkeit?",
+          "opts": [
+            {
+              "text": "Nein: Das ist eine Operation, bei der ein Teil jedes Zehs entfernt wird, und in Großbritannien ist sie nur aus medizinischen Gründen erlaubt",
+              "good": true,
+              "why": "Kratzen ist normales Verhalten. Gib ihm die richtigen Orte dafür."
+            },
+            {
+              "text": "Ja, dann hört es auf zu kratzen",
+              "good": false,
+              "why": "Das Entfernen der Krallen ist eine schmerzhafte Operation und in Großbritannien nur aus medizinischen Gründen erlaubt."
+            },
+            {
+              "text": "Nur bei Wohnungskatzen",
+              "good": false,
+              "why": "Aus Bequemlichkeit ist es nicht erlaubt, ob drinnen oder draußen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wand",
+      "title": "Katzenangel-Spiel",
+      "intro": "Eine Spielrunde, wie sie ein Jäger mag: jagen, fangen, fressen, putzen, schlafen.",
+      "end": "Beweg das Spielzeug wie Beute, lass das Kätzchen springen und fangen, dann füttere es. Es putzt sich und schläft. Räum das Spielzeug und jede Schnur nach dem Spielen weg.",
+      "sources": [
+        {
+          "title": "International Cat Care: Mit deiner Katze spielen",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        },
+        {
+          "title": "Battersea: Mit deiner Katze spielen",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/playing-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "hunt",
+          "pose": "crouch",
+          "mood": "dilated",
+          "c": "Spielzeit. Das Kätzchen beobachtet das Spielzeug.",
+          "q": "Wie bewegst du die Katzenangel?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Wie eine Maus: von ihm weg und hinter einen Stuhl gleiten lassen",
+              "good": true,
+              "why": "Beute bewegt sich von einer Katze weg, nicht auf sie zu."
+            },
+            {
+              "text": "Vor seinem Gesicht baumeln lassen",
+              "good": false,
+              "why": "Beute rennt nie auf eine Katze zu. Es verliert vielleicht das Interesse."
+            },
+            {
+              "text": "Stattdessen mit den Fingern wackeln",
+              "good": false,
+              "why": "Hände sind kein Spielzeug: Es lernt vielleicht, sich auf Menschen zu stürzen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "chase",
+          "pose": "lash",
+          "mood": "dilated",
+          "c": "Es duckt sich. Der Po wackelt. Der Schwanz zuckt.",
+          "q": "Was nun?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Das Spielzeug weghuschen lassen, dann kurz anhalten, damit es springen kann",
+              "good": true,
+              "why": "Eine Pause gibt ihm die Chance zum Sprung."
+            },
+            {
+              "text": "Es ununterbrochen schnell bewegen",
+              "good": false,
+              "why": "Es braucht eine Chance, es zu fangen."
+            },
+            {
+              "text": "Aufhören und wegräumen",
+              "good": false,
+              "why": "Es kommt gerade erst in Fahrt."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "catch",
+          "pose": "pounce",
+          "mood": "hyper",
+          "c": "Es springt!",
+          "q": "Und jetzt?",
+          "stage": "catch",
+          "opts": [
+            {
+              "text": "Es das Spielzeug fangen und hineinbeißen lassen",
+              "good": true,
+              "why": "Erst der Fang macht das Spiel befriedigend."
+            },
+            {
+              "text": "Sofort wegreißen",
+              "good": false,
+              "why": "Nie etwas zu fangen ist frustrierend."
+            },
+            {
+              "text": "Zu einem Laserpunkt wechseln",
+              "good": false,
+              "why": "Bei einem Laser gibt es nichts zu fangen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eat",
+          "pose": "eat",
+          "mood": "content",
+          "c": "Es trägt das Spielzeug stolz davon.",
+          "q": "Was nun?",
+          "stage": "eat",
+          "opts": [
+            {
+              "text": "Jetzt seine Mahlzeit oder ein paar Leckerli geben",
+              "good": true,
+              "why": "Jagen, fangen, fressen: Die Jagd endet mit Futter."
+            },
+            {
+              "text": "Eine neue lange Jagd beginnen",
+              "good": false,
+              "why": "Kurze Runden passen zu Katzen. Hör mit einem Fang und einer Mahlzeit auf."
+            },
+            {
+              "text": "Nichts",
+              "good": false,
+              "why": "Futter nach dem Fang macht die Jagd komplett."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "groom",
+          "pose": "groom",
+          "mood": "content",
+          "c": "Nach dem Fressen putzt es sich das Gesicht.",
+          "q": "Was tust du?",
+          "stage": "groom",
+          "opts": [
+            {
+              "text": "Es in Ruhe putzen lassen",
+              "good": true,
+              "why": "Das Putzen nach dem Fressen gehört zum Ablauf."
+            },
+            {
+              "text": "Es zum Kuscheln hochnehmen",
+              "good": false,
+              "why": "Lass es fertig werden. Es kommt zu dir."
+            },
+            {
+              "text": "Anfangen, es zu bürsten",
+              "good": false,
+              "why": "Später. Lass es sich jetzt putzen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sleep",
+          "pose": "lie",
+          "mood": "asleep",
+          "c": "Es rollt sich in seinem Bett zusammen.",
+          "q": "Und jetzt?",
+          "stage": "sleep",
+          "opts": [
+            {
+              "text": "Es schlafen lassen und das Spielzeug wegräumen",
+              "good": true,
+              "why": "Jagen, fangen, fressen, putzen, schlafen. Räum Spielzeug mit Schnur weg, damit es nicht verschluckt werden kann."
+            },
+            {
+              "text": "Es für ein neues Spiel wecken",
+              "good": false,
+              "why": "Kätzchen brauchen viel Schlaf."
+            },
+            {
+              "text": "Die Katzenangel für es liegen lassen",
+              "good": false,
+              "why": "Spielzeug mit Schnur sollte nach dem Spielen weggeräumt werden."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "read",
+      "title": "Deine Katze lesen",
+      "intro": "Sechs kurze Szenen. Was sagt dir dein Kätzchen?",
+      "end": "Langsames Blinzeln und ein erhobener Schwanz sind freundlich. Angelegte Ohren, Ducken, ein aufgeplusterter oder schlagender Schwanz heißen: Gib mir Raum.",
+      "sources": [
+        {
+          "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "steps": [
+        {
+          "id": "blink",
+          "pose": "loaf",
+          "mood": "slowblink",
+          "c": "Dein Kätzchen liegt auf dem Sofa, die Pfoten untergeschlagen. Es schaut dich an und schließt langsam die Augen.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Es fühlt sich bei dir entspannt und sicher",
+              "good": true,
+              "why": "Blinzle langsam zurück."
+            },
+            {
+              "text": "Es hat genug von dir",
+              "good": false,
+              "why": "Ein langsames Blinzeln ist ein freundliches Zeichen."
+            },
+            {
+              "text": "Es ist krank",
+              "good": false,
+              "why": "Nicht für sich allein: Das ist eine entspannte Katze."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tailup",
+          "pose": "tailup",
+          "mood": "happy",
+          "c": "Es trabt mit senkrecht erhobenem Schwanz auf dich zu.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Ein freundliches Hallo",
+              "good": true,
+              "why": "Ein erhobener Schwanz ist eine Begrüßung."
+            },
+            {
+              "text": "Es greift gleich an",
+              "good": false,
+              "why": "Ein erhobener Schwanz ist freundlich."
+            },
+            {
+              "text": "Es hat Angst",
+              "good": false,
+              "why": "Eine ängstliche Katze hält den Schwanz tief oder eingezogen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "crouch",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "Besuch kommt. Das Kätzchen duckt sich tief, die Ohren angelegt.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Es hat Angst: Lass es sich verstecken",
+              "good": true,
+              "why": "Gib ihm Raum und einen Rückzugsort."
+            },
+            {
+              "text": "Es will spielen",
+              "good": false,
+              "why": "Ducken mit angelegten Ohren ist Angst."
+            },
+            {
+              "text": "Es will kuscheln",
+              "good": false,
+              "why": "Es will Abstand."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "puffed",
+          "pose": "puffed",
+          "mood": "hiss",
+          "c": "Draußen bellt ein Hund. Der Schwanz plustert sich auf, und es macht einen Buckel.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Es hat große Angst: Gib ihm Raum und fass es nicht an",
+              "good": true,
+              "why": "Eine verängstigte Katze schlägt vielleicht zu, wenn man sie anfasst."
+            },
+            {
+              "text": "Es ist aufgeregt",
+              "good": false,
+              "why": "Das ist Angst."
+            },
+            {
+              "text": "Es hochnehmen, um es zu beruhigen",
+              "good": false,
+              "why": "Es kratzt oder beißt vielleicht. Lass es sich von selbst beruhigen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lash",
+          "pose": "lash",
+          "mood": "stiff",
+          "c": "Du streichelst es. Sein Schwanz beginnt, hin und her zu schlagen.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Es hat genug: hör auf zu streicheln",
+              "good": true,
+              "why": "Hör jetzt auf, bevor es zwickt."
+            },
+            {
+              "text": "Schneller streicheln",
+              "good": false,
+              "why": "Es sagt dir, dass du aufhören sollst."
+            },
+            {
+              "text": "Es schnurrt, also ist alles gut",
+              "good": false,
+              "why": "Achte auf den Schwanz: Er sagt Stopp."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "belly",
+          "pose": "lie",
+          "mood": "content",
+          "c": "Es rollt sich auf den Rücken und zeigt den Bauch.",
+          "q": "Was sagt es dir?",
+          "opts": [
+            {
+              "text": "Es fühlt sich sicher, will aber wahrscheinlich nicht am Bauch gekrault werden",
+              "good": true,
+              "why": "Faustregel: Die meisten Katzen mögen es nicht, am Bauch berührt zu werden, auch wenn sie ihn zeigen."
+            },
+            {
+              "text": "Ihm den Bauch kraulen",
+              "good": false,
+              "why": "Viele Katzen packen zu und treten, wenn man ihren Bauch berührt."
+            },
+            {
+              "text": "Es ist krank",
+              "good": false,
+              "why": "Nicht für sich allein: Das ist eine entspannte Katze."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

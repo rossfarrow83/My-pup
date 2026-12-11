@@ -1,0 +1,775 @@
+{
+  "type": "cat-question-bank",
+  "version": 1,
+  "about": "Kitten course (cats flag): the public theory question bank, same shape as question-bank.json. The test draws 5 per block. nation: only shown to people in that place. a is the index of the right option. Draft: needs vet, behaviourist and legal review.",
+  "blocks": [
+    {
+      "id": "law",
+      "title": "Das Recht (Großbritannien)",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "seller",
+      "title": "Ein Kätzchen finden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "title": "Gesundheit und Futter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Verhalten und Sicherheit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "cl1",
+      "block": 0,
+      "skill": "law",
+      "q": "Bis zu welchem Alter muss ein Kätzchen in England gechippt sein?",
+      "opts": [
+        "20 Wochen",
+        "Acht Wochen",
+        "Ein Jahr",
+        "Nur, wenn es nach draußen geht"
+      ],
+      "a": 0,
+      "why": "Seit dem 10. Juni 2024 müssen Katzen in England bis zur 20. Lebenswoche gechippt sein.",
+      "sources": [
+        {
+          "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "The Microchipping of Cats (England) Regulations 2023",
+          "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl2",
+      "block": 0,
+      "skill": "law",
+      "q": "Was kann in England passieren, wenn deine Katze nicht gechippt ist?",
+      "opts": [
+        "Du bekommst 21 Tage Frist zum Chippen, sonst droht ein Bußgeld von bis zu 500 £",
+        "Nichts: Es ist nur eine Empfehlung",
+        "Die Katze wird sofort weggenommen",
+        "Du musst sie abgeben"
+      ],
+      "a": 0,
+      "why": "Halter:innen bekommen 21 Tage Frist, um die Katze chippen zu lassen, sonst droht ein Bußgeld von bis zu 500 £.",
+      "sources": [
+        {
+          "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl3",
+      "block": 0,
+      "skill": "law",
+      "q": "Was musst du aktuell halten, sobald deine Katze gechippt ist?",
+      "opts": [
+        "Deine Kontaktdaten in der Chip-Datenbank",
+        "Die Batterie des Chips",
+        "Eine Genehmigung auf Papier",
+        "Nichts"
+      ],
+      "a": 0,
+      "why": "Ein Chip hilft nur, wenn deine aktuellen Daten in der Datenbank stehen.",
+      "sources": [
+        {
+          "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "BVA (britischer Tierärzteverband): Position zum Chippen von Katzen",
+          "url": "https://www.bva.co.uk/take-action/our-policies/cat-microchipping/"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl4",
+      "block": 0,
+      "skill": "law",
+      "q": "Wer darf dir nach „Lucy’s Law“ in England ein Kätzchen unter sechs Monaten verkaufen?",
+      "opts": [
+        "Die Zucht, oder ein Tierschutzverein vermittelt es",
+        "Eine Zoohandlung",
+        "Jeder Händler",
+        "Ein Zwischenhändler im Internet"
+      ],
+      "a": 0,
+      "why": "Der Verkauf von Welpen und Kätzchen unter sechs Monaten über Zwischenhändler ist in England seit dem 6. April 2020 verboten.",
+      "sources": [
+        {
+          "title": "GOV.UK: Lucy’s Law",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl5",
+      "block": 0,
+      "skill": "law",
+      "q": "Seit wann ist der Verkauf junger Kätzchen über Zwischenhändler in Wales und Schottland verboten?",
+      "opts": [
+        "2021",
+        "2010",
+        "2025",
+        "Dort ist er erlaubt"
+      ],
+      "a": 0,
+      "why": "Beide haben 2021 ihre eigene Version von „Lucy’s Law“ eingeführt.",
+      "sources": [
+        {
+          "title": "GOV.UK: Lucy’s Law",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl6",
+      "block": 0,
+      "skill": "law",
+      "q": "Was muss in England die Anzeige von Verkaufenden mit Erlaubnis zeigen?",
+      "opts": [
+        "Die Erlaubnisnummer",
+        "Das Gewicht des Kätzchens",
+        "Die Unterschrift einer Tierarztpraxis",
+        "Nichts Bestimmtes"
+      ],
+      "a": 0,
+      "why": "Mit der Erlaubnisnummer kannst du die verkaufende Person bei der Kommune überprüfen.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl7",
+      "block": 0,
+      "skill": "law",
+      "nation": "wal",
+      "q": "Ist das Chippen von Katzen in Wales heute Pflicht?",
+      "opts": [
+        "Nein, noch nicht",
+        "Ja, bis zur achten Woche",
+        "Ja, nur für Freigänger",
+        "Nur für Rassekatzen"
+      ],
+      "a": 0,
+      "why": "Noch nicht: Die walisische Regierung hat gesagt, dass sie es prüfen wird. Schau nach, bevor du dein Kätzchen holst.",
+      "sources": [
+        {
+          "title": "Senedd: Schriftliche Anfrage zum Chippen von Katzen in Wales",
+          "url": "https://record.senedd.wales/WrittenQuestion/98429"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl8",
+      "block": 0,
+      "skill": "law",
+      "nation": "sco",
+      "q": "Ist das Chippen von Katzen in Schottland heute Pflicht?",
+      "opts": [
+        "Nein, aber es wird dringend empfohlen",
+        "Ja, bis zur 20. Woche",
+        "Ja, bis zur achten Woche",
+        "Nur in Städten"
+      ],
+      "a": 0,
+      "why": "Zum Zeitpunkt, als dies geschrieben wurde, nicht, aber ein Chip ist trotzdem der beste Weg, eine entlaufene Katze nach Hause zu bringen. Prüf, ob sich etwas geändert hat.",
+      "sources": [
+        {
+          "title": "Schottisches Parlament: Petition PE2145, Chip-Pflicht für Katzen",
+          "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs1",
+      "block": 1,
+      "skill": "law",
+      "q": "Was ist die beste einzelne Prüfung beim Kauf eines Kätzchens?",
+      "opts": [
+        "Es mit seiner Mutter dort sehen, wo es geboren wurde",
+        "Ein Foto der Eltern",
+        "Eine Ahnentafel",
+        "Ein niedriger Preis"
+      ],
+      "a": 0,
+      "why": "Wenn du das Kätzchen mit seiner Mutter zu Hause kennenlernst, erfährst du am meisten darüber, wie es aufgewachsen ist.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs2",
+      "block": 1,
+      "skill": "law",
+      "q": "Die verkaufende Person bietet an, das Kätzchen auf einen Parkplatz zu bringen. Worauf deutet das hin?",
+      "opts": [
+        "Sie will vielleicht nicht, dass du siehst, wo es aufgewachsen ist",
+        "Guten Kundenservice",
+        "Eine Zucht mit Erlaubnis",
+        "Nichts"
+      ],
+      "a": 0,
+      "why": "Geh immer zu dem Zuhause, in dem das Kätzchen geboren wurde.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs3",
+      "block": 1,
+      "skill": "law",
+      "q": "Jemand hat Kätzchen mehrerer Rassen sofort abzugeben. Was kann das bedeuten?",
+      "opts": [
+        "Handel oder Katzenvermehrung",
+        "Eine sehr erfahrene Zucht",
+        "Nichts",
+        "Ein Tierschutzverein"
+      ],
+      "a": 0,
+      "why": "Mehrere Rassen auf einmal sind ein Warnzeichen.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs4",
+      "block": 1,
+      "skill": "law",
+      "q": "Wie alt sollte ein Kätzchen sein, wenn es von der Mutter getrennt wird?",
+      "opts": [
+        "Mindestens acht Wochen",
+        "Vier Wochen",
+        "Fünf Wochen",
+        "Sechs Wochen"
+      ],
+      "a": 0,
+      "why": "Cats Protection (britische Katzenschutzorganisation) rät zu mindestens acht Wochen.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs5",
+      "block": 1,
+      "skill": "law",
+      "q": "Warum kann eine erwachsene Katze aus dem Tierschutz gut passen, wenn du viel zu tun hast und zum ersten Mal eine Katze hast?",
+      "opts": [
+        "Ihr Charakter ist bekannt, sie kann also passend zu dir vermittelt werden",
+        "Sie braucht keine Pflege",
+        "Sie hat nachts keine Bedürfnisse",
+        "Sie braucht nie eine Tierarztpraxis"
+      ],
+      "a": 0,
+      "why": "Der Tierschutzverein kann dir eine Katze vermitteln, die zu deinem Leben passt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs6",
+      "block": 1,
+      "skill": "law",
+      "q": "Wovor hat das Animal Welfare Committee (Großbritannien) bei der Katzenzucht gewarnt?",
+      "opts": [
+        "Vor extremen Merkmalen wie sehr flachen Gesichtern oder gefalteten Ohren",
+        "Vor guter Gesundheit",
+        "Vor ruhigem Wesen",
+        "Vor kurzem Fell"
+      ],
+      "a": 0,
+      "why": "Die Zucht auf extreme Merkmale kann Schmerzen und Gesundheitsprobleme verursachen.",
+      "sources": [
+        {
+          "title": "Animal Welfare Committee: Stellungnahme zu den Folgen aktueller und neuer Zuchtpraktiken für das Wohl von Katzen",
+          "url": "https://www.gov.uk/government/publications/opinion-on-cat-breeding-practices/opinion-on-the-welfare-implications-of-current-and-emergent-feline-breeding-practices"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs7",
+      "block": 1,
+      "skill": "law",
+      "q": "Jemand verlangt eine Anzahlung, bevor du das Kätzchen gesehen hast. Was tust du?",
+      "opts": [
+        "Gehen",
+        "Sie zahlen",
+        "Per Überweisung zahlen",
+        "Die Hälfte zahlen"
+      ],
+      "a": 0,
+      "why": "Zahl nie, bevor du das Kätzchen persönlich gesehen hast.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein Kätzchen kaufen",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs8",
+      "block": 1,
+      "skill": "law",
+      "q": "Faustregel: Wann sind zwei Kätzchen sinnvoll?",
+      "opts": [
+        "Zwei Wurfgeschwister, die sich verstehen, wenn du arbeiten gehst",
+        "Immer",
+        "Nie",
+        "Nur bei Wohnungskatzen"
+      ],
+      "a": 0,
+      "why": "Wurfgeschwister leisten sich Gesellschaft. Viele erwachsene Katzen leben lieber allein.",
+      "sources": [
+        {
+          "title": "International Cat Care: Haushalte mit mehreren Katzen",
+          "url": "https://icatcare.org/articles/multi-cat-households"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch1",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Wie viele Mahlzeiten empfiehlt Blue Cross (Großbritannien) für ein Kätzchen von 8 bis 12 Wochen?",
+      "opts": [
+        "Vier am Tag",
+        "Eine am Tag",
+        "Zwei am Tag",
+        "So viel es will, einmal die Woche"
+      ],
+      "a": 0,
+      "why": "Wenig und oft: vier Mahlzeiten, dann drei, dann zwei, während es wächst.",
+      "sources": [
+        {
+          "title": "Blue Cross: Futter für Kätzchen",
+          "url": "https://www.bluecross.org.uk/advice/cat/food-and-weight/kitten-food"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch2",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Was sollte ein Kätzchen trinken?",
+      "opts": [
+        "Frisches Wasser",
+        "Kuhmilch",
+        "Tee",
+        "Nichts: Futter reicht"
+      ],
+      "a": 0,
+      "why": "Viele Katzen vertragen den Milchzucker in Kuhmilch nicht.",
+      "sources": [
+        {
+          "title": "Cats Protection: Vertragen Katzen keine Laktose?",
+          "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch3",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Welche Blumen dürfen nie in einem Zuhause mit Katze stehen?",
+      "opts": [
+        "Lilien",
+        "Rosen",
+        "Sonnenblumen",
+        "Gänseblümchen"
+      ],
+      "a": 0,
+      "why": "Alle Teile einer Lilie, auch Pollen und Vasenwasser, können zu Nierenversagen führen.",
+      "sources": [
+        {
+          "title": "International Cat Care: Vergiftung durch Lilien",
+          "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch4",
+      "block": 2,
+      "skill": "health",
+      "q": "Was davon kann eine Katze töten?",
+      "opts": [
+        "Ein Spot-on gegen Flöhe für Hunde mit Permethrin",
+        "Ein Flohmittel für Katzen aus der Tierarztpraxis",
+        "Katzengras",
+        "Frisches Wasser"
+      ],
+      "a": 0,
+      "why": "Verwende Flohmittel für Hunde nie bei Katzen.",
+      "sources": [
+        {
+          "title": "PDSA: Permethrin-Vergiftung bei Katzen",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch5",
+      "block": 2,
+      "skill": "health",
+      "q": "Wann bekommt ein Kätzchen meist seine ersten Impfungen?",
+      "opts": [
+        "Mit etwa acht bis neun Wochen",
+        "Mit einem Jahr",
+        "Bei der Geburt",
+        "Nie, wenn es in der Wohnung lebt"
+      ],
+      "a": 0,
+      "why": "Mit einer zweiten Dosis drei bis vier Wochen später.",
+      "sources": [
+        {
+          "title": "PDSA: Impfungen für Katzen",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-vaccines"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch6",
+      "block": 2,
+      "skill": "health",
+      "q": "Wann empfiehlt Cats Protection die Kastration?",
+      "opts": [
+        "Mit etwa vier Monaten",
+        "Mit zwei Jahren",
+        "Nur, wenn es nach draußen geht",
+        "Nach einem ersten Wurf"
+      ],
+      "a": 0,
+      "why": "Eine Kastration mit etwa vier Monaten verhindert ungewollten Nachwuchs.",
+      "sources": [
+        {
+          "title": "Cats Protection: Deine Katze kastrieren lassen",
+          "url": "https://www.cats.org.uk/neutering-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch7",
+      "block": 2,
+      "skill": "health",
+      "q": "Brauchen Wohnungskatzen Floh- und Wurmmittel?",
+      "opts": [
+        "Ja: Frag in deiner Tierarztpraxis, welches und wie oft",
+        "Nein, nie",
+        "Nur einmal im Leben",
+        "Nur, wenn sie Hunde treffen"
+      ],
+      "a": 0,
+      "why": "Auch Wohnungskatzen können Flöhe und Würmer bekommen.",
+      "sources": [
+        {
+          "title": "Cats Protection: Brauchen Wohnungskatzen Floh- und Wurmmittel?",
+          "url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch8",
+      "block": 2,
+      "skill": "health",
+      "q": "Dein Kätzchen presst im Katzenklo, aber es kommt nichts. Was tust du?",
+      "opts": [
+        "Jetzt in der Tierarztpraxis anrufen",
+        "Ein, zwei Tage abwarten",
+        "Die Streu wechseln",
+        "Ihm Milch geben"
+      ],
+      "a": 0,
+      "why": "Pressen ohne Ergebnis kann ein Notfall sein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb1",
+      "block": 3,
+      "skill": "play",
+      "q": "Wie spielt man am besten mit einem Kätzchen?",
+      "opts": [
+        "Mit einer Katzenangel, die sich wie Beute bewegt",
+        "Mit deinen Händen",
+        "Mit deinen Füßen unter der Decke",
+        "Mit wildem Raufen"
+      ],
+      "a": 0,
+      "why": "Mit einer Katzenangel bleiben die Hände aus dem Spiel, und es lernt nicht, sich auf Menschen zu stürzen.",
+      "sources": [
+        {
+          "title": "International Cat Care: Mit deiner Katze spielen",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb2",
+      "block": 3,
+      "skill": "play",
+      "q": "Wie sollte eine Spielrunde enden?",
+      "opts": [
+        "Mit einem Fang, dann Futter",
+        "Mitten in der Jagd",
+        "Mit einem Laserpunkt",
+        "Mit Schreien"
+      ],
+      "a": 0,
+      "why": "Jagen, fangen, fressen: Das Kätzchen ist am Ende zufrieden.",
+      "sources": [
+        {
+          "title": "International Cat Care: Mit deiner Katze spielen",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb3",
+      "block": 3,
+      "skill": "play",
+      "q": "Dein Kätzchen kratzt am Sofa. Was tust du?",
+      "opts": [
+        "Es mit einem Spielzeug zum Kratzbaum führen und dort loben",
+        "Es mit Wasser bespritzen",
+        "Schreien",
+        "Ihm die Krallen entfernen lassen"
+      ],
+      "a": 0,
+      "why": "Kratzen ist normal: Lenk es um, bestraf es nie.",
+      "sources": [
+        {
+          "title": "International Cat Care: Ein katzenfreundliches Zuhause",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb4",
+      "block": 3,
+      "skill": "health",
+      "q": "Der Schwanz deines Kätzchens schlägt, während du es streichelst. Was bedeutet das?",
+      "opts": [
+        "Aufhören: Es hat genug",
+        "Es will mehr",
+        "Es ist glücklich",
+        "Ihm ist kalt"
+      ],
+      "a": 0,
+      "why": "Ein schlagender Schwanz ist ein Zeichen, Abstand zu geben.",
+      "sources": [
+        {
+          "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb5",
+      "block": 3,
+      "skill": "health",
+      "q": "Was bedeutet ein langsames Blinzeln einer Katze meist?",
+      "opts": [
+        "Sie fühlt sich bei dir entspannt",
+        "Sie ist wütend",
+        "Sie ist krank",
+        "Sie hat Hunger"
+      ],
+      "a": 0,
+      "why": "Du kannst langsam zurückblinzeln.",
+      "sources": [
+        {
+          "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb6",
+      "block": 3,
+      "skill": "sleep",
+      "q": "Dein neues Kätzchen versteckt sich unter dem Bett. Was tust du?",
+      "opts": [
+        "Es lassen, mit Futter, Wasser und Klo in der Nähe, und es selbst herauskommen lassen",
+        "Es zum Kuscheln herausziehen",
+        "Es in ein anderes Zimmer sperren",
+        "Ein Geräusch machen, damit es herauskommt"
+      ],
+      "a": 0,
+      "why": "Verstecken hilft einer Katze, damit klarzukommen. Sie kommt heraus, wenn sie sich sicher fühlt.",
+      "sources": [
+        {
+          "title": "Cats Protection: Ein neues Kätzchen nach Hause holen",
+          "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb7",
+      "block": 3,
+      "skill": "health",
+      "q": "Wann sind Kätzchen am offensten für neue Menschen und fürs Anfassen?",
+      "opts": [
+        "Etwa im Alter von zwei bis sieben Wochen",
+        "Mit sechs bis zwölf Monaten",
+        "Nach einem Jahr",
+        "Erst als erwachsene Katzen"
+      ],
+      "a": 0,
+      "why": "Wegen dieser frühen Phase ist sanftes Anfassen wichtig, bevor du es nach Hause holst.",
+      "sources": [
+        {
+          "title": "Cats Protection: Sozialisierung von Kätzchen",
+          "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb8",
+      "block": 3,
+      "skill": "play",
+      "q": "Wie machst du ein Kätzchen am besten zum ersten Mal mit einem Hund bekannt?",
+      "opts": [
+        "Langsam, hinter einem Gitter, mit einem erhöhten Fluchtweg",
+        "Nase an Nase bringen",
+        "Beide allein zusammen lassen",
+        "Das Kätzchen fest in der Nähe des Hundes halten"
+      ],
+      "a": 0,
+      "why": "Zuerst getrennte Räume und Gerüche austauschen, dann kurze Treffen unter Aufsicht.",
+      "sources": [
+        {
+          "title": "Cats Protection: Eine neue Katze mit deinem Hund bekannt machen",
+          "url": "https://www.cats.org.uk/cats-blog/introducing-new-cat-to-your-dog"
+        },
+        {
+          "title": "International Cat Care: Katzen und Hunde aneinander gewöhnen",
+          "url": "https://icatcare.org/articles/introducing-cats-and-dogs"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

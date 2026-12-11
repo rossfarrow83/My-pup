@@ -1,0 +1,243 @@
+{
+  "type": "cat-road",
+  "version": 1,
+  "about": "The road to your P-plate for a kitten (cats flag): ten stops, each made of road item ids (lessons are l1 to l12; cat-* items are registered in features/cats/). Item titles for lessons come from cat-lessons.json.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Wähl deine Katze",
+      "description": "Passt eine Katze gerade zu dir, und welche? Fünf Fragen zu deinem Leben, dann zwei kurze Lektionen.",
+      "items": [
+        "ctype",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Adoptieren oder kaufen",
+      "description": "Finde die unseriöse Kätzchen-Anzeige und lerne, wie Katzenvermehrung und Betrug funktionieren.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Zuhause bereit, Klo bereit",
+      "description": "Mach dein Zuhause bereit, dann der erste Gang zum Katzenklo und das Katzenklo-Spiel.",
+      "items": [
+        "l4",
+        "wee",
+        "cat-litter"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Futter, Gesundheit und Tierarztpraxis",
+      "description": "Was du fütterst, was für Katzen giftig ist, tierärztliche Versorgung und der Blick aufs ganze Katzenleben.",
+      "items": [
+        "l6",
+        "l11",
+        "l12",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Die ersten Tage und deine Katze lesen",
+      "description": "Eingewöhnung, Stubenreinheit, Anfassen und was dein Kätzchen dir sagt.",
+      "items": [
+        "l5",
+        "l7",
+        "l9",
+        "cat-read"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Spielen, Kratzen und andere Haustiere",
+      "description": "Spiel, das zu einem Jäger passt, Kratzen am richtigen Ort, drinnen oder draußen, und andere Haustiere.",
+      "items": [
+        "l8",
+        "l10",
+        "cat-wand",
+        "cat-scratch"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "Das Recht an deinem Wohnort",
+      "description": "Chippen und die Regeln für den Kauf eines Kätzchens an deinem Wohnort.",
+      "items": [
+        "place"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "Der Probelauf",
+      "description": "Drei Kätzchen-Tage in ein paar Minuten, oder ein Live-Probelauf in Echtzeit.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "Der Test",
+      "description": "Theoriefragen, Gefahren erkennen und deine Katze lesen.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Dein P-Schild",
+      "description": "Dein Vorbereitungsbericht, bereit für Zucht oder Tierschutzverein.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "ctype",
+      "title": "Welche Katze passt zu dir?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "Erster Gang zum Katzenklo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Finde die unseriöse Kätzchen-Anzeige",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Ist das sicher?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-litter",
+      "title": "Katzenklo-Spiel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-read",
+      "title": "Spiel „Deine Katze lesen“",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-wand",
+      "title": "Katzenangel-Spiel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-scratch",
+      "title": "Hier kratzen, nicht dort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Dein Wohnort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Kätzchen-Probelauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Theoriefragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Gefahren erkennen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Deine Katze lesen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Vorbereitungsbericht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

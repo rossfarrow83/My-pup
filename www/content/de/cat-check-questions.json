@@ -1,0 +1,367 @@
+{
+  "type": "cat-check-questions",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): two check questions per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Kitten remembers). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Wie alt werden Katzen oft?",
+      "opts": [
+        "Bis Mitte zehn, manche über 20",
+        "Etwa fünf Jahre",
+        "Etwa acht Jahre"
+      ],
+      "a": 0,
+      "why": "Die PDSA (britische Tierhilfsorganisation) rechnet mit durchschnittlich 12 bis 14 Jahren, und manche Katzen werden über 20.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Was fehlt in den Mindestkosten für eine Katze, die die PDSA (Großbritannien) nennt?",
+      "opts": [
+        "Krankheiten, Unfälle und Notfälle",
+        "Futter",
+        "Katzenstreu"
+      ],
+      "a": 0,
+      "why": "Die Mindestkosten decken nur das Nötigste. Tierärztliche Behandlung bei Krankheit oder Unfall kommt dazu, also plan eine Versicherung oder Rücklagen ein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Warum kann eine erwachsene Katze aus dem Tierschutz gut zu jemandem passen, der zum ersten Mal eine Katze hat?",
+      "opts": [
+        "Ihr Charakter ist schon bekannt",
+        "Sie braucht nie eine Tierarztpraxis",
+        "Sie muss nie spielen"
+      ],
+      "a": 0,
+      "why": "Der Tierschutzverein kennt die Katze, du kannst also eine wählen, die zu deinem Leben passt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Faustregel: Wann können zwei Kätzchen besser sein als eins?",
+      "opts": [
+        "Zwei aus demselben Wurf, die sich verstehen, wenn du arbeiten gehst",
+        "Immer, egal welche Katzen",
+        "Nie"
+      ],
+      "a": 0,
+      "why": "Wurfgeschwister, die sich verstehen, leisten sich Gesellschaft. Viele erwachsene Katzen sind lieber die einzige Katze.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Wie alt sollte ein Kätzchen sein, bevor es von der Mutter getrennt wird?",
+      "opts": [
+        "Mindestens acht Wochen",
+        "Vier Wochen",
+        "Sechs Wochen"
+      ],
+      "a": 0,
+      "why": "Cats Protection (britische Katzenschutzorganisation) rät zu mindestens acht Wochen. In England dürfen Verkaufende mit Erlaubnis keine jüngeren Kätzchen verkaufen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Jemand will eine Anzahlung, bevor du das Kätzchen gesehen hast. Was tust du?",
+      "opts": [
+        "Nicht zahlen und gehen",
+        "Zahlen: Dann ist das Kätzchen reserviert",
+        "Die Hälfte zahlen"
+      ],
+      "a": 0,
+      "why": "Zahl nie für ein Kätzchen, das du nicht persönlich gesehen hast. Das ist eine häufige Betrugsmasche.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Faustregel: Wie viele Katzenklos für eine Katze?",
+      "opts": [
+        "Zwei: eins pro Katze plus eins",
+        "Eins, in der Küche",
+        "Keins, wenn sie nach draußen kann"
+      ],
+      "a": 0,
+      "why": "Eins pro Katze plus eins. Cats Protection sagt, das ist eine Faustregel und nicht wissenschaftlich belegt, aber es hilft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Welche Blumen sind hochgiftig für Katzen?",
+      "opts": [
+        "Lilien",
+        "Rosen",
+        "Sonnenblumen"
+      ],
+      "a": 0,
+      "why": "Jeder Teil einer Lilie, sogar die Pollen und das Vasenwasser, kann bei Katzen zu Nierenversagen führen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Dein Kätzchen schläft, und du willst spielen. Was tust du?",
+      "opts": [
+        "Es schlafen lassen und spielen, wenn es aufwacht",
+        "Es sanft wecken",
+        "Es zum Kuscheln hochnehmen"
+      ],
+      "a": 0,
+      "why": "Kätzchen brauchen viel Schlaf. Ein ausgeruhtes Kätzchen ist im Wachzustand ruhiger.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Das Kätzchen ist um 4 Uhr morgens putzmunter. Was hilft am meisten?",
+      "opts": [
+        "Spielen und eine Mahlzeit vor dem Schlafengehen, und nachts ruhig und langweilig bleiben",
+        "Aufstehen und mit ihm spielen",
+        "Es aussperren"
+      ],
+      "a": 0,
+      "why": "Spielen, dann fressen, dann schlafen. Spiele in der Nacht lehren es, dass es Spaß macht, dich zu wecken.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Ist Kuhmilch ein gutes Getränk für ein Kätzchen?",
+      "opts": [
+        "Nein: Gib frisches Wasser",
+        "Ja, jeden Tag",
+        "Nur zu den Mahlzeiten"
+      ],
+      "a": 0,
+      "why": "Viele Katzen vertragen keine Laktose. Frisches Wasser ist alles, was ein Kätzchen trinken muss.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Dein Kätzchen hat Lilienpollen im Fell. Was tust du?",
+      "opts": [
+        "Sofort in einer Tierarztpraxis anrufen",
+        "Abwarten, ob es krank wird",
+        "Abbürsten und vergessen"
+      ],
+      "a": 0,
+      "why": "Eine Lilienvergiftung ist ein Notfall. Eine frühe Behandlung zählt, also ruf an, bevor Anzeichen auftreten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Wo sollte das Katzenklo stehen?",
+      "opts": [
+        "An einem ruhigen Ort, weg von Futter und Wasser",
+        "Neben dem Futternapf",
+        "An der Haustür"
+      ],
+      "a": 0,
+      "why": "Katzen mögen eine ungestörte Toilette, weg von dem Ort, an dem sie fressen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Deinem Kätzchen ist ein Missgeschick auf dem Teppich passiert. Was hilft?",
+      "opts": [
+        "Gründlich sauber machen und prüfen, ob das Klo sauber und gut erreichbar ist",
+        "Mit ihm schimpfen",
+        "Seine Nase hineindrücken"
+      ],
+      "a": 0,
+      "why": "Strafe macht einem Kätzchen Angst. Finde heraus, warum es das Klo gemieden hat, und geh in die Tierarztpraxis, wenn es immer wieder passiert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Womit solltest du spielen?",
+      "opts": [
+        "Mit einer Katzenangel",
+        "Mit deinen Fingern",
+        "Mit deinen Füßen unter der Bettdecke"
+      ],
+      "a": 0,
+      "why": "Mit einer Katzenangel bleiben die Hände aus dem Spiel, und das Kätzchen lernt nicht, sich auf Menschen zu stürzen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Wie sollte eine Spielrunde enden?",
+      "opts": [
+        "Mit einem Fang, dann einer Mahlzeit oder einem Leckerli",
+        "Indem das Spielzeug mitten in der Jagd weggezogen wird",
+        "Mit einem Laserpunkt an der Wand"
+      ],
+      "a": 0,
+      "why": "Jagen, fangen, fressen: Das Kätzchen ist am Ende zufrieden und kann zur Ruhe kommen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Wann sind Kätzchen am offensten für neue Menschen und fürs Anfassen?",
+      "opts": [
+        "Etwa im Alter von zwei bis sieben Wochen",
+        "Nach sechs Monaten",
+        "Erst als erwachsene Katzen"
+      ],
+      "a": 0,
+      "why": "Wegen dieser frühen Phase ist sanftes Anfassen bei der Zucht oder der Pflegestelle so wichtig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Der Schwanz deines Kätzchens beginnt zu schlagen, während du es streichelst. Was bedeutet das?",
+      "opts": [
+        "Es hat genug: aufhören",
+        "Es will mehr",
+        "Es hat Hunger"
+      ],
+      "a": 0,
+      "why": "Ein schlagender Schwanz ist ein Zeichen, aufzuhören und Abstand zu geben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Wann darf ein neues Kätzchen nach draußen?",
+      "opts": [
+        "Wenn es geimpft, kastriert und gechippt ist und deine Tierarztpraxis sagt, dass es so weit ist",
+        "Am ersten Tag",
+        "Nach einer Woche, egal welche Impfungen"
+      ],
+      "a": 0,
+      "why": "Behalt es drinnen, bis es geschützt ist und dein Zuhause als seinen Stützpunkt kennt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Das erste Treffen mit deinem Hund. Was ist am sichersten?",
+      "opts": [
+        "Durch ein Gitter, der Hund an der Leine, das Kätzchen kann nach oben flüchten",
+        "Beide zusammen in ein Zimmer sperren",
+        "Das Kätzchen dem Hund vors Gesicht halten"
+      ],
+      "a": 0,
+      "why": "Langsam, unter Aufsicht und mit einem Fluchtweg für das Kätzchen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Darfst du ein Spot-on gegen Flöhe für Hunde bei einem Kätzchen verwenden?",
+      "opts": [
+        "Nein: Manche enthalten Permethrin, das Katzen töten kann",
+        "Ja, eine kleine Menge",
+        "Ja, wenn der Hund klein war"
+      ],
+      "a": 0,
+      "why": "Verwende nur ein Produkt, das deine Tierarztpraxis für Katzen empfiehlt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Bis zu welchem Alter muss eine Katze in England gechippt sein?",
+      "opts": [
+        "20 Wochen",
+        "Acht Wochen",
+        "Ein Jahr"
+      ],
+      "a": 0,
+      "why": "Seit dem 10. Juni 2024 bis zur 20. Lebenswoche, und die Daten müssen aktuell gehalten werden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Was brauchen ältere Katzen meist öfter?",
+      "opts": [
+        "Tierärztliche Checks",
+        "Bäder",
+        "Spaziergänge am Geschirr"
+      ],
+      "a": 0,
+      "why": "Regelmäßige Checks finden Probleme früh, wenn sie leichter zu behandeln sind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Du kannst deine Katze nicht mehr behalten. An wen wendest du dich?",
+      "opts": [
+        "An die Zucht oder einen Tierschutzverein",
+        "An niemanden: Ich lasse sie einfach raus",
+        "An die erste Person, die sich auf eine Anzeige meldet"
+      ],
+      "a": 0,
+      "why": "Zucht oder Tierschutzverein prüfen das nächste Zuhause. Setz eine Katze nie aus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

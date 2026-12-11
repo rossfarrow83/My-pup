@@ -1,0 +1,115 @@
+{
+  "type": "cat-reading-clips",
+  "version": 1,
+  "about": "Reading your cat (cats flag): three short scenes. first is the frame with the first warning sign; f is the kitten's face; s names the sign shown in the review. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "stroke",
+      "title": "Streicheln auf dem Sofa",
+      "first": 2,
+      "after": "Hör auf zu streicheln, sobald der Schwanz zu schlagen beginnt, und lass das Kätzchen selbst entscheiden, wann es wiederkommt. Kurzes Streicheln an Kopf und Wangen mögen die meisten Katzen.",
+      "frames": [
+        {
+          "c": "Das Kätzchen springt aufs Sofa und setzt sich neben dich.",
+          "f": "happy"
+        },
+        {
+          "c": "Du streichelst ihm über den Kopf. Es schmiegt sich an und blinzelt langsam.",
+          "f": "slowblink"
+        },
+        {
+          "c": "Du streichelst ihm über den Rücken. Die Schwanzspitze beginnt zu zucken.",
+          "f": "stiff",
+          "s": "Schwanzspitze beginnt zu zucken"
+        },
+        {
+          "c": "Die Ohren drehen sich zur Seite, und das Fell auf dem Rücken zuckt.",
+          "f": "sideways",
+          "s": "Ohren zur Seite gedreht, Fell zuckt"
+        },
+        {
+          "c": "Der Schwanz klopft aufs Sofa. Die Pupillen werden groß.",
+          "f": "dilated",
+          "s": "Schwanz klopft, große Pupillen"
+        },
+        {
+          "c": "Es dreht sich um und zwickt dich in die Hand.",
+          "f": "hiss",
+          "s": "Zwicken"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "Der Besuch",
+      "first": 1,
+      "after": "Lass ein ängstliches Kätzchen sich verstecken und in seinem eigenen Tempo hervorkommen. Bitte Besuch, es nicht zu beachten und es zu sich kommen zu lassen.",
+      "frames": [
+        {
+          "c": "Besuch kommt und redet laut im Flur.",
+          "f": "happy"
+        },
+        {
+          "c": "Das Kätzchen hört auf zu spielen und duckt sich tief.",
+          "f": "stiff",
+          "s": "Erstarren und Ducken"
+        },
+        {
+          "c": "Die Ohren legen sich an, und die Pupillen werden groß.",
+          "f": "earsflat",
+          "s": "Ohren angelegt, große Pupillen"
+        },
+        {
+          "c": "Der Besuch bückt sich, um es hochzuheben. Es faucht.",
+          "f": "hiss",
+          "s": "Fauchen"
+        },
+        {
+          "c": "Es rennt unters Bett und kommt nicht mehr heraus.",
+          "f": "away",
+          "s": "Verstecken"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "Katze am Fenster",
+      "first": 2,
+      "after": "Eine frustrierte Katze kann nach dem Nächstbesten schlagen. Lass sie zur Ruhe kommen, zieh eine Weile den Vorhang zu und spiel später mit der Katzenangel.",
+      "frames": [
+        {
+          "c": "Das Kätzchen sitzt in der Sonne auf der Fensterbank.",
+          "f": "content"
+        },
+        {
+          "c": "Die Katze aus der Nachbarschaft läuft durch den Garten.",
+          "f": "happy"
+        },
+        {
+          "c": "Das Kätzchen starrt sie an. Der Schwanz schlägt hin und her.",
+          "f": "stiff",
+          "s": "Starrer Blick, schlagender Schwanz"
+        },
+        {
+          "c": "Es knurrt tief, und das Fell beginnt sich aufzustellen.",
+          "f": "growl",
+          "s": "Knurren, Fell stellt sich auf"
+        },
+        {
+          "c": "Du willst es streicheln. Es schlägt nach deiner Hand.",
+          "f": "hiss",
+          "s": "Pfotenhieb"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "type": "cat-places",
+  "version": 1,
+  "about": "Kitten course (cats flag): the 20 places in Where you live, same ids as places.json, with the rules for cats. checked 1 = found on an official or primary source, 0 = to check. Not reviewed by a lawyer.",
+  "general": [
+    {
+      "id": "see",
+      "text": "Ich habe das Kätzchen mit seiner Mutter dort gesehen, wo es geboren wurde",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "age",
+      "text": "Das Kätzchen ist mindestens acht Wochen alt und wurde tierärztlich untersucht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pay",
+      "text": "Ich habe nichts bezahlt, bevor ich das Kätzchen gesehen habe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "papers",
+      "text": "Ich habe den Impfpass und, falls es gechippt ist, die Unterlagen zum Mikrochip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Ich bin in einer Tierarztpraxis angemeldet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "room",
+      "text": "Ein ruhiger Rückzugsraum ist bereit: Futter, Wasser, Katzenklo, Bett, Kratzbaum und ein Versteck",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "eng",
+      "name": "England",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "eng-c1",
+          "text": "Katzen müssen seit dem 10. Juni 2024 bis zur 20. Lebenswoche gechippt sein, und deine Daten müssen in einer Datenbank aktuell gehalten werden.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            },
+            {
+              "title": "The Microchipping of Cats (England) Regulations 2023",
+              "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c2",
+          "text": "Wer eine Katze nicht chippen lässt, kann 21 Tage Frist bekommen, sonst droht ein Bußgeld von bis zu 500 £.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c3",
+          "text": "„Lucy’s Law“, seit dem 6. April 2020: kein Verkauf von Welpen oder Kätzchen unter sechs Monaten über Zwischenhändler. Kauf direkt bei der Zucht oder aus dem Tierschutz.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy’s Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c4",
+          "text": "Verkaufende mit Erlaubnis dürfen keine Kätzchen unter acht Wochen verkaufen und müssen ihre Erlaubnisnummer in Anzeigen angeben.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c5",
+          "text": "Seit dem 1. Mai 2026 können Mieter:innen schriftlich um Erlaubnis für ein Haustier bitten, und die Vermieterseite darf nicht ohne guten Grund ablehnen.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "chip",
+          "text": "Das Kätzchen ist gechippt, oder das Chippen ist vor der 20. Woche geplant, und meine Daten stehen in der Datenbank",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "name": "Schottland",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "sco-c1",
+          "text": "In Schottland ist das Chippen von Katzen keine Pflicht.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Schottisches Parlament: Petition PE2145, Chip-Pflicht für Katzen",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c2",
+          "text": "Die Scottish Animal Welfare Commission hat eine Chip-Pflicht für Katzen empfohlen. Prüf, ob sich die Regeln geändert haben.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Schottisches Parlament: Petition PE2145, Chip-Pflicht für Katzen",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c3",
+          "text": "Der Verkauf von Welpen und Kätzchen über Zwischenhändler ist seit 2021 verboten.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy’s Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "name": "Wales",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "wal-c1",
+          "text": "„Lucy’s Law“, seit dem 10. September 2021: kein Verkauf von Welpen oder Kätzchen über Zwischenhändler. Kauf direkt bei der Zucht, wo die Mutter dabei ist, oder aus dem Tierschutz.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy’s Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-c2",
+          "text": "In Wales ist das Chippen von Katzen noch keine Pflicht. Die walisische Regierung hat gesagt, dass sie es prüfen wird.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Senedd: Schriftliche Anfrage zum Chippen von Katzen in Wales",
+              "url": "https://record.senedd.wales/WrittenQuestion/98429"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "name": "Nordirland",
+      "region": "Vereinigtes Königreich",
+      "uk": true,
+      "rules": [
+        {
+          "id": "ni-c1",
+          "text": "Das Chippen von Katzen ist keine Pflicht.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: Konsultation zu geplanten Tierschutzreformen in Nordirland",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c2",
+          "text": "Eine Aufforderung zur Stellungnahme zu Tierschutzreformen im Jahr 2026 hat auch nach Katzen gefragt. Das Ergebnis ist noch nicht veröffentlicht.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: Konsultation zu geplanten Tierschutzreformen in Nordirland",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c3",
+          "text": "„Lucy’s Law“ gilt nicht, deshalb dürfen Zwischenhändler weiter Kätzchen verkaufen. Frag, wo das Kätzchen aufgewachsen ist, und sieh es dir mit seiner Mutter an.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "name": "Irland",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ie-c1",
+          "text": "Für Hunde ist das Chippen Pflicht. Prüf die aktuellen Regeln für Katzen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-c2",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "name": "Frankreich",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "fr-c1",
+          "text": "Seit dem 1. Oktober 2022 unterschreibt jede Person, die einen Hund oder eine Katze bekommt, ob gekauft oder geschenkt, vorher eine Verpflichtungs- und Kenntnisbescheinigung.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c2",
+          "text": "Das Tier darf frühestens 7 Tage nach deiner Unterschrift übergeben werden.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c3",
+          "text": "Katzen müssen gekennzeichnet (Mikrochip oder Tätowierung) und registriert sein, spätestens ab einem Alter von etwa sieben Monaten und bevor sie verkauft oder verschenkt werden. Die Quellen unterscheiden sich in den Einzelheiten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c4",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "cert",
+          "text": "Ich habe die Verpflichtungs- und Kenntnisbescheinigung unterschrieben",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wait",
+          "text": "Seit meiner Unterschrift sind mindestens 7 Tage vergangen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Vorläufige Checkliste aus einer Recherche am Schreibtisch; der amtliche Wortlaut wurde nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "name": "Niederlande",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nl-c1",
+          "text": "Das Chippen von Katzen ist noch nicht gesetzlich vorgeschrieben. Prüf die aktuellen Pläne.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-c2",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "name": "Spanien",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "es-c1",
+          "text": "Das Tierschutzgesetz von 2023 schreibt vor, dass Katzen gechippt und registriert werden. Einige Einzelheiten werden noch umgesetzt.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c2",
+          "text": "Das Gesetz sieht auch einen kostenlosen Kurs für Hundehalter:innen vor; prüf, ob etwas davon für Katzen gilt.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c3",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Österreich",
+      "region": "Europa",
+      "uk": false,
+      "rules": [
+        {
+          "id": "at-c1",
+          "text": "Katzen mit Freigang müssen kastriert sein, außer sie werden für eine gemeldete Zucht gehalten.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: Haustiere (Katzen)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c2",
+          "text": "Zuchtkatzen müssen gechippt und registriert sein.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: Haustiere (Katzen)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c3",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "name": "Niedersachsen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-ni-c1",
+          "text": "Katzen mit Freigang müssen kastriert, gechippt und registriert sein (Landesregel seit 2023).",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-ni-c2",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "name": "Bremen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-hb-c1",
+          "text": "Katzen mit Freigang müssen kastriert sein. Regeln zum Chippen und Registrieren sind geplant.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-hb-c2",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "name": "Berlin",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-be-c1",
+          "text": "Seit Juni 2022 müssen Katzen mit Freigang kastriert sein (Katzenschutzverordnung der Stadt).",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Berliner Senat: Katzenschutzverordnung (2022)",
+              "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2022/pressemitteilung.1213197.php"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c2",
+          "text": "Regeln zum Chippen und Registrieren von Freigängerkatzen: noch zu prüfen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c3",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "name": "Nordrhein-Westfalen",
+      "region": "Deutschland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-nw-c1",
+          "text": "Viele Städte und Gemeinden haben eigene Regeln, nach denen Freigängerkatzen kastriert, gechippt und registriert sein müssen. Frag bei deiner Stadt oder Gemeinde nach.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-nw-c2",
+          "text": "Eine neue EU-Verordnung über das Wohlergehen und die Rückverfolgbarkeit von Hunden und Katzen wird schrittweise eingeführt, mit Chip- und Registrierungspflicht. Prüf, welche Fristen gelten.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "name": "Kanton Zürich",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-zh-c1",
+          "text": "In der Schweiz wird das Chippen von Katzen empfohlen, ist aber keine Pflicht. Prüf, ob sich etwas geändert hat.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "name": "Kanton Freiburg",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-fr-c1",
+          "text": "In der Schweiz wird das Chippen von Katzen empfohlen, ist aber keine Pflicht. Prüf, ob sich etwas geändert hat.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "name": "Kanton Neuenburg",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-ne-c1",
+          "text": "In der Schweiz wird das Chippen von Katzen empfohlen, ist aber keine Pflicht. Prüf, ob sich etwas geändert hat.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "name": "Kanton Basel-Stadt",
+      "region": "Schweiz",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-bs-c1",
+          "text": "In der Schweiz wird das Chippen von Katzen empfohlen, ist aber keine Pflicht. Prüf, ob sich etwas geändert hat.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "name": "Vereinigte Staaten",
+      "region": "Nordamerika",
+      "uk": false,
+      "rules": [
+        {
+          "id": "us-c1",
+          "text": "Die Regeln für Katzen legen Bundesstaaten und Städte fest. Viele schreiben die Tollwutimpfung für Katzen wie für Hunde vor.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-c2",
+          "text": "Manche Städte verlangen, dass Katzen angemeldet oder gechippt sind.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "name": "Neuseeland",
+      "region": "Ozeanien",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nz-c1",
+          "text": "Die Regeln für Katzen legen die örtlichen Behörden fest, und manche verlangen, dass Katzen gechippt und registriert sind. Frag bei deiner Behörde nach.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "name": "Anderswo",
+      "region": "Sonstige",
+      "uk": false,
+      "rules": [
+        {
+          "id": "other-c1",
+          "text": "Die Regeln für Katzen an deinem Wohnort sind noch nicht erfasst. Die Lektionen gelten trotzdem; frag bei deiner Gemeinde oder Behörde nach den Regeln zum Chippen und Kaufen.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

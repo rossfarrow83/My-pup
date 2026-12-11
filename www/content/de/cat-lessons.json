@@ -1,0 +1,971 @@
+{
+  "type": "cat-lessons",
+  "version": 1,
+  "about": "The twelve kitten lessons (cats flag). Same shape as lessons.json: idea cards and one \"Through your kitten's eyes\" card (shown after card number eyes.at). sources: where a card's facts come from. \"Rule of thumb\" marks advice that is a guide, not a measured fact. All draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Passt eine Katze gerade zu dir?",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Eine lange Verpflichtung",
+          "text": "Die PDSA (britische Tierhilfsorganisation) rechnet bei Katzen mit einer durchschnittlichen Lebenserwartung von etwa 12 bis 14 Jahren, und manche Katzen werden über 20. Überleg, wo du in 15 Jahren stehst: Wohnung, Arbeit, Familie.",
+          "sources": [
+            {
+              "title": "PDSA: Was eine Katze kostet",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            },
+            {
+              "title": "Blue Cross: Ältere Katzen versorgen",
+              "url": "https://www.bluecross.org.uk/advice/cat/caring-for-older-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Geld",
+          "text": "Zahlen aus Großbritannien: Die PDSA schätzt die Mindestkosten über ein Katzenleben auf 11.400 bis 13.600 £, mindestens 79 £ im Monat. Das deckt nur das Nötigste: Krankheiten, Unfälle und Notfälle kommen dazu.",
+          "sources": [
+            {
+              "title": "PDSA: Was eine Katze kostet",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Zuhause und Haushalt",
+          "text": "Prüf, ob dein Miet- oder Pachtvertrag eine Katze erlaubt. Frag, ob jemand im Haushalt eine Allergie hat und ob alle eine Katze wollen. Eine Katze braucht jeden Tag Pflege: Mahlzeiten, ein sauberes Katzenklo, Spiel und Gesellschaft.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "„Noch nicht“ ist eine gute Antwort",
+          "text": "Wenn Zeit oder Geld dieses Jahr nicht reichen, ist Warten die verantwortungsvolle Entscheidung. Dieser Kurs zählt das als Erfolg.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Ich brauche jeden Tag jemanden: kleine Mahlzeiten, ein sauberes Klo, Spiele zum Jagen und ab und zu einen Schoß. Ich werde vielleicht 15 Jahre oder älter. Wenn du noch nicht für mich da sein kannst, ist Warten auch für mich gut.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Adoptieren oder kaufen",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Schau zuerst im Tierschutz",
+          "text": "Tierschutzorganisationen (in Großbritannien zum Beispiel Cats Protection, die RSPCA, Blue Cross und Battersea) vermitteln Kätzchen und erwachsene Katzen. Ihre Katzen sind tierärztlich untersucht und meist geimpft, gechippt und kastriert, oder es ist schon ein Termin dafür ausgemacht.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Ein Kätzchen oder eine erwachsene Katze",
+          "text": "Ein Kätzchen ist viel Arbeit, und sein Charakter als erwachsene Katze bildet sich noch. Eine ruhige erwachsene Katze kann gut passen, wenn du zum ersten Mal eine Katze hast, viel los ist oder du in einer Wohnung lebst. Erzähl dem Tierschutzverein von deinem Leben und frag, welche Katze passen würde.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Ein Kätzchen oder zwei",
+          "text": "Faustregel: Zwei Kätzchen aus demselben Wurf, die sich verstehen, leisten sich Gesellschaft und spielen zusammen. Das hilft, wenn du arbeiten gehst. Viele erwachsene Katzen sind als einzige Katze glücklicher. Frag nach den Katzen, um die es konkret geht.",
+          "sources": [
+            {
+              "title": "International Cat Care: Haushalte mit mehreren Katzen",
+              "url": "https://icatcare.org/articles/multi-cat-households"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Wenn du eine Rassekatze kaufst",
+          "text": "Wähl eine Zucht, die dir das Kätzchen mit seiner Mutter zu Hause zeigt, deine Fragen beantwortet und dir auch selbst Fragen stellt. Das Animal Welfare Committee der britischen Regierung hat gewarnt, dass die Zucht auf extreme Merkmale wie sehr flache Gesichter oder gefaltete Ohren Katzen schadet.",
+          "sources": [
+            {
+              "title": "Animal Welfare Committee: Stellungnahme zu den Folgen aktueller und neuer Zuchtpraktiken für das Wohl von Katzen",
+              "url": "https://www.gov.uk/government/publications/opinion-on-cat-breeding-practices/opinion-on-the-welfare-implications-of-current-and-emergent-feline-breeding-practices"
+            },
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Im Tierschutz kennt man mich schon: ob ich gern hochgehoben werde, ob ich mit anderen Katzen auskomme, ob ich in der Wohnung zufrieden bin. Frag dort nach. Sie wollen genauso wie du, dass es passt.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Katzenvermehrung, Betrug und das Recht",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Vermehrer und Händler",
+          "text": "Manche Kätzchen werden in großer Zahl und mit wenig Fürsorge gezüchtet und über Anzeigen verkauft. Warnzeichen: Du kannst die Mutter nicht sehen, die verkaufende Person will sich woanders treffen, hat mehrere Würfe oder Rassen, oder das Kätzchen wirkt sehr jung, still oder krank.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Alt genug zum Abschied",
+          "text": "Cats Protection (britische Katzenschutzorganisation) rät, dass ein Kätzchen mindestens acht Wochen alt sein sollte, bevor es von der Mutter getrennt wird. In England dürfen Verkaufende mit Erlaubnis keine Kätzchen unter acht Wochen verkaufen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "„Lucy’s Law“ (Großbritannien)",
+          "text": "Seit dem 6. April 2020 in England und seit 2021 in Wales und Schottland dürfen Welpen und Kätzchen unter sechs Monaten nicht über Dritte wie Zoohandlungen oder Händler verkauft werden. Kauf direkt bei der Zucht, wo die Mutter dabei ist, oder adoptiere.",
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy’s Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Betrug",
+          "text": "Zahl nie eine Anzahlung für ein Kätzchen, das du nicht persönlich gesehen hast: Manche nehmen Geld für Kätzchen, die es gar nicht gibt. In England muss die Anzeige von Verkaufenden mit Erlaubnis die Erlaubnisnummer zeigen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein Kätzchen kaufen",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Wenn ich zu früh von meiner Mutter getrennt oder in einem vollen Schuppen gehalten wurde, bin ich vielleicht krank oder habe Angst vor Menschen. Bitte schau mich mit meiner Mutter an, dort, wo ich geboren wurde.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Dein Zuhause vorbereiten",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Ein ruhiger Raum für den Anfang",
+          "text": "Lass dein Kätzchen in einem ruhigen Raum ankommen, mit Futter, Wasser, Katzenklo, Bett, Kratzbaum und einem Versteck. Lass es den Rest der Wohnung nach und nach erkunden, sobald es sich sicher fühlt.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein neues Kätzchen nach Hause holen",
+              "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+            },
+            {
+              "title": "Cats Protection: Eine Katze nach Hause holen",
+              "url": "https://www.cats.org.uk/help-and-advice/home-and-environment/bringing-a-cat-home"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Katzenklos",
+          "text": "Faustregel: ein Katzenklo pro Katze plus eins, an ruhigen Orten weg von Futter und Wasser. Cats Protection sagt, diese Regel ist nicht wissenschaftlich belegt, hilft aber, Probleme zu vermeiden.",
+          "sources": [
+            {
+              "title": "Cats Protection: Pinkeln oder nicht pinkeln (Katzenklos)",
+              "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+            },
+            {
+              "title": "RSPCA: Katzenstreu und Katzenklos",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            },
+            {
+              "title": "Battersea: Katzenklos",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Kratzen, Verstecken, Klettern",
+          "text": "Kratzen ist normal: Es hält die Krallen in Form und hinterlässt Duft. Stell einen stabilen Kratzbaum hin, der hoch genug ist, damit sich die Katze ganz strecken kann. Katzen brauchen auch Verstecke und erhöhte Plätze zum Beobachten, etwa einen Karton oder ein Regal.",
+          "sources": [
+            {
+              "title": "International Cat Care: Ein katzenfreundliches Zuhause",
+              "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Katzensicher machen",
+          "text": "Lilien sind hochgiftig für Katzen: Jeder Teil, sogar Pollen oder das Vasenwasser, kann zu Nierenversagen führen. Halt sie aus der Wohnung fern. Räum Kabel, Schnur und Haargummis weg, und halt Fenster und Balkone geschlossen oder sichere sie mit einem Netz.",
+          "sources": [
+            {
+              "title": "International Cat Care: Vergiftung durch Lilien",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            },
+            {
+              "title": "Cats Protection: So bleibt deine Katze sicher (2025)",
+              "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Hier ist alles neu und groß. Ich möchte zuerst einen kleinen, ruhigen Raum mit einem Versteck. Wenn ich weiß, dass ich mich verstecken kann, fühle ich mich sicher genug, um herauszukommen.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Die ersten Tage und Nächte",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Erst einmal ruhig und leise",
+          "text": "Halt die ersten Tage ruhig: wenig Besuch, und niemand packt das Kätzchen. Setz dich auf den Boden und lass es zu dir kommen und an deiner Hand schnuppern.",
+          "sources": [
+            {
+              "title": "Cats Protection: Ein neues Kätzchen nach Hause holen",
+              "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Kätzchen schlafen viel",
+          "text": "Kätzchen schlafen einen großen Teil des Tages und spielen in kurzen Phasen. Gib ihm ein warmes Bett an einem ruhigen Ort, und weck es nicht zum Spielen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Dein Kätzchen versorgen (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Die Nacht",
+          "text": "Kätzchen sind oft in der Morgen- und Abenddämmerung munter. Eine Spielrunde und dann eine Mahlzeit vor dem Schlafengehen helfen ihm, zur Ruhe zu kommen. Wenn es nachts spielt, bleib ruhig und langweilig: keine Spiele, kein Schimpfen.",
+          "sources": [
+            {
+              "title": "International Cat Care: Mit deiner Katze spielen",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Kinder",
+          "text": "Zeig Kindern, wie sie sanft mit einer Hand streicheln, das Kätzchen weggehen lassen und es nie hochheben oder wecken. Kätzchen sind klein und leicht zu verletzen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 2,
+        "mood": "asleep",
+        "text": "Ich schlafe einen großen Teil des Tages. Wenn ich aufwache, will ich spielen, fressen, mich putzen und wieder schlafen. Lass mich schlafen, dann bin ich ruhiger, wenn ich wach bin.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Futter, Wasser und was für Katzen giftig ist",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Wenig und oft",
+          "text": "Kätzchen haben einen kleinen Magen. Blue Cross (britische Tierschutzorganisation) empfiehlt vier Mahlzeiten am Tag von der 8. bis zur 12. Woche, drei bis etwa sechs Monate, dann zwei. Nimm ein Alleinfutter für Kätzchen und frag in deiner Tierarztpraxis, wie viel.",
+          "sources": [
+            {
+              "title": "Blue Cross: Futter für Kätzchen",
+              "url": "https://www.bluecross.org.uk/advice/cat/food-and-weight/kitten-food"
+            },
+            {
+              "title": "Cats Protection: Dein Kätzchen versorgen (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Nass oder trocken",
+          "text": "Nass- und Trockenfutter als Alleinfutter können beide den Bedarf eines Kätzchens decken, und viele Halter:innen geben von beidem etwas. Stell das Futter nach und nach über mehrere Tage um, damit es keine Magenverstimmung gibt.",
+          "sources": [
+            {
+              "title": "Cats Protection: Dein Kätzchen versorgen (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Wasser, keine Milch",
+          "text": "Stell immer frisches Wasser hin, weg vom Futter und vom Katzenklo. Gib keine Kuhmilch: Viele Katzen vertragen den Milchzucker darin nicht, und sie kann ihnen auf den Magen schlagen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Vertragen Katzen keine Laktose?",
+              "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Gifte",
+          "text": "Lilien, Paracetamol und Flohmittel für Hunde mit Permethrin können Katzen vergiften, ebenso Frostschutzmittel. Wenn du glaubst, dein Kätzchen hat etwas Giftiges gefressen, abgeleckt oder berührt, ruf sofort in einer Tierarztpraxis an.",
+          "sources": [
+            {
+              "title": "International Cat Care: Vergiftung durch Lilien",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            },
+            {
+              "title": "PDSA: Permethrin-Vergiftung bei Katzen",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+            },
+            {
+              "title": "Cats Protection: So bleibt deine Katze sicher (2025)",
+              "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 2,
+        "mood": "lick",
+        "text": "Ich bin ein Jäger: In freier Natur würde ich viele kleine Mahlzeiten am Tag fressen. Wenig und oft passt zu mir. Und bitte keine Lilien in der Wohnung: Schon Pollen aus meinem Fell zu lecken kann mich sehr krank machen.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Stubenreinheit",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Die meisten Kätzchen lernen es von der Mutter",
+          "text": "Die meisten Kätzchen haben schon von ihrer Mutter gelernt, ein Katzenklo zu benutzen. Deine Aufgabe ist, das Klo leicht auffindbar und angenehm zu machen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Dein Kätzchen versorgen (2025)",
+              "url": "https://www.cats.org.uk/media/1ecfurys/caring-for-your-kitten-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Wohin, und welche Streu",
+          "text": "Stell die Klos an ruhige Orte, weg von Futter, Wasser und Durchgangstüren. Nimm am Anfang die Streu, die das Kätzchen schon kennt. Viele Katzen mögen unparfümierte Streu lieber.",
+          "sources": [
+            {
+              "title": "Battersea: Katzenklos",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+            },
+            {
+              "title": "RSPCA: Katzenstreu und Katzenklos",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Sauber halten",
+          "text": "Schaufel Ausscheidungen mindestens einmal am Tag aus und reinige regelmäßig das ganze Klo. Eine Katze meidet ein schmutziges Klo vielleicht und geht woanders hin.",
+          "sources": [
+            {
+              "title": "RSPCA: Katzenstreu und Katzenklos",
+              "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Missgeschicke",
+          "text": "Bestraf ein Kätzchen nie für ein Missgeschick: Es kann dadurch Angst vor dir und vor dem Klo bekommen. Mach die Stelle gründlich sauber und prüf das Klo. Wenn immer wieder Missgeschicke passieren, geh in die Tierarztpraxis: Es kann ein Zeichen für Krankheit oder Stress sein.",
+          "sources": [
+            {
+              "title": "Cats Protection: Pinkeln oder nicht pinkeln (Katzenklos)",
+              "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 1,
+        "mood": "sideways",
+        "text": "Ich mag meine Toilette ungestört, sauber und weg von meinem Futter. Wenn mein Klo schmutzig ist oder an einem belebten Ort steht, gehe ich vielleicht woanders hin. Das ist keine Ungezogenheit.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Spielen und der Jagdtrieb",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Zum Jagen geboren",
+          "text": "Beim Spielen übt ein Kätzchen das Jagen: anschleichen, hinterherjagen, springen und fangen. Kurze Spiele mehrmals am Tag passen am besten zu Katzen, und viele sind in der Morgen- und Abenddämmerung am eifrigsten.",
+          "sources": [
+            {
+              "title": "International Cat Care: Mit deiner Katze spielen",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Katzenangel statt Hände",
+          "text": "Nimm eine Katzenangel, damit deine Hände außer Reichweite bleiben. Ein Kätzchen, das lernt, sich auf Finger und Füße zu stürzen, macht das vielleicht auch als erwachsene Katze noch, mit größeren Krallen.",
+          "sources": [
+            {
+              "title": "International Cat Care: Mit deiner Katze spielen",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            },
+            {
+              "title": "Battersea: Mit deiner Katze spielen",
+              "url": "https://www.battersea.org.uk/pet-advice/cat-advice/playing-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Mit einem Fang enden",
+          "text": "Lass das Kätzchen am Ende das Spielzeug fangen und gib dann eine Mahlzeit oder ein Leckerli: jagen, fangen, fressen. Ein Laserpunkt kann Katzen frustrieren, weil es nichts zu fangen gibt. Räum Schnur, Band und Wolle nach dem Spielen weg.",
+          "sources": [
+            {
+              "title": "International Cat Care: Mit deiner Katze spielen",
+              "url": "https://icatcare.org/articles/playing-with-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Hier kratzen, nicht dort",
+          "text": "Wenn das Kätzchen am Sofa kratzt, schrei nicht und bespritz es nicht mit Wasser. Führ es ruhig mit der Katzenangel zu seinem Kratzbaum und lob es dort. Stell Kratzbäume dorthin, wo es ohnehin gern kratzt.",
+          "sources": [
+            {
+              "title": "International Cat Care: Ein katzenfreundliches Zuhause",
+              "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 3,
+        "mood": "hyper",
+        "text": "Deine Finger sehen für mich wie Beute aus. Wenn du mit ihnen wackelst, stürze ich mich darauf. Gib mir ein Spielzeug zum Jagen, lass es mich am Ende fangen, und füttere mich dann. Danach kann ich mich putzen und schlafen.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Anfassen, Sozialisierung und deine Katze lesen",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Ein frühes Zeitfenster",
+          "text": "Kätzchen sind in ihren ersten Wochen am offensten für neue Menschen, Anfassen und Geräusche, etwa im Alter von zwei bis sieben Wochen, bevor die meisten von der Mutter getrennt werden. Frag die Zucht oder den Tierschutzverein, wie das Kätzchen angefasst wurde und was es schon kennengelernt hat.",
+          "sources": [
+            {
+              "title": "Cats Protection: Sozialisierung von Kätzchen",
+              "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+            },
+            {
+              "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Sanft weitermachen",
+          "text": "Mach zu Hause sanft mit Neuem weiter: kurzes, ruhiges Anfassen, Alltagsgeräusche, Besuch, der es zu sich kommen lässt. Lass es immer weggehen.",
+          "sources": [
+            {
+              "title": "Cats Protection: Sozialisierung von Kätzchen",
+              "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Zufriedene Zeichen",
+          "text": "Ein hochgestellter Schwanz, wenn es auf dich zukommt, ein langsames Blinzeln, ein weicher, entspannter Körper und Köpfchengeben bedeuten meist, dass sich eine Katze wohlfühlt. Blinzle langsam zurück.",
+          "sources": [
+            {
+              "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Gib mir Raum",
+          "text": "Zur Seite gedrehte oder angelegte Ohren, ein zuckender oder schlagender Schwanz, ein geduckter Körper, große Pupillen oder ein aufgeplusterter Schwanz heißen: aufhören und Abstand geben. Viele Katzen mögen kurzes Streicheln an Kopf und Wangen lieber.",
+          "sources": [
+            {
+              "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 2,
+        "mood": "slowblink",
+        "text": "Wenn ich dich ansehe und langsam die Augen schließe, sage ich dir, dass ich mich sicher fühle. Blinzle langsam zurück. Wenn mein Schwanz zu schlagen beginnt, hör auf zu streicheln: Ich habe erst einmal genug.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Drinnen, draußen und andere Haustiere",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Noch nicht nach draußen",
+          "text": "Behalt ein neues Kätzchen drinnen, bis es geimpft, kastriert und gechippt ist und dein Zuhause als seinen Stützpunkt kennt. Deine Tierarztpraxis kann dir sagen, wann es so weit ist.",
+          "sources": [
+            {
+              "title": "International Cat Care: Broschüre zu Kätzchen (2024)",
+              "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+            },
+            {
+              "title": "Cats Protection: Wohnungs- und Freigängerkatzen (2025)",
+              "url": "https://www.cats.org.uk/media/ed1bri0v/indoor-and-outdoor-cats-2025.pdf"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Drinnen oder draußen",
+          "text": "Freigang lässt eine Katze erkunden und klettern, hat aber Risiken wie den Straßenverkehr. Eine Wohnungskatze braucht viel Spiel und Plätze zum Klettern und Kratzen. Cats Protection empfiehlt, Katzen nachts drinnen zu behalten.",
+          "sources": [
+            {
+              "title": "Cats Protection: Wohnungs- und Freigängerkatzen (2025)",
+              "url": "https://www.cats.org.uk/media/ed1bri0v/indoor-and-outdoor-cats-2025.pdf"
+            },
+            {
+              "title": "Cats Protection: Katzen in der Nacht",
+              "url": "https://www.cats.org.uk/cats-at-night"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Spaziergänge am Geschirr",
+          "text": "Cats Protection und Blue Cross raten, die meisten Katzen nicht an Geschirr und Leine auszuführen: Viele empfinden das als Stress. Ein sicherer Garten oder eine abwechslungsreiche Wohnung ist meist besser.",
+          "sources": [
+            {
+              "title": "Cats Protection: Sollte ich meine Katze an Geschirr und Leine ausführen?",
+              "url": "https://www.cats.org.uk/cats-blog/should-i-walk-my-cat-on-a-harness-and-lead"
+            },
+            {
+              "title": "Blue Cross: Mit einer Katze spazieren gehen",
+              "url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/walking-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Hunde und andere Katzen",
+          "text": "Gewöhn ein Kätzchen langsam an einen Hund oder eine andere Katze: zuerst getrennte Räume, dann Gerüche austauschen, dann kurze Treffen unter Aufsicht durch ein Gitter, mit einem erhöhten Fluchtweg. Jede Katze braucht eigenes Futter, Wasser, Klos und Betten.",
+          "sources": [
+            {
+              "title": "Cats Protection: Eine neue Katze mit deinem Hund bekannt machen",
+              "url": "https://www.cats.org.uk/cats-blog/introducing-new-cat-to-your-dog"
+            },
+            {
+              "title": "International Cat Care: Katzen und Hunde aneinander gewöhnen",
+              "url": "https://icatcare.org/articles/introducing-cats-and-dogs"
+            },
+            {
+              "title": "International Cat Care: Haushalte mit mehreren Katzen",
+              "url": "https://icatcare.org/articles/multi-cat-households"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 3,
+        "mood": "stiff",
+        "text": "Ein großer Hund, der an mir schnüffelt, macht mir Angst. Lass mich von oben hinter einem Gitter zuschauen, bis ich selbst näher kommen will. Und gib mir bitte eigene Näpfe und ein eigenes Klo, weg von anderen Katzen.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Tierärztliche Versorgung, und wenn etwas nicht stimmt",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Anmelden und impfen",
+          "text": "Melde dich in einer Tierarztpraxis an, bevor das Kätzchen einzieht. Laut PDSA gibt es die ersten Impfungen meist mit etwa acht bis neun Wochen und eine zweite Dosis drei bis vier Wochen später. Die Grundimpfungen schützen vor Katzenschnupfen und Katzenseuche.",
+          "sources": [
+            {
+              "title": "PDSA: Impfungen für Katzen",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-vaccines"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Chippen und kastrieren",
+          "text": "In England müssen Katzen seit dem 10. Juni 2024 bis zur 20. Lebenswoche gechippt sein. Cats Protection empfiehlt die Kastration mit etwa vier Monaten, bevor ein Kätzchen trächtig werden kann.",
+          "sources": [
+            {
+              "title": "GOV.UK: Chip-Pflicht für Katzen gilt jetzt",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            },
+            {
+              "title": "The Microchipping of Cats (England) Regulations 2023",
+              "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+            },
+            {
+              "title": "Cats Protection: Deine Katze kastrieren lassen",
+              "url": "https://www.cats.org.uk/neutering-your-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Flöhe und Würmer",
+          "text": "Auch Wohnungskatzen können Flöhe und Würmer bekommen. Frag in deiner Tierarztpraxis, welches Mittel du wie oft nehmen sollst. Verwende nie ein Flohmittel für Hunde bei einer Katze: Mittel mit Permethrin können Katzen töten.",
+          "sources": [
+            {
+              "title": "Cats Protection: Brauchen Wohnungskatzen Floh- und Wurmmittel?",
+              "url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment"
+            },
+            {
+              "title": "PDSA: Permethrin-Vergiftung bei Katzen",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Jetzt in der Tierarztpraxis anrufen",
+          "text": "Ruf sofort an, Tag und Nacht, wenn dein Kätzchen schlecht Luft bekommt, zusammenbricht, im Katzenklo presst, ohne dass etwas kommt, etwas Giftiges wie Lilienpollen gefressen oder abgeleckt haben könnte oder einen Unfall hatte.",
+          "sources": [
+            {
+              "title": "International Cat Care: Vergiftung durch Lilien",
+              "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Katzen verbergen Schmerzen gut. Wenn ich nicht mehr fresse, mich mehr als sonst verstecke oder im Klo presse, stimmt etwas nicht. Bitte warte nicht: Ruf in der Tierarztpraxis an.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Der Blick aufs ganze Leben: Kosten, Versicherung und Alter",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Versicherung oder Rücklagen",
+          "text": "Tierärztliche Behandlung bei Krankheit oder Unfall kann viel kosten. Vergleich Versicherungen, auch wie sie langfristige Erkrankungen abdecken, oder leg jeden Monat Geld zurück.",
+          "sources": [
+            {
+              "title": "PDSA: Leitfaden zur Katzenversicherung",
+              "url": "https://www.pdsa.org.uk/what-we-do/blog/a-guide-to-cat-insurance-how-to-find-the-best-policy-for-your-pet-and-budget"
+            },
+            {
+              "title": "PDSA: Was eine Katze kostet",
+              "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/the-cost-of-owning-a-cat"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Urlaub und Veränderungen",
+          "text": "Plan, wer sich um deine Katze kümmert, wenn du weg bist: eine vertrauenswürdige Katzenbetreuung oder eine gute Katzenpension. Buch für die Hauptsaison früh.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Ältere Katzen",
+          "text": "Blue Cross und International Cat Care raten bei älteren Katzen zu häufigeren tierärztlichen Checks. Achte auf Veränderungen beim Trinken, beim Gewicht, beim Toilettengang oder bei der Bewegung, und mach Betten, Klos und erhöhte Plätze leicht erreichbar.",
+          "sources": [
+            {
+              "title": "Blue Cross: Ältere Katzen versorgen",
+              "url": "https://www.bluecross.org.uk/advice/cat/caring-for-older-cats"
+            },
+            {
+              "title": "International Cat Care: Besonderheiten bei älteren Katzen",
+              "url": "https://icatcare.org/articles/special-considerations-for-senior-cats"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Wenn du deine Katze nicht behalten kannst",
+          "text": "Wenn sich dein Leben ändert, wende dich an die Zucht oder einen Tierschutzverein (in Großbritannien zum Beispiel Cats Protection): Sie helfen, ein gutes Zuhause zu finden. Setz eine Katze nie aus.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "content",
+        "text": "Wenn ich älter werde, schlafe ich vielleicht mehr, klettere weniger und brauche ein Klo mit niedrigem Rand. Ich will trotzdem in deiner Nähe sein.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

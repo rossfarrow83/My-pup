@@ -1,0 +1,131 @@
+{
+  "type": "cat-kitten",
+  "version": 1,
+  "about": "The kitten (cats flag): looks (coat colour, pattern and eye colour), suggested names, tricks it learns (say completes \"<name> ...\") and accessories. How tricks unlock is in code (features/cats/room.js).",
+  "looks": [
+    {
+      "id": "tabby",
+      "name": "Braun getigert",
+      "coat": "#9C7B5B",
+      "pattern": "tabby",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ginger",
+      "name": "Rot",
+      "coat": "#D9873A",
+      "pattern": "tabby",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "black",
+      "name": "Schwarz",
+      "coat": "#2E2B2B",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tux",
+      "name": "Schwarz-weiß",
+      "coat": "#2E2B2B",
+      "pattern": "tux",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grey",
+      "name": "Grau",
+      "coat": "#8E949A",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tortie",
+      "name": "Schildpatt",
+      "coat": "#3B2E28",
+      "pattern": "tortie",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "names": [
+    "Miso",
+    "Pünktchen",
+    "Luna",
+    "Toffee",
+    "Olive",
+    "Pfeffer",
+    "Keks",
+    "Mango",
+    "Flecki",
+    "Wilma"
+  ],
+  "tricks": [
+    {
+      "id": "name",
+      "name": "Kommt auf Zuruf",
+      "say": "kommt angerannt, sobald du den Namen rufst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "touch",
+      "name": "Target-Touch",
+      "say": "stupst mit der Nase deinen Finger an",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrier",
+      "name": "Transportbox",
+      "say": "geht für ein Leckerli in die Transportbox",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "name": "Sitz",
+      "say": "setzt sich für ein Leckerli hin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check",
+      "name": "Gesundheitscheck",
+      "say": "bleibt ruhig, während du dir Pfoten und Ohren ansiehst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "accessories": [
+    {
+      "id": "bed",
+      "name": "Katzenbett",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

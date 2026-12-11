@@ -1,0 +1,301 @@
+{
+  "type": "cat-skills",
+  "version": 1,
+  "about": "Kitten course (cats flag): six skills, same ids as skills.json. Each goes bronze, silver and gold as its evidence is done. Evidence checks are registered in code (features/skills.js, features/cats/games.js).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Noch nicht begonnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Katzenklo",
+      "evidence": [
+        {
+          "id": "cat-lesson-7",
+          "label": "Lektion: Stubenreinheit",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Dein Kätzchen zum Katzenklo gebracht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-game",
+          "label": "Im Katzenklo-Spiel das Klo aufgestellt und gereinigt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-question",
+          "label": "Eine Frage zum Katzenklo richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-litter",
+          "label": "Einen Probelauf abgeschlossen, bei dem das Klo mindestens sechsmal geprüft wurde",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Füttern",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Lektion: Futter, Wasser und was für Katzen giftig ist",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "„Ist das sicher?“ gespielt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Bei „Ist das sicher?“ 9 oder mehr richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Drei Fragen zum Füttern richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-meals",
+          "label": "Einen Probelauf mit mindestens acht Mahlzeiten abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Eingewöhnung",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lektion: Die ersten Tage und Nächte",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Lektion: Drinnen, draußen und andere Haustiere",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-night-calm",
+          "label": "Beim nächtlichen Toben ruhig und langweilig geblieben",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-hide-ok",
+          "label": "Ein verstecktes Kätzchen in seinem eigenen Tempo herauskommen lassen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Spielen und Jagen",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Lektion: Spielen und der Jagdtrieb",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-wand-game",
+          "label": "Das Katzenangel-Spiel geschafft: jagen, fangen, fressen, putzen, schlafen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-scratch-game",
+          "label": "Bei „Hier kratzen, nicht dort“ jedes Kratzen umgelenkt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Drei Fragen zum Spielen richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-plays",
+          "label": "Einen Probelauf mit mindestens sechs Spielrunden abgeschlossen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Gesundheit und Sicherheit",
+      "evidence": [
+        {
+          "id": "lesson-9",
+          "label": "Lektion: Anfassen, Sozialisierung und deine Katze lesen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Lektion: Tierärztliche Versorgung, und wenn etwas nicht stimmt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "„Gefahren erkennen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "„Deine Katze lesen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-read-game",
+          "label": "Jede Szene im Spiel „Deine Katze lesen“ richtig gelesen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Vier Fragen zur Gesundheit richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Recht und Kauf",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Lektion: Katzenvermehrung, Betrug und das Recht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Jedes Warnzeichen in der Kätzchen-Anzeige gefunden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-place",
+          "label": "Deinen Wohnort gewählt und seine Regeln gelesen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Theoriefragen bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Vier Fragen zum Recht richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

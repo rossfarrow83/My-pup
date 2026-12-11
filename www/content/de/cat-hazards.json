@@ -1,0 +1,128 @@
+{
+  "type": "cat-hazards",
+  "version": 1,
+  "about": "Kitten course (cats flag): spot the hazards in a room. hz marks a hazard (six of them); x and y place it (per cent). Draft: needs vet review.",
+  "items": [
+    {
+      "id": "lilies",
+      "label": "Lilien in einer Vase",
+      "hz": true,
+      "x": 3,
+      "y": 4,
+      "why": "Jeder Teil einer Lilie ist hochgiftig für Katzen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "post",
+      "label": "Kratzbaum",
+      "hz": false,
+      "x": 35.5,
+      "y": 6,
+      "why": "Ein Ort, an dem es kratzen darf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "label": "Offenes Fenster im Obergeschoss",
+      "hz": true,
+      "x": 68,
+      "y": 4,
+      "why": "Kätzchen können hinausfallen oder sich durchquetschen. Halt es geschlossen oder sichere es mit einem Netz.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pills",
+      "label": "Paracetamol auf der Arbeitsplatte",
+      "hz": true,
+      "x": 3,
+      "y": 29,
+      "why": "Paracetamol ist sehr giftig für Katzen, und Kätzchen klettern. Schließ alle Medikamente weg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grass",
+      "label": "Katzengras",
+      "hz": false,
+      "x": 35.5,
+      "y": 31,
+      "why": "Unbedenklich zum Knabbern.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "label": "Spot-on gegen Flöhe für Hunde",
+      "hz": true,
+      "x": 68,
+      "y": 29,
+      "why": "Produkte mit Permethrin können Katzen töten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ties",
+      "label": "Haargummis und Schnur",
+      "hz": true,
+      "x": 3,
+      "y": 54,
+      "why": "Können verschluckt werden und den Darm verstopfen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "box",
+      "label": "Pappkarton",
+      "hz": false,
+      "x": 35.5,
+      "y": 56,
+      "why": "Ein gutes Versteck.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "washer",
+      "label": "Offene Waschmaschinentür",
+      "hz": true,
+      "x": 68,
+      "y": 54,
+      "why": "Faustregel: Schau vor jeder Wäsche in die Trommel. Katzen mögen warme, dunkle Orte.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "water",
+      "label": "Wassernapf",
+      "hz": false,
+      "x": 3,
+      "y": 80,
+      "why": "Frisches Wasser, nicht direkt neben dem Futter.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tray",
+      "label": "Katzenklo in einer ruhigen Ecke",
+      "hz": false,
+      "x": 35.5,
+      "y": 80,
+      "why": "Genau die richtige Art von Platz.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

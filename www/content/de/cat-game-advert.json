@@ -1,0 +1,79 @@
+{
+  "type": "cat-game-advert",
+  "version": 1,
+  "about": "Spot the dodgy kitten advert (cats flag): the advert's lines, flagged when they are a warning sign. Draft: needs vet and legal review.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Ragdoll-Kätzchen, schon mit 6 Wochen abgabebereit.",
+      "flag": true,
+      "why": "Ein Kätzchen sollte mindestens acht Wochen alt sein, bevor es von der Mutter getrennt wird.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Wir haben auch Bengalen, Sphynx und Scottish Fold.",
+      "flag": true,
+      "why": "Mehrere Rassen bei einem Anbieter deuten auf Händler oder eine Katzenvermehrung hin. Gefaltete Ohren gehen mit schmerzhaften Gelenkproblemen einher.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Die Mutter ist bei uns zu Hause mit den Kätzchen zu sehen.",
+      "flag": false,
+      "why": "Das beste Zeichen überhaupt: Fahr hin und schau sie dir an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Lieferung möglich, oder wir treffen uns auf halber Strecke an einer Raststätte.",
+      "flag": true,
+      "why": "Du musst sehen, wo das Kätzchen aufgewachsen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Eine kleine Anzahlung sichert dir dein Kätzchen, nur per Überweisung.",
+      "flag": true,
+      "why": "Zahl nie, bevor du das Kätzchen gesehen hast. Überweisungen bekommt man schwer zurück.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Erste Impfung erledigt, Impfpass dabei.",
+      "flag": false,
+      "why": "Ein gutes Zeichen. Sieh dir den Nachweis an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Erlaubnisnummer angegeben, und wir fragen alle Interessierten nach ihrem Zuhause.",
+      "flag": false,
+      "why": "Wer eine Erlaubnis hat und Fragen stellt, achtet darauf, wohin das Kätzchen kommt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Sehr seltene Farbe, daher hoher Preis. Viele Anfragen, entscheide dich heute.",
+      "flag": true,
+      "why": "Druck, schnell zu entscheiden, ist ein Zeichen für Betrug.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

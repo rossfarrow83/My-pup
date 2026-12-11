@@ -1,0 +1,482 @@
+{
+  "type": "cat-lesson-try",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): the thing to try on each lesson, same shape as lesson-try.json (sort, spot, order, feel; feel moods are the kitten's). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Jetzt bereit für ein Kätzchen, oder besser warten?",
+      "bins": [
+        "Bereit",
+        "Besser warten"
+      ],
+      "items": [
+        {
+          "text": "Jeden Tag ist jemand für Mahlzeiten und Spiel zu Hause",
+          "bin": 0
+        },
+        {
+          "text": "Die meisten Nächte und Wochenenden weg, und niemand hilft",
+          "bin": 1
+        },
+        {
+          "text": "Dein Miet- oder Pachtvertrag erlaubt eine Katze",
+          "bin": 0
+        },
+        {
+          "text": "Jemand im Haushalt ist allergisch und unsicher",
+          "bin": 1
+        },
+        {
+          "text": "Das Geld für Futter, Versicherung und Tierarztrechnungen ist da",
+          "bin": 0
+        }
+      ],
+      "why": "Eine Katze braucht jeden Tag Zeit, Geld, ein Zuhause, in dem sie erlaubt ist, und einen Haushalt, der sie will. Fehlt etwas davon, ist Warten die freundliche Wahl.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Was kann dir ein Tierschutzverein über eine Katze sagen?",
+      "bins": [
+        "Das weiß der Tierschutzverein",
+        "Das stellst du mit der Zeit fest"
+      ],
+      "items": [
+        {
+          "text": "Ob sie mit anderen Katzen auskommt",
+          "bin": 0
+        },
+        {
+          "text": "Wie sie gern angefasst wird",
+          "bin": 0
+        },
+        {
+          "text": "Ihren Impfpass und die Chip-Daten",
+          "bin": 0
+        },
+        {
+          "text": "Wie genau sie sich am ersten Tag bei dir verhält",
+          "bin": 1
+        },
+        {
+          "text": "Wie alt sie wird",
+          "bin": 1
+        }
+      ],
+      "why": "Tierschutzvereine kennen ihre Katzen gut, also frag nach. Manches merkst du erst, wenn sich die Katze eingelebt hat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Du kaufst ein Kätzchen. Tipp jedes Warnzeichen an.",
+      "items": [
+        {
+          "text": "Die verkaufende Person schlägt ein Treffen an einer Raststätte vor",
+          "problem": 1,
+          "why": "Sieh dir das Kätzchen dort an, wo es geboren wurde, mit seiner Mutter."
+        },
+        {
+          "text": "Du siehst das Kätzchen mit seiner Mutter, zu Hause",
+          "problem": 0,
+          "why": "Die beste einzelne Prüfung."
+        },
+        {
+          "text": "Das Kätzchen ist sechs Wochen alt",
+          "problem": 1,
+          "why": "Es sollte mindestens acht Wochen alt sein."
+        },
+        {
+          "text": "Die verkaufende Person will eine Anzahlung, bevor du es gesehen hast",
+          "problem": 1,
+          "why": "Eine häufige Betrugsmasche: Zahl nie zuerst."
+        },
+        {
+          "text": "Die verkaufende Person hat Würfe mehrerer Rassen",
+          "problem": 1,
+          "why": "Ein Zeichen für Handel oder Katzenvermehrung."
+        },
+        {
+          "text": "Die verkaufende Person fragt nach deinem Zuhause und anderen Haustieren",
+          "problem": 0,
+          "why": "Ein gutes Zeichen: Es ist ihr wichtig, wohin das Kätzchen kommt."
+        }
+      ],
+      "why": "Lern das Kätzchen mit seiner Mutter dort kennen, wo es geboren wurde, prüf sein Alter, und zahl nie, bevor du es gesehen hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "spot",
+      "q": "Tipp alles in diesem Zimmer an, was einem Kätzchen schaden könnte.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Vase mit Lilien",
+          "problem": 1,
+          "why": "Jeder Teil einer Lilie, sogar Pollen und Vasenwasser, ist hochgiftig für Katzen.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Kratzbaum",
+          "problem": 0,
+          "why": "Genau das, was es braucht.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Offenes Fenster im Obergeschoss",
+          "problem": 1,
+          "why": "Kätzchen können hinausfallen oder sich durchquetschen. Halt Fenster geschlossen oder sichere sie mit einem Netz.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Haargummis auf dem Boden",
+          "problem": 1,
+          "why": "Schnur und Haargummis können verschluckt werden und einen Darmverschluss verursachen.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Pappkarton",
+          "problem": 0,
+          "why": "Ein gutes Versteck.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Ladekabel vom Handy",
+          "problem": 1,
+          "why": "Kätzchen kauen vielleicht an Kabeln. Räum sie weg.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Wassernapf",
+          "problem": 0,
+          "why": "Frisches Wasser, weg vom Klo.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Paracetamol auf dem Tisch",
+          "problem": 1,
+          "why": "Paracetamol ist sehr giftig für Katzen.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Lilien, offene Fenster, Schnur, Kabel und Medikamente für Menschen sind die großen Risiken. Kartons und Kratzbäume machen ein Zuhause sicher und spannend.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "Es ist der erste Abend. Bring das Abendritual in die richtige Reihenfolge.",
+      "items": [
+        "Eine Spielrunde mit der Katzenangel",
+        "Das Kätzchen das Spielzeug fangen lassen",
+        "Eine Mahlzeit",
+        "Es putzt sich und schläft dann ein"
+      ],
+      "why": "Jagen, fangen, fressen, putzen, schlafen: Ein Kätzchen, das gespielt und gefressen hat, schläft eher durch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "q": "Tipp alles in dieser Küche an, was ein Kätzchen vergiften könnte.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Lilien in einer Vase",
+          "problem": 1,
+          "why": "Hochgiftig für Katzen, sogar die Pollen.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Katzengras",
+          "problem": 0,
+          "why": "Unbedenklich zum Knabbern.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Zwiebeln und Knoblauch",
+          "problem": 1,
+          "why": "Giftig für Katzen, roh oder gekocht.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Paracetamol",
+          "problem": 1,
+          "why": "Sehr giftig für Katzen.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Gekochtes Hähnchen, ungewürzt",
+          "problem": 0,
+          "why": "In Ordnung als kleiner Leckerbissen, ohne Knochen, Haut oder Gewürze.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Spot-on gegen Flöhe für Hunde",
+          "problem": 1,
+          "why": "Produkte mit Permethrin können Katzen töten.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Napf mit frischem Wasser",
+          "problem": 0,
+          "why": "Alles, was ein Kätzchen trinken muss.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Glas Kuhmilch",
+          "problem": 1,
+          "why": "Viele Katzen vertragen keine Laktose: Sie kann ihnen auf den Magen schlagen.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Halt Lilien, Zwiebeln, Medikamente für Menschen und Hundeprodukte von einem Kätzchen fern. Wenn es etwas davon frisst oder ableckt, ruf sofort in einer Tierarztpraxis an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "sort",
+      "q": "Wo sollte das Katzenklo stehen?",
+      "bins": [
+        "Guter Platz",
+        "Schlechter Platz"
+      ],
+      "items": [
+        {
+          "text": "Eine ruhige Ecke im Rückzugsraum",
+          "bin": 0
+        },
+        {
+          "text": "Direkt neben dem Futternapf",
+          "bin": 1
+        },
+        {
+          "text": "Ein belebter Flur an der Haustür",
+          "bin": 1
+        },
+        {
+          "text": "Neben einer lauten Waschmaschine",
+          "bin": 1
+        },
+        {
+          "text": "Ein zweites Klo auf einem anderen Stockwerk",
+          "bin": 0
+        }
+      ],
+      "why": "Ruhig, ungestört, weg von Futter und Wasser, und mehr als eins. Ein Klo an einem lauten oder belebten Ort wird vielleicht gemieden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Gutes Spiel oder nicht zu empfehlen?",
+      "bins": [
+        "Gutes Spiel",
+        "Nicht zu empfehlen"
+      ],
+      "items": [
+        {
+          "text": "Eine Katzenangel, die sich wie eine Maus bewegt",
+          "bin": 0
+        },
+        {
+          "text": "Mit den Fingern unter einer Decke wackeln",
+          "bin": 1
+        },
+        {
+          "text": "Es am Ende das Spielzeug fangen lassen",
+          "bin": 0
+        },
+        {
+          "text": "Ein Laserpunkt, bei dem es nichts zu fangen gibt",
+          "bin": 1
+        },
+        {
+          "text": "Schnur zum Alleinspielen liegen lassen",
+          "bin": 1
+        },
+        {
+          "text": "Kurze Spiele mehrmals am Tag",
+          "bin": 0
+        }
+      ],
+      "why": "Katzenangel, kurze Spiele und am Ende ein Fang. Lass Hände, Laser und lose Schnur aus dem Spiel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Was sagt dir das Kätzchen?",
+      "opts": [
+        "Entspannt",
+        "Unwohl: Gib ihm Raum"
+      ],
+      "items": [
+        {
+          "mood": "slowblink",
+          "text": "Schaut dich an und blinzelt langsam",
+          "answer": 0
+        },
+        {
+          "mood": "earsflat",
+          "text": "Ohren angelegt, tief geduckt",
+          "answer": 1
+        },
+        {
+          "mood": "content",
+          "text": "Trabt mit erhobenem Schwanz zu dir",
+          "answer": 0
+        },
+        {
+          "mood": "hiss",
+          "text": "Faucht mit offenem Maul",
+          "answer": 1
+        },
+        {
+          "mood": "sideways",
+          "text": "Die Ohren drehen sich zur Seite, während du es streichelst",
+          "answer": 1
+        }
+      ],
+      "why": "Langsames Blinzeln und ein erhobener Schwanz sind freundlich. Angelegte oder zur Seite gedrehte Ohren, Ducken und Fauchen heißen alle: Gib mir Raum.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "order",
+      "q": "Du machst dein Kätzchen mit dem Familienhund bekannt. Bring die Schritte in die richtige Reihenfolge.",
+      "items": [
+        "Kätzchen und Hund in getrennten Räumen",
+        "Decken tauschen, damit sie den Geruch des anderen kennenlernen",
+        "Kurze Treffen durch ein Gitter, der Hund an der Leine",
+        "Längere Zeit unter Aufsicht, mit einem erhöhten Fluchtweg für das Kätzchen"
+      ],
+      "why": "Langsam und unter Aufsicht, im Tempo des Kätzchens. Bei manchen Katzen und Hunden dauert es Wochen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tipp jedes Zeichen an, das heißt: Jetzt in der Tierarztpraxis anrufen.",
+      "items": [
+        {
+          "text": "Bekommt schlecht Luft",
+          "problem": 1,
+          "why": "Ruf sofort an, Tag und Nacht."
+        },
+        {
+          "text": "Bricht zusammen",
+          "problem": 1,
+          "why": "Ruf sofort an, Tag und Nacht."
+        },
+        {
+          "text": "Presst im Katzenklo, aber es kommt nichts",
+          "problem": 1,
+          "why": "Das kann ein Notfall sein."
+        },
+        {
+          "text": "Hat Lilienpollen aus dem Fell geleckt",
+          "problem": 1,
+          "why": "Ruf an, bevor Anzeichen auftreten."
+        },
+        {
+          "text": "Frisst, trinkt und benutzt das Klo wie immer",
+          "problem": 0,
+          "why": "Wenn du weißt, was normal ist, erkennst du eine Veränderung."
+        },
+        {
+          "text": "Schläft nach dem Spielen lange",
+          "problem": 0,
+          "why": "Normal für ein Kätzchen."
+        }
+      ],
+      "why": "Atemnot, Zusammenbruch, Pressen ohne Ergebnis und eine mögliche Vergiftung brauchen alle sofort eine Tierarztpraxis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "Du kannst deine Katze nicht mehr behalten. Welche Wege sind verantwortungsvoll?",
+      "bins": [
+        "Verantwortungsvoll",
+        "Nicht verantwortungsvoll"
+      ],
+      "items": [
+        {
+          "text": "Die Zucht kontaktieren",
+          "bin": 0
+        },
+        {
+          "text": "Einen Tierschutzverein kontaktieren",
+          "bin": 0
+        },
+        {
+          "text": "Sie der ersten Person geben, die sich auf eine Anzeige meldet",
+          "bin": 1
+        },
+        {
+          "text": "Sie rauslassen und hoffen, dass jemand sie aufnimmt",
+          "bin": 1
+        }
+      ],
+      "why": "Zucht oder Tierschutzverein prüfen das nächste Zuhause. Setz eine Katze nie aus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
