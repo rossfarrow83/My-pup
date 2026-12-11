@@ -845,3 +845,22 @@ test('partners: invite info works signed out; database refusals become friendly 
     isFriendly(r, code);
   }
 });
+
+test('store readiness: the demo sign-in token hash, and the AI helper consent kind', async () => {
+  const client = mockClient({ user: null });
+  const { cloud } = load({ client });
+  isFriendly(await cloud.signInWithTokenHash('', 'magiclink'), 'invalid_code');
+  isFriendly(await cloud.signInWithTokenHash('abc def<script>', 'magiclink'), 'invalid_code');
+  isFriendly(await cloud.signInWithTokenHash('hashed-token-123', 'email_change'), 'invalid_code');
+  assert.equal(client.calls.length, 0, 'nothing is sent for a bad token or type');
+  const r = await cloud.signInWithTokenHash('hashed-token-123', 'magiclink');
+  assert.equal(r.ok, true);
+  assert.equal(r.user.email, ALICE.email);
+  assert.deepEqual(copy(client.calls[0]), { auth: 'verifyOtp', a: { token_hash: 'hashed-token-123', type: 'magiclink' } });
+
+  const signedIn = mockClient({ user: ALICE });
+  const b = load({ client: signedIn });
+  assert.equal((await b.cloud.recordConsent('ai_helper', true, 'I agree that my questions go to Anthropic.')).ok, true);
+  const ins = signedIn.calls.find((c) => c.table === 'consents');
+  assert.deepEqual(copy(ins.ops[0][1]), { user_id: ALICE.id, kind: 'ai_helper', granted: true, wording: 'I agree that my questions go to Anthropic.' });
+});

@@ -389,6 +389,17 @@
     return { ok: true, user: summary(currentUser) };
   });
 
+  // Signs in with a one-time token hash from our own server instead of an email: used only for the App Review demo
+  // account (features/store/review.js, reviewerDemo flag; worker/email /review/sign-in). type: "magiclink" or "signup".
+  var signInWithTokenHash = guarded(async function (tokenHash, type) {
+    var th = String(tokenHash == null ? "" : tokenHash);
+    if (!/^[A-Za-z0-9_-]{10,200}$/.test(th) || (type !== "magiclink" && type !== "signup")) return fail("invalid_code");
+    var res = await client.auth.verifyOtp({ token_hash: th, type: type });
+    if (res && res.error) { var c = classify(res.error); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
+    if (res && res.data && res.data.user) setUser(res.data.user, "SIGNED_IN");
+    return { ok: true, user: summary(currentUser) };
+  });
+
   // Signs out on this device only. Uploads any waiting progress first. Progress on the device is kept.
   var signOut = guarded(async function () {
     if (pending) await flushPush();
@@ -429,7 +440,7 @@
   // kind: "marketing", "terms" or "privacy". wording: the exact sentence the person agreed to.
   // To withdraw consent, record the same kind again with granted = false.
   var recordConsent = guarded(async function (kind, granted, wording) {
-    if (["marketing", "terms", "privacy"].indexOf(kind) < 0 || typeof granted !== "boolean") return fail("invalid_input");
+    if (["marketing", "terms", "privacy", "ai_helper"].indexOf(kind) < 0 || typeof granted !== "boolean") return fail("invalid_input");
     var text = clip(wording, 2000);
     if (!text) return fail("invalid_input");
     var res = await client.from("consents").insert({ user_id: currentUser.id, kind: kind, granted: granted, wording: text });
@@ -1130,6 +1141,7 @@
     init: init,
     signIn: signIn,
     verifyCode: verifyCode,
+    signInWithTokenHash: signInWithTokenHash,
     signOut: signOut,
     user: user,
     onChange: onChange,
