@@ -1,0 +1,124 @@
+{
+  "type": "insurer",
+  "version": 1,
+  "about": "Neutral guidance on pet insurance, shown before any partner offer (features/insurer.js, behind the insurer flag). General information, not advice: no insurer is named here. Needs review by someone qualified (see docs/insurer-handoff.md).",
+  "items": [
+    {
+      "id": "cover-accident",
+      "kind": "cover",
+      "title": "Accident-only",
+      "text": "Pays towards vet treatment after an accident or injury, such as a broken leg or a swallowed sock. It does not cover illness. Usually the cheapest kind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-time-limited",
+      "kind": "cover",
+      "title": "Time-limited",
+      "text": "Covers each illness or injury for a set time, often 12 months from when it starts, up to a limit. After that, the same condition is not covered again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-max-benefit",
+      "kind": "cover",
+      "title": "Maximum benefit",
+      "text": "Pays up to a set amount for each condition, with no time limit. Once that amount is used up, the condition is not covered any more.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cover-lifetime",
+      "kind": "cover",
+      "title": "Lifetime",
+      "text": "Pays up to a limit every year, and starts again each year you renew, so a long-term condition can stay covered as long as you keep the policy without a break. Usually the most expensive.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-limit",
+      "kind": "check",
+      "title": "The vet fee limit",
+      "text": "Is the limit per condition or per year, and is it enough for vet costs where you live? Complex treatment can cost thousands.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-excess",
+      "kind": "check",
+      "title": "Excess and co-payment",
+      "text": "The excess is what you pay towards each claim. Some policies also make you pay a share of every bill (co-payment), often once your dog is older.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-pre-existing",
+      "kind": "check",
+      "title": "Pre-existing conditions",
+      "text": "Problems that showed signs before the policy started are usually not covered. Ask how the insurer decides this.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-waiting",
+      "kind": "check",
+      "title": "Waiting periods",
+      "text": "Illness cover often starts only after a waiting period, commonly around 14 days. Accidents may be covered sooner.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-exclusions",
+      "kind": "check",
+      "title": "What is left out",
+      "text": "Routine care such as vaccinations, flea and worm treatment and neutering is usually excluded. Check dental care, behaviour treatment and conditions common in your breed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-renewal",
+      "kind": "check",
+      "title": "The price at renewal",
+      "text": "Prices usually rise as a dog gets older, and after claims. Ask how the price is worked out at renewal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-liability",
+      "kind": "check",
+      "title": "Third-party liability",
+      "text": "Whether the policy pays if your dog injures someone or damages property. Some home insurance policies include this; check yours.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-switching",
+      "kind": "check",
+      "title": "Switching later",
+      "text": "A new policy will usually not cover conditions your dog already has, so switching insurer later can leave gaps.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check-register",
+      "kind": "check",
+      "title": "Who you are buying from",
+      "text": "In the UK, check the insurer or broker on the Financial Conduct Authority register, and read the policy summary (the IPID) before you buy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

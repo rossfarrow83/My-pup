@@ -41,7 +41,8 @@ const bearer = (req: Request) => { const h = req.headers.get("Authorization") ||
 export const fill = (text: string, vars: Record<string, string>) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 /** The exact consent sentence for this insurer: what the app shows, and the only wording accepted. */
 export const consentWording = (insurerName: string) => fill(S["insurer.consent_wording"], { insurer: insurerName });
-export const withdrawWording = (insurerName: string) => fill(S["insurer.withdraw_wording"], { insurer: insurerName });
+/** Recorded with a withdrawal. Not shown to anyone, so it lives here rather than in the app's wording files. */
+export const withdrawWording = (insurerName: string) => `I withdraw my consent for Trial Run to share my details with ${insurerName}.`;
 
 /* ---------- Small helpers ---------- */
 const enc = new TextEncoder();

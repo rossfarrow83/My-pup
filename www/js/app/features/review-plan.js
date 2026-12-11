@@ -229,6 +229,7 @@ function defaultPlace(u) {
     case "trial-events": return { area: "play", roles: ["behaviourist"] };
     case "live-schedule": return { area: "sleep", roles: ["behaviourist"] };
     case "local": return { area: "local", roles: ["linkTypes", "formats", "reasons"].includes(k) ? ["native"] : ["vet"] };
+    case "insurer": return { area: "law", roles: ["legal"] }; /* pet insurance guidance (insurer flag): FCA and ASA wording */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
     default: return { area: "other", roles: AREA_ROLES.other };
   }

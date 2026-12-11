@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Partner insurers shown after the neutral pet insurance guide (features/insurer.js, insurer flag). Ships EMPTY. Add one only with a signed agreement, after the legal review in docs/insurer-handoff.md, with the same id as its row in partners_insurers. Fields: id, name, fca_frn, places (app place ids, e.g. [\"eng\", \"sco\", \"wal\", \"ni\"]), and certificate_wording only if the insurer has confirmed in writing that the certificate changes its prices.",
+  "insurers": []
+}

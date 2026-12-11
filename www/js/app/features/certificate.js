@@ -1,5 +1,6 @@
 /* Your prepared buyer record (the Pass screen) and the handover checklist. */
 import { money } from "../core/format.js";
+import { flag } from "../core/flags.js";
 import { t } from "../core/i18n.js";
 import { onInput, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -34,7 +35,7 @@ export function vPass() {
       <p><b id="cert-name">${esc(S.name || t("certificate.your_name"))}</b> ${t("certificate.passed_the_knowledge_test_on", { date })}</p>
       <dl><dt>${t("certificate.breed_studied")}</dt><dd>${b ? esc(b.name) : t("certificate.not_chosen")}</dd><dt>${t("certificate.theory_questions")}</dt><dd>${mc.status === "done" ? t("certificate.of", { score: mc.score, total: mc.total }) : t("certificate.not_taken")}</dd><dt>${t("certificate.spot_the_hazards")}</dt><dd>${hz.status === "done" ? t("certificate.of_6_found", { length: hz.found.length }) : t("certificate.not_taken")}</dd><dt>${t("certificate.reading_your_dog")}</dt><dd>${rd.status === "done" ? t("certificate.of_2", { score: rd.score, RD_MAX }) : t("certificate.not_taken")}</dd><dt>${t("certificate.lessons_completed")}</dt><dd>${t("certificate.of_12", { v1: lessonsDone() })}</dd><dt>${t("certificate.puppy_trial")}</dt><dd>${tt.status === "done" ? t("certificate.needs_met_of_waking_hours", { care, spent: money(spent), v1: isLive(tt) ? t("certificate.live_trial_over_real_days", { days: tt.live.days, length: tt.live.moments.filter((x) => x.st === "done").length, length2: tt.live.moments.filter((x) => x.st !== "due").length }) : "" }) : t("certificate.not_finished")}</dd>${shared() ? `<dt>${t("certificate.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("certificate.handover_steps")}</dt><dd>${t("certificate.of_ticked", { ticks, length: allSteps.length })}</dd><dt>${t("certificate.check_code")}</dt><dd>${ready ? S.code : t("certificate.issued_when_you_pass")}</dd></dl>
       <p class="small">${t("certificate.this_records_knowledge_and_completed")}</p></div>
-    ${ready ? `<button class="btn" data-act="copy">${t("certificate.copy_a_message_for_a")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}${stepsCard}`;
+    ${ready ? `<button class="btn" data-act="copy">${t("certificate.copy_a_message_for_a")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}${ready && flag("insurer") ? `<button class="btn ghost" data-act="insopen" id="ins-cert">${t("insurer.cert_button")}</button>` : ""}${stepsCard}`;
 }
 registerClick((d) => d.jstep, (d, b, e) => {
   S.jsteps[d.jstep] = !S.jsteps[d.jstep]; save(); return render();

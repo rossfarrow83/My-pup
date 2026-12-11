@@ -110,8 +110,10 @@ import * as catsCert from "./features/cats/cert.js"; M.catsCert = catsCert;
 /* moderation and admin */
 
 /* insurer hand-off */
+import * as insurer from "./features/insurer.js"; M.insurer = insurer;
 
 /* emails */
+import * as emails from "./features/emails.js"; M.emails = emails;
 
 /* accessibility */
 

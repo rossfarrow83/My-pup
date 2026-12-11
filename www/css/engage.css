@@ -1,0 +1,15 @@
+/* Insurer hand-off and emails (behind the insurer and emails flags): the pet insurance guide, the clearly labelled
+   partner offer, consent tick boxes and the email cards in Me. */
+.eng-tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; margin: 8px 0; }
+.eng-tick input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }
+.ins h2 { font-size: 20px; margin: 0; }
+.ins-dl { margin: 0; display: grid; gap: 4px; }
+.ins-dl dt { font-weight: 700; margin-top: 6px; }
+.ins-dl dd { margin: 0; }
+.ins-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.ins-offer { border: 2px solid var(--ink); gap: 8px; }
+/* The paid-partnership label: first thing in the card, full width, never subtle (ASA CAP Code 2.1). */
+.ins-paid { margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: var(--surface); font-weight: 700; }
+.ins-field { display: grid; gap: 4px; }
+.ins-field input { width: 100%; }
+.em-invite { display: grid; gap: 6px; margin-top: 8px; }
