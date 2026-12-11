@@ -52,7 +52,7 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .alert:focus, .ok:focus { outline: 3px solid var(--sun); outline-offset: 2px; }
 .alert ul { margin: 6px 0 0; padding-left: 20px; }
 .alert a { color: var(--ink); font-weight: 700; }
-.ok a { color: var(--ink); }   /* green on soft green is 4.46:1 (1.4.3) */
+.ok a:not(.btn) { color: var(--ink); }   /* green on soft green is 4.46:1 (1.4.3) */
 .draft { background: var(--sun); color: #17201B; border: 2px solid #17201B; border-radius: 12px; padding: 12px 14px; font-weight: 700; }
 .draft > span { display: block; font-weight: 400; font-size: 14px; margin-top: 2px; }
 /* Forms */

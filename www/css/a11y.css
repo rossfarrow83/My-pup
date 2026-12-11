@@ -21,3 +21,5 @@
 .stop.end { min-height: 150px; }
 .stop-btn { position: relative; inset: auto; min-height: 84px; margin: 4px 0; }
 .stop.end .stop-btn { min-height: 142px; }
+/* Review mode's "In review" label is drawn on a pale yellow, so its text stays dark in dark mode too (1.4.3). */
+.rv-in_review .rv-st { color: #17201B; }
