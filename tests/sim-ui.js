@@ -40,8 +40,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         requestPermissions: async () => ({ display: 'granted' }), checkPermissions: async () => ({ display: 'granted' }), getPending: async () => ({ notifications: window.__sched.flatMap((o) => o.notifications).filter((n) => !window.__cancel.some((c) => c.notifications.some((x) => x.id === n.id))) }),
         cancel: async (o) => { window.__cancel.push(o); }, schedule: async (o) => { window.__sched.push(o); return {}; }, addListener: () => ({ remove() {} }) } } }; });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
-    await ctx.addInitScript(() => { let real; window.__ev = [];
-      Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => { window.__ev.push([n, p || {}]); }; } }); });
+    /* Telemetry events are kept across reloads (sessionStorage), so an event before a reload still counts. */
+    await ctx.addInitScript(() => { let real; window.__ev = JSON.parse(sessionStorage.getItem('__ev') || '[]');
+      Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => { window.__ev.push([n, p || {}]); try { sessionStorage.setItem('__ev', JSON.stringify(window.__ev)); } catch (e) { /* full */ } }; } }); });
     await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
     const p = await ctx.newPage(); require('./lib/ready')(p);
     p.log = [];
@@ -53,10 +54,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name + '.png') });
   const clock = (p) => p.locator('#sim-clock').innerText();
   const line = (p) => p.locator('#sim-line').innerText();
-  const startDay = async (p, minutes = '0') => { await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await p.click(`[data-sim-session="${minutes}"]`); await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]'); };
+  /* Page time can be held still (Playwright's clock): the simulation then moves only when the test runs the clock, so
+     what is on the action bar is the same on every run, however busy the machine. Without this, a step that waits
+     for real time can find the puppy asleep or busy, and "Take outside" gone from the bar. */
+  const freeze = async (p) => { if (!p.clockOn) { await p.clock.install(); p.clockOn = true; } await p.clock.pauseAt(await p.evaluate(() => Date.now() + 10)); p.frozen = true; };
+  const thaw = async (p) => { await p.clock.resume(); p.frozen = false; };
+  const wait = (p, ms) => (p.frozen ? p.clock.runFor(ms) : p.waitForTimeout(ms));
+  /* Starts key day 1 at 07:00 with time held still from before the session starts (paused: the sim's own pause on,
+     so the day stays at 07:00 until the test carries on), then lets page time run again. */
+  const startDay = async (p, minutes = '0', { paused = false } = {}) => {
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+    await freeze(p);
+    await p.click(`[data-sim-session="${minutes}"]`); await wait(p, 50);
+    await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]');
+    if (paused) { await p.click('[data-sim="pause"]'); await wait(p, 50); }
+    await thaw(p);
+  };
   /* A decision card can come up at any minute: answer it with its first option (two steps: pick, then Choose this). */
-  const clearCard = async (p) => { for (let i = 0; i < 3 && await p.locator('#sim-card').count(); i++) { if (!(await p.locator('[data-sim="choose"]').count())) await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('[data-sim="choose"]'); await p.waitForTimeout(150); } };
-  const act = async (p, a) => { await clearCard(p); await p.click(`[data-sim-act="${a}"]`); await p.waitForTimeout(120); };
+  const clearCard = async (p) => { for (let i = 0; i < 3 && await p.locator('#sim-card').count(); i++) { if (!(await p.locator('[data-sim="choose"]').count())) await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('[data-sim="choose"]'); await wait(p, 150); } };
+  const act = async (p, a) => { await clearCard(p); await p.click(`[data-sim-act="${a}"]`); await wait(p, 120); };
   const noErrors = (p, where) => check(p.log.length === 0, 'no console errors or warnings: ' + where, p.log.slice(0, 5));
 
   /* ---------- 1. With the flag off, the old trial is there and nothing of the simulation is ---------- */
@@ -88,16 +104,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForSelector('#sim-session');
     check(await clock(p) === '07:00', 'key day 1 starts at 07:00, paused until the session question is answered');
     await shot(p, '02-how-long');
-    await p.click('[data-sim-session="0"]');
+    /* Page time held still from here until the sim's own pause is on: the clock runs exactly 2.3 s. */
+    await freeze(p);
+    await p.click('[data-sim-session="0"]'); await wait(p, 50);
     await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]');
-    const t0 = await clock(p); await p.waitForTimeout(2300);
+    const t0 = await clock(p); await wait(p, 2300);
     check(await clock(p) !== t0, 'the clock runs once a session starts', [t0, await clock(p)]);
     await act(p, 'takeOut');
     check(/garden/i.test(await line(p)), 'Take outside: the change line says what happened', await line(p));
-    await p.waitForTimeout(200);
+    await wait(p, 200);
     await shot(p, '03-play-garden');
+    /* Run the held clock on until the day's first decision card (the same minute on every run) and answer it. */
+    for (let i = 0; i < 240 && !(await p.locator('#sim-card').count()); i++) await wait(p, 500);
+    check(await p.locator('#sim-card').count() === 1, 'a decision card comes up during the day', await p.evaluate(() => TR.sim().s.t));
+    if (await p.locator('#sim-card').count()) { await p.locator('#sim-card [data-sim-opt]').first().click(); await shot(p, '05b-decision-card'); await clearCard(p); }
+    /* Run on (held clock) until the everyday buttons are back: the answer, a toilet moment or a game can take them off for a while. */
+    for (let i = 0; i < 240 && !(await p.locator('#sim-bar [data-sim-act="feed"]').count()); i++) { await clearCard(p); await wait(p, 500); }
     /* Feed, then undo it within 5 seconds (paused, so the bar does not change under the pointer between the two). */
-    await clearCard(p); await p.click('[data-sim="pause"]');
+    await clearCard(p); await p.click('[data-sim="pause"]'); await wait(p, 50);
+    await thaw(p);
     await act(p, 'feed');
     const fedLine = await line(p);
     check(/Fed|meal|food/i.test(fedLine), 'Feed: what changed and why', fedLine);
@@ -105,8 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await act(p, 'undo');
     check(/Undone/.test(await line(p)), 'Undo puts the feed back', await line(p));
     await act(p, 'feed');
-    await p.click('[data-sim="pause"]');
-    /* What is it doing? and the puppy log. */
+    /* What is it doing? and the puppy log (still paused, so the puppy stays where it is). */
     await p.click('[data-sim="what"]'); await p.waitForTimeout(150);
     const what = await p.locator('#sim-what').innerText().catch(() => '');
     check(what.includes(NAME), '"What is it doing?" describes the puppy in words', what);
@@ -116,10 +140,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await act(p, 'more');
     check(await p.locator('#sim-menu').count() === 1, 'More opens the grouped menu');
     await shot(p, '04-more-menu');
-    await p.click('[data-sim-act="carry:living"]'); await p.waitForTimeout(150);
-    check(await p.evaluate(() => TR.sim().getView().puppy.room) === 'living', 'Carry to the living room moves the puppy');
+    const to = (await p.evaluate(() => TR.sim().getView().puppy.room)) === 'living' ? 'kitchen' : 'living';
+    await p.click(`[data-sim-act="carry:${to}"]`); await p.waitForTimeout(150);
+    check(await p.evaluate(() => TR.sim().getView().puppy.room) === to, 'Carry to another room moves the puppy', to);
     /* Pause: the clock stops; reload resumes at exactly the same minute. */
-    await p.click('[data-sim="pause"]'); await p.waitForTimeout(150);
+    const togglePause = () => p.evaluate(() => document.querySelector('[data-sim="pause"]').click());   /* the More menu may cover the button */
+    await togglePause(); await p.waitForTimeout(400); await clearCard(p);
+    if (!(await p.evaluate(() => TR.simS().paused))) await togglePause();
+    await p.waitForTimeout(150);
     const pausedAt = await clock(p), tPaused = await p.evaluate(() => TR.sim().s.t);
     await p.waitForTimeout(1600);
     check(await clock(p) === pausedAt, 'pause stops the clock', [pausedAt, await clock(p)]);
@@ -127,10 +155,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForTimeout(2100);
     await p.reload(); await p.waitForSelector('#sim-clock');
     check(await p.evaluate(() => TR.sim().s.t) === tPaused, 'after a reload the day resumes at the same minute', [tPaused, await p.evaluate(() => TR.sim().s.t)]);
-    await p.click('[data-sim="pause"]');
-    if (await p.locator('#sim-card').count()) { await p.locator('#sim-card [data-sim-opt]').first().click(); await shot(p, '05b-decision-card'); }
-    /* A few presses of Yes! and Reward with nothing to mark do no harm. */
+    /* A few presses of Yes! and Reward with nothing to mark do no harm (still paused: the bar stays as it is). */
     await act(p, 'mark'); await act(p, 'reward');
+    await p.click('[data-sim="pause"]');
+    if (await p.locator('#sim-card').count()) await clearCard(p);
     /* End the day on the plan: the debrief. */
     await p.click('[data-sim="endDay"]');
     await p.waitForSelector('.sim-tl-list');
@@ -197,8 +225,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* ---------- 3. The same with gestures ---------- */
   {
     const { ctx, p } = await mk();
-    await startDay(p);
-    await p.click('[data-sim="pause"]');
+    /* Paused from 07:00 (the same start on every run); gestures work on the paused room. */
+    await startDay(p, '0', { paused: true });
     const box = async (sel) => { const r = await p.locator(sel).first().boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
     /* A single tap describes the puppy; a double tap pats it. */
     let a = await box('#sim-pup');
@@ -263,8 +291,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* ---------- 4. Body-language signals for given states, and the practice room ---------- */
   {
     const { ctx, p } = await mk();
-    await startDay(p);
-    await p.click('[data-sim="pause"]');
+    await startDay(p, '0', { paused: true });
     const states = [
       ['high stress', (s) => { s.needs.stress = 90; }, /tailTucked|whaleEye|lipLick|crouchEarsBack|stiffen|yawnNotTired|headTurn|bodyTurn|pawLift/],
       ['full bladder', (s) => { s.needs.bladder = 97; s.needs.stress = 0; }, /circling|noseDown|restless|atDoor/]
@@ -315,7 +342,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* ---------- 6. 320px wide, accessibility basics, keyboard ---------- */
   {
     const { ctx, p } = await mk({ viewport: { width: 320, height: 640 } });
-    await startDay(p);
+    await startDay(p, '0', { paused: true });
     check(await p.evaluate(() => document.scrollingElement.scrollWidth <= 320), '320px: nothing runs off the side');
     const small = await p.$$eval('#sim-bar button, .sim-status button, .sim-rooms button', (bs) => bs.filter((b) => b.offsetParent && (b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 40)).map((b) => b.textContent.trim() || b.getAttribute('aria-label')));
     check(small.length === 0, '320px: tap targets at least 40px', small);
@@ -331,7 +358,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.focus('#sim-pup');
     await p.keyboard.press('o'); await p.waitForTimeout(150);
     check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'takeOut')), 'keyboard: O takes the puppy out');
-    await p.click('[data-sim="pause"]'); await act(p, 'feed'); await p.focus('#sim-pup');
+    await act(p, 'feed'); await p.focus('#sim-pup');
     await p.keyboard.press('Control+z'); await p.waitForTimeout(150);
     check(/Undone/.test(await line(p)), 'keyboard: Ctrl+Z undoes');
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
