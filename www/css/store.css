@@ -1,0 +1,10 @@
+/* Store readiness (features/store/*): the AI helper consent card and "Report this answer". */
+.ai-consent ul { margin: 6px 0 10px; padding-left: 20px; }
+.ai-consent li { margin: 4px 0; }
+.ai-consent .btn { margin: 6px 8px 6px 0; }
+.ai-report { margin-top: 6px; }
+.ai-report-form { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 6px 0 0; }
+.ai-report-form legend { font-weight: 700; padding: 0 4px; }
+.ai-report-form textarea { width: 100%; box-sizing: border-box; }
+.ai-report-form .row { flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ai-report-msg:empty { display: none; }
