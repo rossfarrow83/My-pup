@@ -1,7 +1,7 @@
 /* Six skills, each bronze, silver and gold from lessons, games, the trial and right answers. */
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
-import { SKILL_SOURCES, onBoot, registerSkillSource } from "../core/registry.js";
+import { SKILL_EXTRA, SKILL_SOURCES, onBoot, registerSkillSource } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { esc } from "../core/ui.js";
 import { qRight } from "./learn/review.js";
@@ -28,17 +28,24 @@ ev("sleep", { "lesson-5": () => !!S.learn.done[5], "night-calm": () => S.best.ni
 ev("play", { "lesson-8": () => !!S.learn.done[8], "lesson-10": () => !!S.learn.done[10], "sit-2": () => S.best.sit >= 2, "walk-5": () => S.best.walk >= 5, "play-questions": () => qRight("play") >= 3 });
 ev("health", { "lesson-7": () => !!S.learn.done[7], "lesson-9": () => !!S.learn.done[9], "lesson-11": () => !!S.learn.done[11], "hazards-passed": () => !!S.test.hz.passed, "reading-passed": () => !!S.test.rd.passed, "health-questions": () => qRight("health") >= 4 });
 ev("law", { "lesson-3": () => !!S.learn.done[3], "lesson-4": () => !!S.learn.done[4], "advert-all": () => !!S.ad.best, "theory-passed": () => !!S.test.mc.passed, "law-questions": () => qRight("law") >= 4 });
-/* Built once everything has registered: each skill's evidence, in content order, as [label, done]. */
+/* Built once everything has registered: each skill's evidence, in content order, as [label, done]; then evidence
+   other modules add with their own words (registerSkillSource opts.label), which may replace content items. */
 onBoot(() => {
   for (const x of SKILL_WORDS) {
-    const src = SKILL_SOURCES[x.id] || {}, items = x.evidence.filter((e) => src[e.id]);
-    SKILLS.push({ id: x.id, ev: () => items.map((e) => [e.label, src[e.id]()]) });
+    const src = SKILL_SOURCES[x.id] || {}, extra = SKILL_EXTRA[x.id] || {};
+    const gone = new Set(Object.values(extra).flatMap((o) => o.replaces || []));
+    const items = x.evidence.filter((e) => src[e.id] && !gone.has(e.id)).map((e) => [() => e.label, src[e.id]]);
+    for (const [id, o] of Object.entries(extra)) if (o.label && src[id]) items.push([o.label, src[id]]);
+    SKILLS.push({ id: x.id, replaced: gone.size > 0, ev: () => items.map(([label, fn]) => [label(), !!fn()]) });
   }
 }, 5);
 export function skillEv(sk) { return SKILLS.find((x) => x.id === sk).ev(); }
+/* When evidence was replaced (the simulation, sim2), a level already reached (S.skillLv, kept by progress.js) is never
+   lost: someone who earned silver with the old trial's evidence keeps silver. */
 export function skillLevel(sk) {
   const ev = skillEv(sk), n = ev.length, k = ev.filter((x) => x[1]).length;
-  return k >= n ? 3 : k >= Math.ceil((2 * n) / 3) ? 2 : k >= Math.ceil(n / 3) ? 1 : 0;
+  const lv = k >= n ? 3 : k >= Math.ceil((2 * n) / 3) ? 2 : k >= Math.ceil(n / 3) ? 1 : 0;
+  return SKILLS.find((x) => x.id === sk).replaced ? Math.max(lv, (S.skillLv && S.skillLv[sk]) || 0) : lv;
 }
 export function skillNeed(sk, lv) { const n = skillEv(sk).length; return [0, Math.ceil(n / 3), Math.ceil((2 * n) / 3), n][lv]; }
 export const medal = (lv, big) => `<span class="medal l${lv} ${big ? "big" : ""}" aria-hidden="true">${["–", "B", "S", "G"][lv]}</span>`;

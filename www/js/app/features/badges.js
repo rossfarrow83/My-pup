@@ -12,7 +12,8 @@ import { stopsDone } from "./road.js";
 import { skillLevel } from "./skills.js";
 
 /* Badges in shelf order (content/en/badges.json), each with the rule registered for its id. Other features add
-   theirs with registerBadge(id, { ok, shown }) from their own module, plus an entry in badges.json. */
+   theirs with registerBadge(id, { ok, shown }) from their own module, plus an entry in badges.json (or with
+   title() and description() in the rule for wording kept in their own strings file). */
 const rule = (id, ok, shown) => registerBadge(id, shown ? { ok, shown } : { ok });
 rule("firstwee", () => !!S.onboard.wee || S.best.toilets > 0);
 rule("nightshift", () => !!S.best.nightLive);
@@ -35,6 +36,11 @@ onContent("badges", (c) => { BADGE_WORDS = c.items; });
 export const BADGES = [];
 onBoot(() => {
   for (const x of BADGE_WORDS) { const r = BADGE_RULES[x.id]; if (!r) continue; const b = { id: x.id, t: x.title, d: x.description, ok: r.ok }; if (r.shown) b.shown = r.shown; BADGES.push(b); }
+  /* Badges that bring their own words (registerBadge(id, { ok, title, description })), after the others. */
+  for (const [id, r] of Object.entries(BADGE_RULES)) {
+    if (!r.title || BADGE_WORDS.some((x) => x.id === id)) continue;
+    const b = { id, t: r.title(), d: r.description(), ok: r.ok }; if (r.shown) b.shown = r.shown; BADGES.push(b);
+  }
 }, 5);
 export const shownBadges = () => BADGES.filter((x) => !x.shown || x.shown());
 export function badgeSvg(on) {

@@ -57,7 +57,10 @@ export function runHooks(kind) { for (const h of HOOKS[kind]) h.fn(); }
                                                 road.json's roadItems title (lessons use their lesson title).
    Road stops  registerRoadStop({ n, title, description, items })   an extra stop; stops are shown in n order.
    Badges      registerBadge(id, { ok, shown })  ok() -> earned; shown() -> whether it is on the shelf at all.
-   Skills      registerSkillSource(skill, id, fn)   one piece of evidence for a skill; fn() -> boolean. */
+               title() and description() give the words of a badge that is not in content/en/badges.json.
+   Skills      registerSkillSource(skill, id, fn, opts)   one piece of evidence for a skill; fn() -> boolean. Evidence
+               not in content/en/skills.json gives opts.label() for its words; opts.replaces lists content
+               evidence ids it stands in for (the simulation's evidence replaces the old trial's, spec 9.2). */
 export const ROAD_ITEMS = {};
 export function registerRoadItem(id, item) { ROAD_ITEMS[id] = item; }
 export const ROAD_STOPS = [];
@@ -65,7 +68,11 @@ export function registerRoadStop(stop) { ROAD_STOPS.push(stop); }
 export const BADGE_RULES = {};
 export function registerBadge(id, rule) { BADGE_RULES[id] = rule; }
 export const SKILL_SOURCES = {};
-export function registerSkillSource(skill, id, fn) { (SKILL_SOURCES[skill] = SKILL_SOURCES[skill] || {})[id] = fn; }
+export function registerSkillSource(skill, id, fn, opts) {
+  (SKILL_SOURCES[skill] = SKILL_SOURCES[skill] || {})[id] = fn;
+  if (opts) (SKILL_EXTRA[skill] = SKILL_EXTRA[skill] || {})[id] = opts;
+}
+export const SKILL_EXTRA = {};
 
 /* Link routes: deep links that carry a value, such as #partner=CODE.
    registerLinkRoute(name, fn)   when the app opens, or the address changes, with #name=value, fn(value) runs
