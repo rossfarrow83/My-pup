@@ -1,0 +1,367 @@
+{
+  "type": "check-questions",
+  "version": 1,
+  "about": "One check question per lesson card deck, two per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Puppy remembers).",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Pa un yw’r rheswm gorau dros aros cyn cael ci?",
+      "opts": [
+        "Byddai’r ci ar ei ben ei hun drwy’r dydd heb neb wedi’i drefnu i alw",
+        "Dydych chi ddim wedi dewis enw eto",
+        "Dydych chi erioed wedi bod yn berchen ar gi o’r blaen"
+      ],
+      "a": 0,
+      "why": "Gall perchnogion am y tro cyntaf wneud yn dda. All ci sy’n cael ei adael ar ei ben ei hun drwy’r dydd ddim.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Mae isafswm cost oes ci yn ôl y PDSA yn dechrau ar tua:",
+      "opts": [
+        "£600",
+        "£6,200",
+        "£62,000"
+      ],
+      "a": 1,
+      "why": "O leiaf £6,200, gan godi i o leiaf £18,800 yn dibynnu ar y brîd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Faint o’r gwahaniaeth ymddygiad rhwng cŵn unigol mae brîd yn ei esbonio?",
+      "opts": [
+        "Tua 9%",
+        "Tua 50%",
+        "Tua 90%"
+      ],
+      "a": 0,
+      "why": "Tua 9%, mewn astudiaeth yn 2022 a gyhoeddwyd yn Science.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Pa gwestiwn sydd bwysicaf ar gyfer iechyd ci bach yn y dyfodol?",
+      "opts": [
+        "Pa liw fydd e?",
+        "Pa brofion iechyd mae’r ddau riant wedi’u cael?",
+        "Pa mor boblogaidd yw’r brîd?"
+      ],
+      "a": 1,
+      "why": "Profion iechyd y rhieni yw’r dystiolaeth orau y gallwch chi ofyn amdani.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Mae gwerthwr yn cynnig cwrdd â chi hanner ffordd mewn maes parcio i roi’r ci bach i chi. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Cytuno, mae’n arbed taith",
+        "Gwrthod a gofyn am gael ymweld â’r lle cafodd y ci bach ei fridio",
+        "Gofyn am ostyngiad"
+      ],
+      "a": 1,
+      "why": "Mae angen i chi weld y ci bach gyda’i fam, lle cafodd ei fridio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Pa mor hen mae’n rhaid i gi bach fod cyn gadael ei fam?",
+      "opts": [
+        "O leiaf 6 wythnos",
+        "O leiaf 8 wythnos",
+        "O leiaf 12 wythnos"
+      ],
+      "a": 1,
+      "why": "Wyth wythnos yw’r isafswm cyfreithiol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Mae gan eich ci ficrosglodyn. Oes angen coler a thag arno mewn man cyhoeddus o hyd?",
+      "opts": [
+        "Nac oes, mae’r sglodyn yn ddigon",
+        "Oes, yn dangos enw a chyfeiriad y perchennog",
+        "Dim ond pan fydd oddi ar y tennyn"
+      ],
+      "a": 1,
+      "why": "Mae’r rheol am goler a thag yn berthnasol i gŵn sydd â microsglodyn hefyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Ble gall ci fod ‘allan o reolaeth yn beryglus’ yn ôl y gyfraith?",
+      "opts": [
+        "Mewn parciau cyhoeddus yn unig",
+        "Ar y stryd yn unig",
+        "Yn unrhyw le, gan gynnwys eich cartref eich hun"
+      ],
+      "a": 2,
+      "why": "Mae’r gyfraith yn berthnasol ym mhobman, gan gynnwys cartrefi preifat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Mae eich ci bach yn cael damwain ar y carped. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Dweud y drefn wrtho er mwyn iddo ddysgu",
+        "Glanhau’n dawel a mynd ag ef allan yn amlach",
+        "Rhwbio ei drwyn ynddo"
+      ],
+      "a": 1,
+      "why": "Mae cosbi’n dysgu ci bach i guddio pan fydd angen iddo fynd. Mwy o deithiau y tu allan sy’n gweithio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Pryd mae ci bach fwyaf tebygol o fod angen mynd i’r tŷ bach?",
+      "opts": [
+        "Ar ôl deffro, bwyta a chwarae",
+        "Dim ond y peth cyntaf yn y bore",
+        "Dim ond ar ôl mynd am dro hir"
+      ],
+      "a": 0,
+      "why": "Dyna’r tair adeg i gynllunio o’u cwmpas.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Pa un o’r rhain sy’n ddiogel i’w rannu â chi?",
+      "opts": [
+        "Ychydig o resins",
+        "Darn o foronen",
+        "Gwm cnoi heb siwgr"
+      ],
+      "a": 1,
+      "why": "Mae rhesins a xylitol ill dau’n wenwynig. Mae moron yn iawn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Mae eich ci bach wedi bwyta siocled ac mae’n ymddangos yn iawn. Beth nawr?",
+      "opts": [
+        "Aros a gwylio am ddiwrnod",
+        "Ffonio eich milfeddyg ar unwaith",
+        "Rhoi dŵr iddo a mynd ag ef am dro"
+      ],
+      "a": 1,
+      "why": "Ffoniwch y milfeddyg heb aros am symptomau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Pwy sy’n pennu amserlen brechu eich ci bach?",
+      "opts": [
+        "Y bridiwr",
+        "Eich milfeddyg",
+        "Fforwm ar-lein"
+      ],
+      "a": 1,
+      "why": "Mae amserlenni’n dibynnu ar oed a hanes y ci bach, a’r risg o glefydau yn lleol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Beth yw’r oed gorau i ysbaddu ci?",
+      "opts": [
+        "Chwe mis i bob ci",
+        "Mae’n dibynnu ar y brîd a’r rhyw, felly gofynnwch i’ch milfeddyg",
+        "Does dim gwahaniaeth byth"
+      ],
+      "a": 1,
+      "why": "Canfu ymchwil ar 35 o fridiau fod yr ateb yn wahanol rhyngddyn nhw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Pa ddull hyfforddi mae cyrff milfeddygol y DU yn ei argymell?",
+      "opts": [
+        "Hyfforddiant sy’n defnyddio gwobrau",
+        "Coleri sioc",
+        "Dangos i’r ci pwy yw’r bòs"
+      ],
+      "a": 0,
+      "why": "Mae Cymdeithas Milfeddygol Prydain yn argymell dulliau cadarnhaol sy’n defnyddio gwobrau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Pryd mae prif gyfnod cymdeithasoli ci bach?",
+      "opts": [
+        "Tri mis cyntaf ei fywyd",
+        "Rhwng chwech a deuddeg mis",
+        "Ar ôl ei ben-blwydd cyntaf"
+      ],
+      "a": 0,
+      "why": "Mae llawer ohono wedi mynd heibio erbyn i’r ci bach ddod adref, felly mae’r wythnosau cyntaf yn bwysig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Mae ci’n dylyfu gên, yn llyfu ei weflau ac yn troi ei ben i ffwrdd wrth gael ei gofleidio. Mae’n fwyaf tebygol:",
+      "opts": [
+        "Wedi blino",
+        "Yn anghyfforddus ac yn gofyn am le",
+        "Yn mwynhau’r cwtsh"
+      ],
+      "a": 1,
+      "why": "Mae’r rhain yn arwyddion cynnar o straen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Mae’r rhan fwyaf o frathiadau i blant yn dod gan:",
+      "opts": [
+        "Gŵn crwydr",
+        "Gi mae’r plentyn yn ei adnabod",
+        "Gŵn gwarchod"
+      ],
+      "a": 1,
+      "why": "Daeth tua 80% mewn un astudiaeth yn Lloegr gan gŵn cyfarwydd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Rydych chi’n gweithio diwrnodau wyth awr oddi cartref. Beth sydd angen bod yn ei le?",
+      "opts": [
+        "Dim byd, mae cŵn yn cysgu drwy’r dydd",
+        "Rhywun i fynd â’r ci am dro, gofal dydd neu rywun gartref i dorri’r dydd",
+        "Crât mwy"
+      ],
+      "a": 1,
+      "why": "Tua phedair awr yw’r hiraf y dylai ci gael ei adael yn rheolaidd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Ffordd dda o flino ci clyfar ar ddiwrnod gwlyb:",
+      "opts": [
+        "Posau bwyd a gemau hyfforddi byr",
+        "Gadael y teledu ymlaen",
+        "Peidio â rhoi swper iddo"
+      ],
+      "a": 0,
+      "why": "Mae gwaith i’r meddwl yn cyfrif fel ymarfer corff.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Mae eich ci’n ceisio chwydu heb godi dim, ac mae ei fol yn edrych wedi chwyddo. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Aros tan y bore",
+        "Ffonio’r milfeddyg ar unwaith",
+        "Cynnig dŵr iddo"
+      ],
+      "a": 1,
+      "why": "Gall hyn fod yn argyfwng. Ffoniwch ar unwaith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Mae eich ci, sydd fel arfer yn gyfeillgar, yn dechrau cnapio pan fydd rhywun yn ei gyffwrdd. Beth yw’r cam cyntaf?",
+      "opts": [
+        "Dweud y drefn wrtho",
+        "Mynd at y milfeddyg, oherwydd gallai poen fod yn achos",
+        "Dod o hyd i gartref newydd iddo"
+      ],
+      "a": 1,
+      "why": "Diystyrwch boen cyn ei drin fel problem hyfforddi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Allwch chi ddim cadw eich ci mwyach. Beth yw’r llwybr cyfrifol?",
+      "opts": [
+        "Cysylltu â’r bridiwr neu ganolfan achub",
+        "Ei roi i’r person cyntaf sy’n ateb hysbyseb",
+        "Ei adael yn rhywle lle bydd rhywun yn dod o hyd iddo"
+      ],
+      "a": 0,
+      "why": "Bydd bridiwr neu ganolfan achub yn gwirio’r cartref nesaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Beth sydd fel arfer yn digwydd i gostau ci pan fydd yn hen?",
+      "opts": [
+        "Maen nhw’n gostwng",
+        "Maen nhw’n aros yr un fath",
+        "Maen nhw’n aml yn codi"
+      ],
+      "a": 2,
+      "why": "Mae cŵn hŷn yn tueddu i fod angen mwy o ofal milfeddygol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

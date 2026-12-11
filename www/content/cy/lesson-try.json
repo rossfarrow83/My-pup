@@ -1,0 +1,441 @@
+{
+  "type": "lesson-try",
+  "version": 1,
+  "about": "The thing to try on each lesson. sort: put each item in a bin (bin is the index in bins). spot: tap every item that is a problem (problem 1 or 0; pic lays them out as a room at x, y). order: items listed in the right order (shuffled on screen). feel: say what the puppy is feeling (answer is the index in opts).",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Yn barod am gi nawr, neu’n well aros?",
+      "bins": [
+        "Yn barod",
+        "Gwell aros"
+      ],
+      "items": [
+        {
+          "text": "Mae rhywun gartref, neu mae rhywun wedi’i drefnu i fynd â’r ci am dro, ar ddiwrnodau gwaith",
+          "bin": 0
+        },
+        {
+          "text": "Byddai’r ci ar ei ben ei hun drwy’r dydd, heb neb i alw",
+          "bin": 1
+        },
+        {
+          "text": "Mae eich tenantiaeth neu’ch prydles yn caniatáu ci",
+          "bin": 0
+        },
+        {
+          "text": "Dydy pawb gartref ddim eisiau ci",
+          "bin": 1
+        },
+        {
+          "text": "Mae’r arian ar gyfer bwyd, yswiriant a biliau milfeddyg ar gael",
+          "bin": 0
+        }
+      ],
+      "why": "Mae angen amser, arian, cartref sy’n caniatáu ci ac aelwyd sydd eisiau ci. Os oes un o’r rheini ar goll eleni, aros yw’r dewis cyfrifol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Beth all brîd ei ddweud wrthych chi?",
+      "bins": [
+        "Gall brîd ddweud wrthych chi",
+        "Cwrdd â’r ci i gael gwybod"
+      ],
+      "items": [
+        {
+          "text": "Maint pan fydd wedi tyfu",
+          "bin": 0
+        },
+        {
+          "text": "Faint o drin sydd ei angen ar y gôt",
+          "bin": 0
+        },
+        {
+          "text": "Problemau iechyd sy’n gyffredin yn y brîd",
+          "bin": 0
+        },
+        {
+          "text": "Personoliaeth",
+          "bin": 1
+        },
+        {
+          "text": "Sut mae’r ci bach hwn yn ymateb i chi",
+          "bin": 1
+        }
+      ],
+      "why": "Mae brîd yn dweud wrthych chi am faint, côt a risgiau iechyd. Dim ond tua 9% o’r gwahaniaethau ymddygiad rhwng cŵn mae’n ei esbonio, felly barnwch y ci sydd o’ch blaen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Rydych chi’n prynu ci bach. Tapiwch bob arwydd rhybudd.",
+      "items": [
+        {
+          "text": "Mae’r gwerthwr yn awgrymu cwrdd mewn maes parcio",
+          "problem": 1,
+          "why": "Mae angen i chi weld y ci bach lle cafodd ei fridio."
+        },
+        {
+          "text": "Rydych chi’n gweld y ci bach gyda’i fam, lle cafodd ei fridio",
+          "problem": 0,
+          "why": "Dyma’r gwiriad gorau un."
+        },
+        {
+          "text": "Mae’r ci bach yn chwe wythnos oed",
+          "problem": 1,
+          "why": "Rhaid i gi bach fod o leiaf wyth wythnos oed cyn gadael ei fam."
+        },
+        {
+          "text": "Mae’r gwerthwr eisiau blaendal cyn i chi weld y ci bach",
+          "problem": 1,
+          "why": "Mae Action Fraud yn cynghori yn erbyn talu cyn i chi weld yr anifail."
+        },
+        {
+          "text": "Mae gan y ci bach ficrosglodyn",
+          "problem": 0,
+          "why": "Gofyniad cyfreithiol erbyn wyth wythnos oed."
+        },
+        {
+          "text": "Mae’r gwerthwr yn rhoi contract i chi ei ddarllen",
+          "problem": 0,
+          "why": "Mae contract, fel The Puppy Contract, yn arwydd da."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "sort",
+      "q": "Pa rai o’r rhain mae’r gyfraith yn eu mynnu?",
+      "bins": [
+        "Mae’r gyfraith yn ei fynnu",
+        "Ddim yn ofynnol"
+      ],
+      "items": [
+        {
+          "text": "Microsglodyn erbyn wyth wythnos oed",
+          "bin": 0
+        },
+        {
+          "text": "Coler a thag gyda’ch enw a’ch cyfeiriad, mewn man cyhoeddus",
+          "bin": 0
+        },
+        {
+          "text": "Cadw eich ci dan reolaeth, gan gynnwys gartref",
+          "bin": 0
+        },
+        {
+          "text": "Codi baw eich ci mewn man cyhoeddus",
+          "bin": 0
+        },
+        {
+          "text": "Mynd am dro oddi ar y tennyn bob dydd",
+          "bin": 1
+        },
+        {
+          "text": "Dosbarthiadau hyfforddi",
+          "bin": 1
+        }
+      ],
+      "why": "Mae’r microsglodyn, y tag, cadw eich ci dan reolaeth a chodi ei faw yn ddyletswyddau cyfreithiol. Gall mynd am dro oddi ar y tennyn a dosbarthiadau fod yn dda i gi, ond dydy’r gyfraith ddim yn eu mynnu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "Mae’n 3 y bore ac mae’r ci bach yn crio. Rhowch y daith yn y nos mewn trefn.",
+      "items": [
+        "Mae’r ci bach yn deffro ac yn crio",
+        "Ewch ag ef allan, yn dawel ac yn ddistaw",
+        "Canmolwch ef am fynd yn y lle iawn",
+        "Yn syth yn ôl i’r gwely, heb chwarae"
+      ],
+      "why": "All y rhan fwyaf o gŵn bach ifanc ddim dal drwy’r nos. Mae taith dawel, ddiflas allan, ac yna’n syth yn ôl i’r gwely, yn dysgu mai amser cysgu yw’r nos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "pic": true,
+      "q": "Tapiwch bopeth yn y gegin hon a allai frifo ci bach.",
+      "items": [
+        {
+          "text": "Bar siocled",
+          "problem": 1,
+          "why": "Mae siocled yn wenwynig i gŵn.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Powlen o rawnwin",
+          "problem": 1,
+          "why": "Mae grawnwin a rhesins yn wenwynig i gŵn.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Darnau moron",
+          "problem": 0,
+          "why": "Byrbryd diogel, wedi’i dorri’n fach.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Gwm cnoi heb siwgr",
+          "problem": 1,
+          "why": "Gall gynnwys xylitol, sy’n wenwynig i gŵn.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Ibuprofen ar y bwrdd",
+          "problem": 1,
+          "why": "Gall cyffuriau lladd poen pobl wenwyno ci.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Powlen ddŵr",
+          "problem": 0,
+          "why": "Dylai dŵr ffres fod ar gael bob amser.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Winwnsyn ar y bwrdd torri",
+          "problem": 1,
+          "why": "Mae winwns a garlleg yn wenwynig i gŵn.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Tegan cnoi",
+          "problem": 0,
+          "why": "Rhywbeth mae’r ci bach yn cael ei gnoi.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "order",
+      "q": "Rhowch y camau cyntaf gyda’r milfeddyg mewn trefn.",
+      "items": [
+        "Cofrestru gyda milfeddyg, cyn i’r ci bach ddod adref",
+        "Brechiad cyntaf, yn wyth i naw wythnos oed",
+        "Dosau pellach, nes ei fod yn 16 wythnos oed neu’n hŷn",
+        "Brechiadau atgyfnerthu, ar yr amserlen mae eich milfeddyg yn ei phennu"
+      ],
+      "why": "Cofrestrwch yn gyntaf, yna dilynwch amserlen frechu eich milfeddyg. Dim ond milfeddyg all ei phennu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Yn defnyddio gwobrau, neu ddim yn cael ei argymell?",
+      "bins": [
+        "Yn defnyddio gwobrau",
+        "Ddim yn cael ei argymell"
+      ],
+      "items": [
+        {
+          "text": "Dweud “Ie!” a rhoi danteithyn yr eiliad mae’n eistedd",
+          "bin": 0
+        },
+        {
+          "text": "Coler sioc",
+          "bin": 1
+        },
+        {
+          "text": "Gweiddi fel ei fod yn gwybod ei fod wedi gwneud rhywbeth o’i le",
+          "bin": 1
+        },
+        {
+          "text": "Troi i ffwrdd pan fydd yn neidio i fyny, a gwobrwyo pedair pawen ar y llawr",
+          "bin": 0
+        },
+        {
+          "text": "Dangos i’r ci pwy yw’r bòs",
+          "bin": 1
+        }
+      ],
+      "why": "Mae Cymdeithas Milfeddygol Prydain yn argymell hyfforddiant sy’n defnyddio gwobrau. Gwobrwywch yr ymddygiad rydych chi ei eisiau. Ataliwch neu anwybyddwch yr hyn nad ydych chi ei eisiau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Sut mae’r ci bach yn teimlo?",
+      "opts": [
+        "Wedi ymlacio",
+        "Yn anghyfforddus: rhowch le iddo"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Corff llac, wyneb meddal, yn cnoi tegan",
+          "answer": 0
+        },
+        {
+          "mood": "lick",
+          "text": "Yn llyfu ei weflau wrth gael ei gofleidio",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Yn troi ei ben i ffwrdd oddi wrth law sy’n estyn ato",
+          "answer": 1
+        },
+        {
+          "mood": "whale",
+          "text": "Yn mynd yn stiff, gyda gwyn ei lygaid yn y golwg",
+          "answer": 1
+        }
+      ],
+      "why": "Mae llyfu gwefusau, troi i ffwrdd, mynd yn stiff a dangos gwyn y llygaid i gyd yn golygu: rho le i mi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "Diwrnod gwlyb yn y tŷ. Beth sy’n blino ci mewn ffordd dda?",
+      "bins": [
+        "Yn helpu",
+        "Ddim yn helpu"
+      ],
+      "items": [
+        {
+          "text": "Pos bwyd",
+          "bin": 0
+        },
+        {
+          "text": "Gêm hyfforddi fer",
+          "bin": 0
+        },
+        {
+          "text": "Ffroeni’n iawn ar dro byr",
+          "bin": 0
+        },
+        {
+          "text": "Gadael y teledu ymlaen",
+          "bin": 1
+        },
+        {
+          "text": "Peidio â rhoi pryd bwyd",
+          "bin": 1
+        }
+      ],
+      "why": "Mae ffroeni, posau bwyd, pethau i’w cnoi a sesiynau hyfforddi byr yn waith i’r meddwl, ac mae gwaith i’r meddwl yn cyfrif fel ymarfer corff.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tapiwch bob arwydd sy’n golygu: ffoniwch y milfeddyg nawr.",
+      "items": [
+        {
+          "text": "Yn cael trafferth anadlu",
+          "problem": 1,
+          "why": "Ffoniwch ar unwaith, ddydd neu nos."
+        },
+        {
+          "text": "Yn llewygu",
+          "problem": 1,
+          "why": "Ffoniwch ar unwaith, ddydd neu nos."
+        },
+        {
+          "text": "Yn ceisio chwydu gyda bol wedi chwyddo",
+          "problem": 1,
+          "why": "Gall hyn fod yn argyfwng."
+        },
+        {
+          "text": "Wedi bwyta siocled",
+          "problem": 1,
+          "why": "Ffoniwch heb aros am symptomau."
+        },
+        {
+          "text": "Yn bwyta, yn yfed ac yn cysgu fel arfer",
+          "problem": 0,
+          "why": "Gwybod beth sy’n normal i’ch ci yw sut rydych chi’n sylwi ar newid."
+        },
+        {
+          "text": "Yn cael ffit",
+          "problem": 1,
+          "why": "Ffoniwch ar unwaith, ddydd neu nos."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "Allwch chi ddim cadw eich ci mwyach. Pa lwybrau sy’n gyfrifol?",
+      "bins": [
+        "Cyfrifol",
+        "Ddim yn gyfrifol"
+      ],
+      "items": [
+        {
+          "text": "Cysylltu â’r bridiwr",
+          "bin": 0
+        },
+        {
+          "text": "Cysylltu â chanolfan achub",
+          "bin": 0
+        },
+        {
+          "text": "Ei roi i’r person cyntaf sy’n ateb hysbyseb",
+          "bin": 1
+        },
+        {
+          "text": "Ei adael yn rhywle lle bydd rhywun yn dod o hyd iddo",
+          "bin": 1
+        }
+      ],
+      "why": "Bydd bridiwr neu ganolfan achub yn gwirio’r cartref nesaf. Peidiwch byth â chefnu ar gi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

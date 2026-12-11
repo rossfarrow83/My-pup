@@ -1,0 +1,134 @@
+{
+  "type": "reading-clips",
+  "version": 1,
+  "about": "Reading your dog: three short scenes. first is the frame with the first warning sign; f is the puppy's face; s names the sign shown in the review.",
+  "items": [
+    {
+      "id": "hug",
+      "title": "Y cwtsh",
+      "first": 2,
+      "after": "Galwch y plentyn i ffwrdd yn dawel a rhowch le i’r ci bach. Dysgwch blant i beidio â chofleidio cŵn.",
+      "frames": [
+        {
+          "c": "Mae’r ci bach yn cnoi tegan ar y mat.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae plentyn yn dod i mewn ac yn eistedd ar y soffa.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae’r plentyn yn mynd i lawr ac yn rhoi ei ddwy fraich am y ci bach. Mae’r ci bach yn troi ei ben i ffwrdd.",
+          "f": "away",
+          "s": "Troi’r pen i ffwrdd"
+        },
+        {
+          "c": "Mae’r ci bach yn llyfu ei weflau, yna’n dylyfu gên.",
+          "f": "lick",
+          "s": "Llyfu gwefusau a dylyfu gên"
+        },
+        {
+          "c": "Mae’n mynd yn stiff. Gallwch chi weld gwyn ei lygaid.",
+          "f": "whale",
+          "s": "Corff stiff, gwyn y llygaid yn y golwg"
+        },
+        {
+          "c": "Mae’n chwyrnu.",
+          "f": "growl",
+          "s": "Chwyrnu"
+        },
+        {
+          "c": "Mae’n cnapio at fraich y plentyn.",
+          "f": "growl",
+          "s": "Cnapio"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "food-bowl",
+      "title": "Y bowlen fwyd",
+      "first": 2,
+      "after": "Camwch yn ôl a gadewch i’r ci bach fwyta mewn heddwch. Peidiwch â mynd â’r bowlen i ffwrdd i brofi pwynt. Os yw’r gwarchod yn parhau, gofynnwch i ymddygiadwr cymwys.",
+      "frames": [
+        {
+          "c": "Mae’r ci bach yn bwyta ei swper.",
+          "f": "happy"
+        },
+        {
+          "c": "Rydych chi’n cerdded heibio ar ochr bellaf yr ystafell. Mae’n dal i fwyta ar yr un cyflymder.",
+          "f": "happy"
+        },
+        {
+          "c": "Rydych chi’n cerdded tuag at y bowlen. Mae’r ci bach yn dechrau bwyta’n gyflymach.",
+          "f": "stiff",
+          "s": "Bwyta’n gyflymach wrth i chi ddod yn nes"
+        },
+        {
+          "c": "Mae’n stopio bwyta ac yn rhewi gyda’i ben dros y bowlen.",
+          "f": "stiff",
+          "s": "Rhewi dros y bwyd"
+        },
+        {
+          "c": "Mae’n eich gwylio o gornel ei lygad.",
+          "f": "whale",
+          "s": "Syllu caled o’r ochr"
+        },
+        {
+          "c": "Mae’n chwyrnu.",
+          "f": "growl",
+          "s": "Chwyrnu"
+        },
+        {
+          "c": "Rydych chi’n estyn i lawr ac mae’n cnapio at eich llaw.",
+          "f": "growl",
+          "s": "Cnapio"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game",
+      "title": "Y gêm",
+      "first": 2,
+      "after": "Gorffennwch y gêm yn dawel cyn iddi ferwi drosodd, yna cynigiwch rywbeth i’w gnoi neu gyntun. Mae cŵn bach sydd wedi blino gormod ac wedi cynhyrfu gormod yn brathu’n galetach.",
+      "frames": [
+        {
+          "c": "Rydych chi’n chwarae tynnu rhaff. Mae corff y ci bach yn llac ac yn siglo.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae’n gollwng, yn ymgrymu, ac yn sboncio’n ôl am fwy.",
+          "f": "happy"
+        },
+        {
+          "c": "Mae’r gêm yn cyflymu. Mae’n dechrau cydio yn eich llawes yn lle’r tegan.",
+          "f": "hyper",
+          "s": "Cydio mewn dillad, nid yn y tegan"
+        },
+        {
+          "c": "Mae’n neidio atoch chi ac mae’r cnoi’n mynd yn galetach.",
+          "f": "hyper",
+          "s": "Neidio i fyny, cnoi’n galetach"
+        },
+        {
+          "c": "Mae’n anwybyddu’r tegan a dydy e ddim yn gallu setlo.",
+          "f": "hyper",
+          "s": "Wedi cynhyrfu gormod i wrando"
+        },
+        {
+          "c": "Mae’n brathu’n galed ar eich braich.",
+          "f": "growl",
+          "s": "Brathiad caled"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "type": "question-bank",
+  "version": 1,
+  "about": "The public theory question bank. The test draws 5 per block; practice and the daily question use the same bank. nation: only shown to people in that place. a is the index of the right option.",
+  "blocks": [
+    {
+      "id": "law",
+      "title": "Y gyfraith",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "seller",
+      "title": "Dod o hyd i werthwr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "title": "Iechyd a bwyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Ymddygiad a diogelwch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "l1",
+      "block": 0,
+      "q": "Erbyn pa oed mae’n rhaid i gi bach gael microsglodyn yn Lloegr?",
+      "opts": [
+        "8 wythnos",
+        "12 wythnos",
+        "6 mis",
+        "Dim ond os yw’n teithio dramor"
+      ],
+      "a": 0,
+      "why": "Wyth wythnos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2",
+      "block": 0,
+      "q": "Mewn man cyhoeddus, rhaid i’r tag ar goler ci ddangos:",
+      "opts": [
+        "Enw’r ci",
+        "Enw a chyfeiriad y perchennog",
+        "Rhif y microsglodyn",
+        "Rhif ffôn y milfeddyg"
+      ],
+      "a": 1,
+      "why": "Enw a chyfeiriad y perchennog, hyd yn oed os oes gan y ci ficrosglodyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3",
+      "block": 0,
+      "q": "Mae Deddf Lles Anifeiliaid 2006 yn nodi pum angen lles. Pa un o’r rhain yw un ohonyn nhw?",
+      "opts": [
+        "Mynd am dro oddi ar y tennyn bob dydd",
+        "Cael ei yswirio",
+        "Gallu ymddwyn yn normal",
+        "Mynd i ddosbarthiadau hyfforddi"
+      ],
+      "a": 2,
+      "why": "Y pump yw: amgylchedd, deiet, ymddygiad normal, cwmni, a diogelwch rhag poen a chlefyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4",
+      "block": 0,
+      "q": "Yn ôl y gyfraith, gall ci fod ‘allan o reolaeth yn beryglus’:",
+      "opts": [
+        "Mewn man cyhoeddus yn unig",
+        "Dim ond os yw’n brathu rhywun",
+        "Yn unrhyw le, gan gynnwys cartref y perchennog",
+        "Dim ond os yw’n fath sydd wedi’i wahardd"
+      ],
+      "a": 2,
+      "why": "Mae’r gyfraith yn berthnasol ym mhobman, gan gynnwys cartrefi preifat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5",
+      "block": 0,
+      "q": "Ers mis Mawrth 2026, beth yw’r ddirwy fwyaf yng Nghymru a Lloegr os yw eich ci’n ymosod ar dda byw neu’n eu poeni?",
+      "opts": [
+        "£100",
+        "£1,000",
+        "£5,000",
+        "Diderfyn"
+      ],
+      "a": 3,
+      "why": "Cafodd y terfyn o £1,000 ei ddileu ym mis Mawrth 2026.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6",
+      "block": 0,
+      "q": "Pwy sy’n gorfod glanhau pan fydd ci’n baeddu mewn man cyhoeddus?",
+      "opts": [
+        "Y cyngor",
+        "Y person sy’n gyfrifol am y ci",
+        "Neb",
+        "Perchennog y tir"
+      ],
+      "a": 1,
+      "why": "Gall cynghorau roi cosb benodedig, £100 fel arfer.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7",
+      "block": 0,
+      "q": "Pa un o’r rhain sy’n fath o gi sydd wedi’i wahardd yn y DU?",
+      "opts": [
+        "XL Bully",
+        "Rottweiler",
+        "Bugeilgi Almaenig",
+        "Daeargi Tarw Swydd Stafford"
+      ],
+      "a": 0,
+      "why": "Mae’n anghyfreithlon gwerthu XL Bully, ei roi i rywun, cefnu arno neu fridio ohono. Mae’r rheolau manwl yn wahanol rhwng y gwledydd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8",
+      "block": 0,
+      "q": "Rydych chi’n rhentu eich cartref yn Lloegr ac eisiau ci. Ers mis Mai 2026:",
+      "opts": [
+        "Does dim angen caniatâd arnoch chi",
+        "Gallwch chi ofyn yn ysgrifenedig, a does dim hawl gan y landlord i wrthod yn afresymol",
+        "Rhaid i’r landlord ddweud ie bob amser",
+        "Mae anifeiliaid anwes wedi’u gwahardd mewn cartrefi rhent"
+      ],
+      "a": 1,
+      "why": "Mae gan y landlord 28 diwrnod i ateb.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9",
+      "block": 0,
+      "nation": "sco",
+      "q": "Yn yr Alban, ers mis Mawrth 2026, beth sy’n digwydd pan fydd ci’n newid dwylo?",
+      "opts": [
+        "Dim byd newydd",
+        "Mae’r prynwr a’r gwerthwr ill dau’n llofnodi tystysgrif",
+        "Mae’r prynwr yn sefyll prawf",
+        "Mae’r cyngor yn archwilio cartref y prynwr"
+      ],
+      "a": 1,
+      "why": "Mae’r ddau’n llofnodi tystysgrif o dan y cod ymarfer ar gyfer perchnogion newydd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s1",
+      "block": 1,
+      "q": "O dan Gyfraith Lucy yn Lloegr, ble gallwch chi gael ci bach dan chwe mis oed?",
+      "opts": [
+        "Siop anifeiliaid anwes",
+        "Unrhyw ddeliwr ar-lein",
+        "Yn uniongyrchol gan y bridiwr, neu gan ganolfan achub",
+        "Gwerthwr trydydd parti trwyddedig"
+      ],
+      "a": 2,
+      "why": "Mae gwerthu masnachol drwy drydydd parti wedi’i wahardd ers mis Ebrill 2020.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s2",
+      "block": 1,
+      "q": "Mae gwerthwr yn gofyn am flaendal drwy drosglwyddiad banc cyn i chi weld y ci bach. Dylech chi:",
+      "opts": [
+        "Dalu i sicrhau’r ci bach",
+        "Dalu hanner nawr",
+        "Beidio â thalu nes eich bod wedi gweld y ci bach gyda’i fam",
+        "Gofyn am ragor o luniau, yna talu"
+      ],
+      "a": 2,
+      "why": "Mae Action Fraud yn cynghori yn erbyn talu cyn i chi weld yr anifail.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s3",
+      "block": 1,
+      "q": "Pan fyddwch chi’n ymweld â bridiwr, beth ddylech chi ddisgwyl ei weld?",
+      "opts": [
+        "Y ci bach ar ei ben ei hun mewn ystafell lân iawn",
+        "Y ci bach gyda’i fam, lle cafodd ei fridio",
+        "Lluniau o’r rhieni",
+        "Y ci bach yn cael ei ddod allan at eich car"
+      ],
+      "a": 1,
+      "why": "Gweld y fam a’r cartref yw’r gwiriad gorau un.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s4",
+      "block": 1,
+      "q": "Mae gwerthwr yn cynnig danfon y ci bach fel nad oes angen i chi ymweld byth. Mae hyn yn:",
+      "opts": [
+        "Wasanaeth da",
+        "Arwydd rhybudd",
+        "Normal ar gyfer cŵn bach pedigri",
+        "Ofynnol yn ôl y gyfraith"
+      ],
+      "a": 1,
+      "why": "Dylech chi weld y ci bach gyda’i fam, lle cafodd ei fridio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s5",
+      "block": 1,
+      "q": "Pa mor hen mae’n rhaid i gi bach fod cyn y gall adael ei fam?",
+      "opts": [
+        "6 wythnos",
+        "8 wythnos",
+        "10 wythnos",
+        "12 wythnos"
+      ],
+      "a": 1,
+      "why": "O leiaf wyth wythnos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s6",
+      "block": 1,
+      "q": "Mae un hysbyseb yn cynnig pum brîd gwahanol o gŵn bach. Mae hyn yn awgrymu:",
+      "opts": [
+        "Bridiwr profiadol",
+        "Deliwr neu fferm cŵn bach, o bosibl",
+        "Canolfan achub",
+        "Clwb brîd"
+      ],
+      "a": 1,
+      "why": "Anaml y bydd gan fridwyr cyfrifol lawer o fridiau ar gael ar yr un pryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s7",
+      "block": 1,
+      "q": "Beth yw The Puppy Contract?",
+      "opts": [
+        "Trwydded i fod yn berchen ar gi",
+        "Set rad ac am ddim o gwestiynau i brynwyr a chontract gwerthu",
+        "Polisi yswiriant",
+        "Cwrs hyfforddi"
+      ],
+      "a": 1,
+      "why": "Mae’n rhoi’r cwestiynau i’w gofyn i brynwyr, a chontract ar gyfer y gwerthiant.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s8",
+      "block": 1,
+      "q": "Yn ôl amcangyfrifon sydd wedi’u cyhoeddi, pa gyfran o gŵn bach y DU sy’n dod gan fridwyr trwyddedig?",
+      "opts": [
+        "Llai nag un rhan o bump",
+        "Tua hanner",
+        "Tua thri chwarter",
+        "Bron y cyfan"
+      ],
+      "a": 0,
+      "why": "Mae’r amcangyfrifon yn amrywio o lai na 12% i tua 20%, felly dydy’r rhan fwyaf o werthwyr byth yn cael eu harchwilio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s9",
+      "block": 1,
+      "q": "Mae bridiwr cyfrifol yn debygol o:",
+      "opts": [
+        "Ofyn cwestiynau i chi am eich cartref a’ch profiad",
+        "Wrthod gadael i chi weld y fam",
+        "Mynnu taliad cyn i chi ymweld",
+        "Gael cŵn bach o sawl brîd drwy’r flwyddyn"
+      ],
+      "a": 0,
+      "why": "Mae cael eich holi yn arwydd da.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h1",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Pa un o’r rhain sy’n wenwynig i gŵn?",
+      "opts": [
+        "Moronen",
+        "Cyw iâr plaen wedi’i goginio",
+        "Ciwcymbr",
+        "Grawnwin a rhesins"
+      ],
+      "a": 3,
+      "why": "Mae grawnwin a rhesins yn wenwynig i gŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h2",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Mae eich ci bach newydd fwyta siocled. Beth ydych chi’n ei wneud?",
+      "opts": [
+        "Ffonio eich milfeddyg ar unwaith",
+        "Aros i weld a fydd yn sâl",
+        "Rhoi llaeth iddo",
+        "Mynd ag ef am dro hir"
+      ],
+      "a": 0,
+      "why": "Peidiwch ag aros am symptomau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h3",
+      "block": 2,
+      "skill": "health",
+      "q": "Pwy sy’n cael gwneud diagnosis cyfreithlon o beth sydd o’i le ar eich anifail anwes?",
+      "opts": [
+        "Y bridiwr",
+        "Triniwr cŵn",
+        "Ap",
+        "Milfeddyg"
+      ],
+      "a": 3,
+      "why": "Dim ond milfeddyg all wneud diagnosis a thrin.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h4",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Mae xylitol, sy’n wenwynig i gŵn, i’w gael mewn:",
+      "opts": [
+        "Rhai mathau o gwm cnoi heb siwgr a rhai mathau o fenyn cnau mwnci",
+        "Moron",
+        "Reis plaen",
+        "Dŵr tap"
+      ],
+      "a": 0,
+      "why": "Edrychwch ar y label cyn rhannu unrhyw beth heb siwgr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h5",
+      "block": 2,
+      "skill": "health",
+      "q": "Pryd mae brechiadau cŵn bach fel arfer yn dechrau?",
+      "opts": [
+        "Yn 8 i 9 wythnos oed",
+        "Yn 6 mis oed",
+        "Yn flwydd oed",
+        "Dim ond os yw’r ci bach yn sâl"
+      ],
+      "a": 0,
+      "why": "Yna dosau pellach nes ei fod yn 16 wythnos oed neu’n hŷn. Eich milfeddyg sy’n pennu’r amserlen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h6",
+      "block": 2,
+      "skill": "health",
+      "q": "Mewn astudiaeth gan y Coleg Milfeddygol Brenhinol yn 2022, disgwyliad oes Ci Tarw Ffrengig adeg geni oedd:",
+      "opts": [
+        "4.5 mlynedd",
+        "9 mlynedd",
+        "11 mlynedd",
+        "14 blynedd"
+      ],
+      "a": 0,
+      "why": "4.5 mlynedd, o’i gymharu â thua 11.2 ar gyfer cŵn yn gyffredinol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h7",
+      "block": 2,
+      "skill": "health",
+      "q": "Beth mae ymchwil yn ei ddweud am yr oed gorau i ysbaddu?",
+      "opts": [
+        "Chwe mis i bob ci",
+        "Mae’n amrywio yn ôl brîd a rhyw, felly gofynnwch i’ch milfeddyg",
+        "Cyn 12 wythnos",
+        "Dydy oed byth yn bwysig i unrhyw frîd"
+      ],
+      "a": 1,
+      "why": "Canfu astudiaeth o 35 o fridiau wahaniaethau mawr rhwng bridiau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "h8",
+      "block": 2,
+      "skill": "health",
+      "q": "Pa gyffur lladd poen pobl sy’n ddiogel i’w roi i gi heb ofyn i filfeddyg?",
+      "opts": [
+        "Ibuprofen",
+        "Paracetamol",
+        "Aspirin",
+        "Dim un o’r rhain"
+      ],
+      "a": 3,
+      "why": "Gall cyffuriau lladd poen pobl wenwyno ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b1",
+      "block": 3,
+      "skill": "health",
+      "q": "Mae ci’n mynd yn stiff, yn llyfu ei weflau ac yn troi i ffwrdd pan fydd plentyn yn ei gofleidio. Dylech chi:",
+      "opts": [
+        "Dweud wrth y ci am eistedd",
+        "Symud y plentyn i ffwrdd yn dawel a rhoi lle i’r ci",
+        "Gadael iddyn nhw barhau fel bod y ci’n dod i arfer",
+        "Dal y ci yn llonydd"
+      ],
+      "a": 1,
+      "why": "Arwyddion rhybudd cynnar yw’r rheini. Crëwch le.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b2",
+      "block": 3,
+      "skill": "play",
+      "q": "Mae eich ci bach yn chwyrnu pan fyddwch chi’n cerdded at ei bowlen fwyd. Dylech chi:",
+      "opts": [
+        "Mynd â’r bowlen i ffwrdd i ddangos pwy sy’n rheoli",
+        "Dweud y drefn wrtho’n gadarn",
+        "Rhoi lle iddo, a gofyn i ymddygiadwr cymwys am help",
+        "Ei fwydo â llaw drwy rym"
+      ],
+      "a": 2,
+      "why": "Mae gwrthdaro’n gwneud gwarchod yn waeth.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b3",
+      "block": 3,
+      "skill": "play",
+      "q": "Pa ddull hyfforddi mae cyrff milfeddygol y DU yn ei argymell?",
+      "opts": [
+        "Hyfforddiant sy’n defnyddio gwobrau",
+        "Coleri sioc ar gyfer cŵn ystyfnig",
+        "Gweiddi fel bod y ci’n gwybod ei fod wedi gwneud rhywbeth o’i le",
+        "Atal bwyd"
+      ],
+      "a": 0,
+      "why": "Mae Cymdeithas Milfeddygol Prydain yn argymell dulliau sy’n defnyddio gwobrau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b4",
+      "block": 3,
+      "skill": "health",
+      "q": "Pa un o’r rhain sy’n arwydd cynnar bod ci’n anghyfforddus?",
+      "opts": [
+        "Llyfu ei weflau a dylyfu gên pan nad yw wedi blino",
+        "Corff llac sy’n siglo",
+        "Ymgrymu i chwarae",
+        "Rholio ar ei gefn yn y gwair"
+      ],
+      "a": 0,
+      "why": "Mae llyfu gwefusau a dylyfu gên yn arwyddion cynnar o straen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b5",
+      "block": 3,
+      "skill": "health",
+      "q": "Mae’r rhan fwyaf o frathiadau cŵn i blant yn dod gan:",
+      "opts": [
+        "Gŵn crwydr",
+        "Gi mae’r plentyn yn ei adnabod",
+        "Gŵn heddlu",
+        "Gŵn sy’n cael eu cyfarfod mewn parciau"
+      ],
+      "a": 1,
+      "why": "Tua 80% mewn un astudiaeth mewn adran achosion brys yn Lloegr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b6",
+      "block": 3,
+      "skill": "play",
+      "q": "Faint o’r gwahaniaeth ymddygiad rhwng cŵn unigol mae brîd yn ei esbonio?",
+      "opts": [
+        "Tua 9%",
+        "Tua 40%",
+        "Tua 70%",
+        "Bron y cyfan"
+      ],
+      "a": 0,
+      "why": "Tua 9%, mewn astudiaeth yn 2022 a gyhoeddwyd yn Science.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b7",
+      "block": 3,
+      "skill": "health",
+      "q": "Pam na ddylech chi byth gosbi ci am chwyrnu?",
+      "opts": [
+        "Mae chwyrnu’n ddiniwed",
+        "Efallai y byddwch chi’n cael gwared ar y rhybudd heb gael gwared ar yr ofn",
+        "Mae’n gwneud i’r ci gyfarth yn lle hynny",
+        "All cŵn ddim clywed gweiddi"
+      ],
+      "a": 1,
+      "why": "Gall ci sydd wedi dysgu peidio â chwyrnu frathu heb rybudd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "b8",
+      "block": 3,
+      "skill": "play",
+      "q": "Prif gyfnod cymdeithasoli ci bach yw:",
+      "opts": [
+        "Tri mis cyntaf ei fywyd",
+        "Rhwng chwech a naw mis",
+        "Yr ail flwyddyn",
+        "Unrhyw bryd, does dim gwahaniaeth"
+      ],
+      "a": 0,
+      "why": "Y tri mis cyntaf, yn ôl Cymdeithas Ymddygiad Anifeiliaid Milfeddygol America (AVSAB).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

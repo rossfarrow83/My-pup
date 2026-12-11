@@ -1,0 +1,114 @@
+{
+  "type": "game-walk",
+  "version": 1,
+  "about": "A short walk: what the puppy does at each moment (cap), the right call (good) and feedback for each call. spot labels something on the pavement.",
+  "calls": [
+    {
+      "id": "keep",
+      "label": "Dal i gerdded",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop",
+      "label": "Stopio ac aros",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sniff",
+      "label": "Gadael iddo ffroeni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "away",
+      "label": "Troi i ffwrdd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "loose",
+      "cap": "Yn trotian wrth eich ochr, tennyn yn llac.",
+      "good": "keep",
+      "pose": "walk",
+      "fb": {
+        "keep": "Da. Daliwch i gerdded a chanmolwch y tennyn llac.",
+        "stop": "Does dim angen stopio. Mae dal i gerdded yn gwobrwyo’r tennyn llac.",
+        "sniff": "Doedd e ddim yn gofyn am ffroeni. Daliwch i gerdded tra bod y tennyn yn llac.",
+        "away": "Does dim byd i’w osgoi. Daliwch i gerdded a’i ganmol."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pull",
+      "cap": "Mae’n rhuthro ymlaen. Mae’r tennyn yn mynd yn dynn.",
+      "good": "stop",
+      "pose": "walk",
+      "fb": {
+        "stop": "Cywir. Safwch yn llonydd nes bod y tennyn yn llacio, yna cerddwch ymlaen. Dydy tynnu ddim yn gweithio mwyach.",
+        "keep": "Mae cerdded ymlaen tra ei fod yn tynnu yn ei ddysgu bod tynnu’n ei gael yno’n gynt.",
+        "sniff": "Mae gadael iddo ffroeni nawr yn gwobrwyo’r tynnu.",
+        "away": "Gall troi helpu, ond stopiwch yn gyntaf: rhaid i’r tennyn fod yn llac cyn i chi symud ymlaen."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sniff",
+      "cap": "Mae’n dod o hyd i bolyn lamp ac eisiau ffroeni’n iawn.",
+      "good": "sniff",
+      "pose": "sniff",
+      "fb": {
+        "sniff": "Ie. Ffroeni yw sut mae cŵn yn darllen y byd, ac mae’n eu blino mewn ffordd dda.",
+        "keep": "Mae ei lusgo ymlaen yn colli’r rhan orau o fynd am dro i gi. Rhowch amser iddo ffroeni.",
+        "stop": "Mae stopio’n iawn, ond gadewch iddo ffroeni go iawn.",
+        "away": "Does dim byd i’w osgoi yma. Gadewch iddo ffroeni."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog",
+      "cap": "Mae ci arall yn dod. Mae eich ci bach yn mynd yn stiff ac yn syllu.",
+      "good": "away",
+      "pose": "stand",
+      "other": true,
+      "fb": {
+        "away": "Cywir. Trowch a cherddwch i ffwrdd yn dawel i roi lle iddo. Mae syllu’n stiff yn arwydd rhybudd.",
+        "keep": "Mae cerdded yn syth tuag at gi bach stiff sy’n syllu yn mentro ffrwgwd.",
+        "stop": "Mae sefyll yn llonydd yn gadael i’r tensiwn gynyddu. Trowch a symudwch i ffwrdd yn dawel.",
+        "sniff": "Nid nawr. Mae syllu’n stiff yn golygu ei fod yn anghyfforddus, nid yn chwilfrydig."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bone",
+      "cap": "Mae’n trwyno asgwrn cyw iâr ar y palmant.",
+      "good": "away",
+      "pose": "sniff",
+      "spot": "Asgwrn cyw iâr",
+      "fb": {
+        "away": "Cywir. Symudwch ef ymlaen cyn iddo ei gipio. Mae esgyrn wedi’u coginio’n hollti.",
+        "keep": "Efallai y bydd yn cipio’r asgwrn wrth i chi basio. Symudwch ef i ffwrdd yn gyntaf.",
+        "stop": "Mae stopio’n rhoi amser iddo fwyta’r asgwrn.",
+        "sniff": "Ddim y tro hwn. Mae esgyrn wedi’u coginio’n beryglus."
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

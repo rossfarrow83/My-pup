@@ -1,0 +1,79 @@
+{
+  "type": "game-advert",
+  "version": 1,
+  "about": "Spot the dodgy advert: the advert's lines, flagged when they are a warning sign.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Cŵn bach Cockapoo, yn barod i adael nawr yn 6 wythnos oed.",
+      "flag": true,
+      "why": "Rhaid i gi bach fod o leiaf wyth wythnos oed cyn gadael ei fam.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Mae gennym ni Gŵn Tarw Ffrengig, Dachshunds a Pomeranians ar gael hefyd.",
+      "flag": true,
+      "why": "Mae sawl brîd gan un gwerthwr yn awgrymu deliwr neu fferm cŵn bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Microsglodyn wedi’i osod, ac rydych chi’n cael y gwaith papur cofrestru.",
+      "flag": false,
+      "why": "Mae hyn yn ofyniad cyfreithiol, ac yn arwydd da pan gaiff ei gynnig o’r dechrau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Dydy’r fam ddim yma i chi ei gweld, mae hi’n aros gyda fy chwaer.",
+      "flag": true,
+      "why": "Dylech chi bob amser weld y ci bach gyda’i fam, lle cafodd ei fridio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Gallwn ni ei ddanfon, neu gwrdd â chi yn y gwasanaethau ar y draffordd.",
+      "flag": true,
+      "why": "Mae trosglwyddo’r ci bach i ffwrdd o’r cartref yn cuddio lle cafodd ei fridio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Brechiad cyntaf wedi’i roi, ac rydych chi’n cael cofnod y milfeddyg.",
+      "flag": false,
+      "why": "Gofynnwch am gael gweld y cofnod, gydag enw’r practis milfeddygol arno.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Blaendal o £200 drwy drosglwyddiad banc yn sicrhau eich ci bach heddiw.",
+      "flag": true,
+      "why": "Peidiwch byth â thalu cyn i chi weld y ci bach. Dyma gyngor Action Fraud.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Byddwn ni’n gofyn rhai cwestiynau i chi am eich cartref.",
+      "flag": false,
+      "why": "Mae gwerthwr sy’n holi prynwyr yn poeni ble mae’r ci bach yn mynd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

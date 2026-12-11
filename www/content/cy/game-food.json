@@ -1,0 +1,97 @@
+{
+  "type": "game-food",
+  "version": 1,
+  "about": "Safe to eat? Ten foods.",
+  "items": [
+    {
+      "id": "chocolate",
+      "t": "Siocled",
+      "safe": false,
+      "why": "Mae’n cynnwys theobromin, sy’n wenwynig i gŵn. Siocled tywyll a siocled coginio yw’r rhai mwyaf peryglus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plain-cooked-chicken-no",
+      "t": "Cyw iâr plaen wedi’i goginio, heb esgyrn",
+      "safe": true,
+      "why": "Iawn fel danteithyn neu bryd plaen, heb groen, sesnin nac esgyrn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grapes-and-raisins",
+      "t": "Grawnwin a rhesins",
+      "safe": false,
+      "why": "Gallan nhw achosi methiant sydyn yr arennau, hyd yn oed mewn symiau bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrot-sticks",
+      "t": "Darnau moron",
+      "safe": true,
+      "why": "Rhywbeth i’w gnoi sy’n isel mewn calorïau. Torrwch nhw’n fach i gi bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sugar-free-gum-or",
+      "t": "Gwm cnoi neu losin heb siwgr sy’n cynnwys xylitol",
+      "safe": false,
+      "why": "Mae xylitol yn achosi cwymp peryglus yn lefel y siwgr yn y gwaed a gall niweidio’r iau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "blueberries",
+      "t": "Llus",
+      "safe": true,
+      "why": "Danteithyn diogel mewn symiau bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "onions-and-garlic",
+      "t": "Winwns a garlleg",
+      "safe": false,
+      "why": "Maen nhw’n niweidio celloedd coch y gwaed, yn amrwd neu wedi’u coginio, gan gynnwys mewn grefi a stwffin.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "apple-slices-without-the",
+      "t": "Sleisys afal, heb y canol na’r hadau",
+      "safe": true,
+      "why": "Iawn mewn symiau bach ar ôl tynnu’r canol a’r hadau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cooked-bones",
+      "t": "Esgyrn wedi’u coginio",
+      "safe": false,
+      "why": "Maen nhw’n hollti’n hawdd a gallan nhw rwygo’r perfedd neu achosi rhwystr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "macadamia-nuts",
+      "t": "Cnau macadamia",
+      "safe": false,
+      "why": "Gallan nhw achosi gwendid, cryndod a thymheredd uchel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

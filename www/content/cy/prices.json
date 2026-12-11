@@ -1,0 +1,42 @@
+{
+  "type": "prices",
+  "version": 1,
+  "about": "Welsh names for the price markets only. Prices, currencies, places and notes come from content/en/prices.json, so a price change never needs a Welsh edit.",
+  "items": [
+    {
+      "id": "uk",
+      "name": "Y Deyrnas Unedig",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de",
+      "name": "Yr Almaen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Awstria",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch",
+      "name": "Y Swistir",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eu-later",
+      "name": "Gwledydd eraill yr UE",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

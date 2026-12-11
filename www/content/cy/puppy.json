@@ -1,0 +1,136 @@
+{
+  "type": "puppy",
+  "version": 1,
+  "about": "The puppy: looks to choose from, suggested names, tricks it learns (say completes \"<name> ...\") and accessories. How tricks and accessories unlock is in code.",
+  "looks": [
+    {
+      "id": "golden",
+      "name": "Euraidd, clustiau llipa",
+      "coat": "#E3C078",
+      "ear": "drop",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "name": "Siocled, clustiau llipa",
+      "coat": "#8A4B2A",
+      "ear": "drop",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bw",
+      "name": "Du a gwyn, clustiau wedi plygu",
+      "coat": "#3A3A3A",
+      "ear": "rose",
+      "patch": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fawn",
+      "name": "Melynllwyd, clustiau pigog",
+      "coat": "#C8A27A",
+      "ear": "bat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "names": [
+    "Bisged",
+    "Picl",
+    "Mot",
+    "Bran",
+    "Mali",
+    "Pupur",
+    "Cadi",
+    "Seren",
+    "Gelert",
+    "Taffi"
+  ],
+  "tricks": [
+    {
+      "id": "sit",
+      "name": "Eistedd",
+      "say": "yn eistedd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "down",
+      "name": "Gorwedd",
+      "say": "yn gorwedd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "come",
+      "name": "Dod",
+      "say": "yn dod pan gaiff ei alw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paw",
+      "name": "Pawen",
+      "say": "yn rhoi pawen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "settle",
+      "name": "Setlo ar fat",
+      "say": "yn setlo ar y mat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "accessories": [
+    {
+      "id": "red",
+      "name": "Coler goch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "green",
+      "name": "Coler werdd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "blue",
+      "name": "Coler las",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bandana",
+      "name": "Bandana felen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "name": "Gwely cyfforddus",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

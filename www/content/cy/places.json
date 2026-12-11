@@ -1,0 +1,826 @@
+{
+  "type": "places",
+  "version": 1,
+  "about": "The 20 places in Where you live. rules: checked 1 = found on an official or primary source, 0 = to check. steps: the place's own handover checklist (ids are kept in saved progress as place:step). Not reviewed by a lawyer.",
+  "general": [
+    {
+      "id": "see",
+      "text": "Gwelais y ci bach gyda’i fam, lle cafodd ei fridio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "age",
+      "text": "Mae’r ci bach o leiaf wyth wythnos oed ac mae ganddo ficrosglodyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pay",
+      "text": "Wnes i ddim talu dim byd cyn gweld y ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "papers",
+      "text": "Mae gen i gofnod y milfeddyg a gwaith papur y microsglodyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Rydw i wedi cofrestru gyda milfeddyg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "eng",
+      "name": "Lloegr",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "eng-r1",
+          "text": "Rhaid i gŵn bach gael microsglodyn erbyn eu bod yn wyth wythnos oed.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r2",
+          "text": "Rhaid i gathod gael microsglodyn erbyn eu bod yn 20 wythnos oed, ers 10 Mehefin 2024.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r3",
+          "text": "Cyfraith Lucy, ers 6 Ebrill 2020: dim gwerthu cŵn bach na chathod bach o dan chwe mis oed drwy drydydd parti. Prynwch gan y bridiwr neu gan ganolfan achub.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r4",
+          "text": "Mewn mannau cyhoeddus, rhaid i gi wisgo coler a thag ag enw a chyfeiriad y perchennog, hyd yn oed os oes ganddo ficrosglodyn.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r5",
+          "text": "Ers 18 Mawrth 2026, does dim terfyn ar y ddirwy os yw ci yn ymosod ar dda byw neu’n poeni da byw (Cymru a Lloegr).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r6",
+          "text": "Ers 1 Mai 2026, gall tenantiaid ofyn yn ysgrifenedig am gael cadw anifail anwes, a does dim hawl gan landlord i wrthod yn afresymol.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-r7",
+          "text": "Mae cŵn XL Bully yn fath gwaharddedig ac mae angen tystysgrif eithrio arnyn nhw.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "name": "Yr Alban",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "sco-r1",
+          "text": "Ers 18 Mawrth 2026, mae’r prynwr a’r gwerthwr ill dau yn llofnodi tystysgrif o dan y cod ymarfer i berchnogion newydd bob tro y mae ci yn newid dwylo.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r2",
+          "text": "Mae’r cod yn gofyn i brynwyr ymweld o leiaf unwaith gyda chwestiynau’n barod, a gweld y ci lle mae’n byw.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r3",
+          "text": "Ddylai ci bach ddim gadael ei fam cyn ei fod yn wyth wythnos oed.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-r4",
+          "text": "Cŵn XL Bully: eithriadau newydd drwy orchymyn llys yn unig; mwsel a thennyn mewn mannau cyhoeddus.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "visit",
+          "text": "Rydw i wedi ymweld â’r gwerthwr o leiaf unwaith, gyda fy nghwestiynau’n barod",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "home",
+          "text": "Gwelais y ci lle mae’n byw, a chi bach gyda’i fam",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "age",
+          "text": "Cadarnhaodd y gwerthwr fod y ci bach o leiaf wyth wythnos oed a bod ganddo ficrosglodyn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "code",
+          "text": "Rydw i wedi darllen y cod ymarfer i berchnogion newydd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sign",
+          "text": "Mae’r gwerthwr a minnau wedi llofnodi’r dystysgrif",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Ers 18 Mawrth 2026, mae’r prynwr a’r gwerthwr ill dau yn llofnodi tystysgrif o dan y cod ymarfer i berchnogion newydd. Rhestr dros dro yw hon, wedi’i llunio o grynodebau o’r cod; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "name": "Cymru",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "wal-r1",
+          "text": "Cyfraith Lucy, ers 10 Medi 2021: dim gwerthu cŵn bach na chathod bach drwy drydydd parti. Prynwch gan y bridiwr, gyda’r fam yn bresennol, neu gan ganolfan achub.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r2",
+          "text": "Rhaid i gŵn gael microsglodyn. Dydy hi ddim yn orfodol eto i gathod gael microsglodyn yng Nghymru.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r3",
+          "text": "Mae Cod Ymarfer Cymru ar gyfer Lles Cŵn wedi bod yn berthnasol ers 12 Tachwedd 2018.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r4",
+          "text": "Mae coleri sioc drydan wedi’u gwahardd ers 2010.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-r5",
+          "text": "Ers 18 Mawrth 2026, does dim terfyn ar y ddirwy os yw ci yn ymosod ar dda byw neu’n poeni da byw (Cymru a Lloegr).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "name": "Gogledd Iwerddon",
+      "region": "Y Deyrnas Unedig",
+      "uk": true,
+      "rules": [
+        {
+          "id": "ni-r1",
+          "text": "Mae angen trwydded cŵn gan y cyngor ar bob ci, £12.50 y flwyddyn. Dim ond ar ôl i’r ci gael microsglodyn y bydd y cyngor yn rhoi trwydded.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r2",
+          "text": "Dydy Cyfraith Lucy ddim mewn grym eto, felly gall gwerthwyr trydydd parti werthu cŵn bach o hyd. Gofynnwch ble cafodd y ci bach ei fridio, a’i weld gyda’i fam.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r3",
+          "text": "Mae angen tystysgrif eithrio a thrwydded cŵn ar gŵn XL Bully.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-r4",
+          "text": "Cynigiodd ymgynghoriad yn 2026 wahardd rhai dyfeisiau hyfforddi gwrthwynebus a chodi ffi’r drwydded. Dydy’r canlyniad ddim wedi’i gyhoeddi.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "licence",
+          "text": "Rydw i’n gwybod sut i gael trwydded cŵn gan fy nghyngor, ac mae gan y ci bach ficrosglodyn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Rhestr dros dro o ymchwil desg; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "name": "Gweriniaeth Iwerddon",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ie-r1",
+          "text": "Mae angen trwydded cŵn ar bob perchennog ci: €20 y flwyddyn neu €140 am oes y ci (ffioedd 2022).",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r2",
+          "text": "Rhaid i gŵn gael microsglodyn.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r3",
+          "text": "Ers 1 Chwefror 2025, mae angen tystysgrif eithrio arnoch chi i fod yn berchen ar gi XL Bully.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-r4",
+          "text": "Does dim cwrs na phrawf i berchnogion newydd. Mae Strategaeth Lles Anifeiliaid 2026–2030 yn gwneud perchnogaeth gyfrifol ar anifeiliaid anwes yn flaenoriaeth.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "licence",
+          "text": "Rydw i’n gwybod sut i gael trwydded cŵn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Rhestr dros dro o ymchwil desg; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "name": "Ffrainc",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "fr-r1",
+          "text": "Ers 1 Hydref 2022, mae pawb sy’n cael ci neu gath, wedi’i brynu neu am ddim, yn llofnodi tystysgrif ymrwymiad a gwybodaeth yn gyntaf.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-r2",
+          "text": "Does dim modd trosglwyddo’r anifail cyn i 7 diwrnod fynd heibio ers i chi lofnodi.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-r3",
+          "text": "Mae’r dystysgrif yn cael ei rhoi gan weithiwr proffesiynol hyfforddedig neu filfeddyg, a gellir ei rhoi ar-lein.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "cert",
+          "text": "Rydw i wedi llofnodi’r dystysgrif ymrwymiad a gwybodaeth",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wait",
+          "text": "Mae o leiaf 7 diwrnod wedi mynd heibio ers i mi ei llofnodi",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Rhestr dros dro o ymchwil desg; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "name": "Yr Iseldiroedd",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nl-r1",
+          "text": "Does dim cwrs gorfodol i berchnogion cŵn eto.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-r2",
+          "text": "Mae’r llywodraeth yn bwriadu cynnig cwrs theori ar-lein dewisol i bobl sy’n cael ci, a disgwylir iddo ddechrau yn 2027.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-r3",
+          "text": "Mae hefyd yn bwriadu cyflwyno cwrs ymarferol gorfodol i berchnogion cŵn sydd â risg uwch o frathu. Dydy hi ddim wedi’i benderfynu eto pa gŵn.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "name": "Sbaen",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "es-r1",
+          "text": "Mae cyfraith lles anifeiliaid 2023 yn dweud y bydd angen tystysgrif cwrs am ddim ar geidwaid cŵn, o blatfform ar-lein swyddogol y llywodraeth.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-r2",
+          "text": "Dydy hyn ddim yn berthnasol eto: dydy’r rheolau sy’n rhoi’r gyfraith ar waith ddim wedi’u cymeradwyo, a dydy’r platfform ddim yn fyw.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-r3",
+          "text": "Bydd y cwrs swyddogol am ddim, felly byddwch yn ofalus o gyrsiau y mae’n rhaid talu amdanyn nhw sy’n honni eu bod yn rhoi’r dystysgrif.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Awstria",
+      "region": "Ewrop",
+      "uk": false,
+      "rules": [
+        {
+          "id": "at-r1",
+          "text": "Cyn cael ci, rydych chi’n cwblhau pedair awr o hyfforddiant theori.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-r2",
+          "text": "Cyn pen 12 mis, rydych chi’n cwblhau dwy awr o hyfforddiant ymarferol gyda’r ci.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "theory",
+          "text": "Rydw i wedi cwblhau’r cwrs theori pedair awr",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Cam dros dro. Dydy’r geiriad ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "name": "Sacsoni Isaf",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-ni-r1",
+          "text": "Rhaid i bob perchennog ci brofi ei wybodaeth mewn prawf cymhwysedd.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-ni-r2",
+          "text": "Rhaid i berchnogion cŵn hefyd gael yswiriant atebolrwydd cŵn.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "test",
+          "text": "Rydw i wedi trefnu’r prawf theori gydag arholwr cydnabyddedig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ins",
+          "text": "Rydw i wedi trefnu yswiriant atebolrwydd cŵn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Camau dros dro. Dydy’r union ofynion a’r geiriad ddim wedi’u gwirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "name": "Bremen",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-hb-r1",
+          "text": "Ers 1 Gorffennaf 2026, rhaid i chi basio prawf theori cyn cael ci.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "test",
+          "text": "Rydw i wedi pasio’r prawf theori cyn cael y ci",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Cam dros dro. Dydy’r union ofynion a’r geiriad ddim wedi’u gwirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "name": "Berlin",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-be-r1",
+          "text": "Mae prawf theori gwirfoddol yn golygu nad oes rhaid i’ch ci gadw at reol dennyn gyffredinol y ddinas. Mae’r banc cwestiynau wedi’i gyhoeddi.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "name": "Gogledd Rhine-Westffalia",
+      "region": "Yr Almaen",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-nw-r1",
+          "text": "Rhaid i berchnogion cŵn mawr (o leiaf 40 cm o daldra neu 20 kg) a bridiau rhestredig brofi eu cymhwysedd.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-nw-r2",
+          "text": "Mae dyletswydd i bob perchennog ci yn cael ei thrafod, ond dydy hi ddim yn gyfraith eto.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "name": "Canton Zürich",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-zh-r1",
+          "text": "Ers 1 Mehefin 2025, rhaid i unrhyw un sy’n cadw ci am dri mis neu fwy fynd i hyfforddiant.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-zh-r2",
+          "text": "Rhaid i bobl sydd heb gadw ci yn y deng mlynedd diwethaf hefyd wneud cwrs theori.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-zh-r3",
+          "text": "Dim ond darparwyr sydd â thrwydded gan swyddfa filfeddygol y canton sy’n cael cynnal y cyrsiau.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "name": "Canton Fribourg",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-fr-r1",
+          "text": "Mae ceidwaid cŵn newydd yn gwneud cwrs theori o 5 awr o leiaf cyn cael y ci, ac yna asesiad ymarferol gyda’r ci.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-fr-r2",
+          "text": "Rydych chi wedi’ch eithrio os ydych chi wedi cadw ci yn y 10 mlynedd diwethaf.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "theory",
+          "text": "Rydw i wedi cwblhau’r cwrs theori o 5 awr o leiaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Rhestr dros dro o ymchwil desg; dydy’r geiriad swyddogol ddim wedi’i wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "name": "Canton Neuchâtel",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-ne-r1",
+          "text": "Mae perchnogion newydd 18 oed a hŷn yn gwneud 2 awr o theori a 6 awr o ymarfer, gyda phrawf ysgrifenedig ar y diwedd.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ch-ne-r2",
+          "text": "Mae angen awdurdod gan y canton ar hyfforddwyr.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "name": "Canton Basel-Stadt",
+      "region": "Y Swistir",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-bs-r1",
+          "text": "Ers 1 Ebrill 2025, mae pobl sy’n cadw ci am y tro cyntaf yn mynd i gwrs sylfaenol ymarferol o tua 8 gwers.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "name": "Yr Unol Daleithiau",
+      "region": "Gogledd America",
+      "uk": false,
+      "rules": [
+        {
+          "id": "us-r1",
+          "text": "Taleithiau a dinasoedd sy’n gosod y rhan fwyaf o gyfraith cŵn, felly mae’n amrywio llawer.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-r2",
+          "text": "Mae brechiad y gynddaredd yn orfodol yn y rhan fwyaf o daleithiau.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-r3",
+          "text": "Mae’r rhan fwyaf o ddinasoedd yn gofyn am drwydded cŵn, fel arfer yn gysylltiedig â brechiad y gynddaredd.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "name": "Seland Newydd",
+      "region": "Oceania",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nz-r1",
+          "text": "Rhaid i gŵn gael eu cofrestru gyda’r cyngor lleol.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nz-r2",
+          "text": "Mae llawer o gynghorau yn rhoi gostyngiad ar gofrestru i berchnogion cyfrifol cymeradwy. Mae gan brawf am ddim Auckland 20 cwestiwn, gyda marc pasio o 18, ar ôl 12 mis fel perchennog cofrestredig.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "name": "Rhywle arall",
+      "region": "Arall",
+      "uk": false,
+      "rules": [
+        {
+          "id": "other-r1",
+          "text": "Dydy’r rheolau lle rydych chi’n byw ddim wedi’u mapio eto. Mae’r gwersi’n dal yn berthnasol; holwch eich cyngor lleol neu’ch llywodraeth am reolau trwyddedu, microsglodynnu a phrynu.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

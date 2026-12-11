@@ -1,0 +1,91 @@
+{
+  "type": "matcher-questions",
+  "version": 1,
+  "about": "The seven breed matcher questions. Option order matters: the matcher scores answers by position.",
+  "items": [
+    {
+      "id": "alone",
+      "q": "Ar ddiwrnod arferol yn ystod yr wythnos, am faint fyddai’r ci ar ei ben ei hun?",
+      "opts": [
+        "Llai na 2 awr",
+        "2 i 4 awr",
+        "4 i 6 awr",
+        "Mwy na 6 awr"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ex",
+      "q": "Faint o ymarfer corff allwch chi ei roi bob dydd, a bod yn onest?",
+      "opts": [
+        "Tua 30 munud",
+        "Tua awr",
+        "Tua dwy awr",
+        "Mwy na dwy awr"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "q": "Sut le yw eich cartref?",
+      "opts": [
+        "Fflat, dim gardd",
+        "Cartref gyda gardd fach",
+        "Cartref gyda gardd fawr"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "q": "Sut ydych chi’n teimlo am drin côt y ci?",
+      "opts": [
+        "Hapus i frwsio bob dydd a thalu triniwr cŵn",
+        "Mae brwsio unwaith yr wythnos yn iawn",
+        "Cyn lleied â phosibl"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "budget",
+      "q": "Faint allwch chi ei wario ar y ci bob mis?",
+      "opts": [
+        "Llai na £80",
+        "£80 i £150",
+        "Mwy na £150"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Ydych chi wedi cael ci o’r blaen?",
+      "opts": [
+        "Hwn fyddai fy nghi cyntaf",
+        "Ydw"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Oes plant dan 10 oed yn eich cartref?",
+      "opts": [
+        "Oes",
+        "Nac oes"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

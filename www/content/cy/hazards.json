@@ -1,0 +1,128 @@
+{
+  "type": "hazards",
+  "version": 1,
+  "about": "Spot the hazards: things in the room. hz marks a hazard; x and y place it (per cent).",
+  "items": [
+    {
+      "id": "lead",
+      "label": "Tennyn ar fachyn",
+      "hz": false,
+      "x": 3,
+      "y": 4,
+      "why": "Allan o gyrraedd ac yn barod i’w ddefnyddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pills",
+      "label": "Cyffuriau lladd poen, silff isel",
+      "hz": true,
+      "x": 35.5,
+      "y": 6,
+      "why": "Gall cyffuriau lladd poen pobl wenwyno ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "door",
+      "label": "Drws ffrynt ar agor",
+      "hz": true,
+      "x": 68,
+      "y": 4,
+      "why": "Gall ci bach fod ar y ffordd mewn eiliadau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "label": "Bar siocled",
+      "hz": true,
+      "x": 3,
+      "y": 29,
+      "why": "Mae siocled yn wenwynig i gŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrot",
+      "label": "Darnau moron",
+      "hz": false,
+      "x": 35.5,
+      "y": 31,
+      "why": "Byrbryd diogel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grapes",
+      "label": "Powlen o rawnwin",
+      "hz": true,
+      "x": 68,
+      "y": 29,
+      "why": "Mae grawnwin a rhesins yn wenwynig i gŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "label": "Cebl gwefru ar y llawr",
+      "hz": true,
+      "x": 3,
+      "y": 54,
+      "why": "Gall cnoi cebl byw losgi neu roi sioc.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "label": "Gwely ci",
+      "hz": false,
+      "x": 35.5,
+      "y": 56,
+      "why": "Lle i setlo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gum",
+      "label": "Gwm cnoi heb siwgr, bag ar agor",
+      "hz": true,
+      "x": 68,
+      "y": 54,
+      "why": "Gall gynnwys xylitol, sy’n wenwynig i gŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "water",
+      "label": "Powlen ddŵr",
+      "hz": false,
+      "x": 3,
+      "y": 80,
+      "why": "Dylai dŵr ffres fod ar gael bob amser.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toy",
+      "label": "Tegan cnoi",
+      "hz": false,
+      "x": 35.5,
+      "y": 80,
+      "why": "Rhywbeth mae’r ci bach yn cael ei gnoi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

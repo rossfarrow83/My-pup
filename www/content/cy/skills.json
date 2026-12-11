@@ -1,0 +1,301 @@
+{
+  "type": "skills",
+  "version": 1,
+  "about": "Six skills. Each goes bronze, silver and gold as its evidence is done (a third, two thirds, all). The check for each evidence id is registered in code (registerSkillSource).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Heb ddechrau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Efydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Arian",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Aur",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Tŷ bach",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Gwers: Cartref a’r wythnosau cyntaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Wedi mynd â’ch ci bach allan am ei bi-pi cyntaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Wedi ateb cwestiwn am y tŷ bach yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Wedi gorffen treial gyda 6 neu fwy o deithiau i’r tŷ bach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Wedi gorffen treial heb fwy nag un ddamwain",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Bwydo",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Gwers: Bwyd a pheryglon",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Wedi chwarae Diogel i’w fwyta?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Diogel i’w fwyta?: 9 neu fwy yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "3 chwestiwn am fwyd yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Wedi gorffen treial gyda 6 neu fwy o brydau wedi’u rhoi",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Cwsg",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Gwers: Cartref a’r wythnosau cyntaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Wedi delio’n dawel â deffro yn y nos mewn treial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "Wedi gorffen treial heb adael y ci bach i grio",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-live",
+          "label": "Wedi gwneud y daith 2 y bore mewn treial byw",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Chwarae a hyfforddi",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Gwers: Sut mae eich anifail anwes yn dysgu",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Gwers: Bywyd bob dydd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Dal yr eistedd: 2 neu fwy ar amser",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "Tro byr: 5 neu fwy o benderfyniadau cywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "3 chwestiwn am hyfforddi ac ymddygiad yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Iechyd a diogelwch",
+      "evidence": [
+        {
+          "id": "lesson-7",
+          "label": "Gwers: Hanfodion iechyd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-9",
+          "label": "Gwers: Deall eich anifail anwes",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Gwers: Pan fydd rhywbeth o’i le",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Wedi pasio Gweld y peryglon",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Wedi pasio Deall eich ci",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "4 cwestiwn am iechyd a diogelwch yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Y gyfraith",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Gwers: Cael eich anifail anwes yn ddiogel ac yn gyfreithlon",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-4",
+          "label": "Gwers: Y gyfraith a’ch dyletswydd gofal",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Wedi dod o hyd i bob arwydd rhybudd yn yr hysbyseb amheus",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Wedi pasio’r cwestiynau theori",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "4 cwestiwn am y gyfraith a phrynu yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

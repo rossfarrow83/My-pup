@@ -1,0 +1,249 @@
+{
+  "type": "trial-events",
+  "version": 1,
+  "about": "Decisions during a trial. text may hold {cost} (a monthly price) or {hours}. The two 3am events share the night options. When each event happens and what each option does is in code (features/trial/events.js).",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Mynd â nhw allan yn dawel i’r tŷ bach, yna’n ôl i’r gwely",
+      "result": "Tawel a diflas yw’r nod. All y rhan fwyaf o gŵn bach ddim para’r nos i ddechrau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Anwybyddu’r crio",
+      "result": "Roedd angen y tŷ bach ar y ci bach, a doedd ganddo ddim dewis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Codi a chwarae",
+      "result": "Mae chwarae’n dysgu’r ci bach bod eich deffro chi’n hwyl. Disgwyliwch fwy o ddeffro.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Yswiriant",
+      "text": "Y dyfynbris ar gyfer polisi oes i’r brîd hwn yw {cost} y mis.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Cymryd yr yswiriant",
+          "result": "Rydych chi wedi’ch yswirio. Dim ond y tâl-dros-ben fydd biliau milfeddyg yn nes ymlaen yn y treial yn ei gostio i chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Peidio ag yswirio am nawr",
+          "result": "Dim yswiriant. Byddwch chi’n talu unrhyw fil milfeddyg yn llawn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "Mae’n rhaid i chi fynd allan",
+      "text": "Ar ddiwrnod arferol yn ystod yr wythnos rydych chi allan am {hours} awr.",
+      "hours": {
+        "2": "4 i 6",
+        "3": "mwy na 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Trefnu rhywun i fynd â’r ci am dro (£15)",
+          "result": "Mae’r cerddwr cŵn yn torri’r dydd. Mae’r gost hon yn codi bob diwrnod gwaith.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Gadael y ci bach ar ei ben ei hun",
+          "result": "Os caiff ei adael mor hir â hynny, bydd ci bach yn gwneud ei fusnes yn y tŷ ac efallai’n cnoi pethau oherwydd gofid.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Siocled ar y bwrdd coffi",
+      "text": "Mae rhywun wedi gadael bar siocled agored o fewn cyrraedd.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Ei symud allan o gyrraedd nawr",
+          "result": "Perygl wedi’i symud. Mae siocled yn wenwynig i gŵn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Ei adael, dim ond ychydig sydd yna",
+          "result": "Fe wnaeth y ci bach ei fwyta. Yr ymateb cywir yw ffonio eich milfeddyg ar unwaith, a dyna beth sydd newydd ddigwydd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "3 y bore: mae’r ci bach yn crio",
+      "text": "Y noson gyntaf yw hi. Mae’r ci bach wedi deffro ac yn cwyno.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Ymweliad cyntaf â’r milfeddyg",
+      "text": "Mae’n bryd cael archwiliad iechyd a brechiad. Gofynnwch i’ch milfeddyg am amserlen y brechiadau, rheoli parasitiaid ac ysbaddu ar gyfer y brîd hwn.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Mynd i’r apwyntiad (£75)",
+          "result": "Wedi’i wneud. Mae gan y milfeddyg gofnod o’r ci bach, sy’n bwysig pan fydd rhywbeth yn mynd o’i le.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "Mae plentyn eisiau cwtsh",
+      "text": "Mae plentyn sy’n ymweld yn mynd i gofleidio’r ci bach tra ei fod yn bwyta.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Ymyrryd a symud y plentyn i ffwrdd",
+          "result": "Penderfyniad cywir. Mae angen lle ar gŵn wrth fwyta, a ddylai plant ifanc byth gael eu gadael ar eu pennau eu hunain gydag unrhyw gi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Gadael iddyn nhw, rhaid i’r ci bach ddod i arfer",
+          "result": "Dyma sut mae brathiadau’n digwydd. Mewn un astudiaeth yn Lloegr, daeth tua 80% o anafiadau brathu i blant gan gi roedd y plentyn yn ei adnabod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "3 y bore eto",
+      "text": "Mae’r ci bach yn effro ac yn cwyno.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "Mae’r gôt yn dechrau clymu",
+      "text": "Mae angen i’r gôt hon gael ei thrin gan driniwr cŵn proffesiynol bob chwech i wyth wythnos.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Trefnu’r triniwr cŵn (£45)",
+          "result": "Wedi’i drefnu. Mae’r gost hon yn codi drwy gydol oes y ci.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Ei hepgor y tro hwn",
+          "result": "Mae côt wedi clymu’n tynnu ar y croen ac yn brifo. Dydy trin y gôt ddim yn ddewisol ar gyfer y gôt hon.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Wedi’i ddal yn cnoi cebl",
+      "text": "Mae’r ci bach wedi dod o hyd i gebl gwefru ffôn.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Ei gyfnewid am degan cnoi a thacluso’r ceblau",
+          "result": "Cyfnewid, yna cael gwared ar y demtasiwn. Mae hynny’n dysgu beth sy’n cael ei ganiatáu.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Dweud y drefn wrth y ci bach yn uchel",
+          "result": "Mae dweud y drefn yn dysgu ofn, nid beth i’w gnoi yn lle hynny. Cyfnewidiwch a thaclusowch.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Problem stumog",
+      "text": "Mae’r ci bach wedi chwydu ddwywaith. Mae’r milfeddyg eisiau ei weld heddiw.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Mynd at y milfeddyg",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "Fe dalwch chi’r tâl-dros-ben o £90. Heb yswiriant, byddai’r bil wedi bod yn £220.",
+      "resultUninsured": "Fe dalwch chi’r £220 llawn. Gydag yswiriant, dim ond y tâl-dros-ben o £90 fyddai wedi bod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

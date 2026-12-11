@@ -1,0 +1,631 @@
+{
+  "type": "lessons",
+  "version": 1,
+  "about": "The twelve lessons. Each has idea cards and one \"Through your puppy's eyes\" card (shown after card number eyes.at). skill tags wrong answers for Puppy remembers.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Ai nawr yw’r amser iawn?",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Amser, bob dydd",
+          "text": "Mae angen cwmni, ymarfer corff a mynd i’r tŷ bach ar gi bob dydd o’i fywyd, sef tua 11 mlynedd ar gyfartaledd. Gofynnwch pwy fydd yn gwneud hynny ar ddiwrnod gwaith, yn y gaeaf, a phan fyddwch chi’n sâl.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Arian",
+          "text": "Mae’r PDSA yn rhoi isafswm cost oes ci rhwng £6,200 a £18,800, yn dibynnu ar y brîd. Mae Battersea yn amcangyfrif tua £1,800 i £2,000 y flwyddyn. Yn arolwg y PDSA yn 2025, dywedodd mwy na dau o bob pum perchennog fod anifail anwes yn costio mwy na’r disgwyl.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Cartref ac aelwyd",
+          "text": "Edrychwch ar eich tenantiaeth neu’ch prydles yn gyntaf. Yn Lloegr, ers mis Mai 2026, mae tenantiaid wedi gallu gofyn yn ysgrifenedig am gael cadw anifail anwes, a does dim hawl gan landlord i wrthod yn afresymol. Mae angen i bawb yn yr aelwyd fod eisiau’r ci.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Mae ‘ddim eto’ yn ateb da",
+          "text": "Os nad yw’r amser na’r arian ar gael eleni, aros yw’r dewis cyfrifol. Mae’r cwrs hwn yn cyfrif hynny’n llwyddiant.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Mae angen rhywun arna i bob dydd: am gwmni, i fynd am dro, ac i adael i mi fynd allan i’r tŷ bach. Os ca i fy ngadael ar fy mhen fy hun am oriau, dydw i ddim yn gwybod eich bod chi’n dod yn ôl. Rydw i’n mynd yn unig ac yn diflasu. Os na allwch chi fod yno eto, mae aros yn garedig i minnau hefyd.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Dewis yn dda",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Beth all brîd ei ddweud wrthych chi",
+          "text": "Maint y ci pan fydd wedi tyfu, y gôt a faint o waith trin sydd ei angen, hyd oes arferol, a’r problemau iechyd sy’n gyffredin yn y brîd. Mae’r rhain wedi’u cofnodi’n dda.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Beth na all brîd ei ddweud wrthych chi",
+          "text": "Personoliaeth. Canfu astudiaeth yn 2022 yn Science mai dim ond tua 9% o’r gwahaniaethau ymddygiad rhwng cŵn unigol mae brîd yn ei esbonio. Barnwch y ci sydd o’ch blaen, a chwrdd â’i rieni os gallwch chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Iechyd cyn golwg",
+          "text": "Mae bridiau ag wyneb fflat mewn perygl mawr o gael problemau anadlu. Yn ôl astudiaeth gan y Coleg Milfeddygol Brenhinol, disgwyliad oes Ci Tarw Ffrengig adeg geni yw 4.5 mlynedd, o’i gymharu â thua 11.2 ar gyfer cŵn yn gyffredinol.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Dydy croesfridiau ddim yn llwybr byr",
+          "text": "Canfu astudiaeth gan y Coleg Milfeddygol Brenhinol o 9,402 o gŵn nad oedd cockapoos, labradoodles a cavapoos yn iachach, nac yn llai iach, na bridiau eu rhieni. Gofynnwch pa brofion iechyd mae’r ddau riant wedi’u cael.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Dim ond rhan o bwy ydw i yw fy mrîd. Mae fy rhieni, fy wythnosau cyntaf a’r ffordd rydych chi’n fy nhrin yn siapio’r ci y bydda i’n tyfu i fod. Dewch i gwrdd â fi, a fy mam os gallwch chi.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Cael eich anifail anwes yn ddiogel ac yn gyfreithlon",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Gweld y ci bach gyda’i fam",
+          "text": "Ewch i’r lle cafodd y ci bach ei fridio, a’i weld gyda’i fam. Yn Lloegr, mae Cyfraith Lucy yn gwahardd gwerthu cŵn bach dan chwe mis oed drwy drydydd parti, felly rydych chi’n prynu gan y bridiwr neu’n mabwysiadu gan ganolfan achub.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Wyth wythnos oed, gyda microsglodyn",
+          "text": "Rhaid i gi bach fod o leiaf wyth wythnos oed cyn gadael ei fam, a rhaid iddo gael microsglodyn erbyn yr oed hwnnw.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Peidiwch byth â thalu cyn gweld y ci bach",
+          "text": "Mae Action Fraud yn cynghori yn erbyn talu blaendal cyn i chi wirio bod yr anifail yn ddilys. Mewn arolwg gan y Kennel Club yn 2022, roedd 31% o brynwyr cŵn bach wedi talu cyn gweld eu ci bach.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Defnyddio contract",
+          "text": "Mae’r Puppy Contract yn rhestru’r cwestiynau y dylai prynwr eu gofyn. Yn yr Alban, ers mis Mawrth 2026, mae’r prynwr a’r gwerthwr wedi llofnodi tystysgrif ar bob trosglwyddiad ci.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Nes fy mod i’n wyth wythnos oed o leiaf, mae angen fy mam a fy mrodyr a’m chwiorydd arna i. Mae cwrdd â fi gyda hi, lle ces i fy ngeni, yn dangos i chi sut rydw i wedi cael gofal.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Y gyfraith a’ch dyletswydd gofal",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Pum angen lles",
+          "text": "O dan Ddeddf Lles Anifeiliaid 2006, rhaid i chi ddiwallu anghenion eich ci: lle addas i fyw, deiet addas, gallu ymddwyn yn normal, cwmni priodol, a chael ei ddiogelu rhag poen, dioddefaint, anaf a chlefyd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Adnabod",
+          "text": "Rhaid i gi bach gael microsglodyn erbyn ei fod yn wyth wythnos oed. Mewn man cyhoeddus, rhaid i gi hefyd wisgo coler gydag enw a chyfeiriad y perchennog ar dag, hyd yn oed os oes ganddo ficrosglodyn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Dan reolaeth",
+          "text": "Mae’n drosedd i gi fod allan o reolaeth yn beryglus yn unrhyw le, gan gynnwys yn eich cartref eich hun. Os bydd ci’n anafu rhywun, gall y perchennog gael ei garcharu am hyd at bum mlynedd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Allan ac o gwmpas",
+          "text": "Codwch faw eich ci: mae cynghorau’n rhoi hysbysiadau cosb benodedig, £100 fel arfer. Cadwch eich ci ar dennyn ger anifeiliaid fferm. Ers mis Mawrth 2026, does dim terfyn ar y ddirwy am gi sy’n ymosod ar dda byw neu’n eu poeni yng Nghymru a Lloegr.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Dydw i ddim yn gwybod am ffyrdd, nac y gallwn i fynd ar goll. Fy nhag, fy microsglodyn a fy nhennyn yw’r ffordd mae pobl yn fy nghael i adref yn ddiogel tra fy mod i’n dal i ddysgu.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Cartref a’r wythnosau cyntaf",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Cyn i’r ci bach gyrraedd",
+          "text": "Ewch i lawr i uchder ci bach ac edrych o gwmpas. Symudwch foddion, cynhyrchion glanhau, ceblau ac unrhyw beth sy’n ddigon bach i’w lyncu. Paratowch wely neu grât tawel lle na fydd neb yn tarfu ar y ci bach.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Y nosweithiau cyntaf",
+          "text": "Disgwyliwch gwsg toredig. All y rhan fwyaf o gŵn bach ifanc ddim dal drwy’r nos, felly ewch â nhw allan yn dawel, cadwch bethau’n ddiflas, ac ewch yn syth yn ôl i’r gwely.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Hyfforddiant tŷ bach",
+          "text": "Ewch â’r ci bach allan ar ôl deffro, ar ôl bwyta, ar ôl chwarae, a thua bob awr yn y canol. Canmolwch ef am fynd yn y lle iawn. Peidiwch byth â chosbi damwain: glanhewch, ac ewch allan yn amlach.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Rhaid dysgu bod ar ei ben ei hun",
+          "text": "Cynyddwch yr amser ar ei ben ei hun fesul cam bach o’r wythnos gyntaf, gan ddechrau gydag ychydig funudau. Dydy ci bach sydd byth yn cael ei adael ddim yn dysgu bod bod ar ei ben ei hun yn ddiogel.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Neithiwr oedd fy noson gyntaf i ffwrdd oddi wrth fy mam. Roedd hi’n dywyll ac yn newydd, a doeddwn i ddim yn gallu dal fy mhi-pi drwy’r nos. Pan fydda i’n crio, mae angen y tŷ bach arna i, neu mae angen i mi wybod nad ydw i ar fy mhen fy hun. Pan fydda i’n cael damwain yn y tŷ, dydw i ddim yn bod yn ddrwg: dydw i ddim yn gwybod y rheolau eto. Mae teithiau tawel y tu allan, a chanmoliaeth pan fydda i’n mynd yno, yn fy nysgu.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Bwyd a pheryglon",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Bwydydd sy’n wenwynig i gŵn",
+          "text": "Siocled, grawnwin a rhesins, winwns a garlleg, cnau macadamia, a xylitol, melysydd sydd mewn rhai mathau o gwm cnoi heb siwgr a menyn cnau mwnci.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Os bydd eich ci’n bwyta un ohonyn nhw",
+          "text": "Ffoniwch eich milfeddyg ar unwaith. Peidiwch ag aros i symptomau ymddangos.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Moddion pobl",
+          "text": "Gall cyffuriau lladd poen fel ibuprofen a pharacetamol wenwyno ci. Cadwch bob moddion mewn cwpwrdd sydd ar gau, ymhell uwchben uchder trwyn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Prydau a dŵr",
+          "text": "Mae angen sawl pryd bach y dydd ar gŵn bach. Dilynwch y cynllun bwydo gan eich bridiwr neu eich milfeddyg, a gofalwch fod dŵr ffres ar gael bob amser.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 1,
+        "mood": "happy",
+        "text": "Mae siocled a grawnwin yn arogli’n dda i mi. Alla i ddim dweud y gallen nhw fy ngwneud i’n sâl, felly bydda i’n bwyta beth bynnag y galla i ei gyrraedd. Cadwch nhw, a’ch moddion, ymhell o’m ffordd, os gwelwch yn dda.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Hanfodion iechyd",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Cofrestru gyda milfeddyg yn gyntaf",
+          "text": "Cofrestrwch cyn i’r ci bach ddod adref, a threfnwch archwiliad iechyd ar gyfer yr wythnos gyntaf. Dim ond milfeddyg sy’n cael gwneud diagnosis a thrin eich ci yn gyfreithlon.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Brechu",
+          "text": "Mae brechiadau cŵn bach fel arfer yn dechrau yn wyth i naw wythnos oed, gyda dosau pellach nes eu bod yn 16 wythnos oed neu’n hŷn. Yn y DU, mae’r rhan fwyaf o’r brechiadau craidd wedyn yn cael eu hatgyfnerthu o leiaf bob tair blynedd, a leptosbirosis bob blwyddyn. Eich milfeddyg sy’n pennu’r amserlen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Ysbaddu: mae’n dibynnu",
+          "text": "Canfu astudiaeth o 35 o fridiau fod effaith oed ysbaddu ar broblemau cymalau a rhai canserau yn wahanol yn ôl brîd a rhyw. I’r rhan fwyaf o fridiau, doedd yr oed ddim yn gwneud gwahaniaeth; i rai, roedd. Gofynnwch i’ch milfeddyg am eich brîd chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Talu am ofal",
+          "text": "Does dim GIG i anifeiliaid anwes. Rydych chi’n talu pob bil milfeddyg eich hun neu drwy yswiriant. Penderfynwch cyn i’r ci bach ddod adref, a gwiriwch beth mae polisi’n ei gynnwys ac am ba hyd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Mae’r milfeddyg yn llawn arogleuon newydd a dieithriaid. Mae llais tawel a danteithyn yn fy helpu i deimlo’n ddewr. Mae’r archwiliadau a’r brechiadau cyntaf hynny’n fy niogelu tra fy mod i’n fach.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Sut mae eich anifail anwes yn dysgu",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Y cyfnod cynnar",
+          "text": "Tri mis cyntaf bywyd yw’r prif gyfnod cymdeithasoli. Mae cyfarfodydd cyntaf tawel a phleserus â phobl, synau, arwynebau ac anifeiliaid eraill yn ystod y cyfnod hwn yn helpu i siapio’r ci pan fydd wedi tyfu.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Cyn i’r brechiadau orffen",
+          "text": "Mae Cymdeithas Ymddygiad Anifeiliaid Milfeddygol America (AVSAB) yn dweud y gall dosbarthiadau cŵn bach ddechrau yn saith i wyth wythnos oed, o leiaf saith diwrnod ar ôl y brechiad cyntaf. Mae rhai milfeddygon yn fwy gofalus, felly gofynnwch i’ch milfeddyg chi beth sy’n ddiogel lle rydych chi’n byw.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Gwobrwyo’r hyn rydych chi ei eisiau",
+          "text": "Mae Cymdeithas Milfeddygol Prydain (BVA) yn argymell hyfforddiant sy’n defnyddio gwobrau, ac eisiau i goleri sioc drydan gael eu gwahardd. Gwobrwywch yr ymddygiad rydych chi ei eisiau. Ataliwch neu anwybyddwch yr hyn nad ydych chi ei eisiau.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Glasoed",
+          "text": "O tua chwe mis oed, mae’n ymddangos bod llawer o gŵn yn anghofio eu hyfforddiant am gyfnod. Mae’n gam normal. Cadwch sesiynau’n fyr a daliwch ati i wobrwyo.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Mae popeth yn newydd i mi: yr hwfer, bysiau, hetiau, cŵn eraill. Os bydda i’n cwrdd â nhw’n dawel, ychydig ar y tro, gyda danteithion a ffordd i gamu’n ôl, rydw i’n dysgu bod y byd yn ddiogel. Os yw’r cyfan yn ormod, yn rhy gyflym, galla i gael ofn.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Deall eich anifail anwes",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Edrych ar y ci cyfan",
+          "text": "Dydy cynffon sy’n ysgwyd ddim bob amser yn golygu ci cyfeillgar. Darllenwch y corff cyfan: y clustiau, y llygaid, y geg, y pwysau a’r gynffon gyda’i gilydd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Arwyddion rhybudd cynnar",
+          "text": "Llyfu gwefusau, dylyfu gên, troi’r pen i ffwrdd, dangos gwyn y llygaid, a mynd yn stiff neu’n llonydd. Mae pob un yn golygu: rho le i mi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Plant a chŵn",
+          "text": "Peidiwch byth â gadael plentyn ifanc ar ei ben ei hun gydag unrhyw gi. Mewn un astudiaeth mewn adran achosion brys yn Lloegr, roedd tua 80% o anafiadau brathu i blant wedi dod gan gi roedd y plentyn yn ei adnabod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Peidiwch byth â chosbi chwyrnu",
+          "text": "Rhybudd yw chwyrnu. Os byddwch chi’n ei gosbi, efallai y byddwch chi’n colli’r rhybudd ond yn cadw’r ofn. Tynnwch yr achos, a chewch help cymwys.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 2,
+        "mood": "hyper",
+        "text": "Pan fydda i’n chwarae, rydw i’n defnyddio fy ngheg, yn union fel gyda fy mrodyr a’m chwiorydd. Pan fydda i wedi blino gormod ac wedi cynhyrfu, mae fy nghnoi’n mynd yn galetach a alla i ddim stopio. Gorffennwch y gêm yn dawel cyn hynny, a chynigiwch rywbeth i’w gnoi neu gyntun i mi.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Bywyd bob dydd",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Ymarfer corff sy’n gweddu i’r ci",
+          "text": "Mae anghenion yn amrywio yn ôl brîd, oed ac iechyd. Efallai y bydd angen dwy awr neu fwy y dydd ar frîd gwaith. Mae angen teithiau byr ar gi bach ifanc, nid teithiau cerdded hir. Gofynnwch i’ch milfeddyg beth sy’n addas i oed eich ci bach.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Mae angen gwaith ar yr ymennydd hefyd",
+          "text": "Mae ffroeni ar deithiau, posau bwyd, teganau cnoi a sesiynau hyfforddi byr yn blino ci mewn ffordd dda. Mae ci sydd wedi diflasu yn creu ei adloniant ei hun.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Cael ei adael",
+          "text": "Mae elusennau cŵn y DU yn cynghori yn erbyn gadael ci ar ei ben ei hun yn rheolaidd am fwy na thua phedair awr. Os yw eich diwrnod gwaith yn hirach, trefnwch rywun i fynd â’r ci am dro, gofal dydd neu gymydog cyn i’r ci gyrraedd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Teithio",
+          "text": "Mewn car, defnyddiwch harnais, crât neu gard i gadw eich ci yn ei le. I fynd â chi o Brydain Fawr i’r UE, mae angen Tystysgrif Iechyd Anifeiliaid arnoch chi ar gyfer pob taith, microsglodyn a brechiad y gynddaredd dilys.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Rydw i’n cnoi am ei fod yn teimlo’n dda, a dyna sut rydw i’n archwilio. Os ydw i wedi diflasu neu’n unig, bydda i’n dod o hyd i rywbeth i’w gnoi, a gallai fod yn esgid i chi. Rhowch bethau i’w cnoi a phosau sy’n eiddo i mi, a chyfnewidiwch, peidiwch â gweiddi, pan fydda i’n gwneud camgymeriad.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Pan fydd rhywbeth o’i le",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Gwybod beth sy’n normal i’ch ci",
+          "text": "Dysgwch sut mae eich ci fel arfer yn bwyta, yn yfed, yn symud, yn mynd i’r tŷ bach ac yn cysgu. Mae newid yn unrhyw un o’r rhain yn aml yn arwydd cyntaf o salwch neu boen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Ffoniwch y milfeddyg nawr",
+          "text": "Ffoniwch eich milfeddyg ar unwaith, ddydd neu nos, os yw eich ci’n cael trafferth anadlu, yn llewygu, yn cael ffit, yn ceisio chwydu gyda bol chwyddedig, yn cael ei daro gan gar, neu’n bwyta rhywbeth gwenwynig. Cadwch rif y practis ar gyfer y tu allan i oriau heddiw.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "All ap ddim gwneud diagnosis",
+          "text": "Dim ond milfeddyg all wneud diagnosis a thrin. All gwirwyr symptomau, fforymau a’r cwrs hwn ddim gwneud hynny. Os ydych chi’n poeni, ffoniwch y practis.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Problemau ymddygiad",
+          "text": "Gall newid sydyn mewn ymddygiad fod yn arwydd o boen, felly dechreuwch gyda’r milfeddyg. I gael help gydag ymddygiad, chwiliwch am weithiwr proffesiynol sydd wedi’i gofrestru gyda’r Animal Behaviour and Training Council (ABTC).",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Alla i ddim dweud wrthych chi pan fydd rhywbeth yn brifo. Efallai y bydda i’n bwyta llai, yn symud yn wahanol, neu’n troi arnoch chi pan fyddwch chi’n cyffwrdd â man poenus. Dyna fy ffordd o ddweud wrthych chi, felly sylwch, os gwelwch yn dda, ac ewch â fi at y milfeddyg.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Y tymor hir",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Bywyd cyfan ci",
+          "text": "Mae cŵn yn byw tua 11 mlynedd ar gyfartaledd, ac mae llawer yn byw’n hirach. Cynlluniwch symud tŷ, swyddi newydd, babanod a gwyliau gyda’r ci yn rhan o’r darlun.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Henaint",
+          "text": "Mae cŵn hŷn yn arafu, ac yn aml mae angen mwy o ofal milfeddygol, gwelyau meddalach, teithiau byrrach a mwy o amynedd arnyn nhw. Mae costau fel arfer yn codi yn y blynyddoedd olaf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Ffarwelio",
+          "text": "Ar ddiwedd bywyd ci, bydd eich milfeddyg yn eich helpu i farnu ansawdd ei fywyd a phenderfynu pryd mae’n amser. Mae meddwl am hyn ymlaen llaw yn gwneud y diwrnod yn llai anodd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Os nad yw pethau’n gweithio",
+          "text": "Os na allwch chi gadw eich ci mwyach, ewch yn ôl at y bridiwr neu cysylltwch â chanolfan achub. Peidiwch byth â chefnu ar gi, a pheidiwch byth â’i roi drwy hysbyseb i rywun nad ydych chi wedi’i wirio.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "asleep",
+        "text": "Pan fydda i’n hen, bydda i’n arafu. Efallai y bydd angen gwely meddalach, teithiau byrrach a mwy o amynedd arna i. Bydda i’n dal eisiau bod gyda chi.",
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

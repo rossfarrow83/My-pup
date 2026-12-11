@@ -1,0 +1,63 @@
+{
+  "type": "cohort",
+  "version": 1,
+  "about": "The sample weekly ranking group shown when someone joins the ranking (prototype data).",
+  "items": [
+    {
+      "id": "sample-1",
+      "name": "Asha",
+      "points": 310,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-2",
+      "name": "Twm",
+      "points": 265,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-3",
+      "name": "Leila",
+      "points": 240,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-4",
+      "name": "Dev",
+      "points": 180,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-5",
+      "name": "Megan",
+      "points": 150,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-6",
+      "name": "Sam",
+      "points": 95,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sample-7",
+      "name": "Ewa",
+      "points": 60,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

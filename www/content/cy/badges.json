@@ -1,0 +1,127 @@
+{
+  "type": "badges",
+  "version": 1,
+  "about": "Badges, in shelf order. Each marks something understood or done well; none for time spent. The rule for each id is registered in code (registerBadge).",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Pi-pi cyntaf",
+      "description": "Wedi mynd â’ch ci bach at ddrws yr ardd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nightshift",
+      "title": "Shifft nos",
+      "description": "Wedi gwneud y daith 2 y bore yn y treial byw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Bwyd diogel",
+      "description": "Lefel aur: Bwydo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Darllen yr arwyddion",
+      "description": "Wedi pasio Deall eich ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Llygad barcud",
+      "description": "Wedi pasio Gweld y peryglon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Dim ffŵl",
+      "description": "Wedi dod o hyd i bob arwydd rhybudd yn yr hysbyseb amheus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "timing",
+      "title": "Amseru da",
+      "description": "Wedi dal pob eistedd ar amser.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "looselead",
+      "title": "Tennyn llac",
+      "description": "Wedi gwneud pob penderfyniad cywir ar dro byr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gardendoor",
+      "title": "Drws yr ardd",
+      "description": "Lefel aur: Tŷ bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Gwybod y rheolau",
+      "description": "Lefel aur: Y gyfraith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Wedi cofio",
+      "description": "Wedi clirio cwestiwn a oedd yn anodd i chi unwaith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Hanner ffordd",
+      "description": "Pum arhosfan wedi’u cwblhau ar y ffordd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "Plât P",
+      "description": "Wedi gorffen y treial a phasio pob un o dair rhan y prawf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Wedi dod o hyd i filfeddyg lleol",
+      "description": "Wedi agor chwiliwr milfeddygon a dod o hyd i filfeddyg y byddech chi’n ei ddefnyddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Wedi ymuno â chylch paratoi",
+      "description": "Wedi ymuno â chylch paratoi am gi bach yn agos atoch chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

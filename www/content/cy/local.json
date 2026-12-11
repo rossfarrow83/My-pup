@@ -1,0 +1,287 @@
+{
+  "type": "local",
+  "version": 1,
+  "about": "Local help: link group names, partner vetting criteria, How to choose cards, the meet-up code of conduct, meet-up kinds and report reasons. The code of conduct's version is CONDUCT_VERSION in features/circles.js and must match conduct_version() in the database: change both when the rules change.",
+  "linkTypes": [
+    {
+      "id": "vet",
+      "label": "Milfeddygon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "label": "Hyfforddwyr ac ymddygiadwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "label": "Dosbarthiadau a chlybiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "label": "Profion a chyrsiau i berchnogion cŵn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "label": "Achub ac ailgartrefu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "council",
+      "label": "Y cyngor, trwyddedau a chŵn crwydr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "insurance",
+      "label": "Arweiniad ar yswiriant",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "label": "Dod o hyd i gi bach yn gyfrifol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "partnerCriteria": [
+    {
+      "id": "criterion-1",
+      "text": "Dulliau sy’n defnyddio gwobrau yn unig. Dim coleri sioc, chwistrell na phigau, a dim hyfforddiant sy’n seiliedig ar gosbi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-2",
+      "text": "Gweithwyr proffesiynol cofrestredig lle mae cofrestr yn bodoli, fel yr RCVS ar gyfer milfeddygon neu’r ABTC ar gyfer hyfforddwyr ac ymddygiadwyr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-3",
+      "text": "Safonau lles da, wedi’u gwirio gennym ni cyn eu rhestru ac eto bob blwyddyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criterion-4",
+      "text": "Byth bridwyr na gwerthwyr cŵn bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "choose": [
+    {
+      "id": "vet",
+      "title": "Milfeddyg",
+      "tips": [
+        "Cofrestrwch cyn i’r ci bach ddod adref, a threfnwch archwiliad iechyd ar gyfer yr wythnos gyntaf.",
+        "Gwiriwch fod y practis ar y gofrestr swyddogol (y chwiliwr uchod).",
+        "Gofynnwch beth sy’n digwydd y tu allan i oriau, a chadwch y rhif hwnnw heddiw.",
+        "Does dim GIG i anifeiliaid anwes. Holwch am gostau, a phenderfynwch am yswiriant cyn i’r ci bach ddod adref.",
+        "Dim ond milfeddyg all wneud diagnosis a thrin eich ci."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trainer",
+      "title": "Hyfforddwr neu ymddygiadwr",
+      "tips": [
+        "Dewiswch hyfforddiant sy’n defnyddio gwobrau. Mae Cymdeithas Milfeddygol Prydain yn ei argymell.",
+        "Cerddwch i ffwrdd oddi wrth goleri sioc, gweiddi neu “ddangos i’r ci pwy yw’r bòs”.",
+        "Ar gyfer problemau ymddygiad, chwiliwch am rywun sydd wedi’i gofrestru gyda’r Animal Behaviour and Training Council (yn y DU).",
+        "Gall newid sydyn mewn ymddygiad fod yn arwydd o boen. Ewch at y milfeddyg yn gyntaf."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "class",
+      "title": "Dosbarth cŵn bach",
+      "tips": [
+        "Gall dosbarthiadau ddechrau yn saith i wyth wythnos oed, o leiaf saith diwrnod ar ôl y brechiad cyntaf (Cymdeithas Ymddygiad Anifeiliaid Milfeddygol America). Gofynnwch i’ch milfeddyg beth sy’n ddiogel lle rydych chi’n byw.",
+        "Chwiliwch am ddosbarthiadau bach, tawel sy’n gwobrwyo’r hyn mae’r ci bach yn ei wneud yn iawn.",
+        "Gofynnwch am gael gwylio dosbarth cyn i chi archebu lle."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue",
+      "title": "Canolfan achub",
+      "tips": [
+        "Mae canolfan achub dda yn holi am eich cartref a’ch bywyd. Mae’n arwydd da eu bod yn eich gwirio.",
+        "Gofynnwch beth maen nhw’n ei wybod am iechyd, hanes ac ymddygiad y ci.",
+        "Os nad yw pethau’n gweithio rywbryd, ewch yn ôl at y ganolfan achub. Peidiwch byth â rhoi ci i rywun drwy hysbyseb."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breeder",
+      "title": "Gwirio bridiwr",
+      "tips": [
+        "Gwelwch y ci bach gyda’i fam, lle cafodd ei fridio.",
+        "Dylai’r ci bach fod o leiaf wyth wythnos oed a bod â microsglodyn.",
+        "Peidiwch byth â thalu cyn i chi weld y ci bach. Dyma gyngor Action Fraud.",
+        "Gofynnwch pa brofion iechyd mae’r ddau riant wedi’u cael.",
+        "Defnyddiwch gwestiynau The Puppy Contract, a chontract.",
+        "Arwyddion rhybudd: sawl brîd ar werth, dim mam i’w gweld, neu drosglwyddo’r ci bach mewn maes parcio neu yng ngwasanaethau’r draffordd."
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "conduct": [
+    {
+      "id": "rule-1",
+      "text": "Cwrdd mewn man cyhoeddus prysur yn unig, fel caffi, llyfrgell, neuadd gymunedol neu barc. Byth mewn cartref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-2",
+      "text": "Rhaid i bawb fod yn 18 oed neu’n hŷn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-3",
+      "text": "Enwau cyntaf yn unig. Peidiwch â gofyn am rifau ffôn, cyfeiriadau na chyfryngau cymdeithasol, na’u rhannu, yn yr ap.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-4",
+      "text": "Dim byd ar werth. Dim gwerthu cŵn bach, cŵn, cynhyrchion na gwasanaethau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-5",
+      "text": "Ar gyfer teithiau cerdded: dim ond cŵn bach y mae eu milfeddyg yn dweud eu bod yn barod. Tennyn ymlaen oni bai bod yr ardal yn ddiogel a phawb yn cytuno. Codwch faw’r cŵn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-6",
+      "text": "Cadwch bethau’n fach ac yn fyr. Canslwch yn yr ap os bydd cynlluniau’n newid.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rule-7",
+      "text": "Byddwch yn garedig. Does dim rhaid i neb rannu mwy nag y mae eisiau. Rhowch wybod am unrhyw beth sy’n eich poeni.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "formats": [
+    {
+      "id": "before",
+      "label": "Cyn eich ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Mynd am dro a chwarae gyda chŵn bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "reasons": [
+    {
+      "id": "unsafe",
+      "label": "Roedd rhywbeth yn teimlo’n anniogel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home_address",
+      "label": "Mae mewn cartref, neu’n gofyn am un",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact_details",
+      "label": "Yn gofyn am fanylion cyswllt neu’n eu rhannu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "under_18",
+      "label": "Efallai fod rhywun dan 18 oed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "harassment",
+      "label": "Aflonyddu neu gam-drin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog_welfare",
+      "label": "Pryder am les ci",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spam",
+      "label": "Gwerthu, neu sbam",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "label": "Rhywbeth arall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

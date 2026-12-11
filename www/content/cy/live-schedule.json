@@ -1,0 +1,149 @@
+{
+  "type": "live-schedule",
+  "version": 1,
+  "about": "The live trial's routine: the wording of each moment, and the four parts of the day that can be given to different people. Times and windows are in code (features/trial/live.js).",
+  "cover": [
+    {
+      "id": "morning",
+      "name": "Bore",
+      "what": "Y daith i’r tŷ bach wrth ddeffro, brecwast a’r daith ar ei ôl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "day",
+      "name": "Yn ystod y dydd",
+      "what": "Hyfforddi yn y bore, cinio, y daith ar ôl cinio, a mynd am dro",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "evening",
+      "name": "Gyda’r nos",
+      "what": "Swper, y daith ar ei ôl, hyfforddi gyda’r nos a’r daith olaf cyn gwely",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "name": "Nos",
+      "what": "Y daith i’r tŷ bach yn y nos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "wake",
+      "label": "Taith i’r tŷ bach yn y bore",
+      "what": "Mae’r ci bach newydd ddeffro ac mae angen iddo fynd allan ar unwaith.",
+      "button": "Mynd â’r ci bach allan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breakfast",
+      "label": "Brecwast",
+      "what": "Y cyntaf o dri phryd bach.",
+      "button": "Rhoi brecwast",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterbreakfast",
+      "label": "Taith i’r tŷ bach ar ôl brecwast",
+      "what": "Yn aml mae angen i gŵn bach fynd yn fuan ar ôl bwyta.",
+      "button": "Mynd â’r ci bach allan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train1",
+      "label": "Sesiwn hyfforddi fer",
+      "what": "Mae ychydig funudau’n ddigon. Ychydig ac yn aml sy’n gweithio orau.",
+      "button": "Dechrau hyfforddi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunch",
+      "label": "Cinio",
+      "what": "Yr ail bryd bach.",
+      "button": "Rhoi cinio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterlunch",
+      "label": "Taith i’r tŷ bach ar ôl cinio",
+      "what": "Allan i’r ardd, gyda chanmoliaeth am fynd yn y lle iawn.",
+      "button": "Mynd â’r ci bach allan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "label": "Tro byr",
+      "what": "Cadwch e’n fyr, gydag amser i ffroeni. Gofynnwch i’ch milfeddyg ble mae’n ddiogel mynd cyn i’r brechiadau orffen.",
+      "button": "Rhoi’r tennyn ymlaen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dinner",
+      "label": "Swper",
+      "what": "Pryd olaf y dydd.",
+      "button": "Rhoi swper",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "afterdinner",
+      "label": "Taith i’r tŷ bach ar ôl swper",
+      "what": "Yn aml mae angen i gŵn bach fynd yn fuan ar ôl bwyta.",
+      "button": "Mynd â’r ci bach allan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "train2",
+      "label": "Sesiwn hyfforddi fer",
+      "what": "Mae ychydig funudau’n ddigon. Stopiwch tra bod pethau’n dal yn hwyl.",
+      "button": "Dechrau hyfforddi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bed",
+      "label": "Taith olaf i’r tŷ bach cyn gwely",
+      "what": "Un daith arall allan, yna setlwch y ci bach am y nos.",
+      "button": "Mynd â’r ci bach allan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "label": "Taith i’r tŷ bach yn y nos",
+      "what": "Mae’r ci bach wedi deffro ac mae’n crio. All ci bach ifanc ddim dal drwy’r nos.",
+      "button": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
