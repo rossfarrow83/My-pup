@@ -1,0 +1,297 @@
+/* Welsh (cy): the wording and content files are complete and well formed, Welsh is chosen from the browser
+   language or the picker in Me, html lang is "cy", the main flows run in Welsh at 320 px and 390 px without
+   overflow or missing wording, plural forms follow Intl.PluralRules("cy") (zero, one, two, few, many, other),
+   and English left on screen is reported (known leaks are listed in docs/i18n/welsh.md; a new one fails).
+   "cy" is switched on only here, by serving config.js with flags.locales ["en", "cy"]; www/config.js is untouched.
+   Run with: NODE_PATH=$(npm root -g) node tests/cy.js */
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
+const EN = path.join(ROOT, 'content', 'en'), CY = path.join(ROOT, 'content', 'cy');
+fs.mkdirSync(DIR, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+let URL = ''; // a free port, chosen when the server starts (other test files use fixed ports)
+const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + '\nwindow.TR_CONFIG.flags.locales = ["en", "cy"];';
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 600) : '')); else console.log('ok', m); };
+
+/* ---------- 1. Files: every wording key and content file, placeholders, plural forms, review status ---------- */
+const PH = (s) => [...new Set(String(s).match(/\{\w+\}/g) || [])].sort().join(',');
+const forms = (v) => (v && typeof v === 'object' ? Object.values(v) : [v]);
+/* Placeholders the English fills with English code values; the Welsh leaves them out on purpose (docs/i18n/welsh.md) */
+const DROPPED = new Set(['games.advert.and_harmless_flagged', 'household.hand_over_now_on_duty', 'share.have_earned_p_plate', 'share.are_from_p_plate', 'test.view.of_6_hazards_found_wrong', 'trial.live-view.chewed']);
+const BRAND = read(path.join(ROOT, 'brand.json')).name;
+const fillIn = (text, vars) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+const CY_PLURAL = ['zero', 'one', 'two', 'few', 'many', 'other'];
+for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n))) {
+  const en = read(path.join(EN, f)), cy = fs.existsSync(path.join(CY, f)) ? read(path.join(CY, f)) : {};
+  const missing = Object.keys(en).filter((k) => !(k in cy)), extra = Object.keys(cy).filter((k) => !(k in en));
+  check(!missing.length && !extra.length, `cy/${f}: all ${Object.keys(en).length} keys translated, none extra`, { missing, extra });
+  const ph = Object.keys(en).filter((k) => k in cy && !DROPPED.has(k) && PH(forms(en[k]).join(' ')) !== PH(forms(cy[k]).join(' ')));
+  check(!ph.length, `cy/${f}: placeholders match the English`, ph);
+  const plural = Object.keys(en).filter((k) => en[k] && typeof en[k] === 'object');
+  const badPlural = plural.filter((k) => !cy[k] || typeof cy[k] !== 'object' || CY_PLURAL.some((c) => typeof cy[k][c] !== 'string'));
+  check(!badPlural.length, `cy/${f}: ${plural.length} plural keys have all six Welsh forms (zero, one, two, few, many, other)`, badPlural);
+  const same = Object.keys(en).filter((k) => typeof en[k] === 'string' && cy[k] === en[k] && /[a-z]{3,} [a-z]{3,}/i.test(en[k]));
+  console.log(`   cy/${f}: ${same.length} values identical to the English`, same.slice(0, 20));
+}
+const enFiles = fs.readdirSync(EN).filter((n) => n.endsWith('.json')), cyFiles = fs.readdirSync(CY).filter((n) => n.endsWith('.json'));
+check(enFiles.every((n) => cyFiles.includes(n)), 'every English content file has a Welsh file', enFiles.filter((n) => !cyFiles.includes(n)));
+check(read(path.join(CY, 'meta.json')).id === 'cy' && read(path.join(CY, 'meta.json')).intl === 'cy-GB', 'meta.json: id cy, intl cy-GB');
+{ const notDraft = [];
+  const walk = (o, where) => { if (Array.isArray(o)) o.forEach((x) => walk(x, where)); else if (o && typeof o === 'object') { if ('status' in o && o.status !== 'draft') notDraft.push(where + ':' + o.id); for (const v of Object.values(o)) walk(v, where); } };
+  for (const n of cyFiles) walk(read(path.join(CY, n)), n);
+  check(!notDraft.length, 'every Welsh item is a draft waiting for a native speaker', notDraft.slice(0, 10)); }
+
+/* ---------- English on screen ---------- */
+/* Proper names and codes that stay in English, removed before looking for English */
+const KEEP = ['Trial Run', 'Puppy Trial Run', 'Kennel Club', 'The Puppy Contract', 'Puppy Contract', 'Animal Behaviour and Training Council', 'Battersea', 'Action Fraud', 'PDSA', 'Dogs Trust', 'Blue Cross', 'RSPCA', 'Labrador Retriever', 'Cockapoo', 'Border Collie', 'Cavalier King Charles Spaniel', 'XL Bully', 'Stripe', 'Apple Pay', 'Google Pay', 'App Store', 'Google Play', 'PostHog', 'Supabase', 'Cymraeg', 'English', 'Deutsch', 'Ie!'];
+const STOP = new Set(['the', 'and', 'you', 'your', 'with', 'of', 'to', 'is', 'are', 'for', 'this', 'that', 'it', 'was', 'were', 'has', 'have', 'not', 'or', 'from', 'will', 'can', 'at', 'by', 'what', 'when', 'how', 'they', 'their', 'we', 'our', 'my', 'next', 'done', 'puppy', 'dog', 'day', 'days', 'stop', 'stops', 'points', 'tap', 'taps', 'thing', 'things', 'line', 'lines', 'seven', 'three', 'relaxed', 'asleep', 'feed', 'play', 'training', 'learner', 'owner', 'plate', 'passed']);
+const englishIn = (s) => { let t = ' ' + s + ' '; for (const k of KEEP) t = t.split(k).join(' '); const w = t.toLowerCase().match(/[a-z’'-]+/g) || []; const hits = w.filter((x) => STOP.has(x)); return hits.length >= 2 || (w.length <= 2 && hits.length === 1) ? hits : null; };
+/* English that is known to show in Welsh until the code gives it a key (docs/i18n/welsh.md, "Still in English") */
+const KNOWN = [/^L$/, /^P$/, /P-plate: passed|L-plate: learner owner/, /^Next: /, /\bdog\b/, /\bseven\b|\bthree\b|three-day/, /\blines?\b/, /\btaps?\b/, /\bthings?\b/, /\brelaxed\b|\basleep\b/, /: (feed|play|training)$/, /^Done:/, /Live with the dog before you get the dog/];
+/* The local links (www/data/local-links.json) and partner list are one English file for every language for now */
+const DATA_EN = [];
+for (const f of ['local-links.json', 'partners.json']) { const fp = path.join(ROOT, 'data', f); if (!fs.existsSync(fp)) continue; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => (typeof v === 'string' ? ['name', 'by', 'note', 'how_checked', 'description', 'summary'].includes(k) && v.length > 8 && DATA_EN.push(v) : walk(v))); })(read(fp)); }
+const isKnown = (s) => KNOWN.some((re) => re.test(s)) || DATA_EN.some((d) => s.includes(d.slice(0, 40)));
+const leaks = new Map();
+async function audit(p, label) {
+  const r = await p.evaluate(() => {
+    const W = window.innerWidth, out = [], seen = new Set();
+    const vis = (e) => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && (e.offsetParent !== null || s.position === 'fixed'); };
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const s = n.nodeValue.replace(/\s+/g, ' ').trim(); if (s && n.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName) && vis(n.parentElement) && !seen.has(s)) { seen.add(s); out.push(s); } }
+    for (const e of document.querySelectorAll('[aria-label],[placeholder],[title],[alt]')) for (const a of ['aria-label', 'placeholder', 'title', 'alt']) { const s = (e.getAttribute(a) || '').trim(); if (s && !seen.has(s)) { seen.add(s); out.push(s); } }
+    /* Past the right edge and not clipped by a parent (the other dog waiting off-street is clipped on purpose); the
+       floating +points effect (.fx) lasts a second and is as long in English */
+    const clipped = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.overflowX !== 'visible' && a.getBoundingClientRect().right <= W + 1) return true; } return false; };
+    const over = [...document.querySelectorAll('#app *, #view *, #tabs *, #top *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.right > W + 1 && vis(e) && !e.closest('.fx') && !clipped(e); }).slice(0, 3).map((e) => e.tagName + '.' + e.className + ': ' + (e.textContent || '').trim().slice(0, 50));
+    return { over, wide: document.documentElement.scrollWidth > W + 1, text: out, lang: document.documentElement.lang };
+  });
+  if (r.wide || r.over.length) errs.push(`OVERFLOW ${label}: ${JSON.stringify(r.over)}`);
+  for (const s of r.text) { const hits = englishIn(s); if (hits && !leaks.has(s)) leaks.set(s, label); }
+  return r;
+}
+
+/* ---------- 2. In the app ---------- */
+(async () => {
+  await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
+  const b = await chromium.launch();
+  const missingWording = new Set();
+  const mk = async (opts, save) => {
+    const ctx = await b.newContext(Object.assign({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London', locale: 'cy-GB' }, opts || {}));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG }));
+    if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
+    const p = await ctx.newPage();
+    require('./lib/ready')(p);
+    await p.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.3; } catch (e) { /* not the app */ } }));
+    p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    p.on('console', (m) => { if (/Missing wording/.test(m.text())) missingWording.add(m.text()); else if (m.type() === 'error' && !/fonts|ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
+    p.on('dialog', (d) => d.accept());
+    return p;
+  };
+
+  /* Plural rules: Welsh has six categories, and the app's plural keys use them */
+  { const p = await mk();
+    await p.goto(URL);
+    const cats = await p.evaluate(() => { const r = new Intl.PluralRules('cy'); return Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 20, 100].map((n) => [n, r.select(n)])); });
+    check(cats[0] === 'zero' && cats[1] === 'one' && cats[2] === 'two' && cats[3] === 'few' && cats[6] === 'many' && cats[7] === 'other' && cats[4] === 'other' && cats[11] === 'other', 'Intl.PluralRules("cy"): 0 zero, 1 one, 2 two, 3 few, 6 many, 4, 7, 11 other', cats);
+    const keys = Object.entries(read(path.join(CY, 'strings.json'))).filter(([, v]) => v && typeof v === 'object').map(([k]) => k);
+    const out = await p.evaluate((keys) => { const r = new Intl.PluralRules('cy'), o = {}; for (const k of keys) o[k] = [0, 1, 2, 3, 6, 7, 11].map((n) => [n, r.select(n), window.TRI18n.t(k, { count: n, who: 'Sam', length: 4, i: 'Sam', v1: '' })]); return o; }, keys);
+    const bad = [];
+    const cy = read(path.join(CY, 'strings.json'));
+    for (const k of keys) for (const [n, cat, s] of out[k]) {
+      const want = fillIn(cy[k][cat], { count: n, who: 'Sam', length: 4, i: 'Sam', v1: '', brand: BRAND });
+      if (s !== want || /\{count\}/.test(s)) bad.push([k, n, cat, s]);
+    }
+    if (keys.length) { console.log('   plural samples:'); for (const k of keys.slice(0, 4)) console.log('   ', k, JSON.stringify(out[k].map(([n, , s]) => n + ': ' + s))); }
+    check(!bad.length, `${keys.length} plural keys pick the Welsh form for 0, 1, 2, 3, 6, 7 and 11`, bad.slice(0, 5));
+    await p.context().close(); }
+
+  /* Language: a Welsh browser gets Welsh on first visit, with html lang="cy"; the picker in Me switches both ways */
+  { const p = await mk({ locale: 'cy-GB' });
+    await p.goto(URL);
+    const r = await audit(p, 'first run 390');
+    check(r.lang === 'cy', 'html lang is "cy"', r.lang);
+    check(await p.evaluate(() => TR.S.view === 'intro') && /Rhowch enw i’ch ci bach/.test(await p.textContent('#view')), 'a Welsh browser starts the first run in Welsh ("Rhowch enw i’ch ci bach")');
+    await p.context().close(); }
+  { const p = await mk({ locale: 'en-GB' });
+    await p.goto(URL);
+    check(await p.evaluate(() => document.documentElement.lang) === 'en', 'an English browser still gets English');
+    await p.click('button[data-act="obskip"]');
+    await p.click('.tab[data-go="me"]');
+    check(await p.locator('#me-locale option[value="cy"]').count() === 1, 'Me lists Cymraeg in the language picker');
+    await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'cy')]);
+    await p.waitForFunction(() => window.TR && TR.ready);
+    check(await p.evaluate(() => document.documentElement.lang) === 'cy' && await p.locator('.tab[data-go="road"]').innerText().then((s) => /Ffordd/.test(s)), 'choosing Cymraeg reloads in Welsh, with lang="cy" and the Road tab "Y Ffordd"');
+    await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'en')]);
+    await p.waitForFunction(() => window.TR && TR.ready);
+    check(await p.evaluate(() => document.documentElement.lang) === 'en', 'and back to English');
+    await p.context().close(); }
+
+  /* The main flows in Welsh, at both widths */
+  for (const W of [320, 390]) {
+    const p = await mk({ viewport: { width: W, height: 740 } });
+    const nav = async (v) => {
+      if (v === 'test' || v === 'pass') { await p.click('.tab[data-go="road"]'); await p.click(`[data-stop="${v === 'test' ? 9 : 10}"]`); await p.click(`#view .items [data-go="${v}"] >> nth=0`); }
+      else await p.click(`.tab[data-go="${v}"]`);
+    };
+    const at = (label) => audit(p, `${label} ${W}`);
+    await p.goto(URL);
+    // first run: name, look, drag the puppy to the door
+    await at('first run');
+    await p.fill('#ob-name', 'Bisged'); await p.click('button[data-act="obname"]');
+    await p.click('button[data-look="1"]');
+    await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 }); await at('first run coach');
+    { const d = await (await p.$('#ob-dog')).boundingBox(), dr = await (await p.$('#ob-door')).boundingBox();
+      await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.mouse.move(dr.x + dr.width / 2, dr.y + dr.height / 2, { steps: 12 }); await p.mouse.up(); }
+    await p.waitForSelector('#ob-yay'); await at('first run done');
+    await p.click('button[data-act="obsave"]').catch(() => {});
+    if (await p.evaluate(() => TR.S.view === 'intro')) await p.click('button[data-act="obskip"]').catch(() => {});
+    await p.evaluate(() => { location.hash = 'road'; }); await p.waitForFunction(() => TR.S.view === 'road');
+    check(await p.evaluate(() => document.documentElement.lang) === 'cy', `${W} px: lang stays "cy" after the first run`);
+    await at('road');
+    await nav('me'); await p.selectOption('#juris', 'wal'); await at('me');
+    await nav('road');
+    { const a = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a}"]`); await at('daily'); }
+    for (let s = 1; s <= 10; s++) { await nav('road'); await p.click(`[data-stop="${s}"]`); await at('stop ' + s); }
+    await nav('puppy').catch(() => {}); await at('puppy');
+    // breed matcher
+    await nav('road'); await p.click('[data-stop="1"]'); await p.click('button[data-go="match"]');
+    for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+    await at('matcher results');
+    await p.click('button[data-pick="cockapoo"]');
+    await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
+    await at('trial idle');
+    // quick trial: start, games, hand-over, run to the end
+    await p.click('button[data-act="tstart"]'); await p.click('button[data-act="pause"]'); await p.click('button[data-pace="fast"]');
+    await at('trial scene');
+    await p.click('button[data-do="walk"]'); await at('walk intro'); await p.click('button[data-act="walkgo"]');
+    for (let k = 0; k < 6; k++) {
+      await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
+      const good = await p.evaluate(() => WALK[S.trial.walk.cues[S.trial.walk.i]].good);
+      await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
+      if (k === 2) await at('walk feedback');
+    }
+    await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done'); await at('walk done'); await p.click('button[data-act="walkdone"]');
+    await p.click('button[data-do="train"]'); await at('train intro');
+    for (let r = 0; r < 3; r++) { await p.click('button[data-act="trgo"]'); if (r === 0) { await p.click('button[data-act="mark"]'); continue; } await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit'); await p.click('button[data-act="mark"]'); }
+    await at('train done'); await p.click('button[data-act="trdone"]');
+    await p.click('button[data-handto="1"]'); await at('hand-over link'); await p.click('button[data-act="handback"]');
+    await p.click('button[data-act="pause"]');
+    let handed = false;
+    const tap = (sel) => p.click(sel, { timeout: 3000 }).catch(() => {}); // a game or event can cover the care buttons for a moment
+    for (let i = 0; i < 400; i++) {
+      const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
+      if (st.s === 'done') break;
+      if (st.pend) { if (st.res) { await at('trial event result'); await p.click('button[data-act="evdone"]'); } else { await at('trial event'); await p.click('button[data-ev="0"]'); } continue; }
+      if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); await at('trial duty'); }
+      if (st.m.toilet < 45) await tap('button[data-do="toilet"]');
+      if (st.m.food < 45) await tap('button[data-do="feed"]');
+      if (st.m.play < 45) await tap('button[data-do="play"]');
+      if (st.m.rest < 25) await tap('button[data-do="nap"]');
+      await p.waitForTimeout(350);
+    }
+    check(await p.evaluate(() => S.trial.status) === 'done', `${W} px: the quick trial runs to the end in Welsh`);
+    await at('trial done'); await p.screenshot({ path: `${DIR}cy-trial-done-${W}.png` });
+    await p.click('button[data-dec="yes"]');
+    // lessons: every card of lesson 1, 3 and 7, then the snack and advert games
+    await nav('learn'); await at('learn');
+    for (const n of [1, 3, 7]) {
+      await p.click(`button[data-lesson="${n}"]`);
+      const info = await p.evaluate((n) => ({ d: deck(n).map((c) => c.k), T: TRY[n], a: checkQ(n).a }), n);
+      for (const k of info.d) {
+        await at(`lesson ${n} ${k}`);
+        if (k === 'try') {
+          const T = info.T;
+          if (T.kind === 'sort') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-sort="${i}:${T.items[i][1]}"]`);
+          if (T.kind === 'feel') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-feel="${i}:${T.items[i][2]}"]`);
+          if (T.kind === 'spot') for (let i = 0; i < T.items.length; i++) if (T.items[i][1]) await p.click(`button[data-spot="${i}"]`);
+          if (T.kind === 'order') for (let i = 0; i < T.items.length; i++) await p.click(`button[data-ord="${i}"]`);
+          else await p.click('button[data-act="trycheck"]');
+          await at(`lesson ${n} try checked`);
+        }
+        if (k === 'check') { await p.click(`button[data-lq="${info.a}"]`); await at(`lesson ${n} check answered`); }
+        await p.click('button[data-act="lnext"]');
+      }
+      check(await p.evaluate((n) => !!S.learn.done[n], n), `${W} px: lesson ${n} done in Welsh`);
+      await at(`lesson ${n} end`); await p.click('button[data-act="lclose"]');
+    }
+    await p.click('button[data-lesson="snack"]'); await at('snack');
+    for (let i = 0; i < 10; i++) { const safe = await p.evaluate(() => SNACKS[S.snack.order[S.snack.i]].safe); await p.click(`button[data-snack="${i === 4 ? (safe ? 0 : 1) : (safe ? 1 : 0)}"]`); await at('snack answer'); await p.click('button[data-act="snacknext"]'); }
+    await at('snack end'); await p.click('button[data-act="lclose"]');
+    await p.click('button[data-lesson="ad"]'); await at('advert');
+    for (const i of [0, 1, 2, 3, 4]) await p.click(`button[data-adline="${i}"]`);
+    await p.click('button[data-act="adcheck"]'); await at('advert checked'); await p.click('button[data-act="lclose"]');
+    // the test: practice, theory, hazards, reading your dog
+    await nav('test'); await at('test');
+    await p.click('button[data-act="pracstart"]');
+    for (let i = 0; i < 3; i++) { const a = await p.evaluate(() => bankQ(S.prac.cur).a); await p.click(`button[data-pq="${i === 1 ? (a + 1) % 4 : a}"]`); await at('practice'); await p.click('button[data-act="pracnext"]'); }
+    await p.click('button[data-act="pracend"]');
+    await p.click('button[data-act="mcstart"]');
+    const n = await p.evaluate(() => S.test.mc.qs.length);
+    for (let i = 0; i < n; i++) { const a = await p.evaluate(() => bankQ(S.test.mc.qs[S.test.mc.i].id).a); await at('theory question'); await p.click(`button[data-tq="${i === 3 ? (a + 1) % 4 : a}"]`); }
+    check(await p.evaluate(() => S.test.mc.passed), `${W} px: the theory test passes in Welsh`);
+    await at('theory done');
+    await p.click('button[data-pace="slow"]'); await p.click('button[data-act="hzstart"]'); await at('hazards');
+    for (const id of ['choc', 'grapes', 'pills', 'cable', 'door', 'carrot', 'gum']) await p.click(`button[data-obj="${id}"]`);
+    await at('hazards done');
+    await p.click('button[data-act="rdstart"]');
+    await p.click('button[data-act="rdstep"]');
+    await p.waitForFunction(() => S.test.rd.frame === 2); await at('clip'); await p.click('button[data-act="rdstep"]'); await at('clip review'); await p.click('button[data-act="rdnext"]');
+    await p.waitForFunction(() => S.test.rd.frame === 3); await p.click('button[data-act="rdstep"]'); await p.click('button[data-act="rdnext"]');
+    await p.waitForFunction(() => S.test.rd.frame === 2); await p.click('button[data-act="rdstep"]'); await p.click('button[data-act="rdnext"]');
+    await at('test done');
+    // the prepared buyer record (P-plate), for Wales and Scotland (Scotland has handover steps)
+    await nav('pass'); await p.fill('#owner-name', 'Sam Enghraifft'); await p.click('button[data-jstep="g:see"]'); await at('record');
+    await p.screenshot({ path: `${DIR}cy-record-${W}.png`, fullPage: true });
+    await nav('me'); await p.selectOption('#juris', 'sco'); await nav('pass'); await p.click('button[data-jstep="sco:visit"]'); await at('record scotland');
+    await nav('learn'); await at('learn scotland');
+    await nav('me'); await p.selectOption('#juris', 'wal');
+    await nav('road'); await at('road at the end');
+    await nav('me'); await at('me at the end');
+    check(await p.evaluate(() => allPassed()), `${W} px: everything passed, the P-plate is earned in Welsh`);
+    await p.context().close();
+  }
+
+  /* More screens at 320 px: the live trial, local help with a Cardiff postcode, and the paywall (payments flag on) */
+  { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'road', locale: 'cy', nation: 'wal', onboard: { done: true } });
+    await p.context().route(/^https?:\/\/(?!localhost)/, (r) => r.fulfill({ contentType: 'text/html', body: '<p>outside page</p>' }));
+    await p.goto(URL);
+    const at = (label) => audit(p, `${label} 320`);
+    await p.evaluate(() => { location.hash = 'match'; }); await p.waitForFunction(() => TR.S.view === 'match');
+    for (const a of [1, 1, 1, 0, 1, 0, 0]) await p.click(`button[data-ans="${a}"]`);
+    await p.click('button[data-pick="lab"]');
+    await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
+    await p.click('button[data-mode="live"]'); await at('live setup');
+    await p.click('button[data-days="7"]'); await at('live setup 7 days');
+    await p.click('button[data-act="tstart"]'); await at('live trial');
+    if (await p.locator('button[data-ev="0"]').count()) { await p.click('button[data-ev="0"]'); await at('live event'); await p.click('button[data-act="evdone"]').catch(() => {}); }
+    await at('live trial after event');
+    await p.evaluate(() => { location.hash = 'local'; }); await p.waitForFunction(() => TR.S.view === 'local'); await at('local');
+    await p.fill('#local-area-in', 'CF10 1AA'); await p.click('button[data-act="localarea"]'); await at('local with area');
+    await p.context().close(); }
+  { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'road', locale: 'cy', nation: 'wal', onboard: { done: true } });
+    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.payments = true;' }));
+    await p.goto(URL);
+    const at = (label) => audit(p, `${label} 320`);
+    await p.evaluate(() => { location.hash = 'paywall'; }); await p.waitForFunction(() => TR.S.view === 'paywall'); await at('paywall');
+    await p.evaluate(() => { location.hash = 'me'; }); await p.waitForFunction(() => TR.S.view === 'me'); await at('me with payments');
+    await p.screenshot({ path: `${DIR}cy-me-320.png`, fullPage: true });
+    await p.context().close(); }
+
+  check(!missingWording.size, 'no missing wording', [...missingWording]);
+  const report = [...leaks].map(([s, where]) => ({ s, where, known: isKnown(s) }));
+  console.log(`English on screen in Welsh: ${report.length} pieces (${report.filter((x) => x.known).length} known)`);
+  for (const x of report) console.log(`   ${x.known ? 'known' : 'NEW  '} [${x.where}] ${x.s.slice(0, 140)}`);
+  const fresh = report.filter((x) => !x.known);
+  check(!fresh.length, 'no English on screen beyond the known list (docs/i18n/welsh.md)', fresh.map((x) => x.s.slice(0, 80)));
+  console.log('errors', JSON.stringify(errs, null, 1));
+  await b.close(); server.close();
+  process.exit(errs.length ? 1 : 0);
+})();

@@ -74,6 +74,8 @@ jobs:
         run: node tests/engage.js
       - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
         run: node tests/de.js
+      - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
+        run: node tests/cy.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)

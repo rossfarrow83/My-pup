@@ -107,7 +107,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `engage.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `engage.js`, `cy.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
