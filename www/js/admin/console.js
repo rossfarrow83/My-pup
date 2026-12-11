@@ -12,6 +12,7 @@
    Wording is English only and lives here (an internal tool). Data: js/admin/api.js. Escalation guide: js/admin/guidance.js. */
 import { pageApi } from "./api.js";
 import { ESCALATION, REASON_HINTS } from "./guidance.js";
+import { createInsights } from "./insights.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -24,7 +25,7 @@ const CATEGORIES = { meetup: "A meet-up", person: "A person", safeguarding: "Saf
 const RESOLUTIONS = { dismissed: "Dismissed", hidden: "Meet-up hidden", warned: "Warned", suspended: "Suspended", banned: "Banned" };
 const TABS = [
   ["dashboard", "Dashboard", "moderator"], ["reports", "Reports", "moderator"], ["concerns", "Concerns", "moderator"], ["ai", "AI answers", "moderator", "aiConsent"], ["filter", "Word filter", "moderator"],
-  ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["audit", "Audit log", "admin"],
+  ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["insights", "Insights", "admin"], ["audit", "Audit log", "admin"],
   ["guide", "Escalation guide", "moderator"]
 ];
 
@@ -36,6 +37,8 @@ export const ST = {
   audit: null, auditTarget: "", aiReports: null, aiStatus: "open"
 };
 window.TRAdmin = { ST, API };   /* for tests and the console */
+/* The Insights tab (admins only): js/admin/insights.js. */
+const INS = createInsights({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml() });
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -288,7 +291,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, audit: vAudit, guide: vGuide };
+  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: INS.view, audit: vAudit, guide: vGuide };
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -310,6 +313,7 @@ async function load(tab = ST.tab) {
   if (tab === "partners") { const r = await API.partnerOrgs(ST.orgStatus); ST.orgs = r.ok ? r.orgs : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "waitlist") { const r = await API.waitlist(ST.consentOnly); ST.waitlist = r.ok ? r.rows : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "audit") { const r = await API.audit(200, ST.auditTarget || null); ST.audit = r.ok ? r.items : []; if (!r.ok) say(r.error.message, "bad"); }
+  if (tab === "insights") return INS.load();
   render();
 }
 function go(tab) {
@@ -455,6 +459,7 @@ const ACTIONS = {
     flash("Downloaded " + out.rows + " row(s). The download is recorded in the audit log.", "good");
   }
 };
+Object.assign(ACTIONS, INS.actions);
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -481,6 +486,7 @@ const FORMS = {
   },
   audit: async () => { ST.auditTarget = val("au-target"); ST.audit = null; render(); await load("audit"); }
 };
+Object.assign(FORMS, INS.forms);
 function onChange(e) {
   const el = e.target;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
