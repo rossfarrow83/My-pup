@@ -18,6 +18,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # With launchMode on in www/config.js, stops the deploy while any content that blocks launch is not approved
+      # (docs/content-review.md). With it off, only checks that every approval is backed by the review log.
+      - name: Content review gate
+        run: node scripts/content-review.mjs check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
