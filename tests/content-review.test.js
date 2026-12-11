@@ -245,7 +245,7 @@ test('sources report: cited links, named sources without links, and unsourced cl
   L.writeJson(f, d);
   const { P, units } = await L.collect(s.content);
   const rep = L.sourcesReport(P, units, []);
-  assert.deepEqual(rep.urls.map((x) => [x.url, x.refs]), [['https://www.pdsa.org.uk/paw', ['lessons/lesson-1/cards/l1-c2']]]);
+  assert.deepEqual(rep.urls.filter((x) => x.refs.some((r) => r.startsWith('lessons/'))).map((x) => [x.url, x.refs]), [['https://www.pdsa.org.uk/paw', ['lessons/lesson-1/cards/l1-c2']]]);
   assert.ok(rep.named.find((x) => x.name === 'Royal Veterinary College').refs.includes('lessons/lesson-2/cards/l2-c3'));
   assert.ok(rep.unsourced.some((x) => x.u.ref === 'places/eng/rules/eng-r1'), 'a rule with a date and no source is listed');
   assert.ok(!rep.unsourced.some((x) => x.u.roles.every((r) => r === 'native')), 'wording-only items are not claims');

@@ -31,7 +31,7 @@ export function context(u, content) {
   const lessons = (content.lessons && content.lessons.items) || [];
   const lessonOf = (n) => lessons.find((l) => l.n === n);
   const lessonGroup = (n, order) => { const l = lessonOf(n); return { key: "lesson-" + n, title: l ? `Lesson ${n}: ${l.title}` : `Lesson ${n}`, rank: n, order }; };
-  const idx = (arr, x) => Math.max(0, (arr || []).indexOf(x));
+  const idx = (arr, x) => Math.max(0, Array.isArray(arr) ? arr.indexOf(x) : 0);
   switch (u.file) {
     case "lessons": {
       const l = u.top;
