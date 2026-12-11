@@ -24,6 +24,12 @@ export function addStrings(name) { STRING_FILES.push("strings-" + name); }
 
 export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
 
+/* Content filters: addContentFilter(fn) runs fn(name, data) on every loaded file, after the wording has loaded and
+   before any onContent handler sees it. fn returns the data to use instead, or nothing to keep it as it is.
+   Content review uses this in launch mode, to keep unapproved safety-critical text out of the app. */
+const FILTERS = [];
+export function addContentFilter(fn) { FILTERS.push(fn); }
+
 /* Translation over English, item by item. Arrays of objects with ids merge by id (English order); other values
    are taken from the translation when it has them. */
 export function overlay(en, loc) {
@@ -66,6 +72,7 @@ export async function loadContent() {
   setBrand(brand);
   const merged = (list) => Object.assign({}, ...["strings"].concat(STRING_FILES).map((n) => list[names.indexOf(n)] || {}));
   setStrings(merged(names.map((n) => CONTENT[n])), merged(en), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
+  for (const n of names) for (const f of FILTERS) { const r = f(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
   for (const { name, fn } of NEEDS) fn(CONTENT[name]);
   return CONTENT;
 }
