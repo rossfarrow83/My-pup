@@ -6,7 +6,8 @@
    3. Saves from before the simulation: a finished hour-by-hour trial keeps its certificate and its "needs met" line;
       skill levels reached are kept; a quick or live hour-by-hour trial that is still running (started with sim2 off)
       finishes in the old trial after the update, with its own reminders; then the simulation takes over.
-   4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again.
+   4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again; a simulation trial
+      under way is kept on hold (the Road offers the quick trial instead of "Carry on") and comes back with the flag.
    Section 1 also checks the go-ahead question on the result and the certificate's line for a realistic trial.
    Every other suite runs with the shipped config, so with the simulation; the ones that are about the hour-by-hour
    trial set sim2: false themselves. The simulation's own screens (sim-ui.js) and shared households
@@ -189,6 +190,44 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
   }
 
   /* ---------- 4. Switching it off: sim2: false brings back the hour-by-hour trial for new trials ---------- */
+  {
+    /* Part-way through a simulation trial when the flag goes off: no "Carry on" that leads nowhere; the quick trial is
+       offered, and the simulation trial is kept for when the flag comes back. */
+    const p = await mk();
+    await p.goto(URL + '#trial');
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+    await p.click('[data-sim-session="0"]'); await p.waitForTimeout(1500); await clearCard(p);
+    await p.click('[data-sim="pause"]').catch(() => {});
+    const before = await p.evaluate(() => { TR.persist(true); return { phase: TR.S.sim.phase, seed: TR.S.sim.seed, t: JSON.parse(localStorage.getItem('trialrun.v1')).sim.save.state.t }; });
+    check(before.phase === 'play' && before.t > 0, 'set-up: a simulation key day is under way', before);
+    p.P.flags = { sim2: false };
+    await p.evaluate(() => { location.hash = 'road'; }); await p.reload();
+    check(await p.evaluate(() => TR.simLoadedOk === false && TR.simPaused() === true), 'sim2 switched off: the simulation trial is on hold, not lost');
+    /* the stops before the trial's count as done, so the trial is the next step */
+    await p.evaluate(() => { const n = TR.roadState().find((x) => x.its.some((i) => i.k === 'trial')).st.id; for (let i = 1; i < n; i++) TR.S.road.done[i] = true; TR.render(); });
+    const road = await p.locator('#view').innerText();
+    check(/Your realistic trial is on hold/.test(road) && /Next step: Start the quick trial/.test(road) && !/Carry on/.test(road), 'the Road says the realistic trial is on hold and offers the quick trial, not "Carry on"', road.slice(0, 400));
+    await p.evaluate(() => { TR.S.stop = TR.roadState().find((x) => x.its.some((i) => i.k === 'trial')).st.id; TR.go('stop'); });
+    const stop = await p.locator('#view').innerText();
+    check(/Start the quick trial/.test(stop) && !/Carry on/.test(stop) && await p.locator('#sim-paused').count() === 1, 'the trial\'s stop offers the quick trial too', stop.slice(0, 400));
+    await p.click('#sim-paused [data-go="trial"]');
+    check(await view(p) === 'trial' && await p.locator('button[data-act="tstart"]').count() === 1 && await p.locator('#sim-paused').count() === 1, 'it leads to the quick trial\'s set-up, which says the realistic trial is kept');
+    await p.click('button[data-act="tstart"]');
+    check(await p.evaluate(() => TR.S.trial.status === 'running' && TR.S.sim.phase === 'play' && TR.S.sim.seed) === before.seed, 'the quick trial runs; the simulation trial stays as it was');
+    await p.evaluate(() => TR.go('road'));
+    check(/Carry on with the trial/.test(await p.locator('.nextbar').innerText()), 'while the quick trial runs, the Road carries on with it');
+    await p.click('button[data-go="trial"][data-next]');
+    for (let i = 0; i < 6 && await p.locator('button[data-ev]').count(); i++) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
+    await p.click('button[data-act="tend"]'); await p.waitForTimeout(300);
+    noErrors(p, 'sim2 off part-way');
+    p.P.flags = {};
+    await p.evaluate(() => { location.hash = 'trial'; }); await p.reload();
+    await p.waitForSelector('#sim-play, #sim-session', { timeout: 10000 }).catch(() => {});
+    const back = await p.evaluate(() => ({ ok: TR.simLoadedOk, paused: TR.simPaused(), phase: TR.S.sim.phase, seed: TR.S.sim.seed, t: TR.sim() && TR.sim().s.t }));
+    check(back.ok && !back.paused && back.phase === 'play' && back.seed === before.seed && back.t >= before.t && await p.locator('#sim-play').count() === 1, 'with sim2 back on, the simulation trial carries on where it was', back);
+    noErrors(p, 'sim2 back on');
+    await p.context().close();
+  }
   {
     const p = await mk({ flags: { sim2: false } });
     await p.goto(URL + '#trial');

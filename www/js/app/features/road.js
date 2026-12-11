@@ -14,6 +14,7 @@ import { placeHtml } from "./places.js";
 import { dogBody } from "./puppy/drawing.js";
 import { Pname, ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { skillSumHtml } from "./skills.js";
+import { simLoadedOk, simPaused } from "./simui/load.js";
 import { liveHomeHtml } from "./trial/live-view.js";
 
 /* The ten stops (content/en/road.json), plus any a feature adds with registerRoadStop. Each item on a stop is a
@@ -44,8 +45,10 @@ export function roadState() {
   return R;
 }
 export const stopsDone = () => STOPS.filter((st) => stopInfo(st).done).length;
-/* A trial is under way: the hour-by-hour one, or the simulation's (sim2: S.sim between its set-up and its result). */
-const trialUnderWay = () => S.trial.status === "running" || !!(S.sim && ["play", "debrief", "planner", "skip"].includes(S.sim.phase));
+/* A trial is under way: the hour-by-hour one, or the simulation's (sim2: S.sim between its set-up and its result).
+   A simulation trial kept while the simulation is off (simui/load.js simPaused) is not: the quick trial is offered. */
+const trialUnderWay = () => S.trial.status === "running" || !!(simLoadedOk && S.sim && ["play", "debrief", "planner", "skip"].includes(S.sim.phase));
+const trialLabel = () => (trialUnderWay() ? t("road.carry_on") : simPaused() ? t("road.sim_paused_start") : t("road.start"));
 /* Exactly the next thing to do: the first unfinished item of the first unfinished stop. */
 export function nextStep() {
   const R = roadState(), x = R.find((y) => !y.done);
@@ -53,6 +56,7 @@ export function nextStep() {
   const it = x.its.find((y) => !y.ok) || x.its[0];
   let label = it.t;
   if (it.k === "trial" && trialUnderWay()) label = t("road.carry_on_with_the_trial");
+  else if (it.k === "trial" && simPaused()) label = t("road.sim_paused_start");
   if (it.k === "cert") label = t("road.your_prepared_buyer_record");
   return { label, attrs: it.attrs, stop: x.st.id, item: it.k };
 }
@@ -95,7 +99,7 @@ export function vStop() {
   const st = STOPS.find((x) => x.id === S.stop); if (!st) { S.view = "road"; return vRoad(); }
   const R = roadState(), x = R[st.id - 1], nx = nextStep();
   const locked = x.state === "locked";
-  const btn = (it) => it.k === "place" ? "" : `<button class="btn ${it.ok || locked ? "ghost" : ""}" ${it.attrs}>${it.ok ? t("road.review") : it.k === "trial" && trialUnderWay() ? t("road.carry_on") : t("road.start")}</button>`;
+  const btn = (it) => it.k === "place" ? "" : `<button class="btn ${it.ok || locked ? "ghost" : ""}" ${it.attrs}>${it.ok ? t("road.review") : it.k === "trial" ? trialLabel() : t("road.start")}</button>`;
   const rows = x.its.map((it) => `<li><span class="pin" style="width:34px;height:34px;border-width:2px;font-size:14px;${it.ok ? "" : "background:var(--surface)"}" aria-hidden="true">${it.ok ? ICON_TICK : ""}</span><span class="grow"><b>${esc(it.t)}</b><span class="small" style="display:block">${it.ok ? t("road.done") : t("road.not_done_yet")}</span></span>${btn(it)}</li>`).join("");
   const extra = st.id === 7 ? placeHtml() : st.id === 8 ? liveHomeHtml() : st.id === 10 ? `<div class="card stage">${flipHtml(certReady(), "big")}<p>${certReady() ? t("road.you_passed_your_l_plate") : t("road.finish_the_trial_and_pass")}</p></div>` : "";
   return `<button class="btn ghost" data-go="road" style="align-self:flex-start">${t("road.back_to_the_road")}</button>

@@ -12,6 +12,10 @@ import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
 import { laterLoaded } from "../../core/lazy.js";
+import { t } from "../../core/i18n.js";
+import { onAfterRender } from "../../core/registry.js";
+import { S } from "../../core/state.js";
+import { $ } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 
 export const SIM_WANTED = flag("sim2") === true && !catMode;
@@ -29,3 +33,21 @@ export const simLoaded = !SIM_WANTED ? Promise.resolve(false) : laterLoaded.then
   console.error("Trial Run: the simulation could not be loaded; using the hour-by-hour trial", e);
   return false;
 });
+
+/* A simulation trial saved part-way while the simulation is switched off (sim2: false) or could not be loaded: it stays
+   in S.sim untouched, and carries on where it was when the simulation is back. Meanwhile the Road and the Trial tab say
+   so and offer the quick (hour-by-hour) trial, instead of a "Carry on" that leads to nothing. */
+const UNDER_WAY = ["play", "debrief", "planner", "skip"];
+export const simPaused = () => !simLoadedOk && !catMode && !!(S.sim && typeof S.sim === "object" && S.sim.save && UNDER_WAY.includes(S.sim.phase));
+export function simPausedHtml() {
+  if (!simPaused()) return "";
+  const start = S.trial.status !== "running" ? `<button class="btn" data-go="trial">${t("road.sim_paused_start")}</button>` : "";
+  return `<div class="card" id="sim-paused"><h3>${t("road.sim_paused_title")}</h3><p class="small">${t("road.sim_paused_text")}</p>${S.view === "trial" ? "" : start}</div>`;
+}
+onAfterRender(() => {
+  if (!simPaused() || $("#sim-paused")) return;
+  const view = $("#view"); if (!view) return;
+  if (S.view === "road") { const road = $("#road"); if (road) road.insertAdjacentHTML("beforebegin", simPausedHtml()); }
+  else if (S.view === "stop") { const it = view.querySelector('.card .items [data-go="trial"]'), card = it && it.closest(".card"); if (card) card.insertAdjacentHTML("afterend", simPausedHtml()); }
+  else if (S.view === "trial" && S.trial.status !== "running") view.insertAdjacentHTML("afterbegin", simPausedHtml());
+}, 58);
