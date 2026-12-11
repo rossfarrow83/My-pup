@@ -116,7 +116,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics, server-side marking, security)
+      - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics, server-side marking, backer rewards, security)
         run: bash supabase/tests/run.sh
 
   ask:

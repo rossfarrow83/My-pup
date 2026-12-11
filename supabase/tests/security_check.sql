@@ -82,9 +82,11 @@ select test.none('tables or views the public key can use:', array(
   where n.nspname = 'public' and c.relkind in ('r', 'v', 'm', 'p', 'f')
     and (has_table_privilege('anon', c.oid, 'select,insert,update,delete,truncate,references,trigger')
          or has_any_column_privilege('anon', c.oid, 'select,insert,update,references'))
-    and c.relname not in ('waitlist', 'partner_plans')
+    and c.relname not in ('waitlist', 'partner_plans', 'backer_supporters')   -- 0019: approved supporter names only
   order by 1),
-  'the public key can touch only the waitlist and the partner price list');
+  'the public key can touch only the waitlist, the partner price list and the approved supporter names');
+select test.ok(not has_table_privilege('anon', 'public.backer_supporters', 'insert,update,delete,truncate,references,trigger'),
+  'and only read the supporter names');
 select test.ok(not has_table_privilege('anon', 'public.waitlist', 'select,update,delete,truncate,references,trigger')
                and not has_any_column_privilege('anon', 'public.waitlist', 'select,update'),
   'it can only add to the waitlist (not read, change or delete)');
@@ -100,7 +102,9 @@ select test.none('tables signed-in people can truncate, add triggers to or refer
 select test.none('views signed-in people or the public key can read:', array(
   select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'public' and c.relkind in ('v', 'm')
-    and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'select')) order by 1),
+    and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'select'))
+    and c.relname <> 'backer_supporters'   -- 0019: made to be read (grp, name, rescue of approved names; backers_check.sql)
+  order by 1),
   'the admin statistics views are not readable through the API (admin_stats() is)');
 
 select test.none('sequences the public key or signed-in people can use:', array(
