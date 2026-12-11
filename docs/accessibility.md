@@ -1,7 +1,8 @@
 # Accessibility (WCAG 2.2 AA)
 
 Trial Run aims to meet WCAG 2.2 level AA in the app (web and the iOS and Android builds, which run the same web
-code), the public pages (join, privacy, terms, verify, support, delete-account, email-preferences), the admin
+code), the public pages (join, privacy, terms, verify, support, delete-account, email-preferences, back,
+supporters), the admin
 console (`www/admin`) and the partner portal (`www/partners`).
 
 This page has the conformance summary, the known gaps, how it is tested (and how to test on phones with VoiceOver
@@ -19,11 +20,12 @@ scripted checks in `tests/a11y.js`. No screen reader testing on real devices yet
    household, events, walk and training games, hand-over and the "take" page), every kind of lesson card, Safe to
    eat, the advert check, review cards, all three test parts, the certificate, Me, Local; the simulation (`sim2`)
    from set-up through play, cards, pause, the log, More, the debrief, Why, What if, the planner, time skip, the
-   result and the practice room; the kitten course (`cats`); the public pages; German and Welsh. Page time is held
+   result and the practice room (the simulation is the default trial; the other sections use the hour-by-hour
+   trial, `sim2: false`); the kitten course (`cats`); the public pages; German and Welsh. Page time is held
    still while axe runs, so timed screens are checked as they are.
 2. **The other suites' screens** (accounts and the email-code sign-in, households and live households, the admin
    console including Insights, the partner portal and partner invites, payments and the paywall, AI consent,
-   analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh): those suites are
+   analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh, backer rewards, server-side marking): those suites are
    run again with `tests/lib/a11y-hook.js` loaded, which runs axe in both colour schemes and both widths after each
    of their steps, reusing their stand-ins for Supabase, Stripe, RevenueCat and the Workers. `A11Y_QUICK=1` skips
    this part; `A11Y_ONLY=7a,7h` runs only some sections.
@@ -106,7 +108,7 @@ listed below. N/A: nothing in the product it applies to.
 | 3.2.1 On focus | A | Pass | |
 | 3.2.2 On input | A | Pass | |
 | 3.2.3 Consistent navigation | AA | Pass | |
-| 3.2.4 Consistent identification | AA | Pass | |
+| 3.2.4 Consistent identification | AA | Fixed | The Kickstarter and supporters pages called the help link Support; it is Support and reporting as on every other page. |
 | 3.2.6 Consistent help | A | Fixed | Support and reporting was only in two footers; it is now the second link in every public page footer and in Me. |
 | 3.3.1 Error identification | A | Pass | Join, support, delete-account, the admin and portal forms: error summary, `aria-invalid`, messages linked by `aria-describedby`. |
 | 3.3.2 Labels or instructions | A | Pass | |
