@@ -31,7 +31,7 @@ exploitable; the change or setting just narrows what could go wrong.
 | 11 | Low | App: hand-over links | A short link could decompress to gigabytes (memory exhaustion on the receiving phone). | Fixed: links over 64 KB, or over 512 KB unpacked, are refused while streaming |
 | 12 | Low (npm audit: high) | Dependencies | `tar` < 7.5 under `@capacitor/cli` (path traversal on extraction, npm advisory "high"). Only the build tool uses it, on its own templates, so practical exposure is low. | Fixed: `overrides` to `tar` 8.1.7; `npx cap` and template extraction checked. All five Workers: `npm audit` 0 vulnerabilities |
 | 13 | Low | Privacy: subject access | `admin_export_user` did not include what 0011 stores about a person (live trial actions, reminder choices, push devices). | Fixed in 0012 (`live_households`, without the push addresses themselves) |
-| 14 | Info | DB: sequences | With Supabase's default privileges, `anon` and `authenticated` had usage and update on `admin_audit_id_seq` and `partner_audit_id_seq` (not reachable through PostgREST). | Fixed in 0012 (revoked) |
+| 14 | Info | DB: sequences | With Supabase's default privileges, `anon` and `authenticated` had usage and update on `admin_audit_id_seq` and `partner_audit_id_seq` (not reachable through PostgREST). `analytics_events_id_seq` from 0014 (merged after 0012) has the same grants. | Fixed in 0012 for the first two; **for the next migration**: `revoke all on sequence public.analytics_events_id_seq from anon, authenticated` (listed as a known exception in `security_check.sql` until then) |
 | 15 | Hardening | CI | `actions/checkout` left the `GITHUB_TOKEN` in `.git/config` for later steps (npm install scripts, the test browser). | Fixed: `persist-credentials: false` everywhere (no workflow pushes) |
 | 16 | Hardening | App: CSP | No Content-Security-Policy, so any injection (like #1) could run inline script. | Added: a `<meta>` CSP on `index.html`, `admin/index.html`, `partners/index.html` (below) |
 
@@ -54,7 +54,8 @@ exploitable; the change or setting just narrows what could go wrong.
 - **RLS and grants** (checked by `security_check.sql` with Supabase's defaults): every public table has RLS; every
   `SECURITY DEFINER` function sets `search_path = ''`; the public key can run only `normalise_code`,
   `verify_certificate`, `partner_share_version`, `partner_colour_ok`, `partner_invite_info`, `submit_concern`,
-  `email_category`, `confirm_waitlist` and `report_ai_answer`, and can only add waitlist rows (named columns) and read
+  `email_category`, `confirm_waitlist`, `report_ai_answer`, and 0014's `analytics_ingest` and `analytics_forget`
+  (forgetting needs the device's random install id), and can only add waitlist rows (named columns) and read
   the partner price list; signed-in people never get table-wide insert or update, nor truncate, trigger or references;
   the admin statistics views are not readable through the API.
 - **Admin functions** all go through `require_admin()` with the right minimum role and a reason, and write the audit
