@@ -23,8 +23,8 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
 /* ---------- 1. Files: every wording key and content file, placeholders, plural forms, review status ---------- */
 const PH = (s) => [...new Set(String(s).match(/\{\w+\}/g) || [])].sort().join(',');
 const forms = (v) => (v && typeof v === 'object' ? Object.values(v) : [v]);
-/* Placeholders the English fills with English code values; the Welsh leaves them out on purpose (docs/i18n/welsh.md) */
-const DROPPED = new Set(['games.advert.and_harmless_flagged', 'household.hand_over_now_on_duty', 'share.have_earned_p_plate', 'share.are_from_p_plate', 'test.view.of_6_hazards_found_wrong', 'trial.live-view.chewed']);
+/* Plural wording: every form may show {count} (the Welsh "one" form often does where the English does not) */
+const PHK = (v) => (v && typeof v === 'object' ? PH(forms(v).join(' ').replace(/\{count\}/g, '')) : PH(v));
 const BRAND = read(path.join(ROOT, 'brand.json')).name;
 const fillIn = (text, vars) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 const CY_PLURAL = ['zero', 'one', 'two', 'few', 'many', 'other'];
@@ -32,7 +32,7 @@ for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n))) {
   const en = read(path.join(EN, f)), cy = fs.existsSync(path.join(CY, f)) ? read(path.join(CY, f)) : {};
   const missing = Object.keys(en).filter((k) => !(k in cy)), extra = Object.keys(cy).filter((k) => !(k in en));
   check(!missing.length && !extra.length, `cy/${f}: all ${Object.keys(en).length} keys translated, none extra`, { missing, extra });
-  const ph = Object.keys(en).filter((k) => k in cy && !DROPPED.has(k) && PH(forms(en[k]).join(' ')) !== PH(forms(cy[k]).join(' ')));
+  const ph = Object.keys(en).filter((k) => k in cy && PHK(en[k]) !== PHK(cy[k]));
   check(!ph.length, `cy/${f}: placeholders match the English`, ph);
   const plural = Object.keys(en).filter((k) => en[k] && typeof en[k] === 'object');
   const badPlural = plural.filter((k) => !cy[k] || typeof cy[k] !== 'object' || CY_PLURAL.some((c) => typeof cy[k][c] !== 'string'));
@@ -54,7 +54,7 @@ const KEEP = ['Trial Run', 'Puppy Trial Run', 'Kennel Club', 'The Puppy Contract
 const STOP = new Set(['the', 'and', 'you', 'your', 'with', 'of', 'to', 'is', 'are', 'for', 'this', 'that', 'it', 'was', 'were', 'has', 'have', 'not', 'or', 'from', 'will', 'can', 'at', 'by', 'what', 'when', 'how', 'they', 'their', 'we', 'our', 'my', 'next', 'done', 'puppy', 'dog', 'day', 'days', 'stop', 'stops', 'points', 'tap', 'taps', 'thing', 'things', 'line', 'lines', 'seven', 'three', 'relaxed', 'asleep', 'feed', 'play', 'training', 'learner', 'owner', 'plate', 'passed']);
 const englishIn = (s) => { let t = ' ' + s + ' '; for (const k of KEEP) t = t.split(k).join(' '); const w = t.toLowerCase().match(/[a-z’'-]+/g) || []; const hits = w.filter((x) => STOP.has(x)); return hits.length >= 2 || (w.length <= 2 && hits.length === 1) ? hits : null; };
 /* English that is known to show in Welsh until the code gives it a key (docs/i18n/welsh.md, "Still in English") */
-const KNOWN = [/^L$/, /^P$/, /P-plate: passed|L-plate: learner owner/, /^Next: /, /\bdog\b/, /\bseven\b|\bthree\b|three-day/, /\blines?\b/, /\btaps?\b/, /\bthings?\b/, /\brelaxed\b|\basleep\b/, /: (feed|play|training)$/, /^Done:/, /Live with the dog before you get the dog/];
+const KNOWN = [/^Next: /, /\brelaxed\b|\basleep\b|\byawning\b|\boverexcited\b/, /: (feed|play|training)$/, /^Done:/, /Live with the dog before you get the dog/];
 /* The local links (www/data/local-links.json) and partner list are one English file for every language for now */
 const DATA_EN = [];
 for (const f of ['local-links.json', 'partners.json']) { const fp = path.join(ROOT, 'data', f); if (!fs.existsSync(fp)) continue; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => (typeof v === 'string' ? ['name', 'by', 'note', 'how_checked', 'description', 'summary'].includes(k) && v.length > 8 && DATA_EN.push(v) : walk(v))); })(read(fp)); }
@@ -283,6 +283,24 @@ async function audit(p, label) {
     await p.evaluate(() => { location.hash = 'paywall'; }); await p.waitForFunction(() => TR.S.view === 'paywall'); await at('paywall');
     await p.evaluate(() => { location.hash = 'me'; }); await p.waitForFunction(() => TR.S.view === 'me'); await at('me with payments');
     await p.screenshot({ path: `${DIR}cy-me-320.png`, fullPage: true });
+    await p.context().close(); }
+
+  /* The kitten course in Welsh (cats flag on, a kitten saved): Welsh content, no overflow at 320px. Interface wording
+     that says "ci bach" (puppy) where English swaps "puppy" for "kitten" by pattern is counted, not failed (welsh.md) */
+  { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'road', locale: 'cy', species: 'cat', nation: 'wal', onboard: { done: true, step: 'done' }, pup: { name: 'Mali', look: 1 }, learn: { done: {} } });
+    await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.cats = true;' }));
+    await p.goto(URL);
+    const CR = read(path.join(CY, 'cat-road.json')), CL = read(path.join(CY, 'cat-lessons.json'));
+    let ci = 0; const shown = {};
+    for (const v of ['road', 'learn', 'trial', 'me']) {
+      await p.evaluate((v) => TR.go(v), v); await p.waitForTimeout(150);
+      await audit(p, `kitten ${v} 320`);
+      shown[v] = await p.locator('#view').innerText(); ci += (shown[v].match(/\b(c|g|ngh)(i|ŵn) bach/gi) || []).length;
+    }
+    check(await p.evaluate(() => TR.catMode && document.documentElement.lang === 'cy') && shown.road.includes(CR.items[0].title) && shown.learn.includes(CL.items[0].title), 'kitten course in Welsh: the kitten road and lessons show the Welsh titles', [CR.items[0].title, CL.items[0].title]);
+    await p.evaluate(() => TR.go('learn')); await p.click('button[data-lesson="1"]'); await audit(p, 'kitten lesson 1 320');
+    check(/Ymrwymiad hir|Ydy cath/.test(await p.locator('#view').innerText()), 'kitten lesson 1 opens in Welsh');
+    console.log(`   kitten mode: "ci bach" (puppy) still in the interface wording ${ci} times on road, learn, trial and me`);
     await p.context().close(); }
 
   check(!missingWording.size, 'no missing wording', [...missingWording]);
