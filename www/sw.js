@@ -49,6 +49,8 @@ self.addEventListener("fetch", (e) => {
   // go straight to the network, so answers that hold personal data are never stored on the device.
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  // The admin console (www/admin/, js/admin/) is never cached: it shows personal data and must always be current.
+  if (/\/(js\/)?admin\//.test(url.pathname)) return;
   if (isMedia(url)) { e.respondWith(fetch(e.request).catch(() => fromMediaCache(e.request))); return; }
   e.respondWith(
     fetch(e.request).then((res) => {
