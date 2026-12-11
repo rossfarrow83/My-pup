@@ -289,7 +289,16 @@ const playSimQuickTrial = require('./lib/sim');
   p = await mk({ width: 390, flags: { cats: true }, save: Object.assign({}, SAVE, { species: 'cat', speciesSet: true, breed: null, pup: { name: 'Miso', look: 1 } }) });
   await p.goto(URL);
   check(await p.evaluate(() => TR.catMode), 'kitten course: the app starts in kitten mode');
-  for (const v of await p.evaluate(() => Object.keys(TR.VIEWS).filter((v) => !['intro', 'take', 'paywall', 'paid', 'withdraw'].includes(v)))) { await p.evaluate((v) => { S.view = v; render(); }, v); await screen(p, 'kitten view ' + v); }
+  const welpe = [];
+  for (const v of await p.evaluate(() => Object.keys(TR.VIEWS).filter((v) => !['intro', 'take', 'paywall', 'paid', 'withdraw'].includes(v)))) {
+    await p.evaluate((v) => { S.view = v; render(); }, v); await screen(p, 'kitten view ' + v);
+    /* Screens shared with the puppy course say „Kätzchen“ (cats.over.* in German). Lines naming both animals (the species
+       choice, Lucy's Law) the dog-only local links and dog breeds (content, not wording) are left. */
+    if (v === 'local' || v === 'species' || v === 'match') continue;
+    for (const l of (await p.locator('#view').innerText()).split('\n')) if (/Welpe/.test(l) && !/Kätzchen/.test(l) && !/^(Ein )?Welpe(, .*)?$/.test(l.trim())) welpe.push(v + ': ' + l);
+  }
+  check(!welpe.length, 'kitten course: the shared screens say „Kätzchen“, not „Welpe“', welpe.slice(0, 5));
+  check(await p.evaluate(() => [t('router.puppy'), t('household.who_will_look_after_the'), t('puppy.growth.your_puppy')].join('|')) === 'Kätzchen|Wer kümmert sich um das Kätzchen?|dein Kätzchen', 'kitten course: neuter „das Kätzchen“ in the shared wording');
   await p.context().close();
   p = await mk({ width: 390, save: SAVE }); // the simulation is the default trial (sim2 on)
   await p.goto(URL);

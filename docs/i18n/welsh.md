@@ -92,13 +92,14 @@ preferring it for services. If a partner needs a formal statement, the Commissio
    The Supabase sign-in email templates (`worker/email/auth-templates/`) are one English file each: the Welsh
    wording is in `emails/auth_*.json`, but Supabase sends one template for everyone.
 7. **Sentences still built from pieces**, listed below (the counts are all plural keys now).
-8. **The kitten course in Welsh** (behind the `cats` flag): all its content and `strings-cats.json` are in Welsh, but
-   with a kitten the English swaps "puppy" for "kitten" in the rest of the interface wording by pattern
-   (`cats/species.js`, `kittenWords`), which does nothing to the Welsh: about 100 keys still say "ci bach" (puppy) in
-   kitten mode (for example "Eich ci bach" in Me, the live trial and hand-over wording). Welsh needs a real kitten
-   version of each (cath fach is feminine: "y gath fach", "ei chath fach", pronouns hi/iddi/amdani), so the fix is a
-   `cats.over.<key>` entry in English for every key that mentions a puppy, which Welsh then translates, rather than a
-   Welsh pattern. `tests/cy.js` counts what is left.
+8. **The kitten course in Welsh** (behind the `cats` flag): all its content and `strings-cats.json` are in Welsh.
+   With a kitten, English swaps "puppy" for "kitten" in the rest of the interface wording by pattern
+   (`cats/species.js`, `kittenWords`), which does nothing to Welsh, so the screens shared with the puppy course have
+   `cats.over.<key>` entries in Welsh (draft): the tab name, Me, the share card, the daily minute, "Cath fach yn
+   cofio", the certificate's steps, household, live households, Ask and the insurer card. Cath fach is feminine: "y
+   gath fach", "fy nghath fach", "i gath fach", "yr un gath fach", "amdani". **Confirm** these. `tests/cy.js` fails
+   if road, learn, trial or Me says "ci bach" in kitten mode (lines naming both animals are fine). Still dog-only in
+   kitten mode: the local links (`local.json` is content, with no kitten version) and the dog breeds in Match.
 
 9. **The puppy simulation** (`sim2` flag, on by default: the default trial): translated (`strings-sim.json` and `content/cy/sim/`), draft like
    everything else. Its wording was still changing when it was translated: when the English changes, the structure

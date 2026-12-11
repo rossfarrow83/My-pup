@@ -153,6 +153,11 @@ These were English at first and are now German, all `draft` for the native speak
   and figures stay labelled as UK, as in the puppy course („Zahlen aus Großbritannien“, „Das Recht
   (Großbritannien)“, organisations named with „britische …“). Sample kitten names are German (Miso, Pünktchen,
   Luna, Toffee, Olive, Pfeffer, Keks, Mango, Flecki, Wilma).
+- **Kitten mode, outside the kitten course:** screens shared with the puppy course (the tab name, Me, share card,
+  daily minute, „Kätzchen-Gedächtnis“, certificate steps, household, live households, Ask, insurer) have German
+  `cats.over.<key>` entries in `strings-cats.json` (draft, neuter: „das Kätzchen“, „dein Kätzchen“, „es“), so they say
+  „Kätzchen“ in kitten mode; `tests/de.js` fails if a shared screen says „Welpe“. Still dog-only in kitten mode:
+  the local links (`local.json` is content, with no kitten version) and the dog breeds in Match.
 - **The insurer hand-off** (`insurer.json`, `strings-insurer.json`, behind the `insurer` flag). Translated, but
   **keep `insurer` off for German**: its partner insurers are UK only, the offer refers to the FCA register and UK
   postcode districts, and introducing insurance in Germany, Austria or Switzerland needs its own legal check
@@ -184,11 +189,6 @@ These were English at first and are now German, all `draft` for the native speak
 
 ## Left in English
 
-- **Kitten mode, outside the kitten course:** with a kitten, English swaps "puppy" for "kitten" in the rest of the
-  interface wording by pattern (`cats/species.js`, `kittenWords`). That does nothing to German, so screens shared
-  with the puppy course (parts of Me, the live trial, hand-over) still say „Welpe“ in kitten mode. The fix is a
-  `cats.over.<key>` entry for every key that mentions a puppy (Kätzchen is neuter: „das Kätzchen“, „es“), as for
-  Welsh. Keep `cats` off for German until then, or accept „Welpe“ there.
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
   (`strings-emails.json`) are.
 - Internal notes: every file's `about`, `prices.json` names and notes, review-tool area titles and role names.

@@ -311,8 +311,8 @@ async function audit(p, label) {
     await p.screenshot({ path: `${DIR}cy-me-320.png`, fullPage: true });
     await p.context().close(); }
 
-  /* The kitten course in Welsh (cats flag on, a kitten saved): Welsh content, no overflow at 320px. Interface wording
-     that says "ci bach" (puppy) where English swaps "puppy" for "kitten" by pattern is counted, not failed (welsh.md) */
+  /* The kitten course in Welsh (cats flag on, a kitten saved): Welsh content, no overflow at 320px, and the screens
+     shared with the puppy course say "cath fach" through Welsh cats.over.* entries (welsh.md) */
   { const p = await mk({ viewport: { width: 320, height: 740 } }, { v: 1, view: 'road', locale: 'cy', species: 'cat', nation: 'wal', onboard: { done: true, step: 'done' }, pup: { name: 'Mali', look: 1 }, learn: { done: {} } });
     await p.context().route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.cats = true;' }));
     await p.goto(URL);
@@ -321,12 +321,17 @@ async function audit(p, label) {
     for (const v of ['road', 'learn', 'trial', 'me']) {
       await p.evaluate((v) => TR.go(v), v); await p.waitForTimeout(150);
       await audit(p, `kitten ${v} 320`);
-      shown[v] = await p.locator('#view').innerText(); ci += (shown[v].match(/\b(c|g|ngh)(i|ŵn) bach/gi) || []).length;
+      shown[v] = await p.locator('#view').innerText();
+      /* Lines that name both animals (the species choice, Lucy's Law) are right to say "ci bach". */
+      const lines = shown[v].split('\n').filter((l) => /\b(c|g|ngh)(i|ŵn) bach/i.test(l) && !/(c|g|ch|ngh)ath(od)? (f|b)ach/i.test(l) && !/^(Ci bach|Ci bach, .*)$/.test(l.trim()));
+      ci += lines.length; if (lines.length) console.log(`   kitten ${v}: still "ci bach":`, lines.slice(0, 3));
     }
     check(await p.evaluate(() => TR.catMode && document.documentElement.lang === 'cy') && shown.road.includes(CR.items[0].title) && shown.learn.includes(CL.items[0].title), 'kitten course in Welsh: the kitten road and lessons show the Welsh titles', [CR.items[0].title, CL.items[0].title]);
     await p.evaluate(() => TR.go('learn')); await p.click('button[data-lesson="1"]'); await audit(p, 'kitten lesson 1 320');
     check(/Ymrwymiad hir|Ydy cath/.test(await p.locator('#view').innerText()), 'kitten lesson 1 opens in Welsh');
-    console.log(`   kitten mode: "ci bach" (puppy) still in the interface wording ${ci} times on road, learn, trial and me`);
+    check(ci === 0, 'kitten course in Welsh: road, learn, trial and me say "cath fach", not "ci bach" (cats.over.* in Welsh)', ci);
+    const ov = await p.evaluate(() => [TRI18n.t('router.puppy'), TRI18n.t('me.your_puppy'), TRI18n.t('household.who_will_look_after_the'), TRI18n.t('share.my_puppy'), TRI18n.t('road.go_to', { v1: 'Mali' })]);
+    check(ov.join('|') === 'Cath fach|Eich cath fach|Pwy fydd yn gofalu am y gath fach?|Fy nghath fach|Mynd at y gath fach: Mali', 'kitten wording in Welsh on shared screens: feminine cath fach with its mutations (y gath fach, fy nghath fach)', ov);
     const kc = await p.evaluate(() => [TRI18n.t('cats.trial.n_days', { count: 2 }), TRI18n.t('cats.trial.n_days', { count: 7 }), TRI18n.t('cats.trial.title_days_7'), TRI18n.t('cats.trial.min', { count: 45 })]);
     check(kc[0] === '2 ddiwrnod' && kc[1] === '7 diwrnod' && kc[2] === 'Saith diwrnod cath fach' && kc[3] === '45 mun', 'kitten course in Welsh: day counts and titles are plural keys and whole phrases', kc);
     await p.context().close(); }
