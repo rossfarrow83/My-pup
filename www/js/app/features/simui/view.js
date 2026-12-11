@@ -11,6 +11,7 @@ import { VIEWS, onAfterRender, onBoot, onInput, registerClick, registerView } fr
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
+import { unobscure } from "../a11y.js";
 import { catMode } from "../cats/species.js";
 import { breed } from "../match.js";
 import { gamesHtml, homeRoomHtml } from "../puppy/room.js";
@@ -100,6 +101,8 @@ function togglePause() {
   if (!st.paused && st.session && st.session.ended) st.session = null;
   persist(true); rerender();
   const b = document.querySelector('[data-sim="pause"]'); if (b) b.focus();
+  /* On a narrow screen the sticky action bar can cover the paused card and its Carry on button (2.4.11). */
+  const c = document.getElementById("sim-pausedcard"); if (c) requestAnimationFrame(() => unobscure(c));
 }
 
 /* ---------- Clicks ---------- */
