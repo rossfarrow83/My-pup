@@ -64,7 +64,7 @@ export function vRoad() {
   const banner = !S.onboard.done ? `<div class="card"><h3>${t("road.meet_your_puppy")}</h3><p class="small">${t("road.name_it_pick_a_look")}</p><button class="btn" data-act="intro">${t("road.start")}</button></div>` : "";
   const row = (x, i) => {
     const end = x.st.id === 10, pin = end ? flipHtml(passed && S.road.flipSeen, "big", passed ? t("mark.p_plate_passed") : t("road.l_plate_still_to_pass")) : `<span class="pin" aria-hidden="true">${x.state === "done" ? ICON_TICK : x.st.id}</span>`;
-    return `<li class="stop ${i % 2 ? "r" : ""} s-${x.state} ${end ? "end" : ""}"><button class="stop-btn" data-stop="${x.st.id}" aria-label="${t("road.stop", { id: x.st.id, t: esc(x.st.t), sub: esc(x.sub) })}">${pin}<span class="stop-lab"><b>${esc(x.st.t)}</b><span>${esc(x.sub)}</span></span></button></li>`;
+    return `<li class="stop ${i % 2 ? "r" : ""} s-${x.state} ${end ? "end" : ""}"><button class="stop-btn" data-stop="${x.st.id}" aria-label="${t("road.stop", { id: x.st.id, t: esc(x.st.t), sub: esc(x.sub) })}">${pin} <span class="stop-lab"><b>${esc(x.st.t)}</b> <span>${esc(x.sub)}</span></span></button></li>`;
   };
   return `<div class="road-head"><div class="grow"><h1>${t("road.the_road_to_your_p")}</h1><p class="lede" id="road-sum">${roadLede(done)}</p></div><button class="road-pup" data-go="trial" aria-label="${t("road.go_to", { v1: esc(Pname()) })}">${dogBody(pupDog(), pupWeeks() >= 14 ? "sit" : "stand")}</button></div>
     ${banner}${liveHomeHtml()}${roadExtras()}

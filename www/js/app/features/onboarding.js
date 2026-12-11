@@ -42,7 +42,7 @@ export function vIntro() {
     return `<div class="intro-wrap"><p class="small">${t("onboarding.step_3_of_3")}</p><h1>${t("onboarding.is_home", { v1: esc(Pname()) })}</h1><p class="lede">${t("onboarding.eight_weeks_old_and_everything")}</p>
       <div class="scene ob" id="ob-scene"><span class="fix" style="left:3%">${t("onboarding.bed", { nap: ICONS.nap })}</span><span class="fix" style="left:25%">${t("onboarding.bowl", { feed: ICONS.feed })}</span>
         <button class="door ${yay ? "" : O.cue ? "hot" : ""}" id="ob-door" data-act="obdoor" aria-label="${t("onboarding.garden_door_take_out_for", { v1: esc(pname()) })}">${t("onboarding.garden_door", { toilet: ICONS.toilet })}</button>
-        <button class="dog ${yay ? "wag" : O.cue ? "need" : "pop"}" id="ob-dog" data-act="obdog" style="left:${yay ? 60 : 42}%;width:110px" aria-label="${yay ? t("onboarding.dog_happy", { name: esc(Pname()) }) : t("onboarding.dog_drag_to_the_garden_door", { name: esc(Pname()) })}">${O.cue && !yay ? `<span class="bubble">${t("onboarding.wee")}</span>` : ""}${dogBody(pd, yay ? "happy" : O.cue ? "sniff" : "sit")}</button></div>
+        <button class="dog ${yay ? "wag" : O.cue ? "need" : "pop"}" id="ob-dog" data-act="obdog" style="left:${yay ? 60 : 42}%;width:110px" aria-label="${yay ? t("onboarding.dog_happy", { name: esc(Pname()) }) : t("onboarding.dog_drag_to_the_garden_door", { name: esc(Pname()) })}">${O.cue && !yay ? `<span class="bubble" aria-hidden="true" data-say="${t("onboarding.wee")}"></span>` : ""}${dogBody(pd, yay ? "happy" : O.cue ? "sniff" : "sit")}</button></div>
       ${yay ? `<div class="card" id="ob-yay-card"><h2 id="ob-yay" tabindex="-1">${t("onboarding.nice_thats_the_first_thing")}</h2><p>${t("onboarding.puppies_need_the_toilet_after")}</p>${O.xpNow ? `<p><span class="xpchip">${t("onboarding.10_points")}</span></p>` : ""}
         <button class="btn" data-act="obsave">${t("onboarding.save_your_puppy")}</button><button class="btn ghost" data-act="obdone">${t("onboarding.not_now")}</button></div>`
       : `<div class="coach" id="ob-coach" role="status" aria-live="polite" ${O.cue ? "" : "hidden"}>${O.cue ? coachText() : ""}</div>${skip}`}</div>`;
@@ -56,7 +56,7 @@ export function introCue() {
   const O = S.onboard; if (S.view !== "intro" || O.step !== "room" || O.cue) return;
   O.cue = true;
   const dog = $("#ob-dog"), door = $("#ob-door"), c = $("#ob-coach");
-  if (dog) { dog.classList.remove("pop"); dog.classList.add("need"); dog.innerHTML = `<span class="bubble">${t("onboarding.wee")}</span>` + dogBody(pupDog(), "sniff"); }
+  if (dog) { dog.classList.remove("pop"); dog.classList.add("need"); dog.innerHTML = `<span class="bubble" aria-hidden="true" data-say="${t("onboarding.wee")}"></span>` + dogBody(pupDog(), "sniff"); }
   if (door) door.classList.add("hot");
   if (c) { c.hidden = false; c.innerHTML = coachText(); }
   fx("event");
