@@ -32,7 +32,7 @@ export function vMe() {
   let rank = "";
   if (S.ranking) {
     const rows = COHORT.concat([[S.name || t("me.you"), S.xp, true]]).sort((a, b) => b[1] - a[1]);
-    rank = `<table>${rows.map((r, i) => `<tr><td>${i + 1}. ${r[2] ? "<b>" + esc(r[0]) + ` ${t("me.you_2")}</b>` : esc(r[0])}</td><td class="n">${t("me.pts", { v1: r[1] })}</td></tr>`).join("")}</table><p class="small">${t("me.sample_cohort_for_the_prototype")}</p>`;
+    rank = `<table>${rows.map((r, i) => `<tr><td>${i + 1}. ${r[2] ? "<b>" + esc(r[0]) + ` ${t("me.you_2")}</b>` : esc(r[0])}</td><td class="n">${t("me.pts", { count: r[1] })}</td></tr>`).join("")}</table><p class="small">${t("me.sample_cohort_for_the_prototype")}</p>`;
   }
   return `<h1>${t("me.me")}</h1>
     <div class="card"><h3>${t("me.your_puppy")}</h3><label for="me-pup">${t("me.name")}</label><input type="text" id="me-pup" value="${esc(S.pup.name)}" maxlength="20" placeholder="${t("me.no_name_yet")}" autocomplete="off">
@@ -48,7 +48,7 @@ export function vMe() {
       <div class="row"><div class="grow"><h3>${t("me.sound_and_vibration")}</h3><p class="small">${t("me.little_sounds_when_you_care")}</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? t("me.on") : t("me.off")}</button></div>${languageHtml()}
       <div class="row"><div class="grow"><h3>${t("me.weekly_ranking")}</h3><p class="small">${t("me.optional_compare_effort_with_a")}</p></div><button class="btn ghost" data-act="rank">${S.ranking ? t("me.leave") : t("me.join")}</button></div>${rank}</div>
     <div class="card"><h3>${t("me.start_over")}</h3><button class="btn ghost" data-act="intro">${t("me.replay_the_intro")}</button><button class="btn ghost" data-act="reset">${t("me.start_again_from_scratch")}</button><p class="small">${t("me.replaying_the_intro_keeps_your")}</p></div>
-    <p class="note">${t("me.prototype_lesson_and_test_content", { v1: cloudOn() ? t("me.unless_you_sign_in") : "" })}</p>
+    <p class="note">${(cloudOn() ? t("me.prototype_lesson_and_test_content_cloud") : t("me.prototype_lesson_and_test_content"))}</p>
     <p class="small sitelinks"><a href="join.html">${t("me.join_the_waitlist")}</a> · <a href="verify.html">${t("me.check_a_certificate")}</a> · <a href="privacy.html">${t("me.privacy")}</a> · <a href="terms.html">${t("me.terms")}</a></p>`;
 }
 export function meExtras() { return skillBoardHtml() + badgeShelfHtml() + shareHtml() + rewardsNoteHtml(); }

@@ -32,7 +32,7 @@ export let remChain = Promise.resolve();
 export const remDo = (fn) => (remChain = remChain.then(fn).catch(() => { /* reminders are optional: never break the trial */ }));
 export function noteText(x) {
   const d = mdef(x), i = coverOf(x), turn = shared() ? (isYou(i) ? t("trial.reminders.your_turn") : t("trial.reminders.s_turn", { i: who(i) })) : "";
-  return { title: t("trial.reminders.text", { label: d.label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), win: x.win }) };
+  return { title: t("trial.reminders.text", { label: d.label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), count: x.win }) };
 }
 export async function lnCancelOurs(ln) {
   let ids = [];
@@ -118,7 +118,7 @@ export function liveIcs() {
   try {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-live-trial.ics";
     document.body.appendChild(a); a.click(); a.remove();
-    status(t("trial.reminders.calendar_file_downloaded_open_it", { length: list.length }));
+    status(t("trial.reminders.calendar_file_downloaded_open_it", { count: list.length }));
   } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }
 }
 /* The Reminders card of a live trial: rem is its reminder settings. calendar: false leaves out the calendar file

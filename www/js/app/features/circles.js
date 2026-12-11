@@ -67,7 +67,7 @@ export function createHtml() {
     <label for="mu-title">${t("circles.title")}</label><input type="text" id="mu-title" maxlength="80" placeholder="${t("circles.before_your_puppy_checklists_and")}">
     <label for="mu-format">${t("circles.kind")}</label><select id="mu-format" class="sel"><option value="before">${t("circles.no_dogs", { before: FORMATS.before })}</option><option value="walk">${FORMATS.walk}</option></select>
     <label for="mu-when">${t("circles.date_and_time")}</label><input type="datetime-local" id="mu-when" value="${local(min)}">
-    <label for="mu-mins">${t("circles.how_long")}</label><select id="mu-mins" class="sel">${[30, 45, 60, 90, 120].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${t("circles.minutes", { n })}</option>`).join("")}</select>
+    <label for="mu-mins">${t("circles.how_long")}</label><select id="mu-mins" class="sel">${[30, 45, 60, 90, 120].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${t("circles.minutes", { count: n })}</option>`).join("")}</select>
     <label for="mu-venue">${t("circles.name_of_a_public_place")}</label><input type="text" id="mu-venue" maxlength="80" placeholder="${t("circles.for_example_leith_library_or")}">
     <p class="small"><b>${t("circles.never_a_home_address")}</b> ${t("circles.use_a_named_public_place")}</p>
     <label for="mu-area">${t("circles.area")}</label><input type="text" id="mu-area" maxlength="40" value="${esc(S.local.area)}">

@@ -67,7 +67,7 @@ export function vTrial() {
     const dots = Array.from({ length: TR_REPS }, (x, i) => `<span class="chip ${tr.res[i] === "hit" ? "good" : tr.res[i] ? "warn" : ""}">${i + 1}</span>`).join(" ");
     if (tr.phase === "ready" || tr.phase === "between" || tr.phase === "done") {
       const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
-      const intro = tr.phase === "ready" ? `<p>${t("trial.view.say")} <b>${t("trial.view.yes")}</b> ${t("trial.view.the_moment_its_bottom_touches")}</p>` : "";
+      const intro = tr.phase === "ready" ? `<p>${t("trial.view.say_yes_the_moment")}</p>` : "";
       const btn = tr.phase === "done" ? `<p><b>${t("trial.view.of_on_time", { hits: tr.hits, TR_REPS })}</b> ${tr.hits === TR_REPS ? t("trial.view.spot_on") : t("trial.view.timing_improves_with_practice_short")}</p><button class="btn" data-act="trdone">${t("trial.view.back_to_the_puppy")}</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? t("trial.view.start") : t("trial.view.next_sit")}</button>`;
       return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h2>${t("trial.view.training_catch_the_sit")}</h2><div class="puppy">${puppy(pd, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml(t("trial.view.slow_gives_you_more_time_2"))}`;
     }

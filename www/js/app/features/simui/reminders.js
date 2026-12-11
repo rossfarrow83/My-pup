@@ -48,7 +48,7 @@ export const MOMENT_KEYS = ["wake", "breakfast", "afterbreakfast", "train1", "lu
 export function noteFor(x) {
   const label = t("sim.ui.moment." + (MOMENT_KEYS.includes(x.k) ? x.k : "other"));
   const turn = shareTurn(x.g);
-  return { label, title: t("trial.reminders.text", { label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), win: x.win }) };
+  return { label, title: t("trial.reminders.text", { label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), count: x.win }) };
 }
 /* Every moment still to come in the trial, with the expected night wakings, in time order. */
 export function upcoming(withNights = true) {

@@ -66,7 +66,7 @@ export function vTake() {
   if (d === undefined) return `<h2>${t("handover.opening_the_hand_over_link")}</h2>`;
   if (!d) return `<h2>${t("handover.hand_over_link")}</h2><div class="alert"><p>${t("handover.this_hand_over_link_could")}</p></div><button class="btn" data-go="road">${t("handover.go_to_the_start")}</button>`;
   const b = BREEDS.find((x) => x.id === d.breed), mine = S.trial.status === "running";
-  return `<h2>${t("handover.your_turn_with_the_puppy_2")}</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p><b>${esc(d.people[d.from] || t("handover.someone"))}</b> ${t("handover.has_handed_you_the_puppy_2", { name: esc(b.name), day: d.trial.day, hour: hh(d.trial.hour) })}</p></div>
+  return `<h2>${t("handover.your_turn_with_the_puppy_2")}</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p>${t("handover.someone_handed_you_the_puppy", { who: esc(d.people[d.from] || t("handover.someone")), name: esc(b.name), day: d.trial.day, hour: hh(d.trial.hour) })}</p></div>
     <div class="card"><h3>${t("handover.who_are_you")}</h3><div class="seg">${d.people.map((n, i) => `<button class="btn opt ${i === (incoming.pick != null ? incoming.pick : d.to) ? "sel" : ""}" data-takeas="${i}">${esc(n)}</button>`).join("")}</div></div>
     ${mine ? `<p class="note">${isLive(S.trial) ? t("handover.this_replaces_the_live_trial") : t("handover.this_replaces_the_trial_already")}</p>` : ""}
     <button class="btn" data-act="take">${t("handover.take_over_the_puppy")}</button><button class="btn ghost" data-act="takeno">${t("handover.not_now")}</button>`;

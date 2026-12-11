@@ -19,7 +19,7 @@ export function updateTop() {
   const passed = allPassed();
   $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? t("mark.p_plate_passed") : t("mark.l_plate_learner_owner"))}</div>
     <div class="brand"><b>${t("router.brand_name")}</b><span>${passed ? t("router.passed") : t("router.learner_owner")}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
-    <div class="xp" aria-label="${t("router.points", { xp: S.xp })}">${t("router.pts", { xp: S.xp })}</div>`;
+    <div class="xp" aria-label="${t("router.points", { count: S.xp })}">${t("router.pts", { count: S.xp })}</div>`;
 }
 /* Four tabs. Older screens keep their own names (and deep links) and sit under one of the four. */
 export const TABS = [];

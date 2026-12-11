@@ -159,7 +159,7 @@ export function liveEffect(x, i, opt, remote) {
   if (x.kind === "night") {
     const opts = nightOpts(), o = opts[opt] || opts[0];
     if (o.good === false && opt === 1) { x.st = "missed"; x.who = i; logLine(t("trial.live.woke_and_cried_left_to", { i: byWho(i) })); }
-    else { liveDone(x, i); x.bad = o.good === false; logLine(t("trial.live.done", { label: d.label, i: byWho(i), v1: x.bad ? t("trial.live.with_a_game_expect_more") : t("trial.live.calm_and_quiet_then_back") })); }
+    else { liveDone(x, i); x.bad = o.good === false; logLine(x.bad ? t("trial.live.done_game", { label: d.label, i: byWho(i) }) : t("trial.live.done_calm", { label: d.label, i: byWho(i) })); }
     o.run(tt); credit("nights", i); if (!remote) { if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad"); }
   } else {
     liveDone(x, i); logLine(t("trial.live.done_2", { label: d.label, i: byWho(i) })); if (!remote) { addXp(3); fx("good"); }

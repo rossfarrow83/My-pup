@@ -28,7 +28,7 @@ export function liveSetupHtml() {
   const LS = S.liveSetup, opt = (v, lab, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${lab}</option>`;
   return `<div class="card"><h3>${t("trial.live-view.live_trial")}</h3>
     <p class="small">${t("trial.live-view.the_puppys_needs_keep_changing")}</p>
-    <h3>${t("trial.live-view.how_long")}</h3><div class="seg" role="group" aria-label="${t("trial.live-view.length_of_the_live_trial")}">${[3, 7].map((n) => `<button class="btn opt ${LS.days === n ? "sel" : ""}" data-days="${n}" aria-pressed="${LS.days === n}">${t("trial.live-view.days", { n })}</button>`).join("")}</div>
+    <h3>${t("trial.live-view.how_long")}</h3><div class="seg" role="group" aria-label="${t("trial.live-view.length_of_the_live_trial")}">${[3, 7].map((n) => `<button class="btn opt ${LS.days === n ? "sel" : ""}" data-days="${n}" aria-pressed="${LS.days === n}">${t("trial.live-view.days", { count: n })}</button>`).join("")}</div>
     <h3>${t("trial.live-view.quiet_hours")}</h3><div class="pair"><div><label for="q-from">${t("trial.live-view.from")}</label><select id="q-from" class="sel">${QUIET_FROM.map((h) => opt(h, pad2(h) + ":00", LS.from)).join("")}</select></div><div><label for="q-to">${t("trial.live-view.to")}</label><select id="q-to" class="sel">${QUIET_TO.map((h) => opt(h, pad2(h) + ":00", LS.to)).join("")}</select></div></div>
     <p class="small">${t("trial.live-view.nothing_is_scheduled_in_your")}</p>
     <h3>${t("trial.live-view.each_day")}</h3>${scheduleHtml({ from: LS.from, to: LS.to })}
@@ -77,7 +77,7 @@ export const diaryHtml = (allClosed) => `<div class="card"><h3>${t("trial.live-v
 export function liveHomeHtml() {
   const tt = S.trial; if (!isLive(tt) || tt.status !== "running") return "";
   const L = tt.live, open = liveOpen(), next = L.moments.find((x) => x.st === "due" && x.at > Date.now());
-  return `<div class="card"><div class="row"><h3 class="grow">${t("trial.live-view.live_trial")}</h3><span class="chip">${t("trial.live-view.day_of_2", { day: tt.day, days: L.days })}</span></div><p>${open ? `<b>${t("trial.live-view.now_3", { label: esc(mdef(open).label) })}</b>${t("trial.live-view.until", { v1: hm(winEnd(open)) })}` : next ? `Next: ${esc(mdef(next).label)} at ${hm(next.at)}.` : t("trial.live-view.nothing_more_before_the_trial")}</p><button class="btn" data-go="trial">${t("trial.live-view.open_the_trial")}</button></div>`;
+  return `<div class="card"><div class="row"><h3 class="grow">${t("trial.live-view.live_trial")}</h3><span class="chip">${t("trial.live-view.day_of_2", { day: tt.day, days: L.days })}</span></div><p>${open ? `<b>${t("trial.live-view.now_3", { label: esc(mdef(open).label) })}</b>${t("trial.live-view.until", { v1: hm(winEnd(open)) })}` : next ? t("trial.live-view.next_at", { label: esc(mdef(next).label), time: hm(next.at) }) : t("trial.live-view.nothing_more_before_the_trial")}</p><button class="btn" data-go="trial">${t("trial.live-view.open_the_trial")}</button></div>`;
 }
 registerClick((d) => d.mode, (d, b, e) => {
   if (S.liveSetup.mode !== d.mode && ["quick", "live"].includes(d.mode)) { S.liveSetup.mode = d.mode; save(); render(); } const n = $(`[data-mode="${d.mode}"]`); if (n) n.focus(); return;

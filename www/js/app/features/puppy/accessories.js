@@ -18,7 +18,7 @@ export const accOn = (a) => stopsDone() >= a.need;
 export function meExtrasPup() {
   const P = S.pup, n = stopsDone();
   const btn = (a) => { const on = accOn(a), sel = a.kind === "collar" ? P.collar === a.id : !!P[a.id];
-    return `<button class="acc ${sel ? "sel" : ""}" data-acc="${a.id}" aria-pressed="${on && sel}" ${on ? "" : "disabled"}>${a.kind === "collar" ? `<i style="background:${a.c}"></i>` : a.kind === "bandana" ? `<i class="tri" style="border-top-color:${a.c}"></i>` : bedSvg()}<span>${esc(a.t)}</span><small>${on ? (sel ? t("puppy.accessories.on") : t("puppy.accessories.off")) : t("puppy.accessories.after_stops", { need: a.need })}</small></button>`; };
+    return `<button class="acc ${sel ? "sel" : ""}" data-acc="${a.id}" aria-pressed="${on && sel}" ${on ? "" : "disabled"}>${a.kind === "collar" ? `<i style="background:${a.c}"></i>` : a.kind === "bandana" ? `<i class="tri" style="border-top-color:${a.c}"></i>` : bedSvg()}<span>${esc(a.t)}</span><small>${on ? (sel ? t("puppy.accessories.on") : t("puppy.accessories.off")) : t("puppy.accessories.after_stops", { count: a.need })}</small></button>`; };
   return `<p class="small" style="margin-top:6px"><b>${t("puppy.accessories.accessories")}</b> · ${ageText(pupWeeks())}</p><div class="accs" role="group" aria-label="${t("puppy.accessories.accessories")}">${ACC.map(btn).join("")}</div><p class="small">${t("puppy.accessories.accessories_unlock_as_you_go", { n })}</p>`;
 }
 registerClick((d) => d.acc, (d, b, e) => {

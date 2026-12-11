@@ -1,6 +1,7 @@
 /* Share your progress: a picture of the puppy, the road and the plate. */
 import { BRAND } from "../core/brand.js";
 import { t } from "../core/i18n.js";
+import { platePath } from "../core/mark.js";
 import { onChange, onInput, registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { HOSTED } from "../core/site.js";
@@ -39,7 +40,7 @@ export async function shareCanvas(withName) {
   try { const im = await loadImg(svgUrl(dogBody(pupDog(), certReady() ? "sit" : "stand"), 560, 392)); g.drawImage(im, (W - 560) / 2 + 40, 112, 560, 392); } catch (e) { /* the card still works without the drawing */ }
   g.fillStyle = "#D9C7A8"; g.fillRect(0, 500, W, 20);
   /* the plate */
-  const plate = (x, y, s, k) => { const M = BRAND.mark; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-3, -5); g.fillStyle = M.plate; g.strokeStyle = M.outline; g.lineWidth = 5; const p = new Path2D(M.paths.box); g.fill(p); g.stroke(p); g.fillStyle = k === "P" ? M.passed : M.learner; g.fill(new Path2D(k === "P" ? M.paths.passed : M.paths.learner)); g.restore(); };
+  const plate = (x, y, s, k) => { const M = BRAND.mark; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-3, -5); g.fillStyle = M.plate; g.strokeStyle = M.outline; g.lineWidth = 5; const p = new Path2D(M.paths.box); g.fill(p); g.stroke(p); g.fillStyle = k === "P" ? M.passed : M.learner; g.fill(new Path2D(platePath(k))); g.restore(); };
   plate(70, 60, 2.2, certReady() ? "P" : "L"); g.fillStyle = "#17201B"; g.font = `700 44px ${disp}`; g.textBaseline = "middle"; g.fillText(t("share.brand_name"), 220, 126);
   /* the line */
   const words = shareText(withName).split(" "), lines = []; let ln = ""; g.font = `800 76px ${disp}`;

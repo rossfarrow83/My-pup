@@ -2,6 +2,7 @@
    parts of the test), worded for a kitten. Only with the cats flag and a kitten. */
 import { money } from "../../core/format.js";
 import { formatDate, t } from "../../core/i18n.js";
+import { learnerLetter } from "../../core/mark.js";
 import { registerAction, registerView } from "../../core/registry.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -28,7 +29,7 @@ export function vCatPass() {
   return `<h2>${ready ? t("cats.cert.you_passed") : t("cats.cert.your_certificate")}</h2>
     ${ready ? "" : `<div class="card"><h3>${t("cats.cert.still_to_do")}</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">${t("cats.cert.done")}</span>` : `<button class="btn ghost" data-go="${n[2]}">${t("cats.cert.go")}</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">${t("cats.cert.name_on")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("cats.cert.your_name")}" autocomplete="name" maxlength="40"></div>
-    <div class="cert" id="k-cert">${ready ? "" : `<span class="sample">${t("cats.cert.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : "L"}</div><div class="grow"><h2>${t("cats.cert.title")}</h2><p class="small">${t("cats.cert.syllabus", { name: esc(J.name) })}</p></div></div>
+    <div class="cert" id="k-cert">${ready ? "" : `<span class="sample">${t("cats.cert.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("cats.cert.title")}</h2><p class="small">${t("cats.cert.syllabus", { name: esc(J.name) })}</p></div></div>
       <p><b id="cert-name">${esc(S.name || t("cats.cert.your_name"))}</b> ${t("cats.cert.passed_on", { date })}</p>
       <dl><dt>${t("cats.cert.preparing_for")}</dt><dd>${t("cats.cert.a_kitten")}</dd><dt>${t("cats.cert.theory")}</dt><dd>${mc.status === "done" ? `${mc.score} / ${mc.total}` : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.hazards")}</dt><dd>${hz.status === "done" ? t("cats.cert.of_6", { n: hz.found.length }) : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.reading")}</dt><dd>${rd.status === "done" ? `${rd.score} / ${RD_MAX}` : t("cats.cert.not_taken")}</dd><dt>${t("cats.cert.lessons")}</dt><dd>${t("cats.cert.of_12", { n: lessonsDone() })}</dd><dt>${t("cats.cert.kitten_trial")}</dt><dd>${trialLine}</dd>${shared() ? `<dt>${t("cats.cert.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("cats.cert.handover")}</dt><dd>${t("cats.cert.ticked", { n: ticks, of: allSteps.length })}</dd><dt>${t("cats.cert.code")}</dt><dd>${ready ? S.code : t("cats.cert.issued")}</dd></dl>
       <p class="small">${t("cats.cert.records")}</p></div>

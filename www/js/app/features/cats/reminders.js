@@ -31,7 +31,7 @@ function kLive() {
 const running = (tt) => !!(tt && tt.status === "running");
 function noteFor(x) {
   const w = catMomentWords(x.k);
-  return { label: w.label, what: w.what || "", title: t("trial.reminders.text", { label: w.label }), body: t("trial.reminders.you_have_minutes", { v1: "", win: x.win }) };
+  return { label: w.label, what: w.what || "", title: t("trial.reminders.text", { label: w.label }), body: t("trial.reminders.you_have_minutes", { v1: "", count: x.win }) };
 }
 /* The routine's moments still due, in time order. */
 export function kittenUpcoming() {

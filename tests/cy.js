@@ -56,7 +56,7 @@ const KEEP = ['Trial Run', 'Puppy Trial Run', 'Kennel Club', 'The Puppy Contract
 const STOP = new Set(['the', 'and', 'you', 'your', 'with', 'of', 'to', 'is', 'are', 'for', 'this', 'that', 'it', 'was', 'were', 'has', 'have', 'not', 'or', 'from', 'will', 'can', 'at', 'by', 'what', 'when', 'how', 'they', 'their', 'we', 'our', 'my', 'next', 'done', 'puppy', 'dog', 'day', 'days', 'stop', 'stops', 'points', 'tap', 'taps', 'thing', 'things', 'line', 'lines', 'seven', 'three', 'relaxed', 'asleep', 'feed', 'play', 'training', 'learner', 'owner', 'plate', 'passed']);
 const englishIn = (s) => { let t = ' ' + s + ' '; for (const k of KEEP) t = t.split(k).join(' '); const w = t.toLowerCase().match(/[a-z’'-]+/g) || []; const hits = w.filter((x) => STOP.has(x)); return hits.length >= 2 || (w.length <= 2 && hits.length === 1) ? hits : null; };
 /* English that is known to show in Welsh until the code gives it a key (docs/i18n/welsh.md, "Still in English") */
-const KNOWN = [/^Next: /, /\brelaxed\b|\basleep\b|\byawning\b|\boverexcited\b/, /: (feed|play|training)$/, /^Done:/, /Live with the dog before you get the dog/];
+const KNOWN = [/Live with the dog before you get the dog/];
 /* The local links (www/data/local-links.json) and partner list are one English file for every language for now */
 const DATA_EN = [];
 for (const f of ['local-links.json', 'partners.json']) { const fp = path.join(ROOT, 'data', f); if (!fs.existsSync(fp)) continue; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => (typeof v === 'string' ? ['name', 'by', 'note', 'how_checked', 'description', 'summary'].includes(k) && v.length > 8 && DATA_EN.push(v) : walk(v))); })(read(fp)); }

@@ -1,5 +1,5 @@
 /* Micro videos on lesson cards and audio episodes under Listen (www/media/manifest.json). */
-import { t } from "../../core/i18n.js";
+import { LOCALE, t } from "../../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
@@ -8,11 +8,14 @@ import { fmtDur } from "../../core/util.js";
 import { SK_NAMES } from "../skills.js";
 import { CARD_MEDIA } from "./cards.js";
 import { LESSONS } from "./lessons.js";
+/* The captions' language: a manifest entry says captionsLang when its captions are not in English (only the current
+   locale's own language is named, from its meta.json). */
+const capLang = (v) => (v.captionsLang && v.captionsLang === LOCALE.id ? v.captionsLang : "en");
 
 /* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when the card is shown. */
 export function videoHtml(v) {
   if (!v || !v.src) return "";
-  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || t("learn.media.short_video"))}">${v.captions ? `<track kind="captions" srclang="en" label="${t("learn.media.english")}" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${v.captions ? t("learn.media.captions_on") : ""}</figcaption>` : ""}</figure>`;
+  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || t("learn.media.short_video"))}">${v.captions ? `<track kind="captions" srclang="${esc(capLang(v))}" label="${capLang(v) === "en" ? t("learn.media.english") : esc(LOCALE.name)}" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${v.captions ? t("learn.media.captions_on") : ""}</figcaption>` : ""}</figure>`;
 }
 export function videoWire() {
   document.querySelectorAll("#view video[data-src]").forEach((vd) => {

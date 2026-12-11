@@ -14,7 +14,7 @@ export const acctMsg = () => `<p class="small" id="acct-msg" role="status" aria-
 export function acctCard() {
   if (!cloudOn()) return "";
   if (!TRCloud.user()) return `<div class="card" id="acct"><h3>${t("account.save_your_progress_online")}</h3><p class="small">${t("account.optional_sign_in_with_your")}</p>
-    ${acct.sent ? `<p class="small">${t("account.weve_emailed_a_sign_in")} <b>${esc(acct.email)}</b>${t("account.open_it_on_this_device")}</p><label for="acct-code">${t("account.code_from_the_email")}</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">${t("account.sign_in_with_the_code")}</button><button class="btn ghost" data-act="aagain">${t("account.use_a_different_email")}</button>`
+    ${acct.sent ? `<p class="small">${t("account.emailed_sign_in_link", { email: esc(acct.email) })}</p><label for="acct-code">${t("account.code_from_the_email")}</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">${t("account.sign_in_with_the_code")}</button><button class="btn ghost" data-act="aagain">${t("account.use_a_different_email")}</button>`
     : `<label for="acct-email">${t("account.email")}</label><input type="email" id="acct-email" autocomplete="email" value="${esc(acct.email)}" maxlength="120"><button class="btn" data-act="asend">${t("account.email_me_a_sign_in")}</button>`}
     ${pendingInvite ? `<p class="small"><b>${t("account.sign_in_to_join_the")}</b></p>` : ""}<p class="small"><a href="privacy.html">${t("account.how_we_use_your_email")}</a></p>${acctMsg()}</div>`;
   const h = acct.house;
@@ -27,7 +27,7 @@ export function certOnline(ready) {
   if (!ready || !cloudOn()) return "";
   const c = S.certOnline;
   if (c && c.link) { let qr = ""; try { qr = window.TRQR ? TRQR.svg(c.link, 160) : ""; } catch (e) { qr = ""; }
-    return `<div class="card certqr">${qr}<div><h3>${t("account.check_code", { code: esc(c.code) })}</h3><p class="small">${t("account.a_breeder_or_rescue_can")} <a href="${esc(c.link)}">${t("account.the_certificate_check_page")}</a>${t("account.it_shows_your_first_initial")}</p></div></div>`; }
+    return `<div class="card certqr">${qr}<div><h3>${t("account.check_code", { code: esc(c.code) })}</h3><p class="small">${t("account.breeder_can_check", { page: `<a href="${esc(c.link)}">${t("account.the_certificate_check_page")}</a>` })}</p></div></div>`; }
   if (!TRCloud.user()) return `<p class="small">${t("account.sign_in_on_the_home")}</p>`;
   return `<button class="btn ghost" data-act="acert">${t("account.get_a_code_breeders_can")}</button>${acctMsg()}`;
 }
@@ -35,7 +35,7 @@ export async function loadHouse() { const r = await TRCloud.listHousehold(); acc
 export async function joinInvite() {
   if (!pendingInvite || !TRCloud.user()) return;
   const a = await TRCloud.acceptInvite(pendingInvite, S.name || ""); pendingInvite = "";
-  acct.msg = a.ok ? t("account.youve_joined", { v1: a.name || t("account.the_household") }) : a.error.message;
+  acct.msg = a.ok ? (a.name ? t("account.youve_joined", { v1: a.name }) : t("account.youve_joined_the_household")) : a.error.message;
 }
 export async function afterSignIn() {
   const r = await TRCloud.mergeOnFirstSignIn(S);

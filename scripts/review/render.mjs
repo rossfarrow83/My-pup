@@ -16,7 +16,7 @@ export function packList(P, content, units) {
   const out = [];
   P.AREAS.forEach((a, i) => {
     out.push({ id: a.id, title: a.title, rank: i * 100 });
-    if (a.id === "law") places.forEach((p, k) => out.push({ id: "law-" + p.id, title: "The law in " + p.name + (p.region && p.region !== p.name && p.region !== "Other" ? " (" + p.region + ")" : ""), rank: i * 100 + 1 + k, place: p.id }));
+    if (a.id === "law") places.forEach((p, k) => out.push({ id: "law-" + p.id, title: "The law in " + p.name + (p.region && p.region !== p.name && p.id !== "other" ? " (" + p.region + ")" : ""), rank: i * 100 + 1 + k, place: p.id }));
   });
   const used = new Set(units.map(packOf));
   return out.filter((p) => used.has(p.id)).map((p, i) => Object.assign(p, { n: String(i + 1).padStart(2, "0"), file: String(i + 1).padStart(2, "0") + "-" + p.id }));

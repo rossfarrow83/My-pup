@@ -86,7 +86,7 @@ export function localRoadCard() {
     <p class="small">${t("local.official_registers_for_vets_reward")}</p><button class="btn ghost" data-go="local">${t("local.find_help_near_you")}</button></div>`;
 }
 export function localMeCard() {
-  return `<div class="card" id="me-local"><h3>${t("local.local_help")}</h3><p class="small">${S.local.area ? `${t("local.your_area")} <b>` + esc(S.local.area) + `</b>${t("local.saved_on_this_phone_only")}` : t("local.find_vets_trainers_classes_and")}</p><button class="btn ghost" data-go="local">${t("local.open_local")}</button></div>`;
+  return `<div class="card" id="me-local"><h3>${t("local.local_help")}</h3><p class="small">${S.local.area ? t("local.your_area_saved", { area: esc(S.local.area) }) : t("local.find_vets_trainers_classes_and")}</p><button class="btn ghost" data-go="local">${t("local.open_local")}</button></div>`;
 }
 
 export function vLocal() {
@@ -101,8 +101,8 @@ export function localAreaHtml(J) {
   return `<div class="card" id="local-area"><label for="local-area-in"><h3>${t("local.your_area_2")}</h3></label>
     <p class="small">${t("local.a_postcode_district_like_eh6")}</p>
     <div class="pair"><input type="text" id="local-area-in" maxlength="40" autocomplete="off" placeholder="${t("local.postcode_district_or_town")}" value="${esc(a)}"><button class="btn" data-act="localarea">${t("local.save")}</button></div>
-    <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `${t("local.saved")} <b>${esc(a)}</b>. <button class="linkbtn" data-act="localclear">${t("local.clear_it")}</button>` : ""}</p>
-    <p class="small">${t("local.links_below_are_for")} <b>${esc(J.name)}</b>${t("local.you_can_change_where_you")} <button class="linkbtn" data-go="me">${t("local.me_settings")}</button>.</p></div>`;
+    <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `${t("local.saved_area", { area: esc(a) })} <button class="linkbtn" data-act="localclear">${t("local.clear_it")}</button>` : ""}</p>
+    <p class="small">${t("local.links_are_for", { place: esc(J.name), settings: `<button class="linkbtn" data-go="me">${t("local.me_settings")}</button>` })}</p></div>`;
 }
 export function localFindHtml(J) {
   const L = S.local;
@@ -114,7 +114,7 @@ export function localFindHtml(J) {
     if (!links.length) body = `<p class="small">${t("local.we_have_not_checked_official", { name: esc(J.name) })}</p>`;
     else body = LOCAL_TYPES.filter(([t]) => links.some((l) => l.type === t)).map(([tt, label]) => `<div class="lgroup" data-type="${tt}"><h4>${esc(label)}</h4><ul class="links">${links.filter((l) => l.type === tt).map((l) => {
       const q = l.query && L.area;
-      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` ${t("local.search_there_for")} <b>${esc(L.area)}</b>.` : ""}${q ? ` ${t("local.opens_with")} <b>${esc(L.area)}</b> ${t("local.filled_in")}` : ""}</span></li>`;
+      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` ${t("local.search_there_for_area", { area: esc(L.area) })}` : ""}${q ? ` ${t("local.opens_with_area", { area: esc(L.area) })}` : ""}</span></li>`;
     }).join("")}</ul>${tt === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">${t("local.links_checked", { checked: esc(LOCAL.checked), how: esc(LOCAL.how) })}</p>` : "");
   }
   return `<div class="card" id="local-find"><h3>${t("local.find_help_near_you")}</h3><p class="small">${t("local.official_and_recognised_registers_and")}</p>${body}</div>`;

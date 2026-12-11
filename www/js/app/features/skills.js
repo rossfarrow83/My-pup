@@ -53,7 +53,7 @@ export function skillBoardHtml() {
   return `<div class="card" id="skills"><h3>${t("skills.skill_board")}</h3><p class="small">${t("skills.bronze_silver_and_gold_come")}</p>
     <ul class="skills">${SKILLS.map((x) => { const ev = x.ev(), lv = skillLevel(x.id), k = ev.filter((e) => e[1]).length;
       return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${t("skills.of", { v1: LEVELS[lv], k, length: ev.length })}</span></span></summary>
-        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? "Done: " : t("skills.not_yet")}</span>${esc(e[0])}</li>`).join("")}</ul>
+        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? t("skills.done") : t("skills.not_yet")}</span>${esc(e[0])}</li>`).join("")}</ul>
         <p class="small">${lv < 3 ? t("skills.at_of", { v1: LEVELS[lv + 1], v2: skillNeed(x.id, lv + 1), length: ev.length }) : t("skills.gold_well_done")}</p></details></li>`; }).join("")}</ul></div>`;
 }
 export function skillSumHtml() {
