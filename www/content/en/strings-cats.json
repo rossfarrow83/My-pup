@@ -321,7 +321,7 @@
   "cats.types.title": "Your home and a cat",
   "cats.over.onboarding.garden_door_take_out_for": "Litter tray: take {v1} to the tray",
   "cats.over.onboarding.garden_door": "{toilet}Litter tray",
-  "cats.over.onboarding.drag_to_the_garden_door": ". Drag to the litter tray",
+  "cats.over.onboarding.dog_drag_to_the_garden_door": "{name}. Drag to the litter tray",
   "cats.over.onboarding.wee": "Good!",
   "cats.over.onboarding.needs_a_wee_drag_the": "{v1} needs the toilet. Drag the kitten to the litter tray.",
   "cats.over.onboarding.drag_to_the_garden_door_2": "Drag {v1} to the litter tray.",

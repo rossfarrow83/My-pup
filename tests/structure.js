@@ -120,6 +120,9 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   check(lostPrefix.length === 0, 'every built key (t("prefix." + id)) has wording under its prefix', lostPrefix);
   const unused = Object.keys(strings).filter((k) => !used.has(k) && ![...prefixes].some((p) => k.startsWith(p)));
   check(unused.length === 0, 'no wording in strings.json is left unused', unused);
+  // kitten versions of interface wording (cats.over.<key>, features/cats/species.js) replace a key that exists
+  const staleOver = Object.keys(strings).filter((k) => k.startsWith('cats.over.') && !(k.slice(10) in strings));
+  check(staleOver.length === 0, 'every kitten version of a wording key (cats.over.<key>) replaces a key that exists', staleOver);
   // plural keys are objects of forms ({ one, other }); every form is checked like a plain string
   const forms = Object.entries(strings).flatMap(([k, v]) => (v && typeof v === 'object' ? Object.entries(v).map(([f, x]) => [k + '#' + f, x]) : [[k, v]]));
   const braces = forms.filter(([, v]) => typeof v !== 'string' || /\{(?!\w+\})|(^|[^}\w])\}/.test(v.replace(/\{\w+\}/g, '')));

@@ -321,7 +321,7 @@
   "cats.types.title": "Eich cartref a chath",
   "cats.over.onboarding.garden_door_take_out_for": "Hambwrdd tŷ bach: mynd â {v1} at yr hambwrdd",
   "cats.over.onboarding.garden_door": "{toilet}Hambwrdd tŷ bach",
-  "cats.over.onboarding.drag_to_the_garden_door": ". Llusgwch at yr hambwrdd tŷ bach",
+  "cats.over.onboarding.dog_drag_to_the_garden_door": "{name}. Llusgwch at yr hambwrdd tŷ bach",
   "cats.over.onboarding.wee": "Da iawn!",
   "cats.over.onboarding.needs_a_wee_drag_the": "{v1}: mae angen y tŷ bach. Llusgwch y gath fach at yr hambwrdd.",
   "cats.over.onboarding.drag_to_the_garden_door_2": "Llusgwch y gath fach ({v1}) at yr hambwrdd tŷ bach.",
