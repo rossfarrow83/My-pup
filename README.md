@@ -29,6 +29,11 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `supabase/migrations/0004_partners.sql`, `www/data/partner-plans.json` | Partner organisations, invites, groups, consents and the audit log, and the partner plans |
 | `tests/partners.js` | The partner portal and partner invites with a stand-in accounts service |
 | `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md` | A one-page guide for partners, and the data-sharing agreement outline for the lawyer |
+| `www/admin/`, `www/js/admin/`, `supabase/migrations/0005_admin.sql` | The admin and moderation console (moderators and admins only), and its tables, functions and audit log |
+| `supabase/word-filter.json`, `scripts/word-filter.mjs` | The word filter's block, review and allow lists, and the script that turns them into `supabase/word-filter.sql` |
+| `www/support.html`, `www/delete-account.html` | Support and reporting (with the "Report a concern" form), and deleting an account on the web |
+| `tests/admin.js`, `tests/admin-api.test.mjs` | The admin console, support page, deletion page and meetups flag with a stand-in database; the console's data layer and CSV safety |
+| `docs/moderation-policy.md` | The draft moderation policy (roles, response times, actions, appeals, records, Online Safety Act), for legal and safeguarding review |
 
 ## Run it on your computer
 
@@ -98,7 +103,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `partners.js`, `review.js`, `admin.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module, `node --test tests/admin-api.test.mjs` the admin console's data layer and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
@@ -202,20 +207,20 @@ The links were checked on 10 December 2026 by web search on each organisation's 
 
 **How to choose.** Short cards for a vet, a trainer or behaviourist, a puppy class, a rescue and breeder checks. The advice comes from the lessons (reward-based training, see the puppy with its mother, never pay first, and so on). No new statistics.
 
-**Puppy prep circles.** Two kinds of small meet-up, with written guidance that always shows: **Before your puppy** (no dogs; a cafe, library or community hall) and **Puppy walks and play** (only puppies whose vet says they are ready; public open spaces; short; small groups; lead on unless the area is secure; read the dogs; give space; pick up). Finding, setting up and joining meet-ups needs accounts, so it is hidden until `www/config.js` has the Supabase keys, like the account card. With accounts on:
+**Puppy prep circles.** Two kinds of small meet-up, with written guidance that always shows: **Before your puppy** (no dogs; a cafe, library or community hall) and **Puppy walks and play** (only puppies whose vet says they are ready; public open spaces; short; small groups; lead on unless the area is secure; read the dogs; give space; pick up). The whole card has its own flag, `meetups` in `www/config.js` (off by default, and off in the first store builds even with accounts on): with it off, there is no prep circles card and no prep circle badge. With it on, finding, setting up and joining meet-ups also needs accounts, so that part is hidden until `www/config.js` has the Supabase keys, like the account card. With both on:
 
 - People must be signed in and confirm "I am 18 or over" and a first name (saved on their profile). Only the first word of the first name is ever shown.
 - Meet-ups are listed by area (district or town), never by exact location.
 - Organisers give a title, the kind, date and time (at least an hour ahead, within 60 days), length, **the name of a public place** and the area, and the most people (2 to 12, including them). They must accept the organiser code of conduct (the `conduct` list in `www/content/en/local.json`; its version is `CONDUCT_VERSION` in `www/js/app/features/circles.js`, which must match `conduct_version()` in the database).
-- Phone numbers, emails, links, house-number addresses, full postcodes and phrases like "my house" are refused in every text field, first in the app and again in the database.
+- Phone numbers, emails, links, house-number addresses, full postcodes and phrases like "my house" are refused in every text field, first in the app and again in the database. The database also runs a word filter (`supabase/word-filter.json`): blocked words are refused, and borderline ones (for example "pups for sale") put the meet-up in the moderators' review queue.
 - Attendee first names are shown only to people who have joined the same meet-up. Before joining you see a count.
-- Anyone can report a meet-up or a person (a reason and an optional note), and block a person: you then stop seeing each other's meet-ups. Organisers can cancel. An admin can hide a meet-up.
+- Anyone can report a meet-up or a person (a reason and an optional note), and block a person: you then stop seeing each other's meet-ups. Organisers can cancel. A moderator can hide a meet-up, and warn, suspend (for some days) or ban someone from meet-ups, in the admin console. A suspended or banned person cannot list, set up, join or edit meet-ups. The card links to `support.html` to report a concern.
 - Limits: 3 new meet-ups a week, 10 upcoming meet-ups joined, 10 reports a day.
 - Joining a meet-up earns the **Joined a prep circle** badge.
 
 The database side is `supabase/migrations/0002_community.sql`; see `supabase/README.md`.
 
-**Before switching meet-ups on**, you need a moderation process and a **named moderator**: someone who reads reports every day, hides meet-ups, removes people and knows when to involve the police or a welfare body. Also have the code of conduct, the privacy notice and the terms reviewed (see the list in `supabase/README.md`). Until then, leave the accounts keys empty or remove the meet-up part.
+**Before switching meet-ups on**, you need a moderation process and a **named moderator**: someone who reads reports every day, hides meet-ups, removes people and knows when to involve the police or a welfare body. `docs/moderation-policy.md` is the draft process, and the admin console below is the tool. Also have the code of conduct, the privacy notice and the terms reviewed (see the list in `supabase/README.md`). Until then, leave the `meetups` flag off.
 
 **Partners and perks.** A **Partners** card lists approved partners from `www/data/partners.json`. The file ships empty (`"partners": []`) and the card is hidden while it is empty. There are no example partners. Format:
 
@@ -269,6 +274,17 @@ Behind the `partnerPortal` flag in `www/config.js` (off by default), and it need
 **Plans.** `www/data/partner-plans.json` (pilot free; rescue £480, breeder £120, breed club £120 and council £2,500 a year, with staff seats and invites a year) must match `partner_plans` in the migration; `tests/partners.js` checks. These prices are assumptions to test. Plans are sold on the web only, never in the store apps (see the store launch plan, sections 2.3, 3.6 and 3.7): `www/partners/billing.js` is the interface a payments branch implements (Stripe invoices or Checkout, partner pilot codes) by setting `window.TRPartnerBilling`; until then it says billing is not set up, and inside a store build it refuses everything. Codes a partner issues for the people it invites are the payments Worker's partner codes (`PartnerCodes` in `worker/payments/src/codes.ts`), redeemed on the website only. The app's `#partner=` link only joins a group: it never sells, unlocks or takes a code. Whether a partner-paid pass redeemed on the web may be used in the iOS app is a question for the lawyer before submission.
 
 **Data.** `supabase/migrations/0004_partners.sql` (see `supabase/README.md`); its rules are checked by `supabase/tests/partners_check.sql`. TRCloud has the partner functions (`www/js/cloud.js`). The data-sharing agreement outline for the lawyer is `docs/partner-data-sharing-outline.md`: the proposed position is that Trial Run and each partner are separate controllers for their own purposes, which needs legal review.
+
+## Admin and moderation console
+
+`www/admin/` is a separate, desktop-first page for Trial Run's own moderators and admins: never linked from the app, never cached offline, `noindex`. People sign in with the same magic link; only accounts listed in `admin_users` (added with SQL in the Supabase dashboard, see `supabase/README.md` section 10) get in, and the database checks the role on every call. Every action needs a reason and is recorded in an append-only audit log (who, what, when, why); destructive actions also need a typed confirmation (BAN, REVOKE, the certificate code, or the person's email).
+
+- **Moderators:** a dashboard of counts (from views with no personal data), the report queue (oldest first, with a 24-hour target shown on each report, priority reasons marked, the meet-up, the reason and note, and the reported person's first name and recent meet-ups; hide, warn, suspend for N days, ban, dismiss, notes and escalation records, and escalation guidance), concerns from the support page, the word filter (try text, review borderline meet-ups, see the list) and the escalation guide.
+- **Admins** also get partner verification (verify, reject with a note, back to pending, plan, paid-until date and seats), people and data requests (find an account by email; passes, certificates, partner memberships and meet-up counts; revoke a certificate, grant or revoke a pass, export their data as JSON for a subject access request, delete the account through the same path as the app), the waitlist (filter by marketing consent; a CSV of consented people only, one row per email, safe to open in a spreadsheet) and the audit log.
+
+**Published contact.** `www/support.html` explains how to report in the app, what to do in an emergency, response times, and has a "Report a concern" form (anyone, signed in or not; rate limited in the database; Cloudflare Turnstile ready but off until `concernUrl` and `turnstileSiteKey` are set). The support address is `supportEmail` in `www/config.js` (a placeholder until the inbox is live). `www/delete-account.html` explains how to delete an account in the app and lets people delete it on the web after signing in with the magic link or code (Google Play's account deletion requirement).
+
+Wording in the console is English only and kept in `www/js/admin/` (an internal tool). Data calls: `www/js/admin/api.js` (`{ ok, ... }` results like TRCloud). Escalation contacts: `www/js/admin/guidance.js` (check every number before launch).
 
 ## Saved progress
 

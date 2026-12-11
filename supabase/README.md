@@ -30,10 +30,17 @@ Supabase library in `www/vendor/supabase.js`.
 | `cohort_memberships` (0004) | People who joined an organisation's group, and the progress they chose to share (stops done, test parts, certificate code) | The person. Staff see the progress only while it is shared, through `partner_dashboard()` |
 | `partner_consents` (0004) | Every "share my progress" choice and withdrawal, with the exact wording, version and time. Never changed | Only that person |
 | `partner_audit` (0004) | What happened in an organisation (invites, downloads, colleague changes) | Its owners see staff actions; consent changes only in the dashboard |
+| `admin_users` (0005) | Who may use the admin console, and as what (`moderator` or `admin`) | Nobody through the app. Added and removed only with SQL in the dashboard (see "Admins" below) |
+| `admin_audit` (0005) | Every admin action: who (id, email, role), what, on what, why, when, and details. Append-only: a trigger refuses any change or delete | Admins, through the console's audit log |
+| `concern_reports` (0005) | The "Report a concern" form on `support.html`: category, what it is about, details, an optional reply email, a reference | Moderators and admins, through the console |
+| `moderation_notes`, `moderation_actions` (0005) | Notes and escalation records on reports and concerns; every moderation action | Moderators and admins |
+| `community_sanctions` (0005) | Warnings, suspensions (with an end date) and bans from meet-ups, with the reason. A ban also keeps a sha256 hash of the email, so it still applies if the person signs up again | The person sees their own; moderators and admins see all (never the hash) |
+| `word_filter_terms`, `filter_reviews` (0005) | The word filter (block, review and allow terms, from `supabase/word-filter.json`), and meet-ups that hit a review term | Moderators and admins |
+| `admin_stats_*` views (0005) | Counts only (sign-ups per week, starts, completions, certificates, passes by product and channel, partner organisations by status, open reports): no names, emails or ids | Nobody directly; read through `admin_dashboard()` by moderators and admins |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
 policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrations/0003_entitlements.sql` and
-`migrations/0004_partners.sql` allow.
+`migrations/0004_partners.sql` and `migrations/0005_admin.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -57,6 +64,10 @@ Pick one way.
    `supabase/migrations/0002_community.sql`. It must run after 0001.
 5. When you are ready for the partner portal (the `partnerPortal` flag), run
    `supabase/migrations/0004_partners.sql`. It must run after 0001 and 0002; it does not need 0003 (payments).
+6. For the admin console (`www/admin/`), the support page's form and the word filter, run
+   `supabase/migrations/0005_admin.sql` (after 0001 to 0004), then `supabase/word-filter.sql` (the filter's
+   terms). Run `word-filter.sql` again whenever `supabase/word-filter.json` changes (see "The word filter" below).
+   Then add the first admin (see "Admins" below).
 
 **Option B: Supabase command-line tool (for a developer)**
 
@@ -189,6 +200,63 @@ The browser can only **read its own** passes. Inserts, updates and deletes are r
 `purge_old_partner_invites()`, which deletes invites nobody used, 12 months after they expired or were
 cancelled. Invites someone accepted stay while the organisation and the person's group membership exist.
 
+## 10. Admins and the admin console (0005)
+
+The admin and moderation console is `www/admin/` on the same site (for example
+`https://<your-site>/admin/`). It is never linked from the app, never cached for offline use and marked
+`noindex`. People sign in with the same magic link as the app, so add the console's address
+(`https://<your-site>/admin/`), and `https://<your-site>/delete-account.html`, to **Authentication → URL
+Configuration → Redirect URLs**.
+
+Only people in `admin_users` get anything: everyone else sees "This account is not an admin", and every
+`admin_*` function checks the role itself, so the page cannot be tricked into showing data. There are two
+roles:
+
+- **moderator**: the dashboard (counts only), the report queue, concerns from the support page, the word
+  filter and the escalation guide. Can hide meet-ups, warn, suspend, ban, lift, dismiss and add notes.
+- **admin**: all of that, plus partner verification and plans, finding a person by email, revoking
+  certificates, granting and revoking passes, data exports (subject access), deleting accounts, the waitlist
+  and the audit log.
+
+**Adding an admin** (only ever with SQL; the app and the console cannot add one). The person first signs in
+once (in the app or on `/admin/`) so their account exists. Then, in **SQL Editor**:
+
+```sql
+insert into public.admin_users (user_id, role, note)
+select id, 'admin', 'Founder, added by <your name> on <date>' from auth.users where email = 'name@example.com';
+```
+
+Use `'moderator'` for a moderator. To change a role: `update public.admin_users set role = 'moderator' where
+user_id = (select id from auth.users where email = 'name@example.com');`. To remove someone:
+`delete from public.admin_users where user_id = (select id from auth.users where email = 'name@example.com');`.
+Keep the list short, use work email addresses, and review it every quarter. Changes made in the SQL editor are
+not in `admin_audit` (only console actions are), so record them in your own log.
+
+**Every console action is audited**: `admin_audit` holds who did it (id, email and role at the time), what,
+on what, the reason they typed (required, at least 3 characters) and when. Nobody can change or delete these
+rows, not even an admin (a trigger refuses it; only the database owner could drop the trigger). Destructive
+actions also need a typed confirmation in the console and in the function: `BAN` for a ban, `REVOKE` for a
+pass, the certificate code to revoke a certificate, and the person's email to delete an account. Admins and
+moderators cannot be deleted from the console (remove their role first).
+
+**Deleting an account**: the console's "Delete account", the app's "Delete my account" and
+`www/delete-account.html` all use the same path, `delete_user_data()`. Entitlement rows stay without the
+account (sales records), reports about the person stay without the link, and a ban keeps only the email hash.
+
+**The word filter**: `supabase/word-filter.json` lists `block` terms (meet-up titles, places and areas with
+these are refused with `objectionable`, and first names with `name_not_allowed`), `review` terms (the meet-up
+is listed but goes in the console's review queue) and `allow` terms (words that contain a blocked word but are
+fine, such as "rapeseed"). A `*` at the end matches the start of a word. Letters are lower-cased, common number
+and symbol swaps are undone (`5h1t`) and stretched letters shortened (`fuuuck`). It extends the contact-detail
+checks from 0002 (phone numbers, emails, links), which still run first. To change the list, edit the JSON, run
+`node scripts/word-filter.mjs` (CI checks the SQL is up to date with `--check`), and run
+`supabase/word-filter.sql` in the SQL editor. A moderator can try text in the console's "Try the filter" box.
+
+**Rate limits on "Report a concern"** (`submit_concern`, callable without signing in): 5 a day per signed-in
+person, 3 an hour per reply email, and 60 an hour from everyone not signed in together. Cloudflare Turnstile
+can be added in front: set `concernUrl` in `www/config.js` to a Worker or Edge Function that checks the
+Turnstile token and then calls `submit_concern` (not built yet), and set `turnstileSiteKey`.
+
 ## Testing the rules on your own computer
 
 `supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles
@@ -208,12 +276,22 @@ PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 It runs `rls_check.sql` and `entitlements_check.sql` on one database (the second reuses the first's helpers),
 ending with "All community RLS checks passed." and "All entitlement RLS checks passed." (21 checks: people
 read only their own passes, cannot write any, one pass per payment, the Household pass covers at most 4), then
-`partners_check.sql` on a fresh database, ending with "All partner RLS checks passed." Never point it at a real project.
+`partners_check.sql` on a fresh database, ending with "All partner RLS checks passed.", then `admin_check.sql`
+on another fresh database, ending with "All admin RLS checks passed." (128 checks: only listed admins get
+anything, moderators cannot use admin-only functions, every action needs a reason and is audited, the audit log
+cannot be changed, typed confirmations, suspensions and bans enforced in listing, creating, joining and
+editing meet-ups, a ban surviving a new sign-up, the word filter (blocking, review queue, allow list, tricks),
+concern reports and their rate limits, partner verification and plans with seats, certificate and pass
+revocation, the subject access export, account deletion through the shared path, the waitlist, and views
+that hold counts only). Never point it at a real project. If other people use the same PostgreSQL server,
+set `TEST_DB` to a name of your own. CI runs all of this on PostgreSQL 16 (the `database` job in
+`.github/workflows/tests.yml`).
 
 ## Before you switch meet-ups on
 
-Meet-ups put strangers in touch, so the app keeps them off until accounts are on, and they should stay off
-until all of this is in place:
+Meet-ups put strangers in touch, so they have their own flag, `meetups` in `www/config.js` (off by default,
+and off in the first store builds even with accounts on). Keep it off until all of this is in place
+(`docs/moderation-policy.md` is the draft process, and the admin console is the tool):
 
 1. **A moderation process and a named moderator.** One named person (and a back-up) who reads new
    reports every day, hides meet-ups, removes people, replies to the person who reported, and knows when to
@@ -229,7 +307,11 @@ until all of this is in place:
    line in the nightly job.
 5. Run `0002_community.sql`, then try the whole flow on a test project with two accounts.
 
-## Admin tasks in the dashboard
+## Admin tasks
+
+Most of these are now done in the admin console (`www/admin/`, section 10), which records each one with a
+reason. The dashboard ways below still work, but are not audited: prefer the console.
+
 
 - **Revoke a certificate**: Table Editor → `certificates` → set `revoked` to true. It then shows as
   not valid when checked.
