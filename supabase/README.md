@@ -46,11 +46,12 @@ Supabase library in `www/vendor/supabase.js`.
 | `insurer_consents` (0007) | Every "share my details with this insurer" consent and withdrawal, with the exact wording, version, fields and time. Never changed | The person who gave it |
 | `insurer_leads` (0007) | The details shared with an insurer (first name, email, puppy age, breed, postcode district), cleared after the retention period | Nobody through the app. Only the insurer Worker |
 | `insurer_referrals` (0007) | One row per lead sent, for fee reconciliation: insurer, status, when sent, withdrawal notice | Nobody through the app. Read it in the dashboard or the Worker's admin CSV |
+| `ai_answer_reports` (0009) | "Report this answer" under an AI helper answer: reason, optional note, the question and answer, the answer id, a reference, and who reported it if signed in | Nobody directly. Written through `report_ai_answer()`; moderators and admins read and close them in the console |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
 policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrations/0003_entitlements.sql`,
-`migrations/0004_partners.sql`, `migrations/0005_admin.sql`, `migrations/0006_email.sql` and
-`migrations/0007_insurer.sql` allow.
+`migrations/0004_partners.sql`, `migrations/0005_admin.sql`, `migrations/0006_email.sql`,
+`migrations/0007_insurer.sql` and `migrations/0009_store.sql` allow.
 
 ## 1. Create the project (London)
 
@@ -264,8 +265,8 @@ checks from 0002 (phone numbers, emails, links), which still run first. To chang
 
 **Rate limits on "Report a concern"** (`submit_concern`, callable without signing in): 5 a day per signed-in
 person, 3 an hour per reply email, and 60 an hour from everyone not signed in together. Cloudflare Turnstile
-can be added in front: set `concernUrl` in `www/config.js` to a Worker or Edge Function that checks the
-Turnstile token and then calls `submit_concern` (not built yet), and set `turnstileSiteKey`.
+can be added in front: set `concernUrl` in `www/config.js` to the email Worker's `/forms/concern`, which checks the
+Turnstile token and then calls `submit_concern`, and set `turnstileSiteKey` (`docs/store-review.md`, item 8).
 
 ## 11. Emails (0006) and the insurer hand-off (0007)
 
@@ -282,6 +283,20 @@ Each ends with an optional nightly clean-up job, commented out like the others. 
 `email_export_for(user_id)` and `insurer_export_for(user_id)` return what these tables hold about an account; they
 are closed to the app, and the admin console's `admin_export_user()` does not include them yet (one line each to
 add when emails or the insurer hand-off are switched on).
+
+## 12. Store readiness (0009) and moderator alerts (0010)
+
+Both are safe to run before the flags are on (`docs/store-review.md`).
+
+- `0009_store.sql` (after 0008) adds `ai_answer_reports` with `report_ai_answer()` (callable without signing in,
+  rate limited), `admin_ai_reports()` and `admin_ai_report_action()` for the console, the `ai_helper` consent kind,
+  and `review_demo_reset()`, which only the service role (the email Worker) can call, for the App Review demo
+  account.
+- `0010_moderator_alerts.sql` (after 0006 and 0009) queues a `moderator_alert` email in the outbox for each new
+  meet-up, person, concern or AI answer report, folded together while one is waiting and at most 20 an hour. The
+  address is the email Worker's `MODERATOR_EMAIL`; nothing is sent while that is empty.
+
+Checks: `supabase/tests/store_check.sql`. `admin_export_user()` does not include `ai_answer_reports` yet.
 
 ## Testing the rules on your own computer
 
