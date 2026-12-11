@@ -17,9 +17,11 @@ Prices include VAT and come from `www/content/en/prices.json`, which the app and
 
 | List | Gates | What it means |
 |---|---|---|
-| **free** | `match`, `wee`, `l1`, `l2`, `l3`, `trial` | Stop 1 (the breed matcher and lessons 1 and 2), the first toilet trip, lesson 3, and the quick trial |
+| **free** | `match`, `wee`, `l1`, `l2`, `l3`, `trial`, `ctype` | Stop 1 (the breed matcher and lessons 1 and 2), the first toilet trip, lesson 3, and the quick trial; on the kitten course, the home questions |
 | **safety** (always free) | `l6`, `l11`, `ad`, `place` | See below |
-| **pass** | `l4`, `l5`, `l7`–`l10`, `l12`, `snack`, `sit`, `walk`, `live`, `practice`, `mc`, `hz`, `rd`, `cert` | The other lessons, the games, the live trial, practice questions, the three-part test and the certificate |
+| **pass** | `l4`, `l5`, `l7`–`l10`, `l12`, `snack`, `sit`, `walk`, `live`, `practice`, `mc`, `hz`, `rd`, `cert`, `cat-litter`, `cat-scratch`, `cat-wand`, `cat-read` | The other lessons, the games (puppy and kitten), the live trial, practice questions, the three-part test and the certificate |
+
+The kitten course (`cats` flag) uses the same gates: its lessons are `l1`–`l12` too, so kitten lessons 6 (what poisons cats) and 11 (when something is wrong) are safety content and always free. A pass is stored apart from progress, so one pass covers the puppy and the kitten course.
 
 ### Safety content is never behind the paywall
 

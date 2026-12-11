@@ -12,7 +12,8 @@
         "l1",
         "l2",
         "l3",
-        "trial"
+        "trial",
+        "ctype"
       ],
       "note": "Stop 1 (the breed matcher and lessons 1 and 2), the first toilet trip, lesson 3 and the quick trial (trial means the quick trial; the live trial is the live gate).",
       "status": "draft",
@@ -52,7 +53,11 @@
         "mc",
         "hz",
         "rd",
-        "cert"
+        "cert",
+        "cat-litter",
+        "cat-scratch",
+        "cat-wand",
+        "cat-read"
       ],
       "note": "Everything else: the other lessons, the games, the live trial, practice questions, the three-part test and the certificate (the certificate always needs a pass).",
       "status": "draft",
