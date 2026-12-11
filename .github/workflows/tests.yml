@@ -50,6 +50,8 @@ jobs:
         run: node tests/local.js
       - name: Payments and the free tier (flag on; stand-in Worker, Stripe and RevenueCat)
         run: node tests/payments.js
+      - name: Partner portal and partner invites (stand-in accounts service)
+        run: node tests/partners.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
