@@ -72,13 +72,14 @@ The aim of the layout is that several large features can be built at the same ti
 | `review-plan.js`, `review-mode.js` | Content review: which reviewers each item needs and what blocks launch (shared with the scripts); review mode (badges, "Comment on this", "Show unreviewed only") and launch mode placeholders. |
 | `account.js` | The account card and wiring to `TRCloud` (`js/cloud.js`). |
 | `payments/` | Behind the `payments` flag (off: nothing loads or changes). `access.js` (free, safety and pass lists from `access.json`), `entitlements.js` (passes on the device, `trialrun.pay.v1`), `prices.js` (prices per market and the web price test), `store.js` (RevenueCat in the native apps, `storeBuild()`), `web.js` (the payments Worker: Stripe Checkout, codes, claims), `paywall.js` (the paywall, locks, the pass card in Me). See `docs/payments.md`. |
+| `partners/` | Behind the `partnerPortal` flag (off: `#partner=` links are ignored and nothing shows, except the Me card for someone who already joined a group, so they can stop sharing). `invite.js` (the `#partner=CODE` link route, the branded welcome, joining a partner's group, the sharing consent screen, the Me card), `progress.js` (sends only stops done, test parts passed and the certificate code, while sharing). The staff side is a separate page, `www/partners/`. See the README's "Partner portal". |
 
 Modules import each other directly (`import { S } from "../core/state.js"`). Circular imports are allowed and used: every cross-module use is inside a function, so it runs after all modules have loaded. Never read another module's data at the top level of your module. Use `onContent`, `onBoot` or `whenStrings` for that. Imported bindings are read-only: to replace a value another module owns, call its setter (`setS`, `setLocalFrom`...).
 
 `www/css/`:
 - `brand.css` is generated; do not edit it.
 - `base.css` holds the fonts, layout, cards, buttons and forms.
-- The rest go one per area: `trial.css`, `road.css`, `learn.css`, `me.css`, `listen.css`, `local.css`, `payments.css`.
+- The rest go one per area: `trial.css`, `road.css`, `learn.css`, `me.css`, `listen.css`, `local.css`, `payments.css`, `partners.css`.
 
 `www/content/<locale>/`:
 - One JSON file per content type, each `{ type, version, about, items: [...] }`.

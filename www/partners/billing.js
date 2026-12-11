@@ -17,16 +17,22 @@
      startCheckout(org, planId)              -> { ok, url }  (the portal sends the browser to url: Stripe Checkout)
      requestInvoice(org, planId, details)    -> { ok }       (details: { contact_name, contact_email, po_number?, vat_number? })
      listInvoices(org)                       -> { ok, invoices: [{ number, issued_at, amount_pence, status, url? }] }
-     issuePilotCodes(org, { count, kind })   -> { ok, codes: [{ code, kind, expires_at }] }   kind: "free_pass" | "half_price"
+     issuePilotCodes(org, { count, kind, pass?, percentOff? })
+                                             -> { ok, codes: [{ code, kind, expires_at }] }
      listPilotCodes(org)                     -> { ok, codes: [{ code, kind, expires_at, redeemed }] }
-     redeemPilotCode(code)                   -> { ok, kind }  (the person, on the website, signed in; never in a store build)
+
+   Codes a partner issues are the payments Worker's partner codes (worker/payments/src/codes.ts, PartnerCode):
+   kind "discount" (a Stripe coupon, percentOff) or "free_pass" (pass "learner" or "household"), with the
+   organisation's id as partnerId. The Worker's PartnerCodes provider (find, redeem) must read the same codes.
+   People redeem them on the website only, signed in, through the paywall's code box and the Worker's POST /redeem,
+   so a free pass reaches the app through the account. The portal never redeems codes itself.
 
    org is the organisation from TRCloud.partnerOrgs(): { id, name, type, plan, plan_until, ... }. The plan and its end
    date are changed only by the payments back end (a webhook with the service key) or an admin, never by this page:
    the database refuses it from a partner's own account. */
 
 export const BILLING_VERSION = 1;
-const BILLING_METHODS = ["capabilities", "startCheckout", "requestInvoice", "listInvoices", "issuePilotCodes", "listPilotCodes", "redeemPilotCode"];
+const BILLING_METHODS = ["capabilities", "startCheckout", "requestInvoice", "listInvoices", "issuePilotCodes", "listPilotCodes"];
 
 /* Inside the iOS or Android app (Capacitor), billing is never offered. */
 export const isStoreBuild = () => !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
@@ -43,8 +49,7 @@ export const STUB = {
   requestInvoice: () => no("not_ready", NOT_READY),
   listInvoices: () => Promise.resolve({ ok: true, invoices: [] }),
   issuePilotCodes: () => no("not_ready", NOT_READY),
-  listPilotCodes: () => Promise.resolve({ ok: true, codes: [] }),
-  redeemPilotCode: () => no("not_ready", NOT_READY)
+  listPilotCodes: () => Promise.resolve({ ok: true, codes: [] })
 };
 
 function provider() {
