@@ -548,6 +548,7 @@
   "me.check_a_certificate": "Zertifikat prüfen",
   "me.privacy": "Datenschutz",
   "me.terms": "Nutzungsbedingungen",
+  "me.version": "Version {version}",
   "me.start_again_from_scratch_this": "Ganz von vorn anfangen? Dadurch werden dein Welpe und dein ganzer Fortschritt auf diesem Handy gelöscht.",
   "onboarding.skip_the_intro": "Einführung überspringen",
   "onboarding.step_2_of_3": "Schritt 2 von 3",

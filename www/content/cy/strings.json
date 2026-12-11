@@ -596,6 +596,7 @@
   "me.check_a_certificate": "Gwirio tystysgrif",
   "me.privacy": "Preifatrwydd",
   "me.terms": "Telerau",
+  "me.version": "Fersiwn {version}",
   "me.start_again_from_scratch_this": "Dechrau o’r newydd? Bydd hyn yn clirio eich ci bach a’r holl gynnydd ar y ffôn hwn.",
   "onboarding.skip_the_intro": "Hepgor y cyflwyniad",
   "onboarding.step_2_of_3": "Cam 2 o 3",

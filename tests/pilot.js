@@ -187,8 +187,8 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
 
   /* ---------- 0. The app's version ---------- */
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
-  const ver = /APP_VERSION = "([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'js/app/features/pilot/store.js'), 'utf8'))[1];
-  check(ver === pkg.version, 'APP_VERSION in features/pilot/store.js matches package.json', [ver, pkg.version]);
+  const ver = /APP_VERSION = "([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'js/app/core/version.js'), 'utf8'))[1];   // re-exported by features/pilot/store.js
+  check(ver === pkg.version, 'APP_VERSION (core/version.js, sent with pilot feedback) matches package.json', [ver, pkg.version]);
 
   /* ---------- 1. Flag off: nothing shows, links are ignored, nothing is loaded or sent ---------- */
   let p = await mk({ config: CONFIG });

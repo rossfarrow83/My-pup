@@ -10,8 +10,8 @@ import { LOCALE } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
 
 export const pilotOn = () => flag("pilot") === true;
-/* The app's version, as in package.json (tests/pilot.js checks they agree). */
-export const APP_VERSION = "0.2.0";
+/* The app's version, as in package.json (core/version.js, kept in step by scripts/version.mjs). */
+export { APP_VERSION } from "../../core/version.js";
 export const PILOT_KEY = "trialrun.pilot.v1";
 export const OUTBOX_MAX = 10;
 export const IMAGE_MAX = 400000;   /* characters of the picture's data: URL; the database refuses more */
