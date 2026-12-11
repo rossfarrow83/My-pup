@@ -40,3 +40,5 @@
 @media (prefers-reduced-motion: reduce) {
   .dog.cat .ctail, .dog.cat .ctail.up, .dog.cat .ctail.lash, .puppy .ctail.lash, .dog.cat.zoomies { animation: none; }
 }
+/* Near the right wall, the kitten's speech bubble opens to the left so it stays in the room. */
+.dog.cat.right .bubble { left: auto; right: 40%; transform: none; }
