@@ -8,9 +8,10 @@
    phase: idle (setup screen) | play | planner | skip (the "What happened" card) | debrief | result */
 import { t } from "../../core/i18n.js";
 import { S, save } from "../../core/state.js";
+import { ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
-  DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsForDay, nextKeyDay, planPolicy, prepareData,
+  DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
   replayFrom, runPolicy, scoreTrial, snapshotLearning, startQuickTrial
 } from "../sim/index.js";
 
@@ -85,12 +86,25 @@ export function startSimTrial({ mode = "quick", difficulty = "realistic", breed 
   if (mode === "live") {
     const now = new Date(), startMinute = now.getHours() * 60 + now.getMinutes();
     s = createSim({ seed, mode: "live", difficulty: "live", breed, name, startMinute, month: now.getMonth() + 1, words: simWords });
-    st.live = { startedAt: Date.now() - now.getSeconds() * 1000, days, lastSeenT: 0, debriefDay: -1, answered: [] };
+    st.live = { startedAt: Date.now() - now.getSeconds() * 1000, days, lastSeenT: 0, debriefDay: -1, answered: [], rem: { native: "off", web: "off", inexact: false }, seen: [] };
   } else {
     s = startQuickTrial({ seed, difficulty: diff, breed, name, month: new Date().getMonth() + 1, words: simWords });
     st.live = null;
   }
   Object.assign(st, { phase: "play", mode, difficulty: diff, seed, result: null, skip: null, paused: mode !== "live", restored: false, counts: { undos: 0, hints: 0, whyTaps: 0, whatIf: 0, lessons: 0 } });
+  adopt(s);
+  markDayStart();
+  persist(true);
+  return s;
+}
+
+/* Takes over a trial saved elsewhere (a household member's live trial, features/simui/share.js): the engine save and
+   the settings that go with it. The save becomes the day-start snapshot too. */
+export function adoptSave(saved, { mode = "live", plan = null, seed = 0, live = null } = {}) {
+  const st = simS();
+  const s = deserialize(saved, { words: simWords });
+  Object.assign(st, { phase: "play", mode, difficulty: mode === "live" ? "live" : st.difficulty, seed: seed >>> 0, result: null, skip: null, paused: mode !== "live", restored: false, live,
+    plan: Object.assign({}, DEFAULT_PLAN, plan || {}), counts: { undos: 0, hints: 0, whyTaps: 0, whatIf: 0, lessons: 0 }, session: null });
   adopt(s);
   markDayStart();
   persist(true);
@@ -152,6 +166,26 @@ export function liveResumeSim() {
   return sum;
 }
 export function liveMoments() { return SIM ? momentsForDay(SIM, S.sim.plan.moments ? S.sim.plan : null) : []; }
+/* The live trial's planned moments on the real clock, for reminders and for sharing with the household:
+   [{ id ("2026-12-14-breakfast"), k, kind, g (part of the day), t (sim minute), at (ms), win (minutes), command, done }]
+   from sim minute fromT to toT (default: the end of the trial). */
+const KIND = { takeOut: "toilet", feed: "meal", train: "train", walk: "walk", nightTrip: "night" };
+export const liveAt = (tt) => S.sim.live.startedAt + tt * 60000;
+export const liveDayOf = (tt) => Math.floor(tt / 1440);
+export function liveGroup(tt) {
+  const N = simData().N, mod = ((SIM.s.startMinute + tt) % 1440 + 1440) % 1440, off = N.lightsOutMinute, on = N.lightsOnMinute;
+  if (off > on ? mod >= off || mod < on : mod >= off && mod < on) return "night";
+  return mod < 600 ? "morning" : mod < 1020 ? "day" : "evening";
+}
+export function liveDone(k, tt) { return ((S.sim.live && S.sim.live.answered) || []).some((a) => a.k === k && liveDayOf(a.t) === liveDayOf(tt)); }
+export function livePlanned(fromT, toT) {
+  const st = S.sim; if (!SIM || !st || st.mode !== "live" || !st.live) return [];
+  const end = Math.min(toT == null ? liveEndT() : toT, liveEndT());
+  return momentsBetween(SIM, Math.max(0, fromT), end, st.plan.moments ? st.plan : null).map((m) => ({
+    id: ymd(new Date(liveAt(m.t))) + "-" + m.k, k: m.k, kind: KIND[m.command.type] || null, g: liveGroup(m.t), t: m.t, at: liveAt(m.t),
+    win: m.windowMinutes, command: m.command, done: liveDone(m.k, m.t)
+  }));
+}
 
 /* ---------- Gentle: go back an hour (spec 3.10), replaying today's commands from the day start ---------- */
 export function canRewind() { return !!(SIM && S.sim.dayStart && S.sim.mode !== "live" && SIM.canRewind() && SIM.s.t > S.sim.dayStartT); }
@@ -220,6 +254,7 @@ export function whatIf(decisionT, card, altOption) {
 export function finishSimTrial() {
   const st = S.sim;
   const t0 = performance.now();
+  if (st.live) st.live.endedT = SIM.s.t;
   const r = scoreTrial(SIM);
   const ms = Math.round(performance.now() - t0);
   const all = SIM.s.stats;

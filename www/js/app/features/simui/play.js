@@ -12,6 +12,7 @@ import { pupDog } from "../puppy/growth.js";
 import { SIM_DATA, hhmm, snapshotLearning } from "../sim/index.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
 import { coachDone, coachHtml, hintHtml, hintsTick, noteInput, noteMark } from "./hints.js";
+import { MOMENT_KEYS } from "./reminders.js";
 import { Rig, rigSvg } from "./rig.js";
 import { noiseCaption, objectsHtml, pupWidth, pupX, roomBg, roomName, roomsBarHtml, sceneKey, weatherHtml } from "./scene.js";
 import { UI, canRewind, dayEndT, liveEndT, liveMoments, liveNowT, persist, sim, simS, snapForUndo, undoInfo } from "./store.js";
@@ -262,6 +263,10 @@ export function leadCall(call) {
 /* ---------- Acting ---------- */
 const UNDOABLE = new Set(["feed", "carry", "giveChew", "openDoor", "closeDoor", "putMat", "pickUpMat", "water", "tidy", "crate", "radio", "closeBin", "bedPlace"]);
 /* Runs one command, shows what changed and why, and records what telemetry needs. */
+/* Other modules follow the player's commands with onAct(fn): fn(action, result) after each one (share.js counts a
+   care action in an open live moment as answering it). */
+const ACT_HOOKS = [];
+export function onAct(fn) { ACT_HOOKS.push(fn); }
 export function doAct(action, opts = {}) {
   const m = sim(); if (!m) return null;
   if (UNDOABLE.has(action.type)) snapForUndo(opts.label || action.type);
@@ -277,6 +282,7 @@ export function doAct(action, opts = {}) {
   P.chips = r.ok ? chipsFrom(before, chipBase(m)) : [];
   setLine(line || t("sim.ui.done." + (r.ok ? "ok" : "no")));
   if (r.ok) haptic(action.type === "mark" ? "mark" : action.type === "carry" || action.type === "takeOut" ? "drop" : "pickUp");
+  for (const f of ACT_HOOKS) { try { f(action, r, opts); } catch (e) { /* a follower must never break play */ } }
   persist();
   refresh(true);
   return r;
@@ -485,6 +491,6 @@ export function liveMomentsHtml() {
   const clock = (tt) => hhmm(((m.s.startMinute + tt) % 1440 + 1440) % 1440);
   return `<div class="card sim-today"><h3>${t("sim.ui.today_plan")}</h3><ul class="items">${list.map((x) => {
     const open = now >= x.t && now <= x.t + x.windowMinutes, past = now > x.t + x.windowMinutes, did = done.has(x.k + "@" + Math.floor(x.t / 1440));
-    return `<li><span class="grow"><b>${esc(clock(x.t))}</b> ${esc(t("sim.ui.moment." + (["wake", "breakfast", "afterbreakfast", "train1", "lunch", "afterlunch", "walk", "dinner", "afterdinner", "train2", "bed", "night"].includes(x.k) ? x.k : "other")))}</span>${did ? `<span class="chip good">${t("sim.ui.done")}</span>` : open ? `<button class="btn" data-sim-moment="${esc(x.k)}">${t("sim.ui.do_it_now")}</button>` : past ? `<span class="chip">${t("sim.ui.missed")}</span>` : ""}</li>`;
+    return `<li><span class="grow"><b>${esc(clock(x.t))}</b> ${esc(t("sim.ui.moment." + (MOMENT_KEYS.includes(x.k) ? x.k : "other")))}</span>${did ? `<span class="chip good">${t("sim.ui.done")}</span>` : open ? `<button class="btn" data-sim-moment="${esc(x.k)}">${t("sim.ui.do_it_now")}</button>` : past ? `<span class="chip">${t("sim.ui.missed")}</span>` : ""}</li>`;
   }).join("")}</ul><p class="small">${t("sim.ui.live_moments_note")}</p></div>`;
 }

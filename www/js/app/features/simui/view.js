@@ -21,8 +21,10 @@ import { inputMethod, simTrack, tel, watchInput } from "./feedback.js";
 import { dismissHint } from "./hints.js";
 import { P, doAct, frameStats, liveMomentsHtml, playHtml, rerender, startLoop, stopLoop } from "./play.js";
 import { PR, closePractice, mountPractice, practiceHtml, prPose, prSignal, tap, timingStart } from "./practice.js";
+import { reminderHtml, remindersAtStart } from "./reminders.js";
 import { applySetting, setHold, settingsHtml } from "./settings.js";
-import { endTrialNow, finishDayWithPlan, liveMoments, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
+import { answerMoment } from "./share.js";
+import { endTrialNow, finishDayWithPlan, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
 
 /* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. The wording file (strings-sim.json)
    is asked for by load.js, which loads this module only in that case. */
@@ -40,7 +42,7 @@ export function vSim() {
   switch (st.phase) {
     case "play": {
       if (st.mode === "live" && st.liveDebrief) return restored + debriefHtml(true);
-      return `${restored}${st.mode === "live" ? awayHtml() : ""}<div id="sim-play" class="sim-play">${playHtml()}</div>${st.mode === "live" ? liveMomentsHtml() : ""}${st.showSettings ? settingsHtml("trial") + `<button class="btn ghost" data-sim="closeSettings">${t("sim.ui.close_settings")}</button>` : ""}${st.mode === "live" ? `<button class="btn ghost" data-sim="endLive">${t("sim.ui.end_live")}</button>` : ""}`;
+      return `${restored}${st.mode === "live" ? awayHtml() : ""}<div id="sim-play" class="sim-play">${playHtml()}</div>${st.mode === "live" ? liveMomentsHtml() + reminderHtml() : ""}${st.showSettings ? settingsHtml("trial") + `<button class="btn ghost" data-sim="closeSettings">${t("sim.ui.close_settings")}</button>` : ""}${st.mode === "live" ? `<button class="btn ghost" data-sim="endLive">${t("sim.ui.end_live")}</button>` : ""}`;
     }
     case "debrief": return debriefHtml(false);
     case "planner": return plannerHtml();
@@ -107,7 +109,7 @@ const SIM_CMDS = {
     if (st.nextDifficulty) { st.difficulty = st.nextDifficulty; st.nextDifficulty = null; }
     startSimTrial({ mode: su.mode, difficulty: st.difficulty || "realistic", breed: S.breed || "default", name: S.pup.name || "", days: su.days });
     st.session = null; DB.open = null; DB.whatIf = null; P.away = null; P.line = null;
-    if (su.mode === "live") { st.session = { choice: 0, budgetMs: 0, usedMs: 0 }; simTrack(sessionStart(sim(), { session: 0, indicators: st.settings.indicators, input: inputMethod() })); }
+    if (su.mode === "live") { remindersAtStart(); st.session = { choice: 0, budgetMs: 0, usedMs: 0 }; simTrack(sessionStart(sim(), { session: 0, indicators: st.settings.indicators, input: inputMethod() })); }
     go("play");
   },
   pause: togglePause,
@@ -153,7 +155,7 @@ if (SIM_ON) {
   registerClick((d) => d.simSet != null, (d) => { applySetting(d.simSet); render(); const n = document.querySelector(`[data-sim-set="${d.simSet.split(":")[0]}:${d.simSet.split(":")[1]}"]`) || document.querySelector(`[data-sim-set^="${d.simSet.split(":")[0]}:"]`); if (n) n.focus(); }, 5);
   registerClick((d) => d.simMode != null, (d) => { simS().setup = Object.assign({ days: 3 }, simS().setup, { mode: d.simMode }); persist(true); render(); const n = document.querySelector(`[data-sim-mode="${d.simMode}"]`); if (n) n.focus(); }, 5);
   registerClick((d) => d.simDays != null, (d) => { simS().setup.days = +d.simDays; persist(true); render(); }, 5);
-  registerClick((d) => d.simMoment != null, (d) => { const mo = liveMoments().find((x) => x.k === d.simMoment); if (mo) { doAct(mo.command); simS().live.answered.push({ k: mo.k, t: sim().s.t }); } render(); }, 5);
+  registerClick((d) => d.simMoment != null, (d) => { answerMoment(d.simMoment); render(); }, 5);
   registerClick((d) => d.prSig != null, (d) => prSignal(d.prSig), 5);
   registerClick((d) => d.prPose != null, (d) => prPose(d.prPose), 5);
   registerClick((d) => d.pr != null, (d) => {
