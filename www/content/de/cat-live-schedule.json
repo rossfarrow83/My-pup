@@ -1,7 +1,41 @@
 {
   "type": "cat-live-schedule",
   "version": 1,
-  "about": "Kitten live trial (cats flag): the wording of each moment. Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "about": "Kitten live trial (cats flag): the wording of each moment, and of the parts of the day a household member can cover (the rota). Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "cover": [
+    {
+      "id": "morning",
+      "name": "Morgen",
+      "what": "Frühstück und der Klo-Check am Morgen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "day",
+      "name": "Tag",
+      "what": "Spielrunden, Mittagessen, der Klo-Check am Nachmittag und der erste Tierarztbesuch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "evening",
+      "name": "Abend",
+      "what": "Abendessen, der Klo-Check am Abend und das Spiel vor dem Schlafen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "name": "Nacht",
+      "what": "Eine Nacht mit Toben, wenn sie kommt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
   "items": [
     {
       "id": "breakfast",

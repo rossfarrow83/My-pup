@@ -1,23 +1,28 @@
 /* The kitten trial: three kitten days in a few minutes (quick), or 3 or 7 days on the real clock (live).
    It reuses the puppy trial's shape (needs, a drag tray, decisions, a cost ledger, a live routine) but runs on its
    own state, S.cat.trial, so the puppy simulation never touches it. When it finishes, the road's trial item and the
-   certificate see it as the trial (S.trial.status "done", S.road.trialDone). Only with the cats flag and a kitten. */
+   certificate see it as the trial (S.trial.status "done", S.road.trialDone). Only with the cats flag and a kitten.
+   With more than one person in the household (Me, or the set-up screen), the kitten trial has the puppy trial's
+   household features: whose turn it is (the quick trial's "On duty", the live trial's rota for each part of the
+   day), credit by person and "Who did what" at the end. With live households, features/cats/share.js shares the
+   live trial between phones (catExt). */
 import { onContent } from "../../core/content.js";
 import { money } from "../../core/format.js";
-import { fill, t } from "../../core/i18n.js";
+import { fill, midSentence, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, announceNew, esc, floatFx, fx } from "../../core/ui.js";
 import { HOUR, MIN, hm, left, longDate, pad2, seeded, track, ymd } from "../../core/util.js";
+import { dutyExt, houseHtml, isYou, shared, sharesHtml, who } from "../household.js";
 import { dogW, pupDog } from "../puppy/growth.js";
 import { QUIET_FROM, QUIET_TO } from "../trial/live.js";
 import { CAT_ICONS, kittenBody, kittenFace } from "./drawing.js";
 import { catMode, catName } from "./species.js";
 
 /* ---------- State ---------- */
-export const catNewTrial = () => ({ status: "idle", mode: "quick", day: 1, hour: 7, paused: false, abs: 0, m: { food: 70, water: 80, litter: 90, play: 60, rest: 80, calm: 70 }, ledger: [], log: [], st: { meals: 0, waters: 0, litters: 0, plays: 0, posts: 0, boxes: 0, misses: 0, scratches: 0, pounces: 0, cycles: 0, bedtimes: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, hideUntil: null, playAt: -99, mealAt: -99, postAt: -99, petHour: -1, lastMiss: -99, lastPounce: -99, lastScratch: -99, decision: null, live: null });
+export const catNewTrial = () => ({ status: "idle", mode: "quick", day: 1, hour: 7, paused: false, abs: 0, m: { food: 70, water: 80, litter: 90, play: 60, rest: 80, calm: 70 }, ledger: [], log: [], st: { meals: 0, waters: 0, litters: 0, plays: 0, posts: 0, boxes: 0, misses: 0, scratches: 0, pounces: 0, cycles: 0, bedtimes: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, hideUntil: null, playAt: -99, mealAt: -99, postAt: -99, petHour: -1, lastMiss: -99, lastPounce: -99, lastScratch: -99, decision: null, live: null, by: {} });
 export const catBestDef = () => ({ meals: 0, litters: 0, plays: 0, nightOk: 0, nightBad: 0, misses: null, hideOk: false, bedtime: false, cycles: 0 });
 export function catState() {
   if (!S.cat || typeof S.cat !== "object") S.cat = {};
@@ -28,6 +33,8 @@ export function catState() {
   if (!C.games || typeof C.games !== "object") C.games = {};
   if (!C.ctype || typeof C.ctype !== "object") C.ctype = { a: {}, done: false };
   if (C.trial.mode === "live" && !(C.trial.live && Array.isArray(C.trial.live.moments))) C.trial = catNewTrial();
+  if (!C.trial.by || typeof C.trial.by !== "object") C.trial.by = {};
+  if (C.trial.live && (!C.trial.live.cover || typeof C.trial.live.cover !== "object")) C.trial.live.cover = {};
   return C;
 }
 const T = () => S.cat.trial;
@@ -35,9 +42,11 @@ const T = () => S.cat.trial;
 /* ---------- Words ---------- */
 const EV_WORDS = {}; let NIGHT_WORDS = [];
 const MOMENT_WORDS = {};
+/* The parts of the day a person can cover in the live trial: [id, name, what it covers] (cat-live-schedule.json). */
+export const CAT_COVER = [];
 if (catMode) {
   onContent("cat-trial-events", (c) => { for (const x of c.items) EV_WORDS[x.id] = x; NIGHT_WORDS = c.night; });
-  onContent("cat-live-schedule", (c) => { for (const x of c.items) MOMENT_WORDS[x.id] = x; });
+  onContent("cat-live-schedule", (c) => { for (const x of c.items) MOMENT_WORDS[x.id] = x; CAT_COVER.push(...(c.cover || []).map((x) => [x.id, x.name, x.what])); });
 }
 /* When each decision comes up in the quick trial, and which option is the kind, safe one (true), the harmful one (false) or neither (null). */
 const EVENT_RULES = [
@@ -70,6 +79,33 @@ const hh = (h) => pad2(h) + ":00";
 export const catClock = () => { const tt = T(); return catLive(tt) ? t("cats.trial.day_of_time", { day: tt.day, days: tt.live.days, time: hm(Date.now()) }) : t("cats.trial.day_time", { day: tt.day, time: hh(tt.hour) }); };
 
 function cost(label, amount) { const tt = T(); tt.ledger.push({ d: tt.day, label, amount }); }
+
+/* ---------- The household ---------- */
+/* What features/cats/share.js plugs in when the live trial is shared: who answers on this phone (actor) and what to
+   do once a moment is answered here (told). */
+export const catExt = { actor: null, told: [], rota: [], me: () => -1 };
+/* True when person i is the person using this phone ("your turn"). */
+export const catIsMe = (i) => isYou(i) || i === catExt.me();
+const GROUPS = ["morning", "day", "evening", "night"];
+/* Who covers a part of the day (an index in S.house.people): the running live trial's rota, else the set-up's. */
+export function catCoverIdx(g) {
+  const tt = T(), C = (catLive(tt) && tt.live.cover) || S.liveSetup.cover || {}, i = C[g];
+  return S.house.people[i] != null ? i : 0;
+}
+/* The part of the day now, in the live trial (as the puppy trial: morning to 10:00, daytime to 17:00, evening, night). */
+export const catGroupNow = (tt) => (catNight(tt) ? "night" : tt.hour < 10 ? "morning" : tt.hour < 17 ? "day" : "evening");
+/* Who is on duty now: in the live trial whoever covers this part of the day, in the quick trial whoever has the kitten. */
+export function catDutyNow() {
+  const tt = T();
+  if (catLive(tt)) return catCoverIdx(catGroupNow(tt));
+  return S.house.people[S.house.duty] != null ? S.house.duty : 0;
+}
+/* Who gets the credit for something done on this phone (x: the routine moment, if it is one). */
+const actorOf = (x) => (catExt.actor ? catExt.actor(x) : x && x.g ? catCoverIdx(x.g) : catDutyNow());
+export function catCredit(k, i) { const tt = T(); const b = tt.by[i] || (tt.by[i] = { acts: 0, nights: 0, calls: 0 }); b[k] = (b[k] || 0) + 1; }
+export const catTurnText = (i) => (catIsMe(i) ? t("trial.live.your_turn") : t("trial.live.s_turn", { i: who(i) }));
+const doneText = (x, i) => (!shared() ? t("cats.trial.moment_done", { label: mword(x.k).label }) : catIsMe(i) ? t("cats.trial.moment_done_you", { label: mword(x.k).label }) : t("cats.trial.moment_done_by", { label: mword(x.k).label, name: who(i) }));
+
 function logLine(text, at) {
   const tt = T();
   if (catLive(tt)) { const L = tt.live; L.diary.unshift({ at: at || Date.now(), text }); if (L.diary.length > 300) L.diary.length = 300; tt.log.unshift(t("cats.trial.log_live", { day: tt.day, time: hm(at || Date.now()), text })); }
@@ -78,6 +114,8 @@ function logLine(text, at) {
 }
 
 /* ---------- Simulation ---------- */
+/* Written to the kitten's log when the person on duty changes (features/household.js). */
+export const catLog = (text, at) => { const tt = S.cat && S.cat.trial; if (tt && tt.status === "running") logLine(text, at); };
 export function catStart() {
   const LS = S.liveSetup; S.cat.trial = catNewTrial(); const tt = T(); tt.status = "running";
   cost(t("cats.trial.cost_setup"), 120);
@@ -119,11 +157,14 @@ export function catAct(kind) {
     else { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 40); m.rest = Math.max(0, m.rest - 15); m.food = Math.max(0, m.food - 10); tt.playAt = a; tt.st.plays++; logLine(t("cats.trial.played")); liveTouch("play"); cycleCheck(tt); }
   } else if (kind === "box") { tt.hideUntil = a + 2; m.calm = Math.min(100, m.calm + 25); tt.st.boxes++; logLine(t("cats.trial.box")); }
   lastAct = { kind, until: Date.now() + 1800 };
+  if (Object.keys(m).some((k) => m[k] > before[k]) && !touched) catCredit("acts", actorOf(null));
+  touched = false;
   const names = needNames(), up = Object.keys(names).filter((k) => m[k] - before[k] >= 10).map((k) => names[k] + " +" + (m[k] - before[k]));
   if (up.length) { floatFx(up.slice(0, 2).join(" · ")); fx("good"); }
   catUpdate(); updateTop(); save();
 }
 export let lastAct = null;
+let touched = false;
 function tick() {
   const tt = T(), m = tt.m, live = catLive(tt);
   if (!live) { tt.hour++; if (tt.hour >= 24) { tt.hour = 0; tt.day++; } }
@@ -178,6 +219,7 @@ export function catChoose(i) {
   if (id === "zoomies") { if (good) tt.st.nightOk++; else tt.st.nightBad++; }
   if (R.haz) { if (good) tt.st.hazOk++; else if (good === false) tt.st.hazBad++; }
   if (good === true) addXp(15);
+  catCredit("calls", actorOf(null));
   tt.result = { good, text: w.result };
   if (good != null) fx(good ? "good" : "bad");
   save(); render();
@@ -186,15 +228,15 @@ export function catChoose(i) {
 /* ---------- Live trial ---------- */
 /* The routine: kind, time (hour, minute; Q is the quiet hours) and window in minutes. Wording: cat-live-schedule.json. */
 const MOMENT_RULES = [
-  { k: "breakfast", kind: "meal", at: (Q) => [Q.to, 30], win: 45 },
-  { k: "litter1", kind: "litter", at: (Q) => [Q.to + 1, 15], win: 60 },
-  { k: "play1", kind: "play", at: () => [10, 0], win: 60 },
-  { k: "lunch", kind: "meal", at: () => [12, 30], win: 45 },
-  { k: "litter2", kind: "litter", at: () => [14, 0], win: 60 },
-  { k: "play2", kind: "play", at: () => [16, 0], win: 60 },
-  { k: "dinner", kind: "meal", at: () => [17, 30], win: 45 },
-  { k: "litter3", kind: "litter", at: () => [19, 30], win: 60 },
-  { k: "bedtime", kind: "bedtime", at: (Q) => [(Q.from || 24) - 1, 0], win: 45 }
+  { k: "breakfast", kind: "meal", g: "morning", at: (Q) => [Q.to, 30], win: 45 },
+  { k: "litter1", kind: "litter", g: "morning", at: (Q) => [Q.to + 1, 15], win: 60 },
+  { k: "play1", kind: "play", g: "day", at: () => [10, 0], win: 60 },
+  { k: "lunch", kind: "meal", g: "day", at: () => [12, 30], win: 45 },
+  { k: "litter2", kind: "litter", g: "day", at: () => [14, 0], win: 60 },
+  { k: "play2", kind: "play", g: "day", at: () => [16, 0], win: 60 },
+  { k: "dinner", kind: "meal", g: "evening", at: () => [17, 30], win: 45 },
+  { k: "litter3", kind: "litter", g: "evening", at: () => [19, 30], win: 60 },
+  { k: "bedtime", kind: "bedtime", g: "evening", at: (Q) => [(Q.from || 24) - 1, 0], win: 45 }
 ];
 const mword = (k) => MOMENT_WORDS[k] || { label: k, what: "", button: k };
 /* A routine moment's wording (cat-live-schedule.json), for the reminders (features/cats/reminders.js). */
@@ -210,19 +252,21 @@ export function catLiveBuild(L) {
   const out = [], s = new Date(L.start), Q = L.quiet;
   for (let k = 0; k <= L.days; k++) {
     const y = s.getFullYear(), mo = s.getMonth(), dd = s.getDate() + k, key = ymd(new Date(y, mo, dd));
-    for (const M of MOMENT_RULES) { const [h, mi] = M.at(Q), at = new Date(y, mo, dd, h, mi).getTime(); if (at >= L.start && at < L.end) out.push({ id: key + "-" + M.k, k: M.k, kind: M.kind, at, win: M.win, st: "due" }); }
+    for (const M of MOMENT_RULES) { const [h, mi] = M.at(Q), at = new Date(y, mo, dd, h, mi).getTime(); if (at >= L.start && at < L.end) out.push({ id: key + "-" + M.k, k: M.k, kind: M.kind, g: M.g, at, win: M.win, st: "due" }); }
     /* The first vet visit, late morning on day 2. */
-    if (k === 1) { const at = new Date(y, mo, dd, 11, 0).getTime(); if (at < L.end) out.push({ id: key + "-vet", k: "vet", kind: "vet", at, win: 60, st: "due" }); }
+    if (k === 1) { const at = new Date(y, mo, dd, 11, 0).getTime(); if (at < L.end) out.push({ id: key + "-vet", k: "vet", kind: "vet", g: "day", at, win: 60, st: "due" }); }
   }
-  /* One night of zoomies: the first full night, some time between 3 and 5am. */
+  /* One night of zoomies: the first full night, some time between 3 and 5am. Its id starts with the date, like the
+     others, so a household can share it (the server's moment ids). */
   const r = seeded(L.id), n1 = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1, 3, Math.floor(r() * 110)).getTime();
-  if (n1 > L.start && n1 < L.end) out.push({ id: "zoomies", k: "zoomies", kind: "night", at: n1, win: 20, st: "due" });
+  if (n1 > L.start && n1 < L.end) out.push({ id: ymd(new Date(n1)) + "-zoomies", k: "zoomies", kind: "night", g: "night", at: n1, win: 20, st: "due" });
   return out.sort((a, b) => a.at - b.at);
 }
 function liveStart() {
   const tt = T(), LS = S.liveSetup, now = Date.now(), s = new Date(now);
   tt.mode = "live";
-  const L = (tt.live = { id: Math.random().toString(36).slice(2, 8), days: LS.days === 7 ? 7 : 3, start: now, end: 0, h0: 0, last: 0, quiet: { from: LS.from, to: LS.to }, moments: [], diary: [], queue: [], seen: [], ended: null });
+  const cover = {}; for (const g of GROUPS) { const i = (LS.cover || {})[g]; cover[g] = S.house.people[i] != null ? i : 0; }
+  const L = (tt.live = { id: Math.random().toString(36).slice(2, 8), days: LS.days === 7 ? 7 : 3, start: now, end: 0, h0: 0, last: 0, quiet: { from: LS.from, to: LS.to }, moments: [], diary: [], queue: [], seen: [], ended: null, cover });
   L.end = new Date(s.getFullYear(), s.getMonth(), s.getDate() + L.days, LS.to, 0).getTime();
   L.h0 = L.last = new Date(s.getFullYear(), s.getMonth(), s.getDate(), s.getHours()).getTime();
   L.moments = catLiveBuild(L);
@@ -243,7 +287,14 @@ function liveEvents() {
 }
 function livePop() { const tt = T(); if (catLive(tt) && tt.status === "running" && !tt.pending && tt.live.queue.length) { tt.pending = tt.live.queue.shift(); tt.result = null; } }
 export function liveOpen(kind) { const tt = T(); if (!catLive(tt) || tt.status !== "running") return null; const now = Date.now(); return tt.live.moments.find((x) => x.st === "due" && (!kind || x.kind === kind) && now >= x.at && now < winEnd(x)) || null; }
-function liveTouch(kind) { const x = liveOpen(kind); if (!x) return; x.st = "done"; x.doneAt = Date.now(); logLine(t("cats.trial.moment_done", { label: mword(x.k).label })); }
+/* Care from the tray while a moment of the routine is open answers it. */
+function liveTouch(kind) {
+  const x = liveOpen(kind); if (!x) return;
+  const i = actorOf(x);
+  x.st = "done"; x.doneAt = Date.now(); x.who = i; touched = true; catCredit("acts", i);
+  logLine(doneText(x, i));
+  for (const f of catExt.told) f(x, i, 0);
+}
 export function catLiveAdvance(now) {
   const tt = T(), L = tt.live; if (!catLive(tt) || tt.status !== "running") return false;
   let did = false;
@@ -276,23 +327,34 @@ export function catRespond(id, opt) {
   const now = Date.now(); catLiveAdvance(now);
   const L = tt.live, x = L.moments.find((y) => y.id === id);
   if (tt.status !== "running" || !x || x.st !== "due" || now < x.at) { save(); render(); return; }
-  const m = tt.m, a = absHour(tt);
-  x.st = "done"; x.doneAt = now; tt.napUntil = null;
+  const i = actorOf(x);
+  catMomentDone(x, i, opt, now, false);
+  for (const f of catExt.told) f(x, i, opt);
+  save(); render();
+}
+/* A routine moment answered by person i (opt: the night's choice) at time at: here (remote false, with points and
+   sounds), or on another phone in a shared trial (remote true: the care happens here too, quietly). */
+export function catMomentDone(x, i, opt, at, remote) {
+  const tt = T(), L = tt.live, m = tt.m, a = absHour(tt);
+  x.st = "done"; x.doneAt = at; x.who = i; tt.napUntil = null;
   if (x.kind === "night") {
     const good = EVENT_RULES.find((e) => e.id === "zoomies").good[opt] !== false, w = NIGHT_WORDS[opt] || NIGHT_WORDS[0];
-    if (good) { tt.st.nightOk++; addXp(15); } else tt.st.nightBad++;
-    x.bad = !good; logLine((good ? "" : "✗ ") + (w ? w.result : ""));
-    fx(good ? "good" : "bad");
+    if (good) { tt.st.nightOk++; if (!remote) addXp(15); } else tt.st.nightBad++;
+    x.bad = !good; catCredit("nights", i);
+    logLine((good ? "" : "✗ ") + (shared() ? who(i) + ": " : "") + (w ? w.result : ""), at);
+    if (!remote) fx(good ? "good" : "bad");
   } else {
-    logLine(t("cats.trial.moment_done", { label: mword(x.k).label })); addXp(3); fx("good");
+    catCredit("acts", i);
+    logLine(doneText(x, i), at); if (!remote) { addXp(3); fx("good"); }
     if (x.kind === "meal") { m.food = 100; tt.st.meals++; tt.mealAt = a; cost(t("cats.trial.cost_food"), 0.5); cycleCheck(tt); }
     else if (x.kind === "litter") { m.litter = 100; tt.st.litters++; cost(t("cats.trial.cost_litter"), 0.3); }
     else if (x.kind === "play") { m.play = Math.min(100, m.play + 40); tt.st.plays++; tt.playAt = a; }
     else if (x.kind === "bedtime") { m.play = 100; m.food = 100; tt.st.plays++; tt.st.meals++; tt.st.bedtimes++; tt.playAt = tt.mealAt = a; cycleCheck(tt); }
-    else if (x.kind === "vet") { tt.fired.push("vet"); L.queue.unshift("vet"); livePop(); }
+    /* The vet's questions go to whoever took the kitten. */
+    else if (x.kind === "vet") { tt.fired.push("vet"); if (!remote) { L.queue.unshift("vet"); livePop(); } }
   }
-  save(); render();
 }
+export { logLine as catLogLine };
 let beat = null;
 function liveBeat() {
   const tt = T();
@@ -371,6 +433,12 @@ function scheduleHtml(Q) {
   const rows = MOMENT_RULES.map((M) => { const a = M.at(Q); return [a[0] % 24 * 60 + a[1], pad2(a[0] % 24) + ":" + pad2(a[1]), mword(M.k).label, M.win]; }).sort((a, b) => a[0] - b[0]);
   return `<ul class="sched">${rows.map((r) => `<li><span class="tm">${r[1]}</span><span class="lb">${esc(r[2])}</span><span class="small">${t("cats.trial.min", { count: r[3] })}</span></li>`).join("")}<li><span class="tm">11:00</span><span class="lb">${esc(mword("vet").label)}</span><span class="small">${t("cats.trial.day_2")}</span></li><li><span class="tm">03:00</span><span class="lb">${esc(mword("zoomies").label)}</span><span class="small">${t("cats.trial.one_night")}</span></li></ul>`;
 }
+/* Who covers each part of the day in the live trial (with more than one person): set up, or changed while it runs. */
+export function catCoverHtml(cover) {
+  if (!shared()) return "";
+  return `<div class="card" id="k-cover"><h3>${t("trial.live-view.who_covers_what")}</h3><p class="small">${t("cats.trial.cover_note")}</p>
+    ${CAT_COVER.map(([g, name, what]) => `<div class="stack" style="gap:4px"><label for="kcv-${g}">${esc(name)}</label><select id="kcv-${g}" class="sel" data-kcover="${g}">${S.house.people.map((n, i) => `<option value="${i}" ${cover[g] === i ? "selected" : ""}>${esc(who(i))}</option>`).join("")}</select><p class="small">${esc(what)}.</p></div>`).join("")}</div>`;
+}
 function setupHtml() {
   const LS = S.liveSetup, lv = LS.mode === "live", opt = (v, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${pad2(v)}:00</option>`;
   const modes = `<div class="card"><h3>${t("cats.trial.how_to_run")}</h3><div class="stack" role="group" aria-label="${t("cats.trial.kind_of_trial")}">
@@ -379,9 +447,10 @@ function setupHtml() {
   const live = lv ? `<div class="card"><h3>${t("cats.trial.live")}</h3><h3>${t("cats.trial.how_long")}</h3><div class="seg" role="group" aria-label="${t("cats.trial.how_long")}">${[3, 7].map((n) => `<button class="btn opt ${LS.days === n ? "sel" : ""}" data-days="${n}" aria-pressed="${LS.days === n}">${t("cats.trial.n_days", { count: n })}</button>`).join("")}</div>
     <h3>${t("cats.trial.quiet_hours")}</h3><div class="pair"><div><label for="q-from">${t("cats.trial.from")}</label><select id="q-from" class="sel">${QUIET_FROM.map((h) => opt(h, LS.from)).join("")}</select></div><div><label for="q-to">${t("cats.trial.to")}</label><select id="q-to" class="sel">${QUIET_TO.map((h) => opt(h, LS.to)).join("")}</select></div></div>
     <h3>${t("cats.trial.each_day")}</h3>${scheduleHtml({ from: LS.from, to: LS.to })}<p class="note">${t("cats.trial.routine_note")}</p></div>` : "";
+  const house = houseHtml() + (lv ? catCoverHtml(LS.cover || {}) : "");
   return `<h2>${(lv && LS.days === 7 ? t("cats.trial.title_days_7") : t("cats.trial.title_days_3"))}</h2>
     <div class="card"><div class="row"><div class="puppy">${kittenFace(pupDog(), "happy")}</div><p class="grow">${t("cats.trial.intro")}</p></div>${lv ? "" : `<h3>${t("cats.trial.speed")}</h3>${paceHtml(t("cats.trial.speed_note", { s: Math.round(2.6 * pace().m) }))}`}</div>
-    ${modes}${live}
+    ${modes}${live}${house}
     <button class="btn" data-act="tstart">${lv ? t("cats.trial.start_live") : t("cats.trial.bring_home")}</button><p class="note">${t("cats.trial.illustrative")}</p>`;
 }
 function todayHtml() {
@@ -391,12 +460,12 @@ function todayHtml() {
   if (open) {
     const w = mword(open.k), end = winEnd(open);
     const btns = open.kind === "night" ? `<div class="stack">${NIGHT_WORDS.map((o, k) => `<button class="btn opt" data-kmoment="${open.id}" data-knight="${k}">${esc(o.label)}</button>`).join("")}</div>` : `<button class="btn" data-kmoment="${open.id}">${esc(w.button)}</button>`;
-    openHtml = `<div class="now ${open.kind === "night" ? "night" : ""}"><p class="small">${t("cats.trial.now_label")}</p><h3>${esc(w.label)}</h3><p>${esc(w.what)}</p><p class="small">${t("cats.trial.respond_by", { time: hm(end) })} <span class="cd" data-kuntil="${end}" aria-hidden="true">${left(end - now)}</span></p>${btns}</div>`;
+    openHtml = `<div class="now ${open.kind === "night" ? "night" : ""}"><p class="small">${t("cats.trial.now_label")}${shared() ? " · " + esc(catTurnText(catCoverIdx(open.g || "day"))) : ""}</p><h3>${esc(w.label)}</h3><p>${esc(w.what)}</p><p class="small">${t("cats.trial.respond_by", { time: hm(end) })} <span class="cd" data-kuntil="${end}" aria-hidden="true">${left(end - now)}</span></p>${btns}</div>`;
   }
   return `<section class="card" id="today" aria-labelledby="today-h"><div class="row"><h2 class="grow" id="today-h" tabindex="-1">${t("cats.trial.today")}</h2><span class="chip">${t("cats.trial.day_of", { day: d, days: L.days })}</span></div>
     <p class="small">${t("cats.trial.ends_on", { date: esc(longDate(L.end)), time: hm(L.end) })}</p>${openHtml}
     ${next ? `<p class="small">${t("cats.trial.next_at", { label: esc(mword(next.k).label), time: hm(next.at) })}</p>` : ""}
-    <ul class="sched">${mine.map((x) => `<li><span class="tm">${hm(x.at)}</span><span class="lb">${esc(mword(x.k).label)}</span>${chip(x)}</li>`).join("")}</ul>
+    <ul class="sched">${mine.map((x) => `<li><span class="tm">${hm(x.at)}</span><span class="lb">${esc(mword(x.k).label)}${shared() ? `<span class="small"> · ${esc(who(x.who != null ? x.who : catCoverIdx(x.g || "day")))}</span>` : ""}</span>${chip(x)}</li>`).join("")}</ul>
     <a class="btn ghost" id="k-ics" download="kitten-trial.ics" href="#">${t("cats.trial.add_to_calendar")}</a></section>`;
 }
 export function vCatTrial() {
@@ -407,6 +476,7 @@ export function vCatTrial() {
     const dec = tt.decision ? `<div class="ok"><p>${tt.decision === "yes" ? t("cats.trial.dec_yes_note") : t("cats.trial.dec_no_note")}</p></div>` : "";
     return `<h2>${t("cats.trial.complete")}</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pd, "slowblink")}</div><div class="grow"><h3>${(L && L.days === 7 ? t("cats.trial.days_with_7") : t("cats.trial.days_with_3"))}</h3><p class="small">${t("cats.trial.needs_met", { care })}</p></div></div>
       <table>${L ? `<tr><td>${t("cats.trial.moments_on_time")}</td><td class="n">${met} / ${ran.length}</td></tr>` : ""}<tr><td>${t("cats.trial.r_meals")}</td><td class="n">${s.meals}</td></tr><tr><td>${t("cats.trial.r_litters")}</td><td class="n">${s.litters}</td></tr><tr><td>${t("cats.trial.r_plays")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("cats.trial.r_cycles")}</td><td class="n">${s.cycles}</td></tr><tr><td>${t("cats.trial.r_night")}</td><td class="n">${s.nightOk ? t("cats.trial.calm") : s.nightBad ? t("cats.trial.not_calm") : "–"}</td></tr><tr><td>${t("cats.trial.r_misses")}</td><td class="n">${s.misses}</td></tr><tr><td>${t("cats.trial.r_scratches")}</td><td class="n">${s.scratches}</td></tr><tr><td>${t("cats.trial.r_haz")}</td><td class="n">${s.hazOk} / ${s.hazOk + s.hazBad}</td></tr></table></div>
+      ${sharesHtml(tt, live ? t("household.in_a_live_trial_who") : "")}
       <div class="card"><h3>${t("cats.trial.what_it_cost")}</h3>${ledgerHtml(true)}<p class="small">${t("cats.trial.illustrative_ins", { v1: tt.insured ? t("cats.trial.had_ins") : t("cats.trial.no_ins") })}</p></div>
       <div class="card"><h3>${t("cats.trial.still_want")}</h3><div class="stack"><button class="btn opt ${tt.decision === "yes" ? "sel" : ""}" data-kdec="yes">${t("cats.trial.dec_yes")}</button><button class="btn opt ${tt.decision === "no" ? "sel" : ""}" data-kdec="no">${t("cats.trial.dec_no")}</button></div>${dec}</div>
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("cats.trial.to_lessons")}</button>` : ""}<button class="btn ghost" data-act="tsetup">${t("cats.trial.again")}</button>`;
@@ -425,7 +495,13 @@ export function vCatTrial() {
       ${live ? "" : paceHtml("")}<div class="meters" id="live-meters">${metersHtml()}</div></div>
     <div class="card"><h3>${t("cats.trial.what_happened")}</h3><div class="log" id="live-log">${tt.log.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join("")}</div></div>
     <div class="card"><h3>${t("cats.trial.ledger")}</h3><div id="live-ledger">${ledgerHtml(false)}</div></div>
+    ${live ? catCoverHtml(tt.live.cover || {}) : dutyHtml()}
     <button class="btn ghost" data-act="tend">${live ? t("cats.trial.end_live") : t("cats.trial.end_early")}</button>`;
+}
+/* The quick trial: who has the kitten now (care and decisions count for them). */
+function dutyHtml() {
+  if (!shared()) return "";
+  return `<div class="card"><div class="row"><h3 class="grow">${t("trial.view.on_duty")}</h3><p class="small">${t("trial.view.tap_to_hand_over")}</p></div><div class="seg">${S.house.people.map((n, i) => `<button class="btn opt ${i === S.house.duty ? "sel" : ""}" data-duty="${i}" aria-pressed="${i === S.house.duty}">${esc(who(i))}</button>`).join("")}</div></div>`;
 }
 
 /* ---------- Timers, drag and clicks ---------- */
@@ -476,6 +552,21 @@ if (catMode) {
   registerClick((d) => d.kev != null, (d) => catChoose(+d.kev), 200);
   registerClick((d) => d.kmoment, (d) => catRespond(d.kmoment, d.knight != null ? +d.knight : 0), 80);
   registerClick((d) => d.kdec, (d) => { T().decision = d.kdec === "yes" ? "yes" : "no"; save(); render(); }, 210);
+  dutyExt.log = catLog;
+  /* The rota: on the set-up screen, or for the running live trial (a shared trial routes it through the household,
+     features/live/panel.js). */
+  onChange("[data-kcover]", (el) => {
+    const g = el.dataset.kcover, i = +el.value, tt = T();
+    if (!GROUPS.includes(g) || S.house.people[i] == null) return;
+    S.liveSetup.cover[g] = i;
+    if (catLive(tt) && tt.status === "running") {
+      tt.live.cover[g] = i;
+      const c = CAT_COVER.find((x) => x[0] === g), part = midSentence(c ? c[1] : g);
+      logLine(isYou(i) ? t("trial.live-view.you_now_cover_moments", { part }) : t("trial.live-view.now_covers_moments", { i: who(i), part }));
+      catExt.rota.forEach((f) => f());
+    }
+    save(); render(); const f = $("#" + el.id); if (f) f.focus();
+  });
   onAfterRender(() => {
     if (!S.cat) return;
     syncTimer(); liveSync();

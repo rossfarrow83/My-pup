@@ -262,6 +262,44 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     check(await p.evaluate(() => TR.S.cat.trial.status === 'done' && TR.S.cat.trial.mode === 'live'), 'the live trial can be ended');
   }
 
+  /* ---------- 10b. A household with the kitten (two people): turns, the rota and who did what ---------- */
+  {
+    const h = await mk({ save: { v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 }, house: { people: ['Ada', 'Ben'], duty: 0 } } });
+    await go(h, 'trial');
+    check(/Who will look after the kitten\?/.test(await text(h)) && await h.locator('input[data-carer="1"]').inputValue() === 'Ben', 'household: the kitten trial set-up asks who will look after the kitten');
+    await h.click('button[data-mode="quick"]'); await h.click('button[data-act="tstart"]'); await h.click('button[data-act="pause"]');
+    check(await h.locator('button[data-duty="1"]').count() === 1, 'household: the quick kitten trial shows who is on duty');
+    await h.click('button[data-duty="1"]');
+    await h.evaluate(() => { TR.S.cat.trial.m.food = 30; TR.render(); });
+    await h.click('#ktray [data-kdo="food"]');
+    const q = await h.evaluate(() => ({ by: TR.S.cat.trial.by, log: TR.S.cat.trial.log.join(' | ') }));
+    check(q.by[1] && q.by[1].acts >= 1 && !(q.by[0] && q.by[0].acts) && /Ben is now on duty/.test(q.log), 'household: care counts for whoever has the kitten (a hand-over to Ben, then Ben feeds)', q);
+    for (let i = 0; i < 6 && await h.locator('button[data-kev]').count(); i++) { await h.click('button[data-kev="0"]'); await h.click('button[data-act="kevdone"]'); }
+    await h.click('button[data-act="tend"]');
+    const done = await text(h);
+    check(/Who did what/.test(done) && /Ben/.test(done) && !/Hand-over links/.test(done), 'household: the kitten trial result says who did what (and offers no puppy hand-over links)');
+    /* The live trial: the rota, in kitten wording, then each moment is whoever covers that part of the day. */
+    await h.click('button[data-act="tsetup"]'); await h.click('button[data-mode="live"]');
+    check(await h.locator('#k-cover select[data-kcover]').count() === 4 && /morning litter check/.test(await h.locator('#k-cover').innerText()) && !/toilet trip/.test(await h.locator('#k-cover').innerText()), 'household: the live kitten trial has a rota in kitten wording (litter checks, not toilet trips)');
+    await h.selectOption('select[data-kcover="morning"]', '1');
+    await h.click('button[data-days="3"]'); await h.click('button[data-act="tstart"]');
+    const lv = await h.evaluate(() => { const L = TR.S.cat.trial.live; return { cover: L.cover, ids: L.moments.map((x) => x.id), g: L.moments.every((x) => ['morning', 'day', 'evening', 'night'].includes(x.g)) }; });
+    check(lv.cover.morning === 1 && lv.cover.day === 0 && lv.g && lv.ids.every((id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/.test(id)), 'household: the live trial keeps the rota; every moment has a part of the day and a dated id (zoomies too)', lv);
+    check(await h.evaluate(() => TR.kittenUpcoming().some((x) => /Ben’s turn/.test(x.body)) && TR.kittenUpcoming().some((x) => /Ada’s turn/.test(x.body))), 'household: the kitten reminders say whose turn it is');
+    /* Move the routine so a morning moment is open now: it is Ben's, and answering it counts for him. */
+    await h.evaluate(() => { const L = TR.S.cat.trial.live, m = L.moments.find((x) => x.st === 'due' && x.g === 'morning' && x.at > Date.now()); const shift = m.at - Date.now() + 60000; L.start -= shift; L.end -= shift; L.h0 -= shift; L.last -= shift; L.moments.forEach((x) => { x.at -= shift; }); TR.catLiveAdvance(Date.now()); TR.render(); });
+    for (let i = 0; i < 6 && await h.locator('button[data-kev]').count(); i++) { await h.click('button[data-kev="0"]'); await h.click('button[data-act="kevdone"]'); }
+    const open = await h.locator('[data-kmoment]').first().getAttribute('data-kmoment');
+    check(/Ben’s turn/.test(await h.locator('#today').innerText()), 'household: the open moment says it is Ben\'s turn');
+    await h.click(`[data-kmoment="${open}"]`);
+    const ans = await h.evaluate((id) => ({ x: TR.S.cat.trial.live.moments.find((m) => m.id === id), by: TR.S.cat.trial.by, log: TR.S.cat.trial.log[0] }), open);
+    check(ans.x.who === 1 && ans.by[1].acts >= 1 && /done by Ben/.test(ans.log), 'household: the moment counts for Ben, and the log says so', ans);
+    await h.selectOption('select[data-kcover="night"]', '1');
+    check(await h.evaluate(() => TR.S.cat.trial.live.cover.night === 1 && /Ben now covers night moments/.test(TR.S.cat.trial.log.join(' '))), 'household: the rota can change while the live trial runs');
+    check(!(await overflow(h)), 'household: the live kitten trial with a rota fits');
+    await h.context().close();
+  }
+
   /* ---------- 11. The kitten test ---------- */
   await go(p, 'test');
   check(/bank of 3\d/.test(await text(p)) && /Reading your kitten/.test(await text(p)), 'the test uses the kitten bank and reading your kitten');

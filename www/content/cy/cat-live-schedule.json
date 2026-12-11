@@ -1,7 +1,41 @@
 {
   "type": "cat-live-schedule",
   "version": 1,
-  "about": "Kitten live trial (cats flag): the wording of each moment. Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "about": "Kitten live trial (cats flag): the wording of each moment, and of the parts of the day a household member can cover (the rota). Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "cover": [
+    {
+      "id": "morning",
+      "name": "Bore",
+      "what": "Brecwast a gwirio’r hambwrdd yn y bore",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "day",
+      "name": "Yn ystod y dydd",
+      "what": "Sesiynau chwarae, cinio, gwirio’r hambwrdd yn y prynhawn a’r ymweliad cyntaf â’r milfeddyg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "evening",
+      "name": "Gyda’r nos",
+      "what": "Swper, gwirio’r hambwrdd gyda’r nos a’r gêm cyn gwely",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "name": "Nos",
+      "what": "Noson o rasio gwyllt, os daw hi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
   "items": [
     {
       "id": "breakfast",

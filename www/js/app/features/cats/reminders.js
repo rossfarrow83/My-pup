@@ -4,15 +4,16 @@
    same as the puppy trial's, and on Android they stay ordinary, inexact alarms (features/store/native.js). The
    kitten trial already has its own "Add to calendar" link, so the card leaves the calendar file out.
 
-   Live households (liveHouseholds flag) do not share a kitten trial yet: the household panel says so in kitten mode
-   (features/live/panel.js) and the trial stays on this phone. Wording: strings-kitten-live.json. */
+   With more than one person in the household, each reminder says whose turn it is (the rota). Live households
+   (liveHouseholds flag) share the kitten's live trial between phones: features/cats/share.js. */
 import { addStrings } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBoot } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { lnPlugin, liveListen, liveSchedule, remExt, reminderCardHtml, webNote, webShowNote } from "../trial/reminders.js";
 import { catMode } from "./species.js";
-import { catLive, catMomentWords } from "./trial.js";
+import { shared, who } from "../household.js";
+import { catCoverIdx, catExt, catIsMe, catLive, catMomentWords } from "./trial.js";
 
 const remDef = () => ({ native: "off", web: "off", inexact: false });
 /* The kitten's live trial (running or just finished), with its reminder settings. */
@@ -30,8 +31,9 @@ function kLive() {
 }
 const running = (tt) => !!(tt && tt.status === "running");
 function noteFor(x) {
-  const w = catMomentWords(x.k);
-  return { label: w.label, what: w.what || "", title: t("trial.reminders.text", { label: w.label }), body: t("trial.reminders.you_have_minutes", { v1: "", count: x.win }) };
+  const w = catMomentWords(x.k), i = catCoverIdx(x.g || "day");
+  const turn = shared() ? (catIsMe(i) ? t("trial.reminders.your_turn") : t("trial.reminders.s_turn", { i: who(i) })) : "";
+  return { label: w.label, what: w.what || "", title: t("trial.reminders.text", { label: w.label }), body: t("trial.reminders.you_have_minutes", { v1: turn, count: x.win }) };
 }
 /* The routine's moments still due, in time order. */
 export function kittenUpcoming() {
@@ -61,6 +63,7 @@ let lastKey = null;
 if (catMode) {
   addStrings("kitten-live");
   remExt.src = src;
+  catExt.rota.push(() => liveSchedule());
   onAfterRender(() => {
     const tt = kLive(), key = tt && running(tt) ? tt.live.id : null;
     /* The card goes under the kitten's Today panel. */

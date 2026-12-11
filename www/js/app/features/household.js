@@ -1,4 +1,4 @@
-/* The household: who looks after the puppy, and who did what. */
+/* The household: who looks after the puppy (or the kitten, features/cats/trial.js), and who did what. */
 import { t } from "../core/i18n.js";
 import { RENDER, onInput, registerAction, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -16,17 +16,20 @@ export function houseHtml() {
     <div class="stack">${P.map((n, i) => `<div class="row"><input type="text" class="grow" data-carer="${i}" value="${esc(n)}" placeholder="${i === 0 ? t("household.your_name") : t("household.their_name")}" aria-label="${t("household.name_of_carer", { v1: i + 1 })}" maxlength="20">${P.length > 1 ? `<button class="btn ghost" data-carerdel="${i}" aria-label="${t("household.remove_carer", { v1: i + 1 })}">${t("household.remove")}</button>` : ""}</div>`).join("")}</div>
     ${P.length < 4 ? `<button class="btn ghost" data-act="careradd">${t("household.add_another_person")}</button>` : ""}</div>`;
 }
-export function sharesHtml() {
-  const tt = S.trial; if (!shared()) return "";
-  const rows = S.house.people.map((n, i) => Object.assign({ name: who(i) }, tt.by[i] || { acts: 0, nights: 0, calls: 0 }));
+/* Who did what in a finished trial (tt: the puppy's by default; the kitten trial passes its own, and its own note). */
+export function sharesHtml(tt = S.trial, note) {
+  if (!shared()) return "";
+  const rows = S.house.people.map((n, i) => Object.assign({ name: who(i), acts: 0, nights: 0, calls: 0 }, (tt.by || {})[i]));
   rows.forEach((r) => { r.all = r.acts + r.nights + r.calls; });
   const total = rows.reduce((s, r) => s + r.all, 0), top = rows.slice().sort((x, y) => y.all - x.all)[0];
   const share = total ? Math.round(100 * top.all / total) : 0;
   const msg = !total ? "" : share > 100 / rows.length + 20 ? t("household.did_of_the_work_agree", { name: esc(top.name), share }) : t("household.the_work_was_shared_fairly");
-  return `<div class="card"><h3>${t("household.who_did_what")}</h3><table><tr><td></td><td class="n">${t("household.care")}</td><td class="n">${t("household.nights")}</td><td class="n">${t("household.decisions")}</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}${isLive(tt) ? t("household.in_a_live_trial_who") : t("household.hand_over_links_pass_the")}</p></div>`;
+  return `<div class="card"><h3>${t("household.who_did_what")}</h3><table><tr><td></td><td class="n">${t("household.care")}</td><td class="n">${t("household.nights")}</td><td class="n">${t("household.decisions")}</td></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.acts}</td><td class="n">${r.nights}</td><td class="n">${r.calls}</td></tr>`).join("")}</table><p class="small">${msg}${note != null ? note : isLive(tt) ? t("household.in_a_live_trial_who") : t("household.hand_over_links_pass_the")}</p></div>`;
 }
+/* Where a change of duty is written when the puppy trial is not running (the kitten trial sets this). */
+export const dutyExt = { log: null };
 registerClick((d) => d.duty != null, (d, b, e) => {
-  const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; if (S.trial.status === "running") logLine(isYou(i) ? t("household.hand_over_you_are_on_duty") : t("household.hand_over_now_on_duty", { i: who(i) })); } save(); return render();
+  const i = +d.duty; if (i !== S.house.duty && S.house.people[i] != null) { S.house.duty = i; const msg = isYou(i) ? t("household.hand_over_you_are_on_duty") : t("household.hand_over_now_on_duty", { i: who(i) }); if (S.trial.status === "running") logLine(msg); else if (dutyExt.log) dutyExt.log(msg); } save(); return render();
 }, 240);
 registerClick((d) => d.carerdel != null, (d, b, e) => {
   const H = S.house, k = +d.carerdel, C = S.liveSetup.cover; if (H.people.length > 1) { H.people.splice(k, 1); H.duty = 0; for (const g in C) C[g] = C[g] === k ? 0 : C[g] > k ? C[g] - 1 : C[g]; } save(); return render();
@@ -34,4 +37,4 @@ registerClick((d) => d.carerdel != null, (d, b, e) => {
 registerAction("careradd", (d, b, e) => {
   if (S.house.people.length < 4) S.house.people.push(""); return RENDER;
 });
-onInput("[data-carer]", (el) => { const i = +el.dataset.carer; S.house.people[i] = el.value; save(); document.querySelectorAll(`select[data-cover] option[value="${i}"]`).forEach((o) => { o.textContent = who(i); }); });
+onInput("[data-carer]", (el) => { const i = +el.dataset.carer; S.house.people[i] = el.value; save(); document.querySelectorAll(`select[data-cover] option[value="${i}"], select[data-kcover] option[value="${i}"]`).forEach((o) => { o.textContent = who(i); }); });
