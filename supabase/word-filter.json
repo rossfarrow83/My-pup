@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "The word filter for meet-up text (titles, place names and areas) and the first names shown at meet-ups. 'block' terms are refused with a message; 'review' terms are allowed but the meet-up goes into the moderators' review queue in the admin console; 'allow' terms are masked out before matching, so a dog or place word that starts with a blocked word is not caught. A term ending in * matches every word that starts with it; other terms match whole words or phrases only. Matching ignores case, turns common look-alikes into letters (0 o, 1 i, 3 e, 4 a, 5 s, 7 t, 8 b, @ a, $ s, ! i), treats punctuation as spaces and squeezes three or more repeated letters into one. Edit this file, run `node scripts/word-filter.mjs` to regenerate supabase/word-filter.sql, then run that SQL in the Supabase SQL editor. Terms are lower case, 2 to 60 characters, letters, digits, spaces and apostrophes, with an optional * at the end. This is a starting list for the named moderator to extend; abuse and slurs in German and Welsh are still to add before those languages launch.",
+  "block": {
+    "profanity": ["fuck*", "fuk", "fck", "motherfuck*", "shit", "shits", "shite", "shitty", "bullshit", "cunt*", "wank*", "twat*", "arsehole*", "asshole*", "dickhead*", "cocksucker*", "prick", "pricks", "bellend*", "piss off"],
+    "sexual": ["porn*", "nudes", "nude pics", "send pics", "blowjob*", "handjob*", "sexting", "onlyfans", "escorts", "escort service", "milf*", "dildo*", "orgy", "orgies"],
+    "hate": ["nigger*", "nigga*", "faggot*", "kike*", "spastic*", "retard*", "tranny", "trannies", "paki", "pakis", "gyppo*", "pikey*", "coon", "coons", "wog", "wogs", "raghead*", "towelhead*", "white power", "heil hitler", "sieg heil"],
+    "threats": ["kill you", "kill yourself", "kys", "i will kill", "rape*", "rapist*", "beat you up", "stab you", "shoot you"],
+    "drugs": ["cocaine", "mdma", "ketamine", "heroin", "crack pipe"]
+  },
+  "review": {
+    "dog-words": ["bitch", "bitches", "pussy", "dick", "dicks", "cock", "cocks", "bastard*", "bollocks", "sod off", "nazi*", "fag", "fags", "meth"],
+    "puppy-trade": ["for sale", "puppies for sale", "pups for sale", "puppy for sale", "selling puppies", "litter available", "litters available", "stud", "stud dog", "stud fee", "deposit", "deposits", "rehoming fee", "cash only", "bank transfer", "paypal", "xl bully", "xl bullies", "pit bull*", "pitbull*", "ear cropping", "cropped ears", "docked tail*"],
+    "meeting-alone": ["just us", "come alone", "private meet*", "my car", "back seat", "your place", "hotel room", "sleepover", "hook up", "hookup*", "booze", "pub crawl"],
+    "money": ["crypto*", "bitcoin", "investment", "earn money", "make money", "pyramid scheme"]
+  },
+  "allow": ["rapeseed*", "retardant*", "coon hound*"]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the migrations and the RLS checks on a throwaway local PostgreSQL database: the community checks, the
-# entitlement (payments) checks and the partner checks.
+# entitlement (payments) checks, the partner checks and the admin and moderation checks.
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -8,11 +8,12 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 DB=${TEST_DB:-trialrun_rls_test}
 PSQL="psql -v ON_ERROR_STOP=1 -q -X"
-# A fresh database with the shim and every migration in order (0001, 0002, 0003, 0004...).
+# A fresh database with the shim, every migration in order (0001, 0002, 0003, 0004, 0005...) and the word filter's terms.
 fresh() {
   $PSQL -d postgres -c "drop database if exists $DB" -c "create database $DB"
   $PSQL -d "$DB" -f supabase/tests/supabase-shim.sql
   for m in supabase/migrations/*.sql; do $PSQL -d "$DB" -f "$m"; done
+  $PSQL -d "$DB" -f supabase/word-filter.sql
 }
 check() { echo "=== $1"; $PSQL -d "$DB" -f "$1" 2>&1 | sed -e 's/^psql:[^ ]* NOTICE:  //' -e 's/^NOTICE:  //'; }
 fresh
@@ -20,3 +21,5 @@ check supabase/tests/rls_check.sql
 check supabase/tests/entitlements_check.sql   # reuses the test.* helpers rls_check.sql creates
 fresh                                         # the partner checks bring their own helpers and people
 check supabase/tests/partners_check.sql
+fresh                                         # the admin checks bring their own helpers and people too
+check supabase/tests/admin_check.sql
