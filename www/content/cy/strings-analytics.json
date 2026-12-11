@@ -1,0 +1,21 @@
+{
+  "analytics.ask_title": "Helpu ni i wella {brand}?",
+  "analytics.ask_intro": "Rydyn ni’n profi {brand} gyda grŵp bach. Gyda’ch caniatâd, mae’r ap yn anfon cyfrifon defnydd aton ni er mwyn i ni weld pa rannau sy’n helpu a ble mae pobl yn mynd yn sownd.",
+  "analytics.ask_sent": "Beth sy’n cael ei anfon: pa gamau, gwersi a rhannau o’r prawf rydych chi’n eu gorffen, yn eu pasio neu’n methu, faint o eiliadau mae pethau’n eu cymryd, a oes gennych chi gi bach neu gath fach yn yr ap, y wlad neu’r rhanbarth a ddewisoch chi a’ch iaith.",
+  "analytics.ask_never": "Byth yn cael ei anfon: eich enw, eich cyfeiriad e-bost, enw eich anifail, unrhyw beth rydych chi’n ei deipio, ble yn union rydych chi nac amser y dydd.",
+  "analytics.ask_id": "Mae rhif ar hap a wnaed ar y ffôn hwn yn sefyll yn eich lle. Dydy e ddim yn gysylltiedig â’ch cyfrif, ac mae’n cael ei ddileu os byddwch chi’n diffodd hyn.",
+  "analytics.ask_yes": "Iawn, anfon cyfrifon defnydd",
+  "analytics.ask_no": "Dim diolch",
+  "analytics.ask_change": "Gallwch chi newid eich meddwl unrhyw bryd yn Fi.",
+  "analytics.ask_more": "Hysbysiad preifatrwydd",
+  "analytics.me_title": "Ystadegau defnydd",
+  "analytics.me_on": "Ymlaen ers {date}. Mae’r ap yn anfon cyfrifon defnydd aton ni i helpu i wella’r cwrs.",
+  "analytics.me_off": "Wedi’i ddiffodd. Does dim byd am sut rydych chi’n defnyddio’r ap yn cael ei anfon.",
+  "analytics.me_unset": "Wedi’i ddiffodd. Dydych chi ddim wedi dewis eto, felly does dim byd yn cael ei anfon.",
+  "analytics.me_what": "Cyfrifon defnydd yw pa gamau rydych chi’n eu gorffen, yn eu pasio neu’n methu, a faint o amser mae pethau’n ei gymryd. Byth eich enw, eich e-bost, unrhyw beth rydych chi’n ei deipio na ble yn union rydych chi.",
+  "analytics.me_turn_on": "Troi ymlaen",
+  "analytics.me_turn_off": "Diffodd",
+  "analytics.me_turned_on": "Wedi’i droi ymlaen. Diolch.",
+  "analytics.me_turned_off": "Wedi’i ddiffodd. Fydd dim byd arall yn cael ei anfon.",
+  "analytics.me_turned_off_deleted": "Wedi’i ddiffodd. Fydd dim byd arall yn cael ei anfon, ac mae’r cyfrifon defnydd o’r ffôn hwn yn cael eu dileu o’n gweinydd."
+}

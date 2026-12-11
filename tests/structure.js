@@ -133,14 +133,8 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   // ends (pieces are joined), the plural forms the language needs, and the same item ids (core/content.js overlay).
   // Pages outside the app that load English wording only are not translated: the partner portal (www/partners/).
   const ENGLISH_ONLY = /^portal\./;
-  // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md).
-  // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country), and the puppy simulation (sim2, off; its wording is still changing).
-  // cy: the puppy simulation (sim2, off; its wording is still changing) and the store readiness wording.
-  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim|strings-kitten-live|strings-store|strings-live|strings-analytics)\.json$/, cy: /^(strings-sim|strings-kitten-live|strings-store|strings-live|strings-analytics)\.json$/ };
-  // cy: the puppy simulation (sim2, off; its wording is still changing).
-  // de and cy: live households (liveHouseholds, off; English until translated).
-  // de and cy: usage statistics consent (strings-analytics.json; shown only when analytics is set up; English until translated).
-  // de and cy: the kitten live trial's reminders and household note (strings-kitten-live.json; English until translated).
+  // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md). Nothing at the moment.
+  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer)\.json$/ };
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
@@ -192,6 +186,26 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
       }
     }
     check(probs.length === 0, `${loc}: every English wording key and content item is translated, with matching placeholders and plural forms (${files} files, ${keys} keys and items${later.length ? '; not translated yet: ' + later.join(', ') : ''})`, probs);
+
+    // The simulation's wording: content/<locale>/sim/<file>.json holds only the text fields (features/sim/data.js)
+    const sim = await import(require('url').pathToFileURL(path.join(ROOT, 'js/app/features/sim/data.js')).href);
+    const sprobs = []; let texts = 0;
+    const isText = (k, v) => sim.SIM_TEXT_KEYS.has(k) && typeof v === 'string' && (k !== 'value' || /\s/.test(v));
+    const walk = (a, b, k, where) => {
+      if (typeof a === 'string') { if (!isText(k, a)) return; texts++; if (typeof b !== 'string' || !b.trim()) sprobs.push(where + ' is missing'); else if ([...holes(a)].sort().join() !== [...holes(b)].sort().join()) sprobs.push(where + ' placeholders differ'); return; }
+      if (Array.isArray(a)) { const byId = a.length && a.every((x) => x && typeof x === 'object' && 'id' in x); a.forEach((x, i) => walk(x, Array.isArray(b) ? (byId ? b.find((y) => y && y.id === x.id) : b[i]) : undefined, k, where + (byId ? '>' + x.id : '[' + i + ']'))); return; }
+      if (a && typeof a === 'object') for (const kk of Object.keys(a)) if (!['about', 'note', 'sources'].includes(kk)) walk(a[kk], b && typeof b === 'object' ? b[kk] : undefined, kk, where + '.' + kk);
+    };
+    // and nothing else: no numbers or rules (they always come from the English)
+    const rules = (b, where) => { if (Array.isArray(b)) b.forEach((x, i) => rules(x, where + '[' + i + ']')); else if (b && typeof b === 'object') for (const [kk, v] of Object.entries(b)) { if (v && typeof v === 'object') rules(v, where + '.' + kk); else if (v !== null && !['id', 'type', 'about', 'status', 'reviewer', 'reviewedAt'].includes(kk) && !sim.SIM_TEXT_KEYS.has(kk)) sprobs.push(where + '.' + kk + ' is not wording'); } };
+    for (const f of sim.SIM_TEXT_FILES) {
+      const file = path.join(dir, 'sim', f + '.json');
+      if (!fs.existsSync(file)) { sprobs.push('sim/' + f + '.json is not translated'); continue; }
+      const tr = JSON.parse(fs.readFileSync(file, 'utf8'));
+      walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/sim', f + '.json'), 'utf8')), tr, '', 'sim/' + f);
+      rules(tr, 'sim/' + f);
+    }
+    check(sprobs.length === 0, `${loc}: the simulation's wording is translated (${texts} texts in content/${loc}/sim/), with matching placeholders and no numbers or rules`, sprobs);
   }
 
   /* ---------- 4. Generated files are up to date ---------- */

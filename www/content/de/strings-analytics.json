@@ -1,0 +1,21 @@
+{
+  "analytics.ask_title": "Hilfst du uns, {brand} besser zu machen?",
+  "analytics.ask_intro": "Wir testen {brand} mit einer kleinen Gruppe. Wenn du einverstanden bist, schickt uns die App Nutzungszahlen, damit wir sehen, welche Teile helfen und wo Leute hängen bleiben.",
+  "analytics.ask_sent": "Was gesendet wird: welche Schritte, Lektionen und Testteile du abschließt, bestehst oder nicht bestehst, wie lange etwas in Sekunden dauert, ob du in der App einen Welpen oder ein Kätzchen hast, das Land oder die Region, die du gewählt hast, und deine Sprache.",
+  "analytics.ask_never": "Was nie gesendet wird: dein Name, deine E-Mail-Adresse, der Name deines Tieres, alles, was du eintippst, wo genau du bist oder die Uhrzeit.",
+  "analytics.ask_id": "Statt deiner steht eine Zufallszahl, die auf diesem Handy erzeugt wird. Sie ist nicht mit deinem Konto verknüpft und wird gelöscht, wenn du das ausschaltest.",
+  "analytics.ask_yes": "Ja, Nutzungszahlen senden",
+  "analytics.ask_no": "Nein danke",
+  "analytics.ask_change": "Du kannst deine Meinung jederzeit unter „Ich“ ändern.",
+  "analytics.ask_more": "Datenschutzerklärung",
+  "analytics.me_title": "Nutzungsstatistik",
+  "analytics.me_on": "An seit {date}. Die App schickt uns Nutzungszahlen, damit wir den Kurs verbessern können.",
+  "analytics.me_off": "Aus. Es wird nichts darüber gesendet, wie du die App nutzt.",
+  "analytics.me_unset": "Aus. Du hast noch nicht gewählt, also wird nichts gesendet.",
+  "analytics.me_what": "Nutzungszahlen sind: welche Schritte du abschließt, bestehst oder nicht bestehst und wie lange etwas dauert. Nie dein Name, deine E-Mail-Adresse, was du eintippst oder wo genau du bist.",
+  "analytics.me_turn_on": "Einschalten",
+  "analytics.me_turn_off": "Ausschalten",
+  "analytics.me_turned_on": "Eingeschaltet. Danke!",
+  "analytics.me_turned_off": "Ausgeschaltet. Es wird nichts mehr gesendet.",
+  "analytics.me_turned_off_deleted": "Ausgeschaltet. Es wird nichts mehr gesendet, und die Nutzungszahlen von diesem Handy werden auf unserem Server gelöscht."
+}
