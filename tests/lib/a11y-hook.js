@@ -29,12 +29,15 @@ async function scan(p, why) {
     seen.add(sig);
     const vp = p.viewportSize();
     const view = await p.evaluate(() => (window.TR && TR.S ? TR.S.view : location.pathname.split('/').slice(-2).join('/') + location.hash)).catch(() => '');
+    /* No transitions while the width changes and back: a position in % would otherwise glide from where it was at
+       1280px for a second after the check, and the suite's own layout checks would catch it half way. */
+    await p.evaluate(() => { const st = document.createElement('style'); st.id = 'a11y-no-transition'; st.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(st); }).catch(() => {});
     try {
       for (const scheme of ['light', 'dark']) for (const width of [320, 1280]) {
         await p.emulateMedia({ colorScheme: scheme });
         if (vp) await p.setViewportSize({ width, height: vp.height });
         const r = await axe(p);
-        if (!r) continue;
+        if (!r || !/^https?:\/\/localhost[:/]/.test(r.url)) continue;   /* the click may have gone on to the stand-in */
         for (const v of r.violations) for (const n of v.nodes) {
           if (await falsePositive(p, v.id, n)) continue;
           fs.appendFileSync(OUT, JSON.stringify({ suite: SUITE, rule: v.id, impact: v.impact, target: n.target.join(' '), html: n.html.slice(0, 160), msg: (n.failureSummary || '').split('\n').slice(1, 2).join(' ').slice(0, 200), where: `${SUITE}:${view} ${scheme} ${width} (after ${why})` }) + '\n');
@@ -43,6 +46,7 @@ async function scan(p, why) {
     } finally {
       await p.emulateMedia({ colorScheme: null }).catch(() => {});
       if (vp) await p.setViewportSize(vp).catch(() => {});
+      await p.evaluate(() => { void document.body.offsetHeight; const st = document.getElementById('a11y-no-transition'); if (st) st.remove(); }).catch(() => {});
     }
   } catch (e) { /* the page went away mid-check */ } finally { busy = false; }
 }
