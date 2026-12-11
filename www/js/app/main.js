@@ -81,6 +81,12 @@ import * as trialView from "./features/trial/view.js"; M.trialView = trialView;
    lines. Keep a blank line either side of each group. See docs/ARCHITECTURE.md, "Parallel work". */
 
 /* payments */
+import * as paymentsAccess from "./features/payments/access.js"; M.paymentsAccess = paymentsAccess;
+import * as paymentsEntitlements from "./features/payments/entitlements.js"; M.paymentsEntitlements = paymentsEntitlements;
+import * as paymentsPrices from "./features/payments/prices.js"; M.paymentsPrices = paymentsPrices;
+import * as paymentsStore from "./features/payments/store.js"; M.paymentsStore = paymentsStore;
+import * as paymentsWeb from "./features/payments/web.js"; M.paymentsWeb = paymentsWeb;
+import * as paymentsPaywall from "./features/payments/paywall.js"; M.paymentsPaywall = paymentsPaywall;
 
 /* partner portal */
 
