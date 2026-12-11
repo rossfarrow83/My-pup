@@ -46,7 +46,7 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | English | Welsh | Notes |
 |---|---|---|
 | learner owner | perchennog sy’n dysgu | Literally "owner who is learning". **Confirm** against "perchennog dysgwr". |
-| L-plate | plât D | The Welsh learner plate is D for *dysgwr*; the app's metaphor carries straight over. **The drawn plate still shows "L"** (top bar, certificate, share card, kitten record): the letter is in the code, not the wording; the screen reader label already says "Plât D" (see `welsh.md`). |
+| L-plate | plât D | The Welsh learner plate is D for *dysgwr*; the app's metaphor carries straight over. The drawn plate shows **D** in Welsh (top bar, certificate, share card, kitten record): the letter is the wording key `mark.learner_letter`, and `core/mark.js` draws it. **Confirm** the D reads well at the plate's small sizes. |
 | P-plate | plât P | There is no official Welsh P-plate (P-plates are voluntary in Great Britain). We kept P so "plât D → plât P" reads as progress. **Confirm** whether P reads naturally, or whether something like "plât P (wedi pasio)" is needed once. |
 | "the road to your P-plate" | y ffordd at eich plât P | |
 | Road (tab), stop | Y Ffordd, arhosfan (fem.; pl. arosfannau) | Tabs: Y Ffordd, Ci bach, Dysgu, Fi. |
@@ -100,6 +100,10 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | email greeting | Helo {name}, / Helo, | "Annwyl" is formal letter style; **confirm** for service emails. |
 | unsubscribe, email preferences | dad-danysgrifio, dewisiadau e-bost | |
 | onions | winwns | North Wales: nionod. **Confirm** which to use, or "winwns (nionod)". |
+| key day (simulation) | diwrnod allweddol | The days of the puppy simulation that are played in full. |
+| careful carer (simulation benchmark) | gofalwr gofalus | Result lines compare the player with it: "cystal â gofalwr gofalus". |
+| What if? (simulation replay) | Beth petai? | |
+| kitchen, living room, garden, hall (simulation rooms) | cegin, lolfa, gardd, cyntedd | Lowercase in the data: they sit mid-sentence. Feminine nouns mutate after "y": "yn y gegin", "yn yr ardd". |
 
 ## Names and places
 

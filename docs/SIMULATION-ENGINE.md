@@ -152,7 +152,7 @@ The full list, with the default for every parameter, is `ACTIONS` in `actions.js
 - **Puppy log.** "Minutes since the last wee" and so on: what a real owner would know. Show it as minutes or hours, not as needs.
 - **Rooms.** `puppy.room` and `player.room` are room ids from `rooms.json`. Each room lists its doors, toilet spots and objects. The existing `puppy/room.js` scene can draw one room at a time, with the puppy in it when `puppy.room === player.room`.
 - **Cards.** When `decision` is not null, show it. In quick and key-day modes, `step()` has already stopped. Answer with `act({ type: "decide", option })`. "Phone the vet" is always one of the options on a health card, and `phoneVet` is always in `actions`.
-- **Wording.** Change lines and descriptions come from `strings-sim.json`. Labels, captions and card text are still English in the data files. The UI should not build sentences from the view's ids.
+- **Wording.** Change lines and descriptions come from `strings-sim.json`. Labels, captions and card text are in the data files, in English, with translations in `content/<locale>/sim/` laid over them when the app loads (see Wording below). The UI should not build sentences from the view's ids.
 
 ### A frame loop
 
@@ -276,7 +276,9 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 
 **Numbers.** Every UI number is in `tuning.json` item `ui` (GA): speeds, session lengths, hold and drag thresholds, undo window, lure and walk timings, the hint ladder.
 
-**Wording.** `content/en/strings-sim.json`, loaded with `addStrings("sim")`. The engine's own lines (`sim.line.*`, `sim.ledger.*`, `sim.note.*`, `sim.describe.*`, `sim.meter.*`) go through the app's `t()`; in Node the engine uses the bundled English copy (`words.js`). The UI's keys are `sim.ui.*` and `sim.reason.*`. Card titles, options and "why" texts are still in `events.json`.
+**Wording.** `content/en/strings-sim.json`, loaded with `addStrings("sim")`. The engine's own lines (`sim.line.*`, `sim.ledger.*`, `sim.note.*`, `sim.describe.*`, `sim.meter.*`) go through the app's `t()`; in Node the engine uses the bundled English copy (`words.js`). The UI's keys are `sim.ui.*` and `sim.reason.*`. Card titles, options and "why" texts are in `events.json`, and the other text people see in the data files (hazards, rooms and spots, body-language captions, bubbles, plan options, debriefs, result lines) in theirs.
+
+**Translations of the data's text.** `content/<locale>/sim/<file>.json` (for the files in `SIM_TEXT_FILES`, `features/sim/data.js`) holds only the text fields named in `SIM_TEXT_KEYS`, at the same place as in the English, with the ids they belong to. `simui/load.js` calls `loadSimText(locale)` (`simui/store.js`) before the app boots, which fetches them and calls `useSimData(localiseSimData(SIM_DATA, text))`; the engine then uses that data as its default. Numbers, ids and rules always come from the English, so a translation cannot change how the puppy behaves or a seed's outcome. A missing file or field stays English. Node (tests, bots) and the single-file build use the English. `tests/structure.js` checks each translation is complete, keeps the placeholders and holds no numbers or rules. German and Welsh are translated (draft).
 
 **Quick trial (key days and skips).** `startSimTrial({ mode: "quick" })` makes key day 1 (8 weeks). Each key day is played live from 07:00 (or finished on the plan), then the debrief, the planner, `nextKeyDay(sim, plan)` (the plan runs minute by minute to the next key day: 10, then 13 weeks) and the skip summary. After key day 3, `scoreTrial` and the result.
 
@@ -306,7 +308,7 @@ The engine is wired into the app behind the `sim2` flag (off by default, in `cor
 
 ### Making sim2 the default
 
-The change is one line: in `www/config.js`, `sim2: false` becomes `sim2: true` (and, so that builds without a config agree, the same in `DEFAULTS` in `www/js/app/core/flags.js`). Nothing else is needed: `tests/sim-default.js` runs the course, payments gates, certificate, old saves (finished, quick or live trials still running, skill levels) and the suites that do not drive the old trial screen with the flag on. Before switching, translate `strings-sim.json` (German and Welsh fall back to English until then).
+The change is one line: in `www/config.js`, `sim2: false` becomes `sim2: true` (and, so that builds without a config agree, the same in `DEFAULTS` in `www/js/app/core/flags.js`). Nothing else is needed: `tests/sim-default.js` runs the course, payments gates, certificate, old saves (finished, quick or live trials still running, skill levels) and the suites that do not drive the old trial screen with the flag on. German and Welsh are translated (draft, waiting for native-speaker review).
 
 After switching, these update with it: `tests/smoke.js`, `road.js`, `live.js`, `payments.js`, `de.js` and the first part of `live-households.js` drive the hour-by-hour trial screen and need their trial steps moved to the simulation's (or the flag set off in those tests).
 
@@ -320,8 +322,7 @@ Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the
 
 ### Still to do
 
-- **Wording still in data files.** Card text, options and "why" lines in `events.json`, labels in `rooms.json` and `bodylang.json` captions: translate them item by item in `content/<locale>/sim/`.
-- **Translations** of `strings-sim.json` (and `strings-kitten-live.json`) into German and Welsh.
+- **Native-speaker review** of the German and Welsh simulation wording (`strings-sim.json`, `strings-kitten-live.json`, `content/<locale>/sim/`); when the English changes, the structure test fails until the translations follow.
 - **The certificate's live line** ("live trial over N real days") is shown for an hour-by-hour live trial only; a simulation live trial reads as a trial.
 - **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`.
 

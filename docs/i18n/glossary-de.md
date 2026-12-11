@@ -94,6 +94,19 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 | marker word "Yes!" | „Yes!“ | [confirm] kept in English, as many German trainers do; „Top!“ or „Fein!“ are alternatives |
 | dog tax | Hundesteuer (DE); Hundeabgabe (AT, CH) | both named where it comes up |
 | organiser code of conduct | Verhaltensregeln für Organisator:innen | [confirm: legal], see below |
+| kitten, cat | Kätzchen (das, es), Katze | [confirm] „Kätzchen“ throughout the kitten course; „Kitten“ is common in German cat circles and shorter |
+| litter tray, litter, scoop | Katzenklo (Klo on small labels), Katzenstreu, Streuschaufel | |
+| scratching post, wand toy, hiding box, carrier | Kratzbaum, Katzenangel, Versteckbox, Transportbox | |
+| slow blink, tail up, ears flat, puffed tail, tail lashing | langsames Blinzeln, Schwanz hoch, Ohren angelegt, aufgeplusterter Schwanz, Schwanz schlägt | |
+| zoomies (at night) | nächtliches Toben, „eine Nacht mit wildem Toben“ | [confirm] „Zoomies“ is understood by some owners |
+| kitten farm / dealer | Katzenvermehrung, Vermehrer und Händler | as Welpenfabrik / Welpenhandel for puppies |
+| home profile (kitten record) | Wohnprofil | the puppy record's Käuferprofil is about the buyer; this one is about the home |
+| safe room | ruhiger Rückzugsraum | |
+| key day (simulation) | Schlüsseltag | the days of the simulation played in full |
+| careful carer (simulation benchmark) | umsichtige Betreuungsperson | gender-neutral; result lines say „so gut wie eine umsichtige Betreuungsperson“ |
+| What if? (simulation replay) | „Was wäre, wenn?“ | |
+| pet insurance, excess, co-payment, pre-existing condition | Tierversicherung, Selbstbeteiligung, Eigenanteil, Vorerkrankung | insurer guide; [confirm: legal] |
+| Financial Conduct Authority | Financial Conduct Authority (britische Finanzaufsicht) | UK register, named as UK |
 
 ## Austria and Switzerland
 
@@ -133,23 +146,33 @@ silently changing them:
 - Staffordshire Bull Terrier (breeds): a warning was added that it is on import bans or breed lists in Germany,
   several Länder and Canton Zurich. [confirm: legal and vet] verify per place.
 
+## Translated later (draft, like the rest)
+
+These were English at first and are now German, all `draft` for the native speaker:
+- **The kitten course** (`cat-*.json`, 17 files, and `strings-cats.json`, behind the `cats` flag). UK law, bodies
+  and figures stay labelled as UK, as in the puppy course („Zahlen aus Großbritannien“, „Das Recht
+  (Großbritannien)“, organisations named with „britische …“). Sample kitten names are German (Miso, Pünktchen,
+  Luna, Toffee, Olive, Pfeffer, Keks, Mango, Flecki, Wilma).
+- **The insurer hand-off** (`insurer.json`, `strings-insurer.json`, behind the `insurer` flag). Translated, but
+  **keep `insurer` off for German**: its partner insurers are UK only, the offer refers to the FCA register and UK
+  postcode districts, and introducing insurance in Germany, Austria or Switzerland needs its own legal check
+  (insurance mediation rules in each country). The cover types are UK product types, translated descriptively.
+- **The puppy simulation** (`strings-sim.json`, and `content/de/sim/` for the wording in the sim's data: cards,
+  options, hazards, rooms, body language, debriefs, result lines). The sim data files themselves stay English;
+  `content/de/sim/<file>.json` holds only their text fields, laid over the English when the simulation loads
+  (`features/sim/data.js`, `localiseSimData`), so a translation cannot change how the puppy behaves.
+- **Store readiness** (`strings-store.json`: the AI helper consent screen and "Report this answer"), **live
+  households** (`strings-live.json`), **usage statistics consent** (`strings-analytics.json`) and the **kitten live
+  trial** (`strings-kitten-live.json`). The two consent texts need the lawyer's German review before `aiConsent` or
+  analytics are switched on for German, because they are the record of what people agreed to.
+
 ## Left in English
 
-- **The kitten course** (`cat-*.json`, `strings-cats.json`, behind the `cats` flag) arrived on main while this
-  translation was being done and is not translated. With `cats` on, a German user would get English kitten
-  content inside the German app, and the puppy-to-kitten word swap (`features/cats/species.js`) only works on
-  English. Keep `cats` off for German until it is translated. `tests/structure.js` lists these files as not
-  translated yet.
-- **The insurer hand-off** (`insurer.json`, `strings-insurer.json`, behind the `insurer` flag): its partner
-  insurers are UK only so far, and introducing insurance in Germany, Austria or Switzerland needs its own legal
-  check (insurance mediation rules in each country). Keep `insurer` off for German.
-- **The puppy simulation** (`strings-sim.json` and `content/en/sim/`, behind the `sim2` flag): not translated
-  yet while its wording settles. With `sim2` on, a German user would get the simulation in English. Keep `sim2`
-  off for German until it is translated. `tests/structure.js` lists `strings-sim.json` as not translated yet.
-- **Store readiness** (`strings-store.json`: the AI helper consent screen and "Report this answer", behind the
-  `aiConsent` flag): not translated yet. The consent wording needs the lawyer's German review first, because it is
-  the record of what people agreed to. Keep `aiConsent` off for German until it is translated. `tests/structure.js`
-  lists `strings-store.json` as not translated yet.
+- **Kitten mode, outside the kitten course:** with a kitten, English swaps "puppy" for "kitten" in the rest of the
+  interface wording by pattern (`cats/species.js`, `kittenWords`). That does nothing to German, so screens shared
+  with the puppy course (parts of Me, the live trial, hand-over) still say „Welpe“ in kitten mode. The fix is a
+  `cats.over.<key>` entry for every key that mentions a puppy (Kätzchen is neuter: „das Kätzchen“, „es“), as for
+  Welsh. Keep `cats` off for German until then, or accept „Welpe“ there.
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
   (`strings-emails.json`) are.
 - Internal notes: every file's `about`, `prices.json` names and notes, review-tool area titles and role names.
@@ -160,6 +183,7 @@ silently changing them:
 - `www/data/local-links.json` (official registers and directories): UK and Ireland only; there are no German,
   Austrian or Swiss links yet, so Local shows the How-to-choose cards and meet-ups only.
 - `ask.short_answers` names UK and Irish sources (translated, but the sources are not German).
+- Official titles of UK laws in source lists (for example „The Microchipping of Cats (England) Regulations 2023“).
 
 ## For a German, Austrian and Swiss lawyer
 
@@ -177,6 +201,14 @@ silently changing them:
 - **Meet-up code of conduct** (`local.json`, `conduct`): the version is `CONDUCT_VERSION` in `features/circles.js`
   and must match the database; a German text may need its own version and consent record.
 - **Breed rules**: the Staffordshire Bull Terrier note, and any list dog mentioned.
+- **Insurer hand-off** (`insurer.json`, `strings-insurer.json`): the consent to share details with an insurer
+  (`insurer.consent_wording`), „Bezahlte Partnerschaft – wir erhalten eventuell eine Provision“, the line that
+  some home insurance includes liability cover (not usually true of German Hausrat or private liability policies
+  for dogs), and the statement that liability insurance is required in places such as Lower Saxony and Berlin.
+- **AI helper and usage statistics consent** (`strings-store.json`, `strings-analytics.json`): consent records.
+- **Kitten course law** (`cat-places.json`, `cat-lessons.json`, `cat-question-bank.json`): the rules for cats in
+  Lower Saxony, Bremen, Berlin, NRW, Austria and Switzerland (outdoor cats neutered, chipped, registered), translated
+  from the English draft.
 - **Partner sharing consent** (`strings-partners.json`): what a partner sees and never sees, and the wording
   recorded when someone stops sharing or leaves a group (`partners.stop_wording`, `partners.leave_wording`). A
   German record of consent may need checking under the GDPR and the Swiss FADP.
@@ -192,6 +224,8 @@ silently changing them:
 - Review packs (German text, with the reviewer each item needs): `trial-run-business/review-packs/de/`, made with
   `node scripts/content-review.mjs export --locale de --out <dir>`.
 - `review-packs/de/side-by-side/` has English and German next to each other: `ui-wording.csv` (interface wording,
-  not in the packs) and `content.csv` (content text), for the native speaker.
+  not in the packs; plural keys have a row per form) and `content.csv` (content text, including the insurer guide and
+  the simulation's text in `sim/`), for the native speaker. The packs now have 36 areas, including the simulation
+  and four kitten-course packs: 1,121 items for the native speaker (about 19 hours by the script's estimate).
 - `tests/de.js` lists any English left on a German screen; `tests/structure.js` fails if a key or item is missing,
   a placeholder differs or a plural form is missing.
