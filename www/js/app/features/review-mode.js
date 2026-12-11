@@ -88,7 +88,7 @@ const statusWord = (s) => t("review.status." + s);
 function badge(list) {
   const u = list[0], st = lowest(list.map((x) => x.item.status));
   const who = [...new Set(list.flatMap((x) => x.roles))].map((r) => ROLES[r]).join(", ");
-  return `<span class="rv rv-${st}" data-rv="${esc(list.map((x) => x.ref).join(" "))}"><span class="rv-st">${esc(statusWord(st))}</span><span class="rv-who">${esc(who)}</span>${list.some((x) => x.blocking) && st !== "approved" ? `<span class="rv-block">${esc(t("review.blocks_launch"))}</span>` : ""}<button type="button" class="rv-copy" data-rv-copy="${esc(list.map((x) => x.ref).join(" "))}" aria-label="${esc(t("review.comment_on_item", { id: u.ref }))}">${esc(t("review.comment_on_this"))}</button></span>`;
+  return `<span class="rv rv-${st}" data-rv="${esc(list.map((x) => x.ref).join(" "))}"><span class="rv-st">${esc(statusWord(st))}</span><span class="rv-who">${esc(who)}</span>${list.some((x) => x.blocking) && st !== "approved" ? `<span class="rv-block">${esc(t("review.blocks_launch"))}</span>` : ""}<button type="button" class="rv-copy" data-rv-copy="${esc(list.map((x) => x.ref).join(" "))}" aria-label="${esc(t("review.comment_on_this") + ": " + t("review.comment_on_item", { id: u.ref }))}">${esc(t("review.comment_on_this"))}</button></span>`;
 }
 function banner(view) {
   const total = ALL.length, ok = ALL.filter((u) => u.item.status === "approved").length;
