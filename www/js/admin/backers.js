@@ -119,7 +119,8 @@ export function codesCsv(created, extra, tiers, siteUrl) {
 /* ---------- The tab ---------- */
 export function createBackers({ api, render, flash, download, msg, ask }) {
   const BK = { tiers: [], data: null, search: "", credits: null, polls: null, csv: null, file: "", map: null, titles: {}, collectedOnly: true, batch: "", plan: null, created: null, extra: {}, exported: false, busy: false };
-  fetch("../data/backers.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => { BK.tiers = ((j && j.items) || []).map((x) => ({ id: x.id, price: x.price, name: x.name })); }).catch(() => {});
+  const on = !!(window.TR_CONFIG && TR_CONFIG.flags && TR_CONFIG.flags.backers === true);
+  if (on) fetch("../data/backers.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => { BK.tiers = ((j && j.items) || []).map((x) => ({ id: x.id, price: x.price, name: x.name })); }).catch(() => {});
   const tierName = (id) => (BK.tiers.find((x) => x.id === id) || {}).name || id;
   const tierOpts = (sel) => `<option value="">Skip (no code)</option>` + BK.tiers.map((x) => `<option value="${esc(x.id)}" ${x.id === sel ? "selected" : ""}>£${esc(x.price)} ${esc(x.name)}</option>`).join("");
   const fail = (r) => { flash(r.error.message, "bad"); return false; };
