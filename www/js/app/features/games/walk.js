@@ -36,7 +36,8 @@ export function walkShow() {
   document.getElementById("walk-head").textContent = t("games.walk.moment_of", { v1: clockText(), v2: w.i + 1, length: w.cues.length });
   document.getElementById("walk-dots").innerHTML = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
   document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}</p></div>` : "";
-  document.querySelectorAll("[data-call]").forEach((n) => { n.disabled = !!w.answered; });
+  /* aria-disabled, not disabled: the pressed button keeps keyboard focus while the feedback shows (walkCall ignores repeats). */
+  document.querySelectorAll("[data-call]").forEach((n) => { n.setAttribute("aria-disabled", String(!!w.answered)); });
 }
 export function walkSchedule() {
   clearTimeout(trTimer); setTrTimer(null);

@@ -4,3 +4,5 @@
 .bubble[data-say]::after { content: attr(data-say); }
 /* "Through your puppy's eyes" sits on the soft green card: a darker green keeps the small kicker at 4.5:1 (1.4.3). */
 .dcard.eyes .kicker { color: #17663F; color: color-mix(in srgb, var(--green) 78%, var(--ink)); }
+/* A button that is shown as unavailable but keeps keyboard focus (the walk game's calls while the feedback shows). */
+.btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
