@@ -647,3 +647,24 @@ test('getProfile reads only your own profile', async () => {
   const empty = load({ client: mockClient({ user: ALICE }) });
   assert.deepEqual(await empty.cloud.getProfile(), { ok: true, profile: null });
 });
+
+/* ---------- Passes (payments) ---------- */
+
+test('passes: listEntitlements reads your own rows that were not refunded', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'entitlements:select': { data: [{ pass: 'learner', source: 'stripe', granted_at: '2027-04-20T10:00:00Z', extra: 'x' }], error: null } } });
+  const { cloud } = load({ client });
+  assert.deepEqual(await cloud.listEntitlements(), { ok: true, passes: [{ pass: 'learner', source: 'stripe', granted_at: '2027-04-20T10:00:00Z' }] });
+  assert.deepEqual(copy(client.calls[0].ops), [['select', 'pass, source, granted_at'], ['is', 'revoked_at', null]]);
+  isFriendly(await load({ client: mockClient({ user: null }) }).cloud.listEntitlements(), 'signed_out');
+});
+
+test('passes: householdPass asks the database, and accessToken never leaves the module except as a result', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'rpc:household_pass_for_me': { data: true, error: null } }, auth: { getSession: async () => ({ data: { session: { user: ALICE, access_token: 'jwt-123' } }, error: null }) } });
+  const env = load({ client });
+  assert.deepEqual(await env.cloud.householdPass(), { ok: true, covered: true });
+  assert.deepEqual(await env.cloud.accessToken(), { ok: true, token: 'jwt-123' });
+  assert.equal(env.logs.length, 0, 'nothing is logged');
+  const off = load({ config: null, client: mockClient({ user: ALICE }) });
+  isFriendly(await off.cloud.householdPass(), 'disabled');
+  isFriendly(await off.cloud.accessToken(), 'disabled');
+});

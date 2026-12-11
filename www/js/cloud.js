@@ -765,6 +765,33 @@
     return { ok: true };
   }, { user: true });
 
+  /* ---------- Passes (payments; supabase/migrations/0003_entitlements.sql) ---------- */
+  // Rows in entitlements are written only by the payments Worker (Stripe and RevenueCat webhooks). People can
+  // read their own rows and nothing else.
+
+  // The caller's own passes that have not been refunded. Resolves to { ok, passes: [{ pass, source, granted_at }] }.
+  var listEntitlements = guarded(async function () {
+    var res = await client.from("entitlements").select("pass, source, granted_at").is("revoked_at", null);
+    if (res.error) return fail(classify(res.error));
+    return { ok: true, passes: (res.data || []).map(function (r) { return { pass: r.pass, source: r.source, granted_at: r.granted_at }; }) };
+  }, { user: true });
+
+  // Whether someone in one of the caller's households holds a household pass that covers them (it covers the
+  // first four members). Resolves to { ok, covered: true | false }.
+  var householdPass = guarded(async function () {
+    var res = await client.rpc("household_pass_for_me");
+    if (res.error) return fail(classify(res.error));
+    return { ok: true, covered: res.data === true };
+  }, { user: true });
+
+  // The signed-in person's access token, sent only to the payments Worker so it can attach a purchase to the
+  // account. Resolves to { ok, token }. Never stored or logged here.
+  var accessToken = guarded(async function () {
+    var got = await client.auth.getSession();
+    var session = got && got.data && got.data.session;
+    return session && session.access_token ? { ok: true, token: session.access_token } : fail("signed_out");
+  }, { user: true, network: false });
+
   /* ---------- Upload waiting progress at the right moments ---------- */
   if (enabled && typeof window.addEventListener === "function") {
     window.addEventListener("online", function () { if (pending) flushPush(); });
@@ -806,6 +833,9 @@
     blockUser: blockUser,
     hasContactDetails: hasContactDetails,
     areaKey: areaKey,
+    listEntitlements: listEntitlements,
+    householdPass: householdPass,
+    accessToken: accessToken,
     CONDUCT_VERSION: CONDUCT_VERSION,
     REPORT_REASONS: REASONS.slice()
   };
