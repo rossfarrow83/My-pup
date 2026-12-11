@@ -16,7 +16,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Owner time each action takes, for the time-and-money ledger."
@@ -36,7 +36,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Used when a command leaves a length out."
@@ -46,7 +46,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S21",
     "S22"
    ],
@@ -59,7 +59,7 @@
    "value": 60,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S21",
     "S22"
    ],
@@ -72,7 +72,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "How long an offered chew stays extra attractive."
@@ -82,7 +82,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -91,7 +91,7 @@
    "value": 0.1,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S16"
    ],
    "reviewer": "",
@@ -102,7 +102,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "When both a household item and a chewable hazard are in reach, the chance it picks the hazard."
@@ -112,7 +112,7 @@
    "value": 0.33,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Share of selfRewardingChew credited to chew|toy each minute of toy chewing."
@@ -122,7 +122,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S35",
     "S36"
    ],
@@ -135,7 +135,7 @@
    "value": 60,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -144,7 +144,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -153,7 +153,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -162,7 +162,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -171,7 +171,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -180,7 +180,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "A pat winds the puppy up like this many minutes of patting."
@@ -190,7 +190,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S61",
     "S62"
    ],
@@ -202,7 +202,7 @@
    "value": 0.05,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Long or lively night company teaches waking for company."
@@ -212,7 +212,7 @@
    "value": 0.1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -221,7 +221,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -230,7 +230,7 @@
    "value": 50,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S26"
    ],
    "reviewer": "",
@@ -241,7 +241,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S26"
    ],
    "reviewer": "",
@@ -252,7 +252,7 @@
    "value": 0.25,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S26"
    ],
    "reviewer": "",
@@ -264,7 +264,7 @@
    "value": 0.01,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -273,7 +273,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S26"
    ],
    "reviewer": "",
@@ -285,7 +285,7 @@
    "value": 14,
    "status": "draft",
    "tag": "RT",
-   "sources": [
+   "sourceIds": [
     "S28",
     "S29",
     "S32"
@@ -299,7 +299,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S34"
    ],
    "reviewer": "",
@@ -310,7 +310,7 @@
    "value": 25,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S34"
    ],
    "reviewer": "",
@@ -321,7 +321,7 @@
    "value": 0.25,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S54"
    ],
    "reviewer": "",
@@ -333,7 +333,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S54"
    ],
    "reviewer": "",
@@ -344,7 +344,7 @@
    "value": 6,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -353,7 +353,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "A behaviour just ended is less likely to restart within this time."
@@ -363,7 +363,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -376,7 +376,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Spacing for repeated emergent lines."
@@ -386,7 +386,7 @@
    "value": 0.15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -395,7 +395,7 @@
    "value": 50,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S17",
     "S18"
    ],
@@ -408,7 +408,7 @@
    "value": 0.01,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -417,7 +417,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S54"
    ],
    "reviewer": "",
@@ -429,7 +429,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -438,7 +438,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -451,7 +451,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S2"
    ],
@@ -463,7 +463,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S21",
     "S23"
    ],
@@ -475,7 +475,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Alone tolerance never drops below this share of the starting minimum."
@@ -485,7 +485,7 @@
    "value": 0.4,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -494,7 +494,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -503,7 +503,7 @@
    "value": 45,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -512,7 +512,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -521,7 +521,7 @@
    "value": 0.05,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -530,7 +530,7 @@
    "value": 0.8,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -539,7 +539,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S12",
     "S13"
    ],
@@ -551,7 +551,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -560,7 +560,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Stress before a meeting adds this share to its peak."
@@ -570,7 +570,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -579,7 +579,7 @@
    "value": 720,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S40"
    ],
    "reviewer": "",
@@ -591,7 +591,7 @@
    "value": 90,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -600,7 +600,7 @@
    "value": 120,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -609,7 +609,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -618,7 +618,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -627,7 +627,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S52"
    ],
    "reviewer": "",
@@ -642,7 +642,7 @@
    ],
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Busy household moments happen from this minute after midnight, within this many minutes."
@@ -652,7 +652,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -661,7 +661,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -670,7 +670,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -679,7 +679,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -688,7 +688,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -697,7 +697,7 @@
    "value": 0.25,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -706,7 +706,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -715,7 +715,7 @@
    "value": 0.8,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -727,7 +727,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -736,7 +736,7 @@
    "value": 8,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Change lines kept for the UI."
@@ -746,7 +746,7 @@
    "value": 5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Brief calm comfort at night counts as company for this long."

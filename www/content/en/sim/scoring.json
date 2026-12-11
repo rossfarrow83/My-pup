@@ -34,7 +34,7 @@
    ],
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -48,7 +48,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -78,7 +78,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S35",
     "S62"
@@ -92,7 +92,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "A signal with no helpful response counts as this many minutes.",
    "reviewer": "",
    "reviewedAt": ""
@@ -102,7 +102,7 @@
    "value": 5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Ratio = (carer median + floor) / (player median + floor), capped at 1.",
    "reviewer": "",
    "reviewedAt": ""
@@ -118,7 +118,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Weights for the learning part. Alone tolerance counts as its change divided by 30 minutes.",
    "reviewer": "",
    "reviewedAt": ""
@@ -128,7 +128,7 @@
    "value": 0.02,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -137,7 +137,7 @@
    "value": 0.01,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -146,7 +146,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Alone tolerance counts in the learning part as its change divided by this many minutes."
@@ -164,7 +164,7 @@
    },
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Plain lines for the trial summary (spec 9.5)."
@@ -174,7 +174,7 @@
    "value": 60,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "In the learning part, alone tolerance counts up to this many minutes. Beyond it the puppy copes with ordinary absences, and small ups and downs say nothing about the player."

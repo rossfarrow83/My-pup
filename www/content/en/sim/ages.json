@@ -8,7 +8,7 @@
    "id": "bladderAwakeMinutes",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4",
     "S2",
@@ -55,7 +55,7 @@
    "id": "nightTimeToWakingMinutes",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S5",
     "S1"
    ],
@@ -99,7 +99,7 @@
    "id": "awakeSpellMinutes",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "interp": "linear",
    "unit": "longest comfortable awake spell (sleep pressure 0 to 100)",
    "points": [
@@ -128,7 +128,7 @@
    "id": "sleepRecoveryMinutes",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "interp": "linear",
    "unit": "minutes of sleep to clear sleep pressure from 100 to 0",
    "points": [
@@ -152,7 +152,7 @@
    "id": "sleepNeedHours",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S9"
    ],
    "interp": "linear",
@@ -183,7 +183,7 @@
    "id": "mealsPerDay",
    "status": "draft",
    "tag": "RT",
-   "sources": [
+   "sourceIds": [
     "S10",
     "S11"
    ],
@@ -211,7 +211,7 @@
    "id": "socialWeight",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S12",
     "S13",
     "S14",
@@ -249,7 +249,7 @@
    "id": "fearPeriods",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S13"
    ],
    "interp": "ranges",
@@ -272,7 +272,7 @@
    "id": "teething",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S16",
     "S20"
    ],
@@ -292,7 +292,7 @@
    "id": "exerciseMinutesPerMonthOfAge",
    "status": "draft",
    "tag": "RT",
-   "sources": [
+   "sourceIds": [
     "S33",
     "S34"
    ],

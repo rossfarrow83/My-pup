@@ -9,7 +9,7 @@
    "value": 840,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "gapMinutes = this / meals per day (14 hours).",
    "reviewer": "",
    "reviewedAt": ""
@@ -19,7 +19,7 @@
    "value": 70,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Hunger reaches this one meal gap after a meal.",
    "reviewer": "",
    "reviewedAt": ""
@@ -29,7 +29,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -38,7 +38,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -47,7 +47,7 @@
    "value": 1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -56,7 +56,7 @@
    "value": 0.1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Treats over this share of the ration in a day show a note. 'Treats come from the daily ration' is RT until checked (open question 7).",
    "reviewer": "",
    "reviewedAt": ""
@@ -66,7 +66,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -75,7 +75,7 @@
    "value": 60,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S18",
     "S19"
    ],
@@ -88,7 +88,7 @@
    "value": 90,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -97,7 +97,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -106,7 +106,7 @@
    "value": 0.1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -115,7 +115,7 @@
    "value": 0.02,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -124,7 +124,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -133,7 +133,7 @@
    "value": 1.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -142,7 +142,7 @@
    "value": 1.0,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -151,7 +151,7 @@
    "value": 0.4,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -160,7 +160,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S5"
    ],
    "reviewer": "",
@@ -171,7 +171,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "holdFactor = 1 / (1 + this x holdSkill). Behaviourist to confirm whether routine should lengthen holding at all (open question 2).",
    "reviewer": "",
    "reviewedAt": ""
@@ -181,7 +181,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -190,7 +190,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1"
    ],
    "reviewer": "",
@@ -201,7 +201,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S2"
    ],
@@ -213,7 +213,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1"
    ],
    "reviewer": "",
@@ -224,7 +224,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1"
    ],
    "reviewer": "",
@@ -235,7 +235,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S2"
    ],
@@ -247,7 +247,7 @@
    "value": 45,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -256,7 +256,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -265,7 +265,7 @@
    "value": 50,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -274,7 +274,7 @@
    "value": 60,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -286,7 +286,7 @@
    "value": 80,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -298,7 +298,7 @@
    "value": 100,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -307,7 +307,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "In the garden the puppy will wee if the bladder is at least this full.",
    "reviewer": "",
    "reviewedAt": ""
@@ -317,7 +317,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -326,7 +326,7 @@
    "value": 30,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "If an accident is interrupted in the same minute, this much is left to finish outside.",
    "reviewer": "",
    "reviewedAt": ""
@@ -336,7 +336,7 @@
    "value": 0.03,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S41b"
    ],
    "reviewer": "",
@@ -347,7 +347,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Minutes from 80 (circling, squatting signals) to 100 for the bowel.",
    "reviewer": "",
    "reviewedAt": ""
@@ -357,7 +357,7 @@
    "value": 50,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S41c"
    ],
    "note": "'Most puppies poo after feeding' is sourced (S41c); the size and lag are not.",
@@ -369,7 +369,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -378,7 +378,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -387,7 +387,7 @@
    "value": 80,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S40"
    ],
    "reviewer": "",
@@ -398,7 +398,7 @@
    "value": 5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -407,7 +407,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -416,7 +416,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -425,7 +425,7 @@
    "value": 1.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -434,7 +434,7 @@
    "value": 1.25,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Visitors and noise.",
    "reviewer": "",
    "reviewedAt": ""
@@ -444,7 +444,7 @@
    "value": 1.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -453,7 +453,7 @@
    "value": 1200,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "20:00.",
    "reviewer": "",
    "reviewedAt": ""
@@ -463,7 +463,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Lying still on the mat halves the rise.",
    "reviewer": "",
    "reviewedAt": ""
@@ -473,7 +473,7 @@
    "value": 70,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -482,7 +482,7 @@
    "value": 85,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17",
     "S18",
     "S19"
@@ -496,7 +496,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -505,7 +505,7 @@
    "value": 120,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -514,7 +514,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -523,7 +523,7 @@
    "value": 9,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S27"
    ],
    "note": "Linked to fewer separation-related behaviours at 6 months. Correlational: worded as 'linked to'.",
@@ -535,7 +535,7 @@
    "value": 1.0,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -544,7 +544,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -553,7 +553,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -562,7 +562,7 @@
    "value": 1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -571,7 +571,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -580,7 +580,7 @@
    "value": 4,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -589,7 +589,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -598,7 +598,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -607,7 +607,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -616,7 +616,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -625,7 +625,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -634,7 +634,7 @@
    "value": 2.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -643,7 +643,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -652,7 +652,7 @@
    "value": 5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -661,7 +661,7 @@
    "value": 4,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -670,7 +670,7 @@
    "value": 25,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -679,7 +679,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -688,7 +688,7 @@
    "value": 3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -697,7 +697,7 @@
    "value": 2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -706,7 +706,7 @@
    "value": 70,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -715,7 +715,7 @@
    "value": 15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -724,7 +724,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -733,7 +733,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -742,7 +742,7 @@
    "value": 0.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -751,7 +751,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S16"
    ],
    "reviewer": "",
@@ -762,7 +762,7 @@
    "value": 1.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S16"
    ],
    "reviewer": "",
@@ -773,7 +773,7 @@
    "value": 1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -782,7 +782,7 @@
    "value": 0.05,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -791,7 +791,7 @@
    "value": 1380,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "23:00, matching the live trial's default quiet hours.",
    "reviewer": "",
    "reviewedAt": ""
@@ -801,7 +801,7 @@
    "value": 420,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "07:00.",
    "reviewer": "",
    "reviewedAt": ""
@@ -811,7 +811,7 @@
    "value": 0.003,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S4"
    ],
    "note": "Multiplied by the learned 'night waking for company' habit.",
@@ -823,7 +823,7 @@
    "value": 1.5,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S62"
    ],
    "reviewer": "",
@@ -834,7 +834,7 @@
    "value": 20,
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S61",
     "S62",
     "S26"
@@ -847,7 +847,7 @@
    "value": 80,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "note": "Used by the welfare score.",
    "reviewer": "",
    "reviewedAt": ""
@@ -857,7 +857,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -866,7 +866,7 @@
    "value": 50,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -875,7 +875,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -884,7 +884,7 @@
    "value": 30.4,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Average days in a month, for 'per month of age' guides."
@@ -894,7 +894,7 @@
    "value": 70,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Above this, hunger rises more slowly (the puppy is hungry, not starving)."
@@ -904,7 +904,7 @@
    "value": 0.2,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -913,7 +913,7 @@
    "value": 0.1,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Overnight a puppy's hunger rises slowly; it is hungry at breakfast (S10)."
@@ -923,7 +923,7 @@
    "value": 60,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -932,7 +932,7 @@
    "value": 0.3,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Crying with you nearby is less distressing than alone (S61, S62)."
@@ -942,7 +942,7 @@
    "value": 40,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -951,7 +951,7 @@
    "value": 5,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -960,7 +960,7 @@
    "value": 90,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -969,7 +969,7 @@
    "value": 0.15,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Each night at the same place, sleeping apart from you is a little less upsetting (S61, S63)."
@@ -979,7 +979,7 @@
    "value": 0.8,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -988,7 +988,7 @@
    "value": 10,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": "",
    "note": "Taken out on purpose, a puppy usually manages a small wee from this bladder level (S1, S2)."

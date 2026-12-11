@@ -7,7 +7,7 @@
   "id": "selection",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "inertia": 0.1,
   "cooldownPenalty": 0.15,
   "burstAppliesTo": [
@@ -26,7 +26,7 @@
    "label": "asleep",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S9"
    ],
    "pose": "lieAsleep",
@@ -105,7 +105,7 @@
    "label": "lying down, resting",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "down",
    "minMinutes": 5,
    "terms": [
@@ -150,7 +150,7 @@
    "label": "going to the toilet",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -183,7 +183,7 @@
    "label": "waiting by the garden door",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -216,7 +216,7 @@
    "label": "trotting out into the garden",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "trot",
    "minMinutes": 1,
    "requires": [
@@ -244,7 +244,7 @@
    "label": "sniffing and circling",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -268,7 +268,7 @@
    "label": "eating",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "eat",
    "minMinutes": 3,
    "requires": [
@@ -294,7 +294,7 @@
    "label": "drinking",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "eat",
    "minMinutes": 1,
    "requires": [
@@ -326,7 +326,7 @@
    "label": "sniffing about for food",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "sniff",
    "minMinutes": 2,
    "startIf": [
@@ -364,7 +364,7 @@
    "label": "chewing",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S16",
     "S17"
    ],
@@ -410,7 +410,7 @@
    "label": "mouthing hands and sleeves",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17",
     "S18",
     "S19"
@@ -474,7 +474,7 @@
    "label": "exploring and sniffing",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "sniff",
    "minMinutes": 2,
    "terms": [
@@ -505,7 +505,7 @@
    "label": "playing with a toy",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "play",
    "minMinutes": 2,
    "requires": [
@@ -541,7 +541,7 @@
    "label": "play bowing at you",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "pose": "bow",
@@ -574,7 +574,7 @@
    "label": "following you",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "walk",
    "minMinutes": 1,
    "requires": [
@@ -605,7 +605,7 @@
    "label": "pawing at you for attention",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "paw",
    "minMinutes": 1,
    "requires": [
@@ -638,7 +638,7 @@
    "label": "crying",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S21",
     "S62"
    ],
@@ -673,7 +673,7 @@
    "label": "racing about with the zoomies",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17"
    ],
    "pose": "run",
@@ -713,7 +713,7 @@
    "label": "hiding",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35",
     "S39"
    ],
@@ -748,7 +748,7 @@
    "label": "freezing",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "pose": "stiff",
@@ -781,7 +781,7 @@
    "label": "greeting",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "wiggle",
    "minMinutes": 2,
    "requires": [
@@ -813,7 +813,7 @@
    "label": "playing with you",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "play",
    "forced": true,
    "effects": {
@@ -830,7 +830,7 @@
    "label": "training with you",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "sit",
    "forced": true,
    "effects": {
@@ -845,7 +845,7 @@
    "label": "being carried",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "carried",
    "forced": true,
    "reviewer": "",
@@ -856,7 +856,7 @@
    "label": "out on a walk",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S33"
    ],
    "pose": "walk",
@@ -874,7 +874,7 @@
    "label": "out with you",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "pose": "carried",
    "forced": true,
    "reviewer": "",

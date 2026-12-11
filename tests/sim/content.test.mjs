@@ -50,9 +50,9 @@ test("every number is tagged S, RT or GA, and S and RT items cite sources that e
       if (!("tag" in o)) return;
       tagged++;
       assert.ok(["S", "RT", "GA"].includes(o.tag), `${name}${p} tag ${o.tag}`);
-      assert.ok(Array.isArray(o.sources), `${name}${p} sources`);
-      for (const id of o.sources) { assert.ok(sources.has(id), `${name}${p} cites unknown source ${id}`); cited++; }
-      if (o.tag === "S" || o.tag === "RT") assert.ok(o.sources.length > 0, `${name}${p} (${o.id}) is ${o.tag} but cites nothing`);
+      assert.ok(Array.isArray(o.sourceIds), `${name}${p} sourceIds`);
+      for (const id of o.sourceIds) { assert.ok(sources.has(id), `${name}${p} cites unknown source ${id}`); cited++; }
+      if (o.tag === "S" || o.tag === "RT") assert.ok(o.sourceIds.length > 0, `${name}${p} (${o.id}) is ${o.tag} but cites nothing`);
     });
     /* Every top-level item that carries a value or curve is tagged. */
     for (const it of f.items) if ("value" in it || "points" in it || "ranges" in it) assert.ok(it.tag, `${name}: ${it.id} has a number but no tag`);
@@ -69,7 +69,7 @@ test("ages.json carries the spec's curves with S/RT/GA tags", () => {
 
 test("breeds-traits.json maps only energy and size", () => {
   for (const b of raw["breeds-traits"].items) {
-    const keys = Object.keys(b).filter((k) => !["id", "label", "status", "reviewer", "reviewedAt", "tag", "sources", "note"].includes(k));
+    const keys = Object.keys(b).filter((k) => !["id", "label", "status", "reviewer", "reviewedAt", "tag", "sourceIds", "note"].includes(k));
     assert.deepEqual(keys.sort(), ["energyPrior", "size"], b.id);
   }
 });

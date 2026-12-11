@@ -9,7 +9,7 @@
   "value": 0.04,
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "reviewer": "",
   "reviewedAt": ""
  },
@@ -28,7 +28,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46",
     "S47"
@@ -50,7 +50,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46"
    ],
@@ -71,7 +71,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46"
    ],
@@ -93,7 +93,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46"
    ],
@@ -115,7 +115,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S48",
     "S49"
    ],
@@ -136,7 +136,7 @@
    "triage": "chewedCable",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50",
     "S51"
    ],
@@ -157,7 +157,7 @@
    "triage": "swallowedSomething",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S52",
     "S53"
    ],
@@ -180,7 +180,7 @@
    "triage": "swallowedSomething",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S52"
    ],
    "reviewer": "",
@@ -200,7 +200,7 @@
    "triage": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50"
    ],
    "reviewer": "",
@@ -220,7 +220,7 @@
    "triage": null,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -238,7 +238,7 @@
    "triage": "swallowedSomething",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S53"
    ],
    "reviewer": "",
@@ -258,7 +258,7 @@
    "triage": null,
    "status": "draft",
    "tag": "RT",
-   "sources": [
+   "sourceIds": [
     "S50",
     "S51"
    ],
@@ -273,7 +273,7 @@
    "why": "Water should always be down.",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -283,7 +283,7 @@
    "why": "A safe chew of the right size is fine.",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S53"
    ],
    "reviewer": "",
@@ -295,7 +295,7 @@
    "why": "Its bed is meant to be there.",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -305,7 +305,7 @@
    "why": "Closed away and safe.",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   }

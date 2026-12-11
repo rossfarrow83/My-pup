@@ -7,7 +7,7 @@
   "id": "weatherByMonth",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "note": "Chance of each kind of day. 'warm' days raise thirst.",
   "months": {
    "1": {
@@ -90,7 +90,7 @@
   "id": "tripFailChance",
   "status": "draft",
   "tag": "GA",
-  "sources": [
+  "sourceIds": [
    "S6"
   ],
   "badWeatherAlone": 0.4,
@@ -105,7 +105,7 @@
   "id": "trip",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "minutes": 5,
   "playerMinutes": 5,
   "reviewer": "",
@@ -116,7 +116,7 @@
   "category": "delivery",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "maxPerDay": 2,
   "chance": 0.4,
   "fromMinute": 540,
@@ -130,7 +130,7 @@
   "id": "household",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "busySpikesPerDay": 3,
   "busyArousal": 12,
   "busyNapInterruptChance": 0.5,
@@ -143,7 +143,7 @@
    "id": "calm",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S13"
    ],
    "arousal": 8,
@@ -157,7 +157,7 @@
    "id": "excited",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "arousal": 20,
    "rewardsJumping": true,
    "forced": false,
@@ -169,7 +169,7 @@
    "id": "pickUp",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S13"
    ],
    "arousal": 15,
@@ -183,7 +183,7 @@
    "id": "ignores",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "arousal": 5,
    "rewardsJumping": false,
    "forced": false,
@@ -196,7 +196,7 @@
   "id": "child",
   "status": "draft",
   "tag": "S",
-  "sources": [
+  "sourceIds": [
    "S35",
    "S13"
   ],
@@ -212,7 +212,7 @@
   "id": "vetVisit",
   "status": "draft",
   "tag": "S",
-  "sources": [
+  "sourceIds": [
    "S13",
    "S67"
   ],
@@ -225,7 +225,7 @@
   "id": "walk",
   "status": "draft",
   "tag": "RT",
-  "sources": [
+  "sourceIds": [
    "S33",
    "S34"
   ],
@@ -243,7 +243,7 @@
    "category": "appliances",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S57"
    ],
    "perDay": 1,
@@ -263,7 +263,7 @@
    "category": "appliances",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S57"
    ],
    "perDay": 1,
@@ -283,7 +283,7 @@
    "category": "traffic",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S57"
    ],
    "perDay": 2,

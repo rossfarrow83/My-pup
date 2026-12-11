@@ -7,7 +7,7 @@
   "id": "director",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "minCardGapMinutes": 20,
   "quietAfterHardMinutes": 60,
   "maxDelayMinutes": 120,
@@ -19,7 +19,7 @@
   "id": "phoneVet",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "notNeededMinutes": 5,
   "notNeededText": "The vet nurse says there is nothing to worry about this time, and that you were right to check. Phoning when you are unsure is always the right thing to do.",
   "neededText": "The vet team listened and told you what to do. Ask your vet whenever you are unsure.",
@@ -33,7 +33,7 @@
    "id": "tummyUpset",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S40",
     "S41",
     "S42"
@@ -56,7 +56,7 @@
    "id": "ingested",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46",
     "S47",
@@ -83,7 +83,7 @@
    "id": "swallowedToy",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S52",
     "S53"
    ],
@@ -107,7 +107,7 @@
    "id": "cableChew",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50",
     "S51"
    ],
@@ -130,7 +130,7 @@
    "id": "carSick",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S65"
    ],
    "durationMinutes": 120,
@@ -147,7 +147,7 @@
    "id": "parvo",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S43",
     "S44"
    ],
@@ -177,7 +177,7 @@
    "id": "nightWaking",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S62",
     "S4",
     "S5"
@@ -192,7 +192,7 @@
    "id": "cableNearMiss",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50",
     "S51"
    ],
@@ -287,7 +287,7 @@
    "id": "tummyUpsetMild",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S40",
     "S41",
     "S42"
@@ -397,7 +397,7 @@
    "id": "tummyUpsetCheck",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S41",
     "S42"
    ],
@@ -461,7 +461,7 @@
    "id": "ateSomethingToxic",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46",
     "S47",
@@ -526,7 +526,7 @@
    "id": "ateSomethingToxicLater",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S45",
     "S46"
    ],
@@ -588,7 +588,7 @@
    "id": "swallowedSomething",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S52",
     "S53"
    ],
@@ -650,7 +650,7 @@
    "id": "swallowedSomethingLater",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S52"
    ],
    "hard": true,
@@ -711,7 +711,7 @@
    "id": "chewedCable",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50"
    ],
    "hard": true,
@@ -772,7 +772,7 @@
    "id": "carSickOnce",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S65"
    ],
    "hard": false,
@@ -858,7 +858,7 @@
    "id": "parvoOwn",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S43",
     "S44"
    ],
@@ -922,7 +922,7 @@
    "id": "accident",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S2"
    ],
    "text": "Accident on {spot}.",
@@ -935,7 +935,7 @@
    "id": "accidentHidden",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S2"
    ],
    "text": "You find a puddle behind the sofa.",
@@ -948,7 +948,7 @@
    "id": "accidentTummy",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S40"
    ],
    "text": "An accident, while its tummy is upset. That's not its fault.",
@@ -961,7 +961,7 @@
    "id": "weeOutside",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S2"
    ],
@@ -975,7 +975,7 @@
    "id": "pooOutside",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S41c"
    ],
    "text": "Poo in the garden.",
@@ -988,7 +988,7 @@
    "id": "tripNoWee",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S6"
    ],
    "text": "Back in without a wee.",
@@ -1001,7 +1001,7 @@
    "id": "chewedItem",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S16"
    ],
    "text": "The puppy chewed {item}.",
@@ -1014,7 +1014,7 @@
    "id": "cryingBehindGate",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S21",
     "S22"
    ],
@@ -1028,7 +1028,7 @@
    "id": "zoomies",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17"
    ],
    "text": "Zoomies!",
@@ -1041,7 +1041,7 @@
    "id": "hardMouthing",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17",
     "S18",
     "S19"
@@ -1056,7 +1056,7 @@
    "id": "binRaid",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "text": "Head in the bin.",
    "debrief": "Management beats training: keep the bin closed.",
    "lesson": "L3-puppy-proofing",
@@ -1067,7 +1067,7 @@
    "id": "hazardFound",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S50",
     "S52"
    ],
@@ -1081,7 +1081,7 @@
    "id": "jumpingAtVisitors",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "text": "Jumping up at the visitor.",
    "debrief": "Each time jumping gets attention, it gets more likely. Brief visitors to wait for four paws on the floor.",
    "lesson": "L8-greeting",
@@ -1092,7 +1092,7 @@
    "id": "nightWaking",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S5",
     "S62"
    ],
@@ -1106,7 +1106,7 @@
    "id": "hidesFromPerson",
    "status": "draft",
    "tag": "GA",
-   "sources": [
+   "sourceIds": [
     "S54"
    ],
    "text": "It keeps its distance from you.",
@@ -1119,7 +1119,7 @@
    "id": "ladderSignal",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "text": "Did you see that? {signal}",
@@ -1134,7 +1134,7 @@
    "id": "comingHome",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S61",
     "S63",
     "S66"
@@ -1230,7 +1230,7 @@
    "id": "insurance",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "when": {
     "trialDay": 1,
     "minuteFrom": 600,
@@ -1297,7 +1297,7 @@
    "id": "firstVet",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S28",
     "S29",
     "S30",
@@ -1405,7 +1405,7 @@
    "id": "firstNight",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S61",
     "S62",
     "S63",
@@ -1485,7 +1485,7 @@
    "id": "foodChange",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S40",
     "S41",
     "S42"
@@ -1569,7 +1569,7 @@
     "id": "tummyUpsetChances",
     "status": "draft",
     "tag": "GA",
-    "sources": [],
+    "sourceIds": [],
     "gradual": 0.1,
     "abrupt": 0.6,
     "reviewer": "",
@@ -1582,7 +1582,7 @@
    "id": "secondVaccine",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S28",
     "S29",
     "S30",
@@ -1659,7 +1659,7 @@
    "id": "visitorsAndChild",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S12",
     "S13",
     "S35"
@@ -1731,7 +1731,7 @@
    "id": "fearPeriod",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S13"
    ],
    "when": {
@@ -1805,7 +1805,7 @@
    "id": "firstWalk",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S33",
     "S34",
     "S31"
@@ -1882,7 +1882,7 @@
    "id": "carJourney",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S64",
     "S65",
     "S66"
@@ -1961,7 +1961,7 @@
    "id": "parvoDrill",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S43",
     "S44"
    ],
@@ -2014,7 +2014,7 @@
    "id": "teethingWeek",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S16",
     "S20"
    ],

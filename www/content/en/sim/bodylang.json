@@ -7,7 +7,7 @@
   "id": "tailWag",
   "status": "draft",
   "tag": "S",
-  "sources": [
+  "sourceIds": [
    "S37",
    "S38"
   ],
@@ -23,7 +23,7 @@
    "rung": 1,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 30,
@@ -40,7 +40,7 @@
    "rung": 2,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 38,
@@ -55,7 +55,7 @@
    "rung": 3,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 46,
@@ -70,7 +70,7 @@
    "rung": 4,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 54,
@@ -86,7 +86,7 @@
    "rung": 5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 62,
@@ -101,7 +101,7 @@
    "rung": 6,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 70,
@@ -116,7 +116,7 @@
    "rung": 7,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 78,
@@ -131,7 +131,7 @@
    "rung": 8,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 86,
@@ -146,7 +146,7 @@
    "rung": 9,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "discomfortAt": 94,
@@ -162,7 +162,7 @@
   "id": "ladderRules",
   "status": "draft",
   "tag": "GA",
-  "sources": [
+  "sourceIds": [
    "S35"
   ],
   "sensitivityShift": 10,
@@ -179,7 +179,7 @@
    "durationSec": 1.2,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -191,7 +191,7 @@
    "durationSec": 0.4,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -203,7 +203,7 @@
    "durationSec": 0.6,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -215,7 +215,7 @@
    "durationSec": 1.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -227,7 +227,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -239,7 +239,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -251,7 +251,7 @@
    "durationSec": 1.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -263,7 +263,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -275,7 +275,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -287,7 +287,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -299,7 +299,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -311,7 +311,7 @@
    "durationSec": 0.3,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "reviewer": "",
@@ -323,7 +323,7 @@
    "durationSec": 1.2,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S9"
    ],
    "reviewer": "",
@@ -335,7 +335,7 @@
    "durationSec": 1.0,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -345,7 +345,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -358,7 +358,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -371,7 +371,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -384,7 +384,7 @@
    "durationSec": 3.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -397,7 +397,7 @@
    "durationSec": 1.0,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -407,7 +407,7 @@
    "durationSec": 3.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S62"
    ],
    "reviewer": "",
@@ -419,7 +419,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "reviewer": "",
@@ -431,7 +431,7 @@
    "durationSec": 1.5,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "reviewer": "",
@@ -443,7 +443,7 @@
    "durationSec": 2.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17",
     "S18"
    ],
@@ -456,7 +456,7 @@
    "durationSec": 1.0,
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -466,7 +466,7 @@
    "durationSec": 3.0,
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S41"
    ],
    "reviewer": "",
@@ -477,7 +477,7 @@
   "id": "valence",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "stressWeight": 1.0,
   "comfortWeight": 0.5,
   "socialWeight": 0.2,
@@ -489,7 +489,7 @@
    "id": "full",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "meters": true,
    "bubbles": "all",
    "captions": true,
@@ -500,7 +500,7 @@
    "id": "hints",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "meters": false,
    "bubbles": "urgent",
    "captions": false,
@@ -511,7 +511,7 @@
    "id": "off",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "meters": false,
    "bubbles": "none",
    "captions": false,
@@ -523,7 +523,7 @@
   "id": "meterBands",
   "status": "draft",
   "tag": "GA",
-  "sources": [],
+  "sourceIds": [],
   "low": 30,
   "medium": 60,
   "high": 80,
@@ -536,7 +536,7 @@
    "text": "Toilet!",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -545,7 +545,7 @@
    "text": "Tired",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -554,7 +554,7 @@
    "text": "Too much!",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -563,7 +563,7 @@
    "text": "Hungry",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -572,7 +572,7 @@
    "text": "Where are you?",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   },
@@ -581,7 +581,7 @@
    "text": "Bored",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "reviewer": "",
    "reviewedAt": ""
   }
@@ -591,7 +591,7 @@
    "id": "lieAsleep",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "closed",
@@ -606,7 +606,7 @@
    "id": "down",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "layers": {
@@ -623,7 +623,7 @@
    "id": "squat",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S1",
     "S4"
    ],
@@ -641,7 +641,7 @@
    "id": "stand",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",
@@ -656,7 +656,7 @@
    "id": "trot",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "forward",
     "eyes": "soft",
@@ -671,7 +671,7 @@
    "id": "sniff",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",
@@ -686,7 +686,7 @@
    "id": "eat",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",
@@ -701,7 +701,7 @@
    "id": "lieChew",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",
@@ -716,7 +716,7 @@
    "id": "playBite",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17"
    ],
    "layers": {
@@ -733,7 +733,7 @@
    "id": "play",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "layers": {
@@ -750,7 +750,7 @@
    "id": "bow",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "layers": {
@@ -767,7 +767,7 @@
    "id": "walk",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",
@@ -782,7 +782,7 @@
    "id": "paw",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "forward",
     "eyes": "soft",
@@ -797,7 +797,7 @@
    "id": "jumpUp",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "forward",
     "eyes": "wide",
@@ -812,7 +812,7 @@
    "id": "sitWhine",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S62"
    ],
    "layers": {
@@ -829,7 +829,7 @@
    "id": "run",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S17"
    ],
    "layers": {
@@ -846,7 +846,7 @@
    "id": "crouch",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "layers": {
@@ -863,7 +863,7 @@
    "id": "stiff",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S35"
    ],
    "layers": {
@@ -880,7 +880,7 @@
    "id": "wiggle",
    "status": "draft",
    "tag": "S",
-   "sources": [
+   "sourceIds": [
     "S37"
    ],
    "layers": {
@@ -897,7 +897,7 @@
    "id": "sit",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "forward",
     "eyes": "soft",
@@ -912,7 +912,7 @@
    "id": "carried",
    "status": "draft",
    "tag": "GA",
-   "sources": [],
+   "sourceIds": [],
    "layers": {
     "ears": "neutral",
     "eyes": "soft",

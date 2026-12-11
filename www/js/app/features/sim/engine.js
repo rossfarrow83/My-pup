@@ -293,7 +293,7 @@ export class Sim {
     if (!def) return;
     const text = String(def.text).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
     this.line(text);
-    this.emit("event", { id, text, debrief: def.debrief, lesson: def.lesson, sources: def.sources, vars });
+    this.emit("event", { id, text, debrief: def.debrief, lesson: def.lesson, sourceIds: def.sourceIds, vars });
   }
   hazardFound(h) { hazardFound(this, h); }
   startActivity(a) {

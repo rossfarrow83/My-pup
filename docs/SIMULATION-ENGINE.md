@@ -204,7 +204,7 @@ Spec 3.12. The same model on the real clock, at the puppy's real age.
 Every file is `{ type: "sim-<name>", version, about, items: [...] }`, following `docs/ARCHITECTURE.md`:
 
 - every item, and every nested object with an `id`, has `status: "draft"`, `reviewer: ""` and `reviewedAt: ""`;
-- every number has `tag` (`S`, `RT` or `GA`) and `sources` (ids in `sources.json`);
+- every number has `tag` (`S`, `RT` or `GA`) and `sourceIds` (ids in `sources.json`). The field is not called `sources`, because in the app's content convention (`docs/content-review.md`) `sources` is a list of `{ title, url }` that CI checks for https links. The links themselves are in `sources.json`, one item per source;
 - `note` explains game assumptions in plain English.
 
 `tests/sim/content.test.mjs` checks all of this. `tests/structure.js` passes on the content as well.
@@ -259,8 +259,14 @@ The engine is behind a new flag and replaces the hour-by-hour trial only when th
    - The engine can load its data itself, with `loadSimData()` or the bundled copy.
    - To use the app's per-locale fallback instead, register `onContent("sim/<name>", ...)` for each name in `DATA_FILES` and pass the collected object to `createSim({ data })`. `core/content.js` fetches `content/<locale>/sim/<name>.json` unchanged.
    - `scripts/build-single.mjs` only inlines `content/en/*.json` (not subfolders). In the single file, rely on the bundled `defaults.generated.js`, which esbuild includes. It adds about 145 KB unminified.
-4. **Offline list.** Run `npm run sw`. `tests/structure.js` currently fails, as expected, because the new files are not yet in `sw.js` and the sim modules are not yet imported from `main.js`. Steps 2 and 4 fix both.
-5. **What it replaces.** Each existing piece keeps working while the flag is off.
+4. **Content review.** `scripts/content-review.mjs` and `tests/structure.js` read only the top level of `content/en/`, so the sim files are not in the review packs yet. When they are, add the `sim/` files to `features/review-plan.js`:
+   - `ages`, `needs`, `learning`, `behaviours`, `bodylang`, `events` and `hazards` go to a vet and a behaviourist, and block launch;
+   - `rooms`, `world` and `schedule` labels go to a native speaker;
+   - `tuning`, `scoring` and `difficulty` are game settings, like `prices.json`.
+
+   `sources.json` items already have `title` and `url`, and every item's `seen` is `false` until someone opens the page.
+5. **Offline list.** Run `npm run sw`. `tests/structure.js` currently fails, as expected, because the new files are not yet in `sw.js` and the sim modules are not yet imported from `main.js`. Steps 2 and 5 fix both.
+6. **What it replaces.** Each existing piece keeps working while the flag is off.
 
    | Existing code | Replaced by, when `sim2` is on |
    |---|---|
@@ -274,19 +280,19 @@ The engine is behind a new flag and replaces the hour-by-hour trial only when th
    | `features/progress.js` `bestFromTrial`, `features/skills.js` trial evidence | Use the spec 9.2 evidence from `scoreTrial()` and the day records, for example an outdoor preference at least the carer's, or meals on time on one key day. Add new skill sources with `registerSkillSource`. Keep the old `S.best` fields filled from the sim totals (accidents, toilet trips, meals) so existing badges still work |
    | `features/certificate.js` trial lines | `scoreTrial().lines` (plain sentences from `scoring.json` `lines`) |
 
-6. **Saves** (`core/state.js`, under the existing `trialrun.v1` key):
+7. **Saves** (`core/state.js`, under the existing `trialrun.v1` key):
    - Add `sim: null` at the end of `DEF()`. A running sim trial is stored as `S.sim = { save: sim.serialize(), plan, keyDay, snapshots: [...] }`, with up to three rolling snapshots (spec 8.6).
    - In `migrate()`, keep `S.sim` only if `S.sim.save.format === "trialrun-sim"`, and run `migrateSimState` inside a `try`. On failure, set `S.sim = null` and leave `S.trial` untouched, so the old trial still works.
    - Old quick trials in `S.trial` stay as they are. A trial that was running when the flag was turned on finishes in the old engine. New trials use the sim.
    - `S.trial.status` and `S.road.trialDone` keep their meaning, so the Road and badges do not change.
-7. **Payments gates.** In `content/en/access.json`, `trial` (the quick trial) is free and `live` needs a pass. The sim quick trial should use the same `trial` gate, and sim live mode should use `live`. No new gate is needed.
-8. **Pause and resume.** Save `sim.serialize()` every simulated minute and on `visibilitychange` and `pagehide`. Quick and key-day modes pause on cards and when leaving the app. Live mode never pauses.
-9. **Telemetry.** Pass the objects from `sessionStart`, `sceneSummary`, `accidentEvents`, `decisionEvents` and `vetCallEvents` to the existing `track()` when telemetry is on. They hold simulated time and short ids only.
-10. **Wording.**
+8. **Payments gates.** In `content/en/access.json`, `trial` (the quick trial) is free and `live` needs a pass. The sim quick trial should use the same `trial` gate, and sim live mode should use `live`. No new gate is needed.
+9. **Pause and resume.** Save `sim.serialize()` every simulated minute and on `visibilitychange` and `pagehide`. Quick and key-day modes pause on cards and when leaving the app. Live mode never pauses.
+10. **Telemetry.** Pass the objects from `sessionStart`, `sceneSummary`, `accidentEvents`, `decisionEvents` and `vetCallEvents` to the existing `track()` when telemetry is on. They hold simulated time and short ids only.
+11. **Wording.**
    - The data files hold English labels and lines.
    - `actions.js` builds a few change lines in English ("Stress down a little: ..."), and so does `describe()` in `bodylang.js`. Move these to `strings-sim.json` through `addStrings("sim")` before translation.
    - For other locales, translate `content/<locale>/sim/*.json` item by item. Numbers fall back to English by id.
-11. **Accessibility.** `describe` gives a one-line description of the puppy for screen readers. The indicator level can always be raised in settings, and it never changes scores.
+12. **Accessibility.** `describe` gives a one-line description of the puppy for screen readers. The indicator level can always be raised in settings, and it never changes scores.
 
 ## Changes from the spec, and what is not built yet
 
