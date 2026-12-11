@@ -1,0 +1,21 @@
+{
+  "analytics.ask_title": "Help us improve {brand}?",
+  "analytics.ask_intro": "We are testing {brand} with a small group. With your permission, the app sends us usage counts so we can see which parts help and where people get stuck.",
+  "analytics.ask_sent": "What is sent: which steps, lessons and test parts you finish, pass or fail, how long things take in seconds, whether you have a puppy or a kitten in the app, the country or region you chose and your language.",
+  "analytics.ask_never": "Never sent: your name, your email address, your pet's name, anything you type, where exactly you are or the time of day.",
+  "analytics.ask_id": "A random number made on this phone stands in for you. It is not linked to your account, and it is deleted if you turn this off.",
+  "analytics.ask_yes": "Yes, send usage counts",
+  "analytics.ask_no": "No thanks",
+  "analytics.ask_change": "You can change your mind at any time in Me.",
+  "analytics.ask_more": "Privacy notice",
+  "analytics.me_title": "Usage statistics",
+  "analytics.me_on": "On since {date}. The app sends us usage counts to help improve the course.",
+  "analytics.me_off": "Off. Nothing about how you use the app is sent.",
+  "analytics.me_unset": "Off. You have not chosen yet, so nothing is sent.",
+  "analytics.me_what": "Usage counts are which steps you finish, pass or fail, and how long things take. Never your name, email, anything you type or where exactly you are.",
+  "analytics.me_turn_on": "Turn on",
+  "analytics.me_turn_off": "Turn off",
+  "analytics.me_turned_on": "Turned on. Thank you.",
+  "analytics.me_turned_off": "Turned off. Nothing more will be sent.",
+  "analytics.me_turned_off_deleted": "Turned off. Nothing more will be sent, and the usage counts from this phone are being deleted from our server."
+}

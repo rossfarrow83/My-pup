@@ -62,6 +62,7 @@ window.TR_CONFIG = {
     nativeShare: false,
     appLinks: false,
     reviewerDemo: false,
-    liveHouseholds: false
+    liveHouseholds: false,
+    analytics: false
   }
 };

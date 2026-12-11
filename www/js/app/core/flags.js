@@ -23,6 +23,7 @@ const DEFAULTS = {
   appLinks: false,       // store readiness: universal links and Android App Links open partner, invite and certificate links in the app
   reviewerDemo: false,   // store readiness: the App Review demo account can sign in with its fixed code (config.js reviewUrl)
   liveHouseholds: false, // shared live trial across household members' phones, presence, duty rota and server reminders; needs accounts (docs/live-households.md)
+  analytics: false,      // first-party usage statistics (Supabase analytics_ingest, 0014) for the pilot; still only with consent (docs/analytics.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};
