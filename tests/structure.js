@@ -37,8 +37,12 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
     await p.goto(URL);
     check(await p.evaluate(() => window.TR && window.TR.ready === true), 'the app starts (window.TR.ready)');
     const modules = walk(APP, /\.js$/).map(rel);
-    const missing = modules.filter((m) => !loaded.has(m));
-    check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.length} modules)`, missing);
+    /* The simulation (features/sim, features/simui) loads only when the sim2 flag is on (features/simui/load.js): checked
+       in 1b. Its loader and the save migration (core/state.js uses it) always load. */
+    const LAZY = (m) => /^js\/app\/features\/(sim|simui)\//.test(m) && !['js/app/features/simui/load.js', 'js/app/features/sim/migrate.js'].includes(m);
+    const missing = modules.filter((m) => !LAZY(m) && !loaded.has(m));
+    check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m)).length} modules)`, missing);
+    check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     // visit every view, in two states, so every view function runs at least once
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
@@ -48,6 +52,27 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
     check(logs.length === 0, `no console errors or warnings (including missing wording) across ${views.length} views and 84 lesson cards`, logs);
     check(await p.evaluate(() => ['S', 'go', 'render', 'save', 'BREEDS', 'PACE', 'bankQ', 'allPassed', 'BANK', 'STOPS'].every((k) => k in window && window[k] === window.TR[k])), 'test hooks: window aliases match window.TR');
     check(await p.evaluate(() => { const before = TR.S; const copy = Object.assign({}, before); window.S = copy; const ok = TR.S === copy; TR.S = before; return ok && window.S === before; }), 'writing window.S or TR.S replaces the state through setS');
+    await ctx.close();
+  }
+  /* ---------- 1b. With sim2 on, the simulation modules load too, and every view still renders cleanly ---------- */
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + '\nwindow.TR_CONFIG.flags.sim2 = true;' }));
+    const p = await ctx.newPage(); require('./lib/ready')(p);
+    const logs = [], loaded = new Set();
+    p.on('pageerror', (e) => logs.push('PAGEERR ' + e.message));
+    p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Failed to load resource|ERR_|fonts/.test(m.text())) logs.push(m.type() + ': ' + m.text()); });
+    p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
+    await p.goto(URL);
+    check(await p.evaluate(() => window.TR && window.TR.ready === true && TR.simLoadedOk === true), 'sim2 on: the app starts with the simulation loaded');
+    const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !loaded.has(m));
+    check(missing.length === 0, `sim2 on: every module in www/js/app is loaded (${modules.length} modules)`, missing);
+    const views = await p.evaluate(() => Object.keys(TR.VIEWS));
+    for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
+    await p.evaluate(() => { const S = TR.S; S.onboard.done = true; S.breed = TR.BREEDS[0].id; S.match.done = true; for (let n = 1; n <= 12; n++) S.learn.done[n] = true; S.test.mc.passed = S.test.hz.passed = S.test.rd.passed = true; S.road.trialDone = true; });
+    for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
+    check(logs.length === 0, `sim2 on: no console errors or warnings across ${views.length} views`, logs);
     await ctx.close();
   }
 
@@ -111,10 +136,11 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md).
   // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country), and the puppy simulation (sim2, off; its wording is still changing).
   // cy: the puppy simulation (sim2, off; its wording is still changing) and the store readiness wording.
-  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim|strings-store|strings-live|strings-analytics)\.json$/, cy: /^(strings-sim|strings-store|strings-live|strings-analytics)\.json$/ };
+  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim|strings-kitten-live|strings-store|strings-live|strings-analytics)\.json$/, cy: /^(strings-sim|strings-kitten-live|strings-store|strings-live|strings-analytics)\.json$/ };
   // cy: the puppy simulation (sim2, off; its wording is still changing).
   // de and cy: live households (liveHouseholds, off; English until translated).
   // de and cy: usage statistics consent (strings-analytics.json; shown only when analytics is set up; English until translated).
+  // de and cy: the kitten live trial's reminders and household note (strings-kitten-live.json; English until translated).
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');

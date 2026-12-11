@@ -121,8 +121,9 @@ export function liveIcs() {
     status(t("trial.reminders.calendar_file_downloaded_open_it", { length: list.length }));
   } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }
 }
-/* The Reminders card of a live trial: rem is its reminder settings. */
-export function reminderCardHtml(R) {
+/* The Reminders card of a live trial: rem is its reminder settings. calendar: false leaves out the calendar file
+   (the kitten trial has its own "Add to calendar" link). */
+export function reminderCardHtml(R, { calendar = true } = {}) {
   const ln = lnPlugin();
   let body = "";
   if (ln) {
@@ -133,7 +134,7 @@ export function reminderCardHtml(R) {
     if (webNote()) body += R.web === "on" ? `<p class="small">${t("trial.live-view.browser_notifications_are_on_while")}</p>`
       : R.web === "denied" ? `<p class="small">${t("trial.live-view.your_browser_blocked_notifications_for")}</p>`
       : `<p class="small">${t("trial.live-view.your_browser_can_show_a")}</p><button class="btn ghost" data-act="remindweb">${t("trial.live-view.notify_me_while_this_page")}</button>`;
-    body += `<p class="small">${t("trial.live-view.to_be_reminded_when_this")}</p><button class="btn ghost" data-act="ics">${t("trial.live-view.add_the_schedule_to_my")}</button><p class="small" id="ics-status" role="status"></p>`;
+    if (calendar) body += `<p class="small">${t("trial.live-view.to_be_reminded_when_this")}</p><button class="btn ghost" data-act="ics">${t("trial.live-view.add_the_schedule_to_my")}</button><p class="small" id="ics-status" role="status"></p>`;
   }
   return `<div class="card" id="rem-card"><h3>${t("trial.live-view.reminders")}</h3>${body}</div>`;
 }

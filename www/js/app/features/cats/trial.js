@@ -197,6 +197,8 @@ const MOMENT_RULES = [
   { k: "bedtime", kind: "bedtime", at: (Q) => [(Q.from || 24) - 1, 0], win: 45 }
 ];
 const mword = (k) => MOMENT_WORDS[k] || { label: k, what: "", button: k };
+/* A routine moment's wording (cat-live-schedule.json), for the reminders (features/cats/reminders.js). */
+export const catMomentWords = mword;
 const winEnd = (x) => x.at + x.win * MIN;
 export function catLiveDay(L, ms) {
   const d = new Date(ms), b = new Date(L.start);
