@@ -75,9 +75,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const act = async (p, a) => { await clearCard(p); await p.click(`[data-sim-act="${a}"]`); await wait(p, 120); };
   const noErrors = (p, where) => check(p.log.length === 0, 'no console errors or warnings: ' + where, p.log.slice(0, 5));
 
-  /* ---------- 1. With the flag off, the old trial is there and nothing of the simulation is ---------- */
+  /* ---------- 1. With the flag switched off (sim2: false; it is on by default), the old trial is there and nothing of the simulation is ---------- */
   {
-    const { ctx, p } = await mk({ flags: {} });
+    const { ctx, p } = await mk({ flags: { sim2: false } });
     await p.waitForTimeout(300);
     check(await p.locator('[data-sim="start"], #sim-play').count() === 0, 'sim2 off: no simulation screens on the Puppy tab');
     check(await p.locator('#view').innerText().then((t) => t.length > 50), 'sim2 off: the old trial screen draws');

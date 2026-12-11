@@ -2,7 +2,10 @@
    Checks: setting up a 3-day live trial for two people; reminders scheduled and cancelled through a stand-in
    window.Capacitor LocalNotifications plugin; answering a moment inside its window; missing others; a reload mid-trial;
    catching up after the app was closed (with real times in the diary); a phone left for weeks; the result screen;
-   web notifications and the calendar file; the Claude preview; old saves; and no sideways overflow at 320px. */
+   web notifications and the calendar file; the Claude preview; old saves; and no sideways overflow at 320px.
+   This is the hour-by-hour live trial, so the realistic simulation (sim2, on by default) is switched off here: the old
+   trial stays for anyone who started one before the switch, or a deployer who sets sim2: false. The simulation's own
+   live trial and reminders are in sim-ui.js and sim-default.js. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
@@ -14,6 +17,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 const URL = 'http://localhost:5183/';
+const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + '\nwindow.TR_CONFIG.flags.sim2 = false;';
 /* Stand-in for the native plugin. Pending notifications are kept in localStorage, as the phone would keep them across app launches. */
 const NATIVE = () => {
   const load = () => { try { return JSON.parse(localStorage.getItem('__ln')) || { req: 0, sched: [], cancel: [], pending: [] }; } catch (e) { return { req: 0, sched: [], cancel: [], pending: [] }; } };
@@ -35,6 +39,7 @@ const NATIVE = () => {
   const mk = async (opts, init) => {
     const ctx = await b.newContext(Object.assign({ viewport: { width: 400, height: 820 }, timezoneId: 'Europe/London', acceptDownloads: true }, opts || {}));
     if (init) await ctx.addInitScript(init);
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG }));
     const p = await ctx.newPage();
     require('./lib/ready')(p);
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));

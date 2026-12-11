@@ -5,7 +5,8 @@
    presence list to every connected phone, as Realtime would.
    Checks: flag off changes nothing; two members see each other's actions; simultaneous answers are counted once;
    answers made offline are queued and synced later; swap requests; ending for everyone; and the fallback to the
-   one-phone hand-over flow when Realtime is unavailable. */
+   one-phone hand-over flow when Realtime is unavailable. Parts 1 to 3 are the hour-by-hour live trial, so they switch
+   the realistic simulation off (sim2: false; it is on by default); part 4 is the simulation's live trial. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -155,7 +156,7 @@ const STUB = `(function () {
     pushUnsubscribe: function () { return ok(); }
   };
 })();`;
-const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supabase.co", supabaseAnonKey: "public", siteUrl: "", flags: Object.assign({ liveHouseholds: ${live} }, ${JSON.stringify(more || {})}) };`;
+const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supabase.co", supabaseAnonKey: "public", siteUrl: "", flags: Object.assign({ liveHouseholds: ${live}, sim2: false }, ${JSON.stringify(more || {})}) };`;
 
 (async () => {
   await new Promise((r) => web.listen(0, r));
@@ -201,6 +202,17 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     check(await p.locator('#lh-push').count() === 0, 'flag off: no reminders card in Me');
     check(await p.evaluate(() => localStorage.getItem('trialrun.live.v1') === null && !TR.hasT('live.panel.title')), 'flag off: nothing stored and no live wording loaded');
     check(fake.conns.size === 0 && !fake.trial, 'flag off: the server is never contacted');
+    await p.context().close();
+  }
+  {
+    /* The same with the simulation (sim2 on, the default): no panel on its live set-up either. */
+    const p = await phone(ADA, false, '2026-12-14T10:00:00', { sim2: true });
+    await p.goto(URL + '#trial');
+    await p.click('button[data-pick="lab"]').catch(() => {});
+    await p.waitForSelector('[data-sim="start"]');
+    await p.click('[data-sim-mode="live"]'); await p.waitForTimeout(400);
+    check(await p.locator('#lh-panel').count() === 0 && await p.evaluate(() => TR.LH_ON === false), 'flag off, with the simulation: no household panel on its live set-up');
+    check(fake.conns.size === 0 && !fake.trial, 'flag off, with the simulation: the server is never contacted');
     await p.context().close();
   }
 
