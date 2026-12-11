@@ -119,19 +119,8 @@ import * as analytics from "./features/analytics/index.js"; M.analytics = analyt
 /* insurer hand-off */
 import * as insurer from "./features/insurer.js"; M.insurer = insurer;
 
-/* realistic simulation (sim2): the engine (pure; exposed as TR.simEngine so its names do not shadow the app's) and its screens */
-import * as simEngine from "./features/sim/index.js"; M.simEngine = { simEngine };
-import * as simuiStore from "./features/simui/store.js"; M.simuiStore = simuiStore;
-import * as simuiFeedback from "./features/simui/feedback.js"; M.simuiFeedback = simuiFeedback;
-import * as simuiRig from "./features/simui/rig.js"; M.simuiRig = simuiRig;
-import * as simuiScene from "./features/simui/scene.js"; M.simuiScene = simuiScene;
-import * as simuiHints from "./features/simui/hints.js"; M.simuiHints = simuiHints;
-import * as simuiPlay from "./features/simui/play.js"; M.simuiPlay = simuiPlay;
-import * as simuiControls from "./features/simui/controls.js"; M.simuiControls = simuiControls;
-import * as simuiDebrief from "./features/simui/debrief.js"; M.simuiDebrief = simuiDebrief;
-import * as simuiPractice from "./features/simui/practice.js"; M.simuiPractice = simuiPractice;
-import * as simuiSettings from "./features/simui/settings.js"; M.simuiSettings = simuiSettings;
-import * as simuiView from "./features/simui/view.js"; M.simuiView = simuiView;
+/* realistic simulation (sim2): loaded only with the flag on for a puppy (features/simui/load.js, then simui/all.js) */
+import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 
 /* emails */
 import * as emails from "./features/emails.js"; M.emails = emails;
@@ -208,4 +197,4 @@ function loadFailed(err) {
 }
 
 installPwa();
-loadContent().then(boot, loadFailed);
+Promise.all([loadContent(), simuiLoad.simLoaded]).then(boot, loadFailed);
