@@ -1,5 +1,7 @@
 /* Trial Run "Ask about your puppy" Worker.
-   POST /ask  {question, nation?, history?}  ->  {answer, sources:[{title,url}], safety: "ok"|"vet"|"emergency"} */
+   POST /ask  {question, nation?, history?}  ->  {id, answer, sources:[{title,url}], safety: "ok"|"vet"|"emergency"}
+   id is a random id for this answer, also in the log line, so a "Report this answer" report (ai_answer_reports in
+   supabase/migrations/0009_store.sql) can be matched to the logged exchange. It identifies the answer, not the person. */
 import Anthropic from "@anthropic-ai/sdk";
 import { AskTimeout, askClaude, effortFrom, MODEL, type AskResult } from "./claude";
 import { checkRateLimit } from "./ratelimit";
@@ -43,9 +45,10 @@ function json(body: unknown, status: number, extra: Record<string, string> = {})
 }
 
 /** One log line per answered question. No IP address, no names, no origin, no user agent. */
-function logAnswer(env: Env, input: AskInput, r: AskResult, latencyMs: number, effort: string): void {
+function logAnswer(env: Env, input: AskInput, r: AskResult, latencyMs: number, effort: string, id: string): void {
   const line = {
     event: "ask",
+    id,
     question: input.question,
     nation: input.nation ?? null,
     history_turns: input.history.length,
@@ -126,8 +129,9 @@ export async function handle(request: Request, env: Env, makeClient: (env: Env) 
   const started = Date.now();
   try {
     const result = await askClaude(makeClient(env), input, effort);
-    logAnswer(env, input, result, Date.now() - started, effort);
-    return json({ answer: result.answer, sources: result.sources, safety: result.safety }, 200, cors);
+    const id = crypto.randomUUID();
+    logAnswer(env, input, result, Date.now() - started, effort, id);
+    return json({ id, answer: result.answer, sources: result.sources, safety: result.safety }, 200, cors);
   } catch (err) {
     const latency = Date.now() - started;
     // Most specific first. Never log the question body with the error, only what kind of failure it was.

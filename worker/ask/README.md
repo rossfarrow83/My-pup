@@ -23,8 +23,12 @@ The Anthropic API key lives only inside the Worker, as a Cloudflare secret. It i
 It returns:
 
 ```json
-{ "answer": "…", "sources": [{ "title": "…", "url": "https://www.rspca.org.uk/…" }], "safety": "ok" }
+{ "id": "3f0c…", "answer": "…", "sources": [{ "title": "…", "url": "https://www.rspca.org.uk/…" }], "safety": "ok" }
 ```
+
+`id` is a random id for the answer, also written in the log line. With the `aiConsent` flag on, the app sends it with a
+"Report this answer" report (`ai_answer_reports`, `supabase/migrations/0009_store.sql`), so a moderator can find the
+logged exchange. It identifies the answer, not the person.
 
 `safety` is `ok`, `vet` (needs a vet's judgement) or `emergency` (call a vet now). The app shows a red banner for `emergency`.
 

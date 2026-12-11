@@ -345,6 +345,16 @@ describe("sources", () => {
     expect(body.safety).toBe("vet");
   });
 
+  it("gives each answer a random id, also in the log line, for \"Report this answer\"", async () => {
+    create.mockResolvedValue(message([text("Make the crate cosy.\nSAFETY: ok")]));
+    const a = (await (await call(post({ question: "How do I crate train?" }))).json()) as { id: string };
+    const b = (await (await call(post({ question: "How do I crate train?" }))).json()) as { id: string };
+    expect(a.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(b.id).not.toBe(a.id);
+    const ids = logs.filter((l) => l.includes('"event":"ask"')).map((l) => JSON.parse(l).id);
+    expect(ids).toEqual([a.id, b.id]);
+  });
+
   it("falls back to the search results when nothing was cited", async () => {
     const dt = "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/puppies/crate-training";
     create.mockResolvedValue(message([...searchResults([{ url: dt, title: "Crate training | Dogs Trust" }]), text("Make the crate cosy.\nSAFETY: ok")]));
