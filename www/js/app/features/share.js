@@ -15,9 +15,9 @@ import { stopsDone } from "./road.js";
 /* ---------- Share card ---------- */
 export function shareText(withName) {
   const left = 10 - stopsDone(), pn = S.pup.name || t("share.my_puppy"), me = withName ? (S.share.me || "").trim().split(/\s+/)[0].slice(0, 20) : "";
-  const who = me ? t("share.and", { me, v1: S.pup.name || t("share.their_puppy") }) : t("share.and_i", { pn }), our = me ? "their" : "our";
-  if (!left) return t("share.have_earned_p_plate", { who, our });
-  return t("share.are_from_p_plate", { who, left, v1: left === 1 ? t("share.stop") : t("share.stops"), our });
+  const who = me ? t("share.and", { me, v1: S.pup.name || t("share.their_puppy") }) : t("share.and_i", { pn });
+  if (!left) return me ? t("share.they_have_earned_p_plate", { who }) : t("share.we_have_earned_p_plate", { who });
+  return me ? t("share.they_are_from_p_plate", { who, count: left }) : t("share.we_are_from_p_plate", { who, count: left });
 }
 export function shareHtml() {
   const H = S.share;

@@ -34,7 +34,7 @@ export function noteAnswer(id, right) {
 export const reviewDue = () => Object.keys(S.review).filter((id) => S.review[id].due <= today() && S.review[id].last !== today() && qOf(id)).sort((a, b) => (S.review[a].due < S.review[b].due ? -1 : 1));
 export function reviewCardHtml() {
   const due = reviewDue(); if (!due.length) return "";
-  return `<div class="card rev"><div class="row"><div class="grow"><h3>${t("learn.review.puppy_remembers")}</h3><p class="small">${t("learn.review.you_found_hard_back_for", { v1: due.length === 1 ? t("learn.review.one_question") : t("learn.review.questions", { length: due.length }) })}</p></div><span class="chip warn">${due.length}</span></div><button class="btn" data-act="revgo">${t("learn.review.look_again")}</button></div>`;
+  return `<div class="card rev"><div class="row"><div class="grow"><h3>${t("learn.review.puppy_remembers")}</h3><p class="small">${t("learn.review.you_found_hard_back_for", { count: due.length })}</p></div><span class="chip warn">${due.length}</span></div><button class="btn" data-act="revgo">${t("learn.review.look_again")}</button></div>`;
 }
 export function vReview() {
   const V = S.rev || {};

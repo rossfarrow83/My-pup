@@ -12,9 +12,10 @@
   "router.puppy": "Puppy",
   "router.learn": "Learn",
   "router.me": "Me",
-  "ui.one_more_thing": "one more thing",
-  "ui.more_things": "{toastMore} more things",
-  "ui.and_see_me_for_your": "And {v1}. See Me for your badges and skills.",
+  "ui.and_see_me_for_your": {
+    "one": "And one more thing. See Me for your badges and skills.",
+    "other": "And {count} more things. See Me for your badges and skills."
+  },
   "util.h_min": "{h} h {mi} min",
   "util.min_s": "{mi} min {se} s",
   "account.save_your_progress_online": "Save your progress online",
@@ -201,7 +202,10 @@
   "circles.blocked_you_wont_see_each": "Blocked. You won't see each other's meet-ups.",
   "circles.thank_you_a_moderator_will": "Thank you. A moderator will look at your report.",
   "daily.paused": ", paused",
-  "daily.day_streak": "{st}-day streak{v1}",
+  "daily.day_streak": {
+    "one": "{count}-day streak{v1}",
+    "other": "{count}-day streak{v1}"
+  },
   "daily.no_streak_yet": "No streak yet",
   "daily.done_for_today_a_new": "Done for today. A new question tomorrow.",
   "daily.your_streak_is_paused_answer": "Your streak is paused. Answer today to carry on.",
@@ -213,7 +217,10 @@
   "daily.correct": "Correct.",
   "daily.not_quite": "Not quite.",
   "daily.remind_me_every_day": "Remind me every day",
-  "daily.best_streak_days": " Best streak: {best} days.",
+  "daily.best_streak_days": {
+    "one": " Best streak: {count} day.",
+    "other": " Best streak: {count} days."
+  },
   "daily.adds_a_daily_7pm_reminder": "Adds a daily 7pm reminder to your calendar.{v1}",
   "daily.saving_files_is_not_available": "Saving files is not available here. Open the website version to add the reminder.",
   "daily.calendar_file_saved_open_it": "Calendar file saved. Open it to add the daily reminder.",
@@ -221,7 +228,10 @@
   "daily.the_file_could_not_be": "The file could not be saved here. Try the website version.",
   "daily.calendar_file_downloaded_open_it": "Calendar file downloaded. Open it to add the daily reminder.",
   "daily.this_browser_could_not_create": "This browser could not create the file.",
-  "games.advert.and_harmless_flagged": ", and {wrong} harmless {v1} flagged",
+  "games.advert.and_harmless_flagged": {
+    "one": ", and {count} harmless line flagged",
+    "other": ", and {count} harmless lines flagged"
+  },
   "games.advert.of_warning_signs_found": "{hit} of {flags} warning signs found{v1}.",
   "games.advert.exercise_getting_your_pet_safely": "Exercise · Getting your pet safely and legally",
   "games.advert.spot_the_dodgy_advert": "Spot the dodgy advert",
@@ -381,9 +391,10 @@
   "learn.media.short_episodes_and_panel_discussions": "Short episodes and panel discussions. Your place is kept, and transcripts are there if you would rather read.",
   "learn.media.the_transcript_could_not_be": "The transcript could not be loaded. Try again when you are online.",
   "learn.review.puppy_remembers": "Puppy remembers",
-  "learn.review.one_question": "One question",
-  "learn.review.questions": "{length} questions",
-  "learn.review.you_found_hard_back_for": "{v1} you found hard, back for another go. A minute or two.",
+  "learn.review.you_found_hard_back_for": {
+    "one": "One question you found hard, back for another go. A minute or two.",
+    "other": "{count} questions you found hard, back for another go. A minute or two."
+  },
   "learn.review.look_again": "Look again",
   "learn.review.nothing_to_look_at_again": "Nothing to look at again today.",
   "learn.review.back_to_learn": "Back to Learn",
@@ -661,10 +672,16 @@
   "share.their_puppy": "their puppy",
   "share.and": "{me} and {v1}",
   "share.and_i": "{pn} and I",
-  "share.have_earned_p_plate": "{who} have earned {our} P-plate.",
-  "share.stop": " stop",
-  "share.stops": " stops",
-  "share.are_from_p_plate": "{who} are {left}{v1} from {our} P-plate.",
+  "share.we_have_earned_p_plate": "{who} have earned our P-plate.",
+  "share.they_have_earned_p_plate": "{who} have earned their P-plate.",
+  "share.we_are_from_p_plate": {
+    "one": "{who} are {count} stop from our P-plate.",
+    "other": "{who} are {count} stops from our P-plate."
+  },
+  "share.they_are_from_p_plate": {
+    "one": "{who} are {count} stop from their P-plate.",
+    "other": "{who} are {count} stops from their P-plate."
+  },
   "share.share_your_progress": "Share your progress",
   "share.makes_a_picture_of_your": "Makes a picture of your puppy, your road and your plate. Nothing else about you goes on it.",
   "share.use_puppys_name_only": "Use puppy’s name only",
@@ -704,13 +721,15 @@
   "test.view.tap_at_the_first_warning": "Tap at the first warning sign. The earlier you spot it, the more you score.",
   "test.view.you_did_not_step_in": "You did not step in before it went wrong.",
   "test.view.you_stepped_in_at_the": "You stepped in at the first warning sign.",
-  "test.view.sign": " sign",
-  "test.view.signs": " signs",
-  "test.view.you_stepped_in_after_the": "You stepped in {v1}{v2} after the first warning.",
+  "test.view.you_stepped_in_after_the": {
+    "one": "You stepped in {count} sign after the first warning.",
+    "other": "You stepped in {count} signs after the first warning."
+  },
   "test.view.of_5": "{title}: {sc} of 5",
-  "test.view.point": " point.",
-  "test.view.points": " points.",
-  "test.view.early_taps_cost": " Early taps cost {early}{v1}",
+  "test.view.early_taps_cost": {
+    "one": " Early taps cost {count} point.",
+    "other": " Early taps cost {count} points."
+  },
   "test.view.what_the_puppy_was_telling": "What the puppy was telling you",
   "test.view.first_warning_sign": "First warning sign: ",
   "test.view.you_stepped_in": "You stepped in",
@@ -729,7 +748,10 @@
   "test.view.of_2": "{v1} of {per}",
   "test.view.correct_answer": "Correct answer: {v1}. {why}",
   "test.view.taken_on_the_earlier_12": "Taken on the earlier 12-question version.",
-  "test.view.of_6_hazards_found_wrong": "{length} of 6 hazards found, {length2} wrong {v1}.",
+  "test.view.of_6_hazards_found_wrong": {
+    "one": "{length} of 6 hazards found, {count} wrong tap.",
+    "other": "{length} of 6 hazards found, {count} wrong taps."
+  },
   "test.view.of_3": "{score} of {RD_MAX}.",
   "test.view.of_5_2": "{v1} of 5",
   "test.view.the_test": "The test",
@@ -762,10 +784,15 @@
   "trial.live-view.missed": "Missed: {v1}.",
   "trial.live-view.of_on_time": "{v1}: {v2} of {v3} on time",
   "trial.live-view.of_moments_on_time": "{met} of {total} moments on time.",
-  "trial.live-view.accident": " accident",
-  "trial.live-view.accidents": " accidents",
+  "trial.live-view.accidents": {
+    "one": "{count} accident",
+    "other": "{count} accidents"
+  },
   "trial.live-view.no_accidents": "No accidents",
-  "trial.live-view.chewed": "{chews} {v1} chewed",
+  "trial.live-view.chewed": {
+    "one": "{count} thing chewed",
+    "other": "{count} things chewed"
+  },
   "trial.live-view.nothing_chewed": "nothing chewed",
   "trial.live-view.spent": "{sleep} {v1}, {v2}. {spent} spent.",
   "trial.live-view.min": "{v1} min",

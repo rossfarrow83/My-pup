@@ -16,7 +16,7 @@ export function sumHtml(s) {
   const sleep = s.night == null ? "" : s.night ? (s.nightBad ? t("trial.live-view.sleep_up_at_to_play", { night: hm(s.night) }) : t("trial.live-view.sleep_up_at_for_the", { night: hm(s.night) })) : "Sleep: unbroken, but the puppy cried and nobody came.";
   const missed = s.missed.length ? `<p class="small">${t("trial.live-view.missed", { v1: s.missed.map((k) => esc(mdef({ k }).label.toLowerCase())).join(", ") })}</p>` : "";
   const by = shared() ? `<p class="small">${Object.keys(s.by).map((i) => t("trial.live-view.of_on_time", { v1: esc(who(+i)), v2: s.by[i][0], v3: s.by[i][1] })).join(" · ")}</p>` : "";
-  return `<p><b>${t("trial.live-view.of_moments_on_time", { met: s.met, total: s.total })}</b> ${t("trial.live-view.spent", { sleep, v1: s.acc ? s.acc + (s.acc === 1 ? t("trial.live-view.accident") : t("trial.live-view.accidents")) : t("trial.live-view.no_accidents"), v2: s.chews ? t("trial.live-view.chewed", { chews: s.chews, v1: s.chews === 1 ? "thing" : "things" }) : t("trial.live-view.nothing_chewed"), spent: money(s.spent) })}</p>${missed}${by}`;
+  return `<p><b>${t("trial.live-view.of_moments_on_time", { met: s.met, total: s.total })}</b> ${t("trial.live-view.spent", { sleep, v1: s.acc ? t("trial.live-view.accidents", { count: s.acc }) : t("trial.live-view.no_accidents"), v2: s.chews ? t("trial.live-view.chewed", { count: s.chews }) : t("trial.live-view.nothing_chewed"), spent: money(s.spent) })}</p>${missed}${by}`;
 }
 
 /* ---------- Live trial views ---------- */

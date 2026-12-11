@@ -42,7 +42,7 @@ export function toast(msg) {
   const show = () => {
     const n = document.getElementById("toast"); if (!n) return;
     let m = toastQ.shift();
-    if (m == null && toastMore) { m = t("ui.and_see_me_for_your", { v1: toastMore === 1 ? t("ui.one_more_thing") : t("ui.more_things", { toastMore }) }); toastMore = 0; }
+    if (m == null && toastMore) { m = t("ui.and_see_me_for_your", { count: toastMore }); toastMore = 0; }
     if (m == null) { n.hidden = true; toastT = null; return; }
     n.textContent = m; n.hidden = false; toastT = setTimeout(show, 3200);
   };

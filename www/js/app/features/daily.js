@@ -21,12 +21,12 @@ export const streakNow = () => streakInfo().n;
 export function dailyHtml() {
   ensureDaily();
   const D = S.daily, q = qOf(D.q), SI = streakInfo(), st = SI.n, doneToday = D.last === today();
-  const chip = `<span class="chip ${st ? "good" : ""}">${st ? t("daily.day_streak", { st, v1: SI.state === "paused" ? t("daily.paused") : "" }) : t("daily.no_streak_yet")}</span>`;
+  const chip = `<span class="chip ${st ? "good" : ""}">${st ? t("daily.day_streak", { count: st, v1: SI.state === "paused" ? t("daily.paused") : "" }) : t("daily.no_streak_yet")}</span>`;
   const msg = doneToday ? t("daily.done_for_today_a_new") : SI.state === "paused" ? t("daily.your_streak_is_paused_answer") : SI.state === "fresh" ? t("daily.a_fresh_start_today_one") : st ? t("daily.answer_today_to_keep_your") : t("daily.one_question_a_day_come");
   const head = `<div class="row"><div class="grow"><h3>${t("daily.todays_puppy_minute")}</h3><p class="small" id="streak-msg">${msg}</p></div>${chip}</div>`;
   const body = `${S.review[D.q] ? `<p class="small">${t("daily.from_puppy_remembers_one_you")}</p>` : ""}<p><b>${esc(q.q)}</b></p><div class="stack">${D.o.map((oi) => `<button class="btn opt ${D.picked == null ? "" : oi === q.a ? "right" : oi === D.picked ? "wrong" : ""}" data-daily="${oi}" ${D.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}</button>`).join("")}</div>
     ${D.picked == null ? "" : `<div class="${D.picked === q.a ? "ok" : "alert"}"><p><b>${D.picked === q.a ? t("daily.correct") : t("daily.not_quite")}</b> ${esc(q.why)}</p></div>`}`;
-  const remind = `<button class="btn ghost" data-act="remind">${t("daily.remind_me_every_day")}</button><p class="small" id="remind-status">${t("daily.adds_a_daily_7pm_reminder", { v1: D.best > 1 ? t("daily.best_streak_days", { best: D.best }) : "" })}</p>`;
+  const remind = `<button class="btn ghost" data-act="remind">${t("daily.remind_me_every_day")}</button><p class="small" id="remind-status">${t("daily.adds_a_daily_7pm_reminder", { v1: D.best > 1 ? t("daily.best_streak_days", { count: D.best }) : "" })}</p>`;
   return `<div class="card">${head}${doneToday && D.picked == null ? "" : body}${remind}</div>`;
 }
 export function answerDaily(oi) {
