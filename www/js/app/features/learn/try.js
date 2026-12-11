@@ -1,5 +1,6 @@
 /* The thing to try on each lesson: sort, spot, order or feel. */
 import { onContent } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { RENDER, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
@@ -39,25 +40,25 @@ export function tryHtml(n) {
   const T = TRY[n], tr = S.learn.tr, ck = tr.checked, total = T.items.length, sc = ck ? tryScore(T, tr) : 0;
   let body = "";
   if (T.kind === "sort") {
-    body = `<p class="small">Tap a group for each one, or drag it onto a group.</p><div class="bins" aria-hidden="true">${T.bins.map((bn, k) => `<div class="bin" data-bin="${k}">${esc(bn)}<span>${T.items.filter((x, i) => tr.a[i] === k).length}</span></div>`).join("")}</div>
+    body = `<p class="small">${t("learn.try.tap_a_group_for_each")}</p><div class="bins" aria-hidden="true">${T.bins.map((bn, k) => `<div class="bin" data-bin="${k}">${esc(bn)}<span>${T.items.filter((x, i) => tr.a[i] === k).length}</span></div>`).join("")}</div>
       <div class="stack">${T.items.map((x, i) => { const st = ck ? (tr.a[i] === x[1] ? "right" : "wrong") : ""; return `<div class="sortrow ${st}" data-row="${i}"><span class="chiptext" data-drag="${i}">${esc(x[0])}</span>
         <div class="seg" role="group" aria-label="${esc(x[0])}">${T.bins.map((bn, k) => `<button class="btn opt ${tr.a[i] === k ? "sel" : ""}" data-sort="${i}:${k}" aria-pressed="${tr.a[i] === k}" ${ck ? "disabled" : ""}>${esc(bn)}</button>`).join("")}</div>
-        ${ck && tr.a[i] !== x[1] ? `<span class="why">Belongs in: ${esc(T.bins[x[1]])}</span>` : ""}</div>`; }).join("")}</div>`;
+        ${ck && tr.a[i] !== x[1] ? `<span class="why">${t("learn.try.belongs_in", { v1: esc(T.bins[x[1]]) })}</span>` : ""}</div>`; }).join("")}</div>`;
   } else if (T.kind === "spot") {
-    const cell = (x, i) => { const on = tr.sel.includes(i), cls = ck ? (!!x[1] === on ? (on ? "right" : "") : "wrong") : on ? (T.pic ? "found" : "sel") : ""; return `<button class="${T.pic && !ck ? "obj" : "btn opt"} ${cls}" ${T.pic && !ck ? `style="left:${x[3]}%;top:${x[4]}%"` : ""} data-spot="${i}" aria-pressed="${on}" ${ck ? "disabled" : ""}>${esc(x[0])}${ck ? `<span class="why"><b>${x[1] ? (on ? "Spotted." : "Missed.") : on ? "Fine, in fact." : "Fine."}</b> ${esc(x[2])}</span>` : ""}</button>`; };
+    const cell = (x, i) => { const on = tr.sel.includes(i), cls = ck ? (!!x[1] === on ? (on ? "right" : "") : "wrong") : on ? (T.pic ? "found" : "sel") : ""; return `<button class="${T.pic && !ck ? "obj" : "btn opt"} ${cls}" ${T.pic && !ck ? `style="left:${x[3]}%;top:${x[4]}%"` : ""} data-spot="${i}" aria-pressed="${on}" ${ck ? "disabled" : ""}>${esc(x[0])}${ck ? `<span class="why"><b>${x[1] ? (on ? t("learn.try.spotted") : t("learn.try.missed")) : on ? t("learn.try.fine_in_fact") : t("learn.try.fine")}</b> ${esc(x[2])}</span>` : ""}</button>`; };
     body = T.pic && !ck ? `<div class="room kitchen">${T.items.map(cell).join("")}</div>` : `<div class="stack">${T.items.map(cell).join("")}</div>`;
   } else if (T.kind === "order") {
     const left = tr.ord.filter((i) => !tr.seq.includes(i));
     body = `<ol class="ordlist">${tr.seq.map((i, k) => `<li class="${ck ? (i === k ? "right" : "wrong") : ""}">${esc(T.items[i])}</li>`).join("")}</ol>
-      ${ck ? "" : `<div class="stack">${left.map((i) => `<button class="btn opt" data-ord="${i}">${esc(T.items[i])}</button>`).join("")}</div>${tr.seq.length ? `<button class="btn ghost" data-act="tryagain">Start again</button>` : ""}`}
-      ${ck && sc < total ? `<p class="small"><b>The right order:</b> ${T.items.map((x, k) => k + 1 + ". " + esc(x)).join(" ")}</p>` : ""}`;
+      ${ck ? "" : `<div class="stack">${left.map((i) => `<button class="btn opt" data-ord="${i}">${esc(T.items[i])}</button>`).join("")}</div>${tr.seq.length ? `<button class="btn ghost" data-act="tryagain">${t("learn.try.start_again")}</button>` : ""}`}
+      ${ck && sc < total ? `<p class="small"><b>${t("learn.try.the_right_order")}</b> ${T.items.map((x, k) => k + 1 + ". " + esc(x)).join(" ")}</p>` : ""}`;
   } else if (T.kind === "feel") {
     body = `<div class="stack">${T.items.map((x, i) => `<div class="feelrow ${ck ? (tr.a[i] === x[2] ? "right" : "wrong") : ""}"><div class="puppy">${puppy(pupDog(), x[0])}</div><div class="stack" style="gap:6px"><p class="small"><b>${esc(x[1])}</b></p>
       <div class="seg" role="group" aria-label="${esc(x[1])}">${T.opts.map((o, k) => `<button class="btn opt ${tr.a[i] === k ? "sel" : ""}" data-feel="${i}:${k}" aria-pressed="${tr.a[i] === k}" ${ck ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div></div></div>`).join("")}</div>`;
   }
-  const res = ck ? `<div class="${sc === total ? "ok" : "alert"}" role="status"><p><b>${sc === total ? "All right." : sc + " of " + total + " right."}</b> ${esc(T.why || "Each one is explained above.")}</p></div>${sc < total ? `<button class="btn ghost" data-act="tryagain">Try again</button>` : ""}`
-    : T.kind === "order" ? "" : `<button class="btn" data-act="trycheck" ${tryDone(T, tr) ? "" : "disabled"}>Check</button>`;
-  return `<p class="kicker">Try it</p><h2>${esc(T.q)}</h2>${body}${res}`;
+  const res = ck ? `<div class="${sc === total ? "ok" : "alert"}" role="status"><p><b>${sc === total ? t("learn.try.all_right") : t("learn.try.of_right", { sc, total })}</b> ${esc(T.why || t("learn.try.each_one_is_explained_above"))}</p></div>${sc < total ? `<button class="btn ghost" data-act="tryagain">${t("learn.try.try_again")}</button>` : ""}`
+    : T.kind === "order" ? "" : `<button class="btn" data-act="trycheck" ${tryDone(T, tr) ? "" : "disabled"}>${t("learn.try.check")}</button>`;
+  return `<p class="kicker">${t("learn.try.try_it")}</p><h2>${esc(T.q)}</h2>${body}${res}`;
 }
 export function tryAct(d) {
   const L = S.learn, T = TRY[L.open], tr = L.tr; if (!T || tr.checked) return false;

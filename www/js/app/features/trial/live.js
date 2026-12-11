@@ -1,5 +1,6 @@
 /* The live trial: the same puppy on the real clock, for 3 or 7 days and nights. */
 import { onContent } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { LIVE_DEF, S, addXp, save } from "../../core/state.js";
@@ -68,20 +69,20 @@ export function liveClock(t, ms) {
 }
 export const coverOf = (x) => { const i = (S.trial.live.cover || {})[x.g]; return S.house.people[i] != null ? i : 0; };
 export function liveWhoNow() { const t = S.trial, h = new Date(liveNow()).getHours(), g = isNight(t) ? "night" : h < 10 ? "morning" : h < 17 ? "day" : "evening", i = t.live.cover[g]; return S.house.people[i] != null ? i : 0; }
-export const byWho = (i) => (shared() ? " by " + who(i) : "");
-export const turnOf = (i) => (who(i) === "You" ? "your turn" : who(i) + "’s turn");
+export const byWho = (i) => (shared() ? t("trial.live.by", { i: who(i) }) : "");
+export const turnOf = (i) => (who(i) === "You" ? t("trial.live.your_turn") : t("trial.live.s_turn", { i: who(i) }));
 export function liveOpen(kind) { const t = S.trial; if (!isLive(t)) return null; const now = Date.now(); return t.live.moments.find((x) => x.st === "due" && (!kind || x.kind === kind) && now >= x.at && now < winEnd(x)) || null; }
 export function startLive() {
-  const t = S.trial, LS = S.liveSetup, now = Date.now(), s = new Date(now);
+  const tt = S.trial, LS = S.liveSetup, now = Date.now(), s = new Date(now);
   for (const g in LS.cover) if (S.house.people[LS.cover[g]] == null) LS.cover[g] = 0;
-  const L = (t.live = LIVE_DEF()); t.mode = "live";
+  const L = (tt.live = LIVE_DEF()); tt.mode = "live";
   Object.assign(L, { id: Math.random().toString(36).slice(2, 8), days: LS.days === 7 ? 7 : 3, start: now, quiet: { from: LS.from, to: LS.to }, cover: Object.assign({}, LS.cover) });
   L.end = new Date(s.getFullYear(), s.getMonth(), s.getDate() + L.days, LS.to, 0).getTime();
   L.h0 = L.last = new Date(s.getFullYear(), s.getMonth(), s.getDate(), s.getHours()).getTime();
   L.moments = liveBuild(L);
-  liveClock(t, now);
-  cost("Bed, crate, bowls, lead and toys", 150);
-  logLine("The puppy is home. The live trial runs until " + longDate(L.end) + " at " + hm(L.end) + ".");
+  liveClock(tt, now);
+  cost(t("trial.live.bed_crate_bowls_lead_and"), 150);
+  logLine(t("trial.live.the_puppy_is_home_the", { end: longDate(L.end), end2: hm(L.end) }));
   liveEvents(); livePop();
   if (lnPlugin() && LS.remNative === "on") { L.rem.native = "on"; liveSchedule(); }
   if (webNote() && LS.remWeb === "on" && Notification.permission === "granted") L.rem.web = "on";
@@ -119,14 +120,14 @@ export function liveAdvance(now) {
 }
 /* A window closed with nobody answering: the same consequence the quick trial uses. */
 export function liveMiss(x) {
-  const t = S.trial, m = t.m, d = mdef(x), i = coverOf(x);
+  const tt = S.trial, m = tt.m, d = mdef(x), i = coverOf(x);
   x.st = "missed"; x.who = i;
   if (x.kind === "night") {
-    t.st.nightBad++;
-    logLine("Woke and cried. Nobody came." + (shared() ? (who(i) === "You" ? " You were" : " " + who(i) + " was") + " on night duty." : ""), x.at);
-    accident("in the crate overnight"); return;
+    tt.st.nightBad++;
+    logLine(t("trial.live.woke_and_cried_nobody_came", { v1: shared() ? t("trial.live.on_night_duty", { v1: who(i) === "You" ? t("trial.live.you_were") : t("trial.live.was", { i: who(i) }) }) : "" }), x.at);
+    accident(t("trial.live.in_the_crate_overnight")); return;
   }
-  logLine(d.label + ": missed" + (shared() ? " (" + turnOf(i) + ")" : "") + "." + { meal: " A hungry puppy cannot settle or learn.", train: " Little and often is how puppies learn.", walk: " A bored puppy finds its own entertainment.", toilet: "" }[x.kind]);
+  logLine(t("trial.live.missed", { label: d.label, v1: shared() ? " (" + turnOf(i) + ")" : "", v2: { meal: t("trial.live.a_hungry_puppy_cannot_settle"), train: t("trial.live.little_and_often_is_how"), walk: t("trial.live.a_bored_puppy_finds_its"), toilet: "" }[x.kind] }));
   if (x.kind === "toilet") accident("indoors");
   else if (x.kind === "meal") m.food = Math.min(m.food, 15);
   else if (x.kind === "walk") { m.play = Math.min(m.play, 15); m.company = Math.max(0, m.company - 10); }
@@ -135,34 +136,34 @@ export function liveMiss(x) {
 export function liveDone(x, i) { x.st = "done"; x.doneAt = Date.now(); x.who = i; }
 /* Answering a moment from the Today panel, inside its window. */
 export function liveRespond(id, opt) {
-  const t = S.trial; if (!isLive(t)) return;
+  const tt = S.trial; if (!isLive(tt)) return;
   const now = Date.now(); liveAdvance(now);
-  const L = t.live, x = L.moments.find((y) => y.id === id);
-  if (t.status !== "running" || !x || x.st !== "due" || now < x.at || t.tr || t.walk) { save(); render(); return; }
-  const m = t.m, d = mdef(x), i = coverOf(x);
-  t.napUntil = null;
+  const L = tt.live, x = L.moments.find((y) => y.id === id);
+  if (tt.status !== "running" || !x || x.st !== "due" || now < x.at || tt.tr || tt.walk) { save(); render(); return; }
+  const m = tt.m, d = mdef(x), i = coverOf(x);
+  tt.napUntil = null;
   if (x.kind === "night") {
     const opts = nightOpts(), o = opts[opt] || opts[0];
-    if (o.good === false && opt === 1) { x.st = "missed"; x.who = i; logLine("Woke and cried. Left to cry" + byWho(i) + "."); }
-    else { liveDone(x, i); x.bad = o.good === false; logLine(d.label + ": done" + byWho(i) + (x.bad ? ", with a game. Expect more wakings." : ". Calm and quiet, then back to bed.")); }
-    o.run(t); credit("nights", i); if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad");
+    if (o.good === false && opt === 1) { x.st = "missed"; x.who = i; logLine(t("trial.live.woke_and_cried_left_to", { i: byWho(i) })); }
+    else { liveDone(x, i); x.bad = o.good === false; logLine(t("trial.live.done", { label: d.label, i: byWho(i), v1: x.bad ? t("trial.live.with_a_game_expect_more") : t("trial.live.calm_and_quiet_then_back") })); }
+    o.run(tt); credit("nights", i); if (o.good) { addXp(15); S.best.nightLive = true; } fx(o.good ? "good" : "bad");
   } else {
-    liveDone(x, i); logLine(d.label + ": done" + byWho(i) + "."); addXp(3); fx("good");
-    if (x.kind === "meal") { m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts", i); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[breed().size]); }
-    else if (x.kind === "toilet") { m.toilet = 100; m.company = Math.min(100, m.company + 8); t.st.toilets++; credit("acts", i); }
-    else if (x.kind === "train") t.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [], who: i };
-    else if (x.kind === "walk") t.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null, who: i };
+    liveDone(x, i); logLine(t("trial.live.done_2", { label: d.label, i: byWho(i) })); addXp(3); fx("good");
+    if (x.kind === "meal") { m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); tt.st.feeds++; credit("acts", i); cost(t("trial.live.puppy_food"), { S: 0.6, M: 0.9, L: 1.4 }[breed().size]); }
+    else if (x.kind === "toilet") { m.toilet = 100; m.company = Math.min(100, m.company + 8); tt.st.toilets++; credit("acts", i); }
+    else if (x.kind === "train") tt.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [], who: i };
+    else if (x.kind === "walk") tt.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null, who: i };
   }
   save(); render();
-  if (!t.tr && !t.walk) { const h = $("#today-h"); if (h) h.focus(); }
+  if (!tt.tr && !tt.walk) { const h = $("#today-h"); if (h) h.focus(); }
 }
 /* A care action from the tray during an open window counts as answering it. */
 export function liveTouch(kind) {
-  const t = S.trial, x = liveOpen({ feed: "meal", toilet: "toilet", train: "train", walk: "walk" }[kind]); if (!x) return;
+  const tt = S.trial, x = liveOpen({ feed: "meal", toilet: "toilet", train: "train", walk: "walk" }[kind]); if (!x) return;
   const i = coverOf(x); liveDone(x, i);
-  if (kind === "train" && t.tr) t.tr.who = i;
-  if (kind === "walk" && t.walk) t.walk.who = i;
-  logLine(mdef(x).label + ": done" + byWho(i) + ".");
+  if (kind === "train" && tt.tr) tt.tr.who = i;
+  if (kind === "walk" && tt.walk) tt.walk.who = i;
+  logLine(t("trial.live.done_2", { label: mdef(x).label, i: byWho(i) }));
 }
 export function liveDaySum(d) {
   const t = S.trial, L = t.live, ms = L.moments.filter((x) => x.st !== "due" && liveDay(L, x.at) === d), night = ms.find((x) => x.kind === "night"), by = {};

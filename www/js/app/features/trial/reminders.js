@@ -1,4 +1,6 @@
 /* Live trial reminders: native notifications, browser notifications and a calendar file. */
+import { BRAND } from "../../core/brand.js";
+import { t } from "../../core/i18n.js";
 import { registerAction } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
@@ -17,8 +19,8 @@ export const webNote = () => { try { return !window.claude && !lnPlugin() && typ
 export let remChain = Promise.resolve();
 export const remDo = (fn) => (remChain = remChain.then(fn).catch(() => { /* reminders are optional: never break the trial */ }));
 export function noteText(x) {
-  const d = mdef(x), i = coverOf(x), turn = shared() ? (who(i) === "You" ? "Your turn. " : who(i) + "’s turn. ") : "";
-  return { title: "Trial Run: " + d.label, body: turn + (x.kind === "night" ? "The puppy is awake and crying. " : "") + "You have " + x.win + " minutes." };
+  const d = mdef(x), i = coverOf(x), turn = shared() ? (who(i) === "You" ? t("trial.reminders.your_turn") : t("trial.reminders.s_turn", { i: who(i) })) : "";
+  return { title: t("trial.reminders.text", { label: d.label }), body: t("trial.reminders.you_have_minutes", { v1: turn + (x.kind === "night" ? t("trial.reminders.the_puppy_is_awake_and") : ""), win: x.win }) };
 }
 export async function lnCancelOurs(ln) {
   let ids = [];
@@ -67,8 +69,8 @@ export function webShow(x) {
 }
 /* Every moment still to come, as a calendar file with an alert at the start of each. Times are local ("floating"). */
 export function liveIcs() {
-  const t = S.trial; if (!isLive(t)) return;
-  const L = t.live, now = Date.now(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const tt = S.trial; if (!isLive(tt)) return;
+  const L = tt.live, now = Date.now(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const loc = (ms) => { const d = new Date(ms); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00"; };
   const tx = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c);
   const fold = (l) => (l.length <= 70 ? l : l.match(/.{1,70}/g).join("\r\n "));
@@ -77,21 +79,21 @@ export function liveIcs() {
     const n = noteText(x), d = mdef(x);
     ev.push("BEGIN:VEVENT", "UID:trialrun-" + L.id + "-" + x.id + "@trialrun", "DTSTAMP:" + stamp, "DTSTART:" + loc(x.at), "DURATION:PT" + x.win + "M", "SUMMARY:" + tx(n.title), "DESCRIPTION:" + tx(n.body + " " + d.what), "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + tx(d.label), "END:VALARM", "END:VEVENT");
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Prototype//EN", "X-WR-CALNAME:Trial Run live trial"].concat(ev, ["END:VCALENDAR"]).map(fold).join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Prototype//EN", "X-WR-CALNAME:" + t("trial.reminders.ics_calendar_name")].concat(ev, ["END:VCALENDAR"]).map(fold).join("\r\n");
   const status = (m) => { const n = $("#ics-status"); if (n) n.textContent = m; };
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("downloads").then((dl) => {
-      if (!dl) return status("Saving files is not available here. Open the website version to add the schedule.");
-      return dl.save({ filename: "trial-run-live-trial.ics", data: ics }).then(() => status("Calendar file saved. Open it to add the schedule."),
-        (e) => status(e && e.code === "declined" ? "No file saved." : "The file could not be saved here. Try the website version."));
+      if (!dl) return status(t("trial.reminders.saving_files_is_not_available"));
+      return dl.save({ filename: "trial-run-live-trial.ics", data: ics }).then(() => status(t("trial.reminders.calendar_file_saved_open_it")),
+        (e) => status(e && e.code === "declined" ? t("trial.reminders.no_file_saved") : t("trial.reminders.the_file_could_not_be")));
     });
     return;
   }
   try {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-live-trial.ics";
     document.body.appendChild(a); a.click(); a.remove();
-    status("Calendar file downloaded. Open it to add " + list.length + " moments to your calendar.");
-  } catch (e) { status("This browser could not create the file."); }
+    status(t("trial.reminders.calendar_file_downloaded_open_it", { length: list.length }));
+  } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }
 }
 registerAction("remindon", (d, b, e) => {
   remindOn(); return;

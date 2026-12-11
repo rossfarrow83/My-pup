@@ -1,4 +1,5 @@
 /* The quick trial: three puppy days in a few minutes. The hour-by-hour simulation lives here. */
+import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
 import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
@@ -26,73 +27,73 @@ export const isNapping = (t) => t.napUntil != null && absHour(t) < t.napUntil;
 export const hh = (h) => String(h).padStart(2, "0") + ":00";
 export function cost(label, amount) { const t = S.trial; t.ledger.push({ d: t.day, label, amount }); }
 export function logLine(text, at) {
-  const t = S.trial;
-  if (isLive(t)) {
+  const tt = S.trial;
+  if (isLive(tt)) {
     /* Live diary lines carry the real time they happened, including while the app was closed. */
-    const ts = at || liveNow(), L = t.live;
+    const ts = at || liveNow(), L = tt.live;
     L.diary.unshift({ at: ts, text }); if (L.diary.length > 500) L.diary.length = 500;
-    t.log.unshift("Day " + liveDay(L, ts) + ", " + hm(ts) + ": " + text);
-  } else t.log.unshift("Day " + t.day + ", " + hh(t.hour) + ": " + text);
-  t.log = t.log.slice(0, 5);
+    tt.log.unshift(t("trial.quick.day", { v1: liveDay(L, ts), ts: hm(ts), text }));
+  } else tt.log.unshift(t("trial.quick.day_2", { day: tt.day, hour: hh(tt.hour), text }));
+  tt.log = tt.log.slice(0, 5);
 }
 export function liveCount(k) { const t = S.trial; if (!isLive(t)) return; const ds = t.live.ds, d = ds[t.day] || (ds[t.day] = { acc: 0, chew: 0 }); d[k]++; }
-export function accident(where) { const t = S.trial; t.mess = { kind: "puddle", until: absHour(t) + 2 }; t.st.accidents++; liveCount("acc"); t.m.toilet = 60; cost("Cleaning up an accident", 2); logLine("Accident " + where + ". House training takes a step back."); }
-export function chew() { const t = S.trial; const items = [["a shoe", 40], ["a phone charger", 15], ["a cushion", 20]]; const it = items[t.st.chews % 3]; t.mess = { kind: "chew", what: it[0].replace(/^a /, ""), until: absHour(t) + 3 }; t.st.chews++; liveCount("chew"); t.lastChew = absHour(t); t.m.play = Math.min(100, t.m.play + 20); cost("Replacing " + it[0], it[1]); logLine("Bored and lonely, the puppy chewed " + it[0] + "."); }
+export function accident(where) { const tt = S.trial; tt.mess = { kind: "puddle", until: absHour(tt) + 2 }; tt.st.accidents++; liveCount("acc"); tt.m.toilet = 60; cost(t("trial.quick.cleaning_up_an_accident"), 2); logLine(t("trial.quick.accident_house_training_takes_a", { where })); }
+export function chew() { const tt = S.trial; const items = [[t("trial.quick.a_shoe"), 40], [t("trial.quick.a_phone_charger"), 15], [t("trial.quick.a_cushion"), 20]]; const it = items[tt.st.chews % 3]; tt.mess = { kind: "chew", what: it[0].replace(/^a /, ""), until: absHour(tt) + 3 }; tt.st.chews++; liveCount("chew"); tt.lastChew = absHour(tt); tt.m.play = Math.min(100, tt.m.play + 20); cost(t("trial.quick.replacing", { v1: it[0] }), it[1]); logLine(t("trial.quick.bored_and_lonely_the_puppy", { v1: it[0] })); }
 export function credit(k, i) { const t = S.trial; if (i == null) i = isLive(t) ? liveWhoNow() : S.house.duty; if (!t.by[i]) t.by[i] = { acts: 0, nights: 0, calls: 0 }; t.by[i][k]++; }
 export function startTrial() {
   if (isLive(S.trial) && S.trial.status === "running") liveCancel();
-  S.house.people = S.house.people.map((n) => n.trim()); S.trial = newTrial(); const t = S.trial; t.status = "running";
+  S.house.people = S.house.people.map((n) => n.trim()); S.trial = newTrial(); const tt = S.trial; tt.status = "running";
   if (S.liveSetup.mode === "live") return startLive();
-  cost("Bed, crate, bowls, lead and toys", 150); logLine("The puppy is home. Toilet first, then breakfast.");
+  cost(t("trial.quick.bed_crate_bowls_lead_and"), 150); logLine(t("trial.quick.the_puppy_is_home_toilet"));
   track("trial_started", { mode: "quick" });
 }
 export function act(kind) {
-  const t = S.trial, m = t.m, b = breed();
-  if (t.status !== "running" || t.pending || isNight(t) || t.away) return;
-  if (isNapping(t) && kind !== "wake") { logLine("The puppy is asleep. Let sleeping dogs lie."); floatFx("Shh, asleep", true); updateLive(); return; }
+  const tt = S.trial, m = tt.m, b = breed();
+  if (tt.status !== "running" || tt.pending || isNight(tt) || tt.away) return;
+  if (isNapping(tt) && kind !== "wake") { logLine(t("trial.quick.the_puppy_is_asleep_let")); floatFx(t("trial.quick.shh_asleep"), true); updateLive(); return; }
   if (kind === "pet") {
     wiggle(); fx("tap");
-    if (t.petHour === absHour(t)) { floatFx("♥"); return; }
-    t.petHour = absHour(t); m.company = Math.min(100, m.company + 5); floatFx("♥ Company +5"); updateLive(); save(); return;
+    if (tt.petHour === absHour(tt)) { floatFx("♥"); return; }
+    tt.petHour = absHour(tt); m.company = Math.min(100, m.company + 5); floatFx(t("trial.quick.company_5")); updateLive(); save(); return;
   }
-  if (kind === "train") { t.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; liveTouch("train"); save(); render(); return; }
-  if (kind === "walk") { t.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null }; liveTouch("walk"); save(); render(); return; }
+  if (kind === "train") { tt.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; liveTouch("train"); save(); render(); return; }
+  if (kind === "walk") { tt.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null }; liveTouch("walk"); save(); render(); return; }
   if (["feed", "toilet", "play", "nap"].includes(kind)) setLastAct({ kind, until: Date.now() + 1800 });
   const before = Object.assign({}, m);
   if (kind === "feed") {
-    if (m.food > 80 && !liveOpen("meal")) { logLine("Not hungry yet. Extra meals lead to an overweight dog."); }
-    else { if (m.food < 60) addXp(2); m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); t.st.feeds++; credit("acts"); cost("Puppy food", { S: 0.6, M: 0.9, L: 1.4 }[b.size]); logLine("Fed. Puppies often need the toilet soon after eating."); liveTouch("feed"); }
-  } else if (kind === "toilet") { if (m.toilet < 60) addXp(2); m.toilet = 100; m.company = Math.min(100, m.company + 8); t.st.toilets++; credit("acts"); logLine("Toilet break outside, with praise."); liveTouch("toilet"); }
-  else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 30); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 12); m.toilet = Math.max(0, m.toilet - 10); t.st.plays++; credit("acts"); logLine("A game with the ball."); }
-  else if (kind === "nap") { t.napUntil = absHour(t) + 2; logLine("Settled for a nap."); }
-  const names = { food: "Food", toilet: "Toilet", play: "Play", company: "Company", rest: "Rest" };
+    if (m.food > 80 && !liveOpen("meal")) { logLine(t("trial.quick.not_hungry_yet_extra_meals")); }
+    else { if (m.food < 60) addXp(2); m.food = 100; m.company = Math.min(100, m.company + 8); m.toilet = Math.max(0, m.toilet - 15); tt.st.feeds++; credit("acts"); cost(t("trial.quick.puppy_food"), { S: 0.6, M: 0.9, L: 1.4 }[b.size]); logLine(t("trial.quick.fed_puppies_often_need_the")); liveTouch("feed"); }
+  } else if (kind === "toilet") { if (m.toilet < 60) addXp(2); m.toilet = 100; m.company = Math.min(100, m.company + 8); tt.st.toilets++; credit("acts"); logLine(t("trial.quick.toilet_break_outside_with_praise")); liveTouch("toilet"); }
+  else if (kind === "play") { if (m.play < 60) addXp(2); m.play = Math.min(100, m.play + 30); m.company = Math.min(100, m.company + 20); m.rest = Math.max(0, m.rest - 12); m.toilet = Math.max(0, m.toilet - 10); tt.st.plays++; credit("acts"); logLine(t("trial.quick.a_game_with_the_ball")); }
+  else if (kind === "nap") { tt.napUntil = absHour(tt) + 2; logLine(t("trial.quick.settled_for_a_nap")); }
+  const names = { food: t("trial.quick.food"), toilet: t("trial.quick.toilet"), play: t("trial.quick.play"), company: t("trial.quick.company"), rest: t("trial.quick.rest") };
   const up = Object.keys(names).filter((k) => m[k] - before[k] >= 10).map((k) => names[k] + " +" + (m[k] - before[k]));
-  if (up.length) { floatFx(up.slice(0, 2).join(" · ")); fx("good"); wiggle(); } else if (kind === "nap") floatFx("Nap time");
+  if (up.length) { floatFx(up.slice(0, 2).join(" · ")); fx("good"); wiggle(); } else if (kind === "nap") floatFx(t("trial.quick.nap_time"));
   updateLive(); updateTop(); save();
 }
 export function tick() {
-  const t = S.trial, m = t.m, b = breed(), live = isLive(t);
+  const tt = S.trial, m = tt.m, b = breed(), live = isLive(tt);
   /* A live trial has already set the day and hour from the real clock (liveAdvance), and ends at its planned time. */
-  if (!live) { t.hour++; if (t.hour >= 24) { t.hour = 0; t.day++; } }
-  if (!live && t.day === 3 && t.hour >= 22) { finishTrial(); return; }
-  const night = isNight(t), nap = isNapping(t);
+  if (!live) { tt.hour++; if (tt.hour >= 24) { tt.hour = 0; tt.day++; } }
+  if (!live && tt.day === 3 && tt.hour >= 22) { finishTrial(); return; }
+  const night = isNight(tt), nap = isNapping(tt);
   if (night) { m.toilet -= 7; m.food -= 3; m.rest = Math.min(100, m.rest + 12); }
   else if (nap) { m.rest = Math.min(100, m.rest + 25); m.toilet -= 8; m.food -= 5; }
   else {
     m.food -= 7; m.toilet -= 14; m.play -= 2 + b.ex * 1.3; m.company -= 6; m.rest -= 6;
-    t.st.wakeHours++; if (Object.values(m).every((v) => v > 25)) t.st.okHours++;
+    tt.st.wakeHours++; if (Object.values(m).every((v) => v > 25)) tt.st.okHours++;
   }
   for (const k in m) m[k] = Math.max(0, Math.round(m[k]));
-  if (t.hour === wakeHour(t)) { m.toilet = Math.min(m.toilet, 25); logLine("Morning. The puppy is awake and needs the toilet straight away."); }
+  if (tt.hour === wakeHour(tt)) { m.toilet = Math.min(m.toilet, 25); logLine(t("trial.quick.morning_the_puppy_is_awake")); }
   if (m.toilet <= 0) accident(night ? "overnight" : "indoors");
   if (!night && !nap) {
-    if (m.rest <= 0) { t.napUntil = absHour(t) + 2; m.rest = 10; logLine("Overtired and nippy, the puppy crashed out. Puppies need a lot of sleep."); }
-    if (m.play < 20 && m.company < 30 && absHour(t) - t.lastChew > 5) chew();
-    if (m.food <= 0 && t.hour % 4 === 0) logLine("A meal was missed. A hungry puppy cannot settle or learn.");
+    if (m.rest <= 0) { tt.napUntil = absHour(tt) + 2; m.rest = 10; logLine(t("trial.quick.overtired_and_nippy_the_puppy")); }
+    if (m.play < 20 && m.company < 30 && absHour(tt) - tt.lastChew > 5) chew();
+    if (m.food <= 0 && tt.hour % 4 === 0) logLine(t("trial.quick.a_meal_was_missed_a"));
   }
   if (live) { liveEvents(); return; }
-  const ev = EVENTS.find((e) => e.day === t.day && e.hour === t.hour && !t.fired.includes(e.id) && (!e.cond || e.cond()));
-  if (ev) { t.pending = ev.id; t.result = null; t.fired.push(ev.id); fx("event"); save(); render(); return; }
+  const ev = EVENTS.find((e) => e.day === tt.day && e.hour === tt.hour && !tt.fired.includes(e.id) && (!e.cond || e.cond()));
+  if (ev) { tt.pending = ev.id; tt.result = null; tt.fired.push(ev.id); fx("event"); save(); render(); return; }
   updateLive(); save(); syncTimer();
 }
 export function finishTrial() { const t = S.trial; if (isLive(t)) liveWrapUp(); t.status = "done"; S.road.trialDone = true; bestFromTrial(S.best, t); track("trial_finished", { day: t.day || 0, household: S.house.people.filter(Boolean).length || 1, mode: t.mode || "quick" }); t.pending = null; t.result = null; addXp(40); save(); render(); }
@@ -106,8 +107,8 @@ export function syncTimer() {
   const t = S.trial;
   if (S.view === "trial" && t.status === "running" && !isLive(t) && !t.pending && !t.paused && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
-export const clockNow = () => { const t = S.trial; return isLive(t) ? "Day " + t.day + " of " + t.live.days + " · " + hm(Date.now()) : "Day " + t.day + " · " + hh(t.hour); };
-export const clockText = () => (S.trial.status === "running" ? clockNow() : "Practice game");
+export const clockNow = () => { const tt = S.trial; return isLive(tt) ? t("trial.quick.day_of", { day: tt.day, days: tt.live.days, v1: hm(Date.now()) }) : t("trial.quick.day_3", { day: tt.day, hour: hh(tt.hour) }); };
+export const clockText = () => (S.trial.status === "running" ? clockNow() : t("trial.quick.practice_game"));
 registerClick((d) => d.do, (d, b, e) => {
   if (suppressClick) return; return act(d.do);
 }, 130);
@@ -119,8 +120,8 @@ registerAction("tsetup", (d, b, e) => {
   if (isLive(t) && t.status === "running") liveCancel(); S.trial = newTrial(); return RENDER;
 });
 registerAction("tend", (d, b, e) => {
-  const t = S.trial;
-  if (isLive(t) && t.status === "running") { if (typeof window.confirm === "function" && !window.confirm("End the live trial now? Its reminders will be cancelled.")) return; liveAdvance(Date.now()); if (t.status !== "running") { save(); return render(); } } finishTrial(); return;
+  const tt = S.trial;
+  if (isLive(tt) && tt.status === "running") { if (typeof window.confirm === "function" && !window.confirm(t("trial.quick.end_the_live_trial_now"))) return; liveAdvance(Date.now()); if (tt.status !== "running") { save(); return render(); } } finishTrial(); return;
 });
 registerAction("pause", (d, b, e) => {
   const t = S.trial;

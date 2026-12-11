@@ -1,5 +1,6 @@
 /* Local help: your area, official links, how to choose, partners. */
 import { onContent } from "../core/content.js";
+import { t, whenStrings } from "../core/i18n.js";
 import { onBoot, registerAction, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -32,7 +33,8 @@ export const CONTACT_RX = [
   /\bmy\s+(house|home|flat|place|garden|address)\b/i
 ];
 export const hasContact = (t) => CONTACT_RX.some((rx) => rx.test(String(t || "")));
-export const CONTACT_MSG = "Please take out phone numbers, email addresses, links and exact addresses. Use the name of a public place instead.";
+export let CONTACT_MSG = "";
+whenStrings(() => { CONTACT_MSG = t("local.please_take_out_phone_numbers"); });
 
 export function localPreview() { return !!(window.claude || /claude/i.test(location.hostname) || !/^https?:$/.test(location.protocol) && !window.Capacitor); }
 export function loadLocal() {
@@ -67,7 +69,7 @@ export function partnersClean(d) {
     /* Never breeders or puppy sellers, whatever the file says. */
     if (!PARTNER_TYPES.includes(x.type) || /\b(breeders?|breeding|puppies for sale|puppy sales?|stud dogs?|sell(s|ing)? (puppies|dogs))\b/i.test([x.name, x.offer, x.type].join(" "))) return null;
     if (x.until && !(new Date(x.until) > new Date())) return null;
-    return { name: str(x.name, 80), type: x.type, area: str(x.area, 60) || "National", offer: str(x.offer, 300), url: x.url,
+    return { name: str(x.name, 80), type: x.type, area: str(x.area, 60) || t("local.national"), offer: str(x.offer, 300), url: x.url,
       paid: x.paid === true, referral: x.referral === true, why: Array.isArray(x.why) ? x.why.map((w) => str(w, 200)).filter(Boolean).slice(0, 6) : [],
       places: Array.isArray(x.places) ? x.places.filter((p) => typeof p === "string") : null };
   }).filter(Boolean);
@@ -80,47 +82,47 @@ export function localUrl(l) {
 
 export function localRoadCard() {
   const L = S.local;
-  return `<div class="card road-side" id="road-local"><div class="row"><h3 class="grow">Local help</h3>${L.vet ? `<span class="chip good">Vet found</span>` : ""}</div>
-    <p class="small">Official registers for vets, reward-based trainers and puppy classes near you, and how to choose.</p><button class="btn ghost" data-go="local">Find help near you</button></div>`;
+  return `<div class="card road-side" id="road-local"><div class="row"><h3 class="grow">${t("local.local_help")}</h3>${L.vet ? `<span class="chip good">${t("local.vet_found")}</span>` : ""}</div>
+    <p class="small">${t("local.official_registers_for_vets_reward")}</p><button class="btn ghost" data-go="local">${t("local.find_help_near_you")}</button></div>`;
 }
 export function localMeCard() {
-  return `<div class="card" id="me-local"><h3>Local help</h3><p class="small">${S.local.area ? "Your area: <b>" + esc(S.local.area) + "</b>. Saved on this phone only." : "Find vets, trainers, classes and rescues near you."}</p><button class="btn ghost" data-go="local">Open Local</button></div>`;
+  return `<div class="card" id="me-local"><h3>${t("local.local_help")}</h3><p class="small">${S.local.area ? `${t("local.your_area")} <b>` + esc(S.local.area) + `</b>${t("local.saved_on_this_phone_only")}` : t("local.find_vets_trainers_classes_and")}</p><button class="btn ghost" data-go="local">${t("local.open_local")}</button></div>`;
 }
 
 export function vLocal() {
   const J = jur();
-  return `<button class="btn ghost" data-go="${localFrom}" style="align-self:flex-start">Back</button>
-    <div><h1>Local help</h1><p class="lede">Find trustworthy help near you, and meet other new owners safely.</p></div>
+  return `<button class="btn ghost" data-go="${localFrom}" style="align-self:flex-start">${t("local.back")}</button>
+    <div><h1>${t("local.local_help")}</h1><p class="lede">${t("local.find_trustworthy_help_near_you")}</p></div>
     ${localAreaHtml(J)}${localFindHtml(J)}${localChooseHtml()}${circlesHtml()}${partnersHtml()}
-    <p class="note">We do not run or check the businesses listed in these directories. Links open each organisation's own website.</p>`;
+    <p class="note">${t("local.we_do_not_run_or")}</p>`;
 }
 export function localAreaHtml(J) {
   const a = S.local.area;
-  return `<div class="card" id="local-area"><label for="local-area-in"><h3>Your area</h3></label>
-    <p class="small">A postcode district, like EH6, or a town. It stays on this phone. If you type a full postcode we keep only the first part.</p>
-    <div class="pair"><input type="text" id="local-area-in" maxlength="40" autocomplete="off" placeholder="Postcode district or town" value="${esc(a)}"><button class="btn" data-act="localarea">Save</button></div>
-    <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `Saved: <b>${esc(a)}</b>. <button class="linkbtn" data-act="localclear">Clear it</button>` : ""}</p>
-    <p class="small">Links below are for <b>${esc(J.name)}</b>. You can change where you live in <button class="linkbtn" data-go="me">Me, Settings</button>.</p></div>`;
+  return `<div class="card" id="local-area"><label for="local-area-in"><h3>${t("local.your_area_2")}</h3></label>
+    <p class="small">${t("local.a_postcode_district_like_eh6")}</p>
+    <div class="pair"><input type="text" id="local-area-in" maxlength="40" autocomplete="off" placeholder="${t("local.postcode_district_or_town")}" value="${esc(a)}"><button class="btn" data-act="localarea">${t("local.save")}</button></div>
+    <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `${t("local.saved")} <b>${esc(a)}</b>. <button class="linkbtn" data-act="localclear">${t("local.clear_it")}</button>` : ""}</p>
+    <p class="small">${t("local.links_below_are_for")} <b>${esc(J.name)}</b>${t("local.you_can_change_where_you")} <button class="linkbtn" data-go="me">${t("local.me_settings")}</button>.</p></div>`;
 }
 export function localFindHtml(J) {
   const L = S.local;
   let body;
-  if (LOCAL === undefined) body = `<p class="small">Loading the list...</p>`;
-  else if (LOCAL === null) body = `<p class="small">The list of official links cannot load here. In the app it shows registers and directories for vets, trainers, classes and rescues where you live. For now, the How to choose cards below still apply.</p>`;
+  if (LOCAL === undefined) body = `<p class="small">${t("local.loading_the_list")}</p>`;
+  else if (LOCAL === null) body = `<p class="small">${t("local.the_list_of_official_links")}</p>`;
   else {
     const links = LOCAL.places[J.id] || [];
-    if (!links.length) body = `<p class="small">We have not checked official links for ${esc(J.name)} yet. A good place to start is the official register of vets where you live, and your local council's website.</p>`;
-    else body = LOCAL_TYPES.filter(([t]) => links.some((l) => l.type === t)).map(([t, label]) => `<div class="lgroup" data-type="${t}"><h4>${esc(label)}</h4><ul class="links">${links.filter((l) => l.type === t).map((l) => {
+    if (!links.length) body = `<p class="small">${t("local.we_have_not_checked_official", { name: esc(J.name) })}</p>`;
+    else body = LOCAL_TYPES.filter(([t]) => links.some((l) => l.type === t)).map(([tt, label]) => `<div class="lgroup" data-type="${tt}"><h4>${esc(label)}</h4><ul class="links">${links.filter((l) => l.type === tt).map((l) => {
       const q = l.query && L.area;
-      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` Search there for <b>${esc(L.area)}</b>.` : ""}${q ? ` Opens with <b>${esc(L.area)}</b> filled in.` : ""}</span></li>`;
-    }).join("")}</ul>${t === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">Links checked ${esc(LOCAL.checked)}. ${esc(LOCAL.how)}</p>` : "");
+      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` ${t("local.search_there_for")} <b>${esc(L.area)}</b>.` : ""}${q ? ` ${t("local.opens_with")} <b>${esc(L.area)}</b> ${t("local.filled_in")}` : ""}</span></li>`;
+    }).join("")}</ul>${tt === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">${t("local.links_checked", { checked: esc(LOCAL.checked), how: esc(LOCAL.how) })}</p>` : "");
   }
-  return `<div class="card" id="local-find"><h3>Find help near you</h3><p class="small">Official and recognised registers and directories. None of them pay to be here.</p>${body}</div>`;
+  return `<div class="card" id="local-find"><h3>${t("local.find_help_near_you")}</h3><p class="small">${t("local.official_and_recognised_registers_and")}</p>${body}</div>`;
 }
 export function localVetHtml() {
   const L = S.local;
-  if (L.vet) return `<p class="ok small" id="local-vet"><b>You've found a vet you'd use.</b> Register before your puppy comes home, and save the practice's out-of-hours number.</p>`;
-  return `<div id="local-vet" class="stack" style="gap:6px"><button class="btn ghost" data-act="localvet" ${L.vetOpened ? "" : "disabled"}>I've found a vet I'd use</button><p class="small">${L.vetOpened ? "Found one? Mark it here." : "Open a vet finder above first."}</p></div>`;
+  if (L.vet) return `<p class="ok small" id="local-vet"><b>${t("local.youve_found_a_vet_youd")}</b> ${t("local.register_before_your_puppy_comes")}</p>`;
+  return `<div id="local-vet" class="stack" style="gap:6px"><button class="btn ghost" data-act="localvet" ${L.vetOpened ? "" : "disabled"}>${t("local.ive_found_a_vet_id")}</button><p class="small">${L.vetOpened ? t("local.found_one_mark_it_here") : t("local.open_a_vet_finder_above")}</p></div>`;
 }
 export const CHOOSE = [];
 onContent("local", (c) => {
@@ -129,14 +131,14 @@ onContent("local", (c) => {
   CHOOSE.push(...c.choose.map((x) => [x.id, x.title, x.tips]));
 });
 export function localChooseHtml() {
-  return `<div class="card" id="local-choose"><h3>How to choose</h3><p class="small">From the lessons in the app.</p>
+  return `<div class="card" id="local-choose"><h3>${t("local.how_to_choose")}</h3><p class="small">${t("local.from_the_lessons_in_the")}</p>
     ${CHOOSE.map(([id, t, tips]) => `<details data-choose="${id}"><summary>${esc(t)}</summary><ul class="small rules-list">${tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>`;
 }
 export function localDo(kind) {
   const L = S.local;
   if (kind === "localarea") {
     const a = areaKey(val("local-area-in"));
-    if (a.length < 2) { const m = $("#local-area-msg"); if (m) m.textContent = "Type a postcode district, like EH6, or a town."; return; }
+    if (a.length < 2) { const m = $("#local-area-msg"); if (m) m.textContent = t("local.type_a_postcode_district_like"); return; }
     if (a !== L.area) { L.area = a; comm.list = null; comm.listArea = ""; track("local_area_set"); }
   } else if (kind === "localclear") { L.area = ""; comm.list = null; comm.listArea = ""; }
   else if (kind === "localvet") { if (!L.vetOpened) return; L.vet = true; }
@@ -147,10 +149,10 @@ export function localDo(kind) {
 export function partnersHtml() {
   const list = PARTNERS.filter((p) => !p.places || p.places.includes(S.nation));
   if (!list.length) return "";
-  return `<div class="card" id="partners"><h3>Partners and perks</h3><p class="small">Businesses we have checked. Some pay us or pay us a fee when you use their link; each one says so.</p>
-    <ul class="partners">${list.map((p) => `<li><div class="row"><b class="grow">${esc(p.name)}</b>${p.paid ? `<span class="chip warn">Paid partnership</span>` : ""}${p.referral ? `<span class="chip warn">Referral link — we may earn a fee</span>` : ""}</div>
-      <p class="small">${esc(p.type)} · ${esc(p.area)}</p><p>${esc(p.offer)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer${p.paid || p.referral ? " sponsored" : ""}" data-ltype="partner">Visit ${esc(p.name)}</a>
-      <details><summary>Why they're here</summary><ul class="small rules-list">${(p.why.length ? p.why : []).concat(PARTNER_CRITERIA).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details></li>`).join("")}</ul></div>`;
+  return `<div class="card" id="partners"><h3>${t("local.partners_and_perks")}</h3><p class="small">${t("local.businesses_we_have_checked_some")}</p>
+    <ul class="partners">${list.map((p) => `<li><div class="row"><b class="grow">${esc(p.name)}</b>${p.paid ? `<span class="chip warn">${t("local.paid_partnership")}</span>` : ""}${p.referral ? `<span class="chip warn">${t("local.referral_link_we_may_earn")}</span>` : ""}</div>
+      <p class="small">${esc(p.type)} · ${esc(p.area)}</p><p>${esc(p.offer)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer${p.paid || p.referral ? " sponsored" : ""}" data-ltype="partner">${t("local.visit", { name: esc(p.name) })}</a>
+      <details><summary>${t("local.why_theyre_here")}</summary><ul class="small rules-list">${(p.why.length ? p.why : []).concat(PARTNER_CRITERIA).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details></li>`).join("")}</ul></div>`;
 }
 onBoot(() => document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("a[data-ltype]"); if (!a) return;

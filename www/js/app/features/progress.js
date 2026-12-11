@@ -1,4 +1,5 @@
 /* Progress across the app: best results, stops completed, skill levels and badges, with their toasts. */
+import { t } from "../core/i18n.js";
 import { onBeforeRender } from "../core/registry.js";
 import { S, save } from "../core/state.js";
 import { toast } from "../core/ui.js";
@@ -29,7 +30,7 @@ export function progressCheck() {
   progressMore(quiet) && (changed = true);
   if (changed) save();
 }
-export function stopToast(st) { return "Stop " + st.id + " done: " + st.t + ". " + Pname() + " is now " + ageText(pupWeeks()) + "."; }
+export function stopToast(st) { return t("progress.stop_done_is_now", { id: st.id, t: st.t, v1: Pname(), v2: ageText(pupWeeks()) }); }
 export function progressMore(quiet) {
   const q = quiet || !S.skillSeeded; let changed = !S.skillSeeded || !S.badgesSeeded; S.skillSeeded = true;
   /* no badge messages during the first run: its own celebration is enough */

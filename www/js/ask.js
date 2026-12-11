@@ -13,6 +13,10 @@
 (function () {
   "use strict";
 
+  // Wording: from content/<locale>/strings.json (ask.*) through window.TRI18n when the app has loaded it;
+  // the English here is the fallback.
+  function L(key, en) { var i = window.TRI18n; return i && i.has(key) ? i.t(key) : en; }
+
   var MAX_LEN = 500;
   var MAX_TURNS = 4;
   var TIMEOUT_MS = 90000;
@@ -126,12 +130,12 @@
     var kids = [h("p", { class: "tr-ask-q", text: t.question })];
     if (t.safety === "emergency") {
       kids.push(h("div", { class: "alert tr-ask-emerg", role: "alert" }, [
-        h("b", { text: "This could be an emergency." }),
-        "Call your vet now. If they are closed, call an out-of-hours emergency vet. Do not wait to see if your puppy gets better."
+        h("b", { text: L("ask.this_could_be_an_emergency", "This could be an emergency.") }),
+        L("ask.call_your_vet_now_if", "Call your vet now. If they are closed, call an out-of-hours emergency vet. Do not wait to see if your puppy gets better.")
       ]));
     }
     kids.push(answerBody(t.answer, t.sources || []));
-    if (t.safety === "vet") kids.push(h("p", { class: "note", text: "This needs a vet's judgement. Ring your vet practice for advice about your own puppy." }));
+    if (t.safety === "vet") kids.push(h("p", { class: "note", text: L("ask.this_needs_a_vets_judgement", "This needs a vet's judgement. Ring your vet practice for advice about your own puppy.") }));
     var srcs = (t.sources || []).filter(function (s) { return safeUrl(s.url); });
     if (srcs.length) {
       kids.push(h("p", { class: "small", text: "Sources" }));
@@ -147,16 +151,16 @@
     if (!el) return;
     el.textContent = "";
     var card = h("div", { class: "card tr-ask" });
-    card.appendChild(h("h3", { text: "Ask about your puppy" }));
-    card.appendChild(h("p", { class: "small", text: "Short answers from the course and trusted UK and Irish welfare and government sites." }));
-    card.appendChild(h("p", { class: "note tr-ask-disclaimer", text: "Not veterinary advice — for health worries call your vet." }));
+    card.appendChild(h("h3", { text: L("ask.ask_about_your_puppy", "Ask about your puppy") }));
+    card.appendChild(h("p", { class: "small", text: L("ask.short_answers_from_the_course", "Short answers from the course and trusted UK and Irish welfare and government sites.") }));
+    card.appendChild(h("p", { class: "note tr-ask-disclaimer", text: L("ask.not_veterinary_advice_for_health", "Not veterinary advice — for health worries call your vet.") }));
 
     var log = h("div", { class: "stack", "aria-live": "polite" });
     state.turns.forEach(function (t) { log.appendChild(turnView(t)); });
     if (state.pending) {
       log.appendChild(h("div", { class: "tr-ask-turn" }, [
         h("p", { class: "tr-ask-q", text: state.pending }),
-        h("div", { class: "tr-ask-wait", role: "status" }, [h("span", { class: "tr-ask-dot", "aria-hidden": "true" }), "Looking that up…"])
+        h("div", { class: "tr-ask-wait", role: "status" }, [h("span", { class: "tr-ask-dot", "aria-hidden": "true" }), L("ask.looking_that_up", "Looking that up…")])
       ]));
     }
     if (state.error) log.appendChild(h("div", { class: "alert", role: "alert" }, [h("p", { text: state.error })]));
@@ -164,8 +168,8 @@
 
     var form = h("form", { class: "stack", novalidate: "" });
     var id = "tr-ask-q";
-    form.appendChild(h("label", { for: id, class: "small", text: state.turns.length ? "Ask another question" : "Your question" }));
-    var ta = h("textarea", { id: id, name: "question", rows: "3", maxlength: String(MAX_LEN), placeholder: "For example: how do I get my puppy used to a crate?", autocomplete: "off" });
+    form.appendChild(h("label", { for: id, class: "small", text: state.turns.length ? L("ask.ask_another_question", "Ask another question") : L("ask.your_question", "Your question") }));
+    var ta = h("textarea", { id: id, name: "question", rows: "3", maxlength: String(MAX_LEN), placeholder: L("ask.for_example_how_do_i", "For example: how do I get my puppy used to a crate?"), autocomplete: "off" });
     ta.value = state.draft;
     if (state.pending) ta.disabled = true;
     var count = h("span", { class: "tr-ask-count", "aria-live": "off" });
@@ -191,16 +195,16 @@
     }
     form.appendChild(bar);
     card.appendChild(form);
-    card.appendChild(h("p", { class: "small", text: "Answers can be wrong. Don't type names, addresses or other personal details. Questions are logged without your IP address to help us improve answers." }));
+    card.appendChild(h("p", { class: "small", text: L("ask.answers_can_be_wrong_dont", "Answers can be wrong. Don't type names, addresses or other personal details. Questions are logged without your IP address to help us improve answers.") }));
     el.appendChild(card);
     sync();
   }
 
   function errorText(status, body) {
     if (body && typeof body.error === "string" && body.error) return body.error;
-    if (status === 429) return "You've asked a lot of questions this hour. Please try again later.";
-    if (status >= 500) return "Sorry, something went wrong. Please try again in a minute.";
-    return "Sorry, that didn't work. Please try again.";
+    if (status === 429) return L("ask.youve_asked_a_lot_of", "You've asked a lot of questions this hour. Please try again later.");
+    if (status >= 500) return L("ask.sorry_something_went_wrong_please", "Sorry, something went wrong. Please try again in a minute.");
+    return L("ask.sorry_that_didnt_work_please", "Sorry, that didn't work. Please try again.");
   }
 
   function ask() {
@@ -208,7 +212,7 @@
     var question = state.draft.trim();
     if (!url || !question || state.pending) return;
     if (question.length > MAX_LEN) return;
-    if (navigator.onLine === false) { state.error = "You're offline. Connect to the internet to ask a question."; render(); return; }
+    if (navigator.onLine === false) { state.error = L("ask.youre_offline_connect_to_the", "You're offline. Connect to the internet to ask a question."); render(); return; }
 
     state.pending = question;
     state.error = "";
@@ -244,10 +248,10 @@
       })
       .catch(function (err) {
         state.error = err && err.name === "AbortError"
-          ? "That took too long. Please try again."
+          ? L("ask.that_took_too_long_please", "That took too long. Please try again.")
           : err && err.message && !/fetch|network|load failed/i.test(err.message)
             ? err.message
-            : "Couldn't reach the question service. Check your connection and try again.";
+            : L("ask.couldnt_reach_the_question_service", "Couldn't reach the question service. Check your connection and try again.");
       })
       .then(function () {
         clearTimeout(timer);

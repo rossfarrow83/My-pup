@@ -1,6 +1,7 @@
 /* Choose your dog: the breed matcher, costs and the shortlist. */
 import { onContent, plain } from "../core/content.js";
 import { money, pounds } from "../core/format.js";
+import { t, whenStrings } from "../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, newTrial, save } from "../core/state.js";
@@ -26,40 +27,41 @@ export function monthly(b) {
 export function matchBreed(b, a) {
   const reasons = []; let p = 0;
   const exCap = [2, 3, 4, 5][a.ex], groomCap = [5, 3, 1][a.groom], budgetCap = [80, 150, 9999][a.budget];
-  if (b.ex > exCap) { p += (b.ex - exCap) * 2; reasons.push("Needs more exercise than you can give"); }
-  if (b.groom > groomCap) { p += (b.groom - groomCap); reasons.push("Needs more grooming than you want"); }
+  if (b.ex > exCap) { p += (b.ex - exCap) * 2; reasons.push(t("match.needs_more_exercise_than_you")); }
+  if (b.groom > groomCap) { p += (b.groom - groomCap); reasons.push(t("match.needs_more_grooming_than_you")); }
   const cost = monthly(b).total;
-  if (cost > budgetCap) { p += cost > budgetCap * 1.3 ? 3 : 1.5; reasons.push("Likely to cost more than your budget (about " + money(cost) + " a month)"); }
-  if (b.size === "L" && a.home === 0) { p += 1.5; reasons.push("A large dog in a flat with no garden is hard work"); }
-  if (a.exp === 0 && b.ex === 5) { p += 1; reasons.push("A demanding choice for a first dog"); }
+  if (cost > budgetCap) { p += cost > budgetCap * 1.3 ? 3 : 1.5; reasons.push(t("match.likely_to_cost_more_than", { cost: money(cost) })); }
+  if (b.size === "L" && a.home === 0) { p += 1.5; reasons.push(t("match.a_large_dog_in_a")); }
+  if (a.exp === 0 && b.ex === 5) { p += 1; reasons.push(t("match.a_demanding_choice_for_a")); }
   const tier = p <= 1 ? 0 : p <= 3 ? 1 : 2;
   return { b, p, tier, reasons, cost };
 }
 export const lifeYears = (b) => (b.id === "frenchie" ? 4.5 : 11.2);
 export const lifetime = (b) => Math.round(monthly(b).total * 12 * lifeYears(b) / 100) * 100;
 export function lifetimeHtml(b) {
-  return `<p class="small"><b>Over a lifetime: about ${pounds(lifetime(b))}.</b> That is this monthly figure for ${b.id === "frenchie" ? "4.5 years, the breed’s life expectancy at birth in a 2022 Royal Veterinary College study" : "11.2 years, the average for dogs in a 2022 Royal Veterinary College study"}. PDSA puts the minimum lifetime cost at £6,200 to £18,800 depending on breed. Battersea’s figures of £1,800 to £2,000 a year come to about £23,000 to £26,000 over a typical 13-year life.</p>`;
+  return `<p class="small"><b>${t("match.over_a_lifetime_about", { v1: pounds(lifetime(b)) })}</b> ${t("match.that_is_this_monthly_figure", { v1: b.id === "frenchie" ? t("match.4_5_years_the_breeds") : t("match.11_2_years_the_average") })}</p>`;
 }
-export const TIERS = ["Good fit on needs", "Workable with effort", "Hard to meet its needs"];
+export const TIERS = [];
+whenStrings(() => { TIERS.length = 0; TIERS.push(t("match.good_fit_on_needs"), t("match.workable_with_effort"), t("match.hard_to_meet_its_needs")); });
 export function vMatch() {
   const M = S.match;
   if (!M.done) {
     const q = QUESTIONS[M.step];
-    return `<h2>Choose a breed</h2><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * M.step / QUESTIONS.length)}%"></i></div>
-      <p class="small">Question ${M.step + 1} of ${QUESTIONS.length}</p><div class="card"><h3>${q.q}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt" data-ans="${i}">${o}</button>`).join("")}</div></div>
-      ${M.step ? `<button class="btn ghost" data-act="mback">Back</button>` : ""}`;
+    return `<h2>${t("match.choose_a_breed")}</h2><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * M.step / QUESTIONS.length)}%"></i></div>
+      <p class="small">${t("match.question_of", { v1: M.step + 1, length: QUESTIONS.length })}</p><div class="card"><h3>${q.q}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt" data-ans="${i}">${o}</button>`).join("")}</div></div>
+      ${M.step ? `<button class="btn ghost" data-act="mback">${t("match.back")}</button>` : ""}`;
   }
   const a = M.a, res = BREEDS.map((b) => matchBreed(b, a)).sort((x, y) => x.p - y.p);
   let notYet = "";
-  if (a.alone >= 2) notYet = `<div class="alert"><h3>Not yet might be the right answer</h3><p>A dog should not routinely be left alone for more than about four hours. Line up a dog walker or day care before you choose a breed.</p></div>`;
-  const kids = a.kids === 0 ? `<p class="note">With children under 10 at home: never leave a young child alone with any dog, whatever the breed.</p>` : "";
-  return `<h2>Your shortlist</h2><p class="lede">Ranked by how well you can meet each breed’s needs.</p>${notYet}
-    <p class="note">Breed tells you about size, coat, exercise and health risks. It explains only about 9% of the behaviour differences between individual dogs (Science, 2022).</p>${kids}
-    <div class="stack">${res.map((r) => `<div class="card"><div class="row"><div class="puppy" style="width:64px">${puppy(r.b, "happy")}</div><div class="grow"><h3>${esc(r.b.name)}</h3><span class="chip ${r.tier === 0 ? "good" : r.tier === 2 ? "warn" : ""}">${TIERS[r.tier]}</span> ${r.b.health >= 4 ? `<span class="chip warn">Higher health risk</span>` : ""}</div></div>
-      <p class="small">${esc(r.b.note)}</p>${r.reasons.length ? `<p class="small"><b>Watch out:</b> ${r.reasons.map(esc).join(". ")}.</p>` : ""}
-      <p class="small">Illustrative running cost: about ${money(r.cost)} a month.</p>
-      <button class="btn ${S.breed === r.b.id ? "ghost" : ""}" data-pick="${r.b.id}">${S.breed === r.b.id ? "Chosen" : "Try this breed"}</button></div>`).join("")}</div>
-    <button class="btn ghost" data-act="mredo">Answer the questions again</button>`;
+  if (a.alone >= 2) notYet = `<div class="alert"><h3>${t("match.not_yet_might_be_the")}</h3><p>${t("match.a_dog_should_not_routinely")}</p></div>`;
+  const kids = a.kids === 0 ? `<p class="note">${t("match.with_children_under_10_at")}</p>` : "";
+  return `<h2>${t("match.your_shortlist")}</h2><p class="lede">${t("match.ranked_by_how_well_you")}</p>${notYet}
+    <p class="note">${t("match.breed_tells_you_about_size")}</p>${kids}
+    <div class="stack">${res.map((r) => `<div class="card"><div class="row"><div class="puppy" style="width:64px">${puppy(r.b, "happy")}</div><div class="grow"><h3>${esc(r.b.name)}</h3><span class="chip ${r.tier === 0 ? "good" : r.tier === 2 ? "warn" : ""}">${TIERS[r.tier]}</span> ${r.b.health >= 4 ? `<span class="chip warn">${t("match.higher_health_risk")}</span>` : ""}</div></div>
+      <p class="small">${esc(r.b.note)}</p>${r.reasons.length ? `<p class="small"><b>${t("match.watch_out")}</b> ${r.reasons.map(esc).join(". ")}.</p>` : ""}
+      <p class="small">${t("match.illustrative_running_cost_about_a", { cost: money(r.cost) })}</p>
+      <button class="btn ${S.breed === r.b.id ? "ghost" : ""}" data-pick="${r.b.id}">${S.breed === r.b.id ? t("match.chosen") : t("match.try_this_breed")}</button></div>`).join("")}</div>
+    <button class="btn ghost" data-act="mredo">${t("match.answer_the_questions_again")}</button>`;
 }
 registerClick((d) => d.ans != null, (d, b, e) => {
   const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render();

@@ -1,5 +1,6 @@
 /* First run: name, look, first wee. */
 import { onContent } from "../core/content.js";
+import { t } from "../core/i18n.js";
 import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, save } from "../core/state.js";
@@ -33,29 +34,29 @@ export function celebrate(host) {
 /* ---------- First run: name, look, first wee ---------- */
 export let obTimer = null, obSuppress = false;
 export function vIntro() {
-  const O = S.onboard, pd = pupDog(), skip = `<button class="btn ghost" data-act="obskip">Skip the intro</button>`;
-  if (O.step === "look") return `<div class="intro-wrap"><p class="small">Step 2 of 3</p><h1>Pick a look</h1><p class="lede">Tap the puppy you would like to look after${S.pup.name ? ", " + esc(S.pup.name) : ""}.</p>
-    <div class="looks" role="group" aria-label="Puppy looks">${LOOKS.map((lk, i) => `<button class="look" data-look="${i}" aria-pressed="${S.pup.look === i}">${dogBody(Object.assign({}, BREEDS[0], lk, { label: lk.name }), "sit")}<span>${esc(lk.name)}</span></button>`).join("")}</div>${skip}</div>`;
+  const O = S.onboard, pd = pupDog(), skip = `<button class="btn ghost" data-act="obskip">${t("onboarding.skip_the_intro")}</button>`;
+  if (O.step === "look") return `<div class="intro-wrap"><p class="small">${t("onboarding.step_2_of_3")}</p><h1>${t("onboarding.pick_a_look")}</h1><p class="lede">${t("onboarding.tap_the_puppy_you_would", { v1: S.pup.name ? ", " + esc(S.pup.name) : "" })}</p>
+    <div class="looks" role="group" aria-label="${t("onboarding.puppy_looks")}">${LOOKS.map((lk, i) => `<button class="look" data-look="${i}" aria-pressed="${S.pup.look === i}">${dogBody(Object.assign({}, BREEDS[0], lk, { label: lk.name }), "sit")}<span>${esc(lk.name)}</span></button>`).join("")}</div>${skip}</div>`;
   if (O.step === "room" || O.step === "yay") {
     const yay = O.step === "yay";
-    return `<div class="intro-wrap"><p class="small">Step 3 of 3</p><h1>${esc(Pname())} is home</h1><p class="lede">Eight weeks old, and everything is new.</p>
-      <div class="scene ob" id="ob-scene"><span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:25%">${ICONS.feed}Bowl</span>
-        <button class="door ${yay ? "" : O.cue ? "hot" : ""}" id="ob-door" data-act="obdoor" aria-label="Garden door: take ${esc(pname())} out for a wee">${ICONS.toilet}Garden door</button>
-        <button class="dog ${yay ? "wag" : O.cue ? "need" : "pop"}" id="ob-dog" data-act="obdog" style="left:${yay ? 60 : 42}%;width:110px" aria-label="${esc(Pname())}${yay ? ", happy" : ". Drag to the garden door"}">${O.cue && !yay ? `<span class="bubble">Wee!</span>` : ""}${dogBody(pd, yay ? "happy" : O.cue ? "sniff" : "sit")}</button></div>
-      ${yay ? `<div class="card" id="ob-yay-card"><h2 id="ob-yay" tabindex="-1">Nice. That’s the first thing every new owner learns.</h2><p>Puppies need the toilet after waking, after eating, after play, and about every hour in between.</p>${O.xpNow ? `<p><span class="xpchip">+10 points</span></p>` : ""}
-        <button class="btn" data-act="obsave">Save your puppy</button><button class="btn ghost" data-act="obdone">Not now</button></div>`
+    return `<div class="intro-wrap"><p class="small">${t("onboarding.step_3_of_3")}</p><h1>${t("onboarding.is_home", { v1: esc(Pname()) })}</h1><p class="lede">${t("onboarding.eight_weeks_old_and_everything")}</p>
+      <div class="scene ob" id="ob-scene"><span class="fix" style="left:3%">${t("onboarding.bed", { nap: ICONS.nap })}</span><span class="fix" style="left:25%">${t("onboarding.bowl", { feed: ICONS.feed })}</span>
+        <button class="door ${yay ? "" : O.cue ? "hot" : ""}" id="ob-door" data-act="obdoor" aria-label="${t("onboarding.garden_door_take_out_for", { v1: esc(pname()) })}">${t("onboarding.garden_door", { toilet: ICONS.toilet })}</button>
+        <button class="dog ${yay ? "wag" : O.cue ? "need" : "pop"}" id="ob-dog" data-act="obdog" style="left:${yay ? 60 : 42}%;width:110px" aria-label="${esc(Pname())}${yay ? t("onboarding.happy") : t("onboarding.drag_to_the_garden_door")}">${O.cue && !yay ? `<span class="bubble">${t("onboarding.wee")}</span>` : ""}${dogBody(pd, yay ? "happy" : O.cue ? "sniff" : "sit")}</button></div>
+      ${yay ? `<div class="card" id="ob-yay-card"><h2 id="ob-yay" tabindex="-1">${t("onboarding.nice_thats_the_first_thing")}</h2><p>${t("onboarding.puppies_need_the_toilet_after")}</p>${O.xpNow ? `<p><span class="xpchip">${t("onboarding.10_points")}</span></p>` : ""}
+        <button class="btn" data-act="obsave">${t("onboarding.save_your_puppy")}</button><button class="btn ghost" data-act="obdone">${t("onboarding.not_now")}</button></div>`
       : `<div class="coach" id="ob-coach" role="status" aria-live="polite" ${O.cue ? "" : "hidden"}>${O.cue ? coachText() : ""}</div>${skip}`}</div>`;
   }
-  return `<div class="intro-wrap"><p class="small">Step 1 of 3</p><h1>Name your puppy</h1><p class="lede">You will look after it from eight weeks old, all the way to your P-plate. No sign-up, nothing to read first.</p>
-    <div class="stack" style="gap:6px"><label for="ob-name">Puppy’s name</label><input type="text" id="ob-name" value="${esc(S.pup.name || O.sug)}" maxlength="20" autocomplete="off" autocapitalize="words"></div>
-    <button class="btn" data-act="obname">Next</button><button class="btn ghost" data-act="obnameskip">No name for now</button>${skip}</div>`;
+  return `<div class="intro-wrap"><p class="small">${t("onboarding.step_1_of_3")}</p><h1>${t("onboarding.name_your_puppy")}</h1><p class="lede">${t("onboarding.you_will_look_after_it")}</p>
+    <div class="stack" style="gap:6px"><label for="ob-name">${t("onboarding.puppys_name")}</label><input type="text" id="ob-name" value="${esc(S.pup.name || O.sug)}" maxlength="20" autocomplete="off" autocapitalize="words"></div>
+    <button class="btn" data-act="obname">${t("onboarding.next")}</button><button class="btn ghost" data-act="obnameskip">${t("onboarding.no_name_for_now")}</button>${skip}</div>`;
 }
-export const coachText = () => `${esc(Pname())} needs a wee. Drag the puppy to the garden door.<p class="small">Or tap the door.</p>`;
+export const coachText = () => `${t("onboarding.needs_a_wee_drag_the", { v1: esc(Pname()) })}<p class="small">${t("onboarding.or_tap_the_door")}</p>`;
 export function introCue() {
   const O = S.onboard; if (S.view !== "intro" || O.step !== "room" || O.cue) return;
   O.cue = true;
   const dog = $("#ob-dog"), door = $("#ob-door"), c = $("#ob-coach");
-  if (dog) { dog.classList.remove("pop"); dog.classList.add("need"); dog.innerHTML = `<span class="bubble">Wee!</span>` + dogBody(pupDog(), "sniff"); }
+  if (dog) { dog.classList.remove("pop"); dog.classList.add("need"); dog.innerHTML = `<span class="bubble">${t("onboarding.wee")}</span>` + dogBody(pupDog(), "sniff"); }
   if (door) door.classList.add("hot");
   if (c) { c.hidden = false; c.innerHTML = coachText(); }
   fx("event");
@@ -101,7 +102,7 @@ export function finishIntro(wantsSave) {
   track("onboarding_done", { replay: !!replay, saved: !!wantsSave });
   if (wantsSave && cloudOn() && !TRCloud.user()) { go("me"); const n = $("#acct-email"); if (n) n.focus(); return; }
   go("road");
-  if (wantsSave) toast(cloudOn() ? "Saved. You are signed in." : "Saved on this phone. Next: choose your dog.");
+  if (wantsSave) toast(cloudOn() ? t("onboarding.saved_you_are_signed_in") : t("onboarding.saved_on_this_phone_next"));
 }
 registerAction("obname", (d, b, e) => {
   { const n = $("#ob-name"); S.pup.name = ((n && n.value) || "").trim().slice(0, 20); S.onboard.step = "look"; save(); render(); return focusView(); }
@@ -116,7 +117,7 @@ registerAction("obdoor", (d, b, e) => {
   return weeDone();
 });
 registerAction("obdog", (d, b, e) => {
-  if (obSuppress) return; { const c = $("#ob-coach"); if (c) { c.hidden = false; c.innerHTML = `Drag ${esc(pname())} to the garden door.<p class="small">Or tap the door.</p>`; } } return;
+  if (obSuppress) return; { const c = $("#ob-coach"); if (c) { c.hidden = false; c.innerHTML = `${t("onboarding.drag_to_the_garden_door_2", { v1: esc(pname()) })}<p class="small">${t("onboarding.or_tap_the_door")}</p>`; } } return;
 });
 registerAction("obsave", (d, b, e) => {
   return finishIntro(true);

@@ -1,4 +1,5 @@
 /* Shared UI helpers: $, esc, sound and vibration (fx), toasts, focus, icons. */
+import { t } from "./i18n.js";
 import { S } from "./state.js";
 
 export const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -41,7 +42,7 @@ export function toast(msg) {
   const show = () => {
     const n = document.getElementById("toast"); if (!n) return;
     let m = toastQ.shift();
-    if (m == null && toastMore) { m = "And " + (toastMore === 1 ? "one more thing" : toastMore + " more things") + ". See Me for your badges and skills."; toastMore = 0; }
+    if (m == null && toastMore) { m = t("ui.and_see_me_for_your", { v1: toastMore === 1 ? t("ui.one_more_thing") : t("ui.more_things", { toastMore }) }); toastMore = 0; }
     if (m == null) { n.hidden = true; toastT = null; return; }
     n.textContent = m; n.hidden = false; toastT = setTimeout(show, 3200);
   };

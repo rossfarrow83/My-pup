@@ -1,5 +1,6 @@
 /* Badges for understanding milestones, and how rewards work. */
 import { onContent } from "../core/content.js";
+import { t } from "../core/i18n.js";
 import { BADGE_RULES, onBoot, registerBadge } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { esc, toast } from "../core/ui.js";
@@ -40,19 +41,19 @@ export function badgeSvg(on) {
 }
 export function badgeShelfHtml() {
   const B = shownBadges(), got = B.filter((x) => S.badges[x.id]).length;
-  return `<div class="card" id="badges"><div class="row"><h3 class="grow">Badges</h3><span class="chip ${got ? "good" : ""}">${got} of ${B.length}</span></div><p class="small">Each badge marks something you understood or did well. None are for time spent.</p>
-    <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? "Earned" : "Not earned yet"}</span></li>`; }).join("")}</ul></div>`;
+  return `<div class="card" id="badges"><div class="row"><h3 class="grow">${t("badges.badges")}</h3><span class="chip ${got ? "good" : ""}">${t("badges.of", { got, length: B.length })}</span></div><p class="small">${t("badges.each_badge_marks_something_you")}</p>
+    <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? t("badges.earned") : t("badges.not_earned_yet")}</span></li>`; }).join("")}</ul></div>`;
 }
 export function rewardsNoteHtml() {
-  return `<div class="card" id="rewards"><details><summary>How rewards work</summary>
-    <ul class="small rules-list"><li>Points, skill levels and badges come from understanding: lessons, games, the trial and right answers. Never from time spent in the app.</li>
-    <li>There is nothing to buy. You cannot pay to skip a step, and there are no loot boxes or surprise prizes.</li>
-    <li>Your puppy’s accessories unlock as you move along the road. They are just for fun.</li>
-    <li>Streaks pause instead of breaking. You get one free pause a week. If you miss more, you simply start fresh.</li>
-    <li>Rewards never count towards passing. The trial and the three-part test are the real gate to your P-plate.</li></ul></details></div>`;
+  return `<div class="card" id="rewards"><details><summary>${t("badges.how_rewards_work")}</summary>
+    <ul class="small rules-list"><li>${t("badges.points_skill_levels_and_badges")}</li>
+    <li>${t("badges.there_is_nothing_to_buy")}</li>
+    <li>${t("badges.your_puppys_accessories_unlock_as")}</li>
+    <li>${t("badges.streaks_pause_instead_of_breaking")}</li>
+    <li>${t("badges.rewards_never_count_towards_passing")}</li></ul></details></div>`;
 }
 export function badgeCheck(quiet) {
   let changed = false;
-  BADGES.forEach((x) => { if (!S.badges[x.id] && x.ok()) { S.badges[x.id] = Date.now(); changed = true; if (!quiet) toast("New badge: " + x.t + "."); } });
+  BADGES.forEach((x) => { if (!S.badges[x.id] && x.ok()) { S.badges[x.id] = Date.now(); changed = true; if (!quiet) toast(t("badges.new_badge", { t: x.t })); } });
   return changed;
 }

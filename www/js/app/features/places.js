@@ -1,5 +1,6 @@
 /* Where you live: the 20 places, their rules and handover steps. */
 import { onContent } from "../core/content.js";
+import { t } from "../core/i18n.js";
 import { RENDER, onChange, registerAction, registerClick, registerRoadItem } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -21,10 +22,10 @@ onContent("places", (c) => {
 export const jur = () => JURIS.find((j) => j.id === S.nation) || JURIS[0];
 export function placeHtml() {
   const J = jur();
-  return `<div class="card"><label for="juris"><h3>Where do you live?</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select>
-    <p class="small">The rules for ${esc(J.name)} are below and on the Learn tab${J.steps ? ", and its handover steps are on your record" : ""}. ${J.uk ? "" : "Law questions in the test are UK-based for now."}</p>
-    ${S.road.place ? "" : `<button class="btn" data-act="place">This is where I live</button>`}
-    <ul class="rules">${J.rules.map(([t, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? "Checked" : "To check"}</span> ${esc(t)}</li>`).join("")}</ul></div>`;
+  return `<div class="card"><label for="juris"><h3>${t("places.where_do_you_live")}</h3></label><select id="juris" class="sel">${[...new Set(JURIS.map((j) => j.region))].map((r) => `<optgroup label="${esc(r)}">${JURIS.filter((j) => j.region === r).map((j) => `<option value="${j.id}" ${j.id === S.nation ? "selected" : ""}>${esc(j.name)}</option>`).join("")}</optgroup>`).join("")}</select>
+    <p class="small">${t("places.the_rules_for_are_below", { name: esc(J.name), v1: J.steps ? t("places.and_its_handover_steps_are") : "", v2: J.uk ? "" : t("places.law_questions_in_the_test") })}</p>
+    ${S.road.place ? "" : `<button class="btn" data-act="place">${t("places.this_is_where_i_live")}</button>`}
+    <ul class="rules">${J.rules.map(([tt, ok]) => `<li><span class="chip ${ok ? "good" : ""}">${ok ? t("places.checked") : t("places.to_check")}</span> ${esc(tt)}</li>`).join("")}</ul></div>`;
 }
 registerClick((d) => d.nation, (d, b, e) => {
   if (S.nation !== d.nation) { S.nation = d.nation; if (S.test.mc.status === "run") S.test.mc.status = "idle"; S.prac.cur = null; } save(); return render();

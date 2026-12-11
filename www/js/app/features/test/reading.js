@@ -1,5 +1,6 @@
 /* Test part 3: reading your dog. Tap at the first warning sign. */
 import { onContent, plain } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
 import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
@@ -23,7 +24,7 @@ export function rdEnd(pick) {
 export function rdStep() {
   const rd = S.test.rd, clip = CLIPS[rd.clip];
   if (rd.status !== "run") return;
-  if (rd.frame < clip.first) { rd.early++; const n = $("#rd-msg"); if (n) n.textContent = "Too early. Nothing has happened yet. That costs a point."; save(); return; }
+  if (rd.frame < clip.first) { rd.early++; const n = $("#rd-msg"); if (n) n.textContent = t("test.reading.too_early_nothing_has_happened"); save(); return; }
   rdEnd(rd.frame);
 }
 export function rdTick() {

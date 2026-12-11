@@ -1,5 +1,6 @@
 /* The road to your P-plate: ten stops built from things that exist elsewhere in the app, and the Next step button. */
 import { onContent } from "../core/content.js";
+import { t } from "../core/i18n.js";
 import { flipHtml } from "../core/mark.js";
 import { ROAD_ITEMS, ROAD_STOPS, onAfterRender, onBoot, registerClick, registerView } from "../core/registry.js";
 import { go } from "../core/router.js";
@@ -38,7 +39,7 @@ export function roadState() {
   const R = STOPS.map(stopInfo), next = R.findIndex((x) => !x.done);
   R.forEach((x, i) => {
     x.state = x.done ? "done" : i === next ? "next" : x.n ? "part" : "locked";
-    x.sub = x.done ? "Done" : i === next ? (x.n ? x.n + " of " + x.its.length + " done · next step" : "Next step") : x.n ? x.n + " of " + x.its.length + " done" : "Coming up · tap to look";
+    x.sub = x.done ? t("road.done") : i === next ? (x.n ? t("road.of_done_next_step", { n: x.n, length: x.its.length }) : t("road.next_step")) : x.n ? t("road.of_done", { n: x.n, length: x.its.length }) : t("road.coming_up_tap_to_look");
   });
   return R;
 }
@@ -46,33 +47,33 @@ export const stopsDone = () => STOPS.filter((st) => stopInfo(st).done).length;
 /* Exactly the next thing to do: the first unfinished item of the first unfinished stop. */
 export function nextStep() {
   const R = roadState(), x = R.find((y) => !y.done);
-  if (!x) return { label: certReady() ? "See your P-plate" : "Open your record", attrs: 'data-go="pass"', stop: 10 };
+  if (!x) return { label: certReady() ? t("road.see_your_p_plate") : t("road.open_your_record"), attrs: 'data-go="pass"', stop: 10 };
   const it = x.its.find((y) => !y.ok) || x.its[0];
   let label = it.t;
-  if (it.k === "trial" && S.trial.status === "running") label = "Carry on with the trial";
-  if (it.k === "cert") label = "Your prepared buyer record";
+  if (it.k === "trial" && S.trial.status === "running") label = t("road.carry_on_with_the_trial");
+  if (it.k === "cert") label = t("road.your_prepared_buyer_record");
   return { label, attrs: it.attrs, stop: x.st.id, item: it.k };
 }
-export const nextBtn = (cls) => { const n = nextStep(); return `<button class="btn ${cls || ""}" ${n.attrs} data-next="1">Next step: ${esc(n.label)}</button>`; };
+export const nextBtn = (cls) => { const n = nextStep(); return `<button class="btn ${cls || ""}" ${n.attrs} data-next="1">${t("road.next_step_2", { label: esc(n.label) })}</button>`; };
 
 /* ---------- Road ---------- */
 export function vRoad() {
   const R = roadState(), done = R.filter((x) => x.done).length, passed = certReady();
-  const banner = !S.onboard.done ? `<div class="card"><h3>Meet your puppy</h3><p class="small">Name it, pick a look and take it out for its first wee. About 20 seconds.</p><button class="btn" data-act="intro">Start</button></div>` : "";
+  const banner = !S.onboard.done ? `<div class="card"><h3>${t("road.meet_your_puppy")}</h3><p class="small">${t("road.name_it_pick_a_look")}</p><button class="btn" data-act="intro">${t("road.start")}</button></div>` : "";
   const row = (x, i) => {
-    const end = x.st.id === 10, pin = end ? flipHtml(passed && S.road.flipSeen, "big", passed ? "P-plate: passed" : "L-plate, still to pass") : `<span class="pin" aria-hidden="true">${x.state === "done" ? ICON_TICK : x.st.id}</span>`;
-    return `<li class="stop ${i % 2 ? "r" : ""} s-${x.state} ${end ? "end" : ""}"><button class="stop-btn" data-stop="${x.st.id}" aria-label="Stop ${x.st.id}, ${esc(x.st.t)}: ${esc(x.sub)}">${pin}<span class="stop-lab"><b>${esc(x.st.t)}</b><span>${esc(x.sub)}</span></span></button></li>`;
+    const end = x.st.id === 10, pin = end ? flipHtml(passed && S.road.flipSeen, "big", passed ? "P-plate: passed" : t("road.l_plate_still_to_pass")) : `<span class="pin" aria-hidden="true">${x.state === "done" ? ICON_TICK : x.st.id}</span>`;
+    return `<li class="stop ${i % 2 ? "r" : ""} s-${x.state} ${end ? "end" : ""}"><button class="stop-btn" data-stop="${x.st.id}" aria-label="${t("road.stop", { id: x.st.id, t: esc(x.st.t), sub: esc(x.sub) })}">${pin}<span class="stop-lab"><b>${esc(x.st.t)}</b><span>${esc(x.sub)}</span></span></button></li>`;
   };
-  return `<div class="road-head"><div class="grow"><h1>The road to your P-plate</h1><p class="lede" id="road-sum">${roadLede(done)}</p></div><button class="road-pup" data-go="trial" aria-label="Go to ${esc(Pname())}">${dogBody(pupDog(), pupWeeks() >= 14 ? "sit" : "stand")}</button></div>
+  return `<div class="road-head"><div class="grow"><h1>${t("road.the_road_to_your_p")}</h1><p class="lede" id="road-sum">${roadLede(done)}</p></div><button class="road-pup" data-go="trial" aria-label="${t("road.go_to", { v1: esc(Pname()) })}">${dogBody(pupDog(), pupWeeks() >= 14 ? "sit" : "stand")}</button></div>
     ${banner}${liveHomeHtml()}${roadExtras()}
     <div class="road" id="road"><svg aria-hidden="true"></svg><ol class="items" style="gap:0">${R.map((x, i) => row(x, i) + (x.st.id === 2 ? `<li class="road-li">${localRoadCard()}</li>` : "")).join("")}</ol></div>
     ${roadBelow()}
     ${dailyHtml()}
-    <p class="note">Prototype. Lesson and test content is a draft and has not been reviewed by a vet. Costs are illustrative.</p>
-    <p class="small sitelinks"><a href="join.html">Join the waitlist</a> · <a href="verify.html">Check a certificate</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <p class="note">${t("road.prototype_lesson_and_test_content")}</p>
+    <p class="small sitelinks"><a href="join.html">${t("road.join_the_waitlist")}</a> · <a href="verify.html">${t("road.check_a_certificate")}</a> · <a href="privacy.html">${t("road.privacy")}</a> · <a href="terms.html">${t("road.terms")}</a></p>
     <div class="nextbar">${nextBtn()}</div>`;
 }
-export function roadLede(done) { return (done === 10 ? "All ten stops done." : done + " of 10 stops done.") + " " + esc(Pname()) + " is " + ageText(pupWeeks()) + "."; }
+export function roadLede(done) { return t("road.is", { v1: done === 10 ? t("road.all_ten_stops_done") : t("road.of_10_stops_done", { done }), v2: esc(Pname()), v3: ageText(pupWeeks()) }); }
 export function roadExtras() { return reviewCardHtml(); }
 export function roadBelow() { return skillSumHtml(); }
 export function drawRoad() {
@@ -92,14 +93,14 @@ export function vStop() {
   const st = STOPS.find((x) => x.id === S.stop); if (!st) { S.view = "road"; return vRoad(); }
   const R = roadState(), x = R[st.id - 1], nx = nextStep();
   const locked = x.state === "locked";
-  const btn = (it) => it.k === "place" ? "" : `<button class="btn ${it.ok || locked ? "ghost" : ""}" ${it.attrs}>${it.ok ? "Review" : it.k === "trial" && S.trial.status === "running" ? "Carry on" : "Start"}</button>`;
-  const rows = x.its.map((it) => `<li><span class="pin" style="width:34px;height:34px;border-width:2px;font-size:14px;${it.ok ? "" : "background:var(--surface)"}" aria-hidden="true">${it.ok ? ICON_TICK : ""}</span><span class="grow"><b>${esc(it.t)}</b><span class="small" style="display:block">${it.ok ? "Done" : "Not done yet"}</span></span>${btn(it)}</li>`).join("");
-  const extra = st.id === 7 ? placeHtml() : st.id === 8 ? liveHomeHtml() : st.id === 10 ? `<div class="card stage">${flipHtml(certReady(), "big")}<p>${certReady() ? "You passed. Your L-plate is now a P-plate." : "Finish the trial and pass all three parts of the test to turn the L-plate over."}</p></div>` : "";
-  return `<button class="btn ghost" data-go="road" style="align-self:flex-start">Back to the road</button>
-    <div class="row"><span class="pin" aria-hidden="true" style="${x.state === "done" ? "" : ""}">${x.state === "done" ? ICON_TICK : st.id}</span><div class="grow"><p class="small">Stop ${st.id} of 10 · ${{ done: "Done", next: "Next step", part: "In progress", locked: "Coming up" }[x.state]}</p><h2>${esc(st.t)}</h2></div></div>
+  const btn = (it) => it.k === "place" ? "" : `<button class="btn ${it.ok || locked ? "ghost" : ""}" ${it.attrs}>${it.ok ? t("road.review") : it.k === "trial" && S.trial.status === "running" ? t("road.carry_on") : t("road.start")}</button>`;
+  const rows = x.its.map((it) => `<li><span class="pin" style="width:34px;height:34px;border-width:2px;font-size:14px;${it.ok ? "" : "background:var(--surface)"}" aria-hidden="true">${it.ok ? ICON_TICK : ""}</span><span class="grow"><b>${esc(it.t)}</b><span class="small" style="display:block">${it.ok ? t("road.done") : t("road.not_done_yet")}</span></span>${btn(it)}</li>`).join("");
+  const extra = st.id === 7 ? placeHtml() : st.id === 8 ? liveHomeHtml() : st.id === 10 ? `<div class="card stage">${flipHtml(certReady(), "big")}<p>${certReady() ? t("road.you_passed_your_l_plate") : t("road.finish_the_trial_and_pass")}</p></div>` : "";
+  return `<button class="btn ghost" data-go="road" style="align-self:flex-start">${t("road.back_to_the_road")}</button>
+    <div class="row"><span class="pin" aria-hidden="true" style="${x.state === "done" ? "" : ""}">${x.state === "done" ? ICON_TICK : st.id}</span><div class="grow"><p class="small">${t("road.stop_of_10", { id: st.id, v1: { done: t("road.done"), next: t("road.next_step"), part: t("road.in_progress"), locked: t("road.coming_up") }[x.state] })}</p><h2>${esc(st.t)}</h2></div></div>
     <p class="lede">${esc(st.d)}</p>
-    ${locked ? `<div class="alert"><p><b>Do the next step first.</b> This stop comes later on the road. You can still look around and start anything here.</p>${nextBtn()}</div>` : ""}
-    <div class="card"><h3>On this stop</h3><ul class="items">${rows}</ul></div>${extra}
+    ${locked ? `<div class="alert"><p><b>${t("road.do_the_next_step_first")}</b> ${t("road.this_stop_comes_later_on")}</p>${nextBtn()}</div>` : ""}
+    <div class="card"><h3>${t("road.on_this_stop")}</h3><ul class="items">${rows}</ul></div>${extra}
     ${locked ? "" : `<div class="nextbar">${nextBtn()}</div>`}`;
 }
 registerClick((d) => d.stop, (d, b, e) => {

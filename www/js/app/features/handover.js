@@ -1,4 +1,5 @@
 /* Hand-over to another phone: the trial travels inside a link, compressed. No server involved. */
+import { t } from "../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { baseUrl } from "../core/site.js";
@@ -29,31 +30,31 @@ export function validHand(d) {
     && Number.isInteger(d.to) && d.to >= 0 && d.to < d.people.length && Number.isInteger(d.from) && t && t.mode !== "live" && ["running", "done"].includes(t.status) && Number.isInteger(t.day) && t.day >= 1 && t.day <= 3 && Number.isInteger(t.hour) && t.hour >= 0 && t.hour < 24 && t.m && Array.isArray(t.ledger) && Array.isArray(t.log));
 }
 export async function handOver(to) {
-  const t = S.trial, H = S.house; if (isLive(t)) return;
-  const trial = JSON.parse(JSON.stringify(t)); trial.tr = null; trial.walk = null; trial.away = null; trial.log = trial.log.slice(0, 5);
+  const tt = S.trial, H = S.house; if (isLive(tt)) return;
+  const trial = JSON.parse(JSON.stringify(tt)); trial.tr = null; trial.walk = null; trial.away = null; trial.log = trial.log.slice(0, 5);
   const code = await packHand({ v: 1, from: H.duty, to, breed: S.breed, people: H.people.map((n, i) => n.trim() || who(i)), nation: S.nation, trial });
-  t.paused = true; t.away = { to, link: baseUrl() + "#take=" + code };
-  logLine("Handed over to " + who(to) + "’s phone."); save(); render();
-  const url = t.away.link;
-  if (navigator.share) { try { await navigator.share({ title: "Trial Run: your turn with the puppy", text: who(H.duty) + " has handed you the puppy. Open this on your phone to take over.", url }); } catch (e) { /* closed the share sheet */ } }
+  tt.paused = true; tt.away = { to, link: baseUrl() + "#take=" + code };
+  logLine(t("handover.handed_over_to_s_phone", { to: who(to) })); save(); render();
+  const url = tt.away.link;
+  if (navigator.share) { try { await navigator.share({ title: t("handover.your_turn_with_the_puppy"), text: t("handover.has_handed_you_the_puppy", { duty: who(H.duty) }), url }); } catch (e) { /* closed the share sheet */ } }
 }
 export function handHtml() {
-  const t = S.trial;
-  if (isLive(t)) return shared() ? `<div class="card"><h3>Hand-over links</h3><p class="small">Hand-over links only work in the quick trial. A live trial runs on this phone’s clock and reminders, so it stays on this phone. Share the work with “Who covers what”, and pass the phone over when the next person’s moments come up.</p></div>` : "";
-  if (t.away) return `<div class="card"><h3>The puppy is on ${esc(who(t.away.to))}’s phone</h3><p class="small">Send them this link if you have not already. When they hand the puppy back, open the link they send you.</p><input type="text" readonly id="hand-link" value="${esc(t.away.link)}" aria-label="Hand-over link"><div class="seg"><button class="btn" data-act="handcopy">Copy link</button><button class="btn ghost" data-act="handback">Take it back here</button></div><p class="small" id="hand-status"></p></div>`;
-  if (!shared() || t.status !== "running") return "";
+  const tt = S.trial;
+  if (isLive(tt)) return shared() ? `<div class="card"><h3>${t("handover.hand_over_links")}</h3><p class="small">${t("handover.hand_over_links_only_work")}</p></div>` : "";
+  if (tt.away) return `<div class="card"><h3>${t("handover.the_puppy_is_on_s", { v1: esc(who(tt.away.to)) })}</h3><p class="small">${t("handover.send_them_this_link_if")}</p><input type="text" readonly id="hand-link" value="${esc(tt.away.link)}" aria-label="${t("handover.hand_over_link")}"><div class="seg"><button class="btn" data-act="handcopy">${t("handover.copy_link")}</button><button class="btn ghost" data-act="handback">${t("handover.take_it_back_here")}</button></div><p class="small" id="hand-status"></p></div>`;
+  if (!shared() || tt.status !== "running") return "";
   const others = S.house.people.map((n, i) => i).filter((i) => i !== S.house.duty);
-  return `<div class="card"><h3>Hand over to another phone</h3><p class="small">Pass the puppy to someone else’s phone with a link. They carry on from this hour, then hand it back the same way.</p><div class="seg">${others.map((i) => `<button class="btn ghost" data-handto="${i}">To ${esc(who(i))}</button>`).join("")}</div></div>`;
+  return `<div class="card"><h3>${t("handover.hand_over_to_another_phone")}</h3><p class="small">${t("handover.pass_the_puppy_to_someone")}</p><div class="seg">${others.map((i) => `<button class="btn ghost" data-handto="${i}">${t("handover.to", { v1: esc(who(i)) })}</button>`).join("")}</div></div>`;
 }
 export function vTake() {
   const d = incoming;
-  if (d === undefined) return `<h2>Opening the hand-over link…</h2>`;
-  if (!d) return `<h2>Hand-over link</h2><div class="alert"><p>This hand-over link could not be read. Ask for a fresh one.</p></div><button class="btn" data-go="road">Go to the start</button>`;
+  if (d === undefined) return `<h2>${t("handover.opening_the_hand_over_link")}</h2>`;
+  if (!d) return `<h2>${t("handover.hand_over_link")}</h2><div class="alert"><p>${t("handover.this_hand_over_link_could")}</p></div><button class="btn" data-go="road">${t("handover.go_to_the_start")}</button>`;
   const b = BREEDS.find((x) => x.id === d.breed), mine = S.trial.status === "running";
-  return `<h2>Your turn with the puppy</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p><b>${esc(d.people[d.from] || "Someone")}</b> has handed you the ${esc(b.name)} puppy. It is day ${d.trial.day}, ${hh(d.trial.hour)}.</p></div>
-    <div class="card"><h3>Who are you?</h3><div class="seg">${d.people.map((n, i) => `<button class="btn opt ${i === (incoming.pick != null ? incoming.pick : d.to) ? "sel" : ""}" data-takeas="${i}">${esc(n)}</button>`).join("")}</div></div>
-    ${mine ? `<p class="note">${isLive(S.trial) ? "This replaces the live trial running on this phone, and cancels its reminders." : "This replaces the trial already running on this phone."}</p>` : ""}
-    <button class="btn" data-act="take">Take over the puppy</button><button class="btn ghost" data-act="takeno">Not now</button>`;
+  return `<h2>${t("handover.your_turn_with_the_puppy_2")}</h2><div class="card stage"><div class="puppy" style="width:150px">${dogBody(b, "sit")}</div><p><b>${esc(d.people[d.from] || t("handover.someone"))}</b> ${t("handover.has_handed_you_the_puppy_2", { name: esc(b.name), day: d.trial.day, hour: hh(d.trial.hour) })}</p></div>
+    <div class="card"><h3>${t("handover.who_are_you")}</h3><div class="seg">${d.people.map((n, i) => `<button class="btn opt ${i === (incoming.pick != null ? incoming.pick : d.to) ? "sel" : ""}" data-takeas="${i}">${esc(n)}</button>`).join("")}</div></div>
+    ${mine ? `<p class="note">${isLive(S.trial) ? t("handover.this_replaces_the_live_trial") : t("handover.this_replaces_the_trial_already")}</p>` : ""}
+    <button class="btn" data-act="take">${t("handover.take_over_the_puppy")}</button><button class="btn ghost" data-act="takeno">${t("handover.not_now")}</button>`;
 }
 export function takeOver() {
   const d = incoming; if (!d) return;
@@ -61,7 +62,7 @@ export function takeOver() {
   if (isLive(S.trial)) liveCancel();
   S.breed = d.breed; S.house.people = d.people.slice(); S.house.duty = me; if (JURIS.some((j) => j.id === d.nation)) S.nation = d.nation;
   S.trial = merge(newTrial(), d.trial); S.trial.mode = "quick"; S.trial.live = null; S.trial.paused = false; S.trial.away = null; S.trial.tr = null; S.trial.walk = null;
-  logLine(d.people[me] + " took over on their own phone.");
+  logLine(t("handover.took_over_on_their_own", { v1: d.people[me] }));
   incoming = null; addXp(5); save();
   try { history.replaceState(null, "", "#trial"); } catch (e) { /* ignore */ }
   go("trial");
@@ -73,12 +74,12 @@ registerClick((d) => d.takeas != null, (d, b, e) => {
   if (incoming) incoming.pick = +d.takeas; return render();
 }, 170);
 registerAction("handback", (d, b, e) => {
-  const t = S.trial;
-  t.away = null; logLine("Took the puppy back on this phone."); return RENDER;
+  const tt = S.trial;
+  tt.away = null; logLine(t("handover.took_the_puppy_back_on")); return RENDER;
 });
 registerAction("handcopy", (d, b, e) => {
-  const t = S.trial;
-  { const v = t.away && t.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(v).then(() => { st.textContent = "Copied. Send it in a message."; }, () => { st.textContent = "Select the link above and copy it."; }); } catch (err) { st.textContent = "Select the link above and copy it."; } return; }
+  const tt = S.trial;
+  { const v = tt.away && tt.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(v).then(() => { st.textContent = t("handover.copied_send_it_in_a"); }, () => { st.textContent = t("handover.select_the_link_above_and"); }); } catch (err) { st.textContent = t("handover.select_the_link_above_and"); } return; }
 });
 registerAction("take", (d, b, e) => {
   return takeOver();

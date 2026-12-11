@@ -1,5 +1,6 @@
 /* Spot the dodgy advert. */
 import { onContent, plain } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
@@ -12,11 +13,11 @@ export function vAd() {
   let res = "";
   if (A.checked) {
     const hit = AD.filter((l, i) => l.flag && A.picked.includes(i)).length, wrong = AD.filter((l, i) => !l.flag && A.picked.includes(i)).length;
-    res = `<div class="${hit === flags && !wrong ? "ok" : "alert"}"><p><b>${hit} of ${flags} warning signs found${wrong ? ", and " + wrong + " harmless " + (wrong === 1 ? "line" : "lines") + " flagged" : ""}.</b></p></div>`;
+    res = `<div class="${hit === flags && !wrong ? "ok" : "alert"}"><p><b>${t("games.advert.of_warning_signs_found", { hit, flags, v1: wrong ? t("games.advert.and_harmless_flagged", { wrong, v1: wrong === 1 ? "line" : "lines" }) : "" })}</b></p></div>`;
   }
-  return `<p class="small">Exercise · Getting your pet safely and legally</p><h2>Spot the dodgy advert</h2><p class="lede">${A.checked ? "Here is what each line tells you." : "Tap every line that should worry you, then check your answers."}</p>${res}
-    <div class="card"><p class="small">Sample advert, written for this exercise</p><div class="stack">${AD.map((l, i) => { const on = A.picked.includes(i), cls = A.checked ? (l.flag ? "wrong" : "right") : on ? "sel" : ""; return `<button class="btn opt ${cls}" data-adline="${i}" aria-pressed="${on}" ${A.checked ? "disabled" : ""}>${esc(l.t)}${A.checked ? `<span class="why"><b>${l.flag ? "Warning sign" : "Fine"}${on === l.flag ? "" : l.flag ? ", missed" : ", flagged by mistake"}.</b> ${esc(l.why)}</span>` : ""}</button>`; }).join("")}</div></div>
-    ${A.checked ? `<button class="btn ghost" data-act="adretry">Try again</button>` : `<button class="btn" data-act="adcheck">Check my answers</button>`}<button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+  return `<p class="small">${t("games.advert.exercise_getting_your_pet_safely")}</p><h2>${t("games.advert.spot_the_dodgy_advert")}</h2><p class="lede">${A.checked ? t("games.advert.here_is_what_each_line") : t("games.advert.tap_every_line_that_should")}</p>${res}
+    <div class="card"><p class="small">${t("games.advert.sample_advert_written_for_this")}</p><div class="stack">${AD.map((l, i) => { const on = A.picked.includes(i), cls = A.checked ? (l.flag ? "wrong" : "right") : on ? "sel" : ""; return `<button class="btn opt ${cls}" data-adline="${i}" aria-pressed="${on}" ${A.checked ? "disabled" : ""}>${esc(l.t)}${A.checked ? `<span class="why"><b>${l.flag ? t("games.advert.warning_sign") : t("games.advert.fine")}${on === l.flag ? "" : l.flag ? t("games.advert.missed") : t("games.advert.flagged_by_mistake")}.</b> ${esc(l.why)}</span>` : ""}</button>`; }).join("")}</div></div>
+    ${A.checked ? `<button class="btn ghost" data-act="adretry">${t("games.advert.try_again")}</button>` : `<button class="btn" data-act="adcheck">${t("games.advert.check_my_answers")}</button>`}<button class="btn ghost" data-act="lclose">${t("games.advert.back_to_lessons")}</button>`;
 }
 registerClick((d) => d.adline != null, (d, b, e) => {
   const A = S.ad, i = +d.adline; if (A.checked) return; A.picked = A.picked.includes(i) ? A.picked.filter((x) => x !== i) : A.picked.concat(i); save(); return render();

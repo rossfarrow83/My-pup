@@ -11,10 +11,16 @@ let strings = {}, english = {};
 const missing = new Set();
 export const LOCALE = { id: "en", intl: "en-GB", currency: "GBP", name: "English" };
 
+const whenSet = [];
+/* For wording kept in module-level constants (tab names, speed labels...): fn runs once the wording has loaded,
+   and again if it is ever reloaded. Wording used inside functions needs nothing: just call t(). */
+export function whenStrings(fn) { whenSet.push(fn); }
+
 export function setStrings(current, en, meta) {
   english = en || {};
   strings = current || english;
   Object.assign(LOCALE, meta || {});
+  for (const fn of whenSet) fn();
 }
 
 /* Fills {name} placeholders. Unknown placeholders are left as they are. */
@@ -29,6 +35,8 @@ export function t(key, vars) {
   return s.indexOf("{") < 0 ? s : fill(s, vars);
 }
 export const hasT = (key) => key in strings || key in english;
+/* For the classic scripts (js/ask.js, js/cloud.js), which are not modules: they use this when it is there. */
+window.TRI18n = { t, has: hasT };
 
 /* The locale to load: the saved choice, else the browser's language if we have it, else English. */
 export function chooseLocale(saved, available) {

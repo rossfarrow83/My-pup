@@ -1,4 +1,5 @@
 /* Micro videos on lesson cards and audio episodes under Listen (www/media/manifest.json). */
+import { t } from "../../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
@@ -11,7 +12,7 @@ import { LESSONS } from "./lessons.js";
 /* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when the card is shown. */
 export function videoHtml(v) {
   if (!v || !v.src) return "";
-  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || "Short video")}">${v.captions ? `<track kind="captions" srclang="en" label="English" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || "Video")} · ${fmtDur(v.duration)}${v.captions ? " · captions on" : ""}</figcaption>` : ""}</figure>`;
+  return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(v.title || t("learn.media.short_video"))}">${v.captions ? `<track kind="captions" srclang="en" label="${t("learn.media.english")}" src="${esc(v.captions)}" default>` : ""}</video>${v.duration ? `<figcaption class="small">${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${v.captions ? t("learn.media.captions_on") : ""}</figcaption>` : ""}</figure>`;
 }
 export function videoWire() {
   document.querySelectorAll("#view video[data-src]").forEach((vd) => {
@@ -29,8 +30,8 @@ export let MEDIA = { videos: [], episodes: [] };
 export const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const okSrc = (u) => typeof u === "string" && u.length < 400 && !/^\s*(javascript|data):/i.test(u);
 export function mediaClean(m) {
-  const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || "Short video").slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: okSrc(x.captions) ? x.captions : "" };
-  const ep = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || "Episode").slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lessons: Array.isArray(x.lessons) ? x.lessons.map(Number).filter((n) => LESSONS[n]) : [], summary: String(x.summary || "").slice(0, 400), who: String(x.who || "").slice(0, 200), src: x.src, transcript: okSrc(x.transcript) ? x.transcript : "", transcriptText: typeof x.transcriptText === "string" ? x.transcriptText.slice(0, 20000) : "" };
+  const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.short_video")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: okSrc(x.captions) ? x.captions : "" };
+  const ep = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.episode")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lessons: Array.isArray(x.lessons) ? x.lessons.map(Number).filter((n) => LESSONS[n]) : [], summary: String(x.summary || "").slice(0, 400), who: String(x.who || "").slice(0, 200), src: x.src, transcript: okSrc(x.transcript) ? x.transcript : "", transcriptText: typeof x.transcriptText === "string" ? x.transcriptText.slice(0, 20000) : "" };
   return { videos: (Array.isArray(m && m.videos) ? m.videos : []).map(vid).filter(Boolean), episodes: (Array.isArray(m && m.episodes) ? m.episodes : []).map(ep).filter(Boolean) };
 }
 export function loadMedia() {
@@ -54,13 +55,13 @@ export function mediaCache(src, extra) {
 export function listenHtml() {
   const eps = MEDIA.episodes; if (!eps.length) return "";
   const M = S.media, cur = eps.find((x) => x.id === M.cur);
-  const row = (x) => { const pos = M.pos[x.id] || 0; return `<li><span class="grow"><b>${esc(x.title)}</b><span class="small" style="display:block">${[x.duration ? fmtDur(x.duration) : "", x.skill ? SK_NAMES[x.skill] : "", pos > 5 ? "Stopped at " + fmtDur(pos) : ""].filter(Boolean).join(" · ")}</span></span><button class="btn ${cur === x ? "" : "ghost"}" data-ep="${esc(x.id)}" aria-pressed="${cur === x}">${cur === x ? "Playing" : pos > 5 ? "Carry on" : "Listen"}</button></li>`; };
+  const row = (x) => { const pos = M.pos[x.id] || 0; return `<li><span class="grow"><b>${esc(x.title)}</b><span class="small" style="display:block">${[x.duration ? fmtDur(x.duration) : "", x.skill ? SK_NAMES[x.skill] : "", pos > 5 ? t("learn.media.stopped_at", { pos: fmtDur(pos) }) : ""].filter(Boolean).join(" · ")}</span></span><button class="btn ${cur === x ? "" : "ghost"}" data-ep="${esc(x.id)}" aria-pressed="${cur === x}">${cur === x ? t("learn.media.playing") : pos > 5 ? t("learn.media.carry_on") : t("learn.media.listen")}</button></li>`; };
   const player = cur ? `<div class="player" id="player" data-id="${esc(cur.id)}"><h4>${esc(cur.title)}</h4>${cur.who ? `<p class="small">${esc(cur.who)}</p>` : ""}${cur.summary ? `<p class="small">${esc(cur.summary)}</p>` : ""}
       <audio id="ep-audio" controls preload="metadata" src="${esc(cur.src)}"></audio>
-      <div class="pctl"><button class="btn ghost" data-act="epback" aria-label="Back 15 seconds">−15s</button><button class="btn ghost" data-act="epfwd" aria-label="Forward 15 seconds">+15s</button>
-      <label class="small" for="ep-rate">Speed</label><select id="ep-rate" class="sel">${RATES.map((r) => `<option value="${r}" ${r === M.rate ? "selected" : ""}>${r}×</option>`).join("")}</select></div>
-      ${cur.transcript || cur.transcriptText ? `<button class="btn ghost" data-act="eptx" aria-expanded="${!!M.tx}" aria-controls="ep-tx">${M.tx ? "Hide the transcript" : "Show the transcript"}</button><div class="tx" id="ep-tx" ${M.tx ? "" : "hidden"}>${cur.transcriptText ? esc(cur.transcriptText) : "Loading…"}</div>` : ""}</div>` : "";
-  return `<div class="card" id="listen"><h3>Listen</h3><p class="small">Short episodes and panel discussions. Your place is kept, and transcripts are there if you would rather read.</p><ul class="items">${eps.map(row).join("")}</ul>${player}</div>`;
+      <div class="pctl"><button class="btn ghost" data-act="epback" aria-label="${t("learn.media.back_15_seconds")}">−15s</button><button class="btn ghost" data-act="epfwd" aria-label="${t("learn.media.forward_15_seconds")}">+15s</button>
+      <label class="small" for="ep-rate">${t("learn.media.speed")}</label><select id="ep-rate" class="sel">${RATES.map((r) => `<option value="${r}" ${r === M.rate ? "selected" : ""}>${r}×</option>`).join("")}</select></div>
+      ${cur.transcript || cur.transcriptText ? `<button class="btn ghost" data-act="eptx" aria-expanded="${!!M.tx}" aria-controls="ep-tx">${M.tx ? t("learn.media.hide_the_transcript") : t("learn.media.show_the_transcript")}</button><div class="tx" id="ep-tx" ${M.tx ? "" : "hidden"}>${cur.transcriptText ? esc(cur.transcriptText) : t("learn.media.loading")}</div>` : ""}</div>` : "";
+  return `<div class="card" id="listen"><h3>${t("learn.media.listen")}</h3><p class="small">${t("learn.media.short_episodes_and_panel_discussions")}</p><ul class="items">${eps.map(row).join("")}</ul>${player}</div>`;
 }
 export let txCache = {};
 export function playerWire() {
@@ -83,7 +84,7 @@ export function txLoad(ep) {
     /* plain text, or WebVTT with the timings taken out */
     txCache[ep.id] = /^WEBVTT/.test(t) ? t.replace(/^WEBVTT.*$/m, "").split(/\r?\n\r?\n/).map((b) => b.split(/\r?\n/).filter((l) => l && !/-->/.test(l) && !/^\d+$/.test(l)).join(" ")).filter(Boolean).join("\n") : t;
     const m = $("#ep-tx"); if (m) m.textContent = txCache[ep.id];
-  }).catch(() => { const m = $("#ep-tx"); if (m) m.textContent = "The transcript could not be loaded. Try again when you are online."; });
+  }).catch(() => { const m = $("#ep-tx"); if (m) m.textContent = t("learn.media.the_transcript_could_not_be"); });
 }
 export function epAct(k) {
   const a = $("#ep-audio"), M = S.media;
@@ -92,7 +93,7 @@ export function epAct(k) {
   if (k === "eptx") {
     M.tx = !M.tx; save();
     const b = $('[data-act="eptx"]'), n = $("#ep-tx"), ep = MEDIA.episodes.find((x) => x.id === M.cur);
-    if (b) { b.setAttribute("aria-expanded", String(M.tx)); b.textContent = M.tx ? "Hide the transcript" : "Show the transcript"; }
+    if (b) { b.setAttribute("aria-expanded", String(M.tx)); b.textContent = M.tx ? t("learn.media.hide_the_transcript") : t("learn.media.show_the_transcript"); }
     if (n) n.hidden = !M.tx;
     if (M.tx && ep && ep.transcript && !ep.transcriptText) txLoad(ep);
   }

@@ -1,5 +1,6 @@
 /* Six skills, each bronze, silver and gold from lessons, games, the trial and right answers. */
 import { onContent } from "../core/content.js";
+import { t } from "../core/i18n.js";
 import { SKILL_SOURCES, onBoot, registerSkillSource } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { esc } from "../core/ui.js";
@@ -41,13 +42,13 @@ export function skillLevel(sk) {
 export function skillNeed(sk, lv) { const n = skillEv(sk).length; return [0, Math.ceil(n / 3), Math.ceil((2 * n) / 3), n][lv]; }
 export const medal = (lv, big) => `<span class="medal l${lv} ${big ? "big" : ""}" aria-hidden="true">${["–", "B", "S", "G"][lv]}</span>`;
 export function skillBoardHtml() {
-  return `<div class="card" id="skills"><h3>Skill board</h3><p class="small">Bronze, silver and gold come from what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts.</p>
+  return `<div class="card" id="skills"><h3>${t("skills.skill_board")}</h3><p class="small">${t("skills.bronze_silver_and_gold_come")}</p>
     <ul class="skills">${SKILLS.map((x) => { const ev = x.ev(), lv = skillLevel(x.id), k = ev.filter((e) => e[1]).length;
-      return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]} · ${k} of ${ev.length}</span></span></summary>
-        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? "Done: " : "Not yet: "}</span>${esc(e[0])}</li>`).join("")}</ul>
-        <p class="small">${lv < 3 ? LEVELS[lv + 1] + " at " + skillNeed(x.id, lv + 1) + " of " + ev.length + "." : "Gold. Well done."}</p></details></li>`; }).join("")}</ul></div>`;
+      return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${t("skills.of", { v1: LEVELS[lv], k, length: ev.length })}</span></span></summary>
+        <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? "Done: " : t("skills.not_yet")}</span>${esc(e[0])}</li>`).join("")}</ul>
+        <p class="small">${lv < 3 ? t("skills.at_of", { v1: LEVELS[lv + 1], v2: skillNeed(x.id, lv + 1), length: ev.length }) : t("skills.gold_well_done")}</p></details></li>`; }).join("")}</ul></div>`;
 }
 export function skillSumHtml() {
-  return `<div class="card"><div class="row"><h3 class="grow">Skills</h3><button class="btn ghost" data-go="me" style="min-height:40px;padding:6px 12px">Skill board</button></div>
+  return `<div class="card"><div class="row"><h3 class="grow">${t("skills.skills")}</h3><button class="btn ghost" data-go="me" style="min-height:40px;padding:6px 12px">${t("skills.skill_board")}</button></div>
     <div class="skillsum">${SKILLS.map((x) => { const lv = skillLevel(x.id); return `<div>${medal(lv)}<span><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]}</span></span></div>`; }).join("")}</div></div>`;
 }

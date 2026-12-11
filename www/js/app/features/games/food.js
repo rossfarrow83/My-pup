@@ -1,5 +1,6 @@
 /* Safe to eat? Sort foods by tapping or swiping. */
 import { onContent, plain } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
@@ -11,14 +12,14 @@ onContent("game-food", (c) => { SNACKS.push(...c.items.map((x) => { const o = pl
 export function vSnack() {
   const K = S.snack; if (!K.order) { K.order = shuffle(SNACKS.map((x, i) => i)); K.i = 0; K.right = 0; K.picked = null; }
   if (K.i >= SNACKS.length) {
-    return `<p class="small">Game · Food and dangers</p><h2>${K.right} of ${SNACKS.length} right</h2><div class="${K.right === SNACKS.length ? "ok" : "alert"}"><p>${K.right === SNACKS.length ? "Perfect. Keep the dangerous ones out of reach, not just off the menu." : "Worth another go. If a dog eats something toxic, call a vet straight away, even if it seems fine."}</p></div><button class="btn" data-act="snackagain">Play again</button><button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+    return `<p class="small">${t("games.food.game_food_and_dangers")}</p><h2>${t("games.food.of_right", { right: K.right, length: SNACKS.length })}</h2><div class="${K.right === SNACKS.length ? "ok" : "alert"}"><p>${K.right === SNACKS.length ? t("games.food.perfect_keep_the_dangerous_ones") : t("games.food.worth_another_go_if_a")}</p></div><button class="btn" data-act="snackagain">${t("games.food.play_again")}</button><button class="btn ghost" data-act="lclose">${t("games.food.back_to_lessons")}</button>`;
   }
   const it = SNACKS[K.order[K.i]], ans = K.picked;
-  const fb = ans == null ? "" : `<div class="${ans === it.safe ? "ok" : "alert"}"><p><b>${ans === it.safe ? "Right." : "Not quite."} ${it.safe ? "Safe in moderation." : "Not safe."}</b> ${esc(it.why)}</p></div><button class="btn" data-act="snacknext">${K.i + 1 < SNACKS.length ? "Next food" : "See your score"}</button>`;
-  return `<p class="small">Game · Food and dangers · ${K.i + 1} of ${SNACKS.length} · ${K.right} right</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * K.i / SNACKS.length)}%"></i></div>
-    <div class="card snack" id="snack-card"><p class="small">Can a dog eat…</p><h2>${esc(it.t)}</h2>${ans == null ? `<div class="hint"><span>← Not safe</span><span>Safe →</span></div>` : ""}</div>
-    ${ans == null ? `<div class="seg"><button class="btn opt" data-snack="0">Not safe</button><button class="btn opt" data-snack="1">Safe</button></div>` : fb}
-    <p class="note">Draft content for the prototype, to be checked by a vet.</p><button class="btn ghost" data-act="lclose">Back to lessons</button>`;
+  const fb = ans == null ? "" : `<div class="${ans === it.safe ? "ok" : "alert"}"><p><b>${ans === it.safe ? t("games.food.right") : t("games.food.not_quite")} ${it.safe ? t("games.food.safe_in_moderation") : t("games.food.not_safe")}</b> ${esc(it.why)}</p></div><button class="btn" data-act="snacknext">${K.i + 1 < SNACKS.length ? t("games.food.next_food") : t("games.food.see_your_score")}</button>`;
+  return `<p class="small">${t("games.food.game_food_and_dangers_of", { v1: K.i + 1, length: SNACKS.length, right: K.right })}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * K.i / SNACKS.length)}%"></i></div>
+    <div class="card snack" id="snack-card"><p class="small">${t("games.food.can_a_dog_eat")}</p><h2>${esc(it.t)}</h2>${ans == null ? `<div class="hint"><span>${t("games.food.not_safe_2")}</span><span>${t("games.food.safe")}</span></div>` : ""}</div>
+    ${ans == null ? `<div class="seg"><button class="btn opt" data-snack="0">${t("games.food.not_safe_3")}</button><button class="btn opt" data-snack="1">${t("games.food.safe_2")}</button></div>` : fb}
+    <p class="note">${t("games.food.draft_content_for_the_prototype")}</p><button class="btn ghost" data-act="lclose">${t("games.food.back_to_lessons")}</button>`;
 }
 export function snackAnswer(safe) {
   const K = S.snack; if (!K.order || K.picked != null || K.i >= SNACKS.length) return;

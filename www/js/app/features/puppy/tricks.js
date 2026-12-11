@@ -1,5 +1,6 @@
 /* Tricks the puppy learns as skills level up. Tap the puppy to see one. */
 import { onContent } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { registerAction, registerClick } from "../../core/registry.js";
 import { $, fx } from "../../core/ui.js";
 import { LEVELS, SK_NAMES, skillLevel } from "../skills.js";
@@ -12,7 +13,7 @@ const TRICK_RULES = { sit: { pose: "sit", sk: "play", lv: 1 }, down: { pose: "do
 export const TRICKS = [];
 onContent("puppy", (c) => { for (const x of c.tricks) if (TRICK_RULES[x.id]) TRICKS.push(Object.assign({ id: x.id, t: x.name }, TRICK_RULES[x.id], { say: x.say })); });
 export const trickOn = (tk) => skillLevel(tk.sk) >= tk.lv;
-export const trickNeed = (tk) => LEVELS[tk.lv].toLowerCase() + " in " + SK_NAMES[tk.sk];
+export const trickNeed = (tk) => t("puppy.tricks.in", { v1: LEVELS[tk.lv].toLowerCase(), v2: SK_NAMES[tk.sk] });
 export let trickT = null, trickI = 0;
 export function doTrick(id) {
   const tk = TRICKS.find((x) => x.id === id), n = $("#home-dog"); if (!n || !tk || !trickOn(tk)) return;

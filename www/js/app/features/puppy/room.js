@@ -1,4 +1,5 @@
 /* The puppy's room: the scene, the drag tray, the home room on the Puppy tab and its games list. */
+import { t, whenStrings } from "../../core/i18n.js";
 import { onAfterRender, registerView } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { ICON_LOCK, esc } from "../../core/ui.js";
@@ -20,7 +21,8 @@ export const ICONS = {
   train: `<svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="8" rx="4" fill="#E8D3A8"/><circle cx="9" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="9" cy="20" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="20" r="4.5" fill="#E8D3A8"/></svg>`,
   nap: `<svg viewBox="0 0 40 32"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#6E8FB5"/><ellipse cx="20" cy="19" rx="11" ry="4.5" fill="#A9C1DB"/></svg>`
 };
-export const TRAY = [["feed", "Food bowl"], ["toilet", "Garden door"], ["play", "Ball"], ["walk", "Lead"], ["train", "Treat"], ["nap", "Blanket"]];
+export const TRAY = [];
+whenStrings(() => { TRAY.length = 0; TRAY.push(["feed", t("puppy.room.food_bowl")], ["toilet", t("puppy.room.garden_door")], ["play", t("puppy.room.ball")], ["walk", t("puppy.room.lead")], ["train", t("puppy.room.treat")], ["nap", t("puppy.room.blanket")]); });
 export let lastAct = null, dogX = 50;
 export function dogPlace() {
   const t = S.trial, m = t.m, now = Date.now();
@@ -32,13 +34,13 @@ export function dogPlace() {
   return [[40, 56, 66, 48][t.hour % 4], t.hour % 2 ? "sit" : "stand"];
 }
 export function sceneHtml() {
-  const t = S.trial, b = breed(), [x, pose] = dogPlace(), mood = liveMood();
-  const bubble = mood === "asleep" ? "z z" : t.m.toilet < 30 ? "Toilet!" : t.m.food < 30 ? "Hungry" : mood === "needy" ? "!" : "";
-  const mess = t.mess && absHour(t) < t.mess.until ? `<span class="mess" style="left:${t.mess.kind === "puddle" ? 64 : 36}%">${t.mess.kind === "puddle" ? "Puddle" : "Chewed " + esc(t.mess.what)}</span>` : "";
-  return `<span class="fix" style="left:3%">${ICONS.nap}Bed</span><span class="fix" style="left:21%">${ICONS.feed}Bowl</span><span class="fix" style="right:3%">${ICONS.toilet}Garden</span>${mess}
-    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="Stroke the puppy" style="left:${x}%;width:${dogW()}px">${bubble ? `<span class="bubble">${bubble}</span>` : ""}${dogBody(pupDog(), pose)}</button>`;
+  const tt = S.trial, b = breed(), [x, pose] = dogPlace(), mood = liveMood();
+  const bubble = mood === "asleep" ? "z z" : tt.m.toilet < 30 ? t("puppy.room.toilet") : tt.m.food < 30 ? t("puppy.room.hungry") : mood === "needy" ? "!" : "";
+  const mess = tt.mess && absHour(tt) < tt.mess.until ? `<span class="mess" style="left:${tt.mess.kind === "puddle" ? 64 : 36}%">${tt.mess.kind === "puddle" ? t("puppy.room.puddle") : t("puppy.room.chewed", { what: esc(tt.mess.what) })}</span>` : "";
+  return `<span class="fix" style="left:3%">${t("puppy.room.bed", { nap: ICONS.nap })}</span><span class="fix" style="left:21%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>${mess}
+    <button class="dog ${pose === "bow" || mood === "happy" ? "wag" : ""} ${x < dogX ? "flip" : ""}" id="live-dog" data-do="pet" aria-label="${t("puppy.room.stroke_the_puppy")}" style="left:${x}%;width:${dogW()}px">${bubble ? `<span class="bubble">${bubble}</span>` : ""}${dogBody(pupDog(), pose)}</button>`;
 }
-export function trayHtml() { return `<div class="tray" id="tray">${TRAY.map(([k, l]) => `<button class="item" data-do="${k}" aria-label="${l}: ${{ feed: "feed", toilet: "toilet break", play: "play", walk: "go for a walk", train: "training", nap: "settle for a nap" }[k]}">${ICONS[k]}${l}</button>`).join("")}</div><p class="small">Drag an item onto the puppy, or tap it.</p>`; }
+export function trayHtml() { return `<div class="tray" id="tray">${TRAY.map(([k, l]) => `<button class="item" data-do="${k}" aria-label="${l}: ${{ feed: "feed", toilet: t("puppy.room.toilet_break"), play: "play", walk: t("puppy.room.go_for_a_walk"), train: "training", nap: t("puppy.room.settle_for_a_nap") }[k]}">${ICONS[k]}${l}</button>`).join("")}</div><p class="small">${t("puppy.room.drag_an_item_onto_the")}</p>`; }
 export let suppressClick = false;
 export function trayDrag() {
   const tray = document.getElementById("tray"); if (!tray || tray.dataset.wired) return; tray.dataset.wired = "1";
@@ -66,11 +68,11 @@ export function trayDrag() {
 /* Younger puppies have zoomies; older ones stand, then sit calmly. */
 export function homeDogCls() { const w = pupWeeks(); return w < 11 ? "wag zoomies" : w < 14 ? "wag zoomy-once" : ""; }
 export function homePose() { const w = pupWeeks(); return w < 11 ? "bow" : w < 14 ? "stand" : "sit"; }
-export function homeTapVerb() { return TRICKS.some(trickOn) ? "show a trick" : "say hello"; }
+export function homeTapVerb() { return TRICKS.some(trickOn) ? t("puppy.room.show_a_trick") : t("puppy.room.say_hello"); }
 export function homeRoomBelow() {
   const on = TRICKS.filter(trickOn);
-  return `<p class="small" id="trick-status" role="status" aria-live="polite">${on.length ? "Tap " + esc(Pname()) + " to see a trick, or pick one." : "Tricks unlock as your skills grow. Start with bronze in Play and training."}</p>
-    <div class="tricks" role="group" aria-label="Tricks">${TRICKS.map((tk) => trickOn(tk) ? `<button class="btn ghost" data-trick="${tk.id}">${esc(tk.t)}</button>` : `<button class="btn ghost" disabled aria-label="${esc(tk.t)}: locked until ${esc(trickNeed(tk))}">${ICON_LOCK}${esc(tk.t)}</button>`).join("")}</div>
+  return `<p class="small" id="trick-status" role="status" aria-live="polite">${on.length ? t("puppy.room.tap_to_see_a_trick", { v1: esc(Pname()) }) : t("puppy.room.tricks_unlock_as_your_skills")}</p>
+    <div class="tricks" role="group" aria-label="${t("puppy.room.tricks")}">${TRICKS.map((tk) => trickOn(tk) ? `<button class="btn ghost" data-trick="${tk.id}">${esc(tk.t)}</button>` : `<button class="btn ghost" disabled aria-label="${t("puppy.room.locked_until", { t: esc(tk.t), v1: esc(trickNeed(tk)) })}">${ICON_LOCK}${esc(tk.t)}</button>`).join("")}</div>
     <p class="small">${TRICKS.filter((tk) => !trickOn(tk)).map((tk) => esc(tk.t) + ": " + esc(trickNeed(tk))).join(" · ")}</p>`;
 }
 
@@ -78,17 +80,17 @@ export function homeRoomBelow() {
 export function homeRoomHtml() {
   const pd = pupDog();
   return `<div class="card"><div class="row"><h3 class="grow">${esc(Pname())}</h3>${pupAgeChip()}</div>
-    <div class="scene" id="home-scene"><span class="fix" style="left:3%">${S.pup.bed && accOn(ACC[4]) ? bedSvg() : ICONS.nap}Bed</span><span class="fix" style="left:24%">${ICONS.feed}Bowl</span><span class="fix" style="right:3%">${ICONS.toilet}Garden</span>
-      <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${esc(Pname())}. Tap to ${homeTapVerb()}">${dogBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
+    <div class="scene" id="home-scene"><span class="fix" style="left:3%">${t("puppy.room.bed_2", { v1: S.pup.bed && accOn(ACC[4]) ? bedSvg() : ICONS.nap })}</span><span class="fix" style="left:24%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>
+      <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${t("puppy.room.tap_to", { v1: esc(Pname()), v2: homeTapVerb() })}">${dogBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
 }
 export function gamesHtml() {
-  const row = (t, d, attrs, chip) => `<li><span class="grow"><b>${t}</b><span class="small" style="display:block">${d}</span></span>${chip ? `<span class="chip good">${chip}</span>` : ""}<button class="btn ghost" ${attrs}>Play</button></li>`;
-  return `<div class="card"><h3>Games</h3><ul class="items">
-    ${row("Catch the sit", "Say “Yes!” the moment the puppy sits.", 'data-act="gamesit"', S.best.sit >= 0 ? "Best " + S.best.sit + " of " + TR_REPS : "")}
-    ${row("A short walk", "Six moments on a walk. Make the right call.", 'data-act="gamewalk"', S.best.walk >= 0 ? "Best " + S.best.walk + " of 6" : "")}
-    ${row("Safe to eat?", "Sort ten foods by tapping or swiping.", 'data-lesson="snack"', S.snack.done ? "Best " + S.snack.best + " of " + SNACKS.length : "")}
-    ${row("Spot the dodgy advert", "Find the warning signs in a puppy advert.", 'data-lesson="ad"', S.ad.done ? "Done" : "")}</ul>
-    <p class="small">During a trial, drag the treat or the lead onto the puppy to play the first two.</p></div>`;
+  const row = (tt, d, attrs, chip) => `<li><span class="grow"><b>${tt}</b><span class="small" style="display:block">${d}</span></span>${chip ? `<span class="chip good">${chip}</span>` : ""}<button class="btn ghost" ${attrs}>${t("puppy.room.play")}</button></li>`;
+  return `<div class="card"><h3>${t("puppy.room.games")}</h3><ul class="items">
+    ${row(t("puppy.room.catch_the_sit"), t("puppy.room.say_yes_the_moment_the"), 'data-act="gamesit"', S.best.sit >= 0 ? t("puppy.room.best_of", { sit: S.best.sit, TR_REPS }) : "")}
+    ${row(t("puppy.room.a_short_walk"), t("puppy.room.six_moments_on_a_walk"), 'data-act="gamewalk"', S.best.walk >= 0 ? t("puppy.room.best_of_6", { walk: S.best.walk }) : "")}
+    ${row(t("puppy.room.safe_to_eat"), t("puppy.room.sort_ten_foods_by_tapping"), 'data-lesson="snack"', S.snack.done ? t("puppy.room.best_of_2", { best: S.snack.best, length: SNACKS.length }) : "")}
+    ${row(t("puppy.room.spot_the_dodgy_advert"), t("puppy.room.find_the_warning_signs_in"), 'data-lesson="ad"', S.ad.done ? t("puppy.room.done") : "")}</ul>
+    <p class="small">${t("puppy.room.during_a_trial_drag_the")}</p></div>`;
 }
 export function vPuppy() {
   const t = S.trial;

@@ -1,4 +1,5 @@
 /* Training game: say "Yes!" the moment the puppy sits. */
+import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
 import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
@@ -26,7 +27,7 @@ export function trShow() {
   const tr = S.trial.tr, face = document.getElementById("tr-face"), cap = document.getElementById("tr-cap"); if (!tr || !face) return;
   const mood = tr.phase === "sit" ? "happy" : tr.phase === "up" ? "hyper" : "needy";
   face.innerHTML = puppy(pupDog(), mood); face.classList.toggle("sit", tr.phase === "sit");
-  cap.textContent = tr.phase === "sit" ? "Sitting!" : tr.phase === "up" ? "Up again and bouncing" : "Sniffing about, nose to the floor…";
+  cap.textContent = tr.phase === "sit" ? t("games.sit.sitting") : tr.phase === "up" ? t("games.sit.up_again_and_bouncing") : t("games.sit.sniffing_about_nose_to_the");
 }
 export function trMark() {
   const tr = S.trial.tr; if (!tr) return;
@@ -37,17 +38,17 @@ export function trMark() {
 export function trResult(kind) {
   clearTimeout(trTimer); trTimer = null;
   const tr = S.trial.tr; tr.res.push(kind); if (kind === "hit") tr.hits++;
-  tr.fb = { hit: "Perfect timing. You marked the sit, so the sit is what earns the treat.", early: "Too early. You said “Yes!” while it was sniffing, so you rewarded sniffing.", late: "Too late. It had already stood up, so the treat rewards standing up.", missed: "Missed. Watch for the bottom touching the floor, then say “Yes!” straight away." }[kind];
+  tr.fb = { hit: t("games.sit.perfect_timing_you_marked_the"), early: t("games.sit.too_early_you_said_yes"), late: t("games.sit.too_late_it_had_already"), missed: t("games.sit.missed_watch_for_the_bottom") }[kind];
   fx(kind === "hit" ? "good" : "bad");
   tr.rep++; tr.phase = tr.rep >= TR_REPS ? "done" : "between"; save(); render();
 }
 export function trFinish() {
-  const t = S.trial, m = t.m, tr = t.tr; if (!tr) return;
+  const tt = S.trial, m = tt.m, tr = tt.tr; if (!tr) return;
   gameDone("sit", tr.hits);
-  if (t.status !== "running") { addXp(3 + tr.hits * 2); t.tr = null; save(); return render(); }
-  addXp(3 + tr.hits * 2); m.company = Math.min(100, m.company + 15); t.st.trains++; credit("acts", tr.who); cost("Training treats", 0.1);
-  logLine("Training: " + tr.hits + " of " + TR_REPS + " sits marked on time.");
-  t.tr = null; save(); render(); floatFx("Company +15 · " + tr.hits + "/" + TR_REPS + " on time", tr.hits < 2);
+  if (tt.status !== "running") { addXp(3 + tr.hits * 2); tt.tr = null; save(); return render(); }
+  addXp(3 + tr.hits * 2); m.company = Math.min(100, m.company + 15); tt.st.trains++; credit("acts", tr.who); cost(t("games.sit.training_treats"), 0.1);
+  logLine(t("games.sit.training_of_sits_marked_on", { hits: tr.hits, TR_REPS }));
+  tt.tr = null; save(); render(); floatFx(t("games.sit.company_15_on_time", { hits: tr.hits, TR_REPS }), tr.hits < 2);
 }
 registerAction("gamesit", (d, b, e) => {
   S.trial.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; return go("trial");

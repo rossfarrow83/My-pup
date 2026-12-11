@@ -1,4 +1,5 @@
 /* Accounts, sync, households and checkable certificates (www/js/cloud.js). Shown only when accounts are on. */
+import { t } from "../core/i18n.js";
 import { registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { KEY, S, migrate, save, setS } from "../core/state.js";
@@ -12,34 +13,34 @@ export let acct = { email: "", sent: false, msg: "", busy: false, invite: "", ho
 export const acctMsg = () => `<p class="small" id="acct-msg" role="status" aria-live="polite">${esc(acct.msg)}</p>`;
 export function acctCard() {
   if (!cloudOn()) return "";
-  if (!TRCloud.user()) return `<div class="card" id="acct"><h3>Save your progress online</h3><p class="small">Optional. Sign in with your email to keep your progress if you change phone and to share a household. No password.</p>
-    ${acct.sent ? `<p class="small">We've emailed a sign-in link to <b>${esc(acct.email)}</b>. Open it on this device, or type the code from the email.</p><label for="acct-code">Code from the email</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">Sign in with the code</button><button class="btn ghost" data-act="aagain">Use a different email</button>`
-    : `<label for="acct-email">Email</label><input type="email" id="acct-email" autocomplete="email" value="${esc(acct.email)}" maxlength="120"><button class="btn" data-act="asend">Email me a sign-in link</button>`}
-    ${pendingInvite ? `<p class="small"><b>Sign in to join the household you were invited to.</b></p>` : ""}<p class="small"><a href="privacy.html">How we use your email</a></p>${acctMsg()}</div>`;
+  if (!TRCloud.user()) return `<div class="card" id="acct"><h3>${t("account.save_your_progress_online")}</h3><p class="small">${t("account.optional_sign_in_with_your")}</p>
+    ${acct.sent ? `<p class="small">${t("account.weve_emailed_a_sign_in")} <b>${esc(acct.email)}</b>${t("account.open_it_on_this_device")}</p><label for="acct-code">${t("account.code_from_the_email")}</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">${t("account.sign_in_with_the_code")}</button><button class="btn ghost" data-act="aagain">${t("account.use_a_different_email")}</button>`
+    : `<label for="acct-email">${t("account.email")}</label><input type="email" id="acct-email" autocomplete="email" value="${esc(acct.email)}" maxlength="120"><button class="btn" data-act="asend">${t("account.email_me_a_sign_in")}</button>`}
+    ${pendingInvite ? `<p class="small"><b>${t("account.sign_in_to_join_the")}</b></p>` : ""}<p class="small"><a href="privacy.html">${t("account.how_we_use_your_email")}</a></p>${acctMsg()}</div>`;
   const h = acct.house;
-  return `<div class="card" id="acct"><h3>Your account</h3><p class="small">Signed in. Your progress saves online by itself.</p>
-    ${h ? `<p><b>${esc(h.name || "Your household")}:</b> ${h.members.map((m) => esc(m.display_name || "Someone") + (m.is_me ? " (you)" : "")).join(", ")}</p>${h.my_role === "owner" ? `<button class="btn ghost" data-act="ainvite">Invite someone to the household</button>` : ""}` : `<button class="btn ghost" data-act="ahouse">Set up a household</button>`}
-    ${acct.invite ? `<label for="acct-invite">Send this link to them. It works once, for 7 days.</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
-    <button class="btn ghost" data-act="aout">Sign out on this device</button><button class="btn ghost" data-act="adelete">Delete my account</button>${acctMsg()}</div>`;
+  return `<div class="card" id="acct"><h3>${t("account.your_account")}</h3><p class="small">${t("account.signed_in_your_progress_saves")}</p>
+    ${h ? `<p><b>${esc(h.name || t("account.your_household"))}:</b> ${h.members.map((m) => esc(m.display_name || t("account.someone")) + (m.is_me ? t("account.you") : "")).join(", ")}</p>${h.my_role === "owner" ? `<button class="btn ghost" data-act="ainvite">${t("account.invite_someone_to_the_household")}</button>` : ""}` : `<button class="btn ghost" data-act="ahouse">${t("account.set_up_a_household")}</button>`}
+    ${acct.invite ? `<label for="acct-invite">${t("account.send_this_link_to_them")}</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
+    <button class="btn ghost" data-act="aout">${t("account.sign_out_on_this_device")}</button><button class="btn ghost" data-act="adelete">${t("account.delete_my_account")}</button>${acctMsg()}</div>`;
 }
 export function certOnline(ready) {
   if (!ready || !cloudOn()) return "";
   const c = S.certOnline;
   if (c && c.link) { let qr = ""; try { qr = window.TRQR ? TRQR.svg(c.link, 160) : ""; } catch (e) { qr = ""; }
-    return `<div class="card certqr">${qr}<div><h3>Check code: ${esc(c.code)}</h3><p class="small">A breeder or rescue can scan this, or enter the code at <a href="${esc(c.link)}">the certificate check page</a>. It shows your first initial, where you live and the date.</p></div></div>`; }
-  if (!TRCloud.user()) return `<p class="small">Sign in on the Home tab to get a certificate code that breeders and rescues can check.</p>`;
-  return `<button class="btn ghost" data-act="acert">Get a code breeders can check</button>${acctMsg()}`;
+    return `<div class="card certqr">${qr}<div><h3>${t("account.check_code", { code: esc(c.code) })}</h3><p class="small">${t("account.a_breeder_or_rescue_can")} <a href="${esc(c.link)}">${t("account.the_certificate_check_page")}</a>${t("account.it_shows_your_first_initial")}</p></div></div>`; }
+  if (!TRCloud.user()) return `<p class="small">${t("account.sign_in_on_the_home")}</p>`;
+  return `<button class="btn ghost" data-act="acert">${t("account.get_a_code_breeders_can")}</button>${acctMsg()}`;
 }
 export async function loadHouse() { const r = await TRCloud.listHousehold(); acct.house = r.ok ? r.household : null; }
 export async function joinInvite() {
   if (!pendingInvite || !TRCloud.user()) return;
   const a = await TRCloud.acceptInvite(pendingInvite, S.name || ""); pendingInvite = "";
-  acct.msg = a.ok ? "You've joined " + (a.name || "the household") + "." : a.error.message;
+  acct.msg = a.ok ? t("account.youve_joined", { v1: a.name || t("account.the_household") }) : a.error.message;
 }
 export async function afterSignIn() {
   const r = await TRCloud.mergeOnFirstSignIn(S);
   if (r.ok && r.source === "server" && r.state) { const v = S.view; setS(migrate(r.state)); S.view = v; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
-  if (r.ok && r.backup) acct.msg = "Your progress is synced. We kept a copy of the older version on this device, just in case.";
+  if (r.ok && r.backup) acct.msg = t("account.your_progress_is_synced_we");
   if (!r.ok) acct.msg = r.error.message;
   await joinInvite(); await loadHouse();
   track("signed_in");
@@ -63,12 +64,12 @@ export async function acctDo(kind) {
       case "asend": acct.email = (($("#acct-email") || {}).value || "").trim(); say("Sending..."); r = await TRCloud.signIn(acct.email); if (r.ok) { acct.sent = true; acct.msg = ""; } break;
       case "acode": say("Checking..."); r = await TRCloud.verifyCode(acct.email, ($("#acct-code") || {}).value || ""); if (r.ok) { acct.sent = false; acct.msg = ""; await afterSignIn(); } break;
       case "aagain": acct.sent = false; acct.msg = ""; break;
-      case "ahouse": say("Setting up..."); r = await TRCloud.createHousehold("Our household", S.name || S.house.people[0] || ""); if (r.ok) { acct.msg = ""; await loadHouse(); } break;
-      case "ainvite": say("Making a link..."); r = await TRCloud.createInvite(); if (r.ok) { acct.invite = r.link; acct.msg = ""; } break;
-      case "aout": r = await TRCloud.signOut(); if (r.ok) { acct.house = null; acct.invite = ""; acct.msg = "Signed out. Your progress is still on this device; use Start again from scratch to clear it."; } break;
-      case "adelete": if (!window.confirm("Delete your account and everything saved online? Progress on this device stays.")) break;
-        say("Deleting..."); r = await TRCloud.deleteAccount(); if (r.ok) { acct.house = null; acct.invite = ""; S.certOnline = null; save(); acct.msg = "Account deleted. Everything saved online has been removed."; } break;
-      case "acert": { const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd; say("Making your code...");
+      case "ahouse": say(t("account.setting_up")); r = await TRCloud.createHousehold(t("account.our_household"), S.name || S.house.people[0] || ""); if (r.ok) { acct.msg = ""; await loadHouse(); } break;
+      case "ainvite": say(t("account.making_a_link")); r = await TRCloud.createInvite(); if (r.ok) { acct.invite = r.link; acct.msg = ""; } break;
+      case "aout": r = await TRCloud.signOut(); if (r.ok) { acct.house = null; acct.invite = ""; acct.msg = t("account.signed_out_your_progress_is"); } break;
+      case "adelete": if (!window.confirm(t("account.delete_your_account_and_everything"))) break;
+        say("Deleting..."); r = await TRCloud.deleteAccount(); if (r.ok) { acct.house = null; acct.invite = ""; S.certOnline = null; save(); acct.msg = t("account.account_deleted_everything_saved_online"); } break;
+      case "acert": { const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd; say(t("account.making_your_code"));
         r = await TRCloud.issueCertificate({ first_name: (S.name || "").trim().split(/\s+/)[0], nation: S.nation, parts: { mc: mc.score, hz: hz.found.length, rd: rd.score } });
         if (r.ok) { S.certOnline = { code: r.code, link: r.link }; acct.msg = ""; save(); track("certificate_issued"); } break; }
     }

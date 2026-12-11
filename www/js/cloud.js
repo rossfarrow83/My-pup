@@ -39,6 +39,13 @@
   var PUSH_MAX_WAIT = 15000; // ...but never hold changes back for more than 15 seconds
   var TIMEOUT = 15000;     // give up on a request after 15 seconds
 
+  // The wording for each error code. In the app these come from content/<locale>/strings.json (cloud.error.<code>)
+  // through window.TRI18n; the English here is the fallback (and what the Node tests see).
+  function message(code) {
+    var i = window.TRI18n, k = "cloud.error." + code;
+    return i && i.has(k) ? i.t(k) : MESSAGES[code];
+  }
+
   var MESSAGES = {
     disabled: "Accounts are not switched on in this version.",
     library_missing: "Sign-in did not load. Check your connection and reload the page.",
@@ -92,7 +99,7 @@
 
   function fail(code) {
     if (!MESSAGES[code]) code = "unknown";
-    return { ok: false, error: { code: code, message: MESSAGES[code] } };
+    return { ok: false, error: { code: code, message: message(code) } };
   }
 
   function isOffline() {

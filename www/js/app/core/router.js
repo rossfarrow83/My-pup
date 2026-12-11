@@ -2,6 +2,7 @@
 import { localFrom, setLocalFrom } from "../features/local.js";
 import { breed } from "../features/match.js";
 import { allPassed } from "../features/test/view.js";
+import { t, whenStrings } from "./i18n.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
 import { S, save } from "./state.js";
@@ -17,11 +18,12 @@ export const TAB_ICONS = {
 export function updateTop() {
   const passed = allPassed();
   $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? "P-plate: passed" : "L-plate: learner owner")}</div>
-    <div class="brand"><b>Trial Run</b><span>${passed ? "Passed" : "Learner owner"}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
-    <div class="xp" aria-label="${S.xp} points">${S.xp} pts</div>`;
+    <div class="brand"><b>${t("router.brand_name")}</b><span>${passed ? t("router.passed") : t("router.learner_owner")}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
+    <div class="xp" aria-label="${t("router.points", { xp: S.xp })}">${t("router.pts", { xp: S.xp })}</div>`;
 }
 /* Four tabs. Older screens keep their own names (and deep links) and sit under one of the four. */
-export const TABS = [["road", "Road"], ["trial", "Puppy"], ["learn", "Learn"], ["me", "Me"]];
+export const TABS = [];
+whenStrings(() => { TABS.length = 0; TABS.push(["road", t("router.road")], ["trial", t("router.puppy")], ["learn", t("router.learn")], ["me", t("router.me")]); });
 /* The tab a view sits under, as registered with registerView(name, fn, { tab }). */
 export const tabOf = (v) => { const t = VIEW_TABS[v]; return (typeof t === "function" ? t() : t) || "road"; };
 export function tabs() {

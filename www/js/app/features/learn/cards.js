@@ -1,5 +1,6 @@
 /* Lessons as swipeable cards: idea cards, Through your puppy's eyes, one thing to try and a check question. */
 import { onContent } from "../../core/content.js";
+import { t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBoot, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
@@ -23,8 +24,8 @@ export const CARD_MEDIA = {};
 export function deck(n) {
   const L = LESSONS[n]; if (!L) return [];
   const ideas = L.cards.map((c, i) => ({ id: "l" + n + "-c" + (i + 1), k: "idea", t: c[0], b: c[1] }));
-  const E = EYES[n], out = ideas.slice(0, E.at).concat([{ id: "l" + n + "-eyes", k: "eyes", t: "Through your puppy’s eyes", b: E.t, mood: E.mood }], ideas.slice(E.at),
-    [{ id: "l" + n + "-try", k: "try", t: "Try it" }, { id: "l" + n + "-check", k: "check", t: "Quick check" }]);
+  const E = EYES[n], out = ideas.slice(0, E.at).concat([{ id: "l" + n + "-eyes", k: "eyes", t: t("learn.cards.through_your_puppys_eyes"), b: E.t, mood: E.mood }], ideas.slice(E.at),
+    [{ id: "l" + n + "-try", k: "try", t: t("learn.cards.try_it") }, { id: "l" + n + "-check", k: "check", t: t("learn.cards.quick_check") }]);
   out.forEach((c) => { if (CARD_MEDIA[c.id]) c.video = CARD_MEDIA[c.id]; });
   return out;
 }
@@ -38,24 +39,24 @@ export function vDeck(n) {
   const L = S.learn, D = deck(n);
   if (L.card >= D.length) {
     const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
-    return `<p class="small">Lesson ${n} · ${esc(MODULES[n - 1])}</p><h2>Lesson complete</h2><div class="ok"><p>${esc(MODULES[n - 1])} is done. ${lessonsDone()} of 12 lessons finished.</p></div>
-      ${next ? `<button class="btn" data-lesson="${next}">Next lesson: ${esc(MODULES[next - 1])}</button>` : `<button class="btn" data-go="test">Go to the test</button>`}
-      <button class="btn ghost" data-go="road">Back to the road</button><button class="btn ghost" data-act="lclose">All lessons</button>`;
+    return `<p class="small">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</p><h2>${t("learn.cards.lesson_complete")}</h2><div class="ok"><p>${t("learn.cards.is_done_of_12_lessons", { v1: esc(MODULES[n - 1]), v2: lessonsDone() })}</p></div>
+      ${next ? `<button class="btn" data-lesson="${next}">${t("learn.cards.next_lesson", { v1: esc(MODULES[next - 1]) })}</button>` : `<button class="btn" data-go="test">${t("learn.cards.go_to_the_test")}</button>`}
+      <button class="btn ghost" data-go="road">${t("learn.cards.back_to_the_road")}</button><button class="btn ghost" data-act="lclose">${t("learn.cards.all_lessons")}</button>`;
   }
   const i = Math.max(0, L.card), c = D[i], q = checkQ(n);
   let body;
   if (c.k === "idea") body = `<p class="kicker">${esc(MODULES[n - 1])}</p><h2>${esc(c.t)}</h2><p>${esc(c.b)}</p>${videoHtml(c.video)}`;
-  else if (c.k === "eyes") body = `<p class="kicker">Through your puppy’s eyes</p><div class="puppy eyes-pup">${puppy(pupDog(), c.mood)}</div><p class="eyes-t">${esc(c.b)}</p>${videoHtml(c.video)}`;
+  else if (c.k === "eyes") body = `<p class="kicker">${t("learn.cards.through_your_puppys_eyes")}</p><div class="puppy eyes-pup">${puppy(pupDog(), c.mood)}</div><p class="eyes-t">${esc(c.b)}</p>${videoHtml(c.video)}`;
   else if (c.k === "try") body = tryHtml(n);
-  else body = `<p class="kicker">Quick check</p><h2>${esc(q.q)}</h2><div class="stack">${q.opts.map((o, k) => `<button class="btn opt ${L.picked == null ? "" : k === q.a ? "right" : k === L.picked ? "wrong" : ""}" data-lq="${k}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && k === q.a ? " (correct)" : ""}</button>`).join("")}</div>
-    ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? "Correct." : "Not quite."}</b> ${esc(q.why)}${L.picked === q.a ? "" : " This one will come back in Puppy remembers."}</p></div>`}`;
+  else body = `<p class="kicker">${t("learn.cards.quick_check")}</p><h2>${esc(q.q)}</h2><div class="stack">${q.opts.map((o, k) => `<button class="btn opt ${L.picked == null ? "" : k === q.a ? "right" : k === L.picked ? "wrong" : ""}" data-lq="${k}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && k === q.a ? t("learn.cards.correct") : ""}</button>`).join("")}</div>
+    ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? t("learn.cards.correct_2") : t("learn.cards.not_quite")}</b> ${esc(q.why)}${L.picked === q.a ? "" : t("learn.cards.this_one_will_come_back")}</p></div>`}`;
   const canNext = c.k === "try" ? !!L.tr.checked : c.k === "check" ? L.picked != null : true;
-  return `<div class="row"><p class="small grow">Lesson ${n} of 12 · card ${i + 1} of ${D.length}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">Close</button></div>
+  return `<div class="row"><p class="small grow">${t("learn.cards.lesson_of_12_card_of", { n, v1: i + 1, length: D.length })}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">${t("learn.cards.close")}</button></div>
     <div class="dots" aria-hidden="true">${D.map((x, k) => `<i class="${k === i ? "on" : k < i ? "past" : ""}"></i>`).join("")}</div>
-    <section class="card dcard ${c.k}" id="dcard" aria-roledescription="card" aria-label="Card ${i + 1} of ${D.length}">${body}</section>
-    <div class="deck-nav"><button class="btn ghost" data-act="lprev" ${i === 0 ? "disabled" : ""}>Back</button><button class="btn" data-act="lnext" ${canNext ? "" : "disabled"}>${i === D.length - 1 ? "Finish lesson" : "Next"}</button></div>
-    <p class="small" style="text-align:center">Swipe, or use the arrow keys.</p>
-    <p class="note">Draft lesson content, to be reviewed by a vet and a clinical animal behaviourist before launch.</p>`;
+    <section class="card dcard ${c.k}" id="dcard" aria-roledescription="${t("learn.cards.card")}" aria-label="${t("learn.cards.card_of", { v1: i + 1, length: D.length })}">${body}</section>
+    <div class="deck-nav"><button class="btn ghost" data-act="lprev" ${i === 0 ? "disabled" : ""}>${t("learn.cards.back")}</button><button class="btn" data-act="lnext" ${canNext ? "" : "disabled"}>${i === D.length - 1 ? t("learn.cards.finish_lesson") : t("learn.cards.next")}</button></div>
+    <p class="small" style="text-align:center">${t("learn.cards.swipe_or_use_the_arrow")}</p>
+    <p class="note">${t("learn.cards.draft_lesson_content_to_be")}</p>`;
 }
 export function deckMove(d) {
   const L = S.learn, n = L.open; if (!LESSONS[n]) return;
