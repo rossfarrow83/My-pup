@@ -68,6 +68,8 @@ jobs:
         run: node --test tests/cloud.test.js
       - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo)
         run: node --test tests/remote-flags.test.js tests/release.test.js
+      - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file) and the version in Me
+        run: node tests/release.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
         run: node --test tests/content-review.test.js
       - name: Review mode and launch mode in the app

@@ -130,7 +130,7 @@ export async function refreshRemoteFlags(cfg, root, deps = {}) {
   try {
     const res = await Promise.race([
       f(href, { cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined }),
-      new Promise((resolve, reject) => { timer = setTimeout(() => { if (ctl) ctl.abort(); reject(new Error("timeout")); }, wait); }),
+      new Promise((resolve, reject) => { timer = setTimeout(() => { reject(new Error("timeout")); if (ctl) ctl.abort(); }, wait); }),
     ]);
     if (!res || !res.ok) return { ok: false, why: "status" };
     const text = await res.text();
@@ -145,7 +145,7 @@ export async function refreshRemoteFlags(cfg, root, deps = {}) {
     try { if (storage) storage.setItem(REMOTE_CACHE_KEY, JSON.stringify({ at: now(), data })); } catch (e) { return { ok: false, why: "storage" }; }
     return { ok: true, kept: true };
   } catch (e) {
-    return { ok: false, why: e && e.message === "timeout" ? "timeout" : "network" };
+    return { ok: false, why: e && e.message === "timeout" ? "timeout" : e instanceof SyntaxError ? "invalid" : "network" };
   } finally {
     clearTimeout(timer);
   }

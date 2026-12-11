@@ -148,7 +148,7 @@ test("refresh: errors, bad files and a slow server keep the last good copy", asy
     ["status", async () => res(404, "")],
     ["status", async () => res(500, "{}")],
     ["network", async () => { throw new TypeError("Failed to fetch"); }],
-    ["network", async () => res(200, "not json")],
+    ["invalid", async () => res(200, "not json")],
     ["invalid", async () => res(200, [1, 2])],
     ["invalid", async () => res(200, { flags: [] })],
     ["too_large", async () => res(200, JSON.stringify({ flags: {}, pad: "x".repeat(20000) }))],
