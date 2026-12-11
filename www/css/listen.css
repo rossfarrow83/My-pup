@@ -1,0 +1,8 @@
+/* Listen */
+.player { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.player h4 { margin: 0; font-family: var(--display); font-size: 16px; }
+.player audio { width: 100%; }
+.pctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pctl .btn { margin: 0; min-height: 44px; padding: 6px 14px; flex: 0 0 auto; }
+.pctl .sel { width: auto; min-height: 44px; }
+.tx { white-space: pre-wrap; font-size: 15px; max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--paper); }

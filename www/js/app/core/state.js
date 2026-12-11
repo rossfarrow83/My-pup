@@ -1,0 +1,81 @@
+/* Saved progress: the state object S, its defaults (DEF), saving, and loading older saves (migrate).
+   New fields get a default in DEF(); old shapes are handled in migrate(). Other modules replace S with setS(). */
+import { PACE } from "./pace.js";
+import { RATES } from "../features/learn/media.js";
+import { JURIS } from "../features/places.js";
+import { bestFromTrial } from "../features/progress.js";
+import { LOOKS } from "../features/puppy/growth.js";
+import { MC_TOTAL } from "../features/test/theory.js";
+import { QUIET_FROM, QUIET_TO } from "../features/trial/live.js";
+
+/* ---------- State ---------- */
+export const KEY = "trialrun.v1";
+export const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {}, mode: "quick", live: null, abs: 0 });
+/* A live trial's own state, kept inside S.trial.live. Moments hold only ids, times and outcomes; their wording comes from MOMENTS. */
+export const LIVE_DEF = () => ({ id: "", days: 3, start: 0, end: 0, h0: 0, last: 0, quiet: { from: 23, to: 7 }, cover: { morning: 0, day: 0, evening: 0, night: 0 }, moments: [], diary: [], queue: [], seen: [], sums: [], seenSum: 0, ds: {}, rem: { native: "off", web: "off", inexact: false }, ended: null });
+export const DEF = () => ({ v: 1, view: "road", name: "", xp: 0, ranking: false, match: { step: 0, a: {}, done: false }, breed: null, trial: newTrial(), learn: { done: {}, open: null, card: 0, qi: 0, picked: null, seen: {}, tr: null, tryOk: {} }, test: { mc: { status: "idle", i: 0, ans: [], passed: false, score: 0, blocks: [], qs: null, total: MC_TOTAL }, hz: { status: "idle", found: [], wrong: [], left: 40, passed: false, score: 0 }, rd: { status: "idle", clip: 0, frame: 0, early: 0, picks: [], scores: [], passed: false, score: 0 } }, code: null,
+  nation: "eng", house: { people: [""], duty: 0 }, prac: { on: false, cur: null, o: [], picked: null, right: {}, tried: 0 }, ad: { picked: [], checked: false, done: false }, sco: {}, steps: {}, jsteps: {}, pace: "normal", sound: false, daily: { day: null, q: null, o: null, picked: null, last: null, streak: 0, best: 0, pauses: [] }, snack: { order: null, i: 0, picked: null, right: 0, done: false, best: 0 },
+  liveSetup: { mode: "quick", days: 3, from: 23, to: 7, cover: { morning: 0, day: 0, evening: 0, night: 0 }, remNative: "off", remWeb: "off" },
+  /* The road to your P-plate (v2 fields). look -1 means "draw the breed's own coat", as before the first run existed. */
+  ver: 2, pup: { name: "", look: -1, collar: "red", bandana: false, bed: false }, onboard: { done: false, step: "name", t0: 0, first: 0, wee: false, replay: false, sug: "" },
+  road: { done: {}, trialDone: false, place: false, flipSeen: false, seeded: false }, stop: null,
+  best: { sit: -1, walk: -1, toilets: 0, feeds: 0, acc: null, nightOk: 0, nightClean: false, nightLive: false },
+  qr: {}, review: {}, revCleared: 0, rev: null, skillLv: {}, skillSeeded: false, badges: {}, badgesSeeded: false, share: { withName: false, me: "" },
+  media: { cur: null, pos: {}, rate: 1, tx: false },
+  /* Local help: the area stays on this phone. vetOpened: opened a vet finder; vet: marked "I've found a vet I'd use"; circle: joined a prep circle. */
+  local: { area: "", vetOpened: false, vet: false, circle: false, conduct: "" } });
+/* Saved progress from earlier versions keeps loading: same key, new fields filled from defaults. */
+export function merge(def, src) {
+  if (src == null) return def;
+  const o = Object.assign({}, def);
+  for (const k in src) o[k] = def[k] && typeof def[k] === "object" && !Array.isArray(def[k]) ? merge(def[k], src[k]) : src[k];
+  return o;
+}
+export function migrate(d) {
+  const o = merge(DEF(), d), mc = o.test.mc;
+  if (!mc.qs) { if (mc.status === "run") { mc.status = "idle"; mc.i = 0; mc.ans = []; } else if (mc.status === "done") mc.total = 12; }
+  if (!Array.isArray(o.house.people) || !o.house.people.length) o.house.people = [""];
+  if (o.house.duty >= o.house.people.length) o.house.duty = 0;
+  if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
+  if (!JURIS.some((j) => j.id === o.nation)) o.nation = "eng";
+  if (!PACE[o.pace]) o.pace = "normal";
+  o.trial.tr = null; if (o.trial.walk && o.trial.walk.phase === "run") { o.trial.walk.phase = "ready"; o.trial.walk.i = 0; o.trial.walk.res = []; o.trial.walk.answered = null; }
+  for (const k in o.sco) if (o.sco[k] && o.jsteps["sco:" + k] == null) o.jsteps["sco:" + k] = true;
+  /* Live trial: settings from before it existed come from defaults; a damaged live trial is cleared rather than half-loaded. */
+  const LS = o.liveSetup;
+  if (!["quick", "live"].includes(LS.mode)) LS.mode = "quick";
+  if (![3, 7].includes(LS.days)) LS.days = 3;
+  if (!QUIET_FROM.includes(LS.from)) LS.from = 23;
+  if (!QUIET_TO.includes(LS.to)) LS.to = 7;
+  for (const g in LS.cover) if (!(Number.isInteger(LS.cover[g]) && LS.cover[g] >= 0 && LS.cover[g] < o.house.people.length)) LS.cover[g] = 0;
+  if (o.trial.mode !== "live") o.trial.mode = "quick";
+  else if (!o.trial.live || !Array.isArray(o.trial.live.moments) || !(o.trial.live.end > 0) || !o.trial.live.quiet) o.trial = newTrial();
+  else o.trial.live = merge(LIVE_DEF(), o.trial.live);
+  /* The road (v2): people who saved before the first run existed never see it; Home is now the Road. */
+  if (!d || !d.onboard) { o.onboard.done = true; o.onboard.step = "done"; }
+  if (o.view === "home") o.view = "road";
+  if (o.view === "intro" && o.onboard.done && !o.onboard.replay) o.view = "road";
+  if (o.trial.status === "done") { o.road.trialDone = true; bestFromTrial(o.best, o.trial); }
+  if (!(Number.isInteger(o.pup.look) && o.pup.look >= -1 && o.pup.look < LOOKS.length)) o.pup.look = -1;
+  if (typeof o.pup.name !== "string") o.pup.name = ""; o.pup.name = o.pup.name.slice(0, 20);
+  if (!o.road.done || typeof o.road.done !== "object") o.road.done = {};
+  if (!["red", "green", "blue", ""].includes(o.pup.collar)) o.pup.collar = "red";
+  if (!Array.isArray(o.daily.pauses)) o.daily.pauses = [];
+  if (!o.badges || typeof o.badges !== "object") o.badges = {};
+  if (!RATES.includes(o.media.rate)) o.media.rate = 1;
+  if (!o.media.pos || typeof o.media.pos !== "object") o.media.pos = {};
+  /* Lessons are now cards: an old save that was part-way through a lesson starts it again from the first card. */
+  if (!o.learn.tr || o.learn.tr.n !== o.learn.open) { o.learn.tr = null; if (typeof o.learn.open === "number") { o.learn.card = 0; o.learn.picked = null; } }
+  if (o.learn.open === "review" && !(o.rev && Array.isArray(o.rev.ids))) o.learn.open = null;
+  for (const id in o.review) { const it = o.review[id]; if (!it || typeof it.due !== "string") delete o.review[id]; }
+  { const L = o.local; if (typeof L.area !== "string") L.area = ""; L.area = L.area.slice(0, 40); for (const k of ["vetOpened", "vet", "circle"]) L[k] = L[k] === true; if (L.vet && !L.vetOpened) L.vetOpened = true; if (typeof L.conduct !== "string") L.conduct = ""; }
+  o.ver = 2;
+  return o;
+}
+export let S = null; /* set by initState() at start-up */
+export function initState() { S = DEF(); }
+export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: carry on in memory */ } if (window.TRCloud && TRCloud.enabled && TRCloud.user()) TRCloud.pushProgress(S); }
+export function loadSaved() { try { const r = localStorage.getItem(KEY); const d = r ? JSON.parse(r) : null; return d && d.v === 1 ? d : null; } catch (e) { return null; } }
+export function addXp(n) { S.xp += n; }
+/* Other modules cannot assign to an imported binding, so they call these. */
+export function setS(v) { S = v; }

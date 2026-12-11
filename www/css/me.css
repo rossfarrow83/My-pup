@@ -1,0 +1,52 @@
+/* Skill board */
+.skills { list-style: none; padding: 0; margin: 0; }
+.skills > li { border-top: 1px solid var(--line); }
+.skills summary { display: flex; gap: 10px; align-items: center; }
+.ev { list-style: none; padding: 0 0 0 4px; margin: 0; }
+.ev li { padding: 3px 0 3px 22px; position: relative; font-size: 14px; }
+.ev li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); }
+.ev li.got::before { background: var(--green); border-color: var(--green); }
+.medal { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; font-size: 13px; flex: none; border: 2px solid var(--line); color: var(--muted); }
+.medal.l1 { background: #E7C3A0; border-color: #A0643A; color: #5A3315; }
+.medal.l2 { background: #E3E6E8; border-color: #8C949A; color: #3B4246; }
+.medal.l3 { background: #F5DC7A; border-color: #B8901C; color: #5C4600; }
+.skillsum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.skillsum > div { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.card.rev { border-color: var(--red); }
+/* Growing up, tricks, accessories, badges, share */
+.road-pup { width: 92px; flex: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.road-pup svg { display: block; width: 100%; height: auto; }
+.road-pup:focus-visible, .acc:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 10px; }
+.tricks { display: flex; flex-wrap: wrap; gap: 6px; }
+.tricks .btn { margin: 0; min-height: 40px; padding: 6px 12px; font-size: 14px; flex: 0 1 auto; display: inline-flex; gap: 4px; align-items: center; }
+.tricks .btn svg { width: 14px; height: 14px; }
+.dog.zoomies svg { animation: zoomies 2.6s ease-in-out .6s 2; }
+.dog.zoomy-once svg { animation: zoomies 2.6s ease-in-out .6s 1; }
+.dog.trick svg { animation: hop .6s ease-out; }
+.dog.t-come svg { animation: come 1.2s ease-out; }
+.dog.t-settle svg, .dog.t-down svg { animation: settle .8s ease-out; }
+@keyframes zoomies { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-80px); } 60% { transform: translateX(70px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+@keyframes come { from { transform: translateX(-150px); } to { transform: translateX(0); } }
+@keyframes settle { from { transform: translateY(-8px); } to { transform: translateY(0); } }
+.accs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.acc { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 8px 6px; display: grid; justify-items: center; gap: 4px; cursor: pointer; }
+.acc.sel { border-color: var(--green); background: var(--green-soft); }
+.acc[disabled] { opacity: .55; cursor: default; }
+.acc i { width: 34px; height: 10px; border-radius: 6px; display: block; margin: 12px 0; }
+.acc i.tri { width: 0; height: 0; border-radius: 0; border-left: 17px solid transparent; border-right: 17px solid transparent; border-top: 22px solid; margin: 6px 0; background: none; }
+.acc small { font-weight: 400; color: var(--muted); }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.shelf .small { font-size: 12px; line-height: 1.3; }
+.shelf li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; display: grid; gap: 2px; justify-items: center; text-align: center; color: var(--muted); }
+.shelf li.on { border-color: var(--green); background: var(--green-soft); color: var(--ink); }
+.shelf svg { width: 42px; height: 42px; }
+.shelf b { font-size: 14px; color: var(--ink); }
+.shelf li:not(.on) b { color: var(--muted); }
+a.btn { display: block; text-decoration: none; }
+#share-out .btn { width: 100%; margin-top: 8px; }
+.share-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 6px 0; }
+label.check { display: flex; gap: 10px; align-items: center; font-weight: 700; min-height: 44px; }
+label.check input { width: 22px; height: 22px; }
+.rules-list { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .dog.zoomies svg, .dog.zoomy-once svg, .dog.trick svg, .dog.t-come svg, .dog.t-settle svg, .dog.t-down svg { animation: none; } }

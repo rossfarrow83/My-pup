@@ -1,0 +1,58 @@
+/* Drawing the puppy: the face used in the matcher and the tests, and the whole body used everywhere else. */
+import { esc } from "../../core/ui.js";
+
+/* ---------- Puppy drawing ---------- */
+export function puppy(b, mood) {
+  const c = b.coat, ear = "rgba(0,0,0,0.22)";
+  const ears = b.ear === "bat"
+    ? `<path d="M30 36 L22 4 L52 22 Z" fill="${c}"/><path d="M90 36 L98 4 L68 22 Z" fill="${c}"/><path d="M31 30 L27 12 L44 23 Z" fill="${ear}"/><path d="M89 30 L93 12 L76 23 Z" fill="${ear}"/>`
+    : b.ear === "rose"
+      ? `<path d="M30 40 Q10 16 44 22 Z" fill="${c}"/><path d="M90 40 Q110 16 76 22 Z" fill="${c}"/><path d="M30 40 Q10 16 44 22 Z" fill="${ear}"/><path d="M90 40 Q110 16 76 22 Z" fill="${ear}"/>`
+      : `<ellipse cx="24" cy="60" rx="12" ry="24" fill="${c}" transform="rotate(10 24 60)"/><ellipse cx="96" cy="60" rx="12" ry="24" fill="${c}" transform="rotate(-10 96 60)"/><ellipse cx="24" cy="60" rx="12" ry="24" fill="${ear}" transform="rotate(10 24 60)"/><ellipse cx="96" cy="60" rx="12" ry="24" fill="${ear}" transform="rotate(-10 96 60)"/>`;
+  const dot = (x, dx) => `<circle cx="${x + dx}" cy="52" r="4.6" fill="#1B1B1B"/><circle cx="${x + dx + 1.5}" cy="50.5" r="1.4" fill="#FFFFFF"/>`;
+  const white = (x) => `<ellipse cx="${x}" cy="52" rx="8" ry="6.5" fill="#FFFFFF"/>`;
+  const shut = `<path d="M41 54 Q46 58 51 54" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M69 54 Q74 58 79 54" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const brows = `<path d="M38 41 L53 45" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/><path d="M82 41 L67 45" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>`;
+  const line = (d) => `<path d="${d}" stroke="#1B1B1B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const open = `<ellipse cx="60" cy="80" rx="9" ry="8" fill="#5A1F2A"/><ellipse cx="60" cy="84" rx="5.5" ry="3.5" fill="#E8798F"/>`;
+  const eyes = mood === "asleep" || mood === "yawn" ? shut
+    : mood === "away" ? dot(46, -3) + dot(74, -3)
+    : mood === "whale" ? white(46) + white(74) + dot(46, -3.2) + dot(74, -3.2)
+    : mood === "hyper" ? white(46) + white(74) + dot(46, 0) + dot(74, 0)
+    : mood === "growl" ? dot(46, 0) + dot(74, 0) + brows
+    : dot(46, 0) + dot(74, 0);
+  const mouth = mood === "happy" ? line("M52 75 Q60 83 68 75")
+    : mood === "needy" ? line("M53 79 Q60 73 67 79")
+    : mood === "lick" ? line("M53 78 L67 78") + `<ellipse cx="65" cy="71" rx="4.5" ry="7" fill="#E8798F" transform="rotate(-18 65 71)"/>`
+    : mood === "yawn" || mood === "hyper" ? open
+    : mood === "growl" ? `<path d="M48 74 L72 74 L69 82 L51 82 Z" fill="#5A1F2A"/><path d="M48 74 L52 78.5 L56 74 L60 78.5 L64 74 L68 78.5 L72 74 Z" fill="#FFFFFF"/>`
+    : mood === "asleep" ? "" : line("M53 78 L67 78");
+  const label = { happy: "relaxed", needy: "needs something", asleep: "asleep", away: "head turned away", lick: "licking its lips", yawn: "yawning", whale: "stiff, whites of the eyes showing", stiff: "still and tense", hyper: "overexcited", growl: "growling, teeth showing" }[mood];
+  const turn = mood === "away" ? ` transform="rotate(-11 60 60)"` : "";
+  return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(b.label || b.name + " puppy")}, ${label}"><g${turn}>${ears}<ellipse cx="60" cy="56" rx="35" ry="33" fill="${c}"/>${b.patch ? `<path d="M55 24 Q60 20 65 24 L63 62 L57 62 Z" fill="#F6EFE6"/>` : ""}<ellipse cx="60" cy="70" rx="18" ry="14" fill="#F6EFE6" opacity="0.9"/><ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1B1B1B"/>${eyes}${mouth}</g></svg>`;
+}
+
+/* ---------- Whole-body dog, room scene and drag tray ---------- */
+export function dogBody(b, pose) {
+  const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie", cream = "#F6EFE6";
+  /* Optional extras from the chosen look and accessories: a white blaze and chest, a collar, a bandana. */
+  const extras = (b.patch ? `<ellipse cx="113" cy="33" rx="4" ry="9" fill="${cream}"/><ellipse cx="104" cy="62" rx="9" ry="7" fill="${cream}"/>` : "")
+    + (b.bandana ? `<path d="M95 55 L119 61 L104 77 Z" fill="${b.bandana}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>` : "")
+    + (b.collar ? `<path d="M95 54 Q105 64 120 60" stroke="${b.collar}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="106" cy="63" r="2.6" fill="#F2C230"/>` : "");
+  const ear = b.ear === "bat" ? `<path d="M104 34 L100 10 L118 28 Z" fill="${c}"/><path d="M106 30 L104 16 L114 27 Z" fill="${dk}"/>`
+    : b.ear === "rose" ? `<path d="M102 36 Q96 22 114 28 Z" fill="${c}"/><path d="M102 36 Q96 22 114 28 Z" fill="${dk}"/>`
+    : `<ellipse cx="104" cy="48" rx="7" ry="15" fill="${c}" transform="rotate(14 104 48)"/><ellipse cx="104" cy="48" rx="7" ry="15" fill="${dk}" transform="rotate(14 104 48)"/>`;
+  const head = (hx, hy) => `<g transform="translate(${hx} ${hy})"><circle cx="112" cy="44" r="19" fill="${c}"/><ellipse cx="127" cy="52" rx="11" ry="8" fill="#F6EFE6"/><circle cx="136" cy="49" r="4" fill="#1B1B1B"/>${eyeShut ? `<path d="M113 41 Q117 45 121 41" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<circle cx="118" cy="40" r="3.6" fill="#1B1B1B"/><circle cx="119.2" cy="38.8" r="1.1" fill="#fff"/>`}${pose === "happy" || pose === "bow" || pose === "paw" ? `<path d="M124 58 Q129 62 134 58" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${ear}${extras}</g>`;
+  const leg = (x, y, h, cls) => `<rect class="${cls || ""}" x="${x}" y="${y}" width="9" height="${h}" rx="4.5" fill="${c}"/>`;
+  const tail = (x, y, up) => `<path class="tail" d="M${x} ${y} Q${x - 14} ${y - (up ? 22 : 4)} ${x - 18} ${y - (up ? 30 : -6)}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  let body;
+  if (pose === "lie") body = `${tail(40, 92, false)}<ellipse cx="74" cy="92" rx="38" ry="15" fill="${c}"/>${leg(96, 98, 10)}${leg(106, 99, 9)}${head(-4, 40)}`;
+  else if (pose === "down") body = `${tail(40, 92, false)}<ellipse cx="74" cy="92" rx="38" ry="15" fill="${c}"/><rect x="96" y="98" width="24" height="9" rx="4.5" fill="${c}"/><rect x="100" y="101" width="24" height="8" rx="4" fill="${c}"/>${head(-6, 30)}`;
+  else if (pose === "paw") body = `${tail(42, 96, false)}<ellipse cx="66" cy="86" rx="26" ry="20" fill="${c}"/><ellipse cx="84" cy="70" rx="20" ry="22" fill="${c}"/>${leg(88, 80, 30)}<rect x="100" y="70" width="9" height="28" rx="4.5" fill="${c}" transform="rotate(-62 104 74)"/><ellipse cx="56" cy="102" rx="16" ry="8" fill="${c}"/>${head(-10, 4)}`;
+  else if (pose === "sit") body = `${tail(42, 96, false)}<ellipse cx="66" cy="86" rx="26" ry="20" fill="${c}"/><ellipse cx="84" cy="70" rx="20" ry="22" fill="${c}"/>${leg(88, 80, 30)}${leg(98, 80, 30)}<ellipse cx="56" cy="102" rx="16" ry="8" fill="${c}"/>${head(-10, 4)}`;
+  else if (pose === "bow") body = `${tail(40, 58, true)}<ellipse cx="72" cy="74" rx="36" ry="18" fill="${c}" transform="rotate(14 72 74)"/>${leg(44, 70, 40)}${leg(54, 70, 38)}<rect x="88" y="100" width="34" height="9" rx="4.5" fill="${c}"/>${head(0, 42)}`;
+  else body = `${tail(40, 64, true)}<ellipse cx="72" cy="72" rx="36" ry="19" fill="${c}"/>${leg(44, 80, 30, "leg-a")}${leg(55, 80, 30, "leg-b")}${leg(88, 80, 30, "leg-b")}${leg(99, 80, 30, "leg-a")}${head(0, pose === "sniff" ? 34 : 6)}`;
+  const label = { stand: "standing", walk: "walking", sit: "sitting", lie: "lying down asleep", bow: "in a play bow", sniff: "sniffing the ground", happy: "standing, happy", down: "lying down, watching", paw: "sitting, offering a paw" }[pose] || "standing";
+  return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.label || b.name + " puppy")}, ${label}">${body}</svg>`;
+}
+export function bedSvg() { return `<svg viewBox="0 0 70 34" width="70" height="34" aria-hidden="true"><ellipse cx="35" cy="22" rx="33" ry="11" fill="#2F6B4F"/><ellipse cx="35" cy="19" rx="25" ry="7" fill="#E2E9E0"/></svg>`; }

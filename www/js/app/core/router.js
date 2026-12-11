@@ -1,0 +1,46 @@
+/* Views, tabs and the top bar: go(view), render(), and the view registry (core/registry.js). */
+import { plateSvg } from "./mark.js";
+import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
+import { S, save } from "./state.js";
+import { $, esc, focusView } from "./ui.js";
+import { localFrom, setLocalFrom } from "../features/local.js";
+import { breed } from "../features/match.js";
+import { allPassed } from "../features/test/view.js";
+
+export const TAB_ICONS = {
+  road: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22 C8 16 16 15 16 10 S10 4 10 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>`,
+  trial: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.2" fill="currentColor"/><ellipse cx="5.6" cy="10" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="9.4" cy="6.2" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="14.6" cy="6.2" rx="2" ry="2.6" fill="currentColor"/><ellipse cx="18.4" cy="10" rx="2" ry="2.6" fill="currentColor"/></svg>`,
+  learn: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 C6 4.5 9 4.8 12 6.5 C15 4.8 18 4.5 21 5.5 V19 C18 18 15 18.3 12 20 C9 18.3 6 18 3 19 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M12 6.5 V20" stroke="currentColor" stroke-width="2"/></svg>`,
+  me: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21 C5 15.5 19 15.5 20 21" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+};
+/* ---------- Views ---------- */
+export function updateTop() {
+  const passed = allPassed();
+  $("#top").innerHTML = `<div class="mark">${plateSvg(passed ? "P" : "L", passed ? "P-plate: passed" : "L-plate: learner owner")}</div>
+    <div class="brand"><b>Trial Run</b><span>${passed ? "Passed" : "Learner owner"}${S.pup.name ? " · " + esc(S.pup.name) : breed() ? " · " + esc(breed().name) : ""}</span></div>
+    <div class="xp" aria-label="${S.xp} points">${S.xp} pts</div>`;
+}
+/* Four tabs. Older screens keep their own names (and deep links) and sit under one of the four. */
+export const TABS = [["road", "Road"], ["trial", "Puppy"], ["learn", "Learn"], ["me", "Me"]];
+/* The tab a view sits under, as registered with registerView(name, fn, { tab }). */
+export const tabOf = (v) => { const t = VIEW_TABS[v]; return (typeof t === "function" ? t() : t) || "road"; };
+export function tabs() {
+  $("#tabs").innerHTML = TABS.map(([id, l]) => `<button class="tab" data-go="${id}" ${tabOf(S.view) === id ? 'aria-current="page"' : ""}>${TAB_ICONS[id]}<span>${l}</span></button>`).join("");
+}
+export function afterRender() {}
+export function setHash(v) { if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } } }
+export function go(v) { if (v === "home") v = "road"; S.view = v; if (v !== "learn") S.learn.open = null; if (v !== "test") S.prac.on = false; save(); render(); $("#view").scrollTop = 0; setHash(v); focusView(); }
+registerClick((d) => d.go, (d, b, e) => {
+  if (d.go === "local") setLocalFrom(S.view === "me" ? "me" : S.view === "local" ? localFrom : "road"); if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go);
+}, 20);
+export function render() {
+  if (S.view === "home") S.view = "road";
+  if (!VIEWS[S.view]) S.view = "road";
+  if (S.view === "intro" && S.onboard.done && !S.onboard.replay) S.view = "road";
+  runHooks("before");
+  updateTop(); tabs();
+  $("#app").classList.toggle("intro", S.view === "intro");
+  $("#view").innerHTML = VIEWS[S.view]();
+  runHooks("after");
+  afterRender();
+}

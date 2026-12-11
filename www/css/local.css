@@ -1,0 +1,24 @@
+/* Local and community */
+.linkbtn { font: inherit; font-size: inherit; font-weight: 700; background: none; border: 0; padding: 6px 2px; color: var(--ink); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.linkbtn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+h4 { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0; }
+#local-area .pair { grid-template-columns: 1fr auto; }
+.lgroup { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+ul.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.links li, ul.partners li { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+ul.links a, ul.partners a { color: var(--ink); font-weight: 700; padding: 4px 0; }
+ul.links a:focus-visible, ul.partners a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+ul.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+ul.partners .row, .meetup .row { flex-wrap: wrap; gap: 6px; }
+.fmt { border-left: 4px solid var(--green); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
+.sub { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+ul.meetups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.meetup { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+ul.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+ul.people li { display: flex; align-items: center; gap: 8px; }
+ul.people .grow { flex: 1; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input[type="datetime-local"], textarea { font: inherit; width: 100%; max-width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea:focus-visible, input[type="datetime-local"]:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+li.road-li { padding: 6px 0; }
+.road-side { position: relative; z-index: 1; }

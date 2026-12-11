@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+/* Keeps the offline file list in www/sw.js (SHELL) in step with the files the app needs.
+     node scripts/sw-list.mjs          rewrite SHELL in www/sw.js, and bump CACHE when the list changed
+     node scripts/sw-list.mjs --check  exit 1 if www/sw.js is out of date (run in CI)
+   What goes in: the pages and their scripts, the styles, every app module (www/js/app), every content file
+   (www/content), brand.json, icons for the home screen, and the fonts. Media files never go in (see sw.js). */
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const WWW = path.join(ROOT, "www");
+const SW = path.join(WWW, "sw.js");
+
+/* Fixed files, in the order the old hand-written list had them. */
+const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+  "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2",
+  "config.js", "brand.json", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html",
+  "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "data/local-links.json", "data/partners.json"];
+
+/* Folders whose files all go in. */
+const FOLDERS = [["css", /\.css$/], ["js/app", /\.js$/], ["content", /\.json$/]];
+
+function walk(dir, rx, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir).sort()) {
+    const p = path.join(dir, f);
+    if (fs.statSync(p).isDirectory()) walk(p, rx, out);
+    else if (rx.test(f)) out.push(path.relative(WWW, p).split(path.sep).join("/"));
+  }
+  return out;
+}
+
+export function shellList() {
+  const list = FIXED.filter((f) => f === "./" || fs.existsSync(path.join(WWW, f)));
+  for (const [d, rx] of FOLDERS) list.push(...walk(path.join(WWW, d), rx));
+  return list;
+}
+
+const sw = fs.readFileSync(SW, "utf8");
+const shellRx = /^const SHELL = (\[.*\]);$/m, cacheRx = /^const CACHE = "trialrun-shell-(\d+)";$/m;
+const current = JSON.parse(shellRx.exec(sw)[1]);
+const want = shellList();
+const same = JSON.stringify(current) === JSON.stringify(want);
+
+if (process.argv.includes("--check")) {
+  if (same) { console.log("sw.js lists all " + want.length + " offline files."); process.exit(0); }
+  const missing = want.filter((f) => !current.includes(f)), extra = current.filter((f) => !want.includes(f));
+  console.error("www/sw.js is out of date. Run: node scripts/sw-list.mjs");
+  if (missing.length) console.error("  missing: " + missing.join(", "));
+  if (extra.length) console.error("  no longer needed: " + extra.join(", "));
+  if (!missing.length && !extra.length) console.error("  same files, different order");
+  process.exit(1);
+}
+if (same) { console.log("sw.js is up to date (" + want.length + " files)."); process.exit(0); }
+const n = +cacheRx.exec(sw)[1] + 1;
+fs.writeFileSync(SW, sw.replace(shellRx, "const SHELL = " + JSON.stringify(want) + ";").replace(cacheRx, `const CACHE = "trialrun-shell-${n}";`));
+console.log("sw.js updated: " + want.length + " files, CACHE trialrun-shell-" + n + ".");
