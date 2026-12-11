@@ -69,27 +69,27 @@ select test.as_user(:'LOU');
 select test.expect_error($$ select * from public.backers $$, '42501', 'signed-in people cannot read backers either');
 select test.expect_error($$ select * from public.backer_attempts $$, '42501', 'or redemption attempts');
 select test.expect_error($$ update public.backers set redeemed_by = auth.uid() $$, '42501', 'or change them');
-select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding"}]', 'Kickstarter import') $$, 'not_admin', 'they cannot import backers');
+select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding-household"}]', 'Kickstarter import') $$, 'not_admin', 'they cannot import backers');
 select test.as_user(:'MOD');
-select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding"}]', 'Kickstarter import') $$, 'not_admin', 'nor can a moderator');
+select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding-household"}]', 'Kickstarter import') $$, 'not_admin', 'nor can a moderator');
 select test.as_user(:'ADM');
-select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding"}]', '') $$, 'reason_required', 'an admin must give a reason');
+select test.expect_error($$ select public.admin_backers_import('KS', '[{"ref":"1","tier":"founding-household"}]', '') $$, 'reason_required', 'an admin must give a reason');
 reset role;
 
 \echo '--- importing backers makes one code each, stored as a hash'
 set role authenticated;
 select test.as_user(:'ADM');
 select test.put('import', public.admin_backers_import('Kickstarter 2027', $$[
-  {"ref":"KS-1", "tier":"thanks",          "email":"Tom@Example.org", "name":"Tom Thumb"},
+  {"ref":"KS-1", "tier":"thank-you",          "email":"Tom@Example.org", "name":"Tom Thumb"},
   {"ref":"KS-2", "tier":"learner",         "email":"lou@example.org", "name":"Lou (not shown: learner tier)"},
   {"ref":"KS-3", "tier":"household",       "email":"eve@example.org"},
-  {"ref":"KS-4", "tier":"founding",        "email":"fay@example.org", "name":"The Fay Family"},
-  {"ref":"KS-5", "tier":"licence",         "email":"bri@example.org"},
-  {"ref":"KS-6", "tier":"sponsor",         "email":"ros@example.org", "name":"Ros", "rescue":"Happy Paws Rescue"},
-  {"ref":"KS-7", "tier":"early_learner",   "email":"gil@example.org", "name":"Call 07700 900123"},
-  {"ref":"KS-8", "tier":"founding",        "email":"x@example.org",   "name":"Call me on 07700 900123"},
-  {"ref":"KS-9", "tier":"early_household", "email":"y@example.org"},
-  {"ref":"KS-10","tier":"sponsor",         "email":"z@example.org",   "name":"Zed", "rescue":"Second Chance"},
+  {"ref":"KS-4", "tier":"founding-household",        "email":"fay@example.org", "name":"The Fay Family"},
+  {"ref":"KS-5", "tier":"founding-licence",         "email":"bri@example.org"},
+  {"ref":"KS-6", "tier":"sponsor-rescue",         "email":"ros@example.org", "name":"Ros", "rescue":"Happy Paws Rescue"},
+  {"ref":"KS-7", "tier":"early-learner",   "email":"gil@example.org", "name":"Call 07700 900123"},
+  {"ref":"KS-8", "tier":"founding-household",        "email":"x@example.org",   "name":"Call me on 07700 900123"},
+  {"ref":"KS-9", "tier":"early-household", "email":"y@example.org"},
+  {"ref":"KS-10","tier":"sponsor-rescue",         "email":"z@example.org",   "name":"Zed", "rescue":"Second Chance"},
   {"ref":"",     "tier":"learner",         "email":"nobody@example.org"},
   {"ref":"KS-11","tier":"platinum",        "email":"who@example.org"},
   {"ref":"KS-12","tier":"learner",         "email":"not an email"}
@@ -114,7 +114,7 @@ select test.ok(exists (select 1 from public.admin_audit where action = 'backers_
 select test.put('id_' || backer_ref, id::text) from public.backers;   -- for the admin calls below
 set role authenticated;
 select test.as_user(:'ADM');
-select test.put('again', public.admin_backers_import('Kickstarter 2027', '[{"ref":"KS-1","tier":"thanks"},{"ref":"KS-13","tier":"thanks"}]', 'Second run of the import')::text);
+select test.put('again', public.admin_backers_import('Kickstarter 2027', '[{"ref":"KS-1","tier":"thank-you"},{"ref":"KS-13","tier":"thank-you"}]', 'Second run of the import')::text);
 reset role;
 select test.ok((test.get('again')::jsonb -> 'skipped') = '["KS-1"]'::jsonb and jsonb_array_length(test.get('again')::jsonb -> 'created') = 1,
   'importing a backer number again skips it (its code is not made twice)');
@@ -207,7 +207,7 @@ reset role;
 update public.partner_orgs set plan = 'rescue', plan_until = current_date + 90 where id = test.get('ros_org')::uuid;
 set role authenticated;
 select test.as_user(:'ROS');
-select test.ok((test.redeem(test.code('KS-6'), test.get('bri_org')::uuid) -> 'backer' ->> 'tier') = 'sponsor', 'Ros redeems her sponsor code');
+select test.ok((test.redeem(test.code('KS-6'), test.get('bri_org')::uuid) -> 'backer' ->> 'tier') = 'sponsor-rescue', 'Ros redeems her sponsor code');
 select test.ok((public.backer_status() ->> 'founding')::boolean, 'it makes her a founding backer');
 reset role;
 select test.ok((select plan_until = (current_date + interval '12 months')::date from public.partner_orgs where id = test.get('bri_org')::uuid),
@@ -339,7 +339,7 @@ select test.expect_error(s, 'not_admin', 'a backer cannot: ' || left(s, 60)) fro
 select test.expect_error($$ select public.purge_backer_data() $$, '42501', 'nobody can run the retention job through the API');
 select test.expect_error($$ select public.backer_code_hash('X') $$, '42501', 'or the hashing helper');
 select test.expect_error($$ select public.backer_new_code() $$, '42501', 'or make codes');
-select test.expect_error($$ select public.backer_extend_plan('00000000-0000-0000-0000-000000000000', 12, 'licence') $$, '42501', 'or extend a plan directly');
+select test.expect_error($$ select public.backer_extend_plan('00000000-0000-0000-0000-000000000000', 12, 'founding-licence') $$, '42501', 'or extend a plan directly');
 reset role;
 
 \echo '--- reissuing and revoking'
@@ -351,7 +351,7 @@ select test.ok((select count(*) from jsonb_array_elements(public.admin_backers('
 select test.ok((public.admin_backers(null) -> 'emails_held')::int >= 10, 'and see how many emails are held');
 select test.as_user(:'HAL');
 select test.ok(test.redeem(test.code('KS-9')) ->> 'error' = 'code_invalid', 'after a reissue the old code stops working');
-select test.ok(test.redeem(test.get('new9')) -> 'backer' ->> 'tier' = 'early_household', 'and the new one works');
+select test.ok(test.redeem(test.get('new9')) -> 'backer' ->> 'tier' = 'early-household', 'and the new one works');
 select test.as_user(:'ADM');
 select test.expect_error(format('select public.admin_backer_revoke(%L, %L, %L)', test.get('id_KS-2'), 'Pledge refunded', 'yes'), 'confirm_required', 'revoking needs REVOKE typed');
 select public.admin_backer_revoke(test.get('id_KS-2')::uuid, 'Pledge refunded on Kickstarter', 'REVOKE');

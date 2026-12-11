@@ -3,19 +3,19 @@
 --
 -- Nothing here is used until accounts are switched on (www/config.js) AND the backers flag is on. The campaign's
 -- rewards (owner-confirmed, goal £30,000):
---   thanks           £5    Thank you: name on the supporters page
---   early_learner    £12   Early bird Learner pass
---   learner          £15   Learner pass
---   early_household  £20   Early bird Household pass
---   household        £25   Household pass
---   founding         £45   Founding household: Household pass, founding-backer badge, name in the credits, a vote on
---                          what we build next, early access to test versions (sent by email, outside the app)
---   licence          £99   Rescue or breeder founding licence: a year's partner licence (rescue or breeder plan)
---   sponsor          £250  Sponsor a rescue: a year's partner licence for a UK rescue of the backer's choice, and the
---                          backer's name on the supporters page with the rescue they sponsored. The backer redeems their
---                          own code (badge, credits, vote); an admin puts the licence on the rescue once it has a partner
---                          account (admin_backer_sponsor_licence), so the gift never depends on passing a code on.
--- "Founding" tiers (founding, licence, sponsor) get the founding-backer badge, a place in the credits and the vote.
+--   thank-you          £5    Thank you: name on the supporters page
+--   early-learner      £12   Early bird Learner pass
+--   learner            £15   Learner pass
+--   early-household    £20   Early bird Household pass
+--   household          £25   Household pass
+--   founding-household £45   Founding household: Household pass, founding-backer badge, name in the credits, a vote on
+--                            what we build next, early access to test versions (sent by email, outside the app)
+--   founding-licence   £99   Rescue or breeder founding licence: a year's partner licence (rescue or breeder plan)
+--   sponsor-rescue     £250  Sponsor a rescue: a year's partner licence for a UK rescue of the backer's choice, and the
+--                            backer's name on the supporters page with the rescue they sponsored. The backer redeems their
+--                            own code (badge, credits, vote); an admin puts the licence on the rescue once it has a partner
+--                            account (admin_backer_sponsor_licence), so the gift never depends on passing a code on.
+-- "Founding" tiers (founding-household, founding-licence, sponsor-rescue) get the founding-backer badge, a place in the credits and the vote.
 --
 -- What this creates
 --   backer_tiers         the tiers above, with what each gives. Keep in step with www/data/backer-tiers.json
@@ -66,7 +66,8 @@ alter table public.entitlements add constraint entitlements_source_check
 -- Tables
 -- ---------------------------------------------------------------------------------------------------
 create table public.backer_tiers (
-  id              text primary key check (id in ('thanks', 'early_learner', 'learner', 'early_household', 'household', 'founding', 'licence', 'sponsor')),
+  id              text primary key check (id in ('thank-you', 'early-learner', 'learner', 'early-household', 'household', 'founding-household',
+                  'founding-licence', 'sponsor-rescue')),   -- the ids in www/data/backers.json
   pledge_gbp      integer not null check (pledge_gbp > 0),
   pass            text check (pass in ('learner', 'household')),
   founding        boolean not null default false,                        -- badge, credits and the vote
@@ -77,14 +78,14 @@ create table public.backer_tiers (
   check ((partner_months > 0) = (cardinality(partner_types) > 0))
 );
 insert into public.backer_tiers (id, pledge_gbp, pass, founding, partner_months, partner_types, supporter_group, takes_rescue) values
-  ('thanks',            5, null,        false,  0, '{}',               'thanks',   false),
-  ('early_learner',    12, 'learner',   false,  0, '{}',               null,       false),
+  ('thank-you',         5, null,        false,  0, '{}',               'thanks',   false),
+  ('early-learner',    12, 'learner',   false,  0, '{}',               null,       false),
   ('learner',          15, 'learner',   false,  0, '{}',               null,       false),
-  ('early_household',  20, 'household', false,  0, '{}',               null,       false),
+  ('early-household',  20, 'household', false,  0, '{}',               null,       false),
   ('household',        25, 'household', false,  0, '{}',               null,       false),
-  ('founding',         45, 'household', true,   0, '{}',               'founding', false),
-  ('licence',          99, null,        true,  12, '{rescue,breeder}', 'founding', false),
-  ('sponsor',         250, null,        true,  12, '{rescue}',         'sponsor',  true);
+  ('founding-household',45, 'household', true,   0, '{}',               'founding', false),
+  ('founding-licence', 99, null,        true,  12, '{rescue,breeder}', 'founding', false),
+  ('sponsor-rescue',  250, null,        true,  12, '{rescue}',         'sponsor',  true);
 
 create table public.backers (
   id              uuid primary key default gen_random_uuid(),
