@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Second reminder: 5 to 11 days without progress, only if the first was sent.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Getting ready for a puppy, five minutes at a time",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "One lesson or one stop on the Road is plenty.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Little and often works best",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Most people find the course easiest in short bursts: one lesson, or one stop on the Road, at a time. You can stop and start whenever you like.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Open the Road",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "This is the second of up to three reminders.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

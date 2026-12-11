@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "\"Your puppy misses you\": marketing, so only ever sent with marketing consent. At least 21 days without progress, at most once every 90 days, never to someone who has passed.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{puppy} misses you",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Your practice puppy is right where you left it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "{puppy} misses you",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} has been waiting on the Road since your last visit. It is a practice puppy, so it is perfectly fine, but it would love another walk.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Your progress is saved for whenever you are ready.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Visit {puppy}",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

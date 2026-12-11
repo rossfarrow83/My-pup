@@ -1,0 +1,127 @@
+{
+  "type": "email-layout",
+  "version": 1,
+  "about": "Wording shared by every email: greetings and fallbacks, the footer for each kind of email, and the unsubscribe and preferences links. Rendered by worker/email (src/render.ts) around each template. {company} and {address} come from the Worker's settings (COMPANY_NAME, COMPANY_ADDRESS).",
+  "items": [
+    {
+      "id": "greeting_fallback",
+      "kind": "text",
+      "text": "Hello,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "puppy_fallback",
+      "kind": "text",
+      "text": "your puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "inviter_fallback",
+      "kind": "text",
+      "text": "Someone you know",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "org_fallback",
+      "kind": "text",
+      "text": "An organisation you know",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button_fallback",
+      "kind": "text",
+      "text": "If the button does not work, copy this link into your browser:",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_service",
+      "kind": "text",
+      "text": "This is a service email about your {brand} account or sign-up. We send these even if you have turned off other emails.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_reminders",
+      "kind": "text",
+      "text": "You are getting this because you started the {brand} course. Reminders are optional: turn them off at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_marketing",
+      "kind": "text",
+      "text": "You are getting this because you agreed to news and tips from {brand}. You can unsubscribe at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_invite",
+      "kind": "text",
+      "text": "Someone asked us to send you this one email. We have not added you to any mailing list.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_reminders",
+      "kind": "text",
+      "text": "Turn off reminders",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_marketing",
+      "kind": "text",
+      "text": "Unsubscribe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_invite",
+      "kind": "text",
+      "text": "Never email me again",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preferences",
+      "kind": "text",
+      "text": "Email preferences",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sender",
+      "kind": "text",
+      "text": "{brand} is run by {company}, {address}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "privacy",
+      "kind": "text",
+      "text": "Privacy notice",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

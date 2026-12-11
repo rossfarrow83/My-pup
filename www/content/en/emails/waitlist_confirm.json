@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Double opt-in for the waitlist: sent once a day at most per address after someone joins at join.html. Nothing else is sent to a waitlist address until it is confirmed. {confirmUrl} opens join.html?confirm=TOKEN.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Confirm your place on the {brand} waitlist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "One tap to confirm. If this was not you, ignore this email.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Please confirm your email",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Thanks for joining the {brand} waitlist. Please confirm that this is your email address.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Confirm my email",
+      "url": "{confirmUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "The link works for 7 days. Until you confirm, we will not email you again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "If you did not join, you can ignore this email: nothing happens unless you press the button.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

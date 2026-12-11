@@ -1,0 +1,102 @@
+# Email Worker (worker/email)
+
+A Cloudflare Worker that sends Trial Run's lifecycle emails from an outbox in Supabase. Off until set up: it sends
+nothing unless `SENDING = "on"`, a provider is chosen and its key is set. The app side is behind the `emails` flag
+in `www/config.js`. Background, consent rules and the legal notes are in [docs/emails.md](../../docs/emails.md).
+
+## Why a Cloudflare Worker (not a Supabase Edge Function)
+
+- The other back-end pieces (`worker/ask`, `worker/payments`) are Workers: one platform, one way to deploy, one
+  place for secrets and logs.
+- Workers have cron triggers built in. Edge Functions need pg_cron plus pg_net to call them on a schedule.
+- The same vitest set-up as `worker/payments`, with a fake Supabase and a fake provider: no network in tests.
+- Supabase stays the system of record: the outbox, preferences and suppression live in Postgres
+  (`supabase/migrations/0006_email.sql`), so the app and database triggers queue emails without knowing about the
+  Worker.
+
+## How it works
+
+```
+app / database trigger --queue_email() or waitlist insert--> public.scheduled_sends (outbox, unique dedupe_key)
+cron "* * * * *"  --email_claim_due()--> decide (prefs, suppression, passed?) --> render --> provider --> email_mark()
+cron "17 9 * * *" --email_reminder_candidates()--> plan day 2 / 5 / 12 reminders and re-engagement --> outbox
+provider webhooks --> email_events; hard bounces and complaints --> email_suppression
+```
+
+- **Idempotent.** Every email has a unique `dedupe_key` in the outbox, so queuing twice is harmless. Claiming
+  locks rows (`for update skip locked`), so two cron runs never take the same row. The outbox row id is sent as the
+  provider's idempotency key (Resend keeps it 24 hours). A crash mid-send leaves the row "sending"; after 15
+  minutes it goes back to pending (up to 5 tries). Marking a row twice changes nothing.
+- **Checked at send time.** Preferences, suppression and "has passed" are read when the email goes, not only when
+  it was queued, so unsubscribing or passing stops anything still waiting.
+- **Personal data.** Addresses are read from `auth.users` / `waitlist` at send time and never stored in the email
+  tables (only a SHA-256 hash). The household invite address is wiped once handled. Logs hold template, category
+  and outcome only.
+
+| Email | Template | Category | Who / when |
+|---|---|---|---|
+| Waitlist confirmation (double opt-in) | `waitlist_confirm` | service | On joining at join.html (database trigger); at most one a day per address |
+| Welcome | `welcome` | service | After sign-up (js/cloud.js, once per account) |
+| "Carry on" reminders | `stalled_1/2/3` | reminders | Started, not passed, idle 2 / 5 / 12 days. Stop on passing or "turn off reminders" |
+| Your puppy misses you | `reengage` | marketing | Only with marketing consent; idle 21+ days after the reminders; at most every 90 days |
+| Pass receipt | `pass_receipt` | service | Off (`PASS_RECEIPTS`): Stripe sends receipts |
+| Certificate issued | `certificate` | service | After issuing (js/cloud.js), with the verify.html check link |
+| Partner invite | `partner_invite` | invite | Only for invites where the partner ticked the email consent box (0005) |
+| Household invite | `household_invite` | invite | When an owner types an address for an invite code (Me, account card) |
+| Magic link, confirm sign-up | `auth_*` | auth | Sent by Supabase via custom SMTP; `npm run auth-templates` makes the HTML |
+
+## Set-up
+
+1. Run `supabase/migrations/0006_email.sql` in the Supabase SQL editor (after 0001 to 0005).
+2. Make an account with **Resend** (first choice) or **Postmark**, add your sending domain and the DNS records they
+   give you (SPF, DKIM, plus a DMARC record; see docs/emails.md). Postmark: also make a "broadcast" message
+   stream for marketing.
+3. `cd worker/email && npm install`, fill in `[vars]` in `wrangler.toml` (EMAIL_FROM, COMPANY_NAME,
+   COMPANY_ADDRESS, SUPABASE_URL, WORKER_URL after the first deploy), then set the secrets:
+   ```
+   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+   npx wrangler secret put UNSUBSCRIBE_SECRET          # openssl rand -base64 48; never change it afterwards
+   npx wrangler secret put RESEND_API_KEY              # or POSTMARK_SERVER_TOKEN
+   npx wrangler secret put RESEND_WEBHOOK_SECRET       # or POSTMARK_WEBHOOK_AUTH ("user:password")
+   ```
+4. `npm run deploy`. Add webhooks at the provider:
+   - Resend: `https://<worker>/webhooks/resend`, events `email.bounced`, `email.complained`, `email.delivered`,
+     `email.delivery_delayed`.
+   - Postmark: `https://user:password@<worker>/webhooks/postmark` for Bounce, Spam Complaint, Delivery and
+     Subscription Change, on both streams.
+5. Check with `EMAIL_PROVIDER = "log"` and `SENDING = "on"` first (it logs instead of sending), then switch the
+   provider, then set `flags.emails`, `emailUrl` in `www/config.js`.
+6. Supabase auth emails: see "Supabase auth emails" in docs/emails.md (custom SMTP and the generated templates in
+   `auth-templates/`).
+
+Turning `SENDING` back to `"off"` stops all sending at once; anything waiting expires.
+
+## Endpoints
+
+| Method and path | From | Does |
+|---|---|---|
+| `GET /u/TOKEN?c=` | footer link | Redirects to email-preferences.html (a GET never changes anything: link scanners) |
+| `POST /u/TOKEN?c=` | mail apps (RFC 8058 one-click) | Unsubscribes at once |
+| `GET/POST /prefs`, `POST /unsubscribe` | email-preferences.html | Read and change choices with the link's token |
+| `GET/POST /me/prefs` | the app's Me screen | The same, signed in (Supabase access token) |
+| `POST /webhooks/resend`, `/webhooks/postmark` | provider | Bounces, complaints, deliveries |
+| `GET /health` | anyone | `{ok, sending, provider}` |
+
+`c` is `reminders`, `marketing`, `all` or `never` (never: the address goes on the suppression list as
+"do not contact"; invite emails use this, since the person has no account).
+
+## Wording
+
+Emails are in `www/content/<locale>/emails/*.json` (one file per email plus `layout.json`), with the same review
+fields as the rest of the content. English is complete; another locale only needs the items it translates, and
+falls back to English item by item. After changing any of them:
+
+```
+npm run templates        # rebuilds src/templates.gen.json (tests and deploy check it is up to date)
+npm run auth-templates   # rebuilds auth-templates/*.html for Supabase
+```
+
+## Tests
+
+`npm test` (vitest, no network, no keys) and `npm run typecheck`. The SQL side has its own checks in
+`supabase/tests/email_check.sql` (run by `supabase/tests/run.sh`).

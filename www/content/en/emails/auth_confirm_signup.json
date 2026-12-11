@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Supabase's Confirm signup email (the first sign-in with a new address). Pasted into Supabase like auth_magic_link.",
+  "category": "auth",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Confirm your email for {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tap to confirm, or type the code in the app.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Confirm your email",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tap the button to confirm your email address and sign in to {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Confirm and sign in",
+      "url": "{link}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Using the app? Type this code instead: {code}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "If you did not ask for this, you can ignore it: no account is opened unless you confirm.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

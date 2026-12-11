@@ -1,0 +1,50 @@
+# Cloudflare Worker for Trial Run lifecycle emails (worker/email). See README.md and docs/emails.md.
+# No secrets in this file. Every key is a Worker secret, set once with:
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put UNSUBSCRIBE_SECRET          (a long random string, e.g. openssl rand -base64 48)
+#   npx wrangler secret put RESEND_API_KEY              (with EMAIL_PROVIDER = "resend")
+#   npx wrangler secret put RESEND_WEBHOOK_SECRET       (whsec_..., from the Resend webhook)
+#   npx wrangler secret put POSTMARK_SERVER_TOKEN       (with EMAIL_PROVIDER = "postmark")
+#   npx wrangler secret put POSTMARK_WEBHOOK_AUTH       ("user:password" used in the Postmark webhook URL)
+name = "trial-run-email"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Every minute: send what is due. 09:17 UTC daily: plan reminder emails and purge old outbox rows.
+[triggers]
+crons = ["* * * * *", "17 9 * * *"]
+
+# Logs: one JSON line per batch, webhook and unsubscribe (template, category, outcome). Never addresses, names,
+# tokens or IP addresses.
+[observability]
+enabled = true
+
+[vars]
+# The kill switch. Nothing is sent or planned until this is "on" (and the provider key, EMAIL_FROM and the Supabase
+# settings are set). Turning it back to "off" stops everything at once; waiting emails expire.
+SENDING = "off"
+# "log" sends nothing (it only logs), "resend" or "postmark".
+EMAIL_PROVIDER = "log"
+# Sender addresses on your own verified domain (SPF, DKIM and DMARC set up; see docs/emails.md).
+EMAIL_FROM = ""
+# Optional: a separate sender (ideally a subdomain) for marketing, so its reputation is kept apart.
+EMAIL_FROM_MARKETING = ""
+REPLY_TO = ""
+# Who is sending, shown in every footer (PECR regulation 23 and the bulk sender rules).
+COMPANY_NAME = ""
+COMPANY_ADDRESS = ""
+# The app's public address, ending in a slash (links in emails), and this Worker's own address (unsubscribe links).
+SITE_URL = "https://rossfarrow83.github.io/My-pup/"
+WORKER_URL = ""
+# Browser origins allowed to use /prefs, /unsubscribe and /me/prefs (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
+# The Supabase project address (public). The service role key is a secret, above.
+SUPABASE_URL = ""
+# "on" sends the three "carry on" reminders only to people with marketing consent. Off means they go to everyone
+# who signed up and has not turned reminders off. Ask the lawyer (docs/emails.md, "Reminders and PECR").
+REMINDERS_NEED_CONSENT = "off"
+# Stripe sends its own receipts, so ours stays off unless Stripe receipts are turned off.
+PASS_RECEIPTS = "off"
+# Postmark message streams: transactional, and the broadcast stream for marketing.
+POSTMARK_STREAM = "outbound"
+POSTMARK_BROADCAST_STREAM = "broadcast"

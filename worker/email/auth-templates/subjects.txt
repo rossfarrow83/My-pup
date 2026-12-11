@@ -1,0 +1,2 @@
+magic_link: Your Trial Run sign-in link
+confirm_signup: Confirm your email for Trial Run

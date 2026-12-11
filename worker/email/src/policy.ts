@@ -1,0 +1,63 @@
+/* Who may get which email. Decided again at the moment of sending (not only when the email was queued), so turning
+   reminders off, unsubscribing, a bounce, a complaint or passing the course stops anything still waiting.
+
+   service    waitlist confirmation, welcome, certificate, pass receipt: about something the person did or asked for.
+              Sent unless the address is suppressed (hard bounce, complaint, "never email me", manual).
+   reminders  the three "carry on" emails. Need reminders on (the default for people who signed up; a lawyer is to
+              confirm this under PECR, see docs/emails.md) and stop once the person has passed. With
+              REMINDERS_NEED_CONSENT = "on" they also need marketing consent.
+   marketing  "your puppy misses you". Only with recorded marketing consent, never after passing.
+   invite     an email to someone who is not a user, asked for by a household owner or a partner. Sent once. */
+import type { Category, Template } from "./render";
+
+export interface Claimed {
+  id: string;
+  template: Template;
+  category: Category;
+  locale: string;
+  attempts: number;
+  email: string | null;
+  email_hash: string | null;
+  pref_id: string | null;
+  reminders: boolean;
+  marketing: boolean;
+  suppressed: boolean;
+  passed: boolean;
+  confirmed: boolean;
+  first_name: string | null;
+  vars: Record<string, string>;
+  ref: string | null;
+  confirm_token: string | null;
+}
+
+export interface PolicyEnv { REMINDERS_NEED_CONSENT?: string; PASS_RECEIPTS?: string; UNSUBSCRIBE_SECRET?: string; WORKER_URL?: string }
+
+export type Decision = { send: true } | { send: false; reason: string };
+
+export function decide(row: Claimed, env: PolicyEnv): Decision {
+  if (!row.email) return { send: false, reason: "no_address" };
+  if (row.suppressed) return { send: false, reason: "suppressed" };
+  const needsUnsubscribe = row.category === "reminders" || row.category === "marketing" || row.category === "invite";
+  if (needsUnsubscribe && (!env.UNSUBSCRIBE_SECRET || !env.WORKER_URL || !row.pref_id)) return { send: false, reason: "no_unsubscribe_link" };
+  switch (row.category) {
+    case "service":
+      if (row.template === "waitlist_confirm" && (row.confirmed || !row.confirm_token)) return { send: false, reason: "already_confirmed" };
+      if (row.template === "pass_receipt" && env.PASS_RECEIPTS !== "on") return { send: false, reason: "receipts_off" };
+      if (row.template === "certificate" && !row.ref) return { send: false, reason: "no_certificate" };
+      return { send: true };
+    case "reminders":
+      if (row.passed) return { send: false, reason: "completed" };
+      if (!row.reminders) return { send: false, reason: "reminders_off" };
+      if (env.REMINDERS_NEED_CONSENT === "on" && !row.marketing) return { send: false, reason: "no_consent" };
+      return { send: true };
+    case "marketing":
+      if (!row.marketing) return { send: false, reason: "no_consent" };
+      if (row.passed) return { send: false, reason: "completed" };
+      return { send: true };
+    case "invite":
+      if (!row.ref) return { send: false, reason: "no_invite" };
+      return { send: true };
+    default:
+      return { send: false, reason: "unknown_category" };
+  }
+}

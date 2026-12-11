@@ -1,0 +1,362 @@
+/* Trial Run email Worker. See README.md and docs/emails.md for set-up.
+
+   Cron (wrangler.toml):
+     "* * * * *"   send what is due in the outbox (public.scheduled_sends), each one checked against preferences,
+                   suppression and progress at the moment of sending, then marked sent / skipped / retry / failed
+     "17 9 * * *"  plan the day's "carry on" reminders and re-engagement emails, and purge old outbox rows
+   From the preferences page and the app (browser origins in ALLOWED_ORIGINS only):
+     GET  /prefs?t=TOKEN                                   -> {reminders, marketing, never}
+     POST /prefs      {t, reminders?, marketing?, wording?, never?}
+     POST /unsubscribe {t, c}                              c: reminders | marketing | all | never
+     GET  /me/prefs   (signed in)                          -> {reminders, marketing, never}
+     POST /me/prefs   (signed in) {reminders?, marketing?, wording?}
+   From mail apps (no browser origin):
+     GET  /u/TOKEN?c=...   the unsubscribe link in the footer: only redirects to the preferences page (link
+                           scanners open links, so a GET never changes anything)
+     POST /u/TOKEN?c=...   RFC 8058 one-click unsubscribe (the List-Unsubscribe-Post header): unsubscribes at once
+   From the provider:
+     POST /webhooks/resend     Svix signature checked
+     POST /webhooks/postmark   HTTP basic auth checked
+   GET /health
+
+   Nothing is sent unless SENDING = "on" and EMAIL_PROVIDER names a provider whose key is set. Logs never hold
+   addresses, names, tokens or IP addresses. */
+import { emailHash, signPref, verifyPref, type Fetch } from "./crypto";
+import { pickProvider, type EmailProvider, type OutMessage } from "./providers";
+import { decide, type Claimed } from "./policy";
+import { planReminders, type Candidate } from "./plan";
+import { render, isTemplate, CATEGORY } from "./render";
+import { rest, rpc, userFromToken, type Db } from "./supabase";
+import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
+
+export interface Env {
+  /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
+  SUPABASE_SERVICE_ROLE_KEY: string;
+  /** Secret. Signs the tokens in unsubscribe and preference links. A long random string; changing it breaks old links. */
+  UNSUBSCRIBE_SECRET: string;
+  /** Secret, with EMAIL_PROVIDER = "resend". */
+  RESEND_API_KEY?: string;
+  /** Secret. The Resend webhook's signing secret (whsec_...). */
+  RESEND_WEBHOOK_SECRET?: string;
+  /** Secret, with EMAIL_PROVIDER = "postmark". */
+  POSTMARK_SERVER_TOKEN?: string;
+  /** Secret. "user:password" set in the Postmark webhook URL (https://user:password@.../webhooks/postmark). */
+  POSTMARK_WEBHOOK_AUTH?: string;
+  SUPABASE_URL: string;
+  SITE_URL: string;
+  WORKER_URL: string;
+  ALLOWED_ORIGINS: string;
+  EMAIL_PROVIDER?: string;
+  EMAIL_FROM: string;
+  EMAIL_FROM_MARKETING?: string;
+  REPLY_TO?: string;
+  COMPANY_NAME?: string;
+  COMPANY_ADDRESS?: string;
+  POSTMARK_STREAM?: string;
+  POSTMARK_BROADCAST_STREAM?: string;
+  SENDING?: string;
+  REMINDERS_NEED_CONSENT?: string;
+  PASS_RECEIPTS?: string;
+}
+
+export interface Deps { fetch: Fetch; now: () => Date; provider?: EmailProvider }
+
+export const MAX_BODY = 4 * 1024;
+export const MAX_WEBHOOK_BODY = 256 * 1024;
+export const BATCH = 25;
+
+const log = (line: Record<string, unknown>) => console.log(JSON.stringify(line));
+
+function json(body: unknown, status: number, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra } });
+}
+const origins = (env: Env) => (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
+const cors = (origin: string) => ({ "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Max-Age": "86400", Vary: "Origin" });
+const db = (env: Env, deps: Deps): Db => ({ url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY, fetch: deps.fetch });
+const bearer = (req: Request) => { const h = req.headers.get("Authorization") || ""; return h.startsWith("Bearer ") ? h.slice(7).trim() : ""; };
+const slash = (u: string) => (u || "").replace(/\/*$/, "/");
+
+async function readJson(req: Request, max: number): Promise<Record<string, any> | null> {
+  const raw = await req.text();
+  if (raw.length > max) return null;
+  try { const b = JSON.parse(raw); return b && typeof b === "object" && !Array.isArray(b) ? b : null; } catch { return null; }
+}
+
+/* ---------- Preferences ---------- */
+
+interface PrefRow { id: string; email_hash: string; reminders: boolean; marketing: boolean }
+export type Choice = "reminders" | "marketing" | "all" | "never";
+export const CHOICES: Choice[] = ["reminders", "marketing", "all", "never"];
+/** Which unsubscribe link each category of email carries. Invites go to people who never signed up: "never". */
+export const UNSUB_CHOICE: Record<string, Choice> = { reminders: "reminders", marketing: "marketing", invite: "never" };
+const toChoice = (c: unknown): Choice | null => (c === "invites" ? "never" : CHOICES.includes(c as Choice) ? (c as Choice) : null);
+
+async function prefById(d: Db, id: string): Promise<PrefRow | null> {
+  const rows = await rest(d, "GET", `email_preferences?id=eq.${id}&select=id,email_hash,reminders,marketing`);
+  return Array.isArray(rows) && rows[0] ? rows[0] : null;
+}
+async function neverEmail(d: Db, hash: string): Promise<boolean> {
+  const rows = await rest(d, "GET", `email_suppression?email_hash=eq.${hash}&select=reason`);
+  return Array.isArray(rows) && rows.length > 0;
+}
+async function event(d: Db, row: Record<string, unknown>, prefer = "return=minimal"): Promise<any> {
+  return rest(d, "POST", "email_events" + (row.provider_event_id ? "?on_conflict=provider,provider_event_id" : ""), row, prefer);
+}
+
+/** Applies an unsubscribe choice to one preferences row. */
+async function unsubscribe(d: Db, p: PrefRow, c: Choice, source: string): Promise<void> {
+  if (c === "never") {
+    await rest(d, "POST", "email_suppression?on_conflict=email_hash", { email_hash: p.email_hash, reason: "do_not_contact", note: "unsubscribe:" + source }, "resolution=ignore-duplicates,return=minimal");
+  }
+  const patch: Record<string, boolean> = {};
+  if (c === "reminders" || c === "all" || c === "never") patch.reminders = false;
+  if (c === "marketing" || c === "all" || c === "never") patch.marketing = false;
+  await rest(d, "PATCH", `email_preferences?id=eq.${p.id}`, patch, "return=minimal");
+  await event(d, { email_hash: p.email_hash, event: "unsubscribed", detail: { choice: c, source } });
+  log({ event: "email_unsubscribed", choice: c, source });
+}
+
+const WORDING_MAX = 2000;
+
+/** Sets preferences from the preferences page or the app. Turning marketing on needs the exact wording the person
+    saw, which is stored with the time (consent has to be provable). "never" here can only be turned off if the
+    person asked for it themselves: a bounce or complaint stays. */
+async function setPrefs(d: Db, p: PrefRow, b: Record<string, any>, source: "preferences" | "app"): Promise<Response | null> {
+  const patch: Record<string, unknown> = {};
+  if (typeof b.reminders === "boolean") patch.reminders = b.reminders;
+  if (b.marketing === false) patch.marketing = false;
+  if (b.marketing === true) {
+    const wording = typeof b.wording === "string" ? b.wording.trim() : "";
+    if (!wording || wording.length > WORDING_MAX) return json({ error: "wording_required" }, 400);
+    Object.assign(patch, { marketing: true, marketing_wording: wording, marketing_source: source, marketing_at: new Date().toISOString() });
+  }
+  if (b.never === true) {
+    await rest(d, "POST", "email_suppression?on_conflict=email_hash", { email_hash: p.email_hash, reason: "do_not_contact", note: "preferences" }, "resolution=ignore-duplicates,return=minimal");
+    Object.assign(patch, { reminders: false, marketing: false });
+  } else if (b.never === false || patch.reminders === true || patch.marketing === true) {
+    await rest(d, "DELETE", `email_suppression?email_hash=eq.${p.email_hash}&reason=eq.do_not_contact`, undefined, "return=minimal");
+  }
+  if (Object.keys(patch).length) await rest(d, "PATCH", `email_preferences?id=eq.${p.id}`, patch, "return=minimal");
+  await event(d, { email_hash: p.email_hash, event: "preferences", detail: { reminders: patch.reminders, marketing: patch.marketing, never: b.never === true ? true : b.never === false ? false : undefined, source } });
+  return null;
+}
+
+async function prefsView(d: Db, id: string) {
+  const p = await prefById(d, id);
+  if (!p) return null;
+  return { p, view: { reminders: p.reminders, marketing: p.marketing, never: await neverEmail(d, p.email_hash) } };
+}
+
+/* ---------- Webhooks ---------- */
+
+async function applyHook(d: Db, e: HookEvent): Promise<void> {
+  if (e.kind === "ignored") return;
+  const hash = e.email ? await emailHash(e.email) : null;
+  const inserted = await event(d, {
+    email_hash: hash, event: e.kind, provider: e.provider, provider_event_id: e.eventId,
+    detail: { hard: e.kind === "bounced" ? e.hard : undefined, message_id: e.messageId || undefined }
+  }, "resolution=ignore-duplicates,return=representation");
+  if (!Array.isArray(inserted) || !inserted.length) return;   // seen before
+  if (!hash) return;
+  if ((e.kind === "bounced" && e.hard) || e.kind === "complained") {
+    await rest(d, "POST", "email_suppression?on_conflict=email_hash", { email_hash: hash, reason: e.kind === "complained" ? "complaint" : "hard_bounce", note: e.provider }, "resolution=ignore-duplicates,return=minimal");
+  }
+  /* A spam complaint is the strongest "stop": no reminders or marketing either, even if the suppression is lifted. */
+  if (e.kind === "complained") await rest(d, "PATCH", `email_preferences?email_hash=eq.${hash}`, { reminders: false, marketing: false }, "return=minimal");
+  if (e.kind === "unsubscribed") await rest(d, "PATCH", `email_preferences?email_hash=eq.${hash}`, { marketing: false }, "return=minimal");
+  log({ event: "email_webhook", provider: e.provider, kind: e.kind, hard: e.hard });
+}
+
+/* ---------- Sending ---------- */
+
+const configured = (env: Env) => !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+const sendingOn = (env: Env) => env.SENDING === "on" && configured(env) && !!env.EMAIL_FROM && !!env.SITE_URL;
+
+export interface SendReport { claimed: number; sent: number; skipped: number; retry: number; failed: number }
+
+/** Builds the message for one claimed row. Exported for tests. */
+export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
+  const site = slash(env.SITE_URL);
+  const vars: Record<string, string> = { ...(row.vars || {}), siteUrl: site };
+  if (row.first_name) vars.name = row.first_name;
+  if (row.confirm_token) vars.confirmUrl = site + "join.html?confirm=" + encodeURIComponent(row.confirm_token);
+  if (row.ref) {
+    vars.code = row.ref;
+    if (row.template === "certificate") vars.checkUrl = site + "verify.html?code=" + encodeURIComponent(row.ref);
+    if (row.template === "household_invite") vars.inviteUrl = site + "#invite=" + encodeURIComponent(row.ref);
+    if (row.template === "partner_invite") vars.inviteUrl = site + "#partner=" + encodeURIComponent(row.ref);
+  }
+  const token = row.pref_id && env.UNSUBSCRIBE_SECRET ? await signPref(env.UNSUBSCRIBE_SECRET, row.pref_id) : null;
+  const choice = UNSUB_CHOICE[row.category];
+  const unsub = token && choice && env.WORKER_URL ? `${env.WORKER_URL.replace(/\/+$/, "")}/u/${token}?c=${choice}` : undefined;
+  const out = render({
+    template: row.template, locale: row.locale, vars, category: row.category,
+    links: { unsubscribe: unsub, preferences: token ? `${site}email-preferences.html?t=${encodeURIComponent(token)}` : undefined, privacy: site + "privacy.html" },
+    company: { name: env.COMPANY_NAME || "", address: env.COMPANY_ADDRESS || "" }
+  });
+  const headers: Record<string, string> = {};
+  if (unsub) { headers["List-Unsubscribe"] = `<${unsub}>`; headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"; }
+  return {
+    to: row.email as string,
+    from: row.category === "marketing" && env.EMAIL_FROM_MARKETING ? env.EMAIL_FROM_MARKETING : env.EMAIL_FROM,
+    replyTo: env.REPLY_TO || undefined,
+    subject: out.subject, html: out.html, text: out.text, headers,
+    tags: { template: row.template, category: row.category },
+    idempotencyKey: row.id, category: row.category
+  };
+}
+
+export async function sendDue(env: Env, deps: Deps): Promise<SendReport> {
+  const r: SendReport = { claimed: 0, sent: 0, skipped: 0, retry: 0, failed: 0 };
+  if (!sendingOn(env)) return r;
+  const d = db(env, deps);
+  const provider = deps.provider || pickProvider(env, deps.fetch);
+  const rows = ((await rpc(d, "email_claim_due", { p_limit: BATCH })) || []) as Claimed[];
+  r.claimed = rows.length;
+  for (const row of rows) {
+    const mark = (p_status: string, p_reason?: string, p_provider_id?: string) =>
+      rpc(d, "email_mark", { p_id: row.id, p_status, p_provider: provider.name, p_provider_id: p_provider_id ?? null, p_reason: p_reason ?? null });
+    try {
+      if (!isTemplate(row.template) || CATEGORY[row.template] !== row.category) { await mark("failed", "unknown_template"); r.failed++; continue; }
+      const dec = decide(row, env);
+      if (!dec.send) { await mark("skipped", dec.reason); r.skipped++; continue; }
+      let msg: OutMessage;
+      try { msg = await compose(row, env); } catch { await mark("failed", "render_error"); r.failed++; continue; }
+      const res = await provider.send(msg);
+      if (res.ok) { await mark("sent", undefined, res.id); r.sent++; }
+      else {
+        if (res.suppress && row.email_hash) {
+          await rest(d, "POST", "email_suppression?on_conflict=email_hash", { email_hash: row.email_hash, reason: res.suppress, note: provider.name }, "resolution=ignore-duplicates,return=minimal");
+        }
+        if (res.retry) { await mark("retry", res.error); r.retry++; } else { await mark("failed", res.error); r.failed++; }
+      }
+    } catch {
+      /* Left as "sending": email_claim_due puts it back after 15 minutes, so a crash cannot send it twice at once. */
+      r.retry++;
+    }
+  }
+  if (rows.length) log({ event: "email_send_batch", provider: provider.name, ...r });
+  return r;
+}
+
+export async function planDaily(env: Env, deps: Deps): Promise<{ planned: number }> {
+  if (!sendingOn(env)) return { planned: 0 };
+  const d = db(env, deps);
+  const cands = ((await rpc(d, "email_reminder_candidates")) || []) as Candidate[];
+  const planned = planReminders(cands, deps.now(), { remindersNeedConsent: env.REMINDERS_NEED_CONSENT === "on" });
+  if (planned.length) await rest(d, "POST", "scheduled_sends?on_conflict=dedupe_key", planned, "resolution=ignore-duplicates,return=minimal");
+  await rpc(d, "purge_old_email_data");
+  log({ event: "email_planned", candidates: cands.length, planned: planned.length });
+  return { planned: planned.length };
+}
+
+export async function scheduled(cron: string, env: Env, deps: Deps): Promise<unknown> {
+  return cron === "* * * * *" ? sendDue(env, deps) : planDaily(env, deps);
+}
+
+/* ---------- Routing ---------- */
+
+export async function handle(req: Request, env: Env, deps: Deps): Promise<Response> {
+  const url = new URL(req.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");
+  const allowed = !!origin && origins(env).includes(origin);
+  const h = allowed ? cors(origin) : {};
+  const d = db(env, deps);
+  try {
+    if (path === "/health") return json({ ok: true, sending: sendingOn(env), provider: env.EMAIL_PROVIDER || "log" }, 200);
+
+    if (path === "/webhooks/resend" || path === "/webhooks/postmark") {
+      if (req.method !== "POST") return json({ error: "method" }, 405, { Allow: "POST" });
+      if (!configured(env)) return json({ error: "not_configured" }, 503);
+      const raw = await req.text();
+      if (raw.length > MAX_WEBHOOK_BODY) return json({ error: "too_large" }, 413);
+      let e: HookEvent;
+      if (path === "/webhooks/resend") {
+        if (!env.RESEND_WEBHOOK_SECRET) return json({ error: "not_configured" }, 503);
+        const hd = { id: req.headers.get("svix-id"), timestamp: req.headers.get("svix-timestamp"), signature: req.headers.get("svix-signature") };
+        if (!(await verifySvix(env.RESEND_WEBHOOK_SECRET, hd, raw, Math.floor(deps.now().getTime() / 1000)))) return json({ error: "signature" }, 401);
+        let body: Record<string, any>; try { body = JSON.parse(raw); } catch { return json({ error: "bad_json" }, 400); }
+        e = resendEvent(hd.id as string, body);
+      } else {
+        if (!env.POSTMARK_WEBHOOK_AUTH) return json({ error: "not_configured" }, 503);
+        if (!basicAuthOk(req.headers.get("Authorization"), env.POSTMARK_WEBHOOK_AUTH)) return json({ error: "auth" }, 401, { "WWW-Authenticate": 'Basic realm="webhooks"' });
+        let body: Record<string, any>; try { body = JSON.parse(raw); } catch { return json({ error: "bad_json" }, 400); }
+        e = postmarkEvent(body);
+      }
+      await applyHook(d, e);
+      return json({ ok: true }, 200);
+    }
+
+    const u = path.match(/^\/u\/([^/]{10,100})$/);
+    if (u) {
+      const token = decodeURIComponent(u[1]);
+      const c = toChoice(url.searchParams.get("c")) || "all";
+      if (req.method === "GET" || req.method === "HEAD") {
+        /* Never acts on a GET: mail scanners follow links. The page shows what this link would do and asks. */
+        return new Response(null, { status: 303, headers: { Location: `${slash(env.SITE_URL)}email-preferences.html?t=${encodeURIComponent(token)}&c=${c}`, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+      }
+      if (req.method !== "POST") return json({ error: "method" }, 405, { Allow: "GET, POST" });
+      if (!configured(env)) return json({ error: "not_configured" }, 503);
+      const id = await verifyPref(env.UNSUBSCRIBE_SECRET, token);
+      if (!id) return json({ error: "bad_token" }, 400);
+      const p = await prefById(d, id);
+      if (!p) return json({ ok: true }, 200);   // already erased: nothing left to unsubscribe
+      await unsubscribe(d, p, c, "one_click");
+      return json({ ok: true }, 200);
+    }
+
+    const routes: Record<string, string[]> = { "/prefs": ["GET", "POST"], "/unsubscribe": ["POST"], "/me/prefs": ["GET", "POST"] };
+    if (!routes[path]) return json({ error: "not_found" }, 404);
+    if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
+    if (!allowed) return json({ error: "origin" }, 403, h);
+    if (!routes[path].includes(req.method)) return json({ error: "method" }, 405, { ...h, Allow: routes[path].join(", ") + ", OPTIONS" });
+    if (!configured(env) || !env.UNSUBSCRIBE_SECRET) return json({ error: "not_configured" }, 503, h);
+    const withH = (res: Response) => { for (const [k, v] of Object.entries(h as Record<string, string>)) res.headers.set(k, v); return res; };
+
+    if (path === "/me/prefs") {
+      const user = await userFromToken(d, bearer(req));
+      if (!user) return json({ error: "sign_in" }, 401, h);
+      const id = (await rpc(d, "email_prefs_id", { p_email: user.email, p_user: user.id })) as string;
+      if (req.method === "POST") {
+        const b = await readJson(req, MAX_BODY); if (!b) return json({ error: "bad_json" }, 400, h);
+        const p = await prefById(d, id); if (!p) return json({ error: "not_found" }, 404, h);
+        const bad = await setPrefs(d, p, { reminders: b.reminders, marketing: b.marketing, wording: b.wording }, "app");
+        if (bad) return withH(bad);
+      }
+      const v = await prefsView(d, id);
+      return v ? json(v.view, 200, h) : json({ error: "not_found" }, 404, h);
+    }
+
+    const b = req.method === "POST" ? await readJson(req, MAX_BODY) : null;
+    if (req.method === "POST" && !b) return json({ error: "bad_json" }, 400, h);
+    const id = await verifyPref(env.UNSUBSCRIBE_SECRET, req.method === "GET" ? url.searchParams.get("t") : b?.t);
+    if (!id) return json({ error: "bad_token" }, 400, h);
+    const v = await prefsView(d, id);
+    if (!v) return json({ error: "not_found" }, 404, h);
+    if (path === "/unsubscribe") {
+      const c = toChoice(b?.c); if (!c) return json({ error: "bad_request" }, 400, h);
+      await unsubscribe(d, v.p, c, "page");
+    } else if (req.method === "POST") {
+      const bad = await setPrefs(d, v.p, b as Record<string, any>, "preferences");
+      if (bad) return withH(bad);
+    } else {
+      return json(v.view, 200, h);
+    }
+    const after = await prefsView(d, id);
+    return json(after ? after.view : { reminders: false, marketing: false, never: true }, 200, h);
+  } catch (e) {
+    const kind = e instanceof Error && e.message.startsWith("db_") ? e.message : "internal";
+    console.error(JSON.stringify({ event: "email_error", path: path.startsWith("/u/") ? "/u" : path, kind }));
+    return path.startsWith("/webhooks/") ? json({ error: "server" }, 500) : json({ error: "server" }, 502, h);
+  }
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    return handle(req, env, { fetch: (i, init) => fetch(i, init), now: () => new Date() });
+  },
+  async scheduled(ctrl: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(scheduled(ctrl.cron, env, { fetch: (i, init) => fetch(i, init), now: () => new Date() }).then(() => undefined));
+  }
+} satisfies ExportedHandler<Env>;
