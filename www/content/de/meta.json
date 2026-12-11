@@ -1,0 +1,10 @@
+{
+  "type": "meta",
+  "version": 1,
+  "about": "Deutsch (German): du form, gender-inclusive wording as in docs/i18n/glossary-de.md. Numbers and dates use de-DE, or de-AT and de-CH (with CHF) for places in Austria and Switzerland (core/i18n.js). Labels keep their capital mid-sentence, because German nouns are capitalised.",
+  "id": "de",
+  "name": "Deutsch",
+  "intl": "de-DE",
+  "currency": "EUR",
+  "midSentenceLowercase": false
+}

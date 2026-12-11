@@ -1,0 +1,22 @@
+{
+  "review.launch.being_checked": "Wird gerade von Fachleuten geprüft. Bald wieder da.",
+  "review.launch.question": "Diese Frage wird gerade von Fachleuten geprüft und ist bald wieder da.",
+  "review.launch.carry_on": "Weiter",
+  "review.status.draft": "Entwurf",
+  "review.status.in_review": "In Prüfung",
+  "review.status.approved": "Freigegeben",
+  "review.blocks_launch": "Blockiert den Start",
+  "review.comment_on_this": "Kommentieren",
+  "review.comment_on_item": "{id} zum Kommentieren kopieren",
+  "review.banner_title": "Prüfmodus.",
+  "review.banner_counts": "{ok} von {total} Einträgen freigegeben ({blockOk} von {block}, die den Start blockieren).",
+  "review.banner_launch": "Startmodus: {n} Einträge zeigen einen Platzhalter.",
+  "review.exit": "Prüfmodus verlassen",
+  "review.show_unreviewed_only": "Nur Ungeprüftes zeigen",
+  "review.unreviewed_count": "{open} von {total} Lektionen und Spielen hier haben noch ungeprüfte Einträge.",
+  "review.copy_item": "Trial-Run-Inhalt: {id}",
+  "review.copy_status": "Status: {status}. Prüfung nötig durch: {who}.",
+  "review.copy_text": "Text: {text}",
+  "review.copy_comment": "Mein Kommentar:",
+  "review.copied": "{id} kopiert. Füg es in deine E-Mail oder Tabelle ein."
+}
