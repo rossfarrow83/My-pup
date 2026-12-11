@@ -107,6 +107,9 @@
     invalid_answers: "Something in those answers is not right. Start the test again.",
     marking_unavailable: "The test cannot be marked online at the moment. You can still practise.",
     server_marking_required: "Take the theory questions online first, signed in. Your certificate needs a result marked by the server.",
+    pilot_code_invalid: "That pilot code did not work. Check it, or ask the person who gave it to you for a new one.",
+    pilot_already_joined: "You are already in another pilot group. Leave it in Me first, then try the code again.",
+    pilot_too_many_tries: "That is a lot of codes in a short time. Please wait an hour and try again.",
     unknown:"Something went wrong. Your progress is still saved on this device."
   };
 
@@ -1292,6 +1295,48 @@
       p_tz: String(p.tz || "Europe/London").slice(0, 64) }).then(function (r) { return r.ok ? { ok: true } : r; });
   }, { user: true });
 
+  /* ---------- Pilot kit (0018_pilot.sql; features/pilot) ---------- */
+
+  // Join a pilot group with an invite code. Resolves to { ok, cohort (its name), joined_at, already }.
+  // A wrong, cancelled, expired or used-up code is one answer: pilot_code_invalid (and counts towards the limit).
+  var pilotJoin = guarded(async function (code) {
+    var c = normaliseCode(code);
+    if (c.length < 6) return fail("pilot_code_invalid");
+    var res = await client.rpc("pilot_join", { p_code: c });
+    if (res && res.error) return fail(classify(res.error));
+    var r = res.data || {};
+    if (r.ok !== true) return fail(r.error === "pilot_already_joined" ? "pilot_already_joined" : "pilot_code_invalid");
+    return { ok: true, cohort: String(r.cohort || ""), joined_at: r.joined_at || null, already: r.already === true };
+  }, { user: true });
+
+  // Your pilot group: { ok, cohort: { label, joined_at } or null }.
+  var pilotMe = guarded(async function () {
+    var res = await client.rpc("pilot_me");
+    if (res && res.error) return fail(classify(res.error));
+    var r = res.data;
+    return { ok: true, cohort: r && r.cohort ? { label: String(r.cohort), joined_at: r.joined_at || null } : null };
+  }, { user: true });
+
+  // Leave the pilot group. Feedback already sent stays until it is deleted.
+  var pilotLeave = guarded(function () { return rpcVoid("pilot_leave", {}); }, { user: true });
+
+  // Sends one piece of feedback, exactly as the person saw it before pressing Send:
+  // { id (a random id made on the phone, so a retry is not saved twice), what, rating (1-5 or null), context, image }.
+  var pilotSendFeedback = guarded(async function (item) {
+    item = item || {};
+    var id = String(item.id || "");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return fail("invalid_input");
+    var rating = item.rating == null ? null : Math.round(+item.rating);
+    if (rating != null && !(rating >= 1 && rating <= 5)) return fail("invalid_input");
+    var what = clip(item.what, 4000);
+    if (!what && rating == null) return fail("invalid_input");
+    var image = typeof item.image === "string" && item.image ? item.image : null;
+    var res = await client.rpc("pilot_send_feedback", { p_client_id: id, p_what: what, p_rating: rating,
+      p_context: item.context && typeof item.context === "object" ? item.context : {}, p_image: image });
+    if (res && res.error) return fail(classify(res.error));
+    return { ok: true, id: res.data || null };
+  }, { user: true });
+
   /* ---------- Upload waiting progress at the right moments ---------- */
   if (enabled && typeof window.addEventListener === "function") {
     window.addEventListener("online", function () { if (pending) flushPush(); });
@@ -1378,6 +1423,11 @@
     partnerColourOk: partnerColourOk,
     contrastWithWhite: contrastWithWhite,
     PARTNER_SHARE_VERSION: PARTNER_SHARE_VERSION,
-    PARTNER_TYPES: PARTNER_TYPES.slice()
+    PARTNER_TYPES: PARTNER_TYPES.slice(),
+    // Pilot kit
+    pilotJoin: pilotJoin,
+    pilotMe: pilotMe,
+    pilotLeave: pilotLeave,
+    pilotSendFeedback: pilotSendFeedback
   };
 })();

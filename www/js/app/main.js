@@ -139,6 +139,10 @@ import * as storeLinks from "./features/store/links.js"; M.storeLinks = storeLin
 
 /* backer rewards (Kickstarter; docs/backers.md) */
 import * as backers from "./features/backers.js"; M.backers = backers;
+/* pilot kit (feedback, pilot invite codes; docs/pilot.md) */
+import * as pilotStore from "./features/pilot/store.js"; M.pilotStore = pilotStore;
+import * as pilotFeedback from "./features/pilot/feedback.js"; M.pilotFeedback = pilotFeedback;
+import * as pilotCohort from "./features/pilot/cohort.js"; M.pilotCohort = pilotCohort;
 
 
 function start(data) {
