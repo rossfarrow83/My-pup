@@ -94,7 +94,7 @@ You need Node.js 22 or later. All commands run in this folder (`worker/ask`).
    npm run deploy
    ```
 
-   This refreshes `src/course.json` from `www/index.html` and deploys. It prints the Worker's address, like `https://trial-run-ask.<your-subdomain>.workers.dev`.
+   This refreshes `src/course.json` from `www/content/en` and deploys. It prints the Worker's address, like `https://trial-run-ask.<your-subdomain>.workers.dev`.
 
 6. **Switch it on in the app.** In `www/config.js`, set:
 
@@ -114,7 +114,7 @@ You need Node.js 22 or later. All commands run in this folder (`worker/ask`).
 
    Watch the logs while you test: `npx wrangler tail`.
 
-**When the lessons or rules change:** run `npm run deploy` again. It re-reads `www/index.html` (via `scripts/extract-course.mjs`) so the answers use the new content.
+**When the lessons or rules change:** run `npm run deploy` again. It re-reads `www/content/en` (via `scripts/extract-course.mjs`) so the answers use the new content.
 
 **To switch Ask off quickly:** `npx wrangler secret delete ANTHROPIC_API_KEY`. The Worker then replies "not set up yet" and makes no Claude calls. Setting `askUrl` back to `""` hides the box on the next site deploy.
 

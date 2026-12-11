@@ -1,0 +1,214 @@
+# Architecture
+
+The app is plain HTML, CSS and native ES modules in `www/`. There is no framework and no build step at runtime: the hosted site (GitHub Pages) and the iOS and Android apps (Capacitor) serve `www/` as it is. One optional build, `npm run build:single`, turns the same files into a single self-contained HTML file.
+
+The aim of the layout is that several large features can be built at the same time on separate branches without editing the same lines. A feature is a new file (or folder) plus one import line in `www/js/app/main.js`. It registers its views, buttons, road items, badges and wording itself, instead of adding cases to shared switch statements.
+
+## How the app starts
+
+1. `www/index.html` loads the stylesheets (`css/brand.css` first, then one file per area).
+2. It then runs the classic scripts: `config.js` (deployment settings and feature flags), `js/cloud.js` (accounts), `js/qr.js`, `js/telemetry.js` and `js/ask.js` (the question box).
+3. Then `js/app/main.js`, a module, runs. Importing it evaluates every app module. Each module registers what it provides (see the registration API below). After that, `main.js` exposes `window.TR` and its aliases (see Test hooks below).
+4. `loadContent()` (`core/content.js`) fetches `brand.json` and `content/<locale>/meta.json` and `strings.json`, plus every content file a module asked for with `onContent(name, fn)`. While it runs, the page shows "Loading…". If something cannot be loaded, it shows a "Try again" card instead.
+5. `boot()` in `main.js` then:
+   - creates the state (`initState()`);
+   - installs the shared event listeners (`core/events.js`);
+   - runs every `onBoot` hook;
+   - runs `start()`, which reads the saved progress, the deep link and the first-run check, then calls `render()`;
+   - sets `window.TR.ready = true`.
+6. Every `render()` (`core/router.js`) works in this order:
+   - settles the view name;
+   - runs the `onBeforeRender` hooks;
+   - draws the top bar and tabs;
+   - puts `VIEWS[S.view]()` into `#view`;
+   - runs the `onAfterRender` hooks, which wire up timers, dragging and so on.
+
+**Inside Capacitor**, the web view serves `www/` from `capacitor://localhost` (iOS) or `https://localhost` (Android). Both are proper origins, so ES modules and `fetch()` of the content files work unchanged. `capacitor.config.json` has `webDir: "www"` and no `server` override. Opening `www/index.html` straight from disk (`file://`) does not work, because browsers block modules and `fetch` there. Use `npm start`, or the single-file build.
+
+**The single file** (`scripts/build-single.mjs`, `dist/single/index.html`) inlines:
+- every stylesheet, with the fonts as base64;
+- the classic scripts;
+- all English content as `window.TR_CONTENT`, and `brand.json` as `window.TR_BRAND`;
+- an esbuild bundle of `main.js`.
+
+`loadContent()` uses the inline copies when they are present, so nothing is fetched. `vendor/supabase.js` is left out, as are the lists fetched only when online (`data/*.json` and `media/`); those parts show their offline states. Publish this file as the Claude artifact.
+
+## Module map
+
+`www/js/app/`:
+
+| Module | What it does |
+|---|---|
+| `main.js` | Entry point. One import line per module (and empty slots for upcoming workstreams), start-up, the PWA hooks, `window.TR`. |
+| **core/** | Shared by everything. A feature may import these, never the other way round, except where a core module needs a feature's data (see below). |
+| `core/registry.js` | The registration API. Imports nothing, so it is always ready. |
+| `core/events.js` | The single delegated `click`, `input` and `change` listeners that dispatch to registered handlers. |
+| `core/content.js` | Loads content per locale with per-item fallback to English; `onContent`, `addStrings`, `plain`, `REVIEW_STATUSES`. |
+| `core/i18n.js` | `t(key, vars)`, `fill`, `whenStrings`, locale choice, and number, money and date formatting with `Intl`. |
+| `core/flags.js` | Feature flags from `window.TR_CONFIG.flags`, with defaults. |
+| `core/brand.js` | `BRAND`, the contents of `brand.json`. |
+| `core/state.js` | `S`, `DEF()`, `save()`, `migrate()`, `KEY`, `addXp`, `setS`. |
+| `core/router.js` | `go()`, `render()`, the top bar and tabs, hash routes. |
+| `core/ui.js` | `$`, `esc`, sound and vibration (`fx`), toasts, focus, icons. |
+| `core/util.js`, `core/format.js`, `core/site.js` | Dates, shuffling, base64, analytics events; money; the public site address. |
+| `core/pace.js` | Slow, Normal and Fast. |
+| `core/mark.js` | The L-plate and P-plate mark, drawn from `brand.json`. |
+| `core/debug.js` | Builds `window.TR` and the global aliases. |
+| **features/** | One file or folder per feature. |
+| `road.js` | The Road: stops, road items, the Next step button, the stop screen. |
+| `onboarding.js` | First run: name, look, first wee. |
+| `match.js` | Breed matcher, costs, shortlist. |
+| `places.js` | Where you live: the 20 places, rules, handover steps. |
+| `puppy/` | `drawing.js` (the puppy drawings), `growth.js` (age, size, look, name), `tricks.js`, `accessories.js`, `room.js` (the room, the drag tray, the Puppy tab). |
+| `trial/` | `quick.js` (the hour-by-hour simulation), `events.js` (decisions during a trial), `live.js` (the live trial on the real clock), `live-view.js`, `reminders.js` (notifications and calendar files), `view.js` (the Trial screen). |
+| `games/` | `sit.js`, `walk.js`, `food.js` (Safe to eat?), `advert.js` (Spot the dodgy advert). |
+| `learn/` | `lessons.js` (the Learn tab), `cards.js` (lesson cards), `try.js` (the thing to try), `review.js` (Puppy remembers), `practice.js`, `media.js` (videos and episodes). |
+| `test/` | `theory.js`, `hazards.js`, `reading.js` (the three parts), `view.js` (the Test screen, `allPassed`). |
+| `certificate.js` | The prepared buyer record (Pass screen) and handover checklist. |
+| `household.js`, `handover.js` | Who looks after the puppy; passing the trial to another phone in a link. |
+| `local.js`, `circles.js` | Local help and partners; puppy prep circles (meet-ups). |
+| `me.js`, `skills.js`, `badges.js`, `share.js`, `daily.js`, `progress.js` | The Me tab, the skill board, badges, the share card, Today's puppy minute, progress checks and their toasts. |
+| `language.js` | The language picker in Me, shown only when more than one locale is switched on. |
+| `account.js` | The account card and wiring to `TRCloud` (`js/cloud.js`). |
+
+Modules import each other directly (`import { S } from "../core/state.js"`). Circular imports are allowed and used: every cross-module use is inside a function, so it runs after all modules have loaded. Never read another module's data at the top level of your module. Use `onContent`, `onBoot` or `whenStrings` for that. Imported bindings are read-only: to replace a value another module owns, call its setter (`setS`, `setLocalFrom`...).
+
+`www/css/`:
+- `brand.css` is generated; do not edit it.
+- `base.css` holds the fonts, layout, cards, buttons and forms.
+- The rest go one per area: `trial.css`, `road.css`, `learn.css`, `me.css`, `listen.css`, `local.css`.
+
+`www/content/<locale>/`:
+- One JSON file per content type, each `{ type, version, about, items: [...] }`.
+- `strings.json` (and any `strings-<name>.json`) holds the interface wording, as a flat map of keys to text.
+- `meta.json` holds the locale's name, Intl locale and currency.
+
+## Registration API (`core/registry.js`)
+
+| Call | Use it for |
+|---|---|
+| `registerView(name, fn, { tab })` | A screen. `fn()` returns its HTML. `tab` is the tab it sits under (`"road"`, `"trial"`, `"learn"`, `"me"`, or a function returning one). `go(name)` and `#name` then work. |
+| `registerAction(names, fn, { top })` | Buttons with `data-act="name"`. `fn(dataset, button, event)`. Return `RENDER` to save and re-render; add `top: true` to also scroll to the top. |
+| `registerClick(when, fn, order)` | Other buttons, by a `data-*` attribute name or a test function. The first match (lowest `order`) handles the click, before actions. |
+| `onInput(selector, fn)`, `onChange(selector, fn)` | Delegated `input` and `change` events: `fn(element, event)`. |
+| `onBoot(fn, order)` | Once, after content has loaded and before the first render (window listeners, building tables from content). |
+| `onBeforeRender(fn, order)`, `onAfterRender(fn, order)` | Every render. Existing orders keep the old single-file sequence (before: onboarding 10, progress 20; after: ask box 10, live 20, timers 30 to 33, games 40, drag 50 and 51, cards 52, player 53, road 54, intro 55, home 56, local 57). New code can leave the default (500). |
+| `registerRoadItem(id, { done, attrs, title })` | A tick-box on a stop. `done()` returns true when finished; `attrs` are the data attributes that open it (`'data-go="pass"'`). The title comes from `road.json` (`roadItems`) unless given. |
+| `registerRoadStop({ n, title, description, items })` | An extra stop. Stops are shown in `n` order. |
+| `registerBadge(id, { ok, shown })` | The rule for a badge in `badges.json`: `ok()` means earned, `shown()` decides whether it is on the shelf at all. |
+| `registerSkillSource(skill, id, fn)` | One piece of evidence for a skill. Its label is in `skills.json` (`evidence`). |
+
+Also, in other core modules:
+- `onContent(name, fn)` (`core/content.js`): `fn(data)` receives `content/<locale>/<name>.json` once it has loaded.
+- `addStrings(name)` loads `strings-<name>.json` as well.
+- `whenStrings(fn)` (`core/i18n.js`) runs `fn` once the wording has loaded. Use it for wording kept in module-level constants.
+- `t(key, vars)` returns wording. `{name}` placeholders are filled from `vars`, and `{brand}` is always the product name.
+
+## Test hooks: `window.TR`
+
+`window.TR` is a deliberate debug and test namespace, built in `core/debug.js` from every module's exports:
+- **Live:** values are read live, so `TR.S` is always the current state.
+- **Writable through setters:** writing `TR.S = x` goes through `setS`. The same holds for any export with a `setX` function.
+- **Aliases:** each name is also put on `window` (`S`, `go`, `render`, `save`, `BREEDS`, `PACE`, `bankQ`, `allPassed`, `BANK`, `STOPS`...), but only if the browser does not already use that name. The existing tests and console habits used these names when the app was one inline script, so they keep working.
+- **New code:** use `TR.x` in new tests.
+- **Readiness:** `TR.ready` is `true` once the first render is on screen, and `"failed"` if content could not load. `tests/lib/ready.js` makes `page.goto` and `page.reload` wait for it.
+
+## How to…
+
+**Add a feature.**
+1. Create `www/js/app/features/<name>.js` (or a folder).
+2. In it, call `registerView`, `registerAction` and the others at the top level. Put its wording in `strings.json` (keys `<name>.*`), or call `addStrings("<name>")` and keep it in `strings-<name>.json`.
+3. Add one line in your slot in `main.js`: `import * as myFeature from "./features/<name>.js"; M.myFeature = myFeature;`
+4. If it needs styles, add `www/css/<name>.css` and a `<link>` under your heading in `index.html`.
+5. Run `npm run sw`, which adds the new files to the offline list.
+
+**Add a view.**
+1. Write `registerView("name", () => html, { tab: "me" })`.
+2. Link to it with `data-go="name"` or call `go("name")`. `#name` deep links work automatically.
+
+**Add a road stop or item.**
+- For an item, call `registerRoadItem("myitem", { done: () => ..., attrs: 'data-go="name"' })` in your feature. Then add `{ "id": "myitem", "title": "..." }` to `roadItems` in `content/en/road.json` and put the id in a stop's `items`.
+- For a whole new stop, add it to `road.json`'s `items`. If it belongs to a feature behind a flag, call `registerRoadStop` from the feature instead, so the stop only exists when the feature does.
+
+**Add a badge.**
+1. Add `{ id, title, description, status: "draft", reviewer: "", reviewedAt: "" }` to `content/en/badges.json`, in shelf order.
+2. In your feature, call `registerBadge(id, { ok: () => ... })`.
+
+A badge without a rule is not shown.
+
+**Add a skill source.** Call `registerSkillSource("feeding", "my-evidence", () => ...)`, then add `{ "id": "my-evidence", "label": "..." }` to that skill's `evidence` in `skills.json`. Its position there is its place in the list.
+
+**Add a content type.**
+1. Create `content/en/<name>.json` as `{ "type": "<name>", "version": 1, "about": "...", "items": [...] }`. Every item, and every nested object with an `id`, needs `id`, `status: "draft"`, `reviewer: ""` and `reviewedAt: ""`.
+2. Read it with `onContent("<name>", (c) => ...)`. Use `plain(item)` to drop the review fields.
+3. Run `npm run sw`. `tests/structure.js` checks the fields.
+
+**Add wording.**
+1. Use `t("<module>.<key>")` in code and add the key to `content/en/strings.json` (or your `strings-<name>.json`). Keep markup out of wording, except the simple tags the English already has.
+2. Do not build sentences from pieces. Use one key with `{placeholders}`.
+3. Do not call `t()` at the top level of a module, because the wording has not loaded yet. Call it inside functions, or use `whenStrings`.
+
+`tests/structure.js` fails on a missing key, an unused key or a console warning about missing wording.
+
+**Add a locale.**
+1. Create `www/content/<locale>/` with `meta.json` (`id`, `name`, `intl`, `currency`), `strings.json`, and any content files you have translated. Anything missing falls back to English: item by item, matched by `id`, and key by key for wording.
+2. Add the locale to `flags.locales` in `config.js`. The language picker in Me then appears, and the browser's language is used on first visit if it matches.
+3. Run `npm run sw`.
+
+`build-single` inlines English only.
+
+**Add a feature flag.**
+1. Add it to `DEFAULTS` in `core/flags.js`, with its safe value (almost always `false`) and a comment.
+2. Add the same value under `flags` in `www/config.js`.
+3. Read it with `flag("name")`. Keep the off path exactly as it was.
+
+Flags are read once at start-up.
+
+**Review content.** Every content item has a `status`: `draft`, then `in_review`, then `approved`. It also has `reviewer` and `reviewedAt` (ISO date). Everything is `draft` today. The `reviewMode` flag is reserved for showing these in the app.
+
+## Rebrand
+
+For the web app, a rebrand is one file:
+1. Edit `www/brand.json`: name, title, tagline, description, site address, app id, colours (light and dark), fonts, and the mark's paths and colours.
+2. Run `npm run brand`. It writes `css/brand.css`, the `index.html` title and theme colours, `manifest.webmanifest` and `capacitor.config.json` (`appId`, `appName`, background colour, notification icon colour). CI checks they match.
+3. Wording uses `{brand}`, so the name changes everywhere in the app.
+
+Not covered by `brand.json`, to do by hand:
+
+- **Icons and images:** `www/icons/`, the iOS app icon and splash (`ios/App/App/Assets.xcassets`), the Android launcher icons and splash (`android/app/src/main/res/`), and the notification small icon (`ic_stat_trialrun`).
+- **Native projects:**
+  - **iOS:** the bundle identifier and display name in the Xcode project (`ios/App/App.xcodeproj`, `Info.plist`).
+  - **Android:** `applicationId` and the app name in `android/app/build.gradle` and `res/values/strings.xml`, and the Java package folder if you change it.
+  - Run `npx cap sync` afterwards.
+- **Static pages and their styles:** `join.html`, `verify.html`, `privacy.html`, `terms.html` and `pages.css`.
+- **Outside the repo:** store listings, screenshots, the GitHub Pages address, the Supabase project and email templates, and the Worker name (`worker/ask/wrangler.toml`).
+- **Leave these alone:**
+  - the storage key `trialrun.v1`, or existing users lose their progress;
+  - calendar UIDs (`@trialrun`);
+  - cache names in `sw.js`;
+  - analytics event names.
+
+## Parallel work: who owns which files
+
+Each workstream works mostly in files it creates. Shared files have fixed places to add to:
+- **`main.js`:** one import line under your heading. The headings are separated by blank lines, so separate branches do not edit adjacent lines.
+- **`index.html`:** one `<link>` under your heading.
+- **Wording:** your own `strings-<name>.json` through `addStrings`, rather than editing the middle of `strings.json`.
+- **`config.js` and `core/flags.js`:** one flag line each.
+- **`www/sw.js`:** regenerated by `npm run sw`. If two branches both change it, take either side and run `npm run sw` again.
+
+| Workstream | Owns (creates or mainly edits) | Touches, at its fixed place |
+|---|---|---|
+| Payments | `features/payments/`, `css/payments.css`, `content/en/strings-payments.json`, a checkout Worker or Supabase function | `main.js` slot; `payments` flag; the Road or Me entry point via `registerRoadStop` or a view; `index.html` slot |
+| Partner portal | `features/partners/` (or a separate `www/partners.html` with its own modules), `strings-partners.json`, `supabase/migrations/00xx_partners.sql` | `partnerPortal` flag; `features/local.js` only for reading approved partners; `data/partners.json` format notes in README |
+| Content review | `features/review-mode.js`, `scripts/content-review.mjs` (reports and status changes), reviewer tooling | the `status`, `reviewer` and `reviewedAt` fields in `content/**` (values only); `reviewMode` flag |
+| German and Welsh | `www/content/de/`, `www/content/cy/` (meta, strings, content files) | `flags.locales` in `config.js`; nothing in code unless a string is missing a key |
+| Cats | `features/cats/`, `content/en/cat-*.json` (breeds, lessons, hazards for cats), `strings-cats.json` | `cats` flag; `registerRoadStop` and `registerRoadItem` for cat-specific stops; `puppy/drawing.js` only if a cat drawing is added as a sibling module |
+| Realtime households | `features/realtime.js`, `js/cloud.js` (realtime channel), `supabase/migrations/00xx_realtime.sql` | `realtime` flag; `features/household.js` and `features/handover.js` (the hand-over path stays as the off path) |
+| Moderation and admin | a separate `www/admin.html` and `www/js/admin/`, `supabase/migrations/00xx_moderation.sql` | `features/circles.js` (report flow) only where the server contract changes |
+| Insurer hand-off | `features/insurer.js`, `strings-insurer.json`, a Worker or Supabase function | `insurer` flag; `features/certificate.js` (one button, behind the flag) |
+| Emails | `supabase/templates/` or `worker/email/`, `content/en/emails/` | `js/cloud.js` only to trigger sends |
+| Rebrand and store readiness | `www/brand.json`, `scripts/brand.mjs`, `www/icons/`, `ios/`, `android/`, store metadata | `npm run brand` outputs (`css/brand.css`, manifest, `index.html` head, `capacitor.config.json`) |
+| Accessibility | `css/a11y.css`, `tests/a11y.js` | small, reviewed edits across views (labels and roles in `strings.json` keys, focus handling in `core/ui.js`); coordinate before touching a feature another stream owns |
+
+Files with no single owner, to change only in small, separate commits: `core/state.js` (add new `S` fields at the end of `DEF()`, plus a line in `migrate()`), `core/router.js`, `core/registry.js` and `core/content.js`. Run every test before merging; `tests/structure.js` catches most structural mistakes, such as missing keys, review fields or offline files.

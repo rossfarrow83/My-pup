@@ -180,7 +180,7 @@ until all of this is in place:
    reports every day, hides meet-ups, removes people, replies to the person who reported, and knows when to
    pass something to the police or a welfare body. Write the process down: how fast reports are read, what
    gets a meet-up hidden or an account removed, and how decisions are recorded.
-2. **Legal and safeguarding review** of the organiser code of conduct (`CONDUCT` in `www/index.html`), the
+2. **Legal and safeguarding review** of the organiser code of conduct (`conduct` in `www/content/en/local.json`), the
    privacy notice (areas, first names, attendance, reports and blocks are new personal data), the terms
    (meet-ups are arranged by members, not by us) and the 18+ rule (it is self-declared; there is no age check).
 3. **Insurance and liability**: whether the company's cover extends to meet-ups arranged through the app,

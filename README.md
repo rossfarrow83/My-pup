@@ -8,7 +8,12 @@ This is a prototype. Lesson and test content is a draft that has not been review
 
 | Path | What it is |
 |---|---|
-| `www/index.html` | The whole app: one file of HTML, CSS and JavaScript, no build step |
+| `www/index.html`, `www/js/app/`, `www/css/` | The app: a lean page, native ES modules (no framework, no build step at runtime) and one stylesheet per area. See `docs/ARCHITECTURE.md` |
+| `www/content/en/` | Everything people read: lessons, questions, breeds, places, badges, road stops, interface wording (`strings.json`). Each item has an id and a review status |
+| `www/brand.json`, `www/config.js` | The brand in one place (name, colours, mark), and deployment settings with feature flags |
+| `scripts/build-single.mjs` | Builds `dist/single/index.html`, the whole app in one self-contained file (for the Claude artifact) |
+| `scripts/sw-list.mjs`, `scripts/brand.mjs` | Keep the offline file list in `sw.js` and the static brand copies up to date (CI checks both) |
+| `docs/ARCHITECTURE.md` | Module map, the registration API, how to add things, and who owns which files in parallel work |
 | `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` | Makes the hosted site installable on a phone and usable offline |
 | `.github/workflows/pages.yml` | Publishes `www/` to GitHub Pages on every push to `main` |
 | `capacitor.config.json`, `ios/` | Wraps the same web app as a native iOS app you open in Xcode |
@@ -87,11 +92,19 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+
+## Builds
+
+- **Hosted site and the native apps** use `www/` as it is: the browser (or Capacitor's web view) loads the modules and content files directly.
+- **Single file**: `npm run build:single` writes `dist/single/index.html`, with every style, font, script and the English content inlined. This is the version to publish where other files cannot be loaded.
+- After adding, moving or removing a file in `www/`, run `npm run sw` to update the offline list in `www/sw.js`. After editing `www/brand.json`, run `npm run brand`.
+
 ## The road to your P-plate
 
 New visitors (nothing saved in the browser) get a short first run: name the puppy (a name is suggested; it can be skipped), pick one of four looks, and the puppy appears in its room. A few seconds later it needs a wee: drag it to the garden door, or tap the door. That earns the first points and a small paw burst, then "Save your puppy" opens the account card when accounts are switched on, or carries on. People with saved progress never see it; **Replay the intro** is on the Me tab.
 
-The **Road** is the main screen: ten stops from choosing a dog to the P-plate, each made of things that already exist in the app (lessons, games, the trial, the three test parts, the certificate). `STOPS` and `ITEMS` in `www/index.html` hold the mapping. Stops show as done, next, in progress or coming up. Later stops can be opened and used at any time, with a "Do the next step first" nudge; the test and certificate rules are still the real gate. The **Next step** button always goes to the first unfinished thing. When everything is passed, the L-plate on the last stop flips over to a P-plate.
+The **Road** is the main screen: ten stops from choosing a dog to the P-plate, each made of things that already exist in the app (lessons, games, the trial, the three test parts, the certificate). The stops are in `www/content/en/road.json`; each item is registered by its own feature with `registerRoadItem` (see `docs/ARCHITECTURE.md`). Stops show as done, next, in progress or coming up. Later stops can be opened and used at any time, with a "Do the next step first" nudge; the test and certificate rules are still the real gate. The **Next step** button always goes to the first unfinished thing. When everything is passed, the L-plate on the last stop flips over to a P-plate.
 
 Four tabs: **Road** (with the matcher, test, record and stop screens), **Puppy** (the room, the trial and the games), **Learn** (lessons, practice, rules, the AI box) and **Me** (puppy name and look, plate progress, household, account, settings, replay and reset). Old links keep working: `#match`, `#trial`, `#learn`, `#test`, `#pass`, `#take=` and `#invite=`; `#home` opens the Road.
 
@@ -171,7 +184,7 @@ The links live in `www/data/local-links.json`, loaded like the media manifest: n
       }
     ]
   },
-  "places": {                           // one entry per place id in JURIS
+  "places": {                           // one entry per place id in www/content/en/places.json
     "sco": { "sets": ["uk"], "links": [ /* links only for this place */ ] }
   }
 }
@@ -187,7 +200,7 @@ The links were checked on 10 December 2026 by web search on each organisation's 
 
 - People must be signed in and confirm "I am 18 or over" and a first name (saved on their profile). Only the first word of the first name is ever shown.
 - Meet-ups are listed by area (district or town), never by exact location.
-- Organisers give a title, the kind, date and time (at least an hour ahead, within 60 days), length, **the name of a public place** and the area, and the most people (2 to 12, including them). They must accept the organiser code of conduct (`CONDUCT` in `www/index.html`; its version is `CONDUCT_VERSION`, which must match `conduct_version()` in the database).
+- Organisers give a title, the kind, date and time (at least an hour ahead, within 60 days), length, **the name of a public place** and the area, and the most people (2 to 12, including them). They must accept the organiser code of conduct (the `conduct` list in `www/content/en/local.json`; its version is `CONDUCT_VERSION` in `www/js/app/features/circles.js`, which must match `conduct_version()` in the database).
 - Phone numbers, emails, links, house-number addresses, full postcodes and phrases like "my house" are refused in every text field, first in the app and again in the database.
 - Attendee first names are shown only to people who have joined the same meet-up. Before joining you see a count.
 - Anyone can report a meet-up or a person (a reason and an optional note), and block a person: you then stop seeing each other's meet-ups. Organisers can cancel. An admin can hide a meet-up.
@@ -231,11 +244,11 @@ Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why 
 
 ## Saved progress
 
-Progress is stored in the browser under the key `trialrun.v1`. New versions must keep loading what earlier versions saved: add fields with defaults in `DEF()` and handle old shapes in `migrate()`.
+Progress is stored in the browser under the key `trialrun.v1`. New versions must keep loading what earlier versions saved: add fields with defaults in `DEF()` and handle old shapes in `migrate()` (both in `www/js/app/core/state.js`).
 
 ## Where you live
 
-The home screen asks where the buyer lives, from 20 places: the four UK nations; Ireland, France, the Netherlands, Spain and Austria; Lower Saxony, Bremen, Berlin and North Rhine-Westphalia; the cantons of Zurich, Fribourg, Neuchâtel and Basel-Stadt; the United States; New Zealand; or somewhere else. The rules come from desk research in December 2026 and are in `JURIS` in `www/index.html`. That choice changes two things:
+The home screen asks where the buyer lives, from 20 places: the four UK nations; Ireland, France, the Netherlands, Spain and Austria; Lower Saxony, Bremen, Berlin and North Rhine-Westphalia; the cantons of Zurich, Fribourg, Neuchâtel and Basel-Stadt; the United States; New Zealand; or somewhere else. The rules come from desk research in December 2026 and are in `www/content/en/places.json`. That choice changes two things:
 
 - **Rules where you live**, a card on the Learn screen. Each rule is marked *Checked* or *To check*; none has been reviewed by a lawyer.
 - **Before the puppy comes home**, a checklist on the Pass screen. Everyone gets the general steps; some places add their own, such as Scotland's certificate signed by buyer and seller or Lower Saxony's dog-owner test and insurance.
@@ -248,7 +261,7 @@ Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so th
 
 ## Speed and play
 
-- **Speed:** Slow, Normal or Fast, on the Trial and Test screens. It stretches every timed part: the trial clock (about 4 seconds per puppy hour on Normal, 6.5 on Slow, 2 on Fast), the hazard room (90, 60 or 40 seconds) and the reading-your-dog scenes. Pausing the trial shows a **Next hour** button to step through by hand. Settings live in `PACE` in `www/index.html`.
+- **Speed:** Slow, Normal or Fast, on the Trial and Test screens. It stretches every timed part: the trial clock (about 4 seconds per puppy hour on Normal, 6.5 on Slow, 2 on Fast), the hazard room (90, 60 or 40 seconds) and the reading-your-dog scenes. Pausing the trial shows a **Next hour** button to step through by hand. Settings live in `PACE` in `www/js/app/core/pace.js`.
 - **The room:** the trial shows a whole puppy in a small room. It walks to the bowl when hungry, waits by the garden door when it needs the toilet, sleeps in its bed, and leaves puddles and chewed things behind. Tap it to stroke it.
 - **Drag and drop:** drag the food bowl, garden door, ball, lead, treat or blanket onto the room. Tapping an item does the same, for keyboards and screen readers.
 - **Training game:** the treat opens "Catch the sit": say "Yes!" the moment the puppy sits.
@@ -262,7 +275,7 @@ Bricolage Grotesque and Atkinson Hyperlegible are bundled in `www/fonts/`, so th
 
 On the Trial screen, choose **Quick trial** (three puppy days in a few minutes, as before) or **Live trial**: the same puppy on the real clock for 3 or 7 days and nights.
 
-- **Moments:** each day (with quiet hours ending at 07:00) runs 07:00 toilet, 07:30 breakfast, 08:00 toilet, 10:30 training, 12:00 lunch, 12:30 toilet, 15:00 short walk, 17:00 dinner, 17:30 toilet, 19:00 training, a last toilet trip half an hour before quiet hours, and one night toilet trip at a random time between 02:00 and 03:00. The three morning moments move with the end of quiet hours. Each moment has a 20 or 30 minute window. Answering in time (from the Today panel, or by using the matching item in the room) counts as done; missing it has the quick trial's consequence: an accident, a hungry or bored puppy, or a puppy crying in the night. The routine is a draft for vet review and lives in `MOMENTS` in `www/index.html`.
+- **Moments:** each day (with quiet hours ending at 07:00) runs 07:00 toilet, 07:30 breakfast, 08:00 toilet, 10:30 training, 12:00 lunch, 12:30 toilet, 15:00 short walk, 17:00 dinner, 17:30 toilet, 19:00 training, a last toilet trip half an hour before quiet hours, and one night toilet trip at a random time between 02:00 and 03:00. The three morning moments move with the end of quiet hours. Each moment has a 20 or 30 minute window. Answering in time (from the Today panel, or by using the matching item in the room) counts as done; missing it has the quick trial's consequence: an accident, a hungry or bored puppy, or a puppy crying in the night. The routine is a draft for vet review and lives in `MOMENTS` in `www/js/app/features/trial/live.js` (timing) and `www/content/en/live-schedule.json` (wording).
 - **While the app is closed:** nothing runs. When it opens, `liveAdvance()` replays every hour (with the quick trial's `tick()`) and every window that closed, in time order, and stops at the planned end, so a phone left for weeks catches up in a few milliseconds. The diary records what happened with real times, for example "02:10 Woke and cried. Nobody came."
 - **Quiet hours:** nothing is scheduled in them except the night toilet trip, and the app says why.
 - **Today panel:** what is happening now with a countdown, what is next, what was missed, and a summary each morning of the day before (moments on time, sleep, accidents, money spent, and who did what).
