@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="How to delete your Trial Run account and the data saved with it, in the app or on the web.">
+<title>Delete your account – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+<script src="config.js"></script>
+<script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
+<script src="js/cloud.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Delete your Trial Run account</h1>
+    <p class="lede">You can delete your account, and everything saved online with it, at any time. It takes effect straight away and cannot be undone.</p>
+
+    <section class="card" aria-labelledby="app-h">
+      <h2 id="app-h">In the app</h2>
+      <ol>
+        <li>Open Trial Run and sign in.</li>
+        <li>Go to <b>Me</b>, then <b>Your account</b>.</li>
+        <li>Choose <b>Delete my account</b> and confirm.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="what-h">
+      <h2 id="what-h">What is deleted, and what is kept</h2>
+      <p><b>Deleted straight away:</b> your account and email address, your profile (first name, where you live), the progress saved online, your certificates (they stop being valid when checked), your household membership and invites, meet-ups you organised or joined, reports you made, your consent records, and your waitlist sign-up.</p>
+      <p><b>Kept:</b> records of passes you bought, without your account, because we must keep sales records for tax (up to 6 years); and moderation records about reports made about you, without your account. If you were banned from meet-ups, we keep a one-way scrambled copy of your email address so the ban still applies if you sign up again. Card payments are held by Stripe, and app store purchases by Apple or Google, under their own rules.</p>
+      <p><b>Not touched:</b> progress saved in this browser or on your phone. It never leaves your device unless you sign in. To remove it, clear the site's data in your browser settings, or uninstall the app.</p>
+      <p class="small">More in our <a href="privacy.html">privacy notice</a>.</p>
+    </section>
+
+    <section class="card" id="web" aria-labelledby="web-h">
+      <h2 id="web-h">On the web</h2>
+      <p id="web-off" hidden>Accounts are not switched on on this site yet, so there is nothing to delete here. If you think we hold data about you, email <a class="support-email" href="mailto:support@trialrun.example">support@trialrun.example</a>.</p>
+      <div id="web-msg" class="alert" role="alert" hidden></div>
+
+      <form id="signin" hidden novalidate>
+        <p>Sign in to prove the account is yours: we email you a link and a code. Use the same email address as in the app.</p>
+        <div class="field" id="email-field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254">
+        </div>
+        <div class="field" id="code-field" hidden>
+          <p id="sent-msg"></p>
+          <label for="code">The code from the email (or open the link in the email on this device)</label>
+          <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+        </div>
+        <div class="row">
+          <button class="btn" type="submit" id="signin-btn">Email me a link</button>
+          <button class="btn ghost" type="button" id="restart" hidden>Use a different email</button>
+        </div>
+      </form>
+
+      <form id="confirm" hidden novalidate>
+        <p>You are signed in as <b id="who"></b>.</p>
+        <div class="field">
+          <label for="typed">To confirm, type <b>DELETE</b></label>
+          <input type="text" id="typed" autocomplete="off" spellcheck="false" maxlength="20">
+        </div>
+        <div class="row">
+          <button class="btn danger" type="submit" id="delete-btn" disabled>Delete my account</button>
+          <button class="btn ghost" type="button" id="signout">Sign out instead</button>
+        </div>
+      </form>
+
+      <div id="deleted" class="ok" hidden tabindex="-1">
+        <h3>Your account has been deleted</h3>
+        <p>Everything saved online has been removed. Progress saved in this browser is still here; clear the site's data to remove it.</p>
+      </div>
+    </section>
+
+    <p>Problems? Email <a class="support-email" href="mailto:support@trialrun.example">support@trialrun.example</a> from the address on your account and we will delete it for you within 30 days (usually much sooner).</p>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support and reporting</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="js/delete-account.js"></script>
+</body>
+</html>

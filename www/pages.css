@@ -62,8 +62,8 @@ legend { padding: 0; margin-bottom: 6px; }
 .hint { font-size: 13px; color: var(--muted); font-weight: 400; }
 .err { color: var(--red); font-weight: 700; font-size: 14px; }
 .err[hidden] { display: none; }
-input[type="text"], input[type="email"], select { font: inherit; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
-input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
+input[type="text"], input[type="email"], select, textarea { font: inherit; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--red); }
 .choice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 400; font-size: 15px; cursor: pointer; }
 .choice:has(input:checked) { border-color: var(--green); background: var(--green-soft); }
 .choice input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--green); }
@@ -88,3 +88,8 @@ footer.foot a { color: var(--muted); }
 form.card { gap: 18px; }
 form.card fieldset .choice + .choice { margin-top: 0; }
 .draft .ph { background: #FDFDFB; border: 1px solid #17201B; }
+
+/* delete-account.html and support.html */
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn.danger { background: var(--red); border-color: var(--red); color: var(--surface); }
+textarea { resize: vertical; min-height: 120px; }

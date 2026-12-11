@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Get help with Trial Run, report a concern about a meet-up or a person, and find out how quickly we respond.">
+<title>Support and reporting – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Support and reporting</h1>
+    <p class="lede">How to get help, how to report something that worries you, and how quickly we respond.</p>
+
+    <section class="card alert" aria-labelledby="danger-h">
+      <h2 id="danger-h">If someone is in danger now</h2>
+      <p>Call <b>999</b> (or <b>112</b>) in the UK, or your local emergency number. Do not wait for us. For a crime that is not an emergency, call the police on <b>101</b>.</p>
+      <p>If a dog is being hurt or neglected: in England and Wales call the RSPCA on <b>0300 1234 999</b>; in Scotland the Scottish SPCA on <b>03000 999 999</b>; in Northern Ireland contact your local council's animal welfare officer (or the police on 101 for an emergency).</p>
+    </section>
+
+    <section class="card" aria-labelledby="how-h">
+      <h2 id="how-h">How to report something in the app</h2>
+      <ul>
+        <li><b>A meet-up:</b> open the meet-up and choose <b>Report</b>. Pick a reason and add a short note if you like.</li>
+        <li><b>A person:</b> on the meet-up, choose <b>Report</b> next to the organiser. You can also <b>Block</b> them: you will no longer see their meet-ups, and they will not see yours.</li>
+        <li><b>Anything else</b>, or if you are not signed in: use the form below, or email us at <a class="support-email" href="mailto:support@trialrun.example">support@trialrun.example</a>.</li>
+      </ul>
+      <p class="small">Reports are private. We never tell the person you reported who reported them.</p>
+    </section>
+
+    <section class="card" aria-labelledby="times-h">
+      <h2 id="times-h">How quickly we respond</h2>
+      <ul>
+        <li>We aim to read and act on every report <b>within 24 hours</b>, and reports that someone may be at risk (feeling unsafe, someone under 18, a home address) first.</li>
+        <li>If you gave us an email address, we will reply to tell you what happened, quoting your reference.</li>
+        <li>Other support emails: we aim to reply within 2 working days.</li>
+      </ul>
+      <p>What we can do: hide a meet-up, warn someone, suspend them from meet-ups for a while, or ban them from meet-ups. If you think we got a decision about you wrong, reply to our email or write to us at the address above, and someone who was not involved will look at it again.</p>
+      <p class="small">Trial Run is for adults (18 and over). Meet-ups are in public places, in daylight, and never at someone's home.</p>
+    </section>
+
+    <section id="closed" class="card" hidden aria-labelledby="closed-h">
+      <h2 id="closed-h">The form is not switched on yet</h2>
+      <p>Please email us at <a class="support-email" href="mailto:support@trialrun.example">support@trialrun.example</a> instead. Nothing you type on this page is sent anywhere.</p>
+    </section>
+
+    <section id="done" class="card ok" hidden tabindex="-1" aria-labelledby="done-h">
+      <h2 id="done-h">Thank you, we have your report</h2>
+      <p>Your reference is <b class="code" id="done-ref"></b>. Please quote it if you write to us about this.</p>
+      <p id="done-msg"></p>
+      <button class="btn ghost" type="button" id="again">Report something else</button>
+    </section>
+
+    <div id="summary" class="alert" hidden tabindex="-1" aria-labelledby="summary-h">
+      <h2 id="summary-h">There is a problem</h2>
+      <ul id="summary-list"></ul>
+    </div>
+    <div id="fail" class="alert" hidden role="alert"></div>
+
+    <noscript><div class="alert">The form needs JavaScript. Please email us at the address above instead.</div></noscript>
+
+    <form id="concern" class="card" hidden novalidate aria-labelledby="form-h">
+      <h2 id="form-h">Report a concern</h2>
+      <div class="field">
+        <label for="category">What is it about?</label>
+        <span class="err" id="category-err" hidden></span>
+        <select id="category" name="category" required aria-describedby="category-err">
+          <option value="">Choose one</option>
+          <option value="meetup">A meet-up</option>
+          <option value="person">A person</option>
+          <option value="safeguarding">Someone may be at risk (for example a child or a vulnerable adult)</option>
+          <option value="animal_welfare">A dog's welfare</option>
+          <option value="content">Something in the course or the app</option>
+          <option value="account">My account</option>
+          <option value="privacy">Privacy or my data</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="about">Which meet-up or person? (optional)</label>
+        <span class="hint" id="about-hint">For example the meet-up's title, date and area, or the organiser's first name.</span>
+        <input type="text" id="about" name="about" maxlength="200" aria-describedby="about-hint">
+      </div>
+      <div class="field">
+        <label for="details">What happened?</label>
+        <span class="hint" id="details-hint">Between 10 and 2,000 characters. Please do not include anyone's address or phone number unless it is needed to keep someone safe.</span>
+        <span class="err" id="details-err" hidden></span>
+        <textarea id="details" name="details" rows="6" maxlength="2000" required aria-describedby="details-hint details-err"></textarea>
+      </div>
+      <div class="field">
+        <label for="email">Your email address (optional)</label>
+        <span class="hint" id="email-hint">Only if you would like a reply. We use it for this report and nothing else.</span>
+        <span class="err" id="email-err" hidden></span>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" aria-describedby="email-hint email-err">
+      </div>
+      <div class="field" id="ts-field" hidden>
+        <span class="err" id="ts-err" hidden></span>
+        <div id="ts" class="ts" tabindex="-1" aria-label="Spam check"></div>
+      </div>
+      <p class="small">Read how we handle reports in our <a href="privacy.html">privacy notice</a>.</p>
+      <button class="btn" type="submit" id="submit">Send report</button>
+    </form>
+
+    <section class="card" aria-labelledby="more-h">
+      <h2 id="more-h">Other help</h2>
+      <ul>
+        <li><a href="delete-account.html">Delete your account</a></li>
+        <li><a href="verify.html">Check a certificate</a></li>
+        <li>Email: <a class="support-email" href="mailto:support@trialrun.example">support@trialrun.example</a></li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="delete-account.html">Delete your account</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/support.js"></script>
+</body>
+</html>

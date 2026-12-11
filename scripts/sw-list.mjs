@@ -3,7 +3,8 @@
      node scripts/sw-list.mjs          rewrite SHELL in www/sw.js, and bump CACHE when the list changed
      node scripts/sw-list.mjs --check  exit 1 if www/sw.js is out of date (run in CI)
    What goes in: the pages and their scripts, the styles, every app module (www/js/app), every content file
-   (www/content), brand.json, icons for the home screen, and the fonts. Media files never go in (see sw.js). */
+   (www/content), brand.json, icons for the home screen, and the fonts. Media files never go in (see sw.js), and neither
+   does the admin console (www/admin/, www/js/admin/), which sw.js never caches. */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -16,6 +17,7 @@ const SW = path.join(WWW, "sw.js");
 const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2",
   "config.js", "brand.json", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html",
+  "support.html", "js/support.js", "delete-account.html", "js/delete-account.js",
   "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "data/local-links.json", "data/partners.json"];
 
 /* Folders whose files all go in. */
