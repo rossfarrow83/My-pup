@@ -15,6 +15,7 @@ const DEFAULTS = {
   realtime: false,       // live household sync, instead of hand-over links
   insurer: false,        // hand the prepared buyer record to an insurer
   priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
+  meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

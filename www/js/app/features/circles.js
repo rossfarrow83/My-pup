@@ -1,5 +1,6 @@
-/* Puppy prep circles (meet-ups). Hidden unless accounts are switched on. */
+/* Puppy prep circles (meet-ups). Only with the meetups flag on (www/config.js); finding and joining also need accounts. */
 import { onContent } from "../core/content.js";
+import { flag } from "../core/flags.js";
 import { t } from "../core/i18n.js";
 import { onAfterRender, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -19,14 +20,19 @@ onContent("local", (c) => {
   for (const x of c.formats) FORMATS[x.id] = x.label;
   REASONS.push(...c.reasons.map((x) => [x.id, x.label]));
 });
+/* The meetups flag: off, the whole prep circles card (and its badge) is left out, so store builds can ship with accounts on
+   and meet-ups off (docs/moderation-policy.md). On, everything is exactly as before the flag existed. */
+export const meetupsOn = () => flag("meetups") === true;
 export let comm = { profile: undefined, list: null, listArea: "", loading: false, busy: false, msg: "", create: false, report: null };
 
 export function circlesHtml() {
+  if (!meetupsOn()) return "";
   return `<div class="card" id="circles"><h3>${t("circles.puppy_prep_circles")}</h3><p class="small">${t("circles.small_meet_ups_with_other")}</p>
     <div class="fmt" id="fmt-before"><h4>${FORMATS.before}</h4><p class="small">${t("circles.no_dogs_meet_in_a")}</p></div>
     <div class="fmt" id="fmt-walk"><h4>${FORMATS.walk}</h4><p class="small">${t("circles.only_for_puppies_whose_vet")}</p>
       <ul class="small rules-list"><li>${t("circles.lead_on_unless_you_are")}</li><li>${t("circles.read_the_dogs_lip_licking")}</li><li>${t("circles.ask_before_your_puppy_says")}</li><li>${t("circles.pick_up_after_your_dog")}</li><li>${t("circles.ask_before_giving_treats_to")}</li></ul></div>
     <details><summary>${t("circles.staying_safe")}</summary><ul class="small rules-list"><li>${t("circles.adults_only_18_or_over")}</li><li>${t("circles.public_places_only_never_meet")}</li><li>${t("circles.first_names_only_keep_phone")}</li><li>${t("circles.tell_someone_where_you_are")}</li><li>${t("circles.leave_if_you_feel_uneasy")}</li></ul></details>
+    <p class="small" id="circles-support"><a href="support.html">${t("circles.report_a_concern")}</a></p>
     ${cloudOn() ? meetupsHtml() : `<p class="note" id="circles-off">${t("circles.finding_and_joining_meet_ups")}</p>`}</div>`;
 }
 export const commMsg = () => `<p class="small" id="comm-msg" role="status" aria-live="polite">${esc(comm.msg)}</p>`;
@@ -79,7 +85,7 @@ export function reportHtml() {
 }
 /* Loads the profile and the area's meet-ups when the Local view shows them. */
 export function localWire() {
-  if (!cloudOn() || !TRCloud.user() || comm.loading) return;
+  if (!meetupsOn() || !cloudOn() || !TRCloud.user() || comm.loading) return;
   if (comm.profile === undefined) {
     comm.loading = true;
     TRCloud.getProfile().then((r) => { comm.loading = false; comm.profile = r.ok ? r.profile : null; if (!r.ok) comm.msg = r.error.message; if (S.view === "local") render(); });
@@ -146,7 +152,7 @@ export async function commDo(kind, id, att) {
       }
     }
   } finally { comm.busy = false; }
-  if (r && !r.ok) { comm.msg = r.error.message; if (r.error.code === "adult_required" || r.error.code === "name_required") comm.profile = null; }
+  if (r && !r.ok) { comm.msg = r.error.message; if (["adult_required", "name_required", "name_not_allowed"].includes(r.error.code)) comm.profile = null; }
   save();
   if (reload) { comm.listArea = ""; await loadMeetups(); }
   keep();

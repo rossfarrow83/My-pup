@@ -6,6 +6,7 @@ import { S } from "../core/state.js";
 import { esc, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
 import { certReady } from "./certificate.js";
+import { meetupsOn } from "./circles.js";
 import { TR_REPS } from "./games/sit.js";
 import { stopsDone } from "./road.js";
 import { skillLevel } from "./skills.js";
@@ -27,8 +28,8 @@ rule("remembered", () => S.revCleared > 0);
 rule("halfway", () => stopsDone() >= 5);
 rule("pplate", () => certReady());
 rule("localvet", () => !!S.local.vet);
-/* Only while meet-ups are switched on (accounts on). */
-rule("circle", () => cloudOn() && !!S.local.circle, () => cloudOn());
+/* Only while meet-ups are switched on (the meetups flag, and accounts on). */
+rule("circle", () => meetupsOn() && cloudOn() && !!S.local.circle, () => meetupsOn() && cloudOn());
 let BADGE_WORDS = [];
 onContent("badges", (c) => { BADGE_WORDS = c.items; });
 export const BADGES = [];

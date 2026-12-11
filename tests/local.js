@@ -17,6 +17,8 @@ const server = http.createServer((req, res) => {
 });
 const PORT = 5189, URL = `http://localhost:${PORT}/`;
 const LINKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'local-links.json'), 'utf8'));
+/* Meet-ups have their own flag (off by default, for the store builds); these tests run with it on. tests/admin.js checks it off. */
+const CONFIG_MEETUPS = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8').replace('meetups: false', 'meetups: true');
 const PARTNERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'partners.json'), 'utf8'));
 const expected = (id) => { const p = LINKS.places[id] || { sets: [], links: [] }; return p.sets.flatMap((s) => LINKS.sets[s]).concat(p.links); };
 /* A save that has finished the first run, so the app opens on the Road. */
@@ -97,6 +99,7 @@ const LINK_STUB = { version: 1, checked: '2026-12-10', how_checked: 'Test list.'
     await ctx.addInitScript(() => { window.__ev = []; let real; Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => window.__ev.push([n, p || {}]); } }); });
     if (signedIn) await ctx.addInitScript(() => { window.__signedIn = true; });
     if (preview) await ctx.addInitScript(() => { window.claude = {}; });
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG_MEETUPS }));
     if (stub) await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
     if (links) await ctx.route('**/data/local-links.json', (r) => (links === 'block' ? r.abort() : r.fulfill({ contentType: 'application/json', body: JSON.stringify(links) })));
     if (partners) await ctx.route('**/data/partners.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(partners) }));

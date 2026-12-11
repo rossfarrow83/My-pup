@@ -21,6 +21,11 @@ window.TR_CONFIG = {
   paymentsUrl: "",
   revenuecatIosKey: "",
   revenuecatAndroidKey: "",
+  // Published contact (Apple 1.2): shown on support.html and delete-account.html. A placeholder until the support inbox is live.
+  supportEmail: "support@trialrun.example",
+  // Optional: a Worker or Edge Function that checks the Cloudflare Turnstile token on support.html's "Report a concern" form
+  // and then saves the report. Turnstile shows on that form only when both this and turnstileSiteKey are set.
+  concernUrl: "",
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
@@ -33,6 +38,7 @@ window.TR_CONFIG = {
     locales: ["en"],
     realtime: false,
     insurer: false,
-    priceTest: false
+    priceTest: false,
+    meetups: false
   }
 };
