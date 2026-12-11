@@ -1,0 +1,22 @@
+/* The Insights tab (js/admin/insights.js): simple SVG charts in the page's own colours, so they follow light and
+   dark mode from css/brand.css. One series per chart (brand green on a soft track); every value has a text label and
+   a "Show as a table" view; text uses the text colours, never the bar colour. */
+.ifilters { align-items: flex-end; gap: 10px; }
+.ifilters .field { min-width: 150px; }
+.ichart { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ichart figcaption { font-weight: 700; }
+.ichart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ichart .ibar { fill: var(--green); }
+.ichart .itrack { fill: var(--green-soft); }
+.ichart .ibar-row:hover .ibar, .ichart g:hover > .ibar { fill: var(--ink); }
+.ichart .ilab { fill: var(--ink); font-size: 14px; }
+.ichart .ival { fill: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ichart .inote { fill: var(--muted); font-size: 12px; font-weight: 400; }
+.ichart .iaxis { stroke: var(--line); stroke-width: 1; }
+.itable summary { font-size: 13px; cursor: pointer; color: var(--muted); }
+.itable table { margin-top: 6px; }
+@media (forced-colors: active) {
+  .ichart .ibar { fill: CanvasText; }
+  .ichart .itrack { fill: Canvas; stroke: CanvasText; }
+  .ichart .ilab, .ichart .ival, .ichart .inote { fill: CanvasText; }
+}
