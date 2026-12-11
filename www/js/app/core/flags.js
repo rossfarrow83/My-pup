@@ -27,6 +27,7 @@ const DEFAULTS = {
   analytics: false,      // first-party usage statistics (Supabase analytics_ingest, 0014) for the pilot; still only with consent (docs/analytics.md)
   serverMarking: false,  // theory questions drawn and marked on the server (0017), so certificates need a server-marked pass; needs accounts (supabase/README.md)
   backers: false,        // Kickstarter rewards: redeem backer codes, founding-backer badge, credits, the backers' vote, supporters.html; needs accounts (0019, docs/backers.md)
+  pilot: false,          // closed pilot kit: "Send feedback" everywhere, pilot invite codes (#pilot=CODE) and the admin Pilot tab (docs/pilot.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

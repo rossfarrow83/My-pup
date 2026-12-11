@@ -70,6 +70,7 @@ window.TR_CONFIG = {
     liveHouseholds: false,
     analytics: false,
     serverMarking: false,
-    backers: false
+    backers: false,
+    pilot: false
   }
 };
