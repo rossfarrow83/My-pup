@@ -131,7 +131,7 @@ const CLOUD = (passes, covered) => `(function () {
     };
     const p = await mk();
     await p.goto(URL);
-    check(await p.evaluate(() => !TR.VIEWS.paywall && !TR.VIEWS.paid && !TR.payOn()), 'flag off: no paywall views are registered');
+    check(await p.evaluate(() => !TR.VIEWS.paywall && !TR.VIEWS.paid && !TR.payOn), 'flag off: no paywall views are registered (the payments modules are not even loaded)');
     check(!p.asked.some((u) => /access\.json|prices\.json|strings-payments\.json/.test(u)) && !p.W.calls.length, 'flag off: no payments content or wording is loaded and the Worker is never called', p.asked.filter((u) => /payments|prices|access/.test(u)));
     await openLesson(p, 4);
     check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 4), 'flag off: lesson 4 opens as before');

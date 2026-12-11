@@ -1,5 +1,6 @@
 /* Structure checks for the modular app (docs/ARCHITECTURE.md):
-   1. every module in www/js/app loads, and the app starts, with no console errors or warnings;
+   1. every module in www/js/app loads (the flag-gated ones only with their flag on), and the app starts, with no
+      console errors or warnings;
    2. every content item has a stable id and a review status (draft, in_review, approved), reviewer and reviewedAt;
    3. every wording key the code uses exists in content/en/strings.json, and every translation (content/<locale>)
       has every English key and item, with matching placeholders and the plural forms its language needs;
@@ -21,6 +22,10 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 const PORT = 5191, URL = `http://localhost:${PORT}/`;
+/* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js). */
+const LATER = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*import\("\.\/([^"]+)"\)\);$/gm)].map((m) => 'js/app/' + m[1]);
+const LATER_DEPS = ['js/app/features/review-plan.js'];   // imported only by a flag-gated module
+const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {
   /* ---------- 1. Modules load and the app starts cleanly ---------- */
@@ -44,9 +49,10 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
     /* The simulation (features/sim, features/simui) loads only when the sim2 flag is on (features/simui/load.js): checked
        in 1b. Its loader and the save migration (core/state.js uses it) always load. */
     const LAZY = (m) => /^js\/app\/features\/(sim|simui)\//.test(m) && !['js/app/features/simui/load.js', 'js/app/features/sim/migrate.js'].includes(m);
-    const missing = modules.filter((m) => !LAZY(m) && !loaded.has(m));
-    check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m)).length} modules)`, missing);
+    const missing = modules.filter((m) => !LAZY(m) && !GATED(m) && !loaded.has(m));
+    check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m) && !GATED(m)).length} modules; ${LATER.length} more only with their flags on)`, missing);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
+    check(LATER.length > 20 && modules.filter(GATED).every((m) => !loaded.has(m)), 'with their flags off (as shipped), no flag-gated module is fetched', modules.filter((m) => GATED(m) && loaded.has(m)));
     // visit every view, in two states, so every view function runs at least once
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
@@ -69,14 +75,40 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
     p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
     await p.goto(URL);
     check(await p.evaluate(() => window.TR && window.TR.ready === true && TR.simLoadedOk === true), 'sim2 on: the app starts with the simulation loaded');
-    const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !loaded.has(m));
-    check(missing.length === 0, `sim2 on: every module in www/js/app is loaded (${modules.length} modules)`, missing);
+    const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !GATED(m) && !loaded.has(m));
+    check(missing.length === 0, `sim2 on: every module in www/js/app but the flag-gated ones is loaded (${modules.length - modules.filter(GATED).length} modules)`, missing);
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
     await p.evaluate(() => { const S = TR.S; S.onboard.done = true; S.breed = TR.BREEDS[0].id; S.match.done = true; for (let n = 1; n <= 12; n++) S.learn.done[n] = true; S.test.mc.passed = S.test.hz.passed = S.test.rd.passed = true; S.road.trialDone = true; });
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
     check(logs.length === 0, `sim2 on: no console errors or warnings across ${views.length} views`, logs);
     await ctx.close();
+  }
+
+  /* ---------- 1c. Every flag on: the flag-gated modules load too (the kitten course's on a kitten page load), the app
+     starts and every view renders cleanly ---------- */
+  {
+    const all = {};
+    for (const m of CONFIG.slice(CONFIG.indexOf('flags: {')).matchAll(/^\s+(\w+): (true|false),?$/gm)) all[m[1]] = true;
+    const loaded = new Set();
+    for (const species of ['dog', 'cat']) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});` }));
+      if (species === 'cat') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, species: 'cat', speciesSet: true })); });
+      const p = await ctx.newPage(); require('./lib/ready')(p);
+      const logs = [];
+      p.on('pageerror', (e) => logs.push('PAGEERR ' + e.message));
+      p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Failed to load resource|ERR_|fonts/.test(m.text())) logs.push(m.type() + ': ' + m.text()); });
+      p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
+      await p.goto(URL);
+      check(await p.evaluate((sp) => window.TR && window.TR.ready === true && TR.speciesNow() === sp && TR.catMode === (sp === 'cat'), species), `every flag on (${Object.keys(all).length}), a ${species === 'cat' ? 'kitten' : 'puppy'}: the app starts`);
+      const views = await p.evaluate(() => Object.keys(TR.VIEWS));
+      for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
+      check(logs.length === 0, `every flag on, a ${species === 'cat' ? 'kitten' : 'puppy'}: no console errors or warnings across ${views.length} views`, logs);
+      await ctx.close();
+    }
+    const gated = walk(APP, /\.js$/).map(rel).filter(GATED);
+    check(gated.every((m) => loaded.has(m)), `every flag on: all ${gated.length} flag-gated modules are loaded`, gated.filter((m) => !loaded.has(m)));
   }
 
   /* ---------- 2. Content items: id and review status ---------- */

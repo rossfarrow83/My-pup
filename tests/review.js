@@ -43,7 +43,8 @@ const showCard = (p, n, c) => p.evaluate(([n, c]) => { const S = TR.S; S.onboard
   {
     const { ctx, p, logs } = await open(b, { reviewMode: false });
     await p.goto(URL + '?review=1#learn'); await learnList(p);
-    check(await p.evaluate(() => TR.reviewModeOn === false && !document.querySelector('.rv-banner, .rv, .rv-filter')), 'with the reviewMode flag off, ?review=1 shows nothing');
+    check(await p.evaluate(() => !TR.reviewModeOn && !document.querySelector('.rv-banner, .rv, .rv-filter')), 'with the reviewMode flag off, ?review=1 shows nothing');
+    check(await p.evaluate(() => !('reviewUnits' in TR) && !performance.getEntriesByType('resource').some((e) => /review-mode\.js|review-plan\.js|strings-review\.json/.test(e.name))), 'with the flag and launch mode off, the review modules and their wording are not even fetched');
     check(logs.length === 0, 'flag off: no console errors', logs);
     await ctx.close();
   }
@@ -152,7 +153,7 @@ const showCard = (p, n, c) => p.evaluate(([n, c]) => { const S = TR.S; S.onboard
   {
     const { ctx, p, logs } = await open(b, { launchMode: false });
     await p.goto(URL); await showCard(p, 6, 2);
-    check(await p.evaluate(() => TR.launchModeOn === false && TR.launchHidden.length === 0) && /Call your vet straight away/.test(await p.locator('#dcard').innerText()), 'with launch mode off, draft content is shown as before');
+    check(await p.evaluate(() => !TR.launchModeOn && !(TR.launchHidden && TR.launchHidden.length)) && /Call your vet straight away/.test(await p.locator('#dcard').innerText()), 'with launch mode off, draft content is shown as before');
     check(logs.length === 0, 'launch mode off: no console errors', logs);
     await ctx.close();
   }

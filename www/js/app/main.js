@@ -1,9 +1,12 @@
 /* Entry point: loads every module, wires the shared event listeners and starts the app.
    A new feature is one more import line below (in its own slot, so parallel branches do not touch the same
-   lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md. */
+   lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md.
+   A feature behind a flag that is off by default is a later(...) line instead, so it is only fetched when switched on
+   (core/lazy.js, and "Lazy loading" in docs/ARCHITECTURE.md). */
 import { loadContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
+import { later, loadLater } from "./core/lazy.js";
 import { VIEWS, runHooks, runLinkRoute } from "./core/registry.js";
 import { go, render } from "./core/router.js";
 import { S, initState, loadSaved, migrate, setS } from "./core/state.js";
@@ -16,6 +19,9 @@ import { liveResume } from "./features/trial/live.js";
 /* Every module, loaded in this order, and collected in M for the window.TR debug namespace (core/debug.js).
    One line per module: a new feature adds one line in the slots further down. */
 const M = {};
+/* When a flag-gated module is wanted (later(when, ...); flags are read once, at start-up). */
+const on = (name) => () => flags.flag(name) === true;
+const cfg = window.TR_CONFIG || {};
 
 import * as brand from "./core/brand.js"; M.brand = brand;
 import * as content from "./core/content.js"; M.content = content;
@@ -81,50 +87,55 @@ import * as trialView from "./features/trial/view.js"; M.trialView = trialView;
    lines. Keep a blank line either side of each group. See docs/ARCHITECTURE.md, "Parallel work". */
 
 /* payments */
-import * as paymentsAccess from "./features/payments/access.js"; M.paymentsAccess = paymentsAccess;
-import * as paymentsEntitlements from "./features/payments/entitlements.js"; M.paymentsEntitlements = paymentsEntitlements;
-import * as paymentsPrices from "./features/payments/prices.js"; M.paymentsPrices = paymentsPrices;
-import * as paymentsStore from "./features/payments/store.js"; M.paymentsStore = paymentsStore;
-import * as paymentsWeb from "./features/payments/web.js"; M.paymentsWeb = paymentsWeb;
-import * as paymentsPaywall from "./features/payments/paywall.js"; M.paymentsPaywall = paymentsPaywall;
+later(on("payments"), "paymentsAccess", () => import("./features/payments/access.js"));
+later(on("payments"), "paymentsEntitlements", () => import("./features/payments/entitlements.js"));
+later(on("payments"), "paymentsPrices", () => import("./features/payments/prices.js"));
+later(on("payments"), "paymentsStore", () => import("./features/payments/store.js"));
+later(on("payments"), "paymentsWeb", () => import("./features/payments/web.js"));
+later(on("payments"), "paymentsPaywall", () => import("./features/payments/paywall.js"));
 
-/* partner portal */
-import * as partnersInvite from "./features/partners/invite.js"; M.partnersInvite = partnersInvite;
-import * as partnersProgress from "./features/partners/progress.js"; M.partnersProgress = partnersProgress;
+/* partner portal: with the flag off, still for someone who joined a group (their Me card lets them stop sharing),
+   which only accounts or this browser's saved progress can show */
+const partnerJoined = () => [window.claude && window.claude.hot && window.claude.hot.data, loadSaved()].some((d) => !!(d && d.partner && d.partner.joined));
+const partners = () => flags.flag("partnerPortal") === true || cloudOn() || partnerJoined();
+later(partners, "partnersInvite", () => import("./features/partners/invite.js"));
+later(partners, "partnersProgress", () => import("./features/partners/progress.js"));
 
-/* content review */
-import * as reviewMode from "./features/review-mode.js"; M.reviewMode = reviewMode;
+/* content review: review mode (flag), or launch mode's placeholders (config.js launchMode) */
+later(() => flags.flag("reviewMode") === true || cfg.launchMode === true, "reviewMode", () => import("./features/review-mode.js"));
 
 /* locales (German, Welsh) */
 
 /* cats */
 import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;
 import * as catsDrawing from "./features/cats/drawing.js"; M.catsDrawing = catsDrawing;
-import * as catsTrial from "./features/cats/trial.js"; M.catsTrial = catsTrial;
-import * as catsRoom from "./features/cats/room.js"; M.catsRoom = catsRoom;
-import * as catsGames from "./features/cats/games.js"; M.catsGames = catsGames;
-import * as catsCert from "./features/cats/cert.js"; M.catsCert = catsCert;
-import * as catsReminders from "./features/cats/reminders.js"; M.catsReminders = catsReminders;
+/* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides) */
+later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"));
+later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"));
+later(() => catsSpecies.catMode, "catsGames", () => import("./features/cats/games.js"));
+later(() => catsSpecies.catMode, "catsCert", () => import("./features/cats/cert.js"));
+later(() => catsSpecies.catMode, "catsReminders", () => import("./features/cats/reminders.js"));
 
-/* realtime households */
+/* realtime households (sync.js always loads: the simulation uses it) */
 import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;
-import * as livePush from "./features/live/push.js"; M.livePush = livePush;
-import * as livePanel from "./features/live/panel.js"; M.livePanel = livePanel;
+later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"));
+later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"));
 
 /* moderation and admin */
 
-/* analytics (usage statistics with consent; docs/analytics.md) */
-import * as analyticsCatalogue from "./features/analytics/catalogue.js"; M.analyticsCatalogue = analyticsCatalogue;
-import * as analytics from "./features/analytics/index.js"; M.analytics = analytics;
+/* analytics (usage statistics with consent; docs/analytics.md): the flag, or PostHog's key in config.js */
+const analyticsOn = () => flags.flag("analytics") === true || !!cfg.posthogKey;
+later(analyticsOn, "analyticsCatalogue", () => import("./features/analytics/catalogue.js"));
+later(analyticsOn, "analytics", () => import("./features/analytics/index.js"));
 
 /* insurer hand-off */
-import * as insurer from "./features/insurer.js"; M.insurer = insurer;
+later(on("insurer"), "insurer", () => import("./features/insurer.js"));
 
 /* realistic simulation (sim2): loaded only with the flag on for a puppy (features/simui/load.js, then simui/all.js) */
 import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 
 /* emails */
-import * as emails from "./features/emails.js"; M.emails = emails;
+later(on("emails"), "emails", () => import("./features/emails.js"));
 
 /* accessibility */
 import * as a11y from "./features/a11y.js"; M.a11y = a11y;
@@ -132,18 +143,19 @@ import * as a11y from "./features/a11y.js"; M.a11y = a11y;
 /* server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql) */
 import * as testMarking from "./features/test/marking.js"; M.testMarking = testMarking;
 
-/* store readiness */
-import * as storeAi from "./features/store/ai.js"; M.storeAi = storeAi;
-import * as storeReview from "./features/store/review.js"; M.storeReview = storeReview;
-import * as storeNative from "./features/store/native.js"; M.storeNative = storeNative;
-import * as storeLinks from "./features/store/links.js"; M.storeLinks = storeLinks;
+/* store readiness (native.js also in every native app build: Android reminders are always inexact) */
+const nativeApp = () => { try { const C = window.Capacitor; return !!(C && typeof C.isNativePlatform === "function" && C.isNativePlatform()); } catch (e) { return false; } };
+later(on("aiConsent"), "storeAi", () => import("./features/store/ai.js"));
+later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.js"));
+later(() => flags.flag("nativeShare") === true || nativeApp(), "storeNative", () => import("./features/store/native.js"));
+later(on("appLinks"), "storeLinks", () => import("./features/store/links.js"));
 
 /* backer rewards (Kickstarter; docs/backers.md) */
-import * as backers from "./features/backers.js"; M.backers = backers;
+later(on("backers"), "backers", () => import("./features/backers.js"));
 /* pilot kit (feedback, pilot invite codes; docs/pilot.md) */
-import * as pilotStore from "./features/pilot/store.js"; M.pilotStore = pilotStore;
-import * as pilotFeedback from "./features/pilot/feedback.js"; M.pilotFeedback = pilotFeedback;
-import * as pilotCohort from "./features/pilot/cohort.js"; M.pilotCohort = pilotCohort;
+later(on("pilot"), "pilotStore", () => import("./features/pilot/store.js"));
+later(on("pilot"), "pilotFeedback", () => import("./features/pilot/feedback.js"));
+later(on("pilot"), "pilotCohort", () => import("./features/pilot/cohort.js"));
 /* privacy: download my data; names kept out of error reports (docs/security-review.md) */
 import * as privacy from "./features/privacy.js"; M.privacy = privacy;
 
@@ -211,4 +223,6 @@ function loadFailed(err) {
 }
 
 installPwa();
-Promise.all([loadContent(), simuiLoad.simLoaded]).then(boot, loadFailed);
+/* The flag-gated modules that are switched on run first (core/lazy.js): they ask for content and wording as they load.
+   Then the content, and the simulation (which waits for them too). */
+Promise.all([loadLater(M).then(() => loadContent()), simuiLoad.simLoaded]).then(boot, loadFailed);
