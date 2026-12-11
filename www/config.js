@@ -39,6 +39,9 @@ window.TR_CONFIG = {
   reviewUrl: "",
   waitlistUrl: "",
   appLinkHosts: [],
+  // Live households (only used when flags.liveHouseholds is on): the VAPID public key for Web Push reminders (worker/push).
+  // It is public by design; the private key is a secret in the push Worker. Empty: browsers get no server reminders.
+  vapidPublicKey: "",
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
@@ -59,5 +62,6 @@ window.TR_CONFIG = {
     nativeShare: false,
     appLinks: false,
     reviewerDemo: false
+    liveHouseholds: false
   }
 };
