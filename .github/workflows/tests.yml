@@ -43,7 +43,7 @@ jobs:
         run: node tests/structure.js
       - name: Click-through test of the app (the simulation's quick trial; the hour-by-hour trial with sim2 off)
         run: node tests/smoke.js
-      - name: Waitlist, privacy, terms, certificate check and Kickstarter (back.html) pages
+      - name: Waitlist, privacy, terms, certificate check, Kickstarter (back.html) and supporters pages
         run: node tests/pages.js
       - name: Account features with a stand-in service
         run: node tests/account.js
@@ -89,6 +89,8 @@ jobs:
         run: node --test tests/live-cloud.test.js
       - name: Usage statistics (consent, event catalogue, no personal data in payloads, admin Insights tab; stand-in PostHog and Supabase)
         run: node tests/analytics.js
+      - name: Kickstarter backer rewards (flag off and on; backer CSV import and codes in the console, redeem, badge, credits, supporters.html, vote; stand-in Supabase)
+        run: node tests/backers.js
       - name: Security (hostile hand-over links and live snapshots, Content-Security-Policy)
         run: node tests/security.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
