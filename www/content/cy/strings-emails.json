@@ -1,0 +1,19 @@
+{
+  "emails.me_title": "Negeseuon e-bost",
+  "emails.me_lede": "Mae negeseuon e-bost am bethau rydych chi’n eu gwneud, fel eich tystysgrif, bob amser yn dod. Dewiswch y gweddill:",
+  "emails.loading": "Yn llwytho eich dewisiadau e-bost…",
+  "emails.failed": "Doedden ni ddim yn gallu llwytho eich dewisiadau e-bost ar hyn o bryd. Rhowch gynnig arall arni yn nes ymlaen.",
+  "emails.never_note": "Fe wnaethoch chi ofyn i ni beidio ag anfon e-bost atoch chi o gwbl. Trowch rywbeth ymlaen i ddechrau eto.",
+  "emails.reminders": "Nodiadau atgoffa: hyd at dri e-bost byr os bydda i’n stopio hanner ffordd drwy’r cwrs",
+  "emails.marketing_wording": "Ydw, anfonwch negeseuon e-bost achlysurol ataf gyda newyddion, awgrymiadau a chynigion gan Trial Run. Gallaf ddad-danysgrifio unrhyw bryd.",
+  "emails.saving": "Yn cadw…",
+  "emails.saved": "Wedi cadw.",
+  "emails.save_failed": "Doedden ni ddim yn gallu cadw hynny ar hyn o bryd. Wnaeth dim byd newid. Rhowch gynnig arall arni yn nes ymlaen.",
+  "emails.invite_label": "Neu anfonwch y ddolen atyn nhw drwy e-bost",
+  "emails.invite_button": "Anfon y gwahoddiad drwy e-bost",
+  "emails.invite_note": "Dim ond i anfon yr un gwahoddiad hwn rydyn ni’n defnyddio’r cyfeiriad hwn, yna rydyn ni’n ei ddileu.",
+  "emails.invite_bad_email": "Dydy’r cyfeiriad e-bost hwnnw ddim yn edrych yn iawn.",
+  "emails.invite_sending": "Yn anfon…",
+  "emails.invite_sent": "Wedi gorffen. Mae’r gwahoddiad ar ei ffordd.",
+  "emails.invite_failed": "Doedden ni ddim yn gallu anfon y gwahoddiad ar hyn o bryd. Gallwch chi gopïo’r ddolen uchod o hyd."
+}

@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "A receipt for a Learner or Household pass. Off by default (PASS_RECEIPTS in worker/email/wrangler.toml): Stripe, Apple and Google already send receipts. Switch it on only if the payments set-up stops using Stripe's.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich derbynneb: {pass}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Talu unwaith, dim tanysgrifiad.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Diolch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Diolch am brynu’r {pass}. Taliad untro yw hwn: does dim tanysgrifiad a dim byd arall i’w dalu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Swm: {amount}. Dyddiad: {date}. Cyfeirnod: {ref}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor {brand}",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Cadwch yr e-bost hwn fel eich derbynneb. Os oes gennych chi gwestiwn am eich taliad, atebwch yr e-bost hwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

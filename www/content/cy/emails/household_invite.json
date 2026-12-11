@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once per invite and address, when a household owner types someone's email in the app. The address is deleted once the email is sent. {inviteUrl} is the #invite= link.",
+  "category": "invite",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Gwahoddiad gan {inviter} i ymuno ag aelwyd ar {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Rhannwch gi bach ymarfer cyn i’r un go iawn gyrraedd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ymuno â’r aelwyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {inviter} yn paratoi am gi bach gyda {brand} a hoffai i chi rannu’r ci bach ymarfer: pwy sy’n mynd â’r ci i’r tŷ bach yn y nos, pwy sy’n mynd ag ef am dro.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Ymuno â’r aelwyd",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dim ond unwaith mae’r ddolen yn gweithio, ac mae’n dod i ben ymhen 7 diwrnod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Teipiodd {inviter} eich cyfeiriad e-bost yn yr ap. Os nad oeddech chi’n disgwyl hyn, gallwch ei anwybyddu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

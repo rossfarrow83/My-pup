@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Second reminder: 5 to 11 days without progress, only if the first was sent.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Paratoi am gi bach, pum munud ar y tro",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae un wers neu un arhosfan ar y Ffordd yn ddigon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ychydig ac yn aml sy’n gweithio orau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae’r rhan fwyaf o bobl yn gweld y cwrs yn haws mewn pyliau byr: un wers, neu un arhosfan ar y Ffordd, ar y tro. Gallwch stopio a dechrau pryd bynnag y mynnwch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y Ffordd",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Dyma’r ail o hyd at dri nodyn atgoffa.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

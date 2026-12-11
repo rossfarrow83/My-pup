@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Third and last reminder: 12 to 18 days without progress, only if the second was sent.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ein nodyn atgoffa olaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd yn aros wedi’i gadw ar gyfer pryd bynnag y byddwch chi ei eisiau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dewch yn ôl pryd bynnag sy’n gyfleus i chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Dyma’r nodyn atgoffa olaf y byddwn ni’n ei anfon. Mae eich cynnydd yn aros wedi’i gadw, felly gallwch chi ddod yn ôl pryd bynnag sy’n gyfleus i chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Ac os ydych chi wedi penderfynu nad nawr yw’r amser iawn i gael ci, mae hynny’n ganlyniad da hefyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Fyddwn ni ddim yn anfon rhagor o nodiadau atgoffa.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

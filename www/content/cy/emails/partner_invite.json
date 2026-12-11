@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, only when a verified partner organisation typed the person's email and ticked that they agreed to give it (partner portal). {inviteUrl} is the #partner= link.",
+  "category": "invite",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {org} wedi eich gwahodd i {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Cwrs byr i bobl sydd ar fin cael ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydych chi wedi cael gwahoddiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {org} wedi eich gwahodd i {brand}, cwrs byr i bobl sydd ar fin cael ci: gofalu am gi bach ymarfer, gwneud deuddeg gwers fer a phasio prawf tair rhan.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Fydd {org} ddim yn gweld sut rydych chi’n dod ymlaen oni bai eich bod yn dewis rhannu hynny.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Derbyn y gwahoddiad",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Rhoddodd {org} eich cyfeiriad e-bost i ni gyda’ch cytundeb. Os nad oeddech chi’n disgwyl hyn, gallwch ei anwybyddu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

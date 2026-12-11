@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "First of up to three reminders for someone who started and then stopped: 2 to 4 days after their progress last changed. Stops when they pass, turn reminders off or unsubscribe.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ewch ymlaen o’r fan lle gwnaethoch chi stopio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd wedi’i gadw. Mae’r cam nesaf yn fyr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae eich cam nesaf yn aros amdanoch chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Rydych chi wedi gwneud dechrau da ar {brand}. Mae popeth wedi’i gadw, ac mae’r cam nesaf yn cymryd tua phum munud.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Dyma’r cyntaf o hyd at dri nodyn atgoffa.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

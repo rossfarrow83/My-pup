@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once when someone gets a check code for their certificate (TRCloud.issueCertificate). {checkUrl} is the public check page for the code.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich tystysgrif {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Eich cod gwirio yw {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Llongyfarchiadau ar basio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich plât D bellach yn blât P. Eich cod gwirio yw {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Gall bridiwr neu ganolfan achub wirio’r cod ar ein tudalen gwirio tystysgrifau. Dim ond eich llythyren gyntaf, ble rydych chi’n byw, y dyddiad ac a yw’n ddilys maen nhw’n ei weld.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y dudalen wirio",
+      "url": "{checkUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Mae’r dystysgrif yn cofnodi’r hyn y gwnaethoch chi ei ddysgu a’i ymarfer yn {brand}. Nid yw’n drwydded nac yn gymhwyster swyddogol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

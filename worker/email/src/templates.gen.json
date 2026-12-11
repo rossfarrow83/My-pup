@@ -38,6 +38,620 @@
   }
  },
  "locales": {
+  "cy": {
+   "auth_confirm_signup": {
+    "category": "auth",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Cadarnhewch eich e-bost ar gyfer {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tapiwch i gadarnhau, neu teipiwch y cod yn yr ap."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Cadarnhewch eich e-bost"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tapiwch y botwm i gadarnhau eich cyfeiriad e-bost a mewngofnodi i {brand}."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Cadarnhau a mewngofnodi",
+      "url": "{link}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Yn defnyddio’r ap? Teipiwch y cod hwn yn lle hynny: {code}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi ofynnodd am hyn, gallwch ei anwybyddu: does dim cyfrif yn cael ei agor oni bai eich bod yn cadarnhau."
+     }
+    ]
+   },
+   "auth_magic_link": {
+    "category": "auth",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich dolen mewngofnodi {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tapiwch i fewngofnodi, neu teipiwch y cod yn yr ap."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mewngofnodi i {brand}"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tapiwch y botwm i fewngofnodi ar y ddyfais hon."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Mewngofnodi",
+      "url": "{link}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Yn defnyddio’r ap? Teipiwch y cod hwn yn lle hynny: {code}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Dim ond unwaith mae’r ddolen a’r cod yn gweithio, ac maen nhw’n dod i ben ar ôl awr. Os nad chi ofynnodd am gael mewngofnodi, gallwch anwybyddu’r e-bost hwn."
+     }
+    ]
+   },
+   "certificate": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich tystysgrif {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Eich cod gwirio yw {code}."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Llongyfarchiadau ar basio"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich plât D bellach yn blât P. Eich cod gwirio yw {code}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Gall bridiwr neu ganolfan achub wirio’r cod ar ein tudalen gwirio tystysgrifau. Dim ond eich llythyren gyntaf, ble rydych chi’n byw, y dyddiad ac a yw’n ddilys maen nhw’n ei weld."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y dudalen wirio",
+      "url": "{checkUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Mae’r dystysgrif yn cofnodi’r hyn y gwnaethoch chi ei ddysgu a’i ymarfer yn {brand}. Nid yw’n drwydded nac yn gymhwyster swyddogol."
+     }
+    ]
+   },
+   "household_invite": {
+    "category": "invite",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Gwahoddiad gan {inviter} i ymuno ag aelwyd ar {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Rhannwch gi bach ymarfer cyn i’r un go iawn gyrraedd."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ymuno â’r aelwyd"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {inviter} yn paratoi am gi bach gyda {brand} a hoffai i chi rannu’r ci bach ymarfer: pwy sy’n mynd â’r ci i’r tŷ bach yn y nos, pwy sy’n mynd ag ef am dro."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Ymuno â’r aelwyd",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dim ond unwaith mae’r ddolen yn gweithio, ac mae’n dod i ben ymhen 7 diwrnod."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Teipiodd {inviter} eich cyfeiriad e-bost yn yr ap. Os nad oeddech chi’n disgwyl hyn, gallwch ei anwybyddu."
+     }
+    ]
+   },
+   "layout": {
+    "category": null,
+    "items": [
+     {
+      "id": "greeting_fallback",
+      "kind": "text",
+      "text": "Helo,"
+     },
+     {
+      "id": "puppy_fallback",
+      "kind": "text",
+      "text": "eich ci bach"
+     },
+     {
+      "id": "inviter_fallback",
+      "kind": "text",
+      "text": "Rhywun rydych chi’n ei adnabod"
+     },
+     {
+      "id": "org_fallback",
+      "kind": "text",
+      "text": "Sefydliad rydych chi’n ei adnabod"
+     },
+     {
+      "id": "button_fallback",
+      "kind": "text",
+      "text": "Os nad yw’r botwm yn gweithio, copïwch y ddolen hon i’ch porwr:"
+     },
+     {
+      "id": "footer_service",
+      "kind": "text",
+      "text": "E-bost gwasanaeth yw hwn am eich cyfrif {brand} neu eich cofrestriad. Rydyn ni’n anfon y rhain hyd yn oed os ydych chi wedi diffodd negeseuon e-bost eraill."
+     },
+     {
+      "id": "footer_reminders",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi dechrau cwrs {brand}. Mae nodiadau atgoffa’n ddewisol: gallwch eu diffodd unrhyw bryd."
+     },
+     {
+      "id": "footer_marketing",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i gael newyddion ac awgrymiadau gan {brand}. Gallwch ddad-danysgrifio unrhyw bryd."
+     },
+     {
+      "id": "footer_invite",
+      "kind": "text",
+      "text": "Gofynnodd rhywun i ni anfon yr un e-bost hwn atoch chi. Dydyn ni ddim wedi eich ychwanegu at unrhyw restr bostio."
+     },
+     {
+      "id": "unsubscribe_reminders",
+      "kind": "text",
+      "text": "Diffodd nodiadau atgoffa"
+     },
+     {
+      "id": "unsubscribe_marketing",
+      "kind": "text",
+      "text": "Dad-danysgrifio"
+     },
+     {
+      "id": "unsubscribe_invite",
+      "kind": "text",
+      "text": "Peidiwch byth ag e-bostio fi eto"
+     },
+     {
+      "id": "preferences",
+      "kind": "text",
+      "text": "Dewisiadau e-bost"
+     },
+     {
+      "id": "sender",
+      "kind": "text",
+      "text": "Mae {brand} yn cael ei redeg gan {company}, {address}."
+     },
+     {
+      "id": "privacy",
+      "kind": "text",
+      "text": "Hysbysiad preifatrwydd"
+     }
+    ]
+   },
+   "partner_invite": {
+    "category": "invite",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {org} wedi eich gwahodd i {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Cwrs byr i bobl sydd ar fin cael ci."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydych chi wedi cael gwahoddiad"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {org} wedi eich gwahodd i {brand}, cwrs byr i bobl sydd ar fin cael ci: gofalu am gi bach ymarfer, gwneud deuddeg gwers fer a phasio prawf tair rhan."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Fydd {org} ddim yn gweld sut rydych chi’n dod ymlaen oni bai eich bod yn dewis rhannu hynny."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Derbyn y gwahoddiad",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Rhoddodd {org} eich cyfeiriad e-bost i ni gyda’ch cytundeb. Os nad oeddech chi’n disgwyl hyn, gallwch ei anwybyddu."
+     }
+    ]
+   },
+   "pass_receipt": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich derbynneb: {pass}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Talu unwaith, dim tanysgrifiad."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Diolch"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Diolch am brynu’r {pass}. Taliad untro yw hwn: does dim tanysgrifiad a dim byd arall i’w dalu."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Swm: {amount}. Dyddiad: {date}. Cyfeirnod: {ref}."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor {brand}",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Cadwch yr e-bost hwn fel eich derbynneb. Os oes gennych chi gwestiwn am eich taliad, atebwch yr e-bost hwn."
+     }
+    ]
+   },
+   "reengage": {
+    "category": "marketing",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {puppy} yn gweld eich colli chi"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich ci bach ymarfer yn union lle gwnaethoch chi ei adael."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae {puppy} yn gweld eich colli chi"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {puppy} wedi bod yn aros ar y Ffordd ers eich ymweliad diwethaf. Ci bach ymarfer yw e, felly mae’n hollol iawn, ond byddai wrth ei fodd yn mynd am dro arall."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae eich cynnydd wedi’i gadw ar gyfer pryd bynnag y byddwch chi’n barod."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Ymweld â {puppy}",
+      "url": "{siteUrl}"
+     }
+    ]
+   },
+   "stalled_1": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ewch ymlaen o’r fan lle gwnaethoch chi stopio"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd wedi’i gadw. Mae’r cam nesaf yn fyr."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae eich cam nesaf yn aros amdanoch chi"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Rydych chi wedi gwneud dechrau da ar {brand}. Mae popeth wedi’i gadw, ac mae’r cam nesaf yn cymryd tua phum munud."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Dyma’r cyntaf o hyd at dri nodyn atgoffa."
+     }
+    ]
+   },
+   "stalled_2": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Paratoi am gi bach, pum munud ar y tro"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae un wers neu un arhosfan ar y Ffordd yn ddigon."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ychydig ac yn aml sy’n gweithio orau"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae’r rhan fwyaf o bobl yn gweld y cwrs yn haws mewn pyliau byr: un wers, neu un arhosfan ar y Ffordd, ar y tro. Gallwch stopio a dechrau pryd bynnag y mynnwch."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y Ffordd",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Dyma’r ail o hyd at dri nodyn atgoffa."
+     }
+    ]
+   },
+   "stalled_3": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ein nodyn atgoffa olaf"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd yn aros wedi’i gadw ar gyfer pryd bynnag y byddwch chi ei eisiau."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dewch yn ôl pryd bynnag sy’n gyfleus i chi"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Dyma’r nodyn atgoffa olaf y byddwn ni’n ei anfon. Mae eich cynnydd yn aros wedi’i gadw, felly gallwch chi ddod yn ôl pryd bynnag sy’n gyfleus i chi."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Ac os ydych chi wedi penderfynu nad nawr yw’r amser iawn i gael ci, mae hynny’n ganlyniad da hefyd."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fyddwn ni ddim yn anfon rhagor o nodiadau atgoffa."
+     }
+    ]
+   },
+   "waitlist_confirm": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Cadarnhewch eich lle ar restr aros {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Un tap i gadarnhau. Os nad chi oedd hyn, anwybyddwch yr e-bost hwn."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Cadarnhewch eich e-bost"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Diolch am ymuno â rhestr aros {brand}. Cadarnhewch mai dyma eich cyfeiriad e-bost."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Cadarnhau fy e-bost",
+      "url": "{confirmUrl}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae’r ddolen yn gweithio am 7 diwrnod. Nes i chi gadarnhau, fyddwn ni ddim yn anfon e-bost atoch chi eto."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi wnaeth ymuno, gallwch anwybyddu’r e-bost hwn: does dim yn digwydd oni bai eich bod yn pwyso’r botwm."
+     }
+    ]
+   },
+   "welcome": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae eich cyfrif {brand} yn barod"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd bellach yn cael ei gadw yn eich cyfrif."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Croeso i {brand}"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich cyfrif wedi’i sefydlu. Mae eich ci bach, eich gwersi a’ch cynnydd yn y prawf bellach yn cael eu cadw ynddo, felly gallwch chi barhau ar ffôn neu gyfrifiadur arall."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Pryd bynnag y byddwch chi’n barod, mae’r Ffordd yn dangos eich cam nesaf."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor {brand}",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "text",
+      "text": "Mewngofnodwch gyda’r cyfeiriad e-bost hwn bob tro. Rydyn ni’n anfon dolen mewngofnodi newydd atoch chi pryd bynnag y byddwch chi’n gofyn, a dydyn ni byth yn gofyn am gyfrinair."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi greodd y cyfrif hwn, atebwch yr e-bost hwn a byddwn ni’n ei ddileu."
+     }
+    ]
+   }
+  },
   "en": {
    "auth_confirm_signup": {
     "category": "auth",

@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Double opt-in for the waitlist: sent once a day at most per address after someone joins at join.html. Nothing else is sent to a waitlist address until it is confirmed. {confirmUrl} opens join.html?confirm=TOKEN.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Cadarnhewch eich lle ar restr aros {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Un tap i gadarnhau. Os nad chi oedd hyn, anwybyddwch yr e-bost hwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Cadarnhewch eich e-bost",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Diolch am ymuno â rhestr aros {brand}. Cadarnhewch mai dyma eich cyfeiriad e-bost.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Cadarnhau fy e-bost",
+      "url": "{confirmUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae’r ddolen yn gweithio am 7 diwrnod. Nes i chi gadarnhau, fyddwn ni ddim yn anfon e-bost atoch chi eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi wnaeth ymuno, gallwch anwybyddu’r e-bost hwn: does dim yn digwydd oni bai eich bod yn pwyso’r botwm.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, the first time someone signs in to an account (js/cloud.js asks for it). Service only: no offers.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae eich cyfrif {brand} yn barod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich cynnydd bellach yn cael ei gadw yn eich cyfrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Croeso i {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich cyfrif wedi’i sefydlu. Mae eich ci bach, eich gwersi a’ch cynnydd yn y prawf bellach yn cael eu cadw ynddo, felly gallwch chi barhau ar ffôn neu gyfrifiadur arall.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Pryd bynnag y byddwch chi’n barod, mae’r Ffordd yn dangos eich cam nesaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor {brand}",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "text",
+      "text": "Mewngofnodwch gyda’r cyfeiriad e-bost hwn bob tro. Rydyn ni’n anfon dolen mewngofnodi newydd atoch chi pryd bynnag y byddwch chi’n gofyn, a dydyn ni byth yn gofyn am gyfrinair.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi greodd y cyfrif hwn, atebwch yr e-bost hwn a byddwn ni’n ei ddileu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

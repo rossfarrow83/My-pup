@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Supabase's Confirm signup email (the first sign-in with a new address). Pasted into Supabase like auth_magic_link.",
+  "category": "auth",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Cadarnhewch eich e-bost ar gyfer {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tapiwch i gadarnhau, neu teipiwch y cod yn yr ap.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Cadarnhewch eich e-bost",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tapiwch y botwm i gadarnhau eich cyfeiriad e-bost a mewngofnodi i {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Cadarnhau a mewngofnodi",
+      "url": "{link}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Yn defnyddio’r ap? Teipiwch y cod hwn yn lle hynny: {code}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad chi ofynnodd am hyn, gallwch ei anwybyddu: does dim cyfrif yn cael ei agor oni bai eich bod yn cadarnhau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

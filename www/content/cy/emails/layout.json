@@ -1,0 +1,127 @@
+{
+  "type": "email-layout",
+  "version": 1,
+  "about": "Wording shared by every email: greetings and fallbacks, the footer for each kind of email, and the unsubscribe and preferences links. Rendered by worker/email (src/render.ts) around each template. {company} and {address} come from the Worker's settings (COMPANY_NAME, COMPANY_ADDRESS).",
+  "items": [
+    {
+      "id": "greeting_fallback",
+      "kind": "text",
+      "text": "Helo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "puppy_fallback",
+      "kind": "text",
+      "text": "eich ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "inviter_fallback",
+      "kind": "text",
+      "text": "Rhywun rydych chi’n ei adnabod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "org_fallback",
+      "kind": "text",
+      "text": "Sefydliad rydych chi’n ei adnabod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button_fallback",
+      "kind": "text",
+      "text": "Os nad yw’r botwm yn gweithio, copïwch y ddolen hon i’ch porwr:",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_service",
+      "kind": "text",
+      "text": "E-bost gwasanaeth yw hwn am eich cyfrif {brand} neu eich cofrestriad. Rydyn ni’n anfon y rhain hyd yn oed os ydych chi wedi diffodd negeseuon e-bost eraill.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_reminders",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi dechrau cwrs {brand}. Mae nodiadau atgoffa’n ddewisol: gallwch eu diffodd unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_marketing",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i gael newyddion ac awgrymiadau gan {brand}. Gallwch ddad-danysgrifio unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_invite",
+      "kind": "text",
+      "text": "Gofynnodd rhywun i ni anfon yr un e-bost hwn atoch chi. Dydyn ni ddim wedi eich ychwanegu at unrhyw restr bostio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_reminders",
+      "kind": "text",
+      "text": "Diffodd nodiadau atgoffa",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_marketing",
+      "kind": "text",
+      "text": "Dad-danysgrifio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_invite",
+      "kind": "text",
+      "text": "Peidiwch byth ag e-bostio fi eto",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preferences",
+      "kind": "text",
+      "text": "Dewisiadau e-bost",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sender",
+      "kind": "text",
+      "text": "Mae {brand} yn cael ei redeg gan {company}, {address}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "privacy",
+      "kind": "text",
+      "text": "Hysbysiad preifatrwydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Supabase's Magic Link email (sign-in for people who already have an account). Not sent by the Worker: npm run auth-templates in worker/email turns it into worker/email/auth-templates/magic_link.html to paste into Supabase (Authentication, Emails). {link} and {code} become Supabase's {{ .ConfirmationURL }} and {{ .Token }}.",
+  "category": "auth",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich dolen mewngofnodi {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tapiwch i fewngofnodi, neu teipiwch y cod yn yr ap.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mewngofnodi i {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tapiwch y botwm i fewngofnodi ar y ddyfais hon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Mewngofnodi",
+      "url": "{link}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Yn defnyddio’r ap? Teipiwch y cod hwn yn lle hynny: {code}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Dim ond unwaith mae’r ddolen a’r cod yn gweithio, ac maen nhw’n dod i ben ar ôl awr. Os nad chi ofynnodd am gael mewngofnodi, gallwch anwybyddu’r e-bost hwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

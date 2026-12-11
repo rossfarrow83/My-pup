@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "\"Your puppy misses you\": marketing, so only ever sent with marketing consent. At least 21 days without progress, at most once every 90 days, never to someone who has passed.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {puppy} yn gweld eich colli chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich ci bach ymarfer yn union lle gwnaethoch chi ei adael.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae {puppy} yn gweld eich colli chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {puppy} wedi bod yn aros ar y Ffordd ers eich ymweliad diwethaf. Ci bach ymarfer yw e, felly mae’n hollol iawn, ond byddai wrth ei fodd yn mynd am dro arall.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae eich cynnydd wedi’i gadw ar gyfer pryd bynnag y byddwch chi’n barod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Ymweld â {puppy}",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
