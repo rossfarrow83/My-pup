@@ -329,7 +329,7 @@ Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the
 ### Still to do
 
 - **Native-speaker review** of the German and Welsh simulation wording (`strings-sim.json`, `strings-kitten-live.json`, `content/<locale>/sim/`); when the English changes, the structure test fails until the translations follow.
-- **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`. The "Live sharing is not available right now" panel (`live.fallback.text`) still suggests a hand-over link in the quick trial, which the simulation does not have.
+- **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`. The "Live sharing is not available right now" panel suggests a hand-over link only with the hour-by-hour trial (`live.fallback.text_handover`); with the simulation (and the kitten trial) it says to take turns with one phone (`live.fallback.text`).
 
 ## Changes from the spec, and what is not built yet
 

@@ -316,6 +316,7 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   await until(solo, () => TR.RT.status === 'fallback', null, 'fallback status');
   await solo.evaluate(() => render());
   check(/Live sharing is not available right now/.test(await solo.locator('#lh-panel').innerText()), 'the panel says live sharing is not available');
+  check(/hand-over link/.test(await solo.locator('#lh-panel').innerText()), 'with the hour-by-hour trial, it suggests a hand-over link');
   await solo.click('button[data-act="tstart"]');
   await solo.waitForSelector('button[data-handto="1"]');
   check(!(await solo.evaluate(() => TR.LH.trial)), 'nothing is shared');
@@ -331,6 +332,19 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   const wide = await solo.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!wide, 'nothing runs off the side of the screen');
   await solo.context().close(); await other.context().close();
+
+  {
+    /* The same with the simulation, which has no hand-over link: the panel does not suggest one. */
+    const sp = await phone(ADA, true, null, { sim2: true });
+    await sp.goto(URL + '#trial');
+    await sp.click('button[data-pick="lab"]').catch(() => {});
+    await sp.waitForSelector('[data-sim="start"]');
+    await until(sp, () => TR.RT.status === 'fallback', null, 'sim: fallback status');
+    await sp.evaluate(() => render());
+    const txt = await sp.locator('#lh-panel').innerText().catch(() => '');
+    check(/Live sharing is not available right now/.test(txt) && /take turns/.test(txt) && !/hand-over/i.test(txt), 'with the simulation, the fallback panel does not suggest a hand-over link', txt);
+    await sp.context().close();
+  }
 
   /* 4. The realistic simulation (sim2): two phones share its live trial. Monday 14 December 2026, 07:58 London time. */
   fake.realtime = true; fake.trial = null; fake.conns.clear();

@@ -72,7 +72,7 @@ export function lhTrialPanel() {
       ${mine ? `<p class="note">${t("live.join.replaces")}</p>` : ""}<button class="btn" data-act="lhjoin">${t("live.join.button")}</button>${msgHtml()}</div>`;
   }
   if (RT.status === "fallback" || RT.status === "offline") {
-    return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.fallback.title")}</h3>${statusChip()}</div><p class="small">${t("live.fallback.text")}</p>${msgHtml()}</div>`;
+    return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.fallback.title")}</h3>${statusChip()}</div><p class="small">${H.kind === "trial" ? t("live.fallback.text_handover") : t("live.fallback.text")}</p>${msgHtml()}</div>`;
   }
   const names = lhMembers().map((m) => m.name || t("live.someone"));
   if (H.running() && RT.status === "live") {
