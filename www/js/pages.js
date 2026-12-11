@@ -21,7 +21,8 @@
     var key = typeof c.supabaseAnonKey === "string" ? c.supabaseAnonKey.trim() : "";
     var ts = typeof c.turnstileSiteKey === "string" ? c.turnstileSiteKey.trim() : "";
     var site = typeof c.siteUrl === "string" ? c.siteUrl.trim() : "";
-    var ok = /^https:\/\/[^\s/]+$/.test(url) && key.length > 0;
+    // https only, or a Supabase on this computer (supabase start; tests/integration), never plain http over a network.
+    var ok = (/^https:\/\/[^\s/]+$/.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url)) && key.length > 0;
     // waitlistUrl (the email Worker's /forms/waitlist) is used only together with a Turnstile site key: the Worker
     // checks the token on the server before it saves the row (docs/store-review.md).
     var wl = typeof c.waitlistUrl === "string" ? c.waitlistUrl.trim() : "";
