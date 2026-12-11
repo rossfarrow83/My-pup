@@ -97,6 +97,8 @@ jobs:
         run: node tests/security.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
         run: node tests/marking.js
+      - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
+        run: node tests/a11y.js
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
