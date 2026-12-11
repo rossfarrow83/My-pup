@@ -1,0 +1,468 @@
+{
+ "type": "sim-rooms",
+ "version": 1,
+ "about": "The home (spec 4.1, 4.2). Rooms connect by doors the player opens, closes or gates. 'reachable' means the puppy can walk there through open doors.",
+ "status": "draft",
+ "doors": [
+  {
+   "id": "kitchenLiving",
+   "label": "kitchen door",
+   "between": [
+    "kitchen",
+    "living"
+   ],
+   "open": true,
+   "gate": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "livingHall",
+   "label": "living room door",
+   "between": [
+    "living",
+    "hall"
+   ],
+   "open": true,
+   "gate": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "gardenDoor",
+   "label": "garden door",
+   "between": [
+    "kitchen",
+    "garden"
+   ],
+   "open": false,
+   "gate": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stairsGate",
+   "label": "stairs gate",
+   "between": [
+    "hall",
+    "bedroom"
+   ],
+   "open": false,
+   "gate": true,
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S50",
+    "S51"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "spots": [
+  {
+   "id": "garden_grass",
+   "room": "garden",
+   "label": "the grass",
+   "outside": true,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "garden_patio",
+   "room": "garden",
+   "label": "the patio",
+   "outside": true,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "kitchen_floor",
+   "room": "kitchen",
+   "label": "the kitchen floor",
+   "outside": false,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "living_rug",
+   "room": "living",
+   "label": "the living room rug",
+   "outside": false,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "behind_sofa",
+   "room": "living",
+   "label": "behind the sofa",
+   "outside": false,
+   "hidden": true,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hall_mat",
+   "room": "hall",
+   "label": "the hall mat",
+   "outside": false,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedroom_floor",
+   "room": "bedroom",
+   "label": "the bedroom floor",
+   "outside": false,
+   "hidden": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "outAndAbout",
+   "room": null,
+   "label": "outside, while out with you",
+   "outside": true,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "On a walk, an outing or at the vet's, the puppy can go on grass outside. Not a garden habit."
+  }
+ ],
+ "objects": [
+  {
+   "id": "foodBowl",
+   "label": "food bowl",
+   "room": "kitchen",
+   "puppy": [
+    "eat"
+   ],
+   "player": [
+    "fill",
+    "move"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S10"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "waterBowl",
+   "label": "water bowl",
+   "room": "kitchen",
+   "puppy": [
+    "drink"
+   ],
+   "player": [
+    "refill",
+    "move"
+   ],
+   "down": true,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bin",
+   "label": "bin",
+   "room": "kitchen",
+   "puppy": [
+    "raid"
+   ],
+   "player": [
+    "close",
+    "move"
+   ],
+   "open": false,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crate",
+   "label": "crate",
+   "room": "kitchen",
+   "puppy": [
+    "sleep",
+    "hide",
+    "sitIn"
+   ],
+   "player": [
+    "open",
+    "close",
+    "cover",
+    "chewIn"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bed",
+   "label": "bed",
+   "room": "bedroom",
+   "puppy": [
+    "sleep",
+    "settle"
+   ],
+   "player": [
+    "move"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mat",
+   "label": "mat",
+   "room": null,
+   "puppy": [
+    "settle"
+   ],
+   "player": [
+    "putDown",
+    "pickUp"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chewToy",
+   "label": "chew toy",
+   "room": "living",
+   "puppy": [
+    "chew"
+   ],
+   "player": [
+    "offer",
+    "swap",
+    "putAway"
+   ],
+   "chewKind": "toy",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S53"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tugToy",
+   "label": "tug toy",
+   "room": "living",
+   "puppy": [
+    "play"
+   ],
+   "player": [
+    "tug",
+    "throw"
+   ],
+   "chewKind": null,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "puzzleFeeder",
+   "label": "puzzle feeder",
+   "room": null,
+   "puppy": [
+    "work"
+   ],
+   "player": [
+    "fill"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "shoes",
+   "label": "shoes",
+   "room": "hall",
+   "puppy": [
+    "chew"
+   ],
+   "player": [
+    "tidy"
+   ],
+   "chewKind": "household",
+   "cost": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cushion",
+   "label": "cushion",
+   "room": "living",
+   "puppy": [
+    "chew"
+   ],
+   "player": [
+    "tidy"
+   ],
+   "chewKind": "household",
+   "cost": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "remote",
+   "label": "TV remote",
+   "room": "living",
+   "puppy": [
+    "chew"
+   ],
+   "player": [
+    "tidy"
+   ],
+   "chewKind": "household",
+   "cost": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "radio",
+   "label": "radio",
+   "room": "kitchen",
+   "puppy": [],
+   "player": [
+    "on",
+    "off"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "kitchen",
+   "label": "kitchen",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "outside": false,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "living",
+   "label": "living room",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "outside": false,
+   "quiet": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hall",
+   "label": "hall",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "outside": false,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "garden",
+   "label": "garden",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "outside": true,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedroom",
+   "label": "your bedroom",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61"
+   ],
+   "outside": false,
+   "quiet": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

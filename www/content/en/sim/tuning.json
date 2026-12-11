@@ -1,0 +1,755 @@
+{
+ "type": "sim-tuning",
+ "version": 1,
+ "about": "Engine constants that are not care facts: small gains, cooldowns and defaults. Each is a game assumption [GA] unless tagged otherwise, to be tuned with telemetry (spec 10.3).",
+ "status": "draft",
+ "items": [
+  {
+   "id": "playerMinutes",
+   "value": {
+    "feed": 3,
+    "clean": 5,
+    "fixHazard": 2,
+    "nightTrip": 10,
+    "comfortNight": 5,
+    "playAtNight": 20
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Owner time each action takes, for the time-and-money ledger."
+  },
+  {
+   "id": "actionDefaults",
+   "value": {
+    "playMinutes": 5,
+    "trainReps": 5,
+    "leaveMinutes": 5,
+    "exposeMinutes": 5,
+    "carryOutMinutes": 15,
+    "walkMinutes": 10,
+    "visitorMinutes": 60,
+    "vetMinutes": 60,
+    "handleSeconds": 5
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Used when a command leaves a length out."
+  },
+  {
+   "id": "alonePreparedTripWithinMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "A departure counts as prepared after a toilet trip this recent..."
+  },
+  {
+   "id": "alonePreparedPlayWithinMinutes",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "...and some play this recent."
+  },
+  {
+   "id": "chewOfferedMinutes",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "How long an offered chew stays extra attractive."
+  },
+  {
+   "id": "chewOfferedBonus",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teethingHouseholdChewBonus",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S16"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hazardChewChance",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "When both a household item and a chewable hazard are in reach, the chance it picks the hazard."
+  },
+  {
+   "id": "toyChewHabitShare",
+   "value": 0.33,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Share of selfRewardingChew credited to chew|toy each minute of toy chewing."
+  },
+  {
+   "id": "strokeRefuseRung",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S35",
+    "S36"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "At this ladder rung or above, stroking is unwelcome."
+  },
+  {
+   "id": "strokeRefuseStressAbove",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "strokeRefuseTrigger",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "strokeStressDrop",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "strokeTrustGain",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "patSocialDrop",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "patArousalMinutes",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "A pat winds the puppy up like this many minutes of patting."
+  },
+  {
+   "id": "comfortStressDrop",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61",
+    "S62"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightCompanyHabitGain",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Long or lively night company teaches waking for company."
+  },
+  {
+   "id": "nightPlayHabitGain",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightPlayArousal",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateDistressStressAbove",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateCalmStressBelow",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateDoorGrowth",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Calm time behind a closed crate door grows the tolerated time by up to this share."
+  },
+  {
+   "id": "crateDoorMinGain",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateOverStressPerMinute",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Shut in past its tolerance and awake: stress per minute."
+  },
+  {
+   "id": "walkOkDaysAfterSecondVaccine",
+   "value": 14,
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S28",
+    "S29",
+    "S32"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Vets often say public walks are OK one to two weeks after the second vaccine. Ask your vet."
+  },
+  {
+   "id": "walkTooLongStress",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S34"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "walkTooLongSleepPressure",
+   "value": 25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S34"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fearOfPersonAbove",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S54"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Above this fear link to the person, their presence is a trigger."
+  },
+  {
+   "id": "fearOfPersonTrigger",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S54"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chronicStressMinHours",
+   "value": 6,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "reselectCooldownMinutes",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "A behaviour just ended is less likely to restart within this time."
+  },
+  {
+   "id": "binRaidHungerDrop",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "emergentCooldownMinutes",
+   "value": {
+    "zoomies": 60,
+    "hardMouthing": 30,
+    "hides": 120
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Spacing for repeated emergent lines."
+  },
+  {
+   "id": "jumpingRewardedAbove",
+   "value": 0.15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "restedSleepPressureBelow",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S17",
+    "S18"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Rested, for the overtired-mouthing comparison."
+  },
+  {
+   "id": "markerRecoveryPerReward",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lateRewardSec",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S54"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "A reward this late or later counts as late in the stats."
+  },
+  {
+   "id": "punishTargetWithinMinutes",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "accidentSignalledWithinMinutes",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "accidentCauseWindows",
+   "value": {
+    "afterMeal": 60,
+    "afterPlay": 30,
+    "afterWake": 30
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "departureCueArousal",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21",
+    "S23"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneFloorMul",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Alone tolerance never drops below this share of the starting minimum."
+  },
+  {
+   "id": "handlingStopInTimeGainMul",
+   "value": 0.4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingWorriedTrigger",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingPushOnTrigger",
+   "value": 45,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingPushOnTrustLoss",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cueWithoutLureSuccess",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lureGoodTimingAtLeast",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "exposureLongFromMinutes",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "exposureLongPeakCap",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "exposureStressCarry",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Stress before a meeting adds this share to its peak."
+  },
+  {
+   "id": "exposureTriggerShare",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tummyUpsetDelayMinutes",
+   "value": 720,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S40"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "An abrupt food change shows as a tummy upset about half a day later."
+  },
+  {
+   "id": "vetTreatmentMinutes",
+   "value": 90,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "vetTreatmentDelayedMinutes",
+   "value": 120,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "vetHandlingExposureMinutes",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "vetHandledAbove",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "swallowChance",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S52"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Chance a found small object is actually swallowed (else taken away in time)."
+  },
+  {
+   "id": "busySpikeWindow",
+   "value": [
+    480,
+    720
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Busy household moments happen from this minute after midnight, within this many minutes."
+  },
+  {
+   "id": "deliveryIntensity",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "doorbellVisitorShare",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "briefedVisitorArousalShare",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "forcedVisitorTriggerChance",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "forcedVisitorTrigger",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "visitorTriggerStressShare",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "discomfortStressCarry",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "discomfortNoTriggerMul",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "jumpUpPoseAbove",
+   "value": {
+    "greet": 0.3,
+    "seekAttention": 0.4
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "liveLinesKept",
+   "value": 8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Change lines kept for the UI."
+  },
+  {
+   "id": "nightComfortMinutes",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Brief calm comfort at night counts as company for this long."
+  }
+ ]
+}

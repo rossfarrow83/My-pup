@@ -1,0 +1,997 @@
+{
+ "type": "sim-needs",
+ "version": 1,
+ "about": "Per-minute need rules (spec 3.3, 3.4, 3.8). All needs run 0 (met) to 100 (urgent) except comfort and trust (high is good).",
+ "status": "draft",
+ "items": [
+  {
+   "id": "dayLengthForMealsMinutes",
+   "value": 840,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "gapMinutes = this / meals per day (14 hours).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungerAtGap",
+   "value": 70,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Hunger reaches this one meal gap after a meal.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealSetsHungerTo",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealTooSoonBelow",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "treatHungerDrop",
+   "value": 1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "treatRationNoteShare",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Treats over this share of the ration in a day show a note. 'Treats come from the daily ration' is RT until checked (open question 7).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "treatsPerMealEquivalent",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungerMouthingAbove",
+   "value": 60,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S18",
+    "S19"
+   ],
+   "note": "Hungry puppies mouth more and settle less easily.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungerStressAbove",
+   "value": 90,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungerStressPerMinute",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "thirstPerMinuteAwake",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "thirstPerMinuteAsleep",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "thirstPlayMul",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "thirstWarmMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bladderStateFactorAwake",
+   "value": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bladderStateFactorNap",
+   "value": 0.4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bladderStateFactorNight",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S5"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "holdSkillFactor",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "holdFactor = 1 / (1 + this x holdSkill). Behaviourist to confirm whether routine should lengthen holding at all (open question 2).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "pulseSpreadMinutes",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "drinkBladderPulse",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealBladderPulse",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playEndBladderPulse",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "visitorBladderPulse",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "wakeBladderPulse",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "wakePulseAfterSleepMinutes",
+   "value": 45,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stressSpikeBladderPulse",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stressSpikeAbove",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toiletSubtleAt",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toiletUrgentAt",
+   "value": 80,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toiletMax",
+   "value": 100,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "gardenWeeFrom",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "In the garden the puppy will wee if the bladder is at least this full.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "gardenPooFrom",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "accidentLeavesBladder",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "If an accident is interrupted in the same minute, this much is left to finish outside.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bowelPerMinuteAwake",
+   "value": 0.03,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S41b"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bowelSignalWindowMinutes",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Minutes from 80 (circling, squatting signals) to 100 for the bowel.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealBowelPulse",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S41c"
+   ],
+   "note": "'Most puppies poo after feeding' is sourced (S41c); the size and lag are not.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealBowelLagFrom",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealBowelLagTo",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "diarrhoeaBowelPulse",
+   "value": 80,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S40"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "diarrhoeaBowelLagFrom",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "diarrhoeaBowelLagTo",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "diarrhoeaSignalWindowMul",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playSleepPressureMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "busySleepPressureMul",
+   "value": 1.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Visitors and noise.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "eveningSleepPressureMul",
+   "value": 1.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "eveningFromMinute",
+   "value": 1200,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "20:00.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "restingSleepPressureMul",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Lying still on the mat halves the rise.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tiredAbove",
+   "value": 70,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "overtiredAbove",
+   "value": 85,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "note": "That overtired puppies mouth and get zoomies is sourced; the threshold is a game number.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "overtiredArousalPerMinute",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sleepDebtThresholdMinutes",
+   "value": 120,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sleepDebtArousalBaseline",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "goodNightHours",
+   "value": 9,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S27"
+   ],
+   "note": "Linked to fewer separation-related behaviours at 6 months. Correlational: worded as 'linked to'.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialRiseAlone",
+   "value": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialRiseHome",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialTraitOffset",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialFallCompany",
+   "value": 1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialFallStroke",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialFallPlay",
+   "value": 4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialFallTrain",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "boredomRise",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "boredomEnergyOffset",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "boredomFallPlay",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "boredomFallTrain",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "boredomFallPuzzle",
+   "value": 2.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalBaselineAwake",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalBaselineAsleep",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalHalfLifeMinutes",
+   "value": 4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalDoorbellSpike",
+   "value": 25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalVisitorSpike",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalPlayPerMinute",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalPatPerMinute",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalHighAbove",
+   "value": 70,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "arousalFussSpike",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stressHalfLifeMinutes",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stressChronicAverageAbove",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stressChronicTrustLossPerHour",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teethingComfortDrop",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S16"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teethingChewMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S16"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chewComfortRestorePerMinute",
+   "value": 1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "comfortRecoverPerMinute",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lightsOutMinute",
+   "value": 1380,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "23:00, matching the live trial's default quiet hours.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lightsOnMinute",
+   "value": 420,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "07:00.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightCompanyWakeChancePerMinute",
+   "value": 0.003,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S4"
+   ],
+   "note": "Multiplied by the learned 'night waking for company' habit.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightCryStressPerMinute",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S62"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightAloneStress",
+   "value": 20,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61",
+    "S62",
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "urgentNeedAt",
+   "value": 80,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Used by the welfare score.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "welfareStressBelow",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "trustStart",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "trustGainPerNeedMet",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "daysPerMonth",
+   "value": 30.4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Average days in a month, for 'per month of age' guides."
+  },
+  {
+   "id": "hungerSlowAbove",
+   "value": 70,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Above this, hunger rises more slowly (the puppy is hungry, not starving)."
+  },
+  {
+   "id": "hungerSlowMul",
+   "value": 0.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungerNightMul",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Overnight a puppy's hunger rises slowly; it is hungry at breakfast (S10)."
+  },
+  {
+   "id": "nightDistressWakeStress",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightCryCompanyStressMul",
+   "value": 0.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Crying with you nearby is less distressing than alone (S61, S62)."
+  },
+  {
+   "id": "nightResettleStressBelow",
+   "value": 40,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightResettleMinMinutes",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightResettleMaxMinutes",
+   "value": 90,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightSeparationAdaptPerNight",
+   "value": 0.15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Each night at the same place, sleeping apart from you is a little less upsetting (S61, S63)."
+  },
+  {
+   "id": "nightSeparationAdaptMax",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "gardenWeeOnTripFrom",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Taken out on purpose, a puppy usually manages a small wee from this bladder level (S1, S2)."
+  }
+ ]
+}

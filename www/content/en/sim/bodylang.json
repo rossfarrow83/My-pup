@@ -1,0 +1,927 @@
+{
+ "type": "sim-bodylang",
+ "version": 1,
+ "about": "Body language for getView() (spec 6.2, 6.3). The UI draws the pose and layers; captions are used when 'Describe body language' is on and by the screen reader route. Rung order follows the PDSA ladder (S35) as a default: the behaviourist must sign off the order and wording, and it must match the 'Reading your dog' test (open question 4). A bite is never shown.",
+ "status": "draft",
+ "tailWag": {
+  "id": "tailWag",
+  "status": "draft",
+  "tag": "S",
+  "sources": [
+   "S37",
+   "S38"
+  ],
+  "looseWagValenceAbove": 0.3,
+  "fastWagArousalAbove": 60,
+  "note": "Read the whole body, not only the tail (S38).",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "ladder": [
+  {
+   "id": "rung1",
+   "rung": 1,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 30,
+   "signals": [
+    "yawnNotTired",
+    "lipLick",
+    "blink"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung2",
+   "rung": 2,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 38,
+   "signals": [
+    "headTurn"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung3",
+   "rung": 3,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 46,
+   "signals": [
+    "bodyTurn"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung4",
+   "rung": 4,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 54,
+   "signals": [
+    "crouchEarsBack",
+    "pawLift"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung5",
+   "rung": 5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 62,
+   "signals": [
+    "tailTucked"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung6",
+   "rung": 6,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 70,
+   "signals": [
+    "whaleEye"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung7",
+   "rung": 7,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 78,
+   "signals": [
+    "stiffen"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung8",
+   "rung": 8,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 86,
+   "signals": [
+    "growl"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rung9",
+   "rung": 9,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "discomfortAt": 94,
+   "signals": [
+    "airSnap"
+   ],
+   "note": "An air snap off to the side, shown only as a frame with no contact.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "ladderRules": {
+  "id": "ladderRules",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [
+   "S35"
+  ],
+  "sensitivityShift": 10,
+  "skipPerTenth": 1,
+  "maxRungWithChild": 8,
+  "snapCutawayText": "It snapped. Nobody was hurt this time.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "signals": [
+  {
+   "id": "yawnNotTired",
+   "caption": "yawns, though it isn't tired",
+   "durationSec": 1.2,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lipLick",
+   "caption": "licks its lips",
+   "durationSec": 0.4,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "blink",
+   "caption": "blinks a lot",
+   "durationSec": 0.6,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "headTurn",
+   "caption": "turns its head away",
+   "durationSec": 1.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bodyTurn",
+   "caption": "turns its body away",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crouchEarsBack",
+   "caption": "crouches with its ears back",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "pawLift",
+   "caption": "lifts a paw",
+   "durationSec": 1.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tailTucked",
+   "caption": "tucks its tail under",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "whaleEye",
+   "caption": "shows the whites of its eyes",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stiffen",
+   "caption": "goes stiff and still",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "growl",
+   "caption": "growls",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "airSnap",
+   "caption": "snaps at the air, away from anyone",
+   "durationSec": 0.3,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "yawnTired",
+   "caption": "a big sleepy yawn",
+   "durationSec": 1.2,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S9"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "slowBlink",
+   "caption": "slow, heavy blinks",
+   "durationSec": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "noseDown",
+   "caption": "nose down, sniffing the floor",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "restless",
+   "caption": "wandering restlessly",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "circling",
+   "caption": "circling",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "atDoor",
+   "caption": "waiting by the garden door",
+   "durationSec": 3.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "whineSoft",
+   "caption": "a soft whine",
+   "durationSec": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crying",
+   "caption": "crying",
+   "durationSec": 3.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S62"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "looseWiggle",
+   "caption": "loose and wiggly",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playBow",
+   "caption": "play bow: front end down, back end up",
+   "durationSec": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "grabbing",
+   "caption": "wide eyes, grabbing at hands and sleeves",
+   "durationSec": 2.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17",
+    "S18"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "jumpingUp",
+   "caption": "jumping up",
+   "durationSec": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "quietOffColour",
+   "caption": "quiet and not quite itself",
+   "durationSec": 3.0,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S41"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "valence": {
+  "id": "valence",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "stressWeight": 1.0,
+  "comfortWeight": 0.5,
+  "socialWeight": 0.2,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "indicatorLevels": [
+  {
+   "id": "full",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "meters": true,
+   "bubbles": "all",
+   "captions": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hints",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "meters": false,
+   "bubbles": "urgent",
+   "captions": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "off",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "meters": false,
+   "bubbles": "none",
+   "captions": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "meterBands": {
+  "id": "meterBands",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "low": 30,
+  "medium": 60,
+  "high": 80,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "bubbles": [
+  {
+   "id": "toilet",
+   "text": "Toilet!",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tired",
+   "text": "Tired",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tooMuch",
+   "text": "Too much!",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hungry",
+   "text": "Hungry",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lonely",
+   "text": "Where are you?",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bored",
+   "text": "Bored",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "lieAsleep",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "closed",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "down",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "squat",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "closed",
+    "tail": "neutral",
+    "weight": "back"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stand",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "trot",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "forward",
+    "eyes": "soft",
+    "mouth": "relaxedOpen",
+    "tail": "neutral",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sniff",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "closed",
+    "tail": "neutral",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "eat",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "closed",
+    "tail": "neutral",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lieChew",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "closed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playBite",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17"
+   ],
+   "layers": {
+    "ears": "forward",
+    "eyes": "wide",
+    "mouth": "relaxedOpen",
+    "tail": "high",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "play",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "layers": {
+    "ears": "forward",
+    "eyes": "soft",
+    "mouth": "relaxedOpen",
+    "tail": "high",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bow",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "layers": {
+    "ears": "forward",
+    "eyes": "soft",
+    "mouth": "relaxedOpen",
+    "tail": "high",
+    "weight": "back"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "walk",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "paw",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "forward",
+    "eyes": "soft",
+    "mouth": "relaxedOpen",
+    "tail": "neutral",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "jumpUp",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "forward",
+    "eyes": "wide",
+    "mouth": "relaxedOpen",
+    "tail": "high",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sitWhine",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S62"
+   ],
+   "layers": {
+    "ears": "back",
+    "eyes": "wide",
+    "mouth": "closed",
+    "tail": "low",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "run",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17"
+   ],
+   "layers": {
+    "ears": "back",
+    "eyes": "wide",
+    "mouth": "relaxedOpen",
+    "tail": "high",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crouch",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "layers": {
+    "ears": "flat",
+    "eyes": "wide",
+    "mouth": "tight",
+    "tail": "tucked",
+    "weight": "back"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stiff",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "layers": {
+    "ears": "forward",
+    "eyes": "wide",
+    "mouth": "closed",
+    "tail": "high",
+    "weight": "forward"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "wiggle",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "layers": {
+    "ears": "back",
+    "eyes": "soft",
+    "mouth": "relaxedOpen",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sit",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "forward",
+    "eyes": "soft",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "back"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carried",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "layers": {
+    "ears": "neutral",
+    "eyes": "soft",
+    "mouth": "relaxed",
+    "tail": "neutral",
+    "weight": "centred"
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

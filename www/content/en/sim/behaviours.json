@@ -1,0 +1,884 @@
+{
+ "type": "sim-behaviours",
+ "version": 1,
+ "about": "Utility-based behaviour selection (spec 3.5). U = sum of terms + inertia - cooldown + seeded noise; the highest wins. Term sources: need:<n> (f 'q' = (x/100)^2, 'l' = x/100), toiletNeed (max of bladder and bowel), habit:<key>, trait:<t>, ctx:<flag> (0 or 1), bedHabit ((bed association + 1) / 2), matHabitHere, gardenPrefHere, const. 'when' multiplies a term if its condition holds; 'if' keeps a term only when its condition holds. Weights are all GA; the worked examples in spec 3.5 are reproduced by the tests.",
+ "status": "draft",
+ "selection": {
+  "id": "selection",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "inertia": 0.1,
+  "cooldownPenalty": 0.15,
+  "burstAppliesTo": [
+   "seekAttention",
+   "jumpUp",
+   "mouth"
+  ],
+  "arrivalWindowMinutes": 3,
+  "exploreMoveChance": 0.3,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "id": "sleep",
+   "label": "asleep",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S9"
+   ],
+   "pose": "lieAsleep",
+   "minMinutes": 20,
+   "startIf": [
+    {
+     "src": "need:sleepPressure",
+     "gt": 35
+    }
+   ],
+   "endIf": [
+    {
+     "src": "need:sleepPressure",
+     "lt": 4
+    }
+   ],
+   "blockIf": [
+    {
+     "src": "need:arousal",
+     "gt": 80,
+     "unless": {
+      "src": "need:sleepPressure",
+      "gt": 95
+     }
+    },
+    {
+     "src": "need:stress",
+     "gt": 70,
+     "unless": {
+      "src": "need:sleepPressure",
+      "gt": 95
+     }
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:sleepPressure",
+     "f": "q",
+     "w": 1.2
+    },
+    {
+     "src": "bedHabit",
+     "f": "l",
+     "w": 0.3
+    },
+    {
+     "src": "ctx:matHere",
+     "w": 0.1
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": -0.6
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": -0.4
+    },
+    {
+     "src": "ctx:quietRoom",
+     "w": 0.1
+    },
+    {
+     "src": "ctx:visitorPresent",
+     "w": -0.3
+    }
+   ],
+   "moveTo": "bed",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "An exhausted puppy (sleep pressure over 95) falls asleep even when excited or worried."
+  },
+  {
+   "id": "settle",
+   "label": "lying down, resting",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "down",
+   "minMinutes": 5,
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.12
+    },
+    {
+     "src": "matHabitHere",
+     "f": "l",
+     "w": 0.4
+    },
+    {
+     "src": "need:sleepPressure",
+     "f": "l",
+     "w": 0.25
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": -0.3
+    },
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": -0.3
+    },
+    {
+     "src": "ctx:playerPresent",
+     "w": 0.05
+    }
+   ],
+   "sleepPressureMul": 0.5,
+   "arousalHalfLifeMul": 0.7,
+   "moveTo": "mat",
+   "habit": "settle|mat",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toilet",
+   "label": "going to the toilet",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "pose": "squat",
+   "minMinutes": 1,
+   "requires": [
+    "canToiletNow"
+   ],
+   "terms": [
+    {
+     "src": "toiletNeed",
+     "f": "q",
+     "w": 1.5
+    },
+    {
+     "src": "ctx:inGarden",
+     "w": 0.5
+    },
+    {
+     "src": "gardenPrefHere",
+     "f": "l",
+     "w": 0.5
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "goToDoor",
+   "label": "waiting by the garden door",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "pose": "stand",
+   "minMinutes": 2,
+   "requires": [
+    "toiletUrgent",
+    "notInGarden",
+    "gardenDoorShut"
+   ],
+   "terms": [
+    {
+     "src": "habit:goToDoor|bladder",
+     "f": "l",
+     "w": 1.2
+    },
+    {
+     "src": "toiletNeed",
+     "f": "q",
+     "w": 0.3
+    }
+   ],
+   "moveTo": "kitchen",
+   "habit": "goToDoor|bladder",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "goOut",
+   "label": "trotting out into the garden",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "trot",
+   "minMinutes": 1,
+   "requires": [
+    "toiletUrgent",
+    "gardenReachable",
+    "notInGarden"
+   ],
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.4
+    },
+    {
+     "src": "habit:garden",
+     "f": "l",
+     "w": 0.6
+    }
+   ],
+   "moveTo": "garden",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "circle",
+   "label": "sniffing and circling",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "pose": "sniff",
+   "minMinutes": 1,
+   "requires": [
+    "toiletUrgent"
+   ],
+   "terms": [
+    {
+     "src": "toiletNeed",
+     "f": "q",
+     "w": 0.9
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "eat",
+   "label": "eating",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "eat",
+   "minMinutes": 3,
+   "requires": [
+    "foodReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:hunger",
+     "f": "q",
+     "w": 1.4
+    },
+    {
+     "src": "const",
+     "w": 0.5
+    }
+   ],
+   "moveTo": "kitchen",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "drink",
+   "label": "drinking",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "eat",
+   "minMinutes": 1,
+   "requires": [
+    "waterReachable"
+   ],
+   "startIf": [
+    {
+     "src": "need:thirst",
+     "gt": 25
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:thirst",
+     "f": "q",
+     "w": 1.3
+    },
+    {
+     "src": "const",
+     "w": 0.2
+    }
+   ],
+   "moveTo": "kitchen",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "seekFood",
+   "label": "sniffing about for food",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "sniff",
+   "minMinutes": 2,
+   "startIf": [
+    {
+     "src": "need:hunger",
+     "gt": 50
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:hunger",
+     "f": "q",
+     "w": 0.7
+    },
+    {
+     "src": "trait:foodDrive",
+     "f": "l",
+     "w": 0.15
+    },
+    {
+     "src": "ctx:binOpenReachable",
+     "w": 0.3
+    },
+    {
+     "src": "habit:binRaid",
+     "f": "l",
+     "w": 0.3
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chew",
+   "label": "chewing",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S16",
+    "S17"
+   ],
+   "pose": "lieChew",
+   "minMinutes": 3,
+   "requires": [
+    "chewReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.9
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.4
+    },
+    {
+     "src": "habit:chew|toy",
+     "f": "l",
+     "w": 0.2
+    },
+    {
+     "src": "ctx:teething",
+     "w": 0.3
+    },
+    {
+     "src": "ctx:chewOffered",
+     "w": 0.15
+    }
+   ],
+   "effects": {
+    "boredom": -2
+   },
+   "arousalHalfLifeMul": 0.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mouth",
+   "label": "mouthing hands and sleeves",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "pose": "playBite",
+   "minMinutes": 1,
+   "requires": [
+    "handInReach"
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.5
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.6,
+     "when": {
+      "src": "need:sleepPressure",
+      "gt": 60,
+      "mul": 1.3
+     }
+    },
+    {
+     "src": "habit:mouth",
+     "f": "l",
+     "w": 0.3
+    },
+    {
+     "src": "need:hunger",
+     "f": "l",
+     "w": 0.2,
+     "if": {
+      "src": "need:hunger",
+      "gt": 60
+     }
+    },
+    {
+     "src": "need:sleepPressure",
+     "f": "l",
+     "w": 0.3,
+     "if": {
+      "src": "need:sleepPressure",
+      "gt": 85
+     },
+     "note": "Overtired puppies get bitey (S17, S18)."
+    }
+   ],
+   "effects": {
+    "arousal": 1
+   },
+   "extinguishable": true,
+   "habit": "mouth",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "explore",
+   "label": "exploring and sniffing",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "sniff",
+   "minMinutes": 2,
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.6
+    },
+    {
+     "src": "const",
+     "w": 0.1
+    },
+    {
+     "src": "ctx:novelty",
+     "w": 0.2
+    }
+   ],
+   "effects": {
+    "boredom": -1.5
+   },
+   "arousalHalfLifeMul": 0.5,
+   "moveTo": "wander",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playAlone",
+   "label": "playing with a toy",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "play",
+   "minMinutes": 2,
+   "requires": [
+    "toyReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.5
+    },
+    {
+     "src": "trait:energy",
+     "f": "l",
+     "w": 0.2
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.1
+    }
+   ],
+   "effects": {
+    "boredom": -1.5,
+    "arousal": 0.5
+   },
+   "sleepPressureMul": 1.25,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "invitePlay",
+   "label": "play bowing at you",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S37"
+   ],
+   "pose": "bow",
+   "minMinutes": 1,
+   "requires": [
+    "playerPresent"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "l",
+     "w": 0.3
+    },
+    {
+     "src": "trait:energy",
+     "f": "l",
+     "w": 0.15
+    },
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.3
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "follow",
+   "label": "following you",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "walk",
+   "minMinutes": 1,
+   "requires": [
+    "playerElsewhereReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "l",
+     "w": 0.7
+    },
+    {
+     "src": "trait:independence",
+     "f": "l",
+     "w": -0.3
+    },
+    {
+     "src": "const",
+     "w": 0.1
+    }
+   ],
+   "moveTo": "player",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "seekAttention",
+   "label": "pawing at you for attention",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "paw",
+   "minMinutes": 1,
+   "requires": [
+    "playerPresent"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "q",
+     "w": 0.8
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.2
+    },
+    {
+     "src": "habit:seekAttention",
+     "f": "l",
+     "w": 0.4
+    }
+   ],
+   "extinguishable": true,
+   "habit": "seekAttention",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cry",
+   "label": "crying",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S21",
+    "S62"
+   ],
+   "pose": "sitWhine",
+   "minMinutes": 1,
+   "requires": [
+    "separated"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "q",
+     "w": 0.6
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.8
+    },
+    {
+     "src": "habit:cry|alone",
+     "f": "l",
+     "w": 0.3
+    }
+   ],
+   "habit": "cry|alone",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "zoomies",
+   "label": "racing about with the zoomies",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17"
+   ],
+   "pose": "run",
+   "minMinutes": 2,
+   "maxMinutes": 4,
+   "startIf": [
+    {
+     "src": "need:arousal",
+     "gt": 60
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.8,
+     "when": {
+      "src": "need:sleepPressure",
+      "gt": 85,
+      "mul": 1.2
+     }
+    },
+    {
+     "src": "const",
+     "w": -0.25
+    }
+   ],
+   "effects": {
+    "arousal": -2
+   },
+   "sleepPressureMul": 1.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hide",
+   "label": "hiding",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35",
+    "S39"
+   ],
+   "pose": "crouch",
+   "minMinutes": 3,
+   "requires": [
+    "retreatAvailable"
+   ],
+   "startIf": [
+    {
+     "src": "need:stress",
+     "gt": 35
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.9
+    },
+    {
+     "src": "ctx:fearTrigger",
+     "w": 0.3
+    }
+   ],
+   "stressHalfLifeMul": 0.6,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "freeze",
+   "label": "freezing",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "pose": "stiff",
+   "minMinutes": 1,
+   "requires": [
+    "fearTrigger"
+   ],
+   "startIf": [
+    {
+     "src": "need:stress",
+     "gt": 40
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.7
+    },
+    {
+     "src": "ctx:noRetreat",
+     "w": 0.2
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "greet",
+   "label": "greeting",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "wiggle",
+   "minMinutes": 2,
+   "requires": [
+    "arrival"
+   ],
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.6
+    },
+    {
+     "src": "habit:jumpUp",
+     "f": "l",
+     "w": 0.4
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.3
+    }
+   ],
+   "extinguishable": true,
+   "habit": "jumpUp",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "playWithYou",
+   "label": "playing with you",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "play",
+   "forced": true,
+   "effects": {
+    "boredom": -3,
+    "social": -4,
+    "arousal": 3
+   },
+   "sleepPressureMul": 1.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "training",
+   "label": "training with you",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "sit",
+   "forced": true,
+   "effects": {
+    "boredom": -3,
+    "social": -3
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carried",
+   "label": "being carried",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "carried",
+   "forced": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "onWalk",
+   "label": "out on a walk",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S33"
+   ],
+   "pose": "walk",
+   "forced": true,
+   "effects": {
+    "boredom": -3,
+    "social": -2
+   },
+   "sleepPressureMul": 1.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "away",
+   "label": "out with you",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "pose": "carried",
+   "forced": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

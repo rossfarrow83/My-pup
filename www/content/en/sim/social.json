@@ -1,0 +1,445 @@
+{
+ "type": "sim-social",
+ "version": 1,
+ "about": "Socialisation ledger (spec 3.7). Confidence per category runs -1 (frightened) to +1 (copes well). Peak stress during an exposure decides its quality.",
+ "status": "draft",
+ "categories": [
+  {
+   "id": "calmAdults",
+   "label": "calm adults",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "men",
+   "label": "men",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "childrenCalm",
+   "label": "calm children",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "childrenLively",
+   "label": "lively children",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hatsHoods",
+   "label": "people in hats, hoods, hi-vis or with umbrellas",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "walkingAids",
+   "label": "people with walking aids, wheelchairs or pushchairs",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "delivery",
+   "label": "delivery people at the door",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "calmDogs",
+   "label": "calm adult dogs",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12",
+    "S56"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "puppies",
+   "label": "other puppies",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S69"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cats",
+   "label": "cats",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "traffic",
+   "label": "traffic",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "appliances",
+   "label": "household appliances like the hoover",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "doorbell",
+   "label": "the doorbell and knocking",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fireworksThunder",
+   "label": "recorded fireworks and thunder",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S59",
+    "S60"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "car",
+   "label": "car travel",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S64",
+    "S65"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "vetHandling",
+   "label": "being handled at the vet",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S67"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "grooming",
+   "label": "grooming",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S67"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "surfaces",
+   "label": "new surfaces like gravel and metal grids",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carriedInPublic",
+   "label": "being carried in busy places",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "beingAlone",
+   "label": "being alone",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": "",
+   "carer": false
+  },
+  {
+   "id": "novelObjects",
+   "label": "odd new things, like a flapping bin bag",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "goodPeakBelow",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "neutralPeakBelow",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "badPeakAbove",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Between 50 and 60 counts as neutral if retreat was possible, otherwise bad.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "confidenceStep",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "firstGoodMul",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fearPeriodBadMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "repeatDiminish",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Gain is divided by (1 + this x repeats at the same intensity today).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakPerIntensity",
+   "value": 12,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakSensitivityBase",
+   "value": 0.6,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakSensitivityScale",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakConfidenceScale",
+   "value": 0.7,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakForced",
+   "value": 35,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "note": "Never force greetings (S13); size is a game number.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakRetreatRelief",
+   "value": 8,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakPairedRelief",
+   "value": 8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S59"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakFearPeriodAdd",
+   "value": 8,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakLongExposurePerMinute",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakCarriedRelief",
+   "value": 4,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "copeWellAbove",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mightFindHardBelow",
+   "value": -0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "laterFearNote",
+   "value": "Studies found poor early socialisation is linked to later fear. This is a game estimate, not a prediction.",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S56",
+    "S57"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

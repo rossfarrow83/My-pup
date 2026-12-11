@@ -1,0 +1,2088 @@
+{
+ "type": "sim-events",
+ "version": 1,
+ "about": "Scripted milestones, emergent events, decision cards with rubrics, triage cards and health conditions (spec 5). Money is illustrative, as in today's ledger. Grades: best, good, poor, harmful, judged only on what the player could know when choosing. Lesson ids are placeholders to map to real lesson cards after the restructure. Effects ops: ledger, playerTime, set, add, flag, action, condition, resolveCondition, vetVisit, expose, visitor, followUp, log.",
+ "status": "draft",
+ "director": {
+  "id": "director",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "minCardGapMinutes": 20,
+  "quietAfterHardMinutes": 60,
+  "maxDelayMinutes": 120,
+  "liveCardExpiresMinutes": 30,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "phoneVet": {
+  "id": "phoneVet",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "notNeededMinutes": 5,
+  "notNeededText": "The vet nurse says there is nothing to worry about this time, and that you were right to check. Phoning when you are unsure is always the right thing to do.",
+  "neededText": "The vet team listened and told you what to do. Ask your vet whenever you are unsure.",
+  "insuranceExcess": 99,
+  "note": "Insurance excess is a placeholder, as in today's ledger.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "conditions": [
+  {
+   "id": "tummyUpset",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "durationMinutes": 2880,
+   "adviceDurationMul": 0.75,
+   "comfortDrop": 15,
+   "diarrhoea": true,
+   "visibleSignal": "quietOffColour",
+   "card": "tummyUpsetMild",
+   "text": "Loose poos today. Food changes often upset young tummies.",
+   "cards": [
+    "tummyUpsetMild",
+    "tummyUpsetCheck"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ingested",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49"
+   ],
+   "durationMinutes": 1440,
+   "delayedDurationMinutes": 2880,
+   "comfortDrop": 20,
+   "bill": 300,
+   "delayedBill": 600,
+   "escalateAfterMinutes": 360,
+   "visibleSignal": "quietOffColour",
+   "card": "ateSomethingToxic",
+   "text": "It got hold of something that can poison dogs.",
+   "cards": [
+    "ateSomethingToxic",
+    "ateSomethingToxicLater"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "swallowedToy",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S52",
+    "S53"
+   ],
+   "durationMinutes": 1440,
+   "delayedDurationMinutes": 2880,
+   "comfortDrop": 15,
+   "bill": 250,
+   "delayedBill": 500,
+   "escalateAfterMinutes": 360,
+   "visibleSignal": "quietOffColour",
+   "card": "swallowedSomething",
+   "text": "It may have swallowed something small.",
+   "cards": [
+    "swallowedSomething",
+    "swallowedSomethingLater"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cableChew",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50",
+    "S51"
+   ],
+   "durationMinutes": 720,
+   "delayedDurationMinutes": 1440,
+   "comfortDrop": 10,
+   "bill": 75,
+   "delayedBill": 150,
+   "escalateAfterMinutes": 240,
+   "visibleSignal": "quietOffColour",
+   "card": "chewedCable",
+   "text": "The charger has stopped working. The puppy jumped back and seems fine, but phone the vet to check its mouth.",
+   "cards": [
+    "chewedCable"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carSick",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S65"
+   ],
+   "durationMinutes": 120,
+   "comfortDrop": 10,
+   "card": "carSickOnce",
+   "text": "It was sick in the car. Clean up calmly.",
+   "cards": [
+    "carSickOnce"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "parvo",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S43",
+    "S44"
+   ],
+   "durationMinutes": 7200,
+   "delayedDurationMinutes": 10080,
+   "comfortDrop": 40,
+   "bill": 1500,
+   "delayedBill": 2500,
+   "escalateAfterMinutes": 120,
+   "visibleSignal": "quietOffColour",
+   "card": "parvoOwn",
+   "difficulties": [
+    "realistic",
+    "live"
+   ],
+   "text": "Very flat, off its food, being sick and with bad diarrhoea. These are serious signs.",
+   "cards": [
+    "parvoOwn"
+   ],
+   "chancePerDay": 0.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "cards": [
+  {
+   "id": "nightWaking",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S62",
+    "S4",
+    "S5"
+   ],
+   "hard": false,
+   "noCard": true,
+   "note": "Night waking is answered with nightTrip, comfort, ignore or play actions, not a card.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cableNearMiss",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50",
+    "S51"
+   ],
+   "hard": true,
+   "card": {
+    "title": "Cable!",
+    "body": "The puppy has found the phone charger cable behind the TV and is mouthing it.",
+    "options": [
+     {
+      "id": "swap",
+      "label": "Calmly swap it for a chew, then raise or cover the cable",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "giveChew"
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "fixHazard",
+         "hazard": "cables"
+        }
+       }
+      ],
+      "why": "Never leave a puppy with live cables; raise them or use covers (S50, S51).",
+      "lesson": "L3-puppy-proofing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "shout",
+      "label": "Shout at it",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 1
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "tellOff"
+        }
+       }
+      ],
+      "why": "Shouting frightens the puppy and leaves the cable where it is (S50).",
+      "lesson": "L3-puppy-proofing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "nothing",
+      "label": "Leave it; it will lose interest",
+      "grade": "harmful",
+      "costs": {
+       "money": 15,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New phone charger",
+        "amount": 15
+       },
+       {
+        "op": "condition",
+        "chance": 1,
+        "condition": "cableChew"
+       }
+      ],
+      "why": "Chewing live cables is dangerous (S50).",
+      "lesson": "L3-puppy-proofing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tummyUpsetMild",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Loose poos",
+    "body": "The puppy has loose poos. It is bright, eating and drinking. It changed food recently.",
+    "options": [
+     {
+      "id": "adviceToday",
+      "label": "Phone the vet for advice today",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "advice",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "It is a young puppy, so phone for advice (S41, S42). Fresh water, and do not starve a young puppy (S41).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "advice",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Always fine when unsure. With these signs, advice today is enough (S41).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "waitTwoDays",
+      "label": "Wait two days to see",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 720
+       }
+      ],
+      "why": "Young puppies dehydrate quickly; phone for advice (S42).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "starve",
+      "label": "Stop its food for a day",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "add",
+        "path": "needs.hunger",
+        "value": 40
+       },
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 720
+       }
+      ],
+      "why": "Do not starve a young puppy (S41).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tummyUpsetCheck",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S41",
+    "S42"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Still loose",
+    "body": "The poos are still loose. The puppy is a bit quieter than usual.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 45,
+       "timeMin": 45
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "label": "Vet consult (placeholder)",
+        "amount": 45,
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "If it lasts more than a day or the puppy is getting quieter, contact the vet (S41).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "Keep waiting",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 360
+       }
+      ],
+      "why": "Puppies dehydrate quickly (S42).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46",
+    "S47",
+    "S48",
+    "S49"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "It ate something",
+    "body": "The puppy has eaten {hazard}. It seems fine right now.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now and say what and how much",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 90
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "ingested"
+       }
+      ],
+      "why": "Signs can be delayed, so phone straight away (S45-S49).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "Wait and see; it seems fine",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "ateSomethingToxicLater",
+        "afterMinutes": 360
+       }
+      ],
+      "why": "Signs can be delayed. Phone the vet now (S45, S46).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ateSomethingToxicLater",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Quiet and off its food",
+    "body": "Hours later, the puppy is quiet and not interested in its food.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 120
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vetDelayed",
+        "condition": "ingested"
+       }
+      ],
+      "why": "Phone now. Earlier is always better with poisons (S45).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "Wait until morning",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "ateSomethingToxicLater",
+        "afterMinutes": 240
+       }
+      ],
+      "why": "Phone the vet now (S45).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "swallowedSomething",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S52",
+    "S53"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Did it swallow it?",
+    "body": "You can't find {hazard} the puppy had a moment ago.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "swallowedToy"
+       }
+      ],
+      "why": "Swallowed objects can block the gut. Watch for vomiting, going off food and straining (S52).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "waitSigns",
+      "label": "Wait for signs",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "swallowedSomethingLater",
+        "afterMinutes": 360
+       }
+      ],
+      "why": "Phone the vet; they will tell you what to watch for (S52).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "swallowedSomethingLater",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S52"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Off its food",
+    "body": "The puppy has been sick once and won't eat.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 120
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vetDelayed",
+        "condition": "swallowedToy"
+       }
+      ],
+      "why": "Vomiting and going off food after swallowing something need the vet now (S52).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "Wait until tomorrow",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "swallowedSomethingLater",
+        "afterMinutes": 240
+       }
+      ],
+      "why": "Phone the vet now (S52).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chewedCable",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "A chewed cable",
+    "body": "The charger has stopped working. The puppy jumped back and seems fine.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now to check its mouth",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "cableChew"
+       }
+      ],
+      "why": "Chewing a live cable needs a vet check (S50).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "It seems fine; carry on",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "chewedCable",
+        "afterMinutes": 240
+       }
+      ],
+      "why": "Phone the vet to check (S50).",
+      "lesson": "L3-hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carSickOnce",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S65"
+   ],
+   "hard": false,
+   "health": true,
+   "card": {
+    "title": "Sick in the car",
+    "body": "The puppy was sick once on the journey. It is fine now.",
+    "options": [
+     {
+      "id": "shorter",
+      "label": "Clean up calmly; shorter trips next time, and mention it at the next vet visit",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "wait",
+        "condition": "carSick"
+       }
+      ],
+      "why": "Build up from short journeys; ask the vet if it keeps happening (S65).",
+      "lesson": "L10-travel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "phone",
+      "label": "Phone the vet for advice",
+      "grade": "good",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "advice",
+        "condition": "carSick"
+       }
+      ],
+      "why": "Always fine when unsure (S65).",
+      "lesson": "L10-travel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "longer",
+      "label": "Longer trips straight away so it gets used to it",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "car",
+        "intensity": 4,
+        "minutes": 60,
+        "canRetreat": false,
+        "paired": false,
+        "forced": false
+       }
+      ],
+      "why": "Build up slowly from five minutes (S65).",
+      "lesson": "L10-travel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "parvoOwn",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S43",
+    "S44"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Very unwell",
+    "body": "The puppy is flat, off its food, being sick and has bad diarrhoea.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "best",
+      "isPhoneVet": true,
+      "costs": {
+       "money": 0,
+       "timeMin": 180
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "parvo"
+       }
+      ],
+      "why": "Puppies decline fast and dehydrate quickly. Phone the vet immediately (S43, S44). After a hospital stay, the puppy comes home to recover.",
+      "lesson": "L7-vaccines",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "Wait and see",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "parvoOwn",
+        "afterMinutes": 120
+       }
+      ],
+      "why": "Phone the vet immediately (S43, S44).",
+      "lesson": "L7-vaccines",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "emergent": [
+  {
+   "id": "accident",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S2"
+   ],
+   "text": "Accident on {spot}.",
+   "debrief": "This happened because the bladder got too full before a trip out. The next trip should have been {due}.",
+   "lesson": "L5-toilet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "accidentHidden",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S2"
+   ],
+   "text": "You find a puddle behind the sofa.",
+   "debrief": "A puppy that has been told off for accidents often learns to go where you can't see, not where you want.",
+   "lesson": "L5-toilet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "accidentTummy",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S40"
+   ],
+   "text": "An accident, while its tummy is upset. That's not its fault.",
+   "debrief": "A tummy upset gives far less warning, so accidents rise. It passes.",
+   "lesson": "L7-health",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "weeOutside",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "text": "Wee in the garden.",
+   "debrief": "Rewarded straight away, the garden habit gets stronger.",
+   "lesson": "L5-toilet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "pooOutside",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S41c"
+   ],
+   "text": "Poo in the garden.",
+   "debrief": "Most puppies poo after feeding.",
+   "lesson": "L5-toilet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "tripNoWee",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S6"
+   ],
+   "text": "Back in without a wee.",
+   "debrief": "In rain or wind, go out with the puppy and use a sheltered spot (S6).",
+   "lesson": "L5-toilet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chewedItem",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S16"
+   ],
+   "text": "The puppy chewed {item}.",
+   "debrief": "It was bored and {item} was in reach. Swap, then tidy away.",
+   "lesson": "L9-chewing",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cryingBehindGate",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "text": "Crying behind the gate.",
+   "debrief": "It was left longer than it can cope with yet. Next time go back to the last time it coped and build again.",
+   "lesson": "L11-alone",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "zoomies",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17"
+   ],
+   "text": "Zoomies!",
+   "debrief": "Often a sign of a puppy that is overtired.",
+   "lesson": "L4-sleep",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hardMouthing",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "text": "Hard mouthing on your hands.",
+   "debrief": "Tired but wired: keep still, offer a chew, and help it nap.",
+   "lesson": "L9-mouthing",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "binRaid",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "text": "Head in the bin.",
+   "debrief": "Management beats training: keep the bin closed.",
+   "lesson": "L3-puppy-proofing",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hazardFound",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50",
+    "S52"
+   ],
+   "text": "The puppy found {hazard}.",
+   "debrief": "It was left within reach during puppy-proofing.",
+   "lesson": "L3-puppy-proofing",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "jumpingAtVisitors",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "text": "Jumping up at the visitor.",
+   "debrief": "Each time jumping gets attention, it gets more likely. Brief visitors to wait for four paws on the floor.",
+   "lesson": "L8-greeting",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightWaking",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S5",
+    "S62"
+   ],
+   "text": "Awake and crying in the night.",
+   "debrief": "Normal at this age: most puppies cannot last the night (S5). A calm, boring trip out is the answer.",
+   "lesson": "L4-sleep",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hidesFromPerson",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S54"
+   ],
+   "text": "It keeps its distance from you.",
+   "debrief": "Telling off and forcing things teach worry, not manners.",
+   "lesson": "L8-rewards",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ladderSignal",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S35"
+   ],
+   "text": "Did you see that? {signal}",
+   "debrief": "Early signs of worry. Give space when you see them, so they don't need to shout.",
+   "lesson": "L9-reading",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "comingHome",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S61",
+    "S63",
+    "S66"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 420,
+    "minuteTo": 440
+   },
+   "hard": false,
+   "card": {
+    "title": "Coming home",
+    "body": "The puppy is in the car with you. How will the first hours go?",
+    "options": [
+     {
+      "id": "calm",
+      "label": "Restrained in a crate for the drive. Quiet first hours, a few visitors later, toilet spot first",
+      "grade": "best",
+      "costs": {
+       "money": 150,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Bed, crate, bowls, lead and toys",
+        "amount": 150
+       },
+       {
+        "op": "expose",
+        "category": "car",
+        "intensity": 1,
+        "minutes": 20,
+        "canRetreat": true,
+        "paired": true,
+        "forced": false
+       }
+      ],
+      "why": "A calm start with few visitors helps a puppy settle (S61, S63). Restrain dogs in vehicles (S66).",
+      "lesson": "L2-first-days",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "party",
+      "label": "On a lap for the drive, then a welcome party with friends",
+      "grade": "poor",
+      "costs": {
+       "money": 150,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Bed, crate, bowls, lead and toys",
+        "amount": 150
+       },
+       {
+        "op": "expose",
+        "category": "car",
+        "intensity": 2,
+        "minutes": 20,
+        "canRetreat": false,
+        "paired": false,
+        "forced": false
+       },
+       {
+        "op": "visitor",
+        "category": "calmAdults",
+        "style": "excited",
+        "minutes": 90,
+        "briefed": false
+       },
+       {
+        "op": "add",
+        "path": "needs.stress",
+        "value": 15
+       }
+      ],
+      "why": "A busy first day is a lot for a puppy. Calm and quiet first, people later (S61, S63).",
+      "lesson": "L2-first-days",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "insurance",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 600,
+    "minuteTo": 720
+   },
+   "hard": false,
+   "card": {
+    "title": "Insurance",
+    "body": "Do you want to take out pet insurance? Either is allowed; the ledger shows the trade-off later.",
+    "options": [
+     {
+      "id": "insure",
+      "label": "Take cover",
+      "grade": "good",
+      "costs": {
+       "money": 30,
+       "timeMin": 15
+      },
+      "effects": [
+       {
+        "op": "set",
+        "path": "health.insured",
+        "value": true
+       },
+       {
+        "op": "ledger",
+        "label": "Insurance, first month",
+        "amount": 30
+       }
+      ],
+      "why": "Insurance spreads the cost of big vet bills. Read what it covers.",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "save",
+      "label": "Put money aside instead",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "set",
+        "path": "health.insured",
+        "value": false
+       }
+      ],
+      "why": "Saving can work, if you can cover a large bill at short notice.",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "firstVet",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S13"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 840,
+    "minuteTo": 960
+   },
+   "hard": false,
+   "card": {
+    "title": "First vet visit",
+    "body": "Time for the first check-up. How will you go in?",
+    "options": [
+     {
+      "id": "carryTreats",
+      "label": "Carry it in, sit away from other dogs, bring treats, and ask about vaccines, worming, fleas and insurance",
+      "grade": "best",
+      "costs": {
+       "money": 75,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "vetVisit",
+        "minutes": 60,
+        "carried": true,
+        "treats": true,
+        "label": "First vet check (placeholder)",
+        "amount": 75
+       },
+       {
+        "op": "set",
+        "path": "health.vetRegistered",
+        "value": true
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "vaccinate",
+         "dose": 1
+        }
+       }
+      ],
+      "why": "Carrying keeps it off the floor before vaccines and treats make the visit pleasant (S13). The vet sets the vaccine schedule (S28-S32).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "floor",
+      "label": "Let it walk about the waiting room to meet the other dogs",
+      "grade": "poor",
+      "costs": {
+       "money": 75,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "vetVisit",
+        "minutes": 60,
+        "carried": false,
+        "treats": false,
+        "label": "First vet check (placeholder)",
+        "amount": 75
+       },
+       {
+        "op": "set",
+        "path": "health.vetRegistered",
+        "value": true
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "vaccinate",
+         "dose": 1
+        }
+       },
+       {
+        "op": "expose",
+        "category": "calmDogs",
+        "intensity": 4,
+        "minutes": 10,
+        "canRetreat": false,
+        "paired": false,
+        "forced": true
+       }
+      ],
+      "why": "Before vaccines, keep the puppy off the floor in public places, and never force greetings (S13, S31).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "firstNight",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S61",
+    "S62",
+    "S63",
+    "S26",
+    "S4"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 1320,
+    "minuteTo": 1370
+   },
+   "hard": false,
+   "card": {
+    "title": "First night",
+    "body": "Where will the puppy sleep tonight?",
+    "options": [
+     {
+      "id": "bedroom",
+      "label": "In a bed beside yours, for now",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "bedPlace",
+         "place": "bedroom"
+        }
+       }
+      ],
+      "why": "Keep the puppy in your bedroom at first, then move the bed gradually (S61, S63).",
+      "lesson": "L4-sleep",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "kitchenCrate",
+      "label": "Shut in a crate in the kitchen so it learns to be alone",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "bedPlace",
+         "place": "kitchen"
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "crate",
+         "door": "closed",
+         "night": true
+        }
+       }
+      ],
+      "why": "Dogs Trust advises against shutting a puppy alone in a crate at night (S26). Crying it out is not advised (S62).",
+      "lesson": "L4-sleep",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "foodChange",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 480,
+    "minuteTo": 600,
+    "orTrialDay": 2
+   },
+   "hard": false,
+   "card": {
+    "title": "Food change",
+    "body": "The breeder's food is running out. How will you change over?",
+    "options": [
+     {
+      "id": "gradual",
+      "label": "Mix the new food into the old over about a week",
+      "grade": "best",
+      "costs": {
+       "money": 20,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New puppy food",
+        "amount": 20
+       },
+       {
+        "op": "set",
+        "path": "food.change",
+        "value": "gradual"
+       },
+       {
+        "op": "condition",
+        "chanceKey": "gradual",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Change food gradually: a week to ten days (Kennel Club) or at least three days (Blue Cross) (S41, S42).",
+      "lesson": "L6-feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "overnight",
+      "label": "Switch to the new food from tonight",
+      "grade": "poor",
+      "costs": {
+       "money": 20,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New puppy food",
+        "amount": 20
+       },
+       {
+        "op": "set",
+        "path": "food.change",
+        "value": "abrupt"
+       },
+       {
+        "op": "condition",
+        "chanceKey": "abrupt",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "A sudden change often upsets a young puppy's tummy (S40, S42).",
+      "lesson": "L6-feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "chances": {
+    "id": "tummyUpsetChances",
+    "status": "draft",
+    "tag": "GA",
+    "sources": [],
+    "gradual": 0.1,
+    "abrupt": 0.6,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "secondVaccine",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S28",
+    "S29",
+    "S30",
+    "S31"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 840,
+    "minuteTo": 960
+   },
+   "hard": false,
+   "card": {
+    "title": "Second vaccine",
+    "body": "The vet has booked the second vaccine.",
+    "options": [
+     {
+      "id": "goAsk",
+      "label": "Go, and ask when the puppy can walk on public ground",
+      "grade": "best",
+      "costs": {
+       "money": 60,
+       "timeMin": 45
+      },
+      "effects": [
+       {
+        "op": "vetVisit",
+        "minutes": 45,
+        "carried": true,
+        "treats": true,
+        "label": "Second vaccine (placeholder)",
+        "amount": 60
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "vaccinate",
+         "dose": 2
+        }
+       }
+      ],
+      "why": "Your vet sets the schedule and tells you when walks on public ground are safe (S28-S31).",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "skip",
+      "label": "Skip it; the puppy seems healthy",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "flag",
+        "value": true,
+        "flag": "skippedVaccine"
+       }
+      ],
+      "why": "Vaccines protect against serious diseases such as parvovirus (S43). Your vet sets the schedule.",
+      "lesson": "L7-health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "visitorsAndChild",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S12",
+    "S13",
+    "S35"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 600,
+    "minuteTo": 780
+   },
+   "hard": false,
+   "card": {
+    "title": "Visitors",
+    "body": "A friend is coming round with their lively six-year-old, who wants to hug the puppy.",
+    "options": [
+     {
+      "id": "brief",
+      "label": "Brief them: let it come to you, sit on the floor. Give the child a job, like rolling a ball, and keep the puppy's escape route open",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "visitor",
+        "category": "childrenLively",
+        "style": "calm",
+        "minutes": 60,
+        "briefed": true,
+        "childJob": true
+       }
+      ],
+      "why": "Let the puppy choose, keep visits short and positive, and never force a greeting (S13). Step in early when you see signals (S35).",
+      "lesson": "L9-children",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "hug",
+      "label": "Let the child pick it up for a cuddle; puppies love children",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "visitor",
+        "category": "childrenLively",
+        "style": "pickUp",
+        "minutes": 60,
+        "briefed": false,
+        "childJob": false
+       }
+      ],
+      "why": "Being picked up and hugged is a lot for a puppy. Watch for yawning, lip licking and turning away (S35).",
+      "lesson": "L9-children",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fearPeriod",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "when": {
+    "ageDaysFrom": 56,
+    "ageDaysTo": 77,
+    "seededDay": true,
+    "minuteFrom": 600,
+    "minuteTo": 1080
+   },
+   "hard": false,
+   "card": {
+    "title": "Suddenly scared",
+    "body": "A bin bag flapping in the garden has frightened the puppy. It is backing away.",
+    "options": [
+     {
+      "id": "space",
+      "label": "Give it space, let it look from a distance, and drop treats when it does",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "novelObjects",
+        "intensity": 1,
+        "minutes": 5,
+        "canRetreat": true,
+        "paired": true,
+        "forced": false
+       }
+      ],
+      "why": "Give space and let it approach in its own time; pair with treats at a distance (S13).",
+      "lesson": "L8-socialisation",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "carryTo",
+      "label": "Carry it right up to the bag so it gets over it",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "novelObjects",
+        "intensity": 4,
+        "minutes": 3,
+        "canRetreat": false,
+        "paired": false,
+        "forced": true
+       }
+      ],
+      "why": "Forcing a frightened puppy closer makes fear more likely, not less (S13).",
+      "lesson": "L8-socialisation",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "firstWalk",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S33",
+    "S34",
+    "S31"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 600,
+    "minuteTo": 720,
+    "requires": [
+     "walkOk"
+    ]
+   },
+   "hard": false,
+   "card": {
+    "title": "First walk",
+    "body": "The vet says it is OK to walk on public ground now. How will the first walk go?",
+    "options": [
+     {
+      "id": "short",
+      "label": "Short and slow, lots of sniffing, a quiet street first. Stop if it flops or lags",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 20
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "walk",
+         "minutes": 12,
+         "sniff": true,
+         "quiet": true
+        }
+       }
+      ],
+      "why": "Kennel Club suggests five minutes per month of age, up to twice a day, as a rough guide only (S33); PDSA says there is no scientific evidence for that rule (S34).",
+      "lesson": "L10-exercise",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "long",
+      "label": "An hour round the busy park to tire it out",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "walk",
+         "minutes": 60,
+         "sniff": false,
+         "quiet": false
+        }
+       }
+      ],
+      "why": "Too much, too soon. Short walks with time to sniff suit a young puppy (S33, S34).",
+      "lesson": "L10-exercise",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carJourney",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S64",
+    "S65",
+    "S66"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 840,
+    "minuteTo": 960
+   },
+   "hard": false,
+   "card": {
+    "title": "A car journey",
+    "body": "You need to drive across town.",
+    "options": [
+     {
+      "id": "short",
+      "label": "Restrained in a crate; a short trip first, then build up",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 15
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "car",
+        "intensity": 1,
+        "minutes": 5,
+        "canRetreat": true,
+        "paired": true,
+        "forced": false
+       }
+      ],
+      "why": "Start with short, slow, gentle journeys (S64, S65). Restrain dogs in vehicles (S66).",
+      "lesson": "L10-travel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "long",
+      "label": "On the back seat for the full hour",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "car",
+        "intensity": 4,
+        "minutes": 60,
+        "canRetreat": false,
+        "paired": false,
+        "forced": false
+       },
+       {
+        "op": "condition",
+        "chance": 0.5,
+        "condition": "carSick"
+       }
+      ],
+      "why": "Long first trips can make a puppy sick and worried (S65), and dogs must be restrained in cars (S66).",
+      "lesson": "L10-travel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "parvoDrill",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S43",
+    "S44"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 1080,
+    "minuteTo": 1200
+   },
+   "hard": false,
+   "card": {
+    "title": "A neighbour phones",
+    "body": "Their unvaccinated puppy is flat, off its food, being sick and has bloody diarrhoea. What do you tell them?",
+    "options": [
+     {
+      "id": "phoneNow",
+      "label": "Phone their vet now",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [],
+      "why": "These can be signs of parvovirus. Puppies decline fast and dehydrate quickly: phone the vet immediately (S43, S44).",
+      "lesson": "L7-vaccines",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "wait",
+      "label": "See how it is in the morning",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [],
+      "why": "Waiting is dangerous with these signs. Phone the vet immediately (S43, S44).",
+      "lesson": "L7-vaccines",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teethingWeek",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S16",
+    "S20"
+   ],
+   "when": {
+    "ageDaysFrom": 112,
+    "ageDaysTo": 126,
+    "seededDay": true,
+    "minuteFrom": 600,
+    "minuteTo": 900
+   },
+   "hard": false,
+   "card": {
+    "title": "A tooth on the rug",
+    "body": "You find a tiny baby tooth on the rug, and the puppy is chewing everything.",
+    "options": [
+     {
+      "id": "chews",
+      "label": "Plenty of suitable chews, swaps for anything it shouldn't have, and more rest",
+      "grade": "best",
+      "costs": {
+       "money": 10,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Chews",
+        "amount": 10
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "giveChew"
+        }
+       }
+      ],
+      "why": "A tooth on the floor is normal at this age (S20). Teething lasts until about 6 to 7 months (S16, S20).",
+      "lesson": "L9-chewing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "id": "tellOff",
+      "label": "Tell it off whenever it chews",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "tellOff"
+        }
+       }
+      ],
+      "why": "Chewing is a need while teething. Give it the right things to chew instead (S16).",
+      "lesson": "L9-chewing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

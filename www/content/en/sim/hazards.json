@@ -1,0 +1,313 @@
+{
+ "type": "sim-hazards",
+ "version": 1,
+ "about": "Hazard pool for the puppy-proof challenge (spec 4.3) and the hazard events they can cause (5.3, 5.4). Placed by seed. Luck guard: a hazard event can only happen if the hazard was left reachable. 'findChancePerMinute' is the chance per minute of exploring in that room.",
+ "status": "draft",
+ "pickPerTrial": 7,
+ "findChancePerMinute": {
+  "id": "findChancePerMinute",
+  "value": 0.04,
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "id": "chocolate",
+   "label": "a chocolate bar",
+   "rooms": [
+    "living"
+   ],
+   "spot": "coffee table",
+   "kind": "ingest",
+   "fix": "putAway",
+   "fixLabel": "Put it up high in a cupboard",
+   "why": "Chocolate is poisonous to dogs. Darker chocolate is worse.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46",
+    "S47"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "grapes",
+   "label": "grapes and raisins",
+   "rooms": [
+    "kitchen"
+   ],
+   "spot": "the edge of the counter",
+   "kind": "ingest",
+   "fix": "moveUp",
+   "fixLabel": "Move them back and up",
+   "why": "Grapes and raisins can cause kidney failure, even in small amounts, and signs can be delayed.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "onionGravy",
+   "label": "onion gravy in the bin",
+   "rooms": [
+    "kitchen"
+   ],
+   "spot": "the open bin",
+   "kind": "ingest",
+   "fix": "closeBin",
+   "fixLabel": "Close the bin",
+   "why": "Onions and garlic damage a dog's red blood cells.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "xylitolGum",
+   "label": "sugar-free gum in a handbag",
+   "rooms": [
+    "hall",
+    "living"
+   ],
+   "spot": "a handbag on the floor",
+   "kind": "ingest",
+   "fix": "hangUp",
+   "fixLabel": "Hang the bag up",
+   "why": "Xylitol, in sugar-free gum and sweets, can crash a dog's blood sugar and damage the liver. Contact the vet straight away.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S45",
+    "S46"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "painkillers",
+   "label": "ibuprofen and paracetamol",
+   "rooms": [
+    "bedroom",
+    "hall"
+   ],
+   "spot": "a bedside table or handbag",
+   "kind": "ingest",
+   "fix": "medicineCupboard",
+   "fixLabel": "Put them in the medicine cupboard",
+   "why": "Human painkillers can cause stomach ulcers, kidney damage and liver damage in dogs.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S48",
+    "S49"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cables",
+   "label": "phone charger and lamp cables",
+   "rooms": [
+    "living"
+   ],
+   "spot": "the floor behind the TV",
+   "kind": "cable",
+   "fix": "raiseCover",
+   "fixLabel": "Raise, cover or unplug them",
+   "why": "Never leave a puppy alone with live cables. Raise them or use covers.",
+   "triage": "chewedCable",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50",
+    "S51"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "smallToys",
+   "label": "small toys, Lego and batteries",
+   "rooms": [
+    "living"
+   ],
+   "spot": "the floor",
+   "kind": "swallow",
+   "fix": "tidyBox",
+   "fixLabel": "Tidy them into a closed box",
+   "why": "Small parts and batteries can be swallowed and block the gut.",
+   "triage": "swallowedSomething",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S52",
+    "S53"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socks",
+   "label": "socks and tights",
+   "rooms": [
+    "bedroom",
+    "hall",
+    "living"
+   ],
+   "spot": "the floor",
+   "kind": "swallow",
+   "fix": "closeBasket",
+   "fixLabel": "Close the laundry basket",
+   "why": "Swallowed socks can block the gut. Watch for vomiting, going off food and straining.",
+   "triage": "swallowedSomething",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S52"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cleaningProducts",
+   "label": "cleaning products",
+   "rooms": [
+    "kitchen"
+   ],
+   "spot": "under the sink",
+   "kind": "chemical",
+   "fix": "childLock",
+   "fixLabel": "Fit a child lock or move them up",
+   "why": "Cleaning products can poison and burn. Keep them shut away.",
+   "triage": "ateSomethingToxic",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S50"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "frontDoorOpen",
+   "label": "the front door left open",
+   "rooms": [
+    "hall"
+   ],
+   "spot": "the hall",
+   "kind": "escape",
+   "fix": "closeGate",
+   "fixLabel": "Close it and put up a gate",
+   "why": "An open front door lets a puppy reach the road.",
+   "triage": null,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "smallStuffedToy",
+   "label": "a toy small enough to swallow",
+   "rooms": [
+    "living"
+   ],
+   "spot": "the toy box",
+   "kind": "swallow",
+   "fix": "swapToy",
+   "fixLabel": "Swap it for one that cannot fit wholly in the mouth",
+   "why": "Toys must not fit wholly in the mouth, and should have no small parts.",
+   "triage": "swallowedSomething",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S53"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stairs",
+   "label": "open stairs",
+   "rooms": [
+    "hall"
+   ],
+   "spot": "the stairs",
+   "kind": "fall",
+   "fix": "gate",
+   "fixLabel": "Put up a gate",
+   "why": "Young puppies can tumble on stairs. Ask your vet about stairs for long-backed breeds.",
+   "triage": null,
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S50",
+    "S51"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "fine": [
+  {
+   "id": "waterBowlFine",
+   "label": "the water bowl",
+   "why": "Water should always be down.",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "chewToyFine",
+   "label": "a chew toy",
+   "why": "A safe chew of the right size is fine.",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S53"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedFine",
+   "label": "the puppy's bed",
+   "why": "Its bed is meant to be there.",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carrotsFine",
+   "label": "carrot sticks in a closed box",
+   "why": "Closed away and safe.",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

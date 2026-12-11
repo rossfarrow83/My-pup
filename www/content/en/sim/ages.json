@@ -1,0 +1,316 @@
+{
+ "type": "sim-ages",
+ "version": 1,
+ "about": "Curves by age in days. 'linear' curves are linearly interpolated between points and held flat beyond the ends; 'step' curves hold each value until the next point; 'ranges' are [fromDay, toDay] windows. Tags: S sourced, RT rule of thumb, GA game assumption (spec 2.2, 3.4, 3.13). Every item is a draft for vet and behaviourist review.",
+ "status": "draft",
+ "items": [
+  {
+   "id": "bladderAwakeMinutes",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S4",
+    "S2",
+    "S3",
+    "S8"
+   ],
+   "interp": "linear",
+   "unit": "minutes from empty to 'can't hold it' for a calm, awake puppy",
+   "points": [
+    [
+     56,
+     60
+    ],
+    [
+     70,
+     75
+    ],
+    [
+     84,
+     100
+    ],
+    [
+     98,
+     130
+    ],
+    [
+     112,
+     160
+    ],
+    [
+     140,
+     210
+    ],
+    [
+     168,
+     260
+    ]
+   ],
+   "note": "Chosen to sit inside RSPCA 45-60 min (S1), Battersea hourly at first (S4), Dogs Trust every 2 h (S2), PDSA 2-3 h (S3), and under the US 'months plus one' ceiling (S8, RT, never shown).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "nightTimeToWakingMinutes",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S5",
+    "S1"
+   ],
+   "interp": "linear",
+   "unit": "minutes from an empty bladder to night waking (check curve, not used by the model: the model derives it from bladderAwakeMinutes and the night state factor)",
+   "points": [
+    [
+     56,
+     240
+    ],
+    [
+     70,
+     300
+    ],
+    [
+     84,
+     400
+    ],
+    [
+     98,
+     520
+    ],
+    [
+     112,
+     640
+    ],
+    [
+     140,
+     840
+    ],
+    [
+     168,
+     1040
+    ]
+   ],
+   "note": "Tests check the model reproduces this. Most puppies cannot hold on overnight for several months (S5).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "awakeSpellMinutes",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "interp": "linear",
+   "unit": "longest comfortable awake spell (sleep pressure 0 to 100)",
+   "points": [
+    [
+     56,
+     60
+    ],
+    [
+     84,
+     80
+    ],
+    [
+     112,
+     100
+    ],
+    [
+     168,
+     150
+    ]
+   ],
+   "note": "No source found (spec 2.2, open question 3).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sleepRecoveryMinutes",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "interp": "linear",
+   "unit": "minutes of sleep to clear sleep pressure from 100 to 0",
+   "points": [
+    [
+     56,
+     90
+    ],
+    [
+     112,
+     70
+    ],
+    [
+     168,
+     65
+    ]
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sleepNeedHours",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S9"
+   ],
+   "interp": "linear",
+   "unit": "hours of sleep a day",
+   "points": [
+    [
+     56,
+     18
+    ],
+    [
+     84,
+     17
+    ],
+    [
+     112,
+     15.5
+    ],
+    [
+     168,
+     14
+    ]
+   ],
+   "note": "Kennel Club ranges (S9); the midpoints are a game choice.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "mealsPerDay",
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "interp": "step",
+   "unit": "meals a day",
+   "points": [
+    [
+     56,
+     4
+    ],
+    [
+     84,
+     3
+    ],
+    [
+     182,
+     2
+    ]
+   ],
+   "note": "Commercial source for the counts (S11). Game text says: follow the food pack and ask your vet (S10).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "socialWeight",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "interp": "linear",
+   "unit": "weight of a socialisation exposure by age",
+   "points": [
+    [
+     56,
+     1.0
+    ],
+    [
+     84,
+     1.0
+    ],
+    [
+     112,
+     0.6
+    ],
+    [
+     182,
+     0.35
+    ],
+    [
+     365,
+     0.2
+    ]
+   ],
+   "note": "Shaped by the 3-12 week window (S12), the first 16 weeks (S15), continuing to a year (S12).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fearPeriods",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S13"
+   ],
+   "interp": "ranges",
+   "unit": "age-day windows where bad exposures weigh more",
+   "ranges": [
+    [
+     56,
+     77
+    ],
+    [
+     182,
+     270
+    ]
+   ],
+   "note": "Battersea: around 8 to 11 weeks and from about 6 months (S13). Only one source found (open question 13).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teething",
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S16",
+    "S20"
+   ],
+   "interp": "ranges",
+   "unit": "age-day window of teething",
+   "ranges": [
+    [
+     112,
+     210
+    ]
+   ],
+   "note": "Teething about 3 to 7 months (S16); baby teeth fall out from about 4 months (S20). The model starts the effect at 16 weeks.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "exerciseMinutesPerMonthOfAge",
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S33",
+    "S34"
+   ],
+   "interp": "linear",
+   "unit": "minutes of formal exercise per month of age, up to twice a day",
+   "points": [
+    [
+     56,
+     5
+    ],
+    [
+     365,
+     5
+    ]
+   ],
+   "note": "Kennel Club rule of thumb (S33). PDSA says there is no scientific evidence for it (S34). Always shown with that caveat.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

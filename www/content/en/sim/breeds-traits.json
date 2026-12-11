@@ -1,0 +1,97 @@
+{
+ "type": "sim-breeds-traits",
+ "version": 1,
+ "about": "Maps the app's BREEDS list to the only two things breed sets in the sim: the energy prior (from exercise need 'ex') and size. No breed is labelled anxious, stubborn or aggressive (spec 3.2, open question 15). Energy prior = 0.2 + 0.15 x (ex - 1).",
+ "status": "draft",
+ "default": "lab",
+ "items": [
+  {
+   "id": "lab",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.65,
+   "size": "L",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 4 in the app's BREEDS list"
+  },
+  {
+   "id": "cockapoo",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.5,
+   "size": "M",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 3 in the app's BREEDS list"
+  },
+  {
+   "id": "frenchie",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.35,
+   "size": "S",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 2 in the app's BREEDS list"
+  },
+  {
+   "id": "collie",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.8,
+   "size": "M",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 5 in the app's BREEDS list"
+  },
+  {
+   "id": "greyhound",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.35,
+   "size": "L",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 2 in the app's BREEDS list"
+  },
+  {
+   "id": "cavalier",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.35,
+   "size": "S",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 2 in the app's BREEDS list"
+  },
+  {
+   "id": "staffie",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.5,
+   "size": "M",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 3 in the app's BREEDS list"
+  },
+  {
+   "id": "dachshund",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "energyPrior": 0.35,
+   "size": "S",
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "exercise need 2 in the app's BREEDS list"
+  }
+ ]
+}

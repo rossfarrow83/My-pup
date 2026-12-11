@@ -1,0 +1,183 @@
+{
+ "type": "sim-scoring",
+ "version": 1,
+ "about": "Scoring against the careful carer on the same seed, difficulty and scripted events (spec 9). No single number is shown to players; each part becomes a plain line.",
+ "status": "draft",
+ "items": [
+  {
+   "id": "gradeBands",
+   "value": [
+    {
+     "id": "asGood",
+     "atLeast": 0.9,
+     "text": "as good as a careful carer",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "close",
+     "atLeast": 0.7,
+     "text": "close to a careful carer",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "growing",
+     "atLeast": 0,
+     "text": "room to grow",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "decisionGradeValues",
+   "value": {
+    "best": 1,
+    "good": 0.8,
+    "poor": 0.3,
+    "harmful": 0
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "signals",
+   "value": {
+    "toilet": [
+     "takeOut",
+     "carry",
+     "interrupt",
+     "openDoor"
+    ],
+    "crying": [
+     "comeBack",
+     "nightTrip",
+     "comfort",
+     "carry",
+     "stroke"
+    ],
+    "ladder": [
+     "giveSpace",
+     "stopHandling",
+     "stepIn",
+     "carry",
+     "endVisit"
+    ]
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S1",
+    "S35",
+    "S62"
+   ],
+   "note": "Signal types and the actions that count as a helpful response.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "responseCapMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "A signal with no helpful response counts as this many minutes.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "responsivenessFloorMinutes",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Ratio = (carer median + floor) / (player median + floor), capped at 1.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "learningHabits",
+   "value": {
+    "garden": 1,
+    "goToDoor|bladder": 1,
+    "settle|mat": 0.5,
+    "aloneTolerance": 1,
+    "socialConfidence": 1
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Weights for the learning part. Alone tolerance counts as its change divided by 30 minutes.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "learningFloor",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "welfareFloor",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneToleranceScaleMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Alone tolerance counts in the learning part as its change divided by this many minutes."
+  },
+  {
+   "id": "lines",
+   "value": {
+    "decisions": "Decisions: {good} of {n} good or best.",
+    "welfareDays": "Welfare: as good as a careful carer on {k} of {n} days.",
+    "welfare": "Welfare: {band}.",
+    "responsiveness": "Reading your puppy: {band}.",
+    "learning": "What your puppy learned: {band}.",
+    "nights": "Night wakings handled calmly: {k} of {n}.",
+    "vetCalls": "You phoned the vet when unsure. That is always the right call."
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Plain lines for the trial summary (spec 9.5)."
+  },
+  {
+   "id": "aloneToleranceCountUpToMinutes",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "In the learning part, alone tolerance counts up to this many minutes. Beyond it the puppy copes with ordinary absences, and small ups and downs say nothing about the player."
+  }
+ ]
+}

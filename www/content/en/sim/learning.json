@@ -1,0 +1,917 @@
+{
+ "type": "sim-learning",
+ "version": 1,
+ "about": "Learning model (spec 3.6). Reward-based only. Punishment never raises or lowers the target habit; it raises stress and fear (S54, S27).",
+ "status": "draft",
+ "items": [
+  {
+   "id": "alpha",
+   "value": 0.12,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rewardQuality",
+   "value": {
+    "treat": 1.0,
+    "play": 0.8,
+    "sniff": 0.7,
+    "praise": 0.4,
+    "attention": 0.3
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Praise is multiplied by trust/100.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "learningStateFactors",
+   "value": {
+    "arousalAbove": 70,
+    "arousalMul": 0.5,
+    "stressAbove": 50,
+    "stressMul": 0.3,
+    "hungerAbove": 85,
+    "hungerMul": 0.7,
+    "sleepDebtMul": 0.8
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "napAfterTrainingWithinMinutes",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S58"
+   ],
+   "note": "Small EEG study (S58); the size of the bonus is a game number.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "napAfterTrainingMul",
+   "value": 1.2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S58"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "timingTable",
+   "value": [
+    {
+     "upToSec": 0.5,
+     "marker": 1.0,
+     "noMarker": 0.8
+    },
+    {
+     "upToSec": 1,
+     "marker": 0.8,
+     "noMarker": 0.5
+    },
+    {
+     "upToSec": 2,
+     "marker": 0.4,
+     "noMarker": 0.2
+    },
+    {
+     "upToSec": 2.999,
+     "marker": 0.4,
+     "noMarker": 0.2
+    },
+    {
+     "upToSec": 1000000000.0,
+     "marker": 0.1,
+     "noMarker": 0.05
+    }
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Credit goes to whatever the puppy is doing when the marker or reward lands. The rest of the credit goes to the current behaviour once the intended one has ended.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "markerPairWithinSec",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "unpaidMarkerLoss",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sessionDiminishAfterMinutes",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sessionDiminishMul",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "momentHoldSec",
+   "value": {
+    "toilet": 3,
+    "sit": 1.5,
+    "down": 2,
+    "settle": 60,
+    "fourPaws": 2,
+    "goToDoor": 30,
+    "quietInCrate": 10,
+    "default": 1
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "How long the rewardable moment lasts before the puppy does something else.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "momentAfter",
+   "value": {
+    "toilet": "sniffAround",
+    "sit": "jumpUp",
+    "down": "jumpUp",
+    "fourPaws": "jumpUp",
+    "settle": "settle|mat",
+    "goToDoor": "sniffAround",
+    "quietInCrate": "cry|crate",
+    "default": "sniffAround"
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "What the puppy is usually doing just after each moment, so a late reward lands on this instead.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "beta",
+   "value": 0.04,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "burstTries",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "burstWindowMinutes",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "burstMul",
+   "value": 1.3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "burstMinutes",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishStress",
+   "value": 25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S54"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishTrustLoss",
+   "value": 6,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishTrustLossRepeat",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishFearLink",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishToiletHide",
+   "value": 0.08,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishToiletReluctance",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "punishSeparationSensitivity",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S27"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "interruptStress",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "hiddenToiletHideAbove",
+   "value": 0.12,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Above this hide habit, a puppy that needs to go and is watched sneaks out of sight first.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "reluctanceFailMul",
+   "value": 4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Chance a watched garden trip fails = reluctance x this (capped).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "reluctanceFailCap",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toiletSpotStart",
+   "value": {
+    "garden_grass": 0.3,
+    "garden_patio": 0.15,
+    "kitchen_floor": 0.12,
+    "living_rug": 0.2,
+    "behind_sofa": 0.1,
+    "hall_mat": 0.18,
+    "bedroom_floor": 0.1,
+    "crate": 0.02,
+    "bed": 0.01
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "The bed and crate start very low: puppies avoid soiling where they sleep.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toiletSpotGain",
+   "value": 0.04,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "scentGainPerHour",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cleanerScentMul",
+   "value": {
+    "none": 1,
+    "ordinary": 0.5,
+    "enzymatic": 0
+   },
+   "status": "draft",
+   "tag": "RT",
+   "sources": [
+    "S1",
+    "S6"
+   ],
+   "note": "Enzymatic cleaners are commonly advised; to check (open question 6).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "indoorToiletAt",
+   "value": 100,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "indoorToiletStrongPrefAbove",
+   "value": 0.6,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "indoorToiletStrongPrefAt",
+   "value": 85,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "doorHabitWindowMinutes",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "doorHabitQuality",
+   "value": 0.7,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Being let out to sniff and wee is the reward.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "holdSkillGain",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "holdSkillLoss",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "holdSkillGainMinBladder",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Interpretation of 'a wee outside within the signal window': the wee counts if the bladder was at least this full.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "matCalmAbove",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "matArousalMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedAssocStart",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedAssocGain",
+   "value": {
+    "meal": 0.02,
+    "chew": 0.01,
+    "sleep": 0.01,
+    "treat": 0.02
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedAssocLoss",
+   "value": {
+    "shutInDistressed": 0.08,
+    "punishment": 0.2,
+    "tooLong": 0.05
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateDoorStartMinutes",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S26"
+   ],
+   "note": "About a second: build from one second, then two (S26).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedPlaceSteps",
+   "value": {
+    "bedroom": 0,
+    "landing": 1,
+    "hall": 2,
+    "kitchen": 3
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61",
+    "S63"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedMoveMaxStep",
+   "value": 1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S63"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedMoveMinNights",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S63"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "bedMoveTooFastStress",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S61",
+    "S63"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneStartMin",
+   "value": 1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneStartMax",
+   "value": 3,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneCalmStressBelow",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneGrowth",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneOvershootStressPerMinute",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneBreakdownStress",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneBreakdownMul",
+   "value": 0.7,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S21"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "alonePreparedMul",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S24"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneDepartureCueGain",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneGoalMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S21"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneAdultMaxHours",
+   "value": 4,
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S23",
+    "S24",
+    "S25"
+   ],
+   "note": "An adult limit. Four hours is too long for a young puppy (S25).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingAreas",
+   "value": [
+    "body",
+    "ears",
+    "paws",
+    "mouth",
+    "tail",
+    "still"
+   ],
+   "status": "draft",
+   "tag": "S",
+   "sources": [
+    "S67",
+    "S68"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingStart",
+   "value": {
+    "body": 0.45,
+    "ears": 0.3,
+    "paws": 0.2,
+    "mouth": 0.2,
+    "tail": 0.3,
+    "still": 0.15
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingSecondsPerUnit",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Intensity = seconds / this; worry when intensity exceeds tolerance.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingGain",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S67",
+    "S68"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingGainNoTreats",
+   "value": 0.4,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingPushOnLoss",
+   "value": 0.05,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S68"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingPushOnStress",
+   "value": 10,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S68"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ladderSkipGain",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S35"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cueSecondsPerRep",
+   "value": 15,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lureSuccess",
+   "value": 0.85,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "lureFadeAfterGoodReps",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "signalSuccessFromHabit",
+   "value": 1.0,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "note": "Chance the hand signal works = habit x this, once the lure has been faded.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "cueIgnoredRepeatLoss",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "attentionHabits",
+   "value": [
+    "seekAttention",
+    "jumpUp",
+    "mouth"
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S17",
+    "S18"
+   ],
+   "note": "Habits that any attention (a look, a word, pushing off) feeds.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "habitStart",
+   "value": {
+    "goToDoor|bladder": 0.0,
+    "settle|mat": 0.05,
+    "sit|cue": 0.0,
+    "down|cue": 0.0,
+    "jumpUp": 0.25,
+    "mouth": 0.35,
+    "seekAttention": 0.2,
+    "chew|toy": 0.4,
+    "chew|household": 0.3,
+    "cry|alone": 0.2,
+    "cry|crate": 0.2,
+    "nightWake|company": 0.0,
+    "binRaid": 0.0,
+    "looseLead": 0.1,
+    "recall": 0.1,
+    "sniffAround": 0.3
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "selfRewardingChew",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S16"
+   ],
+   "note": "Chewing is its own reward: each chew bout of a target strengthens that target a little.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "binRaidGain",
+   "value": 0.08,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

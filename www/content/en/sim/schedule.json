@@ -1,0 +1,475 @@
+{
+ "type": "sim-schedule",
+ "version": 1,
+ "about": "Key days and time skips for the quick trial (spec 3.11), the live routine plan (3.12) and the routine planner options (8.5). Times are minutes after midnight.",
+ "status": "draft",
+ "dayStartMinute": {
+  "id": "dayStartMinute",
+  "value": 420,
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "mealTimes": {
+  "id": "mealTimes",
+  "status": "draft",
+  "tag": "RT",
+  "sources": [
+   "S10",
+   "S11"
+  ],
+  "byCount": {
+   "4": [
+    450,
+    690,
+    900,
+    1080
+   ],
+   "3": [
+    450,
+    750,
+    1050
+   ],
+   "2": [
+    450,
+    1050
+   ]
+  },
+  "note": "Evenly spread in the day. Follow the food pack and ask your vet.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "routinePlan": {
+  "id": "routinePlan",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [
+   "S1",
+   "S2",
+   "S10"
+  ],
+  "note": "The live trial's MOMENTS become this editable plan. Each moment maps to a sim command. 'at' is minutes after wake-up when 'fromWake' is true, otherwise minutes after midnight.",
+  "moments": [
+   {
+    "k": "wake",
+    "command": {
+     "type": "takeOut",
+     "together": true
+    },
+    "at": 0,
+    "fromWake": true,
+    "windowMinutes": 20
+   },
+   {
+    "k": "breakfast",
+    "command": {
+     "type": "feed"
+    },
+    "at": 30,
+    "fromWake": true,
+    "windowMinutes": 30
+   },
+   {
+    "k": "afterbreakfast",
+    "command": {
+     "type": "takeOut",
+     "together": true
+    },
+    "at": 60,
+    "fromWake": true,
+    "windowMinutes": 20
+   },
+   {
+    "k": "train1",
+    "command": {
+     "type": "train",
+     "cue": "sit",
+     "method": "lure",
+     "reps": 8,
+     "markerDelaySec": 0.4
+    },
+    "at": 630,
+    "windowMinutes": 30
+   },
+   {
+    "k": "lunch",
+    "command": {
+     "type": "feed"
+    },
+    "at": 720,
+    "windowMinutes": 30
+   },
+   {
+    "k": "afterlunch",
+    "command": {
+     "type": "takeOut",
+     "together": true
+    },
+    "at": 750,
+    "windowMinutes": 20
+   },
+   {
+    "k": "walk",
+    "command": {
+     "type": "walk",
+     "minutes": 10,
+     "sniff": true,
+     "quiet": true
+    },
+    "at": 900,
+    "windowMinutes": 30
+   },
+   {
+    "k": "dinner",
+    "command": {
+     "type": "feed"
+    },
+    "at": 1020,
+    "windowMinutes": 30
+   },
+   {
+    "k": "afterdinner",
+    "command": {
+     "type": "takeOut",
+     "together": true
+    },
+    "at": 1050,
+    "windowMinutes": 20
+   },
+   {
+    "k": "train2",
+    "command": {
+     "type": "train",
+     "cue": "sit",
+     "method": "lure",
+     "reps": 8,
+     "markerDelaySec": 0.4
+    },
+    "at": 1140,
+    "windowMinutes": 30
+   },
+   {
+    "k": "bed",
+    "command": {
+     "type": "takeOut",
+     "together": true
+    },
+    "at": -30,
+    "fromSleep": true,
+    "windowMinutes": 20
+   },
+   {
+    "k": "night",
+    "command": {
+     "type": "nightTrip",
+     "calm": true
+    },
+    "onNightWaking": true,
+    "windowMinutes": 20
+   }
+  ],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "planOptions": {
+  "id": "planOptions",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [
+   "S1",
+   "S2",
+   "S21",
+   "S22",
+   "S12",
+   "S13",
+   "S61",
+   "S63",
+   "S41",
+   "S42"
+  ],
+  "toilet": [
+   {
+    "id": "hourlyPlus",
+    "label": "Every hour, plus after waking, eating and play",
+    "gapFactor": 0.8,
+    "afterEvents": true,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "twoHourly",
+    "label": "Every two hours",
+    "gapMinutes": 120,
+    "afterEvents": false,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "whenAsks",
+    "label": "When it asks",
+    "gapMinutes": null,
+    "afterEvents": false,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "alone": [
+   {
+    "id": "none",
+    "label": "None",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "shortGrowing",
+    "label": "Short and growing",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "longFromStart",
+    "label": "Long from the start",
+    "minutes": 60,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "newThings": [
+   {
+    "id": "none",
+    "label": "None",
+    "perDay": 0,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "gentle",
+    "label": "One or two, gently",
+    "perDay": 2,
+    "intensity": 1,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "lots",
+    "label": "Lots, all at once",
+    "perDay": 6,
+    "intensity": 4,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "night": [
+   {
+    "id": "roomMovingSlowly",
+    "label": "Bed in your room, moving slowly",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "kitchenStraightAway",
+    "label": "Straight to the kitchen",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "training": [
+   {
+    "id": "shortTwice",
+    "label": "A few minutes twice a day",
+    "sessions": 2,
+    "reps": 8,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "oneLong",
+    "label": "One long session",
+    "sessions": 1,
+    "reps": 60,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "none",
+    "label": "None",
+    "sessions": 0,
+    "reps": 0,
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "foodChange": [
+   {
+    "id": "gradual",
+    "label": "Slowly over a week",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "id": "overnight",
+    "label": "Overnight",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "planSlips": {
+  "id": "planSlips",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "tripLateChance": 0.1,
+  "tripLateMinutes": 20,
+  "mealLateChance": 0.05,
+  "mealLateMinutes": 30,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "carer": {
+  "id": "carer",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [
+   "S1",
+   "S2",
+   "S17",
+   "S18",
+   "S21",
+   "S13",
+   "S61",
+   "S62"
+  ],
+  "note": "The careful carer robot (spec 9.1). It follows the lessons and only uses what an owner can observe.",
+  "gapFactor": 0.8,
+  "afterMealMinutes": [
+   15,
+   35
+  ],
+  "afterPlayMinutes": 2,
+  "afterWakeMinutes": 1,
+  "markerDelaySec": 0.3,
+  "trainingSessions": [
+   [
+    630,
+    3
+   ],
+   [
+    1140,
+    3
+   ]
+  ],
+  "trainingReps": 8,
+  "aloneSessionsAt": [
+   660,
+   960
+  ],
+  "aloneStartMinutes": 1,
+  "aloneGrowth": 1.2,
+  "exposuresAt": [
+   600,
+   1000
+  ],
+  "handlingAt": [
+   820
+  ],
+  "matPracticeAt": [
+   780,
+   1200
+  ],
+  "lastTripMinute": 1375,
+  "playAt": [
+   540,
+   840,
+   1110
+  ],
+  "playMinutes": 5,
+  "bedMoveEveryNights": 3,
+  "reviewer": "",
+  "reviewedAt": "",
+  "bedMoveCheckMinute": 1300,
+  "bedMoveFromAgeDays": 70,
+  "exposureMinutes": 5,
+  "walkAt": 900,
+  "minTripGapMinutes": 5,
+  "eventWindowMinutes": 5,
+  "minSinceWeeFactor": 0.5,
+  "nightTripGapMinutes": 30,
+  "nightComfortEveryMinutes": 5,
+  "giveSpaceEveryMinutes": 5
+ },
+ "timeSkipSummary": {
+  "id": "timeSkipSummary",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "habitsShown": [
+   "garden",
+   "goToDoor|bladder",
+   "settle|mat",
+   "sit|cue",
+   "mouth",
+   "jumpUp"
+  ],
+  "minChangeToShow": 0.05,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "id": "day1",
+   "index": 1,
+   "ageDays": 56,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "focus": "Coming home, first night, toilet routine, the vet's waiting room (carried)",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "day2",
+   "index": 2,
+   "ageDays": 70,
+   "skipDaysBefore": 14,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "focus": "Second vaccine, alone-time steps, visitors and children, a food change",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "day3",
+   "index": 3,
+   "ageDays": 91,
+   "skipDaysBefore": 21,
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "focus": "First walk after the vet's OK, car journey, fear of something new",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

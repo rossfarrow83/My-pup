@@ -1,0 +1,302 @@
+{
+ "type": "sim-world",
+ "version": 1,
+ "about": "Weather, noises, deliveries and visitors (spec 3.8, 4.4, 4.5, 4.8). Weather is seeded each day from a UK-ish month table.",
+ "status": "draft",
+ "weatherByMonth": {
+  "id": "weatherByMonth",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "note": "Chance of each kind of day. 'warm' days raise thirst.",
+  "months": {
+   "1": {
+    "rain": 0.4,
+    "wind": 0.15,
+    "cold": 0.3,
+    "warm": 0
+   },
+   "2": {
+    "rain": 0.35,
+    "wind": 0.15,
+    "cold": 0.3,
+    "warm": 0
+   },
+   "3": {
+    "rain": 0.35,
+    "wind": 0.15,
+    "cold": 0.15,
+    "warm": 0
+   },
+   "4": {
+    "rain": 0.3,
+    "wind": 0.1,
+    "cold": 0.05,
+    "warm": 0.05
+   },
+   "5": {
+    "rain": 0.25,
+    "wind": 0.1,
+    "cold": 0,
+    "warm": 0.15
+   },
+   "6": {
+    "rain": 0.25,
+    "wind": 0.05,
+    "cold": 0,
+    "warm": 0.3
+   },
+   "7": {
+    "rain": 0.25,
+    "wind": 0.05,
+    "cold": 0,
+    "warm": 0.4
+   },
+   "8": {
+    "rain": 0.3,
+    "wind": 0.05,
+    "cold": 0,
+    "warm": 0.35
+   },
+   "9": {
+    "rain": 0.3,
+    "wind": 0.1,
+    "cold": 0,
+    "warm": 0.1
+   },
+   "10": {
+    "rain": 0.4,
+    "wind": 0.15,
+    "cold": 0.05,
+    "warm": 0
+   },
+   "11": {
+    "rain": 0.45,
+    "wind": 0.15,
+    "cold": 0.2,
+    "warm": 0
+   },
+   "12": {
+    "rain": 0.4,
+    "wind": 0.15,
+    "cold": 0.3,
+    "warm": 0
+   }
+  },
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "tripFailChance": {
+  "id": "tripFailChance",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [
+   "S6"
+  ],
+  "badWeatherAlone": 0.4,
+  "badWeatherHelped": 0.1,
+  "dryAlone": 0.15,
+  "dryTogether": 0.03,
+  "note": "The advice to go out with the puppy, use shelter, a coat or umbrella is sourced (S6); the chances are game numbers.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "trip": {
+  "id": "trip",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "minutes": 5,
+  "playerMinutes": 5,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "deliveries": {
+  "id": "deliveries",
+  "category": "delivery",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "maxPerDay": 2,
+  "chance": 0.4,
+  "fromMinute": 540,
+  "toMinute": 1080,
+  "minutes": 2,
+  "doorbellIntensity": 3,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "household": {
+  "id": "household",
+  "status": "draft",
+  "tag": "GA",
+  "sources": [],
+  "busySpikesPerDay": 3,
+  "busyArousal": 12,
+  "busyNapInterruptChance": 0.5,
+  "note": "A busy household (for example children under 10, from the matcher's answers) adds arousal spikes and nap interruptions.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "visitorStyles": [
+  {
+   "id": "calm",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S13"
+   ],
+   "arousal": 8,
+   "rewardsJumping": false,
+   "forced": false,
+   "intensity": 1,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "excited",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "arousal": 20,
+   "rewardsJumping": true,
+   "forced": false,
+   "intensity": 3,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "pickUp",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S13"
+   ],
+   "arousal": 15,
+   "rewardsJumping": true,
+   "forced": true,
+   "intensity": 3,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "ignores",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [],
+   "arousal": 5,
+   "rewardsJumping": false,
+   "forced": false,
+   "intensity": 1,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "child": {
+  "id": "child",
+  "status": "draft",
+  "tag": "S",
+  "sources": [
+   "S35",
+   "S13"
+  ],
+  "hugChancePerMinute": 0.15,
+  "hugDiscomfort": 35,
+  "jobDiscomfortMul": 0.2,
+  "leaveAtRung": 8,
+  "note": "Children are never bitten on screen. If signals keep being ignored, the puppy growls and moves away, and the parent takes the child home.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "vetVisit": {
+  "id": "vetVisit",
+  "status": "draft",
+  "tag": "S",
+  "sources": [
+   "S13",
+   "S67"
+  ],
+  "handlingIntensity": 2,
+  "unhandledIntensity": 3,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "walk": {
+  "id": "walk",
+  "status": "draft",
+  "tag": "RT",
+  "sources": [
+   "S33",
+   "S34"
+  ],
+  "trafficIntensityQuiet": 1,
+  "trafficIntensityBusy": 3,
+  "dogsIntensityQuiet": 1,
+  "dogsIntensityBusy": 3,
+  "tooLongFactor": 1.5,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "id": "hoover",
+   "category": "appliances",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "perDay": 1,
+   "fromMinute": 540,
+   "toMinute": 720,
+   "minutes": 15,
+   "intensitySameRoom": 3,
+   "intensityNextRoom": 2,
+   "intensityFar": 1,
+   "room": "living",
+   "arousal": 10,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "washingMachine",
+   "category": "appliances",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "perDay": 1,
+   "fromMinute": 600,
+   "toMinute": 1140,
+   "minutes": 60,
+   "intensitySameRoom": 2,
+   "intensityNextRoom": 1,
+   "intensityFar": 1,
+   "room": "kitchen",
+   "arousal": 4,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "traffic",
+   "category": "traffic",
+   "status": "draft",
+   "tag": "GA",
+   "sources": [
+    "S57"
+   ],
+   "perDay": 2,
+   "fromMinute": 480,
+   "toMinute": 1140,
+   "minutes": 10,
+   "intensitySameRoom": 2,
+   "intensityNextRoom": 1,
+   "intensityFar": 1,
+   "room": "garden",
+   "arousal": 5,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}
