@@ -18,6 +18,10 @@ const DEFAULTS = {
   meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
   emails: false,         // lifecycle emails: waitlist double opt-in, email preferences in Me, household invites by email
   sim2: false,           // the realistic minute-by-minute puppy simulation in the trial (features/sim, features/simui)
+  aiConsent: false,      // store readiness: consent naming Anthropic before the first AI question, and "Report this answer"
+  nativeShare: false,    // store readiness: the share card uses the native share sheet in the iOS and Android apps
+  appLinks: false,       // store readiness: universal links and Android App Links open partner, invite and certificate links in the app
+  reviewerDemo: false,   // store readiness: the App Review demo account can sign in with its fixed code (config.js reviewUrl)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};
