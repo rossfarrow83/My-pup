@@ -33,20 +33,41 @@ export function wiggle() { const n = document.getElementById("live-dog"); if (!n
    First run (name, look, first wee), the Road with ten stops and a Next step button, the Me tab, and the Puppy tab's home room.
    Stops are built from what already exists (lessons, games, trial, test, certificate); the test and certificate rules stay the real gate. */
 export const RM = () => { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
-/* ---------- Feedback: toasts and the first-run celebration ---------- */
-export let toastQ = [], toastT = null, toastMore = 0;
+/* ---------- Feedback: toasts and the first-run celebration ----------
+   Toasts (docs/accessibility.md): #toast is a polite status region (role=status) that stays in the accessibility tree
+   between messages (css/a11y.css draws it off screen, empty, while it is hidden), so every message is read out (4.1.3).
+   It never takes focus. A message stays at least 5 seconds, longer when it is long (toastMs); the countdown waits while
+   the app is in the background; with No time limit a message stays until you next press a key or tap (2.2.1). It goes
+   early only when keyboard focus moves under it after a second, once it has been read out (features/a11y.js, 2.4.11). */
+export let toastQ = [], toastT = null, toastMore = 0, toastAt = 0;
+export const TOAST_MIN_MS = 5000;
+export const toastMs = (m) => Math.min(15000, TOAST_MIN_MS + Math.max(0, String(m).length - 50) * 60);
 /* At most three messages in a row; anything more is summed up, so a burst of progress never floods the screen. */
 export function toast(msg) {
   if (toastQ.length >= 2) toastMore++; else toastQ.push(msg);
   if (toastT) return;
-  const show = () => {
-    const n = document.getElementById("toast"); if (!n) return;
-    let m = toastQ.shift();
-    if (m == null && toastMore) { m = t("ui.and_see_me_for_your", { count: toastMore }); toastMore = 0; }
-    if (m == null) { n.hidden = true; toastT = null; return; }
-    n.textContent = m; n.hidden = false; toastT = setTimeout(show, 3200);
+  toastNext();
+}
+const TOAST_HOLD = ["keydown", "pointerdown"];
+function toastHeld() { TOAST_HOLD.forEach((e) => document.removeEventListener(e, toastHeld, true)); toastNext(); }
+/* Shows the next message, or hides the toast when there is none. */
+export function toastNext() {
+  clearTimeout(toastT); toastT = null;
+  TOAST_HOLD.forEach((e) => document.removeEventListener(e, toastHeld, true));
+  const n = document.getElementById("toast"); if (!n) return;
+  let m = toastQ.shift();
+  if (m == null && toastMore) { m = t("ui.and_see_me_for_your", { count: toastMore }); toastMore = 0; }
+  if (m == null) { n.hidden = true; n.textContent = ""; return; }
+  n.setAttribute("aria-atomic", "true");
+  n.textContent = m; n.hidden = false; toastAt = Date.now();
+  let left = toastMs(m);
+  const tick = () => {
+    if (!document.hidden) left -= 250;
+    if (left > 0) { toastT = setTimeout(tick, 250); return; }
+    if (S.pace === "untimed") { toastT = "held"; TOAST_HOLD.forEach((e) => document.addEventListener(e, toastHeld, true)); return; }
+    toastNext();
   };
-  show();
+  toastT = setTimeout(tick, 250);
 }
 export function focusView() {
   const h = document.querySelector("#view h1, #view h2"); if (!h) return;

@@ -629,6 +629,53 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     await p.context().close();
   }
 
+  /* 7i. Toasts (4.1.3, 2.2.1, 2.4.3): every toast goes through core/ui.js toast() into #toast, a polite status region
+     that stays in the accessibility tree between messages (so the next one is read out), never takes focus, stays at
+     least 5 seconds (longer when long), waits while the app is in the background, and with No time limit stays until
+     the next key press or tap. */
+  if (want('7i')) {
+    const p = await mk();
+    const T = () => p.evaluate(() => { const n = document.getElementById('toast'); return { on: !n.hidden, text: n.textContent, role: n.getAttribute('role'), live: n.getAttribute('aria-live'), shown: n.getBoundingClientRect().width > 1, active: document.activeElement && (document.activeElement.dataset.go || document.activeElement.id || document.activeElement.tagName) }; });
+    const cdp = await p.context().newCDPSession(p);
+    const inTree = async () => { const { root } = await cdp.send('DOM.getDocument'); const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#toast' }); const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false }); return nodes.length > 0 && !nodes[0].ignored && nodes[0].role && nodes[0].role.value === 'status'; };
+    let t0 = await T();
+    if (t0.role !== 'status' || t0.live !== 'polite') issue('4.1.3', `the toast is not a polite status region (role=${t0.role}, aria-live=${t0.live})`, 'toast');
+    if (t0.on || !(await inTree())) issue('4.1.3', 'between messages the toast is not in the accessibility tree, so the next one may not be read out', 'toast');
+    await p.focus('#tabs [data-go="learn"]');
+    await ev(p, () => TR.toast('New badge: Test badge'));
+    t0 = await T();
+    if (!t0.on || !t0.shown || t0.text !== 'New badge: Test badge' || !(await inTree())) issue('4.1.3', 'a toast is not shown in the status region', 'toast');
+    if (t0.active !== 'learn') issue('2.4.3', 'a toast moves focus (now on ' + t0.active + ')', 'toast');
+    await run(p, 4800);
+    if (!(await T()).on) issue('2.2.1', 'a toast goes in under 5 seconds', 'toast');
+    await run(p, 600);
+    if ((await T()).on) issue('2.2.2', 'a short toast is still there after 6 seconds at normal speed', 'toast');
+    const long = 'Stop 3 done: Feeding and toilet. The puppy is ten weeks old now, and the next stop is open on the Road.';
+    await ev(p, (m) => TR.toast(m), long); await run(p, 6000);
+    if (!(await T()).on) issue('2.2.1', 'a long toast goes as fast as a short one', 'toast');
+    await run(p, 15000);
+    /* In the background, the countdown waits. */
+    await ev(p, () => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); TR.toast('While you were away'); });
+    await run(p, 30000);
+    if (!(await T()).on) issue('2.2.1', 'a toast runs out while the app is in the background', 'toast');
+    await ev(p, () => { delete document.hidden; }); await run(p, 6000);
+    if ((await T()).on) issue('2.2.2', 'a toast stays after the app comes back', 'toast');
+    /* No time limit: it stays until you do something. */
+    await ev(p, () => { TR.S.pace = 'untimed'; TR.toast('Skill level: Feeding, silver'); });
+    await run(p, 60000);
+    if (!(await T()).on) issue('2.2.1', 'with No time limit, a toast goes by itself', 'toast');
+    await p.keyboard.press('Shift'); await run(p, 300);
+    if ((await T()).on) issue('2.2.1', 'with No time limit, a toast does not go when you press a key', 'toast');
+    if ((await T()).active !== 'learn') issue('2.4.3', 'focus moved while toasts came and went', 'toast');
+    await p.context().close();
+    /* Nothing else writes to #toast, so every message gets the treatment above. */
+    const walkJs = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'vendor' ? [] : walkJs(path.join(d, e.name))) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []));
+    for (const f of walkJs(path.join(ROOT, 'js'))) {
+      const rel = path.relative(ROOT, f), src = fs.readFileSync(f, 'utf8');
+      if (rel !== 'js/app/core/ui.js' && /getElementById\(["']toast["']\)[^;]*\.(textContent|innerHTML|hidden)\s*=|["']#toast["']\)?\.(textContent|innerHTML)\s*=/.test(src)) issue('4.1.3', 'writes to #toast itself instead of calling toast()', rel);
+    }
+  }
+
   await b.close(); server.close();
 
   /* ---------- 8. The other suites' screens, through tests/lib/a11y-hook.js ---------- */

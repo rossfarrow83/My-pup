@@ -39,3 +39,6 @@
    (the running trial, the simulation, a lesson card, a theory question) has an h1 for screen readers (sr-only). */
 h1.h2 { font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: normal; margin: 0; }
 h1.h3 { font-weight: 700; font-size: 17px; line-height: inherit; letter-spacing: normal; margin: 0; text-wrap: wrap; }
+/* Toasts: between messages #toast is hidden but stays in the accessibility tree, empty and off screen, so the next
+   message is read out as soon as it is written (4.1.3). Shown, it is drawn as before (road.css). */
+#toast[hidden] { display: block; position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none; }
