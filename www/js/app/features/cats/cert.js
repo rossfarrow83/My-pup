@@ -1,7 +1,7 @@
 /* The prepared buyer record for a kitten (the Pass screen). Same rules as the puppy record (the trial and all three
    parts of the test), worded for a kitten. Only with the cats flag and a kitten. */
 import { money } from "../../core/format.js";
-import { t } from "../../core/i18n.js";
+import { formatDate, t } from "../../core/i18n.js";
 import { registerAction, registerView } from "../../core/registry.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -20,7 +20,7 @@ export function vCatPass() {
   const need = [[t("cats.cert.need_type"), C.done, "ctype"], [t("cats.cert.need_trial"), S.trial.status === "done", "trial"], [t("cats.cert.need_mc"), mc.passed, "test"], [t("cats.cert.need_hz"), hz.passed, "test"], [t("cats.cert.need_rd"), rd.passed, "test"]];
   if (ready && !S.code) { S.code = "TR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); S.passDate = Date.now(); save(); }
   const { spent, care } = catTotals(), done = kt.status === "done";
-  const date = new Date(S.passDate || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const date = formatDate(S.passDate || Date.now(), { day: "numeric", month: "long", year: "numeric" });
   const allSteps = GEN_STEPS.map(([k, l]) => ["g:" + k, l]).concat((J.steps || []).map(([k, l]) => [J.id + ":" + k, l])), ticks = allSteps.filter(([k]) => S.jsteps[k]).length;
   const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
   const prof = C.done ? CAT_TYPES.map((q) => `<dt>${esc(q.q)}</dt><dd>${esc(q.opts[C.a[q.id]].text)}</dd>`).join("") : `<dt>${t("cats.cert.profile")}</dt><dd>${t("cats.cert.answer_type")}</dd>`;

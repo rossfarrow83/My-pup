@@ -12,7 +12,7 @@
    With the flag off nothing here runs, and nothing else changes. */
 import { CONTENT, addContentFilter, addStrings, onContent, plain } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { LOCALE, hasT, setStrings, t } from "../../core/i18n.js";
+import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, save } from "../../core/state.js";
@@ -135,7 +135,7 @@ export function vSpecies() {
 export function speciesCardHtml() {
   const sp = speciesNow(), other = sp === "cat" ? "dog" : "cat";
   const btn = (k, l) => `<button class="btn opt ${sp === k ? "sel" : ""}" data-act="species" data-species="${k}" aria-pressed="${sp === k}">${l}</button>`;
-  return `<div class="card" id="species-card"><h3>${t("cats.species.puppy_or_kitten")}</h3><p class="small">${t("cats.species.you_are_preparing_for", { v1: sp === "cat" ? t("cats.species.a_kitten").toLowerCase() : t("cats.species.a_puppy").toLowerCase() })}</p>
+  return `<div class="card" id="species-card"><h3>${t("cats.species.puppy_or_kitten")}</h3><p class="small">${t("cats.species.you_are_preparing_for", { v1: sp === "cat" ? midSentence(t("cats.species.a_kitten")) : midSentence(t("cats.species.a_puppy")) })}</p>
     <div class="seg" role="group" aria-label="${t("cats.species.puppy_or_kitten")}">${btn("dog", t("cats.species.a_puppy"))}${btn("cat", t("cats.species.a_kitten"))}</div>
     <p class="small">${hasSpare(other) ? t("cats.species.progress_kept", { v1: other === "cat" ? t("cats.species.kitten") : t("cats.species.puppy") }) : t("cats.species.each_keeps_its_own")}</p></div>`;
 }
