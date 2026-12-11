@@ -1,0 +1,16 @@
+/* Languages other than English. German words run long (Haftpflichtversicherung, Sachkundenachweis), and the app is
+   laid out for phones from 320px wide. The html lang attribute follows the locale (core/i18n.js), so these rules
+   only apply to German text and the English layout is untouched. Hyphenation needs lang="de" to pick the right
+   dictionary; overflow-wrap is the fallback where the browser has none. Only words of 10 letters or more are
+   hyphenated, so short labels stay whole. */
+:lang(de) #view, :lang(de) #top, :lang(de) #tabs, :lang(de) .toast {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  overflow-wrap: break-word;
+}
+/* In a row of text and buttons, longer German button labels (Fortsetzen, Nächste Stunde) would otherwise squeeze
+   the text beside them to a column a letter wide, or push the buttons past the edge. Keep the text readable and
+   let the buttons move to a line of their own when they do not fit. */
+:lang(de) .row { flex-wrap: wrap; }
+:lang(de) .row > .grow { min-width: min(40%, 8rem); }
