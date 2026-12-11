@@ -1,7 +1,10 @@
 name: Deploy to GitHub Pages
+# The live site is main's www/ at the root of the Pages site. A staging copy goes in /staging/: the staging branch's
+# www/ when that branch exists, otherwise main's, with the settings in deploy/staging.json (docs/release.md).
+# One repository has one Pages site, so both are deployed together, on a push to either branch.
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main                    # the live site is always main, whichever branch was pushed
           persist-credentials: false   # no step pushes; keep the token out of .git/config
       - uses: actions/setup-node@v4
         with:
@@ -27,9 +31,35 @@ jobs:
       # (docs/content-review.md). With it off, only checks that every approval is backed by the review log.
       - name: Content review gate
         run: node scripts/content-review.mjs check
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: The staging branch, if there is one
+        id: staging
+        uses: actions/checkout@v4
+        continue-on-error: true        # no staging branch: staging shows main
+        with:
+          ref: staging
+          path: staging-src
+          persist-credentials: false
+      - name: Put the live site and the staging copy together
+        env:
+          STAGING_SITE_URL: ${{ vars.STAGING_SITE_URL || format('{0}/staging/', steps.pages.outputs.base_url) }}
+          STAGING_SUPABASE_URL: ${{ vars.STAGING_SUPABASE_URL }}
+          STAGING_SUPABASE_ANON_KEY: ${{ vars.STAGING_SUPABASE_ANON_KEY }}
+          STAGING_ASK_URL: ${{ vars.STAGING_ASK_URL }}
+          STAGING_PAYMENTS_URL: ${{ vars.STAGING_PAYMENTS_URL }}
+          STAGING_EMAIL_URL: ${{ vars.STAGING_EMAIL_URL }}
+        run: |
+          mkdir _site
+          cp -R www/. _site/
+          if [ "${{ steps.staging.outcome }}" = "success" ] && [ -f staging-src/www/index.html ]; then
+            SRC=staging-src/www; LABEL="staging $(git -C staging-src rev-parse --short HEAD)"
+          else
+            SRC=www; LABEL="main $(git rev-parse --short HEAD)"
+          fi
+          node scripts/stage.mjs --from "$SRC" --out _site/staging --overlay deploy/staging.json --label "$LABEL"
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: www
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

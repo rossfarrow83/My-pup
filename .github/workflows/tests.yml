@@ -66,9 +66,9 @@ jobs:
         run: node tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
-      - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo)
-        run: node --test tests/remote-flags.test.js tests/release.test.js
-      - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file) and the version in Me
+      - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo, staging copies)
+        run: node --test tests/remote-flags.test.js tests/release.test.js tests/stage.test.js
+      - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file), the version in Me, the staging copy under /staging/
         run: node tests/release.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
         run: node --test tests/content-review.test.js

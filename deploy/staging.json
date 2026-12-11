@@ -1,0 +1,29 @@
+{
+  "about": "Staging settings for scripts/stage.mjs (docs/release.md). Applied over www/config.js for the /staging/ copy of the site and for pull request previews. Everything here ships to browsers: no secrets. \"$NAME\" values come from repository variables (Settings > Secrets and variables > Actions > Variables), empty when unset.",
+  "banner": "Staging",
+  "config": {
+    "siteUrl": "$STAGING_SITE_URL",
+    "supabaseUrl": "$STAGING_SUPABASE_URL",
+    "supabaseAnonKey": "$STAGING_SUPABASE_ANON_KEY",
+    "askUrl": "$STAGING_ASK_URL",
+    "paymentsUrl": "$STAGING_PAYMENTS_URL",
+    "emailUrl": "$STAGING_EMAIL_URL",
+    "remoteFlagsUrl": "flags.json"
+  },
+  "flags": {
+    "reviewMode": true,
+    "cats": true,
+    "pilot": true,
+    "locales": ["en", "de", "cy"]
+  },
+  "flagsIf": {
+    "supabaseUrl": { "serverMarking": true, "liveHouseholds": true, "backers": true, "analytics": true, "partnerPortal": true },
+    "paymentsUrl": { "payments": true },
+    "emailUrl": { "emails": true },
+    "askUrl": { "aiConsent": true }
+  },
+  "remoteFlags": {
+    "about": "Remote switches for staging only (docs/release.md).",
+    "flags": {}
+  }
+}

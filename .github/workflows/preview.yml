@@ -1,0 +1,34 @@
+name: Preview build
+# Every pull request gets a preview of the web app as a download (Actions > this run > Artifacts): the staging copy
+# (deploy/staging.json, no services connected) and the single-file version. Unzip it and run `npx serve trial-run-preview`
+# (docs/release.md). Nothing is deployed and no secrets are used.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Staging copy and single file
+        run: |
+          SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          LABEL="preview ${SHA:0:7}"
+          [ -n "${{ github.event.pull_request.number }}" ] && LABEL="PR #${{ github.event.pull_request.number }} · $LABEL"
+          node scripts/stage.mjs --out trial-run-preview --overlay deploy/staging.json --label "$LABEL"
+          npm run build:single
+          cp dist/single/index.html trial-run-preview/single-file.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-run-preview-${{ github.event.pull_request.number || github.run_number }}
+          path: trial-run-preview
+          retention-days: 14

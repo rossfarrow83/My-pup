@@ -2,7 +2,7 @@
    Checks: the shipped flags.json changes nothing; a remote file is fetched past the caches in the background and applied
    at the next start; unsafe or unprepared switches are refused; a kill switch turns a feature off; a missing, broken or
    slow file never delays start-up and keeps the last good copy; nothing is fetched with remoteFlagsUrl empty; the
-   version under Me is package.json's.
+   version under Me is package.json's; the staging copy starts under /staging/ with its own flags and caches.
    Run with: NODE_PATH=$(npm root -g) node tests/release.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -124,6 +124,40 @@ const PKG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'
   {
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     check(/\\\/flags\\\.json\$\/\.test\(url\.pathname\)\) return;/.test(sw) && !/"flags\.json"/.test(/const SHELL = (\[.*\]);/.exec(sw)[1]), 'sw.js never caches or pre-caches flags.json');
+  }
+
+  /* 7. The staging copy (scripts/stage.mjs) under /staging/ beside the live site: starts, labelled, staging flags on,
+     its own offline caches, and the live app's caches left alone. */
+  {
+    const os = require('os'), { execFileSync } = require('child_process');
+    const site = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-site-'));
+    fs.cpSync(ROOT, site, { recursive: true });
+    execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts/stage.mjs'), '--out', path.join(site, 'staging'), '--label', 'test'], { stdio: 'pipe' });
+    const srv = http.createServer((req, res) => {
+      const f = path.join(site, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+      if (!f.startsWith(site) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+    });
+    await new Promise((r) => srv.listen(0, r));
+    const base = 'http://localhost:' + srv.address().port + '/';
+    const ctx = await b.newContext({ viewport: { width: 400, height: 820 } });
+    const live = await ctx.newPage(); require('./lib/ready')(live);
+    live.on('pageerror', (e) => errs.push('PAGEERR live ' + e.message));
+    await live.goto(base);
+    await live.evaluate(() => navigator.serviceWorker.ready);
+    await live.waitForFunction(() => caches.keys().then((k) => k.some((x) => /^trialrun-shell-/.test(x))), null, { timeout: 15000 });
+    const p = await ctx.newPage(); require('./lib/ready')(p);
+    p.on('pageerror', (e) => errs.push('PAGEERR staging ' + e.message));
+    await p.goto(base + 'staging/');
+    const f = await p.evaluate(() => ({ pilot: TR.FLAGS.pilot, reviewMode: TR.FLAGS.reviewMode, locales: TR.FLAGS.locales }));
+    check(f.pilot && f.reviewMode && f.locales.length === 3, 'staging starts under /staging/ with its staging flags', f);
+    check(/^Staging · v\d+\.\d+\.\d+ · test$/.test(await p.locator('#staging-label').innerText()), 'staging is labelled with its version');
+    check(await live.locator('#staging-label').count() === 0 && (await live.evaluate(() => TR.FLAGS.pilot)) === false, 'the live site has no label and its own flags');
+    await p.waitForFunction(() => caches.keys().then((k) => k.some((x) => /^trialrun-staging-shell-/.test(x))), null, { timeout: 15000 }).catch(() => {});
+    const reg = await p.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map((r) => r.scope).find((s) => /\/staging\/$/.test(s)));
+    const keys = await p.evaluate(() => caches.keys());
+    check(/\/staging\/$/.test(reg || '') && keys.some((k) => /^trialrun-staging-shell-/.test(k)) && keys.some((k) => /^trialrun-shell-/.test(k)), 'staging has its own service worker and caches, and the live app keeps its own', { reg, keys });
+    await ctx.close(); srv.close(); fs.rmSync(site, { recursive: true, force: true });
   }
 
   await b.close(); web.close();
