@@ -11,6 +11,13 @@
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
+<!--
+  DRAFT FOR LEGAL REVIEW. Not legal advice.
+  Points a lawyer must check are marked "LEGAL Tnn: ..." and listed in docs/legal-review-list.md under the same number.
+  Text in <span class="ph">[...]</span> is a placeholder; tests/pages.js fails if a [bracketed] placeholder appears outside
+  a .ph span. Prices and pass details come from docs/payments.md and www/content/en/prices.json; the meet-up code of
+  conduct from www/content/en/local.json ("conduct"); keep them in step.
+-->
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap wide">
   <header class="top">
@@ -23,55 +30,163 @@
 
     <article class="card prose" aria-labelledby="h1">
       <h1 id="h1">Terms of use</h1>
-      <p class="small">Draft of 9 December 2026</p>
-      <p>These terms apply when you use Trial Run, including the course, the puppy simulation, the test, the waitlist and the certificate check. Trial Run is run by <span class="ph">[Company name and address]</span> (“we”, “us”). By using Trial Run you agree to these terms. Please also read our <a href="privacy.html">privacy notice</a>.</p>
+      <p class="small">Draft of 11 December 2026</p>
+      <!-- LEGAL T01: Trader identity and pre-contract information (Consumer Contracts Regulations 2013 Sch. 2; Electronic Commerce Regulations 2002; EU Consumer Rights Directive Art. 6; German and Austrian imprint rules): company name, number, address, VAT number, contact email. The company is not formed yet. -->
+      <p>These terms apply when you use Trial Run, including the course, the puppy simulation, the test, the certificate check, the AI helper, households and shared live trials, passes, meet-ups, the waitlist and the partner portal. Trial Run is run by <span class="ph">[Company name]</span>, registered in <span class="ph">[England and Wales]</span> with company number <span class="ph">[Company number]</span>, at <span class="ph">[Registered address]</span> (“we”, “us”). <span class="ph">[VAT number, if registered]</span></p>
+      <p>By using Trial Run you agree to these terms. Please also read our <a href="privacy.html">privacy notice</a>, which explains what we do with your information.</p>
 
-      <h2>1. Educational only, not veterinary advice</h2>
-      <p>Trial Run is an educational course to help you think about whether, and how, to get a dog. It is not veterinary, behavioural, legal or financial advice, and it does not replace a vet or a qualified trainer or behaviourist who knows your dog.</p>
-      <p>The simulated puppy is a simplified game. Real dogs vary a lot, and costs in the course are examples, not quotes.</p>
+      <nav aria-label="On this page">
+        <ol class="toc">
+          <li><a href="#advice">Not veterinary advice</a></li>
+          <li><a href="#certificate">Certificates</a></li>
+          <li><a href="#ai">The AI helper</a></li>
+          <li><a href="#rules">Rules where you live</a></li>
+          <li><a href="#who">Who can use Trial Run</a></li>
+          <li><a href="#households">Households</a></li>
+          <li><a href="#passes">Passes, payments and refunds</a></li>
+          <li><a href="#meetups">Meet-ups</a></li>
+          <li><a href="#partners">Partners and perks</a></li>
+          <li><a href="#insurance">Insurance offers</a></li>
+          <li><a href="#use">Acceptable use</a></li>
+          <li><a href="#content">Our content</a></li>
+          <li><a href="#changes">Availability and changes</a></li>
+          <li><a href="#responsibility">Our responsibility to you</a></li>
+          <li><a href="#ending">Ending your account</a></li>
+          <li><a href="#law">Law and disputes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="advice">1. Educational only, not veterinary advice</h2>
+      <p>Trial Run is an educational course to help you think about whether, and how, to get a puppy or kitten. It is not veterinary, behavioural, legal or financial advice, and it does not replace a vet or a qualified trainer or behaviourist who knows your animal.</p>
+      <p>The simulated puppy or kitten is a simplified game. Real animals vary a lot, and costs in the course are examples, not quotes.</p>
       <p><b>If you are worried about an animal’s health or safety, contact a vet straight away.</b> In an emergency, call your vet or the nearest emergency vet.</p>
+      <!-- LEGAL T03: Disclaimer wording, and whether any lesson content counts as advice (content is still being reviewed by a vet; see docs/content-review.md). -->
 
-      <h2>2. Answers from the AI helper</h2>
-      <p>Some answers are written by an AI model. They can be wrong, out of date or not right for your situation. Check anything important with a vet or an official source, and do not include personal details in your questions.</p>
-
-      <h2>3. Rules where you live</h2>
-      <p>The course includes short summaries of rules on buying and keeping dogs in different places. They are simplified, may be out of date, and are not a complete statement of the law. Always check the official guidance for where you live, such as your government or local council website, before you act on them.</p>
-
-      <h2>4. Certificates</h2>
-      <p>A Trial Run certificate is a record that you finished our course and passed its test. It is not a licence, a professional qualification or a legal document. It does not show that a person is fit to own a dog, and it does not replace any certificate, licence or paperwork the law requires, such as a dog licence or the certificate under the Scottish code of practice for buying a dog.</p>
+      <h2 id="certificate">2. Certificates</h2>
+      <p>A Trial Run certificate is a record that you finished our course and passed its test. It is <b>not</b>:</p>
+      <ul>
+        <li>a licence, a permit, a professional qualification or a legal document;</li>
+        <li>proof that a person is fit to own an animal, or a promise about how they will care for one;</li>
+        <li>a statutory proof of knowledge (Sachkundenachweis), such as the one dog owners need in Lower Saxony, a dog course a Swiss canton such as Zurich requires, or any similar test or course required in Austria or elsewhere;</li>
+        <li>a substitute for any certificate, licence or paperwork the law requires where you live, such as a dog licence or the certificate under the Scottish code of practice for buying a dog.</li>
+      </ul>
+      <p>Insurers, rescues and breeders decide for themselves whether to take any notice of it. Unless an insurer has told us in writing, a certificate does not change what insurance costs.</p>
       <p>We may withdraw a certificate if it was obtained by cheating, or if your account is deleted. Do not alter a certificate or present it as something it is not.</p>
+      <!-- LEGAL T02: Certificate statements, including the German wording "ersetzt keinen gesetzlich vorgeschriebenen Sachkundenachweis" (docs/i18n/glossary-de.md), the Austrian and Swiss equivalents, and whether the word "certificate" itself is acceptable in each market. -->
 
-      <h2>5. Who can use Trial Run</h2>
-      <p>You must be 18 or over to join the waitlist or create an account. Keep your sign-in details to yourself; you are responsible for what happens under your account. If you invite people you live with to share a simulation, only invite people who have agreed to it.</p>
+      <h2 id="ai">3. The AI helper</h2>
+      <p>“Ask about your puppy” uses an AI model (Claude, made by Anthropic) to write short answers from our course and a short list of welfare and government websites. It only works after you agree to how it works, and you can switch it off in Me.</p>
+      <ul>
+        <li>Answers can be wrong, out of date or not right for your situation. They are not veterinary advice and cannot examine your animal. Check anything important with a vet or an official source.</li>
+        <li>If an answer says to contact a vet now, do so. Do not wait for the app.</li>
+        <li>Do not type personal details, or anything about other people, in your questions.</li>
+        <li>Use “Report this answer” if an answer looks wrong, harmful or offensive.</li>
+        <li>We may limit how many questions you can ask, and may switch the AI helper off at any time.</li>
+      </ul>
+      <!-- LEGAL T04: AI helper limits and liability; transparency duties for AI systems that interact with people (EU AI Act Art. 50, check timing) and app store AI policies. -->
 
-      <h2>6. Acceptable use</h2>
+      <h2 id="rules">4. Rules where you live</h2>
+      <p>The course includes short summaries of rules on buying and keeping animals in different places. They are simplified, may be out of date, and are not a complete statement of the law. Always check the official guidance for where you live, such as your government, council or canton website, before you act on them.</p>
+
+      <h2 id="who">5. Who can use Trial Run</h2>
+      <p>You must be 18 or over to join the waitlist, create an account, buy a pass or use meet-ups. <span class="ph">[Owner: minimum age for using the course without an account]</span></p>
+      <p>Keep access to your email account to yourself: we sign you in by email, so anyone who can read your email can sign in as you. You are responsible for what happens under your account.</p>
+      <!-- LEGAL T11: Age limits (18+ for accounts, passes and meet-ups; minimum age for using the course without an account) and capacity to contract. -->
+
+      <h2 id="households">6. Households and shared live trials</h2>
+      <p>You can invite people you live with to share a puppy simulation, and, where it is switched on, to run a live trial together on different phones. Only invite people who have agreed to it. People in your household see each other’s display names and, in a shared live trial, each other’s first names, what each person did and when, and who is online. Do not use households to contact people who have not agreed.</p>
+
+      <h2 id="passes">7. Passes, payments and refunds</h2>
+      <!-- LEGAL T05: Cancellation and withdrawal wording (Consumer Contracts Regulations 2013 regs. 36-37; EU Consumer Rights Directive Art. 16(m); German BGB § 356(5) form), the EU withdrawal function rule from 19 June 2026, Switzerland (no statutory withdrawal right for online purchases), app store refunds, the web price test, and VAT statements. Waiver wording lives in strings-payments.json and worker/payments/src/consent.ts. -->
+      <p>Trial Run is free to start. Some lessons, games, the live trial, practice questions, the test and the certificate need a one-off pass. Safety content (when to call the vet, what is poisonous, the rules where you live, spotting a dodgy advert, and the checklist before your animal comes home) is always free.</p>
+      <ul>
+        <li><b>Learner pass:</b> for one person. <b>Household pass:</b> for the person who buys it and up to three other people in their household (the first three to join). One pass covers both the puppy and the kitten course.</li>
+        <li><b>Pay once, no subscription.</b> Nothing renews and there is nothing to cancel.</li>
+        <li><b>Prices</b> are shown before you pay, for where you live, including any VAT. In the iPhone and Android apps, the price comes from the App Store or Google Play. On the website, we sometimes test different prices with different visitors; the price you see is the price you pay. <span class="ph">[Lawyer: price test disclosure]</span></li>
+        <li><b>On the website</b>, Stripe takes the payment and emails your receipt. <b>In the apps</b>, Apple or Google take the payment under their own terms, and refunds for those purchases are handled by them.</li>
+      </ul>
+      <h3 id="cancel">Your right to cancel</h3>
+      <p><b>UK:</b> you normally have 14 days to cancel a contract made online. A pass is digital content, so before you pay we ask you to tick a box agreeing that it starts straight away and that you then lose your 14-day right to cancel. If you do not tick it, we cannot start your pass, and you can cancel within 14 days for a full refund.</p>
+      <p><b>EU (for example Germany and Austria):</b> you have a 14-day right of withdrawal. As above, before you pay we ask you to agree expressly that we start straight away and to confirm that you then lose your right of withdrawal. Since 19 June 2026, EU law requires an online withdrawal function; ours is <span class="ph">[Owner: the “Withdraw from contract” page is a placeholder until built. Until then, reply to your Stripe receipt email to withdraw]</span>. <span class="ph">[Withdrawal form and model instructions, if required]</span></p>
+      <p><b>Switzerland:</b> there is no general legal right to cancel online purchases. <span class="ph">[Lawyer: whether to offer the same 14 days voluntarily]</span></p>
+      <p><b>Something wrong with your pass?</b> If digital content we supply is faulty or not as described, you have rights under consumer law (in the UK, the Consumer Rights Act 2015), including a repair, a replacement or a refund. Ticking the box does not affect those rights. Contact us at <span class="ph">[Contact email]</span>.</p>
+      <p>If a payment is refunded or reversed, the pass stops working.</p>
+      <!-- LEGAL T06: Household pass terms: what happens when the holder leaves the household or deletes their account, and when a covered member leaves. -->
+
+      <h2 id="meetups">8. Puppy prep circles (meet-ups)</h2>
+      <!-- LEGAL T07: Meet-ups: the code of conduct is a draft (local.json "conduct", status draft); liability for in-person meetings; Online Safety Act terms-of-service duties; EU Digital Services Act statement of reasons; appeals process (docs/moderation-policy.md). -->
+      <p>Where meet-ups are switched on, you can organise or join small, in-person meet-ups with other people getting ready for a puppy. You must be 18 or over, and you must accept the code of conduct before you organise or join one.</p>
+      <h3 id="conduct">Code of conduct</h3>
+      <ul>
+        <li>Meet only in a busy public place, such as a cafe, library, community hall or park. Never at a home.</li>
+        <li>Everyone must be 18 or over.</li>
+        <li>First names only. Do not ask for or share phone numbers, addresses or social media in the app.</li>
+        <li>Nothing for sale. No selling puppies, dogs, products or services.</li>
+        <li>For walks: only puppies whose vet says they are ready. Leads on unless the area is secure and everyone agrees. Pick up after the dogs.</li>
+        <li>Keep it small and short. Cancel in the app if plans change.</li>
+        <li>Be kind. Nobody has to share more than they want to. Report anything that worries you.</li>
+      </ul>
+      <p><b>Your safety.</b> We do not check who people are, and we are not at meet-ups. You decide whether to go, and you are responsible for yourself and any animal with you. If you feel unsafe, leave, and in an emergency call 999 (UK) or 112.</p>
+      <p><b>What we can do.</b> Text with contact details, links, home addresses or words on our filter list is refused or sent to a moderator. If you break the code of conduct or these terms, we may hide a meet-up, warn you, suspend you from meet-ups for a set time, or ban you from meet-ups (a ban also applies if you sign up again with the same email address). A suspension or ban affects meet-ups only; you can still use the course. We will tell you what we did and why, and you can ask for someone who was not involved to look again by replying to our email or writing to <span class="ph">[Contact email]</span> within <span class="ph">[30 days]</span>.</p>
+      <p>Report a meet-up or a person in the app, or use the form on our <a href="support.html">support page</a>.</p>
+
+      <h2 id="partners">9. Partners and perks</h2>
+      <!-- LEGAL T08: Commercial disclosure (CAP Code rule 2.1, the DMCC Act 2024 unfair commercial practices, and the German and Austrian rules on labelling advertising), and breeder partners (no endorsement). -->
+      <ul>
+        <li><b>Listings.</b> The “Partners and perks” section may list businesses we have checked. Some pay us to be listed, or pay us a fee when you use their link. Each one that does is labelled “Paid partnership” or “Referral link — we may earn a fee”. A listing is not a recommendation that it is right for you; compare before you buy.</li>
+        <li><b>Rescues, breeders and clubs that invite you.</b> An organisation may invite you to do the course. Trial Run does not check, rate or recommend breeders. Sharing your progress with an organisation is your choice, and an organisation must not make rehoming or a sale depend on it. Organisations are never listed in “Partners and perks” because they invited you.</li>
+        <li><b>Organisations using the partner portal</b> also agree to our partner terms and data-sharing agreement. <span class="ph">[Partner terms, to be written]</span></li>
+      </ul>
+
+      <h2 id="insurance">10. Insurance offers</h2>
+      <!-- LEGAL T09: Insurer hand-off (docs/insurer-handoff.md): whether introducing people to an insurer for a fee is a regulated activity under FSMA 2000, which route applies (exclusion, introducer appointed representative, appointed representative), financial promotion rules, and the fee disclosure. Not to be switched on before this is answered in writing. -->
+      <p>The course includes a neutral guide to pet insurance that names no insurer. Where it is switched on, we may also show an offer from an insurer we have an agreement with. If we do:</p>
+      <ul>
+        <li>the offer is labelled “Paid partnership — we may earn a fee”, and we may be paid a fee by the insurer. This does not change the price you pay or what the guide says;</li>
+        <li>we only pass your details to the insurer if you tick the box and ask us to, and you can withdraw in the app at any time;</li>
+        <li>we are not an insurer or a broker, and we do not give advice on insurance. <span class="ph">[Regulatory status, as confirmed by the lawyer]</span> Any policy is between you and the insurer, on its terms;</li>
+        <li>you do not need insurance to use the course or get a certificate, and a certificate does not change what insurance costs unless the insurer has told us so in writing.</li>
+      </ul>
+
+      <h2 id="use">11. Acceptable use</h2>
+      <!-- LEGAL T14: Acceptable use and the Online Safety Act's requirements for terms of service (how users are protected from illegal content, complaints). -->
       <p>Please do not:</p>
       <ul>
         <li>break the law, or use Trial Run to harm animals or people;</li>
         <li>try to get into accounts or data that are not yours, or test our security without written permission;</li>
-        <li>overload, disrupt or scrape the service, or use bots to sign up or take the test;</li>
-        <li>sign up other people without their agreement, or give false details;</li>
+        <li>overload, disrupt or scrape the service, or use bots to sign up, ask questions or take the test;</li>
+        <li>sign up or invite other people without their agreement, or give false details;</li>
         <li>fake, alter or misuse certificates or certificate codes;</li>
-        <li>post or send anything abusive, unlawful or that you do not have the right to share, including in questions to the AI helper;</li>
+        <li>post or send anything abusive, unlawful or that you do not have the right to share, including in meet-ups, reports and questions to the AI helper;</li>
+        <li>make reports you know to be false, or use reports to harass someone;</li>
+        <li>use Trial Run to sell or advertise animals;</li>
         <li>copy or resell the course content without our permission.</li>
       </ul>
-      <p>If you break these terms we may suspend or close your account.</p>
+      <p>If you break these terms we may suspend or close your account, or limit what you can use.</p>
 
-      <h2>7. Our content</h2>
+      <h2 id="content">12. Our content</h2>
       <p>The course content, design and software belong to us or our licensors. You may use them for your own, non-commercial learning. The fonts are used under the SIL Open Font License, and other open-source parts under their own licences.</p>
 
-      <h2>8. Availability and changes</h2>
-      <p>Trial Run is new and still changing. We may change, pause or stop parts of it, and we do not promise it will always be available or free of errors. We will give you reasonable notice of changes that matter to you. If we change these terms, we will tell you before the changes take effect.</p>
+      <h2 id="changes">13. Availability and changes</h2>
+      <p>Trial Run is new and still changing. We may change, pause or stop parts of it, and we do not promise it will always be available or free of errors. If we take away something you paid for, we will offer you a fair refund. We will give you reasonable notice of changes that matter to you. If we change these terms, we will tell you before the changes take effect.</p>
+      <!-- LEGAL T15: Changes to terms and to paid digital content (unilateral changes, notice periods, refunds). -->
 
-      <h2>9. Our responsibility to you</h2>
-      <p>Trial Run is currently free. We are responsible for loss or damage you suffer that is a foreseeable result of us breaking these terms or failing to use reasonable care and skill. We are not responsible for decisions you make about getting, keeping or caring for an animal, or for loss that was not foreseeable.</p>
+      <h2 id="responsibility">14. Our responsibility to you</h2>
+      <p>We are responsible for loss or damage you suffer that is a foreseeable result of us breaking these terms or failing to use reasonable care and skill. We are not responsible for decisions you make about getting, keeping or caring for an animal, for what happens at a meet-up between you and other people, for the products or services of partners and insurers, or for loss that was not foreseeable.</p>
       <p>Nothing in these terms limits our liability for death or personal injury caused by our negligence, for fraud, or for anything else the law does not allow us to limit. Nothing in these terms affects your legal rights as a consumer.</p>
+      <!-- LEGAL T12: Liability wording for consumers in each market (UK, Germany, Austria, Switzerland) and any cap. -->
 
-      <h2>10. Law and disputes</h2>
-      <p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring claims in your local courts. If you live elsewhere, you keep any protections the law of your country gives you. <span class="ph">[Solicitor: confirm for Ireland, the EU, the US and New Zealand]</span></p>
+      <h2 id="ending">15. Ending your account</h2>
+      <p>You can delete your account at any time, in the app (Me, then Your account, then “Delete my account”) or on our <a href="delete-account.html">delete your account page</a>. Your certificates then stop being valid. A pass is linked to your account, so deleting the account ends your use of it, and we do not refund passes when you delete your account, except where the law says we must. We may suspend or close an account that breaks these terms; we will tell you why, unless the law or someone’s safety prevents it.</p>
+      <!-- LEGAL T13: Effect of deletion and suspension on paid passes, and the notice we give. -->
 
-      <h2>11. Contact</h2>
-      <p>Questions about these terms: <span class="ph">[contact email]</span>.</p>
+      <h2 id="law">16. Law and disputes</h2>
+      <p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring claims in your local courts. If you live elsewhere, including in the EU or Switzerland, you keep any protections the law of your country gives you, and you can bring claims in your local courts. <span class="ph">[Lawyer: confirm for Germany, Austria, Switzerland, Ireland, the US and New Zealand, and any alternative dispute resolution information we must give]</span></p>
+      <!-- LEGAL T10: Governing law and jurisdiction for consumers (Rome I Art. 6, Brussels Ia, Swiss law), and ADR/ODR information duties. -->
+
+      <h2 id="contact">17. Contact</h2>
+      <p>Questions about these terms, or to cancel or complain: <span class="ph">[Contact email]</span>, or write to us at <span class="ph">[Registered address]</span>.</p>
     </article>
 
     <footer class="foot">
