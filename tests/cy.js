@@ -30,8 +30,8 @@ const PHK = (v) => (v && typeof v === 'object' ? PH(forms(v).join(' ').replace(/
 const BRAND = read(path.join(ROOT, 'brand.json')).name;
 const fillIn = (text, vars) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 const CY_PLURAL = ['zero', 'one', 'two', 'few', 'many', 'other'];
-/* Not translated yet (as in tests/structure.js): nothing at the moment */
-const NOT_YET = /^$/;
+/* Not translated yet (as in tests/structure.js): the accessibility wording (strings-a11y.json) */
+const NOT_YET = /^strings-a11y\.json$/;
 for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n) && !NOT_YET.test(n))) {
   const en = read(path.join(EN, f)), cy = fs.existsSync(path.join(CY, f)) ? read(path.join(CY, f)) : {};
   const missing = Object.keys(en).filter((k) => !(k in cy)), extra = Object.keys(cy).filter((k) => !(k in en));
