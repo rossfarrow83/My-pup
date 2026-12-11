@@ -393,6 +393,92 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     await ctx.close();
   });
 
+  // 6. Legal pages: the privacy notice names every outside service the code uses, and nothing is an unmarked placeholder.
+  const REPO = path.join(__dirname, '..');
+  // The services, and how to spot each one in the code. Add a row when the code starts using a new service.
+  const SERVICES = [
+    ['Supabase', /supabase/i],
+    ['Cloudflare', /challenges\.cloudflare\.com|\bwrangler\b|cloudflare/i],
+    ['Anthropic', /anthropic/i],
+    ['Resend', /resend\.com|RESEND_API_KEY/],
+    ['Postmark', /postmarkapp\.com/],
+    ['Stripe', /stripe\.com/],
+    ['RevenueCat', /revenuecat/i],
+    ['PostHog', /posthog\.com|posthogKey/],
+    ['Sentry', /sentry-cdn\.com|sentry\.io|sentryDsn/],
+    ['Apple', /push\.apple\.com|appstoreconnect|app_store/],
+    ['Google', /googleapis\.com|play_store/],
+    ['GitHub', /github\.io/]
+  ];
+  // Hosts that look like a service the app or a Worker talks to (APIs, analytics, error reports, push, auth). Each one
+  // found in the code must belong to a row above, so a new service cannot slip in without a line in the notice.
+  const SERVICE_HOST = /(^|\.)api\.|^api-|\.i\.posthog\.com$|googleapis\.com$|sentry|push\.|supabase\.co$|challenges\.cloudflare\.com$|anthropic\.com$/;
+  function codeFiles() {
+    const out = [];
+    const skip = new Set(['vendor', 'content', 'data', 'media', 'fonts', 'icons', 'node_modules', 'test', 'evals']);
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const f = path.join(dir, e.name);
+        if (e.isDirectory()) { if (!skip.has(e.name) && !e.name.startsWith('.')) walk(f); continue; }
+        if (/\.(js|mjs|ts|html|toml)$/.test(e.name) && !/^(privacy|terms)\.html$/.test(e.name)) out.push(f);
+      }
+    };
+    walk(path.join(REPO, 'www'));
+    for (const w of fs.readdirSync(path.join(REPO, 'worker'))) {
+      const d = path.join(REPO, 'worker', w);
+      if (!fs.statSync(d).isDirectory()) continue;
+      if (fs.existsSync(path.join(d, 'src'))) walk(path.join(d, 'src'));
+      for (const f of ['wrangler.toml', 'package.json']) if (fs.existsSync(path.join(d, f))) out.push(path.join(d, f));
+    }
+    out.push(path.join(REPO, 'package.json'));
+    return out;
+  }
+  const visibleText = (html) => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+
+  await test('privacy.html names every outside service the code uses', async () => {
+    const code = codeFiles().map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const notice = visibleText(fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8'));
+    const used = SERVICES.filter(([, rx]) => rx.test(code)).map(([name]) => name);
+    assert.ok(used.length >= 8, 'the service list still matches the code: ' + used.join(', '));
+    const missing = used.filter((name) => !notice.includes(name));
+    assert.deepStrictEqual(missing, [], 'used in the code but not named in the privacy notice (outside comments): ' + missing.join(', '));
+    const hosts = [...new Set([...code.matchAll(/https:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)].map((m) => m[1].toLowerCase()))];
+    const unknown = hosts.filter((h) => SERVICE_HOST.test(h) && !SERVICES.some(([, rx]) => rx.test(h)));
+    assert.deepStrictEqual(unknown, [], 'service hosts in the code with no row in SERVICES (add one, and name it in privacy.html): ' + unknown.join(', '));
+  });
+
+  for (const page of ['privacy.html', 'terms.html']) {
+    await test(`${page}: every placeholder is marked, no invented contact details, every LEGAL note is in docs/legal-review-list.md`, async () => {
+      const { p, ctx } = await open(EMPTY);
+      await p.goto(BASE + page);
+      const r = await p.evaluate(() => {
+        const bad = [], phs = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const t = n.textContent;
+          if (n.parentElement.closest('.ph')) continue;
+          // Square brackets, "TODO"-style markers, made-up addresses and email addresses are only allowed inside a .ph placeholder.
+          if (/[[\]]|\b(TODO|TBC|TBD|FIXME|XXX)\b|example\.(com|org|net)|@/.test(t)) bad.push(t.trim().slice(0, 80));
+        }
+        for (const e of document.querySelectorAll('.ph')) if (!e.closest('.draft')) phs.push(e.textContent.trim());
+        const mailto = [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href'));
+        return { bad, phs, mailto };
+      });
+      assert.deepStrictEqual(r.bad, [], 'unmarked placeholder text (wrap it in <span class="ph">[...]</span>): ' + r.bad.join(' | '));
+      const shape = r.phs.filter((t) => !/^\[[^[\]]+\]$/.test(t));
+      assert.deepStrictEqual(shape, [], 'each placeholder is one [bracketed] note: ' + shape.join(' | '));
+      assert.ok(r.phs.length > 0, 'the draft still has its placeholders marked');
+      assert.deepStrictEqual(r.mailto, [], 'no contact address until the real one is known');
+      const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+      const list = fs.readFileSync(path.join(REPO, 'docs', 'legal-review-list.md'), 'utf8');
+      const notes = [...new Set([...html.matchAll(/LEGAL ([PT]\d{2})/g)].map((m) => m[1]))];
+      assert.ok(notes.length >= 10, 'LEGAL notes found: ' + notes.length);
+      const unlisted = notes.filter((n) => !new RegExp('\\b' + n + '\\b').test(list));
+      assert.deepStrictEqual(unlisted, [], 'LEGAL notes missing from docs/legal-review-list.md: ' + unlisted.join(', '));
+      await ctx.close();
+    });
+  }
+
   await browser.close();
   server.close();
   console.log(`\n${passed} passed, ${failures.length} failed`);

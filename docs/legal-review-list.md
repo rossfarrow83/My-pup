@@ -1,0 +1,113 @@
+# Legal review list: privacy notice and terms of use
+
+> **This is a draft for a lawyer, not legal advice.** It was written from the code to help a qualified lawyer
+> review `www/privacy.html` and `www/terms.html`. Nothing here, and nothing in those pages, has been checked by a
+> lawyer yet. Do not rely on either page, or on this list, as a statement of the law.
+
+Each point below has a number. The same number appears in an HTML comment (`<!-- LEGAL P07: ... -->`) next to the
+text it is about, so the lawyer can find it in the source. `tests/pages.js` fails if a page has a `LEGAL` note that is
+not listed here. Placeholders the owner or the lawyer must fill in are shown on the pages in yellow
+(`<span class="ph">[...]</span>`); the test also fails if a `[bracketed]` placeholder, an email address or a "TODO"
+appears outside one.
+
+Company details are deliberately left as placeholders: the company is not formed yet, and nothing here should be
+filled in from guesswork (`[Company name]`, `[Company number]`, `[Registered address]`, `[ICO registration number]`,
+`[Contact email]`, `[VAT number, if registered]`, EU and Swiss representatives).
+
+Sources the pages were written from: `supabase/migrations/0001` to `0011`, `www/js/cloud.js`, `www/js/telemetry.js`,
+`www/config.js`, `worker/ask`, `worker/email`, `worker/payments`, `worker/insurer`, `worker/push`, and
+`docs/emails.md`, `docs/insurer-handoff.md`, `docs/payments.md`, `docs/live-households.md`, `docs/store-review.md`,
+`docs/moderation-policy.md`, `docs/partner-guide.md`, `docs/partner-data-sharing-outline.md`.
+
+## Privacy notice (`www/privacy.html`)
+
+| No. | Question for the lawyer |
+|---|---|
+| P01 | Controller identity (company not formed). Is an EU representative needed (Art. 27, for the Germany and Austria pilots) and a Swiss representative (FADP Art. 14, for the Zurich pilot)? Is a data protection officer required or advisable? |
+| P02 | The notice describes features that are built but switched off (meet-ups, partner portal, insurer hand-off, shared live trials, payments, emails, analytics). Describe them now, or only once they are on? |
+| P03 | Signing in uploads the whole saved state (`progress.state`): household first names, the puppy's name, diary entries and the area typed for local help (`state.local.area`). The code comment in `www/js/app/core/state.js` and `features/local.js` says the area "stays on this phone", which is not true once signed in. Minimise what is synced, or keep the notice's wording? |
+| P04 | Reports and concerns can contain special category data (Art. 9) and criminal offence data (Art. 10), for example safeguarding concerns about a child. Which DPA 2018 Schedule 1 conditions apply, and is an appropriate policy document needed? |
+| P05 | Waitlist: consent (it has double opt-in) or legitimate interests? |
+| P06 | Are the three "carry on" reminder emails service messages or direct marketing under PECR reg. 22? (`REMINDERS_NEED_CONSENT` in `worker/email/wrangler.toml` switches them to consent-only.) Can pass buyers be emailed under the soft opt-in (not built)? For Germany and Austria: UWG § 7 and the double opt-in. |
+| P07 | Lawful basis and PECR position for invitation emails to people who are not users: household invites (an owner types the address) and partner invites (the partner ticks that the person agreed). |
+| P08 | AI helper: consent (collected under the `aiConsent` flag) or contract as the basis; Anthropic's role and current terms (retention period, no training); free-text questions may contain personal or health data. The consent screen (`store.ai_log`) says "a log of questions and answers"; the Worker logs the question only. Align. |
+| P09 | AI answer reports (`ai_answer_reports`): retention, and they are not in the admin subject access export yet. |
+| P10 | Analytics (PostHog EU): the id is kept in memory only, autocapture and session recording are off. Does the PECR reg. 6 exemption apply or is consent needed? Confirm "Discard client IP data". Another workstream may change analytics; re-check against `www/js/telemetry.js` before launch. |
+| P11 | The web price test stores a random install id in `trialrun.pay.v1`. Is that "strictly necessary" under PECR reg. 6? Consumer law on tested or personalised prices (DMCC Act 2024; EU CRD Art. 6(1)(ea)). |
+| P12 | Roles of providers: Stripe (processor, or independent controller for fraud and its legal duties?), Apple and Google (independent controllers for store purchases), RevenueCat (processor). DPAs with each. |
+| P13 | Meet-ups: Online Safety Act 2023 (user-to-user service); is "legal obligation" the right basis for moderation? EU Digital Services Act if meet-ups are offered in the EU. |
+| P14 | The hashed email of banned people (`community_sanctions.email_hash`) is kept after account deletion: basis and retention. |
+| P15 | Partner portal: separate controllers vs joint controllers vs processor; freely given consent when a rescue or breeder decides whether to rehome or sell; whether partner consent records should outlive account deletion as evidence; the "fewer than 5" rule for totals. See `docs/partner-data-sharing-outline.md`. |
+| P16 | Insurer hand-off: consent wording, controller-to-controller agreement, DPIA before any lead, FCA question (see T09), retention of `insurer_consents` (kept without the account id after deletion). See `docs/insurer-handoff.md`. |
+| P17 | International transfers: mechanism per provider (UK, EU and Swiss), the Supabase region (planned London), transfer risk assessments. |
+| P18 | Retention: see "Retention gaps" below. Several purge jobs only run if pg_cron is switched on. |
+| P19 | Rights: there is no self-service data export; the admin export (`admin_export_user`) does not include shared live trial data (`live_export_for`) or AI answer reports. Identity checks and response times. |
+| P20 | Minimum age for using the course without an account; whether the ICO Children's code applies (a cartoon puppy may appeal to children); the store listing's 18+ target audience; Online Safety Act children's access assessment. |
+| P21 | Automated steps (test marking, word filter refusals, suspension enforcement, partner totals): confirm none is an Art. 22 decision. |
+| P22 | Cloudflare Turnstile: what it processes and stores on the device, and PECR reg. 6. |
+| P23 | Push reminders: tokens and Web Push endpoints stored against the account; APNs and FCM can read payloads (first names and the moment), Web Push is encrypted. |
+| P24 | The admin audit log keeps staff email addresses and the reasons they type: staff need their own privacy information. |
+| P25 | Partner staff and organisation details: basis and retention (none set). |
+| P26 | Data (Use and Access) Act 2025: the duty to run a data protection complaints process and other changes; check commencement dates. |
+| P27 | Hosting: GitHub Pages today; confirm the launch host (app links need a custom domain), its logs, and the transfer mechanism. |
+| P28 | The public certificate check shows first initial, place and issue date to anyone with the code. Proportionate? Should withdrawn certificates keep a minimal record after account deletion ("withdrawn" rather than "not found")? |
+| P29 | Breach notification wording (UK, EU, Swiss). |
+| P30 | Basis for what is kept after account deletion: sales records, moderation records, ban hash, suppression list, insurer consents, admin audit log. |
+
+## Terms of use (`www/terms.html`)
+
+| No. | Question for the lawyer |
+|---|---|
+| T01 | Trader identity and pre-contract information (Consumer Contracts Regulations 2013 Sch. 2; Electronic Commerce Regulations 2002; EU CRD Art. 6; German and Austrian imprint rules). |
+| T02 | Certificate statements: not a licence, not a statutory Sachkundenachweis (the German wording in `docs/i18n/glossary-de.md`), Swiss cantonal courses, Austria; whether "certificate" is an acceptable word in each market. |
+| T03 | "Not veterinary advice" wording, and whether any lesson content counts as advice (vet review is still pending, `docs/content-review.md`). |
+| T04 | AI helper limits and liability; AI transparency duties (EU AI Act Art. 50, check timing) and app store AI policies. |
+| T05 | Passes: cancellation and withdrawal wording (CCR 2013 regs. 36 and 37; EU CRD Art. 16(m); German BGB § 356(5) form); the EU online withdrawal function required since 19 June 2026 (the "Withdraw from contract" page is a placeholder); Switzerland; app store refunds; the web price test; VAT statements. The waiver wording is in `www/content/en/strings-payments.json` and `worker/payments/src/consent.ts`. |
+| T06 | Household pass: what happens when the holder or a covered member leaves the household or deletes their account. |
+| T07 | Meet-ups: the code of conduct is still a draft (`www/content/en/local.json`, status "draft"); liability for in-person meetings; Online Safety Act terms-of-service duties; DSA statement of reasons; appeals (`docs/moderation-policy.md`). |
+| T08 | "Partners and perks" and partner invitations: advertising disclosure (CAP Code 2.1, DMCC Act 2024, German and Austrian labelling rules); no endorsement of breeders. Partner terms are still to be written. |
+| T09 | Insurer offers: regulated activity under FSMA 2000 (exclusion, introducer appointed representative or appointed representative), financial promotions, fee disclosure. Not to be switched on before this is answered in writing. |
+| T10 | Governing law and courts for consumers in each market (Rome I Art. 6, Brussels Ia, Swiss law), and any ADR or ODR information we must give. |
+| T11 | Age limits and capacity to contract. |
+| T12 | Liability wording for consumers in each market, and any cap. |
+| T13 | Effect of account deletion and suspension on paid passes; notice before suspending. |
+| T14 | Acceptable use and the Online Safety Act's requirements for terms of service. |
+| T15 | Changing the terms and changing or withdrawing paid digital content. |
+
+## Retention gaps
+
+What the code deletes automatically, and where nothing is set. "Job" says what runs the deletion.
+
+| Data | Set in code | Job |
+|---|---|---|
+| Meet-ups and attendees | 90 days after the start (`purge_old_meetups`) | **pg_cron only, commented out** in 0002: nothing runs it today |
+| Unused partner invites | 12 months after expiry or cancellation (`purge_old_partner_invites`) | **pg_cron only, commented out** in 0004 |
+| Email outbox; email events; waitlist confirmation tokens | 90 days after handled; 24 months; 1 day after expiry (`purge_old_email_data`) | Email Worker daily cron, or pg_cron |
+| Insurer lead details | 30 days after delivery, 7 days if undelivered, at once on withdrawal (`purge_old_insurer_leads`) | Insurer Worker cron, or pg_cron |
+| Shared live trials; push devices | 30 days after the trial ends; 10 failures or 6 months unused (`purge_old_live_data`) | Push Worker daily cron, or pg_cron |
+| Household and partner staff invite codes | Expire after 7 days | **No deletion set** (rows stay until the account goes) |
+| Waitlist sign-ups | Deleted only when the same email creates an account and deletes it, or by hand | **No period set** |
+| Accounts, profiles, progress, certificates, consents | Until the account is deleted | **No inactivity deletion** (the old draft promised one after 24 months; it is not built) |
+| Email preferences for people without an account; suppression list (hashes) | None | **No period set** |
+| Reports about meet-ups and people | Deleted with the reporter's account | **No period set** (moderation policy proposes 2 years after closing) |
+| Concerns (support form, may hold an email address) | None | **No period set** (proposed 2 years) |
+| Moderation notes and actions | None | **No period set** (proposed 6 years if escalated, otherwise 2) |
+| Sanctions, including the ban email hash | None | **No period set** |
+| Admin audit log | None (append-only) | **No period set** (proposed 6 years) |
+| AI answer reports | None | **No period set** |
+| AI question log | Cloudflare Workers logs ("a few days"); optional Analytics Engine | Set by Cloudflare: **confirm** |
+| Pass records (`entitlements`, `payment_events`) | None; kept without the account after deletion | **No period set** (delete-account.html says "up to 6 years") |
+| Insurer consents and referrals | None (referrals hold no personal data) | **No period set** |
+| Partner organisations, staff, partner audit log | None | **No period set** |
+| PostHog and Sentry data | Set in their dashboards | **Confirm** |
+
+## Things found in the code while writing (not changed here)
+
+- `state.local.area` is described as staying on the phone, but signed-in sync uploads it (P03).
+- The AI consent screen says questions **and answers** are logged; only questions are (P08).
+- `admin_export_user` does not include `live_export_for` or `ai_answer_reports` (P09, P19).
+- `purge_old_meetups()` and `purge_old_partner_invites()` have no scheduler unless pg_cron is switched on (P18).
+- `www/config.js` `supportEmail` and `support.html` / `delete-account.html` use `support@trialrun.example` as a
+  placeholder address; the legal pages use `[Contact email]` instead.
+- The store listing answers in the business repository (`docs/store-listing.md`) were checked against this notice;
+  see the commit there.
