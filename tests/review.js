@@ -166,6 +166,40 @@ const showCard = (p, n, c) => p.evaluate(([n, c]) => { const S = TR.S; S.onboard
     await ctx.close();
   }
 
+  /* ---------- 4. A reviewer fills in a pack in the browser; the download imports ---------- */
+  {
+    const os = require('os');
+    const R = await import(path.join(__dirname, '..', 'scripts/content-review.mjs'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-pack-')), content = path.join(dir, 'content'), out = path.join(dir, 'packs');
+    fs.cpSync(path.join(ROOT, 'content'), content, { recursive: true });
+    const r = await R.exportPacks({ content, out, date: '2026-12-11' });
+    const pack = r.packs.find((x) => x.id === 'feeding');
+    const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1100, height: 900 } });
+    const p = await ctx.newPage(); const logs = []; p.on('pageerror', (e) => logs.push(e.message));
+    await p.goto('file://' + path.join(out, 'packs', pack.file + '.html'));
+    await p.fill('#who-name', 'Dr Pat Example'); await p.selectOption('#who-role', 'vet'); await p.check('#mine');
+    check(await p.evaluate(() => [...document.querySelectorAll('.item')].filter((x) => !x.classList.contains('hide')).every((x) => x.dataset.roles.split(' ').includes('vet'))), 'pack: "Only items for my role" hides the other reviewers’ items');
+    const item = (id) => p.locator(`.item[data-id="${id}"]`);
+    await item('lessons/lesson-6/cards/l6-c1').locator('input[value="approve"]').check();
+    await item('lessons/lesson-6/cards/l6-c3').locator('input[value="change"]').check();
+    p.once('dialog', (d) => d.accept());
+    await p.click('#dl');
+    check(await p.evaluate(() => /0 of|1 of|2 of/.test(document.querySelector('#count').textContent)), 'pack: progress is counted');
+    await item('lessons/lesson-6/cards/l6-c3').locator('textarea').fill('Add that no human painkiller is safe without asking a vet.');
+    await p.reload();
+    check(await item('lessons/lesson-6/cards/l6-c3').locator('textarea').inputValue() === 'Add that no human painkiller is safe without asking a vet.' && await item('lessons/lesson-6/cards/l6-c1').locator('input[value="approve"]').isChecked(), 'pack: decisions are kept in the browser across a reload');
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#dl')]);
+    const file = path.join(dir, dl.suggestedFilename()); await dl.saveAs(file);
+    check(/^\d\d-feeding-vet-\d{4}-\d\d-\d\d\.csv$/.test(dl.suggestedFilename()), 'pack: the download is named after the pack and role', dl.suggestedFilename());
+    const res = await R.importSheet(file, { content });
+    check(res.errors.length === 0 && res.entries.length === 2, 'pack: the downloaded file imports with no errors', res.errors);
+    const l6 = JSON.parse(fs.readFileSync(path.join(content, 'en/lessons.json'), 'utf8')).items.find((l) => l.n === 6), c1 = l6.cards[0], c3 = l6.cards[2];
+    const log = JSON.parse(fs.readFileSync(path.join(content, 'review-log.json'), 'utf8')).items;
+    check(c1.status === 'approved' && c1.reviewer === 'PE (vet)' && c3.status === 'draft' && log.some((e) => e.decision === 'change' && /no human painkiller/.test(e.comment)) && !/Pat|Example/.test(JSON.stringify(log)), 'pack: the approval and the change request are recorded, with initials only', [c1, c3.status]);
+    check(logs.length === 0, 'pack: no page errors', logs);
+    await ctx.close();
+  }
+
   await b.close(); server.close();
   console.log('errors', errs);
   process.exit(errs.length ? 1 : 0);

@@ -1,0 +1,6 @@
+{
+  "type": "review-log",
+  "version": 1,
+  "about": "The content review log, newest last: one entry per reviewer decision or comment, written by scripts/content-review.mjs import. ref is the reviewed item, version the version of its text that was reviewed, status the item's status after the decision. Reviewers appear as initials and role only (this repository is public).",
+  "items": []
+}

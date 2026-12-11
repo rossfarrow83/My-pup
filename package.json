@@ -14,7 +14,13 @@
     "brand": "node scripts/brand.mjs",
     "brand:check": "node scripts/brand.mjs --check",
     "sw": "node scripts/sw-list.mjs",
-    "sw:check": "node scripts/sw-list.mjs --check"
+    "sw:check": "node scripts/sw-list.mjs --check",
+    "review:export": "node scripts/content-review.mjs export",
+    "review:sent": "node scripts/content-review.mjs mark-in-review",
+    "review:import": "node scripts/content-review.mjs import",
+    "review:check": "node scripts/content-review.mjs check",
+    "review:refresh": "node scripts/content-review.mjs refresh",
+    "review:sources": "node scripts/content-sources.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

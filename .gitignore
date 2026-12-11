@@ -18,3 +18,5 @@ android/local.properties
 build-ios.log
 # Built by npm run build:single
 dist/
+# Review packs (npm run review:export without --out): send them from a private folder instead
+review-packs/
