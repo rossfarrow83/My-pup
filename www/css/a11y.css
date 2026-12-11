@@ -14,3 +14,10 @@
 /* The simulation's action bar sticks to the bottom of the screen. On a short screen (a landscape phone, or zoomed to
    200%) it would cover most of the room, so it scrolls with the page instead (1.4.10 Reflow). */
 @media (max-height: 560px) { .sim-bar { position: static; } }
+/* Road stops were a fixed 92px tall, so a long label (German or Welsh, larger text, wider text spacing) ran into the
+   next stop and covered its button. Each stop now grows with its label; the road line follows the pins (drawRoad).
+   Same size as before when the label fits (1.4.4, 1.4.12, 2.5.8). */
+.stop { height: auto; min-height: 92px; display: flex; }
+.stop.end { min-height: 150px; }
+.stop-btn { position: relative; inset: auto; min-height: 84px; margin: 4px 0; }
+.stop.end .stop-btn { min-height: 142px; }
