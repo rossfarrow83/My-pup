@@ -69,6 +69,7 @@ The aim of the layout is that several large features can be built at the same ti
 | `local.js`, `circles.js` | Local help and partners; puppy prep circles (meet-ups). |
 | `me.js`, `skills.js`, `badges.js`, `share.js`, `daily.js`, `progress.js` | The Me tab, the skill board, badges, the share card, Today's puppy minute, progress checks and their toasts. |
 | `language.js` | The language picker in Me, shown only when more than one locale is switched on. |
+| `review-plan.js`, `review-mode.js` | Content review: which reviewers each item needs and what blocks launch (shared with the scripts); review mode (badges, "Comment on this", "Show unreviewed only") and launch mode placeholders. |
 | `account.js` | The account card and wiring to `TRCloud` (`js/cloud.js`). |
 | `payments/` | Behind the `payments` flag (off: nothing loads or changes). `access.js` (free, safety and pass lists from `access.json`), `entitlements.js` (passes on the device, `trialrun.pay.v1`), `prices.js` (prices per market and the web price test), `store.js` (RevenueCat in the native apps, `storeBuild()`), `web.js` (the payments Worker: Stripe Checkout, codes, claims), `paywall.js` (the paywall, locks, the pass card in Me). See `docs/payments.md`. |
 
@@ -83,6 +84,7 @@ Modules import each other directly (`import { S } from "../core/state.js"`). Cir
 - One JSON file per content type, each `{ type, version, about, items: [...] }`.
 - `strings.json` (and any `strings-<name>.json`) holds the interface wording, as a flat map of keys to text.
 - `meta.json` holds the locale's name, Intl locale and currency.
+- `content/review-log.json` (beside the locale folders) records every reviewer decision; see `docs/content-review.md`.
 
 ## Registration API (`core/registry.js`)
 
@@ -165,7 +167,7 @@ A badge without a rule is not shown.
 
 Flags are read once at start-up.
 
-**Review content.** Every content item has a `status`: `draft`, then `in_review`, then `approved`. It also has `reviewer` and `reviewedAt` (ISO date). Everything is `draft` today. The `reviewMode` flag is reserved for showing these in the app.
+**Review content.** Every content item has a `status`: `draft`, then `in_review`, then `approved`. It also has `reviewer` (initials and role only, like "AB (vet)") and `reviewedAt` (ISO date). Statuses change only through `scripts/content-review.mjs` (export packs for reviewers, import their sheets), which also writes `content/review-log.json`; CI fails if an `approved` item has no matching approval of its current wording. Items may cite `sources` (`[{ title, url }]`). Which reviewers an item needs and whether it blocks launch is in `features/review-plan.js`. The `reviewMode` flag allows review mode in the app (`?review=1`), and `launchMode` in `config.js` holds back unapproved safety-critical content. See `docs/content-review.md`.
 
 ## Rebrand
 
@@ -202,7 +204,7 @@ Each workstream works mostly in files it creates. Shared files have fixed places
 |---|---|---|
 | Payments | `features/payments/`, `css/payments.css`, `content/en/strings-payments.json`, a checkout Worker or Supabase function | `main.js` slot; `payments` flag; the Road or Me entry point via `registerRoadStop` or a view; `index.html` slot |
 | Partner portal | `features/partners/` (or a separate `www/partners.html` with its own modules), `strings-partners.json`, `supabase/migrations/00xx_partners.sql` | `partnerPortal` flag; `features/local.js` only for reading approved partners; `data/partners.json` format notes in README |
-| Content review | `features/review-mode.js`, `scripts/content-review.mjs` (reports and status changes), reviewer tooling | the `status`, `reviewer` and `reviewedAt` fields in `content/**` (values only); `reviewMode` flag |
+| Content review | `features/review-mode.js`, `features/review-plan.js`, `css/review.css`, `strings-review.json`, `scripts/content-review.mjs`, `scripts/content-sources.mjs`, `scripts/review/`, `content/review-log.json`, `docs/content-review.md`, `docs/reviewer-*.md` | the `status`, `reviewer` and `reviewedAt` fields in `content/**` (values only); `reviewMode` flag |
 | German and Welsh | `www/content/de/`, `www/content/cy/` (meta, strings, content files) | `flags.locales` in `config.js`; nothing in code unless a string is missing a key |
 | Cats | `features/cats/`, `content/en/cat-*.json` (breeds, lessons, hazards for cats), `strings-cats.json` | `cats` flag; `registerRoadStop` and `registerRoadItem` for cat-specific stops; `puppy/drawing.js` only if a cat drawing is added as a sibling module |
 | Realtime households | `features/realtime.js`, `js/cloud.js` (realtime channel), `supabase/migrations/00xx_realtime.sql` | `realtime` flag; `features/household.js` and `features/handover.js` (the hand-over path stays as the off path) |

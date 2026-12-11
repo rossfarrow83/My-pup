@@ -2,7 +2,7 @@
 
 A learner-owner app for people about to get a dog: match a breed to your life, look after a simulated puppy for three fast days, take twelve short lessons, and pass a three-part test to turn the L-plate into a P-plate.
 
-This is a prototype. Lesson and test content is a draft that has not been reviewed by a vet or behaviourist, costs are illustrative, and progress is saved in the browser only.
+This is a prototype. Lesson and test content is a draft that has not been reviewed by a vet or behaviourist, costs are illustrative, and progress is saved in the browser only. How content gets reviewed before launch, and what blocks launch: `docs/content-review.md`.
 
 ## What is in this repo
 
@@ -14,6 +14,7 @@ This is a prototype. Lesson and test content is a draft that has not been review
 | `scripts/build-single.mjs` | Builds `dist/single/index.html`, the whole app in one self-contained file (for the Claude artifact) |
 | `scripts/sw-list.mjs`, `scripts/brand.mjs` | Keep the offline file list in `sw.js` and the static brand copies up to date (CI checks both) |
 | `docs/ARCHITECTURE.md` | Module map, the registration API, how to add things, and who owns which files in parallel work |
+| `scripts/content-review.mjs`, `scripts/content-sources.mjs`, `docs/content-review.md` | Content review: packs and sheets for the vet, behaviourist, lawyer and native speaker, importing their decisions, the launch gate in CI, and the sources report. `docs/reviewer-guide.md` is for reviewers |
 | `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` | Makes the hosted site installable on a phone and usable offline |
 | `.github/workflows/pages.yml` | Publishes `www/` to GitHub Pages on every push to `main` |
 | `capacitor.config.json`, `ios/` | Wraps the same web app as a native iOS app you open in Xcode |
@@ -93,7 +94,7 @@ npm run android
 
 `tests/smoke.js` needs Playwright (`npm install --save-dev playwright`, then `npx playwright install chromium`). Run it with `npm test`. Screenshots go to `tests/shots/`.
 
-The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
+The other browser tests run the same way (`node tests/pages.js`, `account.js`, `live.js`, `road.js`, `local.js`, `payments.js`, `review.js`, `structure.js`); `node --test tests/cloud.test.js` tests the accounts module and `node --test tests/content-review.test.js` the content review scripts. `tests/structure.js` checks the module and content structure and builds and tests the single-file version offline (run `npm install` first for esbuild). The tests reach into the app through `window.TR` (and the older global names, kept as aliases): see `docs/ARCHITECTURE.md`.
 
 ## Builds
 
