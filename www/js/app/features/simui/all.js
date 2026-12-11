@@ -13,7 +13,8 @@ import * as simuiPractice from "./practice.js";
 import * as simuiSettings from "./settings.js";
 import * as simuiReminders from "./reminders.js";
 import * as simuiShare from "./share.js";
+import * as simuiSkills from "./skills.js";
 import * as simuiView from "./view.js";
 
 /* For the window.TR debug namespace. The engine sits under one name (TR.simEngine), so its names do not shadow the app's. */
-export const MODULES = { simEngine: { simEngine }, simuiStore, simuiFeedback, simuiRig, simuiScene, simuiHints, simuiPlay, simuiControls, simuiDebrief, simuiPractice, simuiSettings, simuiReminders, simuiShare, simuiView };
+export const MODULES = { simEngine: { simEngine }, simuiStore, simuiFeedback, simuiRig, simuiScene, simuiHints, simuiPlay, simuiControls, simuiDebrief, simuiPractice, simuiSettings, simuiReminders, simuiShare, simuiSkills, simuiView };

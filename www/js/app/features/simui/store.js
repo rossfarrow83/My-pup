@@ -12,7 +12,7 @@ import { ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
   DEFAULT_PLAN, SIM_DATA, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
-  replayFrom, runPolicy, scoreTrial, snapshotLearning, startQuickTrial
+  carerBaseline, replayFrom, runPolicy, scoreTrial, simEvidence, snapshotLearning, startQuickTrial
 } from "../sim/index.js";
 
 /* Engine wording goes through the app's t(), so a translated strings-sim.json is used when there is one. */
@@ -255,10 +255,15 @@ export function finishSimTrial() {
   const st = S.sim;
   const t0 = performance.now();
   if (st.live) st.live.endedT = SIM.s.t;
-  const r = scoreTrial(SIM);
+  const carer = carerBaseline(SIM), r = scoreTrial(SIM, carer);
+  /* Skills evidence (spec 9.2), each piece kept once it is earned: features/simui/skills.js shows it on the board. */
+  let evidence = [];
+  try { evidence = simEvidence(SIM, carer); } catch (e) { evidence = []; }
+  S.best.simEv = S.best.simEv || {};
+  for (const id of evidence) if (!S.best.simEv[id]) S.best.simEv[id] = Date.now();
   const ms = Math.round(performance.now() - t0);
   const all = SIM.s.stats;
-  st.result = { lines: r.lines, grades: r.grades, days: r.days, mode: r.mode, difficulty: st.difficulty, ms, at: Date.now(), totals: { meals: all.meals, weesOutside: all.weesOutside, accidents: all.accidents, nightCalm: all.nightCalm, nightWakings: all.nightWakings, vetCalls: all.vetCalls } };
+  st.result = { lines: r.lines, grades: r.grades, days: r.days, mode: r.mode, difficulty: st.difficulty, ms, at: Date.now(), evidence, totals: { meals: all.meals, weesOutside: all.weesOutside, accidents: all.accidents, nightCalm: all.nightCalm, nightWakings: all.nightWakings, vetCalls: all.vetCalls } };
   st.phase = "result";
   /* The Road, badges, skills and the certificate read S.trial and S.best: fill them from the sim totals (spec 9.5). */
   const tt = S.trial;

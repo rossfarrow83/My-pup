@@ -176,6 +176,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(/Decisions: \d+ of \d+/.test(result) && /careful carer/.test(result), 'the result compares with a careful carer', result.slice(0, 200));
     check(await p.evaluate(() => window.S.trial.status === 'done' && window.S.road.trialDone === true), 'finishing marks the trial done for the road and certificate');
     await shot(p, '11-result');
+    /* Skills evidence (spec 9.2): the simulation's items stand in for the old trial's on the board, and are kept. */
+    const sk = await p.evaluate(() => ({ toilet: TR.skillEv('toilet').map((e) => e[0]), health: TR.skillEv('health').map((e) => e[0]), got: Object.keys(S.best.simEv || {}), res: S.sim.result.evidence, badges: TR.BADGES.map((b) => b.id) }));
+    check(sk.toilet.some((l) => /^Simulation: /.test(l)) && !sk.toilet.some((l) => /6 or more toilet trips/.test(l)) && sk.health.filter((l) => /^Simulation: /.test(l)).length === 3, 'skills board: the simulation\'s evidence replaces the old trial\'s', sk.toilet);
+    check(Array.isArray(sk.res) && sk.res.every((id) => sk.got.includes(id)), 'what the trial earned is kept (S.best.simEv)', sk);
+    check(sk.badges.includes('simproof') && sk.badges.includes('simkind'), 'two simulation badges on the shelf');
+    await p.evaluate(() => { S.best.simEv = Object.assign({}, S.best.simEv, { 'toilet-outdoor': 1, 'toilet-kind': 1 }); S.learn.done[5] = true; S.onboard.wee = true; S.qr['L5.0'] = true; render(); });
+    check(await p.evaluate(() => TR.skillLevel('toilet')) === 3, 'with all the toilet evidence, gold');
     const ev = await p.evaluate(() => window.__ev);
     const names = new Set(ev.map(([n]) => n));
     for (const n of ['sim_session_start', 'sim_decision', 'sim_scene_summary', 'sim_debrief']) check(names.has(n), 'telemetry: ' + n);
