@@ -15,7 +15,7 @@ import { coachDone, coachHtml, hintHtml, hintsTick, noteInput, noteMark } from "
 import { MOMENT_KEYS } from "./reminders.js";
 import { Rig, rigSvg } from "./rig.js";
 import { noiseCaption, objectsHtml, pupWidth, pupX, roomBg, roomName, roomsBarHtml, sceneKey, weatherHtml } from "./scene.js";
-import { UI, canRewind, dayEndT, liveEndT, liveMoments, liveNowT, persist, sim, simS, snapForUndo, undoInfo } from "./store.js";
+import { UI, canRewind, dayEndT, keyHint, liveEndT, liveMoments, liveNowT, persist, sim, simS, snapForUndo, undoInfo } from "./store.js";
 
 /* Module state for the screen on show. Nothing here needs saving: the sim and S.sim hold the game. */
 export const P = { raf: 0, last: 0, acc: 0, v: null, rig: null, key: "", x: 50, flip: false, ff: false, moment: null, training: null, walk: null, pick: null, frames: [], work: [], line: null, chips: [], usedMs: 0, wantBreak: false, breakAt: 0, wasAwake: false, menu: false, log: false, what: false, announced: "", cardShown: 0, ready: false, onDayEnd: null, onLiveDay: null };
@@ -97,7 +97,7 @@ function lineInner() {
 }
 
 /* ---------- The action bar: the main commands, "Phone the vet" always first (spec 5.4, 7.8) ---------- */
-const B = (act, label, key, cls = "", extra = "") => `<button class="btn ${cls}" data-sim-act="${act}" ${key ? `aria-keyshortcuts="${key}"` : ""} ${extra}>${label}</button>`;
+const B = (act, label, key, cls = "", extra = "") => { const ks = keyHint(key); return `<button class="btn ${cls}" data-sim-act="${act}" ${ks ? `aria-keyshortcuts="${ks}"` : ""} ${extra}>${label}</button>`; };
 function barInner(v) {
   const st = S.sim, a = new Set(v.actions), undo = undoInfo();
   const vet = B("phoneVet", t("sim.ui.act.phone_vet"), "V", "vet");

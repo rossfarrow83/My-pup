@@ -3,5 +3,10 @@
   "a11y.hz_untimed": "A living room, with no time limit. Pass with a score of 5 or more.",
   "a11y.next_moment": "Next moment",
   "a11y.seconds_left": { "one": "{count} second left", "other": "{count} seconds left" },
-  "a11y.support": "Support and reporting"
+  "a11y.support": "Support and reporting",
+  "sim.ui.set.keys": "Letter keys",
+  "sim.ui.set.keys.single": "On",
+  "sim.ui.set.keys.modifier": "With Alt+Shift",
+  "sim.ui.set.keys.off": "Off",
+  "sim.ui.set.keys_note": "Keys such as O (take out) and S (stroke) work while you are in the simulation. If they get in the way, for example with speech input, turn them off or use them with Alt+Shift. Escape (pause) and the buttons always work."
 }

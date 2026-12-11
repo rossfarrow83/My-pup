@@ -11,7 +11,7 @@ import { t } from "../../core/i18n.js";
 import { announce, haptic, reducedMotion } from "./feedback.js";
 import { noteDrop, noteInput } from "./hints.js";
 import { P, doAct, finishTraining, leadCall, lure, momentPress, refresh, rerender, setLine, startTraining, startWalk, tapWhat, yes } from "./play.js";
-import { UI, persist, rewind, sim, undo } from "./store.js";
+import { UI, keysMode, persist, rewind, sim, undo } from "./store.js";
 
 /* ---------- Commands from buttons, keys and gestures ---------- */
 export function command(name) {
@@ -263,18 +263,26 @@ export function wireGestures() {
   if (bar && !bar.__wired) { bar.__wired = 1; barDrag(bar); }
 }
 
-/* ---------- Keys (spec 7.3) ---------- */
+/* ---------- Keys (spec 7.3) ----------
+   Escape, the arrow keys and Ctrl+Z always work. The character keys (the letters, and Space for Yes!) follow the
+   "Letter keys" setting (WCAG 2.1.4 Character key shortcuts): "single" (the default: O, S, T...), "modifier" (only with
+   Alt+Shift, read from the key's position so Option on a Mac works too) or "off" (use the buttons). */
 export function onKey(e, togglePause) {
   const tag = (e.target && e.target.tagName) || "";
   if (/INPUT|TEXTAREA|SELECT/.test(tag)) return false;
   const k = e.key, onButton = tag === "BUTTON" && !(e.target.dataset && e.target.dataset.yes);
   if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "Z")) { e.preventDefault(); command("undo"); return true; }
-  if (e.ctrlKey || e.metaKey || e.altKey) return false;
-  if (k === "Escape") { if (P.menu) { P.menu = false; refresh(true); } else togglePause(); return true; }
-  if (k === " " || k === "Spacebar") { if (onButton) return false; e.preventDefault(); if (P.walk) command("lead:tree"); else command("mark"); return true; }
-  if (P.training && (k === "ArrowUp" || k === "ArrowDown")) { e.preventDefault(); lure(k === "ArrowUp" ? "sit" : "down"); return true; }
+  if (e.ctrlKey || e.metaKey) return false;
+  const mode = keysMode(), withMod = e.altKey && e.shiftKey;
+  if (!e.altKey) {
+    if (k === "Escape") { if (P.menu) { P.menu = false; refresh(true); } else togglePause(); return true; }
+    if (P.training && (k === "ArrowUp" || k === "ArrowDown")) { e.preventDefault(); lure(k === "ArrowUp" ? "sit" : "down"); return true; }
+  }
+  if (mode === "off" || withMod !== (mode === "modifier") || (e.altKey && !withMod)) return false;
+  const ch = mode === "modifier" ? (e.code === "Space" ? " " : /^Key[A-Z]$/.test(e.code || "") ? e.code.slice(3) : "") : k;
+  if (ch === " " || ch === "Spacebar") { if (onButton && mode !== "modifier") return false; e.preventDefault(); if (P.walk) command("lead:tree"); else command("mark"); return true; }
   const map = { p: "focusPup", o: P.v && P.v.clock.isNight ? "nightTrip" : "takeOut", s: "stroke", t: "play:ball", g: "play:tug", d: "endPlay", l: P.training ? "lure:sit" : "train", r: "reward", v: "phoneVet", f: "lead:sniff", a: "lead:away" };
-  const c = map[k.toLowerCase()];
+  const c = map[ch.toLowerCase()];
   if (!c) return false;
   if ((c === "lead:sniff" || c === "lead:away") && !P.walk) return false;
   e.preventDefault();

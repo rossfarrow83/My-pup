@@ -34,13 +34,20 @@ export const UI = () => simData().T.ui;
 
 export const SETTINGS_DEF = () => ({
   indicators: "auto", hints: "some", timingAssist: false, holdMs: 400, describe: false, captions: true, haptics: false,
-  leftHanded: false, oneHanded: false, motion: "system", autoPause: true, latencyMs: 0, simple: false
+  leftHanded: false, oneHanded: false, motion: "system", autoPause: true, latencyMs: 0, simple: false,
+  /* Letter keys (WCAG 2.1.4): "single" (O, S, T...), "modifier" (Alt+Shift+O...) or "off" (controls.js, onKey) */
+  keys: "single"
 });
 const newSimS = () => ({
   v: 1, phase: "idle", mode: "quick", difficulty: "realistic", seed: 0, save: null, dayStart: null, dayStartT: 0, dayLearn: null,
   plan: Object.assign({}, DEFAULT_PLAN), skip: null, result: null, paused: true, session: null, settings: SETTINGS_DEF(),
   coach: {}, counts: { undos: 0, hints: 0, whyTaps: 0, whatIf: 0, lessons: 0 }, live: null, restored: false, saveFailed: false, saveSeq: 0
 });
+/* The "Letter keys" setting (WCAG 2.1.4): "single", "modifier" (Alt+Shift) or "off". */
+export const keysMode = () => { const k = S.sim && S.sim.settings && S.sim.settings.keys; return k === "modifier" || k === "off" ? k : "single"; };
+/* The aria-keyshortcuts value for a key under that setting: none when letter keys are off. Escape, the arrows and
+   Control+Z are not character keys and always work. */
+export const keyHint = (key) => (!key || /^(Escape|Control\+|Arrow)/.test(key) ? key : keysMode() === "off" ? "" : keysMode() === "modifier" ? "Alt+Shift+" + key : key);
 /* S.sim, created on first use, with any settings added since it was saved. */
 export function simS() {
   if (!S.sim || typeof S.sim !== "object") S.sim = newSimS();

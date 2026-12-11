@@ -12,7 +12,9 @@ const CHOICES = {
   difficulty: ["gentle", "realistic"],
   indicators: ["auto", "full", "hints", "off"],
   hints: ["off", "some", "lots"],
-  motion: ["system", "on", "off"]
+  motion: ["system", "on", "off"],
+  /* Letter keys (WCAG 2.1.4 Character key shortcuts): single keys, only with Alt+Shift, or off. Wording in strings-a11y.json. */
+  keys: ["single", "modifier", "off"]
 };
 const TOGGLES = ["timingAssist", "describe", "captions", "haptics", "leftHanded", "oneHanded", "autoPause", "simple"];
 
@@ -29,6 +31,7 @@ export function settingsHtml(where) {
     <h4>${t("sim.ui.set.speed")}</h4>${paceHtml("")}
     <h4 id="set-motion-${where}">${t("sim.ui.set.motion")}</h4>${seg("motion", s.motion, CHOICES.motion)}
     <label for="sim-hold-${where}">${t("sim.ui.set.hold", { ms: s.holdMs })}</label><input type="range" class="sim-hold" id="sim-hold-${where}" min="${U.min}" max="${U.max}" step="100" value="${s.holdMs}">
+    <h4 id="set-keys-${where}">${t("sim.ui.set.keys")}</h4>${seg("keys", s.keys, CHOICES.keys)}<p class="small">${t("sim.ui.set.keys_note")}</p>
     <div class="stack">${TOGGLES.map(tog).join("")}</div>
     <p class="small">${t("sim.ui.set.never_scored")}</p></div>`;
 }
