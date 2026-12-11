@@ -65,7 +65,7 @@ addContentFilter((name, data) => {
     placeholder(u.item, name); launchHidden.push(u.ref);
   }
   return copy;
-});
+}, 10);
 
 /* ---------- Review mode ---------- */
 let ALL = [], BY_TEXT = new Map();
