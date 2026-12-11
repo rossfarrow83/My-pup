@@ -4,7 +4,7 @@
    land and compensates up to 120 ms in the real trial (spec 7.4). */
 import { t } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
-import { esc } from "../../core/ui.js";
+import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { pupDog } from "../puppy/growth.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
 import { Rig, rigSvg } from "./rig.js";
@@ -91,6 +91,7 @@ export function tap(missed) {
   } else queueSit();
   refresh();
 }
-function refresh() { const host = document.getElementById("sim-practice"); if (host) { host.innerHTML = practiceHtml(); PR.rig = null; mountPractice(); } }
+/* Keyboard focus goes back to the same control after the redraw (2.4.3). */
+function refresh() { const host = document.getElementById("sim-practice"); if (host) { const k = focusKey(); host.innerHTML = practiceHtml(); PR.rig = null; mountPractice(); restoreFocus(k); } }
 export function closePractice() { if (PR.trainer) clearTimeout(PR.trainer.timer); PR.trainer = null; PR.on = false; if (PR.raf) cancelAnimationFrame(PR.raf); PR.raf = 0; }
 export const practiceOpen = () => PR.on && !!S;

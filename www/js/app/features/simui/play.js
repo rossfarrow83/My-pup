@@ -7,7 +7,7 @@
    on how the player played (spec 7.2). */
 import { t } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
-import { esc } from "../../core/ui.js";
+import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { pupDog } from "../puppy/growth.js";
 import { SIM_DATA, hhmm, snapshotLearning } from "../sim/index.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
@@ -313,13 +313,28 @@ export function tapWhat() {
 }
 
 /* ---------- Updating the page ---------- */
+/* Redrawing part of the screen would drop keyboard focus to the top of the page (2.4.3): it goes back to the same
+   control if it is still there, else to the first control on the action bar. */
+function keepFocus(fn) {
+  const a = document.activeElement, k = a && a !== document.body ? focusKey() : null, inBar = !!(a && a.closest && a.closest("#sim-bar"));
+  try { fn(); } finally {
+    const now = document.activeElement;
+    if (k && !(now && now !== document.body && document.contains(now))) {
+      restoreFocus(k);
+      const f = inBar && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#sim-bar")) && document.querySelector("#sim-bar button:not([disabled])");
+      if (f) f.focus({ preventScroll: true });
+    }
+  }
+}
 export function rerender() {
   const host = document.getElementById("sim-play");
   if (!host) return;
-  host.innerHTML = playHtml();
-  P.key = ""; P.rig = null;
-  mountRig();
-  refresh(true);
+  keepFocus(() => {
+    host.innerHTML = playHtml();
+    P.key = ""; P.rig = null;
+    mountRig();
+    refresh(true);
+  });
   if (P.onRerender) P.onRerender(); /* the gestures are wired again on the new elements (view.js sets this) */
 }
 function mountRig() {
@@ -329,7 +344,8 @@ function mountRig() {
   P.rig.slow = S.sim.settings.timingAssist ? UI().timingAssistWindowMul : 1;
 }
 /* After every simulated minute and every action: the parts of the page that follow the sim. */
-export function refresh(force) {
+export function refresh(force) { keepFocus(() => refreshNow(force)); }
+function refreshNow(force) {
   const m = sim(); if (!m) return;
   const v = (P.v = view()), st = S.sim;
   const room = v.player.room, key = sceneKey(room, v);
