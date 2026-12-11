@@ -140,3 +140,15 @@ test("the word filter file is valid, bad terms are caught, and the generated SQL
   assert.equal(toSql(terms), fs.readFileSync(path.join(ROOT, "supabase", "word-filter.sql"), "utf8"));
   assert.ok(toSql([["o'clock", "review", "money"]]).includes("'o''clock'"));
 });
+
+test("AI answer reports: the queue and closing one (reason required) call the 0009 functions", async () => {
+  const f = fakeFetch([{ status: 200, body: [{ id: "a", reference: "ABCD2345" }] }, { status: 204 }]);
+  const a = api(f);
+  assert.deepEqual(await a.aiReports("closed"), { ok: true, reports: [{ id: "a", reference: "ABCD2345" }] });
+  assert.equal(f.calls[0].url, "https://proj.supabase.co/rest/v1/rpc/admin_ai_reports");
+  assert.deepEqual(f.calls[0].body, { p_status: "closed" });
+  assert.equal((await a.aiReportAction("a", "reviewed", "")).error.code, "reason_required");
+  assert.equal(f.calls.length, 1);
+  assert.equal((await a.aiReportAction("a", "actioned", "  changed the prompt ")).ok, true);
+  assert.deepEqual(f.calls[1].body, { p_report: "a", p_status: "actioned", p_reason: "changed the prompt" });
+});

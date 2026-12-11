@@ -1,9 +1,10 @@
 /* The admin and moderation console (www/admin/). Desktop first. Not in the service worker's offline list, never indexed.
 
    Who can use it: people listed in admin_users (supabase/migrations/0005_admin.sql), added only with SQL in the Supabase
-   dashboard (supabase/README.md, "Admins"). Moderators get the dashboard, the report queue, concerns, the word filter and
-   the escalation guide; admins also get partners, people and data requests, the waitlist and the audit log. The database
-   checks the role on every call; this page only decides what to draw.
+   dashboard (supabase/README.md, "Admins"). Moderators get the dashboard, the report queue, concerns, reports about AI
+   answers (with flags.aiConsent on), the word filter and the escalation guide; admins also get partners, people and
+   data requests, the waitlist and the audit log. The database checks the role on every call; this page only decides
+   what to draw.
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -22,7 +23,7 @@ const CATEGORIES = { meetup: "A meet-up", person: "A person", safeguarding: "Saf
   privacy: "Privacy or my data", content: "Something in the app", other: "Something else" };
 const RESOLUTIONS = { dismissed: "Dismissed", hidden: "Meet-up hidden", warned: "Warned", suspended: "Suspended", banned: "Banned" };
 const TABS = [
-  ["dashboard", "Dashboard", "moderator"], ["reports", "Reports", "moderator"], ["concerns", "Concerns", "moderator"], ["filter", "Word filter", "moderator"],
+  ["dashboard", "Dashboard", "moderator"], ["reports", "Reports", "moderator"], ["concerns", "Concerns", "moderator"], ["ai", "AI answers", "moderator", "aiConsent"], ["filter", "Word filter", "moderator"],
   ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["audit", "Audit log", "admin"],
   ["guide", "Escalation guide", "moderator"]
 ];
@@ -32,11 +33,14 @@ export const ST = {
   phase: "loading", user: null, role: null, tab: "dashboard", msg: "", msgKind: "info", email: "", sent: false,
   stats: null, reports: null, reportStatus: "open", concerns: null, concernStatus: "open", filterItems: null, filterTest: null, terms: null,
   orgs: null, orgStatus: "pending", plans: [], person: null, lookup: { email: "", reason: "" }, contact: {}, waitlist: null, consentOnly: true,
-  audit: null, auditTarget: ""
+  audit: null, auditTarget: "", aiReports: null, aiStatus: "open"
 };
 window.TRAdmin = { ST, API };   /* for tests and the console */
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
+/* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
+const flagOn = (f) => !f || !!(window.TR_CONFIG && TR_CONFIG.flags && TR_CONFIG.flags[f] === true);
+const tabOk = ([, , min, f]) => allowed(min) && flagOn(f);
 const say = (msg, kind) => { ST.msg = msg || ""; ST.msgKind = kind || "info"; };
 const msgHtml = () => `<p id="amsg" class="${ST.msgKind === "bad" ? "alert" : "ok"}" role="${ST.msgKind === "bad" ? "alert" : "status"}" ${ST.msg ? "" : "hidden"}>${esc(ST.msg)}</p>`;
 function flash(msg, kind) { say(msg, kind); const el = $("#amsg"); if (!el) return render(); el.hidden = !msg; el.className = kind === "bad" ? "alert" : "ok"; el.setAttribute("role", kind === "bad" ? "alert" : "status"); el.textContent = msg || ""; }
@@ -97,7 +101,7 @@ function vDenied() {
     <p class="small">Roles are added by an existing admin with SQL in the Supabase dashboard (see supabase/README.md). If you are a moderator, ask them to add you, then sign in again.</p>
     <button class="btn ghost" data-act="signout">Sign out</button>${msgHtml()}</div>`;
 }
-const tabsHtml = () => `<nav class="anav" aria-label="Sections">${TABS.filter(([, , min]) => allowed(min)).map(([id, label]) => {
+const tabsHtml = () => `<nav class="anav" aria-label="Sections">${TABS.filter(tabOk).map(([id, label]) => {
   const n = id === "reports" ? (ST.stats && ST.stats.moderation ? ST.stats.moderation.open_reports : null) : id === "concerns" ? (ST.stats && ST.stats.moderation ? ST.stats.moderation.open_concerns : null)
     : id === "filter" ? (ST.stats && ST.stats.moderation ? ST.stats.moderation.open_filter_reviews : null) : null;
   return `<button class="tab" data-tab="${id}" ${ST.tab === id ? 'aria-current="page"' : ""}>${label}${n ? ` <span class="count" aria-label="${n} open">${n}</span>` : ""}</button>`;
@@ -186,6 +190,23 @@ function concernHtml(c) {
     ${notesHtml("concern", c.id, c.notes)}
     ${open ? `<div class="acts"><button class="btn" data-act="c-actioned" data-id="${esc(c.id)}">Close: action taken</button><button class="btn ghost" data-act="c-reviewed" data-id="${esc(c.id)}">Close: nothing to do</button></div>${guideHtml(c.category === "safeguarding")}` : ""}</article>`;
 }
+/* Reports about AI helper answers ("Report this answer", features/store/ai.js; migration 0009). */
+const AI_REASONS = { harmful: "Could be harmful", wrong: "Wrong or out of date", offensive: "Offensive", other: "Something else" };
+const AI_SAFETY = { ok: "", vet: "Answer pointed to a vet", emergency: "Answer flagged an emergency" };
+function aiReportHtml(r) {
+  const s = sla(r.created_at), open = r.status === "open";
+  return `<article class="acard aireport ${r.reason === "harmful" && open ? "priority" : ""}" data-ai-report="${esc(r.id)}"><header class="row wrap"><h3 class="grow">${esc(AI_REASONS[r.reason] || r.reason)}</h3>
+      ${chip("Ref " + r.reference)}${open ? chip(s.label, s.overdue ? "late" : "") : chip(r.status, "good")}<span class="small">${esc(when(r.created_at))}${r.signed_in ? " · signed in" : " · not signed in"}${r.nation ? " · " + esc(r.nation) : ""}${AI_SAFETY[r.safety] ? " · " + AI_SAFETY[r.safety] : ""}</span></header>
+    <p><b>Question:</b> ${esc(r.question)}</p><blockquote class="anote">${esc(r.answer)}</blockquote>
+    ${r.note ? `<p><b>Their note:</b> ${esc(r.note)}</p>` : ""}${r.answer_id ? `<p class="small">Answer id (in the ask Worker's log): <code>${esc(r.answer_id)}</code></p>` : ""}
+    ${open ? `<div class="acts"><button class="btn" data-act="ai-actioned" data-id="${esc(r.id)}">Close: action taken</button><button class="btn ghost" data-act="ai-reviewed" data-id="${esc(r.id)}">Close: nothing to do</button></div>` : ""}</article>`;
+}
+function vAi() {
+  const list = ST.aiReports;
+  return `<div class="row wrap"><h2 class="grow">Reports about AI answers</h2><label for="ai-status">Show</label><select class="sel short" id="ai-status">${[["open", "Open"], ["closed", "Closed"], ["all", "All"]].map(([v, l]) => `<option value="${v}" ${ST.aiStatus === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <p class="small">From "Report this answer" under the AI helper's answers. Oldest first; the same ${SLA_HOURS}-hour target. Action might be a change to the helper's instructions or sources; say what in the reason.</p>${msgHtml()}
+    ${list === null ? `<p class="loading" role="status">Loading…</p>` : list.length ? `<div class="stack" id="ai-list">${list.map(aiReportHtml).join("")}</div>` : `<div class="card" id="no-ai"><p>No reports here.</p></div>`}`;
+}
 function vConcerns() {
   const list = ST.concerns;
   return `<div class="row wrap"><h2 class="grow">Concerns from the support page</h2><label for="c-status">Show</label><select class="sel short" id="c-status">${[["open", "Open"], ["closed", "Closed"], ["all", "All"]].map(([v, l]) => `<option value="${v}" ${ST.concernStatus === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
@@ -267,7 +288,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, audit: vAudit, guide: vGuide };
+  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, audit: vAudit, guide: vGuide };
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -284,6 +305,7 @@ async function load(tab = ST.tab) {
   if (tab === "dashboard" || !ST.stats) { const r = await API.dashboard(); if (r.ok) ST.stats = r.stats; else if (tab === "dashboard") say(r.error.message, "bad"); }
   if (tab === "reports") { const r = await API.reports(ST.reportStatus); set(r, "reports", (x) => x.reports); if (!r.ok) ST.reports = []; }
   if (tab === "concerns") { const r = await API.concerns(ST.concernStatus); set(r, "concerns", (x) => x.concerns); if (!r.ok) ST.concerns = []; }
+  if (tab === "ai") { const r = await API.aiReports(ST.aiStatus); set(r, "aiReports", (x) => x.reports); if (!r.ok) ST.aiReports = []; }
   if (tab === "filter") { const [q, t] = await Promise.all([API.filterQueue(), API.filterTerms()]); ST.filterItems = q.ok ? q.items : []; ST.terms = t.ok ? t.terms : []; if (!q.ok) say(q.error.message, "bad"); }
   if (tab === "partners") { const r = await API.partnerOrgs(ST.orgStatus); ST.orgs = r.ok ? r.orgs : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "waitlist") { const r = await API.waitlist(ST.consentOnly); ST.waitlist = r.ok ? r.rows : []; if (!r.ok) say(r.error.message, "bad"); }
@@ -291,9 +313,9 @@ async function load(tab = ST.tab) {
   render();
 }
 function go(tab) {
-  if (!TABS.some(([id, , min]) => id === tab && allowed(min))) tab = "dashboard";
+  if (!TABS.some((x) => x[0] === tab && tabOk(x))) tab = "dashboard";
   ST.tab = tab; say("");
-  if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "filter") ST.filterItems = null;
+  if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null;
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
@@ -368,6 +390,8 @@ const ACTIONS = {
   },
   "c-actioned": async (b) => { const a = await ask({ title: "Close: action taken", intro: "Say what was done.", okLabel: "Close" }); if (a) await done(await API.concernAction(b.dataset.id, "actioned", a.reason), "Concern closed."); },
   "c-reviewed": async (b) => { const a = await ask({ title: "Close: nothing to do", intro: "Say why nothing needs doing.", okLabel: "Close" }); if (a) await done(await API.concernAction(b.dataset.id, "reviewed", a.reason), "Concern closed."); },
+  "ai-actioned": async (b) => { const a = await ask({ title: "Close: action taken", intro: "Say what was changed.", okLabel: "Close" }); if (a) await done(await API.aiReportAction(b.dataset.id, "actioned", a.reason), "Report closed."); },
+  "ai-reviewed": async (b) => { const a = await ask({ title: "Close: nothing to do", intro: "Say why nothing needs doing.", okLabel: "Close" }); if (a) await done(await API.aiReportAction(b.dataset.id, "reviewed", a.reason), "Report closed."); },
   "f-approve": async (b) => { const a = await ask({ title: "Approve this meet-up", intro: "It stays listed.", okLabel: "Approve" }); if (a) await done(await API.filterDecision(b.dataset.id, "approve", a.reason), "Approved."); },
   "f-hide": async (b) => { const a = await ask({ title: "Hide this meet-up", intro: "It disappears from every list except the organiser's.", okLabel: "Hide" }); if (a) await done(await API.filterDecision(b.dataset.id, "hide", a.reason), "Meet-up hidden."); },
   "p-verify": async (b) => {
@@ -461,6 +485,7 @@ function onChange(e) {
   const el = e.target;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
+  if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }
   if (el.id === "o-status") { ST.orgStatus = el.value; ST.orgs = null; render(); load("partners"); }
   if (el.id === "w-consent") { ST.consentOnly = el.checked; ST.waitlist = null; render(); load("waitlist"); }
 }

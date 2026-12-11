@@ -110,6 +110,8 @@ export function createAdminApi({ url, anonKey, token, fetch: fetchFn, timeout = 
     contactEmail: (userId, reason) => needReason(reason, () => call("admin_contact_email", { p_user: userId, p_reason: reason.trim() }, (d) => ({ email: d }))),
     concerns: (status = "open") => call("admin_concerns", { p_status: status }, (d) => ({ concerns: d || [] })),
     concernAction: (id, status, reason) => needReason(reason, () => call("admin_concern_action", { p_concern: id, p_status: status, p_reason: reason.trim() })),
+    aiReports: (status = "open") => call("admin_ai_reports", { p_status: status }, (d) => ({ reports: d || [] })),
+    aiReportAction: (id, status, reason) => needReason(reason, () => call("admin_ai_report_action", { p_report: id, p_status: status, p_reason: reason.trim() })),
     filterQueue: (status = "open") => call("admin_filter_queue", { p_status: status }, (d) => ({ items: d || [] })),
     filterDecision: (id, decision, reason) => needReason(reason, () => call("admin_filter_decision", { p_review: id, p_decision: decision, p_reason: reason.trim() })),
     testFilter: (text) => call("admin_word_filter_test", { p_text: String(text || "").slice(0, 2000) }, (d) => ({ block: (d && d.block) || [], review: (d && d.review) || [], normalised: (d && d.normalised) || "" })),
