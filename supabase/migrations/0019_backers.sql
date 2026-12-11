@@ -1,5 +1,6 @@
--- Trial Run: Kickstarter backer rewards (the backers flag). Run after 0001 to 0005 (it uses random_code(),
--- normalise_code(), has_contact_details(), the entitlements, the partner organisations and the admin roles).
+-- Trial Run: Kickstarter backer rewards (the backers flag). Run after 0001 to 0005 and 0014 (it uses random_code(),
+-- normalise_code(), has_contact_details(), the entitlements, the partner organisations, the admin roles and the
+-- analytics catalogue).
 --
 -- Nothing here is used until accounts are switched on (www/config.js) AND the backers flag is on. The campaign's
 -- rewards (owner-confirmed, goal £30,000):
@@ -18,8 +19,9 @@
 -- "Founding" tiers (founding-household, founding-licence, sponsor-rescue) get the founding-backer badge, a place in the credits and the vote.
 --
 -- What this creates
---   backer_tiers         the tiers above, with what each gives. Keep in step with www/data/backer-tiers.json
---                        (tests/backers.js checks).
+--   backer_tiers         the tiers above, with what each gives. The ids and prices are those in www/data/backers.json
+--                        (back.html's tiers; tests/backers.js checks they agree).
+--   analytics_catalogue  two more events: backer_code_redeemed (the tier) and backer_vote_cast (docs/analytics.md).
 --   backers              one row per backer, imported by an admin from Kickstarter's backer report: the backer number,
 --                        the tier, the email address (only to send the code; deleted on a timetable, see Retention), a
 --                        HASH of their single-use code (never the code), the last 4 characters of the code (to help
@@ -188,6 +190,12 @@ create view public.backer_supporters with (security_invoker = false) as
   where b.credit_status = 'approved' and b.credit_name is not null and b.revoked_at is null and t.supporter_group is not null;
 revoke all on public.backer_supporters from public, anon, authenticated;
 grant select on public.backer_supporters to anon, authenticated;
+
+-- Two analytics events (0014's catalogue; www/js/app/features/analytics/catalogue.js and docs/analytics.md list them too).
+insert into public.analytics_catalogue (event, props) values
+  ('backer_code_redeemed', '{"tier":"id"}'),
+  ('backer_vote_cast', '{}')
+on conflict (event) do update set props = excluded.props;
 
 
 -- ---------------------------------------------------------------------------------------------------

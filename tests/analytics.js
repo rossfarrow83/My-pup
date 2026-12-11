@@ -109,9 +109,17 @@ const STUB = (who) => `(function () {
   const { ANALYTICS_EVENTS, ANALYTICS_PLACES, cleanEvent, cleanContext } = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(ROOT, 'js/app/features/analytics/catalogue.js')).toString('base64'));
   const names = Object.keys(ANALYTICS_EVENTS).sort();
   const sql = fs.readFileSync(path.join(REPO, 'supabase/migrations/0014_analytics.sql'), 'utf8');
-  const seed = sql.slice(sql.indexOf('insert into public.analytics_catalogue'), sql.indexOf(';', sql.indexOf('insert into public.analytics_catalogue')));
-  const sqlCat = Object.fromEntries([...seed.matchAll(/\('([a-z0-9_]+)', '(\{[^']*\})'\)/g)].map((m) => [m[1], JSON.parse(m[2])]));
-  check(JSON.stringify(Object.keys(sqlCat).sort()) === JSON.stringify(names), `the migration's catalogue lists the same ${names.length} events`, names.filter((n) => !sqlCat[n]).concat(Object.keys(sqlCat).filter((n) => !ANALYTICS_EVENTS[n])));
+  // 0014 seeds the catalogue; later migrations add their own events with more inserts
+  const MIG = path.join(REPO, 'supabase/migrations');
+  const sqlCat = {};
+  for (const f of fs.readdirSync(MIG).filter((n) => /^\d{4}_.*\.sql$/.test(n)).sort()) {
+    const src = fs.readFileSync(path.join(MIG, f), 'utf8');
+    for (let i = src.indexOf('insert into public.analytics_catalogue'); i >= 0; i = src.indexOf('insert into public.analytics_catalogue', i + 1)) {
+      const seed = src.slice(i, src.indexOf(';', i));
+      for (const m of seed.matchAll(/\('([a-z0-9_]+)', '(\{[^']*\})'\)/g)) sqlCat[m[1]] = JSON.parse(m[2]);
+    }
+  }
+  check(JSON.stringify(Object.keys(sqlCat).sort()) === JSON.stringify(names), `the migrations' catalogue lists the same ${names.length} events`, names.filter((n) => !sqlCat[n]).concat(Object.keys(sqlCat).filter((n) => !ANALYTICS_EVENTS[n])));
   check(names.every((n) => JSON.stringify(sqlCat[n]) === JSON.stringify(ANALYTICS_EVENTS[n])), 'with the same properties and types', names.filter((n) => JSON.stringify(sqlCat[n]) !== JSON.stringify(ANALYTICS_EVENTS[n])));
   const doc = fs.readFileSync(path.join(REPO, 'docs/analytics.md'), 'utf8');
   const docNames = [...new Set([...doc.matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1]))].sort();

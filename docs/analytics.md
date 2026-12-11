@@ -155,6 +155,8 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `partner_invite_opened` | none | A partner invite link (#partner=) is opened. The code is not sent. | features/partners/invite.js |
 | `partner_joined` | none | Someone joins a partner's group. | features/partners/invite.js |
 | `partner_sharing` | `on` bool | Progress sharing with a partner is turned on or off. | features/partners/invite.js |
+| `backer_code_redeemed` | `tier` id | A Kickstarter backer code is redeemed (the reward tier, never the code). | features/backers.js |
+| `backer_vote_cast` | none | A founding backer votes on what we build next (never which option). | features/backers.js |
 | `ai_consent` | `granted` bool, `version` id | The AI helper consent is given or withdrawn. | features/store/ai.js |
 | `ai_consent_later` | none | "Not now" on the AI helper consent. | features/store/ai.js |
 | `ai_question` | `result` id, `safety` id, `turn` int | An AI question gets an answer, an error or a time-out. Never the question or the answer. | js/ask.js |

@@ -15,7 +15,7 @@
    when they withdraw) is the only identifier, and it is added by the sender, never by an event.
 
    Adding an event: add it here, to docs/analytics.md and, for the first-party store, to analytics_catalogue in a new
-   migration. Events that are not listed are dropped on the device without a sound. */
+   migration (as 0019_backers.sql does). Events that are not listed are dropped on the device without a sound. */
 const I = "int", N = "num", B = "bool", D = "id", DN = "id|num";
 
 export const ANALYTICS_EVENTS = {
@@ -60,6 +60,9 @@ export const ANALYTICS_EVENTS = {
   partner_invite_opened: {},
   partner_joined: {},
   partner_sharing: { on: B },
+  /* Kickstarter backer rewards (the backers flag) */
+  backer_code_redeemed: { tier: D },
+  backer_vote_cast: {},
   /* The AI helper */
   ai_consent: { granted: B, version: D },
   ai_consent_later: {},
