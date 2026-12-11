@@ -10,8 +10,11 @@ addStrings("a11y");
 const STICKY = ".nextbar, .sim-bar";
 export function unobscure(el) {
   const view = document.getElementById("view");
-  if (!view || !el || !view.contains(el) || el.closest(STICKY)) return 0;
+  /* Not #view itself (focusView() puts focus there after a change of screen; the bar always overlaps it), and not
+     something taller than the visible part of #view, which no scroll could clear. */
+  if (!view || !el || el === view || !view.contains(el) || el.closest(STICKY)) return 0;
   const r = el.getBoundingClientRect();
+  if (r.height >= view.clientHeight / 2) return 0;
   let need = 0;
   for (const bar of view.querySelectorAll(STICKY)) {
     if (getComputedStyle(bar).position !== "sticky") continue;
