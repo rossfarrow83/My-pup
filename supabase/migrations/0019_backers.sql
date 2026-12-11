@@ -12,7 +12,9 @@
 --                          what we build next, early access to test versions (sent by email, outside the app)
 --   licence          £99   Rescue or breeder founding licence: a year's partner licence (rescue or breeder plan)
 --   sponsor          £250  Sponsor a rescue: a year's partner licence for a UK rescue of the backer's choice, and the
---                          backer's name on the supporters page with the rescue they sponsored
+--                          backer's name on the supporters page with the rescue they sponsored. The backer redeems their
+--                          own code (badge, credits, vote); an admin puts the licence on the rescue once it has a partner
+--                          account (admin_backer_sponsor_licence), so the gift never depends on passing a code on.
 -- "Founding" tiers (founding, licence, sponsor) get the founding-backer badge, a place in the credits and the vote.
 --
 -- What this creates
@@ -22,7 +24,7 @@
 --                        the tier, the email address (only to send the code; deleted on a timetable, see Retention), a
 --                        HASH of their single-use code (never the code), the last 4 characters of the code (to help
 --                        with support), the name they chose for the credits (only if they gave one) and the rescue they
---                        sponsored. Who redeemed it, when, and the pass or partner licence it gave.
+--                        sponsored. Who redeemed it, when, the pass it gave, and the organisation a partner licence went on.
 --   backer_attempts      redemption attempts (who, when, whether it worked), for the rate limit. Kept 30 days.
 --   backer_polls, backer_poll_options, backer_votes
 --                        the founding backers' vote on "what we build next": options set by admins, one vote per
@@ -100,7 +102,8 @@ create table public.backers (
   rescue_name     text check (rescue_name is null or (char_length(btrim(rescue_name)) between 2 and 80 and not public.has_contact_details(rescue_name))),
   redeemed_by     uuid references auth.users (id) on delete set null,
   redeemed_at     timestamptz,
-  redeemed_org    uuid references public.partner_orgs (id) on delete set null,
+  licence_org     uuid references public.partner_orgs (id) on delete set null,   -- where a partner licence went
+  licence_at      timestamptz,
   entitlement_id  uuid references public.entitlements (id) on delete set null,
   revoked_at      timestamptz,
   email_purged_at timestamptz,
@@ -209,6 +212,30 @@ as $$
   select regexp_replace(public.random_code(16), '(.{4})(?!$)', '\1-', 'g');
 $$;
 
+-- A partner licence: the plan for the organisation's type (rescue or breeder) for p_months from today, or from the end
+-- of the same plan if it runs later (two licences on one organisation give two years). An open-ended plan stays open.
+-- Recorded in the organisation's own log. Returns the new end date (null: open-ended).
+create or replace function public.backer_extend_plan(p_org uuid, p_months integer, p_tier text)
+returns date
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o public.partner_orgs%rowtype;
+  base date;
+begin
+  select * into o from public.partner_orgs x where x.id = p_org for update;
+  base := case when o.plan = o.type and o.plan_until is not null and o.plan_until > current_date then o.plan_until else current_date end;
+  update public.partner_orgs x
+    set plan = o.type,
+        plan_until = case when o.plan = o.type and o.plan_until is null then null else (base + make_interval(months => p_months))::date end
+    where x.id = o.id returning * into o;
+  perform public.partner_log(o.id, 'backer_licence', jsonb_build_object('tier', p_tier, 'months', p_months, 'until', o.plan_until));
+  return o.plan_until;
+end;
+$$;
+
 -- One redeemed code, as the app sees it.
 create or replace function public.backer_row_json(b public.backers)
 returns jsonb
@@ -220,7 +247,7 @@ as $$
   select jsonb_build_object('id', b.id, 'tier', t.id, 'pass', t.pass, 'founding', t.founding, 'group', t.supporter_group,
     'takes_rescue', t.takes_rescue, 'partner_months', t.partner_months, 'credit_name', b.credit_name, 'credit_status', b.credit_status,
     'rescue_name', b.rescue_name, 'redeemed_at', b.redeemed_at,
-    'org', (select jsonb_build_object('id', o.id, 'name', o.name, 'plan', o.plan, 'plan_until', o.plan_until) from public.partner_orgs o where o.id = b.redeemed_org))
+    'org', (select jsonb_build_object('id', o.id, 'name', o.name, 'plan', o.plan, 'plan_until', o.plan_until) from public.partner_orgs o where o.id = b.licence_org))
   from public.backer_tiers t where t.id = b.tier;
 $$;
 
@@ -249,7 +276,6 @@ declare
   o public.partner_orgs%rowtype;
   c text := public.normalise_code(p_code);
   eid uuid;
-  base date;
   orgs jsonb;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
@@ -275,8 +301,9 @@ begin
   end if;
   select * into t from public.backer_tiers x where x.id = b.tier;
 
-  -- A partner licence goes on an organisation the person owns, of a type the tier allows.
-  if t.partner_months > 0 then
+  -- A partner licence goes on an organisation the person owns, of a type the tier allows. (A sponsored licence is put
+  -- on the backer's chosen rescue by an admin instead: admin_backer_sponsor_licence.)
+  if t.partner_months > 0 and not t.takes_rescue then
     insert into public.backer_attempts (user_id, ok) values (uid, true);   -- a right code: not a failed attempt
     select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'name', x.name, 'type', x.type) order by x.created_at), '[]'::jsonb) into orgs
       from public.partner_orgs x join public.partner_members m on m.org_id = x.id and m.user_id = uid and m.role = 'owner'
@@ -288,14 +315,7 @@ begin
     select x.* into o from public.partner_orgs x join public.partner_members m on m.org_id = x.id and m.user_id = uid and m.role = 'owner'
       where x.id = p_org and x.type = any (t.partner_types);
     if o.id is null then return jsonb_build_object('ok', false, 'error', 'org_not_allowed', 'types', to_jsonb(t.partner_types)); end if;
-    -- The plan for the organisation's type (rescue or breeder), for the tier's months from today, or from the end of
-    -- the same plan if it runs later (two codes on one organisation give two years). An open-ended plan stays open.
-    base := case when o.plan = o.type and o.plan_until is not null and o.plan_until > current_date then o.plan_until else current_date end;
-    update public.partner_orgs x
-      set plan = o.type,
-          plan_until = case when o.plan = o.type and o.plan_until is null then null else (base + make_interval(months => t.partner_months))::date end
-      where x.id = o.id;
-    perform public.partner_log(o.id, 'backer_licence', jsonb_build_object('tier', t.id, 'months', t.partner_months));
+    perform public.backer_extend_plan(o.id, t.partner_months, t.id);
   else
     insert into public.backer_attempts (user_id, ok) values (uid, true);
   end if;
@@ -304,7 +324,7 @@ begin
     insert into public.entitlements (user_id, pass, source, source_ref) values (uid, t.pass, 'backer', 'backer:' || b.id::text)
       returning id into eid;
   end if;
-  update public.backers x set redeemed_by = uid, redeemed_at = now(), redeemed_org = o.id, entitlement_id = eid
+  update public.backers x set redeemed_by = uid, redeemed_at = now(), licence_org = o.id, licence_at = case when o.id is not null then now() end, entitlement_id = eid
     where x.id = b.id returning * into b;
   return jsonb_build_object('ok', true, 'backer', public.backer_row_json(b));
 end;
@@ -535,7 +555,7 @@ begin
     'emails_held', (select count(*) from public.backers b where b.email is not null),
     'backers', (select coalesce(jsonb_agg(x order by x ->> 'created_at' desc), '[]'::jsonb) from (
       select jsonb_build_object('id', b.id, 'batch', b.batch, 'ref', b.backer_ref, 'tier', b.tier, 'email', b.email, 'code_hint', b.code_hint,
-        'issued_at', b.issued_at, 'reissues', b.reissues, 'redeemed_at', b.redeemed_at, 'org', b.redeemed_org, 'credit_name', b.credit_name,
+        'issued_at', b.issued_at, 'reissues', b.reissues, 'redeemed_at', b.redeemed_at, 'org', b.licence_org, 'licence_at', b.licence_at, 'credit_name', b.credit_name,
         'credit_status', b.credit_status, 'rescue_name', b.rescue_name, 'revoked_at', b.revoked_at, 'created_at', b.created_at) as x
       from public.backers b
       where q is null or lower(b.backer_ref) = q or lower(coalesce(b.email, '')) = q or lower(b.code_hint) = right(public.normalise_code(q), 4)
@@ -584,7 +604,33 @@ begin
     update public.entitlements e set revoked_at = now(), revoke_reason = 'admin' where e.id = b.entitlement_id and e.revoked_at is null;
   end if;
   perform public.admin_log('backer_code_revoked', 'backer', b.id::text, p_reason,
-    jsonb_build_object('ref', b.backer_ref, 'tier', b.tier, 'redeemed', b.redeemed_at is not null, 'org', b.redeemed_org));
+    jsonb_build_object('ref', b.backer_ref, 'tier', b.tier, 'redeemed', b.redeemed_at is not null, 'org', b.licence_org));
+end;
+$$;
+
+-- Put a sponsored licence (the sponsor tier) on the rescue the backer chose, once it has a partner account. Once per
+-- code. Errors: not_found (no such sponsor code, revoked, or its licence already given), org_not_allowed (not a rescue).
+create or replace function public.admin_backer_sponsor_licence(p_backer uuid, p_org uuid, p_reason text)
+returns date
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  b public.backers%rowtype;
+  t public.backer_tiers%rowtype;
+  until date;
+begin
+  perform public.require_admin('admin', p_reason);
+  select x.* into b from public.backers x join public.backer_tiers y on y.id = x.tier
+    where x.id = p_backer and y.takes_rescue and x.revoked_at is null and x.licence_org is null for update of x;
+  if b.id is null then raise exception 'not_found'; end if;
+  select * into t from public.backer_tiers x where x.id = b.tier;
+  if not exists (select 1 from public.partner_orgs o where o.id = p_org and o.type = any (t.partner_types)) then raise exception 'org_not_allowed'; end if;
+  until := public.backer_extend_plan(p_org, t.partner_months, t.id);
+  update public.backers x set licence_org = p_org, licence_at = now() where x.id = b.id;
+  perform public.admin_log('backer_sponsor_licence', 'partner_org', p_org::text, p_reason, jsonb_build_object('ref', b.backer_ref, 'until', until));
+  return until;
 end;
 $$;
 
@@ -741,6 +787,7 @@ $$;
 -- Who can run what
 -- ---------------------------------------------------------------------------------------------------
 revoke execute on function public.backers_before_update(), public.backer_code_hash(text), public.backer_new_code(),
+  public.backer_extend_plan(uuid, integer, text), public.admin_backer_sponsor_licence(uuid, uuid, text),
   public.backer_row_json(public.backers), public.backer_redeem(text, uuid), public.backer_status(), public.backer_set_credit(uuid, text, text),
   public.backer_poll_results(uuid, boolean), public.backer_polls_for_me(), public.backer_vote(uuid, uuid),
   public.admin_backers_import(text, jsonb, text), public.admin_backers_exported(integer, text), public.admin_backers(text, integer),
@@ -757,11 +804,12 @@ grant execute on function public.backer_vote(uuid, uuid)                 to auth
 -- Every admin_* function checks admin_users itself, so these grants only let an admin's own session in.
 grant execute on function public.admin_backers_import(text, jsonb, text), public.admin_backers_exported(integer, text),
   public.admin_backers(text, integer), public.admin_backer_reissue(uuid, text), public.admin_backer_revoke(uuid, text, text),
-  public.admin_backer_credits(text), public.admin_backer_credit(uuid, text, text, text, text), public.admin_backer_polls(),
+  public.admin_backer_sponsor_licence(uuid, uuid, text), public.admin_backer_credits(text), public.admin_backer_credit(uuid, text, text, text, text), public.admin_backer_polls(),
   public.admin_backer_poll_create(text, text[], text), public.admin_backer_poll_status(uuid, text, text),
   public.admin_backers_forget_emails(text, text)
   to authenticated;
--- backer_code_hash, backer_new_code, backer_row_json, backer_poll_results, the trigger and purge_backer_data: nobody
+-- backer_code_hash, backer_new_code, backer_extend_plan, backer_row_json, backer_poll_results, the trigger and
+-- purge_backer_data: nobody
 -- through the API. They run inside the functions above.
 
 do $$ begin

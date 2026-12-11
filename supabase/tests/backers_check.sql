@@ -3,7 +3,8 @@
 -- Every check raises an error when it fails, so the script stops at the first problem.
 --
 -- Covers: codes are stored hashed and cannot be listed or read; each works once; redemption is rate limited (per
--- account and for everyone); each tier gives the right pass; partner licences go on an organisation the person owns;
+-- account and for everyone); each tier gives the right pass; a licence code goes on an organisation the person owns and a
+-- sponsored licence on the rescue an admin picks;
 -- credit names appear only after an admin approves them; the supporters view shows approved names and nothing else;
 -- one vote per founding backer, only for founding backers; every admin function is for admins only; reissue, revoke,
 -- account deletion and retention.
@@ -197,20 +198,43 @@ select test.ok((select plan = 'breeder' and plan_until = (current_date + interva
   'a year of the breeder plan from today');
 select test.ok(exists (select 1 from public.partner_audit where org_id = test.get('bri_org')::uuid and action = 'backer_licence'), 'the organisation''s log records it');
 select test.ok((select count(*) from public.entitlements where user_id = :'BRI') = 0, 'a licence gives no personal pass');
+
+\echo '--- a sponsored licence: the backer redeems, an admin puts the licence on their chosen rescue'
 set role authenticated;
 select test.as_user(:'ROS');
 select test.put('ros_org', public.create_partner_org('Happy Paws Rescue', 'rescue', 'Leeds')::text);
-select test.ok(test.redeem(test.code('KS-6'), test.get('bri_org')::uuid) ->> 'error' = 'org_not_allowed', 'nobody can put a licence on someone else''s organisation');
 reset role;
 update public.partner_orgs set plan = 'rescue', plan_until = current_date + 90 where id = test.get('ros_org')::uuid;
 set role authenticated;
 select test.as_user(:'ROS');
-select test.ok((test.redeem(test.code('KS-6'), test.get('ros_org')::uuid) -> 'backer' ->> 'tier') = 'sponsor', 'a sponsored licence goes on the rescue');
+select test.ok((test.redeem(test.code('KS-6'), test.get('bri_org')::uuid) -> 'backer' ->> 'tier') = 'sponsor', 'Ros redeems her sponsor code');
+select test.ok((public.backer_status() ->> 'founding')::boolean, 'it makes her a founding backer');
+reset role;
+select test.ok((select plan_until = (current_date + interval '12 months')::date from public.partner_orgs where id = test.get('bri_org')::uuid),
+  'redeeming puts no licence on any organisation, least of all someone else''s');
+select test.ok((select plan_until = current_date + 90 from public.partner_orgs where id = test.get('ros_org')::uuid), 'not even her own rescue');
+select test.ok((select count(*) from public.entitlements where user_id = :'ROS') = 0, 'and gives no personal pass');
+set role authenticated;
+select test.as_user(:'MOD');
+select test.expect_error(format('select public.admin_backer_sponsor_licence(%L, %L, %L)', test.get('id_KS-6'), test.get('ros_org'), 'Sponsored'),
+  'not_admin', 'a moderator cannot give a sponsored licence');
+select test.as_user(:'ADM');
+select test.expect_error(format('select public.admin_backer_sponsor_licence(%L, %L, %L)', test.get('id_KS-6'), test.get('bri_org'), 'Sponsored'),
+  'org_not_allowed', 'a sponsored licence goes on a rescue, not a breeder');
+select test.expect_error(format('select public.admin_backer_sponsor_licence(%L, %L, %L)', test.get('id_KS-5'), test.get('ros_org'), 'Sponsored'),
+  'not_found', 'only a sponsor code gives one');
+select test.ok(public.admin_backer_sponsor_licence(test.get('id_KS-6')::uuid, test.get('ros_org')::uuid, 'Sponsored rescue: Happy Paws')
+  = (current_date + 90 + interval '12 months')::date, 'an admin puts the licence on the chosen rescue');
+select test.expect_error(format('select public.admin_backer_sponsor_licence(%L, %L, %L)', test.get('id_KS-6'), test.get('ros_org'), 'Again'),
+  'not_found', 'once per code');
 reset role;
 select test.ok((select plan = 'rescue' and plan_until = (current_date + 90 + interval '12 months')::date from public.partner_orgs where id = test.get('ros_org')::uuid),
-  'and extends a plan it already has by a year from its end date');
+  'it extends a plan the rescue already has by a year from its end date');
 select test.ok(exists (select 1 from public.partner_plans p join public.partner_orgs o on o.plan = p.id where o.id = test.get('ros_org')::uuid),
   'the plan is one the partner portal knows (partner_limits reads it)');
+select test.ok(exists (select 1 from public.partner_audit where org_id = test.get('ros_org')::uuid and action = 'backer_licence')
+  and exists (select 1 from public.admin_audit where action = 'backer_sponsor_licence'), 'the rescue''s log and the admin log record it');
+select test.ok((select licence_org = test.get('ros_org')::uuid and licence_at is not null from public.backers where backer_ref = 'KS-6'), 'the code records where it went');
 
 \echo '--- credits: names appear only after an admin approves them'
 select test.ok((select count(*) from public.backer_supporters) = 0, 'nothing is shown before any decision');
@@ -299,6 +323,7 @@ select test.expect_error(s, 'not_admin', 'a moderator cannot: ' || left(s, 60)) 
   $$ select public.admin_backers_exported(3, 'Mailing') $$,
   $$ select public.admin_backer_reissue('00000000-0000-0000-0000-000000000000', 'Lost code') $$,
   $$ select public.admin_backer_revoke('00000000-0000-0000-0000-000000000000', 'Refund', 'REVOKE') $$,
+  $$ select public.admin_backer_sponsor_licence('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'Gift') $$,
   $$ select public.admin_backer_credits('pending') $$,
   $$ select public.admin_backer_credit('00000000-0000-0000-0000-000000000000', 'approve', 'Fine') $$,
   $$ select public.admin_backer_polls() $$,
@@ -314,6 +339,7 @@ select test.expect_error(s, 'not_admin', 'a backer cannot: ' || left(s, 60)) fro
 select test.expect_error($$ select public.purge_backer_data() $$, '42501', 'nobody can run the retention job through the API');
 select test.expect_error($$ select public.backer_code_hash('X') $$, '42501', 'or the hashing helper');
 select test.expect_error($$ select public.backer_new_code() $$, '42501', 'or make codes');
+select test.expect_error($$ select public.backer_extend_plan('00000000-0000-0000-0000-000000000000', 12, 'licence') $$, '42501', 'or extend a plan directly');
 reset role;
 
 \echo '--- reissuing and revoking'
