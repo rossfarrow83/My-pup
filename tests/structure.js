@@ -106,6 +106,8 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   /* ---------- 3b. Translations (www/content/<locale>/) are complete and match English ---------- */
   // Every key and every content item in English is translated, with the same placeholders, the same spaces at the
   // ends (pieces are joined), the plural forms the language needs, and the same item ids (core/content.js overlay).
+  // Pages outside the app that load English wording only are not translated: the partner portal (www/partners/).
+  const ENGLISH_ONLY = /^portal\./;
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
@@ -125,6 +127,7 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
       if (/^strings(-[\w-]+)?\.json$/.test(f)) {
         for (const k of Object.keys(tr)) if (!(k in en)) probs.push(f + ': ' + k + ' is not in English');
         for (const [k, v] of Object.entries(en)) {
+          if (ENGLISH_ONLY.test(k)) continue;
           keys++;
           const x = tr[k];
           if (x === undefined) { probs.push(f + ': ' + k + ' is missing'); continue; }
