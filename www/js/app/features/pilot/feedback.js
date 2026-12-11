@@ -58,8 +58,11 @@ function readForm() {
   const c = $("#pfb-details"); if (c) FB.details = c.checked;
 }
 function draw() {
-  const d = dialog();
+  const d = dialog(), a = document.activeElement;
+  const k = a && d.contains(a) && a !== d ? (a.id ? "#" + CSS.escape(a.id) : a.dataset.act ? `[data-act="${a.dataset.act}"]` : "") : "";
   d.innerHTML = FB.step === "review" ? reviewHtml() : FB.step === "done" ? doneHtml() : formHtml();
+  /* Keep keyboard focus in the dialog when it is redrawn (2.4.3): the same control, else the heading. */
+  if (k) { const n = d.querySelector(k) || d.querySelector("#pfb-h"); if (n) { if (n.id === "pfb-h") n.tabIndex = -1; n.focus({ preventScroll: true }); } }
 }
 
 const ratingHtml = () => `<fieldset class="pfb-rate"><legend>${t("pilot.fb_how_it_felt")}</legend>
@@ -192,7 +195,7 @@ export function flushOutbox() {
 
 registerAction("pfbopen", (d) => { openFeedback(d.from === "me" ? "me" : "top"); });
 registerAction("pfbclose", () => { closeFeedback(); });
-registerAction("pfbnopic", () => { readForm(); FB.image = ""; draw(); });
+registerAction("pfbnopic", () => { readForm(); FB.image = ""; draw(); const f = $("#pfb-file"); if (f) f.focus(); });
 registerAction("pfbback", () => { FB.step = "form"; FB.msg = ""; FB.note = ""; draw(); const f = $("#pfb-what"); if (f) f.focus(); });
 registerAction("pfbreview", () => {
   readForm();
