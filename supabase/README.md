@@ -49,6 +49,10 @@ Supabase library in `www/vendor/supabase.js`.
 | `test_answer_key` (0017) | The theory questions' answer key: question id, topic, nation, right option, number of options (no wording). Loaded from the app's question files by `supabase/answer-key.sql` | Nobody through the app. Only the marking functions |
 | `test_attempts` (0017) | Theory attempts marked on the server: the questions drawn, when it closes, the answers, the score per topic and pass or fail | Nobody directly. Through `start_test_attempt()` and `submit_test_attempt()`, each person only their own |
 | `marking_settings` (0017) | One row: `require_server_marking` (off until you switch it on, section 13) | Nobody through the app. Changed with SQL |
+| `pilot_cohorts`, `pilot_codes` (0018) | Pilot groups and their invite codes (uses, limit, last day, cancelled) | Nobody through the app. Admins through the console's Pilot tab (section 14) |
+| `pilot_members` (0018) | Which pilot group an account is in (one at most) | Each person reads only their own row; joining and leaving through `pilot_join()` and `pilot_leave()` |
+| `pilot_code_tries` (0018) | Wrong codes typed (account and time, not the code), for the rate limit; kept 2 days | Nobody |
+| `pilot_feedback` (0018) | "Send feedback": text, rating, screen and device details, optional picture, the sender's group. 12 months, pictures 90 days | The sender (read and delete) and admins (read). Sent only through `pilot_send_feedback()` |
 | `ai_answer_reports` (0009) | "Report this answer" under an AI helper answer: reason, optional note, the question and answer, the answer id, a reference, and who reported it if signed in | Nobody directly. Written through `report_ai_answer()`; moderators and admins read and close them in the console |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
@@ -347,6 +351,14 @@ design (people practise with it), so server marking stops forged passes, not som
 Retention: `purge_old_test_attempts()` deletes attempts older than 24 months, except those a certificate was issued on
 (commented pg_cron line at the end of the migration). Subject access: `marking_export_for(user_id)`, closed to the app;
 `admin_export_user()` does not include it yet (one line to add). Deleting an account deletes its attempts.
+
+## 14. The pilot kit (0018)
+
+**Off** until the `pilot` flag is on. Run `supabase/migrations/0018_pilot.sql` (after 0014; it does not need 0017), then
+set `pilot: true` in `www/config.js`. Admins make invite codes, see the weekly report and read feedback in the admin
+console's Pilot tab; everything else (what people see, what is kept and for how long) is in `docs/pilot.md`. The
+purge (`pilot_purge()`) runs whenever someone sends feedback; to run it nightly as well, switch on the commented
+`cron.schedule` line at the end of the migration. The admin data export (`admin_export_user`) includes the pilot.
 
 ## Testing the rules on your own computer
 
