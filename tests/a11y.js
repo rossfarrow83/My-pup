@@ -40,11 +40,13 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
   const errs = [];
+  /* The hour-by-hour trial unless a section asks for the simulation (sim2 is on by default in www/config.js; section 3
+     and the simulation checks turn it on). */
   const mk = async ({ flags = {}, config = {}, save = SAVE, hash = '', clock = true, locale = 'en-GB', reducedMotion = 'no-preference', width = 320, height = 720 } = {}) => {
     const ctx = await b.newContext({ viewport: { width, height }, timezoneId: 'Europe/London', locale, reducedMotion, serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     if (clock) await ctx.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.15; } catch (e) { /* not the app */ } }));
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG, ${JSON.stringify(config)}); Object.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG, ${JSON.stringify(config)}); Object.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ sim2: false }, flags))});` }));
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => r.fulfill({ contentType: 'text/plain', body: '' }));
     const p = await ctx.newPage();
     require('./lib/ready')(p);
@@ -284,7 +286,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   }
 
   /* ---------- 5. Public pages ---------- */
-  if (want('5')) for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences']) {
+  if (want('5')) for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters']) {
     const p = await mk({ save: null, hash: page + '.html' });
     await step(p, page + '.html', async () => {});
     if (page === 'verify') await step(p, 'verify.html?code', () => p.goto(URL + 'verify.html?code=ABCD1234'));
@@ -525,7 +527,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     const opts = await p.locator('#me-locale option').evaluateAll((os) => os.map((o) => o.lang + ':' + o.value));
     if (!opts.length || opts.some((x) => x.split(':')[0] !== x.split(':')[1])) issue('3.1.2', 'language names in the menu are not marked with their language: ' + opts.join(' '), 'me');
     await p.context().close();
-    for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'admin/', 'partners/']) {
+    for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters', 'admin/', 'partners/']) {
       const q = await mk({ save: null, clock: false, hash: page.endsWith('/') ? page : page + '.html' });
       const r = await q.evaluate(() => ({ h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main, [role=main]').length, lang: document.documentElement.lang, help: [...document.querySelectorAll('footer a')].map((a) => a.getAttribute('href')) }));
       if (r.h1 !== 1) issue('1.3.1', `${r.h1} h1 headings`, page);
@@ -604,7 +606,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   await b.close(); server.close();
 
   /* ---------- 8. The other suites' screens, through tests/lib/a11y-hook.js ---------- */
-  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy'];
+  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy', 'backers', 'marking'];
   const fromSuites = [];
   if (!process.env.A11Y_QUICK && want('8')) {
     const out = path.join(require('os').tmpdir(), `a11y-${process.pid}.jsonl`);
