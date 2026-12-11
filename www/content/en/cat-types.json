@@ -1,0 +1,104 @@
+{
+  "type": "cat-types",
+  "version": 1,
+  "about": "Which cat suits you? (cats flag): five questions; each answer adds a note (empty for none) to the result. Notes are guidance, not a score. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "home",
+      "q": "Where do you live?",
+      "opts": [
+        {
+          "text": "A flat with no safe way outside",
+          "note": "An indoor life can suit some cats, often a calm adult. Plan places to climb, scratch, hide and play."
+        },
+        {
+          "text": "A house with a garden, away from busy roads",
+          "note": "Outdoor access can suit a confident cat once it is vaccinated, neutered and microchipped. Keep it in at night."
+        },
+        {
+          "text": "Near a busy road",
+          "note": "Roads are a risk to cats. Think about an indoor life or a secure garden."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "time",
+      "q": "On a working day, how long would the cat be alone?",
+      "opts": [
+        {
+          "text": "Rarely more than a few hours",
+          "note": "Good for a kitten, which needs small meals often."
+        },
+        {
+          "text": "Most of the day",
+          "note": "A young kitten needs about four meals a day. Rule of thumb: an adult cat, or two littermates that get on, may suit you better."
+        },
+        {
+          "text": "Often away for days or nights",
+          "note": "Line up a sitter or cattery first. A settled adult cat may cope better than a kitten."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pets",
+      "q": "Other pets at home?",
+      "opts": [
+        {
+          "text": "None",
+          "note": ""
+        },
+        {
+          "text": "A dog",
+          "note": "Choose a cat known to be relaxed with dogs, and introduce them slowly."
+        },
+        {
+          "text": "Another cat",
+          "note": "Many cats prefer to live alone. Ask for a cat that has lived happily with others, and plan separate trays, bowls and beds."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kids",
+      "q": "Young children at home?",
+      "opts": [
+        {
+          "text": "No",
+          "note": ""
+        },
+        {
+          "text": "Yes",
+          "note": "A confident, tolerant adult cat is often a better match than a tiny kitten. Teach children to let the cat come to them."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "exp",
+      "q": "Have you had a cat before?",
+      "opts": [
+        {
+          "text": "Yes",
+          "note": ""
+        },
+        {
+          "text": "No, this is my first",
+          "note": "A rescue can match you with a cat that suits a first-time owner."
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

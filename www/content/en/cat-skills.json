@@ -1,0 +1,301 @@
+{
+  "type": "cat-skills",
+  "version": 1,
+  "about": "Kitten course (cats flag): six skills, same ids as skills.json. Each goes bronze, silver and gold as its evidence is done. Evidence checks are registered in code (features/skills.js, features/cats/games.js).",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Not started",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silver",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "toilet",
+      "name": "Litter",
+      "evidence": [
+        {
+          "id": "cat-lesson-7",
+          "label": "Lesson: Litter training",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Took your kitten to the litter tray",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-game",
+          "label": "Placed and cleaned the tray in the litter tray game",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-litter-question",
+          "label": "Answered a litter question right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-litter",
+          "label": "Finished a trial with the tray checked at least six times",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Feeding",
+      "evidence": [
+        {
+          "id": "lesson-6",
+          "label": "Lesson: Food, water and what poisons cats",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Played Is it safe?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Got 9 or more right in Is it safe?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Answered three feeding questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-meals",
+          "label": "Finished a trial with at least eight meals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Settling in",
+      "evidence": [
+        {
+          "id": "lesson-5",
+          "label": "Lesson: The first days and nights",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-10",
+          "label": "Lesson: Indoors, outdoors and other pets",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-night-calm",
+          "label": "Stayed calm and boring during the night zoomies",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-hide-ok",
+          "label": "Let a hiding kitten come out in its own time",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Play and hunting",
+      "evidence": [
+        {
+          "id": "lesson-8",
+          "label": "Lesson: Play and the hunting instinct",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-wand-game",
+          "label": "Finished the wand toy game: hunt, catch, eat, groom, sleep",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-scratch-game",
+          "label": "Redirected every scratch in Scratch here, not there",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Answered three play questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-trial-plays",
+          "label": "Finished a trial with at least six play sessions",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Health and safety",
+      "evidence": [
+        {
+          "id": "lesson-9",
+          "label": "Lesson: Handling, socialisation and reading your cat",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lesson-11",
+          "label": "Lesson: Vet care, and when something is wrong",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Passed Spot the hazards",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Passed Reading your cat",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-read-game",
+          "label": "Read every scene in the Reading your cat game",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Answered four health questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "law",
+      "name": "Law and buying",
+      "evidence": [
+        {
+          "id": "lesson-3",
+          "label": "Lesson: Kitten farms, scams and the law",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Found every warning sign in the kitten advert",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-place",
+          "label": "Chose where you live and read its rules",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Passed the theory questions",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Answered four law questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

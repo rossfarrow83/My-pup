@@ -1,0 +1,482 @@
+{
+  "type": "cat-lesson-try",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): the thing to try on each lesson, same shape as lesson-try.json (sort, spot, order, feel; feel moods are the kitten's). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Ready for a kitten now, or better to wait?",
+      "bins": [
+        "Ready",
+        "Better to wait"
+      ],
+      "items": [
+        {
+          "text": "Someone is home for meals and play every day",
+          "bin": 0
+        },
+        {
+          "text": "Away most nights and weekends, with nobody to help",
+          "bin": 1
+        },
+        {
+          "text": "Your tenancy or lease allows a cat",
+          "bin": 0
+        },
+        {
+          "text": "Someone at home is allergic and unsure",
+          "bin": 1
+        },
+        {
+          "text": "The money for food, insurance and vet bills is there",
+          "bin": 0
+        }
+      ],
+      "why": "A cat needs time every day, money, a home that allows it and a household that wants it. If one is missing, waiting is the kind choice.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "What can a rescue tell you about a cat?",
+      "bins": [
+        "The rescue can tell you",
+        "You find out over time"
+      ],
+      "items": [
+        {
+          "text": "Whether it gets on with other cats",
+          "bin": 0
+        },
+        {
+          "text": "How it likes to be handled",
+          "bin": 0
+        },
+        {
+          "text": "Its vaccination and microchip record",
+          "bin": 0
+        },
+        {
+          "text": "Exactly how it will behave on its first day with you",
+          "bin": 1
+        },
+        {
+          "text": "How long it will live",
+          "bin": 1
+        }
+      ],
+      "why": "Rescues know their cats well, so ask. Some things you only find out once the cat has settled.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "You are buying a kitten. Tap every warning sign.",
+      "items": [
+        {
+          "text": "The seller suggests meeting at a service station",
+          "problem": 1,
+          "why": "See the kitten where it was born, with its mother."
+        },
+        {
+          "text": "You see the kitten with its mother, at home",
+          "problem": 0,
+          "why": "The best single check."
+        },
+        {
+          "text": "The kitten is six weeks old",
+          "problem": 1,
+          "why": "It should be at least eight weeks old."
+        },
+        {
+          "text": "The seller wants a deposit before you have seen it",
+          "problem": 1,
+          "why": "A common scam: never pay first."
+        },
+        {
+          "text": "The seller has litters of several breeds",
+          "problem": 1,
+          "why": "A sign of a dealer or a kitten farm."
+        },
+        {
+          "text": "The seller asks about your home and other pets",
+          "problem": 0,
+          "why": "A good sign: they care where the kitten goes."
+        }
+      ],
+      "why": "Meet the kitten with its mother where it was born, check its age, and never pay before you have seen it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "spot",
+      "q": "Tap everything in this room that could hurt a kitten.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Vase of lilies",
+          "problem": 1,
+          "why": "Every part of a lily, even pollen and vase water, is highly toxic to cats.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Scratching post",
+          "problem": 0,
+          "why": "Exactly what it needs.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Window open upstairs",
+          "problem": 1,
+          "why": "Kittens can fall or squeeze out. Keep windows closed or meshed.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Hair ties on the floor",
+          "problem": 1,
+          "why": "String and hair ties can be swallowed and cause a blockage.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Cardboard box",
+          "problem": 0,
+          "why": "A good place to hide.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Phone charger cable",
+          "problem": 1,
+          "why": "Kittens may chew cables. Tidy them away.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Water bowl",
+          "problem": 0,
+          "why": "Fresh water, away from the tray.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Paracetamol on the table",
+          "problem": 1,
+          "why": "Paracetamol is very toxic to cats.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Lilies, open windows, string, cables and human medicines are the big risks. Boxes and posts make a home safe and interesting.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "order",
+      "q": "It is the first evening. Put the bedtime routine in order.",
+      "items": [
+        "A play session with a wand toy",
+        "Let the kitten catch the toy",
+        "A meal",
+        "It washes, then settles to sleep"
+      ],
+      "why": "Hunt, catch, eat, groom, sleep: a kitten that has played and eaten is more likely to sleep through.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "spot",
+      "q": "Tap everything in this kitchen that could poison a kitten.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Lilies in a vase",
+          "problem": 1,
+          "why": "Highly toxic to cats, even the pollen.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Cat grass",
+          "problem": 0,
+          "why": "Safe to nibble.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Onions and garlic",
+          "problem": 1,
+          "why": "Toxic to cats, raw or cooked.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Paracetamol",
+          "problem": 1,
+          "why": "Very toxic to cats.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Plain cooked chicken",
+          "problem": 0,
+          "why": "Fine as a small treat, without bones, skin or seasoning.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Dog flea spot-on",
+          "problem": 1,
+          "why": "Products with permethrin can kill cats.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Bowl of fresh water",
+          "problem": 0,
+          "why": "All a kitten needs to drink.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Glass of cow's milk",
+          "problem": 1,
+          "why": "Many cats cannot digest lactose: it can upset their stomach.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Keep lilies, onions, human medicines and dog products away from a kitten. If it eats or licks one, phone a vet straight away.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "sort",
+      "q": "Where should the litter tray go?",
+      "bins": [
+        "Good spot",
+        "Poor spot"
+      ],
+      "items": [
+        {
+          "text": "A quiet corner of the safe room",
+          "bin": 0
+        },
+        {
+          "text": "Right next to the food bowl",
+          "bin": 1
+        },
+        {
+          "text": "A busy hallway by the front door",
+          "bin": 1
+        },
+        {
+          "text": "Beside a noisy washing machine",
+          "bin": 1
+        },
+        {
+          "text": "A second tray on another floor",
+          "bin": 0
+        }
+      ],
+      "why": "Quiet, private, away from food and water, and more than one. A tray in a noisy or busy place may be avoided.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Good play, or not recommended?",
+      "bins": [
+        "Good play",
+        "Not recommended"
+      ],
+      "items": [
+        {
+          "text": "A wand toy moved like a mouse",
+          "bin": 0
+        },
+        {
+          "text": "Wiggling your fingers under a blanket",
+          "bin": 1
+        },
+        {
+          "text": "Letting it catch the toy at the end",
+          "bin": 0
+        },
+        {
+          "text": "A laser dot with nothing to catch",
+          "bin": 1
+        },
+        {
+          "text": "Leaving string out to play with alone",
+          "bin": 1
+        },
+        {
+          "text": "Short games several times a day",
+          "bin": 0
+        }
+      ],
+      "why": "Wand toys, short games and a catch at the end. Keep hands, lasers and loose string out of it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "What is the kitten telling you?",
+      "opts": [
+        "Relaxed",
+        "Uneasy: give it space"
+      ],
+      "items": [
+        {
+          "mood": "slowblink",
+          "text": "Looks at you and blinks slowly",
+          "answer": 0
+        },
+        {
+          "mood": "earsflat",
+          "text": "Ears flat, crouched low",
+          "answer": 1
+        },
+        {
+          "mood": "content",
+          "text": "Trots over to you, tail up",
+          "answer": 0
+        },
+        {
+          "mood": "hiss",
+          "text": "Hisses with its mouth open",
+          "answer": 1
+        },
+        {
+          "mood": "sideways",
+          "text": "Ears turn sideways while you stroke it",
+          "answer": 1
+        }
+      ],
+      "why": "Slow blinks and a raised tail are friendly. Flat or sideways ears, crouching and hissing all mean: give me space.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "order",
+      "q": "Introducing your kitten to the family dog. Put the steps in order.",
+      "items": [
+        "Kitten and dog in separate rooms",
+        "Swap their bedding so they learn each other's scent",
+        "Short meetings through a baby gate, dog on a lead",
+        "Longer supervised time, with a high escape route for the kitten"
+      ],
+      "why": "Slow and supervised, at the kitten's pace. Some cats and dogs take weeks.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "spot",
+      "q": "Tap every sign that means: phone the vet now.",
+      "items": [
+        {
+          "text": "Struggling to breathe",
+          "problem": 1,
+          "why": "Phone straight away, day or night."
+        },
+        {
+          "text": "Collapses",
+          "problem": 1,
+          "why": "Phone straight away, day or night."
+        },
+        {
+          "text": "Straining in the litter tray with nothing coming out",
+          "problem": 1,
+          "why": "This can be an emergency."
+        },
+        {
+          "text": "Has licked lily pollen off its fur",
+          "problem": 1,
+          "why": "Call before any signs show."
+        },
+        {
+          "text": "Eating, drinking and using the tray as normal",
+          "problem": 0,
+          "why": "Knowing its normal helps you spot a change."
+        },
+        {
+          "text": "Sleeps for a long time after play",
+          "problem": 0,
+          "why": "Normal for a kitten."
+        }
+      ],
+      "why": "Breathing trouble, collapse, straining without passing anything and possible poisoning all need a vet now.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "sort",
+      "q": "You can no longer keep your cat. Which routes are responsible?",
+      "bins": [
+        "Responsible",
+        "Not responsible"
+      ],
+      "items": [
+        {
+          "text": "Contact the breeder",
+          "bin": 0
+        },
+        {
+          "text": "Contact a rescue",
+          "bin": 0
+        },
+        {
+          "text": "Give it to the first person who answers an advert",
+          "bin": 1
+        },
+        {
+          "text": "Let it out and hope someone takes it in",
+          "bin": 1
+        }
+      ],
+      "why": "A breeder or rescue will check the next home. Never abandon a cat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "type": "cat-game-food",
+  "version": 1,
+  "about": "Is it safe? (cats flag): ten foods, plants and products for a kitten. Draft: needs vet review.",
+  "items": [
+    {
+      "id": "lilies",
+      "t": "Lilies (flowers, leaves or pollen)",
+      "safe": false,
+      "why": "Highly toxic to cats. Even pollen licked off the fur or the vase water can cause kidney failure.",
+      "sources": [
+        {
+          "title": "International Cat Care: Lily toxicity",
+          "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chicken",
+      "t": "Plain cooked chicken, no bones",
+      "safe": true,
+      "why": "Fine as a small treat, without skin, seasoning or bones.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "onion",
+      "t": "Onions or garlic",
+      "safe": false,
+      "why": "Toxic to cats, raw, cooked or powdered.",
+      "sources": [
+        {
+          "title": "Cats Protection: Keeping your cat safe (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "catgrass",
+      "t": "Cat grass",
+      "safe": true,
+      "why": "Safe for cats to nibble.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paracetamol",
+      "t": "Paracetamol",
+      "safe": false,
+      "why": "Very toxic to cats. Never give human medicines unless your vet says so.",
+      "sources": [
+        {
+          "title": "Cats Protection: Keeping your cat safe (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "milk",
+      "t": "Cow's milk",
+      "safe": false,
+      "why": "Rule of thumb: skip it. Many cats cannot digest the lactose and it can upset their stomach. Fresh water is best.",
+      "sources": [
+        {
+          "title": "Cats Protection: Are cats lactose intolerant?",
+          "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "catnip",
+      "t": "Catnip toy",
+      "safe": true,
+      "why": "Safe. Not every cat reacts to it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chocolate",
+      "t": "Chocolate",
+      "safe": false,
+      "why": "Contains theobromine, which is toxic to cats as well as dogs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "t": "Dog flea spot-on",
+      "safe": false,
+      "why": "Dog products with permethrin can kill cats. Use only a cat product your vet recommends.",
+      "sources": [
+        {
+          "title": "PDSA: Permethrin toxicity in cats",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "antifreeze",
+      "t": "Antifreeze",
+      "safe": false,
+      "why": "Very toxic and tastes sweet. Wipe up spills and store it safely.",
+      "sources": [
+        {
+          "title": "Cats Protection: Keeping your cat safe (2025)",
+          "url": "https://www.cats.org.uk/media/d4nfuqsi/keeping-your-cat-safe-2025.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

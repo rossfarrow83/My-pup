@@ -1,0 +1,128 @@
+{
+  "type": "cat-hazards",
+  "version": 1,
+  "about": "Kitten course (cats flag): spot the hazards in a room. hz marks a hazard (six of them); x and y place it (per cent). Draft: needs vet review.",
+  "items": [
+    {
+      "id": "lilies",
+      "label": "Lilies in a vase",
+      "hz": true,
+      "x": 3,
+      "y": 4,
+      "why": "Every part of a lily is highly toxic to cats.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "post",
+      "label": "Scratching post",
+      "hz": false,
+      "x": 35.5,
+      "y": 6,
+      "why": "Somewhere it is allowed to scratch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "label": "Upstairs window open",
+      "hz": true,
+      "x": 68,
+      "y": 4,
+      "why": "Kittens can fall or squeeze out. Keep it closed or meshed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pills",
+      "label": "Paracetamol on the worktop",
+      "hz": true,
+      "x": 3,
+      "y": 29,
+      "why": "Paracetamol is very toxic to cats, and kittens climb. Keep all medicines shut away.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grass",
+      "label": "Cat grass",
+      "hz": false,
+      "x": 35.5,
+      "y": 31,
+      "why": "Safe to nibble.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "label": "Dog flea spot-on",
+      "hz": true,
+      "x": 68,
+      "y": 29,
+      "why": "Products with permethrin can kill cats.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ties",
+      "label": "Hair ties and string",
+      "hz": true,
+      "x": 3,
+      "y": 54,
+      "why": "Can be swallowed and block the gut.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "box",
+      "label": "Cardboard box",
+      "hz": false,
+      "x": 35.5,
+      "y": 56,
+      "why": "A good hiding place.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "washer",
+      "label": "Washing machine door open",
+      "hz": true,
+      "x": 68,
+      "y": 54,
+      "why": "Rule of thumb: check the drum before every wash. Cats like warm, dark spaces.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "water",
+      "label": "Water bowl",
+      "hz": false,
+      "x": 3,
+      "y": 80,
+      "why": "Fresh water, away from the food.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tray",
+      "label": "Litter tray in a quiet corner",
+      "hz": false,
+      "x": 35.5,
+      "y": 80,
+      "why": "The right kind of spot.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

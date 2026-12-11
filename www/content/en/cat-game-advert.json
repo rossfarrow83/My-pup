@@ -1,0 +1,79 @@
+{
+  "type": "cat-game-advert",
+  "version": 1,
+  "about": "Spot the dodgy kitten advert (cats flag): the advert's lines, flagged when they are a warning sign. Draft: needs vet and legal review.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Ragdoll kittens, ready to go now at 6 weeks old.",
+      "flag": true,
+      "why": "A kitten should be at least eight weeks old before it leaves its mother.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "We also have Bengals, Sphynx and Scottish Folds available.",
+      "flag": true,
+      "why": "Several breeds from one seller suggests a dealer or a kitten farm. Folded ears come with painful joint problems.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Mother can be seen with the kittens at our home.",
+      "flag": false,
+      "why": "The best sign of all: go and see them.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Can deliver to you, or meet halfway at a service station.",
+      "flag": true,
+      "why": "You need to see where the kitten was bred.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Small deposit secures your kitten, by bank transfer only.",
+      "flag": true,
+      "why": "Never pay before seeing the kitten. Bank transfers are hard to get back.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "First vaccination done, vet record included.",
+      "flag": false,
+      "why": "A good sign. Check the record.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Licence number shown, and we ask every buyer about their home.",
+      "flag": false,
+      "why": "A licensed seller who asks questions cares where the kitten goes.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Very rare colour, so price is high. Lots of interest, decide today.",
+      "flag": true,
+      "why": "Pressure to decide fast is a scam sign.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

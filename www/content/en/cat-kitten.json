@@ -1,0 +1,131 @@
+{
+  "type": "cat-kitten",
+  "version": 1,
+  "about": "The kitten (cats flag): looks (coat colour, pattern and eye colour), suggested names, tricks it learns (say completes \"<name> ...\") and accessories. How tricks unlock is in code (features/cats/room.js).",
+  "looks": [
+    {
+      "id": "tabby",
+      "name": "Brown tabby",
+      "coat": "#9C7B5B",
+      "pattern": "tabby",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "coat": "#D9873A",
+      "pattern": "tabby",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "coat": "#2E2B2B",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tux",
+      "name": "Black and white",
+      "coat": "#2E2B2B",
+      "pattern": "tux",
+      "eye": "#7FA83A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "coat": "#8E949A",
+      "pattern": "solid",
+      "eye": "#D9B23A",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tortie",
+      "name": "Tortoiseshell",
+      "coat": "#3B2E28",
+      "pattern": "tortie",
+      "eye": "#C99A2E",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "names": [
+    "Miso",
+    "Pickle",
+    "Luna",
+    "Toffee",
+    "Olive",
+    "Pepper",
+    "Biscuit",
+    "Mango",
+    "Smudge",
+    "Willow"
+  ],
+  "tricks": [
+    {
+      "id": "name",
+      "name": "Comes to its name",
+      "say": "comes running when you call its name",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "touch",
+      "name": "Target touch",
+      "say": "touches your finger with its nose",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "carrier",
+      "name": "Carrier",
+      "say": "walks into its carrier for a treat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "name": "Sit",
+      "say": "sits for a treat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "check",
+      "name": "Health check",
+      "say": "stays calm while you look at its paws and ears",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "accessories": [
+    {
+      "id": "bed",
+      "name": "Cat bed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": []
+}

@@ -1,0 +1,106 @@
+{
+  "type": "cat-live-schedule",
+  "version": 1,
+  "about": "Kitten live trial (cats flag): the wording of each moment. Times and windows are in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "breakfast",
+      "label": "Breakfast",
+      "what": "A small meal of kitten food. Kittens need little and often.",
+      "button": "Give breakfast",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter1",
+      "label": "Morning litter check",
+      "what": "Scoop the tray: the kitten has used it overnight.",
+      "button": "Scoop the tray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play1",
+      "label": "Play session",
+      "what": "Ten minutes with a wand toy: stalk, chase, pounce, catch.",
+      "button": "Play with the wand toy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunch",
+      "label": "Lunch",
+      "what": "Another small meal. Fresh water too.",
+      "button": "Give lunch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter2",
+      "label": "Afternoon litter check",
+      "what": "Check and scoop the tray.",
+      "button": "Scoop the tray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play2",
+      "label": "Afternoon play",
+      "what": "A short game, ending with a catch.",
+      "button": "Play with the wand toy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "what": "An evening meal of kitten food.",
+      "button": "Give dinner",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter3",
+      "label": "Evening litter check",
+      "what": "Scoop the tray before bed.",
+      "button": "Scoop the tray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bedtime",
+      "label": "Play, then supper",
+      "what": "A last play session, then a small supper: hunt, catch, eat, groom, sleep.",
+      "button": "Play, then supper",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "zoomies",
+      "label": "Night zoomies",
+      "what": "The kitten is racing round the bedroom and pouncing on your feet.",
+      "button": "Stay calm",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "label": "First vet visit",
+      "what": "Health check and first vaccination. The carrier is ready with a blanket.",
+      "button": "Off to the vet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

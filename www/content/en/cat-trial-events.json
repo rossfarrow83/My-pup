@@ -1,0 +1,231 @@
+{
+  "type": "cat-trial-events",
+  "version": 1,
+  "about": "Kitten trial (cats flag): decisions during the trial. text may hold {cost}. night holds the options for the night of zoomies. When each happens and what each option does is in code (features/cats/trial.js). Draft: needs vet and behaviourist review.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Stay in bed, calm and boring, and play and feed before bed tomorrow",
+      "result": "Right. Night zoomies are normal. Attention at 4am teaches that waking you is fun.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Get up and play with it",
+      "result": "Play teaches the kitten that night time is play time. Expect more.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shout",
+      "label": "Shout, or spray it with water",
+      "result": "Punishment frightens a kitten and does not stop the zoomies.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Insurance",
+      "text": "A lifetime policy for a kitten is quoted at {cost} a month in this trial.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Take the cover",
+          "result": "You are covered. Vet bills later in the trial will cost you the excess only.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Skip insurance for now",
+          "result": "No cover. You will pay any vet bill in full.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lilies",
+      "title": "A bunch of flowers",
+      "text": "A friend arrives with a welcome bouquet. It has lilies in it.",
+      "options": [
+        {
+          "id": "out",
+          "label": "Thank them, and keep the lilies out of the house",
+          "result": "Right. Every part of a lily, even pollen and the vase water, is highly toxic to cats.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "shelf",
+          "label": "Put them on a high shelf",
+          "result": "Cats climb, and pollen falls. Lilies have no safe place in a home with a cat.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pollen",
+          "label": "Cut off the pollen and keep them",
+          "result": "The leaves, petals and vase water are toxic too.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "A warm evening",
+      "text": "It is hot. Someone wants the upstairs window wide open.",
+      "options": [
+        {
+          "id": "mesh",
+          "label": "Open it only with a secure mesh screen, or keep the kitten out of the room",
+          "result": "Right. Kittens can fall or squeeze through open windows.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "open",
+          "label": "Open it: cats always land on their feet",
+          "result": "Cats do fall from windows and balconies, and can be badly hurt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "First vet visit",
+      "text": "The kitten has its first vet check and vaccination today. How do you get it there?",
+      "options": [
+        {
+          "id": "carrier",
+          "label": "In the carrier it has been sleeping in, covered with a blanket",
+          "result": "Calm and safe. Leaving the carrier out as a bed makes vet trips easier.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "arms",
+          "label": "Carry it in your arms",
+          "result": "A frightened kitten can scratch and escape. Always use a secure carrier.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "label": "Bring the carrier out at the last minute and push it in",
+          "result": "It works, but the kitten learns the carrier means trouble. Next time, leave it out as a bed.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "The visitor",
+      "text": "A visitor wants to see the kitten. It has hidden under the bed.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Let it come out in its own time",
+          "result": "Right. Hiding helps a kitten cope. It will come out when it feels safe.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Pull it out gently for a cuddle",
+          "result": "Being pulled out of a hiding place frightens a kitten, and it may scratch.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "string",
+      "title": "Playing with string",
+      "text": "The kitten is batting a hair tie and a bit of string across the floor.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Swap them for a wand toy, and put the string away",
+          "result": "Right. String and hair ties can be swallowed and block the gut.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Leave it: it is having fun",
+          "result": "Swallowed string can need surgery. Only play with string under supervision, then put it away.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spoton",
+      "title": "Fleas",
+      "text": "You spot fleas on the kitten. There is a dog flea spot-on in the cupboard.",
+      "options": [
+        {
+          "id": "vet",
+          "label": "Ask your vet for a cat product",
+          "result": "Right. Dog products with permethrin can kill cats.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "label": "Use a little of the dog one",
+          "result": "Permethrin is very toxic to cats. This is an emergency: call a vet now.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

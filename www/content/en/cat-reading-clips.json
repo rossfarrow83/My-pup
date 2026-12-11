@@ -1,0 +1,115 @@
+{
+  "type": "cat-reading-clips",
+  "version": 1,
+  "about": "Reading your cat (cats flag): three short scenes. first is the frame with the first warning sign; f is the kitten's face; s names the sign shown in the review. Draft: needs behaviourist review.",
+  "items": [
+    {
+      "id": "stroke",
+      "title": "Stroking on the sofa",
+      "first": 2,
+      "after": "Stop stroking as soon as the tail starts to swish, and let the kitten choose when to come back. Short strokes on the head and cheeks suit most cats.",
+      "frames": [
+        {
+          "c": "The kitten jumps onto the sofa and sits next to you.",
+          "f": "happy"
+        },
+        {
+          "c": "You stroke its head. It leans in and slow-blinks.",
+          "f": "slowblink"
+        },
+        {
+          "c": "You stroke along its back. The tip of its tail starts to twitch.",
+          "f": "stiff",
+          "s": "Tail starting to twitch"
+        },
+        {
+          "c": "Its ears turn sideways and its skin ripples.",
+          "f": "sideways",
+          "s": "Ears turning sideways, skin rippling"
+        },
+        {
+          "c": "The tail thumps on the sofa. Its pupils get big.",
+          "f": "dilated",
+          "s": "Tail thumping, big pupils"
+        },
+        {
+          "c": "It turns and nips your hand.",
+          "f": "hiss",
+          "s": "Nip"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitor",
+      "title": "The visitor",
+      "first": 1,
+      "after": "Let a nervous kitten hide and come out in its own time. Ask visitors to ignore it and let it come to them.",
+      "frames": [
+        {
+          "c": "A visitor arrives and talks loudly in the hall.",
+          "f": "happy"
+        },
+        {
+          "c": "The kitten stops playing and crouches low.",
+          "f": "stiff",
+          "s": "Freezing and crouching"
+        },
+        {
+          "c": "Its ears go flat and its pupils get big.",
+          "f": "earsflat",
+          "s": "Ears flat, big pupils"
+        },
+        {
+          "c": "The visitor reaches down to pick it up. It hisses.",
+          "f": "hiss",
+          "s": "Hissing"
+        },
+        {
+          "c": "It runs under the bed and will not come out.",
+          "f": "away",
+          "s": "Hiding"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "window",
+      "title": "Cat at the window",
+      "first": 2,
+      "after": "A frustrated cat can lash out at whoever is nearest. Leave it to calm down, close the curtain for a while, and play with a wand toy later.",
+      "frames": [
+        {
+          "c": "The kitten sits on the windowsill in the sun.",
+          "f": "content"
+        },
+        {
+          "c": "A neighbour's cat walks across the garden.",
+          "f": "happy"
+        },
+        {
+          "c": "The kitten stares hard. Its tail lashes from side to side.",
+          "f": "stiff",
+          "s": "Hard stare, lashing tail"
+        },
+        {
+          "c": "It growls low and its fur starts to stand up.",
+          "f": "growl",
+          "s": "Growling, fur rising"
+        },
+        {
+          "c": "You reach out to stroke it. It swipes at your hand.",
+          "f": "hiss",
+          "s": "Swipe"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

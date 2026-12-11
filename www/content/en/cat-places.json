@@ -1,0 +1,737 @@
+{
+  "type": "cat-places",
+  "version": 1,
+  "about": "Kitten course (cats flag): the 20 places in Where you live, same ids as places.json, with the rules for cats. checked 1 = found on an official or primary source, 0 = to check. Not reviewed by a lawyer.",
+  "general": [
+    {
+      "id": "see",
+      "text": "I saw the kitten with its mother, where it was born",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "age",
+      "text": "The kitten is at least eight weeks old and has been checked by a vet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pay",
+      "text": "I did not pay anything before seeing the kitten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "papers",
+      "text": "I have the vet record and, if it is chipped, the microchip paperwork",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "I have registered with a vet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "room",
+      "text": "A safe room is ready: food, water, litter tray, bed, scratching post and a place to hide",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "eng",
+      "name": "England",
+      "region": "United Kingdom",
+      "uk": true,
+      "rules": [
+        {
+          "id": "eng-c1",
+          "text": "Cats must be microchipped by 20 weeks old, since 10 June 2024, with your details kept up to date on a database.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Cat microchipping now mandatory",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            },
+            {
+              "title": "The Microchipping of Cats (England) Regulations 2023",
+              "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c2",
+          "text": "An owner whose cat is not chipped can be given 21 days to do it, or face a fine of up to £500.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Cat microchipping now mandatory",
+              "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c3",
+          "text": "Lucy’s Law, since 6 April 2020: no third-party sales of puppies or kittens under six months. Buy from the breeder or a rescue.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy's Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c4",
+          "text": "Licensed sellers must not sell kittens under eight weeks, and must show their licence number in adverts.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Cats Protection: Buying a kitten",
+              "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eng-c5",
+          "text": "Since 1 May 2026, tenants can ask in writing to keep a pet, and a landlord cannot unreasonably refuse.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "chip",
+          "text": "The kitten is microchipped, or chipping is booked before 20 weeks, and the database has my details",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "name": "Scotland",
+      "region": "United Kingdom",
+      "uk": true,
+      "rules": [
+        {
+          "id": "sco-c1",
+          "text": "Cat microchipping is not compulsory in Scotland.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Scottish Parliament: Petition PE2145, compulsory microchipping for cats",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c2",
+          "text": "The Scottish Animal Welfare Commission has recommended compulsory cat microchipping. Check whether the rules have changed.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "Scottish Parliament: Petition PE2145, compulsory microchipping for cats",
+              "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sco-c3",
+          "text": "Third-party sales of puppies and kittens have been banned since 2021.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy's Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "name": "Wales",
+      "region": "United Kingdom",
+      "uk": true,
+      "rules": [
+        {
+          "id": "wal-c1",
+          "text": "Lucy’s Law, since 10 September 2021: no third-party sales of puppies or kittens. Buy from the breeder, with the mother present, or from a rescue.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "GOV.UK: Lucy's Law",
+              "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wal-c2",
+          "text": "Cat microchipping is not compulsory in Wales yet. The Welsh Government has said it will consider it.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Senedd: Written question on cat microchipping in Wales",
+              "url": "https://record.senedd.wales/WrittenQuestion/98429"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "name": "Northern Ireland",
+      "region": "United Kingdom",
+      "uk": true,
+      "rules": [
+        {
+          "id": "ni-c1",
+          "text": "Cat microchipping is not compulsory.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: Consultation on proposed animal welfare policy reforms in Northern Ireland",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c2",
+          "text": "A 2026 call for evidence on animal welfare reforms asked about cats. The outcome has not been published.",
+          "checked": 0,
+          "sources": [
+            {
+              "title": "DAERA: Consultation on proposed animal welfare policy reforms in Northern Ireland",
+              "url": "https://daera-ni.gov.uk/consultations/consultation-proposed-animal-welfare-policy-reforms-northern-ireland"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ni-c3",
+          "text": "Lucy’s Law is not in force, so third-party sellers can still sell kittens. Ask where the kitten was bred and see it with its mother.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "name": "Republic of Ireland",
+      "region": "Europe",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ie-c1",
+          "text": "Microchipping is compulsory for dogs. Check the current rules for cats.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ie-c2",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "name": "France",
+      "region": "Europe",
+      "uk": false,
+      "rules": [
+        {
+          "id": "fr-c1",
+          "text": "Since 1 October 2022, anyone getting a dog or cat, bought or free, signs a certificate of commitment and knowledge first.",
+          "checked": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c2",
+          "text": "The animal can be handed over no sooner than 7 days after you sign.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c3",
+          "text": "Cats must be identified (microchip or tattoo) and registered, at the latest from about seven months old, and before being sold or given away. Sources differ on the details.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fr-c4",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "cert",
+          "text": "I have signed the certificate of commitment and knowledge",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wait",
+          "text": "At least 7 days have passed since I signed it",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "stepsNote": "Placeholder checklist from desk research; the official wording has not been checked.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "name": "Netherlands",
+      "region": "Europe",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nl-c1",
+          "text": "Cat microchipping is not required by law yet. Check current plans.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "nl-c2",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "name": "Spain",
+      "region": "Europe",
+      "uk": false,
+      "rules": [
+        {
+          "id": "es-c1",
+          "text": "The 2023 animal welfare law requires cats to be microchipped and registered. Some details are still being put in place.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c2",
+          "text": "The law also sets out a free owner course for dog keepers; check whether anything applies to cats.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "es-c3",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "name": "Austria",
+      "region": "Europe",
+      "uk": false,
+      "rules": [
+        {
+          "id": "at-c1",
+          "text": "Cats with outdoor access must be neutered, unless kept for registered breeding.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: Pets (cats)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c2",
+          "text": "Breeding cats must be microchipped and registered.",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "oesterreich.gv.at: Pets (cats)",
+              "url": "https://www.oesterreich.gv.at/en/themen/reisen_und_freizeit/haustiere/2"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "at-c3",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "name": "Lower Saxony",
+      "region": "Germany",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-ni-c1",
+          "text": "Cats with outdoor access must be neutered, microchipped and registered (state rule from 2023).",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-ni-c2",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "name": "Bremen",
+      "region": "Germany",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-hb-c1",
+          "text": "Cats with outdoor access must be neutered. Microchipping and registration rules are planned.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-hb-c2",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "name": "Berlin",
+      "region": "Germany",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-be-c1",
+          "text": "Since June 2022, cats allowed outdoors must be neutered (the city’s cat protection regulation).",
+          "checked": 1,
+          "sources": [
+            {
+              "title": "Berlin Senate: Cat protection regulation (2022)",
+              "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2022/pressemitteilung.1213197.php"
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c2",
+          "text": "Microchipping and registration rules for outdoor cats: to check.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-be-c3",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "name": "North Rhine-Westphalia",
+      "region": "Germany",
+      "uk": false,
+      "rules": [
+        {
+          "id": "de-nw-c1",
+          "text": "Many towns have their own rules requiring outdoor cats to be neutered, microchipped and registered. Check with your town.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "de-nw-c2",
+          "text": "A new EU regulation on the welfare and traceability of dogs and cats is being phased in, with microchipping and registration. Check the dates that apply.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "name": "Canton Zurich",
+      "region": "Switzerland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-zh-c1",
+          "text": "Cat microchipping is recommended but not compulsory in Switzerland. Check for changes.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "name": "Canton Fribourg",
+      "region": "Switzerland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-fr-c1",
+          "text": "Cat microchipping is recommended but not compulsory in Switzerland. Check for changes.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "name": "Canton Neuchâtel",
+      "region": "Switzerland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-ne-c1",
+          "text": "Cat microchipping is recommended but not compulsory in Switzerland. Check for changes.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "name": "Canton Basel-Stadt",
+      "region": "Switzerland",
+      "uk": false,
+      "rules": [
+        {
+          "id": "ch-bs-c1",
+          "text": "Cat microchipping is recommended but not compulsory in Switzerland. Check for changes.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "region": "North America",
+      "uk": false,
+      "rules": [
+        {
+          "id": "us-c1",
+          "text": "Cat rules are set by states and cities. Many require rabies vaccination for cats as well as dogs.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "us-c2",
+          "text": "Some cities require cats to be licensed or microchipped.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "uk": false,
+      "rules": [
+        {
+          "id": "nz-c1",
+          "text": "Cat rules are set by local councils, and some require cats to be microchipped and registered. Check your council.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "other",
+      "name": "Somewhere else",
+      "region": "Other",
+      "uk": false,
+      "rules": [
+        {
+          "id": "other-c1",
+          "text": "The rules for cats where you live are not mapped yet. The lessons still apply; check your council or government for microchipping and buying rules.",
+          "checked": 0,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "type": "cat-question-bank",
+  "version": 1,
+  "about": "Kitten course (cats flag): the public theory question bank, same shape as question-bank.json. The test draws 5 per block. nation: only shown to people in that place. a is the index of the right option. Draft: needs vet, behaviourist and legal review.",
+  "blocks": [
+    {
+      "id": "law",
+      "title": "The law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "seller",
+      "title": "Finding a kitten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "title": "Health and food",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Behaviour and safety",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "cl1",
+      "block": 0,
+      "skill": "law",
+      "q": "By what age must a kitten be microchipped in England?",
+      "opts": [
+        "20 weeks",
+        "Eight weeks",
+        "One year",
+        "Only if it goes outside"
+      ],
+      "a": 0,
+      "why": "Since 10 June 2024, cats in England must be microchipped by 20 weeks old.",
+      "sources": [
+        {
+          "title": "GOV.UK: Cat microchipping now mandatory",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "The Microchipping of Cats (England) Regulations 2023",
+          "url": "https://www.legislation.gov.uk/uksi/2023/468/made"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl2",
+      "block": 0,
+      "skill": "law",
+      "q": "In England, what can happen if your cat is not microchipped?",
+      "opts": [
+        "You get 21 days to chip it, or face a fine of up to £500",
+        "Nothing: it is advice only",
+        "The cat is taken away at once",
+        "You must rehome it"
+      ],
+      "a": 0,
+      "why": "An owner is given 21 days to have the cat chipped, or may be fined up to £500.",
+      "sources": [
+        {
+          "title": "GOV.UK: Cat microchipping now mandatory",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl3",
+      "block": 0,
+      "skill": "law",
+      "q": "What must you keep up to date once your cat is chipped?",
+      "opts": [
+        "Your contact details on the microchip database",
+        "The chip's battery",
+        "A paper licence",
+        "Nothing"
+      ],
+      "a": 0,
+      "why": "A chip only helps if the database has your current details.",
+      "sources": [
+        {
+          "title": "GOV.UK: Cat microchipping now mandatory",
+          "url": "https://www.gov.uk/government/news/cat-microchipping-now-mandatory"
+        },
+        {
+          "title": "BVA: Cat microchipping policy",
+          "url": "https://www.bva.co.uk/take-action/our-policies/cat-microchipping/"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl4",
+      "block": 0,
+      "skill": "law",
+      "q": "Under Lucy's Law in England, who can sell you a kitten under six months old?",
+      "opts": [
+        "The breeder, or a rescue can rehome it",
+        "A pet shop",
+        "Any dealer",
+        "A third party online"
+      ],
+      "a": 0,
+      "why": "Third-party sales of puppies and kittens under six months are banned in England since 6 April 2020.",
+      "sources": [
+        {
+          "title": "GOV.UK: Lucy's Law",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl5",
+      "block": 0,
+      "skill": "law",
+      "q": "Since when have third-party sales of young kittens been banned in Wales and Scotland?",
+      "opts": [
+        "2021",
+        "2010",
+        "2025",
+        "They are allowed there"
+      ],
+      "a": 0,
+      "why": "Both brought in their own version of Lucy's Law in 2021.",
+      "sources": [
+        {
+          "title": "GOV.UK: Lucy's Law",
+          "url": "https://www.gov.uk/government/news/lucys-law-spells-the-beginning-of-the-end-for-puppy-farming"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl6",
+      "block": 0,
+      "skill": "law",
+      "q": "In England, what must a licensed seller's advert show?",
+      "opts": [
+        "Its licence number",
+        "The kitten's weight",
+        "A vet's signature",
+        "Nothing in particular"
+      ],
+      "a": 0,
+      "why": "A licence number lets you check the seller with the council.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl7",
+      "block": 0,
+      "skill": "law",
+      "nation": "wal",
+      "q": "Is cat microchipping compulsory in Wales today?",
+      "opts": [
+        "No, not yet",
+        "Yes, by eight weeks",
+        "Yes, for outdoor cats only",
+        "Only for pedigrees"
+      ],
+      "a": 0,
+      "why": "Not yet: the Welsh Government has said it will consider it. Check before you get your kitten.",
+      "sources": [
+        {
+          "title": "Senedd: Written question on cat microchipping in Wales",
+          "url": "https://record.senedd.wales/WrittenQuestion/98429"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cl8",
+      "block": 0,
+      "skill": "law",
+      "nation": "sco",
+      "q": "Is cat microchipping compulsory in Scotland today?",
+      "opts": [
+        "No, though it is strongly recommended",
+        "Yes, by 20 weeks",
+        "Yes, by eight weeks",
+        "Only in cities"
+      ],
+      "a": 0,
+      "why": "Not at the time of writing, but a chip is still the best way to get a lost cat home. Check for changes.",
+      "sources": [
+        {
+          "title": "Scottish Parliament: Petition PE2145, compulsory microchipping for cats",
+          "url": "https://www.parliament.scot/get-involved/petitions/view-petitions/pe2145-bring-in-compulsory-microchipping-for-cats-in-scotland"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs1",
+      "block": 1,
+      "skill": "law",
+      "q": "What is the single best check when buying a kitten?",
+      "opts": [
+        "Seeing it with its mother, where it was born",
+        "A photo of the parents",
+        "A pedigree certificate",
+        "A low price"
+      ],
+      "a": 0,
+      "why": "Meeting the kitten with its mother at home tells you most about how it was raised.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs2",
+      "block": 1,
+      "skill": "law",
+      "q": "The seller offers to bring the kitten to a car park. What does that suggest?",
+      "opts": [
+        "They may not want you to see where it was bred",
+        "Good customer service",
+        "A licensed breeder",
+        "Nothing"
+      ],
+      "a": 0,
+      "why": "Always go to the home where the kitten was born.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs3",
+      "block": 1,
+      "skill": "law",
+      "q": "A seller has kittens of several breeds ready now. What might it mean?",
+      "opts": [
+        "A dealer or a kitten farm",
+        "A very experienced breeder",
+        "Nothing",
+        "A rescue"
+      ],
+      "a": 0,
+      "why": "Several breeds at once is a warning sign.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs4",
+      "block": 1,
+      "skill": "law",
+      "q": "How old should a kitten be when it leaves its mother?",
+      "opts": [
+        "At least eight weeks",
+        "Four weeks",
+        "Five weeks",
+        "Six weeks"
+      ],
+      "a": 0,
+      "why": "Cats Protection advises at least eight weeks.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs5",
+      "block": 1,
+      "skill": "law",
+      "q": "Why can an adult rescue cat suit a busy first-time owner?",
+      "opts": [
+        "Its character is known, so it can be matched to you",
+        "It needs no care",
+        "It has no needs at night",
+        "It never needs the vet"
+      ],
+      "a": 0,
+      "why": "The rescue can match you with a cat that fits your life.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs6",
+      "block": 1,
+      "skill": "law",
+      "q": "The Animal Welfare Committee warned about breeding cats for what?",
+      "opts": [
+        "Extreme looks, such as very flat faces or folded ears",
+        "Good health",
+        "Calm temperament",
+        "Short coats"
+      ],
+      "a": 0,
+      "why": "Breeding for extreme features can cause pain and health problems.",
+      "sources": [
+        {
+          "title": "Animal Welfare Committee: Opinion on the welfare implications of current and emergent feline breeding practices",
+          "url": "https://www.gov.uk/government/publications/opinion-on-cat-breeding-practices/opinion-on-the-welfare-implications-of-current-and-emergent-feline-breeding-practices"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs7",
+      "block": 1,
+      "skill": "law",
+      "q": "A seller asks for a deposit before you have seen the kitten. What do you do?",
+      "opts": [
+        "Walk away",
+        "Pay it",
+        "Pay by bank transfer",
+        "Pay half"
+      ],
+      "a": 0,
+      "why": "Never pay before you have seen the kitten in person.",
+      "sources": [
+        {
+          "title": "Cats Protection: Buying a kitten",
+          "url": "https://www.cats.org.uk/adopt-a-cat/buying-a-kitten"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cs8",
+      "block": 1,
+      "skill": "law",
+      "q": "Rule of thumb: when do two kittens make sense?",
+      "opts": [
+        "Two littermates that get on, if you are out at work",
+        "Always",
+        "Never",
+        "Only for indoor cats"
+      ],
+      "a": 0,
+      "why": "Littermates can keep each other company. Many adult cats prefer to live alone.",
+      "sources": [
+        {
+          "title": "International Cat Care: Multi-cat households",
+          "url": "https://icatcare.org/articles/multi-cat-households"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch1",
+      "block": 2,
+      "skill": "feeding",
+      "q": "How many meals does Blue Cross suggest for a kitten aged 8 to 12 weeks?",
+      "opts": [
+        "Four a day",
+        "One a day",
+        "Two a day",
+        "As much as it wants, once a week"
+      ],
+      "a": 0,
+      "why": "Little and often: four meals, then three, then two as it grows.",
+      "sources": [
+        {
+          "title": "Blue Cross: Kitten food",
+          "url": "https://www.bluecross.org.uk/advice/cat/food-and-weight/kitten-food"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch2",
+      "block": 2,
+      "skill": "feeding",
+      "q": "What should a kitten drink?",
+      "opts": [
+        "Fresh water",
+        "Cow's milk",
+        "Tea",
+        "Nothing: food is enough"
+      ],
+      "a": 0,
+      "why": "Many cats cannot digest the lactose in cow's milk.",
+      "sources": [
+        {
+          "title": "Cats Protection: Are cats lactose intolerant?",
+          "url": "https://cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch3",
+      "block": 2,
+      "skill": "feeding",
+      "q": "Which flowers must never be in a home with a cat?",
+      "opts": [
+        "Lilies",
+        "Roses",
+        "Sunflowers",
+        "Daisies"
+      ],
+      "a": 0,
+      "why": "All parts of a lily, including pollen and vase water, can cause kidney failure.",
+      "sources": [
+        {
+          "title": "International Cat Care: Lily toxicity",
+          "url": "https://icatcare.org/cat-campaigns/lily-toxicity"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch4",
+      "block": 2,
+      "skill": "health",
+      "q": "Which of these can kill a cat?",
+      "opts": [
+        "A dog flea spot-on containing permethrin",
+        "A cat flea treatment from your vet",
+        "Cat grass",
+        "Fresh water"
+      ],
+      "a": 0,
+      "why": "Never use dog flea products on cats.",
+      "sources": [
+        {
+          "title": "PDSA: Permethrin toxicity in cats",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch5",
+      "block": 2,
+      "skill": "health",
+      "q": "When are a kitten's first vaccinations usually given?",
+      "opts": [
+        "At about eight to nine weeks",
+        "At one year",
+        "At birth",
+        "Never, if it lives indoors"
+      ],
+      "a": 0,
+      "why": "With a second dose three to four weeks later.",
+      "sources": [
+        {
+          "title": "PDSA: Cat vaccines",
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-vaccines"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch6",
+      "block": 2,
+      "skill": "health",
+      "q": "When does Cats Protection recommend neutering?",
+      "opts": [
+        "At about four months old",
+        "At two years",
+        "Only if it goes outside",
+        "After a first litter"
+      ],
+      "a": 0,
+      "why": "Neutering at about four months prevents unwanted litters.",
+      "sources": [
+        {
+          "title": "Cats Protection: Neutering your cat",
+          "url": "https://www.cats.org.uk/neutering-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch7",
+      "block": 2,
+      "skill": "health",
+      "q": "Do indoor cats need flea and worm treatment?",
+      "opts": [
+        "Yes: ask your vet what and how often",
+        "No, never",
+        "Only once in their life",
+        "Only if they meet dogs"
+      ],
+      "a": 0,
+      "why": "Indoor cats can still get fleas and worms.",
+      "sources": [
+        {
+          "title": "Cats Protection: Do indoor cats need flea and worm treatment?",
+          "url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch8",
+      "block": 2,
+      "skill": "health",
+      "q": "Your kitten strains in its litter tray but nothing comes out. What do you do?",
+      "opts": [
+        "Phone the vet now",
+        "Wait a day or two",
+        "Change the litter",
+        "Give it milk"
+      ],
+      "a": 0,
+      "why": "Straining without passing anything can be an emergency.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb1",
+      "block": 3,
+      "skill": "play",
+      "q": "What is the best way to play with a kitten?",
+      "opts": [
+        "A wand toy, moved like prey",
+        "Your hands",
+        "Your feet under the covers",
+        "Rough and tumble"
+      ],
+      "a": 0,
+      "why": "A wand toy keeps hands out of play, so it does not learn to pounce on people.",
+      "sources": [
+        {
+          "title": "International Cat Care: Playing with your cat",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb2",
+      "block": 3,
+      "skill": "play",
+      "q": "How should a play session end?",
+      "opts": [
+        "With a catch, then food",
+        "Mid-chase",
+        "With a laser dot",
+        "By shouting"
+      ],
+      "a": 0,
+      "why": "Hunt, catch, eat: the kitten finishes satisfied.",
+      "sources": [
+        {
+          "title": "International Cat Care: Playing with your cat",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb3",
+      "block": 3,
+      "skill": "play",
+      "q": "Your kitten scratches the sofa. What do you do?",
+      "opts": [
+        "Lead it to its post with a toy, and praise it there",
+        "Spray it with water",
+        "Shout",
+        "Remove its claws"
+      ],
+      "a": 0,
+      "why": "Scratching is normal: redirect it, never punish it.",
+      "sources": [
+        {
+          "title": "International Cat Care: Making your home cat friendly",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb4",
+      "block": 3,
+      "skill": "health",
+      "q": "Your kitten's tail swishes while you stroke it. What does it mean?",
+      "opts": [
+        "Stop: it has had enough",
+        "It wants more",
+        "It is happy",
+        "It is cold"
+      ],
+      "a": 0,
+      "why": "A swishing tail is a sign to give space.",
+      "sources": [
+        {
+          "title": "International Cat Care: Kitten booklet (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb5",
+      "block": 3,
+      "skill": "health",
+      "q": "What does a slow blink from a cat usually mean?",
+      "opts": [
+        "It feels relaxed with you",
+        "It is angry",
+        "It is ill",
+        "It is hungry"
+      ],
+      "a": 0,
+      "why": "You can slow-blink back.",
+      "sources": [
+        {
+          "title": "International Cat Care: Kitten booklet (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb6",
+      "block": 3,
+      "skill": "sleep",
+      "q": "Your new kitten hides under the bed. What do you do?",
+      "opts": [
+        "Leave it, with food, water and a tray nearby, and let it come out",
+        "Pull it out for a cuddle",
+        "Shut it in another room",
+        "Make a noise to bring it out"
+      ],
+      "a": 0,
+      "why": "Hiding helps a cat cope. It will come out when it feels safe.",
+      "sources": [
+        {
+          "title": "Cats Protection: Bringing a new kitten home",
+          "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb7",
+      "block": 3,
+      "skill": "health",
+      "q": "When are kittens most open to new people and handling?",
+      "opts": [
+        "Roughly two to seven weeks old",
+        "Six to twelve months",
+        "After a year",
+        "Only as adults"
+      ],
+      "a": 0,
+      "why": "This early window is why gentle handling before you take it home matters.",
+      "sources": [
+        {
+          "title": "Cats Protection: Kitten socialisation",
+          "url": "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-socialisation"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cb8",
+      "block": 3,
+      "skill": "play",
+      "q": "How should you first introduce a kitten to a dog?",
+      "opts": [
+        "Slowly, behind a baby gate, with a high escape route",
+        "Put them nose to nose",
+        "Leave them alone together",
+        "Hold the kitten tightly near the dog"
+      ],
+      "a": 0,
+      "why": "Separate rooms and scent swaps first, then short supervised meetings.",
+      "sources": [
+        {
+          "title": "Cats Protection: Introducing a new cat to your dog",
+          "url": "https://www.cats.org.uk/cats-blog/introducing-new-cat-to-your-dog"
+        },
+        {
+          "title": "International Cat Care: Introducing cats and dogs",
+          "url": "https://icatcare.org/articles/introducing-cats-and-dogs"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

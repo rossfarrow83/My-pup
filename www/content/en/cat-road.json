@@ -1,0 +1,243 @@
+{
+  "type": "cat-road",
+  "version": 1,
+  "about": "The road to your P-plate for a kitten (cats flag): ten stops, each made of road item ids (lessons are l1 to l12; cat-* items are registered in features/cats/). Item titles for lessons come from cat-lessons.json.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Choose your cat",
+      "description": "Is a cat right for you now, and which cat? Five questions about your life, then two short lessons.",
+      "items": [
+        "ctype",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Adopting or buying",
+      "description": "Spot the dodgy kitten advert, and learn how kitten farms and scams work.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Home ready, tray ready",
+      "description": "Get the home ready, then the first trip to the litter tray and the litter tray game.",
+      "items": [
+        "l4",
+        "wee",
+        "cat-litter"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Food, health and the vet",
+      "description": "What to feed, what poisons cats, vet care and the long view.",
+      "items": [
+        "l6",
+        "l11",
+        "l12",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "First days and reading your cat",
+      "description": "Settling in, litter training, handling and what your kitten is telling you.",
+      "items": [
+        "l5",
+        "l7",
+        "l9",
+        "cat-read"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Play, scratching and other pets",
+      "description": "Play that suits a hunter, scratching in the right place, indoors or out, and other pets.",
+      "items": [
+        "l8",
+        "l10",
+        "cat-wand",
+        "cat-scratch"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "The law where you live",
+      "description": "Microchipping and the rules for buying a kitten where you live.",
+      "items": [
+        "place"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "The trial",
+      "description": "Three kitten days in a few minutes, or a live trial on the real clock.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "The test",
+      "description": "Theory questions, spot the hazards and reading your cat.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Your P-plate",
+      "description": "Your prepared buyer record, ready for a breeder or rescue.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "ctype",
+      "title": "Which cat suits you?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "First trip to the litter tray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Spot the dodgy kitten advert",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Is it safe?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-litter",
+      "title": "Litter tray game",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-read",
+      "title": "Reading your cat game",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-wand",
+      "title": "Wand toy game",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cat-scratch",
+      "title": "Scratch here, not there",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Where you live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Kitten trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Theory questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Spot the hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Reading your cat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Prepared buyer record",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

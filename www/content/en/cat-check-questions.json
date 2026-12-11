@@ -1,0 +1,367 @@
+{
+  "type": "cat-check-questions",
+  "version": 1,
+  "about": "Kitten lessons (cats flag): two check questions per lesson (they alternate). a is the index of the right option. Ids are kept in saved progress (Kitten remembers). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "How long do cats often live?",
+      "opts": [
+        "Into their mid-teens, some past 20",
+        "About five years",
+        "About eight years"
+      ],
+      "a": 0,
+      "why": "PDSA works on 12 to 14 years on average, and some cats live past 20.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "What does PDSA's minimum cost of a cat leave out?",
+      "opts": [
+        "Illness, accidents and emergencies",
+        "Food",
+        "Litter"
+      ],
+      "a": 0,
+      "why": "The minimum covers the basics only. Vet treatment for illness or accidents is extra, so plan for insurance or savings.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Why can an adult rescue cat suit a first-time owner?",
+      "opts": [
+        "Its character is already known",
+        "It never needs a vet",
+        "It never needs to play"
+      ],
+      "a": 0,
+      "why": "The rescue knows the cat, so you can choose one that fits your life.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Rule of thumb: when can two kittens be better than one?",
+      "opts": [
+        "Two from the same litter that get on, if you are out at work",
+        "Always, whatever the cats",
+        "Never"
+      ],
+      "a": 0,
+      "why": "Littermates that get on can keep each other company. Many adult cats prefer to be the only cat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "How old should a kitten be before it leaves its mother?",
+      "opts": [
+        "At least eight weeks",
+        "Four weeks",
+        "Six weeks"
+      ],
+      "a": 0,
+      "why": "Cats Protection advises at least eight weeks. Licensed sellers in England must not sell younger kittens.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "A seller wants a deposit before you have seen the kitten. What do you do?",
+      "opts": [
+        "Do not pay, and walk away",
+        "Pay: it holds the kitten",
+        "Pay half"
+      ],
+      "a": 0,
+      "why": "Never pay for a kitten you have not seen in person. It is a common scam.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Rule of thumb: how many litter trays for one cat?",
+      "opts": [
+        "Two: one per cat, plus one",
+        "One, in the kitchen",
+        "None, if it can go outside"
+      ],
+      "a": 0,
+      "why": "One per cat plus one. Cats Protection says it is a rule of thumb, not hard evidence, but it helps.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Which flowers are highly toxic to cats?",
+      "opts": [
+        "Lilies",
+        "Roses",
+        "Sunflowers"
+      ],
+      "a": 0,
+      "why": "Every part of a lily, even the pollen and the vase water, can cause kidney failure in cats.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Your kitten is asleep and you want to play. What do you do?",
+      "opts": [
+        "Let it sleep, and play when it wakes",
+        "Wake it gently",
+        "Pick it up for a cuddle"
+      ],
+      "a": 0,
+      "why": "Kittens need lots of sleep. A rested kitten is calmer when awake.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "The kitten is lively at 4am. What helps most?",
+      "opts": [
+        "Play and a meal before bed, and stay calm and boring at night",
+        "Get up and play with it",
+        "Shut it outside"
+      ],
+      "a": 0,
+      "why": "Play, then food, then sleep. Night-time games teach it that waking you is fun.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Is cow's milk a good drink for a kitten?",
+      "opts": [
+        "No: give fresh water",
+        "Yes, every day",
+        "Only with meals"
+      ],
+      "a": 0,
+      "why": "Many cats cannot digest lactose. Fresh water is all a kitten needs to drink.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Your kitten has lily pollen on its fur. What do you do?",
+      "opts": [
+        "Phone a vet straight away",
+        "Wait to see if it gets ill",
+        "Brush it off and forget it"
+      ],
+      "a": 0,
+      "why": "Lily poisoning is an emergency. Early treatment matters, so call before any signs show.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Where should the litter tray go?",
+      "opts": [
+        "A quiet spot away from food and water",
+        "Next to the food bowl",
+        "By the front door"
+      ],
+      "a": 0,
+      "why": "Cats like a private toilet, away from where they eat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Your kitten had an accident on the carpet. What helps?",
+      "opts": [
+        "Clean it well, and check the tray is clean and easy to reach",
+        "Tell it off",
+        "Rub its nose in it"
+      ],
+      "a": 0,
+      "why": "Punishment makes a kitten afraid. Find out why it avoided the tray, and see your vet if it keeps happening.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "What should you play with?",
+      "opts": [
+        "A wand toy",
+        "Your fingers",
+        "Your feet under the duvet"
+      ],
+      "a": 0,
+      "why": "A wand toy keeps hands out of it, so the kitten does not learn to pounce on people.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "How should a play session end?",
+      "opts": [
+        "With a catch, then a meal or treat",
+        "With the toy whisked away mid-chase",
+        "With a laser dot on the wall"
+      ],
+      "a": 0,
+      "why": "Hunt, catch, eat: the kitten finishes satisfied and can settle.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "When are kittens most open to new people and handling?",
+      "opts": [
+        "Roughly two to seven weeks old",
+        "After six months",
+        "Only as adults"
+      ],
+      "a": 0,
+      "why": "This early window is why gentle handling by the breeder or foster home matters.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Your kitten's tail starts to swish while you stroke it. What does it mean?",
+      "opts": [
+        "It has had enough: stop",
+        "It wants more",
+        "It is hungry"
+      ],
+      "a": 0,
+      "why": "A swishing tail is a sign to stop and give space.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "When can a new kitten go outside?",
+      "opts": [
+        "When it is vaccinated, neutered and microchipped, and your vet says it is ready",
+        "On its first day",
+        "After one week, whatever its jabs"
+      ],
+      "a": 0,
+      "why": "Keep it in until it is protected and knows your home as its base.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "The first meeting with your dog. What is safest?",
+      "opts": [
+        "Through a baby gate, dog on a lead, kitten able to get up high",
+        "Shut them in a room together",
+        "Hold the kitten up to the dog's face"
+      ],
+      "a": 0,
+      "why": "Slow, supervised and with an escape route for the kitten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Can you use a dog's flea spot-on on a kitten?",
+      "opts": [
+        "No: some contain permethrin, which can kill cats",
+        "Yes, a small amount",
+        "Yes, if the dog was small"
+      ],
+      "a": 0,
+      "why": "Only use a product your vet recommends for cats.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "By what age must a cat be microchipped in England?",
+      "opts": [
+        "20 weeks",
+        "Eight weeks",
+        "One year"
+      ],
+      "a": 0,
+      "why": "Since 10 June 2024, by 20 weeks old, with details kept up to date.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "What do older cats usually need more often?",
+      "opts": [
+        "Vet checks",
+        "Baths",
+        "Harness walks"
+      ],
+      "a": 0,
+      "why": "Regular checks catch problems early, when they are easier to treat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "You can no longer keep your cat. Who do you contact?",
+      "opts": [
+        "The breeder or a rescue",
+        "Nobody: let it out",
+        "The first person who answers an advert"
+      ],
+      "a": 0,
+      "why": "A breeder or rescue will check the next home. Never abandon a cat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

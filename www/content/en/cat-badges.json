@@ -1,0 +1,135 @@
+{
+  "type": "cat-badges",
+  "version": 1,
+  "about": "Kitten course (cats flag): badges, in shelf order. Each marks something understood or done well; none for time spent. Rules: features/badges.js (shared ids) and features/cats/games.js (kitten ids).",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "First tray trip",
+      "description": "Took your kitten to the litter tray.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cleantray",
+      "title": "Clean tray",
+      "description": "Placed and cleaned the litter tray right in the litter tray game.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Food safe",
+      "description": "Gold in Feeding: you know what poisons cats.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fullhunt",
+      "title": "The full hunt",
+      "description": "Played hunt, catch, eat, groom, sleep with a wand toy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratchpost",
+      "title": "Right place to scratch",
+      "description": "Redirected every scratch to the post.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "slowblink",
+      "title": "Slow blink",
+      "description": "Read every scene in the Reading your cat game.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Reads the signs",
+      "description": "Passed Reading your cat in the test.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Eagle eye",
+      "description": "Passed Spot the hazards.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Not fooled",
+      "description": "Found every warning sign in the kitten advert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nightcalm",
+      "title": "Calm at 4am",
+      "description": "Stayed calm and boring through the night zoomies.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Knows the rules",
+      "description": "Gold in Law and buying.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Remembered",
+      "description": "Cleared a question in Kitten remembers.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Halfway",
+      "description": "Five stops done on the road.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "P-plate",
+      "description": "Passed: your L-plate is now a P-plate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Vet found",
+      "description": "Found a vet you would use.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Prep circle",
+      "description": "Joined a prep circle.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

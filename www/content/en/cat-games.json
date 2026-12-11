@@ -1,0 +1,720 @@
+{
+  "type": "cat-games",
+  "version": 1,
+  "about": "Kitten games (cats flag): the litter tray game, Scratch here not there, the wand toy game and Reading your cat. Each has steps; a step is a scene (pose, mood, caption c) with a question and options (good marks the right one), or kind spot (tap all good places). Draft: needs vet and behaviourist review.",
+  "items": [
+    {
+      "id": "litter",
+      "title": "Litter tray game",
+      "intro": "Place the trays, then keep them clean.",
+      "end": "Quiet places away from food, scooped every day, changes made slowly, and no telling off.",
+      "sources": [
+        {
+          "title": "Cats Protection: To pee or not to pee (litter trays)",
+          "url": "https://www.cats.org.uk/uploads/documents/Behaviour_-_To_pee_or_not_to_pee.pdf"
+        },
+        {
+          "title": "RSPCA: Cat litter and litter trays",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment/litter"
+        },
+        {
+          "title": "Battersea: Cat litter trays",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-litter-trays"
+        }
+      ],
+      "steps": [
+        {
+          "id": "place",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "A new home with two floors and one kitten.",
+          "q": "Tap the two best places for litter trays, then check.",
+          "kind": "spot",
+          "spots": [
+            {
+              "text": "Quiet corner of the spare room",
+              "good": true,
+              "why": "Private and away from food.",
+              "x": 3,
+              "y": 6
+            },
+            {
+              "text": "Next to the food bowls",
+              "good": false,
+              "why": "Cats do not like to toilet near where they eat.",
+              "x": 52,
+              "y": 6
+            },
+            {
+              "text": "By the front door",
+              "good": false,
+              "why": "Busy and noisy.",
+              "x": 3,
+              "y": 40
+            },
+            {
+              "text": "Beside the washing machine",
+              "good": false,
+              "why": "A sudden noise can put a kitten off the tray.",
+              "x": 52,
+              "y": 40
+            },
+            {
+              "text": "A quiet landing upstairs",
+              "good": true,
+              "why": "Rule of thumb: one tray per cat plus one, on different floors.",
+              "x": 3,
+              "y": 74
+            },
+            {
+              "text": "Middle of the kitchen",
+              "good": false,
+              "why": "Busy, and near food.",
+              "x": 52,
+              "y": 74
+            }
+          ],
+          "opts": [],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "scoop",
+          "pose": "sit",
+          "mood": "sideways",
+          "c": "Morning. The tray has been used overnight.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Scoop out the waste now",
+              "good": true,
+              "why": "At least once a day. Cats may avoid a dirty tray."
+            },
+            {
+              "text": "Leave it until the weekend",
+              "good": false,
+              "why": "A dirty tray can make a kitten go somewhere else."
+            },
+            {
+              "text": "Pour fresh litter on top",
+              "good": false,
+              "why": "The waste is still there underneath."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wash",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Time to clean the whole tray.",
+          "q": "What do you use?",
+          "opts": [
+            {
+              "text": "Hot water and a mild, unscented cleaner, then dry it",
+              "good": true,
+              "why": "Rule of thumb: strong smells can put a cat off, and some disinfectants are harmful to cats."
+            },
+            {
+              "text": "Bleach and a strong air freshener",
+              "good": false,
+              "why": "Strong smells can put a cat off its tray."
+            },
+            {
+              "text": "Nothing: it never needs washing",
+              "good": false,
+              "why": "Wash it regularly as well as scooping."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "change",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "You want to try a different litter.",
+          "q": "How do you change it?",
+          "opts": [
+            {
+              "text": "Mix the new litter in a little at a time, over several days",
+              "good": true,
+              "why": "Rule of thumb: sudden changes can put a cat off its tray."
+            },
+            {
+              "text": "Swap it all at once",
+              "good": false,
+              "why": "Some cats stop using the tray after a sudden change."
+            },
+            {
+              "text": "Choose a strongly scented one",
+              "good": false,
+              "why": "Many cats prefer unscented litter."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "accident",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "The kitten has wee'd on the bathmat.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Clean it well, check the tray, and see the vet if it happens again",
+              "good": true,
+              "why": "Accidents can be a sign of stress or illness."
+            },
+            {
+              "text": "Tell it off and show it the puddle",
+              "good": false,
+              "why": "Punishment makes a kitten afraid, and can make accidents more likely."
+            },
+            {
+              "text": "Move the tray next to its food",
+              "good": false,
+              "why": "Cats prefer their tray away from food."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "scratch",
+      "title": "Scratch here, not there",
+      "intro": "Scratching is normal. Your job is to show where.",
+      "end": "Redirect calmly to a post it likes, put posts where it already scratches, and praise it there. Never punish scratching.",
+      "sources": [
+        {
+          "title": "International Cat Care: Making your home cat friendly",
+          "url": "https://icatcare.org/articles/making-your-home-cat-friendly"
+        },
+        {
+          "title": "International Cat Care: Playing with your cat",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "sofa",
+          "pose": "scratch",
+          "mood": "happy",
+          "c": "The kitten starts scratching the arm of the sofa.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Draw a wand toy over to its post, and praise it when it scratches there",
+              "good": true,
+              "why": "Redirect, then reward."
+            },
+            {
+              "text": "Shout no",
+              "good": false,
+              "why": "Shouting frightens a kitten and does not teach it where to scratch."
+            },
+            {
+              "text": "Spray it with water",
+              "good": false,
+              "why": "Punishment can damage your bond and make it scratch when you are out."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "post",
+          "pose": "scratch",
+          "mood": "content",
+          "c": "It scratches its own post.",
+          "q": "What now?",
+          "opts": [
+            {
+              "text": "Praise it and give a treat",
+              "good": true,
+              "why": "Reward the scratching you want."
+            },
+            {
+              "text": "Move the post to another room",
+              "good": false,
+              "why": "Posts work best where the kitten already likes to scratch."
+            },
+            {
+              "text": "Nothing: it should know by now",
+              "good": false,
+              "why": "A reward helps the habit stick."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "curtain",
+          "pose": "stand",
+          "mood": "hyper",
+          "c": "It climbs the curtains by the window.",
+          "q": "What helps?",
+          "opts": [
+            {
+              "text": "Put a tall cat tree or post by that window",
+              "good": true,
+              "why": "It wants height and a view. Give it a better place to climb."
+            },
+            {
+              "text": "Pull it off by the scruff",
+              "good": false,
+              "why": "Rough handling frightens a kitten."
+            },
+            {
+              "text": "Shut it out of the room for good",
+              "good": false,
+              "why": "Give it what it needs instead."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "mat",
+          "pose": "crouch",
+          "mood": "happy",
+          "c": "It loves scratching the doormat, lying flat.",
+          "q": "What helps?",
+          "opts": [
+            {
+              "text": "Put a flat cardboard scratcher there",
+              "good": true,
+              "why": "Some cats prefer to scratch flat surfaces."
+            },
+            {
+              "text": "Take the mat away, and nothing else",
+              "good": false,
+              "why": "The need to scratch is still there."
+            },
+            {
+              "text": "Trim its claws very short every day",
+              "good": false,
+              "why": "Scratching is about more than claws: stretching and scent too."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "declaw",
+          "pose": "sit",
+          "mood": "content",
+          "c": "A friend says to have its claws removed.",
+          "q": "Is that an option?",
+          "opts": [
+            {
+              "text": "No: it is surgery that removes part of each toe, and is not allowed in the UK except for medical reasons",
+              "good": true,
+              "why": "Scratching is normal behaviour. Give it the right places to do it."
+            },
+            {
+              "text": "Yes, it stops scratching",
+              "good": false,
+              "why": "Declawing is a painful operation and is not allowed in the UK except for medical reasons."
+            },
+            {
+              "text": "Only for indoor cats",
+              "good": false,
+              "why": "It is not allowed for convenience, indoors or out."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wand",
+      "title": "Wand toy game",
+      "intro": "A play session the way a hunter likes it: hunt, catch, eat, groom, sleep.",
+      "end": "Move the toy like prey, let it pounce and catch, then feed. It washes and sleeps. Put the toy and any string away after play.",
+      "sources": [
+        {
+          "title": "International Cat Care: Playing with your cat",
+          "url": "https://icatcare.org/articles/playing-with-your-cat"
+        },
+        {
+          "title": "Battersea: Playing with your cat",
+          "url": "https://www.battersea.org.uk/pet-advice/cat-advice/playing-your-cat"
+        }
+      ],
+      "steps": [
+        {
+          "id": "hunt",
+          "pose": "crouch",
+          "mood": "dilated",
+          "c": "Play time. The kitten is watching the toy.",
+          "q": "How do you move the wand toy?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Like a mouse: slide it away and behind a chair",
+              "good": true,
+              "why": "Prey moves away from a cat, not towards it."
+            },
+            {
+              "text": "Dangle it in its face",
+              "good": false,
+              "why": "Prey never runs at a cat. It may lose interest."
+            },
+            {
+              "text": "Wiggle your fingers instead",
+              "good": false,
+              "why": "Hands are not toys: it may learn to pounce on people."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "chase",
+          "pose": "lash",
+          "mood": "dilated",
+          "c": "It crouches. Its bottom wiggles. Its tail twitches.",
+          "q": "What next?",
+          "stage": "hunt",
+          "opts": [
+            {
+              "text": "Let the toy dart away, then pause so it can pounce",
+              "good": true,
+              "why": "A pause gives it the chance to pounce."
+            },
+            {
+              "text": "Keep it moving fast, non-stop",
+              "good": false,
+              "why": "It needs a chance to catch it."
+            },
+            {
+              "text": "Stop and put it away",
+              "good": false,
+              "why": "It is just getting going."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "catch",
+          "pose": "pounce",
+          "mood": "hyper",
+          "c": "It pounces!",
+          "q": "Now what?",
+          "stage": "catch",
+          "opts": [
+            {
+              "text": "Let it catch the toy and bite it",
+              "good": true,
+              "why": "The catch is what makes the game satisfying."
+            },
+            {
+              "text": "Whip it away at once",
+              "good": false,
+              "why": "Never catching is frustrating."
+            },
+            {
+              "text": "Switch to a laser dot",
+              "good": false,
+              "why": "There is nothing to catch with a laser."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "eat",
+          "pose": "eat",
+          "mood": "content",
+          "c": "It carries the toy off proudly.",
+          "q": "What next?",
+          "stage": "eat",
+          "opts": [
+            {
+              "text": "Give its meal, or a few treats, now",
+              "good": true,
+              "why": "Hunt, catch, eat: the hunt ends with food."
+            },
+            {
+              "text": "Start another long chase",
+              "good": false,
+              "why": "Short sessions suit cats. End on a catch and a meal."
+            },
+            {
+              "text": "Nothing",
+              "good": false,
+              "why": "Food after the catch completes the hunt."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "groom",
+          "pose": "groom",
+          "mood": "content",
+          "c": "After eating, it washes its face.",
+          "q": "What do you do?",
+          "stage": "groom",
+          "opts": [
+            {
+              "text": "Leave it to wash in peace",
+              "good": true,
+              "why": "Grooming after eating is part of the cycle."
+            },
+            {
+              "text": "Pick it up for a cuddle",
+              "good": false,
+              "why": "Let it finish. It will come to you."
+            },
+            {
+              "text": "Start brushing it",
+              "good": false,
+              "why": "Later. Let it wash now."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sleep",
+          "pose": "lie",
+          "mood": "asleep",
+          "c": "It curls up in its bed.",
+          "q": "And now?",
+          "stage": "sleep",
+          "opts": [
+            {
+              "text": "Let it sleep, and put the toy away",
+              "good": true,
+              "why": "Hunt, catch, eat, groom, sleep. Put string toys away so they cannot be swallowed."
+            },
+            {
+              "text": "Wake it for another game",
+              "good": false,
+              "why": "Kittens need lots of sleep."
+            },
+            {
+              "text": "Leave the wand toy out for it",
+              "good": false,
+              "why": "Toys with string should be put away after play."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "read",
+      "title": "Reading your cat",
+      "intro": "Six short scenes. What is your kitten telling you?",
+      "end": "Slow blinks and a raised tail are friendly. Flat ears, a crouch, a puffed tail or a lashing tail mean: give me space.",
+      "sources": [
+        {
+          "title": "International Cat Care: Kitten booklet (2024)",
+          "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf"
+        }
+      ],
+      "steps": [
+        {
+          "id": "blink",
+          "pose": "loaf",
+          "mood": "slowblink",
+          "c": "Your kitten is lying on the sofa, paws tucked under. It looks at you and slowly closes its eyes.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "It feels relaxed and safe with you",
+              "good": true,
+              "why": "Try a slow blink back."
+            },
+            {
+              "text": "It is tired of you",
+              "good": false,
+              "why": "A slow blink is a friendly sign."
+            },
+            {
+              "text": "It is ill",
+              "good": false,
+              "why": "Not on its own: this is a relaxed cat."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tailup",
+          "pose": "tailup",
+          "mood": "happy",
+          "c": "It trots towards you with its tail straight up.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "A friendly hello",
+              "good": true,
+              "why": "A raised tail is a greeting."
+            },
+            {
+              "text": "It is about to attack",
+              "good": false,
+              "why": "A tail held up is friendly."
+            },
+            {
+              "text": "It is frightened",
+              "good": false,
+              "why": "A frightened cat keeps its tail low or tucked."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "crouch",
+          "pose": "crouch",
+          "mood": "earsflat",
+          "c": "A visitor arrives. The kitten crouches low with its ears flat.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "It is frightened: let it hide",
+              "good": true,
+              "why": "Give it space and somewhere to go."
+            },
+            {
+              "text": "It wants to play",
+              "good": false,
+              "why": "A crouch with flat ears is fear."
+            },
+            {
+              "text": "It wants a cuddle",
+              "good": false,
+              "why": "It wants space."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "puffed",
+          "pose": "puffed",
+          "mood": "hiss",
+          "c": "A dog barks outside. Its tail fluffs up and its back arches.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "It is very frightened: give it space and do not touch it",
+              "good": true,
+              "why": "A frightened cat may lash out if handled."
+            },
+            {
+              "text": "It is excited",
+              "good": false,
+              "why": "This is fear."
+            },
+            {
+              "text": "Pick it up to calm it",
+              "good": false,
+              "why": "It may scratch or bite. Let it calm down on its own."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lash",
+          "pose": "lash",
+          "mood": "stiff",
+          "c": "You are stroking it. Its tail starts to lash from side to side.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "It has had enough: stop stroking",
+              "good": true,
+              "why": "Stop now, before it nips."
+            },
+            {
+              "text": "Stroke faster",
+              "good": false,
+              "why": "It is telling you to stop."
+            },
+            {
+              "text": "It is purring, so all is well",
+              "good": false,
+              "why": "Watch the tail: it says stop."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "belly",
+          "pose": "lie",
+          "mood": "content",
+          "c": "It rolls over and shows its belly.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "It feels safe, but probably does not want a belly rub",
+              "good": true,
+              "why": "Rule of thumb: most cats do not like their belly touched, even when they show it."
+            },
+            {
+              "text": "Rub its tummy",
+              "good": false,
+              "why": "Many cats grab and kick when their belly is touched."
+            },
+            {
+              "text": "It is ill",
+              "good": false,
+              "why": "Not on its own: this is a relaxed cat."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
