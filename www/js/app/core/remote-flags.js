@@ -1,0 +1,154 @@
+/* Remote switches: a small JSON file (www/flags.json, or the address in config.js remoteFlagsUrl) read once at start-up,
+   which can switch some feature flags on or off without a release. docs/release.md says how to use it.
+
+   Safe by design:
+   - only the flags listed in REMOTE_POLICY can be switched, and only in the directions it allows. A flag that is not
+     listed (a new flag included) is never switched remotely until someone adds it here on purpose;
+   - a flag is switched on remotely only when its prerequisites are in place: the config.js settings it needs are filled
+     in, and the flags it builds on end up on as well. Some flags can never be switched on remotely (they need a review
+     first, or open a back door), and some can never be switched off (aiConsent: the consent before the first AI question);
+   - locales can only be narrowed to languages config.js already offers (English always stays);
+   - nothing else in config.js (addresses, keys, launchMode) can be changed remotely;
+   - start-up never waits for the network: it applies the copy fetched last time (kept on the device for
+     REMOTE_MAX_AGE_DAYS), then fetches a fresh one in the background for the next start. So a change takes effect on
+     the next start after the app has seen it (on the web, usually the second page load). A file that cannot be fetched
+     in time, is not JSON or is too large changes nothing: the last good copy stays, so a switch that turned something
+     off stays off while offline. A file past its "expires" date clears it, and with no copy the built-in flags apply.
+
+   This module has no side effects at load time, so the Node tests (tests/remote-flags.test.js) import it directly. */
+
+export const REMOTE_CACHE_KEY = "trialrun.flags.remote.v1";
+export const REMOTE_MAX_AGE_DAYS = 30;
+export const REMOTE_TIMEOUT_MS = 1500;
+export const REMOTE_MAX_BYTES = 16 * 1024;
+
+const SUPABASE = ["supabaseUrl", "supabaseAnonKey"];
+
+/* off: true when the flag may be switched off remotely (a kill switch).
+   on: false when only a release can switch it on; otherwise { config: [settings that must be non-empty in config.js],
+   flags: [flags that must also end up on] }. */
+export const REMOTE_POLICY = {
+  payments:       { off: true,  on: { config: ["paymentsUrl"].concat(SUPABASE) } },
+  partnerPortal:  { off: true,  on: { config: SUPABASE } },
+  reviewMode:     { off: true,  on: false },                      // a reviewers' tool: a release decides
+  cats:           { off: true,  on: {} },
+  realtime:       { off: true,  on: false },                      // superseded by liveHouseholds
+  insurer:        { off: true,  on: false },                      // needs the legal review in docs/insurer-handoff.md
+  priceTest:      { off: true,  on: { config: ["paymentsUrl"], flags: ["payments"] } },
+  meetups:        { off: true,  on: false },                      // needs the moderation readiness in docs/moderation-policy.md
+  emails:         { off: true,  on: { config: ["emailUrl"].concat(SUPABASE) } },
+  sim2:           { off: true,  on: {} },
+  aiConsent:      { off: false, on: {} },                         // consent before AI answers: never switched off remotely
+  nativeShare:    { off: true,  on: {} },
+  appLinks:       { off: true,  on: {} },
+  reviewerDemo:   { off: true,  on: false },                      // a fixed-code sign-in: only ever in a review build
+  liveHouseholds: { off: true,  on: { config: SUPABASE } },
+  analytics:      { off: true,  on: { config: SUPABASE } },       // still only with each person's consent
+  serverMarking:  { off: true,  on: { config: SUPABASE } },       // the server still insists if marking_settings says so
+  backers:        { off: true,  on: { config: SUPABASE } },
+  pilot:          { off: true,  on: {} },
+  locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
+};
+
+const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };
+
+/* Is a remote file usable? It must be a plain object, with an optional flags object and an optional expires date. */
+export function validRemote(data, now = Date.now()) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  if (data.flags !== undefined && (!data.flags || typeof data.flags !== "object" || Array.isArray(data.flags))) return false;
+  if (data.expires !== undefined) { const t = Date.parse(data.expires); if (isNaN(t) || t <= now) return false; }
+  return true;
+}
+
+/* Applies a remote file's flags over base (the flags from config.js and the defaults). Returns
+   { flags, applied: { name: value }, refused: [{ flag, why }] }. base is never changed. */
+export function applyRemote(base, remoteFlags, cfg) {
+  const flags = Object.assign({}, base), applied = {}, refused = [], wantOn = [];
+  if (!remoteFlags || typeof remoteFlags !== "object" || Array.isArray(remoteFlags)) return { flags, applied, refused };
+  for (const k of Object.keys(remoteFlags)) {
+    const v = remoteFlags[k], p = Object.prototype.hasOwnProperty.call(REMOTE_POLICY, k) ? REMOTE_POLICY[k] : null;
+    if (!p || !(k in base)) { refused.push({ flag: k, why: "not_switchable" }); continue; }
+    if (p.narrow) {
+      if (!Array.isArray(v) || !v.every((x) => typeof x === "string")) { refused.push({ flag: k, why: "wrong_type" }); continue; }
+      const extra = v.filter((x) => !base[k].includes(x));
+      if (extra.length) { refused.push({ flag: k, why: "not_offered" }); continue; }
+      const next = base[k].filter((x) => x === "en" || v.includes(x));
+      if (next.join() !== base[k].join()) { flags[k] = next; applied[k] = next; }
+      continue;
+    }
+    if (typeof v !== "boolean" || typeof base[k] !== "boolean") { refused.push({ flag: k, why: "wrong_type" }); continue; }
+    if (v === base[k]) continue;
+    if (!v) { if (p.off) { flags[k] = false; applied[k] = false; } else refused.push({ flag: k, why: "off_not_allowed" }); continue; }
+    if (!p.on) { refused.push({ flag: k, why: "on_not_allowed" }); continue; }
+    const missing = (p.on.config || []).filter((c) => !filled(cfg, c));
+    if (missing.length) { refused.push({ flag: k, why: "needs_config", missing }); continue; }
+    wantOn.push(k);
+  }
+  /* Flags switched on remotely that build on other flags: settle them together, so a flag the same file switched off
+     (or refused) cannot leave a dependant on. Repeats until nothing changes. */
+  wantOn.forEach((k) => { flags[k] = true; });
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const k of wantOn) {
+      if (!flags[k]) continue;
+      const lack = (REMOTE_POLICY[k].on.flags || []).filter((f) => flags[f] !== true);
+      if (lack.length) { flags[k] = base[k]; refused.push({ flag: k, why: "needs_flags", missing: lack }); changed = true; }
+    }
+  }
+  wantOn.forEach((k) => { if (flags[k] === true) applied[k] = true; });
+  return { flags, applied, refused };
+}
+
+/* The last good copy on the device, read at start-up without waiting: { source: "cache", data } or null. A copy older
+   than REMOTE_MAX_AGE_DAYS, or one that has expired, is ignored. */
+export function readRemoteCache(storage, now = Date.now()) {
+  try {
+    const c = storage && JSON.parse(storage.getItem(REMOTE_CACHE_KEY) || "null");
+    if (c && typeof c.at === "number" && now - c.at <= REMOTE_MAX_AGE_DAYS * 864e5 && validRemote(c.data, now)) return { source: "cache", data: c.data };
+  } catch (e) { /* unreadable: nothing */ }
+  return null;
+}
+
+/* Fetches the remote file in the background, with a time limit and past every cache (a fresh query string and
+   cache: "no-store"; the service worker leaves flags.json alone), and keeps it as the copy the next start-up uses.
+   A file past its expires date clears that copy; anything else that goes wrong (offline, timeout, an error status,
+   not JSON, too large) keeps the last good copy. Resolves, never rejects, to { ok, kept, why }.
+   deps: { fetch, storage, now } for the tests; the app passes nothing. root: where a relative address starts from. */
+export async function refreshRemoteFlags(cfg, root, deps = {}) {
+  const url = cfg && typeof cfg.remoteFlagsUrl === "string" ? cfg.remoteFlagsUrl.trim() : "";
+  if (!url) return { ok: false, why: "off" };
+  const f = deps.fetch || (typeof fetch === "function" ? fetch : null);
+  const storage = deps.storage !== undefined ? deps.storage : defaultStorage();
+  const now = deps.now || (() => Date.now());
+  const wait = Number(cfg.remoteFlagsTimeout) > 0 ? Math.min(Number(cfg.remoteFlagsTimeout), 30000) : REMOTE_TIMEOUT_MS;
+  if (!f) return { ok: false, why: "no_fetch" };
+  let href;
+  try { const u = new URL(url, root || undefined); u.searchParams.set("t", String(now())); href = u.href; } catch (e) { return { ok: false, why: "bad_url" }; }
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  let timer = null;
+  try {
+    const res = await Promise.race([
+      f(href, { cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined }),
+      new Promise((resolve, reject) => { timer = setTimeout(() => { if (ctl) ctl.abort(); reject(new Error("timeout")); }, wait); }),
+    ]);
+    if (!res || !res.ok) return { ok: false, why: "status" };
+    const text = await res.text();
+    if (text.length > REMOTE_MAX_BYTES) return { ok: false, why: "too_large" };
+    const data = JSON.parse(text);
+    if (data && typeof data === "object" && !Array.isArray(data) && data.expires !== undefined && !(Date.parse(data.expires) > now())) {
+      /* Past its expires date: the switches are over, on the device too. */
+      try { if (storage) storage.removeItem(REMOTE_CACHE_KEY); } catch (e) { /* nothing kept */ }
+      return { ok: true, kept: false, why: "expired" };
+    }
+    if (!validRemote(data, now())) return { ok: false, why: "invalid" };
+    try { if (storage) storage.setItem(REMOTE_CACHE_KEY, JSON.stringify({ at: now(), data })); } catch (e) { return { ok: false, why: "storage" }; }
+    return { ok: true, kept: true };
+  } catch (e) {
+    return { ok: false, why: e && e.message === "timeout" ? "timeout" : "network" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function defaultStorage() { try { return globalThis.localStorage || null; } catch (e) { return null; } }

@@ -1,0 +1,4 @@
+{
+  "about": "Remote switches, read by the app at start-up. Only the flags and directions allowed in js/app/core/remote-flags.js (REMOTE_POLICY) take effect; anything else is ignored. Optional: \"expires\": an ISO date after which this file is ignored. See docs/release.md.",
+  "flags": {}
+}

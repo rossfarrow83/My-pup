@@ -28,9 +28,18 @@ const content = { en: {} };
 for (const f of fs.readdirSync(path.join(WWW, "content/en")).sort()) if (f.endsWith(".json")) content.en[f.slice(0, -5)] = JSON.parse(read("content/en/" + f));
 const brand = JSON.parse(read("brand.json"));
 
+/* The single file never fetches remote switches (core/flags.js): the background refresh becomes a promise that does
+   nothing. Stops the build if that line ever changes shape. */
+const noRemoteFlags = { name: "no-remote-flags", setup(b) {
+  b.onLoad({ filter: /[\\/]core[\\/]flags\.js$/ }, (a) => {
+    const src = fs.readFileSync(a.path, "utf8"), out = src.replace(/^export const REMOTE_REFRESH = refreshRemoteFlags\(.*$/m, 'export const REMOTE_REFRESH = Promise.resolve({ ok: false, why: "single_file" });');
+    if (out === src) throw new Error("core/flags.js: the remote switches refresh line was not found");
+    return { contents: out, loader: "js" };
+  });
+} };
 const bundle = await esbuild.build({
   entryPoints: [path.join(WWW, "js/app/main.js")], bundle: true, format: "iife", target: "es2020", write: false,
-  legalComments: "none", charset: "utf8"
+  legalComments: "none", charset: "utf8", plugins: [noRemoteFlags]
 });
 const appJs = bundle.outputFiles[0].text;
 

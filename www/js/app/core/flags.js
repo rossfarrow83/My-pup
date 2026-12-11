@@ -4,8 +4,13 @@
    To add a flag:
    1. add it to DEFAULTS with its safe value (almost always false; sim2 is on by default, as a launched feature that can still be switched off) and a one-line comment saying what it switches;
    2. add it, set to the same value, under flags in www/config.js, so deployers can see it;
-   3. read it where needed with flag("name"), and keep the "off" path exactly as it was.
-   Flags are read once at start-up; changing config.js needs a reload. */
+   3. read it where needed with flag("name"), and keep the "off" path exactly as it was;
+   4. if it may be switched remotely, add it to REMOTE_POLICY in core/remote-flags.js (until then it never is).
+   Flags are read once at start-up; changing config.js needs a reload. Remote switches (flags.json, config.js
+   remoteFlagsUrl) are applied over config.js within REMOTE_POLICY, from the copy fetched at the previous start: see
+   docs/release.md. */
+import { applyRemote, defaultStorage, readRemoteCache, refreshRemoteFlags } from "./remote-flags.js";
+
 const DEFAULTS = {
   payments: false,       // paid course and checkout
   partnerPortal: false,  // partner portal (www/partners/) and #partner= invite links
@@ -39,5 +44,15 @@ for (const k of Object.keys(given)) {
 }
 if (!merged.locales.includes("en")) merged.locales = ["en"].concat(merged.locales);
 
-export const FLAGS = Object.freeze(merged);
+/* Remote switches: the copy fetched last time is applied now (no waiting), and a fresh copy is fetched in the
+   background for the next start. A relative address starts from www/. scripts/build-single.mjs drops the refresh line
+   (the single file never fetches). */
+const REMOTE = readRemoteCache(defaultStorage());
+const remote = applyRemote(merged, REMOTE && REMOTE.data.flags, window.TR_CONFIG || {});
+for (const r of remote.refused) console.info("Trial Run: remote switch for " + r.flag + " not applied (" + r.why + (r.missing ? ": " + r.missing.join(", ") : "") + ")");
+export const REMOTE_REFRESH = refreshRemoteFlags(window.TR_CONFIG || {}, new URL("../../../", import.meta.url).href);
+
+export const FLAGS = Object.freeze(remote.flags);
+/* What the remote switches did at this start, for the console and the tests: { source: "cache" | "none", applied, refused }. */
+export const REMOTE_FLAGS = Object.freeze({ source: REMOTE ? REMOTE.source : "none", applied: remote.applied, refused: remote.refused });
 export const flag = (name) => FLAGS[name];

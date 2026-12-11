@@ -47,6 +47,11 @@ window.TR_CONFIG = {
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
   kickstarterUrl: "",
   kickstarterLaunch: "",
+  // Remote switches (docs/release.md): a small JSON file read at start-up that can switch some flags on or off without a
+  // release, within the rules in js/app/core/remote-flags.js (anything unsafe is refused). A relative address is the
+  // copy deployed with this site; the iOS and Android builds point at the live site's copy (the release workflow sets
+  // it). Empty: nothing is fetched. remoteFlagsTimeout: how long start-up waits for it, in milliseconds (default 1500).
+  remoteFlagsUrl: "flags.json",
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
