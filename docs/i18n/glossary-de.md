@@ -143,6 +143,9 @@ silently changing them:
 - **The insurer hand-off** (`insurer.json`, `strings-insurer.json`, behind the `insurer` flag): its partner
   insurers are UK only so far, and introducing insurance in Germany, Austria or Switzerland needs its own legal
   check (insurance mediation rules in each country). Keep `insurer` off for German.
+- **The puppy simulation** (`strings-sim.json` and `content/en/sim/`, behind the `sim2` flag): not translated
+  yet while its wording settles. With `sim2` on, a German user would get the simulation in English. Keep `sim2`
+  off for German until it is translated. `tests/structure.js` lists `strings-sim.json` as not translated yet.
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
   (`strings-emails.json`) are.
 - Internal notes: every file's `about`, `prices.json` names and notes, review-tool area titles and role names.

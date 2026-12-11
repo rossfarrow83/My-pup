@@ -109,8 +109,8 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
   // Pages outside the app that load English wording only are not translated: the partner portal (www/partners/).
   const ENGLISH_ONLY = /^portal\./;
   // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md).
-  // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country).
-  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer)\.json$/ };
+  // de: the kitten course, and the insurer hand-off (UK insurers only so far; insurance referrals need legal advice per country), and the puppy simulation (sim2, off; its wording is still changing).
+  const NOT_YET = { de: /^(cat-[\w-]+|strings-cats|insurer|strings-insurer|strings-sim)\.json$/ };
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');
