@@ -14,6 +14,7 @@ import { t } from "../../core/i18n.js";
 import { onBoot } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
+import { safeText } from "../../core/untrusted.js";
 import { isYou, shared, who } from "../household.js";
 import { LH, LH_ON, lhEnqueue, lhHosts, lhIdx, lhLinked, lhMe } from "../live/sync.js";
 import { liveSchedule } from "../trial/reminders.js";
@@ -104,6 +105,19 @@ function stepToMs(ms) {
   const m = sim(), target = Math.min(Math.floor((ms - L().startedAt) / 60000), liveNowT(), liveEndT());
   if (target > m.s.t) m.stepTo(target);
 }
+/* A snapshot from another phone, as plain data: finite numbers, true/false, null, strings without the characters that
+   could start markup (core/untrusted.js safeText), no "__proto__"-style keys, at most 12 levels deep. */
+const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+function cleanSnap(v, depth = 0) {
+  if (v === null || typeof v === "boolean") return v;
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (typeof v === "string") return safeText(v);
+  if (depth > 12 || typeof v !== "object") return null;
+  if (Array.isArray(v)) return v.map((x) => cleanSnap(x, depth + 1));
+  const o = {};
+  for (const k of Object.keys(v)) if (!BAD_KEYS.has(k)) o[safeText(k)] = cleanSnap(v[k], depth + 1);
+  return o;
+}
 export const SIM_HOST = {
   kind: "sim",
   /* The simulation is the trial on this phone unless an hour-by-hour trial is still running here. */
@@ -123,11 +137,19 @@ export const SIM_HOST = {
   },
   remap: (to) => { for (const a of L().answered) if (a.who != null) a.who = Math.max(0, to(a.who)); },
   canJoin: (snap) => !!(snap && snap.sim && snap.sim.save),
+  /* Any member can store any snapshot: it is cleaned (cleanSnap) before it becomes this phone's trial, and one that
+     does not read as a simulation save is refused (null), leaving this phone's own trial as it was. */
   join: (d) => {
-    const snap = d.trial.snapshot.sim, st = simS();
-    adoptSave(snap.save, { mode: "live", plan: snap.plan, seed: snap.seed, live: Object.assign({}, snap.live, { rem: remDef(), seen: [], answered: (snap.live.answered || []).slice(), diary: [] }) });
+    const snap = cleanSnap(d.trial.snapshot.sim), st = simS();
+    if (!snap || !snap.save || typeof snap.save !== "object") return null;
+    const live = snap.live && typeof snap.live === "object" ? snap.live : {};
+    try {
+      adoptSave(snap.save, { mode: "live", plan: snap.plan && typeof snap.plan === "object" ? snap.plan : null, seed: +snap.seed || 0,
+        live: Object.assign({}, live, { startedAt: +live.startedAt || Date.now(), days: live.days === 7 ? 7 : 3, lid: null, rem: remDef(), seen: [], answered: Array.isArray(live.answered) ? live.answered.filter((a) => a && typeof a === "object") : [], shared: Array.isArray(live.shared) ? live.shared : [], diary: [] }) });
+    } catch (e) { return null; }
+    if (typeof live.lid === "string" && /^[a-z0-9]{1,20}$/.test(live.lid)) S.sim.live.lid = live.lid;
     st.phase = "play";
-    if (d.trial.config && d.trial.config.breed) S.breed = d.trial.config.breed;
+    if (d.trial.config && typeof d.trial.config.breed === "string") S.breed = d.trial.config.breed;
     return liveLid();
   },
   serverMoments: (list) => {

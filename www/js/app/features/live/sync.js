@@ -221,6 +221,7 @@ export async function lhJoin() {
   if (!H) { RT.msg = t("live.error.unknown"); lhPaint(); return false; }
   LH.me = d.me; LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.started_by = d.trial.started_by;
   const lid = H.join(d);
+  if (!lid) { RT.msg = t("live.error.unknown"); lhPaint(); return false; }
   LH.trial = d.trial.id; LH.lid = lid; LH.seq = d.trial.snapshot_seq; LH.snapSeq = d.trial.snapshot_seq; LH.queue = []; LH.mine = []; LH.endSent = false;
   LH.timeline = []; LH.cover = d.trial.cover || {}; LH.swaps = d.swaps || [];
   namesToPeople();

@@ -337,12 +337,15 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     const sent = fake.trial ? { snap: !!(fake.trial.snapshot && fake.trial.snapshot.sim && fake.trial.snapshot.sim.save), size: JSON.stringify(fake.trial.snapshot || {}).length,
       n: Object.keys(fake.trial.moments).length, night: Object.keys(fake.trial.moments).some((id) => /-night\d+$/.test(id)), ok: Object.keys(fake.trial.moments).every((id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/.test(id)), breed: fake.trial.config.breed } : null;
     check(sent && sent.snap && sent.n > 10 && sent.night && sent.ok && sent.size < 300000 && sent.breed === 'lab', 'sim2: sharing sends the simulation\'s moments (with expected night wakings) and a snapshot under 300 KB', sent);
+    /* Any member can store any snapshot: markup in it must not reach the next phone. */
+    fake.trial.snapshot.sim.live.answered.push({ k: '<img src=x onerror=alert(1)>', t: 0, who: 0, id: 'x"><b>' });
     await sb.goto(URL + '#trial');
     await until(sb, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'sim: join card');
     await sb.click('button[data-act="lhjoin"]');
     await until(sb, () => TR.lhLinked() && TR.RT.status === 'live' && S.sim && S.sim.phase === 'play', null, 'sim: Ben joins');
     const pair = await Promise.all([sa, sb].map((p) => p.evaluate(() => ({ seed: S.sim.seed, start: S.sim.live.startedAt, lid: TR.LH.lid, mode: S.sim.mode }))));
     check(pair[0].seed === pair[1].seed && pair[0].start === pair[1].start && pair[1].mode === 'live', 'sim2: both phones run the same simulated puppy from the same start', pair);
+    check(await sb.evaluate(() => !/[<>]/.test(JSON.stringify(S.sim.live.answered)) && !/[<>]/.test(JSON.stringify(S.sim.save))), 'sim2: the joined snapshot is cleaned of markup');
     /* 08:00 breakfast or toilet trip opens: Ada answers it, Ben's phone follows. */
     await both([sa, sb], '00:05:00');
     await sa.evaluate(() => render());
