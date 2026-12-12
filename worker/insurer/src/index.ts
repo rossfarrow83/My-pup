@@ -14,6 +14,7 @@
    Logs never hold names, emails, postcodes or tokens. */
 import STR from "../../../www/content/en/strings-insurer.json";
 import { adapterFor, type AdapterEnv, type Fetch, type Insurer, type Lead } from "./adapters";
+import { withSecurityHeaders } from "../../shared/security-headers";
 
 export interface Env extends AdapterEnv {
   /** Secret. Supabase service role key. */
@@ -275,7 +276,12 @@ async function referralsCsv(url: URL, env: Env, deps: Deps): Promise<Response> {
 }
 
 /* ---------- Routing ---------- */
+/** Every response, from every route and error path, carries the security headers (worker/shared/security-headers.ts). */
 export async function handle(req: Request, env: Env, deps: Deps): Promise<Response> {
+  return withSecurityHeaders(await route(req, env, deps));
+}
+
+async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");

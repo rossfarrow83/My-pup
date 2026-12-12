@@ -33,6 +33,7 @@ import { render, isTemplate, CATEGORY } from "./render";
 import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
 import { concernForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
+import { withSecurityHeaders } from "../../shared/security-headers";
 
 export interface Env extends StoreEnv {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
@@ -278,7 +279,12 @@ export async function scheduled(cron: string, env: Env, deps: Deps): Promise<unk
 
 /* ---------- Routing ---------- */
 
+/** Every response, from every route and error path, carries the security headers (worker/shared/security-headers.ts). */
 export async function handle(req: Request, env: Env, deps: Deps): Promise<Response> {
+  return withSecurityHeaders(await route(req, env, deps));
+}
+
+async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");

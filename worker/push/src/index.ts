@@ -13,6 +13,7 @@ import { apnsAdapter, fcmAdapter, webAdapter, type PushAdapter, type SendOutcome
 import { compose } from "./messages";
 import { fit, plan, type DueRow, type Sub } from "./plan";
 import { rpc, type Db, type Fetch } from "./supabase";
+import { withSecurityHeaders } from "../../shared/security-headers";
 
 export interface Env {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
@@ -114,7 +115,12 @@ export async function scheduled(cron: string, env: Env, deps: Deps): Promise<voi
   await sendDue(env, deps);
 }
 
+/** Every response, from every route and error path, carries the security headers (worker/shared/security-headers.ts). */
 export async function handle(req: Request, env: Env): Promise<Response> {
+  return withSecurityHeaders(await route(req, env));
+}
+
+async function route(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   if (req.method === "GET" && url.pathname === "/health") {
     return new Response(JSON.stringify({ ok: true, sending: mode(env) }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });

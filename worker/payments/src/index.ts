@@ -18,6 +18,7 @@ import { isPass, priceFor, type Pass } from "./prices";
 import { rcAction, type RcEvent } from "./revenuecat";
 import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
 import { claim, eventSeen, grant, isUuid, recordEvent, revoke, userFromToken, type Db } from "./supabase";
+import { withSecurityHeaders } from "../../shared/security-headers";
 
 export interface Env {
   /** Secret. Stripe secret key (sk_live_... or sk_test_...). */
@@ -202,7 +203,12 @@ async function revenuecatWebhook(req: Request, env: Env, deps: Deps): Promise<Re
 
 /* ---------- Routing ---------- */
 
+/** Every response, from every route and error path, carries the security headers (worker/shared/security-headers.ts). */
 export async function handle(req: Request, env: Env, deps: Deps): Promise<Response> {
+  return withSecurityHeaders(await route(req, env, deps));
+}
+
+async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const url = new URL(req.url), path = url.pathname;
   const configured = !!(env.STRIPE_SECRET_KEY && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
   const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");

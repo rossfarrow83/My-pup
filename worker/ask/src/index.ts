@@ -6,6 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { AskTimeout, askClaude, effortFrom, MODEL, type AskResult } from "./claude";
 import { checkRateLimit } from "./ratelimit";
 import { checkInput, MAX_BODY_BYTES, type AskInput } from "./validate";
+import { withSecurityHeaders } from "../../shared/security-headers";
 
 export interface Env {
   /** Secret: `wrangler secret put ANTHROPIC_API_KEY`. */
@@ -80,7 +81,12 @@ function logAnswer(env: Env, input: AskInput, r: AskResult, latencyMs: number, e
   }
 }
 
+/** Every response, from every route and error path, carries the security headers (worker/shared/security-headers.ts). */
 export async function handle(request: Request, env: Env, makeClient: (env: Env) => Anthropic): Promise<Response> {
+  return withSecurityHeaders(await route(request, env, makeClient));
+}
+
+async function route(request: Request, env: Env, makeClient: (env: Env) => Anthropic): Promise<Response> {
   const url = new URL(request.url);
   const origin = (request.headers.get("Origin") || "").replace(/\/+$/, "");
   const originOk = origin !== "" && allowedOrigins(env).includes(origin);
