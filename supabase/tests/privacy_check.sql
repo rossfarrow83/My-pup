@@ -174,6 +174,18 @@ insert into public.backer_poll_options (id, poll_id, label, position) values ('3
 insert into public.backer_votes (poll_id, option_id, backer_id, user_id) values
   ('3f300000-0000-4000-8000-000000000001', '3f300000-0000-4000-8000-000000000002', '3f200000-0000-4000-8000-000000000001', :'Z');
 
+-- the "Puppy's here" companion (0023): her own record and one she shares with Yusuf, with an entry each of them made,
+-- and an entry she made in a record Xena shares with her
+insert into public.companion_pets (id, owner_id, household_id, species, name, arrived_on) values
+  ('3f400000-0000-4000-8000-000000000001', :'Z', :'H1', 'dog', 'Quibble', '2026-11-28'),
+  ('3f400000-0000-4000-8000-000000000002', :'Z', null, 'cat', 'Pip', '2026-11-30'),
+  ('3f400000-0000-4000-8000-000000000003', :'X', :'H3', 'dog', 'Xeno', '2026-11-01');
+insert into public.companion_entries (id, pet_id, kind, at, data, entered_by, client_updated_at) values
+  ('3f410000-0000-4000-8000-000000000001', '3f400000-0000-4000-8000-000000000001', 'weight', now(), '{"kg": 4.2}', :'Z', now()),
+  ('3f410000-0000-4000-8000-000000000002', '3f400000-0000-4000-8000-000000000001', 'meal', now(), '{"ate": "all"}', :'Y', now()),
+  ('3f410000-0000-4000-8000-000000000003', '3f400000-0000-4000-8000-000000000002', 'toilet', now(), '{"what": "wee", "place": "tray", "ok": true}', :'Z', now()),
+  ('3f410000-0000-4000-8000-000000000004', '3f400000-0000-4000-8000-000000000003', 'sleep', now(), '{"type": "nap", "end": null}', :'Z', now());
+
 \echo '--- 1. every link to an account is covered by the export'
 -- table.column (each foreign key to auth.users) and the export section that holds it. "withheld: ..." marks the few
 -- links that are other people's records about the person, which a self-service download leaves out on purpose.
@@ -202,7 +214,8 @@ insert into coverage values
   ('live_swaps.from_user', 'live_households'), ('live_swaps.to_user', 'live_households'), ('live_swaps.answered_by', 'live_households'),
   ('push_subscriptions.user_id', 'live_households'), ('push_prefs.user_id', 'live_households'), ('live_pings.user_id', 'live_households'),
   ('pilot_members.user_id', 'pilot'), ('pilot_code_tries.user_id', 'pilot'), ('pilot_feedback.user_id', 'pilot'),
-  ('backers.redeemed_by', 'backers'), ('backer_attempts.user_id', 'backers'), ('backer_votes.user_id', 'backers');
+  ('backers.redeemed_by', 'backers'), ('backer_attempts.user_id', 'backers'), ('backer_votes.user_id', 'backers'),
+  ('companion_pets.owner_id', 'companion'), ('companion_entries.entered_by', 'companion');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
@@ -257,6 +270,8 @@ select test.ok((select j -> 'pilot' -> 'cohort' ->> 'cohort' = 'Leith pilot' and
 select test.ok((select jsonb_array_length(j -> 'backers' -> 'rewards') = 1 and jsonb_array_length(j -> 'backers' -> 'votes') = 1
                        and (j -> 'backers' ->> 'redeem_attempts')::int = 1 and j -> 'staff' -> 'admin_role' = 'null'::jsonb from mine),
   'Kickstarter rewards, votes and tries, and staff role (none)');
+select test.ok((select jsonb_array_length(j -> 'companion' -> 'records') = 2 and jsonb_array_length(j -> 'companion' -> 'entries_in_shared_records') = 1 from mine),
+  'the companion: her two records (with the entry Yusuf made in the shared one, not saying who) and her entry in Xena''s');
 select test.none('other people''s data, or secrets, in Zelda''s download:', array(
   select x from unnest(array['xena@example.org', 'yusuf@example.org', 'wanda@example.org', 'ada@trialrun.example', 'friend@example.org',
                              :'X', :'Y', :'ADM', 'Yusuf Member', 'Xena note about her', 'harassment', 'zelda-device-token-123', 'ZINVITE222',
@@ -320,6 +335,9 @@ select test.ok((select user_id is null from public.insurer_consents) and not exi
 select test.ok((select reported_user_id is null from public.reports where reporter_id = :'X') and not exists (select 1 from public.reports where note like 'Quartermaine%'),
   'a report about her stays without the link; reports she made go');
 select test.ok((select user_id is null from public.community_sanctions), 'her warning stays without her account');
+select test.ok((select owner_id = :'Y' from public.companion_pets where name = 'Quibble') and not exists (select 1 from public.companion_pets where name = 'Pip')
+               and (select count(*) from public.companion_entries where pet_id in ('3f400000-0000-4000-8000-000000000001', '3f400000-0000-4000-8000-000000000003')) = 3,
+  'the companion record she shared passes to Yusuf, her own goes; entries she made in shared records stay without her');
 select test.ok((select members = (select count(*) from public.household_members where user_id in (:'X', :'Y'))
                        and meetups = (select count(*) from public.meetups where organiser_id = :'X')
                        and attending = (select count(*) from public.meetup_attendees where user_id = :'X' and meetup_id = '3e000000-0000-4000-8000-000000000002')
