@@ -27,6 +27,9 @@ const siteRoot = () => new URL("../", location.href).href;
 const SOURCES = { feedback: "Pilot feedback", concern: "Support page", manual: "Logged by hand" };
 const PASSES = { learner: "Learner pass", household: "Household pass" };
 const SOURCES_PAY = { stripe: "Stripe (web)", app_store: "App Store", play_store: "Google Play", partner: "Partner code", admin: "Granted by an admin", backer: "Kickstarter reward" };
+/* An error from a database call; a missing function means 0025 has not been run on the project. */
+const NOT_RUN = "The operations functions are not in the database yet. Run supabase/migrations/0025_ops.sql (after 0024) on the project.";
+const errText = (r) => (r.error && r.error.code === "not_set_up" ? NOT_RUN : r.error.message);
 const docLink = (file) => { const u = repoDoc(cfg().siteUrl, file); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><code>${esc(file)}</code></a>` : `<code>${esc(file)}</code>`; };
 
 /* fetch with a time limit that never throws: { ok, status, text, headers, ms, error }. */
@@ -97,13 +100,13 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
     O.support.items = null; render();
     const r = await api.rpc("admin_support_inbox", { p_status: O.support.status });
     O.support.items = r.ok && Array.isArray(r.data) ? r.data : [];
-    if (!r.ok) flash(r.error.message, "bad"); else render();
+    if (!r.ok) flash(errText(r), "bad"); else render();
   }
   async function supportUpdate(b, { status = null, assign = null, kind = null }, title, intro, okMsg) {
     const a = await ask({ title, intro, okLabel: title });
     if (!a) return;
     const r = await api.rpc("admin_support_update", { p_source: b.dataset.source, p_source_id: b.dataset.id, p_status: status, p_assign: assign, p_kind: kind, p_reason: a.reason });
-    if (!r.ok) return flash(r.error.message, "bad");
+    if (!r.ok) return flash(errText(r), "bad");
     flash(okMsg, "good"); await loadSupport();
   }
 
@@ -114,7 +117,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
       <div class="row wrap"><div class="field grow"><label for="pu-email">Email address</label><input type="email" id="pu-email" maxlength="254" autocomplete="off" value="${esc(P.email)}"></div>
       <div class="field grow"><label for="pu-reason">Reason</label><input type="text" id="pu-reason" maxlength="200" value="${esc(P.reason)}" placeholder="e.g. Support ticket 123"></div></div>
       <button class="btn" type="submit">Find</button>${msg()}</form>
-      <div class="card"><h3>Refunds</h3><ul class="alist"><li>Web purchases: refund in the Stripe dashboard. Stripe tells the payments Worker, which revokes the pass by itself.</li>
+      <div class="card"><h3>Refunds</h3><ul class="alist"><li>Web purchases: refund in the Stripe dashboard. After a full refund Stripe tells the payments Worker, which revokes the pass by itself; a partial refund leaves the pass.</li>
         <li>App Store and Google Play purchases: the person asks Apple or Google; RevenueCat tells the payments Worker, which revokes the pass.</li>
         <li>This console never refunds money. Revoking here only removes access (for example a pass granted by mistake).</li></ul></div>`;
     if (u === false) return form + `<div class="card" id="pu-none"><p>No account with that email.</p></div>`;
@@ -135,7 +138,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
   async function lookupPurchases() {
     const P = O.purchases;
     const r = await api.rpc("admin_purchases", { p_email: P.email, p_reason: P.reason });
-    if (!r.ok) { P.person = null; return flash(r.error.message, "bad"); }
+    if (!r.ok) { P.person = null; return flash(errText(r), "bad"); }
     P.person = r.data || false; flash("", ""); render();
   }
 
@@ -239,7 +242,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
         ${tile("hb-ai", b.open_ai_reports, "open AI answer reports")}${tile("hb-filter", b.open_filter_reviews, "meet-ups to review")}
         ${tile("hb-support", b.support_open, "open support items")}${tile("hb-partners", b.pending_partners, "partners waiting for verification")}
         ${tile("hb-data", b.data_requests_open, "data requests open")}${tile("hb-overdue", b.data_requests_overdue, "data requests past their due date", num(b.data_requests_overdue) > 0)}</section>`
-        : H.db && H.db.state !== "ok" ? `<p class="small">Not available: ${esc(H.db.detail || "")}</p>` : `<p class="loading" role="status">Loading…</p>`}`;
+        : H.db && H.db.state !== "checking" ? `<p class="small" id="h-nobacklog">Not available: ${esc(H.db.detail || "")}</p>` : `<p class="loading" role="status">Loading…</p>`}`;
   }
   async function checkService(s) {
     const url = healthUrl(cfg()[s.key]);
@@ -256,14 +259,15 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
   async function loadHealth() {
     const H = O.health;
     H.at = new Date().toISOString(); H.backlog = null; H.app = null;
-    const db = { id: "supabase", name: "Database and accounts (Supabase)", state: "checking" };
+    const db = { id: "supabase", name: "Database and accounts (Supabase)", state: "checking" }; H.db = db;
     H.services = [db].concat(SERVICES.map(([id, name, key]) => ({ id, name, key, state: "checking" })));
     render();
     const t0 = performance.now();
     const dbCall = api.rpc("admin_ops_backlog", {}).then((r) => {
       db.ms = Math.round(performance.now() - t0);
       if (r.ok) { H.backlog = r.data || {}; Object.assign(db, { state: "ok", detail: "The database answered." }); }
-      else Object.assign(db, { state: "problem", detail: r.error.message });
+      else if (r.error.code === "not_set_up") Object.assign(db, { state: "ok", detail: "The database answered, but 0025_ops.sql has not been run, so there are no queue counts." });
+      else Object.assign(db, { state: "problem", detail: errText(r) });
       H.db = db;
     });
     const app = getText(new URL("js/app/core/version.js", siteRoot()).href + "?t=" + Date.now()).then((r) => {
@@ -339,14 +343,14 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
         okLabel: "Save", fields: [{ id: "kind", label: "Kind", type: "select", value: b.dataset.kind, options: opts }] });
       if (!a) return;
       const r = await api.rpc("admin_support_update", { p_source: b.dataset.source, p_source_id: b.dataset.id, p_status: null, p_assign: null, p_kind: a.values.kind, p_reason: a.reason });
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       flash("Kind saved.", "good"); await loadSupport();
     },
     "s-person": async (b) => {
       const a = await ask({ title: "Open their record", intro: "Finds the account behind this item and opens it in People. Feedback is otherwise shown without who sent it, so looking is recorded with your reason.", okLabel: "Open record", reasonHint: "Why you need their record (for example to fix a pass, or to answer a data request)." });
       if (!a) return;
       const r = await api.rpc("admin_support_person", { p_source: b.dataset.source, p_source_id: b.dataset.id, p_reason: a.reason });
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       if (!r.data) return flash("There is no account or email address for this item (not signed in, or the account was deleted).", "bad");
       await openPerson(r.data, a.reason);
     },
@@ -361,7 +365,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
       if (!a) return;
       const v = a.values;
       const r = await api.rpc("admin_support_create", { p_kind: v.kind, p_subject: v.subject, p_details: v.details || null, p_contact_email: v.email || null, p_received: v.received || null, p_reason: a.reason });
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       flash("Logged.", "good"); await loadSupport();
     },
     "s-copy": async (b) => {
@@ -375,14 +379,14 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
       const a = await ask({ title: "Grant a " + b.dataset.pass + " pass", intro: "For support: a goodwill pass, or a purchase that did not arrive. Recorded as granted by an admin.", okLabel: "Grant" });
       if (!a) return;
       const r = await api.grantPass(u.id, b.dataset.pass, a.reason);
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       O.purchases.reason = O.purchases.reason || a.reason; await lookupPurchases(); flash("Pass granted. It is recorded in the audit log.", "good");
     },
     "pu-revoke": async (b) => {
       const a = await ask({ title: "Revoke this pass", intro: "They lose access at the next check. This does not refund money: refunds are made in Stripe, or by Apple or Google.", okLabel: "Revoke", danger: true, confirmWord: "REVOKE" });
       if (!a) return;
       const r = await api.revokePass(b.dataset.id, a.reason, a.confirm);
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       await lookupPurchases(); flash("Pass revoked. It is recorded in the audit log.", "good");
     },
     "sw-reset": () => { resetWanted(); render(); },
@@ -398,7 +402,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
       const text = (f.querySelector("textarea") || {}).value || "";
       if (text.trim().length < 3) return flash("Write a note of at least 3 characters.", "bad");
       const r = await api.rpc("admin_support_note", { p_source: f.dataset.source, p_source_id: f.dataset.id, p_note: text.trim() });
-      if (!r.ok) return flash(r.error.message, "bad");
+      if (!r.ok) return flash(errText(r), "bad");
       flash("Note added.", "good"); await loadSupport();
     },
     "pu-lookup": async () => {

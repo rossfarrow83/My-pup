@@ -494,6 +494,16 @@ const signedIn = (uid) => { DB.sessions[uid] = { id: uid, email: user(uid).email
   await p.waitForSelector('.anav');
   await open(p, 'switches', '#sw-live-error');
   check(/no file at that address/.test(await text(p, '#sw-live-error')), 'switches: a missing live file is explained, not an error page');
+  /* 0025 not run on the project yet: the new tabs say so, and the database still counts as working. */
+  const saved = { inbox: RPC.admin_support_inbox, backlog: RPC.admin_ops_backlog };
+  delete RPC.admin_support_inbox; delete RPC.admin_ops_backlog;
+  await p.click('[data-tab="support"]');
+  await p.waitForSelector('#amsg.alert:not([hidden])');
+  check(/0025_ops\.sql/.test(await text(p, '#amsg')), 'not run yet: the support inbox says to run 0025_ops.sql', await text(p, '#amsg'));
+  await open(p, 'health', '#h-services');
+  await p.waitForSelector('#h-nobacklog');
+  check(await p.locator('tr[data-service="supabase"] [data-state="ok"]').count() === 1 && /0025_ops\.sql/.test(await text(p, '#h-nobacklog')), 'not run yet: service health says the queues need 0025_ops.sql', await text(p, '#h-nobacklog'));
+  Object.assign(RPC, { admin_support_inbox: saved.inbox, admin_ops_backlog: saved.backlog });
   await p.context().close();
 
   check(!outside.some((u) => !/fonts/.test(u)), 'nothing else is sent anywhere', outside);
