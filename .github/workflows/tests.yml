@@ -134,6 +134,8 @@ jobs:
         run: node tests/directory.js
       - name: Adult rescue dog course (rescue flag off and on; course choice, road, a lesson, the rescue listing, First week plan by keyboard, test pass rules, certificate wording, adult-dog quick trial, switching courses, de, reduced motion, 320 px light and dark; axe)
         run: node tests/rescue.js
+      - name: Realistic kitten trial (kitSim flag off and on; fallback when it cannot load, a key day by keyboard, planner, result, skills, certificate, analytics, reduced motion, 320 px light and dark, German; axe)
+        run: node tests/kitsim.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA

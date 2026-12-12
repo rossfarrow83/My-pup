@@ -72,6 +72,8 @@
 .ks table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ks td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ks td.n { text-align: right; white-space: nowrap; }
+.ks-days { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.ks-days li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 360px) {
   .ks-acts, .ks-meters { grid-template-columns: minmax(0, 1fr); }
 }

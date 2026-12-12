@@ -2,7 +2,8 @@
    between, "What happened" and the result. Every control is a button or a form field with its own words, so the whole
    trial can be played with a keyboard, a switch or a screen reader; time only moves when the person asks (no timers),
    so reduced motion and "No time limit" need nothing extra and nothing here can change the score. The kitten is drawn
-   with the kitten course's own drawing (features/cats/drawing.js), never hurt.
+   with the kitten course's own drawing (features/cats/drawing.js), never hurt; the drawing is hidden from screen
+   readers because the sentence under it (#ks-say) says the same, with the signals.
    It takes the kitten course's trial screen through features/cats/room.js TRIAL_SLOT: with the flag off, or if this
    could not load, the hour-by-hour kitten trial is there as before. */
 import { money } from "../../core/format.js";
@@ -49,7 +50,7 @@ function sceneHtml(v) {
   const asleep = v.puppy.asleep;
   return `<div class="ks-room"><p class="ks-roomname"><b>${esc((D.rooms[room] || {}).label || room)}</b>${v.player.away ? " · " + t("kitsim.scene.you_out") : v.player.room === room && !v.player.asleep ? " · " + t("kitsim.scene.you_here") : ""}</p>
     <div class="ks-fix">${fix.join("")}</div>
-    <div class="dog cat ks-kitten ${asleep ? "asleep" : ""}" style="width:${kW()}px" role="img" aria-label="${esc(v.puppy.describe)}">${kittenBody(pupDog(), asleep ? "lie" : pose(v.puppy.pose))}</div></div>`;
+    <div class="dog cat ks-kitten ${asleep ? "asleep" : ""}" style="width:${kW()}px" aria-hidden="true">${kittenBody(pupDog(), asleep ? "lie" : pose(v.puppy.pose))}</div></div>`;
 }
 function metersHtml(v) {
   const m = v.indicators && v.indicators.meters;
@@ -172,7 +173,7 @@ function resultHtml() {
   return `<h1 class="h2" id="ks-h" tabindex="-1">${t("kitsim.result.title")}</h1>
     <div class="card"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pupDog(), "slowblink")}</div><p class="grow">${t("kitsim.result.intro", { name: esc(catName()) })}</p></div>
       <ul class="ks-list">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
-      ${r.days.length ? `<table>${r.days.map((d) => `<tr><td>${t("kitsim.result.day", { weeks: d.ageWeeks })}</td><td>${t("kitsim.result.band." + d.band)}</td><td class="n">${t("kitsim.result.accidents", { n: d.accidents, c: d.carerAccidents })}</td></tr>`).join("")}</table>` : ""}
+      ${r.days.length ? `<ul class="ks-days">${r.days.map((d) => `<li><b>${t("kitsim.result.day", { weeks: d.ageWeeks })}</b> ${t("kitsim.result.band." + d.band)} <span class="small">${t("kitsim.result.accidents", { n: d.accidents, c: d.carerAccidents })}</span></li>`).join("")}</ul>` : ""}
       <p class="small">${t("kitsim.result.carer_note")}</p></div>
     <div class="card"><h3>${t("kitsim.result.skills")}</h3><ul class="ks-ev">${evs.map((id) => `<li class="${r.ev.includes(id) ? "got" : ""}"><span class="sr-only">${r.ev.includes(id) ? t("kitsim.result.got") : t("kitsim.result.not_yet")}</span>${t("kitsim.ev." + id)}</li>`).join("")}</ul></div>
     <div class="card"><h3>${t("kitsim.result.cost")}</h3><p>${t("kitsim.result.spent", { spent: money(r.spent) })}</p><p class="small">${t("kitsim.result.illustrative")}</p></div>
