@@ -167,6 +167,52 @@
      }
     ]
    },
+   "checkin_due": {
+    "category": "checkins",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae’ch gwiriad {wave} mis yn barod"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ychydig o gwestiynau dewisol am sut mae pethau’n mynd. Llai na 2 funud."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Sut mae pethau’n mynd?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae’n amser i’ch gwiriad {wave} mis. Fe wnaethoch chi gytuno i ychydig o gwestiynau byr, dewisol am fywyd ers i’ch anifail newydd ddod adref: mae’n cymryd llai na 2 funud, a gallwch chi hepgor unrhyw gwestiwn."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dim ond gydag atebion pobl eraill, mewn grwpiau o 10 o leiaf, mae’ch atebion yn cael eu cyfrif. Does neb yn gweld eich atebion ar eu pen eu hunain."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Ateb y gwiriad",
+      "url": "{siteUrl}#checkin"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe gewch chi un e-bost ar y mwyaf ar gyfer pob un o’r tri gwiriad. I’w hatal, defnyddiwch y ddolen isod neu rhowch y gorau i’r gwiriadau yn Fi yn yr ap."
+     }
+    ]
+   },
    "household_invite": {
     "category": "invite",
     "items": [
@@ -262,6 +308,11 @@
       "text": "Gofynnodd rhywun i ni anfon yr un e-bost hwn atoch chi. Dydyn ni ddim wedi eich ychwanegu at unrhyw restr bostio."
      },
      {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i wiriadau ar ôl i’ch ci bach neu’ch cath fach ddod adref, ac wedi gofyn am e-bost pan fydd un yn barod."
+     },
+     {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Diffodd nodiadau atgoffa"
@@ -275,6 +326,11 @@
       "id": "unsubscribe_invite",
       "kind": "text",
       "text": "Peidiwch byth ag e-bostio fi eto"
+     },
+     {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Atal e-byst y gwiriadau"
      },
      {
       "id": "preferences",
@@ -781,6 +837,52 @@
      }
     ]
    },
+   "checkin_due": {
+    "category": "checkins",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Your {wave}-month check-in is ready"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "A few optional questions about how things are going. Under 2 minutes."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "How are things going?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "It is time for your {wave}-month check-in. You agreed to a few short, optional questions about life since your new arrival came home: it takes under 2 minutes, and you can skip any question."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Your answers are only ever counted together with other people's, in groups of at least 10. Nobody sees your answers on their own."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Answer the check-in",
+      "url": "{siteUrl}#checkin"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "You will get at most one email for each of the three check-ins. To stop them, use the link below or stop check-ins in Me in the app."
+     }
+    ]
+   },
    "household_invite": {
     "category": "invite",
     "items": [
@@ -881,6 +983,11 @@
       "text": "You are getting this because you are a moderator for {brand}. Who gets these is set in the email Worker (MODERATOR_EMAIL)."
      },
      {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "You are getting this because you agreed to check-ins after your puppy or kitten came home, and asked for an email when one is ready."
+     },
+     {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders"
@@ -894,6 +1001,11 @@
       "id": "unsubscribe_invite",
       "kind": "text",
       "text": "Never email me again"
+     },
+     {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Stop check-in emails"
      },
      {
       "id": "preferences",

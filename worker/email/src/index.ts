@@ -7,7 +7,7 @@
    From the preferences page and the app (browser origins in ALLOWED_ORIGINS only):
      GET  /prefs?t=TOKEN                                   -> {reminders, marketing, never}
      POST /prefs      {t, reminders?, marketing?, wording?, never?}
-     POST /unsubscribe {t, c}                              c: reminders | marketing | all | never
+     POST /unsubscribe {t, c}                              c: reminders | marketing | checkins | all | never
      GET  /me/prefs   (signed in)                          -> {reminders, marketing, never}
      POST /me/prefs   (signed in) {reminders?, marketing?, wording?}
    From mail apps (no browser origin):
@@ -92,15 +92,15 @@ async function readJson(req: Request, max: number): Promise<Record<string, any> 
 
 /* ---------- Preferences ---------- */
 
-interface PrefRow { id: string; email_hash: string; reminders: boolean; marketing: boolean }
-export type Choice = "reminders" | "marketing" | "all" | "never";
-export const CHOICES: Choice[] = ["reminders", "marketing", "all", "never"];
+interface PrefRow { id: string; email_hash: string; reminders: boolean; marketing: boolean; user_id?: string | null }
+export type Choice = "reminders" | "marketing" | "checkins" | "all" | "never";
+export const CHOICES: Choice[] = ["reminders", "marketing", "checkins", "all", "never"];
 /** Which unsubscribe link each category of email carries. Invites go to people who never signed up: "never". */
-export const UNSUB_CHOICE: Record<string, Choice> = { reminders: "reminders", marketing: "marketing", invite: "never" };
+export const UNSUB_CHOICE: Record<string, Choice> = { reminders: "reminders", marketing: "marketing", invite: "never", checkins: "checkins" };
 const toChoice = (c: unknown): Choice | null => (c === "invites" ? "never" : CHOICES.includes(c as Choice) ? (c as Choice) : null);
 
 async function prefById(d: Db, id: string): Promise<PrefRow | null> {
-  const rows = await rest(d, "GET", `email_preferences?id=eq.${id}&select=id,email_hash,reminders,marketing`);
+  const rows = await rest(d, "GET", `email_preferences?id=eq.${id}&select=id,email_hash,reminders,marketing,user_id`);
   return Array.isArray(rows) && rows[0] ? rows[0] : null;
 }
 async function neverEmail(d: Db, hash: string): Promise<boolean> {
@@ -119,7 +119,9 @@ async function unsubscribe(d: Db, p: PrefRow, c: Choice, source: string): Promis
   const patch: Record<string, boolean> = {};
   if (c === "reminders" || c === "all" || c === "never") patch.reminders = false;
   if (c === "marketing" || c === "all" || c === "never") patch.marketing = false;
-  await rest(d, "PATCH", `email_preferences?id=eq.${p.id}`, patch, "return=minimal");
+  if (Object.keys(patch).length) await rest(d, "PATCH", `email_preferences?id=eq.${p.id}`, patch, "return=minimal");
+  /* Check-in emails (0024) are switched off on the person's enrolment, which also cancels what is waiting. */
+  if ((c === "checkins" || c === "all" || c === "never") && p.user_id) await rpc(d, "checkin_emails_off", { p_user: p.user_id });
   await event(d, { email_hash: p.email_hash, event: "unsubscribed", detail: { choice: c, source } });
   log({ event: "email_unsubscribed", choice: c, source });
 }
@@ -194,6 +196,11 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     if (row.template === "certificate") vars.checkUrl = site + "verify.html?code=" + encodeURIComponent(row.ref);
     if (row.template === "household_invite") vars.inviteUrl = site + "#invite=" + encodeURIComponent(row.ref);
     if (row.template === "partner_invite") vars.inviteUrl = site + "#partner=" + encodeURIComponent(row.ref);
+  }
+  /* The check-in email only ever says which check-in (1, 6 or 12 months): nothing else from the outbox row. */
+  if (row.template === "checkin_due") {
+    if (!/^(1|6|12)$/.test(String(vars.wave ?? ""))) throw new Error("bad_wave");
+    for (const k of Object.keys(vars)) if (!["wave", "siteUrl", "name"].includes(k)) delete vars[k];
   }
   if (row.template === "moderator_alert") {
     vars.adminUrl = site + "admin/";

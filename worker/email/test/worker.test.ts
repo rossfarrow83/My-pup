@@ -37,6 +37,7 @@ class FakeDb {
   tokens: Record<string, { id: string; email: string }> = { "good-token": { id: ALICE, email: "alice@example.org" } };
   calls: { method: string; path: string }[] = [];
   failMark = false;
+  checkinsOff: string[] = [];
 
   fetch = async (input: string, init: RequestInit = {}): Promise<Response> => {
     const url = new URL(input), method = (init.method || "GET").toUpperCase();
@@ -58,6 +59,7 @@ class FakeDb {
       case "rpc/email_mark": if (this.failMark) return ok({ message: "down" }, 503); this.marks.push(body); return ok(null);
       case "rpc/email_reminder_candidates": return ok(this.candidates);
       case "rpc/purge_old_email_data": this.purged++; return ok(null);
+      case "rpc/checkin_emails_off": this.checkinsOff.push(body.p_user); return ok(null);
       case "rpc/email_prefs_id": {
         const h = await emailHash(body.p_email);
         let p = this.prefs.find((x) => x.email_hash === h);
@@ -67,7 +69,7 @@ class FakeDb {
       case "email_preferences": {
         const id = eq("id"), h = eq("email_hash");
         const match = this.prefs.filter((p) => (id ? p.id === id : true) && (h ? p.email_hash === h : true));
-        if (method === "GET") return ok(match.map(({ id, email_hash, reminders, marketing }) => ({ id, email_hash, reminders, marketing })));
+        if (method === "GET") return ok(match.map(({ id, email_hash, reminders, marketing, user_id }) => ({ id, email_hash, reminders, marketing, user_id: user_id ?? null })));
         if (method === "PATCH") { for (const p of match) Object.assign(p, body); return ok(null); }
         break;
       }
@@ -376,6 +378,21 @@ describe("unsubscribe and preferences", () => {
   it("one-click from an invite email means never email this address", async () => {
     await handle(new Request(`https://email.example.workers.dev/u/${token}?c=never`, { method: "POST", body: "List-Unsubscribe=One-Click" }), ENV, deps);
     expect(fake.suppression).toEqual([{ email_hash: "b".repeat(64), reason: "do_not_contact", note: "unsubscribe:one_click" }]);
+  });
+
+  it("one-click from a check-in email turns check-in emails off (0024) and nothing else", async () => {
+    const res = await handle(new Request(`https://email.example.workers.dev/u/${token}?c=checkins`, { method: "POST", body: "List-Unsubscribe=One-Click" }), ENV, deps);
+    expect(res.status).toBe(200);
+    expect(fake.checkinsOff).toEqual([ALICE]);
+    expect(fake.prefs[0]).toMatchObject({ reminders: true, marketing: true });
+    expect(fake.suppression).toEqual([]);
+    expect(fake.events[0]).toMatchObject({ event: "unsubscribed", detail: { choice: "checkins", source: "one_click" } });
+  });
+
+  it("unsubscribing from everything also turns check-in emails off", async () => {
+    await handle(new Request(`https://email.example.workers.dev/u/${token}?c=all`, { method: "POST", body: "List-Unsubscribe=One-Click" }), ENV, deps);
+    expect(fake.checkinsOff).toEqual([ALICE]);
+    expect(fake.prefs[0]).toMatchObject({ reminders: false, marketing: false });
   });
 
   it("refuses a forged token", async () => {

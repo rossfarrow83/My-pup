@@ -76,6 +76,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i wiriadau ar ôl i’ch ci bach neu’ch cath fach ddod adref, ac wedi gofyn am e-bost pan fydd un yn barod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Diffodd nodiadau atgoffa",
@@ -95,6 +103,14 @@
       "id": "unsubscribe_invite",
       "kind": "text",
       "text": "Peidiwch byth ag e-bostio fi eto",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Atal e-byst y gwiriadau",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

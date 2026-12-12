@@ -84,6 +84,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "You are getting this because you agreed to check-ins after your puppy or kitten came home, and asked for an email when one is ready.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders",
@@ -103,6 +111,14 @@
       "id": "unsubscribe_invite",
       "kind": "text",
       "text": "Never email me again",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Stop check-in emails",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

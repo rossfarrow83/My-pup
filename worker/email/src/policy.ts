@@ -8,7 +8,10 @@
               REMINDERS_NEED_CONSENT = "on" they also need marketing consent.
    marketing  "your puppy misses you". Only with recorded marketing consent, never after passing.
    invite     an email to someone who is not a user, asked for by a household owner or a partner. Sent once.
-   staff      to our own moderator (MODERATOR_EMAIL), never to a user: the moderator alert. Sent when an address is set. */
+   staff      to our own moderator (MODERATOR_EMAIL), never to a user: the moderator alert. Sent when an address is set.
+   checkins   "your check-in is ready" (outcome check-ins, docs/outcomes.md). Queued only for people who agreed to
+              check-ins and asked for these emails; turning them off, stopping check-ins or answering cancels what is
+              waiting (0024). Here: sent unless suppressed, always with its own unsubscribe link. */
 import type { Category, Template } from "./render";
 
 export interface Claimed {
@@ -38,7 +41,7 @@ export type Decision = { send: true } | { send: false; reason: string };
 export function decide(row: Claimed, env: PolicyEnv): Decision {
   if (!row.email) return { send: false, reason: "no_address" };
   if (row.suppressed) return { send: false, reason: "suppressed" };
-  const needsUnsubscribe = row.category === "reminders" || row.category === "marketing" || row.category === "invite";
+  const needsUnsubscribe = row.category === "reminders" || row.category === "marketing" || row.category === "invite" || row.category === "checkins";
   if (needsUnsubscribe && (!env.UNSUBSCRIBE_SECRET || !env.WORKER_URL || !row.pref_id)) return { send: false, reason: "no_unsubscribe_link" };
   switch (row.category) {
     case "service":
@@ -59,6 +62,8 @@ export function decide(row: Claimed, env: PolicyEnv): Decision {
       if (!row.ref) return { send: false, reason: "no_invite" };
       return { send: true };
     case "staff":
+      return { send: true };
+    case "checkins":
       return { send: true };
     default:
       return { send: false, reason: "unknown_category" };

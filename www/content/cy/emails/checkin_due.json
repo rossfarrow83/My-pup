@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Outcome check-in reminder (docs/outcomes.md): one per check-in (1, 6 and 12 months after the puppy or kitten came home), queued by checkin_requeue in supabase/migrations/0024_checkins.sql only for people who agreed to check-ins and ticked \"Email me when a check-in is ready\". Cancelled when they answer, skip, turn the emails off or stop check-ins. {wave} is 1, 6 or 12. No answers or animal details are ever in the email.",
+  "category": "checkins",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae’ch gwiriad {wave} mis yn barod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ychydig o gwestiynau dewisol am sut mae pethau’n mynd. Llai na 2 funud.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Sut mae pethau’n mynd?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae’n amser i’ch gwiriad {wave} mis. Fe wnaethoch chi gytuno i ychydig o gwestiynau byr, dewisol am fywyd ers i’ch anifail newydd ddod adref: mae’n cymryd llai na 2 funud, a gallwch chi hepgor unrhyw gwestiwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dim ond gydag atebion pobl eraill, mewn grwpiau o 10 o leiaf, mae’ch atebion yn cael eu cyfrif. Does neb yn gweld eich atebion ar eu pen eu hunain.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Ateb y gwiriad",
+      "url": "{siteUrl}#checkin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe gewch chi un e-bost ar y mwyaf ar gyfer pob un o’r tri gwiriad. I’w hatal, defnyddiwch y ddolen isod neu rhowch y gorau i’r gwiriadau yn Fi yn yr ap.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -10,16 +10,17 @@
    layout tables, no images (so nothing is lost with images off), a dark-mode style, and a plain-text part. */
 import GEN from "./templates.gen.json";
 
-export type Category = "service" | "reminders" | "marketing" | "invite" | "staff" | "auth";
-export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert"] as const;
+export type Category = "service" | "reminders" | "marketing" | "invite" | "staff" | "checkins" | "auth";
+export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert", "checkin_due"] as const;
 export type Template = (typeof TEMPLATES)[number];
-/** Must match public.email_category() in supabase/migrations/0006_email.sql. */
+/** Must match public.email_category() in supabase/migrations/0006_email.sql (and 0010, 0024). */
 export const CATEGORY: Record<Template, Category> = {
   waitlist_confirm: "service", welcome: "service", pass_receipt: "service", certificate: "service",
   stalled_1: "reminders", stalled_2: "reminders", stalled_3: "reminders",
   reengage: "marketing",
   household_invite: "invite", partner_invite: "invite",
-  moderator_alert: "staff"
+  moderator_alert: "staff",
+  checkin_due: "checkins"
 };
 export const isTemplate = (v: unknown): v is Template => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
 
@@ -65,7 +66,7 @@ export interface RenderInput {
   locale: string;
   vars: Record<string, string | undefined | null>;
   category: Category;
-  /** Footer links. unsubscribe is shown for reminders, marketing and invites; preferences for everything but auth. */
+  /** Footer links. unsubscribe is shown for reminders, marketing, invites and check-ins; preferences for everything but auth. */
   links: { unsubscribe?: string; preferences?: string; privacy?: string };
   company: { name: string; address: string };
 }
@@ -118,7 +119,7 @@ export function render(input: RenderInput): Rendered {
   if (reason) { foot.push(esc(reason)); footText.push(reason); }
   const links: string[] = [], linksText: string[] = [];
   const unsubLabel = L["unsubscribe_" + (input.category === "invite" ? "invite" : input.category)];
-  if (input.links.unsubscribe && unsubLabel && ["reminders", "marketing", "invite"].includes(input.category)) {
+  if (input.links.unsubscribe && unsubLabel && ["reminders", "marketing", "invite", "checkins"].includes(input.category)) {
     links.push(`<a href="${esc(input.links.unsubscribe)}" style="color:${C.green}" class="a">${esc(unsubLabel)}</a>`); linksText.push(`${unsubLabel}: ${input.links.unsubscribe}`);
   }
   if (input.links.preferences && input.category !== "auth" && input.category !== "invite") {
