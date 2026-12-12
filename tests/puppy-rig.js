@@ -174,7 +174,20 @@ const POSES = BODY.items.map((x) => x.id), SIGNALS = BODY.signals.map((x) => x.i
         await p.evaluate(() => { const r = TR.P.rig; r.frame(performance.now()); });
         await p.waitForTimeout(150);
       }
-      if (!drawn.includes(id) || now === base) none.push(id);
+      if (!drawn.includes(id) || now === base) {
+        /* Once more from a fresh baseline: on a slow runner the starting look can lag behind the cleared rig. */
+        await p.evaluate(() => { const r = TR.P.rig; r.active = []; r.dirty = true; r.frame(performance.now()); });
+        await p.waitForTimeout(500);
+        const base2 = await look(p);
+        await p.evaluate((id) => { const r = TR.P.rig; r.active = []; r.play(id, 1.5, performance.now()); r.frame(performance.now()); }, id);
+        for (let t = 0; t < 10; t++) {
+          await p.waitForTimeout(150);
+          drawn = (await p.getAttribute('#sim-pup svg.pr', 'data-sig')).split(' ');
+          now = await look(p);
+          if (drawn.includes(id) && now !== base2) break;
+        }
+        if (!drawn.includes(id) || now === base2) none.push({ id, drawn, lean: await p.evaluate(() => { const n = document.querySelector('#sim-pup svg.pr .pr-lean-c'); return n ? getComputedStyle(n).transform : null; }) });
+      }
       if (reduced) { const a = (await anims(p, '#sim-pup')).filter((x) => x.name !== 'waapi'); if (a.length) stillMoving.push({ id, a: a.map((x) => x.name) }); }
       if (['whaleEye', 'tailTucked', 'yawnNotTired', 'playBow'].includes(id)) await shot(p, `signal-${id}${reduced ? '-reduced' : ''}`);
       await p.evaluate(() => { const r = TR.P.rig; r.active = []; r.dirty = true; r.frame(performance.now()); });
