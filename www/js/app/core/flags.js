@@ -34,6 +34,7 @@ const DEFAULTS = {
   backers: false,        // Kickstarter rewards: redeem backer codes, founding-backer badge, credits, the backers' vote, supporters.html; needs accounts (0019, docs/backers.md)
   pilot: false,          // closed pilot kit: "Send feedback" everywhere, pilot invite codes (#pilot=CODE) and the admin Pilot tab (docs/pilot.md)
   adaptive: false,       // adaptive learning: a learner model per skill, practice and the daily question near your level, "Why?" links to the card, Your learning in Me (docs/adaptive-learning.md)
+  companion: false,      // "Puppy's here" companion: the first 16 weeks' plan, checklist, logs, dates and vet summary (docs/companion.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

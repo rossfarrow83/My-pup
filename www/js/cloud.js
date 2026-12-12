@@ -1345,6 +1345,45 @@
     return { ok: true, id: res.data || null };
   }, { user: true });
 
+  /* ---------- "Puppy's here" companion (0023_companion.sql; companion flag, docs/companion.md) ----------
+     The records of the first weeks after the animal comes home. The app keeps them on the device and, signed in, a copy
+     here: companionSavePet (add or update a record; only the owner shares it with the household), companionPush
+     (entries changed on this device), companionPull (records and entries changed since a time) and companionDeletePet.
+     Errors keep their own codes (COMPANION_CODES), which the app words itself (strings-companion.json, companion.error.*). */
+  var COMPANION_CODES = ["not_household_member", "too_many_pets", "too_many_entries"];
+  function companionFail(err) {
+    var msg = String((err && (err.message || err.msg)) || "").trim();
+    if (COMPANION_CODES.indexOf(msg) >= 0) return { ok: false, error: { code: msg, message: msg } };
+    return fail(classify(err));
+  }
+  function companionCall(name, args) {
+    return client.rpc(name, args).then(function (res) {
+      if (res && res.error) return companionFail(res.error);
+      return { ok: true, data: res ? res.data : null };
+    });
+  }
+  // pet { id, species, name, born, age_weeks, arrived, household, updated (ms) }. Resolves to { ok, data: { id, mine, household_id } }.
+  var companionSavePet = guarded(function (pet) {
+    pet = pet || {};
+    if (!UUID.test(String(pet.id || ""))) return Promise.resolve(fail("invalid_input"));
+    return companionCall("companion_save_pet", { p_pet: { id: pet.id, species: pet.species, name: clip(pet.name, 40) || "", born: pet.born || null,
+      age_weeks: pet.age_weeks == null ? null : Math.round(+pet.age_weeks), arrived: pet.arrived, household: pet.household || null, updated: Math.round(+pet.updated || Date.now()) } });
+  }, { user: true });
+  // Up to 200 entries [{ id, kind, at, data, deleted, updated }]. Resolves to { ok, data: number applied }.
+  var companionPush = guarded(function (petId, entries) {
+    if (!UUID.test(String(petId || "")) || !Array.isArray(entries) || !entries.length || entries.length > 200) return Promise.resolve(fail("invalid_input"));
+    var list = entries.map(function (e) { return { id: e.id, kind: e.kind, at: Math.round(+e.at), data: e.data || {}, deleted: e.deleted === true, updated: Math.round(+e.updated || Date.now()) }; });
+    return companionCall("companion_push", { p_pet: petId, p_entries: list });
+  }, { user: true });
+  // since: an ISO time or null. Resolves to { ok, data: { now, more, pets, entries } }.
+  var companionPull = guarded(function (since) {
+    return companionCall("companion_pull", { p_since: since || null });
+  }, { user: true });
+  var companionDeletePet = guarded(function (petId) {
+    if (!UUID.test(String(petId || ""))) return Promise.resolve(fail("invalid_input"));
+    return companionCall("companion_delete_pet", { p_pet: petId });
+  }, { user: true });
+
   /* ---------- Upload waiting progress at the right moments ---------- */
   if (enabled && typeof window.addEventListener === "function") {
     window.addEventListener("online", function () { if (pending) flushPush(); });
@@ -1437,6 +1476,12 @@
     pilotJoin: pilotJoin,
     pilotMe: pilotMe,
     pilotLeave: pilotLeave,
-    pilotSendFeedback: pilotSendFeedback
+    pilotSendFeedback: pilotSendFeedback,
+    // "Puppy's here" companion
+    companionSavePet: companionSavePet,
+    companionPush: companionPush,
+    companionPull: companionPull,
+    companionDeletePet: companionDeletePet,
+    COMPANION_CODES: COMPANION_CODES.slice()
   };
 })();
