@@ -261,7 +261,7 @@ async function audit(p, label) {
     }
     await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done'); await at('walk done'); await p.click('button[data-act="walkdone"]');
     await p.click('button[data-do="train"]'); await at('train intro');
-    for (let r = 0; r < 3; r++) { await p.click('button[data-act="trgo"]'); if (r === 0) { await p.click('button[data-act="mark"]'); continue; } await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase === 'sit'); await p.click('button[data-act="mark"]'); }
+    for (let r = 0; r < 3; r++) { await p.click('button[data-act="trgo"]'); if (r === 0) { await p.click('button[data-act="mark"]'); continue; } await p.waitForFunction(() => S.trial.tr && S.trial.tr.phase !== 'wait'); /* on a slow machine the 0.9 s sit can pass before the click; the Welsh check only needs each result screen */ if (await p.evaluate(() => S.trial.tr.phase === 'sit' || S.trial.tr.phase === 'up')) await p.click('button[data-act="mark"]'); }
     await at('train done'); await p.click('button[data-act="trdone"]');
     await p.click('button[data-handto="1"]'); await at('hand-over link'); await p.click('button[data-act="handback"]');
     await p.click('button[data-act="pause"]');
