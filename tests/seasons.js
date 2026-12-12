@@ -37,7 +37,7 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
   const C = await import(pathToFileURL(path.join(ROOT, 'js/app/features/seasons/calendar.js')).href);
   const RF = await import(pathToFileURL(path.join(ROOT, 'js/app/core/remote-flags.js')).href);
   const UK = { nation: 'eng', locale: 'en' };
-  const on = (d, pl = UK, ev) => C.activeEvents(d, pl, ev).map((w) => w.event + (w.id === 'bonfire' ? '/uk' : '')).join(',');
+  const on = (d, pl = UK, ev) => C.activeEvents(d, pl, ev).map((w) => w.season + (w.id === 'bonfire' ? '/uk' : '')).join(',');
   const windows = [
     ['2026-10-23', ''], ['2026-10-24', 'fireworks/uk'], ['2026-11-05', 'fireworks/uk'], ['2026-11-15', 'fireworks/uk'], ['2026-11-16', ''],
     ['2026-11-30', ''], ['2026-12-01', 'christmas'], ['2026-12-27', 'christmas'], ['2026-12-28', 'christmas,fireworks'], ['2026-12-31', 'christmas,fireworks'],

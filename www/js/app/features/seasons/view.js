@@ -28,8 +28,8 @@ const lessonBtn = (n) => (n && lessonTitle(n) ? `<button class="btn ghost" data-
 /* ---------- The card on the Road and in Me ---------- */
 function cardHtml(where) {
   const x = seasonsState(), ch = challengeOf(weekChallenge()), done = !!x.done[thisWeek()], evs = activeEvents();
-  const lead = evs.length ? evs[0].event : "week";
-  const seasons = evs.map((w) => { const e = eventOf(w.event); return e ? `<li>${t("seasons.card.in_season", { title: esc(e.title) })}</li>` : ""; }).join("");
+  const lead = evs.length ? evs[0].season : "week";
+  const seasons = evs.map((w) => { const e = eventOf(w.season); return e ? `<li>${t("seasons.card.in_season", { title: esc(e.title) })}</li>` : ""; }).join("");
   const id = where === "me" ? "tw-me" : "tw-card";
   const SK = challengeStreakNow();
   const extra = where === "me" ? `<p class="small">${t("seasons.streak.count", { count: SK.n })}. ${t("seasons.streak.state." + SK.state)}</p>` : "";
@@ -65,7 +65,7 @@ function challengeHtml(x) {
     "fireworks-calm": useScenario ? `<button class="btn" data-tw-scenario="fireworks">${t("seasons.ch.go.fireworks-calm")}</button>` : ""
   }[id];
   /* Out of season, the fireworks quick check sits with the challenge; in season it is with the fireworks tips. */
-  const quick = fw && !activeEvents().some((w) => w.event === "fireworks") ? quickHtml("fireworks", true) : fw ? `<p class="small">${t("seasons.ch.quick_below")}</p>` : "";
+  const quick = fw && !activeEvents().some((w) => w.season === "fireworks") ? quickHtml("fireworks", true) : fw ? `<p class="small">${t("seasons.ch.quick_below")}</p>` : "";
   return `<section class="card tw-ch" id="tw-ch" aria-labelledby="tw-ch-h"><p class="kicker">${t("seasons.ch.heading")}</p><h2 class="h3" id="tw-ch-h">${esc(ch.title)}</h2>
     <p>${esc(rule)}</p>
     <p class="${done ? "ok" : "small"}" id="tw-ch-status"><b>${done ? t("seasons.ch.done") : t("seasons.ch.todo")}</b>${cnt && !done ? " " + t("seasons.ch.count", { count: cnt.have, need: cnt.need }) : ""}</p>
@@ -82,12 +82,12 @@ function practiseHtml(event) {
 }
 
 function seasonHtml(w) {
-  const e = eventOf(w.event); if (!e) return "";
+  const e = eventOf(w.season); if (!e) return "";
   const intro = w.id === "bonfire" && e.introUk ? e.introUk : e.intro;
-  return `<section class="card tw-season tw-${w.event}" id="tw-${w.event}" aria-labelledby="tw-${w.event}-h"><div class="row"><span class="tw-badge">${ICON[w.event]}</span><h2 class="h3 grow" id="tw-${w.event}-h">${esc(e.title)}</h2></div>
+  return `<section class="card tw-season tw-${w.season}" id="tw-${w.season}" aria-labelledby="tw-${w.season}-h"><div class="row"><span class="tw-badge">${ICON[w.season]}</span><h2 class="h3 grow" id="tw-${w.season}-h">${esc(e.title)}</h2></div>
     <p>${esc(intro)}</p><p class="small tw-draft">${t("seasons.season.draft")}</p>
     <h3>${t("seasons.season.tips")}</h3><ul class="tw-tips">${e.cards.map((c) => `<li><b>${esc(c.title)}</b> ${esc(c.text)}</li>`).join("")}</ul>
-    ${practiseHtml(w.event)}${quickHtml(w.event, false)}</section>`;
+    ${practiseHtml(w.season)}${quickHtml(w.season, false)}</section>`;
 }
 
 /* The quick check: three questions, answered once each; a wrong answer links to the lesson card that explains it
@@ -162,5 +162,5 @@ onAfterRender(() => {
 /* ---------- The seasonal look ---------- */
 onBeforeRender(() => {
   const evs = activeEvents(), root = document.documentElement;
-  if (evs.length) root.setAttribute("data-season", evs[0].event); else root.removeAttribute("data-season");
+  if (evs.length) root.setAttribute("data-season", evs[0].season); else root.removeAttribute("data-season");
 }, 26);

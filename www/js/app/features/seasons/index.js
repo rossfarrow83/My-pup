@@ -185,7 +185,7 @@ onBeforeRender(() => { if (S) observeSeasons(); }, 25);
 /* ---------- Quick checks ---------- */
 /* Answers are kept per window ("bonfire-2026"), so they last through the season; out of season (the fireworks challenge)
    per week. */
-export function quickKey(event) { const w = activeEvents().find((e) => e.event === event); return w ? w.key : event + "-w" + thisWeek(); }
+export function quickKey(event) { const w = activeEvents().find((e) => e.season === event); return w ? w.key : event + "-w" + thisWeek(); }
 export const quickAnswers = (event) => seasonsState().qc[quickKey(event)] || {};
 export const quickAllRight = (event) => { const e = eventOf(event), A = quickAnswers(event); return !!e && e.questions.length > 0 && e.questions.every((q) => A[q.id] === q.a); };
 export function answerQuick(event, qid, pick) {
@@ -197,7 +197,7 @@ export function answerQuick(event, qid, pick) {
   noteLearning("season:" + qid, pick === q.a);
   if (quickAllRight(event)) {
     if (!x.wk.quick.includes(event)) x.wk.quick.push(event);
-    const win = activeEvents().find((w) => w.event === event);
+    const win = activeEvents().find((w) => w.season === event);
     if (win && !x.stickers.some((s) => s.kind === "season" && s.key === win.key)) {
       x.stickers.push({ kind: "season", ref: event, key: win.key, at: seasonDate() });
       toast(t("seasons.toast.season", { title: e.title }));

@@ -48,10 +48,10 @@ export const ukCalendar = (place) => UK_NATIONS.includes(place && place.nation) 
 function windowsFor(place) {
   const uk = ukCalendar(place), south = SOUTH.includes(place && place.nation);
   const w = [];
-  if (uk) w.push({ id: "bonfire", event: "fireworks", from: place.nation === "ni" ? [10, 15] : [10, 24], to: [11, 15] });
-  w.push({ id: "christmas", event: "christmas", from: [12, 1], to: [12, 31] });
-  w.push({ id: "newyear", event: "fireworks", from: [12, 28], to: [1, 2] });
-  w.push(south ? { id: "summer", event: "summer", from: [12, 1], to: [2, 29] } : { id: "summer", event: "summer", from: [6, 1], to: [8, 31] });
+  if (uk) w.push({ id: "bonfire", season: "fireworks", from: place.nation === "ni" ? [10, 15] : [10, 24], to: [11, 15] });
+  w.push({ id: "christmas", season: "christmas", from: [12, 1], to: [12, 31] });
+  w.push({ id: "newyear", season: "fireworks", from: [12, 28], to: [1, 2] });
+  w.push(south ? { id: "summer", season: "summer", from: [12, 1], to: [2, 29] } : { id: "summer", season: "summer", from: [6, 1], to: [8, 31] });
   return w;
 }
 const md = (m, d) => m * 100 + d;
@@ -66,15 +66,15 @@ function windowKey(ymd, w) {
 }
 
 /* The seasonal windows open on a date, for a place ({ nation, locale }), keeping only the events switched on
-   (the seasonEvents flag, which the remote switches can narrow). [{ id, event, key }], in calendar order. */
+   (the seasonEvents flag, which the remote switches can narrow). [{ id, season, key }] (season: the event it belongs to), in calendar order. */
 export function activeWindows(ymd, place, events = SEASON_EVENTS) {
   if (!validYmd(ymd)) return [];
-  return windowsFor(place || {}).filter((w) => events.includes(w.event) && inside(ymd, w)).map((w) => ({ id: w.id, event: w.event, key: windowKey(ymd, w) }));
+  return windowsFor(place || {}).filter((w) => events.includes(w.season) && inside(ymd, w)).map((w) => ({ id: w.id, season: w.season, key: windowKey(ymd, w) }));
 }
 /* The events on (each once, even when two of its windows meet). */
 export function activeEvents(ymd, place, events) {
   const out = [];
-  for (const w of activeWindows(ymd, place, events)) if (!out.some((x) => x.event === w.event)) out.push(w);
+  for (const w of activeWindows(ymd, place, events)) if (!out.some((x) => x.season === w.season)) out.push(w);
   return out;
 }
 
