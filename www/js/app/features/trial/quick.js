@@ -16,6 +16,9 @@ import { liveCancel } from "./reminders.js";
 import { updateLive } from "./view.js";
 
 export let timer = null;
+/* How fast the toilet need grows each hour: awake, napping and at night. A puppy's; a course for an older dog
+   (features/rescue/trial.js, rescue flag) slows them at start-up. */
+export const RATES = { dayToilet: 14, napToilet: 8, nightToilet: 7 };
 
 /* ---------- Trial simulation ---------- */
 /* In a live trial, day and hour follow the real clock (see liveClock), and absHour counts real hours since the start. */
@@ -77,10 +80,10 @@ export function tick() {
   if (!live) { tt.hour++; if (tt.hour >= 24) { tt.hour = 0; tt.day++; } }
   if (!live && tt.day === 3 && tt.hour >= 22) { finishTrial(); return; }
   const night = isNight(tt), nap = isNapping(tt);
-  if (night) { m.toilet -= 7; m.food -= 3; m.rest = Math.min(100, m.rest + 12); }
-  else if (nap) { m.rest = Math.min(100, m.rest + 25); m.toilet -= 8; m.food -= 5; }
+  if (night) { m.toilet -= RATES.nightToilet; m.food -= 3; m.rest = Math.min(100, m.rest + 12); }
+  else if (nap) { m.rest = Math.min(100, m.rest + 25); m.toilet -= RATES.napToilet; m.food -= 5; }
   else {
-    m.food -= 7; m.toilet -= 14; m.play -= 2 + b.ex * 1.3; m.company -= 6; m.rest -= 6;
+    m.food -= 7; m.toilet -= RATES.dayToilet; m.play -= 2 + b.ex * 1.3; m.company -= 6; m.rest -= 6;
     tt.st.wakeHours++; if (Object.values(m).every((v) => v > 25)) tt.st.okHours++;
   }
   for (const k in m) m[k] = Math.max(0, Math.round(m[k]));

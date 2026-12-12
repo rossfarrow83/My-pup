@@ -25,7 +25,9 @@ import { S } from "../../core/state.js";
 import { $, focusView } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 
-export const SIM_WANTED = flag("sim2") === true && !catMode;
+/* The adult rescue dog course (rescue flag, features/rescue/) keeps the hour-by-hour trial, with an older dog's settings. */
+const rescuePage = () => { try { const d = JSON.parse(localStorage.getItem("trialrun.v1") || "null"); return flag("rescue") === true && !catMode && !!d && d.track === "rescue"; } catch (e) { return false; } };
+export const SIM_WANTED = flag("sim2") === true && !catMode && !rescuePage();
 /* The wording file must be asked for now, before loadContent() starts. */
 if (SIM_WANTED) addStrings("sim");
 
