@@ -23,6 +23,15 @@
   if (!cfg.ready && !concernUrl) { $("closed").hidden = false; return; }
   form.hidden = false;
 
+  // A link may fill in what the report is about: "Report a problem with this listing" in the app's verified provider
+  // directory (features/directory.js) opens support.html?category=other&about=Directory listing D1234567: Name.
+  // Only a known category and plain text up to 200 characters are taken; nothing is sent until the person sends it.
+  try {
+    var q = new URLSearchParams(location.search), qc = q.get("category"), qa = (q.get("about") || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+    if (qc && CATS[qc]) $("category").value = qc;
+    if (qa) $("about").value = qa;
+  } catch (e) { /* an old browser: the form starts empty */ }
+
   var tsToken = "", tsWidget = null;
   if (useTurnstile) {
     $("ts-field").hidden = false;
