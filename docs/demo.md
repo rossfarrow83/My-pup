@@ -84,6 +84,69 @@ inert (it lies over most of a phone screen); Escape, Close or a click outside cl
 Tips: present from a private window, at 390 px (a phone in the browser's device mode) or full width; press Reset demo
 before each session.
 
+## The walkthrough video
+
+`npm run demo:video` records a short walkthrough of the demo (about 80 seconds) for sending to investors and for a
+crowdfunding page. It runs on your own computer (it takes about two minutes) and is **not** in CI.
+
+```sh
+npm run demo:video                     # English
+npm run demo:video -- --lang de        # German (or cy, Welsh): drafts, see below
+npm run demo:video -- --no-build       # use the dist/demo/ already built
+npm run demo:video -- --out ~/Desktop/video --keep-raw   # elsewhere; keep the raw recording too
+```
+
+It needs Playwright with Chromium (as the browser tests; it finds the global install on its own) and `ffmpeg` with
+`ffprobe`. It writes to `dist/demo-video/` (gitignored, like all of `dist/`):
+
+| File | What |
+|---|---|
+| `trial-run-demo-en.mp4` | the video: H.264, yuv420p, faststart, no sound, 500 x 1080 (a phone screen, 1080 pixels tall) |
+| `trial-run-demo-en-square.mp4` | the same, 1080 x 1080: the phone screen whole, centred on a dark background |
+| `trial-run-demo-en-poster.jpg` | a still of the title card, for a player's poster image |
+| `trial-run-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
+
+How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks the 12
+tour stops (the presenter panel's own `TRDemo.go`) with Playwright in a 390 x 844 window at device scale 2, recorded
+with Playwright's `recordVideo` at 780 x 1688. Each stop stays on screen 4 to 7 seconds, with real taps: in the puppy
+game the puppy is taken outside when it shows it needs the toilet, then a decision card is answered; the next lesson
+card; a theory answer; gentle scrolls elsewhere.
+The recording is then cut to the stops (no loading in between) and converted with ffmpeg. Every request is recorded and
+anything not to `localhost` is blocked: if one is tried, the script stops and writes nothing.
+
+The captions and the two cards are drawn into the page by an overlay the script injects while recording; the demo build
+is unchanged. The first card says "Trial Run: a learner's course for future dog and cat owners" and "Demo with sample
+data. Draft content, not yet reviewed by a vet."; the last card the same notice and "Prototype, December 2026". The
+demo banner stays at the top of every stop. The caption wording is in `scripts/demo/video-captions.json` (English,
+with German and Welsh **drafts** for a native speaker): one short line per stop, saying only what is on screen, with
+no figures beyond the ones shown (20 questions, 16 weeks, the date). The numbers on screen are the demo's sample data.
+
+What each part shows (English captions):
+
+| Seconds | Shows | Caption |
+|---|---|---|
+| 4.5 | title card | Trial Run: a learner's course for future dog and cat owners |
+| 4.5 | the course choice (first run) | Pick a course: a puppy, an adult rescue dog or a kitten. |
+| 7.5 | the realistic puppy game, mid-day: the puppy shows it needs the toilet, is taken outside, "Yes!" | The puppy game: read the puppy's signals and act. |
+| 6.5 | a decision card (the first vet visit, on the sample day) answered, with the reason | Decision cards: choose what to do, then see why. |
+| 6 | lesson 1, card 1, then card 2 | Lessons come as short cards, one idea at a time. |
+| 5.5 | the theory test, a question answered | The theory test: 20 questions, marked at the end. |
+| 5.5 | the certificate (prepared buyer record) | Pass the tests and the trial for a buyer record. |
+| 5 | the trial set-up's household panel | Share the trial: everyone sees the same puppy. |
+| 5 | the companion ("My puppy has arrived"), scrolling to its set-up form | Once the puppy is home: a plan up to 16 weeks old. |
+| 5.5 | sample meet-ups near Sampleton | Local meet-ups to join (sample listings). |
+| 5 | expert Q&A with sample questions | Ask an expert: questions and answers (samples). |
+| 5.5 | partner portal, Example Rescue, cohort | For rescues: how their adopters are getting on. |
+| 5 | partner portal, Example Borough Council, area dashboard | For councils: an area dashboard, small groups hidden. |
+| 5.5 | admin console, Insights | For the team: counts only from people who agreed. |
+| 4.5 | end card | Prototype, December 2026 (and the draft notice) |
+
+Before sending it: watch it through. The content in it is draft and not yet reviewed by a vet, which the cards and the
+banner say; do not cut them off. To change a caption, edit `video-captions.json` (all three languages) and run it again;
+`tests/demo-video.test.mjs` (`node --test`, in CI) checks the captions in the three languages match, are one line each,
+carry no figure that is not on screen, and that the plan and the script's options are as described here. To change
+what a stop does or how long it stays, edit `SEGMENTS` in `scripts/demo-video.mjs`.
+
 ## Publish it (off)
 
 GitHub Pages can publish the demo at `/demo/` of the site (for example

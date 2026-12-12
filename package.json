@@ -31,7 +31,8 @@
     "podcast:feed": "node scripts/podcast-feed.mjs",
     "podcast:check": "node scripts/podcast-feed.mjs --check",
     "demo": "node scripts/demo.mjs",
-    "demo:zip": "node scripts/demo.mjs --zip"
+    "demo:zip": "node scripts/demo.mjs --zip",
+    "demo:video": "node scripts/demo-video.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

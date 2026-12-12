@@ -193,6 +193,8 @@ jobs:
         run: node tests/me-groups.js
       - name: The demo build (npm run demo - every flag on, sample data, no real services; www/ unchanged and loading no demo code; strict policy, noindex, the banner in en, de and cy on every page; the presenter's tour at 390 and 1280 px and in German - no request leaves the origin, no console errors, axe; reset; publishing off by default; the zip and its server)
         run: node tests/demo.js
+      - name: The demo walkthrough video, without recording (captions in en, de and cy matching, one line each, no figure not on screen; the 12 tour stops, 60 to 100 s; the script's options; the recording itself is run by hand, docs/demo.md)
+        run: node --test tests/demo-video.test.mjs
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)
