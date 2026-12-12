@@ -81,7 +81,8 @@ export async function fetchListings(letters) {
 }
 function load() {
   const key = areaLetters(S.local.area);
-  if (DIR.key === key && DIR.list !== undefined && !DIR.err) return;
+  /* Once per area letters: a failed call waits for Try again rather than being repeated on every screen draw. */
+  if (DIR.key === key && DIR.list !== undefined) return;
   DIR.key = key; DIR.list = null; DIR.err = false;
   fetchListings(key).then((list) => {
     if (DIR.key !== key) return;
