@@ -137,6 +137,7 @@ export function markDayStart() {
   st.dayLearn = snapshotLearning(SIM);
   st.dayCost = { playerMinutes: s.playerMinutes || 0, sleepLost: s.playerSleepLostMinutes || 0 };
   st.dayStart = SIM.serialize();
+  st.planFromT = null;
 }
 export const dayEndT = () => (S.sim ? S.sim.dayStartT + 1440 : 0);
 /* "End the day now": the rest of the day runs on the player's routine plan (the one the skips use), minute by
@@ -144,6 +145,7 @@ export const dayEndT = () => (S.sim ? S.sim.dayStartT + 1440 : 0);
 export function finishDayWithPlan() {
   if (!SIM) return 0;
   const left = dayEndT() - SIM.s.t;
+  if (left > 0) S.sim.planFromT = SIM.s.t;   /* the replay (features/replay) marks where the plan took over */
   if (left > 0) runPolicy(SIM, planPolicy(Object.assign({}, DEFAULT_PLAN, S.sim.plan)), left);
   persist(true);
   return Math.max(0, left);
