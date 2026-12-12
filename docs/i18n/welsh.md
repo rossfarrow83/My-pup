@@ -189,3 +189,26 @@ checks the mutated forms. English output is unchanged.
   `trial.view.at_speed_one_puppy_hour` (the speed label goes through `midSentence`); `trial.live-view.missed`,
   `missed_today`, `now_3` + `until`; in the kitten course `cats.cert.trial_line` + `live_days` and
   `cats.cert.message` + `msg_live` / `msg_quick`.
+
+## The adult rescue dog course (`rescue` flag)
+
+All of `rescue-*.json` (13 files) and `strings-rescue.json` are in Welsh, and all of it is draft for the native
+speaker (`docs/rescue-track.md`).
+
+**Terms:**
+- "canolfan achub" for a rescue
+- "mabwysiadu" for adopting
+- "ffi fabwysiadu" for the adoption fee and "contract mabwysiadu" for the contract (or should it be "cytundeb mabwysiadu"? to check)
+- "gwiriad cartref" for a home check
+- "setlo" for settling in
+- "datgywasgu" for decompression, with the rule of thumb given in full the first time
+- "ymddygiadwr" for a behaviourist (ymddygiadwr cymwys)
+
+**The course name** is "Mabwysiadu ci achub sy’n oedolyn", and the course choice is "Ci achub sy’n oedolyn".
+
+**Rewording in code:** shared screens turn "ci bach" into "ci", keeping the mutation the sentence already has ("ci",
+"gi", "nghi"; "cŵn"). Where that reads badly, `rescue.over.<key>` holds Welsh of its own. For example, the age line
+uses "oedolyn" so that it reads after "yn" ("Mae Rex yn oedolyn").
+
+**To check:** whether "datgywasgu" is understood, or whether a phrase such as "cyfnod setlo" is better.
+

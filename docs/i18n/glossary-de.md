@@ -205,6 +205,24 @@ These were English at first and are now German, all `draft` for the native speak
   `strings-sim.json`, „Moment“ for a moment of the day, the tips as „… beim nächsten Mal …“, and Pos1 and Ende for the
   Home and End keys, as printed on German keyboards. [confirm] Draft like everything else.
 
+- **The adult rescue dog course** (`rescue-*.json`, 13 files, and `strings-rescue.json`, behind the `rescue`
+  flag; `docs/rescue-track.md`). All draft:
+  - The course name is „Einen erwachsenen Hund aus dem Tierschutz adoptieren“ (certificate, under „Kurs“), and the
+    course choice is „Ein erwachsener Hund aus dem Tierschutz“.
+  - „Tierschutzorganisation“ is used for a rescue, and „Tierheim“ only for a shelter building. „Pflegestelle“ is a
+    foster home.
+  - „Schutzgebühr“ is the adoption fee, „Schutzvertrag“ the adoption contract, and „Vorkontrolle“ the home check.
+  - „Dekompression“ is used for the settling-in period, with „3-3-3-Faustregel“ for the rule of thumb, as German
+    rescues say it.
+  - „Verhaltensfachkraft“ is a qualified behaviourist, with „Verhaltensberatung“ for the help. UK bodies (ADCH,
+    ABTC, APBC) keep their English names, labelled as British.
+  - The trial's event costs use €, copied from the German `trial-events.json`.
+  - Shared screens are reworded in code. „Welpe“ becomes „Hund“ in every case („des Hundes“, „dem Hund“,
+    „Hundefutter“). Where that reads badly, `rescue.over.<key>` holds German of its own: the age line says „ein
+    erwachsener Hund“.
+  - [confirm] whether German rescues' practice (Schutzvertrag terms, Vorkontrolle and Nachkontrolle) needs a
+    German-law note. The law content stays UK.
+
 ## Left in English
 
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
