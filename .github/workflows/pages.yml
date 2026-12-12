@@ -20,11 +20,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main                    # the live site is always main, whichever branch was pushed
           persist-credentials: false   # no step pushes; keep the token out of .git/config
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       # With launchMode on in www/config.js, stops the deploy while any content that blocks launch is not approved
@@ -32,10 +32,10 @@ jobs:
       - name: Content review gate
         run: node scripts/content-review.mjs check
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: The staging branch, if there is one
         id: staging
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         continue-on-error: true        # no staging branch: staging shows main
         with:
           ref: staging
@@ -58,16 +58,27 @@ jobs:
             SRC=www; LABEL="main $(git rev-parse --short HEAD)"
           fi
           node scripts/stage.mjs --from "$SRC" --out _site/staging --overlay deploy/staging.json --label "$LABEL"
-      - uses: actions/upload-pages-artifact@v4
+      # What actions/upload-pages-artifact v4.0.0 does (the same tar, then the same upload), plus .well-known/:
+      # that action leaves out every hidden file and folder, and www/.well-known/security.txt must be published
+      # (RFC 9116; docs/security-review.md). Nothing else hidden is added.
+      - name: Pack the site for GitHub Pages (with .well-known/)
+        run: |
+          tar --dereference --hard-dereference --directory _site -cvf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git --exclude=.github --exclude=".[^/]*" .
+          if [ -d _site/.well-known ]; then tar --dereference --hard-dereference --directory _site -rvf "$RUNNER_TEMP/artifact.tar" ./.well-known; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       # GitHub sometimes answers "Fetching artifact metadata failed" just after the upload; wait and try again.
       - id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
       - name: Wait before trying the deploy again
         if: steps.deployment.outcome == 'failure'
         run: sleep 45
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
