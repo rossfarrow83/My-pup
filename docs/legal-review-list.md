@@ -151,6 +151,41 @@ Three short, optional check-ins, 1, 6 and 12 months after your puppy comes home,
 | OC09 | The privacy notice (`www/privacy.html`) does not mention check-ins yet. Add a section (what, why, basis, who sees totals, partners, retention, withdrawal) before the flag is switched on. |
 | OC10 | Claims. Reports from these answers describe people who chose to answer (`docs/outcomes.md`): any public or investor statement built on them must not claim the course caused an outcome. Should the wording ("show charities, partners and funders what difference it makes") be softened? |
 
+## Security pages (`www/security.html`, `www/security-policy.html`, `www/.well-known/security.txt`)
+
+A page for reporting security problems and a vulnerability disclosure policy, for the pen test and launch
+(`docs/pentest-prep.md`, `docs/security-review.md`). The policy page carries the "Draft — to be reviewed by a solicitor
+before launch" banner; its `LEGAL Snn` notes are listed here (`tests/security-smoke.js` checks). The security contact
+address (`security@trialrun.example`) is a placeholder on both pages and in `security.txt` until the owner sets up a
+monitored inbox.
+
+**The safe harbour, as drafted** (`security-policy.html`, "Our promise to you"):
+
+> If you make a good-faith effort to follow this policy:
+> - we will treat your research as authorised by us, and we will not take legal action against you or report you to the police for it;
+> - if someone else takes legal action against you for research you did under this policy, we will make it known that you acted with our permission;
+> - we will work with you to understand and fix the problem, and keep you informed.
+>
+> This promise covers only Trial Run's own systems. We cannot give permission for the companies listed above, and this policy cannot change the law. If you are not sure whether something is allowed, ask us first.
+
+**The rules for testers** (summarised): only your own accounts; stop and report on reaching anyone else's data and
+do not keep it; a few requests a second at most, no automated sign-ups, emails or invitations, only email addresses you
+own; few AI questions; no payment fraud; no harm, extortion or going further than needed; follow the law. **Out of
+scope:** the providers (Supabase, Cloudflare, GitHub, Stripe, Apple, Google, RevenueCat, Anthropic, the email provider,
+PostHog, Sentry), other people's data, denial of service, social engineering, physical attacks, scanner output without
+harm, and the headers GitHub Pages cannot set. **Disclosure:** 90 days or until fixed, whichever is sooner, agreed with
+the reporter. **No rewards**; thanks by name on request. **Response targets:** acknowledge in 3 working days, assessment
+in 10, updates every 2 weeks, serious fixes in 30 days, others in 90.
+
+| No. | Question for the lawyer |
+|---|---|
+| S01 | Scope: which systems Trial Run can authorise testing of. We cannot authorise testing of providers' systems; is naming them as out of scope enough, and does the scope need the legal entity's name (not formed yet, T01)? |
+| S02 | Whether to say more about the legal limits on testing (Computer Misuse Act 1990; the German StGB §§ 202a-202c, Austrian StGB § 118a, Swiss StGB Art. 143bis for the pilots), and about age (should under-18s be told not to test, or to involve a parent?). |
+| S03 | The safe harbour above: can a published policy authorise access for the purposes of the Computer Misuse Act 1990 s.1 and s.3, is the wording enforceable and appropriate (also for testers abroad), and should we promise not to report a good-faith tester to the police? Does it need carve-outs (for example data protection duties, or a court order)? |
+| S04 | The response targets are meant as a statement of intent, not a contractual promise. Does the wording create obligations, and what if they are missed? |
+| S05 | A reported weakness that exposed personal data can trigger breach duties (UK GDPR Art. 33 and 34). Is the sentence on the policy page right? Should the policy say how a tester's own report and contact details are kept (privacy notice section)? |
+| S06 | `security.txt` and both pages name a placeholder address; the real one must be a monitored role address (not a person's), on the company's domain. Is anything else needed for the contact (for example a PGP key, or a postal address)? |
+
 ## Retention gaps
 
 What the code deletes automatically, and where nothing is set. "Job" says what runs the deletion.

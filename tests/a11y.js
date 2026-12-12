@@ -316,7 +316,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   }
 
   /* ---------- 5. Public pages ---------- */
-  if (want('5')) for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters']) {
+  if (want('5')) for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters', 'security', 'security-policy']) {
     const p = await mk({ save: null, hash: page + '.html' });
     await step(p, page + '.html', async () => {});
     if (page === 'verify') await step(p, 'verify.html?code', () => p.goto(URL + 'verify.html?code=ABCD1234'));
@@ -573,7 +573,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     const opts = await p.locator('#me-locale option').evaluateAll((os) => os.map((o) => o.lang + ':' + o.value));
     if (!opts.length || opts.some((x) => x.split(':')[0] !== x.split(':')[1])) issue('3.1.2', 'language names in the menu are not marked with their language: ' + opts.join(' '), 'me');
     await p.context().close();
-    for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters', 'admin/', 'partners/']) {
+    for (const page of ['join', 'privacy', 'terms', 'verify', 'support', 'delete-account', 'email-preferences', 'back', 'supporters', 'security', 'security-policy', 'admin/', 'partners/']) {
       const q = await mk({ save: null, clock: false, hash: page.endsWith('/') ? page : page + '.html' });
       const r = await q.evaluate(() => ({ h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main, [role=main]').length, lang: document.documentElement.lang, help: [...document.querySelectorAll('footer a')].map((a) => a.getAttribute('href')) }));
       if (r.h1 !== 1) issue('1.3.1', `${r.h1} h1 headings`, page);

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="How to tell Trial Run privately about a security or privacy weakness, what to include, and how quickly we respond.">
+<title>Report a security problem – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<!--
+  Security reporting page (docs/security-review.md, "Reporting security problems"). The contact address is a
+  placeholder until the owner sets up a monitored security inbox: change it here, in security-policy.html and in
+  .well-known/security.txt together (tests/security-smoke.js checks they agree). Response targets are the same as in
+  security-policy.html and docs/pentest-prep.md.
+-->
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Security</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Report a security problem</h1>
+    <p class="lede">If you think you have found a weakness in Trial Run that could expose someone’s information or let someone do something they should not, please tell us privately. Thank you for helping keep people safe.</p>
+
+    <section class="card" aria-labelledby="how-h">
+      <h2 id="how-h">How to tell us</h2>
+      <p>Email <a class="security-email" href="mailto:security@trialrun.example">security@trialrun.example</a> <span class="ph">[Placeholder: the real security address is set before launch]</span></p>
+      <p>Please write “Security” at the start of the subject line. If someone’s personal information is exposed right now, write “Urgent security” instead, and we will look at it first.</p>
+      <p class="small">This covers the website, the iPhone and Android apps, and the services behind them. Before you test anything, read our <a href="security-policy.html">disclosure policy</a>: it says what is in scope and what not to do.</p>
+    </section>
+
+    <section class="card" aria-labelledby="what-h">
+      <h2 id="what-h">What to include</h2>
+      <ul>
+        <li>What you found, and where (the page, screen or web address).</li>
+        <li>The steps to make it happen again, and what someone could do with it.</li>
+        <li>When you found it, and whether you have told anyone else.</li>
+        <li>How to reach you, if you would like a reply or to be thanked by name.</li>
+      </ul>
+      <p>Please do not send us anyone else’s personal information. If you saw some by accident, tell us what kind it was, and delete your copy.</p>
+    </section>
+
+    <section class="card" aria-labelledby="next-h">
+      <h2 id="next-h">What happens next</h2>
+      <ul>
+        <li>We reply to say we have your report <b>within 3 working days</b>.</li>
+        <li>We tell you what we think of it, and what we plan to do, <b>within 10 working days</b>.</li>
+        <li>We keep you updated at least every 2 weeks until it is fixed.</li>
+        <li>We aim to fix the most serious problems <b>within 30 days</b>, and others within 90 days.</li>
+      </ul>
+      <p>Once it is fixed we will tell you, and, if you want, thank you by name. We cannot pay rewards at the moment.</p>
+    </section>
+
+    <section class="card" aria-labelledby="else-h">
+      <h2 id="else-h">Not a security problem?</h2>
+      <p>For help with the app, or to report a person or a meet-up, go to <a href="support.html">Support and reporting</a>. For how we use your information, read the <a href="privacy.html">privacy notice</a>.</p>
+      <p class="small">Machine-readable contact details: <a href=".well-known/security.txt">security.txt</a>.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support and reporting</a>
+      <a href="security-policy.html">Disclosure policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

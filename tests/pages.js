@@ -19,7 +19,7 @@ const EMPTY = { supabaseUrl: '', supabaseAnonKey: '', askUrl: '', turnstileSiteK
 const FAKE = { ...EMPTY, supabaseUrl: SB, supabaseAnonKey: KEY, siteUrl: 'https://example.org/' };
 const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html'];
+const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html', 'security.html', 'security-policy.html'];
 // The email Worker's /forms/waitlist in the tests (config.js waitlistUrl). Stubbed with stubs.worker.
 const WL = 'https://email.example.workers.dev/forms/waitlist';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, authorization, content-type, prefer', 'access-control-allow-methods': 'POST, OPTIONS' };
@@ -110,7 +110,7 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
           await noOverflow(p, page);
           assert.deepStrictEqual(log.errors, [], 'errors: ' + log.errors.join(' | '));
           assert.deepStrictEqual(log.external, [], 'unexpected off-site requests: ' + log.external.join(' | '));
-          if (page === 'privacy.html' || page === 'terms.html') assert.match(await p.textContent('.draft'), /Draft — to be reviewed by a solicitor before launch/);
+          if (page === 'privacy.html' || page === 'terms.html' || page === 'security-policy.html') assert.match(await p.textContent('.draft'), /Draft — to be reviewed by a solicitor before launch/);
           await ctx.close();
         });
       }
@@ -729,6 +729,36 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
       await ctx.close();
     });
   }
+
+  // 8. Reporting security problems (docs/security-review.md): security.html, the disclosure policy and security.txt.
+  await test('security pages: linked from privacy, terms and support; one contact address everywhere; security.txt is valid', async () => {
+    const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const f of ['privacy.html', 'terms.html', 'support.html']) assert.match(read(f), /<footer class="foot">[\s\S]*href="security\.html"[\s\S]*<\/footer>/, f + ' links to security.html in its footer');
+    const { p, ctx, log } = await open(EMPTY);
+    await p.goto(BASE + 'security.html');
+    const r = await p.evaluate(() => ({
+      h1: document.querySelector('h1').textContent, mail: [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href')),
+      ph: [...document.querySelectorAll('.ph')].map((e) => e.textContent), policy: !!document.querySelector('main a[href="security-policy.html"]'), txt: !!document.querySelector('a[href=".well-known/security.txt"]')
+    }));
+    assert.match(r.h1, /Report a security problem/);
+    assert.strictEqual(new Set(r.mail).size, 1, 'one security address: ' + r.mail.join(', '));
+    assert.ok(r.ph.some((t) => /Placeholder/.test(t)), 'the address is marked as a placeholder until the owner sets it');
+    assert.ok(r.policy && r.txt, 'links to the policy and to security.txt');
+    const got = await p.evaluate(() => fetch('.well-known/security.txt').then(async (res) => ({ status: res.status, text: await res.text() })));
+    assert.strictEqual(got.status, 200);
+    const txt = got.text;
+    const field = (k) => (new RegExp('^' + k + ': (.+)$', 'm').exec(txt) || [])[1];
+    assert.strictEqual(field('Contact'), r.mail[0], 'security.txt Contact is the address on security.html');
+    assert.match(field('Policy'), /^https:\/\/.+\/security-policy\.html$/);
+    assert.match(field('Canonical'), /^https:\/\/.+\/\.well-known\/security\.txt$/);
+    assert.match(field('Preferred-Languages'), /\ben\b/);
+    assert.ok(/TODO\(owner\)/.test(txt), 'the placeholder is marked TODO(owner) for the owner');
+    await p.goto(BASE + 'security-policy.html');
+    const q = await p.evaluate(() => ({ back: !!document.querySelector('main a[href="security.html"]'), harbour: !!document.getElementById('harbour'), scope: !!document.getElementById('scope') }));
+    assert.ok(q.back && q.harbour && q.scope, 'the policy has its scope and safe harbour, and links back to the report page');
+    assert.deepStrictEqual(log.errors, [], 'errors: ' + log.errors.join(' | '));
+    await ctx.close();
+  });
 
   await browser.close();
   server.close();

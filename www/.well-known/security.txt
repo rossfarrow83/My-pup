@@ -1,0 +1,16 @@
+# Trial Run security contact (RFC 9116). See docs/security-review.md, "Reporting security problems".
+#
+# TODO(owner): before launch, replace the Contact address with the real, monitored security inbox, and change it in
+# www/security.html at the same time (tests/security-smoke.js checks they agree). security@trialrun.example is a
+# placeholder and does not receive mail.
+# TODO(owner): Expires must stay in the future and less than a year ahead: renew it at least every 6 months
+# (tests/security-smoke.js fails once it has passed, and warns 30 days before).
+#
+# Where this file must live: RFC 9116 asks for https://<host>/.well-known/security.txt at the root of the host.
+# GitHub Pages serves this repository under /My-pup/, so this copy is at /My-pup/.well-known/security.txt until the
+# site has a custom domain (or the same file is added to the rossfarrow83.github.io site). pages.yml publishes it.
+Contact: mailto:security@trialrun.example
+Expires: 2027-06-12T00:00:00.000Z
+Preferred-Languages: en
+Policy: https://rossfarrow83.github.io/My-pup/security-policy.html
+Canonical: https://rossfarrow83.github.io/My-pup/.well-known/security.txt

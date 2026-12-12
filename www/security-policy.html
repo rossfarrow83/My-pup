@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Trial Run's vulnerability disclosure policy: what you may test, what not to do, how we respond, and our promise not to take action against good-faith research.">
+<title>Vulnerability disclosure policy (draft) – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<!--
+  DRAFT FOR LEGAL REVIEW. Not legal advice.
+  Points a lawyer must check are marked "LEGAL Snn: ..." and listed in docs/legal-review-list.md ("Security pages")
+  under the same number; tests/security-smoke.js fails if one is not listed there. Text in <span class="ph">[...]</span>
+  is a placeholder. The scope follows docs/pentest-prep.md; keep the two in step.
+-->
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap wide">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Disclosure policy</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="draft" role="note">Draft — to be reviewed by a solicitor before launch
+      <span>This policy is a working draft. It is not yet final and may change before Trial Run opens. Text highlighted <span class="ph">like this</span> is a placeholder still to be filled in.</span>
+    </div>
+
+    <article class="card prose" aria-labelledby="h1">
+      <h1 id="h1">Vulnerability disclosure policy</h1>
+      <p class="small">Draft of 12 December 2026</p>
+      <p>We want Trial Run to be safe for the people who use it. If you look for security weaknesses in good faith and follow this policy, we welcome your help and will work with you. To report something, see <a href="security.html">Report a security problem</a>.</p>
+
+      <nav aria-label="On this page">
+        <ol class="toc">
+          <li><a href="#scope">What you may test</a></li>
+          <li><a href="#out">What is out of scope</a></li>
+          <li><a href="#rules">How to test safely</a></li>
+          <li><a href="#harbour">Our promise to you</a></li>
+          <li><a href="#respond">How we respond</a></li>
+          <li><a href="#disclose">Telling others</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="scope">What you may test</h2>
+      <!-- LEGAL S01: Scope. Confirm the list of systems we can authorise testing of. We cannot authorise testing of services we do not own (Supabase, Cloudflare, GitHub, Stripe and the others below): is naming them as out of scope enough? -->
+      <ul>
+        <li>The Trial Run website at <span class="code">rossfarrow83.github.io/My-pup/</span> and every page under it. <span class="ph">[Owner: add the custom domain once there is one]</span></li>
+        <li>The Trial Run apps for iPhone and Android, once they are published.</li>
+        <li>Trial Run’s own web services that the app talks to (accounts and saved progress, the AI helper, payments, emails, reminders and error reports), using <b>only accounts you created yourself</b>.</li>
+      </ul>
+
+      <h2 id="out">What is out of scope</h2>
+      <ul>
+        <li>The companies we use: Supabase, Cloudflare, GitHub, Stripe, Apple, Google, RevenueCat, Anthropic, our email provider, PostHog and Sentry. Please report problems in their systems to them.</li>
+        <li>Other people’s accounts, households, partner organisations or data.</li>
+        <li>Denial of service, load testing, or anything that slows the service down for others.</li>
+        <li>Social engineering (for example phishing) of our team, partners or users, and physical attacks.</li>
+        <li>Reports from automated scanners with no example of real harm, and missing settings we already know about and cannot change: GitHub Pages does not let us set response headers such as <span class="code">frame-ancestors</span>, so our pages set their security policy in the page itself.</li>
+      </ul>
+
+      <h2 id="rules">How to test safely</h2>
+      <p>Please:</p>
+      <ul>
+        <li>Use only accounts and households you created. Stop as soon as you can see, change or delete someone else’s information, and tell us. Do not keep, share or use it.</li>
+        <li>Keep it gentle: no more than a few requests a second, and no automated sign-ups, emails or invitations. Sign-up, invitation and waitlist forms send real emails: use only addresses you own.</li>
+        <li>Ask the AI helper only a few questions: each one costs us money.</li>
+        <li>Do not try to buy anything with cards that are not yours, or to get paid passes without paying beyond showing it can be done once.</li>
+        <li>Do not use what you find to harm anyone, demand payment, or get further into our systems than you need to show the problem.</li>
+        <li>Follow the law where you are. <!-- LEGAL S02: Whether to say more about legal limits on testing (Computer Misuse Act 1990 and equivalents in Germany, Austria and Switzerland) and age (should under-18s be told to involve a parent?). --></li>
+      </ul>
+
+      <h2 id="harbour">Our promise to you</h2>
+      <!-- LEGAL S03: Safe harbour wording. Draft only. Can Trial Run authorise access for the purposes of the Computer Misuse Act 1990 s.1 and s.3 through a published policy like this, and is the wording below enforceable and appropriate (including for testers outside the UK)? Is "we will not report you to the police" a promise we can and should make? -->
+      <p>If you make a good-faith effort to follow this policy:</p>
+      <ul>
+        <li>we will treat your research as authorised by us, and we will not take legal action against you or report you to the police for it;</li>
+        <li>if someone else takes legal action against you for research you did under this policy, we will make it known that you acted with our permission;</li>
+        <li>we will work with you to understand and fix the problem, and keep you informed.</li>
+      </ul>
+      <p>This promise covers only Trial Run’s own systems. We cannot give permission for the companies listed above, and this policy cannot change the law. If you are not sure whether something is allowed, ask us first. <span class="ph">[Owner and lawyer: confirm this wording before the page is linked from the app]</span></p>
+
+      <h2 id="respond">How we respond</h2>
+      <!-- LEGAL S04: Response targets are a statement of intent, not a contractual promise. Confirm the wording does not create obligations. -->
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">We aim to</th></tr></thead>
+          <tbody>
+            <tr><td>Tell you we have your report</td><td>Within 3 working days</td></tr>
+            <tr><td>Tell you what we think and what we will do</td><td>Within 10 working days</td></tr>
+            <tr><td>Update you</td><td>At least every 2 weeks</td></tr>
+            <tr><td>Fix a serious problem (someone’s data exposed, accounts taken over, payments)</td><td>Within 30 days</td></tr>
+            <tr><td>Fix other problems</td><td>Within 90 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If a problem has exposed someone’s personal information, we will also do what data protection law requires, which can include telling the Information Commissioner’s Office and the people affected. <!-- LEGAL S05: Personal data breach duties (UK GDPR Art. 33 and 34) triggered by a reported vulnerability: is the sentence right, and should the policy say anything about how a tester's own report data is kept? --></p>
+
+      <h2 id="disclose">Telling others</h2>
+      <p>Please give us a chance to fix the problem before you tell anyone else. We ask for <b>90 days</b> from your report, or until we have fixed it, whichever is sooner; we will agree a date with you, and we will not ask you to stay quiet for ever. When it is fixed, you are welcome to write about it, without anyone’s personal information.</p>
+      <p>We do not pay rewards at the moment. If you want, we will thank you by name once the problem is fixed.</p>
+      <p class="small">We may change this policy. The date at the top shows when it last changed. <span class="ph">[Owner: the security contact address on Report a security problem and in security.txt is a placeholder until the security inbox is live]</span></p>
+    </article>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support and reporting</a>
+      <a href="security.html">Report a security problem</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
