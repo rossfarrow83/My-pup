@@ -17,7 +17,7 @@
    With the flag off this module is not fetched: no card, no #ref= route, nothing stored or sent. */
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { t } from "../../core/i18n.js";
+import { plainJson, plainText, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerBadge, registerLinkRoute, registerMeCard, registerView } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { baseUrl } from "../../core/site.js";
@@ -71,7 +71,7 @@ export async function rpc(name, args) {
   let res;
   try {
     res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: b.key, Authorization: "Bearer " + tk.token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: b.key, Authorization: "Bearer " + tk.token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null;
   try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
@@ -130,12 +130,12 @@ registerAction("rfreload", () => { RF.link = null; render(); });
 registerAction("rfcopy", () => {
   const url = RF.link && RF.link.code ? inviteUrl(RF.link.code) : "", st = $("#rf-copy-msg");
   const said = (m) => { RF.status = m; if (st) st.textContent = m; };
-  try { navigator.clipboard.writeText(url).then(() => said(t("referrals.copied")), () => said(t("referrals.copy_by_hand"))); } catch (e) { said(t("referrals.copy_by_hand")); }
+  try { navigator.clipboard.writeText(plainText(url)).then(() => said(t("referrals.copied")), () => said(t("referrals.copy_by_hand"))); } catch (e) { said(t("referrals.copy_by_hand")); }
   const el = $("#rf-url"); if (el) el.select();
 });
 registerAction("rfshare", async () => {
   if (!RF.link || !RF.link.code || !navigator.share) return;
-  try { await navigator.share({ title: t("referrals.share_title"), text: t("referrals.share_text"), url: inviteUrl(RF.link.code) }); } catch (e) { /* closed the share sheet */ }
+  try { await navigator.share({ title: plainText(t("referrals.share_title")), text: plainText(t("referrals.share_text")), url: inviteUrl(RF.link.code) }); } catch (e) { /* closed the share sheet */ }
 });
 
 /* The thank-you badge: once a friend you invited has done the qualifying step, while the reward is the badge. */

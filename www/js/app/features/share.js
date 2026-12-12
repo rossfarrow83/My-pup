@@ -1,6 +1,6 @@
 /* Share your progress: a picture of the puppy, the road and the plate. */
 import { BRAND } from "../core/brand.js";
-import { t } from "../core/i18n.js";
+import { plainText, t } from "../core/i18n.js";
 import { platePath } from "../core/mark.js";
 import { onChange, onInput, registerAction, registerMeCard } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -74,12 +74,12 @@ export async function makeShare() {
   const st = (m) => { const n = $("#share-st"); if (n) n.textContent = m; };
   const go = $("#share-go");
   if (go) go.addEventListener("click", async () => {
-    try { await navigator.share({ files: [file], text: shareText(withName).replace(/\u2060/g, ""), url: HOSTED }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
+    try { await navigator.share({ files: [file], text: plainText(shareText(withName)), url: HOSTED }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
     catch (e) { st(e && e.name === "AbortError" ? t("share.not_shared") : t("share.sharing_did_not_work_here")); }
   });
   const dl = $("#share-dl"); if (dl) dl.addEventListener("click", () => track("share_card", { method: "download", stops: stopsDone(), name: withName }));
   const cp = $("#share-copy"); if (cp) cp.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(HOSTED); st(t("share.link_copied", { HOSTED })); } catch (e) { st(t("share.copy_this_link", { HOSTED })); }
+    try { await navigator.clipboard.writeText(plainText(HOSTED)); st(t("share.link_copied", { HOSTED })); } catch (e) { st(t("share.copy_this_link", { HOSTED })); }
     track("share_card", { method: "link", stops: stopsDone(), name: withName });
   });
 }

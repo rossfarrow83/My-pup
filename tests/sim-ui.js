@@ -317,39 +317,60 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         return null;
       });
       check(!!spot, 'the scene has open floor to lure on');
+      /* The rep runs on page timers (the sit comes 900 ms after the lure, then holds, then the rep runs out as missed).
+         Waiting a real 950 ms let a busy machine spend seconds around that wait, so the rep had run out and Space
+         found nothing to mark. Page time is held still from the lure to the mark and moved on by exactly 950 ms. */
+      await freeze(p);
       await p.mouse.move(spot.x, spot.y); await p.mouse.down();
-      for (let i = 1; i <= 12; i++) { await p.mouse.move(spot.x, spot.y - i * 4); await p.waitForTimeout(40); }
+      for (let i = 1; i <= 12; i++) { await p.mouse.move(spot.x, spot.y - i * 4); await wait(p, 40); }
       await p.mouse.up();
       const phase = await p.evaluate(() => TR.simui && TR.simui.P && TR.simui.P.training ? TR.simui.P.training.phase : null);
       if (phase === 'wait') console.log('lure drag not taken:', await p.locator('#sim-train-fb').innerText());
-      await p.waitForTimeout(950);
+      await wait(p, 950);
       /* Space marks only when focus is not on another button (a focused button gets the key, as on any page). */
       await p.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
-      await p.keyboard.press('Space'); await p.waitForTimeout(150);
+      await p.keyboard.press('Space');
+      await thaw(p);
       const fb = await p.locator('#sim-train-fb').innerText();
       check(/Spot on|early|late|Missed/.test(fb), 'a lure drag then Space gives timing feedback', fb);
       await shot(p, '13-training');
       await p.click('[data-sim-act="trainDone"]'); await p.waitForTimeout(200);
       check(await p.locator('#sim-train').count() === 0, 'finishing training closes the card');
     } else check(true, 'puppy asleep: lure drag skipped this seed');
-    /* Flick the ball. */
+    /* Flick the ball. The ball lies in the kitchen, living room and hall; the view may have followed the puppy to the
+       garden, where this step used to be skipped without a word (9 runs in 12). Look at the living room first. */
     const ball = p.locator('[data-sim-obj="ball"]');
+    if (!(await ball.count()) && (await p.locator('[data-sim-room="living"]').count())) {
+      await p.click('[data-sim-room="living"]');
+      await until(p, () => !!document.querySelector('[data-sim-obj="ball"]'), { timeout: 3000 });
+    }
+    check(await ball.count() > 0, 'the ball is in the room to flick');
     if (await ball.count()) {
-      /* A throw is a flick faster than a set speed, timed with the page's clock (the last 90 ms of the move). On a
-         busy machine each mouse event of the test can take longer than that to arrive, so the same flick read as slow
-         and failed now and then. Page time is held still for the gesture (as a quick hand's would be, all within a
-         moment), then runs again for the throw to land. */
-      const played = () => p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play'));
-      for (let tries = 0; tries < 3 && !(await played()); tries++) {
-        if (!(await ball.count())) break;
-        const bb = await box('[data-sim-obj="ball"]');
-        await freeze(p);
-        await p.mouse.move(bb.x, bb.y); await p.mouse.down();
-        for (let i = 1; i <= 4; i++) await p.mouse.move(bb.x + i * 25, bb.y - i * 6);
-        await p.mouse.up();
-        await thaw(p);
-        await until(p, () => TR.sim().s.inputs.some((r) => r.a.type === 'play'), { timeout: 2000 });
-      }
+      /* A throw is a flick faster than a set speed over its last 90 ms, timed by the events' own timestamps. The
+         flick is sent in one go inside the page, so a busy machine cannot stretch it between mouse round trips: a
+         press on a part of the ball nothing covers (the puppy can stand over it), then the hand moving 1 px per ms
+         while the page is busy, which the browser hands over as one move holding every point it merged
+         (getCoalescedEvents), then the release. Timing by when the page handled each move read that as no movement
+         at all, so a real quick flick after a stall was missed. */
+      const flick = await p.evaluate(() => {
+        const ball = document.querySelector('[data-sim-obj="ball"]'), r = ball.getBoundingClientRect();
+        let at = null;
+        for (let dy = 0.5; dy > 0.1 && !at; dy -= 0.1) for (let dx = 0.5; dx > 0.1 && !at; dx -= 0.1) for (const [x, y] of [[r.left + r.width * dx, r.top + r.height * dy], [r.right - r.width * dx, r.bottom - r.height * dy]]) {
+          const el = document.elementFromPoint(x, y); if (!at && el && el.closest('[data-sim-obj="ball"]')) at = { x, y, el };
+        }
+        const x0 = at ? at.x : r.left + r.width / 2, y0 = at ? at.y : r.top + r.height / 2;
+        const pe = (type, x, y, more) => new PointerEvent(type, Object.assign({ bubbles: true, cancelable: true, composed: true, pointerId: 7, pointerType: 'mouse', isPrimary: true, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }, more));
+        const now = () => new Event('t').timeStamp;
+        (at ? at.el : ball).dispatchEvent(pe('pointerdown', x0, y0));
+        const t0 = now(), merged = [];
+        while (now() - t0 < 120) { const t = now(); if (!merged.length || t - merged[merged.length - 1].timeStamp >= 8) { const dt = t - t0; merged.push(pe('pointermove', x0 + dt, y0 - dt / 4)); } }
+        const last = merged[merged.length - 1];
+        ball.dispatchEvent(pe('pointermove', last.clientX, last.clientY, { coalescedEvents: merged }));
+        ball.dispatchEvent(pe('pointerup', last.clientX, last.clientY));
+        return { covered: !at, moves: merged.length };
+      });
+      if (flick.covered) console.log('the ball was covered all over; the flick was sent to the ball itself');
+      await until(p, () => TR.sim().s.inputs.some((r) => r.a.type === 'play'), { timeout: 3000 });
       check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play')), 'flicking the ball starts a game');
     }
     noErrors(p, 'gestures');

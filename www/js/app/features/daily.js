@@ -1,6 +1,6 @@
 /* Today's puppy minute: one question a day, streaks that pause instead of breaking, and a calendar reminder. */
 import { BRAND } from "../core/brand.js";
-import { t } from "../core/i18n.js";
+import { plainText, t } from "../core/i18n.js";
 import { pickLearning, registerAction, registerClick, whyLink } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { HOSTED } from "../core/site.js";
@@ -45,7 +45,7 @@ export function downloadReminder() {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Prototype//EN", "BEGIN:VEVENT", "UID:trialrun-daily-" + Date.now() + "@trialrun", "DTSTAMP:" + stamp,
     "DTSTART:" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T190000", "DURATION:PT5M", "RRULE:FREQ=DAILY", "SUMMARY:" + t("daily.ics_summary"),
-    "DESCRIPTION:" + t("daily.ics_description", { HOSTED }), "URL:" + HOSTED, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + t("daily.ics_alarm"), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    "DESCRIPTION:" + t("daily.ics_description", { HOSTED }), "URL:" + HOSTED, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + t("daily.ics_alarm"), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(plainText).join("\r\n");
   const status = (m) => { const n = $("#remind-status"); if (n) n.textContent = m; };
   if (window.claude && typeof window.claude.use === "function") {
     /* Inside the Claude preview, files are offered through its downloads capability. */

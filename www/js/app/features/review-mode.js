@@ -12,7 +12,7 @@
    the placeholder is a safety net, for example for a native app build made without CI. */
 import { CONTENT, addContentFilter, addStrings } from "../core/content.js";
 import { FLAGS } from "../core/flags.js";
-import { t } from "../core/i18n.js";
+import { plainText, t } from "../core/i18n.js";
 import { onAfterRender, onBoot, onChange, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S } from "../core/state.js";
@@ -148,11 +148,11 @@ function copyText(refs) {
   return list.map((u) => [t("review.copy_item", { id: u.ref }), t("review.copy_status", { status: statusWord(u.item.status), who: u.roles.map((r) => ROLES[r]).join(", ") }), t("review.copy_text", { text: texts(u.item).join(" / ") })].join("\n")).join("\n\n") + "\n" + t("review.copy_comment") + " ";
 }
 function fallbackCopy(text) {
-  const a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+  const a = document.createElement("textarea"); a.value = plainText(text); a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
   document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { /* not allowed */ } a.remove(); return ok;
 }
 registerClick("rvCopy", (d) => {
-  const text = copyText(d.rvCopy), id = d.rvCopy.split(" ")[0];
+  const text = plainText(copyText(d.rvCopy)), id = d.rvCopy.split(" ")[0];
   reviewCopied = text;
   const done = () => toast(t("review.copied", { id }));
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { fallbackCopy(text); done(); });

@@ -11,7 +11,7 @@
    With the flag off this module registers nothing and loads nothing. */
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
-import { t } from "../core/i18n.js";
+import { plainJson, t } from "../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { $, esc, meHead } from "../core/ui.js";
@@ -26,7 +26,7 @@ const signedIn = () => !!(window.TRCloud && TRCloud.enabled && TRCloud.user());
 async function call(method, body) {
   const tok = await TRCloud.accessToken();
   if (!tok || !tok.ok) throw new Error("signed_out");
-  const res = await fetch(workerUrl() + "/me/prefs", { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok.token }, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(workerUrl() + "/me/prefs", { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok.token }, body: body ? plainJson(body) : undefined });
   const out = await res.json().catch(() => null);
   if (!res.ok || !out || typeof out.reminders !== "boolean") throw new Error((out && out.error) || "failed");
   return out;

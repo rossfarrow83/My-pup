@@ -351,6 +351,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   let sh = await p.evaluate(() => window.__shared);
   check(sh.length === 1 && sh[0].files[0][1] === 'image/png' && sh[0].files[0][2] > 20000 && !/Sam/.test(sh[0].text), 'with file sharing, the picture goes to the share sheet, with only the puppy’s name', sh);
   check((await events(p)).some((e) => e[0] === 'share_card' && e[1].method === 'share'), 'share_card is recorded');
+  check(/P-plate/.test(sh[0].text) && !/[\u2060\u00A0]/.test(sh[0].text), 'the share sheet gets "P-plate" without the word joiner the screen uses (core/i18n.js plainText)', sh[0].text);
   { const src = await p.getAttribute('#share-img', 'src'); const data = await p.evaluate(async (u) => { const bl = await (await fetch(u)).blob(); return new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(bl); }); }, src);
     fs.writeFileSync(DIR + 'road-share-card.png', Buffer.from(data.split(',')[1], 'base64')); }
   await p.click('#share-only');
@@ -470,6 +471,10 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.evaluate(() => { const f = document.getElementById('owner-name'); f.focus(); f.scrollIntoView({ block: 'end' }); });
   await p.keyboard.type('Sam');
   await p.evaluate(() => TR.toast('Stop 9 done: The test. Biscuit is now 9 weeks old.'));
+  /* The toast moves off the field in the frame after focus moves (features/a11y.js, focusin), as a person sees it. The
+     test types faster than that: headless Chrome can run the focus, the typing and this toast before its next frame,
+     with the stop's own toast still where it was put before the field had focus (1 run in 3 here). Measure after it. */
+  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const tf = await p.evaluate(() => { const t = document.getElementById('toast').getBoundingClientRect(), f = document.getElementById('owner-name').getBoundingClientRect(); return { over: t.top < f.bottom && f.top < t.bottom, focus: document.activeElement.id }; });
   check(!tf.over && tf.focus === 'owner-name', 'a toast never covers the field being typed in (and does not take focus)', tf);
   await p.context().close();

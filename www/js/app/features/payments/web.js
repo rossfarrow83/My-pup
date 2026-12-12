@@ -1,6 +1,7 @@
 /* Web purchases through the payments Worker (worker/payments): Stripe Checkout, confirming a payment, pilot and
    partner codes, and attaching passes bought before sign-in to the account. Never used in a store build.
    Every call resolves (never rejects) to an object with ok, so the paywall can always show something. */
+import { plainJson } from "../../core/i18n.js";
 import { installId, webRefs } from "./entitlements.js";
 
 export const payUrl = () => String((window.TR_CONFIG && window.TR_CONFIG.paymentsUrl) || "").replace(/\/+$/, "");
@@ -16,7 +17,7 @@ async function call(method, path, body, auth) {
   const tk = auth ? await token() : "";
   if (tk) headers.Authorization = "Bearer " + tk;
   try {
-    const res = await fetch(payUrl() + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+    const res = await fetch(payUrl() + path, { method, headers, body: body ? plainJson(body) : undefined, cache: "no-store" });
     const data = await res.json().catch(() => ({}));
     return Object.assign({ ok: res.ok }, data, { status: res.status });
   } catch (e) { return { ok: false, error: "offline" }; }

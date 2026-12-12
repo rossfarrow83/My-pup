@@ -73,6 +73,8 @@ jobs:
         run: node tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
+      - name: Text that leaves the app has no word joiner (plainText at every exit, on every content file)
+        run: node --test tests/plain-text.test.mjs
       - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo, staging copies)
         run: node --test tests/remote-flags.test.js tests/release.test.js tests/stage.test.js
       - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file), the version in Me, the staging copy under /staging/

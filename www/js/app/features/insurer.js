@@ -16,7 +16,7 @@
    and the shared-details card in Me. With the flag off this module registers nothing and loads nothing. */
 import { addStrings, onContent } from "../core/content.js";
 import { flag } from "../core/flags.js";
-import { formatDate, t } from "../core/i18n.js";
+import { formatDate, plainJson, t } from "../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S } from "../core/state.js";
@@ -153,7 +153,7 @@ async function share(d) {
     consent: { granted: true, wording: t("insurer.consent_wording", { insurer: p.name }), version: CONSENT_VERSION, fields: FIELDS.slice() } };
   let res = null, out = null;
   try {
-    res = await fetch(workerUrl() + "/lead", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, await authHeader()), body: JSON.stringify(body) });
+    res = await fetch(workerUrl() + "/lead", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, await authHeader()), body: plainJson(body) });
     out = await res.json().catch(() => null);
   } catch (e) { res = null; }
   IN.busy = false;
@@ -176,7 +176,7 @@ async function withdraw(d) {
   const msg = $("#ins-me-msg"); if (msg) msg.textContent = t("insurer.withdrawing");
   let ok = false;
   try {
-    const res = await fetch(workerUrl() + "/withdraw", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, await authHeader()), body: JSON.stringify({ lead_id: l.lead_id, token: l.token }) });
+    const res = await fetch(workerUrl() + "/withdraw", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, await authHeader()), body: plainJson({ lead_id: l.lead_id, token: l.token }) });
     const out = await res.json().catch(() => null);
     ok = res.ok && out && out.ok;
   } catch (e) { ok = false; }

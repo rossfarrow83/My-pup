@@ -14,7 +14,7 @@
 
    Nothing here is sent to analytics. With the flag off this module is not loaded, and nothing changes. */
 import { addStrings } from "../../core/content.js";
-import { t } from "../../core/i18n.js";
+import { plainJson, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, onChange, onInput, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -44,7 +44,7 @@ export async function p2Rpc(name, args) {
   let res;
   try {
     res = await fetch(url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null; try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) return { ok: false, code: data && typeof data.message === "string" ? data.message : "http_" + res.status };

@@ -19,7 +19,7 @@
 import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
-import { earlyLoaded, laterLoaded, preloadModule } from "../../core/lazy.js";
+import { earlyLoaded, laterLoaded, loadCss, preloadModule } from "../../core/lazy.js";
 import { t } from "../../core/i18n.js";
 import { VIEWS, VIEW_TABS, hookMark, onAfterRender, onBoot, registerView, runHooksSince } from "../../core/registry.js";
 import { S } from "../../core/state.js";
@@ -61,9 +61,12 @@ export function loadSim() {
   started = true;
   let mark;
   SIM_FILES.forEach(preloadModule);
+  /* Its stylesheet comes with it (index.html has its place, <meta name="lazy-css" content="sim">): nothing drawn before
+     the simulation uses it, and its screens are drawn only once it has loaded. */
+  const css = loadCss("sim");
   laterLoaded.then(() => {
     mark = hookMark();
-    return Promise.all([import("./all.js"), import("../sim/index.js")]);
+    return Promise.all([import("./all.js"), import("../sim/index.js"), css]);
   }).then(async ([m]) => {
     exposeDebug(m.MODULES);
     /* the simulation's own wording in the current language (English if it cannot be loaded) */

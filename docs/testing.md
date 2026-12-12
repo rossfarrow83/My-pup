@@ -66,11 +66,14 @@ instead of for what it checks. The rules:
    `document.querySelector('#a')?.innerText || ''`.
 3. **Click with locators** (`p.click(selector)`, `locator.click()`): Playwright waits for the element to be visible,
    stable, enabled and not covered. Use `p.mouse` only for gestures (drags, flicks, long presses).
-4. **Gestures timed by the page.** The simulation reads gesture speed and taps from page time (`performance.now()`): a
-   flick is fast over its last 90 ms, a double tap is two taps within 350 ms. Each mouse event of a test is a round trip
+4. **Gestures timed by the page.** The simulation times a double tap (two taps within 350 ms) and a lure's rep (the sit
+   900 ms after the lure) with page time (`performance.now()`, timers). Each mouse event of a test is a round trip
    to the browser, and on a busy machine those can take longer than that. Hold page time still for the gesture
-   (Playwright's clock: `pauseNow(p)` from `tests/lib/until.js`, then `p.clock.resume()`), so it is as quick as a hand.
-   Do not hold it still for a long press or a slow stroke, which need time to pass: wait for their outcome instead.
+   (Playwright's clock: `pauseNow(p)` from `tests/lib/until.js`, then `p.clock.resume()`), so it is as quick as a hand,
+   and move it on with `p.clock.runFor(ms)` rather than waiting real time. Do not hold it still for a long press or a
+   slow stroke, which need time to pass: wait for their outcome instead. A ball flick is timed by the pointer events'
+   own timestamps (and the points the browser merged, `getCoalescedEvents()`), which a held clock does not touch: send
+   the whole flick inside one `page.evaluate`, as `tests/sim-ui.js` does.
 5. **Pausing the clock.** `clock.pauseAt(t)` refuses a time already passed ("Cannot fast-forward to the past"). Use
    `pauseNow(p)`, which reads the page's time and tries again further ahead if the call arrived late.
 6. **Redraws.** When a screen redraws once at once and again when an answer arrives, wait for the answer (or hold it
@@ -88,6 +91,9 @@ Found with `node scripts/flaky-hunt.mjs -n 3 --load 2` on a 4-core machine alrea
 | `smoke`, the hour-by-hour trial played to the end (`page.click` timeout on a care button, "element was detached") | The test read the trial's state, then clicked a care button; meanwhile the clock ran on and an event card replaced the room, so the button it waited for was gone until the card was answered, which the blocked loop never did. The room's buttons are not redrawn on each tick (checked: the same elements, in the same place, across 30 ticks, also with the CPU slowed 6 times); only an event card takes them away. | A care click gives up after 4 s and the loop reads the state again (answering the card). |
 | `sim-ui`, "Cannot fast-forward to the past" | `clock.pauseAt(now + 10 ms)` arrived after page time had passed that point. | `pauseNow()` (also used by `a11y`). |
 | `sim-ui`, flicking the ball, double tap | Gesture speed and the double tap are timed with page time; each mouse event of the test was a slow round trip under load. | Page time held still for the gesture; the outcome waited for. |
+| `sim-ui`, flicking the ball (still 1 in 4, and app) | Two causes. The test pressed the ball's centre, which the puppy (drawn above it) could stand over while the room was paused, so the press went to the puppy every try. And the app timed each point by when its handler ran: after a stall the whole move arrived as one point, so a real quick flick read as speed nought. The step was also skipped without a word whenever the view had followed the puppy to the garden, where there is no ball (9 runs in 12). | The app times points by the events' own timestamps and counts merged moves (`ballGestures`, `simui/controls.js`). The test looks at the living room, presses a part of the ball nothing covers and sends the flick in one `page.evaluate`, with the moves merged into one event as after a stall (fails on the old app). |
+| `road`, "a toast never covers the field being typed in" (also on main: 1 run in 12 there, 4 in 12 here once) | The stop's own toast was showing, placed before the field had focus; it moves in the frame after focus moves (`features/a11y.js`), and headless Chrome ran the focus, the typing, the new toast (queued behind it) and the check before its next frame. | The check waits two animation frames. |
+| `sim-ui`, "a lure drag then Space gives timing feedback" ("Nothing to mark yet") | A real 950 ms wait between the lure and Space: under load the steps around it took seconds, the rep ran out as missed and Space found nothing to mark. | Page time held still from the lure to the mark and moved on by exactly 950 ms. |
 | `sim-ui`, long press, tap, menu, carry | Fixed pauses before the check. | `until()` on the outcome. |
 | `sim-ui`, frame rate with the CPU slowed 4 times | Frame times are wall-clock: other processes made the page look slow (95th percentile of script time 8 ms against a budget under 8). | Best of up to three 6-second windows, same budget. |
 | `sim-ui`, the action bar (app) | The whole bar was replaced whenever what it offers might change (often while the day runs), so a tap landing then could be lost. | The bar keeps unchanged buttons (`patchBar` in `simui/play.js`); checked when Undo appears. |
@@ -107,3 +113,7 @@ Pass rates, 3 runs each under that load:
 | kickops | 3 of 3 (failed 2 of 3 in the sweep that followed) | 3 of 3 |
 | partners2, payments, directory | 3 of 3 (their flakes were rarer: once each in CI) | 3 of 3, and 3 of 3 |
 | every other browser suite of the app job | | 3 of 3 (all-flags once: 19 minutes a run; me-groups, demo and the suites now using `until()` again after rebasing onto f3536ce) |
+
+`sim-ui` again, with `-n 12 --load 3` (a few days later): 11 of 12, the one failure being both the lure and the flick
+above; the flick step had run in only 3 of the 12 (the others had the garden in view). After the fixes, `-n 5 --load 3`:
+5 of 5, the flick and the lure checked in every run.

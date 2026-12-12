@@ -13,7 +13,7 @@
      person's session, so they are never linked to an account. Withdrawing deletes this install's rows there. */
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { LOCALE, formatDate, t } from "../../core/i18n.js";
+import { LOCALE, formatDate, plainJson, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, meHead } from "../../core/ui.js";
@@ -40,7 +40,7 @@ function rpc(name, body, keepalive) {
   return fetch(BASE + "/rest/v1/rpc/" + name, {
     method: "POST", credentials: "omit", cache: "no-store", keepalive: !!keepalive,
     headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey, "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    body: plainJson(body)
   }).then((r) => r.status, () => 0);
 }
 /* Sends what is waiting now (the tests call it as TR.flushAnalytics() instead of waiting). */

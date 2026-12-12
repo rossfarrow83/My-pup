@@ -1,7 +1,7 @@
 /* The prepared buyer record for a kitten (the Pass screen). Same rules as the puppy record (the trial and all three
    parts of the test), worded for a kitten. Only with the cats flag and a kitten. */
 import { money } from "../../core/format.js";
-import { formatDate, hasT, t } from "../../core/i18n.js";
+import { formatDate, hasT, plainText, t } from "../../core/i18n.js";
 import { learnerLetter } from "../../core/mark.js";
 import { registerAction, registerView } from "../../core/registry.js";
 import { S, save } from "../../core/state.js";
@@ -45,7 +45,7 @@ export const catCertMessage = () => t("cats.cert.message", { n: lessonsDone(), t
 if (catMode) {
   registerView("pass", vCatPass);
   registerAction("copy", () => {
-    const msg = catCertMessage(), st = $("#copy-status");
+    const msg = plainText(catCertMessage()), st = $("#copy-status");
     try { navigator.clipboard.writeText(msg).then(() => { st.textContent = t("cats.cert.copied"); }, () => { st.textContent = msg; }); } catch (err) { st.textContent = msg; }
   });
 }

@@ -84,3 +84,5 @@ details > summary:focus-visible { outline: 3px solid var(--sun); outline-offset:
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 h2:focus { outline: none; }
 h1:focus, h3:focus { outline: none; }
+/* Loading state while the simulation loads after the first screen (features/simui/load.js): holds the screen open, no jump. */
+.sim-loading { min-height: 60vh; }

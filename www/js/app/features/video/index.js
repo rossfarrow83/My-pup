@@ -15,7 +15,7 @@
    Settings live on this device only (localStorage trialrun.video.v1: { captions, saveData }), never in the synced
    progress. Nothing is sent about what is watched. */
 import { addStrings } from "../../core/content.js";
-import { LOCALE, formatNumber, t } from "../../core/i18n.js";
+import { LOCALE, formatNumber, plainJson, t } from "../../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -73,7 +73,7 @@ async function post(url, key, body) {
   const timer = ctl ? setTimeout(() => ctl.abort(), 15000) : 0;
   try {
     const res = await fetch(url, { method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify(body), credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined });
+      body: plainJson(body), credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined });
     return res.ok ? await res.json() : null;
   } catch (e) { return null; } finally { clearTimeout(timer); }
 }

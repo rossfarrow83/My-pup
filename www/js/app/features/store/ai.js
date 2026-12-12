@@ -12,7 +12,7 @@
    stores nothing and the question box is exactly as before. */
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainJson, plainText, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBoot, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, esc, meHead } from "../../core/ui.js";
@@ -79,8 +79,8 @@ const plainAnswer = (a) => String(a || "").replace(/\s?\[\d+\]/g, "").slice(0, 6
 function mailtoHref(turn) {
   const c = window.TR_CONFIG || {}, to = typeof c.supportEmail === "string" ? c.supportEmail.trim() : "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return "";
-  const body = `${turn.question}\n\n${plainAnswer(turn.answer).slice(0, 1500)}${turn.id ? "\n\n" + turn.id : ""}`;
-  return `mailto:${to}?subject=${encodeURIComponent(t("store.report_email_subject"))}&body=${encodeURIComponent(body)}`;
+  const body = plainText(`${turn.question}\n\n${plainAnswer(turn.answer).slice(0, 1500)}${turn.id ? "\n\n" + turn.id : ""}`);
+  return `mailto:${to}?subject=${encodeURIComponent(plainText(t("store.report_email_subject")))}&body=${encodeURIComponent(body)}`;
 }
 
 function drawReport(box, turn) {
@@ -109,7 +109,7 @@ async function sendReport(box, turn, nation) {
     const res = await fetch(sb.url + "/rest/v1/rpc/report_ai_answer", {
       method: "POST", credentials: "omit",
       headers: { apikey: sb.key, Authorization: "Bearer " + auth, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_reason: st.reason, p_question: String(turn.question || "").slice(0, 500), p_answer: plainAnswer(turn.answer), p_note: (st.note || "").trim().slice(0, 500) || null,
+      body: plainJson({ p_reason: st.reason, p_question: String(turn.question || "").slice(0, 500), p_answer: plainAnswer(turn.answer), p_note: (st.note || "").trim().slice(0, 500) || null,
         p_answer_id: turn.id || null, p_safety: ["ok", "vet", "emergency"].includes(turn.safety) ? turn.safety : null, p_nation: nation || null })
     });
     const out = await res.json().catch(() => null);

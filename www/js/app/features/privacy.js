@@ -7,7 +7,7 @@
      other words people type that the app keeps (their name, household, puppy, area, account email and household
      member names), so they are blanked wherever they turn up in an error message, even outside a form field. */
 import { addStrings } from "../core/content.js";
-import { t } from "../core/i18n.js";
+import { plainJson, t } from "../core/i18n.js";
 import { registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S } from "../core/state.js";
@@ -56,7 +56,7 @@ async function download() {
     if (!r.ok) { say(r.error.message); return; }
     const file = { online: r.data, on_this_device: deviceData() };
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+    a.href = URL.createObjectURL(new Blob([plainJson(file, 2)], { type: "application/json" }));
     a.download = "trial-run-my-data.json"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);

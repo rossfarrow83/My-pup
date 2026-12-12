@@ -12,7 +12,7 @@
    A refund before the code is used revokes it (gift_refunded, from the Worker's webhook). */
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainJson, plainText, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { baseUrl } from "../../core/site.js";
@@ -92,7 +92,7 @@ registerAction("gfpay", async () => {
     let res, data = {};
     try {
       res = await fetch(payUrl() + "/gift", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk.token },
-        body: JSON.stringify({ gift: made.data.id, market: m.id, consent: true, requestId: rid }) });
+        body: plainJson({ gift: made.data.id, market: m.id, consent: true, requestId: rid }) });
       data = await res.json().catch(() => ({}));
     } catch (e) { fail = "offline"; return; }
     if (!res.ok || !data.url || !/^https:\/\//.test(data.url)) { fail = data.error || "unknown"; rpc("gift_cancel", { p_gift: made.data.id }); return; }
@@ -168,7 +168,7 @@ registerAction("gfreload", () => { GF.list = null; render(); });
 registerAction("gfcopy", (d) => {
   const code = GF.codes[d.id]; if (!code) return;
   const said = (m) => { GF.ok = m; GF.msg = ""; render(); focusMsg(); };
-  try { navigator.clipboard.writeText(code).then(() => said(t("referrals.copied")), () => said(t("referrals.copy_by_hand"))); } catch (e) { said(t("referrals.copy_by_hand")); }
+  try { navigator.clipboard.writeText(plainText(code)).then(() => said(t("referrals.copied")), () => said(t("referrals.copy_by_hand"))); } catch (e) { said(t("referrals.copy_by_hand")); }
 });
 registerAction("gfcancel", async (d) => {
   if (GF.busy) return;

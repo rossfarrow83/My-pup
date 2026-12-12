@@ -22,7 +22,7 @@
    kinds apart (backer_redeem, wrapped in 0033): { ok, kind: "gift" | "partner", pass, message? }. */
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
-import { formatDate, t } from "../core/i18n.js";
+import { formatDate, plainJson, t } from "../core/i18n.js";
 import { onAfterRender, onBoot, onInput, registerAction, registerBadge, registerLinkRoute, registerMeCard, registerView } from "../core/registry.js";
 import { render, setHash } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -74,7 +74,7 @@ export async function bkFetch(path, body, auth = true) {
     headers.Authorization = "Bearer " + r.token;
   }
   const opts = { headers, credentials: "omit", cache: "no-store" };
-  if (body !== undefined) Object.assign(opts, { method: "POST", body: JSON.stringify(body) }, { headers: Object.assign(headers, { "Content-Type": "application/json" }) });
+  if (body !== undefined) Object.assign(opts, { method: "POST", body: plainJson(body) }, { headers: Object.assign(headers, { "Content-Type": "application/json" }) });
   let res;
   try { res = await fetch(b.url + path, opts); } catch (e) { return { ok: false, code: "network" }; }
   let data = null;

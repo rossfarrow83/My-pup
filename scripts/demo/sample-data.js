@@ -78,7 +78,81 @@
     };
   };
 
+  /* The household's shared live trial (live households): a small one-phone version of the server's rules (live_start,
+     live_load, live_act, live_since, live_save_snapshot in supabase/migrations/0011_live_households.sql; the shapes are
+     tests/live-households.js's fake server), so "Share with the household" and the shared trial work in the demo.
+     Kept under the demo's own storage prefix (demo-kit/net.js), so it survives a reload and "Reset demo" clears it.
+     demo-kit/net.js hands each new log row to the open live connection, as Realtime would. */
+  var LIVE_KEY = "trialrun.demo.live.v1", GROUPS = ["morning", "day", "evening", "night"];
+  var liveGet = function () { try { return JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); } catch (e) { return null; } };
+  var livePut = function (t) { try { localStorage.setItem(LIVE_KEY, JSON.stringify(t)); } catch (e) { /* kept for this page only */ } };
+  var liveErr = function (code) { return { ok: false, error: { code: code, message: code } }; };
+  var firstName = function (uid) { var m = HOUSE.members.filter(function (x) { return x.user_id === uid; })[0]; return m ? m.display_name : null; };
+  var liveAppend = function (t, kind, moment, payload, cid, at) {
+    var iso = new Date(at || Date.now()).toISOString(), row = { seq: ++t.seq, actor: me, kind: kind, moment_id: moment || null, payload: payload || {}, occurred_at: iso, created_at: iso, client_action_id: cid };
+    t.log.push(row); return row.seq;
+  };
+  var liveSwaps = function (t) { return t.swaps.filter(function (x) { return x.status === "open"; }).map(function (x) { return { id: x.id, grp: x.grp, from: x.from, to: x.to }; }); };
+  var LIVE = {
+    load: function () {
+      var t = liveGet();
+      if (!t || t.status !== "running") return ok({ data: { me: me, trial: null } });
+      return ok({ data: { me: me,
+        trial: { id: t.id, household_id: HOUSE.id, status: t.status, config: t.config, cover: t.cover, seq: t.seq, snapshot: t.snapshot, snapshot_seq: t.snapSeq, started_by: t.started_by },
+        members: HOUSE.members.map(function (m) { return { id: m.user_id, name: m.display_name, is_me: m.user_id === me, owner: m.role === "owner" }; }),
+        moments: Object.keys(t.moments).map(function (k) { var m = t.moments[k]; return { id: m.id, status: m.status, done_by: m.done_by, done_at: m.done_at, seq: m.seq }; }),
+        swaps: liveSwaps(t), actions: t.log.filter(function (x) { return x.seq > t.snapSeq; }) } });
+    },
+    start: function (hid, config, moments, cover, clientId, cid) {
+      var t = liveGet();
+      if (t && t.status === "running") return liveErr("trial_running");
+      var ids = HOUSE.members.map(function (m) { return m.user_id; }), cov = {};
+      GROUPS.forEach(function (g) { cov[g] = cover && ids.indexOf(cover[g]) >= 0 ? cover[g] : me; });
+      t = { id: "00000000-0000-4000-8000-0000000000c" + (Date.now() % 1000 + 1000), config: config || {}, cover: cov, seq: 0, log: [], swaps: [], status: "running", snapshot: null, snapSeq: 0, started_by: me, moments: {} };
+      (moments || []).forEach(function (m) { t.moments[m.id] = { id: m.id, at: m.at, win: m.win, status: "due", done_by: null, done_at: null, seq: null }; });
+      liveAppend(t, "start", null, { days: t.config.days }, cid, Date.now());
+      livePut(t);
+      return ok({ trial_id: t.id });
+    },
+    act: function (tid, a) {
+      var t = liveGet(); a = a || {};
+      if (!t || t.id !== tid) return liveErr("trial_not_found");
+      var prev = t.log.filter(function (x) { return x.client_action_id === a.cid; })[0];
+      if (prev) return ok({ result: { status: "duplicate", seq: prev.seq } });
+      if (t.status !== "running") return liveErr("trial_ended");
+      var p = a.payload || {}, seq;
+      if (a.kind === "moment") {
+        var m = t.moments[a.moment]; if (!m) return liveErr("moment_not_found");
+        if (m.status === "done") return ok({ result: { status: "already_done", done_by: m.done_by, done_at: m.done_at, seq: m.seq, name: firstName(m.done_by) } });
+        seq = liveAppend(t, "moment", m.id, { opt: p.opt || 0 }, a.cid, a.at);
+        m.status = "done"; m.done_by = me; m.done_at = new Date(a.at || Date.now()).toISOString(); m.seq = seq;
+      } else if (a.kind === "cover") { t.cover[p.grp] = p.to; seq = liveAppend(t, "cover", null, { grp: p.grp, to: p.to }, a.cid, a.at); }
+      else if (a.kind === "swap_request") {
+        var sw = { id: "00000000-0000-4000-8000-0000000005" + String(100 + t.swaps.length).slice(-2), grp: p.grp, from: me, to: p.to || null, status: "open" };
+        t.swaps.push(sw); seq = liveAppend(t, "swap_request", null, { swap: sw.id, grp: p.grp, to: p.to || null }, a.cid, a.at);
+      } else if (a.kind === "swap_cancel") {
+        t.swaps.forEach(function (x) { if (x.id === p.swap) x.status = "cancelled"; }); seq = liveAppend(t, "swap_cancel", null, { swap: p.swap }, a.cid, a.at);
+      } else if (a.kind === "end") { seq = liveAppend(t, "end", null, {}, a.cid, a.at); t.status = "ended"; }
+      else return liveErr("invalid_input");
+      livePut(t);
+      return ok({ result: { status: "applied", seq: seq } });
+    },
+    since: function (tid, after) {
+      var t = liveGet(); if (!t || t.id !== tid) return liveErr("trial_not_found");
+      return ok({ data: { status: t.status, seq: t.seq, cover: t.cover, swaps: liveSwaps(t), actions: t.log.filter(function (x) { return x.seq > (+after || 0); }) } });
+    },
+    snapshot: function (tid, seq, state) {
+      var t = liveGet(); if (!t || t.id !== tid) return liveErr("trial_not_found");
+      if (seq <= t.snapSeq || seq > t.seq) return ok({ stored: false });
+      t.snapshot = state; t.snapSeq = seq; livePut(t);
+      return ok({ stored: true });
+    },
+    /* One log row, for demo-kit/net.js to hand to the open connection after live_act (as Realtime would). */
+    row: function (seq) { var t = liveGet(); return t ? t.log.filter(function (x) { return x.seq === seq; })[0] || null : null; }
+  };
+
   window.TRDemoSample = {
+    LIVE: LIVE,
     /* Who the household panel shows online once the demo's live connection is up (demo-kit/net.js): two of the three. */
     ONLINE: [{ uid: me, name: "Sam" }, { uid: HOUSE.members[1].user_id, name: "Alex" }],
     /* The payments Worker: the tour's sample pass checks out; paying is not possible in the demo (no checkout page). */
@@ -91,8 +165,15 @@
     CLOUD: {
       getProfile: function () { return ok({ profile: { first_name: "Sam", adult_confirmed: true, nation: "eng", plans_when: "soon" } }); },
       listHousehold: function () { return ok({ household: HOUSE, households: [HOUSE] }); },
-      /* no shared trial yet: the household panel offers to share one */
-      liveLoad: function () { return ok({ data: { me: me, trial: null } }); },
+      /* no shared trial at first: the household panel offers to share one (LIVE above) */
+      liveLoad: function () { return LIVE.load(); },
+      liveStart: function (h, config, moments, cover, clientId, cid) { return LIVE.start(h, config, moments, cover, clientId, cid); },
+      liveAct: function (tid, a) { return LIVE.act(tid, a); },
+      /* With offline households on (every flag is, in the demo) the queue is sent with the phone's clock (live_replay,
+         0032); on one phone nothing is merged, so it is applied as liveAct and answered the same way. */
+      liveReplay: function (tid, a) { return LIVE.act(tid, a); },
+      liveSince: function (tid, after) { return LIVE.since(tid, after); },
+      liveSnapshot: function (tid, seq, state) { return LIVE.snapshot(tid, seq, state); },
       liveConnect: function () { return ok({}); },
       listMeetups: function (area) { return ok({ area: area || "ZZ1", meetups: MEETUPS() }); },
       myMeetups: function () { return ok({ meetups: [] }); },

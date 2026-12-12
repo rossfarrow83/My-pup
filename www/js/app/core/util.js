@@ -1,6 +1,9 @@
 /* Small helpers with no app state: dates, shuffling, base64, analytics events. */
-import { formatDate, t } from "./i18n.js";
-export const track = (name, props) => { try { window.TRTelemetry && TRTelemetry.track(name, props); } catch (e) { /* analytics must never break the app */ } };
+import { formatDate, plainText, t } from "./i18n.js";
+/* A usage event (js/telemetry.js keeps only catalogued names and values, and only with consent). Text values go without
+   the word joiner (core/i18n.js plainText), so a value taken from wording still matches the catalogue. */
+const plainProps = (p) => { if (!p || typeof p !== "object") return p; const o = {}; for (const k of Object.keys(p)) o[k] = typeof p[k] === "string" ? plainText(p[k]) : p[k]; return o; };
+export const track = (name, props) => { try { window.TRTelemetry && TRTelemetry.track(name, plainProps(props)); } catch (e) { /* analytics must never break the app */ } };
 export const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- Daily check-in ---------- */

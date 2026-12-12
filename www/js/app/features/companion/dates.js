@@ -10,7 +10,7 @@
    open, and a calendar file (.ics) with an alarm for each reminder, which is the dependable way on the web.
    Each date reminds "on the day" (08:00), "the day before and on the day", or not at all. */
 import { BRAND } from "../../core/brand.js";
-import { t } from "../../core/i18n.js";
+import { plainText, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { $, esc, toast } from "../../core/ui.js";
@@ -111,7 +111,7 @@ export function icsText(now = Date.now()) {
     ev.push("END:VEVENT");
   }
   return { count: ev.filter((l) => l === "BEGIN:VEVENT").length,
-    text: ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Companion//EN", "X-WR-CALNAME:" + tx(t("companion.ics.calendar_name", { name: petName() }))].concat(ev, ["END:VCALENDAR"]).map(fold).join("\r\n") };
+    text: ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Companion//EN", "X-WR-CALNAME:" + tx(t("companion.ics.calendar_name", { name: petName() }))].concat(ev, ["END:VCALENDAR"]).map((l) => fold(plainText(l))).join("\r\n") };
 }
 function downloadIcs() {
   const { text, count } = icsText(), status = (m) => { const n = $("#cmp-ics-status"); if (n) n.textContent = m; };

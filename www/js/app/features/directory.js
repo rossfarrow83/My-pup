@@ -13,7 +13,7 @@
    Listings are in alphabetical order: payment never changes the order or who is listed. Breeders and puppy or kitten
    sellers are never shown, whatever the server sends. */
 import { addStrings } from "../core/content.js";
-import { formatDate, formatNumber, t } from "../core/i18n.js";
+import { formatDate, formatNumber, plainJson, t } from "../core/i18n.js";
 import { onAfterRender, onChange, registerAction } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
@@ -72,7 +72,7 @@ export async function fetchListings(letters) {
   try {
     const res = await fetch(c.url + "/rest/v1/rpc/directory_listings", {
       method: "POST", headers: { apikey: c.key, Authorization: "Bearer " + c.key, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_area: letters || null }), credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined
+      body: plainJson({ p_area: letters || null }), credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined
     });
     if (!res.ok) return null;
     const data = await res.json();

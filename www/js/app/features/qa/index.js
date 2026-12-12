@@ -16,7 +16,7 @@
 
    With the flag off this module is not fetched: no card, no screens, no #qa= route, nothing sent. */
 import { addStrings } from "../../core/content.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainJson, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerView } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
@@ -65,7 +65,7 @@ export async function rpc(name, args, open = false) {
   try {
     res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
       headers: { apikey: b.key, Authorization: "Bearer " + (tk && tk.ok ? tk.token : b.key), Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(args || {}) });
+      body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null;
   try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }

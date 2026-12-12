@@ -14,7 +14,7 @@
    turning this off removes the token from the server and unregisters the phone. Tapping a remote notification opens
    the screen it names (data.route, or the #view in data.url). */
 import { flag } from "../../core/flags.js";
-import { t } from "../../core/i18n.js";
+import { plainJson, t } from "../../core/i18n.js";
 import { onBoot, registerAction } from "../../core/registry.js";
 import { esc } from "../../core/ui.js";
 import { notifyExt } from "../trial/reminders.js";
@@ -55,7 +55,7 @@ export async function ntRpc(name, args) {
   if (!b || !tok) return { ok: false, code: "not_signed_in" };
   try {
     const res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: b.key, Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: b.key, Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: plainJson(args || {}) });
     return res.ok ? { ok: true } : { ok: false, code: "http_" + res.status };
   } catch (e) { return { ok: false, code: "network" }; }
 }

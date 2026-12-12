@@ -6,7 +6,7 @@
       (config.js demo.publish false, and the Pages workflow's step builds nothing then); demo:zip writes the zip with
       its README, serve.mjs and the site, and serve.mjs serves it.
    2. The tour, in English at 390 and 1280 px and in German at 390 px: every stop of the presenter panel (the first run,
-      the realistic puppy game mid-day, a lesson card, the theory test, the certificate, shared households, the
+      the realistic puppy game mid-day, a lesson card, the theory test, the certificate, shared households (sharing a live trial with them, a rota change), the
       companion, meet-ups, expert Q&A, a partner's cohort, a council's dashboard, admin insights), opened from the
       banner. On every screen: the banner is there, in the chosen language, and in the page's flow above the app (it
       covers nothing, also at 320 px); no request leaves the demo's own origin (every request is recorded); no console
@@ -22,6 +22,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm'), os = require('os');
 const { spawnSync, spawn } = require('child_process');
 const SI = require('./lib/standins');
+const { until } = require('./lib/until');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const REPO = path.join(__dirname, '..'), WWW = path.join(REPO, 'www'), DEMO = path.join(REPO, 'dist', 'demo');
 const STRINGS = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts', 'demo', 'strings.json'), 'utf8'));
@@ -262,6 +263,19 @@ async function tour(b, URL, o) {
       await p.waitForTimeout(11500);
       const lh = await p.evaluate(() => ({ status: TR.RT.status, panel: (document.querySelector('#lh-panel') || {}).innerText || '', share: !!document.querySelector('#lh-panel [data-act="lhshareon"]') }));
       check(lh.status === 'live' && lh.share && !/not available/i.test(lh.panel), `${combo}: the household panel still offers sharing after the connect timeout (never "Live sharing is not available")`, lh);
+      /* Sharing a live trial with the household works in the demo: live_start, live_since and the snapshot have sample
+         answers (TRDemoSample.LIVE), and an action comes back on the connection (demo-kit/net.js), as Realtime would. */
+      await p.click('#lh-panel [data-act="lhshareon"]');
+      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-bar', { timeout: 15000 }).catch(() => {});
+      const shared = await until(p, () => TR.LH.trial && TR.LH.seq >= 1 && TR.LH.snapSeq >= 1 && !!document.querySelector('#lh-panel .diary li') && TR.lhLinked(), { timeout: 15000 });
+      const sh = await p.evaluate(() => ({ trial: TR.LH.trial, seq: TR.LH.seq, snap: TR.LH.snapSeq, linked: TR.lhLinked(), panel: (document.querySelector('#lh-panel') || {}).innerText || '',
+        calls: TRDemoLog.calls.filter((c) => /cloud live/.test(c)), unanswered: TRDemoLog.unanswered.slice() }));
+      check(!!shared && sh.calls.includes('cloud liveStart') && !sh.unanswered.length && !/not available|went wrong/i.test(sh.panel),
+        `${combo}: "Share with the household" then Start shares the live trial (liveStart answered, the start in the diary, a snapshot stored)`, sh);
+      /* A rota change goes through live_act and comes back on the connection. */
+      const grp = await p.evaluate(() => { const H = TR.LH, alex = '00000000-0000-4000-8000-0000000000b2'; const g = ['morning', 'day', 'evening', 'night'].find((x) => H.cover[x] !== alex); TR.lhSetCover(g, alex); return g; });
+      const moved = await until(p, (g) => TR.LH.cover[g] === '00000000-0000-4000-8000-0000000000b2' && !TR.LH.queue.length, grp, { timeout: 10000 });
+      check(!!moved && !(await p.evaluate(() => TRDemoLog.unanswered.length)), `${combo}: a rota change in the shared trial is answered (liveReplay, offline households being on) and comes back on the demo's connection`, await p.evaluate(() => ({ cover: TR.LH.cover, queue: TR.LH.queue.length, unanswered: TRDemoLog.unanswered })));
     }
     /* 320 px: the banner still covers nothing (it wraps onto more lines and pushes the page down). */
     if (o.width === 390 && ['first', 'sim', 'certificate', 'cohort', 'insights'].includes(id)) {

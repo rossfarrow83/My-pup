@@ -241,7 +241,7 @@
     fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: typeof window.TRPlainText === "function" ? window.TRPlainText(JSON.stringify(payload)) : JSON.stringify(payload),   // no word joiner (core/i18n.js plainText)
       credentials: "omit",
       signal: ctrl ? ctrl.signal : undefined
     })

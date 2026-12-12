@@ -1,5 +1,5 @@
 /* Hand-over to another phone: the trial travels inside a link, compressed. No server involved. */
-import { t } from "../core/i18n.js";
+import { plainText, t } from "../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { baseUrl } from "../core/site.js";
@@ -51,7 +51,7 @@ export async function handOver(to) {
   tt.paused = true; tt.away = { to, link: baseUrl() + "#take=" + code };
   logLine(t("handover.handed_over_to_s_phone", { to: who(to) })); save(); render();
   const url = tt.away.link;
-  if (navigator.share) { try { await navigator.share({ title: t("handover.your_turn_with_the_puppy"), text: t("handover.has_handed_you_the_puppy", { duty: who(H.duty) }), url }); } catch (e) { /* closed the share sheet */ } }
+  if (navigator.share) { try { await navigator.share({ title: plainText(t("handover.your_turn_with_the_puppy")), text: plainText(t("handover.has_handed_you_the_puppy", { duty: who(H.duty) })), url }); } catch (e) { /* closed the share sheet */ } }
 }
 export function handHtml() {
   const tt = S.trial;
@@ -95,7 +95,7 @@ registerAction("handback", (d, b, e) => {
 });
 registerAction("handcopy", (d, b, e) => {
   const tt = S.trial;
-  { const v = tt.away && tt.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(v).then(() => { st.textContent = t("handover.copied_send_it_in_a"); }, () => { st.textContent = t("handover.select_the_link_above_and"); }); } catch (err) { st.textContent = t("handover.select_the_link_above_and"); } return; }
+  { const v = tt.away && tt.away.link, st = $("#hand-status"); try { navigator.clipboard.writeText(plainText(v)).then(() => { st.textContent = t("handover.copied_send_it_in_a"); }, () => { st.textContent = t("handover.select_the_link_above_and"); }); } catch (err) { st.textContent = t("handover.select_the_link_above_and"); } return; }
 });
 registerAction("take", (d, b, e) => {
   return takeOver();

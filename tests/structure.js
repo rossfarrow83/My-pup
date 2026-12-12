@@ -29,6 +29,9 @@ const LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').match
 const LATER = LATER_LINES.map((l) => l.file);
 /* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
 const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
+/* The simulation's stylesheet: loaded with the simulation, after the first screen (features/simui/load.js loadSim,
+   core/lazy.js loadCss("sim")), in its place in index.html (a <meta name="lazy-css" content="sim">). */
+const SIM_CSS = 'css/sim.css';
 /* Imported only by flag-gated modules, statically (core/lazy-files.js lists these as their importers' deps) or with
    import() once they run (the kitten trial, replay): every module they reach that main.js's own imports do not, and
    that is not part of the simulation (checked on its own, features/simui/load.js). */
@@ -65,6 +68,7 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     check(LATER.length > 20 && modules.filter(GATED).every((m) => !loaded.has(m)), 'with their flags off (as shipped), no flag-gated module is fetched', modules.filter((m) => GATED(m) && loaded.has(m)));
     check(LAZY_CSS.length >= 14 && LAZY_CSS.every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length} flag-gated features' stylesheets is fetched`, LAZY_CSS.filter((c) => loaded.has(c)));
+    check(!loaded.has(SIM_CSS), 'with sim2 off, the simulation\'s stylesheet is not fetched');
     /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it
        there), so all of them are fetched as soon as main.js arrives, not a round trip or more later (tests/perf.js). */
     const importsOf = (f) => [...fs.readFileSync(f, 'utf8').matchAll(/^\s*import\s+(?:[^"'();]*?from\s+)?["']([^"']+)["']/gm)].map((m) => rel(path.resolve(path.dirname(f), m[1])));
@@ -100,6 +104,9 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(simAll.length > 30 && simAll.every((m) => simFiles.includes(m)) && simFiles.every((m) => simAll.includes(m)), `simui/load.js SIM_FILES lists every module of the simulation (${simAll.length})`, { missing: simAll.filter((m) => !simFiles.includes(m)), extra: simFiles.filter((m) => !simAll.includes(m)) });
     const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !GATED(m) && !loaded.has(m));
     check(missing.length === 0, `sim2 on: every module in www/js/app but the flag-gated ones is loaded (${modules.length - modules.filter(GATED).length} modules)`, missing);
+    /* Its stylesheet comes with it, once, in its place in the cascade (right after its <meta name="lazy-css">). */
+    const simSheet = await p.evaluate(() => [...document.querySelectorAll('link[data-css="sim"]')].map((l) => [l.previousElementSibling && l.previousElementSibling.getAttribute('content'), !!l.sheet, l.nextElementSibling && l.nextElementSibling.outerHTML.slice(0, 40)]));
+    check(loaded.has(SIM_CSS) && simSheet.length === 1 && simSheet[0][0] === 'sim' && simSheet[0][1], 'sim2 on: the simulation\'s stylesheet loads with it, once, in its place', simSheet);
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
     await p.evaluate(() => { const S = TR.S; S.onboard.done = true; S.breed = TR.BREEDS[0].id; S.match.done = true; for (let n = 1; n <= 12; n++) S.learn.done[n] = true; S.test.mc.passed = S.test.hz.passed = S.test.rd.passed = true; S.road.trialDone = true; });
@@ -158,8 +165,10 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     const linked = [...html.matchAll(/<link rel="stylesheet" href="(css\/[\w-]+\.css)">/g)].map((x) => x[1]);
     const slots = [...html.matchAll(/<meta name="lazy-css" content="([\w-]+)">/g)].map((x) => 'css/' + x[1] + '.css');
     const sheets = walk(path.join(ROOT, 'css'), /\.css$/).map(rel), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    check(sheets.every((c) => linked.includes(c) !== LAZY_CSS.includes(c)) && LAZY_CSS.every((c) => sheets.includes(c)) && slots.length === LAZY_CSS.length && slots.every((c) => LAZY_CSS.includes(c)) && sheets.every((c) => sw.includes('"' + c + '"')),
-      `every stylesheet is linked from index.html (${linked.length}) or loaded with its feature from its place there (${LAZY_CSS.length}), and all are in the offline list`, { notPlaced: sheets.filter((c) => linked.includes(c) === LAZY_CSS.includes(c)), slots, LAZY_CSS });
+    const PLACED = LAZY_CSS.concat([SIM_CSS]);
+    check(sheets.every((c) => linked.includes(c) !== PLACED.includes(c)) && PLACED.every((c) => sheets.includes(c)) && slots.length === PLACED.length && slots.every((c) => PLACED.includes(c)) && sheets.every((c) => sw.includes('"' + c + '"')),
+      `every stylesheet is linked from index.html (${linked.length}) or loaded with its feature (${LAZY_CSS.length}) or the simulation from its place there, and all are in the offline list`, { notPlaced: sheets.filter((c) => linked.includes(c) === PLACED.includes(c)), slots, PLACED });
+    check(/loadCss\("sim"\)/.test(fs.readFileSync(path.join(APP, 'features/simui/load.js'), 'utf8')), 'features/simui/load.js loads the simulation\'s stylesheet with it');
     const upFrontGated = [...UP_FRONT].filter(GATED);
     check(!upFrontGated.length && !UP_FRONT.has('js/app/features/circles.js') && !UP_FRONT.has('js/app/features/cats/drawing.js'), 'no module loaded up front imports a flag-gated one (prep circles and the kitten drawings included)', upFrontGated);
   }

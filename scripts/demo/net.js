@@ -61,19 +61,32 @@
      took a while, such as the puppy game's clock being run on. Here the demo's connection says it is live straight
      away, with the sample household's people who are online (TRDemoSample.ONLINE), and closes quietly. Called on the
      stand-in TRCloud by js/cloud.js in the demo (scripts/demo.mjs). */
+  /* A shared trial's actions (TRDemoSample.LIVE): each new log row goes to the open connection, as Realtime would
+     send it to every phone, so the panel's diary and the rota follow at once. */
   window.TRDemoCloud = function (C) {
     if (!C || typeof C.liveConnect !== "function" || C.demoLive) return;
-    var connect = C.liveConnect;
+    var connect = C.liveConnect, current = null;
     C.liveConnect = function (h, meta, handlers) {
       return connect(h, meta).then(function (r) {
         if (!r || !r.ok) return r;
         var open = true;
         var say = function (k, v) { if (open && handlers && typeof handlers[k] === "function") handlers[k](v); };
+        current = say;
         setTimeout(function () { say("status", "live"); say("presence", ((window.TRDemoSample && window.TRDemoSample.ONLINE) || []).slice()); }, 40);
         note("live connected");
-        return { ok: true, close: function () { open = false; }, retrack: function () {} };
+        return { ok: true, close: function () { open = false; if (current === say) current = null; }, retrack: function () {} };
       });
     };
+    var echo = function (send) {
+      return function (tid, a) {
+        return send(tid, a).then(function (r) {
+          var L = window.TRDemoSample && window.TRDemoSample.LIVE, row = r && r.ok && r.result && r.result.status === "applied" && L ? L.row(r.result.seq) : null;
+          if (row && current) { var say = current; setTimeout(function () { say("action", row); }, 30); }
+          return r;
+        });
+      };
+    };
+    ["liveAct", "liveReplay"].forEach(function (k) { if (typeof C[k] === "function") C[k] = echo(C[k]); });
     C.demoLive = true;
   };
 

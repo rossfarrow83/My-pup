@@ -176,17 +176,24 @@ function pupGestures(pup) {
 }
 
 /* Ball: flick to throw, back and forth to tug. A plain tap falls through to the button's click. */
+/* Each point is timed by when the hand moved (the event's own timeStamp), not by when the page got round to it, and
+   moves the browser merged into one event while the page was busy (getCoalescedEvents) each count. Timing by
+   performance.now() in the handler missed a real quick flick after a stall: the whole move arrived as one point at one
+   moment, so the last 90 ms held no distance and the speed read as nought. */
+const evPoints = (ev) => { const c = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; return (c && c.length ? c : [ev]).map((x) => ({ x: x.clientX, y: x.clientY, t: x.timeStamp })); };
 function ballGestures(scene) {
   scene.addEventListener("pointerdown", (e) => {
     const ball = e.target.closest('[data-sim-obj="ball"]'); if (!ball) return;
-    const pts = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+    const pts = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
     let flips = 0, dir = 0;
     try { ball.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
     const move = (ev) => {
-      const p = { x: ev.clientX, y: ev.clientY, t: performance.now() }, q = pts[pts.length - 1], d = Math.sign(p.x - q.x);
-      if (d && dir && d !== dir && Math.abs(p.x - pts[0].x) > 6) flips++;
-      if (d) dir = d;
-      pts.push(p); if (pts.length > 30) pts.shift();
+      for (const p of evPoints(ev)) {
+        const q = pts[pts.length - 1], d = Math.sign(p.x - q.x);
+        if (d && dir && d !== dir && Math.abs(p.x - pts[0].x) > 6) flips++;
+        if (d) dir = d;
+        pts.push(p); if (pts.length > 30) pts.shift();
+      }
     };
     const up = (ev) => {
       ball.removeEventListener("pointermove", move); ball.removeEventListener("pointerup", up); ball.removeEventListener("pointercancel", up);

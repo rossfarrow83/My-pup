@@ -12,6 +12,7 @@
    The server (signed in, and only when the person agreed with the wording that says answers are sent): the database
    functions of supabase/migrations/0024_checkins.sql with the person's own session. Without an account nothing is
    ever sent: consent.server is false and the wording shown said so. */
+import { plainJson } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
 import { ymd } from "../../core/util.js";
 
@@ -124,7 +125,7 @@ export async function ciRpc(name, args) {
   let res;
   try {
     res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null; try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) return { ok: false, code: data && typeof data.message === "string" ? data.message : "http_" + res.status };

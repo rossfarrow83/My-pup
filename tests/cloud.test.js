@@ -407,6 +407,20 @@ test('a client that throws outright still gives a friendly error', async () => {
   isFriendly(await b.cloud.init(), 'unknown');
 });
 
+test('every Supabase request leaves without the word joiner the content loader adds for the screen', async () => {
+  const sent = [];
+  const plainText = (s) => String(s).replace(/⁠/g, '').replace(/ %/g, ' %');   // as core/i18n.js sets it
+  const env = load({ client: mockClient({ user: ALICE }), extra: { TRPlainText: plainText, fetch: (u, init) => { sent.push(init); return Promise.resolve({ ok: true }); } } });
+  await env.cloud.init();
+  const f = env.created[0].opts.global.fetch;
+  const body = JSON.stringify({ wording: 'Ja, schickt mir E-⁠Mails', share: '30 %' });
+  await f('https://demo.supabase.co/rest/v1/consents', { method: 'POST', body, headers: { a: 'b' } });
+  assert.equal(sent[0].body, '{"wording":"Ja, schickt mir E-Mails","share":"30 %"}');
+  assert.equal(sent[0].method, 'POST'); assert.deepEqual(copy(sent[0].headers), { a: 'b' });
+  await f('https://demo.supabase.co/rest/v1/x', { method: 'GET' });
+  assert.equal(sent[1].body, undefined, 'a request without a body is left alone');
+});
+
 /* ---------- Sign-in, households, certificates ---------- */
 
 test('init restores the session; sign-in links come back to the current page (website) or siteUrl (app)', async () => {

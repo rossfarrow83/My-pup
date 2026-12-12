@@ -14,7 +14,7 @@
    - Stopping (Me): research_withdraw. The person is left out of every export from then on; the wording says plainly
      that copies already shared cannot be called back, and how many there were. */
 import { addStrings } from "../../core/content.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainJson, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -56,7 +56,7 @@ export async function rsRpc(name, args) {
   let res;
   try {
     res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null; try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) return { ok: false, code: data && typeof data.message === "string" ? data.message : "http_" + res.status };

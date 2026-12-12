@@ -1,7 +1,7 @@
 /* Your prepared buyer record (the Pass screen) and the handover checklist. */
 import { money } from "../core/format.js";
 import { flag } from "../core/flags.js";
-import { formatDate, t } from "../core/i18n.js";
+import { formatDate, plainText, t } from "../core/i18n.js";
 import { learnerLetter } from "../core/mark.js";
 import { onInput, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -72,7 +72,7 @@ registerClick((d) => d.jstep, (d, b, e) => {
 registerAction("copy", (d, b, e) => {
   {
       const b2 = breed(), days = messageKind(S.trial);
-      const msg = t("certificate.message." + days, { v1: b2 ? b2.name : t("certificate.dog"), v2: lessonsDone(), code: S.code });
+      const msg = plainText(t("certificate.message." + days, { v1: b2 ? b2.name : t("certificate.dog"), v2: lessonsDone(), code: S.code }));
       const st = $("#copy-status");
       try { navigator.clipboard.writeText(msg).then(() => { st.textContent = t("certificate.copied_paste_it_into_your"); }, () => { st.textContent = msg; }); } catch (err) { st.textContent = msg; }
       return;

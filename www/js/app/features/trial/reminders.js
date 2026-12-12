@@ -1,6 +1,6 @@
 /* Live trial reminders: native notifications, browser notifications and a calendar file. */
 import { BRAND } from "../../core/brand.js";
-import { t } from "../../core/i18n.js";
+import { plainText, t } from "../../core/i18n.js";
 import { registerAction } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
@@ -131,7 +131,7 @@ export function liveIcs() {
     const n = o ? x : noteText(x), d = o ? x : mdef(x);
     ev.push("BEGIN:VEVENT", "UID:trialrun-" + L.id + "-" + x.id + "@trialrun", "DTSTAMP:" + stamp, "DTSTART:" + loc(x.at), "DURATION:PT" + x.win + "M", "SUMMARY:" + tx(n.title), "DESCRIPTION:" + tx(n.body + " " + d.what), "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + tx(d.label), "END:VALARM", "END:VEVENT");
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Prototype//EN", "X-WR-CALNAME:" + t("trial.reminders.ics_calendar_name")].concat(ev, ["END:VCALENDAR"]).map(fold).join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + BRAND.name + "//Prototype//EN", "X-WR-CALNAME:" + t("trial.reminders.ics_calendar_name")].concat(ev, ["END:VCALENDAR"]).map((l) => fold(plainText(l))).join("\r\n");
   const status = (m) => { const n = $("#ics-status"); if (n) n.textContent = m; };
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("downloads").then((dl) => {

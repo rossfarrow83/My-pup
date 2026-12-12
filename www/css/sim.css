@@ -1,5 +1,7 @@
-/* The realistic simulation (flag sim2): features/simui. Transforms and opacity only on anything that moves. */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The realistic simulation (flag sim2): features/simui. Transforms and opacity only on anything that moves.
+   Loaded with the simulation, after the first screen (features/simui/load.js, core/lazy.js loadCss), in its place in
+   index.html. Rules that screens drawn before it use are in base.css (.linkish:focus-visible, .btn.opt .why, the
+   dragged .ghost-item) and trial.css (.sim-loading); .sr-only is a11y.css's. */
 .sim-play { display: flex; flex-direction: column; gap: 10px; }
 .sim-status .clock { font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
 .sim-tools { display: flex; gap: 6px; }
@@ -39,7 +41,7 @@
 .sim-obj.door { height: 84px; width: 48px; background: transparent; }
 .sim-obj.small { width: 48px; height: 48px; }
 .sim-obj.hazard { background: rgba(242, 194, 48, 0.25); }
-.sim-obj:focus-visible, .sim-pup:focus-visible, .sim-room:focus-visible, .tl:focus-visible, .linkish:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.sim-obj:focus-visible, .sim-pup:focus-visible, .sim-room:focus-visible, .tl:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .sim-obj.sim-drop, .sim-room.sim-drop { border-color: var(--green); background: var(--green-soft); }
 .sim-visitor { position: absolute; bottom: 12px; width: 40px; transform: translateX(-50%); pointer-events: none; }
 .sim-visitor.child { width: 30px; }
@@ -82,7 +84,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-menu { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
 .sim-group h4 { margin: 0 0 4px; font-size: 14px; }
 .sim-card .vetopt { border-color: var(--red); }
-.sim-card .why, .btn.opt .why { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+.sim-card .why { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
 .sim-train .chip, .sim-walk .chip { margin-right: 2px; }
 .sim-fb { font-weight: 700; min-height: 1.4em; }
 .sim-walk .street { position: relative; height: 80px; background: #C9D2C5; border-radius: 10px; overflow: hidden; }
@@ -123,7 +125,6 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-scene.practice .sim-pup { left: calc(50% - 65px); }
 .sim-gestures td { padding: 4px 6px; vertical-align: top; font-size: 14px; }
 .sim-cert { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
-.ghost-item { position: fixed; pointer-events: none; z-index: 50; transform: translate(-50%, -50%); opacity: 0.85; }
 .sim-foot { justify-content: flex-end; }
 @media (max-width: 340px) { .sim-acts { grid-template-columns: repeat(3, 1fr); } .sim-scene { height: 200px; } .sim-habit { grid-template-columns: 80px 1fr minmax(60px, auto); } }
 @media (prefers-reduced-motion: reduce) { .sim-showme, .sim-pup.look { animation: none; } }
@@ -132,5 +133,3 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-pup.flipped .sim-bubble { transform: scaleX(-1); right: auto; left: -4px; }
 /* With a card open the bar holds only "Phone the vet": let it scroll with the page so it never covers the options. */
 .sim-play:has(#sim-card) .sim-bar { position: static; }
-/* Loading state while the simulation loads after the first screen (features/simui/load.js): holds the screen open, no jump. */
-.sim-loading { min-height: 60vh; }

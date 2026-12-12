@@ -27,7 +27,7 @@
    again from scratch"), when "Show my puppy on the widget" is unticked in Me, and when the person signs out or
    deletes their account (until they tick the box again or sign in again). Choices: trialrun.widgets.v1. */
 import { addStrings, onContent, plain } from "../../core/content.js";
-import { fill, t } from "../../core/i18n.js";
+import { fill, plainText, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, onChange, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, esc, meHead } from "../../core/ui.js";
@@ -102,14 +102,14 @@ function liveNow() {
     const kt = S.cat && S.cat.trial && S.cat.trial.live && S.cat.trial.status === "running" ? S.cat.trial.live : null;
     const quiet = kt && kt.quiet ? kt.quiet : { from: S.liveSetup.from, to: S.liveSetup.to };
     const end = kt && kt.end ? kt.end : all.reduce((m, x) => Math.max(m, x.at + (x.win || 0) * 60000), 0) || undefined;
-    return { moments: all.filter((x) => !x.forecast && x.kind !== "night").map((x) => ({ task: plainText(x.label), at: x.at, win: x.win })), quiet, end };
+    return { moments: all.filter((x) => !x.forecast && x.kind !== "night").map((x) => ({ task: widgetText(x.label), at: x.at, win: x.win })), quiet, end };
   }
   const tt = S.trial;
   if (!isLive(tt) || tt.status !== "running") return null;
   const L = tt.live;
-  return { moments: L.moments.filter((x) => x.st === "due" && x.kind !== "night").map((x) => ({ task: plainText(mdef(x).label), at: x.at, win: x.win })), quiet: L.quiet, end: L.end };
+  return { moments: L.moments.filter((x) => x.st === "due" && x.kind !== "night").map((x) => ({ task: widgetText(mdef(x).label), at: x.at, win: x.win })), quiet: L.quiet, end: L.end };
 }
-const plainText = (s) => String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+const widgetText = (s) => plainText(s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
 
 function moodOf(live, night, now) {
   if (S.trial && S.trial.status === "running") { try { const m = liveMood(); if (WG_MOODS.includes(m)) return m; } catch (e) { /* not drawn yet */ } }
@@ -138,13 +138,13 @@ export function widgetState(now = Date.now()) {
     }
   } else {
     let n = null; try { n = nextStep(); } catch (e) { n = null; }
-    const task = n ? plainText(n.label) : "";
+    const task = n ? widgetText(n.label) : "";
     if (task) next = { task, time: "", at: null, until: null, open: false, line: task };
   }
   const mood = moodOf(live, night, now);
   return {
     v: 1, updated: now, expires: now + WG_TTL_MS,
-    name: plainText(Pname()).slice(0, 20),
+    name: widgetText(Pname()).slice(0, 20),
     mood, moodText: w("mood-" + mood),
     next, night,
     labels: { title: w("title"), next: w("next"), night: w("night"), note: w("note") }

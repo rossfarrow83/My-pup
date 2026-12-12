@@ -14,6 +14,20 @@
    and dates, so translations can put the words in their own order. */
 import { BRAND } from "./brand.js";
 
+/* Text that leaves the app. The content loader (core/content.js tie) puts an invisible word joiner (U+2060) after the
+   hyphen of a one-letter prefix ("P-plate", "E-Mail") and a no-break space before a per cent sign ("30 %"), for
+   line breaking on screen. Neither belongs in text that goes anywhere else: the clipboard, a share sheet, a calendar
+   file, a download, an email link, a Worker or the database (where "E-Mail" with a joiner would not match "E-Mail"
+   and a spreadsheet would not read "30 %" as a number). plainText(s) takes them out again; plainJson(v) is
+   JSON.stringify(v) with the same done to every string in it (U+2060 and U+00A0 are never escaped by JSON, so this
+   is safe on the JSON text). Every such exit goes through one of these (tests/plain-text.test.mjs looks for exits
+   that do not). The classic scripts (js/cloud.js for every Supabase request, js/ask.js) use window.TRPlainText,
+   set here: the joiners only exist on pages that load this module, as core/content.js does. */
+const JOINER = /⁠/g, NBSP_PERCENT = / %/g;
+export const plainText = (s) => (s == null ? "" : String(s)).replace(JOINER, "").replace(NBSP_PERCENT, " %");
+export const plainJson = (v, space) => { const s = JSON.stringify(v, null, space); return s === undefined ? s : plainText(s); };
+try { globalThis.TRPlainText = plainText; } catch (e) { /* no global object to set it on */ }
+
 let strings = {}, english = {};
 const missing = new Set();
 export const LOCALE = { id: "en", intl: "en-GB", currency: "GBP", name: "English" };

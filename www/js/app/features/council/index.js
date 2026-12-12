@@ -10,7 +10,7 @@
    checked by the database itself. Nothing here is sent to analytics. The link waiting to be chosen is kept on this
    device only (trialrun.council.v1), never in the saved progress. */
 import { addStrings } from "../../core/content.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainJson, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -45,7 +45,7 @@ export async function cRpc(name, args, anon) {
   let res;
   try {
     res = await fetch(url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null; try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) return { ok: false, code: data && typeof data.message === "string" ? data.message : "http_" + res.status };

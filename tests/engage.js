@@ -11,6 +11,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');
+const { until } = require('./lib/until');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -46,8 +47,8 @@ const CLOUD = `(function () {
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
 
   /* One page. W records what reached the stand-in Workers and Supabase. */
-  const mk = async ({ flags = {}, config = {}, save = SAVE, cloud = false, insurers = null, stub = [], viewport = { width: 390, height: 844 }, W = { email: [], ins: [], sb: [], prefs: { reminders: true, marketing: false, never: false }, insReply: null, confirm: true } } = {}) => {
-    const ctx = await b.newContext({ viewport, timezoneId: 'Europe/London', serviceWorkers: 'block' });
+  const mk = async ({ flags = {}, config = {}, save = SAVE, cloud = false, insurers = null, stub = [], viewport = { width: 390, height: 844 }, locale = 'en-GB', W = { email: [], ins: [], sb: [], prefs: { reminders: true, marketing: false, never: false }, insReply: null, confirm: true } } = {}) => {
+    const ctx = await b.newContext({ viewport, locale, timezoneId: 'Europe/London', serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     await ctx.addInitScript(() => { let real; window.__ev = []; Object.defineProperty(window, 'TRTelemetry', { configurable: true, get: () => real, set: (v) => { real = v; v.track = (n, p) => window.__ev.push([n, p || {}]); } }); });
     const extra = `\nObject.assign(window.TR_CONFIG, ${JSON.stringify(config)}); window.TR_CONFIG.flags = Object.assign(window.TR_CONFIG.flags || {}, ${JSON.stringify(flags)});`;
@@ -236,6 +237,23 @@ const CLOUD = `(function () {
     await p.fill('#em-invite-to', 'sam@example.org'); await p.click('button[data-act="eminvite"]');
     await p.waitForFunction(() => /on its way/.test(document.getElementById('em-invite-msg').textContent));
     check(JSON.stringify(await p.evaluate(() => window.__cloudLog)) === JSON.stringify([['emailHouseholdInvite', 'ABCD2345', 'sam@example.org']]), 'household invite: emailed through cloud.js with the code and the typed address');
+    await p.context().close();
+  }
+
+  /* ---------- 4b. The consent sentence leaves as written, without the screen's word joiner ----------
+     German "E-Mails" gets an invisible word joiner after its hyphen on screen (core/content.js tie); the sentence
+     recorded with the consent must be the wording itself (core/i18n.js plainText), so it matches what was agreed. */
+  {
+    const DE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/de/strings-emails.json'), 'utf8'))['emails.marketing_wording'];
+    const W = { email: [], ins: [], sb: [], prefs: { reminders: true, marketing: false, never: false } };
+    const p = await mk({ cloud: true, flags: { emails: true, locales: ['en', 'de'] }, config: { emailUrl: EMAIL }, locale: 'de-DE', W });
+    await p.goto(URL + '#me');
+    await ME.openMeFor(p, '#em-marketing'); await p.waitForSelector('#em-marketing');
+    check(await p.evaluate(() => /E-\u2060Mails/.test(document.querySelector('label:has(#em-marketing)')?.textContent || '')), 'German: on screen, "E-Mails" keeps its word joiner (the line never ends in "E-")');
+    await p.check('#em-marketing');
+    await until.node(() => p.W.email.some((x) => x.method === 'POST'));
+    const s = p.W.email.filter((x) => x.method === 'POST').pop() || { body: {} };
+    check(s.body.wording === DE && !/[\u2060]/.test(JSON.stringify(s.body)), 'German: the consent sentence sent to the email Worker is the wording as written, with no word joiner', s.body.wording);
     await p.context().close();
   }
 

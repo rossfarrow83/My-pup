@@ -20,7 +20,9 @@
 .sortrow.right, .feelrow.right { border-color: var(--green); background: var(--green-soft); }
 .sortrow.wrong, .feelrow.wrong { border-color: var(--red); background: var(--red-soft); }
 .chiptext { font-weight: 700; cursor: grab; touch-action: none; user-select: none; }
-.ghost-item { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -120%); background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 10px; max-width: 70vw; }
+/* The dragged item (lesson cards, the Puppy tab's room, the simulation's bar, the kitten trial). Its transform and opacity
+   were sim.css's, which came later in the cascade; they are here now that sim.css loads with the simulation. */
+.ghost-item { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%); opacity: 0.85; background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 10px; max-width: 70vw; }
 .sortrow .btn.opt { min-height: 44px; padding: 6px 10px; font-size: 14px; margin: 0; }
 .room.kitchen { height: 300px; background: linear-gradient(#F6EFE2 0 55%, #D9CBB3 55% 100%); }
 .ordlist { padding-left: 22px; margin: 6px 0 10px; }

@@ -104,3 +104,6 @@ ul.rules .chip { margin-right: 4px; }
 /* A button drawn as a link (the simulation's debrief, payments, backers, referrals, expert Q&A). It was in payments.css,
    which loads only with the payments flag now. Its size, with .linkbtn's: a11y.css. */
 .linkish { background: none; border: 0; padding: 4px 2px; font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left; }
+/* From sim.css, which now loads with the simulation: rules the screens drawn before it use too. */
+.linkish:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.btn.opt .why { color: var(--muted); }

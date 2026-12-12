@@ -29,8 +29,11 @@ Every page carries a dark banner at the top:
   The household's live connection (`TRDemoCloud` in `scripts/demo/net.js`, applied to the stand-in client by
   `js/cloud.js`) says it is up at once, with two of the three online: the stand-in client copies its answers as data,
   so it cannot call the app back, and without this the app gave up after its 10-second connect timeout and the panel
-  said "Live sharing is not available right now" again and again. Starting a shared live trial is not answered in
-  the demo.
+  said "Live sharing is not available right now" again and again. Sharing a live trial with the household works too:
+  `TRDemoSample.LIVE` in `sample-data.js` is a one-phone version of the server's live rules (start, load, actions
+  and their replay from the offline queue, catch-up, snapshot; the shapes of `tests/live-households.js`'s fake server), kept under the demo's storage prefix
+  (so "Reset demo" clears it), and `TRDemoCloud` hands each new log row to the open connection, as Realtime would, so
+  the diary and the rota follow at once. The other two sample people never act.
 - **nothing leaves the browser.** Every page has a strict Content-Security-Policy: `default-src 'self'`,
   `connect-src 'self'`, no outside address anywhere (the fonts' online fallback copies are dropped). Anything the
   stand-ins miss is blocked and shows as an error, which `tests/demo.js` fails on.

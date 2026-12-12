@@ -8,6 +8,7 @@
    Everyone else's codes behave exactly as before: a real code is accepted by Supabase first, and the Worker refuses
    anything but the demo address with the demo code. With the flag off, or no reviewUrl, nothing here runs. */
 import { flag } from "../../core/flags.js";
+import { plainJson } from "../../core/i18n.js";
 import { onBoot } from "../../core/registry.js";
 
 export const ON = flag("reviewerDemo");
@@ -19,7 +20,7 @@ export function reviewUrl() {
 /* Resolves to TRCloud's usual { ok, user } on success, or null when the Worker says no. */
 export async function demoSignIn(email, code) {
   const res = await fetch(reviewUrl(), { method: "POST", credentials: "omit", cache: "no-store", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: String(email || "").trim(), code: String(code || "").replace(/\s/g, "") }) });
+    body: plainJson({ email: String(email || "").trim(), code: String(code || "").replace(/\s/g, "") }) });
   const out = await res.json().catch(() => null);
   if (!res.ok || !out || typeof out.token_hash !== "string") return null;
   return window.TRCloud.signInWithTokenHash(out.token_hash, out.type === "signup" ? "signup" : "magiclink");

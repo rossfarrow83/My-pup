@@ -5,7 +5,7 @@
    dialog, copy it as text, or share it with the system share sheet where there is one. It says, at the top and at the
    bottom, that the records were entered by the owner and are not medical advice. */
 import { BRAND } from "../../core/brand.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, plainText, t } from "../../core/i18n.js";
 import { onChange, registerAction, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { $, esc } from "../../core/ui.js";
@@ -97,9 +97,9 @@ onChange("#cmp-sfrom", (el) => { SUM.from = el.value; SUM.msg = ""; render(); })
 onChange("#cmp-sto", (el) => { SUM.to = el.value; SUM.msg = ""; render(); });
 registerAction("cmpprint", () => { try { window.print(); } catch (e) { say(t("companion.sum.print_failed")); } });
 registerAction("cmpcopy", () => {
-  const text = summaryText();
+  const text = plainText(summaryText());
   try { navigator.clipboard.writeText(text).then(() => say(t("companion.sum.copied")), () => say(t("companion.sum.copy_failed"))); } catch (e) { say(t("companion.sum.copy_failed")); }
 });
 registerAction("cmpshare", () => {
-  try { navigator.share({ title: t("companion.sum.title", { name: petName() }), text: summaryText() }).then(() => say(t("companion.sum.shared")), () => {}); } catch (e) { say(t("companion.sum.copy_failed")); }
+  try { navigator.share({ title: plainText(t("companion.sum.title", { name: petName() })), text: plainText(summaryText()) }).then(() => say(t("companion.sum.shared")), () => {}); } catch (e) { say(t("companion.sum.copy_failed")); }
 });

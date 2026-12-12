@@ -10,7 +10,7 @@
         phone (features/pilot/store.js) and sent once the person is signed in. "Copy" and "Email us" work either way.
    Nothing is sent without the person pressing Send. The text never goes to usage statistics: pilot_feedback_sent
    carries only the rating and two yes/no values. */
-import { t } from "../../core/i18n.js";
+import { plainText, t } from "../../core/i18n.js";
 import { onChange, registerAction } from "../../core/registry.js";
 import { $, esc } from "../../core/ui.js";
 import { track } from "../../core/util.js";
@@ -125,16 +125,16 @@ function doneHtml() {
 }
 
 /* Feedback as plain text, for "Copy" and "Email us". The same fields as the check step; the picture is left out. */
-export function plainText(it) {
+export function feedbackText(it) {
   const out = [t("pilot.fb_title"), "", t("pilot.fb_what_happened"), it.what || "-", "", t("pilot.fb_how_it_felt") + ": " + (it.rating ? t("pilot.fb_rating_of_5", { n: it.rating }) : "-")];
   const lines = ctxLines(it.context || {});
   if (lines.length) out.push("", t("pilot.fb_details") + ":", ...lines.map(([k, v]) => k + ": " + v));
   return out.join("\n");
 }
 function mailto(to, it) {
-  let body = plainText(it);
+  let body = plainText(feedbackText(it));
   if (body.length > 1800) body = body.slice(0, 1800) + "…";
-  return "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") + "?subject=" + encodeURIComponent(t("pilot.fb_email_subject")) + "&body=" + encodeURIComponent(body);
+  return "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") + "?subject=" + encodeURIComponent(plainText(t("pilot.fb_email_subject"))) + "&body=" + encodeURIComponent(body);
 }
 
 /* ---------- The picture ---------- */
@@ -222,7 +222,7 @@ registerAction("pfbsend", async () => {
   window.dispatchEvent(new CustomEvent("trialrun:pilot"));
 });
 registerAction("pfbcopy", async () => {
-  const text = plainText(draftItem());
+  const text = plainText(feedbackText(draftItem()));
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
   FB.note = ok ? t("pilot.fb_copied") : t("pilot.fb_copy_failed"); draw();

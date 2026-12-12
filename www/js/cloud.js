@@ -273,9 +273,12 @@
     return JSON.stringify(value);
   }
 
-  // A fetch that gives up after TIMEOUT, so a bad connection never leaves a button spinning forever.
+  // A fetch that gives up after TIMEOUT, so a bad connection never leaves a button spinning forever. Every Supabase
+  // request goes through it, so this is where the app's text leaves for the database: the word joiner and no-break
+  // space the content loader adds for the screen are taken out of the body (window.TRPlainText, core/i18n.js).
   function timedFetch(input, init) {
     var f = window.fetch.bind(window);
+    if (init && typeof init.body === "string" && typeof window.TRPlainText === "function") init = Object.assign({}, init, { body: window.TRPlainText(init.body) });
     if (typeof AbortController === "undefined") return f(input, init);
     var ctl = new AbortController();
     var opts = Object.assign({}, init || {});
@@ -1385,7 +1388,7 @@
     if (!UUID.test(hid)) return Promise.resolve(fail("invalid_input"));
     if (typeof client.channel !== "function") return Promise.resolve(liveFail("realtime_unavailable"));
     var call = function (name, value) { try { if (typeof handlers[name] === "function") handlers[name](value); } catch (e) { /* a broken handler must not stop the channel */ } };
-    var first = function (m) { return clip(String((m && m.name) || "").trim().split(/\s+/)[0], 20) || ""; };   // first names only
+    var first = function (m) { var n = String((m && m.name) || ""); if (typeof window.TRPlainText === "function") n = window.TRPlainText(n); return clip(n.trim().split(/\s+/)[0], 20) || ""; };   // first names only, plain text (presence goes over the socket, not timedFetch)
     var info = { uid: currentUser.id, name: first(meta) };
     var ch;
     try {

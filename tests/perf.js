@@ -40,8 +40,10 @@ const RUNS = +process.env.PERF_RUNS || 3;
      + stylesheets and the   fcp 1.6 s, Road interactive  4.7 s,  620 KB (244 KB gzipped) in  79 files; 11 stylesheets
        circles' wording with   (52 KB, from 79 KB in 25), 375 KB on the wire in all (from 391 KB): css/<feature>.css and
        their flags             strings-circles.json load only with their features (core/lazy.js loadCss, addStrings)
+     + sim.css with the      fcp 1.5 s, Road interactive  4.5 s,  637 KB (251 KB gzipped) in  79 files; 10 stylesheets
+       simulation              (47 KB, from 58 KB in 11), 372 KB on the wire in all (from 376 KB)
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 365 KB on the wire
-   (HTML; 11 stylesheets, 6 classic scripts and a font, about 85 KB; 70 modules, 190 KB; 26 content and wording files,
+   (HTML; 10 stylesheets, 6 classic scripts and a font, about 85 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
    other, each a 0.56 s round trip plus its bytes: what index.html names (to 1.7 s), the modules main.js imports (to
    3.5 s: main.js arrives at 1.6 s), then the content, whose names the modules give as they run (to 4.6 s), then
@@ -110,6 +112,7 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   const LAZY_CSS = [...new Set([...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\(.*\bcss: "([\w-]+)"/gm)].map((x) => 'css/' + x[1] + '.css'))];
   const css = first.cssFiles.filter((f) => LAZY_CSS.includes(f));
   check(LAZY_CSS.length >= 14 && !css.length, `none of the ${LAZY_CSS.length} flag-gated stylesheets is fetched with its flag off (${first.cssFiles.length} stylesheets before the Road)`, css);
+  check(runs.every((r) => !r.cssFiles.includes('css/sim.css')), 'the simulation\'s stylesheet is not fetched before the Road (it comes with the simulation)', runs.map((r) => r.cssFiles.filter((f) => /sim/.test(f))));
   const sim = first.files.filter((f) => SIM.test(f));
   check(!sim.length, 'the Road does not wait for the simulation: none of its modules is fetched before the Road is interactive (but its skills evidence)', sim);
   const m = medians(runs);

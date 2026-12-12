@@ -13,7 +13,7 @@
    - Only for the puppy course: the wording is about a puppy (the kitten and rescue courses show nothing). */
 import { addStrings, onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { LOCALE, fill, formatDate, t } from "../../core/i18n.js";
+import { LOCALE, fill, formatDate, plainJson, t } from "../../core/i18n.js";
 import { RENDER, VIEWS, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -202,7 +202,7 @@ async function rpc(name, args) {
   let res;
   try {
     res = await fetch(b.url + "/rest/v1/rpc/" + name, { method: "POST", credentials: "omit", cache: "no-store",
-      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      headers: { apikey: b.key, Authorization: "Bearer " + tok.token, Accept: "application/json", "Content-Type": "application/json" }, body: plainJson(args || {}) });
   } catch (e) { return { ok: false, code: "network" }; }
   let data = null; try { const text = await res.text(); data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) return { ok: false, code: data && typeof data.message === "string" ? data.message : "http_" + res.status };

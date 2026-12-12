@@ -8,7 +8,7 @@
    live trial between phones (catExt). */
 import { onContent } from "../../core/content.js";
 import { money } from "../../core/format.js";
-import { fill, midSentence, t } from "../../core/i18n.js";
+import { fill, midSentence, plainText, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
 import { RENDER, onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
@@ -377,7 +377,7 @@ export function catIcs() {
   const tt = T(), L = tt.live; if (!L) return "";
   const z = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const ev = L.moments.filter((x) => x.st === "due" && x.kind !== "night").map((x) => { const w = mword(x.k); return ["BEGIN:VEVENT", "UID:" + L.id + "-" + x.id + "@trialrun", "DTSTAMP:" + z(Date.now()), "DTSTART:" + z(x.at), "DTEND:" + z(winEnd(x)), "SUMMARY:" + t("cats.trial.ics_summary", { label: w.label }), "DESCRIPTION:" + String(w.what).replace(/[,;]/g, " "), "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + w.label, "END:VALARM", "END:VEVENT"].join("\r\n"); });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Kitten trial//EN"].concat(ev, ["END:VCALENDAR"]).join("\r\n");
+  return plainText(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Kitten trial//EN"].concat(ev, ["END:VCALENDAR"]).join("\r\n"));
 }
 
 /* ---------- Views ---------- */
