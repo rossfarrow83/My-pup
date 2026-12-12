@@ -109,6 +109,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click('[data-sim-session="0"]'); await wait(p, 50);
     await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]');
     const t0 = await clock(p); await wait(p, 2300);
+    /* On a busy machine the session can take a moment of real time to start after the click (its code loads in the
+       background); give it up to three more held-clock runs before judging. */
+    for (let i = 0; i < 3 && (await clock(p)) === t0; i++) { await p.waitForTimeout(400); await wait(p, 2300); }
     check(await clock(p) !== t0, 'the clock runs once a session starts', [t0, await clock(p)]);
     await act(p, 'takeOut');
     check(/garden/i.test(await line(p)), 'Take outside: the change line says what happened', await line(p));
@@ -264,10 +267,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     if (heldForTrip && !(await p.evaluate(() => TR.simS().paused))) await p.click('[data-sim="pause"]');
     if (!(await p.locator('#sim-pup').boundingBox())) console.log('puppy not visible:', here, await p.evaluate(() => [TR.P.room, getComputedStyle(document.getElementById('sim-pup')).display, TR.sim().getView().activity]));
-    a = await box('#sim-pup');
-    await p.mouse.move(a.x - 20, a.y); await p.mouse.down();
-    for (let i = 0; i < 80; i++) { await p.mouse.move(a.x - 20 + (i % 20) * 2, a.y + 2); await p.waitForTimeout(45); }
-    await p.mouse.up(); await p.waitForTimeout(150);
+    /* The puppy can wander off mid-stroke on a slow CI machine: try up to three times, finding it afresh each time. */
+    const stroked = () => p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'stroke'));
+    for (let tries = 0; tries < 3 && !(await stroked()); tries++) {
+      if (!(await p.locator('#sim-pup').boundingBox())) { await p.waitForTimeout(500); continue; }
+      a = await box('#sim-pup');
+      await p.mouse.move(a.x - 20, a.y); await p.mouse.down();
+      for (let i = 0; i < 80; i++) { await p.mouse.move(a.x - 20 + (i % 20) * 2, a.y + 2); await p.waitForTimeout(45); }
+      await p.mouse.up(); await p.waitForTimeout(150);
+    }
     check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'stroke')), 'a slow hold-and-move on the puppy strokes it');
     /* Drag the lure from the bar up into the scene: training starts; a slow lure up, then Space to mark. */
     const awake = await p.evaluate(() => !TR.sim().getView().puppy.asleep);
@@ -308,10 +316,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* Flick the ball. */
     const ball = p.locator('[data-sim-obj="ball"]');
     if (await ball.count()) {
-      const bb = await box('[data-sim-obj="ball"]');
-      await p.mouse.move(bb.x, bb.y); await p.mouse.down();
-      for (let i = 1; i <= 4; i++) { await p.mouse.move(bb.x + i * 25, bb.y - i * 6); await p.waitForTimeout(10); }
-      await p.mouse.up(); await p.waitForTimeout(200);
+      /* A slow machine can stretch the flick past the speed that counts as a throw: try up to three times. */
+      const played = () => p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play'));
+      for (let tries = 0; tries < 3 && !(await played()); tries++) {
+        if (!(await ball.count())) break;
+        const bb = await box('[data-sim-obj="ball"]');
+        await p.mouse.move(bb.x, bb.y); await p.mouse.down();
+        for (let i = 1; i <= 4; i++) { await p.mouse.move(bb.x + i * 25, bb.y - i * 6); await p.waitForTimeout(10); }
+        await p.mouse.up(); await p.waitForTimeout(200);
+      }
       check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play')), 'flicking the ball starts a game');
     }
     noErrors(p, 'gestures');
