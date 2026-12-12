@@ -364,6 +364,7 @@ export const ACTIONS = {
 
 /* What the player can do now. "Phone the vet" is always first (spec 5.4, 7.8). */
 export function availableActions(sim) {
+  if (sim.D.rules && sim.D.rules.availableActions) return sim.D.rules.availableActions(sim);
   const s = sim.s, out = ["phoneVet"];
   if (s.events.pending) return out.concat(["decide"]);
   if (s.player.away) return out.concat(["comeBack"]);

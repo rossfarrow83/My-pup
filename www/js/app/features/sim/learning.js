@@ -130,7 +130,8 @@ export function interrupt(sim) {
 /* ---------- Toilet: location habits, scent, hold skill, door habit (spec 3.6.4) ---------- */
 export function toiletDone(sim, spot, kinds, ctx) {
   const s = sim.s, D = sim.D, L = D.L, N = D.N;
-  const sp = D.spots[spot], outside = !!(sp && sp.outside);
+  /* "good": the right place for another species (a kitten's litter tray), counted like a puppy's outside spot. */
+  const sp = D.spots[spot], outside = !!(sp && (sp.outside || sp.good));
   const need = Math.max(kinds.wee ? s.needs.bladder : 0, kinds.poo ? s.needs.bowel : 0);
   s.prefs[spot] = clamp((s.prefs[spot] || 0) + L.toiletSpotGain * (1 - (s.prefs[spot] || 0)), 0, 1);
   if (kinds.wee) { s.needs.bladder = 0; s.last.wee = s.t; }

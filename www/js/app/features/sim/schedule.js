@@ -47,7 +47,8 @@ export function observe(sim) {
     walkOk: !!s.flags.walkOk,
     aloneResult: s.alone.lastResult || null,
     hazardsLeft: s.world.hazards.some((h) => !h.fixed),
-    itemsLeft: s.world.items.some((x) => !x.tidied)
+    itemsLeft: s.world.items.some((x) => !x.tidied),
+    ...(sim.D.rules && sim.D.rules.observe ? sim.D.rules.observe(sim) : null)
   };
 }
 
@@ -309,7 +310,7 @@ const HABIT_KEYS = (D) => D.schedule.timeSkipSummary.habitsShown;
 
 export function snapshotLearning(sim) {
   const s = sim.s, D = sim.D, habits = {};
-  for (const k of HABIT_KEYS(D)) habits[k] = k === "garden" ? (s.prefs.garden_grass || 0) : (s.habits[k] || 0);
+  for (const k of HABIT_KEYS(D)) habits[k] = k === "garden" ? (s.prefs.garden_grass || 0) : k.startsWith("pref:") ? (s.prefs[k.slice(5)] || 0) : (s.habits[k] || 0);
   let conf = 0, n = 0;
   for (const c of D.socialCats) { conf += s.social[c.id].conf; n++; }
   return { t: s.t, ageDays: ageDays(s), habits, aloneT: s.alone.T, holdSkill: s.holdSkill, socialConfidence: n ? conf / n : 0, hideToilet: s.hideToilet, trust: s.trust, crate: s.crate.assoc };
@@ -317,11 +318,12 @@ export function snapshotLearning(sim) {
 
 /* Runs the weeks between key days at full speed with the player's plan, then summarises what changed. */
 export function timeSkip(sim, plan, days) {
+  const R = sim.D.rules, extra0 = R && R.skipStart ? R.skipStart(sim) : null;
   const before = snapshotLearning(sim), stats0 = Object.assign({}, sim.s.stats);
   const was = sim.muted; sim.muted = (sim.muted || 0) + 1;
   /* Cards that come up in a skip are answered by the plan, and are not graded. */
   sim.autoDeciding = true;
-  runPolicy(sim, planPolicy(plan), Math.round(days * 1440));
+  runPolicy(sim, R && R.planPolicy ? R.planPolicy(plan) : planPolicy(plan), Math.round(days * 1440));
   sim.autoDeciding = false;
   sim.muted = was;
   const after = snapshotLearning(sim), st = sim.s.stats, D = sim.D;
@@ -329,7 +331,8 @@ export function timeSkip(sim, plan, days) {
   const changes = [];
   for (const k of Object.keys(after.habits)) { const d = after.habits[k] - before.habits[k]; if (Math.abs(d) >= min) changes.push({ id: k, from: before.habits[k], to: after.habits[k] }); }
   return {
-    days, plan: Object.assign({}, DEFAULT_PLAN, plan),
+    ...(R && R.skipEnd ? R.skipEnd(sim, extra0) : null),
+    days, plan: Object.assign({}, R && R.defaultPlan ? R.defaultPlan : DEFAULT_PLAN, plan),
     accidents: st.accidents - stats0.accidents, hiddenAccidents: st.hiddenAccidents - stats0.hiddenAccidents,
     weesOutside: st.weesOutside - stats0.weesOutside, nightWakings: st.nightWakings - stats0.nightWakings,
     aloneMinutes: { from: before.aloneT, to: after.aloneT },

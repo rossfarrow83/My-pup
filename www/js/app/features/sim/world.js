@@ -30,6 +30,7 @@ export function initWorld(s, D) {
   };
   if (hazards.some((h) => h.id === "frontDoorOpen")) s.world.frontDoorOpen = true;
   if (hazards.some((h) => h.id === "stairs")) doors.stairsGate.open = true;
+  if (D.rules && D.rules.initWorld) D.rules.initWorld(s, D); /* another species' home (data.js, registerSpecies) */
   planDay(s, D, dayIndex(s));
 }
 
@@ -131,6 +132,7 @@ export function computeContext(sim) {
   c.matHabitHere = c.matHere ? habit(s, "settle|mat") : 0;
   c.bedHabit = (s.crate.assoc + 1) / 2;
   c.canToiletNow = canToiletNow(s, D, c, need);
+  if (D.rules && D.rules.context) D.rules.context(sim, c); /* another species' own context (data.js, registerSpecies) */
   return c;
 }
 
@@ -152,6 +154,7 @@ function canToiletNow(s, D, c, need) {
 
 /* Where the puppy toilets now: the highest-preference spot it can reach (spec 3.6.4). */
 export function chooseToiletSpot(s, D, c) {
+  if (D.rules && D.rules.toiletSpot) return D.rules.toiletSpot(s, D, c);
   if (s.crate.closed) return "crate";
   if (c.inGarden) return s.prefs.garden_patio > s.prefs.garden_grass ? "garden_patio" : "garden_grass";
   const L = D.L;

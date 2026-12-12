@@ -5,6 +5,14 @@
 
 export const DATA_FILES = ["ages", "needs", "learning", "traits", "breeds-traits", "behaviours", "bodylang", "rooms", "hazards", "events", "difficulty", "social", "schedule", "scoring", "sources", "world", "tuning", "scenarios"];
 
+/* Species (docs/kitten-sim.md). The puppy is the default: its data has no "species" file and nothing below changes for it.
+   Another species brings its own data (an optional raw.species file, { id, ... }) and registers a rules object with
+   registerSpecies(id, rules) before its first sim is made. The engine asks D.rules at a few fixed points (its toilet,
+   context, nights, extra commands, the bots and the learning snapshot); with no rules every point does what it always did. */
+const SPECIES = Object.create(null);
+export function registerSpecies(id, rules) { SPECIES[id] = rules; }
+export const speciesRules = (id) => (id && SPECIES[id]) || null;
+
 const byId = (items) => { const m = Object.create(null); for (const it of items || []) m[it.id] = it; return m; };
 const values = (items) => { const m = Object.create(null); for (const it of items || []) m[it.id] = it.value; return m; };
 
@@ -70,6 +78,7 @@ export function prepareData(raw) {
     sourceIds: new Set(raw.sources.items.map((s) => s.id))
   };
   prepareScenarios(D, raw.scenarios);
+  if (raw.species) { D.species = raw.species; D.rules = speciesRules(raw.species.id); }
   cache.set(raw, D);
   return D;
 }

@@ -63,12 +63,15 @@ export function bodyLanguage(sim) {
     if (lr.shown >= 8) layers.mouth = "growl";
     if (lr.shown >= 9) cutaway = D.ladderRules.snapCutawayText;
   }
-  return {
+  const out = {
     pose: poseId, layers, signals, ladderRung: lr.shown,
     valence: val > 0.6 ? "happy" : val > 0.35 ? "ok" : "unhappy",
     arousal: n.arousal > 70 ? "excited" : n.arousal > 40 ? "lively" : "calm",
     cutaway
   };
+  /* Another species reads its own body language from the same state (data.js, registerSpecies). */
+  if (D.rules && D.rules.bodyLanguage) D.rules.bodyLanguage(sim, out, add);
+  return out;
 }
 
 /* "What is it doing?" in words. Never reveals hidden numbers (spec 6.3). */
@@ -155,4 +158,10 @@ export function buildView(sim, opts = {}) {
     lines: sim.rt.lines.slice(-5),
     actions: sim.availableActions()
   };
+}
+
+/* The view with what another species adds (its own things in the home): view.species. */
+export function speciesView(sim, view) {
+  if (sim.D.rules && sim.D.rules.view) view.species = sim.D.rules.view(sim);
+  return view;
 }

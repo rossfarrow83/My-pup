@@ -124,6 +124,7 @@ export function newStats() {
 
 /* What the puppy has learned, as plain numbers (scoring, time-skip summaries). */
 export function learningSnapshot(s, D) {
+  if (D.rules && D.rules.learningSnapshot) return D.rules.learningSnapshot(s, D);
   let conf = 0, n = 0;
   for (const c of D.socialCats) { conf += s.social[c.id].conf; n++; }
   return {

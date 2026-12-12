@@ -85,7 +85,7 @@ export function behaviourTick(sim) {
   const s = sim.s, D = sim.D, c = sim.rt.ctx, N = D.N;
 
   /* At night the puppy sleeps or cries for help; a night trip to the garden runs the day rules. */
-  if (s.night && !(s.activity && s.activity.kind === "trip")) return nightTick(sim);
+  if (s.night && !(s.activity && s.activity.kind === "trip")) return D.rules && D.rules.nightTick ? D.rules.nightTick(sim) : nightTick(sim);
 
   /* Activities that set what the puppy does (play with you, training, a walk, out at the vet). */
   const a = s.activity;
@@ -161,6 +161,8 @@ function moveFor(sim, where) {
 
 function onStart(sim, id) {
   const s = sim.s, D = sim.D, N = D.N, c = sim.rt.ctx, LP = D.L;
+  /* Another species may handle a behaviour's start itself (true), or prepare it and let the rules below run (false). */
+  if (D.rules && D.rules.onStart && D.rules.onStart(sim, id)) return;
   if (id === "sleep") {
     s.last.sleepStart = s.t;
     s.stats.naps++; s.day.naps++;
@@ -226,6 +228,7 @@ function onStart(sim, id) {
 function runBehaviour(sim) {
   const s = sim.s, D = sim.D, c = sim.rt.ctx, N = D.N;
   const id = s.beh.id;
+  if (D.rules && D.rules.run) D.rules.run(sim, id);
   if (id === "explore") {
     for (const h of s.world.hazards) {
       if (h.fixed || h.found || h.room !== s.room) continue;

@@ -15,7 +15,7 @@ import { hourTick, updateNeeds, addPulse } from "./needs.js";
 import { behaviourTick, compileBehaviours, startBehaviour, utilities } from "./behaviour.js";
 import { aloneTick, scentTick } from "./learning.js";
 import { cardView, conditionsTick, directorTick, hazardFound, planMilestones } from "./events.js";
-import { buildView, ladderRung } from "./bodylang.js";
+import { buildView, ladderRung, speciesView } from "./bodylang.js";
 import { ACTIONS, availableActions, endActivity } from "./actions.js";
 import { hash32 } from "./rng.js";
 import { englishWords } from "./words.js";
@@ -32,6 +32,7 @@ export function createSim(opts = {}) {
   const raw = opts.data || DEFAULT_DATA;
   const D = prepareData(raw);
   const s = createState(D, opts);
+  if (D.rules && D.rules.init) D.rules.init(s, D, opts); /* another species' own state (data.js, registerSpecies) */
   /* The options, kept so the careful carer can replay the same puppy (spec 9.1). */
   s.origin = JSON.parse(JSON.stringify(Object.assign({}, opts, { data: undefined })));
   s.trialShape = [];
@@ -127,6 +128,7 @@ export class Sim {
     aloneTick(this);
     this.crateTick();
     behaviourTick(this);
+    if (D.rules && D.rules.minute) D.rules.minute(this);
     if (rt.recontext) { computeContext(this); rt.recontext = false; }
     rt.ladder = ladderRung(s, D, rt.trigger);
     rt.rung = rt.ladder.rung;
@@ -158,6 +160,7 @@ export class Sim {
   }
 
   lightsOut() {
+    if (this.D.rules && this.D.rules.lightsOut) return this.D.rules.lightsOut(this);
     const s = this.s, D = this.D, L = D.L;
     if (s.player.away) ACTIONS.comeBack(this, {});
     if (s.activity) endActivity(this, "lightsOut");
@@ -185,6 +188,7 @@ export class Sim {
   lightsOn() {
     const s = this.s;
     if (!s.night) return;
+    if (this.D.rules && this.D.rules.lightsOn) { this.D.rules.lightsOn(this); this.rollDay(); this.refreshContext(); return; }
     s.night = false;
     s.player.asleep = false; s.player.room = "kitchen";
     if (s.nightSaved) { Object.assign(s.world.doors.kitchenLiving, { open: s.nightSaved.kitchenLiving }); s.world.doors.livingHall.open = s.nightSaved.livingHall; s.nightSaved = null; }
@@ -317,19 +321,21 @@ export class Sim {
   /* ---------- Player commands (spec 7.2): every input method produces these ---------- */
   act(action) {
     const s = this.s;
-    if (!action || !ACTIONS[action.type]) return { ok: false, reason: "unknownAction" };
+    /* Another species may add commands or replace some (data.js, registerSpecies). */
+    const own = this.D.rules && this.D.rules.actions, fn = (own && own[action && action.type]) || (action && ACTIONS[action.type]);
+    if (!action || !fn) return { ok: false, reason: "unknownAction" };
     if (!action.fromCard) {
       const rec = { t: s.t, a: action };
       s.inputs.push(JSON.parse(JSON.stringify(rec)));
     }
-    const r = ACTIONS[action.type](this, action) || { ok: true };
+    const r = fn(this, action) || { ok: true };
     if (r.line && typeof r.line === "object") { r.lineKey = r.line.key; r.line = this.text(r.line); }
     if (r.line) this.line(r.line);
     this.refreshContext();
     return r;
   }
 
-  getView(opts) { this.refreshContext(); return buildView(this, opts); }
+  getView(opts) { this.refreshContext(); return speciesView(this, buildView(this, opts)); }
   utilities() { return utilities(this); }
   invariants() { return checkInvariants(this.s); }
 

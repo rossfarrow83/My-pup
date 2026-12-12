@@ -70,7 +70,7 @@ export function carerBaseline(player) {
   const s = player.s;
   const sim = createSim(Object.assign({}, s.origin || {}, { data: player.rawData }));
   sim.muted++;
-  const policy = carerPolicy();
+  const policy = sim.D.rules && sim.D.rules.carerPolicy ? sim.D.rules.carerPolicy() : carerPolicy();
   for (const seg of s.trialShape || []) {
     if (seg.kind === "keyDay") { enterKeyDay(sim, seg.index); sim.s.trialShape = []; }
     else if (seg.kind === "skip") {
