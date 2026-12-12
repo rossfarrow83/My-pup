@@ -119,8 +119,9 @@ preferring it for services. If a partner needs a formal statement, the Commissio
 13. **Adaptive learning** (`adaptive` flag, off; `strings-adaptive.json`): "Eich dysgu" (Your learning), the bands
     "Dim digon o atebion eto", "Newydd ddechrau", "Yn dod yn ei flaen", "Cadarn", "Cryf", "Pam? Gwers {n}: {title}"
     for the link from a mistake to its card (a colon, so the title never needs to mutate) and "Ymarfer fy sgil
-    gwannaf" (the skill names follow a colon for the same reason). Plurals have all six forms. Draft like everything
-    else. **Confirm** "Yn dod yn ei flaen" and "Cadarn".
+    gwannaf" (the skill names follow a colon, or "o ran", which does not mutate, for the same reason; "Ci bach yn
+    cofio" follows "o'r adran", as elsewhere). Plurals have all six forms. Draft like everything else. **Confirm**
+    "Yn dod yn ei flaen" and "Cadarn".
 
 ## Wording that needed a structural fix
 
