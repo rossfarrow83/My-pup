@@ -106,6 +106,8 @@ jobs:
         run: node tests/marking.js
       - name: Speed budget of the first screen (4x slower CPU, Slow 4G, HTTP/2 with gzip; flag-gated modules not fetched)
         run: node tests/perf.js
+      - name: Life scenarios in the practice room (sim2 on; ten listed, unlocking, three played through, phone the vet, carry-forward, focus)
+        run: node tests/sim-scenarios.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
