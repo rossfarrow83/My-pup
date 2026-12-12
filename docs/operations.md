@@ -143,6 +143,10 @@ The console never writes the file or calls anything: changing the switches stays
 emergency** (a feature causing harm), the quickest safe step is still this: an off switch in `flags.json`, merged
 by the owner, then a proper fix.
 
+Experiments (A/B tests) use the same file and the same reviewed commit: their definitions are the `experiments`
+list in `flags.json`, proposed from Insights, **Experiments** (`docs/experiments.md`). The Feature switches tab keeps
+that list as it is.
+
 ## 8. Incidents
 
 **Needs lawyer review where it touches personal data (P43).** Severity is about harm to people first, then about
