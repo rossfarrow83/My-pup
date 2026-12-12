@@ -59,6 +59,7 @@ The review plan is `www/js/app/features/review-plan.js` (shared by the app and t
 | Choosing a dog: breeds, lessons 1 and 2 | yes; the matcher's questions are wording only | vet (behaviourist, legal where needed) |
 | Games: Safe to eat?, Spot the dodgy advert, A short walk | yes | vet, legal, behaviourist |
 | Training games, second set (`games2` flag, off): recall, loose lead, settle, leave it, handling with consent, Spot the signals; questions in `docs/games2-review.md` | yes | behaviourist (vet for handling, chocolate and swallowed objects; legal where the text needs it) |
+| The realistic kitten trial (`kitSim` flag, off): the kitten's numbers, behaviour, body language, cards, hazards and the careful carer in `content/en/kitsim/`; sources K1 to K15 named only; questions in `docs/kitten-sim.md` | yes | vet and behaviourist (labels and room names: native speaker) |
 | Test questions: theory, hazards, reading your dog | yes; block titles are wording only | vet, behaviourist, legal |
 | Local help and meet-ups: how to choose, partner criteria, the code of conduct | yes; link group names and report reasons are wording only | vet, behaviourist, legal |
 | App wording: road, badges, skills, the puppy, sample ranking | no | native speaker |

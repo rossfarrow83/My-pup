@@ -371,3 +371,14 @@ Not built yet:
 - **The fireworks-season chapter.** A fireworks evening is a life scenario (`fireworks`, key day 3); a season of several nights is not built.
 - **Sound.** Noises are captioned, not played.
 - **Gamepad.** Keyboard, touch, mouse and screen readers are covered; gamepads are not.
+
+## Species: the kitten (`kitSim` flag)
+
+The engine can run another species from data. `prepareData` reads an optional `species` file in the raw data and
+attaches the rules registered for its id (`registerSpecies(id, rules)` in `sim/data.js`) as `D.rules`. The engine
+asks `D.rules` at a few fixed points (start of a sim, the world, each minute's context, behaviours, the toilet spot,
+where home is after the vet, the night and the lights, extra commands, what an owner can observe, body language, the
+view, the bots and the learning snapshot for time skips). The puppy has no species file, so `D.rules` is null and
+every point does what it did before: seeded puppy runs give the same results. Keep new hooks that way.
+
+The kitten (`features/kitsim/`, data in `content/en/kitsim/`, `docs/kitten-sim.md`) is the only other species so far.

@@ -46,6 +46,7 @@ export const AREAS = [
   { id: "rescue-care", title: "Adult rescue dogs: home, health, insurance and older dogs (rescue flag)" },
   { id: "rescue-behaviour", title: "Adult rescue dogs: decompression, trust, common issues and getting help (rescue flag)" },
   { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
+  { id: "kitsim", title: "The realistic kitten trial (kitSim flag): the kitten's needs, behaviour, cards and hazards in the simulation" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -139,7 +140,8 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 /* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
 const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], games2: ["behaviourist"], other: ["vet", "behaviourist"],
-  "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"] };
+  "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"],
+  kitsim: ["vet", "behaviourist"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
 const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
@@ -269,6 +271,9 @@ function defaultPlace(u) {
   if (f.startsWith("rescue-")) return rescuePlace(u);
   const lessonArea = (n) => LESSON_AREA[n] || "other";
   if (f.startsWith("sim/")) return { area: "sim", roles: SIM_ROLES[f.slice(4)] || AREA_ROLES.sim };
+  /* the realistic kitten trial's data (content/<locale>/kitsim/, docs/kitten-sim.md): the same split as the puppy's,
+     and its species file (the kitten's own numbers: tray, scratching, play, hiding) for the vet and the behaviourist */
+  if (f.startsWith("kitsim/")) return { area: "kitsim", roles: SIM_ROLES[f.slice(7)] || AREA_ROLES.kitsim };
   switch (f) {
     case "lessons": { const area = lessonArea(top.n); return { area, roles: u.parent ? AREA_ROLES[area] : ["native"] }; }
     case "lesson-try": case "check-questions": { const area = lessonArea(u.item.lesson); return { area, roles: AREA_ROLES[area] }; }

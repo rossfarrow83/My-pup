@@ -25,7 +25,7 @@ export async function loadPlan() {
 }
 
 /* ---------- Content and the review log ---------- */
-export const CONTENT_FOLDERS = ["sim"];
+export const CONTENT_FOLDERS = ["sim", "kitsim"];   /* kitsim: the realistic kitten trial (kitSim flag) */
 export function readContent(contentDir = CONTENT_DIR, locale = "en") {
   const dir = path.join(contentDir, locale), content = {}, files = {};
   if (!fs.existsSync(dir)) throw new Error("No content folder " + dir);
