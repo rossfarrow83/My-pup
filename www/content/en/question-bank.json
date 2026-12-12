@@ -45,6 +45,8 @@
       ],
       "a": 0,
       "why": "Eight weeks.",
+      "card": "l4-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -61,6 +63,8 @@
       ],
       "a": 1,
       "why": "The owner’s name and address, even if the dog is microchipped.",
+      "card": "l4-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -77,6 +81,8 @@
       ],
       "a": 2,
       "why": "The five are: environment, diet, normal behaviour, company, and protection from pain and disease.",
+      "card": "l4-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -93,6 +99,8 @@
       ],
       "a": 2,
       "why": "The law applies everywhere, including private homes.",
+      "card": "l4-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -109,6 +117,8 @@
       ],
       "a": 3,
       "why": "The cap of £1,000 was removed in March 2026.",
+      "card": "l4-c4",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -125,6 +135,8 @@
       ],
       "a": 1,
       "why": "Councils can issue a fixed penalty, typically £100.",
+      "card": "l4-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -141,6 +153,8 @@
       ],
       "a": 0,
       "why": "It is illegal to sell, give away, abandon or breed from an XL Bully. The detailed rules differ between nations.",
+      "card": "l4-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -157,6 +171,8 @@
       ],
       "a": 1,
       "why": "The landlord has 28 days to reply.",
+      "card": "l1-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -174,6 +190,8 @@
       ],
       "a": 1,
       "why": "Both sign a certificate under the code of practice for new owners.",
+      "card": "l3-c4",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -190,6 +208,8 @@
       ],
       "a": 2,
       "why": "Commercial third-party sales have been banned since April 2020.",
+      "card": "l3-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -206,6 +226,8 @@
       ],
       "a": 2,
       "why": "Action Fraud advises against paying before you have seen the animal.",
+      "card": "l3-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -222,6 +244,8 @@
       ],
       "a": 1,
       "why": "Seeing the mother and the home is the single best check.",
+      "card": "l3-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -238,6 +262,8 @@
       ],
       "a": 1,
       "why": "You should see the puppy with its mother, where it was bred.",
+      "card": "l3-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -254,6 +280,8 @@
       ],
       "a": 1,
       "why": "At least eight weeks.",
+      "card": "l3-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -270,6 +298,8 @@
       ],
       "a": 1,
       "why": "Responsible breeders rarely have many breeds available at once.",
+      "card": "l3-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -286,6 +316,8 @@
       ],
       "a": 1,
       "why": "It gives buyers the questions to ask and a contract for the sale.",
+      "card": "l3-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -302,6 +334,8 @@
       ],
       "a": 0,
       "why": "Estimates run from under 12% to about 20%, so most sellers are never inspected.",
+      "card": "l3-c1",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -318,6 +352,8 @@
       ],
       "a": 0,
       "why": "Being asked questions is a good sign.",
+      "card": "l3-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -335,6 +371,8 @@
       ],
       "a": 3,
       "why": "Grapes and raisins are toxic to dogs.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -352,6 +390,8 @@
       ],
       "a": 0,
       "why": "Do not wait for symptoms.",
+      "card": "l6-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -369,6 +409,8 @@
       ],
       "a": 3,
       "why": "Only a vet can diagnose and treat.",
+      "card": "l7-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -386,6 +428,8 @@
       ],
       "a": 0,
       "why": "Check the label before sharing anything sugar-free.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -403,6 +447,8 @@
       ],
       "a": 0,
       "why": "Then repeat doses until 16 weeks or older. Your vet sets the schedule.",
+      "card": "l7-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -420,6 +466,8 @@
       ],
       "a": 0,
       "why": "4.5 years, against about 11.2 for dogs overall.",
+      "card": "l2-c3",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -437,6 +485,8 @@
       ],
       "a": 1,
       "why": "A 35-breed study found large differences between breeds.",
+      "card": "l7-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -454,6 +504,8 @@
       ],
       "a": 3,
       "why": "Human painkillers can poison a dog.",
+      "card": "l6-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -471,6 +523,8 @@
       ],
       "a": 1,
       "why": "Those are early warning signs. Create space.",
+      "card": "l9-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -488,6 +542,8 @@
       ],
       "a": 2,
       "why": "Confrontation makes guarding worse.",
+      "card": "l9-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -505,6 +561,8 @@
       ],
       "a": 0,
       "why": "The British Veterinary Association recommends reward-based methods.",
+      "card": "l8-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -522,6 +580,8 @@
       ],
       "a": 0,
       "why": "Lip licking and yawning are early signs of stress.",
+      "card": "l9-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -539,6 +599,8 @@
       ],
       "a": 1,
       "why": "About 80% in one English emergency-department study.",
+      "card": "l9-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -556,6 +618,8 @@
       ],
       "a": 0,
       "why": "About 9%, in a 2022 study published in Science.",
+      "card": "l2-c2",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -573,6 +637,8 @@
       ],
       "a": 1,
       "why": "A dog that has learned not to growl may bite without warning.",
+      "card": "l9-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -590,6 +656,8 @@
       ],
       "a": 0,
       "why": "The first three months, according to the American Veterinary Society of Animal Behavior.",
+      "card": "l8-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

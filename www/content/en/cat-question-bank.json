@@ -46,6 +46,8 @@
       ],
       "a": 0,
       "why": "Since 10 June 2024, cats in England must be microchipped by 20 weeks old.",
+      "card": "l11-c2",
+      "level": 1,
       "sources": [
         {
           "title": "GOV.UK: Cat microchipping now mandatory",
@@ -73,6 +75,8 @@
       ],
       "a": 0,
       "why": "An owner is given 21 days to have the cat chipped, or may be fined up to £500.",
+      "card": "l11-c2",
+      "level": 3,
       "sources": [
         {
           "title": "GOV.UK: Cat microchipping now mandatory",
@@ -96,6 +100,8 @@
       ],
       "a": 0,
       "why": "A chip only helps if the database has your current details.",
+      "card": "l11-c2",
+      "level": 2,
       "sources": [
         {
           "title": "GOV.UK: Cat microchipping now mandatory",
@@ -123,6 +129,8 @@
       ],
       "a": 0,
       "why": "Third-party sales of puppies and kittens under six months are banned in England since 6 April 2020.",
+      "card": "l3-c3",
+      "level": 2,
       "sources": [
         {
           "title": "GOV.UK: Lucy's Law",
@@ -146,6 +154,8 @@
       ],
       "a": 0,
       "why": "Both brought in their own version of Lucy's Law in 2021.",
+      "card": "l3-c3",
+      "level": 3,
       "sources": [
         {
           "title": "GOV.UK: Lucy's Law",
@@ -169,6 +179,8 @@
       ],
       "a": 0,
       "why": "A licence number lets you check the seller with the council.",
+      "card": "l3-c4",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -193,6 +205,8 @@
       ],
       "a": 0,
       "why": "Not yet: the Welsh Government has said it will consider it. Check before you get your kitten.",
+      "card": "l11-c2",
+      "level": 3,
       "sources": [
         {
           "title": "Senedd: Written question on cat microchipping in Wales",
@@ -217,6 +231,8 @@
       ],
       "a": 0,
       "why": "Not at the time of writing, but a chip is still the best way to get a lost cat home. Check for changes.",
+      "card": "l11-c2",
+      "level": 3,
       "sources": [
         {
           "title": "Scottish Parliament: Petition PE2145, compulsory microchipping for cats",
@@ -240,6 +256,8 @@
       ],
       "a": 0,
       "why": "Meeting the kitten with its mother at home tells you most about how it was raised.",
+      "card": "l2-c4",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -263,6 +281,8 @@
       ],
       "a": 0,
       "why": "Always go to the home where the kitten was born.",
+      "card": "l3-c1",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -286,6 +306,8 @@
       ],
       "a": 0,
       "why": "Several breeds at once is a warning sign.",
+      "card": "l3-c1",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -309,6 +331,8 @@
       ],
       "a": 0,
       "why": "Cats Protection advises at least eight weeks.",
+      "card": "l3-c2",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -332,6 +356,8 @@
       ],
       "a": 0,
       "why": "The rescue can match you with a cat that fits your life.",
+      "card": "l2-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -349,6 +375,8 @@
       ],
       "a": 0,
       "why": "Breeding for extreme features can cause pain and health problems.",
+      "card": "l2-c4",
+      "level": 3,
       "sources": [
         {
           "title": "Animal Welfare Committee: Opinion on the welfare implications of current and emergent feline breeding practices",
@@ -372,6 +400,8 @@
       ],
       "a": 0,
       "why": "Never pay before you have seen the kitten in person.",
+      "card": "l3-c4",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Buying a kitten",
@@ -395,6 +425,8 @@
       ],
       "a": 0,
       "why": "Littermates can keep each other company. Many adult cats prefer to live alone.",
+      "card": "l2-c3",
+      "level": 2,
       "sources": [
         {
           "title": "International Cat Care: Multi-cat households",
@@ -418,6 +450,8 @@
       ],
       "a": 0,
       "why": "Little and often: four meals, then three, then two as it grows.",
+      "card": "l6-c1",
+      "level": 2,
       "sources": [
         {
           "title": "Blue Cross: Kitten food",
@@ -441,6 +475,8 @@
       ],
       "a": 0,
       "why": "Many cats cannot digest the lactose in cow's milk.",
+      "card": "l6-c3",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Are cats lactose intolerant?",
@@ -464,6 +500,8 @@
       ],
       "a": 0,
       "why": "All parts of a lily, including pollen and vase water, can cause kidney failure.",
+      "card": "l4-c4",
+      "level": 1,
       "sources": [
         {
           "title": "International Cat Care: Lily toxicity",
@@ -487,6 +525,8 @@
       ],
       "a": 0,
       "why": "Never use dog flea products on cats.",
+      "card": "l11-c3",
+      "level": 2,
       "sources": [
         {
           "title": "PDSA: Permethrin toxicity in cats",
@@ -510,6 +550,8 @@
       ],
       "a": 0,
       "why": "With a second dose three to four weeks later.",
+      "card": "l11-c1",
+      "level": 2,
       "sources": [
         {
           "title": "PDSA: Cat vaccines",
@@ -533,6 +575,8 @@
       ],
       "a": 0,
       "why": "Neutering at about four months prevents unwanted litters.",
+      "card": "l11-c2",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Neutering your cat",
@@ -556,6 +600,8 @@
       ],
       "a": 0,
       "why": "Indoor cats can still get fleas and worms.",
+      "card": "l11-c3",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Do indoor cats need flea and worm treatment?",
@@ -579,6 +625,8 @@
       ],
       "a": 0,
       "why": "Straining without passing anything can be an emergency.",
+      "card": "l11-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -596,6 +644,8 @@
       ],
       "a": 0,
       "why": "A wand toy keeps hands out of play, so it does not learn to pounce on people.",
+      "card": "l8-c2",
+      "level": 1,
       "sources": [
         {
           "title": "International Cat Care: Playing with your cat",
@@ -619,6 +669,8 @@
       ],
       "a": 0,
       "why": "Hunt, catch, eat: the kitten finishes satisfied.",
+      "card": "l8-c3",
+      "level": 2,
       "sources": [
         {
           "title": "International Cat Care: Playing with your cat",
@@ -642,6 +694,8 @@
       ],
       "a": 0,
       "why": "Scratching is normal: redirect it, never punish it.",
+      "card": "l8-c4",
+      "level": 1,
       "sources": [
         {
           "title": "International Cat Care: Making your home cat friendly",
@@ -665,6 +719,8 @@
       ],
       "a": 0,
       "why": "A swishing tail is a sign to give space.",
+      "card": "l9-c4",
+      "level": 1,
       "sources": [
         {
           "title": "International Cat Care: Kitten booklet (2024)",
@@ -688,6 +744,8 @@
       ],
       "a": 0,
       "why": "You can slow-blink back.",
+      "card": "l9-c3",
+      "level": 2,
       "sources": [
         {
           "title": "International Cat Care: Kitten booklet (2024)",
@@ -711,6 +769,8 @@
       ],
       "a": 0,
       "why": "Hiding helps a cat cope. It will come out when it feels safe.",
+      "card": "l4-c1",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Bringing a new kitten home",
@@ -734,6 +794,8 @@
       ],
       "a": 0,
       "why": "This early window is why gentle handling before you take it home matters.",
+      "card": "l9-c1",
+      "level": 3,
       "sources": [
         {
           "title": "Cats Protection: Kitten socialisation",
@@ -757,6 +819,8 @@
       ],
       "a": 0,
       "why": "Separate rooms and scent swaps first, then short supervised meetings.",
+      "card": "l10-c4",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Introducing a new cat to your dog",

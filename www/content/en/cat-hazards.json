@@ -10,6 +10,8 @@
       "x": 3,
       "y": 4,
       "why": "Every part of a lily is highly toxic to cats.",
+      "card": "l4-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -21,6 +23,8 @@
       "x": 35.5,
       "y": 6,
       "why": "Somewhere it is allowed to scratch.",
+      "card": "l4-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -32,6 +36,8 @@
       "x": 68,
       "y": 4,
       "why": "Kittens can fall or squeeze out. Keep it closed or meshed.",
+      "card": "l4-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -43,6 +49,8 @@
       "x": 3,
       "y": 29,
       "why": "Paracetamol is very toxic to cats, and kittens climb. Keep all medicines shut away.",
+      "card": "l6-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -54,6 +62,8 @@
       "x": 35.5,
       "y": 31,
       "why": "Safe to nibble.",
+      "card": "l6-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -65,6 +75,8 @@
       "x": 68,
       "y": 29,
       "why": "Products with permethrin can kill cats.",
+      "card": "l11-c3",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -76,6 +88,8 @@
       "x": 3,
       "y": 54,
       "why": "Can be swallowed and block the gut.",
+      "card": "l4-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -87,6 +101,8 @@
       "x": 35.5,
       "y": 56,
       "why": "A good hiding place.",
+      "card": "l4-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -98,6 +114,8 @@
       "x": 68,
       "y": 54,
       "why": "Rule of thumb: check the drum before every wash. Cats like warm, dark spaces.",
+      "card": "l4-c4",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -109,6 +127,8 @@
       "x": 3,
       "y": 80,
       "why": "Fresh water, away from the food.",
+      "card": "l6-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -120,6 +140,8 @@
       "x": 35.5,
       "y": 80,
       "why": "The right kind of spot.",
+      "card": "l7-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

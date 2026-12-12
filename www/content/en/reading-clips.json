@@ -43,6 +43,8 @@
           "s": "Snap"
         }
       ],
+      "card": "l9-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -87,6 +89,8 @@
           "s": "Snap"
         }
       ],
+      "card": "l9-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -126,6 +130,8 @@
           "s": "Hard bite"
         }
       ],
+      "card": "l9-eyes",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

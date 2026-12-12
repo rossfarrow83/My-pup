@@ -13,6 +13,7 @@
           "id": "l1-c1",
           "title": "A long commitment",
           "text": "PDSA works on an average life expectancy of about 12 to 14 years for a cat, and some cats live past 20. Think about where you will be in 15 years: home, work, family.",
+          "level": 1,
           "sources": [
             {
               "title": "PDSA: The cost of owning a cat",
@@ -31,6 +32,7 @@
           "id": "l1-c2",
           "title": "Money",
           "text": "PDSA estimates the minimum cost of caring for a cat over its life at £11,400 to £13,600, at least £79 a month. That covers the basics only: illness, accidents and emergencies are extra.",
+          "level": 2,
           "sources": [
             {
               "title": "PDSA: The cost of owning a cat",
@@ -45,6 +47,7 @@
           "id": "l1-c3",
           "title": "Home and household",
           "text": "Check that your tenancy or lease allows a cat. Ask whether anyone at home has an allergy, and whether everyone wants a cat. A cat needs daily care: meals, a clean litter tray, play and company.",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -53,6 +56,7 @@
           "id": "l1-c4",
           "title": "Not yet is a good answer",
           "text": "If the time or the money is not there this year, waiting is the responsible choice. This course counts that as a success.",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -63,6 +67,7 @@
         "at": 1,
         "mood": "needy",
         "text": "I need someone every day: small meals, a clean tray, games to hunt and a lap now and then. I might live for 15 years or more. If you cannot be there for me yet, waiting is kind to me too.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -81,6 +86,7 @@
           "id": "l2-c1",
           "title": "Look at rescues first",
           "text": "Rescues such as Cats Protection, the RSPCA, Blue Cross and Battersea rehome kittens and adult cats. Their cats are checked by a vet, and are usually vaccinated, microchipped and neutered, or have it booked.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Buying a kitten",
@@ -95,6 +101,7 @@
           "id": "l2-c2",
           "title": "A kitten or an adult cat",
           "text": "A kitten is hard work, and its adult character is still forming. A calm adult cat can suit a first-time owner, a busy home or a flat. Tell the rescue about your life and ask which cat would fit.",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -103,6 +110,7 @@
           "id": "l2-c3",
           "title": "One kitten or two",
           "text": "Rule of thumb: two kittens from the same litter that get on can keep each other company and play, which helps if you are out at work. Many adult cats are happier as the only cat. Ask about the cats in front of you.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Multi-cat households",
@@ -117,6 +125,7 @@
           "id": "l2-c4",
           "title": "If you buy a pedigree",
           "text": "Choose a breeder who shows you the kitten with its mother at home, answers your questions and asks you some too. The government's Animal Welfare Committee has warned that breeding for extreme looks, such as very flat faces or folded ears, harms cats.",
+          "level": 3,
           "sources": [
             {
               "title": "Animal Welfare Committee: Opinion on the welfare implications of current and emergent feline breeding practices",
@@ -137,6 +146,7 @@
         "at": 1,
         "mood": "happy",
         "text": "In a rescue, people already know me: whether I like being picked up, if I get on with other cats, whether I am happy indoors. Ask them. They want the match to work as much as you do.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -155,6 +165,7 @@
           "id": "l3-c1",
           "title": "Kitten farms and dealers",
           "text": "Some kittens are bred in large numbers with little care and sold through adverts. Warning signs: you cannot see the mother, the seller wants to meet somewhere else, has several litters or breeds, or the kitten seems very young, quiet or unwell.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Buying a kitten",
@@ -169,6 +180,7 @@
           "id": "l3-c2",
           "title": "Old enough to leave",
           "text": "Cats Protection advises that a kitten should be at least eight weeks old before it leaves its mother. In England, licensed sellers must not sell kittens under eight weeks.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Buying a kitten",
@@ -183,6 +195,7 @@
           "id": "l3-c3",
           "title": "Lucy's Law",
           "text": "Since 6 April 2020 in England, and since 2021 in Wales and Scotland, puppies and kittens under six months cannot be sold by third parties such as pet shops or dealers. Buy from the breeder, with the mother there, or adopt.",
+          "level": 3,
           "sources": [
             {
               "title": "GOV.UK: Lucy's Law",
@@ -197,6 +210,7 @@
           "id": "l3-c4",
           "title": "Scams",
           "text": "Never pay a deposit for a kitten you have not seen in person: some sellers take money for kittens that do not exist. In England, a licensed seller's advert must show its licence number.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Buying a kitten",
@@ -213,6 +227,7 @@
         "at": 1,
         "mood": "needy",
         "text": "If I was taken from my mother too young, or kept in a crowded shed, I may be ill or frightened of people. Please ask to see me with my mother, where I was born.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -231,6 +246,7 @@
           "id": "l4-c1",
           "title": "A safe room to start",
           "text": "Start your kitten in one quiet room with food, water, a litter tray, a bed, a scratching post and somewhere to hide. Let it explore the rest of the home bit by bit, once it is confident.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Bringing a new kitten home",
@@ -249,6 +265,7 @@
           "id": "l4-c2",
           "title": "Litter trays",
           "text": "Rule of thumb: one litter tray per cat, plus one more, in quiet places away from food and water. Cats Protection says this rule is not based on hard evidence, but it helps avoid problems.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: To pee or not to pee (litter trays)",
@@ -271,6 +288,7 @@
           "id": "l4-c3",
           "title": "Scratching, hiding, climbing",
           "text": "Scratching is normal: it keeps claws in shape and leaves scent. Give a sturdy post tall enough for a full stretch. Cats also need places to hide and to watch from up high, such as a box or a shelf.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Making your home cat friendly",
@@ -285,6 +303,7 @@
           "id": "l4-c4",
           "title": "Cat-proofing",
           "text": "Lilies are highly toxic to cats: every part, even pollen or the water in the vase, can cause kidney failure. Keep them out of the home. Tidy away cords, string and hair ties, and keep windows and balconies closed or meshed.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Lily toxicity",
@@ -305,6 +324,7 @@
         "at": 1,
         "mood": "away",
         "text": "Everything here is new and big. I want a small, quiet room first, with somewhere to hide. If I know I can hide, I feel safe enough to come out.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -323,6 +343,7 @@
           "id": "l5-c1",
           "title": "Calm and quiet first",
           "text": "Keep the first days calm: few visitors, and nobody grabbing the kitten. Sit on the floor and let it come to you and sniff your hand.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Bringing a new kitten home",
@@ -337,6 +358,7 @@
           "id": "l5-c2",
           "title": "Kittens sleep a lot",
           "text": "Kittens sleep for much of the day and play in short bursts. Give it a warm bed in a quiet spot, and do not wake it to play.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Caring for your kitten (2025)",
@@ -351,6 +373,7 @@
           "id": "l5-c3",
           "title": "Night time",
           "text": "Kittens are often lively at dawn and dusk. A play session and then a meal before bed helps it settle. If it plays at night, stay calm and boring: no games, no telling off.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Playing with your cat",
@@ -365,6 +388,7 @@
           "id": "l5-c4",
           "title": "Children",
           "text": "Show children how to stroke gently with one hand, let the kitten walk away, and never pick it up or wake it. Kittens are small and easily hurt.",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -375,6 +399,7 @@
         "at": 2,
         "mood": "asleep",
         "text": "I sleep for much of the day. When I wake I want to play, eat, wash and sleep again. Let me sleep, and I will be calmer when I am awake.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -393,6 +418,7 @@
           "id": "l6-c1",
           "title": "Little and often",
           "text": "Kittens have small stomachs. Blue Cross suggests four meals a day from 8 to 12 weeks, three until about six months, then two. Use a complete kitten food and ask your vet how much.",
+          "level": 2,
           "sources": [
             {
               "title": "Blue Cross: Kitten food",
@@ -411,6 +437,7 @@
           "id": "l6-c2",
           "title": "Wet or dry",
           "text": "Complete wet and dry foods can both meet a kitten's needs, and many owners use some of each. Change food gradually, over several days, to avoid an upset stomach.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Caring for your kitten (2025)",
@@ -425,6 +452,7 @@
           "id": "l6-c3",
           "title": "Water, not milk",
           "text": "Keep fresh water out all the time, away from the food and the litter tray. Do not give cow's milk: many cats cannot digest the lactose in it and it can upset their stomach.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Are cats lactose intolerant?",
@@ -439,6 +467,7 @@
           "id": "l6-c4",
           "title": "Poisons",
           "text": "Lilies, paracetamol and dog flea treatments containing permethrin can all poison cats, and so can antifreeze. If you think your kitten has eaten, licked or touched something toxic, phone a vet straight away.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Lily toxicity",
@@ -463,6 +492,7 @@
         "at": 2,
         "mood": "lick",
         "text": "I am a hunter: in the wild I would eat many small meals a day. Little and often suits me. And please, no lilies in the house: even licking pollen off my fur can make me very ill.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -481,6 +511,7 @@
           "id": "l7-c1",
           "title": "Most kittens learn from their mother",
           "text": "Most kittens have already learned to use a litter tray from their mother. Your job is to make the tray easy to find and pleasant to use.",
+          "level": 1,
           "sources": [
             {
               "title": "Cats Protection: Caring for your kitten (2025)",
@@ -495,6 +526,7 @@
           "id": "l7-c2",
           "title": "Where, and which litter",
           "text": "Put trays in quiet places, away from food, water and busy doorways. At first, use the litter the kitten already knows. Many cats prefer unscented litter.",
+          "level": 1,
           "sources": [
             {
               "title": "Battersea: Cat litter trays",
@@ -513,6 +545,7 @@
           "id": "l7-c3",
           "title": "Keep it clean",
           "text": "Scoop out waste at least once a day and clean the whole tray regularly. A cat may avoid a dirty tray and go somewhere else.",
+          "level": 1,
           "sources": [
             {
               "title": "RSPCA: Cat litter and litter trays",
@@ -527,6 +560,7 @@
           "id": "l7-c4",
           "title": "Accidents",
           "text": "Never punish a kitten for an accident: it can make it afraid of you and of the tray. Clean the spot well, and check the tray. If accidents keep happening, see your vet: it can be a sign of illness or stress.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: To pee or not to pee (litter trays)",
@@ -543,6 +577,7 @@
         "at": 1,
         "mood": "sideways",
         "text": "I like my toilet private, clean and away from my food. If my tray is dirty or in a busy place, I may go somewhere else. That is not naughtiness.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -561,6 +596,7 @@
           "id": "l8-c1",
           "title": "Born to hunt",
           "text": "Play lets a kitten practise hunting: stalk, chase, pounce and catch. Short games several times a day suit cats best, and many are keenest at dawn and dusk.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Playing with your cat",
@@ -575,6 +611,7 @@
           "id": "l8-c2",
           "title": "Wand toys, not hands",
           "text": "Use a wand toy so your hands stay out of reach. A kitten that learns to pounce on fingers and feet may still do it as a grown cat, with bigger claws.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Playing with your cat",
@@ -593,6 +630,7 @@
           "id": "l8-c3",
           "title": "End with a catch",
           "text": "Let the kitten catch the toy at the end, then give a meal or a treat: hunt, catch, eat. A laser dot can frustrate cats because there is nothing to catch. Put string, ribbon and wool away after play.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Playing with your cat",
@@ -607,6 +645,7 @@
           "id": "l8-c4",
           "title": "Scratch here, not there",
           "text": "If the kitten scratches the sofa, do not shout or spray water. Calmly lead it to its post with a wand toy and praise it there. Put posts where it already likes to scratch.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Making your home cat friendly",
@@ -623,6 +662,7 @@
         "at": 3,
         "mood": "hyper",
         "text": "Your fingers look like prey to me. If you wiggle them, I will pounce. Give me a toy to chase, let me catch it at the end, and then feed me. Then I can wash and sleep.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -641,6 +681,7 @@
           "id": "l9-c1",
           "title": "An early window",
           "text": "Kittens are most open to new people, handling and sounds in their first weeks, roughly from two to seven weeks old, before most leave their mother. Ask the breeder or rescue how the kitten was handled and what it has met.",
+          "level": 3,
           "sources": [
             {
               "title": "Cats Protection: Kitten socialisation",
@@ -659,6 +700,7 @@
           "id": "l9-c2",
           "title": "Keep going, gently",
           "text": "At home, keep introducing new things gently: short, calm handling, everyday sounds, visitors who let it come to them. Always let it move away.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Kitten socialisation",
@@ -673,6 +715,7 @@
           "id": "l9-c3",
           "title": "Happy signs",
           "text": "A tail held up as it comes to you, a slow blink, a soft, relaxed body and rubbing its head on you usually mean a cat feels comfortable. Try a slow blink back.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Kitten booklet (2024)",
@@ -687,6 +730,7 @@
           "id": "l9-c4",
           "title": "Give me space",
           "text": "Ears turned sideways or flat, a twitching or swishing tail, a crouched body, big pupils or a puffed-up tail mean stop and give space. Many cats prefer short strokes on the head and cheeks.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Kitten booklet (2024)",
@@ -703,6 +747,7 @@
         "at": 2,
         "mood": "slowblink",
         "text": "When I look at you and close my eyes slowly, I am telling you I feel safe. Blink slowly back. When my tail starts to swish, stop stroking: I have had enough for now.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -721,6 +766,7 @@
           "id": "l10-c1",
           "title": "Not outside yet",
           "text": "Keep a new kitten indoors until it is vaccinated, neutered and microchipped and knows your home as its base. Your vet can tell you when it is ready.",
+          "level": 2,
           "sources": [
             {
               "title": "International Cat Care: Kitten booklet (2024)",
@@ -739,6 +785,7 @@
           "id": "l10-c2",
           "title": "Indoor or outdoor",
           "text": "Going outside lets a cat explore and climb, but has risks such as roads. An indoor cat needs plenty of play, climbing and scratching places. Cats Protection recommends keeping cats in at night.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Indoor and outdoor cats (2025)",
@@ -757,6 +804,7 @@
           "id": "l10-c3",
           "title": "Harness walks",
           "text": "Cats Protection and Blue Cross advise that most cats should not be walked on a harness and lead: many find it stressful. A safe garden or a rich indoor space is usually better.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Should I walk my cat on a harness and lead?",
@@ -775,6 +823,7 @@
           "id": "l10-c4",
           "title": "Dogs and other cats",
           "text": "Introduce a kitten to a dog or another cat slowly: separate rooms first, swap their scents, then short supervised meetings through a baby gate, with a high escape route. Each cat needs its own food, water, trays and beds.",
+          "level": 3,
           "sources": [
             {
               "title": "Cats Protection: Introducing a new cat to your dog",
@@ -799,6 +848,7 @@
         "at": 3,
         "mood": "stiff",
         "text": "A big dog sniffing at me is frightening. Let me watch from up high, behind a gate, until I choose to come closer. And please give me my own bowls and tray, away from other cats.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -817,6 +867,7 @@
           "id": "l11-c1",
           "title": "Register and vaccinate",
           "text": "Register with a vet before the kitten comes home. PDSA says first vaccinations are usually at about eight to nine weeks, with a second dose three to four weeks later. Core vaccines protect against cat flu and enteritis.",
+          "level": 2,
           "sources": [
             {
               "title": "PDSA: Cat vaccines",
@@ -831,6 +882,7 @@
           "id": "l11-c2",
           "title": "Microchip and neuter",
           "text": "In England, cats must be microchipped by 20 weeks old, since 10 June 2024. Cats Protection recommends neutering at about four months old, before a kitten can get pregnant.",
+          "level": 3,
           "sources": [
             {
               "title": "GOV.UK: Cat microchipping now mandatory",
@@ -853,6 +905,7 @@
           "id": "l11-c3",
           "title": "Fleas and worms",
           "text": "Even indoor cats can get fleas and worms. Ask your vet which treatment to use and how often. Never use a dog flea treatment on a cat: those containing permethrin can kill cats.",
+          "level": 2,
           "sources": [
             {
               "title": "Cats Protection: Do indoor cats need flea and worm treatment?",
@@ -871,6 +924,7 @@
           "id": "l11-c4",
           "title": "Phone the vet now",
           "text": "Phone straight away, day or night, if your kitten has trouble breathing, collapses, strains in the litter tray without passing anything, may have eaten or licked something toxic such as lily pollen, or has had an accident.",
+          "level": 1,
           "sources": [
             {
               "title": "International Cat Care: Lily toxicity",
@@ -887,6 +941,7 @@
         "at": 1,
         "mood": "needy",
         "text": "Cats hide pain well. If I stop eating, hide more than usual, or strain in my litter tray, something is wrong. Please do not wait: call the vet.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""
@@ -905,6 +960,7 @@
           "id": "l12-c1",
           "title": "Insurance or savings",
           "text": "Vet treatment for illness or accidents can cost a lot. Compare insurance policies, including how they cover long-term conditions, or put money aside every month.",
+          "level": 2,
           "sources": [
             {
               "title": "PDSA: A guide to cat insurance",
@@ -923,6 +979,7 @@
           "id": "l12-c2",
           "title": "Holidays and changes",
           "text": "Plan who will care for your cat when you are away: a trusted sitter or a good cattery. Book early for busy times.",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -931,6 +988,7 @@
           "id": "l12-c3",
           "title": "Older cats",
           "text": "Blue Cross and International Cat Care advise more frequent vet checks for older cats. Watch for changes in drinking, weight, toilet habits or movement, and make beds, trays and high places easy to reach.",
+          "level": 2,
           "sources": [
             {
               "title": "Blue Cross: Caring for older cats",
@@ -949,6 +1007,7 @@
           "id": "l12-c4",
           "title": "If you cannot keep your cat",
           "text": "If life changes, contact the breeder or a rescue such as Cats Protection: they will help find a good home. Never abandon a cat.",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -959,6 +1018,7 @@
         "at": 2,
         "mood": "content",
         "text": "As I get older I may sleep more, climb less and need a tray with a low side. I will still want to be near you.",
+        "level": 1,
         "status": "draft",
         "reviewer": "",
         "reviewedAt": ""

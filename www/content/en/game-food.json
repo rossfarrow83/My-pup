@@ -8,6 +8,8 @@
       "t": "Chocolate",
       "safe": false,
       "why": "It contains theobromine, which is toxic to dogs. Dark and baking chocolate are the most dangerous.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -17,6 +19,8 @@
       "t": "Plain cooked chicken, no bones",
       "safe": true,
       "why": "Fine as a treat or a bland meal, without skin, seasoning or bones.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -26,6 +30,8 @@
       "t": "Grapes and raisins",
       "safe": false,
       "why": "They can cause sudden kidney failure, even in small amounts.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -35,6 +41,8 @@
       "t": "Carrot sticks",
       "safe": true,
       "why": "A low-calorie chew. Cut them small for a puppy.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -44,6 +52,8 @@
       "t": "Sugar-free gum or sweets with xylitol",
       "safe": false,
       "why": "Xylitol causes a dangerous drop in blood sugar and can damage the liver.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -53,6 +63,8 @@
       "t": "Blueberries",
       "safe": true,
       "why": "A safe treat in small amounts.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -62,6 +74,8 @@
       "t": "Onions and garlic",
       "safe": false,
       "why": "They damage red blood cells, raw or cooked, including in gravy and stuffing.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -71,6 +85,8 @@
       "t": "Apple slices, without the core or pips",
       "safe": true,
       "why": "Fine in small amounts once the core and pips are removed.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -80,6 +96,8 @@
       "t": "Cooked bones",
       "safe": false,
       "why": "They splinter easily and can tear the gut or cause a blockage.",
+      "card": "l6-c1",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -89,6 +107,8 @@
       "t": "Macadamia nuts",
       "safe": false,
       "why": "They can cause weakness, tremors and a high temperature.",
+      "card": "l6-c1",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

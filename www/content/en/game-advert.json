@@ -8,6 +8,8 @@
       "t": "Cockapoo puppies, ready to leave now at 6 weeks old.",
       "flag": true,
       "why": "A puppy must be at least eight weeks old before it leaves its mother.",
+      "card": "l3-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -17,6 +19,8 @@
       "t": "We also have Frenchies, Dachshunds and Pomeranians available.",
       "flag": true,
       "why": "Several breeds from one seller suggests a dealer or a puppy farm.",
+      "card": "l3-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -26,6 +30,8 @@
       "t": "Microchipped, and you get the registration paperwork.",
       "flag": false,
       "why": "This is a legal requirement, and a good sign when it is offered up front.",
+      "card": "l4-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -35,6 +41,8 @@
       "t": "Mum is not here to see, she is staying with my sister.",
       "flag": true,
       "why": "You should always see the puppy with its mother, where it was bred.",
+      "card": "l3-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -44,6 +52,8 @@
       "t": "Can deliver, or meet you at the motorway services.",
       "flag": true,
       "why": "Handing over away from the home hides where the puppy was bred.",
+      "card": "l3-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -53,6 +63,8 @@
       "t": "First vaccination done, and you get the vet’s record.",
       "flag": false,
       "why": "Ask to see the record, with the vet practice’s name on it.",
+      "card": "l7-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -62,6 +74,8 @@
       "t": "£200 deposit by bank transfer secures your pup today.",
       "flag": true,
       "why": "Never pay before you have seen the puppy. Action Fraud gives this advice.",
+      "card": "l3-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -71,6 +85,8 @@
       "t": "We will ask you some questions about your home.",
       "flag": false,
       "why": "A seller who vets buyers cares where the puppy goes.",
+      "card": "l3-c4",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

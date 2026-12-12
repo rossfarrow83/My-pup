@@ -38,6 +38,8 @@
           "s": "Nip"
         }
       ],
+      "card": "l9-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -73,6 +75,8 @@
           "s": "Hiding"
         }
       ],
+      "card": "l9-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -107,6 +111,8 @@
           "s": "Swipe"
         }
       ],
+      "card": "l9-c4",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

@@ -10,6 +10,8 @@
       "x": 3,
       "y": 4,
       "why": "Out of reach and ready to use.",
+      "card": "l4-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -21,6 +23,8 @@
       "x": 35.5,
       "y": 6,
       "why": "Human painkillers can poison a dog.",
+      "card": "l6-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -32,6 +36,8 @@
       "x": 68,
       "y": 4,
       "why": "A puppy can be on the road in seconds.",
+      "card": "l5-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -43,6 +49,8 @@
       "x": 3,
       "y": 29,
       "why": "Chocolate is toxic to dogs.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -54,6 +62,8 @@
       "x": 35.5,
       "y": 31,
       "why": "A safe snack.",
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -65,6 +75,8 @@
       "x": 68,
       "y": 29,
       "why": "Grapes and raisins are toxic to dogs.",
+      "card": "l6-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -76,6 +88,8 @@
       "x": 3,
       "y": 54,
       "why": "Chewing a live cable can burn or shock.",
+      "card": "l5-c1",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -87,6 +101,8 @@
       "x": 35.5,
       "y": 56,
       "why": "A place to settle.",
+      "card": "l5-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -98,6 +114,8 @@
       "x": 68,
       "y": 54,
       "why": "It may contain xylitol, which is toxic to dogs.",
+      "card": "l6-c1",
+      "level": 3,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -109,6 +127,8 @@
       "x": 3,
       "y": 80,
       "why": "Fresh water should always be down.",
+      "card": "l6-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -120,6 +140,8 @@
       "x": 35.5,
       "y": 80,
       "why": "Something the puppy is allowed to chew.",
+      "card": "l10-c2",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

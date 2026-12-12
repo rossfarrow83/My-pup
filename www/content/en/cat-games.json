@@ -75,6 +75,8 @@
             }
           ],
           "opts": [],
+          "card": "l7-c2",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -102,6 +104,8 @@
               "why": "The waste is still there underneath."
             }
           ],
+          "card": "l7-c3",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -129,6 +133,8 @@
               "why": "Wash it regularly as well as scooping."
             }
           ],
+          "card": "l7-c3",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -156,6 +162,8 @@
               "why": "Many cats prefer unscented litter."
             }
           ],
+          "card": "l7-c2",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -183,6 +191,8 @@
               "why": "Cats prefer their tray away from food."
             }
           ],
+          "card": "l7-c4",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -231,6 +241,8 @@
               "why": "Punishment can damage your bond and make it scratch when you are out."
             }
           ],
+          "card": "l8-c4",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -258,6 +270,8 @@
               "why": "A reward helps the habit stick."
             }
           ],
+          "card": "l8-c4",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -285,6 +299,8 @@
               "why": "Give it what it needs instead."
             }
           ],
+          "card": "l4-c3",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -312,6 +328,8 @@
               "why": "Scratching is about more than claws: stretching and scent too."
             }
           ],
+          "card": "l8-c4",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -339,6 +357,8 @@
               "why": "It is not allowed for convenience, indoors or out."
             }
           ],
+          "card": "l4-c3",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -388,6 +408,8 @@
               "why": "Hands are not toys: it may learn to pounce on people."
             }
           ],
+          "card": "l8-c1",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -416,6 +438,8 @@
               "why": "It is just getting going."
             }
           ],
+          "card": "l8-c1",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -444,6 +468,8 @@
               "why": "There is nothing to catch with a laser."
             }
           ],
+          "card": "l8-c3",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -472,6 +498,8 @@
               "why": "Food after the catch completes the hunt."
             }
           ],
+          "card": "l8-c3",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -500,6 +528,8 @@
               "why": "Later. Let it wash now."
             }
           ],
+          "card": "l8-c3",
+          "level": 3,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -528,6 +558,8 @@
               "why": "Toys with string should be put away after play."
             }
           ],
+          "card": "l5-c2",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -572,6 +604,8 @@
               "why": "Not on its own: this is a relaxed cat."
             }
           ],
+          "card": "l9-c3",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -599,6 +633,8 @@
               "why": "A frightened cat keeps its tail low or tucked."
             }
           ],
+          "card": "l9-c3",
+          "level": 1,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -626,6 +662,8 @@
               "why": "It wants space."
             }
           ],
+          "card": "l9-c4",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -653,6 +691,8 @@
               "why": "It may scratch or bite. Let it calm down on its own."
             }
           ],
+          "card": "l9-c4",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -680,6 +720,8 @@
               "why": "Watch the tail: it says stop."
             }
           ],
+          "card": "l9-c4",
+          "level": 2,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""
@@ -707,6 +749,8 @@
               "why": "Not on its own: this is a relaxed cat."
             }
           ],
+          "card": "l9-c4",
+          "level": 3,
           "status": "draft",
           "reviewer": "",
           "reviewedAt": ""

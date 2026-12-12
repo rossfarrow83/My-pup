@@ -8,6 +8,8 @@
       "t": "Lilies (flowers, leaves or pollen)",
       "safe": false,
       "why": "Highly toxic to cats. Even pollen licked off the fur or the vase water can cause kidney failure.",
+      "card": "l6-c4",
+      "level": 1,
       "sources": [
         {
           "title": "International Cat Care: Lily toxicity",
@@ -23,6 +25,8 @@
       "t": "Plain cooked chicken, no bones",
       "safe": true,
       "why": "Fine as a small treat, without skin, seasoning or bones.",
+      "card": "l6-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -32,6 +36,8 @@
       "t": "Onions or garlic",
       "safe": false,
       "why": "Toxic to cats, raw, cooked or powdered.",
+      "card": "l6-c4",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Keeping your cat safe (2025)",
@@ -47,6 +53,8 @@
       "t": "Cat grass",
       "safe": true,
       "why": "Safe for cats to nibble.",
+      "card": "l6-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -56,6 +64,8 @@
       "t": "Paracetamol",
       "safe": false,
       "why": "Very toxic to cats. Never give human medicines unless your vet says so.",
+      "card": "l6-c4",
+      "level": 1,
       "sources": [
         {
           "title": "Cats Protection: Keeping your cat safe (2025)",
@@ -71,6 +81,8 @@
       "t": "Cow's milk",
       "safe": false,
       "why": "Rule of thumb: skip it. Many cats cannot digest the lactose and it can upset their stomach. Fresh water is best.",
+      "card": "l6-c3",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Are cats lactose intolerant?",
@@ -86,6 +98,8 @@
       "t": "Catnip toy",
       "safe": true,
       "why": "Safe. Not every cat reacts to it.",
+      "card": "l6-c4",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -95,6 +109,8 @@
       "t": "Chocolate",
       "safe": false,
       "why": "Contains theobromine, which is toxic to cats as well as dogs.",
+      "card": "l6-c4",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -104,6 +120,8 @@
       "t": "Dog flea spot-on",
       "safe": false,
       "why": "Dog products with permethrin can kill cats. Use only a cat product your vet recommends.",
+      "card": "l6-c4",
+      "level": 3,
       "sources": [
         {
           "title": "PDSA: Permethrin toxicity in cats",
@@ -119,6 +137,8 @@
       "t": "Antifreeze",
       "safe": false,
       "why": "Very toxic and tastes sweet. Wipe up spills and store it safely.",
+      "card": "l6-c4",
+      "level": 2,
       "sources": [
         {
           "title": "Cats Protection: Keeping your cat safe (2025)",

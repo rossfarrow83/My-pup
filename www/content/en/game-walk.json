@@ -44,6 +44,8 @@
         "sniff": "It was not asking to sniff. Keep walking while the lead is loose.",
         "away": "Nothing to avoid. Keep walking and praise it."
       },
+      "card": "l8-c3",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -59,6 +61,8 @@
         "sniff": "Letting it sniff now rewards the pulling.",
         "away": "Turning can help, but first stop: the lead must be slack before you move on."
       },
+      "card": "l8-c3",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -74,6 +78,8 @@
         "stop": "Stopping is fine, but let it actually sniff.",
         "away": "There is nothing to avoid here. Let it sniff."
       },
+      "card": "l10-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -90,6 +96,8 @@
         "stop": "Standing still lets the tension build. Turn and move away calmly.",
         "sniff": "Not now. A stiff stare means it is uncomfortable, not curious."
       },
+      "card": "l9-c2",
+      "level": 2,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -106,6 +114,8 @@
         "stop": "Stopping gives it time to eat the bone.",
         "sniff": "Not this time. Cooked bones are dangerous."
       },
+      "card": "l6-c1",
+      "level": 1,
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
