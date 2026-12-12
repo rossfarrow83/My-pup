@@ -2,7 +2,7 @@
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
@@ -18,7 +18,7 @@ export let rdTimer = null;
 export function rdEnd(pick) {
   const rd = S.test.rd, clip = CLIPS[rd.clip]; clearTimeout(rdTimer); rdTimer = null;
   const base = pick == null ? 0 : Math.max(1, 5 - (pick - clip.first));
-  rd.picks[rd.clip] = pick; rd.scores[rd.clip] = Math.max(0, base - rd.early); rd.status = "review";
+  rd.picks[rd.clip] = pick; rd.scores[rd.clip] = Math.max(0, base - rd.early); rd.status = "review"; noteLearning("rd:" + rd.clip, rd.scores[rd.clip] >= 4);
   save(); render(); $("#view").scrollTop = 0;
 }
 export function rdStep() {

@@ -1,7 +1,7 @@
 /* Test part 2: spot the hazards in a room, against the clock. */
 import { onContent, plain } from "../../core/content.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { t } from "../../core/i18n.js";
@@ -13,6 +13,7 @@ onContent("hazards", (c) => { OBJECTS.push(...c.items.map(plain)); });
 export let hzTimer = null;
 export function endHz() {
   const hz = S.test.hz; clearInterval(hzTimer); hzTimer = null;
+  for (const o of OBJECTS) if (hz.found.includes(o.id) || hz.wrong.includes(o.id) || o.hz) noteLearning("hz:" + o.id, hz.found.includes(o.id));
   hz.score = hz.found.length - hz.wrong.length; const was = hz.passed; hz.passed = hz.score >= 5; hz.status = "done"; track("test_hazard_done", { passed: !!hz.passed, score: hz.score });
   addXp(hz.found.length * 4 + (hz.passed && !was ? 50 : 0) + (hz.passed ? Math.round(Math.min(hz.left, 40) / 4) : 0));
   save(); render();

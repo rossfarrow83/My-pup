@@ -2,7 +2,7 @@
 import { money } from "../../core/format.js";
 import { midSentence, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
-import { onAfterRender, registerClick, registerRoadItem } from "../../core/registry.js";
+import { onAfterRender, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { announceNew, esc } from "../../core/ui.js";
@@ -66,7 +66,7 @@ export function vTrial() {
     const tr = tt.tr, last = tr.res[tr.res.length - 1];
     const dots = Array.from({ length: TR_REPS }, (x, i) => `<span class="chip ${tr.res[i] === "hit" ? "good" : tr.res[i] ? "warn" : ""}">${i + 1}</span>`).join(" ");
     if (tr.phase === "ready" || tr.phase === "between" || tr.phase === "done") {
-      const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}</p></div>` : "";
+      const fb = tr.fb ? `<div class="${last === "hit" ? "ok" : "alert"}"><p>${esc(tr.fb)}${last === "hit" ? "" : whyLink("sit")}</p></div>` : "";
       const intro = tr.phase === "ready" ? `<p>${t("trial.view.say_yes_the_moment")}</p>` : "";
       const btn = tr.phase === "done" ? `<p><b>${t("trial.view.of_on_time", { hits: tr.hits, TR_REPS })}</b> ${tr.hits === TR_REPS ? t("trial.view.spot_on") : t("trial.view.timing_improves_with_practice_short")}</p><button class="btn" data-act="trdone">${t("trial.view.back_to_the_puppy")}</button>` : `<button class="btn" data-act="trgo">${tr.phase === "ready" ? t("trial.view.start") : t("trial.view.next_sit")}</button>`;
       return `<p class="small">${clockText()}${paused}</p><div class="card stage"><h1 class="h2">${t("trial.view.training_catch_the_sit")}</h1><div class="puppy">${puppy(pd, "happy")}</div>${intro}<div>${dots}</div>${fb}${btn}</div>${paceHtml(t("trial.view.slow_gives_you_more_time_2"))}`;

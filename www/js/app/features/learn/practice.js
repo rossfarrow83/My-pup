@@ -1,5 +1,5 @@
 /* Practice from the public question bank. */
-import { RENDER, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, pickLearning, registerAction, registerClick } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { focusView } from "../../core/ui.js";
@@ -9,7 +9,7 @@ import { noteAnswer } from "./review.js";
 
 export function pracNext() {
   const P = S.prac, qs = pool().filter((q) => q.id !== P.cur), fresh = qs.filter((q) => !P.right[q.id]), from = fresh.length ? fresh : qs;
-  const q = from[Math.floor(Math.random() * from.length)];
+  const q = pickLearning("practice", qs) || from[Math.floor(Math.random() * from.length)];
   P.cur = q.id; P.o = shuffle(q.opts.map((o, i) => i)); P.picked = null;
 }
 registerClick((d) => d.pq != null, (d, b, e) => {

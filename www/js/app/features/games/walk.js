@@ -2,7 +2,7 @@
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, registerAction, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc, floatFx, fx } from "../../core/ui.js";
@@ -35,7 +35,7 @@ export function walkShow() {
   document.getElementById("walk-cap").textContent = cue.cap;
   document.getElementById("walk-head").textContent = t("games.walk.moment_of", { v1: clockText(), v2: w.i + 1, length: w.cues.length });
   document.getElementById("walk-dots").innerHTML = w.cues.map((x, i) => `<span class="chip ${w.res[i] === true ? "good" : w.res[i] === false ? "warn" : ""}">${i + 1}</span>`).join(" ");
-  document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}</p></div>${pace().untimed ? `<button class="btn" data-act="walknext">${t("a11y.next_moment")}</button>` : ""}` : "";
+  document.getElementById("walk-fb").innerHTML = w.answered ? `<div class="${w.answered === cue.good ? "ok" : "alert"}"><p>${esc(cue.fb[w.answered])}${w.answered === cue.good ? "" : whyLink("walk:" + k)}</p></div>${pace().untimed ? `<button class="btn" data-act="walknext">${t("a11y.next_moment")}</button>` : ""}` : "";
   /* aria-disabled, not disabled: the pressed button keeps keyboard focus while the feedback shows (walkCall ignores repeats). */
   document.querySelectorAll("[data-call]").forEach((n) => { n.setAttribute("aria-disabled", String(!!w.answered)); });
 }
@@ -49,7 +49,7 @@ export function walkSchedule() {
 }
 export function walkCall(k, timedOut) {
   const w = S.trial.walk; if (!w || w.phase !== "run" || w.answered) return;
-  const cue = WALK[w.cues[w.i]]; w.answered = k; w.res.push(k === cue.good);
+  const cue = WALK[w.cues[w.i]]; w.answered = k; w.res.push(k === cue.good); noteLearning("walk:" + w.cues[w.i], k === cue.good);
   fx(k === cue.good ? "good" : "bad");
   if (timedOut && k !== cue.good) w.res[w.res.length - 1] = false;
   walkShow(); walkSchedule(); save();

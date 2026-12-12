@@ -6,6 +6,7 @@
    Every input method ends in doAct(), which calls sim.act() with the same commands, so the score never depends
    on how the player played (spec 7.2). */
 import { t } from "../../core/i18n.js";
+import { whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { pupDog } from "../puppy/growth.js";
@@ -21,7 +22,7 @@ import { UI, canRewind, dayEndT, keyHint, liveEndT, liveMoments, liveNowT, persi
 export const P = { raf: 0, last: 0, acc: 0, v: null, rig: null, key: "", x: 50, flip: false, ff: false, moment: null, training: null, walk: null, pick: null, frames: [], work: [], line: null, chips: [], usedMs: 0, wantBreak: false, breakAt: 0, wasAwake: false, menu: false, log: false, what: false, announced: "", cardShown: 0, ready: false, onDayEnd: null, onLiveDay: null };
 
 const lessonNo = (id) => (SIM_DATA.events.lessonMap || {})[id] || null;
-export const lessonLink = (id) => { const n = lessonNo(id); return n ? ` <button class="btn ghost small-btn" data-lesson="${n}">${t("sim.ui.lesson_link", { n })}</button>` : ""; };
+export const lessonLink = (id) => { const n = lessonNo(id); return n ? whyLink("sim:" + id) || ` <button class="btn ghost small-btn" data-lesson="${n}">${t("sim.ui.lesson_link", { n })}</button>` : ""; };
 
 /* ---------- Clock ---------- */
 const indicatorLevel = () => { const s = simS().settings.indicators; return s === "auto" ? undefined : s; };

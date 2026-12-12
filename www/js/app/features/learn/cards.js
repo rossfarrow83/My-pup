@@ -1,7 +1,7 @@
 /* Lessons as swipeable cards: idea cards, Through your puppy's eyes, one thing to try and a check question. */
 import { onContent } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBoot, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBoot, registerAction, registerClick, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, RM, esc, fx } from "../../core/ui.js";
@@ -49,7 +49,7 @@ export function vDeck(n) {
   else if (c.k === "eyes") body = `<p class="kicker">${t("learn.cards.through_your_puppys_eyes")}</p><div class="puppy eyes-pup">${puppy(pupDog(), c.mood)}</div><p class="eyes-t">${esc(c.b)}</p>${videoHtml(c.video)}`;
   else if (c.k === "try") body = tryHtml(n);
   else body = `<p class="kicker">${t("learn.cards.quick_check")}</p><h2>${esc(q.q)}</h2><div class="stack">${q.opts.map((o, k) => `<button class="btn opt ${L.picked == null ? "" : k === q.a ? "right" : k === L.picked ? "wrong" : ""}" data-lq="${k}" ${L.picked == null ? "" : "disabled"}>${esc(o)}${L.picked != null && k === q.a ? t("learn.cards.correct") : ""}</button>`).join("")}</div>
-    ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? t("learn.cards.correct_2") : t("learn.cards.not_quite")}</b> ${esc(q.why)}${L.picked === q.a ? "" : t("learn.cards.this_one_will_come_back")}</p></div>`}`;
+    ${L.picked == null ? "" : `<div class="${L.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${L.picked === q.a ? t("learn.cards.correct_2") : t("learn.cards.not_quite")}</b> ${esc(q.why)}${L.picked === q.a ? "" : t("learn.cards.this_one_will_come_back")}</p>${L.picked === q.a ? "" : whyLink("q:L" + n + "." + checkIndex(n))}</div>`}`;
   const canNext = c.k === "try" ? !!L.tr.checked : c.k === "check" ? L.picked != null : true;
   return `<h1 class="sr-only">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</h1><div class="row"><p class="small grow">${t("learn.cards.lesson_of_12_card_of", { n, v1: i + 1, length: D.length })}</p><button class="btn ghost" data-act="lclose" style="min-height:40px;padding:6px 12px">${t("learn.cards.close")}</button></div>
     <div class="dots" aria-hidden="true">${D.map((x, k) => `<i class="${k === i ? "on" : k < i ? "past" : ""}"></i>`).join("")}</div>

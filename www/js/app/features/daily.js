@@ -1,7 +1,7 @@
 /* Today's puppy minute: one question a day, streaks that pause instead of breaking, and a calendar reminder. */
 import { BRAND } from "../core/brand.js";
 import { t } from "../core/i18n.js";
-import { registerAction, registerClick } from "../core/registry.js";
+import { pickLearning, registerAction, registerClick, whyLink } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { HOSTED } from "../core/site.js";
 import { S, addXp, save } from "../core/state.js";
@@ -14,7 +14,7 @@ export function ensureDaily() {
   const D = S.daily, day = today(); if (D.day === day && qOf(D.q)) return;
   /* A question from Puppy remembers that is due today comes first; otherwise one from the bank, the same all day. */
   const qs = pool().map((q) => q.id).sort(), r = seeded(day + S.nation), due = reviewDue();
-  D.day = day; D.q = due.length ? due[0] : qs[Math.floor(r() * qs.length)]; D.picked = null;
+  D.day = day; D.q = pickLearning("daily", { ids: qs, due, r }) || (due.length ? due[0] : qs[Math.floor(r() * qs.length)]); D.picked = null;
   const o = qOf(D.q).opts.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } D.o = o;
 }
 export const streakNow = () => streakInfo().n;
@@ -25,7 +25,7 @@ export function dailyHtml() {
   const msg = doneToday ? t("daily.done_for_today_a_new") : SI.state === "paused" ? t("daily.your_streak_is_paused_answer") : SI.state === "fresh" ? t("daily.a_fresh_start_today_one") : st ? t("daily.answer_today_to_keep_your") : t("daily.one_question_a_day_come");
   const head = `<div class="row"><div class="grow"><h3>${t("daily.todays_puppy_minute")}</h3><p class="small" id="streak-msg">${msg}</p></div>${chip}</div>`;
   const body = `${S.review[D.q] ? `<p class="small">${t("daily.from_puppy_remembers_one_you")}</p>` : ""}<p><b>${esc(q.q)}</b></p><div class="stack">${D.o.map((oi) => `<button class="btn opt ${D.picked == null ? "" : oi === q.a ? "right" : oi === D.picked ? "wrong" : ""}" data-daily="${oi}" ${D.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}</button>`).join("")}</div>
-    ${D.picked == null ? "" : `<div class="${D.picked === q.a ? "ok" : "alert"}"><p><b>${D.picked === q.a ? t("daily.correct") : t("daily.not_quite")}</b> ${esc(q.why)}</p></div>`}`;
+    ${D.picked == null ? "" : `<div class="${D.picked === q.a ? "ok" : "alert"}"><p><b>${D.picked === q.a ? t("daily.correct") : t("daily.not_quite")}</b> ${esc(q.why)}</p>${D.picked === q.a ? "" : whyLink("q:" + D.q)}</div>`}`;
   const remind = `<button class="btn ghost" data-act="remind">${t("daily.remind_me_every_day")}</button><p class="small" id="remind-status">${t("daily.adds_a_daily_7pm_reminder", { v1: D.best > 1 ? t("daily.best_streak_days", { count: D.best }) : "" })}</p>`;
   return `<div class="card">${head}${doneToday && D.picked == null ? "" : body}${remind}</div>`;
 }

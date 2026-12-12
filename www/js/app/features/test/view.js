@@ -1,7 +1,7 @@
 /* The Test screen. */
 import { midSentence, t } from "../../core/i18n.js";
 import { PACE, pace, paceHtml } from "../../core/pace.js";
-import { registerView } from "../../core/registry.js";
+import { registerView, whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 import { pracNext } from "../learn/practice.js";
@@ -37,7 +37,7 @@ export function vTest() {
     const head = pick == null ? t("test.view.you_did_not_step_in") : pick === clip.first ? t("test.view.you_stepped_in_at_the") : t("test.view.you_stepped_in_after_the", { count: pick - clip.first });
     return `<p class="small">${t("test.view.reading_your_dog_clip_of", { v1: k + 1, length: CLIPS.length })}</p><h1 class="h2">${t("test.view.of_5", { title: esc(clip.title), sc })}</h1>
       <div class="${sc >= 4 ? "ok" : "alert"}"><p><b>${head}</b>${rd.early ? t("test.view.early_taps_cost", { count: rd.early }) : ""}</p></div>
-      <div class="card"><h3>${t("test.view.what_the_puppy_was_telling")}</h3><div class="stack">${clip.frames.map((f, i) => `<div class="row"><div class="puppy" style="width:48px">${puppy(b, f.f)}</div><p class="small grow">${esc(f.c)}${f.s ? ` <b>${i === clip.first ? t("test.view.first_warning_sign") : ""}${esc(f.s)}.</b>` : ""}${i === pick ? ` <span class="chip good">${t("test.view.you_stepped_in")}</span>` : ""}</p></div>`).join("")}</div><p class="note">${esc(clip.after)}</p></div>
+      <div class="card"><h3>${t("test.view.what_the_puppy_was_telling")}</h3><div class="stack">${clip.frames.map((f, i) => `<div class="row"><div class="puppy" style="width:48px">${puppy(b, f.f)}</div><p class="small grow">${esc(f.c)}${f.s ? ` <b>${i === clip.first ? t("test.view.first_warning_sign") : ""}${esc(f.s)}.</b>` : ""}${i === pick ? ` <span class="chip good">${t("test.view.you_stepped_in")}</span>` : ""}</p></div>`).join("")}</div><p class="note">${esc(clip.after)}${sc >= 4 ? "" : whyLink("rd:" + k)}</p></div>
       <button class="btn" data-act="rdnext">${k + 1 < CLIPS.length ? t("test.view.next_clip") : t("test.view.see_the_result")}</button>`;
   }
   if (P.on) {
@@ -45,14 +45,14 @@ export function vTest() {
     const n = pool().filter((x) => P.right[x.id]).length;
     return `<div class="row"><h1 class="h2 grow">${t("test.view.practice")}</h1><span class="chip ${n ? "good" : ""}">${t("test.view.of_right", { n, length: pool().length })}</span></div><p class="small">${BLOCKS[q.b]}</p>
       <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${P.o.map((oi) => `<button class="btn opt ${P.picked == null ? "" : oi === q.a ? "right" : oi === P.picked ? "wrong" : ""}" data-pq="${oi}" ${P.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${P.picked != null && oi === q.a ? t("test.view.correct") : ""}</button>`).join("")}</div>
-      ${P.picked == null ? "" : `<div class="${P.picked === q.a ? "ok" : "alert"}"><p><b>${P.picked === q.a ? t("test.view.correct_2") : t("test.view.not_quite")}</b> ${esc(q.why)}</p></div><button class="btn" data-act="pracnext">${t("test.view.next_question")}</button>`}</div>
+      ${P.picked == null ? "" : `<div class="${P.picked === q.a ? "ok" : "alert"}"><p><b>${P.picked === q.a ? t("test.view.correct_2") : t("test.view.not_quite")}</b> ${esc(q.why)}</p>${P.picked === q.a ? "" : whyLink("q:" + q.id)}</div><button class="btn" data-act="pracnext">${t("test.view.next_question")}</button>`}</div>
       <button class="btn ghost" data-act="pracend">${t("test.view.finish_practice")}</button>`;
   }
   const per = mc.qs ? PER_BLOCK : 3;
   const mcRes = mc.status === "done" ? `<div class="${mc.passed ? "ok" : "alert"}"><p><b>${mc.passed ? t("test.view.passed") : t("test.view.not_passed")}:</b> ${t("test.view.of", { score: mc.score, total: mc.total })}</p></div><table>${BLOCKS.map((n, i) => `<tr><td>${n}</td><td class="n">${t("test.view.of_2", { v1: mc.blocks[i], per })}</td></tr>`).join("")}</table>
-    ${mc.qs ? `<div class="stack">${mc.qs.map((it, i) => { const q = bankQ(it.id); return !q || mc.ans[i] === q.a ? "" : `<p class="small"><b>${esc(q.q)}</b> ${t("test.view.correct_answer", { v1: esc(q.opts[q.a]), why: esc(q.why) })}</p>`; }).join("")}</div>` : `<p class="small">${t("test.view.taken_on_the_earlier_12")}</p>`}` : "";
+    ${mc.qs ? `<div class="stack">${mc.qs.map((it, i) => { const q = bankQ(it.id); return !q || mc.ans[i] === q.a ? "" : `<p class="small"><b>${esc(q.q)}</b> ${t("test.view.correct_answer", { v1: esc(q.opts[q.a]), why: esc(q.why) })}${whyLink("q:" + q.id)}</p>`; }).join("")}</div>` : `<p class="small">${t("test.view.taken_on_the_earlier_12")}</p>`}` : "";
   const hzRes = hz.status === "done" ? `<div class="${hz.passed ? "ok" : "alert"}"><p><b>${hz.passed ? t("test.view.passed") : t("test.view.not_passed")}:</b> ${t("test.view.of_6_hazards_found_wrong", { length: hz.found.length, count: hz.wrong.length })}</p></div>
-    <div class="stack">${OBJECTS.map((o) => `<p class="small"><b>${esc(o.label)}:</b> ${o.hz ? t("test.view.is_hazard") : t("test.view.is_safe")}. ${esc(o.why)}</p>`).join("")}</div>` : "";
+    <div class="stack">${OBJECTS.map((o) => `<p class="small"><b>${esc(o.label)}:</b> ${o.hz ? t("test.view.is_hazard") : t("test.view.is_safe")}. ${esc(o.why)}${(o.hz ? hz.found.includes(o.id) : !hz.wrong.includes(o.id)) ? "" : whyLink("hz:" + o.id)}</p>`).join("")}</div>` : "";
   const rdRes = rd.status === "done" ? `<div class="${rd.passed ? "ok" : "alert"}"><p><b>${rd.passed ? t("test.view.passed") : t("test.view.not_passed")}:</b> ${t("test.view.of_3", { score: rd.score, RD_MAX })}</p></div><table>${CLIPS.map((c, i) => `<tr><td>${esc(c.title)}</td><td class="n">${t("test.view.of_5_2", { v1: rd.scores[i] })}</td></tr>`).join("")}</table>` : "";
   const right = pool().filter((x) => P.right[x.id]).length;
   return `<h1 class="h2">${t("test.view.the_test")}</h1><p class="lede">${t("test.view.three_parts_modelled_on_the")}</p>

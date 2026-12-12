@@ -1,6 +1,6 @@
 /* Puppy remembers: wrong answers come back after 1, 3 and 7 days until answered right twice. */
 import { t } from "../../core/i18n.js";
-import { registerAction, registerClick } from "../../core/registry.js";
+import { noteLearning, registerAction, registerClick, whyLink } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { esc, focusView, fx } from "../../core/ui.js";
@@ -23,6 +23,7 @@ export const qRight = (sk) => Object.keys(S.qr).filter((id) => skOfQ(id) === sk)
    two right answers on review days clear it. Answering early does not count, so the spacing holds. */
 export function noteAnswer(id, right) {
   if (!qOf(id)) return;
+  noteLearning("q:" + id, right);
   const R = S.review, td = today(), it = R[id];
   if (right) S.qr[id] = true;
   if (!it) { if (!right) R[id] = { sk: skOfQ(id), due: addDays(td, 1), step: 0, n: 0, last: td }; return; }
@@ -43,7 +44,7 @@ export function vReview() {
   const id = V.ids[V.i], q = qOf(id);
   return `<div class="row"><h1 class="h2 grow">${t("learn.review.puppy_remembers")}</h1><span class="chip">${t("learn.review.of", { v1: V.i + 1, length: V.ids.length })}</span></div><p class="small">${esc(SK_NAMES[skOfQ(id)] || "")}</p>
     <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${V.o.map((oi) => `<button class="btn opt ${V.picked == null ? "" : oi === q.a ? "right" : oi === V.picked ? "wrong" : ""}" data-rq="${oi}" ${V.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${V.picked != null && oi === q.a ? t("learn.review.correct") : ""}</button>`).join("")}</div>
-    ${V.picked == null ? "" : `<div class="${V.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${V.picked === q.a ? t("learn.review.correct_2") : t("learn.review.not_quite")}</b> ${esc(q.why)}</p></div><button class="btn" data-act="revnext">${V.i + 1 < V.ids.length ? t("learn.review.next") : t("learn.review.finish")}</button>`}</div>`;
+    ${V.picked == null ? "" : `<div class="${V.picked === q.a ? "ok" : "alert"}" role="status"><p><b>${V.picked === q.a ? t("learn.review.correct_2") : t("learn.review.not_quite")}</b> ${esc(q.why)}</p>${V.picked === q.a ? "" : whyLink("q:" + id)}</div><button class="btn" data-act="revnext">${V.i + 1 < V.ids.length ? t("learn.review.next") : t("learn.review.finish")}</button>`}</div>`;
 }
 export function revStart() {
   const ids = reviewDue().slice(0, 5);

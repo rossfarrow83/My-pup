@@ -3,6 +3,7 @@
    appear only when the player seems stuck, and climb a ladder: the puppy looks at what it needs, then a glow on
    the button, then a sentence, then "Show me". Hints never change the score and never appear in live quiet hours. */
 import { t } from "../../core/i18n.js";
+import { whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 import { tel } from "./feedback.js";
@@ -30,7 +31,7 @@ export function coachStep(v) {
 export function coachHtml(v) {
   const step = coachStep(v);
   glow(step ? step.glow : null, "coach");
-  return step ? `<p class="sim-coach" id="sim-coach">${esc(t("sim.ui.coach." + step.id))} <button class="btn ghost small-btn" data-sim="coachOk" data-id="${step.id}">${t("sim.ui.got_it")}</button></p>` : "";
+  return step ? `<p class="sim-coach" id="sim-coach">${esc(t("sim.ui.coach." + step.id))}${whyLink("coach:" + step.id)} <button class="btn ghost small-btn" data-sim="coachOk" data-id="${step.id}">${t("sim.ui.got_it")}</button></p>` : "";
 }
 /* A command was used: any coaching it answers is done. */
 export function coachDone(type) {

@@ -4,7 +4,7 @@
    content. Only with the cats flag and a kitten. */
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { RENDER, registerAction, registerBadge, registerClick, registerRoadItem, registerSkillSource, registerView } from "../../core/registry.js";
+import { RENDER, noteLearning, registerAction, registerBadge, registerClick, registerRoadItem, registerSkillSource, registerView, whyLink } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, esc, focusView, fx } from "../../core/ui.js";
@@ -45,13 +45,13 @@ export function vCatGame() {
   if (st.kind === "spot") {
     const cell = (x, k) => { const on = g.sel.includes(k), cls = g.checked ? (x.good === on ? (on ? "right" : "") : "wrong") : on ? "found" : "";
       return `<button class="${g.checked ? "btn opt" : "obj"} ${cls}" ${g.checked ? "" : `style="left:${x.x}%;top:${x.y}%"`} data-kspot="${k}" aria-pressed="${on}" ${g.checked ? "disabled" : ""}>${esc(x.text)}${g.checked ? `<span class="why"><b>${x.good ? (on ? t("cats.games.good_spot") : t("cats.games.missed")) : on ? t("cats.games.poor_spot") : t("cats.games.fine")}</b> ${esc(x.why)}</span>` : ""}</button>`; };
-    body = `<h2>${esc(st.q)}</h2><p class="small">${esc(st.c)}</p>${g.checked ? `<div class="stack">${st.spots.map(cell).join("")}</div>` : `<div class="room house" id="k-house">${st.spots.map(cell).join("")}</div>`}
+    body = `<h2>${esc(st.q)}</h2><p class="small">${esc(st.c)}</p>${g.checked ? `<div class="stack">${st.spots.map(cell).join("")}</div>${st.spots.every((x, k) => !!x.good === g.sel.includes(k)) ? "" : whyLink("catgame:" + g.id + ":" + g.i)}` : `<div class="room house" id="k-house">${st.spots.map(cell).join("")}</div>`}
       ${g.checked ? `<button class="btn" data-act="kgnext">${t("cats.games.next")}</button>` : `<button class="btn" data-act="kgcheck" ${g.sel.length ? "" : "disabled"}>${t("cats.games.check")}</button>`}`;
   } else {
     const o = order(g, st);
     body = `<div class="card stage"><div class="puppy kscene">${kittenBody(pd, st.pose)}</div><div class="puppy kface">${kittenFace(pd, st.mood)}</div><p class="cap">${esc(st.c)}</p></div><h2>${esc(st.q)}</h2>
       <div class="stack">${o.map((k) => { const x = st.opts[k]; return `<button class="btn opt ${g.pick == null ? "" : x.good ? "right" : k === g.pick ? "wrong" : ""}" data-kgo="${k}" ${g.pick == null ? "" : "disabled"}>${esc(x.text)}</button>`; }).join("")}</div>
-      ${g.pick == null ? "" : `<div class="${st.opts[g.pick].good ? "ok" : "alert"}" role="status"><p><b>${st.opts[g.pick].good ? t("cats.games.right") : t("cats.games.not_quite")}</b> ${esc(st.opts[g.pick].why)}${st.opts[g.pick].good ? "" : " " + esc(st.opts.find((x) => x.good).text) + "."}</p></div><button class="btn" data-act="kgnext">${g.i + 1 < total ? t("cats.games.next") : t("cats.games.see_score")}</button>`}`;
+      ${g.pick == null ? "" : `<div class="${st.opts[g.pick].good ? "ok" : "alert"}" role="status"><p><b>${st.opts[g.pick].good ? t("cats.games.right") : t("cats.games.not_quite")}</b> ${esc(st.opts[g.pick].why)}${st.opts[g.pick].good ? "" : " " + esc(st.opts.find((x) => x.good).text) + "."}</p>${st.opts[g.pick].good ? "" : whyLink("catgame:" + g.id + ":" + g.i)}</div><button class="btn" data-act="kgnext">${g.i + 1 < total ? t("cats.games.next") : t("cats.games.see_score")}</button>`}`;
   }
   return `<h1 class="sr-only">${esc(G.title)}</h1><div class="row"><p class="small grow">${t("cats.games.step_of", { title: esc(G.title), n: g.i + 1, of: total })}</p><button class="btn ghost" data-go="trial" style="min-height:40px;padding:6px 12px">${t("cats.games.close")}</button></div>${dots}${g.i === 0 && g.pick == null && !g.sel.length ? `<p class="lede">${esc(G.intro)}</p>` : ""}${stages}${body}<p class="note">${t("cats.games.draft")}</p>`;
 }
@@ -77,11 +77,11 @@ if (catMode) {
   registerClick((d) => d.lesson && /^cat-\w+$/.test(d.lesson), (d) => catGameStart(d.lesson.slice(4)), 250);
   registerClick((d) => d.kgo != null, (d) => {
     const g = S.cat.g, st = CAT_GAMES[g.id].steps[g.i]; if (g.pick != null) return;
-    g.pick = +d.kgo; const ok = !!st.opts[g.pick].good; if (ok) { g.right++; addXp(2); } fx(ok ? "good" : "bad"); save(); render();
+    g.pick = +d.kgo; const ok = !!st.opts[g.pick].good; noteLearning("catgame:" + g.id + ":" + g.i, ok); if (ok) { g.right++; addXp(2); } fx(ok ? "good" : "bad"); save(); render();
     const n = $(".ok, .alert"); if (n) n.setAttribute("tabindex", "-1");
   }, 150);
   registerClick((d) => d.kspot != null, (d) => { const g = S.cat.g; if (g.checked) return; const k = +d.kspot; g.sel = g.sel.includes(k) ? g.sel.filter((x) => x !== k) : g.sel.concat(k); save(); render(); const f = $(`[data-kspot="${k}"]`); if (f) f.focus(); }, 151);
-  registerAction("kgcheck", () => { const g = S.cat.g, st = CAT_GAMES[g.id].steps[g.i]; if (g.checked || !g.sel.length) return; g.checked = true; const ok = st.spots.every((x, k) => !!x.good === g.sel.includes(k)); if (ok) { g.right++; addXp(3); } fx(ok ? "good" : "bad"); return RENDER; });
+  registerAction("kgcheck", () => { const g = S.cat.g, st = CAT_GAMES[g.id].steps[g.i]; if (g.checked || !g.sel.length) return; g.checked = true; const ok = st.spots.every((x, k) => !!x.good === g.sel.includes(k)); noteLearning("catgame:" + g.id + ":" + g.i, ok); if (ok) { g.right++; addXp(3); } fx(ok ? "good" : "bad"); return RENDER; });
   registerAction("kgnext", () => { const g = S.cat.g; g.i++; g.pick = null; g.sel = []; g.checked = false; g.o = null; if (g.i >= CAT_GAMES[g.id].steps.length) finishGame(); return RENDER; }, { top: true });
   registerAction("kgagain", () => { catGameStart(S.cat.g.id); });
   registerClick((d) => d.ktype, (d) => { const [id, k] = d.ktype.split(":"); const q = CAT_TYPES.find((x) => x.id === id); if (!q || !q.opts[+k]) return; const C = S.cat.ctype; C.a[id] = +k; if (CAT_TYPES.every((x) => C.a[x.id] != null) && !C.done) { C.done = true; addXp(10); } save(); render(); const f = $(`[data-ktype="${d.ktype}"]`); if (f) f.focus(); }, 152);

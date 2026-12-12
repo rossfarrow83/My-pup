@@ -1,7 +1,7 @@
 /* Training game: say "Yes!" the moment the puppy sits. */
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { floatFx, fx } from "../../core/ui.js";
@@ -37,7 +37,7 @@ export function trMark() {
 }
 export function trResult(kind) {
   clearTimeout(trTimer); trTimer = null;
-  const tr = S.trial.tr; tr.res.push(kind); if (kind === "hit") tr.hits++;
+  const tr = S.trial.tr; tr.res.push(kind); if (kind === "hit") tr.hits++; noteLearning("sit", kind === "hit");
   tr.fb = { hit: t("games.sit.perfect_timing_you_marked_the"), early: t("games.sit.too_early_you_said_yes"), late: t("games.sit.too_late_it_had_already"), missed: t("games.sit.missed_watch_for_the_bottom") }[kind];
   fx(kind === "hit" ? "good" : "bad");
   tr.rep++; tr.phase = tr.rep >= TR_REPS ? "done" : "between"; save(); render();
