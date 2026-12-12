@@ -26,6 +26,9 @@ window.TR_CONFIG = {
   // Optional: a Worker or Edge Function that checks the Cloudflare Turnstile token on support.html's "Report a concern" form
   // and then saves the report. Turnstile shows on that form only when both this and turnstileSiteKey are set.
   concernUrl: "",
+  // Optional, with flags.directory: the email Worker's /forms/directory address. provider-apply.html then shows the Turnstile
+  // check (with turnstileSiteKey) and posts there; the Worker checks the token, then saves the application (docs/directory.md).
+  directoryApplyUrl: "",
   // Emails (only used when flags.emails is on): the email Worker's address (worker/email), for the email preferences
   // page and the Me screen. Provider keys live in the Worker.
   emailUrl: "",

@@ -19,7 +19,7 @@ const EMPTY = { supabaseUrl: '', supabaseAnonKey: '', askUrl: '', turnstileSiteK
 const FAKE = { ...EMPTY, supabaseUrl: SB, supabaseAnonKey: KEY, siteUrl: 'https://example.org/' };
 const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html', 'security.html', 'security-policy.html'];
+const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html', 'security.html', 'security-policy.html', 'provider-apply.html'];   // provider-apply.html: the directory application (tests/directory.js)
 // The email Worker's /forms/waitlist in the tests (config.js waitlistUrl). Stubbed with stubs.worker.
 const WL = 'https://email.example.workers.dev/forms/waitlist';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, authorization, content-type, prefer', 'access-control-allow-methods': 'POST, OPTIONS' };

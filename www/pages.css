@@ -98,3 +98,8 @@ textarea { resize: vertical; min-height: 120px; }
 /* supporters.html */
 .names { list-style: none; padding: 0; margin: 0; columns: 2 14em; column-gap: 20px; }
 .names li { break-inside: avoid; padding: 4px 0; overflow-wrap: anywhere; }
+/* provider-apply.html (the verified provider directory) */
+input[type="tel"], input[type="date"] { font: inherit; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+input[type="tel"][aria-invalid="true"], input[type="date"][aria-invalid="true"] { border-color: var(--red); }
+.ev { display: flex; flex-direction: column; gap: 12px; }
+.ev[hidden] { display: none; }

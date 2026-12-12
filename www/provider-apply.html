@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Apply to be listed in Trial Run's directory of local services that we verify by hand: vets, trainers and behaviourists, groomers, dog walkers and sitters, boarding and rescues.">
+<title>Apply to be listed – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span>Live with the dog before you get the dog</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Apply to be listed</h1>
+    <p class="lede">Trial Run helps people get ready for a puppy or a kitten. In the app, people can find local services that our staff have checked by hand. If you run one in the UK, you can apply here.</p>
+    <p class="draft">Draft — to be reviewed by a solicitor before launch<span>The verification standard, the data-use notice and the directory terms on this page are drafts.</span></p>
+
+    <section class="card" aria-labelledby="who-h">
+      <h2 id="who-h">Who can apply</h2>
+      <ul>
+        <li>Vets and veterinary practices, accredited dog trainers and behaviourists, groomers, dog walkers and pet sitters, boarding (kennels, catteries, home boarding) and day care, and rescues.</li>
+        <li><b>We never list breeders, or anyone who sells puppies or kittens.</b></li>
+        <li>Listing is free. You cannot pay to be listed, or to appear higher: listings are in alphabetical order. If we ever have a paid partnership or a referral link with you, the listing says so.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="check-h">
+      <h2 id="check-h">What we check</h2>
+      <p>Our staff check every application by hand. Nothing is listed automatically. We usually need a few working days, and we may email you for more.</p>
+      <ul>
+        <li><b>Vets:</b> your practice or your own number on the register of the Royal College of Veterinary Surgeons (RCVS). We look you up on the <a href="https://findavet.rcvs.org.uk/find-a-vet-practice/" rel="noopener noreferrer">RCVS Find a Vet</a> service.</li>
+        <li><b>Trainers and behaviourists:</b> your membership of a recognised body, and your membership number. We decide which bodies we accept, and we confirm your membership on the body's register or with the body.</li>
+        <li><b>Boarding and day care:</b> your council licence for activities involving animals, and its expiry date. In England, boarding dogs or cats (including home boarding) and dog day care need a licence under the Animal Welfare (Licensing of Activities Involving Animals) (England) Regulations 2018; Wales, Scotland and Northern Ireland have their own rules. <span class="ph">Legal check needed</span> Your council is on <a href="https://www.gov.uk/find-local-council" rel="noopener noreferrer">GOV.UK Find your local council</a>.</li>
+        <li><b>Groomers, dog walkers and pet sitters:</b> a council licence if your services need one (tell us which), and your insurance.</li>
+        <li><b>Trainers, behaviourists, groomers, walkers, sitters, boarding and day care:</b> public liability insurance. We will ask to see the certificate.</li>
+        <li><b>Rescues:</b> your charity or company number on the official register.</li>
+        <li><b>Everyone:</b> that the application comes from the business itself, and that you do not breed or sell puppies or kittens.</li>
+      </ul>
+      <p class="small">We check listings again at least every 12 months. We do not inspect premises or the quality of your work, and the listing says so.</p>
+    </section>
+
+    <section id="closed" class="card" hidden aria-labelledby="closed-h">
+      <h2 id="closed-h">Applications are not open yet</h2>
+      <p>We are not taking applications just yet, so this form is switched off and nothing you type here is sent anywhere. Please come back soon.</p>
+    </section>
+
+    <section id="done" class="card ok" hidden tabindex="-1" aria-labelledby="done-h">
+      <h2 id="done-h">Thank you, we have your application</h2>
+      <p>Your reference is <b class="code" id="done-ref"></b>. Please quote it if you write to us.</p>
+      <p id="done-msg"></p>
+      <p>Nothing is listed until our staff have checked it. We will email you either way.</p>
+    </section>
+
+    <div id="summary" class="alert" hidden tabindex="-1" aria-labelledby="summary-h">
+      <h2 id="summary-h">There is a problem</h2>
+      <ul id="summary-list"></ul>
+    </div>
+    <div id="fail" class="alert" hidden role="alert"></div>
+
+    <noscript><div class="alert">The form needs JavaScript.</div></noscript>
+
+    <form id="apply" class="card" hidden novalidate aria-labelledby="form-h">
+      <h2 id="form-h">Your application</h2>
+      <p class="small">Every field is required unless it says "optional".</p>
+
+      <fieldset>
+        <legend>Your business (shown in the app once we have checked it)</legend>
+        <div class="field">
+          <label for="type">What do you do?</label>
+          <span class="err" id="type-err" hidden></span>
+          <select id="type" name="type" required aria-describedby="type-err">
+            <option value="">Choose one</option>
+            <option value="vet">Vet or veterinary practice</option>
+            <option value="trainer">Dog trainer</option>
+            <option value="behaviourist">Animal behaviourist</option>
+            <option value="groomer">Groomer</option>
+            <option value="walker">Dog walker or pet sitter</option>
+            <option value="boarding">Boarding (kennels, cattery, home boarding) or day care</option>
+            <option value="rescue">Rescue or rehoming centre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="business_name">Business name</label>
+          <span class="err" id="business_name-err" hidden></span>
+          <input type="text" id="business_name" name="business_name" maxlength="120" autocomplete="organization" required aria-describedby="business_name-err">
+        </div>
+        <div class="field">
+          <label for="description">What you offer (optional)</label>
+          <span class="hint" id="description-hint">Up to 300 characters, in plain words.</span>
+          <span class="err" id="description-err" hidden></span>
+          <textarea id="description" name="description" rows="3" maxlength="300" aria-describedby="description-hint description-err"></textarea>
+        </div>
+        <div class="field">
+          <label for="website">Website (optional)</label>
+          <span class="hint" id="website-hint">Starting with https://</span>
+          <span class="err" id="website-err" hidden></span>
+          <input type="text" inputmode="url" id="website" name="website" maxlength="300" autocomplete="url" spellcheck="false" aria-describedby="website-hint website-err">
+        </div>
+        <div class="field">
+          <label for="public_phone">Phone number for the public (optional)</label>
+          <span class="err" id="public_phone-err" hidden></span>
+          <input type="tel" id="public_phone" name="public_phone" maxlength="26" autocomplete="tel" aria-describedby="public_phone-err">
+        </div>
+        <div class="field">
+          <label for="public_email">Email address for the public (optional)</label>
+          <span class="err" id="public_email-err" hidden></span>
+          <input type="email" id="public_email" name="public_email" maxlength="254" inputmode="email" spellcheck="false" aria-describedby="public_email-err">
+        </div>
+        <div class="field">
+          <label for="town">Town or city</label>
+          <span class="err" id="town-err" hidden></span>
+          <input type="text" id="town" name="town" maxlength="60" autocomplete="address-level2" required aria-describedby="town-err">
+        </div>
+        <div class="field">
+          <label for="nation">Where in the UK</label>
+          <span class="err" id="nation-err" hidden></span>
+          <select id="nation" name="nation" required aria-describedby="nation-err">
+            <option value="">Choose one</option>
+            <option value="eng">England</option>
+            <option value="sco">Scotland</option>
+            <option value="wal">Wales</option>
+            <option value="ni">Northern Ireland</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="areas">Postcode districts you cover</label>
+          <span class="hint" id="areas-hint">The first part of the postcode only, separated by commas, for example EH6, EH7. Up to 40. Please do not type full postcodes or your address.</span>
+          <span class="err" id="areas-err" hidden></span>
+          <input type="text" id="areas" name="areas" maxlength="400" autocomplete="off" spellcheck="false" required aria-describedby="areas-hint areas-err">
+        </div>
+      </fieldset>
+
+      <fieldset id="evidence">
+        <legend>Evidence we will check (not shown in the app)</legend>
+        <p class="hint" id="ev-none">Choose what you do above, and the questions for your kind of business appear here.</p>
+
+        <div class="ev" data-types="vet" hidden>
+          <fieldset id="rcvs_kind" aria-describedby="rcvs_kind-err">
+            <legend>Your RCVS registration is for</legend>
+            <span class="err" id="rcvs_kind-err" hidden></span>
+            <label class="choice"><input type="radio" name="rcvs_kind" value="practice"> The practice</label>
+            <label class="choice"><input type="radio" name="rcvs_kind" value="vet"> Me, as a veterinary surgeon</label>
+          </fieldset>
+          <div class="field">
+            <label for="rcvs_number">RCVS practice or registration number</label>
+            <span class="err" id="rcvs_number-err" hidden></span>
+            <input type="text" id="rcvs_number" name="rcvs_number" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="rcvs_number-err">
+          </div>
+        </div>
+
+        <div class="ev" data-types="trainer behaviourist" hidden>
+          <div class="field">
+            <label for="body_name">Your membership body</label>
+            <span class="hint" id="body_name-hint">Its full name. We decide which bodies we accept; if yours is not one of them yet, we will tell you.</span>
+            <span class="err" id="body_name-err" hidden></span>
+            <input type="text" id="body_name" name="body_name" maxlength="160" autocomplete="off" aria-describedby="body_name-hint body_name-err">
+          </div>
+          <div class="field">
+            <label for="membership_number">Membership number</label>
+            <span class="err" id="membership_number-err" hidden></span>
+            <input type="text" id="membership_number" name="membership_number" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="membership_number-err">
+          </div>
+        </div>
+
+        <div class="ev" data-types="groomer walker" hidden>
+          <fieldset id="licence_needed" aria-describedby="licence_needed-hint licence_needed-err">
+            <legend>Do your services need a council licence?</legend>
+            <span class="hint" id="licence_needed-hint">For example, home boarding or day care alongside walking. If you are not sure, say yes and tell us what you have.</span>
+            <span class="err" id="licence_needed-err" hidden></span>
+            <label class="choice"><input type="radio" name="licence_needed" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="licence_needed" value="no"> No</label>
+          </fieldset>
+        </div>
+
+        <div class="ev" data-types="licence" hidden>
+          <div class="field">
+            <label for="licence_council">Council that issued your licence</label>
+            <span class="err" id="licence_council-err" hidden></span>
+            <input type="text" id="licence_council" name="licence_council" maxlength="80" autocomplete="off" aria-describedby="licence_council-err">
+          </div>
+          <div class="field">
+            <label for="licence_number">Licence number</label>
+            <span class="err" id="licence_number-err" hidden></span>
+            <input type="text" id="licence_number" name="licence_number" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="licence_number-err">
+          </div>
+        </div>
+
+        <div class="ev" data-types="boarding" hidden>
+          <div class="field">
+            <label for="licence_expiry">Licence expiry date</label>
+            <span class="err" id="licence_expiry-err" hidden></span>
+            <input type="date" id="licence_expiry" name="licence_expiry" aria-describedby="licence_expiry-err">
+          </div>
+        </div>
+
+        <div class="ev" data-types="trainer behaviourist groomer walker boarding" hidden>
+          <div class="field">
+            <label for="insurer">Your insurer</label>
+            <span class="hint" id="insurer-hint">The company that provides your public liability insurance.</span>
+            <span class="err" id="insurer-err" hidden></span>
+            <input type="text" id="insurer" name="insurer" maxlength="80" autocomplete="off" aria-describedby="insurer-hint insurer-err">
+          </div>
+        </div>
+
+        <div class="ev" data-types="rescue" hidden>
+          <div class="field">
+            <label for="charity_number">Charity or company number</label>
+            <span class="err" id="charity_number-err" hidden></span>
+            <input type="text" id="charity_number" name="charity_number" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="charity_number-err">
+          </div>
+          <div class="field">
+            <label for="regulator">Registered with</label>
+            <select id="regulator" name="regulator">
+              <option value="ccew">Charity Commission for England and Wales</option>
+              <option value="oscr">Scottish Charity Regulator (OSCR)</option>
+              <option value="ccni">Charity Commission for Northern Ireland</option>
+              <option value="other">Somewhere else, or a company</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Who we contact about this (never shown in the app)</legend>
+        <div class="field">
+          <label for="contact_name">Your name</label>
+          <span class="err" id="contact_name-err" hidden></span>
+          <input type="text" id="contact_name" name="contact_name" maxlength="80" autocomplete="name" required aria-describedby="contact_name-err">
+        </div>
+        <div class="field">
+          <label for="contact_email">Your email address</label>
+          <span class="hint" id="contact_email-hint">Ideally one that matches your website, so we can see the application comes from you.</span>
+          <span class="err" id="contact_email-err" hidden></span>
+          <input type="email" id="contact_email" name="contact_email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="contact_email-hint contact_email-err">
+        </div>
+        <div class="field">
+          <label for="contact_phone">Your phone number (optional)</label>
+          <span class="err" id="contact_phone-err" hidden></span>
+          <input type="tel" id="contact_phone" name="contact_phone" maxlength="26" autocomplete="tel" aria-describedby="contact_phone-err">
+        </div>
+      </fieldset>
+
+      <section class="prose" id="notice" aria-labelledby="notice-h">
+        <h3 id="notice-h">How we use these details</h3>
+        <p class="small"><span class="ph">Draft for the lawyer</span></p>
+        <ul class="small">
+          <li>We use what you send to check your business and, once we have checked it, to list it in the app. <span class="ph">Lawful basis to be confirmed</span></li>
+          <li>The app shows your business name, what you do, what you offer, your website, the phone number and email for the public, your town and the postcode districts you cover, when we checked you and what we checked. Your membership, licence and registration numbers and your contact details are never shown.</li>
+          <li>Only our staff see the rest. They write notes about the checks they make. Every action they take is recorded.</li>
+          <li>We keep an application we turn down, and a listing, for <span class="ph">[period to be decided]</span>. You can ask us for a copy of what we hold, to correct it, or to remove your listing at any time.</li>
+          <li>If someone reports a problem with your listing, our staff look at it and may contact you or take the listing down.</li>
+          <li>More in our <a href="privacy.html">privacy notice</a>.</li>
+        </ul>
+        <h3 id="terms-h">Directory terms</h3>
+        <ul class="small">
+          <li>The details you give are true, and you will tell us when they change (for example a licence or insurance that ends).</li>
+          <li>Being listed is not an endorsement or a recommendation. We may refuse, suspend or remove a listing, for example after a report.</li>
+          <li>You do not breed or sell puppies or kittens. <span class="ph">Draft terms, version directory-draft-1</span></li>
+        </ul>
+      </section>
+
+      <fieldset>
+        <legend>Please confirm</legend>
+        <div class="field">
+          <span class="err" id="d_accurate-err" hidden></span>
+          <label class="choice" for="d_accurate"><input type="checkbox" id="d_accurate" name="d_accurate" aria-describedby="d_accurate-err"> <span>The details above are true and I may apply for this business.</span></label>
+        </div>
+        <div class="field">
+          <span class="err" id="d_not_breeder-err" hidden></span>
+          <label class="choice" for="d_not_breeder"><input type="checkbox" id="d_not_breeder" name="d_not_breeder" aria-describedby="d_not_breeder-err"> <span>We do not breed, or sell, puppies or kittens.</span></label>
+        </div>
+        <div class="field ev" data-types="trainer behaviourist walker boarding" hidden>
+          <span class="err" id="d_methods-err" hidden></span>
+          <label class="choice" for="d_methods"><input type="checkbox" id="d_methods" name="d_methods" aria-describedby="d_methods-err"> <span>We use reward-based methods only: no shock, spray or prong collars, and no punishment-based training.</span></label>
+        </div>
+        <div class="field ev" data-types="trainer behaviourist groomer walker boarding" hidden>
+          <span class="err" id="d_insurance-err" hidden></span>
+          <label class="choice" for="d_insurance"><input type="checkbox" id="d_insurance" name="d_insurance" aria-describedby="d_insurance-err"> <span>We have public liability insurance and will show you the certificate when you ask.</span></label>
+        </div>
+        <div class="field">
+          <span class="err" id="d_notice-err" hidden></span>
+          <label class="choice" for="d_notice"><input type="checkbox" id="d_notice" name="d_notice" aria-describedby="d_notice-err"> <span>I have read how you use these details.</span></label>
+        </div>
+        <div class="field">
+          <span class="err" id="d_terms-err" hidden></span>
+          <label class="choice" for="d_terms"><input type="checkbox" id="d_terms" name="d_terms" aria-describedby="d_terms-err"> <span>I accept the directory terms.</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="ts-field" hidden>
+        <span class="err" id="ts-err" hidden></span>
+        <div id="ts" class="ts" tabindex="-1" role="group" aria-label="Spam check"></div>
+      </div>
+      <button class="btn" type="submit" id="submit">Send application</button>
+    </form>
+
+    <footer class="foot">
+      <a href="./">Trial Run</a>
+      <a href="support.html">Support and reporting</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/provider-apply.js"></script>
+</body>
+</html>
