@@ -112,6 +112,8 @@ jobs:
         run: node --test tests/adaptive.test.mjs
       - name: Adaptive learning in the app (adaptive flag off and on; old progress, item choice, Why? to the card, Your learning, the theory test unchanged)
         run: node tests/adaptive.js
+      - name: Puppy's here companion (companion flag; set-up, plan, checklist, logs, weight table, dates, reminders, .ics, vet summary, kitten, household sharing; axe)
+        run: node tests/companion.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
