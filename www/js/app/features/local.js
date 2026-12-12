@@ -1,13 +1,14 @@
 /* Local help: your area, official links, how to choose, partners. */
 import { onContent } from "../core/content.js";
 import { t, whenStrings } from "../core/i18n.js";
-import { onBoot, registerAction, registerView } from "../core/registry.js";
+import { onBoot, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { circlesHtml, comm, val } from "./circles.js";
 import { jur } from "./places.js";
+registerMeCard("me-local", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* ---------- Local and community ---------- */
 /* Near you: official registers and directories for where you live (www/data/local-links.json), "How to choose" cards
@@ -102,7 +103,7 @@ export function localAreaHtml(J) {
     <p class="small">${t("local.a_postcode_district_like_eh6")}</p>
     <div class="pair"><input type="text" id="local-area-in" maxlength="40" autocomplete="off" placeholder="${t("local.postcode_district_or_town")}" value="${esc(a)}"><button class="btn" data-act="localarea">${t("local.save")}</button></div>
     <p class="small" id="local-area-msg" role="status" aria-live="polite">${a ? `${t("local.saved_area", { area: esc(a) })} <button class="linkbtn" data-act="localclear">${t("local.clear_it")}</button>` : ""}</p>
-    <p class="small">${t("local.links_are_for", { place: esc(J.name), settings: `<button class="linkbtn" data-go="me">${t("local.me_settings")}</button>` })}</p></div>`;
+    <p class="small">${t("local.links_are_for", { place: esc(J.name), settings: `<button class="linkbtn" data-go="me" data-me="me-settings">${t("local.me_settings")}</button>` })}</p></div>`;
 }
 export function localFindHtml(J) {
   const L = S.local;

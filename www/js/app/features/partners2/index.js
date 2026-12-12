@@ -15,11 +15,12 @@
    Nothing here is sent to analytics. With the flag off this module is not loaded, and nothing changes. */
 import { addStrings } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, onChange, onInput, registerAction } from "../../core/registry.js";
+import { onAfterRender, onBoot, onChange, onInput, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
+registerMeCard("me-p2", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("partners2");
 

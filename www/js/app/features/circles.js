@@ -42,7 +42,7 @@ export function circlesHtml() {
 }
 export const commMsg = () => `<p class="small" id="comm-msg" role="status" aria-live="polite">${esc(comm.msg)}</p>`;
 export function meetupsHtml() {
-  if (!TRCloud.user()) return `<p class="small">${t("circles.sign_in_to_see_meet")}</p><button class="btn ghost" data-go="me">${t("circles.sign_in_on_the_me")}</button>`;
+  if (!TRCloud.user()) return `<p class="small">${t("circles.sign_in_to_see_meet")}</p><button class="btn ghost" data-go="me" data-me="acct">${t("circles.sign_in_on_the_me")}</button>`;
   const P = comm.profile;
   if (P === undefined) return `<p class="small">${t("circles.loading")}</p>${commMsg()}`;
   if (!P || !P.adult_confirmed || !P.first_name) return `<div id="comm-gate" class="stack"><h4>${t("circles.before_you_join")}</h4><p class="small">${t("circles.meet_ups_are_for_adults")}</p>

@@ -15,6 +15,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/referrals.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'referrals');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -230,7 +231,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   p = await mk({ uid: 'u-ann' });
   await open(p);
   await p.click('#tabs button[data-go="me"]');
-  await p.waitForSelector('#rf-me');
+  await ME.openMeFor(p, '#rf-me'); await p.waitForSelector('#rf-me');
   const meText = await text(p, '#rf-me');
   check(/Invite a friend/.test(meText) && /Redeem a code/.test(meText) && !/Gift a pass/.test(meText), 'flag on, payments off: Me offers Invite a friend and Redeem a code, no gift buying', meText);
   await shot(p, 'me.png');
@@ -271,7 +272,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   p = await mk({ uid: 'u-bob', storage });
   await open(p);
   await p.click('#tabs button[data-go="me"]');
-  await p.waitForSelector('#rf-me-invited');
+  await ME.openMeFor(p, '#rf-me-invited'); await p.waitForSelector('#rf-me-invited');
   await p.click('#rf-me-invited [data-go="invited"]');
   await p.waitForSelector('[data-act="rfaccept"]');
   check(/your friend gets a thank-you once you reach this step: earning their certificate/i.test(await text(p, '#rf-invited')) && /do not see your name/.test(await text(p, '#rf-invited')), 'signed in: what linking means, and what the friend sees');
@@ -297,7 +298,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   p = await mk({ uid: 'u-ann', config: PAYON });
   await open(p);
   await p.click('#tabs button[data-go="me"]');
-  await p.waitForSelector('#rf-me [data-go="giftbuy"]');
+  await ME.openMeFor(p, '#rf-me [data-go="giftbuy"]'); await p.waitForSelector('#rf-me [data-go="giftbuy"]');
   await p.click('#rf-me [data-go="giftbuy"]');
   await p.waitForSelector('#gf-form');
   const opts = await p.$$eval('#gf-form input[name="gf-pass"]', (xs) => xs.map((x) => x.parentElement.innerText.trim()));
@@ -423,7 +424,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   p = await mk({ uid: 'u-ann', config: PAYON, native: true });
   await open(p);
   await p.click('#tabs button[data-go="me"]');
-  await p.waitForSelector('#rf-me');
+  await ME.openMeFor(p, '#rf-me'); await p.waitForSelector('#rf-me');
   check(await p.locator('#rf-me [data-go="giftbuy"]').count() === 0 && await p.locator('#rf-me [data-go="gifts"]').count() === 0, 'store build: no Gift a pass or Your gifts');
   await open(p, 'giftbuy');
   await p.waitForSelector('#gf-store');

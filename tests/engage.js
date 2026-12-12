@@ -10,6 +10,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/engage.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -223,7 +224,7 @@ const CLOUD = `(function () {
     const W = { email: [], ins: [], sb: [], prefs: { reminders: true, marketing: false, never: false } };
     const p = await mk({ cloud: true, flags: { emails: true }, config: { emailUrl: EMAIL }, W });
     await p.goto(URL + '#me');
-    await p.waitForSelector('#em-reminders');
+    await ME.openMeFor(p, '#em-reminders'); await p.waitForSelector('#em-reminders');
     check(p.W.email[0].path === '/me/prefs' && p.W.email[0].auth === 'Bearer jwt-test', 'Me: choices load from the Worker with the session token');
     check(await p.isChecked('#em-reminders') && !(await p.isChecked('#em-marketing')), 'Me: reminders on, marketing off (the defaults)');
     await p.check('#em-marketing');
@@ -231,7 +232,7 @@ const CLOUD = `(function () {
     const s = p.W.email.filter((x) => x.method === 'POST').pop();
     check(s.body.marketing === true && s.body.wording === CONSENT, 'Me: turning marketing on sends the exact consent sentence', s.body);
     await p.evaluate(() => { TR.acct.invite = 'https://example.org/#invite=ABCD2345'; TR.render(); });
-    await p.waitForSelector('#em-invite');
+    await ME.openMeFor(p, '#em-invite'); await p.waitForSelector('#em-invite');
     await p.fill('#em-invite-to', 'sam@example.org'); await p.click('button[data-act="eminvite"]');
     await p.waitForFunction(() => /on its way/.test(document.getElementById('em-invite-msg').textContent));
     check(JSON.stringify(await p.evaluate(() => window.__cloudLog)) === JSON.stringify([['emailHouseholdInvite', 'ABCD2345', 'sam@example.org']]), 'household invite: emailed through cloud.js with the code and the typed address');
@@ -293,7 +294,7 @@ const CLOUD = `(function () {
     const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('trialrun.insurer.v1')));
     check(stored.leads.length === 1 && stored.leads[0].token === 'wt-1' && stored.leads[0].insurer === 'example-pet', 'the withdraw token stays on this device');
     check((await p.evaluate(() => window.__ev)).some(([n, pr]) => n === 'insurer_shared' && JSON.stringify(pr) === '{"insurer":"example-pet"}'), 'analytics: one event, no personal data');
-    await show(p, 'me'); await settle(p);
+    await show(p, 'me'); await settle(p); await ME.openMeFor(p, '#ins-me');
     check(await p.isVisible('#ins-me') && /Shared with Example Pet Insurance/.test(await p.textContent('#ins-me')), 'Me: lists what was shared, with whom');
     await p.click('#ins-me button[data-act="inswithdraw"]');
     await p.waitForFunction(() => /Withdrawn/.test(document.getElementById('ins-me').textContent));

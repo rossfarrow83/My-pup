@@ -15,10 +15,11 @@
      that copies already shared cannot be called back, and how many there were. */
 import { addStrings } from "../../core/content.js";
 import { formatDate, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, registerAction, registerView } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, toast } from "../../core/ui.js";
+registerMeCard("rs-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("research");
 
@@ -132,8 +133,8 @@ function vConsent() {
         <p class="small" id="rs-age-hint">${t("research.age_hint")}</p>
         <div class="row wrap"><button class="btn" data-act="rsagree">${t("research.agree")}</button>${c ? "" : `<button class="btn ghost" data-act="rsno">${t("research.no_thanks")}</button>`}</div>
         <p class="small" id="rs-form-msg" role="status" aria-live="polite">${formMsg}</p></div>`
-    : `<div class="card" id="rs-form"><p>${t("research.needs_account")}</p><button class="btn ghost" data-go="me">${t("research.back")}</button></div>`;
-  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("research.back")}</button>
+    : `<div class="card" id="rs-form"><p>${t("research.needs_account")}</p><button class="btn ghost" data-go="me" data-me="acct">${t("research.back")}</button></div>`;
+  return `<button class="btn ghost" data-go="me" data-me="rs-me" style="align-self:flex-start">${t("research.back")}</button>
     <h1 class="h2">${t("research.title")}</h1>
     <div class="card" id="rs-consent-text">
       <p>${t("research.intro")}</p>
@@ -161,7 +162,7 @@ registerAction("rsno", () => {
     return;
   }
   meMsg = t("research.declined");
-  if (S.view === "research") { go("me"); return; }
+  if (S.view === "research") { go("me"); showMeCard("rs-me"); return; }
   return RENDER;
 });
 registerAction("rsagree", async () => {
@@ -173,7 +174,7 @@ registerAction("rsagree", async () => {
   const d = rsLoad();
   d.consent = { at: Date.now(), version: RESEARCH_VERSION, ageBand: band || "" }; d.declined = 0; rsPersist();
   meMsg = t("research.agreed");
-  go("me");
+  go("me"); showMeCard("rs-me");
 });
 registerAction("rsstop", () => { stopAsk = true; meMsg = ""; return RENDER; });
 registerAction("rsstopno", () => { stopAsk = false; return RENDER; });

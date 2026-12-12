@@ -1,12 +1,13 @@
 /* Accounts, sync, households and checkable certificates (www/js/cloud.js). Shown only when accounts are on. */
 import { t } from "../core/i18n.js";
-import { registerAction } from "../core/registry.js";
+import { registerAction, registerMeCard } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { KEY, S, migrate, save, setS } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { comm } from "./circles.js";
 import { markCert } from "./test/marking.js";
+registerMeCard("acct", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* Accounts, sync, households and checkable certificates. Shown only when accounts are switched on in config.js (TRCloud.enabled). */
 export const cloudOn = () => !!(window.TRCloud && TRCloud.enabled);

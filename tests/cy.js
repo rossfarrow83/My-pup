@@ -7,6 +7,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/cy.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 const EN = path.join(ROOT, 'content', 'en'), CY = path.join(ROOT, 'content', 'cy');
 fs.mkdirSync(DIR, { recursive: true });
@@ -134,10 +135,10 @@ async function audit(p, label) {
     await p.click('button[data-act="obskip"]');
     await p.click('.tab[data-go="me"]');
     check(await p.locator('#me-locale option[value="cy"]').count() === 1, 'Me lists Cymraeg in the language picker');
-    await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'cy')]);
+    await ME.openMeFor(p, '#me-locale'); await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'cy')]);
     await p.waitForFunction(() => window.TR && TR.ready);
     check(await p.evaluate(() => document.documentElement.lang) === 'cy' && await p.locator('.tab[data-go="road"]').innerText().then((s) => /Ffordd/.test(s)), 'choosing Cymraeg reloads in Welsh, with lang="cy" and the Road tab "Y Ffordd"');
-    await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'en')]);
+    await ME.openMeFor(p, '#me-locale'); await Promise.all([p.waitForNavigation(), p.selectOption('#me-locale', 'en')]);
     await p.waitForFunction(() => window.TR && TR.ready);
     check(await p.evaluate(() => document.documentElement.lang) === 'en', 'and back to English');
     await p.context().close(); }
@@ -164,7 +165,7 @@ async function audit(p, label) {
     await p.evaluate(() => { location.hash = 'road'; }); await p.waitForFunction(() => TR.S.view === 'road');
     check(await p.evaluate(() => document.documentElement.lang) === 'cy', `${W} px: lang stays "cy" after the first run`);
     await at('road');
-    await nav('me'); await p.selectOption('#juris', 'wal'); await at('me');
+    await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'wal'); await at('me');
     await nav('road');
     { const a = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a}"]`); await at('daily'); }
     for (let s = 1; s <= 10; s++) { await nav('road'); await p.click(`[data-stop="${s}"]`); await at('stop ' + s); }
@@ -228,9 +229,9 @@ async function audit(p, label) {
     // the prepared buyer record (P-plate), for Wales and Scotland (Scotland has handover steps)
     await nav('pass'); await p.fill('#owner-name', 'Sam Enghraifft'); await p.click('button[data-jstep="g:see"]'); await at('record');
     await p.screenshot({ path: `${DIR}cy-record-${W}.png`, fullPage: true });
-    await nav('me'); await p.selectOption('#juris', 'sco'); await nav('pass'); await p.click('button[data-jstep="sco:visit"]'); await at('record scotland');
+    await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'sco'); await nav('pass'); await p.click('button[data-jstep="sco:visit"]'); await at('record scotland');
     await nav('learn'); await at('learn scotland');
-    await nav('me'); await p.selectOption('#juris', 'wal');
+    await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'wal');
     await nav('road'); await at('road at the end');
     await nav('me'); await at('me at the end');
     check(await p.evaluate(() => allPassed()), `${W} px: everything passed, the P-plate is earned in Welsh`);

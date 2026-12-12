@@ -17,7 +17,7 @@
 import { CONTENT, addContentFilter, addStrings, onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerSkillSource, registerView } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, loadSaved, save } from "../../core/state.js";
 import { focusView } from "../../core/ui.js";
@@ -28,6 +28,7 @@ import { dogBody } from "../puppy/drawing.js";
 import { skillLevel } from "../skills.js";
 import { isLive } from "../trial/quick.js";
 import { liveCancel } from "../trial/reminders.js";
+registerMeCard("track-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const rescueOn = flag("rescue") === true;
 const savedTrack = () => ((loadSaved() || {}).track === "rescue" ? "rescue" : "puppy");

@@ -16,7 +16,7 @@
    progress. Nothing is sent about what is watched. */
 import { addStrings } from "../../core/content.js";
 import { LOCALE, formatNumber, t } from "../../core/i18n.js";
-import { onAfterRender, onChange, registerAction } from "../../core/registry.js";
+import { onAfterRender, onChange, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -24,6 +24,7 @@ import { fmtDur } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { videoExt } from "../learn/media.js";
 import { localPreview } from "../local.js";
+registerMeCard("vh-me", "settings");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("video");
 

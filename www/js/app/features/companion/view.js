@@ -8,7 +8,7 @@
      with an optional note. Both are draft content for vet and behaviourist review (content/en/companion.json).
    The logs, dates and vet summary screens are logs.js, dates.js and summary.js. Records only: never advice. */
 import { t } from "../../core/i18n.js";
-import { onAfterRender, registerAction, registerView } from "../../core/registry.js";
+import { onAfterRender, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
@@ -20,6 +20,7 @@ import { LOGUI, quickHtml, recentHtml, worryHtml } from "./logs.js";
 import { D, addEntry, petWeeks, daysHome, entries, msOf, removeEntry, savePet, updateEntry } from "./store.js";
 import { SYNC, canSync, deleteRecord, keepAsMine, setShared } from "./sync.js";
 import { PLAN, draftHtml, fmtDate, navHtml, nm, petName, sp, ts, vetNoteHtml } from "./words.js";
+registerMeCard("cmp-me", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const SET = { species: null, unknownBorn: null, msg: "" };
 
@@ -118,7 +119,7 @@ registerAction("cmpforget", async () => {
   if (!sure) return;
   const r = await deleteRecord();
   if (!r.ok) { const el = $("#cmp-record-msg"); if (el) el.textContent = r.error.message; return; }
-  toast(t("companion.record.deleted")); go("me");
+  toast(t("companion.record.deleted")); go("me"); showMeCard("cmp-me");
 });
 
 /* ---------- Plan ---------- */

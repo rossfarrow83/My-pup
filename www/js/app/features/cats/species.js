@@ -13,7 +13,7 @@
 import { CONTENT, addContentFilter, addStrings, onContent, plain } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerView } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, save } from "../../core/state.js";
 import { focusView } from "../../core/ui.js";
@@ -23,6 +23,7 @@ import { ICONS } from "../puppy/room.js";
 import { isLive } from "../trial/quick.js";
 import { liveCancel } from "../trial/reminders.js";
 import { CAT_ICONS, KLOOKS, kittenBed, kittenBody, kittenFace } from "./drawing.js";
+registerMeCard("species-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const catsOn = flag("cats");
 function savedSpecies() {

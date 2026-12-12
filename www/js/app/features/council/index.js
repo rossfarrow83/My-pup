@@ -11,12 +11,13 @@
    device only (trialrun.council.v1), never in the saved progress. */
 import { addStrings } from "../../core/content.js";
 import { formatDate, t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerView } from "../../core/registry.js";
+import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 import { stopsDone } from "../road.js";
+registerMeCard("me-council", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("council");
 
@@ -111,7 +112,7 @@ function vCouncil() {
         <label class="row"><input type="checkbox" id="cx-agree" ${CV.agreed ? "checked" : ""} aria-describedby="cx-wording"> <span>${t("council.agree")}</span></label>
         <p class="small" id="cx-msg" role="status">${esc(CV.msg)}</p>
         <div class="acts"><button class="btn" data-act="cxlink" ${CV.busy ? "disabled" : ""}>${t("council.link")}</button><button class="btn ghost" data-act="cxnotnow">${t("council.not_now")}</button></div></div>`
-      : `<div class="card" id="cx-consent"><p>${t("council.sign_in_first")}</p><div class="acts"><button class="btn" data-go="me">${t("council.sign_in")}</button><button class="btn ghost" data-act="cxnotnow">${t("council.not_now")}</button></div></div>`}`;
+      : `<div class="card" id="cx-consent"><p>${t("council.sign_in_first")}</p><div class="acts"><button class="btn" data-go="me" data-me="acct">${t("council.sign_in")}</button><button class="btn ghost" data-act="cxnotnow">${t("council.not_now")}</button></div></div>`}`;
 }
 registerView("council", vCouncil, { tab: "me" });
 
@@ -129,7 +130,7 @@ registerAction("cxlink", async () => {
   setPending(""); CV.info = undefined; CV.agreed = false; sent = "";
   await loadLinks();
   toast(t("council.linked", { org }));
-  go("me");
+  go("me"); showMeCard("me-council");
 });
 
 /* ---------- Me: the councils this account links to, and stopping ---------- */

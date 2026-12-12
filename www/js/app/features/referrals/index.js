@@ -18,7 +18,7 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, registerAction, registerBadge, registerLinkRoute, registerView } from "../../core/registry.js";
+import { onAfterRender, onBoot, registerAction, registerBadge, registerLinkRoute, registerMeCard, registerView } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { baseUrl } from "../../core/site.js";
 import { S, save } from "../../core/state.js";
@@ -26,6 +26,7 @@ import { $, esc, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 import { badgeCheck } from "../badges.js";
 import * as store from "../payments/store.js";
+registerMeCard("rf-me", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const refOn = () => flag("referrals") === true;
 export const storeBuild = () => !!store.storeBuild?.();
@@ -98,11 +99,11 @@ export async function loadLink() {
   if (badgeCheck(false)) save();
 }
 export const inviteUrl = (code) => baseUrl().replace(/#.*$/, "") + "#ref=" + code;
-const back = () => `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("referrals.back")}</button>`;
+const back = () => `<button class="btn ghost" data-go="me" data-me="rf-me" style="align-self:flex-start">${t("referrals.back")}</button>`;
 function vInvite() {
   const head = `${back()}<h1>${t("referrals.invite_heading")}</h1><p class="lede">${t("referrals.invite_lede")}</p>`;
   if (!cloudOn()) return `${head}<div class="card" id="rf-off"><p>${t("referrals.accounts_off")}</p></div>`;
-  if (!signedIn()) return `${head}<div class="card" id="rf-signin"><h2 class="h3">${t("referrals.sign_in_heading")}</h2><p>${t("referrals.sign_in_body")}</p><button class="btn" data-go="me">${t("referrals.go_sign_in")}</button></div>`;
+  if (!signedIn()) return `${head}<div class="card" id="rf-signin"><h2 class="h3">${t("referrals.sign_in_heading")}</h2><p>${t("referrals.sign_in_body")}</p><button class="btn" data-go="me" data-me="acct">${t("referrals.go_sign_in")}</button></div>`;
   if (RF.link === null) {
     Promise.resolve().then(loadLink).then(() => { if (S.view === "invite") render(); });
     return `${head}<p class="small" role="status">${t("referrals.loading")}</p>`;
@@ -161,7 +162,7 @@ function invitedBody() {
   return `<div class="card" id="rf-invited"><h2 class="h3">${t("referrals.invited_heading")}</h2>
       <p>${t("referrals.invited_body", { step })}</p><p class="small">${t("referrals.invited_privacy")}</p>
       ${!cloudOn() ? `<p class="small">${t("referrals.accounts_off")}</p>`
-        : !signedIn() ? `<p class="small" id="rf-invited-signin">${t("referrals.invited_sign_in")}</p><button class="btn" data-go="me">${t("referrals.go_sign_in")}</button>`
+        : !signedIn() ? `<p class="small" id="rf-invited-signin">${t("referrals.invited_sign_in")}</p><button class="btn" data-go="me" data-me="acct">${t("referrals.go_sign_in")}</button>`
         : `<div class="row wrap"><button class="btn" data-act="rfaccept" ${RF.busy ? "disabled" : ""}>${t("referrals.link_invite")}</button><button class="btn ghost" data-act="rfdismiss">${t("referrals.no_thanks")}</button></div>`}
     </div>`;
 }

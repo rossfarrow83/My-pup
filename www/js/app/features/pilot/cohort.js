@@ -10,7 +10,7 @@
    With the flag off, none of this is loaded: no button, no card, #pilot= links are ignored and nothing is sent. */
 import { addStrings } from "../../core/content.js";
 import { formatDate, t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerView } from "../../core/registry.js";
+import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -18,6 +18,7 @@ import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { flushOutbox, outbox } from "./feedback.js";
 import { normCode, pilotOn, pilotStore, savePilot, showCode } from "./store.js";
+registerMeCard("me-pilot", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const signedIn = () => cloudOn() && !!TRCloud.user();
 /* Runtime state, not saved. */
@@ -68,7 +69,7 @@ export function vPilot() {
     return `<h1>${t("pilot.join_title")}</h1><p class="ok" role="status">${t("pilot.in_group", { name: esc(st.joined.label) })}</p>
       <p>${t("pilot.feedback_anywhere")}</p><button class="btn" data-go="road">${t("pilot.go_to_the_road")}</button>`;
   }
-  if (!st.code) return `<h1>${t("pilot.join_title")}</h1><p class="lede">${t("pilot.no_code")}</p><button class="btn" data-go="me">${t("pilot.go_to_me")}</button>`;
+  if (!st.code) return `<h1>${t("pilot.join_title")}</h1><p class="lede">${t("pilot.no_code")}</p><button class="btn" data-go="me" data-me="me-pilot">${t("pilot.go_to_me")}</button>`;
   let act;
   if (!cloudOn()) act = `<p class="note">${t("pilot.accounts_off")}</p><button class="btn" data-go="${S.onboard.done ? "road" : "intro"}">${t("pilot.start_the_course")}</button>`;
   else if (!signedIn()) act = `<p class="note">${t("pilot.sign_in_first")}</p><button class="btn" data-act="pilotwant">${t("pilot.sign_in_to_join")}</button>`;
@@ -89,11 +90,11 @@ registerAction("pilotjoin", async (d) => {
   if (!normCode(code)) { PL.msg = t("pilot.type_a_code"); return render(); }
   if (!signedIn()) { st.code = normCode(code); st.want = true; savePilot(); return render(); }
   const r = await join(code, d.via === "link" ? "link" : "code");
-  if (r && r.ok && S.view === "pilot") return go("me");
+  if (r && r.ok && S.view === "pilot") { go("me"); showMeCard("me-pilot"); return; }
   render();
 });
 /* Not signed in yet: keep the code, join once they sign in, and take them to the sign-in card in Me. */
-registerAction("pilotwant", () => { const st = pilotStore(); st.want = true; savePilot(); go("me"); });
+registerAction("pilotwant", () => { const st = pilotStore(); st.want = true; savePilot(); go("me"); showMeCard("me-pilot"); });
 registerAction("pilotforget", () => { const st = pilotStore(); st.code = ""; st.want = false; savePilot(); PL.msg = ""; go(S.onboard.done ? "road" : "intro"); });
 registerAction("pilotleave", async () => {
   const st = pilotStore(); if (!st.joined || PL.busy || !signedIn()) return;

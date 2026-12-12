@@ -14,13 +14,14 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, formatDate, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBoot, onChange, registerAction, registerView } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { certReady } from "../certificate.js";
 import { CI_BEHAVIOURS, CONSENT_VERSION, CI_REASONS, CI_SNOOZE_MS, CI_WAVES, ciAddMonths, ciAnchorOk, ciClean, ciEnrolArgs, ciLoad, ciMine, ciNextDue,
   ciCompanionArrival, ciOpenWave, ciPersist, ciRpc, ciServerReady, ciSpecies, ciSync, ciToday, ciValidYmd, ciYmdMs } from "./model.js";
+registerMeCard("ci-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("checkins");
 
@@ -113,7 +114,7 @@ function vConsent() {
   const st = ciMine(), sp = ciSpecies(), server = st.consent ? st.consent.server || ciServerReady() : ciServerReady(), cert = certYmd();
   const date = st.anchor && st.anchor.kind === "arrival" ? st.anchor.date : ciLoad().arrival || "";
   const emails = server && flag("emails") ? `<label class="check"><input type="checkbox" id="ci-emails" ${st.consent && st.consent.emails ? "checked" : ""}> ${t("checkins.emails_label")}</label>` : "";
-  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("checkins.back")}</button>
+  return `<button class="btn ghost" data-go="me" data-me="ci-me" style="align-self:flex-start">${t("checkins.back")}</button>
     <h1 class="h2">${t("checkins.consent_title." + sp)}</h1>
     <div class="card" id="ci-consent-text">
       <h3>${t("checkins.why_h")}</h3><p>${t("checkins.why." + sp)}</p>
@@ -134,7 +135,7 @@ const wordingShown = () => { const n = $("#ci-consent-text"); return n ? n.textC
 registerAction("ciopen", () => { stopAsk = false; formMsg = ""; go("checkins"); });
 registerAction("cino", () => {
   const st = ciMine(); st.declined = Date.now(); ciPersist();
-  if (S.view === "checkins") { go("me"); return; }
+  if (S.view === "checkins") { go("me"); showMeCard("ci-me"); return; }
   return RENDER;
 });
 registerAction("ciagree", () => {
@@ -160,7 +161,7 @@ async function agree(anchor, emails) {
     if (r.ok) { st.consent.synced = true; ciPersist(); } else if (r.code === "invalid_input") { st.consent.synced = "refused"; ciPersist(); }
     else meMsg += " " + t("checkins.send_later");
   }
-  go("me");
+  go("me"); showMeCard("ci-me");
 }
 
 /* ---------- Due cards ---------- */

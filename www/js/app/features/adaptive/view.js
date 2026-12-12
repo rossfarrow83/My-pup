@@ -1,7 +1,7 @@
 /* "Your learning" (adaptive flag; docs/adaptive-learning.md): how sure we are about each skill, in plain words, what
    to practise next, and a one-tap "Practise my weakest skill" session. A card in Me leads here. */
 import { midSentence, t } from "../../core/i18n.js";
-import { onAfterRender, registerAction, registerClick, registerView, whyLink } from "../../core/registry.js";
+import { onAfterRender, registerAction, registerClick, registerMeCard, registerView, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc, focusView, fx } from "../../core/ui.js";
@@ -11,6 +11,7 @@ import { SKILLS, SK_NAMES } from "../skills.js";
 import { cardTitle, model, practiceSet, skillQuestions } from "./index.js";
 import { lessonOfCard } from "./map.js";
 import * as M from "./model.js";
+registerMeCard("ad-me", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const skillIds = () => SKILLS.map((x) => x.id);
 const name = (id) => SK_NAMES[id] || id;
@@ -38,7 +39,7 @@ export function vLearning() {
     <div class="card" id="ad-next"><h2 class="ad-h">${t("adaptive.next_title")}</h2>${next}${rev}</div>
     <ul class="ad-skills">${skillIds().map(skillHtml).join("")}</ul>
     <div class="card"><details><summary>${t("adaptive.how_title")}</summary><p class="small">${t("adaptive.how")}</p><p class="small">${t("adaptive.never")}</p><p class="small">${t("adaptive.privacy")}</p></details></div>
-    <button class="btn ghost" data-go="me">${t("adaptive.back_to_me")}</button>`;
+    <button class="btn ghost" data-go="me" data-me="ad-me">${t("adaptive.back_to_me")}</button>`;
 }
 registerView("learning", vLearning, { tab: "me" });
 

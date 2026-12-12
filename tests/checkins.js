@@ -20,6 +20,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/checkins.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -144,7 +145,7 @@ const STUB = (who) => `(function () {
     // 1 month
     await at(p, '2026-02-05T09:00:00');
     check((await text(p, '#ci-due')).includes(EN['checkins.wave.1']), 'a month later the 1-month check-in card is on the Road');
-    await show(p, 'me'); check((await text(p, '#ci-me')).includes(EN['checkins.wave.1']), 'and in Me');
+    await show(p, 'me'); await ME.openMeFor(p, '#ci-me'); check((await text(p, '#ci-me')).includes(EN['checkins.wave.1']), 'and in Me');
     await show(p, 'road');
     await p.click('#ci-due [data-act="cilater"]'); await settle(p);
     check(await p.locator('#ci-due').count() === 0 && (await store(p)).dog.later[1] > 0, '"Not now" puts it away');
@@ -194,7 +195,7 @@ const STUB = (who) => `(function () {
     check((await text(p, '#view')).includes(EN['checkins.thanks_last']) && await p.locator('#view .ci-support a').count() === 2, 'the last check-in: thanks, and the support links again');
     await at(p, '2027-04-06T09:00:00');
     check(await p.locator('#ci-due').count() === 0, 'after 15 months nothing more');
-    await show(p, 'me'); check((await text(p, '#ci-me')).includes(EN['checkins.me_all_done']), 'Me: all three done');
+    await show(p, 'me'); await ME.openMeFor(p, '#ci-me'); check((await text(p, '#ci-me')).includes(EN['checkins.me_all_done']), 'Me: all three done');
 
     // stopping
     await p.click('#ci-me [data-act="cistop"]'); await settle(p);
@@ -226,7 +227,7 @@ const STUB = (who) => `(function () {
     await p.goto(URL);
     await settle(p, 400);
     check(await p.locator('#ci-offer').count() === 0, 'no offer before the certificate or the puppy');
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#ci-me');
     check((await text(p, '#ci-me')).includes(EN['checkins.me_off.dog']), 'Me always has the Check-ins card (off)');
     await show(p, 'checkins');
     await p.click('[data-act="ciagree"]'); await settle(p);
@@ -309,7 +310,7 @@ const STUB = (who) => `(function () {
       'answering sends only the answers given, as codes', sub && sub.args);
     check(sub && !/Sam|Biscuit|@|TR-ABCD/.test(JSON.stringify(sub.args)), 'and nothing about the person');
     check((await store(p)).dog.answers[1].synced === true && (await text(p, '#view')).includes(EN['checkins.saved_server']), 'it says the answers are sent');
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#ci-me-emails');
     await p.uncheck('#ci-me-emails'); await settle(p, 400);
     const em = p.calls.filter((c) => c.name === 'checkin_set_emails').pop();
     check(em && em.args.p_species === 'dog' && em.args.p_emails === false && (await text(p, '#ci-me-msg')) === EN['checkins.emails_off'], 'turning check-in emails off in Me calls checkin_set_emails', em && em.args);

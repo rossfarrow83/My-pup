@@ -15,6 +15,7 @@
      moderators do not get the tab.
    Run with: NODE_PATH=$(npm root -g) node tests/analytics.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const ME = require('./lib/me');
 const http = require('http'), fs = require('fs'), path = require('path');
 const REPO = path.join(__dirname, '..'), ROOT = path.join(REPO, 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'analytics');
@@ -262,6 +263,7 @@ const STUB = (who) => `(function () {
     // Turning it off in Me.
     const beforeOff = net.ingest.length;
     await p.evaluate(() => TR.go('me'));
+    await ME.openMeFor(p, '#an-me');   /* in its section of Me (meGroups) */
     await p.waitForSelector('#an-me');
     check(/On since/.test(await p.locator('#an-me').innerText()), 'Me shows usage statistics as on, with the date');
     await shot(p, 'me-on.png');
@@ -277,6 +279,7 @@ const STUB = (who) => `(function () {
     await p.evaluate(() => TR.go('road'));
     check(await p.locator('#an-ask').count() === 0, 'and the Road does not ask again');
     await p.evaluate(() => TR.go('me'));
+    await ME.openMeFor(p, '#an-me');   /* in its section of Me (meGroups) */
     await p.click('#an-me button[data-act="anon"]');
     const again = await p.evaluate(() => TRTelemetry.installId());
     check(UUID.test(again) && again !== installId, 'turning it back on makes a new install id, unlinked to the old one');
@@ -298,6 +301,7 @@ const STUB = (who) => `(function () {
     check(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('trialrun.analytics.v1')); return r.granted === false && !r.id && !localStorage.getItem('trialrun.analytics.marks.v1'); }), '"No thanks": only the choice itself is kept');
     check(await p.locator('#an-ask').count() === 0, 'and the Road does not ask again');
     await p.evaluate(() => TR.go('me'));
+    await ME.openMeFor(p, '#an-me');   /* in its section of Me (meGroups) */
     check(/Off\. Nothing about how you use the app is sent/.test(await p.locator('#an-me').innerText()) && await p.locator('#an-me button[data-act="anon"]').count() === 1, 'Me says it is off and offers to turn it on');
     await ctx.close();
   }

@@ -12,9 +12,10 @@
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
 import { t } from "../core/i18n.js";
-import { onAfterRender, onChange, registerAction } from "../core/registry.js";
+import { onAfterRender, onChange, registerAction, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
+registerMeCard("em-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const ON = flag("emails");
 export const EM = { prefs: null, state: "idle", msg: "", busy: false };

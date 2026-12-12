@@ -3,6 +3,7 @@
    reduced motion and narrow screens. Run with: NODE_PATH=$(npm root -g) node tests/road.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -305,7 +306,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.screenshot({ path: DIR + 'road-puppy16.png' });
   await p.click('.tab[data-go="road"]');
   check(/16 weeks old/.test(await p.textContent('#road-sum')), 'the puppy’s age shows on the Road too');
-  await p.click('.tab[data-go="me"]');
+  await p.click('.tab[data-go="me"]'); await ME.openMeFor(p, '[data-acc="bandana"]');
   check(await p.locator('[data-acc]:not([disabled])').count() === 5, 'with every stop done, every accessory is unlocked');
   await p.click('[data-acc="bandana"]'); await p.click('[data-acc="blue"]');
   check(await p.evaluate(() => S.pup.bandana && S.pup.collar === 'blue' && pupDog().bandana === '#F2C230'), 'accessories are worn by the puppy drawing');
@@ -341,6 +342,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(await p.isChecked('#share-only'), '"Use puppy’s name only" is on by default');
   const left = await p.evaluate(() => 10 - stopsDone());
   check(new RegExp(`Biscuit and I are ${left} stops from our P-plate`).test(await p.textContent('#share-line')), 'the share line: "Biscuit and I are N stops from our P-plate"');
+  await ME.openMeFor(p, 'button[data-act="share"]');
   await p.click('button[data-act="share"]');
   await p.waitForSelector('#share-img');
   const img = await p.evaluate(() => { const i = document.querySelector('#share-img'); return { w: i.naturalWidth, h: i.naturalHeight }; });
@@ -359,7 +361,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.context().close();
   p = await mk({ permissions: ['clipboard-read', 'clipboard-write'] }, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 } });
   await p.addInitScript(() => { navigator.canShare = undefined; navigator.share = undefined; });
-  await p.goto(URL + '#me');
+  await p.goto(URL + '#me'); await ME.openMeFor(p, 'button[data-act="share"]');
   await p.click('button[data-act="share"]'); await p.waitForSelector('#share-img');
   check(await p.locator('#share-dl[download]').count() === 1 && await p.locator('#share-copy').count() === 1, 'without file sharing: download the picture, or copy the link');
   await p.click('#share-copy');

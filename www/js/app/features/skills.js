@@ -1,10 +1,11 @@
 /* Six skills, each bronze, silver and gold from lessons, games, the trial and right answers. */
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
-import { SKILL_EXTRA, SKILL_SOURCES, onBoot, registerSkillSource } from "../core/registry.js";
+import { SKILL_EXTRA, SKILL_SOURCES, onBoot, registerMeCard, registerSkillSource } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { esc } from "../core/ui.js";
 import { qRight } from "./learn/review.js";
+registerMeCard("skills", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* Skill areas. Lesson check questions and question-bank questions are tagged so wrong answers can come back. */
 /* Skill tags: which skill a lesson (by number) or a bank question (by id) counts towards. From lessons.json and question-bank.json. */
@@ -59,6 +60,6 @@ export function skillBoardHtml() {
         <p class="small">${lv < 3 ? t("skills.at_of", { v1: LEVELS[lv + 1], v2: skillNeed(x.id, lv + 1), length: ev.length }) : t("skills.gold_well_done")}</p></details></li>`; }).join("")}</ul></div>`;
 }
 export function skillSumHtml() {
-  return `<div class="card"><div class="row"><h3 class="grow">${t("skills.skills")}</h3><button class="btn ghost" data-go="me" style="min-height:40px;padding:6px 12px">${t("skills.skill_board")}</button></div>
+  return `<div class="card"><div class="row"><h3 class="grow">${t("skills.skills")}</h3><button class="btn ghost" data-go="me" data-me="skills" style="min-height:40px;padding:6px 12px">${t("skills.skill_board")}</button></div>
     <div class="skillsum">${SKILLS.map((x) => { const lv = skillLevel(x.id); return `<div>${medal(lv)}<span><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${LEVELS[lv]}</span></span></div>`; }).join("")}</div></div>`;
 }

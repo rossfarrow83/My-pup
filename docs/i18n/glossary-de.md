@@ -394,3 +394,10 @@ withdrawing, „weniger als 5“. Following the rules above, „Sachkundenachwei
 knowledge („ersetzt keinen gesetzlich vorgeschriebenen Sachkundenachweis“); the app's test stays „Übungstest“ and the
 official one „die amtliche Prüfung“. To check: the consent sentences recorded word for word (`council.wording`,
 `council.ho.wording` and their stop and withdraw versions; P123, P125) and the "not the official test" text (P127).
+
+**Me in sections** (`strings-megroups.json`, behind the `meGroups` flag; `docs/me-groups.md`), a draft for the native
+speaker: „Dein Welpe und dein Fortschritt“ (with a kitten „Dein Kätzchen und dein Fortschritt“), „Erinnerungen und Mitteilungen“ (Mitteilungen as on the Notifications
+card), „Einstellungen und Barrierefreiheit“, „Gemeinschaft und Partner“, „Konto, Datenschutz und Daten“, „Zu einem
+Abschnitt springen“ for the contents list, „Weitere …-Einstellungen“ for the "More …" disclosures, „Alle {count}
+Abzeichen ansehen“. To check: „Art von Erinnerung“ / „Arten von Erinnerungen“ for the reminders count, and whether
+„Gemeinschaft“ reads well for a section that holds sharing, local help, the household and partners.

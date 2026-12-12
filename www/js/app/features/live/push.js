@@ -6,11 +6,12 @@
    The person on duty is reminded first; the others only if it is still not done a little later (the Worker decides).
    Everyone sets their own quiet hours, kept with their account. */
 import { t } from "../../core/i18n.js";
-import { onChange, registerAction } from "../../core/registry.js";
+import { onChange, registerAction, registerMeCard } from "../../core/registry.js";
 import { $, esc } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
 import { notifyExt } from "../trial/reminders.js";
 import { LH_ON } from "./sync.js";
+registerMeCard("lh-push", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const KEY = "trialrun.push.v1";
 const cfg = () => window.TR_CONFIG || {};

@@ -9,6 +9,7 @@
    Fixed time: Monday 14 December 2026, 13:50, London. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const web = http.createServer((req, res) => {
@@ -202,7 +203,7 @@ const WEBNOTE = () => {
   check(new Set(all.map((x) => x.id)).size === all.length && all.every((x) => x.id >= 41000 && x.id < 42000), 'the live trial keeps its own notification ids');
 
   /* ---------- 3. Me: categories, quiet hours, the cap ---------- */
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   const me = await p.locator('#nt-me').innerText();
   check(/Notifications/.test(me) && /allowed on this phone/.test(me) && /Training moments/.test(me) && /Night wakings/.test(me) && /Quiet hours/.test(me) && /Most reminders in one day/.test(me), 'Me has a Notifications card: status, categories, quiet hours and the cap', me);
   check(!/Check-ins|Seasonal tips|Care dates|Meet-ups/.test(me), 'categories only for features that are switched on');
@@ -266,7 +267,7 @@ const WEBNOTE = () => {
   await p.goto(URL); await startLive(p);
   await p.click('#nt-offer button[data-act="ntallow"]'); await settle(p);
   check(await p.evaluate(() => TR.remOf().native) === 'denied' && (await ln(p)).pending.length === 0, 'denied by the system: the trial\'s reminders show as blocked, nothing scheduled');
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   check(/blocked for Trial Run/.test(await p.locator('#nt-me').innerText()) && await p.locator('#nt-me [data-act="ntturnon"]').count() === 0, 'Me says they are blocked in the phone\'s settings');
   await p.context().close();
 
@@ -277,7 +278,7 @@ const WEBNOTE = () => {
     localStorage.setItem('trialrun.checkins.v1', JSON.stringify({ v: 1, dog: { consent: { at: Date.now(), version: '2026-12', emails: false, server: false, wording: 'x', synced: false }, declined: 0, anchor: { kind: 'arrival', date: '2026-11-20' }, answers: {}, later: {} } }));
   });
   await p.reload();
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   check(/Check-ins/.test(await p.locator('#nt-me').innerText()) && /Care dates/.test(await p.locator('#nt-me').innerText()), 'Me lists the check-ins and care dates categories when those features are on');
   await p.click('#nt-me button[data-act="ntturnon"]'); await settle(p);
   check(await p.evaluate(() => TR.S.view) === 'notify' && /only sends the kinds of reminder you choose/.test(await text(p)), 'Turn on notifications in Me: the explain-first screen too');
@@ -301,13 +302,13 @@ const WEBNOTE = () => {
   /* ---------- 6. Remote push in the apps ---------- */
   /* Not set up yet (nativePushReady false): never registers. */
   p = await mk({ flags: { nativePush: true, liveHouseholds: true }, native: { platform: 'ios', push: true }, cloud: true, notify: { v: 1, launches: 2 } });
-  await p.goto(URL + '#me'); await settle(p);
+  await p.goto(URL + '#me'); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   check(/Reminders from your household/.test(await p.locator('#nt-me').innerText()) && /Not available in this version/.test(await p.locator('#nt-me').innerText()) && await p.evaluate(() => window.__push.register) === 0, 'push not set up in this build: said so, and the phone never registers');
   await p.context().close();
   /* Set up, signed in: registers only when they turn it on; then the token, the categories and quiet hours reach the server. */
   rpcs.length = 0;
   p = await mk({ flags: { nativePush: true, liveHouseholds: true }, native: { platform: 'ios', push: true }, cloud: true, notify: { v: 1, launches: 2 }, extra: '\nwindow.TR_CONFIG.nativePushReady = true; window.TR_CONFIG.pushUrl = "https://push.example";' });
-  await p.goto(URL + '#me'); await settle(p);
+  await p.goto(URL + '#me'); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   check(await p.evaluate(() => window.__push.register) === 0 && await p.locator('#nt-me button[data-act="ntpushon"]').count() === 1, 'set up and signed in: nothing registers until they choose to');
   await p.click('#nt-me button[data-act="ntpushon"]'); await settle(p);
   check(await p.evaluate(() => TR.S.view) === 'notify', 'not allowed yet: the explain-first screen comes first');
@@ -319,7 +320,7 @@ const WEBNOTE = () => {
   if (!cat) console.log('rpcs', JSON.stringify(rpcs));
   check(cat && JSON.parse(cat.body).p_categories.join() === 'moments,handovers' && cat.auth === 'Bearer TOKEN', 'the categories the server may send are saved (push_set_categories)', cat);
   check(calls.some((c) => c[0] === 'prefs' && c[1].quiet_from === 22 && c[1].quiet_to === 7 && c[1].live_reminders === true), 'and the quiet hours (push_set_prefs)', calls);
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   check(/On for this phone/.test(await p.locator('#nt-me').innerText()), 'Me shows it is on for this phone');
   await p.click('#nt-me button[data-act="ntpushtest"]'); await p.waitForTimeout(300);
   check(/not set up on our server yet/.test(await p.locator('#nt-me').innerText()) && rpcs.some((r) => r.url === 'https://push.example/native/test' && r.auth === 'Bearer TOKEN'), 'a test notification asks the push Worker; "not configured" is said plainly');
@@ -327,7 +328,7 @@ const WEBNOTE = () => {
   await p.evaluate(() => window.__fire('pushNotificationActionPerformed', { actionId: 'tap', notification: { data: { url: './#trial', route: 'trial' } } })); await settle(p);
   check(await p.evaluate(() => TR.S.view) === 'trial', 'tapping a remote notification opens the trial');
   /* Household hand-overs off: the server copy goes. */
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   await p.uncheck('input[data-ntcat="handovers"]').catch(() => p.evaluate(() => { const el = document.querySelector('input[data-ntcat="handovers"]'); if (el) { el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); } }));
   await settle(p);
   calls = await p.evaluate(() => window.__cloud);
@@ -366,7 +367,7 @@ const WEBNOTE = () => {
   s = await ln(p);
   check(s.pending.length > 10 && s.pending.every((x) => x.extra.route === 'trial') && s.pending.some((x) => x.extra.cat === 'nights') && s.pending.filter((x) => quiet(x.at)).every((x) => x.extra.cat === 'nights'), 'kitten: its moments and its night of zoomies go through the same categories and quiet hours', s.pending.map((x) => [x.extra.cat, hourOf(x.at)]));
   check(await p.evaluate(() => TR.S.cat.trial.live.rem.native) === 'on', 'kitten: the trial\'s reminders are on');
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   const kme = await p.locator('#nt-me').innerText();
   check(/kitten wakes/.test(kme) && /Notifications/.test(kme), 'kitten: the Notifications card, with the night wakings hint naming the kitten', kme);
   await p.context().close();
@@ -376,7 +377,7 @@ const WEBNOTE = () => {
   await p.goto(URL); await settle(p);
   await p.evaluate(() => { if (TR.LOCALE.id !== 'de') { localStorage.setItem('trialrun.locale', 'de'); } });
   if (await p.evaluate(() => TR.LOCALE.id) !== 'de') await p.reload();
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
   const de = await p.locator('#nt-me').innerText().catch(() => '');
   check(await p.evaluate(() => TR.LOCALE.id) === 'de' && /Mitteilungen/.test(de) && /Ruhezeiten/.test(de) && /Trainingsmomente/.test(de) && /16 am Tag/.test(de), 'German: the Notifications card in German', de);
   check(!/Training moments|Quiet hours|Most reminders/.test(de), 'German: no English left in the card');

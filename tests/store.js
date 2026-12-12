@@ -11,6 +11,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/store.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -149,7 +150,7 @@ const capacitor = (o) => {
     await n.goto(URL);
     await settle(n, 300);
     check(await n.evaluate(() => TR.S.view) === 'road' && !(await cap(n)).some((x) => x[0] === 'listen'), 'flags off: the app does not listen for opened links, and a launch link is ignored');
-    await show(n, 'me');
+    await show(n, 'me'); await ME.openMeFor(n, '[data-act="share"]');
     await n.click('[data-act="share"]');
     await n.waitForSelector('#share-img');
     check(await n.locator('#share-native').count() === 0 && !(await cap(n)).some((x) => x[0] === 'share' || x[0] === 'writeFile'), 'flags off: the share card does not use the system share sheet');
@@ -203,7 +204,7 @@ const capacitor = (o) => {
     check((await ev(p)).some(([n, x]) => n === 'ai_answer_reported' && x.reason === 'wrong' && !('note' in x)), 'report: counted without the note');
 
     /* Me: withdraw */
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#ai-me');
     await p.waitForSelector('#ai-me');
     check(/On\. You agreed on/.test(await p.locator('#ai-me').innerText()), 'Me: shows that the AI helper is on, and since when');
     await p.click('[data-act="aiwithdraw"]');
@@ -252,7 +253,7 @@ const capacitor = (o) => {
   {
     const w = await mk({ flags: { nativeShare: true } });
     await w.goto(URL);
-    await show(w, 'me');
+    await show(w, 'me'); await ME.openMeFor(w, '[data-act="share"]');
     await w.click('[data-act="share"]');
     await w.waitForSelector('#share-img');
     check(await w.locator('#share-native').count() === 0 && (await w.locator('#share-dl, #share-go').count()) === 1, 'web (flag on): the usual share, or download and copy link');
@@ -265,7 +266,7 @@ const capacitor = (o) => {
 
     const n = await mk({ flags: { nativeShare: true }, cap: { platform: 'ios' } });
     await n.goto(URL);
-    await show(n, 'me');
+    await show(n, 'me'); await ME.openMeFor(n, '[data-act="share"]');
     await n.click('[data-act="share"]');
     await n.waitForSelector('#share-native');
     const wrote = (await cap(n)).find((x) => x[0] === 'writeFile');
@@ -279,7 +280,7 @@ const capacitor = (o) => {
 
     const c = await mk({ flags: { nativeShare: true }, cap: { platform: 'android', shareCancel: true, fsFail: true } });
     await c.goto(URL);
-    await show(c, 'me');
+    await show(c, 'me'); await ME.openMeFor(c, '[data-act="share"]');
     await c.click('[data-act="share"]');
     await c.waitForSelector('#share-native');
     await c.click('#share-native');

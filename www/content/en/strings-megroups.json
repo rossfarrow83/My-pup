@@ -1,0 +1,30 @@
+{
+  "megroups.toc_label": "Jump to a section",
+  "megroups.sec.progress": "Your puppy and progress",
+  "megroups.sec.progress_kitten": "Your kitten and progress",
+  "megroups.sec.reminders": "Reminders and notifications",
+  "megroups.sec.settings": "Settings and accessibility",
+  "megroups.sec.community": "Community and partners",
+  "megroups.sec.account": "Account, privacy and data",
+  "megroups.status.progress": "{done} of {stops} stops done · {got} of {total} badges",
+  "megroups.status.reminders": {
+    "one": "{count} kind of reminder on",
+    "other": "{count} kinds of reminder on"
+  },
+  "megroups.status.reminders_none": "No reminders on",
+  "megroups.status.sound_on": "Sound on",
+  "megroups.status.sound_off": "Sound off",
+  "megroups.status.signed_in": "Signed in",
+  "megroups.status.signed_out": "Not signed in",
+  "megroups.fold.looks": "Look and accessories",
+  "megroups.fold.rules": "Rules where you live",
+  "megroups.fold.sound": "More sound options",
+  "megroups.fold.play": "More play options",
+  "megroups.fold.notify": "More notification options",
+  "megroups.badges.see_all": "See all {count} badges",
+  "megroups.badges.fewer": "Show fewer badges",
+  "megroups.status.list_more": {
+    "one": "{list} and {count} more",
+    "other": "{list} and {count} more"
+  }
+}

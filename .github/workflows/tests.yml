@@ -185,6 +185,8 @@ jobs:
         run: node tests/council.js
       - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported)
         run: node tests/all-flags.js
+      - name: Me in sections (meGroups flag off and on; never fetched with it off and Me unchanged; one h2 per section with a disclosure button, every card in a section under an h3, "Start over" last above the footer, only the first open, statuses, heights closed and open, the contents list, keyboard and focus, kept across renders and reloads, "More" disclosures and See all badges, late cards, links to a card; axe at 320 px light and dark, reduced motion, de and cy)
+        run: node tests/me-groups.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

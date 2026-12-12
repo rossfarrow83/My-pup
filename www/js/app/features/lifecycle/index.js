@@ -14,7 +14,7 @@
 import { addStrings, onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, fill, formatDate, t } from "../../core/i18n.js";
-import { RENDER, VIEWS, onAfterRender, onBoot, onChange, registerAction, registerView } from "../../core/registry.js";
+import { RENDER, VIEWS, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, RM, esc, focusView, toast } from "../../core/ui.js";
@@ -25,6 +25,8 @@ import { STOPS, stopInfo } from "../road.js";
 import { allPassed } from "../test/view.js";
 import { notifyExt } from "../trial/reminders.js";
 import { LC_DAY, LC_STEPS, lcDays, lcDeviceTimes, lcDismissKey, lcMidnight, lcPick, lcRules, lcSteps, lcValidYmd, lcYmd } from "./plan.js";
+registerMeCard("lc-card", "progress");
+registerMeCard("lc-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("lifecycle");
 let PLAN = { items: [] };
@@ -298,7 +300,7 @@ function vSettings() {
   const all = st.off
     ? `<div class="card" id="lc-off"><p>${esc(t("lifecycle.me_all_off"))}</p><button class="btn" data-act="lcallon">${esc(t("lifecycle.all_on"))}</button></div>`
     : `<button class="btn ghost" data-act="lcalloff" id="lc-alloff">${esc(t("lifecycle.all_off"))}</button>`;
-  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${esc(t("lifecycle.back"))}</button>
+  return `<button class="btn ghost" data-go="me" data-me="lc-me" style="align-self:flex-start">${esc(t("lifecycle.back"))}</button>
     <h1 class="h2">${esc(t("lifecycle.title"))}</h1><p class="lede">${esc(t("lifecycle.lede"))}</p>
     ${st.off ? all : ""}${cards}${date}${device}${email}${st.off ? "" : all}`;
 }

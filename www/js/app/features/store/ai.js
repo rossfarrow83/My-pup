@@ -13,10 +13,11 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { formatDate, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBoot, registerAction } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBoot, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { track } from "../../core/util.js";
+registerMeCard("ai-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const ON = flag("aiConsent");
 export const CONSENT_VERSION = "ai-helper-1";

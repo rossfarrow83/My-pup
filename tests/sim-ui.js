@@ -10,6 +10,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/sim-ui.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SIM_SHOTS || path.join(__dirname, 'shots', 'sim');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -440,7 +441,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   {
     const { ctx, p } = await mk();
     await startDay(p);
-    await p.click('[data-go="me"]'); await p.waitForSelector('.sim-settings');
+    await p.click('[data-go="me"]'); await ME.openMeFor(p, '#sim-settings-me', { inner: true }); await p.waitForSelector('.sim-settings');
     check(true, 'the simulation settings card is in Me');
     await p.click('.sim-settings [data-sim-set="leftHanded:on"]');
     await p.click('.sim-settings [data-sim-set="indicators:full"]');

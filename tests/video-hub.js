@@ -18,6 +18,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/video-hub.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), REPO = path.join(__dirname, '..');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'video-hub');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -399,7 +400,7 @@ const VTT_BAD = 'WEBVTT\n\n' + [cue('00:05.000', '00:06.000', 'This caption line
   await p.setViewportSize({ width: 320, height: 800 });
   check(!(await overflow(p)), 'the card with its clip fits 320 px');
   await shot(p, 'app-card.png');
-  await p.evaluate(() => TR.go('me')); await p.waitForSelector('#vh-me');
+  await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#vh-me'); await p.waitForSelector('#vh-me');
   await p.uncheck('#vh-me-captions'); await p.check('#vh-me-save');
   check(await p.evaluate(() => JSON.parse(localStorage.getItem('trialrun.video.v1'))).then ? true : JSON.stringify(await p.evaluate(() => JSON.parse(localStorage.getItem('trialrun.video.v1')))) === '{"captions":false,"saveData":true}', 'Me: the settings are kept on this device');
   check(!/video/.test(await p.evaluate(() => localStorage.getItem('trialrun.v1'))), 'and never in the synced progress');

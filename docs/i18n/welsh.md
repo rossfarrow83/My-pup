@@ -344,3 +344,9 @@ partners2: the portal is English only.
 `council.ho.wording`, `council.ho.withdraw_wording`; legal review P123 and P125). "gyda {org}" is used instead of
 "â/ag {org}" so that no mutation depends on the organisation's name; confirm that reads naturally. The
 "not the official test" text in `examiners.json` is legal wording (P127).
+
+**Me in sections** (`strings-megroups.json`, behind the `meGroups` flag; `docs/me-groups.md`) is drafted in Welsh:
+"Eich ci bach a’ch cynnydd" (with a kitten "Eich cath fach a’ch cynnydd"), "Nodiadau atgoffa a hysbysiadau", "Gosodiadau a hygyrchedd", "Cymuned a phartneriaid",
+"Cyfrif, preifatrwydd a data", "Neidio i adran" for the contents list, "Rhagor o opsiynau …" for the "More …"
+disclosures. Draft, for a native speaker. **To check:** the counts after a number ("{count} math o nodyn atgoffa",
+"{count} fath" for two; "{got} o {total} bathodyn"), and "Heb fewngofnodi" / "Wedi mewngofnodi" for the account status.

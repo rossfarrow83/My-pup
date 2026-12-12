@@ -17,7 +17,7 @@
 import { addStrings, onContent } from "../core/content.js";
 import { flag } from "../core/flags.js";
 import { formatDate, t } from "../core/i18n.js";
-import { onAfterRender, onChange, registerAction, registerView } from "../core/registry.js";
+import { onAfterRender, onChange, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
@@ -25,6 +25,7 @@ import { track } from "../core/util.js";
 import { LOCAL, areaKey } from "./local.js";
 import { breed } from "./match.js";
 import { jur } from "./places.js";
+registerMeCard("ins-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const ON = flag("insurer");
 /* Must match CONSENT_VERSION and FIELDS in worker/insurer/src/index.ts. Change the wording, change the version. */

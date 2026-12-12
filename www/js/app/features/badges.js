@@ -1,7 +1,7 @@
 /* Badges for understanding milestones, and how rewards work. */
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
-import { BADGE_RULES, onBoot, registerBadge } from "../core/registry.js";
+import { BADGE_RULES, onBoot, registerBadge, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
 import { esc, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
@@ -10,6 +10,8 @@ import { meetupsOn } from "./circles.js";
 import { TR_REPS } from "./games/sit.js";
 import { stopsDone } from "./road.js";
 import { skillLevel } from "./skills.js";
+registerMeCard("badges", "progress");
+registerMeCard("rewards", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* Badges in shelf order (content/en/badges.json), each with the rule registered for its id. Other features add
    theirs with registerBadge(id, { ok, shown }) from their own module, plus an entry in badges.json (or with

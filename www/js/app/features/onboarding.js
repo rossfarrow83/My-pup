@@ -1,7 +1,7 @@
 /* First run: name, look, first wee. */
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
-import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView, soundCue } from "../core/registry.js";
+import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView, showMeCard, soundCue } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, save } from "../core/state.js";
 import { $, RM, esc, focusView, fx, toast } from "../core/ui.js";
@@ -102,7 +102,7 @@ export function finishIntro(wantsSave) {
   const O = S.onboard, replay = O.replay;
   O.done = true; O.step = "done"; O.replay = false; O.cue = false;
   track("onboarding_done", { replay: !!replay, saved: !!wantsSave });
-  if (wantsSave && cloudOn() && !TRCloud.user()) { go("me"); const n = $("#acct-email"); if (n) n.focus(); return; }
+  if (wantsSave && cloudOn() && !TRCloud.user()) { go("me"); showMeCard("acct"); const n = $("#acct-email"); if (n) n.focus(); return; }
   go("road");
   if (wantsSave) toast(cloudOn() ? t("onboarding.saved_you_are_signed_in") : t("onboarding.saved_on_this_phone_next"));
 }

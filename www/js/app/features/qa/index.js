@@ -297,7 +297,7 @@ function readAsk() {
 }
 function gateHtml() {
   if (!cloudOn()) return `<div class="card" id="qa-off"><p>${t("qa.accounts_off")}</p></div>`;
-  if (!signedIn()) return `<div class="card" id="qa-signin"><h2 class="h3">${t("qa.sign_in_heading")}</h2><p>${t("qa.sign_in_body")}</p><button class="btn" data-go="me">${t("qa.go_sign_in")}</button></div>`;
+  if (!signedIn()) return `<div class="card" id="qa-signin"><h2 class="h3">${t("qa.sign_in_heading")}</h2><p>${t("qa.sign_in_body")}</p><button class="btn" data-go="me" data-me="acct">${t("qa.go_sign_in")}</button></div>`;
   if (QA.me === null) { Promise.resolve().then(loadMe).then(() => { if (["qaask", "qamine", "qaexpert"].includes(S.view)) render(); }); return `<p class="small" role="status">${t("qa.loading")}</p>`; }
   if (QA.me === false) return `<div class="alert" role="alert" id="qa-error"><p>${t("qa.load_error")}</p></div><button class="btn ghost" data-act="qamereload">${t("qa.try_again")}</button>`;
   return "";

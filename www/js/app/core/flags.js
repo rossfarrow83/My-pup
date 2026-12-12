@@ -62,6 +62,7 @@ const DEFAULTS = {
   regionalGerman: false, // Austrian and Swiss German wording overlays on de, picked by the place (Swiss ss for ß, Swiss quotes, Jänner); draft for native speakers (docs/i18n/regional-german.md)
   widgets: false,        // home-screen widgets (iOS and Android) and the night-shift Live Activity (iOS): puppy name, mood, next task; in the apps only, needs the native set-up in docs/widgets.md
   councilPortal: false,  // council and examiner portal: aggregate-only area dashboards for councils people chose to link to, and a consented hand-off to a listed examiner where the rules mention an official test; needs accounts (the portal also partnerPortal) (docs/council-portal.md)
+  meGroups: false,       // Me in five sections that open and close, with a contents list at the top; the tallest cards shortened (More options, badges as a compact grid) (docs/me-groups.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

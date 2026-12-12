@@ -131,6 +131,7 @@ window.TR_CONFIG = {
     usEdition: false,
     regionalGerman: false,
     widgets: false,
-    councilPortal: false
+    councilPortal: false,
+    meGroups: false
   }
 };

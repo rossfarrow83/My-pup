@@ -10,6 +10,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/partners.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'partners');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -357,7 +358,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   await q.close();
   q = await mk({ uid: 'person1', save: Object.assign({}, DONE, { partner: { code: sam.code, joined: true, asked: true, started: true, org_id: org.id, org: { name: 'Happy Paws Rescue', type: 'rescue', colour: '#7A1B4B' } } }), width: 390, height: 844 });
   await q.goto(URL + '#me');
-  await q.waitForSelector('#me-partners [data-act="pchoose"]');
+  await ME.openMeFor(q, '#me-partners'); await q.waitForSelector('#me-partners [data-act="pchoose"]');
   check(/Not sharing/.test(await text(q, '#me-partners')), 'person: Me lists the group as not sharing');
   await q.click('#me-partners [data-act="pchoose"]');
   await q.click('[data-act="pshare"]');
@@ -411,7 +412,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
 
   /* ---------- 12. Stopping sharing removes progress from the dashboard ---------- */
   await q.evaluate(() => go('me'));
-  await q.waitForSelector('#me-partners [data-act="punshare"]');
+  await ME.openMeFor(q, '#me-partners'); await q.waitForSelector('#me-partners [data-act="punshare"]');
   check(/Sharing since/.test(await text(q, '#me-partners')), 'person: Me says since when they have shared');
   await q.click('#me-partners [data-act="punshare"]');
   await q.waitForSelector('#me-partners [data-act="pchoose"]');

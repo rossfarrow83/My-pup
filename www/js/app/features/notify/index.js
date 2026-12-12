@@ -20,7 +20,7 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
-import { VIEWS, onAfterRender, onBoot, onChange, registerAction, registerView } from "../../core/registry.js";
+import { VIEWS, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
@@ -28,6 +28,7 @@ import { longDate, pad2 } from "../../core/util.js";
 import { shared } from "../household.js";
 import { lnPlugin, notifyExt, remOf, remindOn, remindWeb, webNote } from "../trial/reminders.js";
 import { NOTIFY_CAPS, NOTIFY_CATS, notifyDefaults, notifyAllowNow, notifyPlan } from "./policy.js";
+registerMeCard("nt-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("notify");
 
@@ -260,7 +261,7 @@ function changed(msg) {
   ntReschedule();
   if (typeof notifyExt.prefsChanged === "function") notifyExt.prefsChanged(ntPrefs());
 }
-registerAction("ntturnon", () => { ntAsk(null).then(() => { if (S.view === "me") render(); }); });
+registerAction("ntturnon", () => { ntAsk(null).then(() => { if (S.view === "me") { render(); showMeCard("nt-me", { focus: true }); } }); });
 onChange("[data-ntcat]", (el) => { const c = el.dataset.ntcat; if (!NOTIFY_CATS.includes(c)) return; ntPrefs().cats[c] = !!el.checked; changed(); });
 onChange("#nt-qf, #nt-qt", () => {
   const f = $("#nt-qf").value, to = +$("#nt-qt").value, p = ntPrefs();

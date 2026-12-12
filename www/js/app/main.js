@@ -269,6 +269,9 @@ later(on("widgets"), "widgets", () => import("./features/widgets/index.js"));
 later(on("councilPortal"), "council", () => import("./features/council/index.js"));
 later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"));
 
+/* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened */
+later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

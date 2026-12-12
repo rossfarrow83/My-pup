@@ -14,13 +14,14 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, formatDate, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, registerAction } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { certReady } from "../certificate.js";
 import { allPassed } from "../test/view.js";
 import { cleanContext, cleanEvent } from "./catalogue.js";
+registerMeCard("an-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const T = () => window.TRTelemetry || null;
 const cfg = window.TR_CONFIG || {};

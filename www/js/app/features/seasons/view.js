@@ -4,7 +4,7 @@
    accent and the card's icon. Decoration only: it carries no information, keeps the text colours, and the one animation
    (the fireworks icon's sparkle) runs only when the device does not ask for reduced motion. */
 import { formatDate, t } from "../../core/i18n.js";
-import { onAfterRender, onBeforeRender, registerClick, registerView, whyLink } from "../../core/registry.js";
+import { onAfterRender, onBeforeRender, registerClick, registerMeCard, registerView, whyLink } from "../../core/registry.js";
 import { go, render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
@@ -13,6 +13,7 @@ import { MODULES } from "../learn/lessons.js";
 import { loadSim, simLoadedOk, simPending } from "../simui/load.js";
 import * as C from "./calendar.js";
 import { SPECIES, activeEvents, answerQuick, challengeLesson, challengeOf, challengeStreakNow, eventOf, quickAllRight, quickAnswers, quickKey, retryQuick, ruleCount, scenarioOn, seasonsState, thisWeek, weekChallenge } from "./index.js";
+registerMeCard("tw-me", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* ---------- Icons (decorative) ---------- */
 const ICON = {

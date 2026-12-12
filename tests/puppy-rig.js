@@ -11,6 +11,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/puppy-rig.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = path.join(__dirname, 'shots', 'puppy-rig');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -255,7 +256,7 @@ const POSES = BODY.items.map((x) => x.id), SIGNALS = BODY.signals.map((x) => x.i
     await p.locator('#rig-grid').screenshot({ path: path.join(SHOTS, 'sizes-coats.png') });
     await p.evaluate(() => { document.getElementById('rig-grid').remove(); S.breed = 'lab'; });
     /* Me: the coat choice, saved, and used by the room. */
-    await p.click('.tab[data-go="me"]'); await p.waitForSelector('#pr-coats');
+    await p.click('.tab[data-go="me"]'); await ME.openMeFor(p, '#pr-coats'); await p.waitForSelector('#pr-coats');
     check(await p.locator('#pr-coats [data-coat]').count() === 6 && await p.getAttribute('#pr-coats [data-coat="auto"]', 'aria-pressed') === 'true', 'Me: six coat choices, "As the look" chosen at first');
     await p.click('#pr-coats [data-coat="brindle"]');
     check(await p.getAttribute('#pr-coats [data-coat="brindle"]', 'aria-pressed') === 'true' && await p.evaluate(() => JSON.parse(localStorage.getItem('trialrun.v1')).pup.coatPattern === 'brindle') && await p.evaluate(() => document.activeElement && document.activeElement.dataset.coat === 'brindle'), 'Me: choosing brindle is saved, shown as pressed, and keeps focus');

@@ -12,13 +12,14 @@
    Nothing here is sent to analytics, and nothing is kept on the device. */
 import { onContent } from "../../core/content.js";
 import { LOCALE, fill, formatDate, formatNumber, t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, onChange, registerAction, registerView } from "../../core/registry.js";
+import { onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { certReady } from "../certificate.js";
 import { catMode } from "../cats/species.js";
 import { COUNCIL_VERSION, cRpc, signedIn } from "./index.js";
+registerMeCard("me-handoffs", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const FIELDS = ["first_name", "email", "completed_on", "scores"];
 const ERRS = ["examiner_not_listed", "already_sent", "too_many_handoffs", "no_email", "certificate_needed", "consent_required"];

@@ -1,0 +1,38 @@
+{
+  "megroups.toc_label": "Neidio i adran",
+  "megroups.sec.progress": "Eich ci bach a’ch cynnydd",
+  "megroups.sec.progress_kitten": "Eich cath fach a’ch cynnydd",
+  "megroups.sec.reminders": "Nodiadau atgoffa a hysbysiadau",
+  "megroups.sec.settings": "Gosodiadau a hygyrchedd",
+  "megroups.sec.community": "Cymuned a phartneriaid",
+  "megroups.sec.account": "Cyfrif, preifatrwydd a data",
+  "megroups.status.progress": "{done} o {stops} arhosfan wedi’u cwblhau · {got} o {total} bathodyn",
+  "megroups.status.reminders": {
+    "zero": "{count} math o nodyn atgoffa ymlaen",
+    "one": "{count} math o nodyn atgoffa ymlaen",
+    "two": "{count} fath o nodyn atgoffa ymlaen",
+    "few": "{count} math o nodyn atgoffa ymlaen",
+    "many": "{count} math o nodyn atgoffa ymlaen",
+    "other": "{count} math o nodyn atgoffa ymlaen"
+  },
+  "megroups.status.reminders_none": "Dim nodiadau atgoffa ymlaen",
+  "megroups.status.sound_on": "Sain ymlaen",
+  "megroups.status.sound_off": "Sain i ffwrdd",
+  "megroups.status.signed_in": "Wedi mewngofnodi",
+  "megroups.status.signed_out": "Heb fewngofnodi",
+  "megroups.fold.looks": "Golwg ac ategolion",
+  "megroups.fold.rules": "Y rheolau lle rydych chi’n byw",
+  "megroups.fold.sound": "Rhagor o opsiynau sain",
+  "megroups.fold.play": "Rhagor o opsiynau chwarae",
+  "megroups.fold.notify": "Rhagor o opsiynau hysbysiadau",
+  "megroups.badges.see_all": "Gweld pob un o’r {count} bathodyn",
+  "megroups.badges.fewer": "Dangos llai o fathodynnau",
+  "megroups.status.list_more": {
+    "zero": "{list} a {count} arall",
+    "one": "{list} a {count} arall",
+    "two": "{list} a {count} arall",
+    "few": "{list} a {count} arall",
+    "many": "{list} a {count} arall",
+    "other": "{list} a {count} arall"
+  }
+}

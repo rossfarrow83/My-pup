@@ -17,6 +17,7 @@
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
+const ME = require('./lib/me');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'partners2');
@@ -285,7 +286,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
     served.length = 0; DB.rpc.length = 0;
     let p = await mk({ uid: 'person1', save: DONE, config: COMPANION(OFF), width: 390, height: 844, init: { fn: (r) => { localStorage.setItem('trialrun.companion.v1', JSON.stringify(r)); }, arg: companionRecord('2026-12-01') } });
     await p.goto(URL);
-    await p.evaluate(() => TR.go('me')); await p.waitForSelector('#me-partners');
+    await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#me-partners'); await p.waitForSelector('#me-partners');
     check(await p.locator('#me-p2').count() === 0, 'flag off: no new card in Me (the Organisations card is as before)');
     await p.evaluate(() => TR.go('pass')); await p.waitForTimeout(200);
     check(await p.locator('#p2-issued').count() === 0, 'flag off: no "Issued with" on the certificate');
@@ -560,7 +561,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   const yesterday = ymd(new Date(Date.now() - 864e5)), nextWeek = ymd(new Date(Date.now() + 7 * 864e5));
   p = await mk({ uid: 'person1', save: DONE, config: COMPANION(ON(ACCOUNTS(CONFIG))), width: 390, height: 844, init: { fn: (r) => { if (!sessionStorage.getItem('cmp')) { sessionStorage.setItem('cmp', '1'); localStorage.setItem('trialrun.companion.v1', JSON.stringify(r)); } }, arg: companionRecord(yesterday) } });
   await p.goto(URL);
-  await p.evaluate(() => TR.go('me'));
+  await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#me-p2 #p2-name-0');
   await p.waitForSelector('#me-p2 #p2-name-0');
   check(await p.inputValue('#p2-name-0') === 'Ash', 'Me: the name box starts with the first name only');
   check(/next to the name "Ash"/.test(await text(p, '#p2-name-what-0')), 'Me: the wording shows the name as it will be recorded');
@@ -596,7 +597,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(!(await overflow(p)), 'companion: fits 320-390 px');
   await axe(p, 'app companion with the pack');
   await p.setViewportSize({ width: 320, height: 720 });
-  await p.evaluate(() => TR.go('me')); await p.waitForSelector('#me-p2');
+  await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#me-p2'); await p.waitForSelector('#me-p2');
   check(!(await overflow(p)), 'Me: fits 320 px');
   await p.evaluate((d) => { const r = JSON.parse(localStorage.getItem('trialrun.companion.v1')); r.pet.arrived = d; localStorage.setItem('trialrun.companion.v1', JSON.stringify(r)); }, nextWeek);
   await p.reload();

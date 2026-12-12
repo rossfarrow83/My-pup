@@ -2,7 +2,7 @@
 import { BRAND } from "../core/brand.js";
 import { t } from "../core/i18n.js";
 import { platePath } from "../core/mark.js";
-import { onChange, onInput, registerAction } from "../core/registry.js";
+import { onChange, onInput, registerAction, registerMeCard } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { HOSTED } from "../core/site.js";
 import { S, save } from "../core/state.js";
@@ -12,6 +12,7 @@ import { certReady } from "./certificate.js";
 import { dogBody } from "./puppy/drawing.js";
 import { ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { stopsDone } from "./road.js";
+registerMeCard("share", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* ---------- Share card ---------- */
 export function shareText(withName) {

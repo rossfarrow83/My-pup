@@ -10,6 +10,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/de.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -234,7 +235,7 @@ const playSimQuickTrial = require('./lib/sim');
   const juris = await p.evaluate(() => JURIS.map((j) => j.id));
   for (const [place, want] of [['de-ni', 'de'], ['de-hb', 'de'], ['at', 'de-AT'], ['ch-zh', 'de-CH'], ['eng', 'de']]) {
     if (!juris.includes(place)) { check(false, 'place ' + place + ' exists'); continue; }
-    await nav(p, 'me'); await p.selectOption('#juris', place); await settle(p);
+    await nav(p, 'me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', place); await settle(p);
     check(await lang(p) === want, `living in ${place}: <html lang="${want}">`);
     await screen(p, 'me ' + place);
     for (const v of ['learn', 'pass']) { await nav(p, v); await screen(p, v + ' ' + place); }
@@ -343,7 +344,7 @@ const playSimQuickTrial = require('./lib/sim');
   check(await lang(p) === 'en' && (await p.locator('#tabs').innerText()).includes(EN_STR['router.learn']), 'an English browser still gets English with German switched on');
   await p.click('.tab[data-go="me"]');
   check(await p.locator('#me-locale option[value="de"]').count() === 1, 'Me offers the language menu with Deutsch');
-  await p.selectOption('#me-locale', 'de');
+  await ME.openMeFor(p, '#me-locale'); await p.selectOption('#me-locale', 'de');
   await p.waitForFunction(() => window.TR && TR.ready && TR.LOCALE.id === 'de');
   check(await lang(p) === 'de' && (await p.locator('#tabs').innerText()).includes(DE_STR['router.learn']), 'choosing Deutsch in Me switches the app to German and <html lang="de">');
   await p.reload();

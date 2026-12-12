@@ -131,3 +131,20 @@ export function registerRegional(hooks) { Object.assign(REGIONAL, hooks); }
 export function regionalPlaceHtml(J) { return (REGIONAL.placeHtml && REGIONAL.placeHtml(J)) || ""; }
 /* undefined: no say, the usual market applies; null: not on sale here; or the market to use. */
 export function regionalMarket(place, markets) { return REGIONAL.market ? REGIONAL.market(place, markets) : undefined; }
+
+/* ---------- Me cards ----------
+   Every card a feature adds to Me says which part of Me it belongs to, so that with the meGroups flag (features/me-groups/,
+   docs/me-groups.md) Me can be shown as a few sections that open and close:
+     registerMeCard(id, section)   id: the card's element id. section: "progress" (your puppy and progress; the default,
+                                   and the section that is open at first, so a card that names none is never hidden),
+                                   "reminders", "settings", "community" or "account".
+   The card is still added the way it always was (an onAfterRender hook, before the "Start over" card); this only labels
+   it. showMeCard(id, opts) opens the section holding that card and scrolls it into view (opts.focus: and moves focus to
+   its heading); call it after go("me") from code that sends someone to a particular card. With the flag off nothing
+   reads the labels and showMeCard does nothing, so Me is exactly as before. */
+export const ME_SECTIONS = ["progress", "reminders", "settings", "community", "account"];
+export const ME_CARDS = {};
+export function registerMeCard(id, section = "progress") { ME_CARDS[id] = ME_SECTIONS.includes(section) ? section : "progress"; }
+const ME_GROUPS = { show: null };
+export function registerMeGroups(hooks) { Object.assign(ME_GROUPS, hooks); }
+export function showMeCard(id, opts) { return !!(ME_GROUPS.show && ME_GROUPS.show(id, opts || {})); }

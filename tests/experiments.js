@@ -21,6 +21,7 @@
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
+const ME = require('./lib/me');
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -172,7 +173,7 @@ const FILE = (experiments, flags = {}) => ({ about: 'Live switches', flags, expe
     ex = await exposures(p, net);
     check(JSON.stringify(await headline(p)) === JSON.stringify(CONTROL) && ex.length === 2 && ex[1].props.variant === 'control' && ex[1].install === idC, 'the control group is drawn and exposed too, so the groups compare', ex[1]);
     // Withdrawing in Me.
-    await p.evaluate(() => TR.go('me'));
+    await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#an-me');
     await p.click('#an-me button[data-act="anoff"]');
     await p.waitForFunction(() => TRTelemetry.consent() === 'declined');
     check(await p.evaluate(() => localStorage.getItem('trialrun.experiments.v1') === null), 'withdrawing deletes the draw from the phone at once');

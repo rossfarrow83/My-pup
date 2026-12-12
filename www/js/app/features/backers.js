@@ -23,7 +23,7 @@
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
 import { formatDate, t } from "../core/i18n.js";
-import { onAfterRender, onBoot, onInput, registerAction, registerBadge, registerLinkRoute, registerView } from "../core/registry.js";
+import { onAfterRender, onBoot, onInput, registerAction, registerBadge, registerLinkRoute, registerMeCard, registerView } from "../core/registry.js";
 import { render, setHash } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, esc, toast } from "../core/ui.js";
@@ -35,6 +35,7 @@ import * as paywall from "./payments/paywall.js";
 import * as store from "./payments/store.js";
 const storeBuild = () => !!store.storeBuild?.();
 import { SHARE_DRAW } from "./share.js";
+registerMeCard("backer-me", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const backersOn = () => flag("backers") === true;
 /* Gift and partner codes (referrals flag): the redeem screen is for any code. */
@@ -156,7 +157,7 @@ function myRewardsHtml() {
   }).join("")}<p class="small" role="status" aria-live="polite" id="bk-credit-msg">${esc(BK.creditsMsg)}</p></div>`;
 }
 export function vRedeem() {
-  const back = `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("backers.back")}</button>`;
+  const back = `<button class="btn ghost" data-go="me" data-me="backer-me" style="align-self:flex-start">${t("backers.back")}</button>`;
   const head = anyCodes() ? `${back}<h1>${t("backers.redeem_any_heading")}</h1><p class="lede">${t("backers.redeem_any_lede")}</p>`
     : `${back}<h1>${t("backers.redeem_heading")}</h1><p class="lede">${t("backers.redeem_lede")}</p>`;
   if (storeBuild()) return `${head}<div class="card"><p>${anyCodes() ? t("backers.store_build_any") : t("backers.store_build")}</p></div>`;
@@ -233,7 +234,7 @@ export async function loadCredits() {
   if (!r.ok) BK.creditsMsg = errText(r.code);
 }
 export function vCredits() {
-  const back = `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("backers.back")}</button>`;
+  const back = `<button class="btn ghost" data-go="me" data-me="backer-me" style="align-self:flex-start">${t("backers.back")}</button>`;
   if (BK.credits === undefined) { Promise.resolve().then(loadCredits).then(() => { if (S.view === "credits") render(); }); }
   const list = BK.credits || [];
   const body = !base() || (BK.credits && !list.length) ? `<p id="bk-credits-none">${t("backers.credits_after")}</p>`
@@ -251,7 +252,7 @@ export async function loadPolls() {
 }
 const pollResults = (p) => `<ul class="bk-results">${(p.results || []).map((o) => `<li${o.id === p.voted ? ' class="mine"' : ""}><span class="grow">${esc(o.label)}${o.id === p.voted ? ` <span class="small">${t("backers.your_vote")}</span>` : ""}</span><span class="bk-bar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, +o.pct || 0))}%"></i></span><b>${t("backers.pct", { pct: Math.round(+o.pct || 0) })}</b></li>`).join("")}</ul>`;
 export function vVote() {
-  const back = `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("backers.back")}</button>`;
+  const back = `<button class="btn ghost" data-go="me" data-me="backer-me" style="align-self:flex-start">${t("backers.back")}</button>`;
   const head = `${back}<h1>${t("backers.vote_heading")}</h1><p class="lede">${t("backers.vote_lede")}</p>`;
   if (!signedIn()) return `${head}<div class="card"><p>${cloudOn() ? t("backers.sign_in_first") : t("backers.accounts_off")}</p></div>`;
   if (BK.polls === null) { Promise.resolve().then(loadPolls).then(() => { if (S.view === "backervote") render(); }); return `${head}<p class="small" role="status">${t("backers.loading")}</p>`; }

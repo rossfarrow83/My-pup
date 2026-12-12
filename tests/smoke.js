@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const ME = require('./lib/me');   /* Me in sections (meGroups): opens the section holding a control first */
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
@@ -37,7 +38,7 @@ const playSimQuickTrial = require('./lib/sim');
   await p.goto(URL);
   // a new visitor gets the first run; skip it here (tests/road.js covers it)
   await p.click('button[data-act="obskip"]');
-  await nav('me'); await p.selectOption('#juris', 'sco'); await nav('road');
+  await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'sco'); await nav('road');
   // daily check-in: today's answer starts a streak; an answer the day after a 4-day streak makes 5
   { const a = await p.evaluate(() => bankQ(S.daily.q).a); await p.click(`button[data-daily="${a}"]`);
     const first = await p.evaluate(() => ({ streak: S.daily.streak, last: S.daily.last === today() }));
@@ -130,12 +131,12 @@ const playSimQuickTrial = require('./lib/sim');
   await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('pass2');
   const allJ = await p.evaluate(() => JURIS.map((j) => j.id)); console.log('places', allJ.length);
   for (const j of allJ) {
-    await nav('me'); await p.selectOption('#juris', j);
+    await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', j);
     for (const v of ['learn', 'test', 'pass']) { await nav(v); await overflow(v + '-' + j); }
   }
-  await nav('me'); await p.selectOption('#juris', 'fr'); await nav('learn'); await shot('rules-france');
+  await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'fr'); await nav('learn'); await shot('rules-france');
   await nav('pass'); await p.evaluate(() => document.querySelector('#view').scrollTo(0, 9999)); await shot('steps-france');
-  await nav('me'); await p.selectOption('#juris', 'sco');
+  await nav('me'); await ME.openMeFor(p, '#juris'); await p.selectOption('#juris', 'sco');
   const fontsOk = await p.evaluate(async () => { await document.fonts.ready; return ['Bricolage Grotesque', 'Atkinson Hyperlegible'].map((f) => document.fonts.check('16px "' + f + '"')); });
   console.log('fonts', JSON.stringify(fontsOk)); if (fontsOk.includes(false)) errs.push('FONTS not loaded');
   console.log('final', await p.evaluate(() => JSON.stringify({ all: allPassed(), xp: S.xp, code: S.code, lessons: lessonsDone() })));

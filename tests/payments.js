@@ -9,6 +9,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/payments.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -200,7 +201,7 @@ const CLOUD = (passes, covered) => `(function () {
     await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session', { timeout: 10000 }).catch(() => {});
     check(await p.evaluate(() => TR.S.view === 'trial' && !!TR.S.sim && TR.S.sim.mode === 'quick' && TR.S.sim.phase !== 'idle') && await p.locator('#sim-session').count() === 1, 'the quick trial is free and starts as before');
     // Me
-    await p.click('#tabs button[data-go="me"]');
+    await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
     check(await p.locator('#pay-me').count() === 1 && /free version/.test(await p.locator('#pay-me').innerText()), 'Me: a "Your pass" card with Restore purchases');
     await p.screenshot({ path: DIR + 'payments-me-free.png' });
     await p.context().close();
@@ -295,7 +296,7 @@ const CLOUD = (passes, covered) => `(function () {
     check(['paywall_shown', 'purchase_started', 'purchase_completed'].every((n) => names.includes(n)), 'events: paywall_shown, purchase_started, purchase_completed', names);
     const pay = ev.filter(([n]) => /paywall|purchase|price_test/.test(n));
     check(pay.every(([, x]) => Object.keys(x).every((k) => ALLOWED_PROPS.includes(k)) && !/@|cs_test|jwt|Biscuit/.test(JSON.stringify(x))), 'events carry no personal data (no names, emails, session ids or tokens)', pay);
-    await p.click('#tabs button[data-go="me"]');
+    await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
     check(/Learner pass/.test(await p.locator('#pay-me').innerText()) && /bought on this device/.test(await p.locator('#pay-me').innerText()), 'Me shows the pass');
     // a refund, found by Restore purchases
     W.sessions.cs_test_paid0000001 = { paid: false, refunded: true, pass: 'learner', market: 'uk' };
@@ -390,7 +391,7 @@ const CLOUD = (passes, covered) => `(function () {
     await p.evaluate(() => window.__signIn()); await p.waitForTimeout(300);
     check(await p.evaluate(() => TR.payAccess().pass === 'household' && TR.payAccess().viaHousehold), 'signed in: a household pass held by someone in their household covers them');
     check(W.claims.length === 1 && W.claims[0].includes('cs_test_earlier00001') && W.calls.find((c) => c.path === '/claim').auth === 'Bearer jwt-test', 'on sign-in, purchases made on this device are claimed for the account (with the access token)', W.claims);
-    await p.click('#tabs button[data-go="me"]');
+    await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
     check(/shared by your household/.test(await p.locator('#pay-me').innerText()), 'Me says the pass is shared by the household');
     await p.context().close();
     const q = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY }, cloud: CLOUD([{ pass: 'learner', source: 'app_store' }], false) });

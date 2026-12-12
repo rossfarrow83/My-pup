@@ -115,6 +115,8 @@ The aim of the layout is that several large features can be built at the same ti
 
 | `council/` | Behind the `councilPortal` flag (off: not fetched, `#council=` links are ignored, nothing changes). `index.js`: a council's link (what it sees and never sees, consent recorded with its wording and version), Me's Councils card (stop deletes the link), stops done and test parts passed sent while linked. `handoff.js`: "not the official test" on the Pass screen where `examiners.json` lists the place, and the consented, field-by-field hand-off to an examiner an admin listed. The portal's side is `www/partners/council.js`; the admin's `www/js/admin/council.js`. `docs/council-portal.md`. |
 
+| `me-groups/` | Behind the `meGroups` flag (off: not fetched, Me unchanged). Me in five sections (Your puppy and progress; Reminders and notifications; Settings and accessibility; Community and partners; Account, privacy and data), each an `h2` with a disclosure button and a one-line status, only the first open at first, a contents list at the top, which are open kept in `trialrun.me.v1`; every card heading an `h3`; the tall cards shortened behind "More" disclosures and badges as a compact grid of six with See all; "Start over" last with the footer after it. Cards say their section with `registerMeCard` (see below). With every flag on, at 390 px, Me goes from 18.3 phone screens (English; German 19.8, Welsh 19.4) to 5.4 as it opens (only the first section open) and 1.7 with every section closed (German 5.8 and 1.9, Welsh 5.6 and 1.7); everything open is 19.7 (German 21.3, Welsh 20.9). See `docs/me-groups.md`. |
+
 Modules import each other directly (`import { S } from "../core/state.js"`). Circular imports are allowed and used: every cross-module use is inside a function, so it runs after all modules have loaded. Never read another module's data at the top level of your module. Use `onContent`, `onBoot` or `whenStrings` for that. Imported bindings are read-only: to replace a value another module owns, call its setter (`setS`, `setLocalFrom`...).
 
 `www/css/`:
@@ -142,6 +144,7 @@ Modules import each other directly (`import { S } from "../core/state.js"`). Cir
 | `registerRoadStop({ n, title, description, items })` | An extra stop. Stops are shown in `n` order. |
 | `registerBadge(id, { ok, shown })` | The rule for a badge in `badges.json`: `ok()` means earned, `shown()` decides whether it is on the shelf at all. |
 | `registerSkillSource(skill, id, fn)` | One piece of evidence for a skill. Its label is in `skills.json` (`evidence`). |
+| `registerMeCard(id, section)`, `showMeCard(id, { focus })` | A card the feature adds to Me says which part of Me it belongs to: `"progress"` (the default, and open at first), `"reminders"`, `"settings"`, `"community"` or `"account"`. Used by Me in sections (`meGroups`); with it off nothing reads it. `showMeCard` opens that card's section and scrolls to it: call it after `go("me")` when sending someone to a card, or give the button `data-me="<card id>"` beside `data-go="me"`. |
 | `registerLinkRoute(name, fn)` | A deep link that carries a value, such as `#partner=CODE`. `fn(value)` runs at start-up (or when the address changes) instead of the usual routing; it sets `S.view`, then the app renders. `#invite=` and `#take=` predate this and stay in `main.js`. |
 
 Also, in other core modules:
@@ -174,6 +177,10 @@ Also, in other core modules:
 **Add a view.**
 1. Write `registerView("name", () => html, { tab: "me" })`.
 2. Link to it with `data-go="name"` or call `go("name")`. `#name` deep links work automatically.
+
+**Add a card to Me.**
+1. Give the card an id and an `h3` heading, and add it just before the "Start over" card (`#me-start`), which stays last, above the footer.
+2. Say which part of Me it belongs to, beside your imports: `registerMeCard("<card id>", "reminders")` (`progress`, the default, `reminders`, `settings`, `community` or `account`; see `docs/me-groups.md`). A button elsewhere that leads to the card: `data-go="me" data-me="<card id>"`.
 
 **Add a road stop or item.**
 - For an item, call `registerRoadItem("myitem", { done: () => ..., attrs: 'data-go="name"' })` in your feature. Then add `{ "id": "myitem", "title": "..." }` to `roadItems` in `content/en/road.json` and put the id in a stop's `items`.
@@ -318,5 +325,7 @@ Each workstream works mostly in files it creates. Shared files have fixed places
 | Home-screen widgets | `features/widgets/`, `content/<locale>/widgets.json`, `strings-widgets.json`, `android/app/src/main/java/com/example/trialrun/widgets/`, `android/app/src/main/res/{layout,xml,drawable}/trialrun_widget*.xml`, `res/values*/trialrun_widget.xml`, `ios/App/TrialRunWidgets/`, `ios/App/App/TrialRunWidgetsPlugin.swift`, `tests/widgets.js`, `docs/widgets.md` | `widgets` flag (off; off-only remotely); `MainActivity.java` (registers the plugin), `AndroidManifest.xml` (two disabled receivers); the `widgets` case in `features/review-plan.js`; `www/privacy.html` (one row) |
 
 | Council and examiner portal | `features/council/`, `strings-council.json`, `examiners.json`, `www/partners/council.js`, `www/js/admin/council.js`, `supabase/migrations/0035_council.sql`, `supabase/tests/council_check.sql`, `tests/council.js`, `docs/council-portal.md` | `councilPortal` flag (off); `main.js` `later` lines; `portal.js` (`EXT.tabsFor`, `EXT.lockType`, loading the module and its wording); `console.js` (a tab fetched when opened); `js/admin/api.js` (one message); `review-plan.js` (one `case`); the wraps and changes in 0035 (`partner_orgs` type check, `user_data_export`); `supabase/tests/run.sh`, `security_check.sql`, `privacy_check.sql` (one line each) |
+
+| Me in sections | `features/me-groups/`, `strings-megroups.json`, `tests/me-groups.js`, `tests/lib/me.js`, `docs/me-groups.md` | `meGroups` flag (off; off-only remotely); one `later(...)` line in `main.js`; `registerMeCard`, `showMeCard` and `registerMeGroups` in `core/registry.js`; one `registerMeCard` line beside the imports of each module that adds a Me card; ids on Me's own cards (`me.js`) and the household card; `data-me` on buttons that go to a particular Me card, and `showMeCard` after a few `go("me")` calls; `openMeFor` in the suites that look for something on Me |
 
 Files with no single owner, to change only in small, separate commits: `core/state.js` (add new `S` fields at the end of `DEF()`, plus a line in `migrate()`), `core/router.js`, `core/registry.js` and `core/content.js`. Run every test before merging; `tests/structure.js` catches most structural mistakes, such as missing keys, review fields or offline files.

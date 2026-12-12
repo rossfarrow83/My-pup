@@ -1,0 +1,30 @@
+{
+  "megroups.toc_label": "Zu einem Abschnitt springen",
+  "megroups.sec.progress": "Dein Welpe und dein Fortschritt",
+  "megroups.sec.progress_kitten": "Dein Kätzchen und dein Fortschritt",
+  "megroups.sec.reminders": "Erinnerungen und Mitteilungen",
+  "megroups.sec.settings": "Einstellungen und Barrierefreiheit",
+  "megroups.sec.community": "Gemeinschaft und Partner",
+  "megroups.sec.account": "Konto, Datenschutz und Daten",
+  "megroups.status.progress": "{done} von {stops} Stationen erledigt · {got} von {total} Abzeichen",
+  "megroups.status.reminders": {
+    "one": "{count} Art von Erinnerung an",
+    "other": "{count} Arten von Erinnerungen an"
+  },
+  "megroups.status.reminders_none": "Keine Erinnerungen an",
+  "megroups.status.sound_on": "Ton an",
+  "megroups.status.sound_off": "Ton aus",
+  "megroups.status.signed_in": "Angemeldet",
+  "megroups.status.signed_out": "Nicht angemeldet",
+  "megroups.fold.looks": "Aussehen und Zubehör",
+  "megroups.fold.rules": "Regeln, wo du wohnst",
+  "megroups.fold.sound": "Weitere Ton-Einstellungen",
+  "megroups.fold.play": "Weitere Spieleinstellungen",
+  "megroups.fold.notify": "Weitere Mitteilungs-Einstellungen",
+  "megroups.badges.see_all": "Alle {count} Abzeichen ansehen",
+  "megroups.badges.fewer": "Weniger Abzeichen zeigen",
+  "megroups.status.list_more": {
+    "one": "{list} und {count} weitere",
+    "other": "{list} und {count} weitere"
+  }
+}

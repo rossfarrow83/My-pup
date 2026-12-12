@@ -12,6 +12,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/pilot.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'pilot');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -277,7 +278,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   check((await events(p, 'pilot_feedback_opened'))[0].props.from === 'top', 'opening it is counted, with where it was opened from');
   await p.click('[data-act="pfbclose"]');
   check(await p.evaluate(() => S.view) === 'test' && await p.locator('#pilot-fb[open]').count() === 0, 'closing the dialog leaves the person where they were');
-  await p.evaluate(() => go('me'));
+  await p.evaluate(() => go('me')); await ME.openMeFor(p, '#me-pilot');
   check(/1 piece of feedback is waiting/.test(await text(p, '#me-pilot')) && /not switched on/.test(await text(p, '#me-pilot')), 'Me shows the waiting feedback and that pilot groups need accounts');
   check(await p.locator('#me-pilot [data-act="pfbflush"]').count() === 0, 'no "Send now" without an account');
   /* Escape closes the dialog; a draft is not kept. */
@@ -293,7 +294,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   check(await p.evaluate(() => S.view) === 'pilot' && /ABCDE-FGHJK/.test(await text(p, '#view')) && /not switched on/.test(await text(p, '#view')), 'a #pilot= link with accounts off shows the code and says joining needs accounts');
   check(await p.locator('[data-act="pilotjoin"]').count() === 0, 'and offers no Join button');
   check((await store(p)).code === 'ABCDEFGHJK' && !/ABCDE/.test(p.url()), 'the code is kept on this phone and taken out of the address');
-  await p.evaluate(() => go('me'));
+  await p.evaluate(() => go('me')); await ME.openMeFor(p, '#me-pilot');
   check(/ABCDE-FGHJK is kept/.test(await text(p, '#me-pilot')), 'Me says the code is kept');
   check(outside.filter((u) => !/fonts/.test(u)).length === 0, 'nothing is sent anywhere with accounts off', outside);
   await p.context().close();
@@ -313,6 +314,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   await p.click('[data-act="pfbsend"]');
   await p.click('[data-act="pfbclose"]');
   check(!DB.calls.some((c) => /^pilot/.test(c)) && DB.feedback.length === 0, 'nothing reaches the server before signing in', DB.calls);
+  await ME.openMeFor(p, '#acct-email');
   await p.fill('#acct-email', 'alice@example.com');
   await p.click('[data-act="asend"]');
   await p.waitForSelector('#acct-code');
@@ -347,6 +349,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   check(s2 && JSON.stringify(s2.props) === '{"picture":false,"queued":false,"rating":4}', 'and counts it as sent, not waiting', s2);
   await p.click('[data-act="pfbclose"]');
   /* Leaving. */
+  await ME.openMeFor(p, '#me-pilot');
   await p.click('#me-pilot [data-act="pilotleave"]');
   await until(p, () => !!document.querySelector('#pilot-code'));
   check(!DB.members.some((m) => m.uid === 'alice') && (await events(p, 'pilot_left')).length === 1, 'leaving takes the account out of the group');
@@ -357,7 +360,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   DB.sessions.bob = { id: 'bob', email: 'bob@example.com' };
   p = await mk({ config: CONF_ON, stub: true, uid: 'bob' });
   await p.goto(URL + '#me');
-  await p.waitForSelector('#pilot-code');
+  await ME.openMeFor(p, '#pilot-code'); await p.waitForSelector('#pilot-code');
   await p.click('#me-pilot [data-act="pilotjoin"]');
   check(/Type the code first/.test(await text(p, '#me-pilot')), 'an empty code is not sent');
   await p.fill('#pilot-code', 'ZZZZZ-ZZZZZ');

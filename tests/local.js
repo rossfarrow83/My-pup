@@ -6,6 +6,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/local.js   (SHOTS=/some/folder also saves phone screenshots there) */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'local');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -204,6 +205,7 @@ const LINK_STUB = { version: 1, checked: '2026-12-10', how_checked: 'Test list.'
   check(await p.locator('#me-local').count() === 1 && /EH6/.test(await p.textContent('#me-local')), 'Me has a Local card with the saved area');
   const shelf = await p.locator('#badges .shelf li').allTextContents();
   check(shelf.some((t) => /Found my local vet/.test(t)) && !shelf.some((t) => /prep circle/.test(t)), '"Joined a prep circle" is not on the shelf while accounts are off');
+  await ME.openMeFor(p, '#me-local');
   await p.click('#me-local button[data-go="local"]');
   check(await p.locator('#tabs .tab[aria-current="page"]').getAttribute('data-go') === 'me', 'opened from Me, the Me tab stays lit');
   await p.click('#view > button[data-go="me"]');

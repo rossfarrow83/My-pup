@@ -16,7 +16,7 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { formatDate, t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerView } from "../../core/registry.js";
+import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
@@ -24,6 +24,7 @@ import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { str } from "../local.js";
 import { pushNow, resetSent } from "./progress.js";
+registerMeCard("me-partners", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const partnersOn = () => flag("partnerPortal") === true;
 const signedIn = () => cloudOn() && !!TRCloud.user();
@@ -153,7 +154,7 @@ export function shareWording(name) {
 }
 export function vPartnerShare() {
   const P = S.partner, o = P && (P.org || {}), name = (o && o.name) || "";
-  if (!P || !P.joined || !P.org_id) return `<h1>${t("partners.invite")}</h1><p class="lede">${t("partners.no_invite")}</p><button class="btn" data-go="me">${t("partners.go_to_me")}</button>`;
+  if (!P || !P.joined || !P.org_id) return `<h1>${t("partners.invite")}</h1><p class="lede">${t("partners.no_invite")}</p><button class="btn" data-go="me" data-me="me-partners">${t("partners.go_to_me")}</button>`;
   const w = shareWording(name).parts, cur = currentCohort();
   return `${bandHtml(o, true)}<h1 id="pshare-h">${esc(w.title)}</h1><p class="lede">${esc(w.intro)}</p>
     <div class="card" id="pshare-what"><h3>${esc(w.seeLabel)}</h3><ul class="pdo">${w.see.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>

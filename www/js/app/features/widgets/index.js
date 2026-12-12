@@ -28,7 +28,7 @@
    deletes their account (until they tick the box again or sign in again). Choices: trialrun.widgets.v1. */
 import { addStrings, onContent, plain } from "../../core/content.js";
 import { fill, t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, onChange } from "../../core/registry.js";
+import { onAfterRender, onBoot, onChange, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { hm } from "../../core/util.js";
@@ -38,6 +38,7 @@ import { mdef } from "../trial/live.js";
 import { isLive } from "../trial/quick.js";
 import { remExt } from "../trial/reminders.js";
 import { liveMood } from "../trial/view.js";
+registerMeCard("wg-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const WIDGETS_KEY = "trialrun.widgets.v1";
 export const WG_TTL_MS = 12 * 3600e3;

@@ -18,6 +18,7 @@ const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'council');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -267,7 +268,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   /* ---------- 1. The flag off: nothing new anywhere ---------- */
   {
     const OFF = ACCOUNTS(CONFIG);
-    check(/councilPortal: false/.test(fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8')) && /councilPortal: false\s*\n\s*\}/.test(CONFIG), 'flag off by default in flags.js and config.js (the last flag)');
+    check(/councilPortal: false/.test(fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8')) && /councilPortal: false,?\s*\n/.test(CONFIG), 'flag off by default in flags.js and config.js');
     check(/councilPortal:\s*\{ off: true,\s*on: false \}/.test(fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8')), 'the remote switches can only turn councilPortal off');
     served.length = 0; DB.rpc.length = 0;
     let p = await mk({ uid: 'person1', save: DONE, config: OFF, width: 390, height: 844 });
@@ -400,7 +401,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   check(hc.p_org === 'org-ex' && hc.p_place === 'de-ni' && JSON.stringify(hc.p_fields) === '["email","completed_on"]' && hc.p_version === VERSION && hc.p_wording === hw, 'hand-off: exactly the fields chosen, with the wording shown and its version', hc);
   check(DB.handoffs[0].first_name === null && DB.handoffs[0].scores === null && DB.handoffs[0].email === 'ash@example.test', 'hand-off: the shared copy holds only those fields');
   await p.evaluate(() => TR.go('me'));
-  await p.waitForSelector('#me-handoffs');
+  await ME.openMeFor(p, '#me-handoffs'); await p.waitForSelector('#me-handoffs');
   check(/Example Examiners \(Sent\): email address and course completion date/.test(await text(p, '#me-handoffs')), 'Me: the hand-off, its status and what was shared');
   await p.context().close();
 
@@ -441,7 +442,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   p = await mk({ uid: 'person1', save: DONE, width: 390, height: 844 });
   await p.goto(URL);
   await p.evaluate(() => TR.go('me'));
-  await p.waitForSelector('#me-handoffs');
+  await ME.openMeFor(p, '#me-handoffs'); await p.waitForSelector('#me-handoffs');
   check(/\(Expired\)/.test(await text(p, '#me-handoffs')), 'expiry: the person sees it expired');
   DB.handoffs[0].expires_at = keep;
   await p.click('[data-act="howithdraw"]');

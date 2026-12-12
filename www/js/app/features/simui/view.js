@@ -7,7 +7,7 @@
    same data-mode="live" attribute the old live trial uses, so the paywall needs no change. */
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
-import { VIEWS, onAfterRender, onBoot, onInput, registerClick, registerView } from "../../core/registry.js";
+import { VIEWS, onAfterRender, onBoot, onInput, registerClick, registerMeCard, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
@@ -26,6 +26,7 @@ import { reminderHtml, remindersAtStart } from "./reminders.js";
 import { applySetting, setHold, settingsHtml } from "./settings.js";
 import { answerMoment } from "./share.js";
 import { endTrialNow, finishDayWithPlan, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
+registerMeCard("sim-settings-me", "settings");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. The wording file (strings-sim.json)
    is asked for by load.js, which loads this module only in that case. */

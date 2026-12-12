@@ -22,6 +22,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/sound.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -128,7 +129,7 @@ const VIEW = (o = {}) => ({
     const { ctx, p } = await mk({ flags: {} });
     check(!p.asked.some((u) => /features\/sound\/|strings-sound/.test(u)), 'flag off: no sound module or wording is fetched', p.asked.filter((u) => /sound/.test(u)));
     check(await p.evaluate(() => !('SND' in TR) && TR.soundCue('owns', 'captions') === false && TR.soundHtml('me') === ''), 'flag off: nothing is registered (soundCue false, soundHtml empty)');
-    await p.click('#tabs [data-go="me"]'); await p.waitForSelector('[data-act="sound"]');
+    await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '[data-act="sound"]'); await p.waitForSelector('[data-act="sound"]');
     check(await p.locator('.snd-set').count() === 0 && await p.locator('[data-act="sound"][aria-pressed="false"]').count() === 1, 'flag off: Me has the old Sound and vibration row, off');
     await p.evaluate(() => TR.fx('good'));
     check((await rec(p)).ctx === 0 && (await rec(p)).vib.length === 0, 'flag off, setting off: fx() makes no sound and no buzz');
@@ -302,7 +303,7 @@ const VIEW = (o = {}) => ({
     const { ctx, p } = await mk({ sound: true });
     await toSim(p);
     await p.evaluate(() => { TR.simS().settings.haptics = true; TR.persist(true); localStorage.removeItem('trialrun.sound.v1'); });
-    await p.reload(); await p.click('#tabs [data-go="me"]'); await p.waitForSelector('.snd-set');
+    await p.reload(); await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '#snd-set-me', { inner: true }); await p.waitForSelector('.snd-set');
     check(await p.evaluate(() => TR.sndPrefs().vibrate) === 'on', 'someone who had switched the game\'s Vibration on starts with vibration On');
     await p.mouse.click(5, 5);
     await p.evaluate(() => { TR.SND.clock = 10; TR.haptic('drop'); });
@@ -313,7 +314,7 @@ const VIEW = (o = {}) => ({
   /* ---------- 7. Settings in Me and in the game's settings panel ---------- */
   for (const [scheme, width] of [['light', 390], ['dark', 320]]) {
     const { ctx, p } = await mk({ colorScheme: scheme, width });
-    await p.click('#tabs [data-go="me"]'); await p.waitForSelector('#snd-set-me');
+    await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '#snd-set-me', { inner: true }); await p.waitForSelector('#snd-set-me');
     check(await p.locator('#view [data-act="sound"]').count() === 1 && await p.locator('#snd-set-me input[type="range"]').count() === 4, `${scheme} ${width}px: Me has the switch and four volumes (all, room, puppy, buttons), once`);
     check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${scheme} ${width}px: Me does not scroll sideways`);
     check(await p.evaluate(() => [...document.querySelectorAll('#snd-set-me input[type="range"]')].every((i) => i.labels.length === 1 && i.labels[0].textContent.trim() && i.getAttribute('aria-valuetext'))), 'every volume has a label and a spoken value');
@@ -337,7 +338,7 @@ const VIEW = (o = {}) => ({
       check(await p.locator('#sim-settings-trial .snd-set [data-act="sound"]').count() === 1 && await p.locator('#sim-settings-trial .snd-set input[type="range"]').count() === 4, 'the game\'s settings panel has the same sound settings');
       await p.click('#sim-settings-trial [data-snd-set="captions:on"]');
       check(await p.getAttribute('#sim-settings-trial [data-snd-set^="captions:"]', 'aria-checked') === 'true' && await p.evaluate(() => TR.sndPrefs().captions === true), 'captions switched on from the game\'s panel');
-      await p.click('#tabs [data-go="me"]'); await p.waitForSelector('#snd-set-me');
+      await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '#snd-set-me', { inner: true }); await p.waitForSelector('#snd-set-me');
       check(await p.locator('.snd-set').count() === 1, 'Me shows the sound settings once (not again in the game\'s settings card)');
     }
     noErrors(p, scheme + ' settings');
@@ -347,7 +348,7 @@ const VIEW = (o = {}) => ({
   /* ---------- 8. German ---------- */
   {
     const { ctx, p } = await mk({ flags: { soundEngine: true, locales: ['en', 'de'] }, save: Object.assign({}, SAVE, { locale: 'de' }), locale: 'de-DE' });
-    await p.click('#tabs [data-go="me"]'); await p.waitForSelector('#snd-set-me');
+    await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '#snd-set-me', { inner: true }); await p.waitForSelector('#snd-set-me');
     const text = await p.locator('#snd-set-me').innerText();
     check(/Raumklang/.test(text) && /Untertitel für Welpengeräusche/.test(text) && /Weniger Töne/.test(text), 'German: the sound settings in German');
     noErrors(p, 'German');

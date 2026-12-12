@@ -42,7 +42,7 @@ const priceOf = (pass, m) => (m && Number.isInteger(m[pass]) ? prices.fmtPrice({
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const inDays = (n) => { const d = new Date(Date.now() + n * 86400000); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const dateText = (iso) => { const ms = Date.parse(String(iso || "") + (String(iso).length === 10 ? "T12:00:00" : "")); return Number.isFinite(ms) ? formatDate(ms, { day: "numeric", month: "long", year: "numeric" }) : ""; };
-const back = () => `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("referrals.back")}</button>`;
+const back = () => `<button class="btn ghost" data-go="me" data-me="rf-me" style="align-self:flex-start">${t("referrals.back")}</button>`;
 const msgs = () => `${GF.ok ? `<div class="ok" id="gf-ok" role="status"><p>${GF.ok}</p></div>` : ""}${GF.msg ? `<div class="alert" id="gf-msg" role="alert"><p>${GF.msg}</p></div>` : ""}`;
 function focusMsg() { const f = $("#gf-ok") || $("#gf-msg"); if (f) { f.tabIndex = -1; f.focus(); } }
 
@@ -51,7 +51,7 @@ function vGiftBuy() {
   const head = `${back()}<h1>${t("referrals.gift_heading")}</h1><p class="lede">${t("referrals.gift_lede")}</p>`;
   if (storeBuild()) return `${head}<div class="card" id="gf-store"><p>${t("referrals.gift_not_in_app")}</p></div>`;
   if (!giftsOn()) return `${head}<div class="card" id="gf-off"><p>${t("referrals.gift_not_set_up")}</p></div>`;
-  if (!signedIn()) return `${head}<div class="card" id="gf-signin"><p>${t("referrals.gift_sign_in")}</p><button class="btn" data-go="me">${t("referrals.go_sign_in")}</button></div>`;
+  if (!signedIn()) return `${head}<div class="card" id="gf-signin"><p>${t("referrals.gift_sign_in")}</p><button class="btn" data-go="me" data-me="acct">${t("referrals.go_sign_in")}</button></div>`;
   const m = market();
   if (!m) return `${head}<div class="card" id="gf-nosale"><p>${t("referrals.gift_not_on_sale")}</p></div>`;
   const opts = PASSES.map((p) => `<label class="check"><input type="radio" name="gf-pass" value="${p}" ${GF.pass === p ? "checked" : ""}> ${t("referrals.gift_pass." + p, { price: priceOf(p, m) })}</label>`).join("");
@@ -134,7 +134,7 @@ function giftCard(g) {
 function vGifts() {
   const head = `${back()}<h1>${t("referrals.gifts_heading")}</h1>`;
   if (storeBuild()) return `${head}<div class="card" id="gf-store"><p>${t("referrals.gift_not_in_app")}</p></div>`;
-  if (!cloudOn() || !signedIn()) return `${head}<div class="card" id="gf-signin"><p>${t("referrals.gift_sign_in")}</p><button class="btn" data-go="me">${t("referrals.go_sign_in")}</button></div>`;
+  if (!cloudOn() || !signedIn()) return `${head}<div class="card" id="gf-signin"><p>${t("referrals.gift_sign_in")}</p><button class="btn" data-go="me" data-me="acct">${t("referrals.go_sign_in")}</button></div>`;
   const ret = GF.back === "paid" ? `<div class="ok" id="gf-back" role="status"><p>${t("referrals.gift_thanks")}</p></div>` : "";
   if (GF.list === null) {
     Promise.resolve().then(loadGifts).then(() => { if (S.view === "gifts") render(); });

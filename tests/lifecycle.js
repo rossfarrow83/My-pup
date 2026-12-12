@@ -23,6 +23,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/lifecycle.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -198,7 +199,7 @@ const TRACK = () => {
       'under the Road heading, as a section named by its heading (never a dialog)');
     check(await p.evaluate(() => document.activeElement === document.body || !document.activeElement.closest('#lc-card')), 'it takes no focus');
     check((await p.getAttribute('#lc-card [data-act="lcdismiss"]', 'aria-label')) === fill(EN['lifecycle.dismiss_label'], { title: welcome }), 'the dismiss button says what it dismisses');
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#lc-me');
     check(await p.locator('#lc-card').count() === 1 && await p.locator('#lc-me').count() === 1, 'in Me too, with the Messages card');
     check((await text(p, '#lc-me')).includes(EN['lifecycle.me_on']), 'which says cards are on');
     await show(p, 'road');
@@ -226,7 +227,7 @@ const TRACK = () => {
     check((await text(p, '#lc-card h2')) === nudge, 'a week later, still not done: back once');
 
     /* Messages in Me */
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#lc-me');
     await p.click('#lc-me [data-go="lifecycle"]'); await settle(p);
     check(await p.evaluate(() => TR.S.view === 'lifecycle') && (await text(p, '#view h1')) === fill(EN['lifecycle.title'], {}), 'Me, Messages opens the settings');
     check(await p.locator('#lc-email-card').count() === 0 && await p.locator('#lc-device-card').count() === 0, 'no email or phone sections without their features');
@@ -272,7 +273,7 @@ const TRACK = () => {
     check((await store(p)).off === true && (await text(p, '#toast')).includes(EN['lifecycle.all_off_done']), 'turn all messages off');
     await show(p, 'road');
     check(await p.locator('#lc-card').count() === 0, 'no cards');
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#lc-me');
     check((await text(p, '#lc-me')).includes(EN['lifecycle.me_all_off']), 'Me says they are off');
     await show(p, 'lifecycle');
     await p.click('[data-act="lcallon"]'); await settle(p);
@@ -375,7 +376,7 @@ const TRACK = () => {
     const ln = await p.evaluate(() => window.__ln().pending.filter((n) => n.id >= 46000 && n.id < 46010));
     check(ln.length === 3 && ln.every((n) => n.extra.cat === 'lifecycle' && n.extra.route === 'pass' && new Date(n.at).getHours() === 9), 'three reminders in the lifecycle category, at 09:00, opening the record', ln);
     check(ln.map((n) => n.title).join(' | ') === [fill(EN['lifecycle.device.title'].other, { count: 7, puppy: EN['lifecycle.your_puppy'] }), cap(fill(EN['lifecycle.device.title_tomorrow'], { puppy: EN['lifecycle.your_puppy'] })), cap(fill(EN['lifecycle.device.title_today'], { puppy: EN['lifecycle.your_puppy'] }))].join(' | '), 'worded for a week, the day before and the day', ln.map((n) => n.title));
-    await show(p, 'me');
+    await show(p, 'me'); await ME.openMeFor(p, '#nt-me');
     check((await text(p, '#nt-me')).includes('Countdown to puppy day'), 'the Notifications card in Me lists the category');
     await show(p, 'lifecycle');
     await p.uncheck('#lc-device'); await settle(p, 600);

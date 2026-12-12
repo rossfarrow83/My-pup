@@ -11,6 +11,7 @@
    Fixed time: Monday 14 December 2026, 13:50, London. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const web = http.createServer((req, res) => {
@@ -154,7 +155,7 @@ const CLOUD = `(function () {
   await p.evaluate(() => { TR.render(); TR.render(); }); await settle(p);
   check(((await calls(p)) || []).filter((c) => c.m === 'publish').length === n0, 'app: an unchanged state is not published again');
   /* The Me card. */
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   let me = await meCard(p);
   check(/Home screen widget/.test(me) && /Biscuit · Ready when you are/.test(me) && /never sent anywhere/.test(me), 'Me: the widget card shows what the widget shows', me);
   check(await p.locator('#wg-me input[data-wg="live"]').count() === 1 && !(await p.locator('#wg-me input[data-wg="live"]').isChecked()), 'Me: the Lock Screen countdown is offered (iPhone) and off by default');
@@ -186,7 +187,7 @@ const CLOUD = `(function () {
   st = await last(p);
   check(st && st.updated > before.updated && st.next && st.next.at > before.next.at, 'ticks: the next task moves on with the trial\'s clock', [before && before.next, st && st.next]);
   /* Turn the Lock Screen countdown on in Me: still too early (more than 2 hours before 23:00). */
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   await p.check('#wg-me input[data-wg="live"]'); await settle(p);
   st = await last(p);
   check(st && st.night && st.night.activity === false, 'Live Activity: turned on, but not yet (more than 2 hours before the night shift)', st && st.night);
@@ -215,7 +216,7 @@ const CLOUD = `(function () {
   p = await mk({ native: { platform: 'android', live: false } });
   await p.goto(URL); await settle(p);
   await startLive(p);
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   st = await last(p);
   check(await p.locator('#wg-me input[data-wg="live"]').count() === 0, 'Android: no Lock Screen countdown choice');
   check(st && st.night && st.night.activity === false && st.night.from > Date.parse(NOW), 'Android: the night shift for the widget, never a Live Activity', st && st.night);
@@ -227,7 +228,7 @@ const CLOUD = `(function () {
   check((await last(p) || {}).name === 'Biscuit', 'signed in: the widget shows the puppy');
   await p.evaluate(() => TRCloud.signOut()); await settle(p);
   check((await last(p)) === null, 'sign-out: the widget is cleared');
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   check(/cleared when you signed out/.test(await meCard(p)) && !(await p.locator('#wg-me input[data-wg="show"]').isChecked()), 'sign-out: Me says so, and the box is unticked');
   await p.evaluate(() => TR.render()); await p.clock.fastForward('01:00'); await settle(p);
   check((await last(p)) === null, 'sign-out: stays cleared after more renders and ticks');
@@ -242,7 +243,7 @@ const CLOUD = `(function () {
   /* ---------- 7. Start again from scratch clears the widget ---------- */
   p = await mk({ native: { platform: 'ios' } });
   await p.goto(URL); await settle(p);
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   await p.click('button[data-act="reset"]'); await settle(p);
   check((await last(p)) === null, 'reset: the widget is cleared');
   check(!JSON.stringify((await calls(p)).slice(-1)).includes('Biscuit'), 'reset: nothing of the old puppy after it');
@@ -251,7 +252,7 @@ const CLOUD = `(function () {
   /* ---------- 8. 320 px and German, Welsh ---------- */
   p = await mk({ native: { platform: 'ios', live: true }, width: 320 });
   await p.goto(URL); await settle(p);
-  await p.evaluate(() => TR.go('me')); await settle(p);
+  await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
   check(await p.evaluate(() => { const c = document.getElementById('wg-me'); return !!c && c.scrollWidth <= c.clientWidth + 1 && document.documentElement.scrollWidth <= 321; }), '320 px: the card fits without sideways scrolling');
   check(await p.evaluate(() => [...document.querySelectorAll('#wg-me input')].every((i) => i.labels.length === 1 && i.getAttribute('aria-describedby') && document.getElementById(i.getAttribute('aria-describedby')))), 'Me: every box has a label and its hint');
   await p.context().close();
@@ -261,7 +262,7 @@ const CLOUD = `(function () {
     await p.evaluate((l) => { if (TR.LOCALE.id !== l) localStorage.setItem('trialrun.locale', l); }, loc);
     if (await p.evaluate(() => TR.LOCALE.id) !== loc) await p.reload();
     await settle(p);
-    await p.evaluate(() => TR.go('me')); await settle(p);
+    await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#wg-me', { timeout: 2000 });
     st = await last(p);
     me = await meCard(p);
     check(await p.evaluate(() => TR.LOCALE.id) === loc && want.title.test(me) && st && st.moodText === want.mood && want.note.test(st.labels.note), `${loc}: the card and the widget's words`, [me.slice(0, 120), st && st.moodText]);

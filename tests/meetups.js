@@ -18,6 +18,7 @@ const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -450,7 +451,7 @@ const ADMIN_STUB = `(function () {
   check(rem.length === 1 && rem[0].id === 45000 && rem[0].at === await m3At(p) && rem[0].extra.cat === 'meetups' && rem[0].extra.route === 'local' && rem[0].extra.meetup === 'm3',
     'nativePush on: the same reminder goes through notifications, in the meet-ups category, opening Near you', rem);
   check(await p.evaluate(() => TR.notifyPlanned().some((x) => x.id === 45000 && x.cat === 'meetups')), 'notifications plans it with every other reminder');
-  await p.evaluate(() => TR.go('me')); await p.waitForSelector('#nt-me');
+  await p.evaluate(() => TR.go('me')); await ME.openMeFor(p, '#nt-me', { inner: true }); await p.waitForSelector('#nt-me');
   check(/Meet-ups/.test(await p.locator('#nt-me').innerText()) && await p.locator('input[data-ntcat="meetups"]').isChecked(), 'Me: a Meet-ups category, on by default');
   await p.selectOption('#nt-qf', '11'); await p.selectOption('#nt-qt', '13');
   await p.waitForFunction((at) => window.__ln().pending.some((n) => n.id === 45000 && n.at !== at), await m3At(p));
@@ -478,7 +479,7 @@ const ADMIN_STUB = `(function () {
   await p.context().close();
   // nativePush on, meet-ups off: no Meet-ups category in Me
   p = await mk({ config: PUSH(CONFIG), init: { fn: NATIVE }, opts: { noNotices: true } });
-  await p.goto(URL + '#me'); await p.waitForSelector('#nt-me');
+  await p.goto(URL + '#me'); await ME.openMeFor(p, '#nt-me', { inner: true }); await p.waitForSelector('#nt-me');
   check(!/Meet-ups/.test(await p.locator('#nt-me').innerText()) && await p.locator('input[data-ntcat="meetups"]').count() === 0, 'meet-ups off: no Meet-ups category in Me');
   await p.context().close();
 

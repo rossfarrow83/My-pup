@@ -1,10 +1,11 @@
 /* The household: who looks after the puppy (or the kitten, features/cats/trial.js), and who did what. */
 import { t } from "../core/i18n.js";
-import { RENDER, onInput, registerAction, registerClick } from "../core/registry.js";
+import { RENDER, onInput, registerAction, registerClick, registerMeCard } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { esc } from "../core/ui.js";
 import { isLive, logLine } from "./trial/quick.js";
+registerMeCard("house-card", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const who = (i) => S.house.people[i] || (i === 0 ? t("household.you") : t("household.person", { v1: i + 1 }));
 /* True when person i is shown as "You" (the first person, with no name given): sentences about them use "you". */
@@ -12,7 +13,7 @@ export const isYou = (i) => who(i) === t("household.you");
 export const shared = () => S.house.people.length > 1;
 export function houseHtml() {
   const P = S.house.people;
-  return `<div class="card"><h3>${t("household.who_will_look_after_the")}</h3><p class="small">${t("household.add_everyone_who_will_share")}</p>
+  return `<div class="card" id="house-card"><h3>${t("household.who_will_look_after_the")}</h3><p class="small">${t("household.add_everyone_who_will_share")}</p>
     <div class="stack">${P.map((n, i) => `<div class="row"><input type="text" class="grow" data-carer="${i}" value="${esc(n)}" placeholder="${i === 0 ? t("household.your_name") : t("household.their_name")}" aria-label="${t("household.name_of_carer", { v1: i + 1 })}" maxlength="20">${P.length > 1 ? `<button class="btn ghost" data-carerdel="${i}" aria-label="${t("household.remove_carer", { v1: i + 1 })}">${t("household.remove")}</button>` : ""}</div>`).join("")}</div>
     ${P.length < 4 ? `<button class="btn ghost" data-act="careradd">${t("household.add_another_person")}</button>` : ""}</div>`;
 }

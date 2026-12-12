@@ -11,7 +11,7 @@
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
-import { onAfterRender, onBeforeRender, onBoot, onChange, registerAction, registerClick, registerView } from "../../core/registry.js";
+import { onAfterRender, onBeforeRender, onBoot, onChange, registerAction, registerClick, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, ICON_LOCK, esc } from "../../core/ui.js";
@@ -24,6 +24,7 @@ import { addWebPass, clearCloud, hasPass, payAccess, payStore, revokeWebPass, se
 import { PRICES, fmtPrice, payMarket, priceFor, priceVariant } from "./prices.js";
 import { IAP, platform, rcAppUserId, rcBuy, rcLogIn, rcRedeemSheet, rcRestore, rcStart, storeBuild } from "./store.js";
 import { checkCode, claimRefs, confirmSession, redeemCode, startCheckout, webPayOn } from "./web.js";
+registerMeCard("pay-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const ON = flag("payments");
 if (ON) addStrings("payments");
@@ -145,7 +146,7 @@ function confirmPaid() {
 
 /* ---------- The EU withdrawal function (placeholder) ---------- */
 export function vWithdraw() {
-  return `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("payments.back")}</button><h1 class="h2">${t("payments.withdraw_heading")}</h1><div class="card"><p>${t("payments.withdraw_placeholder")}</p></div>`;
+  return `<button class="btn ghost" data-go="me" data-me="pay-me" style="align-self:flex-start">${t("payments.back")}</button><h1 class="h2">${t("payments.withdraw_heading")}</h1><div class="card"><p>${t("payments.withdraw_placeholder")}</p></div>`;
 }
 
 /* ---------- Pass card in Me, locks on the Road and on buttons ---------- */
