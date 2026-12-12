@@ -11,22 +11,27 @@
    views, clicks, hooks, link routes, content and wording exactly as if it had been imported up front, after the
    modules that are. They are fetched all at once (a modulepreload hint for each), so the order costs no extra round
    trips. main.js waits for this before it loads the content, because a module asks for its content and wording files
-   (onContent, addStrings) as it runs, and the simulation (features/simui/load.js) waits for laterLoaded before its
-   own modules run, so they still come after these. With every flag off, nothing is fetched and nothing waits. */
+   (onContent, addStrings) as it runs, and the simulation (features/simui/load.js, which loads after the first screen)
+   waits for laterLoaded before its own modules run, so they still come after these. With every flag off, nothing is
+   fetched and nothing waits. */
 import { exposeDebug } from "./debug.js";
 
 const LATER = [];
 export function later(when, name, load) { LATER.push({ when, name, load }); }
 
-/* Fetch hint only: the path is read from the import() in load. In the single-file build esbuild has replaced the
-   import() and there is no module script, so nothing is hinted (nothing needs fetching there). */
-function preload(load) {
+/* Fetch hints only. preloadModule(path) hints a module by its path from js/app/ ("./features/..."); preload(load) reads
+   the path from the import() in load. In the single-file build esbuild has replaced the import()s and there is no
+   module script, so nothing is hinted (nothing needs fetching there). */
+export function preloadModule(path) {
   const entry = document.querySelector('script[type="module"][src$="main.js"]');
-  const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  if (!entry || !m) return;
+  if (!entry) return;
   const l = document.createElement("link");
-  l.rel = "modulepreload"; l.href = new URL(m[1], entry.src).href;
+  l.rel = "modulepreload"; l.href = new URL(path, entry.src).href;
   document.head.appendChild(l);
+}
+function preload(load) {
+  const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
+  if (m) preloadModule(m[1]);
 }
 
 /* Loads the modules wanted, adds them to M and to window.TR, and resolves with them (laterLoaded too). */

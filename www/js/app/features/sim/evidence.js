@@ -18,13 +18,8 @@ import { mealTimes } from "./schedule.js";
 import { playedDays, playedLearning } from "./scoring.js";
 import { ageValues } from "./state.js";
 
-export const EVIDENCE = {
-  toilet: ["toilet-outdoor", "toilet-kind"],
-  feeding: ["food-gradual", "meals-on-time"],
-  sleep: ["first-night", "sleep-need"],
-  play: ["lure-faded", "mouth-redirect"],
-  health: ["puppy-proof", "health-cards", "phone-vet"]
-};
+/* The ids by skill (in evidence-ids.js, which imports nothing, for the app's skills board). */
+export { EVIDENCE } from "./evidence-ids.js";
 const PUNISH = { tellOff: true, pushAway: true };
 
 export function simEvidence(player, carer) {
