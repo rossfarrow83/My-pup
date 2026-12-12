@@ -53,8 +53,10 @@ only be switched off.
 7. **Approved** once every reviewer it needs has approved the current version. Only then can the public read its
    files; the app shows it at its next refresh. At most one approved clip per course, card and language: approving a
    new one withdraws the old one.
-8. **Withdraw** takes it out of lessons at once: its files can no longer be signed, and links already given out stop
-   working when they expire (within the hour). Reopen it to change it, or delete it.
+8. **Withdraw** takes it out of lessons at once: its files can no longer be signed. Links already given out keep
+   working until they expire: the app asks for an hour, but whoever asks for a link chooses its lifetime (security
+   review #27), so when a clip must stop being reachable (a consent withdrawn, a welfare concern) **delete it**, which
+   removes the files. Reopen it to change it, or delete it.
 
 Every step is in the clip's History (`video_audit`, append-only) and in the admin Audit log.
 
@@ -126,7 +128,9 @@ if the read policy lets the caller read it, and for the public that is only the 
 (`video_object_public`). So:
 
 - a draft, rejected or withdrawn clip can never be read or signed by the public, even with a guessed path;
-- withdrawing works at once for new requests; a link already handed out works until it expires (at most an hour);
+- withdrawing works at once for new requests; a link already handed out works until it expires. The app asks for an
+  hour, but the storage service lets the caller choose the lifetime, so anyone could ask for a much longer link to an
+  approved clip's file while it was approved (security review #27). Only deleting the files ends every link;
 - signed links carry no account: which clips someone watches is not tied to them (the app calls with the public key,
   never the person's session, and sends nothing about playback).
 

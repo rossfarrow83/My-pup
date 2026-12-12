@@ -90,10 +90,12 @@ last 12 months (UK time), each count under 5 as "fewer than 5", and their CSV. N
 account id, a postcode, answers, scores, a diary, or anything per person. The database has no function that returns
 one.
 
-**Known limit (open question, P124):** suppression is per cell. Someone comparing the total with the months, or the
-same table on two days, can sometimes work out a suppressed number (for example a total of 6 linked, with one month showing 5 and another "fewer than 5": that one is 1).
-That reveals how many, never who; secondary suppression or rounding would close it, at the cost of less useful
-numbers. Decide with the legal review and the first councils.
+**Secondary suppression (security review #26, `0040_secreview.sql`):** a hidden count can no longer be worked out
+by subtracting the months, or the invite links, shown from the total: whenever what is hidden would add up to 1 to 4
+people, the smallest month (or link) still shown is hidden too, so the portal labels a hidden cell "fewer than 5 or
+hidden". **Still open (P124):** the same table on two days can sometimes show a change of one (someone linked, or
+stopped, in between). That reveals how many, never who; rounding or a larger threshold would close it, at the cost of
+less useful numbers. Decide with the legal review and the first councils.
 
 ## The examiner hand-off: which places, and what we say
 
@@ -170,4 +172,4 @@ None: no event is added, and nothing about links or hand-offs reaches analytics.
 - German: the consent sentences and the "not the official test" text, with the Sachkundenachweis wording
   (`glossary-de.md`).
 - Welsh: the consent sentences ("gyda {org}" is used to avoid the â/ag mutation before a name).
-- The secondary suppression question above.
+- The differencing-over-time question above (P124).

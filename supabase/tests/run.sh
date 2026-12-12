@@ -90,3 +90,5 @@ fresh defaults                                # research data (0038): separate c
 check supabase/tests/research_check.sql
 fresh defaults                                # council and examiner portal (0035): aggregate-only dashboards, consented links, examiner hand-offs, expiry
 check supabase/tests/council_check.sql
+fresh defaults                                # security review of 0030 to 0039 (0040): suppression that cannot be subtracted, and the other fixes
+check supabase/tests/secreview_check.sql

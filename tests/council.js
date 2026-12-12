@@ -465,7 +465,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   await axe(p, 'council Area dashboard');
   const csv = await download(p, '[data-act="cxcsv"]');
   const lines = csv.replace(/^﻿/, '').trim().split(/\r\n/);
-  check(lines[0] === '"period","started","finished","passed","certificates"' && lines.length === 14 && /"fewer than 5"/.test(csv) && /"Total","6","5"/.test(csv) && !/@/.test(csv), 'council: the CSV holds the totals only, suppressed the same way', lines.slice(0, 3));
+  check(lines[0] === '"period","started","finished","passed","certificates"' && lines.length === 14 && /"fewer than 5 or hidden"/.test(csv) && /"Total","6","5"/.test(csv) && !/@/.test(csv), 'council: the CSV holds the totals only, suppressed the same way', lines.slice(0, 3));
   await tab(p, 'links');
   check(/Old leaflet/.test(await text(p, '#cx-links')), 'links: the council\'s links, with how many linked through each');
   await p.fill('#cx-label', 'call 01234 567890');

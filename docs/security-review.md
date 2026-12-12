@@ -23,6 +23,13 @@ reporting security problems with a draft disclosure policy and `security.txt`, t
 (`docs/pentest-prep.md`) and a security smoke suite (`tests/security-smoke.js`). Sections from "Dependency scanning"
 on describe each.
 
+**Review of the features from 0030 to 0039** (branch `feat/secreview`, findings 25 to 27): meet-ups, lifecycle
+messages, offline households, referrals and gifts, partner portal v2, councils and examiners, expert Q&A, lesson
+videos, research data and the follow-ups, with their admin tabs, partner pages, app modules, the Workers they touch and
+the native widget and plugin sources. Fixes: migration `0040_secreview.sql`, a new `supabase/tests/secreview_check.sql`
+(run by `run.sh`), more fixtures and checks in `privacy_check.sql`, and corrected wording in `docs/video.md` and the
+council portal. What was looked at and found fine is under "Review of 0030 to 0039: found fine" below.
+
 Every confirmed issue below had a check that failed before its fix. "Hardening" means nothing was shown to be
 exploitable; the change or setting just narrows what could go wrong.
 
@@ -54,6 +61,9 @@ exploitable; the change or setting just narrows what could go wrong.
 | 22 | Hardening | Public pages: CSP | `privacy`, `terms`, `verify`, `join`, `support`, `delete-account` and `email-preferences` had no Content-Security-Policy (the email preferences page handles a token, join and verify have inline scripts). | Added: a strict `<meta>` policy on each (inline scripts by hash, Turnstile only where used, `form-action 'none'` where there is no form); `tests/security-smoke.js` checks every page |
 | 23 | Hardening | Workers: headers | Worker responses set `nosniff` on JSON only; no HSTS, CSP, `Referrer-Policy`, `Permissions-Policy` or framing protection, and the push Worker set none. | Added: `worker/shared/security-headers.ts` on every response of every Worker, tested per Worker |
 | 24 | Hardening | CI and dependencies | Actions pinned to major tags; Workers' lockfiles out of step (`npm install` in CI); Playwright unpinned; no dependency or secret scanning (the "Hardening, CI" row below). | Fixed: actions pinned to commit SHAs, lockfiles synced and `npm ci` everywhere, Playwright 1.63.0, the Security workflow (npm audit with threshold and allow-list, secret scan over the history) and Dependabot |
+| 25 | Low (privacy, test gap) | DB: download and delete my data | `privacy_check.sql` is meant to prove that every table holding someone's data is in their download and is cleared on deletion, but its test person (Zelda) had no rows in any table added from 0030 on (meet-up organisers, waitlists and check-ins, lifecycle settings, referrals, gifts, partner codes, partner v2 names, council links and consents, examiner hand-offs, expert Q&A, video staff, research). Its coverage check only proves each link is *named* in the export, so a function that named a table but returned nothing, or a deletion that missed it, would have passed. No such gap was found once the rows were there: the problem was the test, not the data. | Fixed: Zelda now has rows in every table from 0030 to 0039 (and the older `live_swaps`, `moderation_actions` and `partner_staff_invites` links she had none in); new checks on what her download shows and what deletion clears or keeps without her; and a guard that fails if any link the download covers has no row of hers in the file, so the next new table cannot be missed the same way |
+| 26 | Medium (privacy) | DB: council dashboard and its CSV (0035) | Months and invite links with fewer than 5 people showed as "fewer than 5", but the totals were shown exactly, so the total minus the months (or links) shown gave the hidden number back. With one month hidden, its count was exact (in the test: 58 started, 55 across the months shown, so 3 started this month). The same held for finished, passed and certificates, and for the invite-link table. | Fixed: `0040_secreview.sql` adds `council_hide_parts()` (secondary suppression): after the small parts are hidden, while what is hidden adds up to 1 to 4, the next smallest part is hidden too, so the rest is 0 or at least 5. `council_dashboard()` and `council_codes()` use it; the CSV shows exactly what the dashboard shows. The wording reads "fewer than 5 or hidden". Shown by `supabase/tests/secreview_check.sql` (failed before 0040). Comparing the same table on two days is still open (P124, below) |
+| 27 | Low (privacy) | Storage: lesson videos (0037) | The bucket is private and only approved clips' files can be signed, but the storage service lets the caller choose a signed link's lifetime, so anyone with the public key could ask for a link valid for years to an approved clip while it was approved; withdrawing the clip does not end it. `docs/video.md` said links already given out last "at most an hour". The clips show no learner data, but a clip withdrawn because someone in it withdrew consent, or for a welfare concern, would stay reachable to whoever saved such a link. | Documented, not changed in code: `docs/video.md` now says so, and that **deleting** the clip (which removes its files) is what ends every link. Whether withdrawal should also delete or move the files is an owner decision (below). Not testable in the local database (there is no storage service), so no automated check |
 
 ### Accepted, or for the owner to decide
 
@@ -70,6 +80,13 @@ exploitable; the change or setting just narrows what could go wrong.
 | Low | Live snapshots | The server stores any JSON a member sends (#2): accepted, since readers clean it. |
 | Hardening | Hosting | GitHub Pages cannot send response headers: no `frame-ancestors` (clickjacking protection), no CSP reporting endpoint, CSP only as `<meta>`; and the live site, `/staging/` and any other Pages site of the account share the `rossfarrow83.github.io` origin (storage). Accepted for the pilot; a custom domain or a host with headers fixes it (owner action 18, `docs/pentest-prep.md` section 8). |
 | Hardening | CSP | `style-src 'unsafe-inline'` (the app sets `style` attributes) and `connect-src https: wss:` (the Supabase and Worker addresses come from `config.js`). If `posthogHost` is self-hosted or changed, add its assets host to `script-src`. |
+| Low (privacy) | Councils (P124) | After #26 nothing can be worked out from one look at the dashboard, but a council that downloads the CSV on two days can subtract them: a month or invite link that moves from hidden to 5 may have gained only one person. Closing it needs counts that only change in steps (for example rounding to 5) or a delay. An owner decision; the same applies to `partner_counts` (above). The research exports (0038) have the same property between two exports made at different times. |
+| Info (privacy) | Councils | Started and finished are each shown when 5 or more, so their difference (people who have not finished yet) can be 1 to 4. It names nobody and is the complement of a number already shown; accepted. |
+| Low (privacy) | Videos (#27) | Withdrawing a clip should perhaps also delete or move its files, so that long-lived links stop working. An owner decision; until then, delete the clip when it must stop being reachable. Editors can also delete the files of a clip in review (only approved clips' files are protected), which the audit log records. |
+| Low | Referrals and codes | Each account is held to 5 failed tries in 15 minutes and 20 a day, and everyone is paused after 300 failed tries in 10 minutes (referral codes; gift, partner and backer codes share the redeem box's limit). About 15 accounts trying together can pause the box for everyone for ten minutes. The same trade-off as the report caps above; accepted for the pilot. Codes are 10 to 16 characters from a 32-letter alphabet (about 50 to 80 bits), so guessing them is not practical. |
+| Info | Staff records after deletion | Reviewer and actor ids in `video_reviews`, `video_audit`, the expert Q&A review fields and `research_exports.actor_email` are kept when a staff account is deleted, like `admin_audit`. An audit trail by design; the owner may want it stated in the privacy notice. |
+| Hardening | App escaping | `esc()` escapes `& < > "` but not `'`, and `t()` returns its key, unescaped, when a string is missing. Nothing in scope puts user text in a single-quoted attribute or builds a key from user text, so neither is a sink today. The admin console's `ask()` puts `intro` in as HTML; every caller escapes the names it includes (meet-up and Q&A sanctions included). |
+| Hardening | Partner webhooks | The webhook sender (0034's queue) is not built yet. When it is, it must check the resolved address of each delivery is public (not only the URL when it was saved), as `docs/partners2.md` says. |
 | Hardening | CI | Resolved by #24: actions pinned by SHA (Dependabot updates them), Worker lockfiles synced and `npm ci` everywhere, Playwright pinned. Still open: branch protection with the Tests and Security workflows required, and GitHub secret scanning with push protection (owner action 15). |
 
 ## What was checked and found fine
@@ -116,6 +133,35 @@ exploitable; the change or setting just narrows what could go wrong.
   service role; their table and condition list is fixed text, never from a caller.
 - **Secrets**: none found in the repository or its history (keys in tests are generated at run time); `config.js`
   holds only public values.
+
+## Review of 0030 to 0039: found fine
+
+- **Functions**: every SECURITY DEFINER function from 0030 to 0039 pins `search_path = ''` (`security_check.sql`
+  checks all of them). The public key can run only `partner_invite_info`, `partners2_certificate_brand`,
+  `council_code_info`, `qa_board`, `qa_question`, `video_published` and `video_object_public` from these, and none
+  returns per-person data: published questions without the asker, approved clips, an organisation's public name, area
+  and approved logo. The helpers that take a person's id (`meetup_rows`, `lifecycle_*`, `referral_step_done`,
+  `gift_checkout_info`, `partner_code_redeem_for`, `research_study_id` and the rest) cannot be run by signed-in users
+  at all. Council, examiner, partner v2, Q&A expert and video functions check the caller's role or membership first;
+  `live_replay` (0032) checks household membership.
+- **RLS and grants**: every new table has RLS on and no policy that lets a member read another's rows; the app
+  reaches them only through functions.
+- **Small numbers**: partner v2 cohorts (`partner2_small`) and the research export (k-anonymity with secondary
+  suppression) were already safe against one-look differencing; the council dashboard was not (#26).
+- **Untrusted text**: Q&A questions and answers, meet-up titles, partner and council names and logos (PNG checked by
+  its first bytes, served as an image), video alt text and captions, podcast transcripts and offline notes are put on
+  the page through `esc()` or `textContent`; the certificate check's partner line uses `textContent`. Lifecycle email
+  templates are rendered by the email Worker, which escapes all five characters and allows only `https:` links.
+- **Links**: `#partner=` and `#council=` codes are normalised to the code alphabet before use; deep links
+  (`polish/linkmap.js`) map to in-app routes only; the Android widget uses explicit, immutable intents and its
+  receivers are not exported; the iOS widget and Live Activity set no tap address (a tap opens the app), and the
+  plugin only stores the widget state the app hands it.
+- **Codes**: gift, referral, partner, council and backer codes come from `random_code()` (crypto random), with the
+  rate limits above.
+- **Workers**: the payments Worker's `/gift` route and webhook check the gift and amount on the server; the ask
+  Worker's emergency screen now shares its phrases with the Q&A board without weakening them (its vitest suite
+  covers them); the push Worker was not changed.
+- **CSP**: every HTML page has one, including the partner, admin, certificate check and guide pages.
 
 ## Content-Security-Policy
 

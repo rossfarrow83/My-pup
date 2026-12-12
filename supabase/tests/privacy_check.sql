@@ -190,6 +190,72 @@ insert into public.checkin_enrolments (user_id, species, anchor_kind, anchor_dat
 insert into public.checkin_consents (user_id, species, granted, emails, wording, version) values (:'Z', 'dog', true, true, 'Yes to check-ins', '2026-12');
 insert into public.checkin_answers (user_id, species, wave, still_have, vet_registered, behaviour, confidence) values (:'Z', 'dog', 1, 'yes', 'yes', array['chewing'], 8);
 
+-- Features from 0030 on (docs/security-review.md #25): Zelda has rows in every one of their tables too, so the export
+-- and deletion checks below cover them (before, nothing here put data in them, so a section could be empty or a
+-- deletion could leave her name behind and this file would still pass).
+\set O3 '3c000000-0000-4000-8000-000000000003'
+\set O4 '3c000000-0000-4000-8000-000000000004'
+-- meet-ups v2 (0030): she verified as an organiser, waits for Xena's meet-up, answered its check-in and has a notice
+insert into public.meetup_organisers (user_id, conduct_version, road_stops) values (:'Z', 'v1', 10);
+insert into public.meetup_waitlist (meetup_id, user_id) values ('3e000000-0000-4000-8000-000000000002', :'Z');
+insert into public.meetup_checkins (meetup_id, user_id, answer) values ('3e000000-0000-4000-8000-000000000002', :'Z', 'ok');
+insert into public.meetup_notices (user_id, meetup_id, kind, by_whom) values (:'Z', '3e000000-0000-4000-8000-000000000002', 'promoted', null);
+-- lifecycle (0031)
+insert into public.lifecycle_settings (user_id, emails, wording, version) values (:'Z', true, 'Email me about my course, Quartermaine', 'l1');
+-- referrals and gifts (0033): her link and device, Xena referred her and she referred Yusuf (rewarded), a try, a gift
+-- she bought with a message naming her, a gift from Xena she redeemed, and a partner code she used
+insert into public.referral_links (user_id, code) values (:'Z', 'ZQREFER222');
+insert into public.referral_devices (device_hash, user_id, role) values (repeat('c', 64), :'Z', 'referrer');
+insert into public.referrals (id, referrer, referred, device_hash, status) values
+  ('3f500000-0000-4000-8000-000000000001', :'X', :'Z', repeat('d', 64), 'pending'),
+  ('3f500000-0000-4000-8000-000000000002', :'Z', :'Y', repeat('e', 64), 'rewarded');
+insert into public.referral_rewards (referral_id, referrer, kind, rule_id, month) values ('3f500000-0000-4000-8000-000000000002', :'Z', 'badge', 'r1', date_trunc('month', now())::date);
+insert into public.referral_attempts (user_id, ok) values (:'Z', false);
+insert into public.gifts (buyer, pass, message, status, paid_at) values (:'Z', 'learner', 'ZQGIFT happy puppy day, love Quartermaine', 'paid', now());
+insert into public.gifts (buyer, pass, message, status, paid_at, redeemed_by, redeemed_at) values (:'X', 'learner', 'From Xena to a friend', 'paid', now(), :'Z', now());
+insert into public.partner_codes (id, org_id, partner_label, partner_kind, pass, code_hash, code_hint, max_uses, uses, expires_at) values
+  ('3f510000-0000-4000-8000-000000000001', :'O2', 'Portobello litters', 'breeder', 'learner', repeat('f', 64), 'WXYZ', 10, 1, now() + interval '30 days');
+insert into public.partner_code_uses (code_id, user_id) values ('3f510000-0000-4000-8000-000000000001', :'Z');
+-- partners2 (0034): she shares her name and certificate with the breeders' group she belongs to
+-- (0034's trigger made her partner2_members row and her 'started' milestone when she joined)
+update public.partner2_members set share_name = true, display_name = 'Zelda Quartermaine', name_since = now(), cert_brand = true, cert_brand_since = now()
+  where membership_id = (select id from public.cohort_memberships where user_id = :'Z' and org_id = :'O2');
+insert into public.partner2_milestones (membership_id, org_id, milestone) select id, :'O2', 'halfway' from public.cohort_memberships where user_id = :'Z' and org_id = :'O2';
+-- council and examiner portal (0035): linked to a council, a hand-off to an examiner with her name and email
+insert into public.partner_orgs (id, name, type, area, created_by, verification) values
+  (:'O3', 'Leith Council', 'council', 'Leith', :'X', 'verified'), (:'O4', 'Bremen Examiners', 'examiner', 'Bremen', :'X', 'verified');
+insert into public.council_orgs (org_id, kind) values (:'O3', 'council'), (:'O4', 'examiner');
+insert into public.council_codes (code, org_id, label) values ('ZQCOUNCIL2', :'O3', 'Library');
+insert into public.council_links (org_id, user_id, code) values (:'O3', :'Z', 'ZQCOUNCIL2');
+insert into public.council_consents (user_id, org_id, org_name, scope, granted, fields, wording, wording_version) values
+  (:'Z', :'O3', 'Leith Council', 'link', true, null, 'Link my progress', '2026-12-c1'),
+  (:'Z', :'O4', 'Bremen Examiners', 'handoff', true, '{first_name,email}', 'Hand off to the examiner', '2026-12-c1');
+insert into public.examiner_handoffs (user_id, org_id, place, fields, first_name, email, expires_at) values
+  (:'Z', :'O4', 'de-hb', '{first_name,email}', 'Zelda Quartermaine', 'zelda.quartermaine@example.org', now() + interval '90 days');
+-- expert Q&A (0036): she asked a question, is a verified vet who answered Xena's, and voted on an answer
+insert into public.qa_experts (user_id, profession, display_name, register_number, evidence, verified_at, recheck_by, conflicts_none) values
+  (:'Z', 'vet', 'Dr Zelda Quartermaine', 'RCVS-ZQ-1', 'Checked on the register by hand', current_date, current_date + 365, true);
+insert into public.qa_questions (id, user_id, title, body, topic, age_band, status, published_at) values
+  ('3f600000-0000-4000-8000-000000000001', :'Z', 'ZQASK how do I settle a puppy at night?', 'Quartermaine here: our puppy cries in the crate every night.', 'sleep', 'under_12w', 'published', now()),
+  ('3f600000-0000-4000-8000-000000000002', :'X', 'How long should walks be at 12 weeks?', 'Xena asking about short walks for a young puppy.', 'training', '3_6m', 'published', now());
+insert into public.qa_answers (id, question_id, expert_id, body) values
+  ('3f610000-0000-4000-8000-000000000001', '3f600000-0000-4000-8000-000000000002', :'Z', 'ZQANSWER a few minutes at a time, building up slowly over weeks.');
+insert into public.qa_votes (answer_id, user_id) values ('3f610000-0000-4000-8000-000000000001', :'Z');
+-- the micro-video hub (0037): she reviews clips as a vet
+insert into public.video_staff (user_id, role, initials) values (:'Z', 'vet', 'ZQ');
+-- research data (0038): she agreed, and was in one export
+insert into public.research_enrolments (user_id, version, age_band) values (:'Z', 'r1', '35-44');
+insert into public.research_consents (user_id, granted, adult, age_band, wording, version) values (:'Z', true, true, '35-44', 'Use my data for research', 'r1');
+insert into public.research_exports (id, agreement_ref, k, max_suppress_pct, people, rows_out, suppressed, generalisation, consent_versions, csv_sha256, aggregates_sha256, dictionary_sha256)
+  values ('3f700000-0000-4000-8000-000000000001', 'DSA-1', 10, 5, 12, 12, 0, '{}', '{}', repeat('0', 64), repeat('0', 64), repeat('0', 64));
+insert into public.research_inclusions (export_id, user_id) values ('3f700000-0000-4000-8000-000000000001', :'Z');
+-- and the older links she had no row in: a swap Yusuf offered her that she answered, a moderator's warning to her, and
+-- a colleague link of Xena's she used (she is not staff of Trial Run, so admin_users stays empty for her)
+insert into public.live_swaps (trial_id, household_id, grp, from_user, to_user, status, answered_at, answered_by) values
+  (:'T1', :'H1', 'morning', :'Y', :'Z', 'accepted', now(), :'Z');
+insert into public.moderation_actions (action, target_user_id, reason, actor_id) values ('warn', :'Z', 'Late to cancel twice', :'ADM');
+insert into public.partner_staff_invites (code, org_id, created_by, used_by, used_at) values ('XSTAFF2222', :'O2', :'X', :'Z', now());
+
 \echo '--- 1. every link to an account is covered by the export'
 -- table.column (each foreign key to auth.users) and the export section that holds it. "withheld: ..." marks the few
 -- links that are other people's records about the person, which a self-service download leaves out on purpose.
@@ -240,6 +306,12 @@ create temporary table fks as
 select test.none('links to accounts with no export section (add them to user_data_export in a new migration, then here):',
   array(select link from fks except select link from coverage order by 1), 'every foreign key to an account has an export section');
 select test.none('listed links that no longer exist:', array(select link from coverage except select link from fks order by 1), 'and the list has nothing stale');
+-- Every link the download covers holds a row of Zelda's here, so the export and deletion checks below really cover it:
+-- a new table needs fixture rows above as well as a line in the list (security review #25).
+select test.none('links with no row of Zelda''s in this file (add some above):', array(
+  select link from coverage where section not like 'withheld:%' and link <> 'admin_users.user_id'   -- she is not staff
+  except select unnest(test.links_to(:'Z')) order by 1),
+  'Zelda has data behind every link the download covers');
 
 \echo '--- 2. download my data'
 set role anon;
@@ -279,7 +351,7 @@ select test.ok((select j -> 'emails' -> 'preferences' ->> 'marketing' = 'true' a
                        and jsonb_array_length(j -> 'insurance' -> 'consents') = 1 and jsonb_array_length(j -> 'insurance' -> 'details_shared') = 1 from mine),
   'emails (preferences, sent, events, do-not-email) and the insurer hand-off');
 select test.ok((select jsonb_array_length(j -> 'live_households' -> 'live_actions') = 1 and jsonb_array_length(j -> 'live_households' -> 'push_devices') = 1
-                       and j -> 'live_households' -> 'push_prefs' ->> 'quiet_from' = '22' and jsonb_array_length(j -> 'live_households' -> 'swaps') = 1
+                       and j -> 'live_households' -> 'push_prefs' ->> 'quiet_from' = '22' and jsonb_array_length(j -> 'live_households' -> 'swaps') = 2
                        and (j -> 'live_households' ->> 'reminders_sent')::int = 1 from mine),
   'the shared live trial: her actions, swaps, reminder devices, choices and reminders sent');
 select test.ok((select j -> 'pilot' -> 'cohort' ->> 'cohort' = 'Leith pilot' and jsonb_array_length(j -> 'pilot' -> 'feedback') = 1
@@ -291,6 +363,21 @@ select test.ok((select jsonb_array_length(j -> 'companion' -> 'records') = 2 and
   'the companion: her two records (with the entry Yusuf made in the shared one, not saying who) and her entry in Xena''s');
 select test.ok((select jsonb_array_length(j -> 'checkins' -> 'enrolments') = 1 and jsonb_array_length(j -> 'checkins' -> 'consents') = 1
                        and j -> 'checkins' -> 'answers' -> 0 ->> 'confidence' = '8' from mine), 'outcome check-ins: her enrolment, consent record and answers');
+select test.ok((select jsonb_array_length(j -> 'meetup_activity' -> 'waitlists') = 1 and jsonb_array_length(j -> 'meetup_activity' -> 'checkins') = 1
+                       and jsonb_array_length(j -> 'meetup_activity' -> 'notices') = 1 and j -> 'meetup_activity' -> 'organiser_verification' ->> 'road_stops' = '10'
+                       and j -> 'lifecycle' ->> 'wording' like 'Email me about my course%' from mine),
+  'meet-ups v2 (waitlist, check-in, notice, organiser step) and lifecycle email choices');
+select test.ok((select j -> 'referrals' -> 'link' ->> 'code' = 'ZQREFER222' and jsonb_array_length(j -> 'referrals' -> 'gifts_bought') = 1
+                       and jsonb_array_length(j -> 'referrals' -> 'gifts_received') = 1 and jsonb_array_length(j -> 'referrals' -> 'partner_codes_used') = 1
+                       and jsonb_array_length(j -> 'referrals' -> 'rewards') = 1 and (j -> 'referrals' ->> 'referral_code_tries')::int = 1 from mine),
+  'referrals: her link, rewards, gifts bought and received, partner codes used and tries');
+select test.ok((select j -> 'partner_sharing_choices' -> 0 ->> 'name_shared' = 'Zelda Quartermaine' and jsonb_array_length(j -> 'council_links') = 1
+                       and jsonb_array_length(j -> 'council_consents') = 2 and j -> 'examiner_handoffs' -> 0 ->> 'email' = 'zelda.quartermaine@example.org' from mine),
+  'partner sharing choices (the name she shares), council links and consents, and the examiner hand-off with what it shares');
+select test.ok((select jsonb_array_length(j -> 'expert_qa' -> 'questions') = 1 and jsonb_array_length(j -> 'expert_qa' -> 'answers') = 1
+                       and j -> 'expert_qa' -> 'expert' ->> 'register_number' = 'RCVS-ZQ-1' and j -> 'staff' -> 'video' ->> 'role' = 'vet'
+                       and j -> 'research' -> 'enrolment' ->> 'age_band' = '35-44' and jsonb_array_length(j -> 'research' -> 'exports_included_in') = 1 from mine),
+  'expert Q&A (questions, answers, her expert record), her video reviewer role and research consent and exports');
 select test.none('other people''s data, or secrets, in Zelda''s download:', array(
   select x from unnest(array['xena@example.org', 'yusuf@example.org', 'wanda@example.org', 'ada@trialrun.example', 'friend@example.org',
                              :'X', :'Y', :'ADM', 'Yusuf Member', 'Xena note about her', 'harassment', 'zelda-device-token-123', 'ZINVITE222',
@@ -351,6 +438,16 @@ select test.ok((select user_id is null from public.entitlements where source_ref
 select test.ok((select redeemed_by is null and email is null and credit_name is null from public.backers where backer_ref = 'KS-1001')
                and (select user_id is null from public.backer_votes), 'the reward record and her vote stay without her, her email or her name');
 select test.ok((select user_id is null from public.insurer_consents) and not exists (select 1 from public.insurer_leads), 'the insurer consent stays as evidence, the details shared go');
+select test.ok((select buyer is null and message is null from public.gifts where pass = 'learner' and message_purged_at is not null)
+               and (select redeemed_by is null from public.gifts where message = 'From Xena to a friend')
+               and (select referrer is null from public.referrals where id = '3f500000-0000-4000-8000-000000000002')
+               and (select referred is null from public.referrals where id = '3f500000-0000-4000-8000-000000000001'),
+  'gifts and referrals stay as records of a sale and of counts, without her or the message she wrote');
+select test.ok(not exists (select 1 from public.partner2_members where display_name like '%Quartermaine%')
+               and not exists (select 1 from public.examiner_handoffs) and not exists (select 1 from public.council_links)
+               and not exists (select 1 from public.qa_questions where title like 'ZQASK%') and not exists (select 1 from public.qa_answers where body like 'ZQANSWER%')
+               and not exists (select 1 from public.research_enrolments) and not exists (select 1 from public.video_staff),
+  'the name she shared with a partner, her council link and examiner hand-off, her questions and answers, research and video roles go');
 select test.ok((select reported_user_id is null from public.reports where reporter_id = :'X') and not exists (select 1 from public.reports where note like 'Quartermaine%'),
   'a report about her stays without the link; reports she made go');
 select test.ok((select user_id is null from public.community_sanctions), 'her warning stays without her account');
