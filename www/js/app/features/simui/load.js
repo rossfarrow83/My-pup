@@ -69,17 +69,17 @@ export function loadSim() {
     console.error("Trial Run: the simulation could not be loaded; using the hour-by-hour trial", e);
     simFailed = true;
     return false;
-  }).then(async (ok) => {
-    /* Only once the app is on screen (a screen that needs it can ask before the first render ends). */
-    if (S && document.getElementById("view") && window.TR && window.TR.interactive) {
+  }).catch((e) => { console.error(e); return simLoadedOk; }).then(async (ok) => {
+    try {
+      /* Only once the app is on screen (a screen that needs it can ask before the first render ends). */
+      if (!S || !document.getElementById("view") || !window.TR || !window.TR.interactive) return;
       const wasLoading = !!document.activeElement && !!document.activeElement.closest && !!document.activeElement.closest("#sim-loading");
       if (needsSim() || (!ok && ["road", "stop", "trial"].includes(S.view))) {
         const { render } = await import("../../core/router.js");
         render();
         if (wasLoading) focusView();
       } else if (ok) runHooksSince("after", mark);
-    }
-    settle(ok);
+    } catch (e) { console.error(e); } finally { settle(ok); }
   });
   return simLoaded;
 }
