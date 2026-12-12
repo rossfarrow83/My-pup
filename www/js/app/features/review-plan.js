@@ -40,6 +40,7 @@ export const AREAS = [
   { id: "cat-behaviour", title: "Kittens: litter, play, handling and settling in" },
   { id: "cat-app", title: "Kittens: app wording (road, badges, skills and the kitten)" },
   { id: "companion", title: "Puppy's here companion: the plan to 16 weeks and the socialisation checklist" },
+  { id: "seasons", title: "Seasons and weekly challenges: fireworks, Christmas and summer heat tips, quick checks" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -133,7 +134,7 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 /* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
 const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], other: ["vet", "behaviourist"],
-  "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"] };
+  "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
 const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
@@ -256,6 +257,7 @@ function defaultPlace(u) {
     case "local": return { area: "local", roles: ["linkTypes", "formats", "reasons"].includes(k) ? ["native"] : ["vet"] };
     case "insurer": return { area: "law", roles: ["legal"] }; /* pet insurance guidance (insurer flag): FCA and ASA wording */
     case "companion": return { area: "companion", roles: ["vet", "behaviourist"] }; /* "Puppy's here" companion (companion flag): plan and checklist, puppy and kitten */
+    case "seasons": return { area: "seasons", roles: k === "challenges" ? ["native"] : ["vet", "behaviourist"] }; /* seasons flag: seasonal tips and quick checks (vet, behaviourist); challenge wording (keywords add specialists) */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
     default: return { area: "other", roles: AREA_ROLES.other };
   }

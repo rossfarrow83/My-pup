@@ -1,0 +1,541 @@
+{
+ "type": "seasons",
+ "version": 1,
+ "about": "Tymhorau a heriau wythnosol (baner seasons; docs/seasons.md). Drafft Cymraeg: angen siaradwr brodorol, milfeddyg ac ymddygiadwr.",
+ "items": [
+  {
+   "id": "fireworks",
+   "title": "Tymor tân gwyllt",
+   "intro": "Mae tân gwyllt yn hwyl i bobl ond gallan nhw godi ofn ar anifeiliaid, ac mae’r clecian yn aml yn dechrau ddyddiau cyn y noson fawr ac yn parhau wedyn. Mae ychydig o gynllunio’n gwneud y nosweithiau’n llawer haws.",
+   "introUk": "Mae Noson Tân Gwyllt, Calan Gaeaf a Diwali yn dod ag wythnosau o dân gwyllt yn y DU, ac mae Nos Galan yn dod â mwy. Mae ychydig o gynllunio’n gwneud y nosweithiau’n llawer haws.",
+   "cards": [
+    {
+     "id": "fw-c1",
+     "title": "Paratowch yn gynnar",
+     "text": "Gwnewch ffau glyd nawr, mewn lle tawel, gyda blanced drosti a hoff gnoad. Gadewch i’ch ci bach ei defnyddio bob dydd, fel ei bod yn teimlo’n ddiogel yn barod cyn i’r clecian ddechrau.",
+     "card": "l8-c1",
+     "kitten": {
+      "title": "Paratowch yn gynnar",
+      "text": "Gwnewch ambell le i guddio nawr, rhai ohonyn nhw’n uchel, fel bocs ar silff neu ben y wardrob. Gadewch i’ch cath fach ddod o hyd iddyn nhw, fel eu bod yn teimlo’n ddiogel yn barod cyn i’r clecian ddechrau.",
+      "card": "l9-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c2",
+     "title": "Ar y noson",
+     "text": "Ewch â’ch ci bach am dro cyn iddi dywyllu a chadwch y tennyn arno. Caewch y llenni a’r ffenestri, rhowch y radio neu’r teledu ymlaen, ac arhoswch adref gydag ef os gallwch chi.",
+     "card": "l10-c1",
+     "kitten": {
+      "title": "Ar y noson",
+      "text": "Cadwch eich cath fach i mewn o cyn iddi dywyllu, gyda hambwrdd baw yn y tŷ. Caewch y ffenestri ac unrhyw fflap cath, caewch y llenni, rhowch y radio neu’r teledu ymlaen, ac arhoswch adref gyda hi os gallwch chi.",
+      "card": "l10-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c3",
+     "title": "Nid drygioni yw ofn",
+     "text": "Gadewch i’ch ci bach guddio os yw eisiau, ac arhoswch yn dawel ac yn agos. Os daw atoch chi am gysur, cysurwch ef: dydy bod yn garedig ddim yn gwneud yr ofn yn waeth. Peidiwch byth â dweud y drefn wrtho, a pheidiwch byth â’i orfodi i wynebu’r clecian.",
+     "card": "l9-c4",
+     "kitten": {
+      "title": "Nid drygioni yw ofn",
+      "text": "Gadewch i’ch cath fach guddio lle bynnag y mae’n dewis, a pheidiwch â’i thynnu allan. Arhoswch yn dawel gerllaw, a pheidiwch byth â dweud y drefn wrthi am fod ag ofn.",
+      "card": "l9-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c4",
+     "title": "Os yw eich anifail yn ofnus iawn",
+     "text": "Siaradwch â’ch milfeddyg ymhell cyn i’r tymor ddechrau. Gallan nhw wirio a oes unrhyw beth arall yn bod, eich cyfeirio at ymddygiadwr cymwys a thrafod yr opsiynau. Peidiwch byth â rhoi meddyginiaeth i bobl i anifail. Cadwch fanylion y microsglodyn yn gyfredol rhag ofn iddo redeg i ffwrdd mewn braw.",
+     "card": "l11-c4",
+     "kitten": {
+      "title": "Os yw eich anifail yn ofnus iawn",
+      "text": "Siaradwch â’ch milfeddyg ymhell cyn i’r tymor ddechrau. Gallan nhw wirio a oes unrhyw beth arall yn bod a thrafod yr opsiynau. Peidiwch byth â rhoi meddyginiaeth i bobl i gath. Cadwch fanylion y microsglodyn yn gyfredol rhag ofn iddi redeg i ffwrdd mewn braw.",
+      "card": "l11-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "fw-q1",
+     "q": "Mae disgwyl tân gwyllt heno. Beth sy’n helpu fwyaf?",
+     "opts": [
+      "Paratoi cyn iddyn nhw ddechrau: ffau glyd, llenni ar gau, sŵn cefndir, a chi gartref",
+      "Mynd â’ch ci bach allan i’w gwylio, er mwyn iddo ddod i arfer â nhw",
+      "Ei adael gartref ar ei ben ei hun fel arfer"
+     ],
+     "a": 0,
+     "why": "Mae paratoi cyn i’r clecian ddechrau’n gwneud y noson yn llawer haws. Peidiwch byth â mynd â chi bach i wylio tân gwyllt.",
+     "card": "l8-c1",
+     "level": 1,
+     "kitten": {
+      "opts": [
+       "Paratoi cyn iddyn nhw ddechrau: llefydd i guddio, llenni ar gau, sŵn cefndir, a chi gartref",
+       "Gadael eich cath fach allan, er mwyn iddi ddianc rhag y sŵn",
+       "Ei gadael gartref ar ei phen ei hun fel arfer"
+      ],
+      "why": "Mae paratoi cyn i’r clecian ddechrau’n gwneud y noson yn llawer haws, a’r lle mwyaf diogel i gath fach yw dan do.",
+      "card": "l9-c2",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q2",
+     "q": "Mae eich ci bach yn cuddio y tu ôl i’r soffa yn ystod y clecian. Beth ydych chi’n ei wneud?",
+     "opts": [
+      "Ei adael yno, ac aros yn dawel ac yn agos",
+      "Ei dynnu allan er mwyn iddo ddysgu nad oes dim i’w ofni",
+      "Dweud y drefn wrtho am fod yn wirion"
+     ],
+     "a": 0,
+     "why": "Cuddio yw ei ffordd o ymdopi. Gall ei orfodi i wynebu’r sŵn, neu ddweud y drefn wrtho, wneud synau uchel yn anoddach yn nes ymlaen.",
+     "card": "l9-c2",
+     "level": 2,
+     "kitten": {
+      "q": "Mae eich cath fach yn cuddio o dan y gwely yn ystod y clecian. Beth ydych chi’n ei wneud?",
+      "opts": [
+       "Ei gadael yno, ac aros yn dawel gerllaw",
+       "Ei thynnu allan er mwyn iddi ddysgu nad oes dim i’w ofni",
+       "Dweud y drefn wrthi am fod yn wirion"
+      ],
+      "why": "Cuddio yw ffordd cath o ymdopi. Mae ei thynnu allan, neu ddweud y drefn wrthi, yn gwneud pethau’n waeth.",
+      "card": "l9-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3",
+     "q": "Pryd yw’r amser gorau i fynd â’ch ci bach am dro gyda’r nos ar noson tân gwyllt?",
+     "opts": [
+      "Cyn iddi dywyllu, ar dennyn",
+      "Ychydig ar ôl i’r arddangosfa ddechrau, heb dennyn",
+      "Yn hwyr yn y nos, pan allai’r tân gwyllt fod wedi gorffen"
+     ],
+     "a": 0,
+     "why": "Mae tân gwyllt fel arfer yn dechrau ar ôl iddi dywyllu. Ewch cyn hynny, a chadwch y tennyn arno rhag ofn i glec wneud i’ch ci bach ddianc.",
+     "card": "l10-c1",
+     "level": 2,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3k",
+     "q": "Ar noson tân gwyllt, ble dylai eich cath fach fod?",
+     "opts": [
+      "Dan do, gyda hambwrdd baw yn y tŷ a’r ffenestri a’r fflap cath ar gau",
+      "Y tu allan, er mwyn iddi redeg i ffwrdd o’r sŵn",
+      "Yn ei chawell cario yn yr ardd"
+     ],
+     "a": 0,
+     "why": "Dan do yw’r lle mwyaf diogel. Gall cath ofnus y tu allan redeg yn bell, neu i’r ffordd.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "christmas",
+   "title": "Peryglon y Nadolig",
+   "intro": "Mae’r Nadolig yn dod â bwyd cyfoethog, planhigion ac addurniadau newydd, ymwelwyr a threfn wahanol. Mae’n hawdd osgoi’r rhan fwyaf o’r peryglon unwaith y byddwch chi’n gwybod amdanyn nhw.",
+   "cards": [
+    {
+     "id": "xm-c1",
+     "title": "Bwyd yr ŵyl",
+     "text": "Cadwch siocled, mins peis, pwdin Nadolig a chacen Nadolig o’r ffordd: gall siocled a’r rhesins, syltanas a chyrens ynddyn nhw wenwyno cŵn. Gall nionod mewn stwffin a grefi wneud hynny hefyd, a melysion gydag xylitol. Gall esgyrn wedi’u coginio hollti. Gofynnwch i westeion beidio â rhannu bwyd o’u platiau.",
+     "card": "l6-c1",
+     "kitten": {
+      "title": "Bwyd yr ŵyl",
+      "text": "Cadwch siocled, a stwffin neu grefi wedi’u gwneud gyda nionod neu garlleg, oddi wrth eich cath fach: gallan nhw wenwyno cathod. Gall esgyrn wedi’u coginio hollti. Cliriwch blatiau a gofynnwch i westeion beidio â rhannu bwyd ohonyn nhw.",
+      "card": "l6-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c2",
+     "title": "Addurniadau",
+     "text": "Gall tinsel, rhuban, peli Nadolig a phapur lapio gael eu llyncu, ac mae ceblau goleuadau bach wedi’u cnoi yn beryglus. Cadwch nhw’n uchel neu o’r ffordd, a pheidiwch â gadael anrhegion gyda bwyd ynddyn nhw o dan y goeden.",
+     "card": "l5-c1",
+     "kitten": {
+      "title": "Planhigion ac addurniadau",
+      "text": "Mae lilïau’n wenwynig iawn i gathod: pob rhan, hyd yn oed y paill neu’r dŵr yn y fâs. Gwiriwch dusw o flodau a thynnwch unrhyw lilïau. Gall tinsel, rhuban, llinyn a phapur lapio fod yn beryglus os cân nhw eu llyncu, ac efallai y bydd cath fach chwilfrydig yn dringo’r goeden, felly gosodwch hi’n gadarn a chadwch beli bregus yn uchel.",
+      "card": "l4-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c3",
+     "title": "Ymwelwyr",
+     "text": "Rhowch ystafell dawel i’ch ci bach fynd iddi pan fydd y tŷ’n brysur, a gadewch iddo ddewis a yw am ddweud helô. Gofynnwch i ymwelwyr beidio â’i fwydo, a pheidiwch byth â gadael plentyn ifanc ar ei ben ei hun gydag ef.",
+     "card": "l9-c3",
+     "kitten": {
+      "title": "Ymwelwyr",
+      "text": "Cadwch ystafell dawel eich cath fach yn barod, gyda bwyd, dŵr, hambwrdd a lle i guddio, a gadewch iddi ddewis a yw am ddod allan. Gofynnwch i ymwelwyr beidio â’i chodi na’i bwydo.",
+      "card": "l5-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c4",
+     "title": "Cadw at y drefn",
+     "text": "Cadwch brydau, mynd am dro, chwarae a mynd i’r tŷ bach ar yr amseroedd arferol cymaint ag y gallwch chi. Dewch i wybod sut mae gofal y tu allan i oriau eich milfeddyg yn gweithio dros y gwyliau cyn bod ei angen. Os yw eich ci bach yn bwyta rhywbeth na ddylai, ffoniwch ar unwaith.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Cadw at y drefn",
+      "text": "Cadwch brydau, chwarae a hambwrdd glân ar yr amseroedd arferol cymaint ag y gallwch chi. Dewch i wybod sut mae gofal y tu allan i oriau eich milfeddyg yn gweithio dros y gwyliau cyn bod ei angen. Os yw eich cath fach yn bwyta rhywbeth na ddylai, ffoniwch ar unwaith.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "xm-q1",
+     "q": "Pa un o’r bwydydd Nadolig hyn sy’n beryglus i gŵn?",
+     "opts": [
+      "Mins peis, pwdin Nadolig a chacen Nadolig",
+      "Powlen o ddŵr ffres",
+      "Ei fwyd ci arferol"
+     ],
+     "a": 0,
+     "why": "Maen nhw’n cynnwys rhesins, syltanas neu gyrens, a all wenwyno cŵn, ac mae rhai’n cynnwys alcohol hefyd.",
+     "card": "l6-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q1k",
+     "q": "Pa un o’r rhain na ddylai byth fod mewn cartref gyda chath fach?",
+     "opts": [
+      "Lilïau mewn tusw Nadolig",
+      "Bocs cardbord",
+      "Postyn crafu"
+     ],
+     "a": 0,
+     "why": "Gall pob rhan o lili, hyd yn oed y paill neu’r dŵr yn y fâs, wneud cath yn ddifrifol wael.",
+     "card": "l4-c4",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q2",
+     "q": "Mae eich ci bach wedi bwyta siocled o anrheg o dan y goeden. Beth nawr?",
+     "opts": [
+      "Ffonio eich milfeddyg ar unwaith, hyd yn oed os yw’n ymddangos yn iawn",
+      "Aros i weld a yw’n mynd yn sâl",
+      "Rhoi dŵr hallt iddo i wneud iddo chwydu"
+     ],
+     "a": 0,
+     "why": "Ffoniwch eich milfeddyg ar unwaith a dweud beth gafodd ei fwyta a faint. Peidiwch ag aros am arwyddion, a pheidiwch byth â cheisio gwneud i’ch anifail chwydu eich hun.",
+     "card": "l6-c2",
+     "level": 1,
+     "kitten": {
+      "q": "Mae eich cath fach wedi bwyta ychydig o siocled oddi ar blât. Beth nawr?",
+      "why": "Ffoniwch eich milfeddyg ar unwaith a dweud beth gafodd ei fwyta a faint. Peidiwch ag aros am arwyddion, a pheidiwch byth â cheisio gwneud i’ch anifail chwydu eich hun.",
+      "card": "l6-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q3",
+     "q": "Mae ymwelwyr yn dod ar Ddydd Nadolig. Beth sy’n helpu eich ci bach fwyaf?",
+     "opts": [
+      "Ystafell dawel y gall fynd iddi, a’i brydau a’i deithiau cerdded arferol",
+      "Gadael i’r gwesteion ei godi a’i fwydo o’r bwrdd",
+      "Ei gau yn yr ardd drwy’r dydd"
+     ],
+     "a": 0,
+     "why": "Mae lle tawel i fynd iddo a threfn gyfarwydd yn helpu ci bach i ymdopi â thŷ prysur.",
+     "card": "l9-c3",
+     "level": 2,
+     "kitten": {
+      "q": "Mae ymwelwyr yn dod ar Ddydd Nadolig. Beth sy’n helpu eich cath fach fwyaf?",
+      "opts": [
+       "Ei hystafell dawel, gyda lle i guddio, a’i phrydau arferol",
+       "Gadael i’r gwesteion ei chodi a’i bwydo o’r bwrdd",
+       "Ei chau allan drwy’r dydd"
+      ],
+      "why": "Mae ystafell dawel a threfn gyfarwydd yn helpu cath fach i ymdopi â thŷ prysur.",
+      "card": "l5-c1",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "summer",
+   "title": "Gwres yr haf",
+   "intro": "Gall tywydd poeth fod yn beryglus i anifeiliaid, a gall trawiad gwres ddod ymlaen yn gyflym. Cynlluniwch deithiau cerdded, cysgod a dŵr o gwmpas y gwres.",
+   "cards": [
+    {
+     "id": "su-c1",
+     "title": "Mae trawiad gwres yn argyfwng",
+     "text": "Gall pantio trwm, glafoerio, gwendid, chwydu, simsanu neu lewygu yn y gwres fod yn drawiad gwres. Symudwch eich ci i rywle oer, oerwch ef gyda dŵr oer (nid rhewllyd), a ffoniwch eich milfeddyg ar unwaith. Mae cŵn gydag wynebau byr, fflat, cŵn dros bwysau, a chŵn ifanc iawn neu hen iawn mewn mwy o berygl.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Mae trawiad gwres yn argyfwng",
+      "text": "Mae angen help ar unwaith ar gath sy’n pantio, yn glafoerio, yn wan neu’n simsan yn y gwres. Symudwch hi i rywle oer, cynigiwch ddŵr, a ffoniwch eich milfeddyg ar unwaith.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c2",
+     "title": "Byth mewn car poeth",
+     "text": "Mae ceir yn cynhesu’n gyflym iawn, hyd yn oed ar ddiwrnod heulog mwyn a gyda ffenestr ar agor. Peidiwch byth â gadael ci mewn car, dim hyd yn oed am ychydig funudau.",
+     "card": "l10-c4",
+     "kitten": {
+      "title": "Byth mewn car poeth",
+      "text": "Mae ceir yn cynhesu’n gyflym iawn, hyd yn oed ar ddiwrnod heulog mwyn a gyda ffenestr ar agor. Ar y ffordd i’r milfeddyg, peidiwch byth â gadael eich cath fach yn y car, dim hyd yn oed am ychydig funudau.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3",
+     "title": "Palmentydd poeth",
+     "text": "Gall tarmac a phalmentydd losgi pawennau. Os yw’r ddaear yn rhy boeth i gefn eich llaw, mae’n rhy boeth i bawennau. Ewch am dro yn gynnar yn y bore neu’n hwyr gyda’r nos, ac ar ddiwrnodau poeth iawn hepgorwch y daith a chwarae gemau i’r ymennydd dan do yn lle hynny.",
+     "card": "l10-c1",
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3k",
+     "title": "Ffenestri a balconïau",
+     "text": "Mae ffenestri agored a balconïau’n denu cathod, a gall cwymp achosi anafiadau difrifol. Gosodwch sgriniau neu agorwch ffenestri na all cath fach fynd drwyddyn nhw yn unig, a chadwch ddrysau’r balconi ar gau.",
+     "card": "l4-c4",
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c4",
+     "title": "Cysgod a dŵr",
+     "text": "Gwnewch yn siŵr bod dŵr ffres a lle cysgodol, oer i orwedd bob amser. Gall anifeiliaid â ffwr golau neu denau, yn enwedig ar y clustiau a’r trwyn, losgi yn yr haul: gofynnwch i’ch milfeddyg sut i’w diogelu.",
+     "card": "l6-c4",
+     "kitten": {
+      "title": "Cysgod a dŵr",
+      "text": "Rhowch ddŵr ffres mewn mwy nag un lle, a gwnewch yn siŵr bod lle oer, cysgodol i orwedd. Gall cathod â chlustiau neu drwyn gwyn losgi yn yr haul: gofynnwch i’ch milfeddyg sut i’w diogelu.",
+      "card": "l6-c3"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "su-q1",
+     "q": "Mae’n ddiwrnod poeth. Pryd dylech chi fynd â’ch ci am dro?",
+     "opts": [
+      "Yn gynnar yn y bore neu’n hwyr gyda’r nos, pan fydd hi’n oerach",
+      "Ganol dydd, er mwyn iddo gael yr haul",
+      "Yn syth ar ôl ei swper"
+     ],
+     "a": 0,
+     "why": "Canol y dydd yw’r adeg boethaf, a gall palmentydd losgi pawennau. Ewch pan fydd hi’n oerach, neu hepgorwch y daith.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q1k",
+     "q": "Mae’n ddiwrnod poeth ac mae eich cath fach dan do. Beth sy’n helpu?",
+     "opts": [
+      "Cysgod, lle oer i orwedd, a dŵr ffres mewn mwy nag un lle",
+      "Cau pob ffenestr a llen yn dynn",
+      "Llai o ddŵr, er mwyn iddi ddefnyddio’r hambwrdd yn llai"
+     ],
+     "a": 0,
+     "why": "Mae llefydd oer i orffwys a digon o ddŵr ffres yn helpu cath i ymdopi â’r gwres.",
+     "card": "l6-c3",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2",
+     "q": "A yw’n iawn gadael eich ci yn y car am bum munud ar ddiwrnod cynnes?",
+     "opts": [
+      "Nac ydy: mae ceir yn cynhesu’n gyflym, hyd yn oed gyda ffenestr ar agor",
+      "Ydy, gyda ffenestr ar agor",
+      "Ydy, os yw’r car wedi’i barcio yn y cysgod"
+     ],
+     "a": 0,
+     "why": "Gall car fynd yn beryglus o boeth mewn munudau, beth bynnag am y ffenestr neu’r cysgod. Peidiwch byth â gadael ci mewn car.",
+     "card": "l10-c4",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2k",
+     "q": "Mae eich cath fach yn hoffi eistedd ar sil ffenestr agored i fyny’r grisiau yn yr haf. Beth ydych chi’n ei wneud?",
+     "opts": [
+      "Gosod sgrin, neu agor dim ond ffenestri na all fynd drwyddyn nhw",
+      "Ei gadael: mae cathod bob amser yn glanio’n ddiogel",
+      "Ei rhoi allan ar y balconi yn lle hynny"
+     ],
+     "a": 0,
+     "why": "Gall cathod gael eu hanafu’n ddrwg wrth gwympo. Mae sgriniau a drysau balconi ar gau yn cadw cath fach yn ddiogel.",
+     "card": "l4-c4",
+     "level": 2,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q3",
+     "q": "Ar ôl amser yn yr haul mae eich ci bach yn pantio’n drwm, yn glafoerio ac yn simsan. Beth ydych chi’n ei wneud?",
+     "opts": [
+      "Ei symud i rywle oer, ei oeri gyda dŵr oer, a ffonio eich milfeddyg nawr",
+      "Gadael iddo gysgu yn yr haul nes ei fod yn well",
+      "Aros tan yfory i weld sut mae e"
+     ],
+     "a": 0,
+     "why": "Gallai hyn fod yn drawiad gwres, sy’n argyfwng. Dechreuwch ei oeri a ffoniwch eich milfeddyg ar unwaith.",
+     "card": "l11-c2",
+     "level": 2,
+     "kitten": {
+      "q": "Ar ddiwrnod poeth mae eich cath fach yn pantio, yn glafoerio ac yn simsan. Beth ydych chi’n ei wneud?",
+      "opts": [
+       "Ei symud i rywle oer, cynnig dŵr, a ffonio eich milfeddyg nawr",
+       "Gadael iddi gysgu yn yr haul nes ei bod yn well",
+       "Aros tan yfory i weld sut mae hi"
+      ],
+      "why": "Anaml y bydd cathod yn pantio. Gallai hyn fod yn drawiad gwres, sy’n argyfwng: dechreuwch ei hoeri a ffoniwch eich milfeddyg ar unwaith.",
+      "card": "l11-c4",
+      "level": 2
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "food-perfect",
+   "title": "Pob bwyd yn gywir",
+   "rule": "Chwaraewch Diogel i’w fwyta? a didoli pob bwyd yn gywir ar yr un tro.",
+   "lesson": 6,
+   "kitten": {
+    "lesson": 6
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "daily-three",
+   "title": "Tri chwestiwn dyddiol",
+   "rule": "Atebwch gwestiwn y dydd ar dri diwrnod gwahanol yr wythnos hon. Cywir neu anghywir, mae pob ateb yn cyfrif.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fireworks-calm",
+   "title": "Pwyllog ar noson tân gwyllt",
+   "rule": "Ymdriniwch â sefyllfa’r tân gwyllt yn yr ystafell ymarfer gyda phob dewis yn un gofalus, neu atebwch y tri chwestiwn yn y prawf cyflym ar dân gwyllt yn gywir.",
+   "lesson": 8,
+   "ruleQuick": "Atebwch y tri chwestiwn yn y prawf cyflym ar dân gwyllt yn gywir.",
+   "kitten": {
+    "rule": "Atebwch y tri chwestiwn yn y prawf cyflym ar dân gwyllt yn gywir.",
+    "lesson": 9
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "advert-perfect",
+   "title": "Gweld pob arwydd rhybudd",
+   "rule": "Yn Gweld yr hysbyseb amheus, nodwch bob arwydd rhybudd a dim byd arall.",
+   "lesson": 3,
+   "kitten": {
+    "lesson": 3
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "try-three",
+   "title": "Tri pheth i roi cynnig arnyn nhw",
+   "rule": "Cael ymarfer Rhowch gynnig arni tair gwers yn hollol gywir yr wythnos hon.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

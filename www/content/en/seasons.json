@@ -1,0 +1,541 @@
+{
+ "type": "seasons",
+ "version": 1,
+ "about": "Seasons and weekly challenges (seasons flag; docs/seasons.md). items: the seasonal events, each with a short set of tip cards and a three-question quick check; a card or question with only: dog or cat is for that course alone, and kitten holds the kitten course's wording and lesson card. card and level are the adaptive learning tags (the lesson card that explains it, puppy course; kitten.card for the kitten course). challenges: the weekly challenges, in the order of features/seasons/calendar.js CHALLENGES; lesson is the lesson each one practises (0: chosen at the time). The dates and rules are in code (calendar.js). Draft: health and safety facts need a vet, behaviour needs a behaviourist.",
+ "items": [
+  {
+   "id": "fireworks",
+   "title": "Fireworks season",
+   "intro": "Fireworks are fun for people but can be frightening for animals, and the bangs often start days before the big night and carry on after it. A little planning makes the evenings much easier.",
+   "introUk": "Bonfire Night, Halloween and Diwali bring weeks of fireworks in the UK, and New Year's Eve brings more. A little planning makes the evenings much easier.",
+   "cards": [
+    {
+     "id": "fw-c1",
+     "title": "Get ready early",
+     "text": "Set up a cosy den now, somewhere quiet, with a blanket over the top and a favourite chew. Let your puppy use it every day, so it already feels safe before the bangs start.",
+     "card": "l8-c1",
+     "kitten": {
+      "title": "Get ready early",
+      "text": "Make a few hiding places now, some of them up high, such as a box on a shelf or the top of a wardrobe. Let your kitten find them, so they already feel safe before the bangs start.",
+      "card": "l9-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c2",
+     "title": "On the night",
+     "text": "Walk your puppy before dark and keep the lead on. Close the curtains and windows, put the radio or TV on, and stay home with it if you can.",
+     "card": "l10-c1",
+     "kitten": {
+      "title": "On the night",
+      "text": "Keep your kitten indoors from before dark, with a litter tray inside. Shut the windows and any cat flap, close the curtains, put the radio or TV on, and stay home with it if you can.",
+      "card": "l10-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c3",
+     "title": "Fear is not naughtiness",
+     "text": "Let your puppy hide if it wants to, and stay calm and close by. If it comes to you for comfort, comfort it: being kind does not make the fear worse. Never tell it off, and never make it face the bangs.",
+     "card": "l9-c4",
+     "kitten": {
+      "title": "Fear is not naughtiness",
+      "text": "Let your kitten hide wherever it chooses, and do not pull it out. Stay calm and nearby, and never tell it off for being frightened.",
+      "card": "l9-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c4",
+     "title": "If your pet is very frightened",
+     "text": "Talk to your vet well before the season starts. They can check for anything else going on, refer you to a qualified behaviourist and talk you through the options. Never give a pet medicine meant for people. Keep its microchip details up to date in case it runs off in a fright.",
+     "card": "l11-c4",
+     "kitten": {
+      "title": "If your pet is very frightened",
+      "text": "Talk to your vet well before the season starts. They can check for anything else going on and talk you through the options. Never give a cat medicine meant for people. Keep its microchip details up to date in case it runs off in a fright.",
+      "card": "l11-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "fw-q1",
+     "q": "Fireworks are expected tonight. What helps most?",
+     "opts": [
+      "Get ready before they start: a cosy den, curtains closed, background sound, and you at home",
+      "Take your puppy out to watch, so it gets used to them",
+      "Leave it at home on its own as usual"
+     ],
+     "a": 0,
+     "why": "Getting ready before the bangs start makes the evening much easier. Never take a puppy to watch fireworks.",
+     "card": "l8-c1",
+     "level": 1,
+     "kitten": {
+      "opts": [
+       "Get ready before they start: hiding places, curtains closed, background sound, and you at home",
+       "Let your kitten outside, so it can get away from the noise",
+       "Leave it at home on its own as usual"
+      ],
+      "why": "Getting ready before the bangs start makes the evening much easier, and a kitten is safest indoors.",
+      "card": "l9-c2",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q2",
+     "q": "Your puppy is hiding behind the sofa during the bangs. What do you do?",
+     "opts": [
+      "Let it stay there, and stay calm and close by",
+      "Pull it out so it learns the noise is nothing to fear",
+      "Tell it off for being silly"
+     ],
+     "a": 0,
+     "why": "Hiding is how it copes. Forcing it to face the noise, or telling it off, can make loud noises harder later.",
+     "card": "l9-c2",
+     "level": 2,
+     "kitten": {
+      "q": "Your kitten is hiding under the bed during the bangs. What do you do?",
+      "opts": [
+       "Let it stay there, and stay calm and nearby",
+       "Pull it out so it learns the noise is nothing to fear",
+       "Tell it off for being silly"
+      ],
+      "why": "Hiding is how a cat copes. Pulling it out, or telling it off, makes things worse.",
+      "card": "l9-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3",
+     "q": "When is the best time for your puppy's evening walk on a fireworks night?",
+     "opts": [
+      "Before it gets dark, on the lead",
+      "Just after the display starts, off the lead",
+      "Late at night, when the fireworks might have stopped"
+     ],
+     "a": 0,
+     "why": "Fireworks usually start after dark. Walk before then, and keep the lead on in case a bang makes your puppy bolt.",
+     "card": "l10-c1",
+     "level": 2,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3k",
+     "q": "On a fireworks night, where should your kitten be?",
+     "opts": [
+      "Indoors, with a litter tray inside and the windows and cat flap shut",
+      "Outside, so it can run away from the noise",
+      "In its carrier in the garden"
+     ],
+     "a": 0,
+     "why": "Indoors is safest. A frightened cat outside can run a long way, or into the road.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "christmas",
+   "title": "Christmas hazards",
+   "intro": "Christmas brings rich food, new plants and decorations, visitors and a different routine. Most of the risks are easy to avoid once you know them.",
+   "cards": [
+    {
+     "id": "xm-c1",
+     "title": "Festive food",
+     "text": "Keep chocolate, mince pies, Christmas pudding and Christmas cake out of reach: chocolate and the raisins, sultanas and currants in them can poison dogs. So can onions in stuffing and gravy, and sweets with xylitol. Cooked bones can splinter. Ask guests not to share food from their plates.",
+     "card": "l6-c1",
+     "kitten": {
+      "title": "Festive food",
+      "text": "Keep chocolate, and stuffing or gravy made with onion or garlic, away from your kitten: they can poison cats. Cooked bones can splinter. Clear plates away and ask guests not to share food from them.",
+      "card": "l6-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c2",
+     "title": "Decorations",
+     "text": "Tinsel, ribbon, baubles and wrapping can be swallowed, and chewed fairy-light cables are dangerous. Keep them high up or out of reach, and do not leave presents with food in them under the tree.",
+     "card": "l5-c1",
+     "kitten": {
+      "title": "Plants and decorations",
+      "text": "Lilies are highly toxic to cats: every part, even the pollen or the water in the vase. Check bouquets and remove any lilies. Tinsel, ribbon, string and wrapping can be dangerous if swallowed, and a curious kitten may climb the tree, so fix it firmly and keep fragile baubles high up.",
+      "card": "l4-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c3",
+     "title": "Visitors",
+     "text": "Give your puppy a quiet room to go to when the house is busy, and let it choose whether to say hello. Ask visitors not to feed it, and never leave a young child alone with it.",
+     "card": "l9-c3",
+     "kitten": {
+      "title": "Visitors",
+      "text": "Keep your kitten's quiet room ready, with food, water, a tray and a hiding place, and let it choose whether to come out. Ask visitors not to pick it up or feed it.",
+      "card": "l5-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c4",
+     "title": "Keep the routine",
+     "text": "Keep meals, walks, play and toilet trips at their usual times as far as you can. Find out how your vet's out-of-hours care works over the holidays before you need it. If your puppy eats something it should not, phone straight away.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Keep the routine",
+      "text": "Keep meals, play and a clean litter tray at their usual times as far as you can. Find out how your vet's out-of-hours care works over the holidays before you need it. If your kitten eats something it should not, phone straight away.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "xm-q1",
+     "q": "Which of these Christmas foods is dangerous for dogs?",
+     "opts": [
+      "Mince pies, Christmas pudding and Christmas cake",
+      "A bowl of fresh water",
+      "Its usual dog food"
+     ],
+     "a": 0,
+     "why": "They contain raisins, sultanas or currants, which can poison dogs, and some contain alcohol too.",
+     "card": "l6-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q1k",
+     "q": "Which of these must never be in a home with a kitten?",
+     "opts": [
+      "Lilies in a Christmas bouquet",
+      "A cardboard box",
+      "A scratching post"
+     ],
+     "a": 0,
+     "why": "Every part of a lily, even the pollen or the water in the vase, can make a cat seriously ill.",
+     "card": "l4-c4",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q2",
+     "q": "Your puppy has eaten chocolate from a present under the tree. What now?",
+     "opts": [
+      "Phone your vet straight away, even if it seems fine",
+      "Wait to see if it becomes ill",
+      "Give it salt water to make it sick"
+     ],
+     "a": 0,
+     "why": "Phone your vet straight away and say what was eaten and how much. Do not wait for signs, and never try to make your pet sick yourself.",
+     "card": "l6-c2",
+     "level": 1,
+     "kitten": {
+      "q": "Your kitten has eaten some chocolate from a plate. What now?",
+      "why": "Phone your vet straight away and say what was eaten and how much. Do not wait for signs, and never try to make your pet sick yourself.",
+      "card": "l6-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q3",
+     "q": "Visitors are coming for Christmas Day. What helps your puppy most?",
+     "opts": [
+      "A quiet room it can go to, and its usual meals and walks",
+      "Letting the guests pick it up and feed it from the table",
+      "Shutting it in the garden all day"
+     ],
+     "a": 0,
+     "why": "A quiet place to go and a familiar routine help a puppy cope with a busy house.",
+     "card": "l9-c3",
+     "level": 2,
+     "kitten": {
+      "q": "Visitors are coming for Christmas Day. What helps your kitten most?",
+      "opts": [
+       "Its quiet room, with a hiding place, and its usual meals",
+       "Letting the guests pick it up and feed it from the table",
+       "Shutting it outside all day"
+      ],
+      "why": "A quiet room and a familiar routine help a kitten cope with a busy house.",
+      "card": "l5-c1",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "summer",
+   "title": "Summer heat",
+   "intro": "Hot weather can be dangerous for pets, and heatstroke can come on quickly. Plan walks, shade and water around the heat.",
+   "cards": [
+    {
+     "id": "su-c1",
+     "title": "Heatstroke is an emergency",
+     "text": "Heavy panting, drooling, weakness, vomiting, wobbling or collapse in the heat can be heatstroke. Move your dog somewhere cool, cool it with cool (not ice-cold) water, and phone your vet straight away. Dogs with short, flat faces, overweight dogs, and very young or old dogs are more at risk.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Heatstroke is an emergency",
+      "text": "A cat that is panting, drooling, weak or wobbly in the heat needs help now. Move it somewhere cool, offer water, and phone your vet straight away.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c2",
+     "title": "Never in a hot car",
+     "text": "Cars heat up very quickly, even on a mild sunny day and with a window open. Never leave a dog in a car, not even for a few minutes.",
+     "card": "l10-c4",
+     "kitten": {
+      "title": "Never in a hot car",
+      "text": "Cars heat up very quickly, even on a mild sunny day and with a window open. On the way to the vet, never leave your kitten in the car, not even for a few minutes.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3",
+     "title": "Hot pavements",
+     "text": "Tarmac and pavements can burn paws. If the ground is too hot for the back of your hand, it is too hot for paws. Walk early in the morning or late in the evening, and on very hot days skip the walk and play brain games indoors instead.",
+     "card": "l10-c1",
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3k",
+     "title": "Windows and balconies",
+     "text": "Open windows and balconies tempt cats, and a fall can cause serious injuries. Fit screens or only open windows a kitten cannot get through, and keep balcony doors shut.",
+     "card": "l4-c4",
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c4",
+     "title": "Shade and water",
+     "text": "Make sure there is always fresh water and a shady, cool place to lie. Pets with pale or thin fur, especially on the ears and nose, can get sunburnt: ask your vet how to protect them.",
+     "card": "l6-c4",
+     "kitten": {
+      "title": "Shade and water",
+      "text": "Put fresh water in more than one place, and make sure there is a cool, shady spot to lie. Cats with white ears or noses can get sunburnt: ask your vet how to protect them.",
+      "card": "l6-c3"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "su-q1",
+     "q": "It is a hot day. When should you walk your dog?",
+     "opts": [
+      "Early in the morning or late in the evening, when it is cooler",
+      "At midday, so it gets the sunshine",
+      "Straight after its dinner"
+     ],
+     "a": 0,
+     "why": "The middle of the day is the hottest, and pavements can burn paws. Go when it is cooler, or skip the walk.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q1k",
+     "q": "It is a hot day and your kitten is indoors. What helps?",
+     "opts": [
+      "Shade, a cool spot to lie, and fresh water in more than one place",
+      "Shutting every window and curtain tight",
+      "Less water, so it uses the litter tray less"
+     ],
+     "a": 0,
+     "why": "Cool places to rest and plenty of fresh water help a cat cope with the heat.",
+     "card": "l6-c3",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2",
+     "q": "Is it all right to leave your dog in the car for five minutes on a warm day?",
+     "opts": [
+      "No: cars heat up quickly, even with a window open",
+      "Yes, with a window open",
+      "Yes, if the car is parked in the shade"
+     ],
+     "a": 0,
+     "why": "A car can become dangerously hot in minutes, whatever the window or the shade. Never leave a dog in one.",
+     "card": "l10-c4",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2k",
+     "q": "Your kitten likes sitting on an open upstairs window ledge in summer. What do you do?",
+     "opts": [
+      "Fit a screen, or only open windows it cannot get through",
+      "Leave it: cats always land safely",
+      "Put it out on the balcony instead"
+     ],
+     "a": 0,
+     "why": "Cats can be badly hurt in falls. Screens and closed balcony doors keep a kitten safe.",
+     "card": "l4-c4",
+     "level": 2,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q3",
+     "q": "After time in the sun your puppy is panting hard, drooling and wobbly. What do you do?",
+     "opts": [
+      "Move it somewhere cool, cool it with cool water, and phone your vet now",
+      "Let it sleep it off in the sun",
+      "Wait until tomorrow to see how it is"
+     ],
+     "a": 0,
+     "why": "This could be heatstroke, which is an emergency. Start cooling and phone your vet straight away.",
+     "card": "l11-c2",
+     "level": 2,
+     "kitten": {
+      "q": "On a hot day your kitten is panting, drooling and wobbly. What do you do?",
+      "opts": [
+       "Move it somewhere cool, offer water, and phone your vet now",
+       "Let it sleep it off in the sun",
+       "Wait until tomorrow to see how it is"
+      ],
+      "why": "Cats rarely pant. This could be heatstroke, which is an emergency: start cooling and phone your vet straight away.",
+      "card": "l11-c4",
+      "level": 2
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "food-perfect",
+   "title": "Every food right",
+   "rule": "Play Safe to eat? and sort every food correctly in one go.",
+   "lesson": 6,
+   "kitten": {
+    "lesson": 6
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "daily-three",
+   "title": "Three daily questions",
+   "rule": "Answer the daily question on three different days this week. Right or wrong, every answer counts.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fireworks-calm",
+   "title": "Calm on fireworks night",
+   "rule": "Handle the fireworks scenario in the practice room with every choice a careful one, or get all three fireworks quick-check questions right.",
+   "lesson": 8,
+   "ruleQuick": "Get all three fireworks quick-check questions right.",
+   "kitten": {
+    "rule": "Get all three fireworks quick-check questions right.",
+    "lesson": 9
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "advert-perfect",
+   "title": "Spot every warning sign",
+   "rule": "In Spot the dodgy advert, flag every warning sign and nothing else.",
+   "lesson": 3,
+   "kitten": {
+    "lesson": 3
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "try-three",
+   "title": "Three things to try",
+   "rule": "Get three lessons' Try it exercises all right this week.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

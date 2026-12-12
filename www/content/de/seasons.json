@@ -1,0 +1,541 @@
+{
+ "type": "seasons",
+ "version": 1,
+ "about": "Jahreszeiten und wöchentliche Aufgaben (seasons-Flag; docs/seasons.md). Deutscher Entwurf: Im deutschsprachigen Raum erscheinen nur Silvester-Feuerwerk, Weihnachten und Sommerhitze (nicht die britische Bonfire Night). Braucht Muttersprachler, Tierarzt und Verhaltensberatung.",
+ "items": [
+  {
+   "id": "fireworks",
+   "title": "Feuerwerkszeit",
+   "intro": "Feuerwerk macht Menschen Spaß, kann Tieren aber große Angst machen, und oft knallt es schon Tage vor Silvester und noch danach. Mit etwas Planung werden die Abende viel leichter.",
+   "introUk": "Bonfire Night, Halloween und Diwali bringen in Großbritannien wochenlang Feuerwerk, und Silvester bringt noch mehr. Mit etwas Planung werden die Abende viel leichter.",
+   "cards": [
+    {
+     "id": "fw-c1",
+     "title": "Früh vorbereiten",
+     "text": "Richte jetzt eine gemütliche Höhle ein, an einem ruhigen Ort, mit einer Decke darüber und einem Lieblingskauartikel. Lass deinen Welpen sie jeden Tag nutzen, damit sie sich schon sicher anfühlt, bevor es knallt.",
+     "card": "l8-c1",
+     "kitten": {
+      "title": "Früh vorbereiten",
+      "text": "Schaff jetzt ein paar Verstecke, einige davon weit oben, etwa eine Kiste auf einem Regal oder oben auf dem Schrank. Lass dein Kätzchen sie entdecken, damit sie sich schon sicher anfühlen, bevor es knallt.",
+      "card": "l9-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c2",
+     "title": "Am Abend selbst",
+     "text": "Geh mit deinem Welpen vor Einbruch der Dunkelheit Gassi und lass ihn an der Leine. Schließ Vorhänge und Fenster, schalte Radio oder Fernseher ein und bleib nach Möglichkeit bei ihm zu Hause.",
+     "card": "l10-c1",
+     "kitten": {
+      "title": "Am Abend selbst",
+      "text": "Lass dein Kätzchen schon vor Einbruch der Dunkelheit drinnen, mit einem Katzenklo im Haus. Schließ Fenster und Katzenklappe, zieh die Vorhänge zu, schalte Radio oder Fernseher ein und bleib nach Möglichkeit bei ihm zu Hause.",
+      "card": "l10-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c3",
+     "title": "Angst ist keine Ungezogenheit",
+     "text": "Lass deinen Welpen sich verstecken, wenn er will, und bleib ruhig in seiner Nähe. Kommt er zu dir, um Trost zu suchen, tröste ihn: Freundlichkeit macht die Angst nicht schlimmer. Schimpf nie mit ihm und zwing ihn nie, sich dem Knallen zu stellen.",
+     "card": "l9-c4",
+     "kitten": {
+      "title": "Angst ist keine Ungezogenheit",
+      "text": "Lass dein Kätzchen sich verstecken, wo es will, und zieh es nicht heraus. Bleib ruhig in der Nähe und schimpf nie mit ihm, weil es Angst hat.",
+      "card": "l9-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-c4",
+     "title": "Wenn dein Tier große Angst hat",
+     "text": "Sprich mit deiner Tierarztpraxis, lange bevor die Feuerwerkszeit beginnt. Sie kann prüfen, ob noch etwas anderes dahintersteckt, dich an eine qualifizierte Verhaltensberatung verweisen und die Möglichkeiten mit dir besprechen. Gib einem Tier nie Medikamente für Menschen. Halte die Daten zum Mikrochip aktuell, falls es vor Schreck wegläuft.",
+     "card": "l11-c4",
+     "kitten": {
+      "title": "Wenn dein Tier große Angst hat",
+      "text": "Sprich mit deiner Tierarztpraxis, lange bevor die Feuerwerkszeit beginnt. Sie kann prüfen, ob noch etwas anderes dahintersteckt, und die Möglichkeiten mit dir besprechen. Gib einer Katze nie Medikamente für Menschen. Halte die Daten zum Mikrochip aktuell, falls sie vor Schreck wegläuft.",
+      "card": "l11-c2"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "fw-q1",
+     "q": "Heute Abend wird Feuerwerk erwartet. Was hilft am meisten?",
+     "opts": [
+      "Vorher vorbereiten: eine gemütliche Höhle, Vorhänge zu, Hintergrundgeräusche und du zu Hause",
+      "Mit dem Welpen hinausgehen und zuschauen, damit er sich daran gewöhnt",
+      "Ihn wie immer allein zu Hause lassen"
+     ],
+     "a": 0,
+     "why": "Wer sich vorbereitet, bevor es knallt, hat einen viel leichteren Abend. Nimm einen Welpen nie mit zum Feuerwerk.",
+     "card": "l8-c1",
+     "level": 1,
+     "kitten": {
+      "opts": [
+       "Vorher vorbereiten: Verstecke, Vorhänge zu, Hintergrundgeräusche und du zu Hause",
+       "Das Kätzchen hinauslassen, damit es dem Lärm entkommen kann",
+       "Es wie immer allein zu Hause lassen"
+      ],
+      "why": "Wer sich vorbereitet, bevor es knallt, hat einen viel leichteren Abend, und drinnen ist ein Kätzchen am sichersten.",
+      "card": "l9-c2",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q2",
+     "q": "Dein Welpe versteckt sich beim Knallen hinter dem Sofa. Was tust du?",
+     "opts": [
+      "Ihn dort lassen und ruhig in der Nähe bleiben",
+      "Ihn herausziehen, damit er lernt, dass der Lärm harmlos ist",
+      "Mit ihm schimpfen, weil er sich albern anstellt"
+     ],
+     "a": 0,
+     "why": "Sich zu verstecken hilft ihm, damit klarzukommen. Ihn zum Lärm zu zwingen oder mit ihm zu schimpfen, kann laute Geräusche später schwerer machen.",
+     "card": "l9-c2",
+     "level": 2,
+     "kitten": {
+      "q": "Dein Kätzchen versteckt sich beim Knallen unter dem Bett. Was tust du?",
+      "opts": [
+       "Es dort lassen und ruhig in der Nähe bleiben",
+       "Es herausziehen, damit es lernt, dass der Lärm harmlos ist",
+       "Mit ihm schimpfen, weil es sich albern anstellt"
+      ],
+      "why": "Sich zu verstecken hilft einer Katze, damit klarzukommen. Sie herauszuziehen oder zu schimpfen, macht es schlimmer.",
+      "card": "l9-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3",
+     "q": "Wann ist an einem Feuerwerksabend die beste Zeit für die Abendrunde mit deinem Welpen?",
+     "opts": [
+      "Vor Einbruch der Dunkelheit, an der Leine",
+      "Kurz nach Beginn des Feuerwerks, ohne Leine",
+      "Spät in der Nacht, wenn das Feuerwerk vielleicht vorbei ist"
+     ],
+     "a": 0,
+     "why": "Feuerwerk beginnt meist nach Einbruch der Dunkelheit. Geh vorher, und lass die Leine dran, falls dein Welpe bei einem Knall davonläuft.",
+     "card": "l10-c1",
+     "level": 2,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-q3k",
+     "q": "Wo sollte dein Kätzchen an einem Feuerwerksabend sein?",
+     "opts": [
+      "Drinnen, mit Katzenklo im Haus, Fenster und Katzenklappe zu",
+      "Draußen, damit es vor dem Lärm weglaufen kann",
+      "In seiner Transportbox im Garten"
+     ],
+     "a": 0,
+     "why": "Drinnen ist es am sichersten. Eine verängstigte Katze draußen kann weit weglaufen oder auf die Straße geraten.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "christmas",
+   "title": "Gefahren an Weihnachten",
+   "intro": "Weihnachten bringt üppiges Essen, neue Pflanzen und Dekoration, Besuch und einen anderen Tagesablauf. Die meisten Gefahren lassen sich leicht vermeiden, wenn man sie kennt.",
+   "cards": [
+    {
+     "id": "xm-c1",
+     "title": "Festtagsessen",
+     "text": "Halte Schokolade, Stollen, Früchtebrot und Rosinengebäck außer Reichweite: Schokolade und die Rosinen, Sultaninen und Korinthen darin können Hunde vergiften. Das gilt auch für Zwiebeln in Füllung und Soße und für Süßigkeiten mit Xylit. Gekochte Knochen können splittern. Bitte deine Gäste, nichts von ihrem Teller abzugeben.",
+     "card": "l6-c1",
+     "kitten": {
+      "title": "Festtagsessen",
+      "text": "Halte Schokolade sowie Füllung oder Soße mit Zwiebeln oder Knoblauch von deinem Kätzchen fern: Sie können Katzen vergiften. Gekochte Knochen können splittern. Räum Teller weg und bitte deine Gäste, nichts davon abzugeben.",
+      "card": "l6-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c2",
+     "title": "Dekoration",
+     "text": "Lametta, Geschenkband, Christbaumkugeln und Geschenkpapier können verschluckt werden, und angekaute Kabel von Lichterketten sind gefährlich. Häng sie hoch oder außer Reichweite, und leg keine Geschenke mit Essbarem darin unter den Baum.",
+     "card": "l5-c1",
+     "kitten": {
+      "title": "Pflanzen und Dekoration",
+      "text": "Lilien sind für Katzen hochgiftig: jeder Teil, sogar der Pollen oder das Wasser in der Vase. Prüf Blumensträuße und nimm Lilien heraus. Lametta, Geschenkband, Schnur und Geschenkpapier können gefährlich sein, wenn sie verschluckt werden, und ein neugieriges Kätzchen klettert vielleicht in den Baum: Stell ihn fest auf und häng zerbrechliche Kugeln weit oben auf.",
+      "card": "l4-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c3",
+     "title": "Besuch",
+     "text": "Gib deinem Welpen ein ruhiges Zimmer, in das er gehen kann, wenn viel los ist, und lass ihn selbst entscheiden, ob er Hallo sagt. Bitte den Besuch, ihn nicht zu füttern, und lass ein kleines Kind nie allein mit ihm.",
+     "card": "l9-c3",
+     "kitten": {
+      "title": "Besuch",
+      "text": "Halte das ruhige Zimmer deines Kätzchens bereit, mit Futter, Wasser, Katzenklo und Versteck, und lass es selbst entscheiden, ob es herauskommt. Bitte den Besuch, es nicht hochzuheben oder zu füttern.",
+      "card": "l5-c1"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-c4",
+     "title": "Den Tagesablauf beibehalten",
+     "text": "Behalte Mahlzeiten, Spaziergänge, Spiel und Toilettengänge so gut es geht zu den gewohnten Zeiten bei. Finde heraus, wie der Notdienst deiner Tierarztpraxis über die Feiertage geregelt ist, bevor du ihn brauchst. Frisst dein Welpe etwas, das er nicht soll, ruf sofort an.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Den Tagesablauf beibehalten",
+      "text": "Behalte Mahlzeiten, Spiel und ein sauberes Katzenklo so gut es geht zu den gewohnten Zeiten bei. Finde heraus, wie der Notdienst deiner Tierarztpraxis über die Feiertage geregelt ist, bevor du ihn brauchst. Frisst dein Kätzchen etwas, das es nicht soll, ruf sofort an.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "xm-q1",
+     "q": "Welches dieser Weihnachtsessen ist für Hunde gefährlich?",
+     "opts": [
+      "Stollen, Früchtebrot und Rosinengebäck",
+      "Eine Schüssel frisches Wasser",
+      "Sein gewohntes Hundefutter"
+     ],
+     "a": 0,
+     "why": "Sie enthalten Rosinen, Sultaninen oder Korinthen, die Hunde vergiften können, und manche auch Alkohol.",
+     "card": "l6-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q1k",
+     "q": "Was darf nie in einem Zuhause mit Kätzchen sein?",
+     "opts": [
+      "Lilien in einem Weihnachtsstrauß",
+      "Ein Pappkarton",
+      "Ein Kratzbaum"
+     ],
+     "a": 0,
+     "why": "Jeder Teil einer Lilie, sogar der Pollen oder das Wasser in der Vase, kann eine Katze schwer krank machen.",
+     "card": "l4-c4",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q2",
+     "q": "Dein Welpe hat Schokolade aus einem Geschenk unter dem Baum gefressen. Was jetzt?",
+     "opts": [
+      "Sofort die Tierarztpraxis anrufen, auch wenn er gesund wirkt",
+      "Abwarten, ob er krank wird",
+      "Ihm Salzwasser geben, damit er erbricht"
+     ],
+     "a": 0,
+     "why": "Ruf sofort deine Tierarztpraxis an und sag, was und wie viel gefressen wurde. Warte nicht auf Anzeichen, und versuch nie selbst, dein Tier zum Erbrechen zu bringen.",
+     "card": "l6-c2",
+     "level": 1,
+     "kitten": {
+      "q": "Dein Kätzchen hat etwas Schokolade von einem Teller gefressen. Was jetzt?",
+      "why": "Ruf sofort deine Tierarztpraxis an und sag, was und wie viel gefressen wurde. Warte nicht auf Anzeichen, und versuch nie selbst, dein Tier zum Erbrechen zu bringen.",
+      "card": "l6-c4",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "xm-q3",
+     "q": "An Weihnachten kommt Besuch. Was hilft deinem Welpen am meisten?",
+     "opts": [
+      "Ein ruhiges Zimmer, in das er gehen kann, und seine gewohnten Mahlzeiten und Spaziergänge",
+      "Die Gäste ihn hochnehmen und vom Tisch füttern lassen",
+      "Ihn den ganzen Tag in den Garten sperren"
+     ],
+     "a": 0,
+     "why": "Ein ruhiger Rückzugsort und ein vertrauter Tagesablauf helfen einem Welpen, mit einem vollen Haus klarzukommen.",
+     "card": "l9-c3",
+     "level": 2,
+     "kitten": {
+      "q": "An Weihnachten kommt Besuch. Was hilft deinem Kätzchen am meisten?",
+      "opts": [
+       "Sein ruhiges Zimmer mit Versteck und seine gewohnten Mahlzeiten",
+       "Die Gäste es hochnehmen und vom Tisch füttern lassen",
+       "Es den ganzen Tag nach draußen sperren"
+      ],
+      "why": "Ein ruhiges Zimmer und ein vertrauter Tagesablauf helfen einem Kätzchen, mit einem vollen Haus klarzukommen.",
+      "card": "l5-c1",
+      "level": 1
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "summer",
+   "title": "Sommerhitze",
+   "intro": "Heißes Wetter kann für Tiere gefährlich sein, und ein Hitzschlag kann schnell kommen. Plane Spaziergänge, Schatten und Wasser rund um die Hitze.",
+   "cards": [
+    {
+     "id": "su-c1",
+     "title": "Ein Hitzschlag ist ein Notfall",
+     "text": "Starkes Hecheln, Sabbern, Schwäche, Erbrechen, Taumeln oder Zusammenbrechen in der Hitze können ein Hitzschlag sein. Bring deinen Hund an einen kühlen Ort, kühl ihn mit kühlem (nicht eiskaltem) Wasser und ruf sofort deine Tierarztpraxis an. Hunde mit kurzer, flacher Schnauze, übergewichtige sowie sehr junge oder alte Hunde sind stärker gefährdet.",
+     "card": "l11-c2",
+     "kitten": {
+      "title": "Ein Hitzschlag ist ein Notfall",
+      "text": "Eine Katze, die in der Hitze hechelt, sabbert, schwach ist oder taumelt, braucht sofort Hilfe. Bring sie an einen kühlen Ort, biete Wasser an und ruf sofort deine Tierarztpraxis an.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c2",
+     "title": "Nie im heißen Auto",
+     "text": "Autos heizen sich sehr schnell auf, schon an einem milden, sonnigen Tag und mit offenem Fenster. Lass einen Hund nie im Auto, auch nicht für ein paar Minuten.",
+     "card": "l10-c4",
+     "kitten": {
+      "title": "Nie im heißen Auto",
+      "text": "Autos heizen sich sehr schnell auf, schon an einem milden, sonnigen Tag und mit offenem Fenster. Lass dein Kätzchen auf dem Weg zur Tierarztpraxis nie im Auto, auch nicht für ein paar Minuten.",
+      "card": "l11-c4"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3",
+     "title": "Heißer Asphalt",
+     "text": "Asphalt und Gehwege können Pfoten verbrennen. Ist der Boden zu heiß für deinen Handrücken, ist er zu heiß für Pfoten. Geh früh am Morgen oder spät am Abend, und lass an sehr heißen Tagen den Spaziergang ausfallen und spiel drinnen Denkspiele.",
+     "card": "l10-c1",
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c3k",
+     "title": "Fenster und Balkone",
+     "text": "Offene Fenster und Balkone locken Katzen, und ein Sturz kann schwere Verletzungen verursachen. Bring Netze oder Gitter an oder öffne nur Fenster, durch die ein Kätzchen nicht passt, und halte Balkontüren geschlossen.",
+     "card": "l4-c4",
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-c4",
+     "title": "Schatten und Wasser",
+     "text": "Sorg dafür, dass es immer frisches Wasser und einen schattigen, kühlen Liegeplatz gibt. Tiere mit hellem oder dünnem Fell, besonders an Ohren und Nase, können Sonnenbrand bekommen: Frag deine Tierarztpraxis, wie du sie schützt.",
+     "card": "l6-c4",
+     "kitten": {
+      "title": "Schatten und Wasser",
+      "text": "Stell frisches Wasser an mehr als einem Ort hin und sorg für einen kühlen, schattigen Liegeplatz. Katzen mit weißen Ohren oder weißer Nase können Sonnenbrand bekommen: Frag deine Tierarztpraxis, wie du sie schützt.",
+      "card": "l6-c3"
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "su-q1",
+     "q": "Es ist ein heißer Tag. Wann solltest du mit deinem Hund Gassi gehen?",
+     "opts": [
+      "Früh am Morgen oder spät am Abend, wenn es kühler ist",
+      "Mittags, damit er Sonne abbekommt",
+      "Direkt nach seinem Fressen"
+     ],
+     "a": 0,
+     "why": "Mittags ist es am heißesten, und Gehwege können Pfoten verbrennen. Geh, wenn es kühler ist, oder lass den Spaziergang ausfallen.",
+     "card": "l10-c1",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q1k",
+     "q": "Es ist ein heißer Tag und dein Kätzchen ist drinnen. Was hilft?",
+     "opts": [
+      "Schatten, ein kühler Liegeplatz und frisches Wasser an mehr als einem Ort",
+      "Alle Fenster und Vorhänge fest schließen",
+      "Weniger Wasser, damit es seltener aufs Katzenklo muss"
+     ],
+     "a": 0,
+     "why": "Kühle Ruheplätze und reichlich frisches Wasser helfen einer Katze, mit der Hitze klarzukommen.",
+     "card": "l6-c3",
+     "level": 1,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2",
+     "q": "Darfst du deinen Hund an einem warmen Tag fünf Minuten im Auto lassen?",
+     "opts": [
+      "Nein: Autos heizen sich schnell auf, auch mit offenem Fenster",
+      "Ja, mit offenem Fenster",
+      "Ja, wenn das Auto im Schatten steht"
+     ],
+     "a": 0,
+     "why": "Ein Auto kann in wenigen Minuten gefährlich heiß werden, egal ob Fenster offen oder Schatten. Lass nie einen Hund darin.",
+     "card": "l10-c4",
+     "level": 1,
+     "only": "dog",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q2k",
+     "q": "Dein Kätzchen sitzt im Sommer gern auf einem offenen Fensterbrett im Obergeschoss. Was tust du?",
+     "opts": [
+      "Ein Netz anbringen oder nur Fenster öffnen, durch die es nicht passt",
+      "Es lassen: Katzen landen immer sicher",
+      "Es stattdessen auf den Balkon setzen"
+     ],
+     "a": 0,
+     "why": "Katzen können sich bei Stürzen schwer verletzen. Netze und geschlossene Balkontüren schützen ein Kätzchen.",
+     "card": "l4-c4",
+     "level": 2,
+     "only": "cat",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "su-q3",
+     "q": "Nach einer Weile in der Sonne hechelt dein Welpe stark, sabbert und taumelt. Was tust du?",
+     "opts": [
+      "Ihn an einen kühlen Ort bringen, mit kühlem Wasser kühlen und sofort die Tierarztpraxis anrufen",
+      "Ihn in der Sonne ausschlafen lassen",
+      "Bis morgen abwarten, wie es ihm geht"
+     ],
+     "a": 0,
+     "why": "Das könnte ein Hitzschlag sein, und der ist ein Notfall. Fang mit dem Kühlen an und ruf sofort deine Tierarztpraxis an.",
+     "card": "l11-c2",
+     "level": 2,
+     "kitten": {
+      "q": "An einem heißen Tag hechelt dein Kätzchen, sabbert und taumelt. Was tust du?",
+      "opts": [
+       "Es an einen kühlen Ort bringen, Wasser anbieten und sofort die Tierarztpraxis anrufen",
+       "Es in der Sonne ausschlafen lassen",
+       "Bis morgen abwarten, wie es ihm geht"
+      ],
+      "why": "Katzen hecheln selten. Das könnte ein Hitzschlag sein, und der ist ein Notfall: Fang mit dem Kühlen an und ruf sofort deine Tierarztpraxis an.",
+      "card": "l11-c4",
+      "level": 2
+     },
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "challenges": [
+  {
+   "id": "food-perfect",
+   "title": "Jedes Lebensmittel richtig",
+   "rule": "Spiel „Darf er das fressen?“ und ordne in einem Durchgang jedes Lebensmittel richtig ein.",
+   "lesson": 6,
+   "kitten": {
+    "lesson": 6
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "daily-three",
+   "title": "Drei Tagesfragen",
+   "rule": "Beantworte die Tagesfrage diese Woche an drei verschiedenen Tagen. Richtig oder falsch: Jede Antwort zählt.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fireworks-calm",
+   "title": "Ruhig an Feuerwerksabenden",
+   "rule": "Meistere die Feuerwerk-Situation im Übungsraum mit lauter umsichtigen Entscheidungen, oder beantworte alle drei Fragen im Feuerwerk-Schnellcheck richtig.",
+   "lesson": 8,
+   "ruleQuick": "Beantworte alle drei Fragen im Feuerwerk-Schnellcheck richtig.",
+   "kitten": {
+    "rule": "Beantworte alle drei Fragen im Feuerwerk-Schnellcheck richtig.",
+    "lesson": 9
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "advert-perfect",
+   "title": "Jedes Warnzeichen finden",
+   "rule": "Markiere in „Finde die unseriöse Anzeige“ jedes Warnzeichen und sonst nichts.",
+   "lesson": 3,
+   "kitten": {
+    "lesson": 3
+   },
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "try-three",
+   "title": "Dreimal ausprobieren",
+   "rule": "Löse diese Woche bei drei Lektionen die Übung „Probier’s aus“ ganz richtig.",
+   "lesson": 0,
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}
