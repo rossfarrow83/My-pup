@@ -143,6 +143,10 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     const afterFiles = LATER_LINES.filter((l) => l.after).map((l) => l.file);
     const early = LATER_LINES.filter((l) => !l.after).flatMap((l) => [...tree(l.file)].filter((f) => afterFiles.includes(f)).map((f) => l.file + ' -> ' + f));
     check(!early.length, 'no module loaded before the first screen imports one marked { after: true }', early);
+    /* A module that always loads must not import a flag-gated one, or it is fetched with its flag off (the prep circles'
+       shared state is in features/circles-state.js, the kitten drawings reach cats/species.js through catArt). */
+    const upFrontGated = [...UP_FRONT].filter(GATED);
+    check(!upFrontGated.length && !UP_FRONT.has('js/app/features/circles.js') && !UP_FRONT.has('js/app/features/cats/drawing.js'), 'no module loaded up front imports a flag-gated one (prep circles and the kitten drawings included)', upFrontGated);
   }
 
   /* ---------- 2. Content items: id and review status ---------- */

@@ -1,6 +1,8 @@
 /* The kitten, drawn in the same flat style as the puppy (features/puppy/drawing.js): a face for lessons, the
    test and the games, and a whole body for the room, the road and the share card. Behind the cats flag, and only
    when the person chose a kitten: species.js then hands these to the puppy drawing through setAltDrawing().
+   main.js loads it with later(on("cats"), ...), before the first screen (the first run's species choice draws a kitten);
+   it puts its drawings in species.js's catArt (end of this file), as species.js always loads and cannot import it.
 
    Face moods: the puppy's (happy, needy, asleep, away, lick, yawn, whale, stiff, hyper, growl) drawn the way a
    kitten shows them, plus cat signals (slowblink, earsflat, hiss, dilated, content, sideways).
@@ -8,6 +10,7 @@
    pounce, puffed, hide, groom, scratch, loaf, lash, eat). */
 import { t } from "../../core/i18n.js";
 import { esc } from "../../core/ui.js";
+import { catArt } from "./species.js";
 
 /* Coat patterns come from the kitten looks (content/en/cat-kitten.json); a drawing passed only a coat colour finds
    its pattern there. */
@@ -118,3 +121,4 @@ export const CAT_ICONS = {
   bed: `<svg viewBox="0 0 40 32" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8C5E9E"/><ellipse cx="20" cy="19" rx="11" ry="4.5" fill="#E7DAEE"/></svg>`,
   window: `<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="8" y="2" width="24" height="28" rx="2" fill="#8C6A4A"/><rect x="11" y="5" width="18" height="22" fill="#CFE3F2"/><path d="M20 5 V27 M11 16 H29" stroke="#8C6A4A" stroke-width="1.6"/></svg>`
 };
+Object.assign(catArt, { KLOOKS, CAT_ICONS, kittenFace, kittenBody, kittenBed });

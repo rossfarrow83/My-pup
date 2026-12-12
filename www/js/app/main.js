@@ -44,7 +44,7 @@ import * as util from "./core/util.js"; M.util = util;
 import * as account from "./features/account.js"; M.account = account;
 import * as badges from "./features/badges.js"; M.badges = badges;
 import * as certificate from "./features/certificate.js"; M.certificate = certificate;
-import * as circles from "./features/circles.js"; M.circles = circles;
+import * as circlesState from "./features/circles-state.js"; M.circlesState = circlesState;
 import * as daily from "./features/daily.js"; M.daily = daily;
 import * as gamesAdvert from "./features/games/advert.js"; M.gamesAdvert = gamesAdvert;
 import * as gamesFood from "./features/games/food.js"; M.gamesFood = gamesFood;
@@ -114,7 +114,8 @@ later(langsOn, "langs", () => import("./features/langs/index.js"));
 
 /* cats */
 import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;
-import * as catsDrawing from "./features/cats/drawing.js"; M.catsDrawing = catsDrawing;
+/* the kitten's drawings: with the cats flag, before the first screen (the first run's species choice shows a kitten) */
+later(on("cats"), "catsDrawing", () => import("./features/cats/drawing.js"));
 /* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides) */
 later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"));
 later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"));
@@ -130,6 +131,8 @@ later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"),
 later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"), { after: true });
 
 /* moderation and admin */
+/* puppy prep circles (meetups flag): the card in Near you; the always-loaded modules share circles-state.js with it */
+later(on("meetups"), "circles", () => import("./features/circles.js"), { after: true });
 /* meet-ups, second version (docs/meetups.md): waitlists, the organiser step, venue safety, check-ins, notices */
 later(on("meetups"), "meetupsRules", () => import("./features/meetups/rules.js"), { after: true });
 later(on("meetups"), "meetups", () => import("./features/meetups/index.js"), { after: true });

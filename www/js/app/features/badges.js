@@ -6,7 +6,7 @@ import { S } from "../core/state.js";
 import { esc, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
 import { certReady } from "./certificate.js";
-import { meetupsOn } from "./circles.js";
+import { meetupsOn } from "./circles-state.js";
 import { TR_REPS } from "./games/sit.js";
 import { stopsDone } from "./road.js";
 import { skillLevel } from "./skills.js";

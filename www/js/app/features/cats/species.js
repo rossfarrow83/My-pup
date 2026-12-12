@@ -22,10 +22,13 @@ import { dogBody, setAltDrawing } from "../puppy/drawing.js";
 import { ICONS } from "../puppy/room.js";
 import { isLive } from "../trial/quick.js";
 import { liveCancel } from "../trial/reminders.js";
-import { CAT_ICONS, KLOOKS, kittenBed, kittenBody, kittenFace } from "./drawing.js";
 registerMeCard("species-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const catsOn = flag("cats");
+/* The kitten's drawings (cats/drawing.js: KLOOKS, CAT_ICONS, kittenFace, kittenBody, kittenBed). main.js loads it with
+   the cats flag only, before the first screen, and it puts itself here, so this module, which always loads, does not
+   fetch it with the flag off. Everything below that draws a kitten runs with the flag on only. */
+export const catArt = {};
 function savedSpecies() {
   try { const d = JSON.parse(localStorage.getItem("trialrun.v1") || "null"); return d && d.species === "cat" ? "cat" : "dog"; } catch (e) { return "dog"; }
 }
@@ -39,8 +42,8 @@ export const CAT_FILES = { lessons: "cat-lessons", "check-questions": "cat-check
 const FROM = {}; for (const [k, v] of Object.entries(CAT_FILES)) FROM[v] = k;
 const ORIGINAL = {};
 /* The kitten drawing stands in for the puppy everywhere, with the coat pattern of its look. */
-const fit = (b) => { const lk = KLOOKS.find((l) => l.coat === b.coat) || KLOOKS[0] || {}; return Object.assign({}, b, { coat: lk.coat || b.coat, pattern: b.pattern || lk.pattern, eye: b.eye || lk.eye }); };
-const KITTEN = { face: (b, m) => kittenFace(fit(b), m), body: (b, p) => kittenBody(fit(b), p), bed: kittenBed };
+const fit = (b) => { const lk = catArt.KLOOKS.find((l) => l.coat === b.coat) || catArt.KLOOKS[0] || {}; return Object.assign({}, b, { coat: lk.coat || b.coat, pattern: b.pattern || lk.pattern, eye: b.eye || lk.eye }); };
+const KITTEN = { face: (b, m) => catArt.kittenFace(fit(b), m), body: (b, p) => catArt.kittenBody(fit(b), p), bed: () => catArt.kittenBed() };
 let worded = false;
 
 /* Wording with a kitten: an explicit kitten version where there is one, else puppy words become kitten words. */
@@ -62,7 +65,7 @@ if (catsOn) {
   addStrings("cats");
   if (catMode) {
     for (const f of Object.values(CAT_FILES)) onContent(f, () => {});
-    onContent("cat-kitten", (c) => { KLOOKS.push(...c.looks.map(plain)); });
+    onContent("cat-kitten", (c) => { catArt.KLOOKS.push(...c.looks.map(plain)); });
     addContentFilter((name, data) => {
       if (!worded) { worded = true; catWording(); }
       const x = FROM[name];
@@ -73,7 +76,7 @@ if (catsOn) {
     onBoot(() => { for (const x of Object.keys(ORIGINAL)) CONTENT[x] = ORIGINAL[x]; }, 0);
     setAltDrawing(KITTEN);
     /* The first run's room: a litter tray instead of the garden door. */
-    onBoot(() => { ICONS.toilet = CAT_ICONS.litter; ICONS.feed = CAT_ICONS.food; ICONS.nap = CAT_ICONS.bed; });
+    onBoot(() => { const I = catArt.CAT_ICONS; ICONS.toilet = I.litter; ICONS.feed = I.food; ICONS.nap = I.bed; });
   }
 }
 
@@ -124,7 +127,7 @@ onBeforeRender(() => {
 /* ---------- Choosing: first run and Me ---------- */
 const realDog = (fn) => { setAltDrawing(null); try { return fn(); } finally { if (catMode) setAltDrawing(KITTEN); } };
 const pupPic = () => realDog(() => dogBody(Object.assign({}, BREEDS[0] || { coat: "#E3C078", ear: "drop" }, { label: t("cats.species.a_puppy") }), "sit"));
-const kitPic = () => kittenBody(Object.assign({}, KLOOKS[0] || { coat: "#9C7B5B", pattern: "tabby", eye: "#7FA83A" }, { label: t("cats.species.a_kitten") }), "tailup");
+const kitPic = () => catArt.kittenBody(Object.assign({}, catArt.KLOOKS[0] || { coat: "#9C7B5B", pattern: "tabby", eye: "#7FA83A" }, { label: t("cats.species.a_kitten") }), "tailup");
 export function vSpecies() {
   const sp = S.speciesSet ? speciesNow() : "";
   return `<div class="intro-wrap"><h1>${t("cats.species.getting_a_puppy_or_a_kitten")}</h1><p class="lede">${t("cats.species.choose_which_course")}</p>

@@ -263,7 +263,7 @@ const ADMIN_STUB = `(function () {
   await p.waitForSelector('#local-choose');
   await p.waitForTimeout(400);
   check(await p.locator('#circles').count() === 0, 'flag off: no prep circles card in Near you');
-  check(!sent.some((u) => /features\/meetups\/|strings-meetups|css\/meetups/.test(u) && !/\.css$/.test(u)), 'flag off: the meet-ups module and wording are not fetched', sent.filter((u) => /meetups/.test(u)));
+  check(!sent.some((u) => /features\/meetups\/|features\/circles\.js|strings-meetups|css\/meetups/.test(u) && !/\.css$/.test(u)), 'flag off: the meet-ups and prep circles modules and wording are not fetched', sent.filter((u) => /meetups/.test(u)));
   check(await p.evaluate(() => window.__cloudLog.length === 0), 'flag off: the accounts service is not asked about meet-ups');
   await p.context().close();
 
@@ -271,7 +271,7 @@ const ADMIN_STUB = `(function () {
   sent = [];
   p = await mk();
   await ready(p);
-  check(sent.some((u) => /features\/meetups\/index\.js/.test(u)) && sent.some((u) => /en\/strings-meetups\.json/.test(u)), 'flag on: the module and its wording load');
+  check(sent.some((u) => /features\/meetups\/index\.js/.test(u)) && sent.some((u) => /features\/circles\.js/.test(u)) && sent.some((u) => /en\/strings-meetups\.json/.test(u)), 'flag on: the modules (prep circles, meet-ups) and the wording load');
   // Notices
   const notes = await p.textContent('#mu-notices');
   check(/Library chat/.test(notes) && /cancelled by the organiser/.test(notes) && /Their note: Sorry, the library is closed that day/.test(notes), 'a notice: cancelled by the organiser, with their note', notes);

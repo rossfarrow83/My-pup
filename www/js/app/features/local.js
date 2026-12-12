@@ -6,7 +6,7 @@ import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
-import { circlesHtml, comm, val } from "./circles.js";
+import { circlesCard, comm } from "./circles-state.js";
 import { jur } from "./places.js";
 registerMeCard("me-local", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
@@ -33,6 +33,7 @@ export const CONTACT_RX = [
   /(straße|strasse|gasse|allee|weg)\s*[0-9]{1,4}\b/i, /\b(flat|apartment|apt|unit)\s*[0-9]/i, /\b[a-z]{1,2}[0-9][a-z0-9]?\s*[0-9][abd-hjlnp-uw-z]{2}\b/i,
   /\bmy\s+(house|home|flat|place|garden|address)\b/i
 ];
+export const val = (id) => (($("#" + id) || {}).value || "").trim();
 export const hasContact = (t) => CONTACT_RX.some((rx) => rx.test(String(t || "")));
 export let CONTACT_MSG = "";
 whenStrings(() => { CONTACT_MSG = t("local.please_take_out_phone_numbers"); });
@@ -94,7 +95,7 @@ export function vLocal() {
   const J = jur();
   return `<button class="btn ghost" data-go="${localFrom}" style="align-self:flex-start">${t("local.back")}</button>
     <div><h1>${t("local.local_help")}</h1><p class="lede">${t("local.find_trustworthy_help_near_you")}</p></div>
-    ${localAreaHtml(J)}${localFindHtml(J)}${localChooseHtml()}${circlesHtml()}${partnersHtml()}
+    ${localAreaHtml(J)}${localFindHtml(J)}${localChooseHtml()}${circlesCard()}${partnersHtml()}
     <p class="note">${t("local.we_do_not_run_or")}</p>`;
 }
 export function localAreaHtml(J) {

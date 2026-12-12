@@ -1,6 +1,7 @@
-/* Puppy prep circles (meet-ups). Only with the meetups flag on (www/config.js); finding and joining also need accounts. */
+/* Puppy prep circles (meet-ups). Only with the meetups flag on (www/config.js); finding and joining also need accounts.
+   main.js loads it with later(on("meetups"), ..., { after: true }); what the modules that always load share with it
+   (the flag, comm, the card's slot in Near you) is in circles-state.js. */
 import { onContent } from "../core/content.js";
-import { flag } from "../core/flags.js";
 import { formatDateTime, t } from "../core/i18n.js";
 import { onAfterRender, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -8,7 +9,9 @@ import { S, save } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { cloudOn } from "./account.js";
-import { CONTACT_MSG, areaKey, hasContact } from "./local.js";
+import { circlesSlot, comm, meetupsOn } from "./circles-state.js";
+import { CONTACT_MSG, areaKey, hasContact, val } from "./local.js";
+export { comm, meetupsOn, val };
 
 /* Puppy prep circles. The guidance always shows; finding and joining meet-ups needs accounts (TRCloud.enabled). */
 export const CONDUCT_VERSION = "2026-12";
@@ -20,10 +23,6 @@ onContent("local", (c) => {
   for (const x of c.formats) FORMATS[x.id] = x.label;
   REASONS.push(...c.reasons.map((x) => [x.id, x.label]));
 });
-/* The meetups flag: off, the whole prep circles card (and its badge) is left out, so store builds can ship with accounts on
-   and meet-ups off (docs/moderation-policy.md). On, everything is exactly as before the flag existed. */
-export const meetupsOn = () => flag("meetups") === true;
-export let comm = { profile: undefined, list: null, listArea: "", loading: false, busy: false, msg: "", create: false, report: null };
 /* Meet-ups, second version (features/meetups/index.js, loaded only with the meetups flag; docs/meetups.md) fills these
    in: top (notices, my meet-ups), gate (the organiser step instead of the form), form (venue type, town), item and acts
    (one meet-up), createCheck, created, do (its own buttons), wire and loaded. Without it, everything is as before. */
@@ -110,7 +109,6 @@ export function loadMeetups() {
     if (S.view === "local") { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; }
   });
 }
-export const val = (id) => (($("#" + id) || {}).value || "").trim();
 export async function commDo(kind, id, att) {
   if (!cloudOn() || comm.busy) return;
   const say = (m) => { comm.msg = m; const el = $("#comm-msg"); if (el) el.textContent = m; };
@@ -167,6 +165,7 @@ export async function commDo(kind, id, att) {
   if (reload) { comm.listArea = ""; await loadMeetups(); }
   keep();
 }
+circlesSlot.html = circlesHtml;
 registerClick((d) => d.mt, (d, b, e) => {
   return commDo(d.mt, d.id, d.att);
 }, 10);

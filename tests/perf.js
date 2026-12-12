@@ -10,7 +10,7 @@
                 the Road (features/simui/load.js); also the longest main-thread task after the Road, for the report
    and fails if the median of RUNS loads is over BUDGET. It also checks that no flag-gated module (payments, partner
    portal, review tools, kitten course, live households, insurer, emails, store readiness, backers, pilot, usage
-   statistics) is fetched with its flag off, and no simulation module before the Road is interactive.
+   statistics, prep circles) is fetched with its flag off, and no simulation module before the Road is interactive.
    Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
    marks { after: true } is fetched before the Road is interactive.
@@ -35,6 +35,8 @@ const RUNS = +process.env.PERF_RUNS || 3;
        lazy-files hints        and core/lazy-files.js); everything in by 6.6 s
      + headroom              fcp 1.6 s, Road interactive  4.7 s,  646 KB (253 KB gzipped) in  80 files (from 706 KB in 82:
                                core/lazy-files.js compact, the QR code scripts fetched only for a certificate's check code)
+     + circles, kitten art   fcp 1.6 s, Road interactive  4.7 s,  618 KB (244 KB gzipped) in  79 files (from 647 KB in 80:
+       behind their flags      features/circles.js after the Road with the meetups flag only, cats/drawing.js with cats only)
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 370 KB on the wire
    (HTML; 23 stylesheets, 6 classic scripts and a font, 100 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
@@ -69,7 +71,7 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
 /* Modules that must not load with their flag off (www/config.js ships them all off). */
 /* The simulation (sim2, on as shipped) loads after the Road (features/simui/load.js), all but these three. */
 const SIM = /^js\/app\/features\/(sim|simui)\/(?!(load|skills|migrate|evidence-ids)\.js$)/;
-const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers)\.js$|^js\/app\/features\/cats\/(?!species|drawing)/;
+const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers|circles)\.js$|^js\/app\/features\/cats\/(?!species)/;
 
 (async () => {
   const server = await startServer({ port: PORT }), URL = server.url;

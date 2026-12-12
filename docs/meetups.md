@@ -32,7 +32,7 @@ told in the app when something changes. Moderators have their own queue in the a
 | Your meet-ups | `my_meetups()` |
 | Moderation | `admin_meetup_queue()`, `admin_meetup_decision()`, `admin_sanction_user()` (0005), moderator alerts (0010) |
 | Privacy | retention item `meetups_past`, `purge_old_meetups()`, `user_data_export` and `delete_user_data` (section `meetup_activity`) |
-| App | `features/meetups/index.js`, `features/meetups/rules.js`, `circles.js` hooks, `js/cloud.js`, `strings-meetups.json` (en, de, cy) |
+| App | `features/meetups/index.js`, `features/meetups/rules.js`, `circles.js` hooks (all three loaded only with the flag, after the first screen; `circles-state.js`, always loaded, holds the flag check and state that Near you, accounts and badges share with them), `js/cloud.js`, `strings-meetups.json` (en, de, cy) |
 | Admin | `www/js/admin/meetups.js` (Meet-ups tab) |
 | Tests | `supabase/tests/meetups2_check.sql`, `tests/meetups.js`, `tests/cloud.test.js` |
 

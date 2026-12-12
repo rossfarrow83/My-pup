@@ -5,7 +5,7 @@ import { render } from "../core/router.js";
 import { KEY, S, migrate, save, setS } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
 import { track } from "../core/util.js";
-import { comm } from "./circles.js";
+import { comm } from "./circles-state.js";
 import { markCert } from "./test/marking.js";
 registerMeCard("acct", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
