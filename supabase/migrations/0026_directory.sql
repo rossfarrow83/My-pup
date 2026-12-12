@@ -233,7 +233,8 @@ $$;
 --   boarding                licence_council, licence_number, licence_expiry (YYYY-MM-DD, not past), insurer
 --   rescue                  charity_number, regulator (optional: "ccew", "oscr", "ccni", "other")
 -- declarations: accurate, not_breeder, terms, notice (all true); methods (true) for trainers, behaviourists, walkers
--- and boarding.
+-- and boarding; insurance (true: they hold public liability insurance and will show the certificate) for every type but
+-- vets and rescues.
 -- Returns the reference. Errors: invalid_input, invalid_email, no_breeders, already_applied, too_many_requests.
 -- Rate limits: 3 a day for one contact email, 40 an hour in all. Cloudflare Turnstile: with config.js
 -- directoryApplyUrl and turnstileSiteKey the page posts to the email Worker's /forms/directory, which checks the token
@@ -286,7 +287,8 @@ begin
   -- Declarations: always the same four; the reward-based methods promise for the types that handle animals' training.
   if (dc ->> 'accurate') is distinct from 'true' or (dc ->> 'not_breeder') is distinct from 'true' or (dc ->> 'terms') is distinct from 'true'
      or (dc ->> 'notice') is distinct from 'true'
-     or (t in ('trainer', 'behaviourist', 'walker', 'boarding') and (dc ->> 'methods') is distinct from 'true') then
+     or (t in ('trainer', 'behaviourist', 'walker', 'boarding') and (dc ->> 'methods') is distinct from 'true')
+     or (t in ('trainer', 'behaviourist', 'groomer', 'walker', 'boarding') and (dc ->> 'insurance') is distinct from 'true') then
     raise exception 'invalid_input';
   end if;
   -- Evidence for the verification standard of the type. Only the fields of the type are kept.
@@ -347,7 +349,8 @@ begin
       values (t, nm, ds, nullif(btrim(coalesce(p ->> 'website', '')), ''), nullif(btrim(coalesce(p ->> 'public_phone', '')), ''), pe,
         btrim(p ->> 'town'), p ->> 'nation', ar, btrim(p ->> 'contact_name'), em, nullif(btrim(coalesce(p ->> 'contact_phone', '')), ''),
         e, jsonb_build_object('accurate', true, 'not_breeder', true, 'terms', true, 'notice', true,
-          'methods', case when t in ('trainer', 'behaviourist', 'walker', 'boarding') then true end, 'at', now()),
+          'methods', case when t in ('trainer', 'behaviourist', 'walker', 'boarding') then true end,
+          'insurance', case when t in ('trainer', 'behaviourist', 'groomer', 'walker', 'boarding') then true end, 'at', now()),
         p ->> 'consent_wording', p ->> 'terms_version')
       returning directory_applications.id, directory_applications.reference into new_id, ref;
   exception when check_violation or string_data_right_truncation or invalid_datetime_format or datetime_field_overflow then

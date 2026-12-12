@@ -59,7 +59,7 @@ create function test.app(t text, extra jsonb default '{}'::jsonb) returns jsonb 
       when 'walker' then jsonb_build_object('licence_needed', false, 'insurer', 'Example Insurance (test)')
       when 'boarding' then jsonb_build_object('licence_council', 'Example Council (test)', 'licence_number', 'TEST-LIC-1', 'licence_expiry', to_char(current_date + 200, 'YYYY-MM-DD'), 'insurer', 'Example Insurance (test)')
       else jsonb_build_object('charity_number', 'TEST000', 'regulator', 'oscr') end,
-    'declarations', jsonb_build_object('accurate', true, 'not_breeder', true, 'terms', true, 'notice', true, 'methods', true),
+    'declarations', jsonb_build_object('accurate', true, 'not_breeder', true, 'terms', true, 'notice', true, 'methods', true, 'insurance', true),
     'consent_wording', 'Test consent wording: we keep these details to check and list the business.', 'terms_version', 'draft-test') || extra $$;
 create function test.ids(j jsonb) returns text[] language sql as $$ select coalesce(array_agg(e ->> 'ref' order by o), '{}') from jsonb_array_elements(j) with ordinality as x(e, o) $$;
 create function test.id_of(ref text) returns uuid language sql security definer as $$ select id from public.directory_applications where reference = ref $$;
@@ -101,8 +101,10 @@ select test.expect_error($$ select public.directory_apply(test.app('vet', '{"web
 select test.expect_error($$ select public.directory_apply(test.app('vet', '{"business_name": "Example <b>Vets</b>"}')) $$, 'invalid_input', 'no markup in names');
 select test.expect_error($$ select public.directory_apply(test.app('vet', '{"evidence": {"rcvs_kind": "practice"}}')) $$, 'invalid_input', 'a vet needs an RCVS number');
 select test.expect_error($$ select public.directory_apply(test.app('trainer', '{"evidence": {"membership_number": "TEST-1", "insurer": "Example (test)"}}')) $$, 'invalid_input', 'a trainer needs a membership body');
-select test.expect_error($$ select public.directory_apply(test.app('trainer', '{"declarations": {"accurate": true, "not_breeder": true, "terms": true, "notice": true}}')) $$,
+select test.expect_error($$ select public.directory_apply(test.app('trainer', '{"declarations": {"accurate": true, "not_breeder": true, "terms": true, "notice": true, "insurance": true}}')) $$,
   'invalid_input', 'trainers must sign the reward-based methods promise');
+select test.expect_error($$ select public.directory_apply(test.app('groomer', '{"declarations": {"accurate": true, "not_breeder": true, "terms": true, "notice": true}}')) $$,
+  'invalid_input', 'a groomer must confirm their insurance');
 select test.expect_error($$ select public.directory_apply(test.app('vet', '{"declarations": {"accurate": true, "not_breeder": true, "terms": true}}')) $$,
   'invalid_input', 'the data-use notice must be acknowledged');
 select test.expect_error($$ select public.directory_apply(test.app('groomer', '{"evidence": {"licence_needed": true, "insurer": "Example (test)"}}')) $$,
