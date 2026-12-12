@@ -45,7 +45,8 @@ export function endActivity(sim, why) {
       if (s.player.room === "garden") s.player.room = "kitchen";
     }
   } else if (a.kind === "walk" || a.kind === "outing" || a.kind === "vet") {
-    s.room = "kitchen"; s.player.room = "kitchen";
+    /* home again: the kitchen, or the room a species' rules name (the kitten's safe room) */
+    s.room = sim.D.rules && sim.D.rules.homeRoom ? sim.D.rules.homeRoom(sim) : "kitchen"; s.player.room = s.room;
     logEvent(s, a.kind + "Home", { why });
   }
   sim.rt.recontext = true;

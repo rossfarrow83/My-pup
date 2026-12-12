@@ -42,3 +42,36 @@
 }
 /* Near the right wall, the kitten's speech bubble opens to the left so it stays in the room. */
 .dog.cat.right .bubble { left: auto; right: 40%; transform: none; }
+
+/* The realistic kitten trial (kitSim flag, features/kitsim/view.js): the room as words and fixtures with the kitten drawn
+   in it, the commands as a grid of buttons, the routine as radio groups. Only colours from the theme, so light and dark
+   both work; one column at 320 px. */
+.ks .scene.ks-scene { height: auto; min-height: 150px; padding: 10px; overflow: visible; }
+.ks-room { display: flex; flex-direction: column; gap: 6px; }
+.ks-roomname { margin: 0; font-size: 14px; }
+.ks-fix { display: flex; flex-wrap: wrap; gap: 6px; }
+.ks-fx { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 2px 8px 2px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.ks-fx svg { width: 24px; height: 20px; flex: none; }
+.ks-fx.warn { border-color: var(--red); background: var(--red-soft); }
+.ks .dog.ks-kitten { position: static; transform: none; max-width: 46%; margin: 4px auto 0; cursor: default; }
+.ks .dog.ks-kitten svg { display: block; width: 100%; height: auto; }
+.ks-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ks-acts .btn { margin: 0; min-height: 44px; font-size: 15px; }
+.ks-acts .btn.ks-vet { grid-column: 1 / -1; }
+.ks-signals, .ks-list { margin: 6px 0; padding-left: 20px; }
+.ks-meters { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 14px; }
+.ks-meters li { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); }
+.ks-meters li.low b { color: var(--red); }
+.ks-ev { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.ks-ev li { padding: 4px 8px; border-left: 4px solid var(--line); color: var(--muted); }
+.ks-ev li.got { border-left-color: var(--green); background: var(--green-soft); color: var(--ink); }
+.ks-group { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
+.ks-group legend { font-weight: 700; padding: 0 4px; }
+.ks-radio { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 6px 0; }
+.ks-radio input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.ks table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ks td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ks td.n { text-align: right; white-space: nowrap; }
+@media (max-width: 360px) {
+  .ks-acts, .ks-meters { grid-template-columns: minmax(0, 1fr); }
+}

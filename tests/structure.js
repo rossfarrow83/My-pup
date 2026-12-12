@@ -27,6 +27,7 @@ const LATER = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^
 const LATER_DEPS = ['js/app/features/review-plan.js', 'js/app/features/cats/share.js'];   // imported only by flag-gated modules
 LATER_DEPS.push(...['rig', 'states', 'style', 'looks', 'art', 'art/standin'].map((f) => 'js/app/features/pupanim/' + f + '.js'));   // the animated puppy rig (animatedPuppy flag)
 LATER_DEPS.push(...['record', 'view', 'style'].map((f) => 'js/app/features/replay/' + f + '.js'));   // replay and coaching (replay flag)
+LATER_DEPS.push(...['all', 'data', 'data.generated', 'rules', 'evidence', 'index', 'store', 'view'].map((f) => 'js/app/features/kitsim/' + f + '.js'));   // the realistic kitten trial (kitSim flag, kitten course)
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {

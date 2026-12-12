@@ -50,10 +50,15 @@ function gamesHtml() {
     ${row(t("cats.room.g_safe"), t("cats.room.g_safe_d"), 'data-lesson="snack"', S.snack.done ? t("cats.room.best_plain", { n: S.snack.best }) : "")}
     ${row(t("cats.room.g_ad"), t("cats.room.g_ad_d"), 'data-lesson="ad"', S.ad.done ? t("cats.room.done") : "")}</ul></div>`;
 }
+/* Another trial may take the trial's place (features/kitsim, the kitSim flag): full() for its own screens, body() for
+   its set-up between the room and the games. Each returns "" to leave the kitten trial below as it is. */
+export const TRIAL_SLOT = { full: () => "", body: () => "" };
 export function vKitten() {
   const tt = S.cat.trial;
   if (tt.status === "running") return vCatTrial();
-  return homeHtml() + vCatTrial() + gamesHtml();
+  const full = TRIAL_SLOT.full();
+  if (full) return full;
+  return homeHtml() + (TRIAL_SLOT.body() || vCatTrial()) + gamesHtml();
 }
 /* Care outside a trial: the kitten shows what each thing is for. */
 const CARE = { food: "eat", water: "sit", litter: "sit", post: "scratch", wand: "pounce", box: "hide" };

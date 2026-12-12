@@ -292,7 +292,7 @@ export const KITTEN_ACTIONS = {
     if (s.world.bowlFood > 0) return no("alreadyFed", L("sim.line.foodInBowl"));
     s.world.bowlFood = 1;
     s.food.mealsToday++;
-    sim.ledger(L("k.ledgerFood"), Math.round(K(D).costs.food / sim.rt.age.meals * 100) / 100);
+    sim.ledger(L("kitsim.line.ledgerFood"), Math.round(K(D).costs.food / sim.rt.age.meals * 100) / 100);
     s.playerMinutes += D.T.playerMinutes.feed;
     return { ok: true, line: s.needs.hunger < D.N.mealTooSoonBelow ? L("sim.line.fedNotHungry") : L("sim.line.fed") };
   },
@@ -303,17 +303,17 @@ export const KITTEN_ACTIONS = {
     inc(s, "scoops");
     s.playerMinutes += sim.D.T.playerMinutes.scoop;
     sim.helpful("scoopTray");
-    return { ok: true, line: L("k.scooped") };
+    return { ok: true, line: L("kitsim.line.scooped") };
   },
   addTray(sim, a = {}) {
     const s = sim.s, k = K(sim.D), room = a.room || s.player.room;
     if (!sim.D.rooms[room] || room === "garden") return no("noRoom");
-    if (s.kit.trays.length >= k.trayMax) return no("enough", L("k.enoughTrays"));
+    if (s.kit.trays.length >= k.trayMax) return no("enough", L("kitsim.line.enoughTrays"));
     s.kit.trays.push({ room, dirt: 0, nearFood: !!a.nearFood });
-    sim.ledger(L("k.ledgerTray"), k.costs.tray);
+    sim.ledger(L("kitsim.line.ledgerTray"), k.costs.tray);
     s.playerMinutes += sim.D.T.playerMinutes.tray;
     sim.helpful("addTray");
-    return { ok: true, line: L("k.trayAdded", { room: sim.D.rooms[room].label }) };
+    return { ok: true, line: L("kitsim.line.trayAdded", { room: sim.D.rooms[room].label }) };
   },
   moveTray(sim, a = {}) {
     const s = sim.s, tr = s.kit.trays[a.tray || 0];
@@ -321,7 +321,7 @@ export const KITTEN_ACTIONS = {
     if (a.room && sim.D.rooms[a.room] && a.room !== "garden") tr.room = a.room;
     tr.nearFood = !!a.nearFood;
     sim.helpful("moveTray");
-    return { ok: true, line: tr.nearFood ? L("k.trayByFood") : L("k.trayMoved", { room: sim.D.rooms[tr.room].label }) };
+    return { ok: true, line: tr.nearFood ? L("kitsim.line.trayByFood") : L("kitsim.line.trayMoved", { room: sim.D.rooms[tr.room].label }) };
   },
   carryToTray(sim) {
     const s = sim.s, D = sim.D;
@@ -329,33 +329,33 @@ export const KITTEN_ACTIONS = {
     if (s.beh.id === "sleep") return no("asleep", L("sim.line.asleep"));
     let best = null;
     for (const tr of s.kit.trays) { const a = 1 - tr.dirt * K(D).trayDirtPenalty - (tr.nearFood ? K(D).trayNearFoodPenalty : 0); if (!best || a > best.a) best = { tr, a }; }
-    if (!best) return no("noTray", L("k.noTray"));
+    if (!best) return no("noTray", L("kitsim.line.noTray"));
     s.room = best.tr.room; s.player.room = s.room;
     s.kit.carriedToTray = s.t;
     s.beh.minUntil = s.t; sim.rt.startle = true;
     sim.helpful("carryToTray");
-    return { ok: true, line: L("k.carriedToTray") };
+    return { ok: true, line: L("kitsim.line.carriedToTray") };
   },
   placePost(sim, a = {}) {
     const s = sim.s, room = a.room || s.player.room;
     if (!sim.D.rooms[room] || room === "garden") return no("noRoom");
-    if (!s.kit.posts.some((p) => p.room === room)) { s.kit.posts.push({ room }); sim.ledger(L("k.ledgerPost"), K(sim.D).costs.post); }
-    return { ok: true, line: L("k.postPlaced", { room: sim.D.rooms[room].label }) };
+    if (!s.kit.posts.some((p) => p.room === room)) { s.kit.posts.push({ room }); sim.ledger(L("kitsim.line.ledgerPost"), K(sim.D).costs.post); }
+    return { ok: true, line: L("kitsim.line.postPlaced", { room: sim.D.rooms[room].label }) };
   },
   redirectScratch(sim) {
     const s = sim.s, D = sim.D;
     if (!home(s)) return no("notHome");
     const p = s.kit.posts.find((x) => x.room === s.room) || s.kit.posts[0];
-    if (!p) return no("noPost", L("k.noPost"));
+    if (!p) return no("noPost", L("kitsim.line.noPost"));
     s.player.room = s.room;
     if (s.beh.id === "scratchFurniture") {
       s.room = p.room; s.player.room = p.room;
       startBehaviour(sim, "scratchPost");
       credit(s, "scratch|post", K(D).redirectScratchGain * learningFactor(s, D));
       inc(s, "redirects");
-      return { ok: true, line: L("k.redirectScratch") };
+      return { ok: true, line: L("kitsim.line.redirectScratch") };
     }
-    return { ok: true, line: L("k.postShown") };
+    return { ok: true, line: L("kitsim.line.postShown") };
   },
   play(sim, a = {}) {
     const s = sim.s, kind = a.kind === "hands" ? "hands" : a.kind === "ball" ? "ball" : "wand";
@@ -364,14 +364,14 @@ export const KITTEN_ACTIONS = {
     if (s.beh.id === "sleep") return no("asleep", L("sim.line.asleep"));
     s.player.room = s.room;
     sim.startActivity({ kind: "play", minutes: a.minutes || sim.D.T.actionDefaults.playMinutes, toy: kind });
-    return { ok: true, line: kind === "hands" ? L("k.playHands") : L("k.playWand") };
+    return { ok: true, line: kind === "hands" ? L("kitsim.line.playHands") : L("kitsim.line.playWand") };
   },
   redirect(sim) {
     const s = sim.s;
     if (!home(s)) return no("notHome");
     s.beh.audience = true; s.beh.minUntil = s.t;
     if (!s.activity && s.beh.id !== "sleep") { s.player.room = s.room; sim.startActivity({ kind: "play", minutes: 3, toy: "wand" }); }
-    return { ok: true, line: L("k.redirect") };
+    return { ok: true, line: L("kitsim.line.redirect") };
   },
   giveSpace(sim) {
     const s = sim.s;
@@ -380,7 +380,7 @@ export const KITTEN_ACTIONS = {
     s.kit.spaceGiven = s.t;
     s.trust = clamp(s.trust + 0.1, 0, 100);
     sim.helpful("giveSpace");
-    return { ok: true, line: L("k.giveSpace") };
+    return { ok: true, line: L("kitsim.line.giveSpace") };
   },
   pullOut(sim) {
     const s = sim.s, k = K(sim.D);
@@ -390,14 +390,14 @@ export const KITTEN_ACTIONS = {
     addNeed(s, "stress", k.pullOutStress);
     s.kit.pulledOut = true; inc(s, "pullOuts");
     s.beh.minUntil = s.t;
-    return { ok: true, result: r, line: L("k.pullOut") };
+    return { ok: true, result: r, line: L("kitsim.line.pullOut") };
   },
   spray(sim) {
     const s = sim.s;
     const r = punish(sim, "spray");
     addNeed(s, "stress", K(sim.D).sprayStress);
     inc(s, "sprays");
-    return { ok: true, result: r, line: L("k.spray") };
+    return { ok: true, result: r, line: L("kitsim.line.spray") };
   },
   sitWith(sim) {
     const s = sim.s, k = K(sim.D);
@@ -406,25 +406,25 @@ export const KITTEN_ACTIONS = {
     s.kit.sitUntil = s.t + k.sitWithMinutes;
     s.playerMinutes += sim.D.T.playerMinutes.sitWith;
     sim.helpful("sitWith");
-    return { ok: true, line: L("k.sitWith") };
+    return { ok: true, line: L("kitsim.line.sitWith") };
   },
   openDoor(sim, a = {}) {
     const s = sim.s, k = K(sim.D), d = s.world.doors[a.door];
-    if (!d || a.door === "gardenDoor") return no("noDoor", L("k.staysIn"));
+    if (!d || a.door === "gardenDoor") return no("noDoor", L("kitsim.line.staysIn"));
     if (d.open) return { ok: true };
     d.open = true;
     if (a.door === "spareDoor" && s.kit.opened == null) {
       s.kit.opened = s.t;
       if (s.kit.confidence < k.openReadyAt) { addNeed(s, "stress", k.openTooSoonStress); s.kit.openedTooSoon = true; inc(s, "openedTooSoon"); sim.emergent("openedTooSoon", {}); }
     }
-    return { ok: true, line: a.door === "spareDoor" ? L("k.roomOpen") : null };
+    return { ok: true, line: a.door === "spareDoor" ? L("kitsim.line.roomOpen") : null };
   },
   closeDoor(sim, a = {}) { const d = sim.s.world.doors[a.door]; if (!d) return no("noDoor"); d.open = false; return { ok: true }; },
-  addHidey(sim, a = {}) { const s = sim.s, room = a.room || s.player.room; if (!s.kit.hideys.some((h) => h.room === room)) s.kit.hideys.push({ room }); return { ok: true, line: L("k.hideyAdded") }; },
+  addHidey(sim, a = {}) { const s = sim.s, room = a.room || s.player.room; if (!s.kit.hideys.some((h) => h.room === room)) s.kit.hideys.push({ room }); return { ok: true, line: L("kitsim.line.hideyAdded") }; },
   addPerch(sim, a = {}) {
     const s = sim.s, room = a.room || s.player.room;
-    if (!s.kit.perches.some((h) => h.room === room)) { s.kit.perches.push({ room }); sim.ledger(L("k.ledgerPerch"), K(sim.D).costs.perch); }
-    return { ok: true, line: L("k.perchAdded") };
+    if (!s.kit.perches.some((h) => h.room === room)) { s.kit.perches.push({ room }); sim.ledger(L("kitsim.line.ledgerPerch"), K(sim.D).costs.perch); }
+    return { ok: true, line: L("kitsim.line.perchAdded") };
   },
   nightRoom(sim, a = {}) { if (!sim.D.rooms[a.room]) return no("noRoom"); sim.s.kit.nightRoom = a.room; return { ok: true }; },
   addHazard(sim, a = {}) {
@@ -437,9 +437,9 @@ export const KITTEN_ACTIONS = {
     const s = sim.s, na = s.nightAwake;
     if (na && (na.reason === "zoomies" || (na.reason === "company" && s.needs.stress < sim.D.N.nightDistressWakeStress))) nightHandled(s, true);
     logEvent(s, "ignoredCry", {});
-    return { ok: true, line: na && na.reason === "zoomies" ? L("k.ignoreZoomies") : L("k.ignoreCry") };
+    return { ok: true, line: na && na.reason === "zoomies" ? L("kitsim.line.ignoreZoomies") : L("kitsim.line.ignoreCry") };
   },
-  comfort(sim, a = {}) { const r = ACTIONS.comfort(sim, a); return Object.assign(r, { line: L("k.comfort") }); },
+  comfort(sim, a = {}) { const r = ACTIONS.comfort(sim, a); return Object.assign(r, { line: L("kitsim.line.comfort") }); },
   leave(sim, a = {}) {
     const s = sim.s, D = sim.D;
     if (!home(s)) return no("notHome");
@@ -621,6 +621,8 @@ function view(sim) {
 export const KITTEN_RULES = {
   init, initWorld, context, onStart, run, minute, nightTick, lightsOut, lightsOn,
   toiletSpot: () => "tray",
+  /* back from the vet: to its safe room while that is shut, else to the room with its food (K2) */
+  homeRoom: (sim) => (sim.s.world.doors.spareDoor.open ? sim.s.kit.bowls || "spare" : "spare"),
   actions: KITTEN_ACTIONS, availableActions, observe,
   carerPolicy: () => kittenPolicy(), planPolicy: (plan) => kittenPolicy(plan || {}), defaultPlan: KITTEN_PLAN,
   learningSnapshot, skipStart, skipEnd, bodyLanguage, view

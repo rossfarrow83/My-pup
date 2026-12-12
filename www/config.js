@@ -96,6 +96,7 @@ window.TR_CONFIG = {
     replay: false,
     games2: false,
     directory: false,
-    rescue: false
+    rescue: false,
+    kitSim: false
   }
 };

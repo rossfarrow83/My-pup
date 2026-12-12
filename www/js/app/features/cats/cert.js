@@ -1,7 +1,7 @@
 /* The prepared buyer record for a kitten (the Pass screen). Same rules as the puppy record (the trial and all three
    parts of the test), worded for a kitten. Only with the cats flag and a kitten. */
 import { money } from "../../core/format.js";
-import { formatDate, t } from "../../core/i18n.js";
+import { formatDate, hasT, t } from "../../core/i18n.js";
 import { learnerLetter } from "../../core/mark.js";
 import { registerAction, registerView } from "../../core/registry.js";
 import { S, save } from "../../core/state.js";
@@ -26,7 +26,9 @@ export function vCatPass() {
   const allSteps = GEN_STEPS.map(([k, l]) => ["g:" + k, l]).concat((J.steps || []).map(([k, l]) => [J.id + ":" + k, l])), ticks = allSteps.filter(([k]) => S.jsteps[k]).length;
   const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
   const prof = C.done ? CAT_TYPES.map((q) => `<dt>${esc(q.q)}</dt><dd>${esc(q.opts[C.a[q.id]].text)}</dd>`).join("") : `<dt>${t("cats.cert.profile")}</dt><dd>${t("cats.cert.answer_type")}</dd>`;
-  const trialLine = done ? t("cats.cert.trial_line", { care, spent: money(spent), v1: catLive(kt) ? t("cats.cert.live_days", { n: kt.live.days }) : "" }) : t("cats.cert.not_finished");
+  /* The realistic kitten trial (features/kitsim, kitSim flag) is named as such; its wording is only there with the flag on. */
+  const sim = done && kt.kitsim && hasT("kitsim.cert_line");
+  const trialLine = sim ? t("kitsim.cert_line", { care, good: kt.kitsim.good, n: kt.kitsim.decisions, spent: money(spent) }) : done ? t("cats.cert.trial_line", { care, spent: money(spent), v1: catLive(kt) ? t("cats.cert.live_days", { n: kt.live.days }) : "" }) : t("cats.cert.not_finished");
   return `<h1 class="h2">${ready ? t("cats.cert.you_passed") : t("cats.cert.your_certificate")}</h1>
     ${ready ? "" : `<div class="card"><h3>${t("cats.cert.still_to_do")}</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">${t("cats.cert.done")}</span>` : `<button class="btn ghost" data-go="${n[2]}">${t("cats.cert.go")}</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">${t("cats.cert.name_on")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("cats.cert.your_name")}" autocomplete="name" maxlength="40"></div>
@@ -37,7 +39,7 @@ export function vCatPass() {
     ${ready ? `<button class="btn" data-act="copy">${t("cats.cert.copy")}</button><p class="small" id="copy-status" aria-live="polite"></p>` : ""}${certOnline(ready)}
     <div class="card"><h3>${t("cats.cert.before_home")}</h3><p class="small">${t("cats.cert.tick_these")}</p><div class="stack">${GEN_STEPS.map(([k, l]) => stepBtn(["g:" + k, l])).join("")}</div>${J.steps ? `<h3>${t("cats.cert.steps_in", { name: esc(J.name) })}</h3><p class="small">${esc(J.stepsNote || "")}</p><div class="stack">${J.steps.map(([k, l]) => stepBtn([J.id + ":" + k, l])).join("")}</div>` : ""}</div>`;
 }
-export const catCertMessage = () => t("cats.cert.message", { n: lessonsDone(), trial: catLive(S.cat.trial) ? t("cats.cert.msg_live", { n: S.cat.trial.live.days }) : t("cats.cert.msg_quick"), code: S.code || "" });
+export const catCertMessage = () => t("cats.cert.message", { n: lessonsDone(), trial: catLive(S.cat.trial) ? t("cats.cert.msg_live", { n: S.cat.trial.live.days }) : S.cat.trial.kitsim && hasT("kitsim.cert_msg") ? t("kitsim.cert_msg") : t("cats.cert.msg_quick"), code: S.code || "" });
 if (catMode) {
   registerView("pass", vCatPass);
   registerAction("copy", () => {

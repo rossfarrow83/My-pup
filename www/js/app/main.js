@@ -115,6 +115,8 @@ later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.
 later(() => catsSpecies.catMode, "catsGames", () => import("./features/cats/games.js"));
 later(() => catsSpecies.catMode, "catsCert", () => import("./features/cats/cert.js"));
 later(() => catsSpecies.catMode, "catsReminders", () => import("./features/cats/reminders.js"));
+/* the realistic kitten trial (kitSim flag): the simulation engine with the kitten's data, kitten course only (docs/kitten-sim.md) */
+later(() => flags.flag("kitSim") === true && catsSpecies.catMode, "kitsimLoad", () => import("./features/kitsim/load.js"));
 
 /* realtime households (sync.js always loads: the simulation uses it) */
 import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;

@@ -57,6 +57,7 @@ export const REMOTE_POLICY = {
   games2:         { off: true,  on: false },                      // draft behaviour content: a release decides, after the behaviourist review (docs/games2-review.md)
   directory:      { off: true,  on: false },                      // verified provider directory: a release decides, after the legal review (docs/directory.md)
   rescue:         { off: true,  on: false },                      // the adult rescue dog course: draft content, a release decides after the vet, behaviourist and legal review (docs/rescue-track.md)
+  kitSim:         { off: true,  on: false },                      // draft kitten content: a release decides, after the vet and behaviourist review (docs/kitten-sim.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 

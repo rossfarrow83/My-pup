@@ -419,7 +419,7 @@
   {
    "status": "draft",
    "id": "huntCycleWindowMinutes",
-   "value": 30,
+   "value": 60,
    "tag": "RT",
    "sourceIds": [
     "K5"

@@ -44,6 +44,7 @@ const DEFAULTS = {
   games2: false,         // training games, second set: recall, loose lead 2.0, settle, leave it, handling with consent, Spot the signals; draft, needs behaviourist review (docs/games2-review.md)
   directory: false,      // verified provider directory in Near you (vets, trainers, groomers, walkers, boarding, rescues checked by staff); needs accounts; draft, needs legal review (docs/directory.md)
   rescue: false,         // a third course, adopting an adult rescue dog: road, lessons, test, First week plan game, adult-dog quick trial; draft for vet, behaviourist and legal review (docs/rescue-track.md)
+  kitSim: false,         // the realistic kitten trial: the simulation engine with the kitten's data, in the kitten course; draft, needs vet and behaviourist review (docs/kitten-sim.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

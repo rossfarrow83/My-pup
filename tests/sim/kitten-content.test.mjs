@@ -80,7 +80,7 @@ test("every engine line the kitten's rules use has English wording", () => {
   const src = readFileSync(root + "www/js/app/features/kitsim/rules.js", "utf8");
   const keys = [...src.matchAll(/L\("([\w.]+)"/g)].map((m) => m[1]);
   assert.ok(keys.length > 20);
-  for (const k of keys) if (k.startsWith("k.")) assert.ok(KITSIM_WORDS[k], "kitsim.w." + k);
+  for (const k of keys) if (k.startsWith("kitsim.")) assert.ok(KITSIM_WORDS[k], k);
   for (const [k, v] of Object.entries(KITSIM_WORDS)) assert.ok(!/puppy|puppies|garden|lead\b/i.test(v) || /garden/.test(k), "kitten wording mentions a puppy: " + k + " = " + v);
 });
 

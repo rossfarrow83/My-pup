@@ -357,7 +357,7 @@
   {
    "status": "draft",
    "id": "spare",
-   "label": "the kitten's room",
+   "label": "kitten's room",
    "tag": "GA",
    "sourceIds": [],
    "outside": false,
@@ -368,7 +368,7 @@
   {
    "status": "draft",
    "id": "bedroom",
-   "label": "your bedroom",
+   "label": "bedroom",
    "tag": "GA",
    "sourceIds": [],
    "outside": false,
