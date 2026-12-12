@@ -3,7 +3,8 @@
       dark mode at 320 and 1280 px: the first run, the Road, stops, the breed matcher, the Puppy tab (quick trial,
       live trial set-up, household, events, the walk and training games, hand-over), every kind of lesson card, the
       food and advert games, review, the test parts, the certificate, Me, Local; the simulation (sim2) from set-up to
-      result; the kitten course (cats); the public pages; German and Welsh.
+      result, and the animated puppy (animatedPuppy) in the room, practice room, Me and the Puppy tab; the kitten course
+      (cats); the public pages; German and Welsh.
    2. Checks axe cannot make, scripted: the main flow by keyboard alone (first run, a stop, a lesson, the quick trial,
       the test, the certificate) with visible focus that is not hidden (2.1.1, 2.4.3, 2.4.7, 2.4.11); no keyboard
       trap (2.1.2); focus on view change and in menus; No time limit (2.2.1); reduced motion (2.3.3); reflow at
@@ -251,6 +252,17 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     });
     await step(p, 'sim-practice-room', async () => { await go(p, 'trial'); const b = p.locator('[data-sim="practice"]'); if (await b.count()) await b.first().click(); });
     await step(p, 'sim-me', () => go(p, 'me'));
+    await p.context().close();
+  }
+
+  /* ---------- 3p. The animated puppy (animatedPuppy flag): the room, the practice room, the coat choice in Me, the Puppy tab ---------- */
+  if (want('3p')) {
+    const p = await mk({ flags: { sim2: true, animatedPuppy: true }, save: Object.assign({}, SAVE, { view: 'trial' }) });
+    await step(p, 'pupanim-puppy-tab', () => p.waitForSelector('#home-dog svg.pr'));
+    await step(p, 'pupanim-sim-play', async () => { await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-pup svg.pr'); await run(p, 1500); });
+    await step(p, 'pupanim-sim-stressed', async () => { await p.click('[data-sim="pause"]'); await ev(p, () => { const m = TR.sim(); m.s.needs.stress = 90; m.rt.ladder = null; TR.refresh(true); }); await run(p, 200); });
+    await step(p, 'pupanim-practice-room', async () => { await go(p, 'trial'); const b = p.locator('[data-sim="practice"]'); if (await b.count()) { await b.first().click(); await p.waitForSelector('#pr-pup svg.pr'); await p.click('[data-pr-sig="whaleEye"]'); } });
+    await step(p, 'pupanim-me-coats', async () => { await go(p, 'me'); await p.waitForSelector('#pr-coats'); await p.click('#pr-coats [data-coat="merle"]'); });
     await p.context().close();
   }
 
