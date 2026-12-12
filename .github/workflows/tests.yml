@@ -114,6 +114,8 @@ jobs:
         run: node tests/adaptive.js
       - name: Puppy's here companion (companion flag; set-up, plan, checklist, logs, weight table, dates, reminders, .ics, vet summary, kitten, household sharing; axe)
         run: node tests/companion.js
+      - name: Animated puppy (animatedPuppy flag off and on; every pose, behaviour and signal, sizes and coats, reduced motion, pausing, outline contrast, slowed-CPU frame rate)
+        run: node tests/puppy-rig.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
