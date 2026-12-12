@@ -296,6 +296,17 @@ const SAVE = {
     const sug = p.locator('#ad-simsug');
     check(await sug.count() === 1 && /Suggested for you: (Gentle|Realistic|Real-life)/i.test(await sug.innerText()) && /you choose/.test(await sug.innerText()), 'the simulation suggests a difficulty and says it is your choice', await sug.count() ? await sug.innerText() : null);
     check(await h1s(p) === 1, 'simulation set-up: still one h1');
+    check(await p.locator('[data-sim-mode][aria-pressed="true"]').count() === 1, 'the suggestion does not choose for you: the set-up keeps its own selection');
+    /* A choice in the simulation counts as evidence, once */
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+    await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]');
+    const simNote = await p.evaluate(() => {
+      const before = TR.S.learner.simSeen.length, n0 = (TR.S.learner.cards['l8-c3'] || { n: 0 }).n;
+      const tries = [];
+      for (const type of ['tellOff', 'pushAway']) { tries.push(type); TR.doAct({ type }); if (TR.S.learner.simSeen.length > before) break; }
+      return { before, after: TR.S.learner.simSeen.length, n0, n1: (TR.S.learner.cards['l8-c3'] || { n: 0 }).n, tries };
+    });
+    check(simNote.after === simNote.before + 1 && simNote.n1 === simNote.n0 + 1, 'simulation: telling the puppy off counts as a mistake for the rewards card, once', simNote);
   }
   await p.context().close();
 
