@@ -355,7 +355,7 @@ function refreshNow(force) {
   const v = (P.v = view()), st = S.sim;
   const room = v.player.room, key = sceneKey(room, v);
   const set = (id, html) => { const n = document.getElementById(id); if (n && n.__h !== html) { n.innerHTML = html; n.__h = html; } };
-  if (key !== P.key) { P.key = key; set("sim-room", roomInner(v)); set("sim-rooms", roomsBarHtml(v)); const sc = document.getElementById("sim-scene"); if (sc) sc.dataset.room = room; }
+  if (key !== P.key) { P.key = key; set("sim-room", roomInner(v)); set("sim-rooms", roomsBarHtml(v)); const sc = document.getElementById("sim-scene"); if (sc) { sc.dataset.room = room; sc.dataset.night = v.clock.isNight ? "1" : "0"; } }
   set("sim-status", statusInner(v));
   set("sim-meters", metersInner(v));
   set("sim-noise", esc(noiseCaption(v)));

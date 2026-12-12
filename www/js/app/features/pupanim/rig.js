@@ -30,12 +30,13 @@ export function reducedNow() {
 }
 const untimed = () => S.pace === "untimed";
 
-/* The outline under every coat and light shape, and the coat pattern over every coat shape (docs/puppy-art-spec.md). */
+/* The outline under every coat and light shape (and a light halo outside it, shown only in dark rooms), and the coat
+   pattern over every coat shape (docs/puppy-art-spec.md). */
 function paint(shapes, patId) {
   const list = Array.isArray(shapes) ? shapes : [];
-  const ol = list.filter((s) => /class="pr-(coat|light)"/.test(s)).map((s) => s.replace(/class="pr-(coat|light)"/, 'class="pr-ol"'));
+  const edge = list.filter((s) => /class="pr-(coat|light)"/.test(s)), as = (c) => edge.map((s) => s.replace(/class="pr-(coat|light)"/, `class="${c}"`)).join("");
   const body = list.map((s) => (patId && /class="pr-coat"/.test(s) ? s + s.replace('class="pr-coat"', `class="pr-pat" fill="url(#${patId})"`) : s));
-  return (ol.length ? `<g class="pr-ols">${ol.join("")}</g>` : "") + body.join("");
+  return (edge.length ? `<g class="pr-halos">${as("pr-halo")}</g><g class="pr-ols">${as("pr-ol")}</g>` : "") + body.join("");
 }
 const num = (x) => Math.round(x * 10) / 10;
 function joint(P, name, inner) {

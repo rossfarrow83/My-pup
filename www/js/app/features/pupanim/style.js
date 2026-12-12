@@ -18,14 +18,17 @@ export const CSS = `
 
 /* paint roles (docs/puppy-art-spec.md) */
 .pr .pr-coat{fill:var(--pr-coat)}.pr .pr-light{fill:var(--pr-light)}.pr .pr-mark{fill:var(--pr-mark);visibility:hidden}.pr.pr-marks .pr-mark{visibility:visible}
-.pr .pr-shade{fill:rgba(0,0,0,.2)}.pr .pr-inner{fill:#D98F96;opacity:.75}.pr .pr-ink{fill:#1B1B1B}.pr .pr-white{fill:#FFF}.pr .pr-pink{fill:#E8798F}.pr .pr-mouth{fill:#5A1F2A}
+.pr .pr-shade{fill:rgba(0,0,0,.2)}.pr .pr-inner{fill:#D98F96;opacity:.75}.pr .pr-ink{fill:#1B1B1B}.pr .pr-white{fill:#FFF}.pr .pr-pink{fill:#E8798F}.pr :not(g).pr-mouth{fill:#5A1F2A}
 .pr .pr-inkline{fill:none;stroke:#1B1B1B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pr .pr-accent{fill:var(--pr-band);stroke:rgba(0,0,0,.25);stroke-width:1}.pr .pr-accentline{fill:none;stroke:var(--pr-collar);stroke-width:5;stroke-linecap:round}.pr .pr-gold{fill:#F2C230}
 .pr .pr-shadowfill{fill:rgba(0,0,0,.14)}.pr .pr-ol{fill:none;stroke:var(--pr-line);stroke-width:3;stroke-linejoin:round}
 .pr .pr-patfill{fill:var(--pr-pat)}.pr .pr-patline{stroke:var(--pr-pat);stroke-width:2.4;stroke-linecap:round}
-.pr .pr-zline{fill:none;stroke:#4F6F96;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.pr .pr-fxline{stroke:#B3261E;stroke-width:3;stroke-linecap:round}
-/* the outline against the room: dark on light floors, light at night and in the dark Puppy tab room */
-.sim-scene:has(.sim-dark) .pr{--pr-line:#F1E8DA}
+.pr .pr-zline{fill:none;stroke:#4F6F96;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.pr .pr-fxline{stroke:var(--pr-line);stroke-width:3;stroke-linecap:round}
+.pr .pr-halos{display:none}.pr .pr-halo{fill:none;stroke:#F1E8DA;stroke-width:6.5;stroke-linejoin:round}
+/* the outline against the room: dark on light floors; light in the dark Puppy tab room; at night in the game room, where
+   the floor is dimmed but the furniture can still be light, dark with a light halo outside it, so one of the two
+   always stands out */
+.sim-scene:has(.sim-dark) .pr .pr-halos,.sim-scene[data-night="1"][data-room="garden"] .pr .pr-halos{display:inline}
 :root[data-theme="dark"] .scene .pr,.dark .scene .pr{--pr-line:#F1E8DA}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene .pr{--pr-line:#F1E8DA}}
 @media (forced-colors:active){.pr{forced-color-adjust:none}}
@@ -124,7 +127,7 @@ export const CSS = `
 
 /* ---------- signals (data-sig) ---------- */
 .pr[data-sig~="yawnNotTired"] .pr-head-c,.pr[data-sig~="yawnTired"] .pr-head-c{animation:pr-yawn calc(1.2s * var(--pr-slow)) ease-in-out 1}
-.pr[data-sig~="yawnNotTired"] .pr-mouth,.pr[data-sig~="yawnTired"] .pr-mouth{transform:scale(1.4)}
+.pr[data-sig~="yawnNotTired"] .pr-j.pr-mouth,.pr[data-sig~="yawnTired"] .pr-j.pr-mouth{transform:scale(1.4)}
 .pr[data-sig~="lipLick"] .pr-tongue-c{animation:pr-lick calc(.45s * var(--pr-slow)) ease-in-out 1}
 .pr[data-sig~="blink"] .pr-eyes-c{animation:pr-blink calc(.4s * var(--pr-slow)) ease-in-out 2}
 .pr[data-sig~="slowBlink"] .pr-eyes-c{animation:pr-blink calc(1s * var(--pr-slow)) ease-in-out 1}
