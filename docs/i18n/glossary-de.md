@@ -403,3 +403,9 @@ card), „Einstellungen und Barrierefreiheit“, „Gemeinschaft und Partner“,
 Abschnitt springen“ for the contents list, „Weitere …-Einstellungen“ for the "More …" disclosures, „Alle {count}
 Abzeichen ansehen“. To check: „Art von Erinnerung“ / „Arten von Erinnerungen“ for the reminders count, and whether
 „Gemeinschaft“ reads well for a section that holds sharing, local help, the household and partners.
+
+**The demo's banner and presenter panel** (`scripts/demo/strings.json`, `docs/demo.md`; December 2026): a draft for
+the native-speaker reviewer, not in `www/content` because the app never loads it. „Demo mit Beispieldaten.
+Entwurfsinhalte, noch nicht von einer Tierärztin oder einem Tierarzt geprüft. Nichts, was du eingibst, wird irgendwohin
+gesendet.“ Also „Demo-Rundgang“, „Demo zurücksetzen“, „Partnerportal“, „Verwaltungskonsole“, „Fragen an Fachleute“.
+[confirm]

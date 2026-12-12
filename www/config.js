@@ -81,6 +81,10 @@ window.TR_CONFIG = {
   // with draft items be indexed (not advised). publish: true is refused while brand.json siteUrl is a GitHub Pages
   // address or not the root of its host. combos: the places that get breed-and-place pages. After a change: npm run seo.
   seo: { publish: false, includeDrafts: false, combos: ["eng", "sco", "wal", "ni"] },
+  // The demo (docs/demo.md): npm run demo builds dist/demo/, the app with every feature flag on, sample data and no real
+  // services, for showing to investors, partners and reviewers. Not read by the app. publish: true also publishes it at
+  // /demo/ on GitHub Pages (.github/workflows/pages.yml); false (the default) keeps it off the site.
+  demo: { publish: false },
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,

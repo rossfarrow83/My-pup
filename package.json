@@ -29,7 +29,9 @@
     "release": "node scripts/release.mjs",
     "version:check": "node scripts/version.mjs --check",
     "podcast:feed": "node scripts/podcast-feed.mjs",
-    "podcast:check": "node scripts/podcast-feed.mjs --check"
+    "podcast:check": "node scripts/podcast-feed.mjs --check",
+    "demo": "node scripts/demo.mjs",
+    "demo:zip": "node scripts/demo.mjs --zip"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

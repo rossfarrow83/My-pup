@@ -1,0 +1,125 @@
+/* The demo's sample data (docs/demo.md): richer answers laid over the stand-ins' (tests/lib/standin-answers.js, whose
+   answers are deliberately empty so the tests stay simple), so the presenter's tour has something to show: a household,
+   meet-ups, an answered expert question, a partner cohort and admin insights. Loaded by the demo build only, before
+   demo-kit/net.js, which lays it over the stand-ins with TRStandIns.overlay(). Never part of www/.
+   Every name, organisation, place and figure here is made up for the demo and says so on screen (the banner). No real
+   people, contacts or statistics. The shapes are the ones each feature's own suite uses (tests/live-households.js,
+   tests/meetups.js, tests/expert-qa.js, tests/partners2.js, tests/analytics.js). */
+(function () {
+  "use strict";
+  var A = window.TRStandIns;
+  if (!A) return;
+  var day = 864e5;
+  var at = function (days, h, m) { var d = new Date(Date.now() + days * day); d.setHours(h, m || 0, 0, 0); return d.toISOString(); };
+  var ymd = function (days) { return new Date(Date.now() + days * day).toISOString().slice(0, 10); };
+  var ok = function (x) { return Object.assign({ ok: true }, x || {}); };
+  var me = A.USER.id;
+
+  /* A household of three: the demo admin and two others (tests/live-households.js's shape). */
+  var HOUSE = { id: "00000000-0000-4000-8000-0000000000b1", name: "Sample household", my_role: "owner",
+    members: [
+      { user_id: me, display_name: "Sam", role: "owner", is_me: true, joined_at: "2026-11-01T10:00:00Z" },
+      { user_id: "00000000-0000-4000-8000-0000000000b2", display_name: "Alex", role: "member", is_me: false, joined_at: "2026-11-02T10:00:00Z" },
+      { user_id: "00000000-0000-4000-8000-0000000000b3", display_name: "Jo", role: "member", is_me: false, joined_at: "2026-11-03T10:00:00Z" }
+    ] };
+
+  /* Meet-ups near the sample area (tests/meetups.js's view shape). */
+  var M = function (x) {
+    return Object.assign({ format: "before", duration_minutes: 60, area: "ZZ1", town: "Sampleton", status: "open", approval: "approved", waitlist: 0, on_waitlist: false, waitlist_position: null,
+      cancel_note: null, cancelled_by: null, ended: false, checkin_open: false, checkin: null, joined: false, mine: false, attendees: null }, x);
+  };
+  var MEETUPS = function () {
+    return [
+      M({ id: "dm1", title: "Before your puppy: kit and questions (sample)", starts_at: at(3, 10, 30), venue_type: "library", venue: "Sampleton Library", max_people: 8, going: 4 }),
+      M({ id: "dm2", title: "Sunday puppy-free practice walk (sample)", format: "walk", starts_at: at(5, 11, 0), venue_type: "park_entrance", venue: "Sample Park, north gate", max_people: 6, going: 2 }),
+      M({ id: "dm3", title: "Questions for a vet nurse (sample)", starts_at: at(9, 12, 0), venue_type: "cafe", venue: "The Sample Café", max_people: 6, going: 6, waitlist: 1 })
+    ];
+  };
+
+  /* Expert Q&A: one answered question (tests/expert-qa.js's shapes). The answer is general and labelled as a sample. */
+  var EXPERT = { name: "Sample Trainer", profession: "trainer", verified_on: ymd(-30), current: true, conflicts_none: true, conflicts: null, body: "Example Trainers Guild", listing: null };
+  var Q1 = { id: "00000000-0000-4000-8000-0000000000d1", title: "How do I get my puppy used to a crate? (sample question)", body: "We collect our puppy in three weeks. Friends say to use a crate at night. How do we start so it is a calm place and not a punishment? (A sample question for the demo.)",
+    topic: "sleep", age_band: "not_home", health: false, published_at: at(-4, 9, 0) };
+  var A1 = { id: "00000000-0000-4000-8000-0000000000e1", created_at: at(-3, 15, 0), helpful: 7, voted: false, mine: false, expert: EXPERT,
+    body: "This is a sample answer for the demo, not advice. In the real board, answers come from verified vets and trainers and are checked before they show. A typical answer would talk about short, positive sessions, leaving the door open at first, and asking your own vet or a qualified trainer if your puppy seems distressed." };
+  var Q2 = { id: "00000000-0000-4000-8000-0000000000d2", title: "Which questions should I ask a breeder? (sample question)", body: "A sample question for the demo, waiting for an expert's answer.",
+    topic: "getting_ready", age_band: "not_home", health: false, published_at: at(-1, 18, 0) };
+  var row = function (q, answers) { return { id: q.id, title: q.title, excerpt: q.body.slice(0, 160), topic: q.topic, age_band: q.age_band, health: q.health, published_at: q.published_at, answers: answers.length, professions: answers.length ? ["trainer"] : [] }; };
+  var question = function (q, answers) { return Object.assign({}, q, { mine: false, status: null, reject_category: null, answers: answers, answered_by_me: false }); };
+
+  /* Partner cohort, weekly (tests/partners2.js's shape; fewer than 5 shows as null, as the database does). */
+  var weeks = function () {
+    var out = [];
+    for (var i = 0; i < 12; i++) { var d = new Date(Date.now() - (11 - i) * 7 * day); out.push({ week: "W" + (i + 1), from: d.toISOString().slice(0, 10), started: [0, null, 5, 6, null, 7, 8, 6, 9, 7, 8, 10][i], test_passed: [0, 0, null, null, 5, null, 6, 5, 7, 6, 6, 8][i], certificate: [0, 0, 0, null, null, 5, null, 5, 6, 5, 6, 7][i] }); }
+    return out;
+  };
+
+  /* Admin insights for the chosen dates (tests/analytics.js's shape), made-up round figures. */
+  var insights = function (a) {
+    var from = a.p_from, to = a.p_to, days = Math.max(1, Math.round((Date.parse(to) - Date.parse(from)) / day) + 1);
+    var f = function (v) { return Math.max(0, Math.round(v * Math.min(days, 90) / 30)); };
+    var seg = function (k, s) { return { k: k, installs: f(120 * s), onboarding: f(110 * s), first_stop: f(90 * s), lesson: f(80 * s), test: f(45 * s), trial: f(38 * s), certificate: f(30 * s), purchase: f(12 * s) }; };
+    return {
+      from: from, to: to, min_group: 5, installs: f(120), events: f(5200),
+      funnel: [["onboarding", 110], ["first_stop", 90], ["lesson", 80], ["test", 45], ["trial", 38], ["certificate", 30], ["purchase", 12]].map(function (x) { return { step: x[0], installs: f(x[1]) }; }),
+      first_action: { installs: f(115), median_seconds: 24, p75_seconds: 40 }, onboarding_done: f(110), lessons_completed: f(320), certificate_issued: f(30),
+      retention: { cohort: f(120), d1_eligible: f(110), d1: f(60), d7_eligible: f(80), d7: f(30) },
+      tests: [{ part: "theory", done: f(60), passed: f(45), installs: f(50) }, { part: "hazards", done: f(55), passed: f(44), installs: f(48) }, { part: "reading", done: f(50), passed: f(40), installs: f(45) }],
+      paywall: { shown_installs: f(60), shown: f(90), started_installs: f(20), started: f(22), completed_installs: f(12), completed: f(12), restored: 0 },
+      partners: { opened: f(25), joined: f(18), sharing: f(15) },
+      ai: { installs: f(40), questions: f(120), answered: f(115), failed: f(5), vet_or_emergency: f(10), consent_yes: f(42), consent_no: f(5), reported: f(2) },
+      sim: { installs: f(50), sessions: f(140), session_ends: f(130), median_real_seconds: 540, scenes: f(120), accidents: f(170), accidents_signalled: f(100), accidents_punished: f(6),
+        decisions: f(240), hints: f(160), hints_resolved: f(110), vet_calls: f(18), vet_calls_needed: f(8), marks_hit: f(400), marks_late: f(120), debriefs: f(60) },
+      sim_grades: [{ grade: "good", n: f(140) }, { grade: "ok", n: f(70) }, { grade: "poor", n: f(30) }],
+      sim_perf: [{ device: "high", n: f(20), median_fps: 60 }, { device: "mid", n: f(18), median_fps: 57 }, { device: "low", n: f(12), median_fps: 42 }],
+      segments: { species: [seg("dog", 0.8), seg("cat", 0.2)], place: [seg("eng", 0.5), seg("sco", 0.2), seg("wal", 0.15), seg("_small", 0.15)], locale: [seg("en", 0.8), seg("de", 0.12), seg("cy", 0.08)] },
+      daily: Array.from({ length: Math.min(days, 30) }, function (_, i) { return { day: new Date(Date.parse(to) - (Math.min(days, 30) - 1 - i) * day).toISOString().slice(0, 10), installs: 3 + ((i * 7) % 6) }; }),
+      records: { certificates_issued: f(30), passes: [{ channel: "stripe", n: f(12) }], partner_invites_created: f(40), partner_invites_accepted: f(22), partner_joins: f(18) }
+    };
+  };
+
+  window.TRDemoSample = {
+    /* The payments Worker: the tour's sample pass checks out; paying is not possible in the demo (no checkout page). */
+    HTTP: {
+      "GET pay.example.test/session": function () { return { paid: true, refunded: false, pass: "learner", market: "uk" }; },
+      "POST pay.example.test/claim": function (b) { return { ok: true, claimed: (b && b.refs ? b.refs.length : 0) }; },
+      "POST pay.example.test/checkout": function () { return { status: 503, body: { error: "demo_no_checkout" } }; },
+      "POST pay.example.test/gift": function () { return { status: 503, body: { error: "demo_no_checkout" } }; }
+    },
+    CLOUD: {
+      getProfile: function () { return ok({ profile: { first_name: "Sam", adult_confirmed: true, nation: "eng", plans_when: "soon" } }); },
+      listHousehold: function () { return ok({ household: HOUSE, households: [HOUSE] }); },
+      /* no shared trial yet: the household panel offers to share one */
+      liveLoad: function () { return ok({ data: { me: me, trial: null } }); },
+      liveConnect: function () { return ok({}); },
+      listMeetups: function (area) { return ok({ area: area || "ZZ1", meetups: MEETUPS() }); },
+      myMeetups: function () { return ok({ meetups: [] }); },
+      /* Server marking (serverMarking): the demo's "server" draws and marks with the app's own question bank. */
+      startTestAttempt: function () {
+        var T = window.TR, qs = T && typeof T.drawTest === "function" ? T.drawTest() : [];
+        return qs.length ? ok({ attempt_id: "00000000-0000-4000-8000-0000000000f9", expires_at: new Date(Date.now() + 2 * 3600e3).toISOString(), question_ids: qs.map(function (q) { return q.id; }) })
+          : { ok: false, error: { code: "network", message: "We could not reach the server." } };
+      },
+      submitTestAttempt: function (att, answers) {
+        var T = window.TR, blocks = [0, 0, 0, 0], score = 0, total = 0;
+        Object.keys(answers || {}).forEach(function (id) { var q = T.bankQ(id); total++; if (q && answers[id] === q.a) { score++; blocks[q.b]++; } });
+        var passed = score >= (T.MC_PASS || 0) && blocks.every(function (n) { return n >= (T.MC_BLOCK_PASS || 0); });
+        return ok({ score: score, blocks: blocks, passed: passed, total: total });
+      },
+      partnerDashboard: function () { return ok({ counts: { invites: 24, starts: 18, completions: 11 }, people: [] }); }
+    },
+    RPC: {
+      qa_me: function () { return { adult: true, suspended: false, questions_per_day: 3, pending_max: 3, pending: 0, expert: null }; },
+      qa_board: function () { return { items: [row(Q1, [A1]), row(Q2, [])], more: false }; },
+      qa_question: function (a) { return a.p_id === Q2.id ? question(Q2, []) : question(Q1, [A1]); },
+      partners2_cohort: function () { return { sharing: 18, started: 18, halfway: 14, all_stops: 11, test_passed: 9, certificate: 8, weeks: weeks(), named: [{ name: "Sam (sample)", stops_done: 10, test_passed: true, certificate: true }, { name: "Alex (sample)", stops_done: 6, test_passed: false, certificate: false }] }; },
+      admin_insights: insights,
+      /* Two sample listings in Local help's directory (tests/directory.js's shape), with no contact details. */
+      directory_listings: function () {
+        var L = function (o) { return Object.assign({ description: null, website: null, phone: null, email: null, nation: "eng", body: null, checked: ["identity", "not_breeder"], verified_on: ymd(-20), paid: false, referral: false, town: "Sampleton", areas: ["Sampleton"] }, o); };
+        return [L({ ref: "DDEMO001", type: "vet", name: "Sample Vets (demo listing)", checked: ["rcvs", "identity", "not_breeder"] }),
+          L({ ref: "DDEMO002", type: "trainer", name: "Sample Training (demo listing)", body: "Example Trainers Guild", checked: ["body_accepted", "membership", "insurance", "identity", "not_breeder", "methods"] })];
+      }
+    }
+  };
+})();

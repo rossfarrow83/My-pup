@@ -1,0 +1,39 @@
+TRIAL RUN - DEMO WITH SAMPLE DATA
+=================================
+
+This folder is a demo of the Trial Run app with every feature switched on. Everything in it is sample data.
+The content is a draft that has not yet been reviewed by a vet. Nothing you type is sent anywhere: the demo
+answers every call to the database, the Workers and payments itself, in the browser, and its pages may only
+load their own files.
+
+OPEN IT
+-------
+You need Node.js (version 18 or later; nothing else to install). In a terminal, in this folder:
+
+    node serve.mjs
+
+then open http://localhost:8080/ in a browser (Chrome, Edge, Firefox or Safari).
+Another port: node serve.mjs 8090. Stop it with Ctrl+C.
+
+(Opening site/index.html straight from the folder does not work: browsers do not run the app's modules from a
+file. Any static server pointed at the site/ folder works too, for example: npx serve site)
+
+PRESENT IT
+----------
+Every page has a dark banner at the top. "Demo tour" in it opens the presenter panel:
+- stops for the key moments: the first run, the realistic puppy game mid-day, a lesson card, the theory test,
+  the certificate, shared households, the companion, meet-ups, expert Q&A, a partner's cohort and a council's
+  dashboard in the partner portal, and the admin console's insights;
+- a language switch (English, German, Welsh; German and Welsh are drafts);
+- "Reset demo", which clears what the demo saved in this browser and goes back to the first run.
+
+You are signed in as a sample person who is also an admin and runs three sample organisations. Names, places,
+organisations and figures are all made up.
+
+WHAT IS IN HERE
+---------------
+README.txt   this file
+serve.mjs    a small static server (Node only), serving site/ to this computer only
+site/        the demo itself
+
+Built from the Trial Run repository with: npm run demo:zip (docs/demo.md).

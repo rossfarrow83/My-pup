@@ -191,6 +191,8 @@ jobs:
         run: node tests/all-flags.js
       - name: Me in sections (meGroups flag off and on; never fetched with it off and Me unchanged; one h2 per section with a disclosure button, every card in a section under an h3, "Start over" last above the footer, only the first open, statuses, heights closed and open, the contents list, keyboard and focus, kept across renders and reloads, "More" disclosures and See all badges, late cards, links to a card; axe at 320 px light and dark, reduced motion, de and cy)
         run: node tests/me-groups.js
+      - name: The demo build (npm run demo - every flag on, sample data, no real services; www/ unchanged and loading no demo code; strict policy, noindex, the banner in en, de and cy on every page; the presenter's tour at 390 and 1280 px and in German - no request leaves the origin, no console errors, axe; reset; publishing off by default; the zip and its server)
+        run: node tests/demo.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

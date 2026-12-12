@@ -61,6 +61,10 @@ jobs:
             SRC=www; LABEL="main $(git rev-parse --short HEAD)"
           fi
           node scripts/stage.mjs --from "$SRC" --out _site/staging --overlay deploy/staging.json --label "$LABEL"
+      # The demo (docs/demo.md): the app with every flag on and sample data, at /demo/, ONLY when www/config.js has
+      # demo: { publish: true }. Off by default: the step then builds nothing. It needs no secrets and no packages.
+      - name: The demo at /demo/, only when config.js demo.publish is true
+        run: node scripts/demo.mjs --out _site/demo --if-published
       # Universal links and App Links (docs/store-polish.md): the two files are templates until deploy/app-links.json
       # and brand.json hold real values; until then they are left out of the site.
       - name: App link files only with real values
