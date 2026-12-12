@@ -36,12 +36,14 @@ onBoot(() => {
     const gone = new Set(Object.values(extra).flatMap((o) => o.replaces || []));
     const items = x.evidence.filter((e) => src[e.id] && !gone.has(e.id)).map((e) => [() => e.label, src[e.id]]);
     for (const [id, o] of Object.entries(extra)) if (o.label && src[id]) items.push([o.label, src[id]]);
-    SKILLS.push({ id: x.id, replaced: gone.size > 0, ev: () => items.map(([label, fn]) => [label(), !!fn()]) });
+    /* replaced: evidence was taken away or added, so the count changed and a level reached is kept (below). */
+    SKILLS.push({ id: x.id, replaced: gone.size > 0 || Object.values(extra).some((o) => o.label), ev: () => items.map(([label, fn]) => [label(), !!fn()]) });
   }
 }, 5);
 export function skillEv(sk) { return SKILLS.find((x) => x.id === sk).ev(); }
-/* When evidence was replaced (the simulation, sim2), a level already reached (S.skillLv, kept by progress.js) is never
-   lost: someone who earned silver with the old trial's evidence keeps silver. */
+/* When evidence was replaced (the simulation, sim2) or added (the training games' second set, games2), a level already
+   reached (S.skillLv, kept by progress.js) is never lost: someone who earned silver with the old trial's evidence keeps
+   silver, and gold is not lost because two more games now count. */
 export function skillLevel(sk) {
   const ev = skillEv(sk), n = ev.length, k = ev.filter((x) => x[1]).length;
   const lv = k >= n ? 3 : k >= Math.ceil((2 * n) / 3) ? 2 : k >= Math.ceil(n / 3) ? 1 : 0;
