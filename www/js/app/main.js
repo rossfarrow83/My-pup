@@ -194,6 +194,9 @@ const games2On = () => flags.flag("games2") === true && !catsSpecies.catMode;
 later(games2On, "games2", () => import("./features/games2/games.js"));
 later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
 
+/* verified provider directory in Near you (docs/directory.md): shows only with accounts configured too */
+later(on("directory"), "directory", () => import("./features/directory.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */
