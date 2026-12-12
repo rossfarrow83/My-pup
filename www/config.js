@@ -76,6 +76,7 @@ window.TR_CONFIG = {
     analytics: false,
     serverMarking: false,
     backers: false,
-    pilot: false
+    pilot: false,
+    adaptive: false
   }
 };

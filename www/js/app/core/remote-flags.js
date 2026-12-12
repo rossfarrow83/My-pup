@@ -47,6 +47,7 @@ export const REMOTE_POLICY = {
   serverMarking:  { off: true,  on: { config: SUPABASE } },       // the server still insists if marking_settings says so
   backers:        { off: true,  on: { config: SUPABASE } },
   pilot:          { off: true,  on: {} },
+  adaptive:       { off: true,  on: {} },                         // practice and learning only; the theory test is the same for everyone
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 

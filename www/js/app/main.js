@@ -159,6 +159,12 @@ later(on("pilot"), "pilotCohort", () => import("./features/pilot/cohort.js"));
 /* privacy: download my data; names kept out of error reports (docs/security-review.md) */
 import * as privacy from "./features/privacy.js"; M.privacy = privacy;
 
+/* adaptive learning (docs/adaptive-learning.md) */
+later(on("adaptive"), "adaptiveModel", () => import("./features/adaptive/model.js"));
+later(on("adaptive"), "adaptiveMap", () => import("./features/adaptive/map.js"));
+later(on("adaptive"), "adaptive", () => import("./features/adaptive/index.js"));
+later(on("adaptive"), "adaptiveView", () => import("./features/adaptive/view.js"));
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
