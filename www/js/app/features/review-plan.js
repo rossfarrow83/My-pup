@@ -225,7 +225,8 @@ const SIM_ROLES = {
   ages: ["vet", "behaviourist"], needs: ["vet", "behaviourist"], learning: ["behaviourist"], behaviours: ["behaviourist"],
   bodylang: ["behaviourist"], social: ["behaviourist"], schedule: ["behaviourist"], events: ["vet", "behaviourist"],
   hazards: ["vet"], traits: ["vet", "behaviourist"], "breeds-traits": ["vet"], tuning: ["vet", "behaviourist"],
-  rooms: ["native"], world: ["native"], difficulty: ["native"], scoring: ["native"], sources: ["native"]
+  rooms: ["native"], world: ["native"], difficulty: ["native"], scoring: ["native"], sources: ["native"],
+  scenarios: ["behaviourist", "vet"]
 };
 
 /* Labels and names: wording only, so a native speaker checks them (unless keywords say otherwise). */
