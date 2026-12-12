@@ -320,3 +320,12 @@ before the flag is switched on for Welsh.
 four extra rules (`us-edition.json` items; `usEdition` flag, off; `docs/i18n/us-edition.md`) are drafts for the native
 speaker. `regional-german.json` is data and stays as in English. To see what is missing or out of date in Welsh, and to
 send it to a translator as XLIFF or CSV: `node scripts/tm.mjs report --locale cy` and `export` (`docs/langs.md`).
+
+## Home-screen widgets (`widgets.json`, `strings-widgets.json`)
+
+Behind the `widgets` flag (off; `docs/widgets.md`), with the Android widget strings in
+`android/app/src/main/res/values-cy/trialrun_widget.xml`. "Teclyn" for a widget, "sgrin gartref" for the home screen,
+"Sgrin Glo" for the Lock Screen, "Gweithgareddau Byw" for Live Activities (Apple's Welsh term is not confirmed), "shifft
+nos" (as the badge), "Nesaf" for the next task. The mood words ("Bodlon", "Eisiau chi", "Yn cysgu", "Ar ddihun") are
+the game's, never health states; the note ends "Ffoniwch eich milfeddyg". A machine-assisted draft: **needs a native
+speaker** before the flag is switched on for Welsh.

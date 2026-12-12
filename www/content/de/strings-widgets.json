@@ -1,0 +1,12 @@
+{
+  "widgets.me.title": "Widget auf dem Home-Bildschirm",
+  "widgets.me.text": "Füge das {brand}-Widget zum Home-Bildschirm deines Handys hinzu, um deinen Welpen auf einen Blick zu sehen. Es zeigt nur den Namen deines Welpen, seine Stimmung, die nächste Aufgabe und, während eines Live-Probelaufs, die Nachtschicht. Es bleibt auf diesem Handy und wird nirgendwohin gesendet.",
+  "widgets.me.now": "Dein Widget zeigt gerade:",
+  "widgets.me.empty": "Dein Widget zeigt im Moment nur den Namen der App.",
+  "widgets.me.signed_out": "Das Widget wurde geleert, als du dich abgemeldet hast. Setze unten das Häkchen, um deinen Welpen wieder zu zeigen.",
+  "widgets.me.show": "Meinen Welpen im Widget zeigen",
+  "widgets.me.show_hint": "Wer deinen Home-Bildschirm sieht, kann den Namen deines Welpen und die nächste Aufgabe lesen. Entferne das Häkchen, um nur den Namen der App zu zeigen.",
+  "widgets.me.live": "Countdown zur Nachtschicht auf dem Sperrbildschirm",
+  "widgets.me.live_hint": "Während eines Live-Probelaufs, ab 2 Stunden vor der Nachtschicht bis zu ihrem Ende. Du kannst Live-Aktivitäten auch in den Einstellungen deines iPhones ausschalten.",
+  "widgets.me.saved": "Gespeichert. Das Widget wird gleich aktualisiert."
+}

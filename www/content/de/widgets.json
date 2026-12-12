@@ -1,0 +1,112 @@
+{
+  "type": "widgets",
+  "version": 1,
+  "about": "Deutscher Entwurf des Wortlauts der Widgets und der Live-Aktivität (widgets-Flag; docs/widgets.md). Braucht muttersprachliche Prüfung; keine tierärztliche Beratung.",
+  "items": [
+    {
+      "id": "title",
+      "text": "{brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-happy",
+      "text": "Zufrieden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-needy",
+      "text": "Braucht dich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-asleep",
+      "text": "Schläft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-awake",
+      "text": "Wach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-ready",
+      "text": "Bereit, wenn du es bist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next",
+      "text": "Als Nächstes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-at",
+      "text": "{time} {task}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-now",
+      "text": "Jetzt: {task} (bis {until})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "text": "Nachtschicht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-from",
+      "text": "Beginnt um {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-until",
+      "text": "Bis {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-starts-in",
+      "text": "Beginnt in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-ends-in",
+      "text": "Endet in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "text": "Ein Probelauf zum Üben, keine Beratung. Sorgen um ein echtes Tier? Ruf deine Tierarztpraxis an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

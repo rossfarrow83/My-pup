@@ -40,6 +40,32 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_trialrun" />
+
+        <!-- Home-screen widgets (widgets flag; docs/widgets.md), small and medium. Disabled here, so they are not in the
+             widget list at all until the app, with the flag on, first calls its widget plugin (WidgetsPlugin enables
+             them). They read only what the app saved on this phone; tapping one opens the app. -->
+        <receiver
+            android:name=".widgets.TrialRunWidgetSmall"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/trialrun_widget_small_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.TrialRunWidgetMedium"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/trialrun_widget_medium_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

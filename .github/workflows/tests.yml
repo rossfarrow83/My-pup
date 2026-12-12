@@ -179,6 +179,8 @@ jobs:
         run: node tests/research.js
       - name: More languages and a US edition (usEdition and regionalGerman flags off and on; translation memory check, stale, XLIFF and CSV round trip; no British spelling in en-US, no ß in de-CH; overlays only for the right place and language; US rules to check with sources; USD prices only; reload offer; 320 px; axe light and dark)
         run: node tests/langs.js
+      - name: Home-screen widgets and the Live Activity (widgets flag off and on; never fetched with it off, nothing in the web app, a stand-in for the app's widget plugin; the published state, its fields and nothing personal, live trial ticks, the night shift and the Live Activity window, cleared when unticked, on sign-out and on reset; keyboard, 320 px, German and Welsh)
+        run: node tests/widgets.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

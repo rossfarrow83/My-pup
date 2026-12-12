@@ -1,0 +1,112 @@
+{
+  "type": "widgets",
+  "version": 1,
+  "about": "Drafft Cymraeg o eiriad y teclynnau a’r Gweithgaredd Byw (baner widgets; docs/widgets.md). Angen adolygiad gan siaradwr brodorol; dim cyngor milfeddygol.",
+  "items": [
+    {
+      "id": "title",
+      "text": "{brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-happy",
+      "text": "Bodlon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-needy",
+      "text": "Eisiau chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-asleep",
+      "text": "Yn cysgu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-awake",
+      "text": "Ar ddihun",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-ready",
+      "text": "Yn barod pan fyddwch chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next",
+      "text": "Nesaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-at",
+      "text": "{time} {task}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-now",
+      "text": "Nawr: {task} (tan {until})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "text": "Shifft nos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-from",
+      "text": "Yn dechrau am {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-until",
+      "text": "Tan {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-starts-in",
+      "text": "Yn dechrau mewn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-ends-in",
+      "text": "Yn gorffen mewn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "text": "Treial i ymarfer, nid cyngor. Yn poeni am anifail go iawn? Ffoniwch eich milfeddyg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

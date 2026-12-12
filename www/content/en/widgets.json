@@ -1,0 +1,112 @@
+{
+  "type": "widgets",
+  "version": 1,
+  "about": "What the home-screen widgets and the night-shift Live Activity show (widgets flag; docs/widgets.md), in the person's language: the puppy's mood words (the game's own puppy face, never a health state), the next-task and night-shift lines ({time}, {task} and {until} are filled in by the app) and the note that this is practice, not advice, with the line to phone the vet. Shown on the home screen and the Lock Screen, where anyone can see them: no health advice, nothing about the person. Draft for review.",
+  "items": [
+    {
+      "id": "title",
+      "text": "{brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-happy",
+      "text": "Content",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-needy",
+      "text": "Wants you",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-asleep",
+      "text": "Asleep",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-awake",
+      "text": "Awake",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mood-ready",
+      "text": "Ready when you are",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next",
+      "text": "Next",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-at",
+      "text": "{time} {task}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "next-now",
+      "text": "Now: {task} (until {until})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night",
+      "text": "Night shift",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-from",
+      "text": "Starts at {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-until",
+      "text": "Until {time}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-starts-in",
+      "text": "Starts in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night-ends-in",
+      "text": "Ends in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "text": "A practice trial, not advice. Worried about a real animal? Phone your vet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

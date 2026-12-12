@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The medium home-screen widget (widgets flag; docs/widgets.md), with the night-shift countdown in a live trial. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/trialrun_widget_medium"
+    android:previewLayout="@layout/trialrun_widget_medium"
+    android:description="@string/trw_medium_description"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

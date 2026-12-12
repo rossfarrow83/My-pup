@@ -1,0 +1,12 @@
+{
+  "widgets.me.title": "Teclyn ar y sgrin gartref",
+  "widgets.me.text": "Ychwanegwch declyn {brand} at sgrin gartref eich ffôn i weld eich ci bach ar unwaith. Mae’n dangos dim ond enw eich ci bach, ei hwyliau, y peth nesaf i’w wneud ac, yn ystod treial byw, y shifft nos. Mae’n cael ei gadw ar y ffôn hwn ac nid yw byth yn cael ei anfon i unman.",
+  "widgets.me.now": "Mae eich teclyn yn dangos nawr:",
+  "widgets.me.empty": "Am y tro, dim ond enw’r ap mae eich teclyn yn ei ddangos.",
+  "widgets.me.signed_out": "Cafodd y teclyn ei glirio pan wnaethoch chi allgofnodi. Ticiwch y blwch isod i ddangos eich ci bach eto.",
+  "widgets.me.show": "Dangos fy nghi bach ar y teclyn",
+  "widgets.me.show_hint": "Gall unrhyw un sy’n gweld eich sgrin gartref ddarllen enw eich ci bach a’r dasg nesaf. Dad-diciwch hwn i ddangos enw’r ap yn unig.",
+  "widgets.me.live": "Cyfrif i lawr at y shifft nos ar y Sgrin Glo",
+  "widgets.me.live_hint": "Yn ystod treial byw, o 2 awr cyn y shifft nos nes iddi orffen. Gallwch hefyd ddiffodd Gweithgareddau Byw yng Ngosodiadau eich iPhone.",
+  "widgets.me.saved": "Wedi’i gadw. Bydd y teclyn yn diweddaru mewn eiliad."
+}

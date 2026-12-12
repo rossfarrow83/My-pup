@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welsh draft, needs native review (docs/i18n/welsh.md). -->
+<resources>
+    <string name="trw_empty">Agorwch yr ap i weld eich ci bach.</string>
+    <string name="trw_small_description">Eich ci bach ymarfer ar unwaith: enw, hwyliau a’r dasg nesaf.</string>
+    <string name="trw_medium_description">Eich ci bach ymarfer, y dasg nesaf a’r shifft nos mewn treial byw.</string>
+</resources>

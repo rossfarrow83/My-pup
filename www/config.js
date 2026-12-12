@@ -129,6 +129,7 @@ window.TR_CONFIG = {
     videoHub: false,
     research: false,
     usEdition: false,
-    regionalGerman: false
+    regionalGerman: false,
+    widgets: false
   }
 };

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German draft, needs native review (docs/i18n/glossary-de.md). -->
+<resources>
+    <string name="trw_empty">Öffne die App, um deinen Welpen zu sehen.</string>
+    <string name="trw_small_description">Dein Übungswelpe auf einen Blick: Name, Stimmung und die nächste Aufgabe.</string>
+    <string name="trw_medium_description">Dein Übungswelpe, die nächste Aufgabe und die Nachtschicht im Live-Probelauf.</string>
+</resources>

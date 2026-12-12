@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The TrialRunWidgets extension's entitlements (docs/widgets.md). PLACEHOLDER App Group: the same id as
+     TRWidgetStore.appGroup and the App target's App Group, created in the Apple Developer account. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.example.trialrun</string>
+	</array>
+</dict>
+</plist>

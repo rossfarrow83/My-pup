@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (widgets flag; docs/widgets.md). Colours from www/brand.json (surface, ink, muted, green). The
+     widget's own wording comes from the app (content/<locale>/widgets.json); these strings are only for an empty
+     widget and the widget list. German and Welsh drafts: values-de, values-cy (need native review). -->
+<resources>
+    <color name="trw_bg">#FBFCFA</color>
+    <color name="trw_text">#17201B</color>
+    <color name="trw_muted">#55635B</color>
+    <color name="trw_accent">#1B7A4B</color>
+    <string name="trw_empty">Open the app to see your puppy.</string>
+    <string name="trw_small_description">Your practice puppy at a glance: name, mood and the next task.</string>
+    <string name="trw_medium_description">Your practice puppy, the next task and the night shift in a live trial.</string>
+</resources>

@@ -308,6 +308,7 @@ function defaultPlace(u) {
     case "us-edition": return k === "items" ? { area: "law", roles: ["legal"] } : { area: "app", roles: ["native"] }; /* usEdition flag: the US place's extra rules (a US lawyer); the spelling, kept names and units (a US English reader) */
     case "regional-german": return { area: "app", roles: ["native"] }; /* regionalGerman flag: Austrian and Swiss conventions, each for a native speaker */
     case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
+    case "widgets": return { area: "app", roles: top.id === "note" ? ["legal"] : ["native"] }; /* widgets flag: home-screen and Lock Screen wording (docs/widgets.md); the "not advice, phone your vet" note to legal */
     default: return { area: "other", roles: AREA_ROLES.other };
   }
 }

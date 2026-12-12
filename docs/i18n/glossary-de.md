@@ -376,3 +376,10 @@ bulk invitation's footer, which gives the reason for the email (P86; for Germany
   only). du throughout. The consent, withdrawal and "cannot be called back" sentences are legal wording (LEGAL P113) and
   must match the approved English. Machine-assisted draft: **needs a native speaker's review** before the flag is
   switched on for German. [confirm „Forschungsnutzung“ reads naturally]
+
+- **Home-screen widgets** (`widgets.json`, `strings-widgets.json`, behind the `widgets` flag; `docs/widgets.md`), and
+  the Android widget strings in `android/app/src/main/res/values-de/trialrun_widget.xml`: „Widget“ and
+  „Home-Bildschirm“ (as Apple and Google say), „Sperrbildschirm“, „Live-Aktivitäten“ (Apple's term), „Nachtschicht“
+  (as the badge), „Als Nächstes“ for the next task. Mood words are the game's („Zufrieden“, „Braucht dich“, „Schläft“,
+  „Wach“), never health states. The note ends „Ruf deine Tierarztpraxis an“, as elsewhere. Draft: **needs a native
+  speaker**.

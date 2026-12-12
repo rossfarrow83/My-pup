@@ -1,0 +1,12 @@
+{
+  "widgets.me.title": "Home screen widget",
+  "widgets.me.text": "Add the {brand} widget to your phone's home screen to see your puppy at a glance. It shows only your puppy's name, its mood, the next thing to do and, during a live trial, the night shift. It is kept on this phone and never sent anywhere.",
+  "widgets.me.now": "Your widget shows now:",
+  "widgets.me.empty": "Your widget shows only the app's name for now.",
+  "widgets.me.signed_out": "The widget was cleared when you signed out. Tick the box below to show your puppy again.",
+  "widgets.me.show": "Show my puppy on the widget",
+  "widgets.me.show_hint": "Anyone who sees your home screen can read your puppy's name and the next task. Untick this to show only the app's name.",
+  "widgets.me.live": "Night shift countdown on the Lock Screen",
+  "widgets.me.live_hint": "During a live trial, from 2 hours before the night shift until it ends. You can also turn Live Activities off in your iPhone's Settings.",
+  "widgets.me.saved": "Saved. The widget updates in a moment."
+}
