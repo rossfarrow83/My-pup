@@ -120,6 +120,10 @@ jobs:
         run: node tests/checkins.js
       - name: Seasons and weekly challenges (seasons flag off and on; fake dates for each season in and out of its window, weekly rotation, completion rules, streak pauses, cosmetic rewards, kitten, de and cy, remote switch, reduced motion; axe)
         run: node tests/seasons.js
+      - name: Replay and coaching, engine (both lanes of a key day from the day-start snapshot; the careful carer deterministic; size caps)
+        run: node --test tests/replay.test.mjs
+      - name: Replay and coaching in the app (replay flag off and on; fixed seed, lanes, keyboard, moments table, biggest three, lesson links, animated puppy, reduced motion, 320 px)
+        run: node tests/replay.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
