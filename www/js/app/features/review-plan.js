@@ -143,8 +143,7 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
 const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], games2: ["behaviourist"], other: ["vet", "behaviourist"],
   "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"],
-  kitsim: ["vet", "behaviourist"], seo: ["native"] };
-  kitsim: ["vet", "behaviourist"], podcasts: ["vet", "behaviourist"] };
+  kitsim: ["vet", "behaviourist"], seo: ["native"], podcasts: ["vet", "behaviourist"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
 const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
