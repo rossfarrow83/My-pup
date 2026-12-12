@@ -31,7 +31,7 @@ Placeholders: fill in names before launch.
 | Admin (console) | [Admin, with the `admin` role] | Imports the report, sends codes, handles bounces and "my code doesn't work", keeps the dashboard and checklist up to date, deletes files and emails at the end |
 | Support | [Support person] | Answers backers through the support inbox (`docs/operations.md`); passes code problems to the admin |
 | Accountant | [Accountant] | VAT and income treatment of pledges (see VAT below) |
-| Lawyer | [Lawyer] | The LEGAL items in `docs/legal-review-list.md` (P33 to P35 and P56 to P60) |
+| Lawyer | [Lawyer] | The LEGAL items in `docs/legal-review-list.md` (P33 to P35 and P57 to P61) |
 
 ## Timeline
 
@@ -172,7 +172,7 @@ and income treatment checked with an accountant" in the checklist before launch.
 
 ## Personal data and retention
 
-Placeholder periods: **each needs the lawyer's sign-off** (LEGAL P34, P56 to P60).
+Placeholder periods: **each needs the lawyer's sign-off** (LEGAL P34, P57 to P61).
 
 | Data | Where | Kept |
 |---|---|---|
@@ -185,7 +185,7 @@ Placeholder periods: **each needs the lawyer's sign-off** (LEGAL P34, P56 to P60
 | Audit log | `admin_audit` | As the audit log (`docs/operations.md`) |
 | Downloaded CSVs (codes, status, launch list) | Admins' computers and mailing tools | Delete as soon as the mailing is done [placeholder: at most 30 days] |
 
-`www/privacy.html` sections 3, 4 and 7 cover backers; the launch list and pledge amounts need adding (P56).
+`www/privacy.html` sections 3, 4 and 7 cover backers; the launch list and pledge amounts need adding (P57).
 
 ## Owner steps (summary)
 
