@@ -3,7 +3,7 @@
    scenarios played through the screens: fireworks handled well (as good as a careful owner, nothing left for later,
    shown gently), the crate at night handled poorly ("May be harder later" with its lesson), and the first vet visit
    with "Phone the vet" pressed on a card; every choice explains why with a lesson link; focus moves to each new
-   heading or card; Try again and Back work; telemetry has no personal data; no console errors.
+   heading or card; Try again and Back work; the debrief lists carry-forward effects; nothing is saved or sent; no console errors.
    Run with: NODE_PATH=$(npm root -g) node tests/sim-scenarios.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -116,12 +116,25 @@ const SAVE = { v: 1, view: 'trial', onboard: { done: true, step: 'done' }, natio
   check(fv.includes('phoned') && fv.some((x) => /slowly/.test(x)), 'first vet visit: phoned the vet, then chose', fv);
   check(await p.locator('#sc-report').innerText().then((t) => /as well as a careful owner/.test(t)), 'phoning the vet is never marked down');
 
-  /* Telemetry: scenario events carry ids and counts only. */
-  const ev = await p.evaluate(() => window.__ev.filter(([n]) => n === 'sim_scenario'));
-  check(ev.length >= 6, 'scenario starts and finishes are counted', ev.length);
-  check(!JSON.stringify(ev).includes('Biscuit'), 'telemetry has no puppy name or other personal data');
   /* Nothing from the practice room is saved with the trial. */
   check(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('trialrun.v1') || '{}'); return !s.sim || !s.sim.save; }), 'trying scenarios saves no trial');
+
+  /* ---------- 4. The debrief lists what poor handling has left for later ---------- */
+  await p.click('[data-sc="back"]').catch(() => {});
+  await p.click('[data-pr="close"]');
+  await p.waitForSelector('[data-sim="start"]');
+  await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+  await p.click('[data-sim-session="0"]');
+  await p.waitForSelector('#sim-play');
+  await p.evaluate(() => { window.TR.sim().s.carry.noiseSensitivity = 0.4; window.TR.S.sim.paused = true; window.TR.S.sim.phase = 'debrief'; window.TR.render(); });
+  await p.waitForSelector('#sim-carry');
+  const carry = await p.locator('#sim-carry').innerText();
+  check(/May be harder later/.test(carry) && /loud noises/.test(carry), 'the debrief lists carry-forward effects', carry.slice(0, 120));
+  check(await p.locator('#sim-carry [data-lesson]').count() === 1, 'each with a link to its lesson');
+
+  /* The practice room sends no usage events of its own (the analytics catalogue has none for it). */
+  const ev = await p.evaluate(() => window.__ev.map(([n]) => n));
+  check(!ev.some((n) => /scenario/.test(n)), 'no scenario telemetry is sent', ev);
   check(log.length === 0, 'no console errors or warnings', log.slice(0, 5));
 
   await b.close(); server.close();

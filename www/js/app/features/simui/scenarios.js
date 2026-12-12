@@ -13,7 +13,7 @@ import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 import { carerPolicy, carryShown, runScenario, scenarioFinished, scenarioReport, startScenario } from "../sim/index.js";
-import { announce, tel } from "./feedback.js";
+import { announce } from "./feedback.js";
 import { lessonLink } from "./play.js";
 import { persist, sim, simData, simS, simWords } from "./store.js";
 
@@ -81,7 +81,6 @@ export function tryScenario(id) {
   const st = simS();
   const m = startScenario({ id, seed: 1 + Math.floor(Math.random() * 1e6), difficulty: st.difficulty === "gentle" ? "gentle" : "realistic", words: simWords });
   SC.run = { id, sim: m, line: "", lesson: null, choice: null, report: null };
-  tel("sim_scenario", { id, started: true });
   advance();
 }
 
@@ -96,7 +95,6 @@ function advance() {
 function finish() {
   const R = SC.run;
   R.report = scenarioReport(R.sim);
-  tel("sim_scenario", { id: R.id, finished: true, asGood: R.report.asGood, carry: R.report.carry.length });
 }
 function choose() {
   const R = SC.run; if (!R || !R.choice) return;
@@ -140,7 +138,7 @@ if (SIM_ON) {
     const v = document.getElementById("view"); if (!v || v.querySelector("#sim-carry")) return;
     remember();
     const h = carryHtml(sim()); if (!h) return;
-    const after = v.querySelector(".card:last-of-type");
+    const cards = v.querySelectorAll(":scope > .card"), after = cards[cards.length - 1];
     if (after) after.insertAdjacentHTML("afterend", h); else v.insertAdjacentHTML("beforeend", h);
   }, 75);
 }
