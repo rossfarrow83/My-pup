@@ -89,5 +89,6 @@ export const LATER_FILES = {
   "./features/research/index.js": {"flag": "research", "after": true, "deps": [], "content": ["strings-research"]},
   "./features/widgets/index.js": {"flag": "widgets", "after": true, "deps": [], "content": []},
   "./features/council/index.js": {"flag": "councilPortal", "after": true, "deps": [], "content": ["strings-council"]},
-  "./features/council/handoff.js": {"flag": "councilPortal", "after": true, "deps": [], "content": ["examiners", "places"]}
+  "./features/council/handoff.js": {"flag": "councilPortal", "after": true, "deps": [], "content": ["examiners", "places"]},
+  "./features/me-groups/index.js": {"flag": "meGroups", "deps": [], "content": ["strings-megroups"]}
 };
