@@ -43,6 +43,27 @@ jobs:
       - name: The scanner's own patterns and the audit's threshold rules
         run: node --test tests/security-tools.test.js
 
+  smoke:
+    name: Security smoke (strict CSP on every page, no inline handlers or mixed content, no secrets in www/, CSP reports, service worker cache)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests.yml and tests/integration
+          npx playwright install --with-deps chromium
+      - name: Build the single-file version (scanned for secrets too)
+        run: npm run build:single
+      - name: tests/security-smoke.js
+        run: node tests/security-smoke.js
+
   reports:
     name: CSP reports Worker (cleaning, limits, security headers)
     runs-on: ubuntu-latest
