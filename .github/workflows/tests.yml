@@ -13,7 +13,7 @@ jobs:
   app:
     name: App, pages and accounts
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35   # about 17 minutes on a hosted runner in December 2026, and growing with each feature's suite
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -138,9 +138,13 @@ jobs:
         run: node tests/kitsim.js
 
   a11y:
-    name: Accessibility, WCAG 2.2 AA
+    name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]   # tests/a11y.js A11Y_SHARD: part 1 also runs sections 1 to 7; the other suites are shared out
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -155,6 +159,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
         run: node tests/a11y.js
+        env:
+          A11Y_SHARD: ${{ matrix.shard }}/3
 
   integration:
     name: Integration (real local Supabase, Workers in Miniflare, the app in Chromium)

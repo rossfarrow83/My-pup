@@ -37,7 +37,10 @@ const { spawnSync } = require('child_process');
 const found = new Map();
 /* A11Y_ONLY=2,7a runs only those sections (while working on them); the default runs everything. */
 const ONLY = (process.env.A11Y_ONLY || '').split(',').filter(Boolean);
-const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o));
+/* A11Y_SHARD=k/n (CI): shard 1 runs sections 1 to 7 and every nth suite of section 8 from the first; shard k > 1 runs
+   only its share of section 8's suites. Without it, everything runs in one go. */
+const [SHARD, SHARDS] = (/^(\d+)\/(\d+)$/.exec(process.env.A11Y_SHARD || '') || [0, 1, 1]).slice(1).map(Number);
+const want = (n) => (n === '8' || SHARD === 1) && (!ONLY.length || ONLY.some((o) => n === o || n.startsWith(o)));
 
 (async () => {
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
@@ -731,7 +734,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
   const fromSuites = [];
   if (!process.env.A11Y_QUICK && want('8')) {
     const out = path.join(require('os').tmpdir(), `a11y-${process.pid}.jsonl`);
-    for (const suite of SUITES) {
+    for (const suite of SUITES.filter((x, i) => i % SHARDS === SHARD - 1)) {
       for (let attempt = 0; attempt < 3; attempt++) {
         fs.writeFileSync(out, '');
         const r = spawnSync(process.execPath, ['-r', path.join(__dirname, 'lib', 'a11y-hook.js'), path.join(__dirname, suite + '.js')], { env: Object.assign({}, process.env, { A11Y_OUT: out, A11Y_SUITE: suite }), encoding: 'utf8', timeout: 20 * 60e3, maxBuffer: 64e6 });
