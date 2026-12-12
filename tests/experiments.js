@@ -94,7 +94,9 @@ const FILE = (experiments, flags = {}) => ({ about: 'Live switches', flags, expe
   const replay = (p) => p.evaluate(() => { Object.assign(TR.S.onboard, { step: 'name', replay: TR.S.onboard.done, done: false, cue: false }); TR.go('intro'); });
   /* Back to the Road as if the replayed first run had been finished. */
   const toRoad = (p) => p.evaluate(() => { Object.assign(TR.S.onboard, { done: true, step: 'done', replay: false }); TR.go('road'); });
-  const headline = (p) => p.evaluate(() => [document.querySelector('.intro-wrap h1').textContent, document.querySelector('.intro-wrap .lede').textContent]);
+  /* the content loader ties "P-plate" with a word joiner and "30 %" with a no-break space (core/content.js tie()); compare without them */
+  const plain = (x) => x.replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
+  const headline = async (p) => (await p.evaluate(() => [document.querySelector('.intro-wrap h1').textContent, document.querySelector('.intro-wrap .lede').textContent])).map(plain);
   const exposures = async (p, net) => { await p.evaluate(() => TR.flushAnalytics && TR.flushAnalytics()); return net.ingest.filter((e) => e.name === 'experiment_exposure'); };
   const fetchedEngine = (net) => net.asked.filter((u) => /features\/experiments\/(index|model)\.js|strings-experiments\.json/.test(u));
   const axe = async (p, label, include) => {
