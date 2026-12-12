@@ -66,7 +66,7 @@ function moreRules(J) {
 /* Under the place's rules: which variant is in use, or a reload when the place chosen now wants another one. */
 function variantNote(J) {
   const want = wantedVariant(J.id);
-  if (want !== loadedVariant) return `<div class="alert" id="langs-reload"><p role="status">${t("langs.reload_note")}</p><button class="btn ghost" data-act="langsreload">${t("langs.reload")}</button></div>`;
+  if (want !== loadedVariant) return `<div class="alert info" id="langs-reload"><p role="status">${t("langs.reload_note")}</p><button class="btn ghost" data-act="langsreload">${t("langs.reload")}</button></div>`;
   return loadedVariant ? `<p class="small" id="langs-in-use">${t("langs.in_use", { variant: t("langs.variant." + loadedVariant) })}</p>` : "";
 }
 

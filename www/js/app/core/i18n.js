@@ -78,7 +78,9 @@ function pluralOf(forms, vars) {
 
 /* Fills {name} placeholders. Unknown placeholders are left as they are. */
 export function fill(text, vars) {
-  return String(text).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : k === "brand" ? BRAND.name : m));
+  const out = String(text).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : k === "brand" ? BRAND.name : m));
+  if (ENGLISH_SHOWN.size && out !== text && ENGLISH_SHOWN.has(String(text).trim())) noteFallback(out);
+  return out;
 }
 
 /* Wording missing in the locale and in English shows this, never the key (an internal name on screen), and never
@@ -88,18 +90,33 @@ export const MISSING = "…";
 const devServer = () => {
   try { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; }
 };
+/* English shown in a German or Welsh page because the translation has no text for it yet (core/content.js notes each
+   such string as it loads), as it appears on screen: features/a11y.js marks it lang="en" (WCAG 3.1.2). Wording with
+   placeholders is noted again filled in, each time t() fills it. */
+export const ENGLISH_SHOWN = new Set();
+export function noteFallback(s) {
+  if (typeof s !== "string" || !s.trim()) return;
+  ENGLISH_SHOWN.add(s.trim());
+  if (/[<\n]/.test(s)) for (const x of s.split(/<[^>]*>|\n/)) if (/\p{L}{2}/u.test(x)) ENGLISH_SHOWN.add(x.trim());
+}
 export function t(key, vars) {
-  let s = strings[key];
-  if (s == null) s = english[key];
+  let s = strings[key], en = false;
+  if (s == null) { s = english[key]; en = s != null && LOCALE.id !== "en"; }
   if (s == null) { if (!missing.has(key)) { missing.add(key); if (devServer()) console.warn("Missing wording: " + key); } return MISSING; }
   if (typeof s === "object") s = pluralOf(s, vars);
-  return s.indexOf("{") < 0 ? s : fill(s, vars);
+  const out = s.indexOf("{") < 0 ? s : fill(s, vars);
+  if (en) noteFallback(out);
+  return out;
 }
 /* A label (a level, a part of the day, a moment) used in the middle of a sentence: English lowercases it
    ("Toilet: silver."), German keeps its capital because those labels are nouns. Set by midSentenceLowercase in
    content/<locale>/meta.json. */
 export const midSentence = (s) => (LOCALE.midSentenceLowercase === false ? String(s) : String(s).toLowerCase());
 export const hasT = (key) => key in strings || key in english;
+/* Data that is only in English (the official links on Local, partners: www/data/*.json) shown in a German or Welsh
+   page: langEn() is the attribute to put on the element that holds it, inEnglish(html) wraps it (WCAG 3.1.2). */
+export const langEn = () => (LOCALE.id === "en" ? "" : ' lang="en"');
+export const inEnglish = (html) => (LOCALE.id === "en" || !html ? html : `<span lang="en">${html}</span>`);
 /* For the classic scripts (js/ask.js, js/cloud.js), which are not modules: they use this when it is there. */
 window.TRI18n = { t, has: hasT };
 

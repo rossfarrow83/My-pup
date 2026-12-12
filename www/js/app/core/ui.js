@@ -73,6 +73,7 @@ export function toastNext() {
   if (m == null) { n.hidden = true; n.textContent = ""; return; }
   n.setAttribute("aria-atomic", "true");
   n.textContent = m; n.hidden = false; toastAt = Date.now();
+  placeToast();
   let left = toastMs(m);
   const tick = () => {
     if (!document.hidden) left -= 250;
@@ -81,6 +82,27 @@ export function toastNext() {
     toastNext();
   };
   toastT = setTimeout(tick, 250);
+}
+/* Where a toast goes: at the foot of the screen, just above the tab bar and above a bar that sticks to the bottom of
+   the screen (the Road's Next step, the simulation's actions), so it never covers the page's title, and within the
+   part of the screen the on-screen keyboard leaves (visualViewport). If that would cover the field or control that has
+   focus (a name being typed near the foot of the screen), it goes under the top bar instead. Run when a message shows
+   and again when the screen, its size, its scroll or the focus changes (features/a11y.js). */
+const GAP = 8;
+const rectOf = (e) => (e && e.getBoundingClientRect ? e.getBoundingClientRect() : null);
+const overlaps = (a, b) => !!(a && b && b.width > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+export function placeToast() {
+  const n = document.getElementById("toast"); if (!n || n.hidden) return;
+  const vv = window.visualViewport;
+  let foot = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
+  const bars = [document.getElementById("tabs")].concat([...document.querySelectorAll("#view .nextbar, #view .sim-bar")].filter((b) => getComputedStyle(b).position === "sticky"));
+  for (const b of bars) { const r = rectOf(b); if (r && r.height && r.top < foot && r.bottom > foot - 48 && r.top > window.innerHeight / 3) foot = Math.min(foot, r.top); }
+  n.style.top = "auto"; n.style.bottom = Math.max(GAP, window.innerHeight - foot + GAP) + "px";
+  const f = document.activeElement, fr = rectOf(f);
+  if (f && f !== document.body && f.id !== "view" && fr && fr.height < window.innerHeight / 2 && overlaps(rectOf(n), fr)) {
+    const top = rectOf(document.getElementById("top"));
+    n.style.bottom = "auto"; n.style.top = ((top && top.height ? top.bottom : 0) + GAP) + "px";
+  }
 }
 export function focusView() {
   const h = document.querySelector("#view h1, #view h2"); if (!h) return;

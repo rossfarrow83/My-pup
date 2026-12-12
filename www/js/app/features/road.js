@@ -106,7 +106,7 @@ export function vStop() {
   return `<button class="btn ghost" data-go="road" style="align-self:flex-start">${t("road.back_to_the_road")}</button>
     <div class="row"><span class="pin" aria-hidden="true" style="${x.state === "done" ? "" : ""}">${x.state === "done" ? ICON_TICK : st.id}</span><div class="grow"><p class="small">${t("road.stop_of_10", { id: st.id, v1: { done: t("road.done"), next: t("road.next_step"), part: t("road.in_progress"), locked: t("road.coming_up") }[x.state] })}</p><h1 class="h2">${esc(st.t)}</h1></div></div>
     <p class="lede">${esc(st.d)}</p>
-    ${locked ? `<div class="alert"><p><b>${t("road.do_the_next_step_first")}</b> ${t("road.this_stop_comes_later_on")}</p>${nextBtn()}</div>` : ""}
+    ${locked ? `<div class="alert info"><p><b>${t("road.do_the_next_step_first")}</b> ${t("road.this_stop_comes_later_on")}</p>${nextBtn()}</div>` : ""}
     <div class="card"><h3>${t("road.on_this_stop")}</h3><ul class="items">${rows}</ul></div>${extra}
     ${locked ? "" : `<div class="nextbar">${nextBtn()}</div>`}`;
 }

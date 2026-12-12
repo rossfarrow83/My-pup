@@ -412,6 +412,13 @@ const CLOUD = (passes, covered) => `(function () {
     const over = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *')].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > window.innerWidth + 1; }));
     check(!over, 'no sideways overflow on the paywall at 320px');
     await p.context().close();
+    // With no payments website set, the "not switched on" note is neutral
+    // information (.alert.info), not an error.
+    const q = await mk({ flags: { payments: true }, config: { paymentsUrl: '' }, viewport: { width: 320, height: 640 } });
+    await q.goto(URL + '#paywall'); await q.waitForTimeout(300);
+    const note = await q.evaluate(() => { const a = [...document.querySelectorAll('#view .alert')].find((e) => /not switched on in this version yet/.test(e.textContent)); return a ? { info: a.classList.contains('info'), bg: getComputedStyle(a).backgroundColor } : null; });
+    check(note && note.info, 'the "Buying a pass is not switched on" note is styled as information, not an error');
+    await q.context().close();
   }
 
   await b.close(); server.close();

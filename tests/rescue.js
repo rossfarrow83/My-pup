@@ -46,7 +46,8 @@ const RESCUE_FILES = /content\/[a-z]+\/(rescue-|strings-rescue)/;
     await p.goto(URL);
     return p;
   };
-  const text = (p) => p.locator('#view').innerText();
+  // The page ties "P-plate" with a word joiner and "30 %" with a no-break space; compare as the wording files spell it.
+  const text = async (p) => (await p.locator('#view').innerText()).replace(/\u2060/g, '').replace(/\u00a0%/g, ' %');
   const view = (p) => p.evaluate(() => TR.S.view);
   const go = async (p, v) => { await p.evaluate((v) => TR.go(v), v); await p.waitForTimeout(80); };
   /* After a course switch the page reloads: wait for the app on the new page. */

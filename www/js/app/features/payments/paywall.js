@@ -94,7 +94,7 @@ function webCards(m) {
   return `<div class="pay-passes">${cards}</div>
     <p class="pay-once"><b>${t("payments.pay_once")}</b> ${t("payments.no_subscription")}</p>
     <p class="small">${t("payments.price_for", { place: esc(jur().name) })}</p>
-    ${can ? "" : `<div class="alert"><p>${t("payments.web_not_set_up")}</p></div>`}${consent}${code}`;
+    ${can ? "" : `<div class="alert info"><p>${t("payments.web_not_set_up")}</p></div>`}${consent}${code}`;
 }
 function storeCards() {
   const ready = IAP.state === "ready";
@@ -103,7 +103,7 @@ function storeCards() {
     return passCard(p, it ? esc(it.priceString) : "", `<button class="btn" data-act="paybuy" data-pass="${p}" ${it && !PW.busy ? "" : "disabled"}>${t("payments.buy", { name: passName(p) })}</button>`);
   }).join("");
   return `<div class="pay-passes">${cards}</div><p class="pay-once"><b>${t("payments.pay_once")}</b> ${t("payments.no_subscription")}</p>
-    ${ready ? "" : `<div class="alert"><p>${IAP.state === "loading" ? t("payments.store_loading") : t("payments.store_unavailable")}</p></div>`}
+    ${ready ? "" : `<div class="alert${IAP.state === "loading" ? " info" : ""}"><p>${IAP.state === "loading" ? t("payments.store_loading") : t("payments.store_unavailable")}</p></div>`}
     ${platform() === "ios" && ready ? `<button class="btn ghost" data-act="payoffer">${t("payments.offer_code")}</button>` : ""}`;
 }
 export function vPaywall() {

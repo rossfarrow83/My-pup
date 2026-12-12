@@ -351,6 +351,30 @@ const playSimQuickTrial = require('./lib/sim');
   check(await p.evaluate(() => TR.LOCALE.id) === 'de', 'the choice is kept after a reload');
   await p.context().close();
 
+  /* ---------- 11. English inside German pages, and words that must not break (docs/ux-review.md 6, 9, 13) ---------- */
+  p = await mk({ width: 320, save: Object.assign({}, SAVE, { nation: 'de-be' }) });
+  /* A translation with a gap: the wording falls back to English, and that text is marked lang="en" wherever it shows. */
+  await p.context().route('**/content/de/strings.json', async (r) => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/de/strings.json'), 'utf8')); delete j['road.coming_up_tap_to_look']; delete j['progress.stop_done_is_now']; r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }); });
+  await p.goto(URL); await settle(p);
+  const fb = await p.evaluate((en) => { const spans = [...document.querySelectorAll('#view .stop-lab [lang="en"]')].map((e) => e.textContent.trim()); return { spans, all: [...document.querySelectorAll('#view .stop-lab span')].filter((e) => !e.hasAttribute('lang') && e.textContent.trim() === en).length }; }, EN_STR['road.coming_up_tap_to_look']);
+  check(fb.all > 0 && fb.spans.filter((x) => x === EN_STR['road.coming_up_tap_to_look']).length === fb.all, 'English shown where the German wording has a gap is marked lang="en"', fb);
+  await p.evaluate(() => TR.toast(TR.t('progress.stop_done_is_now', { id: 9, t: 'Der Test', v1: 'Krümel', v2: '9 Wochen' }))); await settle(p);
+  check(await p.locator('#toast [lang="en"]').count() === 1, 'an English sentence filled in by t() is marked too (a toast)');
+  await p.evaluate(() => TR.toast('Neues Abzeichen')); await p.evaluate(() => TR.toastNext()); await settle(p);
+  check(await p.locator('#toast [lang="en"]').count() === 0 && (await p.textContent('#toast')) === 'Neues Abzeichen', 'the next, German, toast is not marked English');
+  check(await p.locator('#view .stop-lab b[lang="en"], #view h1 [lang="en"]').count() === 0, 'German text is never marked English');
+  /* Local's official links are English data: marked lang="en" where they are drawn. */
+  await p.evaluate(() => TR.go('local')); await settle(p); await p.waitForSelector('#local-find a[data-ltype]', { timeout: 10000 }).catch(() => {});
+  const loc = await p.evaluate(() => [...document.querySelectorAll('#local-find a[data-ltype]')].map((a) => [a.getAttribute('lang'), a.nextElementSibling && a.nextElementSibling.querySelector('[lang="en"]') ? 'en' : '']));
+  check(loc.length > 0 && loc.every(([a, b]) => a === 'en' && b === 'en'), 'Local: the official links\' names and who runs them are marked lang="en"', loc);
+  /* "P-Schild", "E-Mail" never break after the hyphen; "30 %" never breaks before the per cent sign. */
+  const ty = await p.evaluate(() => [t('road.the_road_to_your_p'), t('trial.view.needs_met_for_of_waking', { care: 30, v1: '' }), t('sim.ui.from_to', { a: 30, b: 97 })]);
+  check(/P-\u2060Schild/.test(ty[0]) && /30\u00A0% der/.test(ty[1]) && /30\u00A0% auf 97\u00A0%/.test(ty[2]), 'P-Schild is joined after its hyphen and "30 %" has a no-break space', ty);
+  await nav(p, 'road');
+  const end = await p.evaluate(() => { const l = document.querySelector('.stop.end .stop-lab'), n = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); return { b: n(l.querySelector('b')), sub: n(l.querySelector('span')) }; });
+  check(end.b + end.sub <= 2, '320 px: the end stop\'s label is at most two lines in German too', end);
+  await p.context().close();
+
   /* ---------- Report ---------- */
   console.log('English pieces checked:', LEAKS.size);
   if (leaks.size) { for (const [k, w] of leaks) errs.push('ENGLISH at ' + w + ': ' + k); }

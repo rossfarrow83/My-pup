@@ -129,7 +129,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   check(st.item === 'mc' && /data-go="test"/.test(st.attrs), 'then the test', st);
   await p.evaluate(() => { ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; S.test[k].status = 'done'; }); save(); render(); });
   st = await p.evaluate(() => ({ n: nextStep(), done: stopsDone() }));
-  check(st.n.label === 'See your P-plate' && st.done === 10, 'with everything passed, Next step shows the P-plate', st);
+  check(st.n.label.replace(/\u2060/g, '') === 'See your P-plate' && st.done === 10, 'with everything passed, Next step shows the P-plate', st);
   await p.waitForTimeout(1500);
   check(await p.locator('#road .stop.end .flip.on').count() === 1, 'the end stop’s L-plate has flipped to a P-plate');
   await p.evaluate(() => document.querySelector('#road .stop.end').scrollIntoView({ block: 'center' }));
@@ -341,7 +341,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.evaluate(() => { S.match.done = true; S.breed = 'lab'; S.learn.done[1] = S.learn.done[2] = true; save(); render(); });
   check(await p.isChecked('#share-only'), '"Use puppy’s name only" is on by default');
   const left = await p.evaluate(() => 10 - stopsDone());
-  check(new RegExp(`Biscuit and I are ${left} stops from our P-plate`).test(await p.textContent('#share-line')), 'the share line: "Biscuit and I are N stops from our P-plate"');
+  check(new RegExp(`Biscuit and I are ${left} stops from our P-\u2060?plate`).test(await p.textContent('#share-line')), 'the share line: "Biscuit and I are N stops from our P-plate"');
   await ME.openMeFor(p, 'button[data-act="share"]');
   await p.click('button[data-act="share"]');
   await p.waitForSelector('#share-img');
@@ -354,7 +354,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   { const src = await p.getAttribute('#share-img', 'src'); const data = await p.evaluate(async (u) => { const bl = await (await fetch(u)).blob(); return new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(bl); }); }, src);
     fs.writeFileSync(DIR + 'road-share-card.png', Buffer.from(data.split(',')[1], 'base64')); }
   await p.click('#share-only');
-  check(await p.inputValue('#share-me') === 'Sam' && new RegExp(`Sam and Biscuit are ${left} stops from their P-plate`).test(await p.textContent('#share-line')), 'turning it off offers a first name only (never the surname)');
+  check(await p.inputValue('#share-me') === 'Sam' && new RegExp(`Sam and Biscuit are ${left} stops from their P-\u2060?plate`).test(await p.textContent('#share-line')), 'turning it off offers a first name only (never the surname)');
   await p.click('button[data-act="share"]'); await p.waitForSelector('#share-go'); await p.click('#share-go');
   sh = await p.evaluate(() => window.__shared);
   check(/Sam and Biscuit/.test(sh[1].text) && !/Jones/.test(JSON.stringify(sh)) && !/Sam|Biscuit/.test(JSON.stringify(await events(p))), 'the first name goes on the card only when chosen, and never into analytics');
@@ -432,6 +432,47 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
     check(v && v.src === 'media/test-ep.wav' && v.pre === 'none' && !v.auto && v.cap === 'showing', 'a video listed for a card appears on that card: lazy, no autoplay, captions showing', v); }
   await p.context().close();
   stubManifest = null;
+
+  /* ---------- 15. Small fixes from docs/ux-review.md, at 320 and 390 px ---------- */
+  for (const width of [320, 390]) {
+    p = await mk({ viewport: { width, height: 640 } }, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 1 }, breed: 'lab', match: { step: 0, a: {}, done: true }, nation: 'eng' });
+    await p.goto(URL);
+    /* 6: "P-plate" is one word: a line never ends in "P-" (a word joiner after the hyphen, in every wording file). */
+    const pp = await p.evaluate(() => { const h = document.querySelector('#view h1'), n = [...h.childNodes].find((x) => x.nodeType === 3 && /P-\u2060plate/.test(x.nodeValue)); if (!n) return { found: false, text: h.textContent };
+      const r = document.createRange(), i = n.nodeValue.indexOf('P-'); r.setStart(n, i); r.setEnd(n, i + 8); return { found: true, lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size }; });
+    check(pp.found && pp.lines === 1, width + ' px: "P-plate" in the Road\'s title never breaks at its hyphen', pp);
+    /* 13: the end stop's "Your P-plate · Coming up · tap to look" is at most two lines beside the plate. */
+    const end = await p.evaluate(() => { const l = document.querySelector('.stop.end .stop-lab'), n = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); return { b: n(l.querySelector('b')), sub: n(l.querySelector('span')) }; });
+    check(end.b + end.sub <= 2, width + ' px: the end stop\'s label is at most two lines', end);
+    /* 2: a toast sits at the foot of the screen above the Next step bar, never over the title. */
+    await p.evaluate(() => TR.toast('New badge: Test badge'));
+    const tt = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), t = r('#toast'), h = r('#view h1'), n = r('.nextbar'); return { over: t.top < h.bottom && h.top < t.bottom, above: t.bottom <= n.top + 1 }; });
+    check(!tt.over && tt.above, width + ' px: a toast is not over the page title, and sits above the Next step bar', tt);
+    await p.evaluate(() => TR.toastNext());
+    /* 8: a stop later on the road says so in a neutral notice, not an error. */
+    await p.evaluate(() => { S.stop = 8; go('stop'); });
+    check(await p.locator('#view .alert.info').count() === 1, width + ' px: "This stop comes later" is a neutral notice (not red)');
+    /* 5: the Puppy tab's room is only as tall as the puppy needs, and the puppy is wholly inside it. */
+    await p.click('.tab[data-go="trial"]'); await p.waitForSelector('#home-scene');
+    const room = await p.evaluate(() => { const s = document.getElementById('home-scene').getBoundingClientRect(), d = document.getElementById('home-dog').getBoundingClientRect(); return { h: Math.round(s.height), inside: d.top >= s.top && d.bottom <= s.bottom && d.left >= s.left && d.right <= s.right }; });
+    check(room.h <= 150 && room.inside, width + ' px: the Puppy tab\'s room has no tall empty wall, and the puppy is inside it', room);
+    /* 11: a badge not earned yet says so with a lock, not by fading alone. */
+    await p.click('.tab[data-go="me"]'); await ME.openMeFor(p, '#badges .shelf');
+    const bd = await p.evaluate(() => { const li = [...document.querySelectorAll('#badges .shelf li')]; return { off: li.filter((x) => !x.classList.contains('on')).every((x) => { const s = x.querySelector('.b-state'); return s && s.offsetParent && s.querySelector('svg') && /Not earned yet/.test(s.textContent); }), n: li.length }; });
+    check(bd.n > 0 && bd.off, width + ' px: every badge not earned yet shows a lock and "Not earned yet"', bd);
+    await p.context().close();
+  }
+  /* 2: typing in a field near the foot of the screen, a toast goes under the top bar instead of over the field. */
+  p = await mk({ viewport: { width: 320, height: 480 } }, { v: 1, onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 1 }, breed: 'lab', match: { step: 0, a: {}, done: true }, nation: 'eng' });
+  await p.goto(URL);
+  await p.evaluate(() => { ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; }); go('pass'); });
+  await p.waitForSelector('#owner-name');
+  await p.evaluate(() => { const f = document.getElementById('owner-name'); f.focus(); f.scrollIntoView({ block: 'end' }); });
+  await p.keyboard.type('Sam');
+  await p.evaluate(() => TR.toast('Stop 9 done: The test. Biscuit is now 9 weeks old.'));
+  const tf = await p.evaluate(() => { const t = document.getElementById('toast').getBoundingClientRect(), f = document.getElementById('owner-name').getBoundingClientRect(); return { over: t.top < f.bottom && f.top < t.bottom, focus: document.activeElement.id }; });
+  check(!tf.over && tf.focus === 'owner-name', 'a toast never covers the field being typed in (and does not take focus)', tf);
+  await p.context().close();
 
   /* ---------- 14. Offline cache stays small: media is not pre-cached, only kept after play, within limits ---------- */
   p = await mk();

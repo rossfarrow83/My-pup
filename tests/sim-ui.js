@@ -172,6 +172,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(await p.locator('h1').first().innerText() === 'How key day 1 went', 'the debrief opens for key day 1');
     check(await p.locator('.sim-tl .tl').count() > 5, 'the timeline strip shows the day', await p.locator('.sim-tl .tl').count());
     check(/Routine: \d+ meals/.test(await p.locator('#view').innerText()), 'the routine is counted on one line');
+    /* docs/ux-review.md 7: the timeline entries are full-width rows of at least 44 px, and each Lesson button sits at the
+       end of its line in "What went well", not wrapped under it. */
+    const rows = await p.evaluate(() => ({ tl: [...document.querySelectorAll('.sim-tl-list .linkish')].map((b) => Math.round(b.getBoundingClientRect().height)),
+      well: [...document.querySelectorAll('.sim-well > li')].map((li) => { const b = li.querySelector('button'), x = li.querySelector('.grow'); if (!b || !x) return null; const r = b.getBoundingClientRect(), q = x.getBoundingClientRect(); return { h: Math.round(r.height), beside: r.left >= q.right - 1 && Math.abs(r.top + r.bottom - q.top - q.bottom) < 30 }; }).filter(Boolean) }));
+    check(rows.tl.length > 0 && rows.tl.every((h) => h >= 44) && rows.well.every((w) => w.h >= 44 && w.beside), 'the debrief: timeline entries are rows at least 44 px tall, and each Lesson button sits at the end of its line', rows);
     await shot(p, '06-debrief');
     const whyBtn = p.locator('.sim-tl-list .linkish:has(.chip)').first();
     if (await whyBtn.count()) {
@@ -395,6 +400,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(await p.evaluate(() => document.scrollingElement.scrollWidth <= 320), '320px: nothing runs off the side');
     const small = await p.$$eval('#sim-bar button, .sim-status button, .sim-rooms button', (bs) => bs.filter((b) => b.offsetParent && (b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 40)).map((b) => b.textContent.trim() || b.getAttribute('aria-label')));
     check(small.length === 0, '320px: tap targets at least 40px', small);
+    /* A short screen (320 x 640): the bar keeps Phone the vet and one row (Yes! and More in it) instead of covering most
+       of the screen; the rest are at the top of More, each still a button with its letter key (docs/ux-review.md 14). */
+    const bar = await p.evaluate(() => { const b = document.getElementById('sim-bar'); return { h: Math.round(b.getBoundingClientRect().height), row: [...b.querySelectorAll('.sim-acts.folded > [data-sim-act]')].map((x) => x.dataset.simAct) }; });
+    check(bar.h <= 640 * 0.3 && bar.row.length === 4 && bar.row.includes('mark') && bar.row[3] === 'more' && await p.locator('#sim-bar [data-sim-act="phoneVet"]').count() === 1, 'a short screen: the action bar folds to Phone the vet and one row, under a third of the screen', bar);
+    await p.click('[data-sim-act="more"]');
+    const folded = await p.$$eval('#sim-menu .sim-group:first-child [data-sim-act]', (bs) => bs.map((b) => [b.dataset.simAct, b.getAttribute('aria-keyshortcuts')]));
+    check(['reward', 'stroke', 'play', 'train', 'giveChew'].every((a) => folded.some(([x]) => x === a)) && folded.some(([x, k]) => x === 'stroke' && k === 'S') && await p.getAttribute('[data-sim-act="more"]', 'aria-expanded') === 'true', 'a short screen: the other commands are at the top of More, with their letter keys', folded);
+    await p.click('[data-sim-act="more"]');
+    await p.setViewportSize({ width: 320, height: 760 }); await p.waitForTimeout(150);
+    check(await p.locator('#sim-bar .sim-acts.folded').count() === 0 && await p.locator('#sim-bar > .sim-acts > [data-sim-act="stroke"]').count() === 1, 'a taller screen: the whole bar again');
+    await p.setViewportSize({ width: 320, height: 640 }); await p.waitForTimeout(150);
+    /* A toast sits above the action bar, not over the clock at the top (docs/ux-review.md 2). */
+    await p.evaluate(() => TR.toast('New badge: Test badge')); await p.waitForTimeout(100);
+    const tb = await p.evaluate(() => { const t = document.getElementById('toast').getBoundingClientRect(), b = document.getElementById('sim-bar').getBoundingClientRect(), c = document.getElementById('sim-clock').getBoundingClientRect(); return { t: [t.top, t.bottom], bar: b.top, clock: c.bottom }; });
+    check(tb.t[1] <= tb.bar && tb.t[0] >= tb.clock, 'a toast sits above the action bar, clear of the clock', tb);
+    await p.evaluate(() => TR.toastNext());
+    /* Dark mode: the room is dimmed so it does not glare; the puppy is not (docs/ux-review.md 4). */
+    await p.emulateMedia({ colorScheme: 'dark' });
+    const dim = await p.evaluate(() => ({ bg: getComputedStyle(document.querySelector('.sim-bg')).filter, pup: getComputedStyle(document.getElementById('sim-pup')).filter }));
+    check(/brightness\(0\.6\)/.test(dim.bg) && dim.pup === 'none', 'dark mode: the room is dimmed, the puppy is not', dim);
+    await shot(p, '16-320px-dark');
+    await p.emulateMedia({ colorScheme: 'light' });
     await shot(p, '16-320px');
     const unnamed = await p.$$eval('#view button', (bs) => bs.filter((b) => !(b.textContent.trim() || b.getAttribute('aria-label') || b.getAttribute('aria-labelledby') || b.getAttribute('aria-hidden') === 'true')).map((b) => b.outerHTML.slice(0, 80)));
     check(unnamed.length === 0, 'every button has a name', unnamed);
@@ -417,7 +444,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* Letter keys (WCAG 2.1.4 Character key shortcuts): on by default, can need Alt+Shift, or be turned off. Escape
        always works. A handled key is one the simulation takes (preventDefault). */
     const takes = (key, mods = {}) => p.evaluate(([key, mods]) => { const e = new KeyboardEvent('keydown', Object.assign({ key, code: key === ' ' ? 'Space' : 'Key' + key.toUpperCase(), bubbles: true, cancelable: true }, mods)); document.getElementById('sim-pup').dispatchEvent(e); return e.defaultPrevented; }, [key, mods]);
-    const hints = () => p.$$eval('#sim-bar [aria-keyshortcuts]', (bs) => bs.map((b) => b.getAttribute('aria-keyshortcuts')));
+    /* On this short screen some commands are in More: open it to read them all, then close it again. */
+    const hints = async () => { const shut = !(await p.locator('#sim-menu').count()); if (shut) await p.click('[data-sim-act="more"]'); const h = await p.$$eval('#sim-bar [aria-keyshortcuts]', (bs) => bs.map((b) => b.getAttribute('aria-keyshortcuts'))); if (shut) await p.click('[data-sim-act="more"]'); return h; };
     const pupFocus = async (keys) => { await p.focus('#sim-bar [data-sim-act="more"]'); await p.keyboard.press(keys); await p.waitForTimeout(100); return p.evaluate(() => document.activeElement && document.activeElement.id === 'sim-pup'); };
     check(await takes('s') && await takes(' ') && (await hints()).includes('S'), 'letter keys: on by default (S strokes, Space says Yes!, shown in aria-keyshortcuts)', await hints());
     await p.evaluate(() => { TR.simS().settings.keys = 'off'; TR.rerender(); });

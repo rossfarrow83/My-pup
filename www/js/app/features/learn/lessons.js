@@ -20,7 +20,7 @@ export const LESSONS = {};
 onContent("lessons", (c) => {
   c.items.forEach((l) => {
     MODULES[l.n - 1] = l.title; LESSONS[l.n] = { cards: l.cards.map((x) => [x.title, x.text]), quiz: [] };
-    registerRoadItem("l" + l.n, { title: "Lesson: " + l.title, done: () => !!S.learn.done[l.n], attrs: `data-lesson="${l.n}"` });
+    registerRoadItem("l" + l.n, { title: t("learn.road_item_lesson", { t: l.title }), done: () => !!S.learn.done[l.n], attrs: `data-lesson="${l.n}"` });
   });
 });
 onContent("check-questions", (c) => { c.items.forEach((q) => { const o = plain(q); delete o.id; delete o.lesson; LESSONS[q.lesson].quiz.push(o); }); });

@@ -99,6 +99,20 @@ function lineInner() {
 }
 
 /* ---------- The action bar: the main commands, "Phone the vet" always first (spec 5.4, 7.8) ---------- */
+/* On a short screen (700 px tall or less: a small phone, or a browser's bars taking the height) the bar would cover most
+   of the room, its buttons and the coach's tip. There it keeps "Phone the vet" and one row: the first three commands
+   (Yes! always among them) and More, which then starts with the rest of them. Every command is still a button, in the
+   bar or in More, with its letter key, so nothing is out of reach by keyboard or screen reader. */
+const SHORT = "(max-height: 700px)";
+export const shortScreen = () => { try { return !!(window.matchMedia && matchMedia(SHORT).matches); } catch (e) { return false; } };
+try { matchMedia(SHORT).addEventListener("change", () => { if (document.getElementById("sim-bar")) refresh(true); }); } catch (e) { /* old browser: the full bar */ }
+function foldBar(rows) {
+  const more = rows.findIndex((r) => r.includes('data-sim-act="more"'));
+  if (!shortScreen() || more < 0 || rows.length <= 4) return { rows, rest: [] };
+  const others = rows.filter((r, i) => i !== more), yes = others.findIndex((r) => r.includes('data-sim-act="mark"'));
+  if (yes > 2) others.splice(2, 0, others.splice(yes, 1)[0]);
+  return { rows: others.slice(0, 3).concat(rows[more]), rest: others.slice(3) };
+}
 const B = (act, label, key, cls = "", extra = "") => { const ks = keyHint(key); return `<button class="btn ${cls}" data-sim-act="${act}" ${ks ? `aria-keyshortcuts="${ks}"` : ""} ${extra}>${label}</button>`; };
 function barInner(v) {
   const st = S.sim, a = new Set(v.actions), undo = undoInfo();
@@ -125,9 +139,10 @@ function barInner(v) {
   if (v.puppy.asleep && !v.clock.isNight && st.mode !== "live" && !v.player.away) rows.push(B("ff", P.ff ? t("sim.ui.act.ff_off") : t("sim.ui.act.ff_on"), "", "ghost"));
   if (undo) rows.push(B("undo", t("sim.ui.act.undo", { what: undo.label }), "Control+Z", "ghost undo"));
   if (canRewind()) rows.push(B("rewind", t("sim.ui.act.rewind"), "", "ghost"));
-  return `${vet}<div class="sim-acts">${rows.join("")}</div>${P.menu ? moreMenu(v) : ""}`;
+  const fold = foldBar(rows);
+  return `${vet}<div class="sim-acts${fold.rest.length ? " folded" : ""}">${fold.rows.join("")}</div>${P.menu ? moreMenu(v, fold.rest) : ""}`;
 }
-function moreMenu(v) {
+function moreMenu(v, main = []) {
   const m = sim(), w = v.world, here = v.player.room, a = new Set(v.actions);
   const g = (title, items) => items.length ? `<div class="sim-group" role="group" aria-label="${esc(title)}"><h4>${esc(title)}</h4><div class="sim-acts">${items.join("")}</div></div>` : "";
   const respond = [B("ignore", t("sim.ui.act.ignore"), "", "ghost"), B("redirect", t("sim.ui.act.redirect"), "", "ghost"), B("giveSpace", t("sim.ui.act.give_space"), "", "ghost"), B("pat", t("sim.ui.act.pat"), "", "ghost")];
@@ -143,7 +158,7 @@ function moreMenu(v) {
   const alone = [5, 15, 30].map((n) => B("leave:" + n, t("sim.ui.act.leave", { n }), "", "ghost"));
   const night = ["bedroom", "landing", "hall", "kitchen"].map((p) => B("bed:" + p, t("sim.ui.act.bed." + p), "", m.s.bed.place === p ? "sel ghost" : "ghost", `aria-pressed="${m.s.bed.place === p}"`));
   const carry = (v.clock.isNight ? [] : ["kitchen", "living", "hall"]).filter((r) => r !== v.puppy.room).map((r) => B("carry:" + r, t("sim.ui.act.carry_to", { room: roomName(r) }), "", "ghost"));
-  return `<div class="sim-menu" id="sim-menu">${g(t("sim.ui.menu.respond"), respond)}${g(t("sim.ui.menu.care"), care.concat(hz))}${g(t("sim.ui.menu.carry"), carry)}${g(t("sim.ui.menu.out"), out)}${g(t("sim.ui.menu.handling"), handle)}${g(t("sim.ui.menu.alone"), alone)}${g(t("sim.ui.menu.night"), night)}</div>`;
+  return `<div class="sim-menu" id="sim-menu">${g(t("sim.ui.menu.main"), main)}${g(t("sim.ui.menu.respond"), respond)}${g(t("sim.ui.menu.care"), care.concat(hz))}${g(t("sim.ui.menu.carry"), carry)}${g(t("sim.ui.menu.out"), out)}${g(t("sim.ui.menu.handling"), handle)}${g(t("sim.ui.menu.alone"), alone)}${g(t("sim.ui.menu.night"), night)}</div>`;
 }
 
 /* ---------- Things in front of the room: the session question, pause, a card, a moment, training, a walk ---------- */
@@ -383,7 +398,7 @@ function refreshNow(force) {
   if (!v.decision) P.cardShown = 0;
   soundCue("sim", v); /* room and puppy sounds (soundEngine flag) */
 }
-const barKey = (v) => [v.actions.join(), v.player.away, v.clock.isNight, v.puppy.awakeAtNight, v.puppy.asleep, v.activity && v.activity.kind, !!v.world.visitor, !!undoInfo(), canRewind(), P.ff, P.menu, !!P.moment, !!P.training, !!P.walk, S.sim.paused].join("|");
+const barKey = (v) => [shortScreen(), v.actions.join(), v.player.away, v.clock.isNight, v.puppy.awakeAtNight, v.puppy.asleep, v.activity && v.activity.kind, !!v.world.visitor, !!undoInfo(), canRewind(), P.ff, P.menu, !!P.moment, !!P.training, !!P.walk, S.sim.paused].join("|");
 
 /* ---------- The frame loop ---------- */
 export function startLoop() {

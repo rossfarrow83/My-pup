@@ -89,7 +89,7 @@ export function homeRoomBelow() {
 export function homeRoomHtml() {
   const pd = pupDog();
   return `<div class="card"><div class="row"><h1 class="h3 grow">${esc(Pname())}</h1>${pupAgeChip()}</div>
-    <div class="scene" id="home-scene"><span class="fix" style="left:3%">${t("puppy.room.bed_2", { v1: S.pup.bed && accOn(ACC[4]) ? bedSvg() : ICONS.nap })}</span><span class="fix" style="left:24%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>
+    <div class="scene" id="home-scene" style="--dog-w:${dogW()}px"><span class="fix" style="left:3%">${t("puppy.room.bed_2", { v1: S.pup.bed && accOn(ACC[4]) ? bedSvg() : ICONS.nap })}</span><span class="fix" style="left:24%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>
       <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${homeTapLabel(esc(Pname()))}">${animatedBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
 }
 export function gamesHtml() {

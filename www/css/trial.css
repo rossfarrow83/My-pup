@@ -20,9 +20,12 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 .snack.dragging { transition: none; }
 .hint { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
 /* Room scene, whole-body dog, drag tray and walk game */
-.scene { position: relative; height: 178px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(var(--green-soft) 0 64%, #D9C7A8 64% 100%); }
-:root[data-theme="dark"] .scene, .dark .scene { background: linear-gradient(var(--green-soft) 0 64%, #4A3F30 64% 100%); }
-@media (prefers-color-scheme: dark) { .scene { background: linear-gradient(var(--green-soft) 0 64%, #4A3F30 64% 100%); } }
+.scene { --floor: #D9C7A8; --floor-at: 64%; position: relative; height: 178px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(var(--green-soft) 0 var(--floor-at), var(--floor) var(--floor-at) 100%); }
+:root[data-theme="dark"] .scene, .dark .scene { --floor: #4A3F30; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { --floor: #4A3F30; } }
+/* The Puppy tab's room on a phone: only as tall as the puppy (it grows with the stops, --dog-w) and its speech bubble
+   need, with the floor kept at 64 px, instead of about 110 px of empty wall above the puppy. */
+@media (max-width: 480px) { #home-scene { height: max(132px, calc(var(--dog-w, 84px) * 0.75 + 48px)); --floor-at: calc(100% - 64px); } }
 .scene.drop { outline: 3px dashed var(--sun); outline-offset: -3px; }
 .fix { position: absolute; bottom: 10px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; pointer-events: none; }
 .fix svg { display: block; margin: 0 auto 2px; }

@@ -1,6 +1,6 @@
 /* Local help: your area, official links, how to choose, partners. */
 import { onContent } from "../core/content.js";
-import { t, whenStrings } from "../core/i18n.js";
+import { inEnglish, langEn, t, whenStrings } from "../core/i18n.js";
 import { onBoot, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -116,8 +116,8 @@ export function localFindHtml(J) {
     if (!links.length) body = `<p class="small">${t("local.we_have_not_checked_official", { name: esc(J.name) })}</p>`;
     else body = LOCAL_TYPES.filter(([t]) => links.some((l) => l.type === t)).map(([tt, label]) => `<div class="lgroup" data-type="${tt}"><h4>${esc(label)}</h4><ul class="links">${links.filter((l) => l.type === tt).map((l) => {
       const q = l.query && L.area;
-      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}">${esc(l.name)}</a><span class="small">${esc(l.by)}${l.note ? ". " + esc(l.note) : ""}${L.area && l.search && !q ? ` ${t("local.search_there_for_area", { area: esc(L.area) })}` : ""}${q ? ` ${t("local.opens_with_area", { area: esc(L.area) })}` : ""}</span></li>`;
-    }).join("")}</ul>${tt === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">${t("local.links_checked", { checked: esc(LOCAL.checked), how: esc(LOCAL.how) })}</p>` : "");
+      return `<li><a href="${esc(localUrl(l))}" target="_blank" rel="noopener noreferrer" data-ltype="${l.type}"${langEn()}>${esc(l.name)}</a><span class="small">${inEnglish(esc(l.by) + (l.note ? ". " + esc(l.note) : ""))}${L.area && l.search && !q ? ` ${t("local.search_there_for_area", { area: esc(L.area) })}` : ""}${q ? ` ${t("local.opens_with_area", { area: esc(L.area) })}` : ""}</span></li>`;
+    }).join("")}</ul>${tt === "vet" ? localVetHtml() : ""}</div>`).join("") + (LOCAL.checked ? `<p class="small">${t("local.links_checked", { checked: esc(LOCAL.checked), how: inEnglish(esc(LOCAL.how)) })}</p>` : "");
   }
   return `<div class="card" id="local-find"><h3>${t("local.find_help_near_you")}</h3><p class="small">${t("local.official_and_recognised_registers_and")}</p>${body}</div>`;
 }
@@ -152,9 +152,9 @@ export function partnersHtml() {
   const list = PARTNERS.filter((p) => !p.places || p.places.includes(S.nation));
   if (!list.length) return "";
   return `<div class="card" id="partners"><h3>${t("local.partners_and_perks")}</h3><p class="small">${t("local.businesses_we_have_checked_some")}</p>
-    <ul class="partners">${list.map((p) => `<li><div class="row"><b class="grow">${esc(p.name)}</b>${p.paid ? `<span class="chip warn">${t("local.paid_partnership")}</span>` : ""}${p.referral ? `<span class="chip warn">${t("local.referral_link_we_may_earn")}</span>` : ""}</div>
-      <p class="small">${esc(p.type)} · ${esc(p.area)}</p><p>${esc(p.offer)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer${p.paid || p.referral ? " sponsored" : ""}" data-ltype="partner">${t("local.visit", { name: esc(p.name) })}</a>
-      <details><summary>${t("local.why_theyre_here")}</summary><ul class="small rules-list">${(p.why.length ? p.why : []).concat(PARTNER_CRITERIA).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details></li>`).join("")}</ul></div>`;
+    <ul class="partners">${list.map((p) => `<li><div class="row"><b class="grow"${langEn()}>${esc(p.name)}</b>${p.paid ? `<span class="chip warn">${t("local.paid_partnership")}</span>` : ""}${p.referral ? `<span class="chip warn">${t("local.referral_link_we_may_earn")}</span>` : ""}</div>
+      <p class="small">${esc(p.type)} · ${esc(p.area)}</p><p${langEn()}>${esc(p.offer)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer${p.paid || p.referral ? " sponsored" : ""}" data-ltype="partner">${t("local.visit", { name: inEnglish(esc(p.name)) })}</a>
+      <details><summary>${t("local.why_theyre_here")}</summary><ul class="small rules-list">${(p.why.length ? p.why : []).map((w) => `<li${langEn()}>${esc(w)}</li>`).concat(PARTNER_CRITERIA.map((w) => `<li>${esc(w)}</li>`)).join("")}</ul></details></li>`).join("")}</ul></div>`;
 }
 onBoot(() => document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("a[data-ltype]"); if (!a) return;

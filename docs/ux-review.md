@@ -9,8 +9,8 @@ Me, Local and the paywall. With every flag on (`tests/lib/standins.js`), Me and 
 edge, text cut off in its box, and buttons under 44 by 44 px; focus was followed through the first run, a stop, a
 lesson, the test and Me.
 
-Small, local fixes were made on branch `feat/uxfix` (below). The bigger suggestions, which need a design or content
-decision, are listed after them; nothing in them has been done.
+Small, local fixes were made on branch `feat/uxfix` (below). The bigger suggestions followed on branch `feat/ux2`
+(the second table, numbered as they were in the list); the three left are design decisions and stay as suggestions.
 
 ## Fixed
 
@@ -40,56 +40,50 @@ Local, gifts) has a Back or Close; error messages say what happened and what to 
 `role=status`); no placeholder or missing wording showed in English, German or Welsh, and every placeholder in the
 German and Welsh UI strings matches the English.
 
+### Second pass: the suggestions (branch `feat/ux2`)
+
+Each checked in English, German and Welsh at 320, 390 and 1280 px, light and dark (about 250 screenshots with the same
+scripted checks), and in the browser suites named below. Pictures: before on the left, after on the right, 320 px.
+
+| # | What | Before | After |
+|---|---|---|---|
+| 2 | Toasts | fixed under the top bar: over the page title, and over the certificate's name box while you type in it | at the foot of the screen, above the tab bar and above the Road's Next step bar or the simulation's action bar (`placeToast()` in `core/ui.js`, run on every toast, render, resize, scroll and focus change). If the focused field is down there (a short screen, the on-screen keyboard), the toast goes under the top bar instead; it is still never over the focused field. Still `role=status` and polite, and it never takes focus. `tests/road.js` 15 and `tests/sim-ui.js` 6 |
+| 4 | The simulation's room in dark mode | the cream room glared on the dark page | the room art dimmed (`brightness(0.6)`), the scene behind it dark, the item tiles darker; the puppy, the warning signs and the labels are not dimmed, and axe finds no contrast problem (`tests/a11y.js` 3, 6). `tests/sim-ui.js` 6 |
+| 5 | The Puppy tab's room | 178 px tall, about 110 px of plain sky above the floor at 320 px | 132 px tall below 480 px wide (sized from the puppy's own size, so a bigger breed gets more room); the puppy, the bed, the bowl and the garden door are all inside it. `tests/road.js` 15 |
+| 6 | Words that must not break | "P-plate" broke at its hyphen ("your P- / plate"); German "0 % / der" broke before the per cent sign | the content loader (`tie()` in `core/content.js`) puts a word joiner (U+2060) after a hyphen that follows a single capital letter ("P-plate", "L-plate", "P-Schild", "E-Mail") and a no-break space between a number and "%", in every wording file as it loads (strings, lessons, the road, badges, for every language) and in text filled in by `t()`. A word joiner rather than the non-breaking hyphen U+2011, which neither of the app's fonts has. Ids, links and keys are left alone. The supporters page (`back.html`) has the word joiner written in. `tests/road.js` 15, `tests/de.js` 11 |
+| 7 | The day's debrief | timeline entries 32 px text buttons; Lesson buttons in "What went well" wrapped under their line | timeline entries are full-width rows at least 44 px tall, with "Why?" at the end of the row; "What went well" and "One thing to try next" are rows with the text on the left and the Lesson button at the right, which wrap as a unit. `tests/sim-ui.js` 2 |
+| 8 | "Buying a pass is not switched on in this version yet" | drawn as an error (red) | `.alert.info`: a neutral card with a grey edge, for notices that are not errors (also the locked-stop note on the Road and the language reload note). `tests/payments.js` 10 |
+| 9 | English inside German and Welsh pages | no `lang`: read with German or Welsh pronunciation | marked `lang="en"` where it comes from: Local's link names, who runs them and their notes, and the partner list (`inEnglish()` and `langEn()` in `core/i18n.js`); and any wording that falls back to English. `t()` and the content loader note every English string they hand out on a German or Welsh page, and `features/a11y.js` wraps that text in `<span lang="en">` wherever it is drawn (a watcher on the page, so it covers every screen without each one doing it). `tests/de.js` 11, `tests/cy.js` |
+| 10 | Small inline text buttons (`.linkbtn`, `.linkish`, the debrief's entries) | 32 px, some 40 | one rule in `css/a11y.css`: a text button on its own is 44 px tall; one inside a sentence is at least 24 px with its line spacing, as WCAG 2.5.8 allows for inline targets (Local's "Me, Settings"). The debrief's entries are 44 px rows (7) |
+| 11 | Unearned badges and locked tricks | badges faded only | each badge not earned yet shows a lock and "Not earned yet" in full-contrast text, with a dashed edge; the tricks already had a lock icon. `tests/road.js` 15 |
+| 13 | Road: "Your P-plate · Coming up · tap to look" | three lines at 320 px beside the large plate | the plate tile 100 px instead of 130 below 360 px wide, and the label may use the width; two lines at most in all three languages (German shortened to "Kommt noch · antippen"). `tests/road.js` 15, `tests/de.js` 11, `tests/cy.js` |
+| 14 | The puppy game's action bar on a short screen | about 300 px of a 640 px screen (German 328) | on screens up to 700 px tall the bar folds to one row: the first two actions, Yes! and More. More lists the rest under "Main actions" first, so every action is still one tap away and in the keyboard and screen-reader order; the bar is tighter too. 122 px in English, 142 in German and Welsh. A taller screen keeps the full bar. `tests/sim-ui.js` 6, `tests/cy.js` |
+
+![2: a toast on the certificate, German, 320 px](ux-review/fixed-toast.png)
+![4: the simulation in dark mode](ux-review/fixed-sim-dark.png)
+![5: the Puppy tab's room](ux-review/fixed-puppy-room.png)
+![6: the test's intro](ux-review/fixed-p-plate.png)
+![7, 10: the debrief's timeline and lessons](ux-review/fixed-debrief.png)
+![8: the paywall notice](ux-review/fixed-paywall-notice.png)
+![9: Local in German, dark, with text marked lang="en" outlined for the picture](ux-review/fixed-local-lang.png)
+![11: the badge shelf](ux-review/fixed-badges.png)
+![13: the end of the Road](ux-review/fixed-road-end.png)
+![14: the puppy game at 320 by 640 px](ux-review/fixed-sim-bar.png)
+
 ## Suggestions (not done)
+
+These are design decisions, left as they are.
 
 1. **Page titles come in two sizes with no rule.** The Road, Me and Local use the full `h1` (34 px); Learn, the test
    and the paywall the `h1` drawn as `h2` (22 px). Pick one size for a tab's title and one for a sub-screen's.
    ![Road, Learn, the test and Me at 320 px](ux-review/page-titles.png)
-2. **Toasts cover the top of the screen.** On the certificate, "Stop 9 done" sits over the page title and the name
-   box while you type in it. Place toasts at the bottom above the tab bar, or below the top bar, and never over the
-   focused field.
-   ![Toast over the certificate's title and name box, German, 320 px](ux-review/toast-over-title.png)
 3. **Desktop (1280 px) is a 460 px phone column on an empty page.** Fine for now; a two-column layout (the Road or
    lesson beside Me's progress, or the simulation's room beside its controls) would use the space.
    ![The Road at 1280 px](ux-review/desktop-1280.png)
-4. **The simulation's room stays bright in dark mode.** The rest of the screen goes dark; the cream room glares.
-   A dimmed palette for the room art in dark mode (keeping the label contrast `tests/a11y.js` checks).
-   ![Simulation in dark mode, 320 px](ux-review/sim-dark.png)
-5. **The Puppy tab's room is mostly empty sky.** About 110 px of plain colour above the floor at 320 px. A shorter
-   room, or the window and furniture of the simulation's room.
-   ![Puppy tab at 320 px](ux-review/puppy-tab-room.png)
-6. **"P-plate" breaks at its hyphen** ("earn your P- / plate") on the test, the Road and elsewhere. A non-breaking
-   hyphen (U+2011) in the wording, once the font is checked for the character, or `white-space: nowrap` around it.
-   German has the same with "0 % / der Wachzeit" (a no-break space before %).
-   ![The test's intro at 320 px](ux-review/p-plate-break.png)
-7. **The day's debrief.** The timeline entries are text buttons 32 px tall (above the 24 px minimum, under 44), and
-   the Lesson buttons in "What went well" wrap under their line. A list of full-width rows, each 44 px, with the
-   lesson link at the end.
-   ![Debrief at 320 px](ux-review/debrief-list.png)
-8. **"Buying a pass is not switched on in this version yet" is drawn as an error** (red), though nothing went
-   wrong. An information style (neutral or green) for notices that are not errors.
-   ![Paywall notice](ux-review/paywall-notice.png)
-9. **English inside German and Welsh pages has no `lang`.** Local's organisation and link names ("Find a Vet",
-   "Royal College of Veterinary Surgeons"), and any content item that falls back to English, are read by a screen
-   reader with German or Welsh pronunciation and hyphenated with the wrong dictionary. Mark them `lang="en"` (the
-   content loader knows when it falls back).
-   ![Local in German, dark, 320 px](ux-review/local-english-names.png)
-10. **Small inline text buttons.** Local's "Me, Settings" link button and the sim log's entries are 32 px tall;
-    inline links in a sentence are exempt, but as stand-alone rows they could be 44 px.
-11. **Unearned badges and locked tricks are faded.** They pass (disabled controls are exempt), but the shelf of 16
-    faded badges reads as broken; a count with "See all" (as `meGroups` does) or a lock icon with full-contrast text.
 12. **Me is long with many flags on**: handled by `meGroups` (now on `main`).
-13. **Road: "Your P-plate · Coming up · tap to look"** wraps to three lines at 320 px beside the large plate tile.
-    A shorter label or the tile smaller at 320 px.
-14. **The puppy game's action bar covers most of a short phone screen.** It is sticky at the foot of the screen; at
-    320 × 640 px, with the decision buttons and "Speed up while you're out", it is about 300 px tall, so the room,
-    the room buttons and the coach's tip are hidden under it until you scroll (the one-handed setting already caps
-    it at 40 % of the height). Cap it the same way on short screens, or let it fold to the main actions with a
-    "More" button. (Shown in the demo build, whose banner takes the top.)
-    ![The puppy game at 320 by 640 px](ux-review/sim-bar-320.png)
 
 ## How it was checked
 
 The screenshots and checks were made with Playwright scripts kept out of the repository (they were for the review
 only); `tests/all-flags.js`, `tests/a11y.js`, `tests/de.js` and `tests/cy.js` cover the same screens in CI. The
-pictures here are PNG at device scale 1, about 250 KB in all.
+pictures here are PNG at device scale 1, about 260 KB in all (the second pass's scripts also outlined `lang="en"` text for picture 9).

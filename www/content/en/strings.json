@@ -287,6 +287,7 @@
   "learn.cards.through_your_puppys_eyes": "Through your puppy’s eyes",
   "learn.cards.try_it": "Try it",
   "learn.cards.quick_check": "Quick check",
+  "learn.road_item_lesson": "Lesson: {t}",
   "learn.cards.lesson": "Lesson {n} · {v1}",
   "learn.cards.lesson_complete": "Lesson complete",
   "learn.cards.is_done_of_12_lessons": "{v1} is done. {v2} of 12 lessons finished.",

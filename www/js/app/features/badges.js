@@ -3,7 +3,7 @@ import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
 import { BADGE_RULES, onBoot, registerBadge, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
-import { esc, meHead, toast } from "../core/ui.js";
+import { ICON_LOCK, esc, meHead, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
 import { certReady } from "./certificate.js";
 import { meetupsOn } from "./circles-state.js";
@@ -48,10 +48,11 @@ export const shownBadges = () => BADGES.filter((x) => !x.shown || x.shown());
 export function badgeSvg(on) {
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L29 8 L36 7 L38 14 L44 18 L41 24 L44 30 L38 34 L36 41 L29 40 L24 45 L19 40 L12 41 L10 34 L4 30 L7 24 L4 18 L10 14 L12 7 L19 8 Z" fill="${on ? "#2F6B4F" : "none"}" stroke="${on ? "#2F6B4F" : "currentColor"}" stroke-width="2"/>${on ? `<path d="M15 24 L21 30 L33 17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="24" cy="24" r="4" fill="currentColor" opacity=".4"/>`}</svg>`;
 }
+/* Not by fading alone (WCAG 1.4.1): a badge not earned yet has a dashed border and says so, with a lock. */
 export function badgeShelfHtml() {
   const B = shownBadges(), got = B.filter((x) => S.badges[x.id]).length;
   return `<div class="card" id="badges"><div class="row">${meHead(t("badges.badges"), "grow")}<span class="chip ${got ? "good" : ""}">${t("badges.of", { got, length: B.length })}</span></div><p class="small">${t("badges.each_badge_marks_something_you")}</p>
-    <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? t("badges.earned") : t("badges.not_earned_yet")}</span></li>`; }).join("")}</ul></div>`;
+    <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span>${on ? `<span class="sr">${t("badges.earned")}</span>` : `<span class="b-state">${ICON_LOCK}${t("badges.not_earned_yet")}</span>`}</li>`; }).join("")}</ul></div>`;
 }
 export function rewardsNoteHtml() {
   return `<div class="card" id="rewards"><details><summary>${t("badges.how_rewards_work")}</summary>

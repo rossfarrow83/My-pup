@@ -1,5 +1,5 @@
 /* Local and community */
-.linkbtn { font: inherit; font-size: inherit; font-weight: 700; background: none; border: 0; padding: 6px 2px; color: var(--ink); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.linkbtn { font: inherit; font-size: inherit; font-weight: 700; background: none; border: 0; padding: 4px 2px; color: var(--ink); text-decoration: underline; cursor: pointer; }   /* size: a11y.css */
 .linkbtn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 h4 { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0; }
 #local-area .pair { grid-template-columns: 1fr auto; }

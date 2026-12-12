@@ -44,13 +44,13 @@ The aim of the layout is that several large features can be built at the same ti
 | **core/** | Shared by everything. A feature may import these, never the other way round, except where a core module needs a feature's data (see below). |
 | `core/registry.js` | The registration API. Imports nothing, so it is always ready. |
 | `core/events.js` | The single delegated `click`, `input` and `change` listeners that dispatch to registered handlers. |
-| `core/content.js` | Loads content per locale with per-item fallback to English; `onContent`, `addStrings`, `plain`, `REVIEW_STATUSES`. |
-| `core/i18n.js` | `t(key, vars)`, `fill`, `whenStrings`, locale choice, and number, money and date formatting with `Intl`. |
+| `core/content.js` | Loads content per locale with per-item fallback to English; `onContent`, `addStrings`, `plain`, `REVIEW_STATUSES`. As it loads, `tie()` keeps "P-plate" and "30 %" from breaking (a word joiner after a capital letter's hyphen, a no-break space before %; ids, links and keys are left alone), and English that fills a German or Welsh gap is noted for `features/a11y.js` to mark `lang="en"`. |
+| `core/i18n.js` | `t(key, vars)`, `fill`, `whenStrings`, locale choice, and number, money and date formatting with `Intl`. `ENGLISH_SHOWN` (English handed out on a German or Welsh page), `inEnglish(html)` and `langEn()` for English data such as Local's link names. |
 | `core/flags.js` | Feature flags from `window.TR_CONFIG.flags`, with defaults. |
 | `core/brand.js` | `BRAND`, the contents of `brand.json`. |
 | `core/state.js` | `S`, `DEF()`, `save()`, `migrate()`, `KEY`, `addXp`, `setS`. |
 | `core/router.js` | `go()`, `render()`, the top bar and tabs, hash routes. |
-| `core/ui.js` | `$`, `esc`, sound and vibration (`fx`), toasts, focus, icons. |
+| `core/ui.js` | `$`, `esc`, sound and vibration (`fx`), toasts (`placeToast()` keeps them above the tab bar and sticky action bars and off the focused field), focus, icons. |
 | `core/untrusted.js` | `cleanTrial()`: a trial from a hand-over link or a live snapshot, cleaned before it becomes `S.trial` (docs/security-review.md). |
 | `core/util.js`, `core/format.js`, `core/site.js` | Dates, shuffling, base64, analytics events; money; the public site address. |
 | `core/pace.js` | Slow, Normal and Fast. |

@@ -360,6 +360,24 @@ async function audit(p, label) {
     check(start && await p.evaluate((labels) => labels.some((l) => document.getElementById('view').innerHTML.toLowerCase().includes(l.toLowerCase())), SR.items.map((r) => r.label).filter(Boolean)), 'simulation in Welsh: a key day starts and its rooms have Welsh names');
     await p.context().close(); }
 
+  /* docs/ux-review.md 9, 13, 14: Local's English links marked lang="en"; the end stop's label in two lines at 320 px;
+     the simulation's bar folded on a 320 x 640 screen. */
+  { const p = await mk({ viewport: { width: 320, height: 640 } }, { v: 1, view: 'road', locale: 'cy', nation: 'wal', breed: 'lab', onboard: { done: true, step: 'done' }, match: { step: 0, a: {}, done: true }, pup: { name: 'Mali', look: 1 } });
+    await p.goto(URL);
+    const end = await p.evaluate(() => { const l = document.querySelector('.stop.end .stop-lab'), n = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); return { b: n(l.querySelector('b')), sub: n(l.querySelector('span')) }; });
+    check(end.b + end.sub <= 2, '320 px: the end stop\'s label is at most two lines in Welsh', end);
+    await p.evaluate(() => TR.go('local')); await p.waitForSelector('#local-find a[data-ltype]', { timeout: 10000 }).catch(() => {});
+    const loc = await p.evaluate(() => [...document.querySelectorAll('#local-find a[data-ltype]')].map((a) => a.getAttribute('lang')));
+    check(loc.length > 0 && loc.every((x) => x === 'en'), 'Local in Welsh: the official links (English names) are marked lang="en"', loc);
+    await p.evaluate(() => TR.go('trial')); await p.waitForSelector('[data-sim="start"]');
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]');
+    for (let i = 0; i < 4 && await p.locator('#sim-card').count(); i++) { if (!(await p.locator('[data-sim="choose"]').count())) await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('[data-sim="choose"]'); await p.waitForTimeout(150); }
+    await p.waitForSelector('#sim-bar [data-sim-act="takeOut"]', { timeout: 10000 }).catch(() => {});
+    await p.click('[data-sim="pause"]'); await p.waitForTimeout(150);
+    const bar = await p.evaluate(() => ({ h: Math.round(document.getElementById('sim-bar').getBoundingClientRect().height), folded: !!document.querySelector('#sim-bar .sim-acts.folded') }));
+    check(bar.folded && bar.h <= 640 * 0.3, 'simulation in Welsh at 320 x 640: the action bar folds to one row', bar);
+    await p.context().close(); }
+
   check(!missingWording.size, 'no missing wording', [...missingWording]);
   const report = [...leaks].map(([s, where]) => ({ s, where, known: isKnown(s) }));
   console.log(`English on screen in Welsh: ${report.length} pieces (${report.filter((x) => x.known).length} known)`);

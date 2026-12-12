@@ -22,6 +22,16 @@
 .sim-scene { position: relative; height: 230px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #EEE; touch-action: pan-y; user-select: none; -webkit-user-select: none; contain: layout paint; }
 .sim-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sim-dark { position: absolute; inset: 0; background: rgba(10, 16, 30, 0.45); pointer-events: none; }
+/* Dark mode: the room's walls, floor and window are dimmed so the room does not glare beside the dark screen; the puppy,
+   the things in the room and the labels over it keep their own colours, so they stand out more, not less. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sim-scene { background: #2A2F2C; }
+  :root:not([data-theme="light"]) .sim-bg { filter: brightness(0.6) saturate(0.85); }
+  :root:not([data-theme="light"]) .sim-obj { background: rgba(255, 255, 255, 0.14); }
+}
+:root[data-theme="dark"] .sim-scene { background: #2A2F2C; }
+:root[data-theme="dark"] .sim-bg { filter: brightness(0.6) saturate(0.85); }
+:root[data-theme="dark"] .sim-obj { background: rgba(255, 255, 255, 0.14); }
 .sim-objs { position: absolute; inset: 0; }
 .sim-obj { position: absolute; transform: translateX(-50%); width: 48px; height: 48px; padding: 4px; border: 2px solid transparent; border-radius: 10px; background: rgba(255,255,255,0.35); cursor: pointer; display: grid; place-items: center; }
 .sim-obj svg { width: 100%; height: 100%; }
@@ -64,6 +74,10 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-bar.lefty .sim-acts { direction: rtl; }
 .sim-bar.lefty .sim-acts > * { direction: ltr; }
 .sim-bar.onehand { max-height: 40vh; overflow-y: auto; }
+/* Folded on a short screen (play.js foldBar): one row of four, Yes! no wider than the rest, a lower bar. */
+.sim-acts.folded { grid-template-columns: repeat(4, 1fr); }
+.sim-acts.folded .big-yes { grid-column: auto; font-size: 16px; }
+@media (max-height: 700px) { .sim-bar { padding-top: 6px; gap: 6px; } .sim-bar .vet { min-height: 44px; padding-block: 8px; } .sim-menu { max-height: 42vh; } }
 .sim-bar .warnish { border-color: var(--red); background: var(--red-soft); color: var(--ink); }
 .sim-menu { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
 .sim-group h4 { margin: 0 0 4px; font-size: 14px; }
@@ -84,8 +98,17 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .tl.alone { background: #8C6A4A; top: 30px; height: 18px; }
 .tl.visitor, .tl.event { background: var(--sun); }
 .tl.decision { background: #17201B; width: 6px; }
-.sim-tl-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.linkish { font: inherit; background: none; border: 0; padding: 4px 0; color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left; min-height: 32px; }
+.sim-tl-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }
+/* .linkish: base.css, sized in a11y.css. The day's timeline as a list of full-width rows, each at least 44 px, with
+   "Why?" at the end of its row; "What went well" and "One thing to try" likewise, the Lesson button at the row's end. */
+.sim-tl-list .linkish { display: flex; width: 100%; gap: 8px; align-items: center; justify-content: space-between; text-decoration: none; }
+.sim-tl-list .linkish > span:first-child { text-decoration: underline; }
+.sim-tl-list .linkish .chip { flex: none; }
+.sim-tl-list > li + li, .sim-well > li + li { border-top: 1px solid var(--line); }
+.sim-well { list-style: none; margin: 0 0 6px; padding: 0; }
+.sim-well > li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; }
+.sim-well > li > .grow { flex: 1; min-width: 0; }
+.sim-well > li > .btn, .sim-well > li > a, .sim-well > li > button { flex: none; margin-left: auto; }
 .sim-why { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .sim-why ol { margin: 4px 0; padding-left: 20px; }
 .sim-habit { display: grid; grid-template-columns: 96px 1fr minmax(70px, auto); gap: 8px; align-items: center; font-size: 14px; }

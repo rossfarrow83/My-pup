@@ -74,7 +74,7 @@ export async function makeShare() {
   const st = (m) => { const n = $("#share-st"); if (n) n.textContent = m; };
   const go = $("#share-go");
   if (go) go.addEventListener("click", async () => {
-    try { await navigator.share({ files: [file], text: shareText(withName), url: HOSTED }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
+    try { await navigator.share({ files: [file], text: shareText(withName).replace(/\u2060/g, ""), url: HOSTED }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
     catch (e) { st(e && e.name === "AbortError" ? t("share.not_shared") : t("share.sharing_did_not_work_here")); }
   });
   const dl = $("#share-dl"); if (dl) dl.addEventListener("click", () => track("share_card", { method: "download", stops: stopsDone(), name: withName }));

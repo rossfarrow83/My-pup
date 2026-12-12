@@ -42,3 +42,10 @@ h1.h3 { font-weight: 700; font-size: 17px; line-height: inherit; letter-spacing:
 /* Toasts: between messages #toast is hidden but stays in the accessibility tree, empty and off screen, so the next
    message is read out as soon as it is written (4.1.3). Shown, it is drawn as before (road.css). */
 #toast[hidden] { display: block; position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none; }
+/* Text buttons, .linkish and .linkbtn (2.5.8, and the app's 44 px rule): one on a line of its own (a timeline entry, a
+   question's title, "Report", "Leave the group") is at least 44 px tall; one inside a sentence (in a paragraph: "Change
+   it in Me, Settings") keeps to the line of text but is at least 24 px tall, the minimum, with the paragraph's spacing
+   round it. */
+.linkish, .linkbtn { min-height: 44px; display: inline-flex; align-items: center; }
+p .linkish, p .linkbtn { display: inline-block; min-height: 24px; padding-block: 2px; vertical-align: baseline; }
+

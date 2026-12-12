@@ -11,7 +11,7 @@
    in window.TR_BRAND, so nothing is fetched there. */
 import { setBrand } from "./brand.js";
 import { FLAGS } from "./flags.js";
-import { chooseLocale, moreStrings, setStrings } from "./i18n.js";
+import { chooseLocale, moreStrings, noteFallback, setStrings } from "./i18n.js";
 
 const NEEDS = [];
 export const CONTENT = {};
@@ -39,7 +39,41 @@ export function addContentFilter(fn, order = 500) { FILTERS.push({ fn, order });
    the same to wording loaded later (the simulation's own text). */
 let VARIANT = null, vary = null;
 export function setTextVariant(fn) { VARIANT = fn; }
-export const varyText = (name, data) => (vary && data ? vary(name, data) : data);
+export const varyText = (name, data) => tieAll(vary && data ? vary(name, data) : data);
+
+/* Typography, for every wording and content file as it loads (and the simulations' own text, varyText): a one-letter
+   prefix stays with its word ("P-plate", "L-Schild", "E-Mail": an invisible word joiner after the hyphen, so a line
+   never ends in "P-"; the hyphen itself stays the font's own, which has no non-breaking hyphen), and a number stays
+   with its per cent sign ("30 %" in German and Welsh: a no-break space). Ids and addresses are left alone. */
+const NO_TIE = new Set(["id", "ids", "lesson", "lessons", "card", "cards", "url", "href", "src", "img", "icon", "type", "kind", "key", "tags", "about", "version", "status", "reviewer", "reviewedAt", "source", "sources", "sk", "skill"]);
+const TIE_HYPHEN = /(^|[^\p{L}\p{N}\u2060-])(\p{Lu})-(?=\p{L})/gu, TIE_PERCENT = /([\p{N}}]) %/gu;
+export const tie = (s) => String(s).replace(TIE_HYPHEN, "$1$2-\u2060").replace(TIE_PERCENT, "$1\u00A0%");
+export function tieAll(d, key) {
+  if (typeof d === "string") return NO_TIE.has(key) ? d : tie(d);
+  if (Array.isArray(d)) return d.map((x) => tieAll(x, key));
+  if (!d || typeof d !== "object") return d;
+  const o = {};
+  for (const k of Object.keys(d)) o[k] = tieAll(d[k], k);
+  return o;
+}
+
+/* English inside a German or Welsh page (WCAG 3.1.2): every piece of text a translation does not have yet, and so
+   shows in English (overlay below), is noted (core/i18n.js noteFallback), so the screen can mark it lang="en"
+   (features/a11y.js). Prose only (words with spaces, or one capitalised word): not codes, ids or the fields above. */
+const PROSE = /\p{L}\s+\p{L}|^\p{Lu}\p{Ll}+[.!?…]?$/u;
+function noteFallbacks(en, loc, key) {
+  if (typeof en === "string") { if (loc == null && !NO_TIE.has(key) && PROSE.test(en)) noteFallback(en); return; }
+  if (!en || typeof en !== "object") return;
+  if (Array.isArray(en)) {
+    const byId = Array.isArray(loc) && en.every((x) => x && typeof x === "object" && "id" in x);
+    const ok = Array.isArray(loc) && (byId || loc.length === en.length);
+    en.forEach((x, i) => noteFallbacks(x, !ok ? null : byId ? loc.find((y) => y && y.id === x.id) : loc[i], key));
+    return;
+  }
+  const lo = loc && typeof loc === "object" && !Array.isArray(loc) ? loc : null;
+  if (isPlural(en) && isPlural(lo)) return;
+  for (const k of Object.keys(en)) noteFallbacks(en[k], lo ? lo[k] : null, k);
+}
 
 const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
 const isPlural = (o) => !!o && typeof o === "object" && !Array.isArray(o) && typeof o.other === "string" && Object.keys(o).every((k) => PLURAL_FORMS.includes(k));
@@ -111,9 +145,12 @@ export async function loadContent() {
   names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); });
   vary = VARIANT ? VARIANT(CONTENT, loc[0] ? locale : "en") || null : null;
   if (vary) for (const n of names) CONTENT[n] = vary(n, CONTENT[n]);
+  for (const n of names) CONTENT[n] = tieAll(CONTENT[n]);
+  const enT = en.map((x) => tieAll(x));
+  if (loc[0]) names.forEach((n, i) => noteFallbacks(enT[i], loc[i]));
   setBrand(brand);
   const merged = (list) => Object.assign({}, ...["strings"].concat(STRING_FILES).map((n) => list[names.indexOf(n)] || {}));
-  setStrings(merged(names.map((n) => CONTENT[n])), merged(en), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
+  setStrings(merged(names.map((n) => CONTENT[n])), merged(enT), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
   for (const n of names) for (const { fn } of FILTERS) { const r = fn(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
   for (const { name, fn } of NEEDS) fn(CONTENT[name]);
   done = { names: new Set(names), needs: NEEDS.length, locale: loc[0] ? locale : "en" };
@@ -132,9 +169,11 @@ async function loadMore() {
   ]);
   const lost = names.filter((n, i) => !en[i]);
   if (lost.length) throw new Error("Could not load " + lost.join(", "));
-  names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); if (vary) CONTENT[n] = vary(n, CONTENT[n]); done.names.add(n); });
+  names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); if (vary) CONTENT[n] = vary(n, CONTENT[n]); CONTENT[n] = tieAll(CONTENT[n]); done.names.add(n); });
+  const enT = en.map((x) => tieAll(x));
+  if (locale !== "en") names.forEach((n, i) => noteFallbacks(enT[i], loc[i]));
   const words = names.filter((n) => STRING_FILES.includes(n));
-  if (words.length) moreStrings(Object.assign({}, ...words.map((n) => CONTENT[n])), Object.assign({}, ...words.map((n) => en[names.indexOf(n)])));
+  if (words.length) moreStrings(Object.assign({}, ...words.map((n) => CONTENT[n])), Object.assign({}, ...words.map((n) => enT[names.indexOf(n)])));
   for (const n of names) for (const { fn } of FILTERS) { const r = fn(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
   const fresh = NEEDS.slice(done.needs); done.needs = NEEDS.length;
   for (const { name, fn } of fresh) fn(CONTENT[name]);

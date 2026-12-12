@@ -123,3 +123,18 @@ Three new texts in `strings.json`, drafted in German and Welsh, need a native sp
 
 They are shown when saved progress lacks the breed (or cat-type) answers or a finished trial's figures: an old or
 partial save, or the App Review demo account's seed. `{v1}` is the kind of trial that was run, when known.
+
+## UX fixes (branch `feat/ux2`, docs/ux-review.md)
+
+New wording, drafts like the rest, for the native reviewers:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `learn.road_item_lesson` (`strings.json`) | Lesson: {t} | Lektion: {t} | Gwers: {t} |
+| `sim.ui.menu.main` (`strings-sim.json`) | Main actions | Hauptaktionen | Prif weithredoedd |
+| `road.coming_up_tap_to_look` (`strings.json`), changed | Coming up · tap to look | Kommt noch · antippen (was "Kommt noch · zum Ansehen tippen", which took three lines at 320 px) | unchanged |
+
+"Lesson: {t}" was written into the code in English ("Lesson: " on the Road's Next step in German and Welsh); it is a
+wording key now. Two typographic rules are applied by the content loader to every language as it loads, so nothing
+needs changing in the files: a word joiner (U+2060) after the hyphen of "P-plate", "P-Schild", "E-Mail" and the like,
+and a no-break space before "%" ("30 %"). A reviewer can write either; the page keeps them together.

@@ -55,7 +55,9 @@ scripted checks in `tests/a11y.js`. No screen reader testing on real devices yet
      the vet) in dark and light mode, which axe skips because they are hidden from screen readers (1.4.3);
    - toasts: a polite status region that stays in the accessibility tree between messages, never moves focus, stays
      at least 5 seconds (longer when long), waits while the app is in the background, and with No time limit stays
-     until the next key press or tap; nothing but `toast()` writes to it (4.1.3, 2.2.1);
+     until the next key press or tap; nothing but `toast()` writes to it (4.1.3, 2.2.1); it sits at the foot of the
+     screen above the tab bar and any sticky action bar, and moves under the top bar if the focused field is down there,
+     so it never covers the page title or the field being typed in (2.4.11, docs/ux-review.md 2);
    - media: a video is shown only with a WebVTT captions track and a transcript link, an audio episode only with a
      transcript, and the player passes axe (1.2.1 to 1.2.3).
 
@@ -87,7 +89,7 @@ listed below. N/A: nothing in the product it applies to.
 | 1.3.3 Sensory characteristics | A | Pass | |
 | 1.3.4 Orientation | AA | Pass | Works in both orientations; the simulation's action bar scrolls with the page on short (landscape) screens. |
 | 1.3.5 Identify input purpose | AA | Pass | `autocomplete` on email, name, given name, one-time code. |
-| 1.4.1 Use of colour | A | Pass | Road stop state, test results and chips also use text or icons; the kitten stage chips were told apart only by fading (fixed, see 1.4.3). |
+| 1.4.1 Use of colour | A | Pass | Road stop state, test results and chips also use text or icons; the kitten stage chips were told apart only by fading (fixed, see 1.4.3). Badges not earned yet were only faded: each now shows a lock and "Not earned yet" (locked tricks already had a lock). |
 | 1.4.2 Audio control | A | Pass | Sounds are short effects, and can be turned off in Me. With the `soundEngine` flag (docs/sound.md) the simulation's room sound loops while the game runs: it never starts before a tap, stops when the game is paused or the page hidden, and has its own volume and Fewer sounds (no room sounds) in Me and the game's settings; captions for puppy sounds are an option, and every sound goes with something on screen. |
 | 1.4.3 Contrast (minimum) | AA | Fixed | "Through your puppy's eyes" kicker (4.46:1); Phone the vet and the bubble, captions, noise line and tap notes over the simulation's room were light text on white in dark mode; kitten stage chips; links in success boxes; review mode's In review label in dark mode; the waitlist button after joining (a regression in this branch, caught by the suite run). |
 | 1.4.4 Resize text | AA | Fixed | Road stop labels ran into the next stop with longer text; stops now grow. Checked at 200% zoom. |
@@ -115,9 +117,9 @@ listed below. N/A: nothing in the product it applies to.
 | 2.5.3 Label in name | A | Fixed | Speech bubbles were part of buttons' visible text but not their names; road stop text ran together; the episode skip buttons and review mode's Comment on this; the sleeping puppy's "z z" was SVG text inside the puppy button (now drawn as a path). |
 | 2.5.4 Motion actuation | A | N/A | |
 | 2.5.7 Dragging movements | AA | Pass | Every drag has a tap alternative: room trays (tap the item), the first run (tap the door), sorting (group buttons), the simulation (each draggable has a bar button). |
-| 2.5.8 Target size (minimum) | AA | Fixed | Contents links on privacy and terms were 18 px tall. At 320 px the simulation's sticky action bar could cover the paused card's Carry on button; pausing now scrolls the card clear. The things in the simulation's room use the Equivalent exception. |
+| 2.5.8 Target size (minimum) | AA | Fixed | Contents links on privacy and terms were 18 px tall. At 320 px the simulation's sticky action bar could cover the paused card's Carry on button; pausing now scrolls the card clear. The things in the simulation's room use the Equivalent exception. Text buttons (`.linkish`, `.linkbtn`) are 44 px tall on their own and at least 24 px inside a sentence (`css/a11y.css`); the debrief's timeline entries are 44 px rows. |
 | 3.1.1 Language of page | A | Pass | `lang` follows the app's language and place (`en`, `de`, `de-AT`, `de-CH`, `cy`). |
-| 3.1.2 Language of parts | AA | Fixed | The language menu names each language in itself; each option now has its `lang`. |
+| 3.1.2 Language of parts | AA | Fixed | The language menu names each language in itself; each option now has its `lang`. On German and Welsh pages, English text is marked `lang="en"` at its source: Local's link names and notes and the partner list (`inEnglish()`, `langEn()` in `core/i18n.js`), and any wording that falls back to English, which `t()` and the content loader note and `features/a11y.js` wraps in `<span lang="en">` wherever it is drawn. |
 | 3.2.1 On focus | A | Pass | |
 | 3.2.2 On input | A | Pass | |
 | 3.2.3 Consistent navigation | AA | Pass | |

@@ -339,6 +339,7 @@
   "learn.cards.through_your_puppys_eyes": "Trwy lygaid eich ci bach",
   "learn.cards.try_it": "Rhowch gynnig arni",
   "learn.cards.quick_check": "Gwiriad cyflym",
+  "learn.road_item_lesson": "Gwers: {t}",
   "learn.cards.lesson": "Gwers {n} · {v1}",
   "learn.cards.lesson_complete": "Gwers wedi’i chwblhau",
   "learn.cards.is_done_of_12_lessons": "{v1}: wedi’i gorffen. {v2} o 12 gwers wedi’u gorffen.",

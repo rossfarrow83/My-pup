@@ -47,6 +47,9 @@
 .shelf svg { width: 42px; height: 42px; }
 .shelf b { font-size: 14px; color: var(--ink); }
 .shelf li:not(.on) b { color: var(--muted); }
+.shelf li:not(.on) { border-style: dashed; }
+.shelf .b-state { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.shelf .b-state svg { width: 11px; height: 11px; flex: none; }
 a.btn { display: block; text-decoration: none; }
 #share-out .btn { width: 100%; margin-top: 8px; }
 .share-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 6px 0; }

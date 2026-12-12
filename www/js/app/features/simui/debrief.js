@@ -126,8 +126,8 @@ export function debriefHtml(live) {
   const ROUTINE = { out: 1, meal: 1, sleep: 1 };
   const count = (k) => items.filter((it) => it.kind === k).length, sleptMin = items.filter((it) => it.kind === "sleep").reduce((a, it) => a + it.len, 0);
   const summary = t("sim.ui.tl.summary", { meals: count("meal"), out: count("out"), h: Math.floor(sleptMin / 60), m: sleptMin % 60 });
-  const list = items.filter((it) => !ROUTINE[it.kind]).map((it) => `<li><button class="linkish" data-sim-tl="${items.indexOf(it)}" aria-expanded="${open === it}">${esc(clock(m, it.t))} ${esc(it.text)}${it.why ? ` <span class="chip">${t("sim.ui.why_chip")}</span>` : ""}</button></li>`).join("");
-  const line = ([id, lesson], kind) => `<li>${esc(kind === "try" ? t("sim.ui.try." + id) : t("sim.ui.well." + id))}${lesson ? lessonLink(lesson, kind !== "try") : ""}</li>`;
+  const list = items.filter((it) => !ROUTINE[it.kind]).map((it) => `<li><button class="linkish" data-sim-tl="${items.indexOf(it)}" aria-expanded="${open === it}"><span>${esc(clock(m, it.t))} ${esc(it.text)}</span>${it.why ? ` <span class="chip">${t("sim.ui.why_chip")}</span>` : ""}</button></li>`).join("");
+  const line = ([id, lesson], kind) => `<li><span class="grow">${esc(kind === "try" ? t("sim.ui.try." + id) : t("sim.ui.well." + id))}</span>${lesson ? lessonLink(lesson, kind !== "try") : ""}</li>`;
   const now = snapshotLearning(m);
   const ledger = m.s.ledger.filter((l) => l.t >= from && l.t <= to), spent = ledger.reduce((a, l) => a + l.amount, 0);
   const st0 = st.dayCost || { playerMinutes: 0, sleepLost: 0 };
@@ -138,7 +138,7 @@ export function debriefHtml(live) {
     ${wi ? `<div class="sim-wires" id="sim-wires" tabindex="-1"><table><tr><th></th><th>${t("sim.ui.whatif_actual")}</th><th>${t("sim.ui.whatif_alt")}</th></tr>${["accidents", "weesOutside", "welfare", "calm", "money"].map((k) => `<tr><td>${t("sim.ui.wi." + k)}</td><td class="n">${k === "money" ? money(wi.actual[k]) : wi.actual[k]}${k === "welfare" || k === "calm" ? "%" : ""}</td><td class="n">${k === "money" ? money(wi.alt[k]) : wi.alt[k]}${k === "welfare" || k === "calm" ? "%" : ""}</td></tr>`).join("")}</table><p>${esc(wi.why || "")}${wi.lesson ? lessonLink(wi.lesson) : ""}</p><p class="small">${t("sim.ui.whatif_same_seed")}</p></div>` : ""}</div>` : "";
   return `<h1 class="h2" tabindex="-1">${live ? t("sim.ui.debrief_live_title") : t("sim.ui.debrief_title", { n: m.s.keyDay || st.skip && st.skip.keyDay || 1 })}</h1>
     <div class="card"><h3>${t("sim.ui.timeline_title")}</h3><div class="sim-tl"><div class="tl-axis" aria-hidden="true"><span>07:00</span><span>13:00</span><span>19:00</span><span>01:00</span></div>${strip}</div><p class="small">${esc(summary)}</p>${detail}<ul class="sim-tl-list">${list || `<li>${t("sim.ui.quiet_day")}</li>`}</ul></div>
-    <div class="card"><h3>${t("sim.ui.went_well")}</h3><ul>${wt.well.length ? wt.well.map((x) => line(x, "well")).join("") : `<li>${t("sim.ui.quiet_day")}</li>`}</ul><h3>${t("sim.ui.try_tomorrow")}</h3><ul>${line(wt.tryOne, "try")}</ul></div>
+    <div class="card"><h3>${t("sim.ui.went_well")}</h3><ul class="sim-well">${wt.well.length ? wt.well.map((x) => line(x, "well")).join("") : `<li>${t("sim.ui.quiet_day")}</li>`}</ul><h3>${t("sim.ui.try_tomorrow")}</h3><ul class="sim-well">${line(wt.tryOne, "try")}</ul></div>
     ${habitsHtml(st.dayLearn, now)}
     <div class="card"><h3>${t("sim.ui.cost_title")}</h3><table><tr><td>${t("sim.ui.cost_spent")}</td><td class="n">${money(spent)}</td></tr><tr><td>${t("sim.ui.cost_time_row")}</td><td class="n">${t("sim.ui.log_hm", { h: Math.floor(yourTime / 60), m: yourTime % 60 })}</td></tr><tr><td>${t("sim.ui.cost_sleep")}</td><td class="n">${t("sim.ui.log_hm", { h: Math.floor(sleepLost / 60), m: sleepLost % 60 })}</td></tr></table></div>
     ${whatIfCard}
