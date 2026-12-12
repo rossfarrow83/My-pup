@@ -33,7 +33,7 @@ export const LH_ON = flag("liveHouseholds") === true;
 export const LH_KEY = "trialrun.live.v1";
 export const LH_GROUPS = ["morning", "day", "evening", "night"];
 const RETRY = [2000, 5000, 15000, 30000, 60000];
-const CONNECT_TIMEOUT = 10000, POLL = 20000, SNAP_EVERY = 10, SNAP_GAP = 120000;
+const CONNECT_TIMEOUT = 10000, POLL = 20000, SNAP_EVERY = 10, SNAP_GAP = 120000, DISCOVER = 30000;
 
 const fresh = () => ({ v: 1, cid: lhId(16), hid: null, trial: null, lid: null, started_by: null, members: [], me: null, seq: 0, cover: {}, swaps: [], queue: [], mine: [], timeline: [], share: true, snapSeq: 0, endSent: false });
 export function lhId(n) { let s = ""; const a = "abcdefghijklmnopqrstuvwxyz0123456789"; const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(n)) : Array.from({ length: n }, () => Math.floor(Math.random() * 256)); for (let i = 0; i < n; i++) s += a[r[i] % 36]; return s; }
@@ -42,7 +42,7 @@ export let LH = fresh();
 export function lhKeep() { try { localStorage.setItem(LH_KEY, JSON.stringify(LH)); } catch (e) { /* storage unavailable: carry on in memory */ } }
 
 /* What is happening right now (not kept). status: off | idle | connecting | live | offline | fallback. */
-export const RT = { status: "off", online: [], conn: null, server: null, msg: "", busy: false, retry: 0, timer: null, poller: null, lastSnap: 0, pending: null };
+export const RT = { status: "off", online: [], conn: null, server: null, msg: "", busy: false, retry: 0, timer: null, poller: null, lastSnap: 0, pending: null, loadedAt: 0 };
 
 export const lhFirstName = (s) => String(s || "").trim().split(/\s+/)[0].slice(0, 20);
 
@@ -170,6 +170,7 @@ export function lhDisconnect() { clearTimeout(RT.timer); stopPolling(); if (RT.c
 
 /* The server's view of the household (live_load). */
 async function loaded(d) {
+  RT.loadedAt = Date.now();
   LH.me = d.me || LH.me;
   RT.server = d.trial ? d : null;
   if (!d.trial) {
@@ -244,6 +245,21 @@ function refreshMembers() {
     if (r.ok && r.data.trial && r.data.trial.id === LH.trial) { LH.members = r.data.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); namesToPeople(); lhKeep(); save(); refresh(); }
   }).finally(() => { refreshing = null; });
 }
+/* An open app learns of a trial another member has just shared (or ended) without reloading: from that trial's first
+   log row over Realtime (heard), or by loading the household again now and then while the Trial screen is in view. */
+const lhUid = () => { const u = window.TRCloud && TRCloud.user && TRCloud.user(); return u ? u.id : null; };
+let discovering = null;
+export function lhDiscover() {
+  const C = api(); if (!C || !lhEligible() || lhLinked() || discovering || !online()) return discovering;
+  const h = lhHouse();
+  discovering = C.liveLoad(h.id).then(async (r) => {
+    if (!r.ok || !lhHouse() || lhHouse().id !== h.id || lhLinked()) return;
+    const had = RT.server && RT.server.trial && RT.server.trial.id;
+    await loaded(r.data);
+    if (had !== (RT.server && RT.server.trial && RT.server.trial.id)) refresh(); else lhPaint();
+  }).catch(() => {}).finally(() => { discovering = null; });
+  return discovering;
+}
 function namesToPeople() {
   S.house.people = LH.members.map((m) => m.name || t("live.someone"));
   const i = lhMe(); S.house.duty = i >= 0 ? i : 0;
@@ -301,7 +317,9 @@ function settle(id, uid, name) {
 
 /* ---------- Receiving ---------- */
 function heard(a) {
-  if (!LH.trial || !a || a.seq <= LH.seq) return;
+  /* Not following a trial: someone else starting (or ending) one is news for the Join card. */
+  if (!LH.trial) { if (a && (a.kind === "start" || a.kind === "end") && a.actor !== lhUid()) lhDiscover(); return; }
+  if (!a || a.seq <= LH.seq) return;
   if (a.seq !== LH.seq + 1) { lhCatchUp(); return; }
   lhApply(a); lhKeep(); save(); lhSnapshot(false); refresh();
 }
@@ -400,10 +418,16 @@ if (LH_ON) {
   onBoot(() => {
     window.addEventListener("online", () => { if (lhEligible()) { if (RT.status !== "live") lhConnect(); else lhFlush().then(lhCatchUp); } });
     window.addEventListener("offline", () => { if (RT.status === "live" || RT.status === "connecting") { RT.status = "offline"; if (lhLinked()) startPolling(); lhPaint(); } });
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lhEligible() && LH.trial) lhFlush().then(lhCatchUp); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lhEligible()) { if (LH.trial) lhFlush().then(lhCatchUp); else if (RT.status !== "off") lhDiscover(); } });
     if (window.TRCloud && typeof TRCloud.onChange === "function") TRCloud.onChange((u) => { if (!u) { lhDisconnect(); RT.server = null; } });
     /* The household loads after sign-in without always re-rendering this screen: look again every few seconds. */
     setInterval(() => { if (RT.status === "off" && lhEligible()) watch(); }, 3000);
+    /* A shared trial's first row can be missed (Realtime reconnecting, the phone asleep): while the Trial screen is in
+       view and this phone follows no trial, load the household again every DISCOVER ms. */
+    setInterval(() => {
+      if (S.view === "trial" && document.visibilityState !== "hidden" && RT.status !== "off" && !RT.busy && !LH.trial
+          && lhEligible() && Date.now() - RT.loadedAt > DISCOVER) lhDiscover();
+    }, 5000);
   });
   onAfterRender(watch, 520);
 }

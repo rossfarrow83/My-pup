@@ -3,7 +3,8 @@
    this script. The fake applies actions with the same rules as live_act() in 0011_live_households.sql (one log per
    trial, in order; a moment counts once; a client action id is applied once) and pushes each new log row and the
    presence list to every connected phone, as Realtime would.
-   Checks: flag off changes nothing; two members see each other's actions; simultaneous answers are counted once;
+   Checks: flag off changes nothing; a member whose app is already open is offered a newly shared trial without
+   reloading; two members see each other's actions; simultaneous answers are counted once;
    answers made offline are queued and synced later; swap requests; ending for everyone; and the fallback to the
    one-phone hand-over flow when Realtime is unavailable. Parts 1 to 3 are the hour-by-hour live trial, so they switch
    the realistic simulation off (sim2: false; it is on by default); part 4 is the simulation's live trial; part 5 is
@@ -25,13 +26,14 @@ const first = (s) => String(s || '').trim().split(/\s+/)[0];
 
 /* ---------- The fake server ---------- */
 class Fake {
-  constructor() { this.realtime = true; this.trial = null; this.conns = new Map(); this.hold = null; this.trialN = 0; }
+  constructor() { this.realtime = true; this.trial = null; this.conns = new Map(); this.hold = null; this.trialN = 0; this.loads = []; }
   err(code) { return { ok: false, error: { code, message: code } }; }
   name(uid) { const m = HOUSE.find((x) => x.user_id === uid); return m ? first(m.display_name) : null; }
   actions(after) { return this.trial ? this.trial.log.filter((a) => a.seq > after).map((a) => Object.assign({}, a)) : []; }
   append(uid, kind, moment, payload, cid, at) {
     const t = this.trial, a = { seq: ++t.seq, actor: uid, kind, moment_id: moment || null, payload: payload || {}, occurred_at: new Date(at).toISOString(), created_at: new Date(at).toISOString(), client_action_id: cid };
     t.log.push(a);
+    if (this.miss === kind) return a.seq;   // a row Realtime did not deliver (the phone's poll must find the trial)
     setTimeout(() => this.broadcast(a), 5);
     return a.seq;
   }
@@ -45,6 +47,7 @@ class Fake {
     const t = this.trial;
     switch (method) {
       case 'liveLoad': {
+        this.loads.push(uid);
         if (!t || t.status !== 'running') return { ok: true, data: { me: uid, trial: null } };
         if (!t.members.includes(uid)) t.members.push(uid);
         return { ok: true, data: { me: uid,
@@ -219,6 +222,11 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
 
   /* 2. Two phones share one live trial. Monday 14 December 2026, 07:58 London time. */
   const ada = await phone(ADA, true, '2026-12-14T07:58:00'), ben = await phone(BEN, true, '2026-12-14T07:58:00');
+  /* Ben's app is already open on the Trial screen, connected to the household, before Ada shares anything. */
+  await ben.goto(URL + '#trial');
+  await until(ben, () => TR.RT.status === 'live', null, 'Ben connected before sharing');
+  check(await ben.locator('#lh-panel [data-act="lhjoin"]').count() === 0, 'before anything is shared, Ben is not offered a trial to join');
+  const benLoads = () => fake.loads.filter((u) => u === BEN).length, loadsBefore = benLoads();
   await ada.goto(URL + '#trial');
   await ada.click('button[data-pick="lab"]');
   await ada.click('button[data-mode="live"]');
@@ -229,9 +237,10 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   await until(ada, () => TR.LH.trial && TR.LH.snapSeq >= 1, null, 'Ada shares the trial');
   check(fake.trial && fake.trial.snapshot && fake.trial.log[0].kind === 'start', 'starting a live trial shares it, with a snapshot for the next phone');
   check(await ada.evaluate(() => JSON.stringify(S.house.people)) === '["Ada","Ben"]', 'the people on the phone become the household, by first name');
-  await ben.goto(URL + '#trial');
+  /* No reload: the trial's first log row reaches Ben's open app over Realtime, and it loads the household again. */
   await until(ben, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'join card');
-  check(/Ada started it/.test(await ben.locator('#lh-panel').innerText()), 'Ben is offered the household\'s running trial');
+  check(/Ada started it/.test(await ben.locator('#lh-panel').innerText()), 'Ben, whose app was already open, is offered the household\'s running trial without reloading');
+  check(benLoads() > loadsBefore && benLoads() - loadsBefore <= 2, 'the open app loads the household once more to find it (not in a loop)', { before: loadsBefore, after: benLoads() });
   await ben.click('button[data-act="lhjoin"]');
   await until(ben, () => TR.lhLinked() && TR.RT.status === 'live', null, 'Ben joins');
   await decide(ben);
@@ -352,6 +361,10 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   {
     const SIM = { sim2: true };
     const sa = await phone(ADA, true, '2026-12-14T07:58:00', SIM), sb = await phone(BEN, true, '2026-12-14T07:58:00', SIM);
+    /* Ben's app is open first, and the trial's first row never reaches it: it finds the trial by looking again. */
+    await sb.goto(URL + '#trial');
+    await until(sb, () => TR.RT.status === 'live', null, 'sim: Ben connected before sharing');
+    fake.miss = 'start';
     await sa.goto(URL + '#trial');
     await sa.click('button[data-pick="lab"]').catch(() => {});
     await sa.waitForSelector('[data-sim="start"]');
@@ -366,8 +379,11 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     check(sent && sent.snap && sent.n > 10 && sent.night && sent.ok && sent.size < 300000 && sent.breed === 'lab', 'sim2: sharing sends the simulation\'s moments (with expected night wakings) and a snapshot under 300 KB', sent);
     /* Any member can store any snapshot: markup in it must not reach the next phone. */
     fake.trial.snapshot.sim.live.answered.push({ k: '<img src=x onerror=alert(1)>', t: 0, who: 0, id: 'x"><b>' });
-    await sb.goto(URL + '#trial');
-    await until(sb, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'sim: join card');
+    fake.miss = null;
+    await sb.waitForTimeout(300);
+    check(await sb.locator('#lh-panel [data-act="lhjoin"]').count() === 0, 'sim2: with the first row missed, Ben does not know yet');
+    await both([sa, sb], '00:00:35');
+    check(await until(sb, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'sim: join card'), 'sim2: the open Trial screen looks again within a minute and offers the trial');
     await sb.click('button[data-act="lhjoin"]');
     await until(sb, () => TR.lhLinked() && TR.RT.status === 'live' && S.sim && S.sim.phase === 'play', null, 'sim: Ben joins');
     const pair = await Promise.all([sa, sb].map((p) => p.evaluate(() => ({ seed: S.sim.seed, start: S.sim.live.startedAt, lid: TR.LH.lid, mode: S.sim.mode }))));

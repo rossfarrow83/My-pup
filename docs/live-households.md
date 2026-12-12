@@ -35,7 +35,10 @@ updates this one without the score, sounds or games of answering it here.
    to 6) and the duty rota (morning, daytime, evening, night: each given to one person), and the app uploads a
    snapshot of the simulation.
 2. The others see "Join" in the household panel. Joining loads the snapshot and the log since it (`live_load()`),
-   so the trial looks the same on every phone.
+   so the trial looks the same on every phone. A phone whose app is already open learns of the new trial without
+   reloading: the trial's first log row (`start`) arrives over Realtime and the app loads the household again
+   (`lhDiscover()` in `features/live/sync.js`). In case that row is missed, the open Trial screen also loads the
+   household again every 30 seconds or so while it follows no trial, and whenever the app comes back into view.
 3. Every change is an **action** sent to `live_act()`: a moment answered, a duty given to someone, a swap asked,
    accepted, refused or cancelled, the trial ended. The server checks it, applies it and appends it to the log with
    the next sequence number. Every phone applies the log in order, so every phone ends in the same state.

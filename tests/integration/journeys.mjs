@@ -291,6 +291,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (!STACK.realtime) { notes.push("live: skipped, the stack has no Realtime (IT_REALTIME=0)"); return; }
     /* The same puppy on both phones: Ada starts a live trial shared with the household; Ben joins it. */
     await ada.reload(); await ben.reload();
+    /* Ben's app is open on the Trial screen, connected to the household channel, before Ada shares anything. */
+    await ben.evaluate(() => go("trial"));
+    await until(ben, () => window.TR.RT.status === "live", null, "Ben's phone is connected before the trial is shared", 30000);
     await ada.evaluate(() => go("trial"));
     await ada.click('button[data-pick="lab"]', { timeout: 3000 }).catch(() => {});
     await ada.waitForSelector('[data-sim="start"]');
@@ -305,11 +308,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await until(ada, () => window.TR.LH.trial && window.TR.LH.snapSeq >= 1, null, "Ada shares the trial");
     const trial = await db.until(() => db.one("select id, status, cardinality(members) as n, snapshot is not null as snap from public.live_trials where household_id = $1 and status = 'running'", [ids.house]));
     check(trial && trial.n === 2 && trial.snap, "live: the trial is on the server, for both members, with a snapshot for the next phone", trial);
-    /* Ben opens the app now, as in tests/live-households.js: a phone learns of a newly shared trial when it loads the
-       household (live_load, at start or on reconnecting), not from the trial's first log row. */
-    await ben.reload();
-    await ben.evaluate(() => go("trial"));
-    await until(ben, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, "Ben is offered the running trial");
+    /* No reload: the trial's first log row reaches Ben's open app over Realtime and it loads the household again
+       (features/live/sync.js, lhDiscover; tests/live-households.js covers the same). */
+    await until(ben, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, "Ben is offered the running trial", 30000);
     await ben.click('#lh-panel [data-act="lhjoin"]');
     await until(ben, () => window.TR.lhLinked() && window.S.sim && window.S.sim.phase === "play", null, "Ben joins the trial");
     const pair = await Promise.all([ada, ben].map((p) => p.evaluate(() => ({ seed: S.sim.seed, start: S.sim.live.startedAt, lid: window.TR.LH.lid, mode: S.sim.mode }))));
