@@ -343,7 +343,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         await p.click(`[data-pr-sig="${id}"]`); await p.waitForTimeout(120);
         const ok = ((await p.getAttribute('#pr-pup', 'data-signals')) || '').split(' ').includes(id);
         let partOk = true;
-        if (parts[id]) partOk = (await p.locator('#pr-pup ' + parts[id][0]).first().getAttribute(parts[id][1])) === parts[id][2];
+        if (parts[id] && !(await p.locator('#pr-pup svg.pr').count())) partOk =   // the animated puppy (animatedPuppy flag) has its own parts: tests/puppy-rig.js (await p.locator('#pr-pup ' + parts[id][0]).first().getAttribute(parts[id][1])) === parts[id][2];
         check(ok && partOk, 'practice room draws ' + id);
         if (id === 'whaleEye') await shot(p, '15-practice-whale-eye');
       }
@@ -360,9 +360,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await startDay(p);
     await p.evaluate(() => { const m = TR.sim(); m.s.needs.sleepPressure = 0; });
     // Wait until the puppy has been drawn once, so the first reading is not taken before it exists.
-    await p.waitForFunction(() => { const el = document.querySelector('#sim-pup .r-body'); return el && el.getAttribute('transform'); }, null, { timeout: 5000 }).catch(() => {});
-    const a = await p.getAttribute('#sim-pup .r-body', 'transform'); await p.waitForTimeout(400);
-    const b2 = await p.getAttribute('#sim-pup .r-body', 'transform');
+    /* The body's transform: set by the simulation's rig, or by CSS on the animated puppy (animatedPuppy flag). */
+    const bodyT = () => p.evaluate(() => { const el = document.querySelector('#sim-pup .r-body') || document.querySelector('#sim-pup .pr-body-c'); return el ? el.getAttribute('transform') || (el.classList.contains('pr-body-c') ? getComputedStyle(el).transform : null) : null; });
+    await p.waitForFunction(() => { const el = document.querySelector('#sim-pup .r-body') || document.querySelector('#sim-pup .pr-body-c'); return el && (el.getAttribute('transform') || el.classList.contains('pr-body-c')); }, null, { timeout: 5000 }).catch(() => {});
+    const a = await bodyT(); await p.waitForTimeout(400);
+    const b2 = await bodyT();
     check(a === b2, 'reduced motion: no breathing or bobbing on the puppy', [a, b2]);
     check(await p.evaluate(() => getComputedStyle(document.getElementById('sim-pup')).transitionDuration.split(',').every((d) => parseFloat(d) === 0)), 'reduced motion: the puppy moves without transitions');
     noErrors(p, 'reduced motion');
