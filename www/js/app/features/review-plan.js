@@ -42,6 +42,10 @@ export const AREAS = [
   { id: "cat-app", title: "Kittens: app wording (road, badges, skills and the kitten)" },
   { id: "companion", title: "Puppy's here companion: the plan to 16 weeks and the socialisation checklist" },
   { id: "seasons", title: "Seasons and weekly challenges: fireworks, Christmas and summer heat tips, quick checks" },
+  { id: "rescue-choose", title: "Adult rescue dogs: is one right for you, choosing a rescue, matching, and the law (rescue flag)" },
+  { id: "rescue-care", title: "Adult rescue dogs: home, health, insurance and older dogs (rescue flag)" },
+  { id: "rescue-behaviour", title: "Adult rescue dogs: decompression, trust, common issues and getting help (rescue flag)" },
+  { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -161,6 +165,29 @@ function catPlace(u) {
   }
 }
 
+/* The adult rescue dog course (content/en/rescue-*.json, rescue flag; docs/rescue-track.md): its own areas, so it can be
+   reviewed on its own by a vet, a behaviourist and a legal reviewer. Lessons by number: [area, reviewers]. */
+Object.assign(AREA_ROLES, { "rescue-choose": ["legal"], "rescue-care": ["vet"], "rescue-behaviour": ["behaviourist"], "rescue-app": ["native"] });
+const RESCUE_LESSON = { 1: ["rescue-choose", ["vet", "behaviourist"]], 2: ["rescue-choose", ["behaviourist"]], 3: ["rescue-choose", ["legal"]], 4: ["rescue-choose", ["legal"]], 5: ["rescue-care", ["vet", "behaviourist"]], 6: ["rescue-behaviour", ["behaviourist"]], 7: ["rescue-behaviour", ["behaviourist"]], 8: ["rescue-behaviour", ["behaviourist", "vet"]], 9: ["rescue-behaviour", ["behaviourist"]], 10: ["rescue-behaviour", ["behaviourist", "vet", "legal"]], 11: ["rescue-care", ["vet", "legal"]], 12: ["rescue-care", ["vet"]] };
+const RESCUE_EVENTS = { insure: ["rescue-care", ["vet", "legal"]], choc: ["rescue-care", ["vet"]], vet: ["rescue-care", ["vet"]], stomach: ["rescue-care", ["vet"]], groom: ["rescue-care", ["vet", "behaviourist"]], alone: ["rescue-behaviour", ["behaviourist"]] };
+function rescuePlace(u) {
+  const f = u.file.slice(7), top = u.top, k = u.key;
+  const lesson = (n) => RESCUE_LESSON[n] || ["rescue-behaviour", ["vet", "behaviourist"]];
+  switch (f) {
+    case "lessons": { const [area, roles] = lesson(top.n); return { area, roles: u.parent ? roles : ["native"] }; }
+    case "lesson-try": case "check-questions": { const [area, roles] = lesson(u.item.lesson); return { area, roles }; }
+    case "question-bank":
+      if (k === "blocks") return { area: "rescue-app", roles: ["native"] };
+      return [{ area: "rescue-choose", roles: ["legal"] }, { area: "rescue-choose", roles: ["vet", "behaviourist", "legal"] }, { area: "rescue-care", roles: ["vet", "behaviourist"] }, { area: "rescue-behaviour", roles: ["behaviourist"] }][u.item.block] || { area: "rescue-behaviour", roles: ["vet", "behaviourist"] };
+    case "places": return { area: "rescue-choose", roles: ["legal"] };
+    case "game-advert": return { area: "rescue-choose", roles: ["legal", "behaviourist"] };
+    case "week": return { area: "rescue-behaviour", roles: ["behaviourist"] };
+    case "trial-events": { const [area, roles] = k === "night" ? ["rescue-behaviour", ["behaviourist"]] : RESCUE_EVENTS[top.id] || ["rescue-behaviour", ["behaviourist"]]; return { area, roles }; }
+    case "badges": case "road": case "skills": return { area: "rescue-app", roles: ["native"] };
+    default: return { area: "other", roles: AREA_ROLES.other };
+  }
+}
+
 /* Items placed by hand, by ref (or ref prefix ending in "/"), where the defaults would put them in the wrong pack
    or miss a reviewer. Keyword rules below add reviewers on top of these. */
 const PLACE = {
@@ -239,6 +266,7 @@ const SIM_ROLES = {
 function defaultPlace(u) {
   const f = u.file, top = u.top, k = u.key;
   if (f.startsWith("cat-")) return catPlace(u);
+  if (f.startsWith("rescue-")) return rescuePlace(u);
   const lessonArea = (n) => LESSON_AREA[n] || "other";
   if (f.startsWith("sim/")) return { area: "sim", roles: SIM_ROLES[f.slice(4)] || AREA_ROLES.sim };
   switch (f) {
