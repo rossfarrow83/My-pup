@@ -134,6 +134,11 @@ preferring it for services. If a partner needs a formal statement, the Commissio
     weekly challenges, "rhediad heriau" for the challenge streak ("wedi oedi, nid wedi'i golli"), "prawf cyflym" for
     the quick check, "sticeri", "Tymor tân gwyllt", "Peryglon y Nadolig", "Gwres yr haf". Plurals have all six
     forms. **Confirm** "rhediad heriau" and "sticeri".
+16. **Replay and coaching** (`replay` flag, off; `strings-replay.json`, `docs/replay.md`): "Ailchwarae’r diwrnod",
+    "gofalwr gofalus" for the careful carer (as in `strings-sim.json`), "adeg" (fem.) for a moment of the day, as
+    "adegau gofal" in the live trial ("Adeg gynharach", "Adeg ddiweddarach"), and the tips as "Y tro nesaf, …". The
+    minutes unsettled are a label ("Anniddig: {m} mun"), so no number mutates. Draft like everything else. **Confirm**
+    "adeg" and "Ailchwarae".
 
 ## Wording that needed a structural fix
 

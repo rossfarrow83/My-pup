@@ -200,6 +200,10 @@ These were English at first and are now German, all `draft` for the native speak
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).
   „auswerten“ for marking, „Prüfcode“ for the check code, as elsewhere.
+- **Replay and coaching** (`strings-replay.json`, behind the `replay` flag; `docs/replay.md`): „Den Tag noch einmal
+  ansehen“, „Wiederholung“ for the replay, „umsichtige Betreuungsperson“ for the careful carer (feminine: „sie“), as in
+  `strings-sim.json`, „Moment“ for a moment of the day, the tips as „… beim nächsten Mal …“, and Pos1 and Ende for the
+  Home and End keys, as printed on German keyboards. [confirm] Draft like everything else.
 
 ## Left in English
 
