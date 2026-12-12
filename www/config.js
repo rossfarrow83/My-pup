@@ -42,6 +42,9 @@ window.TR_CONFIG = {
   // Live households (only used when flags.liveHouseholds is on): the VAPID public key for Web Push reminders (worker/push).
   // It is public by design; the private key is a secret in the push Worker. Empty: browsers get no server reminders.
   vapidPublicKey: "",
+  // Content-Security-Policy violation reports (only used when flags.cspReports is on): the reports Worker's /csp address
+  // (worker/reports). The app sends a cleaned summary of each violation, never page addresses' queries or fragments.
+  cspReportUrl: "",
   // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
   // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
@@ -75,6 +78,7 @@ window.TR_CONFIG = {
     liveHouseholds: false,
     analytics: false,
     serverMarking: false,
+    cspReports: false,
     backers: false,
     pilot: false,
     adaptive: false,

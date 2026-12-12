@@ -158,6 +158,8 @@ later(on("pilot"), "pilotFeedback", () => import("./features/pilot/feedback.js")
 later(on("pilot"), "pilotCohort", () => import("./features/pilot/cohort.js"));
 /* privacy: download my data; names kept out of error reports (docs/security-review.md) */
 import * as privacy from "./features/privacy.js"; M.privacy = privacy;
+/* security: cleaned Content-Security-Policy violation reports (cspReports flag, config.js cspReportUrl; docs/security-review.md) */
+later(on("cspReports"), "cspReports", () => import("./features/security/csp-reports.js"));
 
 /* adaptive learning (docs/adaptive-learning.md) */
 later(on("adaptive"), "adaptiveModel", () => import("./features/adaptive/model.js"));
