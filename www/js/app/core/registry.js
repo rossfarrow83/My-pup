@@ -14,7 +14,10 @@
    Hooks      onBoot(fn, order)                  once, after content has loaded and before the first render.
               onBeforeRender(fn, order)          at the start of every render, after the view name is settled.
               onAfterRender(fn, order)           after the view's HTML is on the page (wire up timers, drag, etc.).
-   Order numbers keep the old single-file order; lower runs first. New code can leave them at the default. */
+   Order numbers keep the old single-file order; lower runs first. New code can leave them at the default.
+   A module loaded after the first render (the simulation, features/simui/load.js) registers in the same way. It has
+   missed boot, so its loader takes hookMark() before importing it and then runs runHooksSince("boot", mark): the boot
+   hooks it added, in order. runHooksSince("after", mark) runs its after-render hooks once on the screen as it is. */
 export const RENDER = "__render__";
 
 export const VIEWS = {};
@@ -25,7 +28,8 @@ export function registerView(name, fn, opts = {}) {
 }
 
 /* Stable sort, so entries with the same order keep the order they were registered in. */
-const add = (list, entry) => { list.push(entry); list.sort((a, b) => a.order - b.order); };
+let seq = 0;
+const add = (list, entry) => { entry.seq = seq++; list.push(entry); list.sort((a, b) => a.order - b.order); };
 
 export const CLICKS = [];
 export function registerClick(when, fn, order = 500) {
@@ -43,11 +47,18 @@ export const CHANGES = [];
 export function onInput(selector, fn) { INPUTS.push({ selector, fn }); }
 export function onChange(selector, fn) { CHANGES.push({ selector, fn }); }
 
-const HOOKS = { boot: [], before: [], after: [] };
-export function onBoot(fn, order = 500) { add(HOOKS.boot, { fn, order }); }
+const HOOKS = { boot: [], before: [], after: [], late: [] };
+let booted = false;
+export function onBoot(fn, order = 500) { add(booted ? HOOKS.late : HOOKS.boot, { fn, order }); }
 export function onBeforeRender(fn, order = 500) { add(HOOKS.before, { fn, order }); }
 export function onAfterRender(fn, order = 500) { add(HOOKS.after, { fn, order }); }
-export function runHooks(kind) { for (const h of HOOKS[kind]) h.fn(); }
+export function runHooks(kind) { for (const h of HOOKS[kind]) h.fn(); if (kind === "boot") booted = true; }
+export const hookMark = () => seq;
+export function runHooksSince(kind, mark) {
+  const list = kind === "boot" ? HOOKS.late : HOOKS[kind], now = list.filter((h) => h.seq >= mark);
+  if (kind === "boot") for (const h of now) list.splice(list.indexOf(h), 1);
+  for (const h of now) h.fn();
+}
 
 /* Road, badges and skills. Each is keyed by an id that also appears in content/en (road.json, badges.json,
    skills.json), which holds the words; the code here holds only the rule.
