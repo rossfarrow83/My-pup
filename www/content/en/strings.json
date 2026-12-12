@@ -19,6 +19,7 @@
   "router.learn": "Learn",
   "router.me": "Me",
   "router.sections": "Sections",
+  "router.loading": "Loading…",
   "mark.p_plate_passed": "P-plate: passed",
   "mark.l_plate_learner_owner": "L-plate: learner owner",
   "mark.learner_letter": "L",

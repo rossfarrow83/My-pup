@@ -3,6 +3,7 @@ import { localFrom, setLocalFrom } from "../features/local.js";
 import { breed } from "../features/match.js";
 import { allPassed } from "../features/test/view.js";
 import { t, whenStrings } from "./i18n.js";
+import { laterPending } from "./lazy.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
 import { S, save } from "./state.js";
@@ -36,15 +37,25 @@ export function go(v) { if (v === "home") v = "road"; S.view = v; if (v !== "lea
 registerClick((d) => d.go, (d, b, e) => {
   if (d.go === "local") setLocalFrom(S.view === "me" ? "me" : S.view === "local" ? localFrom : "road"); if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go);
 }, 20);
+/* While the flag-gated modules that load after the first screen are on their way (core/lazy.js), only the Road and
+   the first run are drawn: every other screen may hold a card, a view or a lock from one of them. Any other screen
+   shows this instead (the top and tabs in place, a heading for focusView() and a status line), and main.js draws it
+   again once they have run. A screen one of them adds is not known yet, so it is not sent back to the Road. */
+const FIRST_VIEWS = ["road", "intro"];
+export const waitsForLater = (v) => laterPending() && !FIRST_VIEWS.includes(v);
+function laterLoadingHtml() {
+  const tab = TABS.find(([id]) => id === tabOf(S.view));
+  return `<div id="later-loading" aria-busy="true"><h1 class="sr-only">${esc(tab ? tab[1] : t("router.road"))}</h1><div class="card" role="status"><p>${t("router.loading")}</p></div></div>`;
+}
 export function render() {
   if (S.view === "home") S.view = "road";
-  if (!VIEWS[S.view]) S.view = "road";
+  if (!VIEWS[S.view] && !waitsForLater(S.view)) S.view = "road";
   if (S.view === "intro" && S.onboard.done && !S.onboard.replay) S.view = "road";
   const keep = focusKey();
   runHooks("before");
   updateTop(); tabs();
   $("#app").classList.toggle("intro", S.view === "intro");
-  $("#view").innerHTML = VIEWS[S.view]();
+  $("#view").innerHTML = waitsForLater(S.view) ? laterLoadingHtml() : VIEWS[S.view]();
   runHooks("after");
   afterRender();
   restoreFocus(keep);

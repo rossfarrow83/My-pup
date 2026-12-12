@@ -122,7 +122,7 @@ exploitable; the change or setting just narrows what could go wrong.
 `index.html` (and, without the analytics hosts, `admin/index.html` and `partners/index.html`):
 
 ```
-default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost 'sha256-…' https://eu-assets.i.posthog.com
+default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost https://eu-assets.i.posthog.com
 https://us-assets.i.posthog.com https://browser.sentry-cdn.com; style-src 'self' capacitor://localhost 'unsafe-inline';
 img-src 'self' capacitor://localhost data: blob: https:; font-src 'self' capacitor://localhost data: https://fonts.gstatic.com;
 media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost blob: data: https: wss:; worker-src 'self';
@@ -134,8 +134,9 @@ a chosen file from a `blob:` address to measure it and make its poster before up
 short-lived signed `https:` links to the private bucket. The app's clips come through the same signed links
 (`media-src ... https:` above, unchanged).
 
-The hash is of the one inline script (the line that loads `vendor/supabase.js`). **If you change that script, change
-the hash**: `tests/security.js` fails and prints the right one. `scripts/build-single.mjs` removes the policy from
+`index.html` has no inline script (since December 2026 `js/cloud.js` fetches `vendor/supabase.js` itself, instead of
+an inline line writing it into the page), so its policy has no hash. **If you add an inline script, add its hash**:
+`tests/security.js` fails and prints the right one. `scripts/build-single.mjs` removes the policy from
 the single-file build (everything is inline there). A `<meta>` policy cannot set `frame-ancestors`; set
 `Content-Security-Policy: frame-ancestors 'none'` as a header where the host allows it (not on GitHub Pages).
 

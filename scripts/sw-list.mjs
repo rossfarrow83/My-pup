@@ -5,10 +5,13 @@
    What goes in: the pages and their scripts, the styles, every app module (www/js/app), every content file
    (www/content), brand.json, icons for the home screen, and the fonts. Media files never go in (see sw.js), and neither
    does the admin console (www/admin/, www/js/admin/), which sw.js never caches. Nor do the search pages (www/guides/)
-   and their wording (content/<locale>/seo.json): the app never opens or links them (docs/seo.md). */
+   and their wording (content/<locale>/seo.json): the app never opens or links them (docs/seo.md).
+   It also writes www/js/app/core/lazy-files.js (scripts/lazy-files.mjs): what each flag-gated module in main.js needs
+   fetched with it; --check fails when that is out of date too. */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { LAZY_FILES, lazyFilesJs } from "./lazy-files.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WWW = path.join(ROOT, "www");
@@ -45,6 +48,10 @@ export function shellList() {
   return list;
 }
 
+/* lazy-files.js first: it is one of the app's files, so it must exist before the list is made. */
+const lazyWant = lazyFilesJs(), lazySame = fs.existsSync(LAZY_FILES) && fs.readFileSync(LAZY_FILES, "utf8") === lazyWant;
+if (!process.argv.includes("--check") && !lazySame) { fs.writeFileSync(LAZY_FILES, lazyWant); console.log("js/app/core/lazy-files.js updated."); }
+
 const sw = fs.readFileSync(SW, "utf8");
 const shellRx = /^const SHELL = (\[.*\]);$/m, cacheRx = /^const CACHE = "trialrun-shell-(\d+)";$/m;
 const current = JSON.parse(shellRx.exec(sw)[1]);
@@ -52,6 +59,7 @@ const want = shellList();
 const same = JSON.stringify(current) === JSON.stringify(want);
 
 if (process.argv.includes("--check")) {
+  if (!lazySame) { console.error("www/js/app/core/lazy-files.js is out of date. Run: node scripts/sw-list.mjs"); process.exit(1); }
   if (same) { console.log("sw.js lists all " + want.length + " offline files."); process.exit(0); }
   const missing = want.filter((f) => !current.includes(f)), extra = current.filter((f) => !want.includes(f));
   console.error("www/sw.js is out of date. Run: node scripts/sw-list.mjs");

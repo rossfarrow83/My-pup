@@ -32,6 +32,16 @@ export function setStrings(current, en, meta) {
   BASE.intl = LOCALE.intl; BASE.currency = LOCALE.currency;
   setLang(LOCALE.id);
   for (const fn of whenSet) fn();
+  whenRan = whenSet.length;
+}
+let whenRan = 0;
+/* Wording files loaded later (core/content.js, for the modules that load after the first screen): added to the rest,
+   then the whenStrings functions added since run. */
+export function moreStrings(current, en) {
+  Object.assign(english, en || {});
+  if (strings !== english) Object.assign(strings, current || {});
+  for (const fn of whenSet.slice(whenRan)) fn();
+  whenRan = whenSet.length;
 }
 
 /* The page's lang attribute follows the locale (and its regional variant), so screen readers and hyphenation use

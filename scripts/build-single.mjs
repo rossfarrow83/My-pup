@@ -48,9 +48,11 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => `<st
 /* Fetch hints for the scripts (index.html): here the scripts are inline, so there is nothing to fetch. */
 html = html.replace(/<!-- Fetch hints[\s\S]*?-->\n/, "").replace(/<link rel="(?:module)?preload" [^>]*>\n/g, "");
 html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[^\n]*<\/script>\n/, "");
+/* The flag-gated modules' fetch hints (js/app/hints.js): bundled here, so nothing to fetch. */
+html = html.replace(/<!-- js\/app\/hints\.js[\s\S]*?-->\n/, "").replace('<script type="module" src="js/app/hints.js" async></script>\n', "");
 /* The page's Content-Security-Policy allows only its own files and one hashed inline script; here everything is inline. */
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, "");
-html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => `<script>/* ${src} */\n${safeScript(read(src))}</script>`);
+html = html.replace(/<script src="([^"]+)"(?: defer)?><\/script>/g, (m, src) => `<script>/* ${src} */\n${safeScript(read(src))}</script>`);
 html = html.replace('<script type="module" src="js/app/main.js"></script>', () =>
   `<script>window.TR_BRAND = ${safeScript(JSON.stringify(brand))};\nwindow.TR_CONTENT = ${safeScript(JSON.stringify(content))};</script>\n<script>/* js/app (bundled) */\n${safeScript(appJs)}</script>`);
 /* Check the page itself (not the inlined code) has no file references left. */

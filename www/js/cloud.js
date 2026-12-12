@@ -7,7 +7,8 @@
      function below does nothing and the app keeps working offline exactly as before.
 
    How to use it (for the developer wiring it in)
-   - Load order: config.js, then vendor/supabase.js, then js/cloud.js, then the app.
+   - Load order: config.js, then js/cloud.js, then the app. vendor/supabase.js is fetched by init() when a page has
+     not loaded it already (the app's index.html does not, so the first screen does not wait for it).
    - Everything hangs off window.TRCloud. Every function returns a Promise that never rejects:
        success  -> { ok: true, ...data }
        problem  -> { ok: false, error: { code: "offline", message: "A sentence you can show people." } }
@@ -132,6 +133,22 @@
   var currentUser = null;     // the raw Supabase user, or null
   var listeners = [];         // onChange callbacks
   var initPromise = null;
+  /* The Supabase library (vendor/supabase.js, next to this file's folder), loaded once on the first init(). */
+  var libUrl = (function () { try { return new URL("../vendor/supabase.js", document.currentScript.src).href; } catch (e) { return "vendor/supabase.js"; } })();
+  var libLoading = null;
+  function loadLib() {
+    if (window.supabase) return Promise.resolve(window.supabase);
+    if (!libLoading) libLoading = new Promise(function (resolve) {
+      try {
+        var s = document.createElement("script");
+        s.src = libUrl; s.async = true;
+        s.onload = function () { resolve(window.supabase || null); };
+        s.onerror = function () { libLoading = null; resolve(null); };   // tried again on the next init()
+        document.head.appendChild(s);
+      } catch (e) { libLoading = null; resolve(null); }   // no page to add it to
+    });
+    return libLoading;
+  }
 
   var pending = null;         // progress waiting to upload: { state, waiters: [resolve, ...] }
   var pushTimer = null;
@@ -334,9 +351,9 @@
   function init() {
     if (!enabled) return Promise.resolve(fail("disabled"));
     if (initPromise) return initPromise;
-    var lib = window.supabase;   // from vendor/supabase.js
-    if (!lib || typeof lib.createClient !== "function") return Promise.resolve(fail("library_missing"));
     initPromise = (async function () {
+      var lib = await loadLib();   // vendor/supabase.js
+      if (!lib || typeof lib.createClient !== "function") { initPromise = null; return fail("library_missing"); }
       var linkError = null;
       var fromLink = false;
       if (!client) {   // create the client only once, even if a later step fails and init() is retried

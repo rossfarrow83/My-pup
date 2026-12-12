@@ -2,49 +2,113 @@
    off (payments, the partner portal, the kitten course, live households, the pilot kit...) is not fetched or run at
    all, so the first screen only waits for what it shows.
 
-   main.js lists each such module as later(when, name, load):
+   main.js lists each such module as later(when, name, load, opts):
      when()  true when this page load needs the module: its flag is on (or, for a few, something else that switches
              it on, such as a native app build). Read once at start-up, like the flags.
      name    its name in window.TR's module list (core/debug.js), as for the modules main.js imports up front.
      load    () => import("./features/...") with the path written out, so the single-file build (esbuild) can bundle it.
-   loadLater() then runs every module wanted one at a time, in the order main.js lists them, so each registers its
-   views, clicks, hooks, link routes, content and wording exactly as if it had been imported up front, after the
-   modules that are. They are fetched all at once (a modulepreload hint for each), so the order costs no extra round
-   trips. main.js waits for this before it loads the content, because a module asks for its content and wording files
-   (onContent, addStrings) as it runs, and the simulation (features/simui/load.js, which loads after the first screen)
-   waits for laterLoaded before its own modules run, so they still come after these. With every flag off, nothing is
+     opts    optional: { after: true } when it is not needed to draw the Road or the first run: it loads after the
+             first screen (below).
+   What each one needs fetched with it, its own imports and the content and wording files it asks for, is in
+   core/lazy-files.js (written by npm run sw from these lines and the modules): fetched at once with it, so a module
+   costs one round trip, and its content does not wait until it has run. js/app/hints.js (from index.html) starts on
+   the modules whose when() is a flag alone while main.js's own imports are still on their way.
+
+   Before the first screen, loadLater() runs the modules wanted that are not marked after, one at a time in the order
+   main.js lists them, so each registers its views, clicks, hooks, link routes, content and wording exactly as if it
+   had been imported up front, after the modules that are. They are fetched all at once (a modulepreload hint each),
+   so the order costs no extra round trips. main.js waits for this before it loads the content, because a module asks
+   for its content and wording files (onContent, addStrings) as it runs.
+
+   After the first screen, loadAfter() runs the ones marked after, the same way (fetched at once, run in order). Until
+   they have run (laterPending()), core/router.js draws only the Road and the first run; any other screen shows a short
+   loading state and main.js draws it again once they are in, after their content and boot hooks (see main.js). A
+   page load that opens on a link they may handle (#name=value, or a screen no module loaded so far has) runs them
+   before the first screen instead (loadLater's now()).
+
+   earlyLoaded resolves once the modules before the first screen have run (the simulation's skills evidence waits for
+   it). laterLoaded resolves once every wanted module has run, the after ones too: the simulation
+   (features/simui/load.js, which loads after the first screen) and the realistic kitten trial wait for it before their
+   own modules run, so they still come after all of these, in the same order as before. With every flag off, nothing is
    fetched and nothing waits. */
 import { exposeDebug } from "./debug.js";
+import { flag } from "./flags.js";
+import { LATER_FILES } from "./lazy-files.js";
 
 const LATER = [];
-export function later(when, name, load) { LATER.push({ when, name, load }); }
+export function later(when, name, load, opts = {}) {
+  const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
+  LATER.push({ when, name, load, after: opts.after === true, files: (m && LATER_FILES[m[1]]) || { deps: [], content: [] }, path: m && m[1] });
+}
 
-/* Fetch hints only. preloadModule(path) hints a module by its path from js/app/ ("./features/..."); preload(load) reads
-   the path from the import() in load. In the single-file build esbuild has replaced the import()s and there is no
+/* Fetch hints only. preloadModule(path) hints a module by its path from js/app/ ("./features/..."); preload(x) hints
+   x and what it imports (lazy-files.js). In the single-file build esbuild has replaced the import()s and there is no
    module script, so nothing is hinted (nothing needs fetching there). */
+const hinted = new Set();
 export function preloadModule(path) {
+  if (hinted.has(path)) return;
+  hinted.add(path);
   const entry = document.querySelector('script[type="module"][src$="main.js"]');
   if (!entry) return;
   const l = document.createElement("link");
   l.rel = "modulepreload"; l.href = new URL(path, entry.src).href;
   document.head.appendChild(l);
 }
-function preload(load) {
-  const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  if (m) preloadModule(m[1]);
+function preload(x) {
+  if (x.path) [x.path].concat(x.files.deps).forEach(preloadModule);
 }
+/* The content and wording files these modules ask for (lazy-files.js): "name@flag" only with that flag on. */
+export const contentFiles = (names) => names.filter((n) => !n.includes("@") || flag(n.split("@")[1]) === true).map((n) => n.split("@")[0]);
+const contentOf = (list) => [...new Set(contentFiles(list.flatMap((x) => x.files.content)))];
 
-/* Loads the modules wanted, adds them to M and to window.TR, and resolves with them (laterLoaded too). */
-let settle;
-export const laterLoaded = new Promise((resolve, reject) => { settle = { resolve, reject }; });
-export async function loadLater(M) {
+let settleEarly, settleAll, rest = [], pending = false;
+export const earlyLoaded = new Promise((resolve, reject) => { settleEarly = { resolve, reject }; });
+export const laterLoaded = new Promise((resolve, reject) => { settleAll = { resolve, reject }; });
+laterLoaded.catch(() => { /* reported once, through earlyLoaded (main.js loadFailed) */ });
+/* True from the start until the modules marked after have run (or failed), when any are wanted. */
+export const laterPending = () => pending;
+const loaded = {};
+
+/* Before the first screen: loads the modules wanted that are not marked after, adds them to M and to window.TR, and
+   resolves with them (earlyLoaded too). prefetch(names) is given the content they will ask for, to start fetching it
+   (core/content.js prefetchContent). now(), asked once they have run, true: the after ones too, straight away. */
+export async function loadLater(M, { now, prefetch = () => {} } = {}) {
   try {
     const wanted = LATER.filter((x) => x.when());
-    wanted.forEach((x) => preload(x.load));
-    const loaded = {};
-    for (const x of wanted) loaded[x.name] = M[x.name] = await x.load();
+    const first = wanted.filter((x) => !x.after);
+    rest = wanted.filter((x) => x.after);
+    pending = rest.length > 0;
+    first.forEach(preload);
+    prefetch(contentOf(first));
+    for (const x of first) loaded[x.name] = M[x.name] = await x.load();
+    if (pending && now && now()) {
+      rest.forEach(preload);
+      prefetch(contentOf(rest));
+      for (const x of rest) loaded[x.name] = M[x.name] = await x.load();
+      rest = []; pending = false;
+    }
     exposeDebug(loaded);
-    settle.resolve(loaded);
-  } catch (e) { settle.reject(e); }
-  return laterLoaded;
+    settleEarly.resolve(loaded);
+    if (!pending) settleAll.resolve(loaded);
+  } catch (e) { settleEarly.reject(e); settleAll.reject(e); }
+  return earlyLoaded;
+}
+
+/* After the first screen: loads the modules marked after, in order, each on its own (one that cannot be loaded is
+   left out, with an error in the console), and resolves with those that ran. laterDone() then ends the wait. */
+export async function loadAfter(M, { prefetch = () => {} } = {}) {
+  const ran = {};
+  if (!pending) return ran;
+  rest.forEach(preload);
+  prefetch(contentOf(rest));
+  for (const x of rest) {
+    try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { console.error("Trial Run: " + x.name + " could not be loaded", e); }
+  }
+  exposeDebug(ran);
+  return ran;
+}
+export function laterDone() {
+  if (!pending) return;
+  pending = false; rest = [];
+  settleAll.resolve(loaded);
 }

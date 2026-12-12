@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost 'sha256-1GJ2PaXhXMmBoNH0/Wk+njnfJXwejgWHpHMa3cWK1I0=' https://eu-assets.i.posthog.com https://us-assets.i.posthog.com https://browser.sentry-cdn.com; style-src 'self' capacitor://localhost 'unsafe-inline'; img-src 'self' capacitor://localhost data: blob: https:; font-src 'self' capacitor://localhost data: https://fonts.gstatic.com; media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost blob: data: https: wss:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' capacitor://localhost; script-src 'self' capacitor://localhost https://eu-assets.i.posthog.com https://us-assets.i.posthog.com https://browser.sentry-cdn.com; style-src 'self' capacitor://localhost 'unsafe-inline'; img-src 'self' capacitor://localhost data: blob: https:; font-src 'self' capacitor://localhost data: https://fonts.gstatic.com; media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacitor://localhost blob: data: https: wss:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
@@ -13,7 +13,9 @@
 <title>Puppy Trial Run</title>
 <meta name="claude:search" content="A clickable phone-sized prototype of a learner-owner app for people about to get a dog. You match a breed to your life, look after a simulated puppy for three fast days on your own or shared with your household, take twelve short lessons and a spot-the-dodgy-advert exercise, practise from a public question bank, then sit a three-part test: theory questions, spot the hazards, and reading your dog’s warning signs. Passing earns a prepared buyer record. A where-you-live setting covers the four UK nations and other places with owner rules, such as Lower Saxony, Bremen, Austria and Canton Zurich, with a handover checklist and local steps. Styled like a UK learner-driver L-plate that turns into a green P-plate. Also called a puppy simulator, pet owner theory test or pre-ownership course.">
 <!-- Fetch hints for the scripts below: the Content-Security-Policy <meta> stops the browser's look-ahead (preload) scanner, so
-     without these each script is only fetched once the one before it has run. -->
+     without these each script is only fetched once the one before it has run. Of those scripts only config.js runs at
+     once (core/flags.js reads it, and js/app/hints.js may run early); the others are deferred, so the rest of the page
+     is read, and the hints at the end of it found, while they load. They still run in order, before js/app/main.js. -->
 <link rel="preload" href="js/cloud.js" as="script">
 <link rel="preload" href="vendor/qrcode-generator.js" as="script">
 <link rel="preload" href="js/qr.js" as="script">
@@ -74,12 +76,11 @@
 <link rel="stylesheet" href="css/games2.css">
 
 <script src="config.js"></script>
-<script>if (window.TR_CONFIG && TR_CONFIG.supabaseUrl) document.write('<script src="vendor/supabase.js"><\/script>');</script>
-<script src="js/cloud.js"></script>
-<script src="vendor/qrcode-generator.js"></script>
-<script src="js/qr.js"></script>
-<script src="js/telemetry.js"></script>
-<script src="js/ask.js"></script>
+<script src="js/cloud.js" defer></script>
+<script src="vendor/qrcode-generator.js" defer></script>
+<script src="js/qr.js" defer></script>
+<script src="js/telemetry.js" defer></script>
+<script src="js/ask.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -88,6 +89,18 @@
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!-- js/app/hints.js and what it imports (one round trip): it runs as soon as they are here, not after the deferred
+     scripts, so the flag-gated modules' hints go out while main.js's own imports are still on their way -->
+<link rel="modulepreload" href="js/app/hints.js">
+<link rel="modulepreload" href="js/app/core/lazy-files.js">
+<link rel="modulepreload" href="js/app/core/flags.js">
+<link rel="modulepreload" href="js/app/core/remote-flags.js">
+<link rel="modulepreload" href="js/app/core/lazy.js">
+<link rel="modulepreload" href="js/app/core/debug.js">
+<link rel="modulepreload" href="js/app/core/content.js">
+<link rel="modulepreload" href="js/app/core/brand.js">
+<link rel="modulepreload" href="js/app/core/i18n.js">
+<script type="module" src="js/app/hints.js" async></script>
 <script type="module" src="js/app/main.js"></script>
 </body>
 </html>

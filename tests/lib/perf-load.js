@@ -9,8 +9,10 @@ const http2 = require('http2'), fs = require('fs'), os = require('os'), path = r
 const ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 
-/* Budgets for the median load (tests/perf.js has the history behind them). */
+/* Budgets for the median load (tests/perf.js has the history behind them): with the shipped flags (BUDGET), and with
+   every flag on (ALL_BUDGET, tests/perf.js and tests/all-flags.js). */
 const BUDGET = { fcp: 2500, ready: 6300, loaded: 9000, jsBytes: 750 * 1024, jsFiles: 90 };
+const ALL_BUDGET = { fcp: 2500, ready: 6300, loaded: 12000, jsBytes: 1300 * 1024, jsFiles: 145 };
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
 /* Static server over HTTP/2 with gzip, like the hosted site (GitHub Pages). Browsers speak HTTP/2 only over TLS, so
@@ -89,4 +91,4 @@ async function measureLoad(b, url, save, { prepare } = {}) {
 const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
 const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)) });
 
-module.exports = { BUDGET, median, medians, describe, startServer, measureLoad };
+module.exports = { BUDGET, ALL_BUDGET, median, medians, describe, startServer, measureLoad };

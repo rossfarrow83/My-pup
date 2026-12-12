@@ -9,7 +9,8 @@
    need loads before it, with the content: the wording (strings-sim.json), and the skills evidence and badges
    (skills.js, with sim/evidence-ids.js), so skill levels, badges and the skills board are the same as before.
 
-   Its modules still run after the flag-gated modules that are switched on (core/lazy.js, laterLoaded). Their boot hooks
+   Its modules still run after the flag-gated modules that are switched on (core/lazy.js, laterLoaded: those that load
+   after the first screen too; its files are fetched alongside theirs). Their boot hooks
    run as soon as they have loaded (core/registry.js, runHooksSince), and then the screen catches up: drawn again if it
    is one of SIM_VIEWS, otherwise their after-render hooks run once on it as it is (the play settings on Me, the live
    trial's reminders), so nothing the person is typing is lost. Every module of the simulation is hinted at once
@@ -18,7 +19,7 @@
 import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
-import { laterLoaded, preloadModule } from "../../core/lazy.js";
+import { earlyLoaded, laterLoaded, preloadModule } from "../../core/lazy.js";
 import { t } from "../../core/i18n.js";
 import { VIEWS, VIEW_TABS, hookMark, onAfterRender, onBoot, registerView, runHooksSince } from "../../core/registry.js";
 import { S } from "../../core/state.js";
@@ -36,8 +37,10 @@ if (SIM_WANTED) addStrings("sim");
 export const SIM_FILES = ["all", "store", "feedback", "rig", "scene", "hints", "play", "controls", "debrief", "practice", "scenarios", "settings", "reminders", "share", "view"].map((f) => "./features/simui/" + f + ".js")
   .concat(["index", "engine", "data", "defaults.generated", "words", "telemetry", "scoring", "evidence", "scenarios", "state", "actions", "learning", "schedule", "events", "curves", "rng", "needs", "world", "bodylang", "behaviour"].map((f) => "./features/sim/" + f + ".js"));
 
-/* Before the first render (main.js waits for this with the content): the skills evidence and badges. */
-export const simBoot = !SIM_WANTED ? Promise.resolve() : laterLoaded.then(() => Promise.all([import("./skills.js"), import("../sim/evidence-ids.js")])).then(([m]) => exposeDebug({ simuiSkills: m }));
+/* Before the first render (main.js waits for this with the content): the skills evidence and badges. They run after
+   the flag-gated modules needed for the first screen, but are fetched now, alongside them. */
+if (SIM_WANTED) ["./features/simui/skills.js", "./features/sim/evidence-ids.js"].forEach(preloadModule);
+export const simBoot = !SIM_WANTED ? Promise.resolve() : earlyLoaded.then(() => Promise.all([import("./skills.js"), import("../sim/evidence-ids.js")])).then(([m]) => exposeDebug({ simuiSkills: m }));
 
 export let simLoadedOk = false;
 let simFailed = false, started = false, settle;
@@ -56,9 +59,10 @@ const needsSim = () => !!(SIM_VIEWS[S.view] && SIM_VIEWS[S.view]());
 export function loadSim() {
   if (!SIM_WANTED || started) return simLoaded;
   started = true;
-  const mark = hookMark();
+  let mark;
+  SIM_FILES.forEach(preloadModule);
   laterLoaded.then(() => {
-    SIM_FILES.forEach(preloadModule);
+    mark = hookMark();
     return Promise.all([import("./all.js"), import("../sim/index.js")]);
   }).then(async ([m]) => {
     exposeDebug(m.MODULES);

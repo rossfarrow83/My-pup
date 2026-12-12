@@ -11,10 +11,15 @@
    and fails if the median of RUNS loads is over BUDGET. It also checks that no flag-gated module (payments, partner
    portal, review tools, kitten course, live households, insurer, emails, store readiness, backers, pilot, usage
    statistics) is fetched with its flag off, and no simulation module before the Road is interactive.
+   Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
+   services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
+   marks { after: true } is fetched before the Road is interactive.
    Run with: NODE_PATH=$(npm root -g) node tests/perf.js
    PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall. */
 const { chromium } = require('playwright');
-const { BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const fs = require('fs'), path = require('path');
+const { BUDGET, ALL_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const SI = require('./lib/standins');
 const PORT = 5217;
 const RUNS = +process.env.PERF_RUNS || 3;
 
@@ -26,6 +31,8 @@ const RUNS = +process.env.PERF_RUNS || 3;
      + simulation after Road fcp 1.8 s, Road interactive  4.7 s,  635 KB (243 KB gzipped) in  78 files; 378 KB on the
        and one-trip imports  wire in all; the simulation is in by 6.7 s, with no long task (50 ms or more) after the Road
    (three loads each: Road interactive 6379, 6320, 6315 ms before; 4722, 4701, 4689 ms after)
+     + scripts deferred,     fcp 1.6 s, Road interactive  4.7 s,  699 KB (264 KB gzipped) in  82 files (js/app/hints.js
+       lazy-files hints        and core/lazy-files.js); everything in by 6.6 s
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 370 KB on the wire
    (HTML; 23 stylesheets, 6 classic scripts and a font, 100 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
@@ -36,7 +43,22 @@ const RUNS = +process.env.PERF_RUNS || 3;
    both fewer bytes before the Road (about half: the course features it does not show, such as the lessons, tests,
    games and the hour-by-hour trial, with their content and wording, loaded after it as the simulation now is) and
    fewer waves (a build that bundles the modules, or a content list known to index.html).
-   The budget itself is in tests/lib/perf-load.js (BUDGET), with the load measurement, which tests/all-flags.js reuses.
+   Every flag on (a pilot with several features on), the same median of three:
+     before                  fcp 2.5 s, Road interactive 12.5 s, 1842 KB of JavaScript in 172 files; everything in by 14.6 s:
+                             every flag-gated module wanted ran before the Road, one after another
+     modules after the Road  fcp 2.5 s, Road interactive  8.1 s, 132 files: the 31 modules marked { after: true }
+     + hints and content     fcp 1.9 s, Road interactive  6.5 s, 1217 KB in 133 files; everything in by 9.8 s: each
+       with each module,       module fetched with its imports and content (core/lazy-files.js, js/app/hints.js),
+       Supabase on demand      the Supabase library fetched by js/cloud.js when it starts, not written into the page
+     + scripts deferred      fcp 1.6 s, Road interactive  5.9 s, 1178 KB (451 KB gzipped) in 131 files, about 650 KB
+                             on the wire before the Road; everything in by 9.2 s, no long task after the Road
+   (three loads: Road interactive 5933, 5808, 5888 ms). ALL_BUDGET keeps first paint and the Road to the shipped
+   budget's 2.5 s and 6.3 s (so only about 7% headroom on the Road: what is left is mostly bandwidth, so a flag-gated
+   module that has to load before the Road, or more content, shows here first); everything loaded 12 s (about a third
+   over 9.2 s, as for the shipped times); 1300 KB of JavaScript in 145 files (about a tenth over 1178 KB and 131, as for
+   the shipped bytes), so a module that moves before the Road, or a big new one, fails here.
+   The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET), with the load measurement, which tests/all-flags.js
+   reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
    flag-gated module or of the simulation, or a big new module, fails here. */
 
@@ -82,8 +104,47 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   const m = medians(runs);
   console.log('median', JSON.stringify(m), 'budget', JSON.stringify(BUDGET));
   if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(BUDGET)) check(m[k] <= BUDGET[k], `${k} ${m[k]} within the budget of ${BUDGET[k]}`);
+  server.close();
 
-  await b.close(); server.close();
+  /* Everything on: every flag of core/flags.js (read from its defaults, as tests/all-flags.js does), with accounts and
+     the outside services stood in for (tests/lib/standins.js), as a pilot with several features on would be. */
+  {
+    const FLAGS = SI.everyFlagOn();
+    const srv = await startServer({ files: { '/config.js': SI.configJs(SI.SERVICES, FLAGS), '/js/cloud.js': SI.cloudStub() } });
+    const prepare = (ctx) => SI.installStandIns(ctx, { flags: FLAGS, files: false });
+    let allSave;
+    {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+      await prepare(ctx);
+      const p = await ctx.newPage(); require('./lib/ready')(p);
+      await p.goto(srv.url);
+      await p.click('[data-course="puppy"]');
+      await p.click('button[data-act="obskip"]');
+      allSave = await p.evaluate(() => localStorage.getItem('trialrun.v1'));
+      await ctx.close();
+    }
+    check(!!allSave, 'everything on: a saved returning visitor on the puppy course');
+    const all = [];
+    for (let i = 0; i < RUNS; i++) {
+      const r = await measureLoad(b, srv.url, allSave, { prepare }); all.push(r);
+      if (process.env.PERF_DEBUG) { console.log(r.proto, JSON.stringify(r.lt)); for (const w of r.waterfall) console.log(w.join('\t')); }
+      console.log(`everything on, load ${i + 1}: ${describe(r)}`);
+    }
+    srv.close();
+    check(all.every((r) => r.view === 'road' && r.road), 'everything on: each load ends on the Road', all.map((r) => r.view));
+    check(all.every((r) => !r.pageErrs.length), 'everything on: no page errors', all.map((r) => r.pageErrs));
+    check(all.every((r) => r.simOk), 'everything on: the simulation then loads behind the Road', all.map((r) => r.simOk));
+    /* The modules main.js marks { after: true } (core/lazy-files.js) load after the first screen, never before it. */
+    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'core', 'lazy-files.js'), 'utf8').matchAll(/^  "\.\/([^"]+)": \{[^\n]*"after": true/gm)].map((x) => 'js/app/' + x[1]);
+    check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (core/lazy-files.js)`);
+    const early = all[0].files.filter((f) => AFTER.includes(f));
+    check(!early.length, 'everything on: none of them is fetched before the Road is interactive', early);
+    const am = medians(all);
+    console.log('everything on, median', JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
+    if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(ALL_BUDGET)) check(am[k] <= ALL_BUDGET[k], `everything on: ${k} ${am[k]} within the budget of ${ALL_BUDGET[k]}`);
+  }
+
+  await b.close();
   if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   console.log('perf: all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });

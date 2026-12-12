@@ -11,7 +11,7 @@
    in window.TR_BRAND, so nothing is fetched there. */
 import { setBrand } from "./brand.js";
 import { FLAGS } from "./flags.js";
-import { chooseLocale, setStrings } from "./i18n.js";
+import { chooseLocale, moreStrings, setStrings } from "./i18n.js";
 
 const NEEDS = [];
 export const CONTENT = {};
@@ -74,16 +74,37 @@ function savedLocale() {
 /* The locale the content is loaded in: the saved choice, else the browser's language if offered, else English. */
 export const contentLocale = () => chooseLocale(savedLocale(), FLAGS.locales);
 
+/* What has been loaded so far: after the first call, loadContent() loads only the files asked for since (by the
+   flag-gated modules that load after the first screen, core/lazy.js), and calls only the new onContent handlers. */
+let done = null;
+const fetched = new Map();
+const getJson = (url) => {
+  if (!fetched.has(url)) fetched.set(url, fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  return fetched.get(url);
+};
+const getFile = (loc, name) => {
+  const inline = window.TR_CONTENT || null;
+  return inline ? Promise.resolve((inline[loc] && inline[loc][name]) || null) : getJson(`content/${loc}/${name}.json`);
+};
+/* Starts fetching files without waiting: names, or else brand.json and every file asked for so far (main.js, while
+   the flag-gated modules load, so the content the modules loaded up front need does not wait for them; core/lazy.js
+   and js/app/hints.js, the files those modules will ask for). loadContent() then uses what came. */
+export function prefetchContent(names) {
+  if (window.TR_CONTENT) return;
+  const locale = done ? done.locale : contentLocale();
+  if (!names) { if (done) return; getJson("brand.json"); }
+  for (const n of new Set(names || ["meta", "strings"].concat(STRING_FILES, NEEDS.map((x) => x.name)))) { getFile("en", n); if (locale !== "en") getFile(locale, n); }
+}
+
 export async function loadContent() {
+  if (done) return loadMore();
   const inline = window.TR_CONTENT || null;
   const locale = contentLocale();
-  const getJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const get = (loc, name) => (inline ? Promise.resolve((inline[loc] && inline[loc][name]) || null) : getJson(`content/${loc}/${name}.json`));
   const names = [...new Set(["meta", "strings"].concat(STRING_FILES, NEEDS.map((n) => n.name)))];
   const [brand, en, loc] = await Promise.all([
     inline ? Promise.resolve(window.TR_BRAND || null) : getJson("brand.json"),
-    Promise.all(names.map((n) => get("en", n))),
-    locale === "en" ? Promise.resolve([]) : Promise.all(names.map((n) => get(locale, n)))
+    Promise.all(names.map((n) => getFile("en", n))),
+    locale === "en" ? Promise.resolve([]) : Promise.all(names.map((n) => getFile(locale, n)))
   ]);
   const lost = names.filter((n, i) => !en[i]);
   if (!brand || lost.length) throw new Error("Could not load " + (brand ? "" : "brand.json ") + lost.join(", "));
@@ -95,6 +116,28 @@ export async function loadContent() {
   setStrings(merged(names.map((n) => CONTENT[n])), merged(en), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));
   for (const n of names) for (const { fn } of FILTERS) { const r = fn(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
   for (const { name, fn } of NEEDS) fn(CONTENT[name]);
+  done = { names: new Set(names), needs: NEEDS.length, locale: loc[0] ? locale : "en" };
+  return CONTENT;
+}
+
+/* The same steps for the files asked for since: laid over English, the regional wording, their wording added to the
+   rest (core/i18n.js moreStrings), the content filters, then the new onContent handlers in the order they were added
+   (a file loaded already is handed over as it is). */
+async function loadMore() {
+  const names = [...new Set(STRING_FILES.concat(NEEDS.map((n) => n.name)))].filter((n) => !done.names.has(n));
+  const locale = done.locale;
+  const [en, loc] = await Promise.all([
+    Promise.all(names.map((n) => getFile("en", n))),
+    locale === "en" ? Promise.resolve([]) : Promise.all(names.map((n) => getFile(locale, n)))
+  ]);
+  const lost = names.filter((n, i) => !en[i]);
+  if (lost.length) throw new Error("Could not load " + lost.join(", "));
+  names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); if (vary) CONTENT[n] = vary(n, CONTENT[n]); done.names.add(n); });
+  const words = names.filter((n) => STRING_FILES.includes(n));
+  if (words.length) moreStrings(Object.assign({}, ...words.map((n) => CONTENT[n])), Object.assign({}, ...words.map((n) => en[names.indexOf(n)])));
+  for (const n of names) for (const { fn } of FILTERS) { const r = fn(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
+  const fresh = NEEDS.slice(done.needs); done.needs = NEEDS.length;
+  for (const { name, fn } of fresh) fn(CONTENT[name]);
   return CONTENT;
 }
 

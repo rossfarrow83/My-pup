@@ -202,4 +202,7 @@ onBoot(() => {
     CV.links = null; CV.msg = ""; sent = "";
     if (u) loadLinks().then(() => { if (S.view === "me" || S.view === "council") render(); pushNow(); });
   });
+  /* This module loads after the first screen (main.js { after: true }), so the start-up sign-in may have been announced
+     before it was listening. */
+  if (signedIn()) loadLinks().then(() => { if (S.view === "me" || S.view === "council") render(); pushNow(); });
 });

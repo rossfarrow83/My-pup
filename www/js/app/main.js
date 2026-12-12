@@ -2,13 +2,15 @@
    A new feature is one more import line below (in its own slot, so parallel branches do not touch the same
    lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md.
    A feature behind a flag that is off by default is a later(...) line instead, so it is only fetched when switched on
-   (core/lazy.js, and "Lazy loading" in docs/ARCHITECTURE.md). */
-import { loadContent } from "./core/content.js";
+   (core/lazy.js, and "Lazy loading" in docs/ARCHITECTURE.md). One that draws nothing on the Road or in the first run,
+   and does not need to hear the start-up, ends with { after: true }: it loads after the first screen. */
+import { loadContent, prefetchContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
-import { later, loadLater } from "./core/lazy.js";
-import { VIEWS, runHooks, runLinkRoute } from "./core/registry.js";
+import { laterDone, laterLoaded, laterPending, later, loadAfter, loadLater } from "./core/lazy.js";
+import { VIEWS, hookMark, runHooks, runHooksSince, runLinkRoute } from "./core/registry.js";
 import { go, render } from "./core/router.js";
+import { focusView } from "./core/ui.js";
 import { S, initState, loadSaved, migrate, setS } from "./core/state.js";
 import { cloudOn, cloudStart, joinInvite, loadHouse, setPendingInvite } from "./features/account.js";
 import { setIncoming, unpackHand, validHand } from "./features/handover.js";
@@ -124,13 +126,13 @@ later(() => flags.flag("kitSim") === true && catsSpecies.catMode, "kitsimLoad", 
 
 /* realtime households (sync.js always loads: the simulation uses it) */
 import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;
-later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"));
-later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"));
+later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"), { after: true });
+later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"), { after: true });
 
 /* moderation and admin */
 /* meet-ups, second version (docs/meetups.md): waitlists, the organiser step, venue safety, check-ins, notices */
-later(on("meetups"), "meetupsRules", () => import("./features/meetups/rules.js"));
-later(on("meetups"), "meetups", () => import("./features/meetups/index.js"));
+later(on("meetups"), "meetupsRules", () => import("./features/meetups/rules.js"), { after: true });
+later(on("meetups"), "meetups", () => import("./features/meetups/index.js"), { after: true });
 
 /* analytics (usage statistics with consent; docs/analytics.md): the flag, or PostHog's key in config.js */
 const analyticsOn = () => flags.flag("analytics") === true || !!cfg.posthogKey;
@@ -138,14 +140,14 @@ later(analyticsOn, "analyticsCatalogue", () => import("./features/analytics/cata
 later(analyticsOn, "analytics", () => import("./features/analytics/index.js"));
 
 /* insurer hand-off */
-later(on("insurer"), "insurer", () => import("./features/insurer.js"));
+later(on("insurer"), "insurer", () => import("./features/insurer.js"), { after: true });
 
 /* realistic simulation (sim2): loaded only with the flag on for a puppy, and after the first screen (features/simui/load.js,
    then simui/all.js) */
 import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 
 /* emails */
-later(on("emails"), "emails", () => import("./features/emails.js"));
+later(on("emails"), "emails", () => import("./features/emails.js"), { after: true });
 
 /* accessibility */
 import * as a11y from "./features/a11y.js"; M.a11y = a11y;
@@ -178,17 +180,17 @@ later(on("adaptive"), "adaptiveMap", () => import("./features/adaptive/map.js"))
 later(on("adaptive"), "adaptive", () => import("./features/adaptive/index.js"));
 later(on("adaptive"), "adaptiveView", () => import("./features/adaptive/view.js"));
 /* "Puppy's here" companion (docs/companion.md): the first 16 weeks' plan, checklist, logs, dates and vet summary */
-later(on("companion"), "companionStore", () => import("./features/companion/store.js"));
-later(on("companion"), "companionWords", () => import("./features/companion/words.js"));
-later(on("companion"), "companionSync", () => import("./features/companion/sync.js"));
-later(on("companion"), "companionLogs", () => import("./features/companion/logs.js"));
-later(on("companion"), "companionDates", () => import("./features/companion/dates.js"));
-later(on("companion"), "companionSummary", () => import("./features/companion/summary.js"));
-later(on("companion"), "companionView", () => import("./features/companion/view.js"));
+later(on("companion"), "companionStore", () => import("./features/companion/store.js"), { after: true });
+later(on("companion"), "companionWords", () => import("./features/companion/words.js"), { after: true });
+later(on("companion"), "companionSync", () => import("./features/companion/sync.js"), { after: true });
+later(on("companion"), "companionLogs", () => import("./features/companion/logs.js"), { after: true });
+later(on("companion"), "companionDates", () => import("./features/companion/dates.js"), { after: true });
+later(on("companion"), "companionSummary", () => import("./features/companion/summary.js"), { after: true });
+later(on("companion"), "companionView", () => import("./features/companion/view.js"), { after: true });
 /* animated puppy (animatedPuppy flag; features/pupanim/, docs/puppy-art-spec.md): never on a kitten page load */
-later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupanim", () => import("./features/pupanim/index.js"));
+later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupanim", () => import("./features/pupanim/index.js"), { after: true });
 /* replay and coaching (replay flag; features/replay/, docs/replay.md): the day beside the careful carer's */
-later(on("replay"), "replay", () => import("./features/replay/index.js"));
+later(on("replay"), "replay", () => import("./features/replay/index.js"), { after: true });
 
 /* outcome check-ins at 1, 6 and 12 months, with consent (docs/outcomes.md) */
 later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"));
@@ -205,14 +207,17 @@ later(games2On, "games2", () => import("./features/games2/games.js"));
 later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
 
 /* verified provider directory in Near you (docs/directory.md): shows only with accounts configured too */
-later(on("directory"), "directory", () => import("./features/directory.js"));
+later(on("directory"), "directory", () => import("./features/directory.js"), { after: true });
 
 /* adult rescue dog course (rescue flag; features/rescue/, docs/rescue-track.md): a third course beside puppy and kitten.
    track.js also loads for a save left in the rescue course with the flag off, to put the puppy course back. */
 const rescueSaved = () => (loadSaved() || {}).track === "rescue";
 later(() => flags.flag("rescue") === true || rescueSaved(), "rescueTrack", () => import("./features/rescue/track.js"));
-later(on("rescue"), "rescueWeek", () => import("./features/rescue/week.js"));
-later(on("rescue"), "rescueTrial", () => import("./features/rescue/trial.js"));
+/* week.js and trial.js do nothing outside the rescue course (track.js's rescueMode), so a puppy or kitten page load
+   skips them; switching course reloads the page. */
+const rescuePage = () => flags.flag("rescue") === true && !catsSpecies.catMode && rescueSaved();
+later(rescuePage, "rescueWeek", () => import("./features/rescue/week.js"));
+later(rescuePage, "rescueTrial", () => import("./features/rescue/trial.js"));
 /* experiments (A/B tests; docs/experiments.md): the points always load (every one shows its control unless the
    engine is on, a running experiment names it and the person agreed to usage statistics); the engine with the flag */
 import * as experimentCore from "./core/experiment-points.js"; M.experimentCore = experimentCore;
@@ -232,24 +237,24 @@ later(on("lifecycle"), "lifecycle", () => import("./features/lifecycle/index.js"
 later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHouseholds") === true, "offlineHouseholds", () => import("./features/offline/index.js"));
 /* referrals and gifting: invite a friend, gift a pass (web only), partner codes (referrals flag; docs/referrals.md) */
 later(on("referrals"), "referrals", () => import("./features/referrals/index.js"));
-later(on("referrals"), "referralsGifts", () => import("./features/referrals/gifts.js"));
+later(on("referrals"), "referralsGifts", () => import("./features/referrals/gifts.js"), { after: true });
 /* the expert Q&A board: pre-moderated questions, answers from verified experts, the emergency screen (expertQA flag;
    docs/expert-qa.md). screen.js holds the health rules the AI helper (worker/ask) uses too. */
-later(on("expertQA"), "qaScreen", () => import("./features/qa/screen.js"));
-later(on("expertQA"), "qaRules", () => import("./features/qa/rules.js"));
-later(on("expertQA"), "qa", () => import("./features/qa/index.js"));
+later(on("expertQA"), "qaScreen", () => import("./features/qa/screen.js"), { after: true });
+later(on("expertQA"), "qaRules", () => import("./features/qa/rules.js"), { after: true });
+later(on("expertQA"), "qa", () => import("./features/qa/index.js"), { after: true });
 
 /* sound and haptics (soundEngine flag; docs/sound.md): room sounds, puppy noises with captions, gentle vibration; all optional */
-later(on("soundEngine"), "soundCues", () => import("./features/sound/cues.js"));
-later(on("soundEngine"), "soundSynth", () => import("./features/sound/synth.js"));
-later(on("soundEngine"), "soundMix", () => import("./features/sound/engine.js"));
-later(on("soundEngine"), "sound", () => import("./features/sound/index.js"));
+later(on("soundEngine"), "soundCues", () => import("./features/sound/cues.js"), { after: true });
+later(on("soundEngine"), "soundSynth", () => import("./features/sound/synth.js"), { after: true });
+later(on("soundEngine"), "soundMix", () => import("./features/sound/engine.js"), { after: true });
+later(on("soundEngine"), "sound", () => import("./features/sound/index.js"), { after: true });
 /* partner portal, second version (partners2 flag; docs/partners2.md): name and certificate choices in Me, "Issued with"
    on the certificate, and the organisation's hand-over pack in the companion; only for people in a partner's group */
-later(on("partners2"), "partners2", () => import("./features/partners2/index.js"));
+later(on("partners2"), "partners2", () => import("./features/partners2/index.js"), { after: true });
 
 /* podcasts and panels: Listen in Learn with chapters, transcripts and the player (podcasts flag; docs/podcasts.md) */
-later(on("podcasts"), "podcasts", () => import("./features/podcasts/index.js"));
+later(on("podcasts"), "podcasts", () => import("./features/podcasts/index.js"), { after: true });
 
 /* store polish (docs/store-polish.md): the stores' rating prompt (ratingPrompt) and one router for links and
    notification taps (deepLinks). */
@@ -258,16 +263,16 @@ later(on("ratingPrompt"), "rating", () => import("./features/polish/rating.js"))
 later(on("deepLinks"), "linkMap", () => import("./features/polish/linkmap.js"));
 later(on("deepLinks"), "deepLinks", () => import("./features/polish/deeplinks.js"));
 /* micro-video hub: approved lesson clips from the private bucket, through signed links (videoHub flag; docs/video.md) */
-later(on("videoHub"), "videoHub", () => import("./features/video/index.js"));
+later(on("videoHub"), "videoHub", () => import("./features/video/index.js"), { after: true });
 
 /* research data (research flag; docs/research-data.md): a separate opt-in research consent in Me and once after a check-in; withdrawal */
-later(on("research"), "research", () => import("./features/research/index.js"));
+later(on("research"), "research", () => import("./features/research/index.js"), { after: true });
 /* home-screen widgets and the night-shift Live Activity, in the iOS and Android apps only (widgets flag; docs/widgets.md) */
-later(on("widgets"), "widgets", () => import("./features/widgets/index.js"));
+later(on("widgets"), "widgets", () => import("./features/widgets/index.js"), { after: true });
 /* council and examiner portal (councilPortal flag; docs/council-portal.md): consented council links (area totals
    only) and, after passing where the rules mention an official test, a consented hand-off to a listed examiner */
-later(on("councilPortal"), "council", () => import("./features/council/index.js"));
-later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"));
+later(on("councilPortal"), "council", () => import("./features/council/index.js"), { after: true });
+later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"), { after: true });
 
 /* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened */
 later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"));
@@ -276,6 +281,7 @@ later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"))
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */
 import "./core/remote-flags.js";
+import "./core/lazy-files.js";
 import "./core/untrusted.js";
 import "./core/version.js";
 import "./features/sim/migrate.js";
@@ -328,11 +334,35 @@ function boot() {
   initState();
   installEvents();
   runHooks("boot");
-  window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (runLinkRoute(v)) return render(); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
+  window.addEventListener("hashchange", function follow() {
+    let v = location.hash.slice(1); if (runLinkRoute(v)) return render(); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) return go(v);
+    /* A link or screen of a module still loading after the first screen: followed once it is in. */
+    if (v && !VIEWS[v] && laterPending()) laterLoaded.then(() => { if (location.hash.slice(1) === v) follow(); });
+  });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
   window.TR.interactive = true;
-  simuiLoad.simLoaded.then(() => { if (window.TR.ready !== "failed") window.TR.ready = true; });
+  afterFirstScreen();
+  Promise.all([simuiLoad.simLoaded, laterLoaded]).then(() => { if (window.TR.ready !== "failed") window.TR.ready = true; });
+}
+
+/* After the first screen: the flag-gated modules marked { after: true } (core/lazy.js) run, in order; then the content
+   and wording they asked for load, and their boot hooks run (core/registry.js runHooksSince), as the simulation's do.
+   Then the screen catches up: one that waited for them (core/router.js, the loading state) is drawn again, with focus
+   moved to its heading if it was on that screen; the Road or the first run is not redrawn under the person,
+   only their after-render hooks run once on it. If some cannot be loaded, the app carries on without them. */
+function afterFirstScreen() {
+  if (!laterPending()) return;
+  const mark = hookMark();
+  loadAfter(M, { prefetch: prefetchContent }).then(() => loadContent()).catch((e) => console.error("Trial Run: some features could not be loaded", e))
+    .then(() => { runHooksSince("boot", mark); }).catch((e) => console.error(e))
+    .then(() => {
+      /* focus on the screen being replaced (or lost already) goes to the new heading */
+      const waiting = document.getElementById("later-loading"), view = document.getElementById("view"), at = document.activeElement;
+      const focused = !!waiting && (!at || at === document.body || (!!view && view.contains(at)));
+      laterDone();
+      if (waiting) { render(); if (focused) focusView(); } else runHooksSince("after", mark);
+    }).catch((e) => console.error(e));
 }
 
 /* If the content files cannot be loaded (offline before the first visit was cached, or a broken deploy). This
@@ -346,7 +376,13 @@ function loadFailed(err) {
 }
 
 installPwa();
-/* The flag-gated modules that are switched on run first (core/lazy.js): they ask for content and wording as they load.
-   Then the content, and the simulation's skills evidence (which waits for them too); the rest of the simulation loads
-   after the first screen. */
-Promise.all([loadLater(M).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);
+/* The flag-gated modules that are switched on and needed for the first screen run first (core/lazy.js): they ask for
+   content and wording as they load (fetched with them, core/lazy-files.js; those the modules loaded up front asked
+   for meanwhile). Then the
+   content, and the simulation's skills evidence (which waits for them too);
+   the rest of the simulation, and the flag-gated modules marked { after: true }, load after the first screen. Opening
+   on a link (#name=value) or on a screen none of the modules so far has, they all run first: the link or screen may be
+   one of theirs. */
+const linkFirst = () => { const v = location.hash.slice(1); return /^[a-z][\w-]*=/.test(v) || (!!v && v !== "home" && !VIEWS[v]); };
+prefetchContent();
+Promise.all([loadLater(M, { now: linkFirst, prefetch: prefetchContent }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);

@@ -22,14 +22,18 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 const PORT = 5191, URL = `http://localhost:${PORT}/`;
-/* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js). */
-const LATER = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*import\("\.\/([^"]+)"\)\);$/gm)].map((m) => 'js/app/' + m[1]);
-const LATER_DEPS = ['js/app/features/review-plan.js', 'js/app/features/cats/share.js'];   // imported only by flag-gated modules
-LATER_DEPS.push(...['rig', 'states', 'style', 'looks', 'art', 'art/standin'].map((f) => 'js/app/features/pupanim/' + f + '.js'));   // the animated puppy rig (animatedPuppy flag)
-LATER_DEPS.push(...['record', 'view', 'style'].map((f) => 'js/app/features/replay/' + f + '.js'));   // replay and coaching (replay flag)
-LATER_DEPS.push(...['all', 'data', 'data.generated', 'rules', 'evidence', 'index', 'store', 'view'].map((f) => 'js/app/features/kitsim/' + f + '.js'));   // the realistic kitten trial (kitSim flag, kitten course)
-LATER_DEPS.push('js/app/features/offline/merge.js');   // offline-first households' merge rules (offlineHouseholds flag), imported by features/offline/index.js
-LATER_DEPS.push(...['model', 'style'].map((f) => 'js/app/features/podcasts/' + f + '.js'));   // podcasts and panels (podcasts flag), imported by features/podcasts/index.js
+/* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js);
+   those ending { after: true } after the first screen. */
+const LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
+  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || '') }));
+const LATER = LATER_LINES.map((l) => l.file);
+/* Imported only by flag-gated modules, statically (core/lazy-files.js lists these as their importers' deps) or with
+   import() once they run (the kitten trial, replay): every module they reach that main.js's own imports do not, and
+   that is not part of the simulation (checked on its own, features/simui/load.js). */
+const importsIn = (m, dynamic) => { const f = path.join(ROOT, m); if (!fs.existsSync(f)) return []; const re = dynamic ? /(?:^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?|\bimport\()\s*["'](\.{1,2}\/[^"']+)["']/gm : /^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm; return [...fs.readFileSync(f, 'utf8').matchAll(re)].map((x) => path.relative(ROOT, path.resolve(path.dirname(f), x[1])).split(path.sep).join('/')); };
+const reach = (from, dynamic) => { const seen = new Set(from), todo = [...from]; while (todo.length) for (const d of importsIn(todo.pop(), dynamic)) if (!seen.has(d)) { seen.add(d); todo.push(d); } return seen; };
+const UP_FRONT = reach(['js/app/main.js'], false);
+const LATER_DEPS = [...reach(LATER, true)].filter((m) => fs.existsSync(path.join(ROOT, m)) && !LATER.includes(m) && !UP_FRONT.has(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {
@@ -107,24 +111,38 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     const all = {};
     for (const m of CONFIG.slice(CONFIG.indexOf('flags: {')).matchAll(/^\s+(\w+): (true|false),?$/gm)) all[m[1]] = true;
     const loaded = new Set();
-    for (const species of ['dog', 'cat']) {
+    /* a puppy, a kitten, and the adult rescue dog course (features/rescue/week.js and trial.js load only there) */
+    for (const course of ['dog', 'cat', 'rescue']) {
+      const species = course === 'cat' ? 'cat' : 'dog';
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
       await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});` }));
       if (species === 'cat') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, species: 'cat', speciesSet: true })); });
+      if (course === 'rescue') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, track: 'rescue' })); });
       const p = await ctx.newPage(); require('./lib/ready')(p);
       const logs = [];
       p.on('pageerror', (e) => logs.push('PAGEERR ' + e.message));
       p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Failed to load resource|ERR_|fonts/.test(m.text())) logs.push(m.type() + ': ' + m.text()); });
       p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
       await p.goto(URL);
-      check(await p.evaluate((sp) => window.TR && window.TR.ready === true && TR.speciesNow() === sp && TR.catMode === (sp === 'cat'), species), `every flag on (${Object.keys(all).length}), a ${species === 'cat' ? 'kitten' : 'puppy'}: the app starts`);
+      check(await p.evaluate((sp) => window.TR && window.TR.ready === true && TR.speciesNow() === sp && TR.catMode === (sp === 'cat'), species), `every flag on (${Object.keys(all).length}), ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: the app starts`);
       const views = await p.evaluate(() => Object.keys(TR.VIEWS));
       for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
-      check(logs.length === 0, `every flag on, a ${species === 'cat' ? 'kitten' : 'puppy'}: no console errors or warnings across ${views.length} views`, logs);
+      check(logs.length === 0, `every flag on, ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: no console errors or warnings across ${views.length} views`, logs);
       await ctx.close();
     }
     const gated = walk(APP, /\.js$/).map(rel).filter(GATED);
     check(gated.every((m) => loaded.has(m)), `every flag on: all ${gated.length} flag-gated modules are loaded`, gated.filter((m) => !loaded.has(m)));
+  }
+
+  /* ---------- 1d. Lazy loading, without a browser (core/lazy.js) ---------- */
+  {
+    const importsOf = (f) => [...fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm)].map((m) => path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1])));
+    const tree = (start) => { const seen = new Set(), todo = [start]; while (todo.length) { const f = todo.pop(); if (seen.has(f)) continue; seen.add(f); todo.push(...importsOf(f)); } return seen; };
+    check(LATER_LINES.length > 60 && LATER_LINES.length === (fs.readFileSync(path.join(APP, 'main.js'), 'utf8').match(/^later\(/gm) || []).length, `every later(...) line in main.js is read (${LATER_LINES.length}, ${LATER_LINES.filter((l) => l.after).length} of them after the first screen)`);
+    /* A module needed for the first screen must not import one that loads after it: that would run it early anyway. */
+    const afterFiles = LATER_LINES.filter((l) => l.after).map((l) => l.file);
+    const early = LATER_LINES.filter((l) => !l.after).flatMap((l) => [...tree(l.file)].filter((f) => afterFiles.includes(f)).map((f) => l.file + ' -> ' + f));
+    check(!early.length, 'no module loaded before the first screen imports one marked { after: true }', early);
   }
 
   /* ---------- 2. Content items: id and review status ---------- */
@@ -275,7 +293,7 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
   }
 
   /* ---------- 4. Generated files are up to date ---------- */
-  for (const [script, what] of [['scripts/sw-list.mjs', 'the offline file list in sw.js lists every file the app needs'], ['scripts/brand.mjs', 'brand copies (css/brand.css, manifest, index.html, capacitor.config.json) match brand.json']]) {
+  for (const [script, what] of [['scripts/sw-list.mjs', 'the offline file list in sw.js lists every file the app needs, and core/lazy-files.js what each flag-gated module needs fetched with it'], ['scripts/brand.mjs', 'brand copies (css/brand.css, manifest, index.html, capacitor.config.json) match brand.json']]) {
     let ok = true; try { execFileSync(process.execPath, [path.join(REPO, script), '--check'], { stdio: 'pipe' }); } catch (e) { ok = false; }
     check(ok, what);
   }

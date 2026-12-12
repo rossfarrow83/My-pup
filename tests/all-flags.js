@@ -18,8 +18,8 @@
       card from many features, in sections (meGroups): its height as it opens, with every section closed (under 4
       phone screens) and with everything open (both reported), an h2 per section and an h3 per card, every card in a
       section, "Start over" last with the footer after it, the contents list's links; then once with everything open.
-   3. Load with everything on, measured as tests/perf.js does (tests/lib/perf-load.js), reported against the budget
-      (not failed on: the budget is for the shipped flags).
+   3. Load with everything on, measured as tests/perf.js does (tests/lib/perf-load.js), reported against the
+      everything-on budget (PL.ALL_BUDGET; not failed on here: tests/perf.js fails on it).
    4. Every file the app fetched during part 2 is in the offline file list.
    ALLFLAGS_QUICK=1 runs part 2 at 390 px light in English only, and part 3 once (under tests/a11y.js: quick, without part 3). SHOTS=/some/folder saves screenshots.
    Run with: NODE_PATH=$(npm root -g) node tests/all-flags.js */
@@ -377,8 +377,8 @@ async function load(b) {
   srv.close();
   check(runs.every((r) => r.view === 'road' && r.road && !r.pageErrs.length), 'with everything on, each load ends on the Road with no page errors', runs.map((r) => [r.view, r.pageErrs]));
   const m = PL.medians(runs);
-  const over = Object.keys(PL.BUDGET).filter((k) => m[k] > PL.BUDGET[k]);
-  console.log('everything on, median', JSON.stringify(m), 'budget (for the shipped flags)', JSON.stringify(PL.BUDGET), over.length ? 'over the budget: ' + over.join(', ') : 'within the budget');
+  const over = Object.keys(PL.ALL_BUDGET).filter((k) => m[k] > PL.ALL_BUDGET[k]);
+  console.log('everything on, median', JSON.stringify(m), 'budget (everything on, tests/perf.js)', JSON.stringify(PL.ALL_BUDGET), over.length ? 'over the budget: ' + over.join(', ') : 'within the budget');
   return { m, over, runs };
 }
 
@@ -422,7 +422,7 @@ async function load(b) {
   console.log(`\nscreens checked in each combination (${first}): ${screens.join('; ')}`);
   console.log(`\nsummary: ${run.length} combinations, ${report.screens} screens checked, ${axe.seen.size} distinct screens through axe`);
   console.log('Me heights (as it opens / every section closed / everything open): ' + report.me.map((m) => `${m.combo} ${m.now} / ${m.closed} / ${m.open} px (${(m.now / m.screen).toFixed(1)} / ${(m.closed / m.screen).toFixed(1)} / ${(m.open / m.screen).toFixed(1)} screens)`).join('; '));
-  console.log('load with everything on (median): ' + JSON.stringify(perf.m) + (perf.over.length ? ' - over the shipped-flags budget for ' + perf.over.join(', ') : ''));
+  console.log('load with everything on (median): ' + JSON.stringify(perf.m) + (perf.over.length ? ' - over the everything-on budget for ' + perf.over.join(', ') : ''));
   if (errs.length) { console.error([...new Set(errs)].join('\n')); process.exit(1); }
   console.log('all-flags: all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });
