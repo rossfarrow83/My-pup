@@ -252,7 +252,7 @@ With every flag off nothing is fetched and nothing waits. The single-file build 
 | | Shipped flags, before | Shipped flags, now | Everything on, before | Everything on, now | Budget (shipped / everything on) |
 |---|---|---|---|---|---|
 | First paint | 1,840 ms | 1,640 ms | 2,532 ms | 1,640 ms | 2,500 / 2,500 ms |
-| Road interactive | 4,832 ms | 4,687 ms | 12,546 ms | 5,888 ms | 6,300 / 6,300 ms |
+| Road interactive | 4,832 ms | 4,687 ms | 12,546 ms | 5,888 ms | 6,300 / 7,500 ms (6.7 s on GitHub's runners) |
 | Everything loaded | 6,800 ms | 6,649 ms | 14,596 ms | 9,159 ms | 9,000 / 12,000 ms |
 | JavaScript before the Road | 673 KB, 80 files | 699 KB, 82 files | 1.84 MB, 172 files | 1.18 MB, 131 files | 750 KB, 90 / 1,300 KB, 145 |
 

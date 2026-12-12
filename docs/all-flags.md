@@ -30,7 +30,7 @@ Fixed, each with a check in the suite:
   | | Before | After | Budget (everything on) |
   |---|---|---|---|
   | First paint | 2,532 ms | 1,640 ms | 2,500 ms |
-  | Road interactive | 12,546 ms | 5,888 ms | 6,300 ms |
+  | Road interactive | 12,546 ms | 5,888 ms (6.7 s on GitHub's runners) | 7,500 ms |
   | Everything loaded | 14,596 ms | 9,159 ms | 12,000 ms |
   | JavaScript before the Road | 1,842,335 bytes, 172 files | 1,205,760 bytes, 131 files | 1,300 KB, 145 files |
 
