@@ -8,6 +8,10 @@
       finishes in the old trial after the update, with its own reminders; then the simulation takes over.
    4. Switching it off: with sim2: false in config.js, the Trial tab is the hour-by-hour trial again; a simulation trial
       under way is kept on hold (the Road offers the quick trial instead of "Carry on") and comes back with the flag.
+   5. Loading after the first screen: the Road is on screen and answers taps before the simulation has loaded (with a
+      key day under way it still says "Carry on", and the skills evidence and badges are in place); the Puppy tab and a
+      deep link to it show a loading state until it is there; Me catches up without being drawn again; and if it
+      cannot be loaded, the old trial and the "on hold" card, never a blank screen.
    Section 1 also checks the go-ahead question on the result and the certificate's line for a realistic trial.
    Every other suite runs with the shipped config, so with the simulation; the ones that are about the hour-by-hour
    trial set sim2: false themselves. The simulation's own screens (sim-ui.js) and shared households
@@ -235,6 +239,82 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
     check(await p.locator('button[data-act="tstart"]').count() === 1 && await p.locator('[data-sim="start"]').count() === 0, 'sim2: false: the Trial tab is the hour-by-hour trial');
     noErrors(p, 'sim2 off');
     await p.context().close();
+  }
+
+  /* ---------- 5. The simulation loads after the first screen (features/simui/load.js) ---------- */
+  {
+    /* A returning visitor part-way through a key day, with the trial the next step on the Road. */
+    const p0 = await mk();
+    await p0.goto(URL + '#trial');
+    await p0.click('[data-sim="start"]'); await p0.waitForSelector('#sim-session');
+    await p0.click('[data-sim-session="0"]'); await p0.waitForTimeout(1500); await clearCard(p0);
+    await p0.click('[data-sim="pause"]').catch(() => {});
+    const mid = await p0.evaluate(() => { const n = TR.roadState().find((x) => x.its.some((i) => i.k === 'trial')).st.id; for (let i = 1; i < n; i++) TR.S.road.done[i] = true; TR.persist(true); TR.save(); return Object.assign(JSON.parse(localStorage.getItem('trialrun.v1')), { view: 'road' }); });
+    await p0.context().close();
+    check(mid.sim && mid.sim.phase === 'play', 'set-up: a key day under way, saved');
+    /* A page whose simulation modules are held back (until p.release()) or cannot be loaded (fail). Not lib/ready: it
+       waits for TR.ready, which comes only once the simulation has loaded. */
+    const held = async (hash, { fail = false } = {}) => {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London', locale: 'en-GB', serviceWorkers: 'block' });
+      await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, mid);
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG }));
+      let release; const gate = new Promise((r) => { release = r; });
+      await ctx.route('**/features/simui/all.js', async (r) => { if (fail) return r.abort(); await gate; return r.continue(); });
+      const p = await ctx.newPage(); p.log = []; p.release = release;
+      p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Service Worker registration blocked|Failed to load resource|ERR_|fonts|simulation could not be loaded/.test(m.text())) p.log.push(m.type() + ': ' + m.text()); });
+      p.on('pageerror', (e) => p.log.push('pageerror: ' + e.message));
+      await p.goto(URL + hash);
+      await p.waitForFunction(() => window.TR && TR.interactive === true, null, { timeout: 15000 });
+      return p;
+    };
+    const loaded = (p) => p.waitForFunction(() => TR.ready === true, null, { timeout: 15000 });
+    const loadingState = (p) => p.evaluate(() => { const l = document.getElementById('sim-loading'), a = document.activeElement; return { on: !!l, busy: l && l.getAttribute('aria-busy'), status: l && (l.querySelector('[role=status]') || {}).textContent, focus: !!(a && a.closest && a.closest('#sim-loading')), tabs: document.querySelectorAll('#tabs .tab').length, current: (document.querySelector('#tabs [aria-current="page"]') || {}).textContent }; });
+
+    /* The Road first; then the Puppy tab while the simulation is still loading. */
+    {
+      const p = await held('');
+      const st = await p.evaluate(() => ({ view: TR.S.view, ready: TR.ready, ok: TR.simLoadedOk, paused: TR.simPaused(), road: !!document.querySelector('#road'), skills: TR.SKILLS.find((x) => x.id === 'toilet').replaced, badge: TR.BADGES.some((x) => x.id === 'simproof'), next: (document.querySelector('.nextbar') || {}).innerText || '', onHold: !!document.getElementById('sim-paused') }));
+      check(st.view === 'road' && st.road && st.ready !== true && st.ok === false, 'the Road is on screen (TR.interactive) before the simulation has loaded', st);
+      check(/Carry on with the trial/.test(st.next) && !st.paused && !st.onHold, 'with a key day under way it says "Carry on" while the simulation loads, not "on hold"', st);
+      check(st.skills === true && st.badge === true, 'the simulation\'s skills evidence and badges are in place before it loads', st);
+      await p.click('button[data-go="trial"][data-next]');
+      const ld = await loadingState(p);
+      check(await view(p) === 'trial' && ld.on && ld.busy === 'true' && /Getting your puppy ready/.test(ld.status) && ld.focus && ld.tabs === 4 && /Puppy/.test(ld.current), '"Carry on" before it has loaded: the Puppy tab shows a loading state (aria-busy, a status line, focus on it, tabs in place)', ld);
+      p.release(); await loaded(p);
+      const after = await p.evaluate(() => { const a = document.activeElement; return { loading: !!document.getElementById('sim-loading'), play: !!document.getElementById('sim-play'), phase: TR.S.sim.phase, seed: TR.S.sim.seed, ok: TR.simLoadedOk, focus: !!(a && a.closest && a.closest('#view') && /^H[12]$/.test(a.tagName)) }; });
+      check(!after.loading && after.play && after.phase === 'play' && after.seed === mid.sim.seed && after.ok && after.focus, 'once it has loaded, the key day carries on where it was, with focus on the screen\'s heading', after);
+      noErrors(p, 'loading after the Road');
+      await p.context().close();
+    }
+    /* A deep link straight into the trial, and the certificate of a simulation trial. */
+    {
+      const p = await held('#trial');
+      const ld = await loadingState(p);
+      check(await view(p) === 'trial' && ld.on && ld.busy === 'true', 'a deep link to the trial shows the loading state first', ld);
+      p.release(); await loaded(p);
+      check(await p.locator('#sim-loading').count() === 0 && await p.locator('#sim-play').count() === 1, 'then the key day');
+      noErrors(p, 'deep link to the trial');
+      await p.context().close();
+    }
+    /* Me while it loads: its play settings arrive without the screen being drawn again (nothing typed is lost). */
+    {
+      const p = await held('#me');
+      await p.evaluate(() => { document.querySelector('#view > *').dataset.kept = '1'; });
+      check(await p.locator('#sim-settings-me').count() === 0, 'Me before it has loaded: no play settings yet');
+      p.release(); await loaded(p);
+      check(await p.locator('#sim-settings-me').count() === 1 && await p.locator('#view > [data-kept="1"]').count() === 1, 'once it has loaded, Me gains the play settings in place, without being drawn again');
+      noErrors(p, 'Me while loading');
+      await p.context().close();
+    }
+    /* It cannot be loaded (offline before it was cached): the old trial, and the key day on hold. */
+    {
+      const p = await held('#trial', { fail: true });
+      await loaded(p);
+      const st = await p.evaluate(() => ({ ok: TR.simLoadedOk, paused: TR.simPaused(), loading: !!document.getElementById('sim-loading'), old: !!document.querySelector('button[data-act="tstart"]'), onHold: !!document.getElementById('sim-paused'), seed: TR.S.sim.seed }));
+      check(!st.ok && st.paused && !st.loading && st.old && st.onHold && st.seed === mid.sim.seed, 'if it cannot be loaded, the Trial tab is the hour-by-hour trial and the key day is on hold, not lost', st);
+      noErrors(p, 'simulation not loaded');
+      await p.context().close();
+    }
   }
 
   await b.close(); server.close();

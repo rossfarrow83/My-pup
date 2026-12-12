@@ -278,6 +278,7 @@
   "sim.ui.live_days": "Faint o ddiwrnodau?",
   "sim.ui.live_moments_note": "Gwnewch bob adeg pan fydd yn gyfleus i chi. Mae colli rhai yn rhan o fywyd go iawn.",
   "sim.ui.live_note": "Mae eich ci bach yn byw mewn amser real. Byddwn ni’n dal i fyny pan ddewch chi’n ôl.",
+  "sim.ui.loading": "Wrthi’n paratoi eich ci bach...",
   "sim.ui.log_accidents": "Damweiniau heddiw",
   "sim.ui.log_alone": "Ar ei ben ei hun heddiw",
   "sim.ui.log_asleep": "Yn cysgu ers",

@@ -13,22 +13,26 @@ import { t } from "../../core/i18n.js";
 import { onAfterRender, registerClick, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { simLoaded } from "../simui/load.js";
+import { simExpected, simLoaded, simLoadingHtml } from "../simui/load.js";
 import { addStyle } from "./style.js";
 
 addStrings("replay");
 addStyle();
 
-let V = null;
-/* The screen's module, once the simulation is there (resolves false without it). */
+let V = null, waiting = simExpected();
+/* The screen's module, once the simulation is there (resolves false without it). The simulation loads after the first
+   screen (simui/load.js): until then the screen shows its loading state. */
 export const replayLoaded = simLoaded.then((ok) => (!ok ? false : import("./view.js").then((m) => {
   V = m;
   exposeDebug({ replayView: { replayView: m.replayView } });
-  if (S && S.view === "simReplay") render();
   return true;
-}))).catch((e) => { console.warn("Trial Run: the replay could not be loaded", e); return false; });
+}))).catch((e) => { console.warn("Trial Run: the replay could not be loaded", e); return false; }).then((ok) => {
+  const was = waiting; waiting = false;
+  if (S && S.view === "simReplay" && (ok || was) && window.TR && window.TR.interactive) render();
+  return ok;
+});
 
-registerView("simReplay", () => (V ? V.replayHtml() : `<h1 class="h2" tabindex="-1">${t("replay.none_title")}</h1><div class="card"><p>${t("replay.none_text")}</p></div><button class="btn ghost" data-rp="back">${t("replay.back")}</button>`), { tab: "trial" });
+registerView("simReplay", () => (V ? V.replayHtml() : waiting ? simLoadingHtml() : `<h1 class="h2" tabindex="-1">${t("replay.none_title")}</h1><div class="card"><p>${t("replay.none_text")}</p></div><button class="btn ghost" data-rp="back">${t("replay.back")}</button>`), { tab: "trial" });
 
 registerClick((d) => d.rp != null, (d) => {
   if (!V) { if (d.rp === "back") go("trial"); return; }

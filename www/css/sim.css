@@ -97,3 +97,5 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-pup.flipped .sim-bubble { transform: scaleX(-1); right: auto; left: -4px; }
 /* With a card open the bar holds only "Phone the vet": let it scroll with the page so it never covers the options. */
 .sim-play:has(#sim-card) .sim-bar { position: static; }
+/* Loading state while the simulation loads after the first screen (features/simui/load.js): holds the screen open, no jump. */
+.sim-loading { min-height: 60vh; }

@@ -2,43 +2,113 @@
    kitten course. Otherwise none of features/sim or features/simui is fetched or run, and the trial is the
    hour-by-hour one in features/trial, exactly as before.
 
-   main.js starts loading the content and this at the same time, and boots once both are ready, so every simulation
-   module has registered its views, clicks and hooks before the first render, as if it had been imported up front.
-   They run after the flag-gated modules that are switched on (core/lazy.js, laterLoaded), which main.js imports
-   before them, as before. The engine (sim/index.js, all.js's first import) is asked for at the same time as all.js,
-   so its files are fetched a round trip sooner; it still runs first.
+   It loads after the first screen, so the Road does not wait for it (about 190 KB on the wire): as soon as the browser
+   is idle after the first render, or at once when a screen needs it (SIM_VIEWS: the Puppy tab, with the trial, its
+   debrief and result and the practice room; the certificate of a simulation trial; and the replay, replay/index.js). Until it is there those
+   screens show a short loading state (simLoadingHtml), and they are drawn again once it is. What the first screen does
+   need loads before it, with the content: the wording (strings-sim.json), and the skills evidence and badges
+   (skills.js, with sim/evidence-ids.js), so skill levels, badges and the skills board are the same as before.
+
+   Its modules still run after the flag-gated modules that are switched on (core/lazy.js, laterLoaded). Their boot hooks
+   run as soon as they have loaded (core/registry.js, runHooksSince), and then the screen catches up: drawn again if it
+   is one of SIM_VIEWS, otherwise their after-render hooks run once on it as it is (the play settings on Me, the live
+   trial's reminders), so nothing the person is typing is lost. Every module of the simulation is hinted at once
+   (SIM_FILES), so its import tree costs one round trip, not four.
    If the modules cannot be loaded (offline before they were cached), the app carries on with the old trial. */
 import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
-import { laterLoaded } from "../../core/lazy.js";
+import { laterLoaded, preloadModule } from "../../core/lazy.js";
 import { t } from "../../core/i18n.js";
-import { onAfterRender } from "../../core/registry.js";
+import { VIEWS, VIEW_TABS, hookMark, onAfterRender, onBoot, registerView, runHooksSince } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { $ } from "../../core/ui.js";
+import { $, focusView } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 
 export const SIM_WANTED = flag("sim2") === true && !catMode;
 /* The wording file must be asked for now, before loadContent() starts. */
 if (SIM_WANTED) addStrings("sim");
 
+/* Every module of the simulation but this one, skills.js and the two the app needs without it (sim/migrate.js for
+   core/state.js, sim/evidence-ids.js for skills.js), from js/app/. tests/structure.js checks the list is complete. */
+export const SIM_FILES = ["all", "store", "feedback", "rig", "scene", "hints", "play", "controls", "debrief", "practice", "scenarios", "settings", "reminders", "share", "view"].map((f) => "./features/simui/" + f + ".js")
+  .concat(["index", "engine", "data", "defaults.generated", "words", "telemetry", "scoring", "evidence", "scenarios", "state", "actions", "learning", "schedule", "events", "curves", "rng", "needs", "world", "bodylang", "behaviour"].map((f) => "./features/sim/" + f + ".js"));
+
+/* Before the first render (main.js waits for this with the content): the skills evidence and badges. */
+export const simBoot = !SIM_WANTED ? Promise.resolve() : laterLoaded.then(() => Promise.all([import("./skills.js"), import("../sim/evidence-ids.js")])).then(([m]) => exposeDebug({ simuiSkills: m }));
+
 export let simLoadedOk = false;
-export const simLoaded = !SIM_WANTED ? Promise.resolve(false) : laterLoaded.then(() => Promise.all([import("./all.js"), import("../sim/index.js")])).then(async ([m]) => {
-  exposeDebug(m.MODULES);
-  /* the simulation's own wording in the current language (English if it cannot be loaded) */
-  await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Trial Run: the simulation's wording stays in English", e));
-  simLoadedOk = true;
-  return true;
-}, (e) => {
-  console.error("Trial Run: the simulation could not be loaded; using the hour-by-hour trial", e);
-  return false;
-});
+let simFailed = false, started = false, settle;
+/* Resolves true once the simulation is loaded and on screen, false if it is not wanted or could not be loaded. */
+export const simLoaded = !SIM_WANTED ? Promise.resolve(false) : new Promise((resolve) => { settle = resolve; });
+/* Wanted, and not there yet (or still loading). */
+export const simPending = () => SIM_WANTED && !simLoadedOk && !simFailed;
+/* Wanted, and not known to be missing: what the Road and the other screens go by while it loads. */
+export const simExpected = () => SIM_WANTED && !simFailed;
+
+/* The screens that show the simulation. The certificate only for a simulation trial (its plain lines, simui/view.js). */
+const SIM_VIEWS = { trial: () => true, pass: () => !!(S.sim && S.sim.result && S.trial.sim) };
+const needsSim = () => !!(SIM_VIEWS[S.view] && SIM_VIEWS[S.view]());
+
+/* Starts loading the simulation, once; resolves as simLoaded. */
+export function loadSim() {
+  if (!SIM_WANTED || started) return simLoaded;
+  started = true;
+  const mark = hookMark();
+  laterLoaded.then(() => {
+    SIM_FILES.forEach(preloadModule);
+    return Promise.all([import("./all.js"), import("../sim/index.js")]);
+  }).then(async ([m]) => {
+    exposeDebug(m.MODULES);
+    /* the simulation's own wording in the current language (English if it cannot be loaded) */
+    await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Trial Run: the simulation's wording stays in English", e));
+    simLoadedOk = true;
+    runHooksSince("boot", mark);
+    return true;
+  }, (e) => {
+    console.error("Trial Run: the simulation could not be loaded; using the hour-by-hour trial", e);
+    simFailed = true;
+    return false;
+  }).then(async (ok) => {
+    /* Only once the app is on screen (a screen that needs it can ask before the first render ends). */
+    if (S && document.getElementById("view") && window.TR && window.TR.interactive) {
+      const wasLoading = !!document.activeElement && !!document.activeElement.closest && !!document.activeElement.closest("#sim-loading");
+      if (needsSim() || (!ok && ["road", "stop", "trial"].includes(S.view))) {
+        const { render } = await import("../../core/router.js");
+        render();
+        if (wasLoading) focusView();
+      } else if (ok) runHooksSince("after", mark);
+    }
+    settle(ok);
+  });
+  return simLoaded;
+}
+
+/* The loading state, in place of a screen that needs the simulation: the same top and tabs, a heading for focusView()
+   and a status line; aria-busy until the screen is drawn again. */
+export function simLoadingHtml() {
+  loadSim();
+  return `<div id="sim-loading" class="sim-loading" aria-busy="true"><h1 class="sr-only">${t("router.puppy")}</h1><div class="card" role="status"><p>${t("sim.ui.loading")}</p></div></div>`;
+}
+
+if (SIM_WANTED) onBoot(() => {
+  /* Those screens show the loading state until it is there (the simulation's own trial view replaces this one at its
+     boot; this one then stands for the old trial: simui/view.js oldTrial). */
+  for (const name of Object.keys(SIM_VIEWS)) {
+    const show = VIEWS[name]; if (!show) continue;
+    registerView(name, (...a) => (simPending() && SIM_VIEWS[name]() ? simLoadingHtml() : show(...a)), { tab: VIEW_TABS[name] });
+  }
+  /* Everyone else: once the first screen is drawn and the browser is idle. */
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 50));
+  idle(() => loadSim(), { timeout: 1500 });
+}, 990);
 
 /* A simulation trial saved part-way while the simulation is switched off (sim2: false) or could not be loaded: it stays
    in S.sim untouched, and carries on where it was when the simulation is back. Meanwhile the Road and the Trial tab say
-   so and offer the quick (hour-by-hour) trial, instead of a "Carry on" that leads to nothing. */
+   so and offer the quick (hour-by-hour) trial, instead of a "Carry on" that leads to nothing. While it is still loading
+   it is not on hold: the Trial tab shows the loading state, and "Carry on" waits for it there. */
 const UNDER_WAY = ["play", "debrief", "planner", "skip"];
-export const simPaused = () => !simLoadedOk && !catMode && !!(S.sim && typeof S.sim === "object" && S.sim.save && UNDER_WAY.includes(S.sim.phase));
+export const simPaused = () => !simExpected() && !catMode && !!(S.sim && typeof S.sim === "object" && S.sim.save && UNDER_WAY.includes(S.sim.phase));
 export function simPausedHtml() {
   if (!simPaused()) return "";
   const start = S.trial.status !== "running" ? `<button class="btn" data-go="trial">${t("road.sim_paused_start")}</button>` : "";

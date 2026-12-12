@@ -28,6 +28,7 @@ import { acct, cloudOn } from "../account.js";
 import { COVER, coverOf, liveEffect, liveExt, liveResume, liveWhoNow, mdef } from "../trial/live.js";
 import { credit, finishTrial, isLive, logLine } from "../trial/quick.js";
 import { liveCancel, liveSchedule } from "../trial/reminders.js";
+import { simPending } from "../simui/load.js";
 
 export const LH_ON = flag("liveHouseholds") === true;
 export const LH_KEY = "trialrun.live.v1";
@@ -132,6 +133,7 @@ function refresh() {
 
 /* ---------- Connecting ---------- */
 export async function lhConnect() {
+  if (simPending()) return;   // see watch()
   if (!lhEligible() || RT.busy) return;
   const C = api(), h = lhHouse();
   RT.busy = true; clearTimeout(RT.timer);
@@ -387,6 +389,9 @@ export const lhCancelSwap = (id) => lhEnqueue("swap_cancel", null, { swap: id })
 
 /* Run on every render: notice a trial that ended or was replaced on this phone, and lhShare or lhConnect when due. */
 function watch() {
+  /* The simulation's live trial plugs in (lhHosts.sim) only once the simulation has loaded, after the first screen
+     (simui/load.js): until then this phone would look as if it followed no trial, and forget the shared one. */
+  if (simPending()) return;
   if (!lhEligible()) { if (RT.status !== "off" && !cloudOn()) lhDisconnect(); return; }
   if (RT.status === "off") { RT.status = "idle"; lhConnect(); return; }
   /* "Run the trial again" or a hand-over replaced the shared trial on this phone: stop following it. */

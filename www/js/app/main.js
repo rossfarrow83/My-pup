@@ -131,7 +131,8 @@ later(analyticsOn, "analytics", () => import("./features/analytics/index.js"));
 /* insurer hand-off */
 later(on("insurer"), "insurer", () => import("./features/insurer.js"));
 
-/* realistic simulation (sim2): loaded only with the flag on for a puppy (features/simui/load.js, then simui/all.js) */
+/* realistic simulation (sim2): loaded only with the flag on for a puppy, and after the first screen (features/simui/load.js,
+   then simui/all.js) */
 import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 
 /* emails */
@@ -235,7 +236,9 @@ function installPwa() {
 
 exposeDebug(M);
 /* Start-up: content first (core/content.js), then state, events and every feature's boot hook, then the first
-   render. window.TR.ready turns true once the app is on screen (the browser tests wait for it). */
+   render. window.TR.interactive turns true once the app is on screen and answers taps (tests/perf.js times it);
+   window.TR.ready once everything this page load wants has loaded too, the simulation included, which comes after
+   the first screen (features/simui/load.js). The browser tests wait for TR.ready. */
 function boot() {
   initState();
   installEvents();
@@ -243,7 +246,8 @@ function boot() {
   window.addEventListener("hashchange", () => { let v = location.hash.slice(1); if (runLinkRoute(v)) return render(); if (v.startsWith("take=")) return start(S); if (v.startsWith("invite=")) return start(S); if (v === "home") v = "road"; if (VIEWS[v] && v !== "take" && v !== "intro" && v !== S.view) go(v); });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
-  window.TR.ready = true;
+  window.TR.interactive = true;
+  simuiLoad.simLoaded.then(() => { if (window.TR.ready !== "failed") window.TR.ready = true; });
 }
 
 /* If the content files cannot be loaded (offline before the first visit was cached, or a broken deploy). This
@@ -258,5 +262,6 @@ function loadFailed(err) {
 
 installPwa();
 /* The flag-gated modules that are switched on run first (core/lazy.js): they ask for content and wording as they load.
-   Then the content, and the simulation (which waits for them too). */
-Promise.all([loadLater(M).then(() => loadContent()), simuiLoad.simLoaded]).then(boot, loadFailed);
+   Then the content, and the simulation's skills evidence (which waits for them too); the rest of the simulation loads
+   after the first screen. */
+Promise.all([loadLater(M).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);

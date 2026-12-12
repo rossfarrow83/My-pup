@@ -278,6 +278,7 @@
   "sim.ui.live_days": "Wie viele Tage?",
   "sim.ui.live_moments_note": "Erledige jeden Moment, wann es dir passt. Verpasste gehören zum echten Leben.",
   "sim.ui.live_note": "Dein Welpe lebt in Echtzeit. Wenn du zurückkommst, holen wir auf.",
+  "sim.ui.loading": "Dein Welpe wird vorbereitet …",
   "sim.ui.log_accidents": "Missgeschicke heute",
   "sim.ui.log_alone": "Heute allein",
   "sim.ui.log_asleep": "Schläft seit",

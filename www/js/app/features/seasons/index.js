@@ -25,7 +25,7 @@ import { catMode } from "../cats/species.js";
 import { AD } from "../games/advert.js";
 import { SNACKS } from "../games/food.js";
 import { TRY, tryScore } from "../learn/try.js";
-import { simLoadedOk } from "../simui/load.js";
+import { simExpected, simLoaded } from "../simui/load.js";
 import * as C from "./calendar.js";
 
 addStrings("seasons");
@@ -122,7 +122,7 @@ export function ruleCount(id, wk) {
   return null;
 }
 /* The fireworks challenge can be done in the practice room only by a puppy with the simulation. */
-export const scenarioOn = () => SPECIES === "dog" && simLoadedOk;
+export const scenarioOn = () => SPECIES === "dog" && simExpected();
 /* The lesson a challenge practises: its own, or chosen now (today's daily question, the next Try it to get right). */
 export function challengeLesson(ch) {
   if (ch.lesson > 0) return ch.lesson;
@@ -150,7 +150,8 @@ function complete(x) {
    Runs before every render. The first time on a device (per course) it only notes where things are, so progress made
    before the feature was on does not count; after that, each newly finished activity counts once, this week. */
 let SCN = null, seenRun = null;
-onBoot(() => { if (simLoadedOk) import("../simui/scenarios.js").then((m) => { SCN = m; }, () => { /* no practice room: the quick check still counts */ }); });
+/* The simulation loads after the first screen (simui/load.js). */
+onBoot(() => { simLoaded.then((ok) => { if (ok) import("../simui/scenarios.js").then((m) => { SCN = m; }, () => { /* no practice room: the quick check still counts */ }); }); });
 export function observeSeasons() {
   const x = seasonsState(); if (!x) return false;
   const seen = x.seen[SPECIES] || (x.seen[SPECIES] = {}), first = !seen.init, wk = x.wk, day = seasonDate();

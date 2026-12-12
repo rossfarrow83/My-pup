@@ -14,7 +14,7 @@ import { placeHtml } from "./places.js";
 import { dogBody } from "./puppy/drawing.js";
 import { Pname, ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { skillSumHtml } from "./skills.js";
-import { simLoadedOk, simPaused } from "./simui/load.js";
+import { simExpected, simPaused } from "./simui/load.js";
 import { liveHomeHtml } from "./trial/live-view.js";
 
 /* The ten stops (content/en/road.json), plus any a feature adds with registerRoadStop. Each item on a stop is a
@@ -46,8 +46,9 @@ export function roadState() {
 }
 export const stopsDone = () => STOPS.filter((st) => stopInfo(st).done).length;
 /* A trial is under way: the hour-by-hour one, or the simulation's (sim2: S.sim between its set-up and its result).
-   A simulation trial kept while the simulation is off (simui/load.js simPaused) is not: the quick trial is offered. */
-const trialUnderWay = () => S.trial.status === "running" || !!(simLoadedOk && S.sim && ["play", "debrief", "planner", "skip"].includes(S.sim.phase));
+   A simulation trial kept while the simulation is off (simui/load.js simPaused) is not: the quick trial is offered.
+   While the simulation is still loading (after the first screen) its trial counts as under way. */
+const trialUnderWay = () => S.trial.status === "running" || !!(simExpected() && S.sim && ["play", "debrief", "planner", "skip"].includes(S.sim.phase));
 const trialLabel = () => (trialUnderWay() ? t("road.carry_on") : simPaused() ? t("road.sim_paused_start") : t("road.start"));
 /* Exactly the next thing to do: the first unfinished item of the first unfinished stop. */
 export function nextStep() {

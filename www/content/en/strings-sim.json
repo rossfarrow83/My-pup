@@ -278,6 +278,7 @@
   "sim.ui.live_days": "How many days?",
   "sim.ui.live_moments_note": "Do each moment when it suits you. Missed ones are part of real life.",
   "sim.ui.live_note": "Your puppy lives on real time. We'll catch up when you come back.",
+  "sim.ui.loading": "Getting your puppy ready...",
   "sim.ui.log_accidents": "Accidents today",
   "sim.ui.log_alone": "Alone today",
   "sim.ui.log_asleep": "Asleep for",

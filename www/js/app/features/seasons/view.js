@@ -10,7 +10,7 @@ import { S, save } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
 import { seeded } from "../../core/util.js";
 import { MODULES } from "../learn/lessons.js";
-import { simLoadedOk } from "../simui/load.js";
+import { loadSim, simLoadedOk, simPending } from "../simui/load.js";
 import * as C from "./calendar.js";
 import { SPECIES, activeEvents, answerQuick, challengeLesson, challengeOf, challengeStreakNow, eventOf, quickAllRight, quickAnswers, quickKey, retryQuick, ruleCount, scenarioOn, seasonsState, thisWeek, weekChallenge } from "./index.js";
 
@@ -142,6 +142,8 @@ registerClick((d) => d.twDaily != null, () => {
    up in a trial yet stays locked there; the practice room then shows the list, with the note on how it opens. */
 registerClick((d) => d.twScenario != null, (d) => { openScenario(d.twScenario); }, 140);
 async function openScenario(id) {
+  /* Still loading (it loads after the first screen): the Puppy tab shows the loading state meanwhile, unless they move on. */
+  if (simPending()) { go("trial"); if (!(await loadSim()) || S.view !== "trial") return; }
   if (!simLoadedOk) return go("trial");
   const [sc, pr] = await Promise.all([import("../simui/scenarios.js"), import("../simui/practice.js")]);
   const sim = S.sim; if (sim && sim.mode !== "live" && sim.phase === "play") sim.paused = true;
