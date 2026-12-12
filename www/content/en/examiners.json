@@ -1,0 +1,66 @@
+{
+  "type": "examiners",
+  "version": 1,
+  "about": "The examiner hand-off (councilPortal flag; docs/council-portal.md): the places whose rules in places.json mention an official knowledge test, and the wording that says Trial Run's certificate is not that test. rules: ids of rules in places.json, shown with their own Checked or To check mark; nothing here adds a legal fact. The ids must match council_examiner_places() in supabase/migrations/0035_council.sql. Draft for the lawyer (P123 to P128 in docs/legal-review-list.md).",
+  "general": [
+    {
+      "id": "not_official",
+      "text": "This certificate shows that you finished {brand}'s course and passed its practice test. It is not an official test: no authority sets, runs or recognises it, and it does not replace a proof of knowledge that the law requires.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "only_examiners",
+      "text": "Only an examiner recognised for the official test can hold it. Check the current rules, and who may hold the test, with your local authority.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handoff",
+      "text": "If you want, {brand} can pass the details you choose to one examiner organisation listed here, so that they can contact you about booking. Nothing is passed on unless you choose it, and you can withdraw at any time, which deletes their copy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "de-ni",
+      "kind": "required",
+      "rules": ["de-ni-r1"],
+      "note": "In Lower Saxony the rules mention a competence test for every dog owner.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "kind": "required",
+      "rules": ["de-hb-r1"],
+      "note": "In Bremen the rules mention a theory test before getting a dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "kind": "some",
+      "rules": ["de-nw-r1"],
+      "note": "In North Rhine-Westphalia the rules mention proof of competence for the dogs named in the rule below only.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "kind": "voluntary",
+      "rules": ["de-be-r1"],
+      "note": "In Berlin the rules mention a voluntary theory test.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -181,6 +181,8 @@ jobs:
         run: node tests/langs.js
       - name: Home-screen widgets and the Live Activity (widgets flag off and on; never fetched with it off, nothing in the web app, a stand-in for the app's widget plugin; the published state, its fields and nothing personal, live trial ticks, the night shift and the Live Activity window, cleared when unticked, on sign-out and on reset; keyboard, 320 px, German and Welsh)
         run: node tests/widgets.js
+      - name: Council and examiner portal (councilPortal flag off and on; consented council links and stopping, area totals with fewer than 5 and their CSV, invite links, the pending gate, "not the official test", examiner list empty by default, field-by-field hand-off, the examiner's own hand-offs only, booked, expiry, withdrawing, admin Councils & examiners; keyboard, 320 px, de and cy, axe)
+        run: node tests/council.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

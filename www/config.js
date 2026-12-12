@@ -130,6 +130,7 @@ window.TR_CONFIG = {
     research: false,
     usEdition: false,
     regionalGerman: false,
-    widgets: false
+    widgets: false,
+    councilPortal: false
   }
 };

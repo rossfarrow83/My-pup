@@ -88,3 +88,5 @@ fresh defaults                                # follow-ups (0039): grants of the
 check supabase/tests/followups_check.sql
 fresh defaults                                # research data (0038): separate consent, 18+, the research view, k-anonymity, exports for a named agreement
 check supabase/tests/research_check.sql
+fresh defaults                                # council and examiner portal (0035): aggregate-only dashboards, consented links, examiner hand-offs, expiry
+check supabase/tests/council_check.sql

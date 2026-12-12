@@ -309,6 +309,7 @@ function defaultPlace(u) {
     case "regional-german": return { area: "app", roles: ["native"] }; /* regionalGerman flag: Austrian and Swiss conventions, each for a native speaker */
     case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
     case "widgets": return { area: "app", roles: top.id === "note" ? ["legal"] : ["native"] }; /* widgets flag: home-screen and Lock Screen wording (docs/widgets.md); the "not advice, phone your vet" note to legal */
+    case "examiners": return { area: "law", roles: ["legal"] }; /* councilPortal flag: "not the official test" wording and which places' rules mention one (LEGAL P123 to P128) */
     default: return { area: "other", roles: AREA_ROLES.other };
   }
 }

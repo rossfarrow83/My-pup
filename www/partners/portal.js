@@ -37,7 +37,11 @@ window.TRPortal = { ST };   /* for tests and the console */
 /* Extensions: partners2.js (the partners2 flag, docs/partners2.md) adds tabs, their views, actions, forms, loaders and
    input handlers here. Empty with the flag off, so the portal is exactly as before. noLink(code): rows of the people
    table whose own link does not work (bulk codes). activity: more audit actions with labels (portal.activity.*). */
-export const EXT = { tabs: [], views: {}, actions: {}, forms: {}, load: [], input: [], clear: [], noLink: () => false, activity: [] };
+export const EXT = { tabs: [], views: {}, actions: {}, forms: {}, load: [], input: [], clear: [], noLink: () => false, activity: [], tabsFor: () => null, lockType: () => false };
+/* council.js (the councilPortal flag, docs/council-portal.md): tabsFor(org) gives a council or examiner organisation its
+   own list of tabs in place of the usual ones (null: the usual ones); lockType(org): its type cannot be changed here. */
+const tabList = () => { const o = org(); return (o && EXT.tabsFor(o)) || TABS.concat(EXT.tabs); };
+const fixTab = () => { const list = tabList(); if (!list.includes(ST.tab)) ST.tab = list[0]; };
 
 const org = () => (ST.orgs || []).find((o) => o.id === ST.orgId) || null;
 const isOwner = () => !!org() && org().my_role === "owner";
@@ -119,7 +123,7 @@ function vCreate() {
 }
 
 function tabsHtml() {
-  return `<nav class="ptabs" aria-label="${t("portal.sections")}">${TABS.concat(EXT.tabs).map((x) => `<button class="tab" data-tab="${x}" ${ST.tab === x ? 'aria-current="page"' : ""}>${t("portal.tab." + x)}</button>`).join("")}</nav>`;
+  return `<nav class="ptabs" aria-label="${t("portal.sections")}">${tabList().map((x) => `<button class="tab" data-tab="${x}" ${ST.tab === x ? 'aria-current="page"' : ""}>${t("portal.tab." + x)}</button>`).join("")}</nav>`;
 }
 
 function vPeople() {
@@ -208,7 +212,7 @@ function vOrg() {
       <p><span class="chip ${o.verification === "verified" ? "good" : o.verification === "rejected" ? "warn" : ""}" id="verif">${t("portal.verification." + o.verification)}</span></p>
       ${own ? "" : `<p class="small">${t("portal.owners_only")}</p>`}
       <div class="field"><label for="o-name">${t("portal.org_name")}</label><input type="text" id="o-name" maxlength="80" value="${esc(o.name)}" ${dis}></div>
-      <div class="field"><label for="o-type">${t("portal.org_type")}</label><select class="sel" id="o-type" ${dis}>${TYPES.map((x) => `<option value="${x}" ${o.type === x ? "selected" : ""}>${t("portal.type." + x)}</option>`).join("")}</select></div>
+      <div class="field"><label for="o-type">${t("portal.org_type")}</label><select class="sel" id="o-type" ${dis || (EXT.lockType(o) ? "disabled" : "")}>${TYPES.concat(TYPES.includes(o.type) ? [] : [o.type]).map((x) => `<option value="${x}" ${o.type === x ? "selected" : ""}>${t("portal.type." + x)}</option>`).join("")}</select></div>
       <div class="field"><label for="o-area">${t("portal.org_area")}</label><input type="text" id="o-area" maxlength="60" value="${esc(o.area)}" ${dis}></div>
       <div class="field"><label for="o-web">${t("portal.org_website")}</label><input type="url" id="o-web" maxlength="200" value="${esc(o.website || "")}" ${dis}></div>
       <div class="field"><label for="o-reg">${t("portal.org_reg")}</label><input type="text" id="o-reg" maxlength="40" value="${esc(o.reg_number || "")}" ${dis}></div>
@@ -257,6 +261,7 @@ function vPlan() {
 
 function vMain() {
   const o = org();
+  fixTab();
   const body = Object.assign({ people: vPeople, invite: vInvite, check: vCheck, org: vOrg, plan: vPlan }, EXT.views)[ST.tab]();
   return `<div class="phead"><h1>${esc(o.name)}</h1><span class="chip">${t("portal.type." + o.type)} · ${esc(o.area)}</span></div>${banner()}${tabsHtml()}<section class="pbody" id="tab-${ST.tab}">${body}</section>`;
 }
@@ -280,6 +285,7 @@ async function loadOrgs() {
 async function loadTab() {
   if (ST.phase !== "main") return;
   const o = org();
+  fixTab();
   if (ST.tab === "people" || ST.tab === "plan") { const d = await TRCloud.partnerDashboard(o.id); if (d.ok) ST.dash = d; else say(d.error.message, "bad"); }
   if (ST.tab === "org" || ST.tab === "plan") { const m = await TRCloud.listPartnerMembers(o.id); ST.members = m.ok ? m.members : []; }
   if (ST.tab === "org" && isOwner()) { const a = await TRCloud.partnerActivity(o.id); ST.activity = a.ok ? a.items : null; }
@@ -373,7 +379,9 @@ const FORMS = {
     await loadOrgs(); render(); await loadTab();
   },
   details: async () => {
-    const r = await TRCloud.updatePartnerOrg(ST.orgId, { name: val("o-name"), type: val("o-type"), area: val("o-area"), website: val("o-web") || null, reg_number: val("o-reg") || null });
+    const f = { name: val("o-name"), type: val("o-type"), area: val("o-area"), website: val("o-web") || null, reg_number: val("o-reg") || null };
+    if (EXT.lockType(org())) delete f.type;
+    const r = await TRCloud.updatePartnerOrg(ST.orgId, f);
     if (!r.ok) return flash(r.error.message, "bad");
     say(t("portal.saved"), "good"); await loadOrgs(); render();
   },
@@ -429,7 +437,9 @@ async function start() {
   setBrand(brand || { name: "Trial Run" });
   /* partners2 (its flag): its wording, then its tabs (partners2.js fills EXT) */
   const s3 = flag("partners2") === true ? await getJson("../content/en/strings-partners2.json") : null;
-  const all = Object.assign({}, s1 || {}, s2 || {}, s3 || {});
+  /* council and examiner organisations (councilPortal flag): their wording, then their tabs (council.js fills EXT) */
+  const s4 = flag("councilPortal") === true ? await getJson("../content/en/strings-council.json") : null;
+  const all = Object.assign({}, s1 || {}, s2 || {}, s3 || {}, s4 || {});
   setStrings(all, all, { id: "en" });
   document.title = t("portal.page_title");
   $("#brand-name").textContent = BRAND.name; $("#brand-sub").textContent = t("portal.title");
@@ -446,6 +456,7 @@ async function start() {
   if (!flag("partnerPortal")) { ST.phase = "closed"; return render(); }
   if (!window.TRCloud || !TRCloud.enabled) { ST.phase = "noaccounts"; return render(); }
   if (s3) { try { (await import("./partners2.js")).install(); } catch (e) { console.error(e); } }
+  if (s4) { try { (await import("./council.js")).install(); } catch (e) { console.error(e); } }
   if (join) { store(JOIN_KEY, join[1]); try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ } }
   await loadPlans("../");
   render();

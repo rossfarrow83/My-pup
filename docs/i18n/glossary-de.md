@@ -383,3 +383,14 @@ bulk invitation's footer, which gives the reason for the email (P86; for Germany
   (as the badge), „Als Nächstes“ for the next task. Mood words are the game's („Zufrieden“, „Braucht dich“, „Schläft“,
   „Wach“), never health states. The note ends „Ruf deine Tierarztpraxis an“, as elsewhere. Draft: **needs a native
   speaker**.
+
+## Council and examiner portal (`councilPortal` flag)
+
+`strings-council.json` (the app's `council.*` keys only; the portal is English only) and `examiners.json` are German
+**drafts** for the native speaker (`docs/council-portal.md`). Terms used: „Kommune“ for a UK council (the app's word
+for the public body that links; [confirm] for German-speaking councils, „Gemeinde“ or „Stadt“ may read better),
+„verknüpfen“ for linking, „Prüfstelle“ for an examiner organisation, „Übergabe“ for the hand-off, „widerrufen“ for
+withdrawing, „weniger als 5“. Following the rules above, „Sachkundenachweis“ is used only for the statutory proof of
+knowledge („ersetzt keinen gesetzlich vorgeschriebenen Sachkundenachweis“); the app's test stays „Übungstest“ and the
+official one „die amtliche Prüfung“. To check: the consent sentences recorded word for word (`council.wording`,
+`council.ho.wording` and their stop and withdraw versions; P123, P125) and the "not the official test" text (P127).

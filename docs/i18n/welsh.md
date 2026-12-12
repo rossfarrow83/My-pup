@@ -329,3 +329,18 @@ Behind the `widgets` flag (off; `docs/widgets.md`), with the Android widget stri
 nos" (as the badge), "Nesaf" for the next task. The mood words ("Bodlon", "Eisiau chi", "Yn cysgu", "Ar ddihun") are
 the game's, never health states; the note ends "Ffoniwch eich milfeddyg". A machine-assisted draft: **needs a native
 speaker** before the flag is switched on for Welsh.
+
+## Council and examiner portal (`councilPortal` flag)
+
+`strings-council.json` (the app's `council.*` keys: a council's link, Me's Councils card, the examiner hand-off) and
+`examiners.json` are Welsh **drafts** for the native speaker (`docs/council-portal.md`). The portal keys
+(`portal.council.*`, `portal.tab.*`, `portal.type.examiner`, `portal.activity.*`) are the English, on purpose, as for
+partners2: the portal is English only.
+
+**Terms:** "cyngor" for a council, "cysylltu" for linking, "sefydliad arholi" for an examiner organisation,
+"trosglwyddo" / "trosglwyddiad" for the hand-off, "tynnu'n ôl" for withdraw, "llai na 5" for "fewer than 5".
+
+**To check:** the consent sentences recorded word for word (`council.wording`, `council.me.stop_wording`,
+`council.ho.wording`, `council.ho.withdraw_wording`; legal review P123 and P125). "gyda {org}" is used instead of
+"â/ag {org}" so that no mutation depends on the organisation's name; confirm that reads naturally. The
+"not the official test" text in `examiners.json` is legal wording (P127).

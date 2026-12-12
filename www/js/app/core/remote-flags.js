@@ -75,6 +75,7 @@ export const REMOTE_POLICY = {
   usEdition:      { off: true,  on: false },                      // US edition: a release decides, after the US lawyer and a US English reader (docs/i18n/us-edition.md)
   regionalGerman: { off: true,  on: false },                      // Austrian and Swiss German: a release decides, after native speakers (docs/i18n/regional-german.md)
   widgets:        { off: true,  on: false },                      // home-screen widgets and the Live Activity: a release decides, with the native set-up (docs/widgets.md)
+  councilPortal:  { off: true,  on: false },                      // council dashboards and examiner hand-offs: a release decides, after the legal review (docs/council-portal.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

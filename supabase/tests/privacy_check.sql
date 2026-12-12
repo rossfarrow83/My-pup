@@ -231,7 +231,8 @@ insert into coverage values
   ('partner2_packs.created_by', 'withheld: an organisation''s hand-over packs'), ('partner2_batches.created_by', 'withheld: invitations staff sent to other people'),
   ('qa_questions.user_id', 'expert_qa'), ('qa_answers.expert_id', 'expert_qa'), ('qa_votes.user_id', 'expert_qa'), ('qa_experts.user_id', 'expert_qa'),
   ('video_staff.user_id', 'staff'),
-  ('research_enrolments.user_id', 'research'), ('research_consents.user_id', 'research'), ('research_inclusions.user_id', 'research');
+  ('research_enrolments.user_id', 'research'), ('research_consents.user_id', 'research'), ('research_inclusions.user_id', 'research'),
+  ('council_links.user_id', 'council_links'), ('council_consents.user_id', 'council_consents'), ('examiner_handoffs.user_id', 'examiner_handoffs');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)

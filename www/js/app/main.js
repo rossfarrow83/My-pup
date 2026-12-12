@@ -264,6 +264,10 @@ later(on("videoHub"), "videoHub", () => import("./features/video/index.js"));
 later(on("research"), "research", () => import("./features/research/index.js"));
 /* home-screen widgets and the night-shift Live Activity, in the iOS and Android apps only (widgets flag; docs/widgets.md) */
 later(on("widgets"), "widgets", () => import("./features/widgets/index.js"));
+/* council and examiner portal (councilPortal flag; docs/council-portal.md): consented council links (area totals
+   only) and, after passing where the rules mention an official test, a consented hand-off to a listed examiner */
+later(on("councilPortal"), "council", () => import("./features/council/index.js"));
+later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"));
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

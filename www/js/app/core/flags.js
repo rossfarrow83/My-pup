@@ -61,6 +61,7 @@ const DEFAULTS = {
   usEdition: false,      // US edition: US spelling, US units beside metric and M/D dates for English in the United States, the US place's extra rules (to check, with sources), USD prices only (docs/i18n/us-edition.md)
   regionalGerman: false, // Austrian and Swiss German wording overlays on de, picked by the place (Swiss ss for ß, Swiss quotes, Jänner); draft for native speakers (docs/i18n/regional-german.md)
   widgets: false,        // home-screen widgets (iOS and Android) and the night-shift Live Activity (iOS): puppy name, mood, next task; in the apps only, needs the native set-up in docs/widgets.md
+  councilPortal: false,  // council and examiner portal: aggregate-only area dashboards for councils people chose to link to, and a consented hand-off to a listed examiner where the rules mention an official test; needs accounts (the portal also partnerPortal) (docs/council-portal.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

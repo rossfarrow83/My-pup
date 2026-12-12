@@ -1,0 +1,74 @@
+{
+  "type": "examiners",
+  "version": 1,
+  "about": "The examiner hand-off (councilPortal flag; docs/council-portal.md): the places whose rules in places.json mention an official knowledge test, and the wording that says Trial Run's certificate is not that test. rules: ids of rules in places.json, shown with their own Checked or To check mark; nothing here adds a legal fact. The ids must match council_examiner_places() in supabase/migrations/0035_council.sql. Draft for the lawyer (P123 to P128 in docs/legal-review-list.md).",
+  "general": [
+    {
+      "id": "not_official",
+      "text": "Dieses Zertifikat zeigt, dass du den Kurs von {brand} abgeschlossen und seinen Übungstest bestanden hast. Es ist keine amtliche Prüfung: Keine Behörde legt sie fest, führt sie durch oder erkennt sie an, und es ersetzt keinen gesetzlich vorgeschriebenen Sachkundenachweis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "only_examiners",
+      "text": "Die amtliche Prüfung kann nur eine dafür anerkannte Prüfstelle abnehmen. Erkundige dich bei deiner zuständigen Behörde nach den aktuellen Regeln und danach, wer die Prüfung abnehmen darf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handoff",
+      "text": "Wenn du möchtest, kann {brand} die Angaben, die du auswählst, an eine hier aufgeführte Prüfstelle weitergeben, damit sie dich wegen einer Buchung kontaktieren kann. Nichts wird weitergegeben, wenn du es nicht auswählst, und du kannst jederzeit widerrufen; dann wird ihre Kopie gelöscht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "de-ni",
+      "kind": "required",
+      "rules": [
+        "de-ni-r1"
+      ],
+      "note": "In Niedersachsen nennen die Regeln einen Sachkundenachweis für alle Hundehalter:innen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "kind": "required",
+      "rules": [
+        "de-hb-r1"
+      ],
+      "note": "In Bremen nennen die Regeln eine Theorieprüfung, bevor man einen Hund bekommt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "kind": "some",
+      "rules": [
+        "de-nw-r1"
+      ],
+      "note": "In Nordrhein-Westfalen nennen die Regeln einen Sachkundenachweis nur für die Hunde, die in der Regel unten genannt sind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "kind": "voluntary",
+      "rules": [
+        "de-be-r1"
+      ],
+      "note": "In Berlin nennen die Regeln eine freiwillige Theorieprüfung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

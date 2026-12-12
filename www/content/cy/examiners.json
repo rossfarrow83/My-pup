@@ -1,0 +1,74 @@
+{
+  "type": "examiners",
+  "version": 1,
+  "about": "The examiner hand-off (councilPortal flag; docs/council-portal.md): the places whose rules in places.json mention an official knowledge test, and the wording that says Trial Run's certificate is not that test. rules: ids of rules in places.json, shown with their own Checked or To check mark; nothing here adds a legal fact. The ids must match council_examiner_places() in supabase/migrations/0035_council.sql. Draft for the lawyer (P123 to P128 in docs/legal-review-list.md).",
+  "general": [
+    {
+      "id": "not_official",
+      "text": "Mae’r dystysgrif hon yn dangos eich bod wedi gorffen cwrs {brand} ac wedi pasio ei brawf ymarfer. Nid yw’n brawf swyddogol: does dim awdurdod yn ei osod, yn ei gynnal nac yn ei gydnabod, ac nid yw’n cymryd lle prawf gwybodaeth sy’n ofynnol yn ôl y gyfraith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "only_examiners",
+      "text": "Dim ond arholwr sydd wedi’i gydnabod ar gyfer y prawf swyddogol all ei gynnal. Gwiriwch y rheolau presennol, a phwy all gynnal y prawf, gyda’ch awdurdod lleol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handoff",
+      "text": "Os hoffech chi, gall {brand} drosglwyddo’r manylion rydych chi’n eu dewis i un sefydliad arholi sydd wedi’i restru yma, fel y gallan nhw gysylltu â chi am drefnu prawf. Does dim yn cael ei drosglwyddo oni bai eich bod chi’n ei ddewis, a gallwch dynnu’n ôl unrhyw bryd, sy’n dileu eu copi nhw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "de-ni",
+      "kind": "required",
+      "rules": [
+        "de-ni-r1"
+      ],
+      "note": "Yn Sacsoni Isaf mae’r rheolau’n sôn am brawf cymhwysedd i bob perchennog ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "kind": "required",
+      "rules": [
+        "de-hb-r1"
+      ],
+      "note": "Yn Bremen mae’r rheolau’n sôn am brawf theori cyn cael ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "kind": "some",
+      "rules": [
+        "de-nw-r1"
+      ],
+      "note": "Yng Ngogledd Rhine-Westffalia mae’r rheolau’n sôn am brofi cymhwysedd dim ond ar gyfer y cŵn a enwir yn y rheol isod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "kind": "voluntary",
+      "rules": [
+        "de-be-r1"
+      ],
+      "note": "Yn Berlin mae’r rheolau’n sôn am brawf theori gwirfoddol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

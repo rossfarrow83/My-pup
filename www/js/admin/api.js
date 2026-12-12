@@ -54,6 +54,8 @@ export const MESSAGES = {
   video_storage_not_empty: "Its files are still in storage, so it was kept. Try again: the console deletes the files first.",
   /* research data (js/admin/research.js, 0038_research.sql) */
   too_few_people: "Too few people could be included without anyone standing out (fewer than k), so nothing was exported.",
+  /* councils and examiners (js/admin/council.js, 0035_council.sql) */
+  has_individual_invites: "This council has invited people one by one in the partner portal, so it cannot move to the council portal (aggregate totals only).",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));
