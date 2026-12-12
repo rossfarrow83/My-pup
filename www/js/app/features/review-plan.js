@@ -297,6 +297,7 @@ function defaultPlace(u) {
     case "insurer": return { area: "law", roles: ["legal"] }; /* pet insurance guidance (insurer flag): FCA and ASA wording */
     case "companion": return { area: "companion", roles: ["vet", "behaviourist"] }; /* "Puppy's here" companion (companion flag): plan and checklist, puppy and kitten */
     case "seasons": return { area: "seasons", roles: k === "challenges" ? ["native"] : ["vet", "behaviourist"] }; /* seasons flag: seasonal tips and quick checks (vet, behaviourist); challenge wording (keywords add specialists) */
+    case "lifecycle": return { area: "app", roles: ["native"] }; /* lifecycle flag: message cards, countdown and step wording (keywords add specialists; consent wording is LEGAL P70 to P74) */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
     default: return { area: "other", roles: AREA_ROLES.other };
   }
