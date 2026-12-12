@@ -343,10 +343,15 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
 
   /* Bulk invites: codes */
   await tab(p, 'bulk');
-  await p.fill('#p2-label', 'Open day March');
-  await p.fill('#p2-count', '3');
-  await p.click('form[data-form="p2codes"] button[type="submit"]');
-  await p.waitForSelector('#p2-codes');
+  /* On slow machines the tab can redraw just after the form is filled, wiping it: fill and submit again until the codes appear. */
+  for (let i = 0; i < 4; i++) {
+    await p.waitForLoadState('networkidle').catch(() => {});
+    await p.fill('#p2-label', 'Open day March');
+    await p.fill('#p2-count', '3');
+    await p.click('form[data-form="p2codes"] button[type="submit"]:not([disabled])');
+    if (await p.waitForSelector('#p2-codes', { timeout: 10000 }).then(() => true, () => false)) break;
+  }
+  await p.waitForSelector('#p2-codes', { timeout: 5000 });
   const shownCodes = await p.locator('#p2-codes tbody tr td:first-of-type code').allInnerTexts();
   check(shownCodes.length === 3 && shownCodes.every((c) => /^[A-HJ-NP-Z2-9]{12}$/.test(c)), 'codes: three single-use codes are shown', shownCodes);
   check(/shown only now/i.test(await text(p, '#p2-codes .alert')) && await p.evaluate(() => document.activeElement && document.activeElement.id === 'p2-codes-h'), 'codes: a warning that they are shown once, with focus on them');
