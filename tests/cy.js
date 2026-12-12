@@ -253,11 +253,18 @@ async function audit(p, label) {
     await p.click('button[data-act="tstart"]'); await p.click('button[data-act="pause"]'); await p.click('button[data-pace="fast"]');
     await at('trial scene');
     await p.click('button[data-do="walk"]'); await at('walk intro'); await p.click('button[data-act="walkgo"]');
-    for (let k = 0; k < 6; k++) {
-      await p.waitForFunction((k) => S.trial.walk && S.trial.walk.i === k && !S.trial.walk.answered, k);
+    /* Answer each moment that is still open. On a slow machine a moment can time out before the click (the game then
+       records it and moves on), so follow the game's own position instead of assuming one click per moment; the Welsh
+       check only needs the moment, feedback and done screens. */
+    let fed = false;
+    for (let n = 0; n < 12; n++) {
+      await p.waitForFunction(() => S.trial.walk && (S.trial.walk.phase === 'done' || !S.trial.walk.answered));
+      if (await p.evaluate(() => S.trial.walk.phase === 'done')) break;
       const good = await p.evaluate(() => WALK[S.trial.walk.cues[S.trial.walk.i]].good);
-      await p.click(`button[data-call="${k === 2 ? (good === 'keep' ? 'stop' : 'keep') : good}"]`);
-      if (k === 2) await at('walk feedback');
+      const ok = await p.click(`button[data-call="${!fed ? (good === 'keep' ? 'stop' : 'keep') : good}"]`, { timeout: 3000 }).then(() => true, () => false);
+      if (ok && !fed && await p.evaluate(() => !!S.trial.walk.answered)) { await at('walk feedback'); fed = true; }
+      await p.waitForFunction(() => S.trial.walk.phase === 'done' || !!S.trial.walk.answered);
+      if (await p.evaluate(() => S.trial.walk.phase === 'run' && !!S.trial.walk.answered)) await p.click('button[data-act="walknext"]', { timeout: 3000 }).catch(() => {});
     }
     await p.waitForFunction(() => S.trial.walk && S.trial.walk.phase === 'done'); await at('walk done'); await p.click('button[data-act="walkdone"]');
     await p.click('button[data-do="train"]'); await at('train intro');
