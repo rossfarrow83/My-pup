@@ -41,8 +41,8 @@ stop() {
   auth=$(docker ps -a --filter name=supabase_auth_trialrun --format '{{.Names}}' 2>/dev/null | head -n 1 || true)
   if [ "$code" != 0 ] && [ -n "$auth" ]; then
     # Auth's own account of the emails it sent (template loads, SMTP), for a failed sign-in.
-    echo "run.sh: Supabase Auth's mail log ($auth, the last 40 lines about templates and mail):"
-    docker logs "$auth" 2>&1 | grep -iE 'templatemailer|mail|smtp' | tail -n 40 | cut -c1-400 || true
+    echo "run.sh: Supabase Auth's log about email templates and sending, and its errors (the last 40 lines):"
+    docker logs "$auth" 2>&1 | grep -iE 'templatemailer|smtp|mail_type|"level":"(error|warning)"' | grep -v MAILER_EXTERNAL_HOSTS | tail -n 40 | cut -c1-400 || true
   fi
   if [ -z "${KEEP_STACK:-}" ]; then
     echo "run.sh: stopping the local Supabase"
