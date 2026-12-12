@@ -18,7 +18,9 @@ export function planMilestones(sim) {
     const w = m.when;
     let ok = false;
     if (w.trialDay != null) ok = trialDay(s) === w.trialDay && (s.keyDay == null || s.keyDay === 1);
-    if (w.keyDay != null) ok = ok || (s.keyDay != null ? s.keyDay === w.keyDay && s.keyDayStart === day : trialDay(s) === (w.orTrialDay || w.keyDay));
+    /* A key-day milestone happens on that key day. Outside a key-day trial (live) it happens on that trial day; in a
+       quick trial's time skip (keyDayAges set, keyDay null) it waits for its key day rather than firing unseen. */
+    if (w.keyDay != null) ok = ok || (s.keyDay != null ? s.keyDay === w.keyDay && s.keyDayStart === day : !(s.keyDayAges && s.keyDayAges.length) && trialDay(s) === (w.orTrialDay || w.keyDay));
     if (w.ageDaysFrom != null) {
       const from = Math.max(w.ageDaysFrom, s.ageAtStart), to = w.ageDaysTo;
       if (from <= to) {
