@@ -35,6 +35,7 @@ export const AREAS = [
   { id: "local", title: "Local help and meet-ups" },
   { id: "sim", title: "The puppy simulation (sim2)" },
   { id: "app", title: "App wording: road, badges, skills and the puppy" },
+  { id: "games2", title: "Training games, second set (games2 flag)" },
   { id: "cat-choose", title: "Kittens: is a cat right for you, finding one, and the law" },
   { id: "cat-care", title: "Kittens: home, food, health and safety" },
   { id: "cat-behaviour", title: "Kittens: litter, play, handling and settling in" },
@@ -133,7 +134,7 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 /* ---------- Areas and reviewers ---------- */
 /* Lessons by number: the review area they belong to (mostly their skill; lessons 1 and 2 are about choosing a dog). */
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
-const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], other: ["vet", "behaviourist"],
+const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], games2: ["behaviourist"], other: ["vet", "behaviourist"],
   "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
@@ -204,7 +205,10 @@ const PLACE = {
   "local/choose/rescue": { roles: ["behaviourist"] },
   "local/choose/breeder": { roles: ["vet", "legal"] },
   "local/partnerCriteria/": { roles: ["legal"] },
-  "local/conduct/": { roles: ["legal"] }
+  "local/conduct/": { roles: ["legal"] },
+  "games2/handle": { roles: ["vet", "behaviourist"] },   /* handling for the vet: paws, ears and teeth */
+  "games2/leave/steps/choc": { roles: ["vet", "behaviourist"] },
+  "games2/leave/steps/sock": { roles: ["vet", "behaviourist"] }   /* swallowed objects */
 };
 function placed(ref) {
   const out = {};
@@ -250,6 +254,7 @@ function defaultPlace(u) {
     case "game-food": return { area: "games", roles: ["vet"] };
     case "game-advert": return { area: "games", roles: ["vet", "legal"] };
     case "game-walk": return { area: "games", roles: k === "calls" ? ["native"] : ["behaviourist"] };
+    case "games2": return { area: "games2", roles: AREA_ROLES.games2 }; /* training games, second set: behaviour first; keywords add the vet */
     case "hazards": return { area: "test", roles: ["vet"] };
     case "reading-clips": return { area: "test", roles: ["behaviourist"] };
     case "trial-events": return { area: "play", roles: ["behaviourist"] };
