@@ -4,6 +4,7 @@ import worker, { handle, purge, scheduled, sendDue, type Deps, type Env } from "
 import type { DueRow } from "../src/plan";
 import { b64u, unb64u } from "../src/webpush";
 import { decrypt } from "./decrypt";
+import pkg from "../package.json";
 
 /* Supabase and the push services are replaced by fakes: no network and no keys. The fake database answers the three
    functions the Worker calls (live_push_due, live_push_claim, push_report) and keeps live_pings, so a second run
@@ -218,7 +219,8 @@ describe("cron and routes", () => {
   });
   it("GET /health says whether sending is on, and nothing else is served", async () => {
     const res = await handle(new Request("https://push.example.workers.dev/health"), { ...env, PUSH_SENDING: undefined });
-    expect(await res.json()).toEqual({ ok: true, sending: "off" });
+    expect(await res.json()).toEqual({ ok: true, version: pkg.version, sending: "off" });
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     expect((await handle(new Request("https://push.example.workers.dev/"), env)).status).toBe(404);
     expect((await worker.fetch(new Request("https://push.example.workers.dev/health"), env)).status).toBe(200);
   });

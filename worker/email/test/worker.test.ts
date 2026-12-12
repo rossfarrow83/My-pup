@@ -5,6 +5,7 @@ import { decide, type Claimed } from "../src/policy";
 import { planReminders, type Candidate } from "../src/plan";
 import { logOnly, postmark, resend, type EmailProvider, type OutMessage, type SendResult } from "../src/providers";
 import { postmarkEvent, resendEvent, verifySvix } from "../src/webhooks";
+import pkg from "../package.json";
 
 /* Supabase and the email provider are replaced by fakes: no network and no keys. The fake database keeps the few
    tables the Worker touches in memory and understands the PostgREST filters it uses, so the tests check what ends
@@ -456,7 +457,8 @@ describe("unsubscribe and preferences", () => {
 
   it("GET /health says whether sending is on, without secrets", async () => {
     const res = await handle(new Request("https://email.example.workers.dev/health"), ENV, deps);
-    expect(await res.json()).toEqual({ ok: true, sending: true, provider: "log" });
+    expect(await res.json()).toEqual({ ok: true, version: pkg.version, sending: true, provider: "log" });
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
   });
 });
 

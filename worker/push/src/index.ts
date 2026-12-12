@@ -5,7 +5,7 @@
      "* * * * *"   live_push_due(now) -> plan (duty first, then the others) -> live_push_claim (so nobody is
                    reminded twice, even by overlapping runs) -> send to each device -> push_report
      "41 3 * * *"  purge_old_live_data(): the retention in docs/live-households.md
-   GET /health -> {ok, sending}
+   GET /health -> {ok, version, sending}
 
    Nothing is sent unless PUSH_SENDING = "on" (and the Supabase settings and at least one adapter are set up).
    Logs hold counts and outcomes only: never names, endpoints, tokens or IP addresses. */
@@ -14,6 +14,7 @@ import { compose } from "./messages";
 import { fit, plan, type DueRow, type Sub } from "./plan";
 import { rpc, type Db, type Fetch } from "./supabase";
 import { withSecurityHeaders } from "../../shared/security-headers";
+import { version as VERSION } from "../package.json";
 
 export interface Env {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
@@ -123,7 +124,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
 async function route(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   if (req.method === "GET" && url.pathname === "/health") {
-    return new Response(JSON.stringify({ ok: true, sending: mode(env) }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    return new Response(JSON.stringify({ ok: true, version: VERSION, sending: mode(env) }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" } });
   }
   return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 }

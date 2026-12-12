@@ -20,6 +20,7 @@ import { checkRateLimit } from "../src/ratelimit";
 import { REFUSAL_ANSWER, ALLOWED_DOMAINS } from "../src/claude";
 import { stripHtml } from "../src/validate";
 import { keywordSafety } from "../src/safety";
+import pkg from "../package.json";
 
 const ORIGIN = "https://rossfarrow83.github.io";
 
@@ -90,6 +91,19 @@ beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation((s: unknown) => void logs.push(String(s)));
 });
 afterEach(() => vi.restoreAllMocks());
+
+describe("GET /health", () => {
+  it("answers {ok, version, configured} to any origin, with no secrets and without calling Claude", async () => {
+    const res = await worker.fetch(new Request("https://ask.example.workers.dev/health"), env());
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect(await res.json()).toEqual({ ok: true, version: pkg.version, configured: true });
+    const off = await worker.fetch(new Request("https://ask.example.workers.dev/health"), env({ ANTHROPIC_API_KEY: "" }));
+    expect(await off.json()).toEqual({ ok: true, version: pkg.version, configured: false });
+    expect(create).not.toHaveBeenCalled();
+    expect((await worker.fetch(new Request("https://ask.example.workers.dev/health", { method: "POST" }), env())).status).toBe(404);
+  });
+});
 
 describe("CORS", () => {
   it("answers a preflight from an allowed origin", async () => {

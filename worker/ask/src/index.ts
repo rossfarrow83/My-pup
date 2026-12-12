@@ -1,5 +1,6 @@
 /* Trial Run "Ask about your puppy" Worker.
    POST /ask  {question, nation?, history?}  ->  {id, answer, sources:[{title,url}], safety: "ok"|"vet"|"emergency"}
+   GET  /health -> {ok, version, configured} (the admin console's Service health screen; no secrets)
    id is a random id for this answer, also in the log line, so a "Report this answer" report (ai_answer_reports in
    supabase/migrations/0009_store.sql) can be matched to the logged exchange. It identifies the answer, not the person. */
 import Anthropic from "@anthropic-ai/sdk";
@@ -7,6 +8,7 @@ import { AskTimeout, askClaude, effortFrom, MODEL, type AskResult } from "./clau
 import { checkRateLimit } from "./ratelimit";
 import { checkInput, MAX_BODY_BYTES, type AskInput } from "./validate";
 import { withSecurityHeaders } from "../../shared/security-headers";
+import { version as VERSION } from "../package.json";
 
 export interface Env {
   /** Secret: `wrangler secret put ANTHROPIC_API_KEY`. */
@@ -92,6 +94,10 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   const originOk = origin !== "" && allowedOrigins(env).includes(origin);
   const cors = originOk ? corsHeaders(origin) : { Vary: "Origin" };
 
+  /* GET /health: {ok, version, configured} for the admin console's Service health screen (docs/operations.md). Public, no secrets. */
+  if (url.pathname === "/health" && request.method === "GET") {
+    return json({ ok: true, version: VERSION, configured: !!(env.ANTHROPIC_API_KEY && env.RATE_LIMIT) }, 200, { "Access-Control-Allow-Origin": "*" });
+  }
   if (url.pathname !== "/ask") return json({ error: "Not found." }, 404, cors);
 
   if (request.method === "OPTIONS") {

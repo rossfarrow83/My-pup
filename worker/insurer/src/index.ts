@@ -15,6 +15,7 @@
 import STR from "../../../www/content/en/strings-insurer.json";
 import { adapterFor, type AdapterEnv, type Fetch, type Insurer, type Lead } from "./adapters";
 import { withSecurityHeaders } from "../../shared/security-headers";
+import { version as VERSION } from "../package.json";
 
 export interface Env extends AdapterEnv {
   /** Secret. Supabase service role key. */
@@ -289,7 +290,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const h = allowed ? cors(origin) : {};
   const configured = !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
   try {
-    if (path === "/health") return json({ ok: true, leads: env.INSURER_LEADS === "on" }, 200);
+    if (path === "/health") return json({ ok: true, version: VERSION, leads: env.INSURER_LEADS === "on" }, 200, { "Access-Control-Allow-Origin": "*" });
     if (path === "/admin/referrals") {
       if (req.method !== "GET") return json({ error: "method" }, 405, { Allow: "GET" });
       if (!env.ADMIN_TOKEN || !configured) return json({ error: "not_configured" }, 503);

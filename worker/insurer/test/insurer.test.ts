@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { consentWording, cron, district, emailHash, FIELDS, handle, parseLead, sha256, CONSENT_VERSION, type Deps, type Env } from "../src/index";
 import { apiAdapter, emailAdapter } from "../src/adapters";
+import pkg from "../package.json";
 
 /* Supabase and the insurer are fakes: no network, no keys, no real insurer. */
 
@@ -80,6 +81,18 @@ const lead = (over: Record<string, unknown> = {}) => ({
 });
 const post = (path: string, body: unknown, headers: Record<string, string> = { Authorization: "Bearer good-token" }) =>
   handle(new Request("https://insurer.example.workers.dev" + path, { method: "POST", headers: { Origin: ORIGIN, "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) }), ENV, deps);
+
+describe("GET /health", () => {
+  it("answers {ok, version, leads} to any origin, with no secrets and no calls out", async () => {
+    const res = await handle(new Request("https://insurer.example.workers.dev/health"), ENV, deps);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    const body = await res.json() as Record<string, unknown>;
+    expect(body.ok).toBe(true);
+    expect(body.version).toBe(pkg.version);
+    expect(Object.keys(body).sort()).toEqual(["leads", "ok", "version"]);
+  });
+});
 
 describe("validation", () => {
   it("postcode: the district only, never a full postcode", () => {

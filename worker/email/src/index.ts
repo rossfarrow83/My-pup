@@ -21,7 +21,7 @@
      POST /review/sign-in {email, code}                    the App Review demo account (REVIEW_DEMO = "on")
      POST /forms/waitlist {..., turnstile_token}           join.html, checked with Turnstile, then saved
      POST /forms/concern  {..., turnstile_token}           support.html, checked with Turnstile, then submit_concern()
-   GET /health
+   GET /health                                           -> {ok, version, sending, provider} (admin console Service health)
 
    Nothing is sent unless SENDING = "on" and EMAIL_PROVIDER names a provider whose key is set. Logs never hold
    addresses, names, tokens or IP addresses. */
@@ -34,6 +34,7 @@ import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
 import { concernForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
 import { withSecurityHeaders } from "../../shared/security-headers";
+import { version as VERSION } from "../package.json";
 
 export interface Env extends StoreEnv {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
@@ -292,7 +293,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const h = allowed ? cors(origin) : {};
   const d = db(env, deps);
   try {
-    if (path === "/health") return json({ ok: true, sending: sendingOn(env), provider: env.EMAIL_PROVIDER || "log" }, 200);
+    if (path === "/health") return json({ ok: true, version: VERSION, sending: sendingOn(env), provider: env.EMAIL_PROVIDER || "log" }, 200, { "Access-Control-Allow-Origin": "*" });
 
     if (path === "/webhooks/resend" || path === "/webhooks/postmark") {
       if (req.method !== "POST") return json({ error: "method" }, 405, { Allow: "POST" });

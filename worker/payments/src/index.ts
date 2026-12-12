@@ -6,6 +6,7 @@
      POST /code      {code, market, pass}                                       -> {ok, kind, percentOff?, amountOff?}
      POST /redeem    {code}                    (signed in)                      -> {ok, pass}   partner free passes
      POST /claim     {refs: [...]}             (signed in)                      -> {ok, claimed}
+     GET  /health                                                              -> {ok, version, configured}   admin console Service health
    From Stripe and RevenueCat (no browser):
      POST /webhooks/stripe        Stripe-Signature checked; writes or revokes entitlements
      POST /webhooks/revenuecat    Authorization checked; writes or revokes entitlements
@@ -19,6 +20,7 @@ import { rcAction, type RcEvent } from "./revenuecat";
 import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
 import { claim, eventSeen, grant, isUuid, recordEvent, revoke, userFromToken, type Db } from "./supabase";
 import { withSecurityHeaders } from "../../shared/security-headers";
+import { version as VERSION } from "../package.json";
 
 export interface Env {
   /** Secret. Stripe secret key (sk_live_... or sk_test_...). */
@@ -215,6 +217,8 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   const allowed = origin !== "" && origins(env).includes(origin);
   const h: Record<string, string> = allowed ? cors(origin) : { Vary: "Origin" };
   try {
+    /* GET /health: {ok, version, configured} for the admin console's Service health screen (docs/operations.md). Public, no secrets. */
+    if (path === "/health" && req.method === "GET") return json({ ok: true, version: VERSION, configured }, 200, { "Access-Control-Allow-Origin": "*" });
     if (path === "/webhooks/stripe" || path === "/webhooks/revenuecat") {
       if (req.method !== "POST") return json({ error: "method" }, 405, { Allow: "POST" });
       if (!configured || (path === "/webhooks/stripe" && !env.STRIPE_WEBHOOK_SECRET)) return json({ error: "not_configured" }, 503);

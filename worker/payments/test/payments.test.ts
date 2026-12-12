@@ -4,6 +4,7 @@ import { NO_PARTNER_CODES, type PartnerCodes } from "../src/codes";
 import { formEncode, hmacHex, verifyStripeSignature } from "../src/stripe";
 import { priceFor, MARKETS, PRICE_TEST } from "../src/prices";
 import { passOf, rcAction } from "../src/revenuecat";
+import pkg from "../package.json";
 
 /* Stripe and Supabase are both replaced by one fake fetch: no network and no keys. The fake keeps an in-memory
    entitlements table that understands the few PostgREST filters the Worker uses, so the tests check what ends up
@@ -125,6 +126,17 @@ const rcHook = (event: Record<string, unknown>, auth = "Bearer rc-hook-secret") 
   new Request("https://pay.example.workers.dev/webhooks/revenuecat", { method: "POST", headers: { Authorization: auth, "Content-Type": "application/json" }, body: JSON.stringify({ api_version: "1.0", event }) });
 
 beforeEach(() => { fake = new Fake(); vi.spyOn(console, "log").mockImplementation(() => {}); vi.spyOn(console, "error").mockImplementation(() => {}); });
+
+describe("GET /health", () => {
+  it("answers {ok, version, configured} to any origin, with no secrets and no calls out", async () => {
+    const res = await call(new Request("https://pay.example.workers.dev/health"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect(await res.json()).toEqual({ ok: true, version: pkg.version, configured: true });
+    expect(await (await call(new Request("https://pay.example.workers.dev/health"), env({ STRIPE_SECRET_KEY: "" }))).json()).toEqual({ ok: true, version: pkg.version, configured: false });
+    expect(fake.calls.length).toBe(0);
+  });
+});
 
 describe("prices", () => {
   it("come from www/content/en/prices.json, one per country, VAT included", () => {
