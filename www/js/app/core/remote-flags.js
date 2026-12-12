@@ -54,6 +54,7 @@ export const REMOTE_POLICY = {
   seasons:        { off: true,  on: false },                      // draft seasonal health tips: needs the vet review in docs/seasons.md
   seasonEvents:   { narrow: true },                               // switch one seasonal event off (never add one)
   replay:         { off: true,  on: { flags: ["sim2"] } },         // a screen after the simulation's key days; needs the simulation
+  games2:         { off: true,  on: false },                      // draft behaviour content: a release decides, after the behaviourist review (docs/games2-review.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 

@@ -83,6 +83,7 @@ window.TR_CONFIG = {
     checkins: false,
     seasons: false,
     seasonEvents: ["fireworks", "christmas", "summer"],
-    replay: false
+    replay: false,
+    games2: false
   }
 };

@@ -186,6 +186,11 @@ later(on("seasons"), "seasonsCalendar", () => import("./features/seasons/calenda
 later(on("seasons"), "seasons", () => import("./features/seasons/index.js"));
 later(on("seasons"), "seasonsView", () => import("./features/seasons/view.js"));
 
+/* training games, second set (docs/games2-review.md): the puppy course only */
+const games2On = () => flags.flag("games2") === true && !catsSpecies.catMode;
+later(games2On, "games2", () => import("./features/games2/games.js"));
+later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();

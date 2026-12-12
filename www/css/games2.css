@@ -1,0 +1,23 @@
+/* Training games, second set (games2 flag; features/games2/): the scene, graded options, signs and the fade-in. */
+.g2-scene { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+.stage .puppy.g2-body { width: 170px; }
+.stage .puppy.g2-face { width: 64px; }
+.g2-dist { display: inline-block; align-self: flex-start; margin: 0 0 8px; }
+/* "Ok" feedback: neither the green of best nor the red of poor; the grade is always written out too. */
+.g2-mid { border-left: 4px solid var(--sun); background: var(--surface); border-radius: 8px; padding: 12px; }
+.g2-opts { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 8px; }
+.g2-o { border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+.g2-o.g2-best { border-left-color: var(--green); }
+.g2-o.g2-ok { border-left-color: var(--sun); }
+.g2-o.g2-poor { border-left-color: var(--red); }
+.g2-why-h { font-size: 17px; margin-top: 12px; }
+.g2-signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.g2-signs .btn { margin: 0; text-align: center; }
+.g2-signs .btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); font-weight: 700; }
+.g2-frames { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.g2-card, .g2-close { display: inline-block; width: auto; min-height: 40px; margin: 8px 0 0; padding: 6px 12px; font-size: 15px; text-align: left; }
+.g2-close { margin: 0; }
+.g2-assume { margin-top: 8px; }
+.g2-pop { animation: g2-in .35s ease-out; }
+@keyframes g2-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .g2-pop { animation: none; } }

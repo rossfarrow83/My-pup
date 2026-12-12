@@ -1,0 +1,983 @@
+{
+  "type": "games2",
+  "version": 1,
+  "about": "Training games, second set (games2 flag, off by default): recall, loose lead (the next level), settle on a mat, leave it, handling with consent (choice and order steps: grade best, ok or poor; aversive marks a punishment-based option, which is always poor), and Spot the signals (timed scenes; each frame's sign is relaxed, play, stress or fear). assume is a number or rule of thumb with no source, shown as a game assumption. card and level: the lesson card that explains each step (adaptive learning). DRAFT: needs behaviourist review (docs/games2-review.md); the handling game and the chocolate step also need a vet.",
+  "items": [
+    {
+      "id": "recall",
+      "title": "Dod pan gaiff ei alw",
+      "blurb": "Adeiladu’r galw’n ôl gam wrth gam.",
+      "intro": "Adeiladwch y galw’n ôl gam wrth gam, fel mai dod yn ôl atoch chi yw’r peth gorau y mae eich ci bach yn ei wybod.",
+      "end": "Dechreuwch yn hawdd, gwobrwywch bob tro y daw’n ôl, peidiwch byth â galw pan na allwch chi ennill, a pheidiwch â gadael i ddod yn ôl olygu bod yr hwyl ar ben.",
+      "steps": [
+        {
+          "id": "name",
+          "c": "Gartref. Mae eich ci bach gam i ffwrdd, yn edrych arnoch chi.",
+          "q": "Sut ydych chi’n dechrau dysgu’r galw’n ôl?",
+          "opts": [
+            {
+              "text": "Dweud ei enw unwaith mewn llais hapus, a rhoi danteithyn yr eiliad y mae’n edrych arnoch chi neu’n dod.",
+              "grade": "best",
+              "why": "Dechreuwch lle na all fynd o’i le. Dylai ei enw a’ch galwad bob amser olygu rhywbeth da."
+            },
+            {
+              "text": "Aros nes iddo grwydro draw ar ei ben ei hun, yna dweud “Dod” a’i wobrwyo.",
+              "grade": "ok",
+              "why": "Mae hynny’n cysylltu’r gair â dod, sy’n helpu, ond rydych chi hefyd eisiau iddo ddod pan fyddwch chi’n gofyn."
+            },
+            {
+              "text": "Galw “Dod!” o’r ardd tra ei fod yn brysur yn chwarae gyda’r plant.",
+              "grade": "poor",
+              "why": "Rhy anodd i ddechrau. Os nad yw’n dod, mae’n dysgu y gellir anwybyddu “Dod”."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "build",
+          "c": "Gwnewch hi ychydig yn anoddach bob tro, a dim ond pan fydd y cam cynt yn hawdd.",
+          "q": "Rhowch y camau galw’n ôl hyn yn eu trefn, yr hawsaf yn gyntaf.",
+          "assume": "Symudwch ymlaen i’r cam nesaf pan fydd yn dod yn syth tua phedair gwaith o bob pump.",
+          "items": [
+            "Ei enw, yna danteithyn, gartref, un cam i ffwrdd",
+            "Galw ar draws yr ystafell, gwobrwyo, yna gadael iddo fynd yn ôl at beth oedd yn ei wneud",
+            "Galw yn yr ardd pan nad oes dim arall yn digwydd",
+            "Galw ar dennyn hir mewn parc tawel",
+            "Galw ar dennyn hir gyda chi arall yn y pellter"
+          ],
+          "why": "Pellter yn gyntaf, yna pethau i dynnu ei sylw, un ar y tro. Os aiff o’i le, ewch yn ôl gam.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cantwin",
+          "c": "Yn y parc, ar y tennyn hir. Mae’n syllu ar ddau gi’n chwarae gerllaw, ei gorff yn stiff ac yn pwyso ymlaen.",
+          "q": "Ydych chi’n ei alw nawr?",
+          "opts": [
+            {
+              "text": "Ddim eto. Symudwch i ffwrdd nes ei fod yn gallu edrych arnoch chi, yna galwch a gwobrwywch.",
+              "grade": "best",
+              "why": "Peidiwch byth â galw pan na allwch chi ennill. Gwnewch y pellter yn fwy yn gyntaf, fel bod dod yn ôl yn bosib."
+            },
+            {
+              "text": "Cerdded ato’n dawel, dal y tennyn, ei arwain i ffwrdd, a’i wobrwyo pan fydd yn dilyn.",
+              "grade": "ok",
+              "why": "Diogel, ac mae’n cadw’ch gair galw’n ôl yn gweithio, ond dydy e ddim yn ymarfer y galw’n ôl."
+            },
+            {
+              "text": "Galw’n uwch, a dal i alw nes ei fod yn dod.",
+              "grade": "poor",
+              "why": "Mae pob galwad y mae’n ei hanwybyddu yn ei ddysgu nad yw’r gair yn golygu dim yma."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "endfun",
+          "c": "Mae’r amser chwarae yn y parc bron ar ben. Mae’n cael amser gwych.",
+          "q": "Sut ydych chi’n ei gael yn ôl ar y tennyn?",
+          "opts": [
+            {
+              "text": "Ei alw ychydig o weithiau wrth chwarae: gwobrwyo, yna gadael iddo fynd eto. Ar yr un olaf, rhoi’r tennyn arno a rhoi rhywbeth gwych.",
+              "grade": "best",
+              "why": "Os mai mynd adref yw ystyr dod yn ôl bob tro, mae’n dysgu peidio â dod. Gwnewch i’r rhan fwyaf o alwadau orffen gyda mwy o hwyl."
+            },
+            {
+              "text": "Cerdded draw’n dawel a rhoi’r tennyn arno heb alw.",
+              "grade": "ok",
+              "why": "Mae hyn yn atal y gair galw’n ôl rhag golygu “mae’r hwyl ar ben”, er nad yw’n ei ymarfer."
+            },
+            {
+              "text": "Ei alw unwaith, rhoi’r tennyn arno a gadael yn syth, bob tro.",
+              "grade": "poor",
+              "why": "Mae galw i orffen yr hwyl yn ei ddysgu bod dod yn ôl yn newyddion drwg."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "c": "Fe wnaethoch chi alw. Fe wnaeth ffroeni llwyn am sbel, yna dod yn rhedeg yn ôl.",
+          "q": "Beth ydych chi’n ei wneud pan fydd yn eich cyrraedd?",
+          "opts": [
+            {
+              "text": "Ei wobrwyo’n gynnes, yna gwneud yr alwad nesaf yn haws.",
+              "grade": "best",
+              "why": "Gwobrwywch bob tro y daw’n ôl, hyd yn oed yn araf. Yna helpwch e i’w gael yn iawn yn gynt."
+            },
+            {
+              "text": "Dweud “da” yn dawel, a’i fwytho os yw’n hoffi hynny.",
+              "grade": "ok",
+              "why": "Caredig, ond i’r rhan fwyaf o gŵn bach mae danteithyn neu gêm yn wobr fwy na chanmoliaeth."
+            },
+            {
+              "text": "Dweud y drefn wrtho am fod mor hir.",
+              "grade": "poor",
+              "why": "Mae’n dysgu bod dod yn ôl yn arwain at gael y drefn, felly y tro nesaf mae’n aros i ffwrdd yn hirach.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "safe",
+          "c": "Cae wrth ymyl ffordd, gyda defaid ym mhen draw’r cae. Mae ei alw’n ôl yn gwella ond dydy e ddim yn ddibynadwy eto.",
+          "q": "Ble ydych chi’n ei adael oddi ar y tennyn i ymarfer?",
+          "opts": [
+            {
+              "text": "Nid yma: cadwch e ar dennyn neu dennyn hir. Ymarferwch oddi ar y tennyn mewn lle diogel, caeedig yn unig.",
+              "grade": "best",
+              "why": "Ger ffyrdd ac anifeiliaid fferm, cadwch e ar dennyn nes bod ei alw’n ôl yn ddibynadwy. Gall ci sy’n erlid da byw fod yn drosedd."
+            },
+            {
+              "text": "Mewn cae caeedig heb anifeiliaid ynddo, rydych chi wedi’i wirio am fylchau.",
+              "grade": "ok",
+              "why": "Lle da i ymarfer unwaith y bydd y galw’n ôl yn gweithio ar y tennyn hir."
+            },
+            {
+              "text": "Ger y defaid, fel ei fod yn dysgu dod i ffwrdd oddi wrthyn nhw.",
+              "grade": "poor",
+              "why": "Prawf llawer rhy fawr, ac yn beryglus i’r ci bach ac i’r defaid."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lead",
+      "title": "Tennyn llac: y lefel nesaf",
+      "blurb": "Teithiau hirach, mwy yn digwydd.",
+      "intro": "Taith hirach gyda mwy yn digwydd. Cadwch y tennyn yn llac, a gwnewch wrth eich ochr chi y lle gorau i fod.",
+      "end": "Stopiwch pan fydd y tennyn yn mynd yn dynn, trowch i ffwrdd o drafferth, gwobrwywch wrth eich ochr, cynlluniwch seibiau ffroeni, ac ewch i rywle tawelach pan fydd y cyfan yn ormod.",
+      "steps": [
+        {
+          "id": "tight",
+          "c": "Stryd dawel. Mae’n gweld polyn lamp ac yn tynnu. Mae’r tennyn yn mynd yn dynn.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Stopio a sefyll yn llonydd. Pan fydd y tennyn yn llacio, cerdded ymlaen.",
+              "grade": "best",
+              "why": "Dydy tynnu ddim yn ei gael i unman, ac mae tennyn llac yn ei gael i symud eto."
+            },
+            {
+              "text": "Galw ei enw, a’i wobrwyo pan fydd yn dod yn ôl at eich ochr.",
+              "grade": "ok",
+              "why": "Mae hyn yn gweithio hefyd, cyn belled â bod y wobr yn dod wrth eich ochr, nid o’ch blaen."
+            },
+            {
+              "text": "Rhoi plwc sydyn i’r tennyn i’w gywiro.",
+              "grade": "poor",
+              "why": "Gall plwc ar y tennyn frifo ei wddf a gwneud teithiau’n rhywbeth i boeni amdano. Dydy e ddim yn ei ddysgu ble i gerdded.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "where",
+          "c": "Mae’n cerdded yn braf wrth eich ochr am ychydig o gamau.",
+          "q": "Ble ydych chi’n rhoi’r danteithyn?",
+          "opts": [
+            {
+              "text": "Yn union wrth eich coes, lle rydych chi eisiau iddo gerdded.",
+              "grade": "best",
+              "why": "Mae gwobrau wrth eich ochr yn gwneud eich ochr chi’n lle i fod."
+            },
+            {
+              "text": "O’ch llaw, wedi’i dal o flaen ei drwyn yr holl ffordd.",
+              "grade": "ok",
+              "why": "Mae denu’n helpu am yr ychydig gamau cyntaf, ond rhowch y gorau iddo’n gyflym, neu dim ond pan fydd bwyd yn y golwg y bydd yn cerdded yn braf."
+            },
+            {
+              "text": "Ei daflu o’ch blaen fel ei fod yn rhedeg ymlaen i’w gael.",
+              "grade": "poor",
+              "why": "Mae hynny’n gwobrwyo bod o’ch blaen, a dyna lle mae tynnu’n dechrau."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sniff",
+          "c": "Gwrych yn llawn arogleuon. Mae’n dal i geisio mynd ato.",
+          "q": "Sut ydych chi’n delio â ffroeni?",
+          "opts": [
+            {
+              "text": "Dweud ciw fel “Cer i ffroeni” a gadael iddo ffroeni ar dennyn llac, yna mynd yn eich blaen.",
+              "grade": "best",
+              "why": "Mae ffroeni’n rhan fawr o fynd am dro i gi. Os yw saib ffroeni’n wobr, does dim angen iddo dynnu amdano."
+            },
+            {
+              "text": "Cerdded ymlaen am nawr, a gadael iddo ffroeni pan fyddwch chi’n cyrraedd y parc.",
+              "grade": "ok",
+              "why": "Iawn, ond mae ffroeni ar y ffordd yn dda iddo hefyd. Cynlluniwch ychydig o seibiau."
+            },
+            {
+              "text": "Gadael iddo eich llusgo at bob arogl y mae ei eisiau.",
+              "grade": "poor",
+              "why": "Mae tynnu’n ei gael at yr arogl, felly tynnu yw’r hyn y mae’n ei ddysgu."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "c": "Mae ci arall yn ymddangos ar draws y ffordd. Mae eich ci bach yn syllu ac yn dechrau tynnu tuag ato.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Troi a cherdded yn dawel y ffordd arall, a’i wobrwyo pan fydd yn dilyn ar dennyn llac.",
+              "grade": "best",
+              "why": "Mae newid cyfeiriad yn ychwanegu pellter ac yn rhoi rhywbeth hawdd iddo’i gael yn iawn."
+            },
+            {
+              "text": "Stopio ac aros iddo edrych yn ôl arnoch chi.",
+              "grade": "ok",
+              "why": "Gall hyn weithio pan fydd y ci arall ymhell i ffwrdd. Yn agos, efallai ei bod yn ormod i feddwl, felly mae troi i ffwrdd yn haws."
+            },
+            {
+              "text": "Ei dynnu’n ôl yn galed a gweiddi “Na!”",
+              "grade": "poor",
+              "why": "Efallai y bydd yn cysylltu cŵn eraill â phoen neu â chael ei weiddi arno, ac yn dechrau poeni amdanyn nhw.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "squirrel",
+          "c": "Mae gwiwer yn rhedeg ar draws y llwybr. Mae’n llamu i ben draw’r tennyn.",
+          "q": "Beth nawr?",
+          "opts": [
+            {
+              "text": "Cadw’ch dwylo a’ch traed yn llonydd. Pan fydd yn troi’n ôl atoch chi, ei wobrwyo a cherdded ymlaen.",
+              "grade": "best",
+              "why": "Dim plycio, a dim mynd gydag e. Gwobrwywch yr eiliad y mae’n eich dewis chi, yna helpwch e drwy symud ymlaen."
+            },
+            {
+              "text": "Dal yn llonydd ac aros nes bod y wiwer wedi mynd.",
+              "grade": "ok",
+              "why": "Diogel, ond rydych chi’n colli’r cyfle i wobrwyo’r eiliad y mae’n troi’n ôl atoch chi."
+            },
+            {
+              "text": "Newid i goler dagu neu goler bigog fel ei fod yn stopio llamu.",
+              "grade": "poor",
+              "why": "Mae’r rhain yn gweithio drwy achosi poen neu anghysur. Mae hyfforddiant ar sail gwobrau’n gweithio hebddyn nhw.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busy",
+          "c": "Stryd fawr brysur. Pobl, sŵn ac arogleuon bwyd ym mhobman. Dydy e ddim yn cymryd danteithyn ac mae’n dal i edrych o’i gwmpas.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "assume": "Mae ci bach sy’n gwrthod danteithyn y mae fel arfer wrth ei fodd ag e yn aml dan ormod o straen neu’n rhy gyffrous i ddysgu.",
+          "opts": [
+            {
+              "text": "Mynd i rywle tawelach ac ymarfer yno. Adeiladu at lefydd prysur yn araf.",
+              "grade": "best",
+              "why": "Mae peidio â chymryd bwyd yn aml yn arwydd ei fod yn rhy bryderus neu’n rhy gyffrous i ddysgu. Gwnewch hi’n haws."
+            },
+            {
+              "text": "Cadw’r daith yn fyr a mynd adref.",
+              "grade": "ok",
+              "why": "Caredig i’r ci bach. Y tro nesaf, cynlluniwch ymarfer yn rhywle haws."
+            },
+            {
+              "text": "Dal ati. Mae’n rhaid iddo ddod i arfer.",
+              "grade": "poor",
+              "why": "Gall gwthio ymlaen pan fydd wedi’i lethu ei wneud yn fwy pryderus, nid yn llai."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "settle",
+      "title": "Setlo ar fat",
+      "blurb": "Gwobrwyo bod yn dawel, ychydig ar y tro.",
+      "intro": "Dysgwch eich ci bach bod gorwedd yn dawel ar ei fat yn lle da i fod.",
+      "end": "Dechreuwch pan fydd eisoes ychydig yn flinedig, gwobrwywch dawelwch yn dawel, estynnwch yr amser yn araf, a’i ryddhau cyn iddo roi’r gorau iddi.",
+      "steps": [
+        {
+          "id": "when",
+          "c": "Mae gennych chi fat a rhai danteithion bach.",
+          "q": "Pryd yw’r amser gorau ar gyfer y sesiwn gyntaf?",
+          "opts": [
+            {
+              "text": "Ar ôl mynd am dro neu gêm, pan fydd eisoes ychydig yn flinedig.",
+              "grade": "best",
+              "why": "Mae’n haws gwobrwyo tawelwch pan fydd eich ci bach eisoes ar y ffordd yno."
+            },
+            {
+              "text": "Unrhyw adeg dawel gyda’r nos.",
+              "grade": "ok",
+              "why": "Iawn. Cadwch hi’n fyr iawn os yw’n dal yn llawn egni."
+            },
+            {
+              "text": "Pan fydd ymwelwyr yn cyrraedd ac mae’n gyffrous iawn.",
+              "grade": "poor",
+              "why": "Llawer rhy anodd i ddechrau. Ymarferwch pan fydd yn hawdd, yna defnyddiwch e ar adegau prysur."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "paw",
+          "c": "Mae’n ffroeni’r mat ac yn rhoi un bawen arno.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Dweud “Ie!” a rhoi danteithyn ar y mat.",
+              "grade": "best",
+              "why": "Mae danteithion ar y mat yn gwneud y mat ei hun yn werth mynd ato."
+            },
+            {
+              "text": "Aros nes bod y pedair pawen arno, yna gwobrwyo.",
+              "grade": "ok",
+              "why": "Mae hynny’n gweithio, ond mae gwobrwyo’r cam bach cyntaf yn ei gadw i drio."
+            },
+            {
+              "text": "Ei wthio i lawr i orwedd ar y mat.",
+              "grade": "poor",
+              "why": "Mae ei orfodi’n gwneud y mat yn annymunol a dydy e’n dysgu dim y gall ei ddewis ei wneud.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "calm",
+          "c": "Mae’n gorwedd ar y mat ac yn rhoi ochenaid fawr.",
+          "q": "Sut ydych chi’n gwobrwyo hyn?",
+          "opts": [
+            {
+              "text": "Rhoi danteithyn yn dawel rhwng ei bawennau, heb ffws.",
+              "grade": "best",
+              "why": "Mae gwobrau tawel yn ei gadw’n dawel. Rydych chi’n gwobrwyo ymlacio, nid dim ond gorwedd."
+            },
+            {
+              "text": "Dweud “da” yn dawel a’i adael.",
+              "grade": "ok",
+              "why": "Addfwyn, ond mae danteithyn bach nawr ac yn y man yn dweud yn gliriach mai dyma beth rydych chi ei eisiau."
+            },
+            {
+              "text": "Ei ganmol mewn llais cyffrous a gwneud ffws mawr ohono.",
+              "grade": "poor",
+              "why": "Mae canmoliaeth gyffrous yn ei godi ac yn ei gael i sboncio eto."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "longer",
+          "c": "Nawr adeiladwch pa mor hir y mae’n aros wedi setlo.",
+          "q": "Rhowch y camau hyn yn eu trefn.",
+          "assume": "Estynnwch y bwlch rhwng danteithion ychydig eiliadau ar y tro, a dim ond tra ei fod yn aros wedi ymlacio.",
+          "items": [
+            "Danteithyn cyn gynted ag y mae’n gorwedd",
+            "Danteithyn bob ychydig eiliadau tra ei fod yn aros i lawr",
+            "Danteithion ymhellach oddi wrth ei gilydd wrth iddo ymlacio",
+            "Rydych chi’n eistedd gerllaw gyda llyfr, gyda danteithyn nawr ac yn y man",
+            "Rhywun yn cerdded heibio tra ei fod yn aros wedi setlo"
+          ],
+          "why": "Amser yn gyntaf, yna pethau i dynnu ei sylw. Os yw’n codi, roedd y cam yn rhy fawr: gwnewch yr un nesaf yn haws.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "release",
+          "c": "Mae wedi setlo ers munud. Nawr mae ei ben i fyny ac mae’n edrych o’i gwmpas.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "assume": "Mae munud neu ddau yn ddigon ar gyfer y sesiwn setlo gyntaf.",
+          "opts": [
+            {
+              "text": "Dweud eich gair rhyddhau nawr, tra ei fod yn dal yn dawel, a gorffen y sesiwn.",
+              "grade": "best",
+              "why": "Gorffennwch ar lwyddiant. Mae ei ryddhau cyn iddo roi’r gorau iddi yn dysgu bod setlo’n gorffen yn dda."
+            },
+            {
+              "text": "Gollwng un danteithyn arall ar y mat i weld a yw’n setlo eto.",
+              "grade": "ok",
+              "why": "Mae hyn yn gweithio weithiau, ond efallai ei fod wedi cael digon. Mae sesiynau byr yn adeiladu tawelwch yn gynt."
+            },
+            {
+              "text": "Aros nes ei fod yn codi ar ei ben ei hun, yna ei roi’n ôl ar y mat.",
+              "grade": "poor",
+              "why": "Mae’n dysgu bod sesiynau’n gorffen drwy godi, ac mae’r mat yn dechrau teimlo fel tasg."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitors",
+          "c": "Mae’r mat wedi’i ymarfer yn dda. Mae ffrindiau’n dod draw.",
+          "q": "Sut ydych chi’n defnyddio’r mat?",
+          "opts": [
+            {
+              "text": "Rhoi’r mat yn rhywle tawel gyda rhywbeth i’w gnoi, a gwobrwyo tawelwch yn dawel wrth i’ch ffrindiau setlo.",
+              "grade": "best",
+              "why": "Mae lle tawel cyfarwydd a rhywbeth i’w gnoi yn ei helpu i ymdopi, a gallwch chi wobrwyo tawelwch wrth iddo ddigwydd."
+            },
+            {
+              "text": "Ei roi mewn ystafell arall gyda rhywbeth i’w gnoi nes bod pethau’n tawelu.",
+              "grade": "ok",
+              "why": "Rheolaeth dda ar gyfer adeg brysur. Ymarferwch y mat gydag ymwelwyr ddiwrnod arall."
+            },
+            {
+              "text": "Gwneud iddo aros ar y mat, a dweud y drefn wrtho bob tro y mae’n codi.",
+              "grade": "poor",
+              "why": "Mae dweud y drefn yn gwneud y mat yn lle i boeni, ac ymwelwyr yn fwy o straen.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leave",
+      "title": "Gad e",
+      "blurb": "Rheoli ysfa, a chyfnewid yn lle cipio.",
+      "intro": "Dysgwch eich ci bach bod gadael pethau’n talu’n well na’u cipio, ac ymarferwch gyfnewid ar gyfer pan fydd ganddo rywbeth yn barod.",
+      "end": "Dysgwch “gad e” mewn camau bach, cyfnewidiwch yn lle cipio, ffoniwch y milfeddyg am unrhyw beth gwenwynig, a pheidiwch byth â chymryd pethau drwy rym.",
+      "steps": [
+        {
+          "id": "steps",
+          "c": "Mae rheoli ysfa’n dechrau’n fach.",
+          "q": "Rhowch y camau “gad e” hyn yn eu trefn.",
+          "items": [
+            "Danteithyn yn eich llaw ar gau: gwobrwyo o’ch llaw arall pan fydd yn cilio",
+            "Llaw agored: ei chau os yw’n symud i mewn, gwobrwyo pan fydd yn cilio",
+            "Danteithyn ar y llawr, dan eich troed",
+            "Danteithyn ar y llawr, heb ei orchuddio, gyda chi’n sefyll yn agos",
+            "Cerdded heibio danteithyn ar y llawr, ar y tennyn"
+          ],
+          "why": "Mae pob cam ychydig yn anoddach. Mae’r wobr bob amser yn dod oddi wrthych chi, byth o’r peth y gwnaeth ei adael.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fist",
+          "c": "Mae danteithyn yn eich dwrn ar gau. Mae’n trwyno, yn llyfu ac yn pawennu eich llaw.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Cadw’ch llaw yn llonydd ac aros. Yr eiliad y mae’n cilio, dweud “Ie!” a gwobrwyo o’ch llaw arall.",
+              "grade": "best",
+              "why": "Mae’n dysgu mai cilio, nid gwthio, sy’n ennill y danteithyn."
+            },
+            {
+              "text": "Symud eich llaw i ffwrdd, o’i gyrraedd, a cheisio eto.",
+              "grade": "ok",
+              "why": "Iawn, ond mae’n dysgu mwy pan fydd yn gweithio allan drosto’i hun bod cilio’n talu."
+            },
+            {
+              "text": "Taro ei drwyn yn ysgafn a dweud “Na”.",
+              "grade": "poor",
+              "why": "Gall hyd yn oed taro ysgafn ei wneud yn swil o ddwylo’n agos at ei wyneb.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sock",
+          "c": "Mae wedi cipio hosan ac yn rhedeg i ffwrdd gyda hi.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Cynnig cyfnewid: dangos danteithyn blasus neu degan, cymryd yr hosan pan fydd yn ei gollwng, yna rhoi’r danteithyn.",
+              "grade": "best",
+              "why": "Mae cyfnewid yn dysgu bod rhoi pethau’n ôl yn talu, felly does dim angen iddo redeg i ffwrdd na gwarchod y tro nesaf."
+            },
+            {
+              "text": "Cerdded i ffwrdd yn dawel, ei alw atoch chi rywle arall, yna cyfnewid.",
+              "grade": "ok",
+              "why": "Da: dim gêm erlid. Cofiwch fod â rhywbeth i’w gyfnewid yn barod pan ddaw."
+            },
+            {
+              "text": "Rhedeg ar ei ôl a thynnu’r hosan o’i geg.",
+              "grade": "poor",
+              "why": "Mae rhedeg ar ei ôl yn ei droi’n gêm, a gall cipio ei ddysgu i lyncu pethau’n gyflym neu i’w gwarchod."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "choc",
+          "c": "Mae wedi codi papur siocled gyda siocled arno o hyd.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Ei gyfnewid am rywbeth gwych yn syth. Os yw wedi bwyta unrhyw siocled, ffoniwch eich milfeddyg nawr.",
+              "grade": "best",
+              "why": "Mae siocled yn wenwynig i gŵn. Peidiwch ag aros am symptomau: bydd eich milfeddyg yn dweud beth i’w wneud."
+            },
+            {
+              "text": "Ei gymryd oddi arno, yna aros i weld a yw’n ymddangos yn sâl.",
+              "grade": "poor",
+              "why": "Mae aros yn gwastraffu amser. Os yw wedi bwyta peth, ffoniwch eich milfeddyg yn syth."
+            },
+            {
+              "text": "Gweiddi fel ei fod yn ei ollwng.",
+              "grade": "poor",
+              "why": "Gall gweiddi wneud iddo lowcio’r siocled, neu redeg i ffwrdd gydag e.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "guard",
+          "c": "Mae’n cnoi asgwrn. Wrth i chi gerdded heibio, mae’n rhewi, yn mynd yn stiff ac yn syllu arnoch chi.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Cerdded ymlaen a’i adael mewn heddwch. Yn nes ymlaen, ymarfer cyfnewid gyda phethau sy’n llai pwysig iddo, a chael help gan ymddygiadwr cymwys os yw’n dal i ddigwydd.",
+              "grade": "best",
+              "why": "Mae rhewi a syllu yn arwyddion rhybudd. Mae rhoi lle iddo’n cadw pawb yn ddiogel tra byddwch chi’n meithrin ymddiriedaeth."
+            },
+            {
+              "text": "Ei adael ar ei ben ei hun gyda’r asgwrn, a chadw plant draw tra ei fod yn cnoi.",
+              "grade": "ok",
+              "why": "Synhwyrol a diogel. Ychwanegwch ymarfer cyfnewid fel ei fod yn dysgu bod pobl yn agos at ei bethau yn newyddion da."
+            },
+            {
+              "text": "Cymryd yr asgwrn oddi arno i ddangos pwy yw’r bòs.",
+              "grade": "poor",
+              "why": "Mae cymryd pethau drwy rym yn ei ddysgu bod pobl wir yn cymryd ei bethau, sy’n gwneud gwarchod yn waeth.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pavement",
+          "c": "Ar daith, mae asgwrn cyw iâr ar y palmant o’ch blaen.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Dweud “Gad e” cyn gynted ag y byddwch chi’n ei weld, a’i wobrwyo am gerdded heibio.",
+              "grade": "best",
+              "why": "Mae gofyn yn gynnar, cyn bod ei drwyn ar yr asgwrn, yn ei gwneud hi’n hawdd iddo’i gael yn iawn."
+            },
+            {
+              "text": "Mynd o’i gwmpas mewn cylch llydan ar dennyn byr.",
+              "grade": "ok",
+              "why": "Rheolaeth dda. Os ydych chi’n ymarfer “gad e” hefyd, byddwch chi’n barod y tro nesaf."
+            },
+            {
+              "text": "Gadael iddo ddod yn agos, yna ei dynnu i ffwrdd ar yr eiliad olaf.",
+              "grade": "poor",
+              "why": "Erbyn hynny mae’n rhy anodd gwrthsefyll, a gall plwc sydyn wneud iddo gipio’n gynt."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handle",
+      "title": "Trafod gyda chaniatâd",
+      "blurb": "Arwyddion ie a na, a botwm dechrau ar gyfer archwiliadau milfeddyg.",
+      "intro": "Helpwch eich ci bach i fwynhau cael ei drafod drwy adael iddo ddweud ie neu na wrthych chi. Ymarfer da ar gyfer archwiliadau yn y milfeddyg.",
+      "end": "Oedwch yn aml, darllenwch ie a na, defnyddiwch fotwm dechrau, ewch mewn camau bach, a dywedwch wrth y milfeddyg beth sy’n helpu eich ci bach.",
+      "steps": [
+        {
+          "id": "lean",
+          "c": "Rydych chi’n mwytho ei frest, yna’n oedi. Mae’n pwyso i mewn ac yn gwthio’ch llaw â’i drwyn.",
+          "q": "Beth mae’n ei ddweud wrthych chi?",
+          "opts": [
+            {
+              "text": "“Ie, mwy os gwelwch yn dda”: ei fwytho ychydig yn hirach, yna oedi eto.",
+              "grade": "best",
+              "why": "Mae pwyso i mewn a gwthio â’r trwyn yn golygu ie. Mae oedi’n aml yn gadael iddo ddal i ddewis."
+            },
+            {
+              "text": "Stopio beth bynnag, i fod yn saff.",
+              "grade": "ok",
+              "why": "Caredig, a byth yn anghywir, ond roedd yn gofyn am fwy."
+            },
+            {
+              "text": "Dim llawer: dal i’w fwytho heb oedi.",
+              "grade": "poor",
+              "why": "Heb oedi does ganddo ddim ffordd o ddweud wrthych chi pan fydd wedi cael digon."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "away",
+          "c": "Rydych chi’n cyffwrdd â’i glust ac yn oedi. Mae’n symud i ffwrdd, yn llyfu ei weflau ac yn troi ei ben.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Stopio a gadael iddo fynd. Rhoi cynnig arall arni ddiwrnod arall, am lai o amser, gyda danteithyn.",
+              "grade": "best",
+              "why": "Mae symud i ffwrdd, llyfu’r gweflau a throi’r pen yn golygu “na, nid nawr”. Mae gwrando’n meithrin ymddiriedaeth."
+            },
+            {
+              "text": "Aros am funud, yna rhoi cynnig arall arni, yn fwy addfwyn.",
+              "grade": "ok",
+              "why": "Mae addfwyn yn dda, ond gall ceisio eto mor fuan deimlo fel cael ei wthio. Arhoswch yn hirach."
+            },
+            {
+              "text": "Ei ddal yn llonydd fel ei fod yn dysgu goddef hynny.",
+              "grade": "poor",
+              "why": "Mae dal ci bach pryderus yn llonydd yn ei ddysgu bod cael ei drafod yn codi ofn ac na all ddianc.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "start",
+          "c": "Mae “botwm dechrau” yn gadael i’ch ci bach ddweud pryd mae’n barod: mae’n gorffwys ei ên ar dywel, a dim ond tra bod ei ên i lawr rydych chi’n ei drafod.",
+          "q": "Rhowch y camau hyn ar gyfer archwilio pawen yn eu trefn.",
+          "assume": "Dechreuwch gydag eiliad neu ddwy o drafod ar gyfer pob danteithyn.",
+          "items": [
+            "Ei wobrwyo am orffwys ei ên ar dywel wedi’i blygu",
+            "Adeiladu gorffwys yr ên hyd at ychydig eiliadau",
+            "Gên i lawr: cyffwrdd â phawen am eiliad, yna danteithyn",
+            "Gên i lawr: dal y bawen ac edrych rhwng bysedd y traed, yna danteithyn",
+            "Gên i lawr: cyffwrdd â’r bawen gyda’r clipwyr ewinedd, heb glipio, yna danteithyn"
+          ],
+          "why": "Camau bach iawn, pob un yn hawdd. Eich ci bach sy’n rheoli: mae codi ei ên yn stopio popeth.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "stop",
+          "c": "Rydych chi’n edrych yn ei glust. Mae’n codi ei ên oddi ar y tywel.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Stopio ar unwaith ac aros. Pan fydd yn rhoi ei ên yn ôl i lawr, mynd yn eich blaen, yn fwy addfwyn neu am lai o amser.",
+              "grade": "best",
+              "why": "Codi’r ên yw ei fotwm stopio. Ei barchu bob tro sy’n gwneud iddo ymddiried yn y gêm."
+            },
+            {
+              "text": "Gorffen y glust honno’n gyflym, yna stopio.",
+              "grade": "ok",
+              "why": "Mae bod yn gyflym yn garedig, ond mae dal ati ar ôl “stop” yn ei ddysgu nad yw’r botwm yn gweithio."
+            },
+            {
+              "text": "Dal ei ben yn ôl i lawr ar y tywel.",
+              "grade": "poor",
+              "why": "Mae ei fotwm stopio’n peidio â gweithio, ac mae cael ei drafod yn troi’n rhywbeth i ddianc ohono."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "teeth",
+          "c": "Bydd y milfeddyg eisiau edrych ar ei ddannedd.",
+          "q": "Sut ydych chi’n ei baratoi?",
+          "opts": [
+            {
+              "text": "Codi ei wefl ar yr ochr am eiliad, rhoi danteithyn, ac adeiladu’n araf dros ddyddiau.",
+              "grade": "best",
+              "why": "Mae golwg fer, hawdd, wedi’i gwobrwyo yn ei gael i arfer â chael archwilio ei geg."
+            },
+            {
+              "text": "Gadael y dannedd i’r milfeddyg.",
+              "grade": "ok",
+              "why": "Gall y milfeddyg ymdopi, ond mae ymarfer gartref yn gwneud ymweliadau’n haws i bawb."
+            },
+            {
+              "text": "Agor ei geg yn llydan a’i dal ar agor fel ei fod yn dod i arfer.",
+              "grade": "poor",
+              "why": "Gormod ar unwaith. Efallai y bydd yn strancio, ac yn dysgu ofni dwylo’n agos at ei geg."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "vet",
+          "c": "Yn y milfeddyg mae’n bryderus: cynffon rhwng ei goesau, yn tynnu i ffwrdd o’r bwrdd.",
+          "q": "Beth ydych chi’n ei wneud?",
+          "opts": [
+            {
+              "text": "Dweud wrth y milfeddyg. Gofyn am seibiau, danteithion neu wneud yr archwiliad ar y llawr, a dweud beth sy’n helpu eich ci bach.",
+              "grade": "best",
+              "why": "Mae milfeddygon eisiau i ymweliadau fynd yn dda hefyd. Gall newidiadau bach wneud gwahaniaeth mawr i gi bach pryderus."
+            },
+            {
+              "text": "Aros yn dawel, siarad yn dyner a gadael i’r milfeddyg fwrw ymlaen yn gyflym.",
+              "grade": "ok",
+              "why": "Mae tawelwch yn helpu, ond gall gofyn am seibiau neu ddanteithion helpu mwy fyth."
+            },
+            {
+              "text": "Dweud y drefn wrtho am fod yn wirion.",
+              "grade": "poor",
+              "why": "Mae ofn arno, dydy e ddim yn bod yn wirion. Mae dweud y drefn yn ychwanegu at yr ofn.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spot",
+      "title": "Sylwi ar yr arwyddion",
+      "blurb": "Golygfeydd byr: wedi ymlacio, chwarae, straen neu ofn?",
+      "intro": "Golygfeydd byr. Ar bob adeg, dywedwch beth mae corff eich ci bach yn ei ddweud wrthych chi. Atebwch tra bod yr adeg ar y sgrin.",
+      "end": "Edrychwch ar y ci cyfan. Mae arwyddion straen, fel llyfu’r gweflau a dylyfu gên, yn aml yn dod yn gyntaf; mae ofn yn golygu ei fod eisiau dianc. Rhowch le iddo’n gynnar.",
+      "legend": [
+        {
+          "sign": "relaxed",
+          "text": "Corff llac, llygaid meddal, yn ffroeni neu’n gorffwys."
+        },
+        {
+          "sign": "play",
+          "text": "Sboncio a siglo, ymgrymu i chwarae, cymryd tro."
+        },
+        {
+          "sign": "stress",
+          "text": "Anesmwyth: llyfu’r gweflau, dylyfu gên, edrych i ffwrdd, gwyn y llygaid, mynd yn stiff."
+        },
+        {
+          "sign": "fear",
+          "text": "Eisiau dianc: cynffon rhwng ei goesau, cwrcwd, crynu, cuddio."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "park",
+          "title": "Yn y parc",
+          "frames": [
+            {
+              "c": "Yn ffroeni ar hyd y glaswellt, corff llac, cynffon yn siglo’n dyner.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Corff llac, cynffon dyner"
+            },
+            {
+              "c": "Mae ci bach arall yn cyrraedd. Mae eich un chi’n gostwng ei ben blaen, ei ben ôl yn yr awyr.",
+              "f": "happy",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Ymgrymu i chwarae"
+            },
+            {
+              "c": "Maen nhw’n cymryd tro i redeg ar ôl ei gilydd, yn sboncio ac yn siglo, gan stopio bob hyn a hyn.",
+              "f": "hyper",
+              "pose": "walk",
+              "sign": "play",
+              "s": "Sboncio, cymryd tro"
+            },
+            {
+              "c": "Mae ci mawr yn rhuthro draw. Mae eich ci bach yn rhewi ac yn mynd yn stiff.",
+              "f": "stiff",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Rhewi, mynd yn stiff"
+            },
+            {
+              "c": "Mae’n rhoi ei gynffon rhwng ei goesau, yn mynd yn ei gwrcwd ac yn ceisio cuddio y tu ôl i’ch coesau.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Cynffon rhwng ei goesau, cwrcwd, cuddio"
+            },
+            {
+              "c": "Mae’r ci mawr yn gadael. Mae eich ci bach yn ysgwyd ei hun ac yn mynd yn ôl i ffroeni.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Ysgwyd, yna ffroeni: yn setlo eto"
+            }
+          ],
+          "after": "Mae ymgrymu i chwarae a chymryd tro yn golygu chwarae. Mae rhewi’n rhybudd, ac mae cuddio gyda’r gynffon rhwng y coesau yn ofn. Camwch i mewn yn gynnar: ewch i ffwrdd gyda’ch ci bach a rhowch le iddo.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitor",
+          "title": "Ymwelydd",
+          "frames": [
+            {
+              "c": "Yn gorwedd ar ei wely, yn cnoi tegan.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Wedi setlo, yn cnoi"
+            },
+            {
+              "c": "Mae ymwelydd yn plygu drosto i fwytho ei ben. Mae’n llyfu ei weflau.",
+              "f": "lick",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Llyfu’r gweflau"
+            },
+            {
+              "c": "Mae’n troi ei ben i ffwrdd ac yn dylyfu gên.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Edrych i ffwrdd, dylyfu gên"
+            },
+            {
+              "c": "Mae’r ymwelydd yn dal ati. Mae’n cilio’n isel, clustiau’n fflat, cynffon rhwng ei goesau.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Cilio’n isel, cynffon rhwng ei goesau"
+            },
+            {
+              "c": "Mae’r ymwelydd yn eistedd ac yn ei anwybyddu. Ar ôl ychydig mae’n dod i ffroeni ei esgid, corff llac.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Dewis dod i ffroeni, corff llac"
+            },
+            {
+              "c": "Mae’n dod â thegan i’r ymwelydd ac yn sboncio o gwmpas.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Gwahodd chwarae"
+            }
+          ],
+          "after": "Llyfu’r gweflau a dylyfu gên oedd yr arwyddion cyntaf. Gofynnwch i ymwelwyr beidio â phlygu dros eich ci bach, a gadewch iddo ddod atyn nhw.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "bath",
+          "title": "Amser bath",
+          "frames": [
+            {
+              "c": "Yn cysgu ar ei wely.",
+              "f": "asleep",
+              "pose": "lie",
+              "sign": "relaxed",
+              "s": "Yn cysgu"
+            },
+            {
+              "c": "Rydych chi’n estyn y tywel. Mae’n edrych arno ac yn dylyfu gên.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Dylyfu gên pan nad yw wedi blino"
+            },
+            {
+              "c": "Rydych chi’n ei godi tuag at y bath. Gallwch chi weld gwyn ei lygaid.",
+              "f": "whale",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Gwyn y llygaid yn y golwg"
+            },
+            {
+              "c": "Mae’n crynu ac yn strancio i ddod allan.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Crynu, ceisio dianc"
+            },
+            {
+              "c": "Bath ar ben. Mae’n rasio o gwmpas yr ystafell, yna’n ymgrymu i chwarae o’ch blaen.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Rasio o gwmpas ac ymgrymu i chwarae"
+            },
+            {
+              "c": "Mae’n gorwedd yn swp ar ei wely, ei lygaid yn feddal.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Llygaid meddal, wedi gorwedd yn swp"
+            }
+          ],
+          "after": "Daeth dylyfu gên a gwyn y llygaid cyn y crynu. Y tro nesaf, ewch yn arafach: camau byr wedi’u gwobrwyo, a stopiwch pan fydd yn dweud na.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

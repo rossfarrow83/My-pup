@@ -1,0 +1,983 @@
+{
+  "type": "games2",
+  "version": 1,
+  "about": "Training games, second set (games2 flag, off by default): recall, loose lead (the next level), settle on a mat, leave it, handling with consent (choice and order steps: grade best, ok or poor; aversive marks a punishment-based option, which is always poor), and Spot the signals (timed scenes; each frame's sign is relaxed, play, stress or fear). assume is a number or rule of thumb with no source, shown as a game assumption. card and level: the lesson card that explains each step (adaptive learning). DRAFT: needs behaviourist review (docs/games2-review.md); the handling game and the chocolate step also need a vet.",
+  "items": [
+    {
+      "id": "recall",
+      "title": "Komm, wenn ich rufe",
+      "blurb": "Den Rückruf Schritt für Schritt aufbauen.",
+      "intro": "Bau den Rückruf Schritt für Schritt auf, damit Zurückkommen das Schönste ist, was dein Welpe kennt.",
+      "end": "Fang leicht an, belohne jedes Zurückkommen, ruf nie, wenn du nicht gewinnen kannst, und lass Zurückkommen nicht bedeuten, dass der Spaß vorbei ist.",
+      "steps": [
+        {
+          "id": "name",
+          "c": "Zu Hause. Dein Welpe ist einen Schritt entfernt und schaut dich an.",
+          "q": "Wie fängst du mit dem Rückruf an?",
+          "opts": [
+            {
+              "text": "Sag einmal fröhlich seinen Namen und gib ihm ein Leckerli, sobald er dich anschaut oder kommt.",
+              "grade": "best",
+              "why": "Fang dort an, wo er nichts falsch machen kann. Sein Name und dein Ruf sollten immer etwas Gutes bedeuten."
+            },
+            {
+              "text": "Warte, bis er von selbst herkommt, sag dann „Komm“ und belohne ihn.",
+              "grade": "ok",
+              "why": "So verbindet er das Wort mit dem Kommen. Das hilft, aber er soll auch kommen, wenn du rufst."
+            },
+            {
+              "text": "Ruf „Komm!“ aus dem Garten, während er mit den Kindern spielt.",
+              "grade": "poor",
+              "why": "Zu schwer für den Anfang. Kommt er nicht, lernt er: „Komm“ kann man überhören."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "build",
+          "c": "Mach es jedes Mal ein bisschen schwerer, aber erst, wenn der Schritt davor leicht ist.",
+          "q": "Bring diese Schritte für den Rückruf in die richtige Reihenfolge, den leichtesten zuerst.",
+          "assume": "Geh zum nächsten Schritt, wenn er etwa vier von fünf Malen sofort kommt.",
+          "items": [
+            "Sein Name, dann ein Leckerli, zu Hause, einen Schritt entfernt",
+            "Durch das Zimmer rufen, belohnen, dann darf er weitermachen, was er gerade tat",
+            "Im Garten rufen, wenn sonst nichts los ist",
+            "An der Schleppleine in einem ruhigen Park rufen",
+            "An der Schleppleine rufen, mit einem anderen Hund in der Ferne"
+          ],
+          "why": "Erst die Entfernung, dann die Ablenkung, eins nach dem anderen. Klappt es nicht, geh einen Schritt zurück.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cantwin",
+          "c": "Im Park, an der Schleppleine. Er starrt zwei spielende Hunde in der Nähe an, steif und nach vorn gelehnt.",
+          "q": "Rufst du ihn jetzt?",
+          "opts": [
+            {
+              "text": "Noch nicht. Geh weiter weg, bis er dich anschauen kann, dann ruf und belohne.",
+              "grade": "best",
+              "why": "Ruf nie, wenn du nicht gewinnen kannst. Vergrößere erst den Abstand, damit Zurückkommen möglich ist."
+            },
+            {
+              "text": "Geh ruhig hin, halt die Leine fest, führ ihn weg und belohne ihn, wenn er mitkommt.",
+              "grade": "ok",
+              "why": "Sicher, und dein Rückrufwort bleibt wirksam, aber den Rückruf übst du so nicht."
+            },
+            {
+              "text": "Ruf lauter und ruf so lange, bis er kommt.",
+              "grade": "poor",
+              "why": "Jeder Ruf, den er überhört, bringt ihm bei, dass das Wort hier nichts bedeutet."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "endfun",
+          "c": "Die Spielzeit im Park ist fast vorbei. Er hat großen Spaß.",
+          "q": "Wie bekommst du ihn wieder an die Leine?",
+          "opts": [
+            {
+              "text": "Ruf ihn beim Spielen ein paar Mal: belohnen, dann wieder laufen lassen. Beim letzten Mal leinst du ihn an und gibst etwas richtig Gutes.",
+              "grade": "best",
+              "why": "Wenn Zurückkommen immer nur „ab nach Hause“ heißt, lernt er, nicht zu kommen. Lass die meisten Rückrufe mit noch mehr Spaß enden."
+            },
+            {
+              "text": "Geh ruhig hin und leine ihn an, ohne zu rufen.",
+              "grade": "ok",
+              "why": "So bedeutet dein Rückrufwort nicht „Spaß vorbei“, auch wenn du es dabei nicht übst."
+            },
+            {
+              "text": "Ruf ihn einmal, leine ihn an und geh sofort, jedes Mal.",
+              "grade": "poor",
+              "why": "Wer ruft, um den Spaß zu beenden, bringt ihm bei: Zurückkommen ist eine schlechte Nachricht."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "c": "Du hast gerufen. Er hat eine Weile an einem Busch geschnüffelt und kam dann angerannt.",
+          "q": "Was tust du, wenn er bei dir ist?",
+          "opts": [
+            {
+              "text": "Belohne ihn herzlich und mach den nächsten Ruf leichter.",
+              "grade": "best",
+              "why": "Belohne das Zurückkommen immer, auch wenn es langsam war. Dann sorg dafür, dass es nächstes Mal schneller klappt."
+            },
+            {
+              "text": "Sag leise „fein“ und streichle ihn, wenn er das mag.",
+              "grade": "ok",
+              "why": "Lieb gemeint, aber für die meisten Welpen ist ein Leckerli oder ein Spiel eine größere Belohnung als Lob."
+            },
+            {
+              "text": "Schimpf mit ihm, weil es so lange gedauert hat.",
+              "grade": "poor",
+              "why": "Er lernt, dass er für das Zurückkommen Ärger bekommt, und bleibt nächstes Mal länger weg.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "safe",
+          "c": "Ein Feld neben einer Straße, hinten stehen Schafe. Sein Rückruf wird besser, ist aber noch nicht zuverlässig.",
+          "q": "Wo lässt du ihn zum Üben von der Leine?",
+          "opts": [
+            {
+              "text": "Nicht hier: Lass ihn an der Leine oder Schleppleine. Ohne Leine übst du nur in einem sicheren, eingezäunten Bereich.",
+              "grade": "best",
+              "why": "Bei Straßen und Nutztieren bleibt er an der Leine, bis sein Rückruf zuverlässig ist. Ein Hund, der Nutztiere jagt, kann eine Straftat bedeuten."
+            },
+            {
+              "text": "Auf einer eingezäunten Wiese ohne Tiere, deren Zaun du auf Lücken geprüft hast.",
+              "grade": "ok",
+              "why": "Ein guter Ort zum Üben, sobald der Rückruf an der Schleppleine klappt."
+            },
+            {
+              "text": "Bei den Schafen, damit er lernt, von ihnen wegzukommen.",
+              "grade": "poor",
+              "why": "Eine viel zu große Prüfung und gefährlich für den Welpen und die Schafe."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lead",
+      "title": "Lockere Leine: die nächste Stufe",
+      "blurb": "Längere Spaziergänge, mehr Trubel.",
+      "intro": "Ein längerer Spaziergang mit mehr Trubel. Halte die Leine locker und mach den Platz an deiner Seite zum besten Ort.",
+      "end": "Bleib stehen, wenn die Leine sich spannt, dreh bei Ärger ab, belohne an deiner Seite, plane Schnüffelpausen und geh an ruhigere Orte, wenn alles zu viel wird.",
+      "steps": [
+        {
+          "id": "tight",
+          "c": "Eine ruhige Straße. Er entdeckt einen Laternenpfahl und zieht. Die Leine spannt sich.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Bleib stehen. Wenn die Leine locker wird, geh weiter.",
+              "grade": "best",
+              "why": "Ziehen bringt ihn nirgendwohin, und eine lockere Leine bringt ihn wieder voran."
+            },
+            {
+              "text": "Ruf seinen Namen und belohne ihn, wenn er an deine Seite zurückkommt.",
+              "grade": "ok",
+              "why": "Das klappt auch, solange die Belohnung an deiner Seite kommt und nicht vorn."
+            },
+            {
+              "text": "Ruck kurz und scharf an der Leine, um ihn zu korrigieren.",
+              "grade": "poor",
+              "why": "Ein Leinenruck kann seinem Hals wehtun und macht Spaziergänge zu etwas, vor dem er sich sorgt. Wo er laufen soll, lernt er so nicht.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "where",
+          "c": "Er läuft ein paar Schritte schön neben dir.",
+          "q": "Wo gibst du das Leckerli?",
+          "opts": [
+            {
+              "text": "Direkt an deinem Bein, wo er laufen soll.",
+              "grade": "best",
+              "why": "Belohnungen an deiner Seite machen deine Seite zum besten Platz."
+            },
+            {
+              "text": "Aus der Hand, die du ihm die ganze Zeit vor die Nase hältst.",
+              "grade": "ok",
+              "why": "Locken hilft bei den ersten Schritten, aber bau es schnell ab, sonst läuft er nur schön, wenn Futter zu sehen ist."
+            },
+            {
+              "text": "Wirf es nach vorn, damit er losläuft, um es zu holen.",
+              "grade": "poor",
+              "why": "So belohnst du das Vorauslaufen, und dort fängt das Ziehen an."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sniff",
+          "c": "Eine Hecke voller Gerüche. Er will immer wieder hin.",
+          "q": "Wie gehst du mit dem Schnüffeln um?",
+          "opts": [
+            {
+              "text": "Gib ein Signal wie „Schnüffel“ und lass ihn an lockerer Leine schnüffeln, dann geht es weiter.",
+              "grade": "best",
+              "why": "Schnüffeln ist für einen Hund ein großer Teil des Spaziergangs. Als Belohnung muss er nicht mehr dafür ziehen."
+            },
+            {
+              "text": "Geh erst mal weiter und lass ihn im Park schnüffeln.",
+              "grade": "ok",
+              "why": "In Ordnung, aber Schnüffeln unterwegs tut ihm auch gut. Plane ein paar Pausen ein."
+            },
+            {
+              "text": "Lass dich zu jedem Geruch ziehen, den er will.",
+              "grade": "poor",
+              "why": "Ziehen bringt ihn zum Geruch, also lernt er: Ziehen lohnt sich."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "c": "Auf der anderen Straßenseite taucht ein Hund auf. Dein Welpe starrt hin und fängt an zu ziehen.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Dreh um, geh ruhig in die andere Richtung und belohne ihn, wenn er an lockerer Leine folgt.",
+              "grade": "best",
+              "why": "Ein Richtungswechsel schafft Abstand und gibt ihm etwas Leichtes, das er richtig machen kann."
+            },
+            {
+              "text": "Bleib stehen und warte, bis er zu dir zurückschaut.",
+              "grade": "ok",
+              "why": "Das kann klappen, wenn der andere Hund weit weg ist. Aus der Nähe ist es vielleicht zu viel zum Nachdenken, dann ist Umdrehen leichter."
+            },
+            {
+              "text": "Reiß ihn kräftig zurück und ruf „Nein!“.",
+              "grade": "poor",
+              "why": "Er verbindet andere Hunde vielleicht mit Schmerz oder Geschrei und fängt an, sich vor ihnen zu sorgen.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "squirrel",
+          "c": "Ein Eichhörnchen läuft über den Weg. Er springt bis ans Ende der Leine.",
+          "q": "Und jetzt?",
+          "opts": [
+            {
+              "text": "Halte Hände und Füße ruhig. Wenn er sich zu dir umdreht, belohne ihn und geh weiter.",
+              "grade": "best",
+              "why": "Kein Rucken und kein Mitgehen. Belohne den Moment, in dem er sich für dich entscheidet, und hilf ihm, indem ihr weitergeht."
+            },
+            {
+              "text": "Halt still und warte, bis das Eichhörnchen weg ist.",
+              "grade": "ok",
+              "why": "Sicher, aber du verpasst den Moment, in dem du sein Umdrehen belohnen kannst."
+            },
+            {
+              "text": "Nimm ein Würgehalsband oder ein Stachelhalsband, damit er nicht mehr springt.",
+              "grade": "poor",
+              "why": "Sie wirken durch Schmerz oder Unbehagen. Training mit Belohnung funktioniert ohne sie.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busy",
+          "c": "Eine belebte Einkaufsstraße. Überall Menschen, Lärm und Essensgerüche. Er nimmt kein Leckerli und schaut sich ständig um.",
+          "q": "Was tust du?",
+          "assume": "Ein Welpe, der ein sonst geliebtes Leckerli nicht nimmt, ist oft zu gestresst oder aufgeregt, um zu lernen.",
+          "opts": [
+            {
+              "text": "Geh an einen ruhigeren Ort und übe dort. Steigere dich langsam zu belebten Orten.",
+              "grade": "best",
+              "why": "Wenn er kein Futter nimmt, ist er oft zu besorgt oder aufgeregt, um zu lernen. Mach es leichter."
+            },
+            {
+              "text": "Halt den Spaziergang kurz und geh nach Hause.",
+              "grade": "ok",
+              "why": "Freundlich zum Welpen. Plane das Üben nächstes Mal an einem leichteren Ort."
+            },
+            {
+              "text": "Geh weiter. Er muss sich daran gewöhnen.",
+              "grade": "poor",
+              "why": "Wer weitermacht, wenn er überfordert ist, macht ihn eher ängstlicher, nicht weniger."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "settle",
+      "title": "Ruhe auf der Decke",
+      "blurb": "Ruhe belohnen, Schritt für Schritt.",
+      "intro": "Bring deinem Welpen bei, dass ruhiges Liegen auf seiner Decke ein guter Ort ist.",
+      "end": "Fang an, wenn er schon etwas müde ist, belohne Ruhe leise, verlängere die Zeit langsam und lös ihn auf, bevor er aufgibt.",
+      "steps": [
+        {
+          "id": "when",
+          "c": "Du hast eine Decke und ein paar kleine Leckerli.",
+          "q": "Wann ist die beste Zeit für die erste Übung?",
+          "opts": [
+            {
+              "text": "Nach einem Spaziergang oder Spiel, wenn er schon etwas müde ist.",
+              "grade": "best",
+              "why": "Ruhe lässt sich leichter belohnen, wenn dein Welpe schon auf dem Weg dorthin ist."
+            },
+            {
+              "text": "Irgendein ruhiger Moment am Abend.",
+              "grade": "ok",
+              "why": "In Ordnung. Halt es sehr kurz, wenn er noch voller Energie ist."
+            },
+            {
+              "text": "Wenn Besuch kommt und er sehr aufgeregt ist.",
+              "grade": "poor",
+              "why": "Viel zu schwer für den Anfang. Übe, wenn es leicht ist, und nutze es dann in trubeligen Momenten."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "paw",
+          "c": "Er schnüffelt an der Decke und stellt eine Pfote darauf.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Sag „Yes!“ und leg ein Leckerli auf die Decke.",
+              "grade": "best",
+              "why": "Leckerli auf der Decke machen die Decke selbst attraktiv."
+            },
+            {
+              "text": "Warte, bis alle vier Pfoten darauf sind, dann belohne.",
+              "grade": "ok",
+              "why": "Das klappt, aber wenn du den ersten kleinen Schritt belohnst, bleibt er dran."
+            },
+            {
+              "text": "Drück ihn auf der Decke ins Liegen.",
+              "grade": "poor",
+              "why": "Zwang macht die Decke unangenehm und bringt ihm nichts bei, was er selbst wählen kann.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "calm",
+          "c": "Er legt sich auf die Decke und seufzt tief.",
+          "q": "Wie belohnst du das?",
+          "opts": [
+            {
+              "text": "Leg ruhig ein Leckerli zwischen seine Pfoten, ohne Aufhebens.",
+              "grade": "best",
+              "why": "Leise Belohnungen halten ihn ruhig. Du belohnst das Entspannen, nicht nur das Liegen."
+            },
+            {
+              "text": "Sag leise „fein“ und lass ihn in Ruhe.",
+              "grade": "ok",
+              "why": "Sanft, aber ab und zu ein kleines Leckerli zeigt ihm deutlicher, dass es genau das ist, was du willst."
+            },
+            {
+              "text": "Lob ihn mit aufgeregter Stimme und knuddel ihn ausgiebig.",
+              "grade": "poor",
+              "why": "Aufgeregtes Lob bringt ihn wieder auf die Beine."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "longer",
+          "c": "Jetzt baust du auf, wie lange er ruhig liegen bleibt.",
+          "q": "Bring diese Schritte in die richtige Reihenfolge.",
+          "assume": "Verlängere die Abstände zwischen den Leckerli um ein paar Sekunden, und nur, solange er entspannt bleibt.",
+          "items": [
+            "Ein Leckerli, sobald er sich hinlegt",
+            "Alle paar Sekunden ein Leckerli, solange er liegen bleibt",
+            "Größere Abstände zwischen den Leckerli, je mehr er sich entspannt",
+            "Du sitzt mit einem Buch in der Nähe, ab und zu ein Leckerli",
+            "Jemand geht vorbei, während er ruhig liegen bleibt"
+          ],
+          "why": "Erst die Zeit, dann die Ablenkung. Steht er auf, war der Schritt zu groß: Mach den nächsten leichter.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "release",
+          "c": "Er liegt seit einer Minute ruhig. Jetzt hebt er den Kopf und schaut sich um.",
+          "q": "Was tust du?",
+          "assume": "Für die erste Übung reichen ein bis zwei Minuten Ruhe.",
+          "opts": [
+            {
+              "text": "Sag jetzt dein Auflösewort, solange er noch ruhig ist, und beende die Übung.",
+              "grade": "best",
+              "why": "Hör mit einem Erfolg auf. Wenn du ihn auflöst, bevor er aufgibt, lernt er: Ruhe endet gut."
+            },
+            {
+              "text": "Leg noch ein Leckerli auf die Decke und schau, ob er wieder zur Ruhe kommt.",
+              "grade": "ok",
+              "why": "Das klappt manchmal, aber vielleicht hat er genug. Kurze Übungen bauen Ruhe schneller auf."
+            },
+            {
+              "text": "Warte, bis er von selbst aufsteht, und schick ihn dann zurück auf die Decke.",
+              "grade": "poor",
+              "why": "Er lernt, dass Übungen mit Aufstehen enden, und die Decke wird zur Pflicht."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitors",
+          "c": "Die Decke ist gut geübt. Freunde kommen zu Besuch.",
+          "q": "Wie nutzt du die Decke?",
+          "opts": [
+            {
+              "text": "Leg die Decke mit einem Kauartikel an einen ruhigen Platz und belohne leise Ruhe, während deine Freunde ankommen.",
+              "grade": "best",
+              "why": "Ein vertrauter ruhiger Platz und etwas zum Kauen helfen ihm, und du kannst Ruhe belohnen, sobald sie da ist."
+            },
+            {
+              "text": "Bring ihn mit einem Kauartikel in ein anderes Zimmer, bis es ruhiger ist.",
+              "grade": "ok",
+              "why": "Gutes Management für einen trubeligen Moment. Übe die Decke mit Besuch an einem anderen Tag."
+            },
+            {
+              "text": "Lass ihn auf der Decke bleiben und schimpf jedes Mal, wenn er aufsteht.",
+              "grade": "poor",
+              "why": "Schimpfen macht die Decke zu einem Ort voller Sorge und Besuch noch stressiger.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leave",
+      "title": "Lass es",
+      "blurb": "Impulskontrolle, und tauschen statt wegreißen.",
+      "intro": "Bring deinem Welpen bei, dass Liegenlassen sich mehr lohnt als Schnappen, und übe das Tauschen für den Fall, dass er schon etwas im Maul hat.",
+      "end": "Bring „Lass es“ in kleinen Schritten bei, tausch statt wegzureißen, ruf bei allem Giftigen die Tierarztpraxis an und nimm ihm nie etwas mit Gewalt weg.",
+      "steps": [
+        {
+          "id": "steps",
+          "c": "Impulskontrolle fängt klein an.",
+          "q": "Bring diese Schritte für „Lass es“ in die richtige Reihenfolge.",
+          "items": [
+            "Ein Leckerli in der geschlossenen Hand: belohne aus der anderen Hand, wenn er zurückweicht",
+            "Eine offene Hand: schließ sie, wenn er näher kommt, belohne, wenn er zurückweicht",
+            "Ein Leckerli auf dem Boden, mit deinem Fuß abgedeckt",
+            "Ein Leckerli offen auf dem Boden, du stehst nah dabei",
+            "An der Leine an einem Leckerli auf dem Boden vorbeigehen"
+          ],
+          "why": "Jeder Schritt ist ein bisschen schwerer. Die Belohnung kommt immer von dir, nie von dem, was er liegen gelassen hat.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fist",
+          "c": "Ein Leckerli liegt in deiner geschlossenen Faust. Er stupst, leckt und kratzt an deiner Hand.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Halt die Hand still und warte. Sobald er zurückweicht, sag „Yes!“ und belohne aus der anderen Hand.",
+              "grade": "best",
+              "why": "Er lernt: Zurückweichen, nicht Drängeln, bringt das Leckerli."
+            },
+            {
+              "text": "Zieh die Hand weg, außer Reichweite, und versuch es noch mal.",
+              "grade": "ok",
+              "why": "In Ordnung, aber er lernt mehr, wenn er selbst herausfindet, dass Zurückweichen sich lohnt."
+            },
+            {
+              "text": "Tipp ihm auf die Nase und sag „Nein“.",
+              "grade": "poor",
+              "why": "Schon ein leichter Klaps kann ihn scheu vor Händen nah am Gesicht machen.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sock",
+          "c": "Er hat sich eine Socke geschnappt und rennt damit weg.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Biete einen Tausch an: Zeig ein leckeres Leckerli oder ein Spielzeug, nimm die Socke, wenn er sie loslässt, und gib dann das Leckerli.",
+              "grade": "best",
+              "why": "Tauschen lehrt ihn, dass Hergeben sich lohnt, also muss er nächstes Mal nicht weglaufen oder verteidigen."
+            },
+            {
+              "text": "Geh ruhig weg, ruf ihn woanders zu dir und tausch dann.",
+              "grade": "ok",
+              "why": "Gut: kein Fangspiel. Halte einen Tausch bereit, wenn er kommt."
+            },
+            {
+              "text": "Lauf ihm nach und zieh ihm die Socke aus dem Maul.",
+              "grade": "poor",
+              "why": "Hinterherlaufen macht ein Spiel daraus, und Wegreißen kann ihn lehren, Dinge schnell zu schlucken oder zu verteidigen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "choc",
+          "c": "Er hat ein Schokoladenpapier aufgehoben, an dem noch Schokolade klebt.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Tausch es sofort gegen etwas richtig Gutes. Hat er Schokolade gefressen, ruf jetzt die Tierarztpraxis an.",
+              "grade": "best",
+              "why": "Schokolade ist giftig für Hunde. Warte nicht auf Symptome: Die Tierarztpraxis sagt dir, was zu tun ist."
+            },
+            {
+              "text": "Nimm es ihm weg und warte ab, ob es ihm schlecht geht.",
+              "grade": "poor",
+              "why": "Warten kostet Zeit. Hat er etwas gefressen, ruf sofort die Tierarztpraxis an."
+            },
+            {
+              "text": "Schrei, damit er es fallen lässt.",
+              "grade": "poor",
+              "why": "Ein Schrei kann dazu führen, dass er die Schokolade hinunterschlingt oder damit wegrennt.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "guard",
+          "c": "Er kaut an einem Knochen. Als du vorbeigehst, erstarrt er, wird steif und starrt dich an.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Geh weiter und lass ihn in Ruhe. Übe später das Tauschen mit Dingen, die ihm weniger wichtig sind, und hol dir Hilfe bei einer qualifizierten Fachperson für Tierverhalten, wenn es öfter passiert.",
+              "grade": "best",
+              "why": "Erstarren und Starren sind Warnsignale. Abstand hält alle sicher, während du Vertrauen aufbaust."
+            },
+            {
+              "text": "Lass ihn mit dem Knochen allein und halte Kinder fern, solange er kaut.",
+              "grade": "ok",
+              "why": "Vernünftig und sicher. Übe zusätzlich das Tauschen, damit er lernt: Menschen nahe an seinen Sachen sind eine gute Nachricht."
+            },
+            {
+              "text": "Nimm ihm den Knochen weg, um ihm zu zeigen, wer der Chef ist.",
+              "grade": "poor",
+              "why": "Wer ihm Dinge mit Gewalt wegnimmt, bringt ihm bei, dass Menschen ihm tatsächlich Sachen wegnehmen. Das macht das Verteidigen schlimmer.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pavement",
+          "c": "Auf dem Spaziergang liegt vorn ein Hähnchenknochen auf dem Gehweg.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Sag „Lass es“, sobald du ihn siehst, und belohne ihn fürs Vorbeigehen.",
+              "grade": "best",
+              "why": "Früh fragen, bevor seine Nase am Knochen ist, macht es ihm leicht, es richtig zu machen."
+            },
+            {
+              "text": "Mach an kurzer Leine einen großen Bogen darum.",
+              "grade": "ok",
+              "why": "Gutes Management. Wenn du zusätzlich „Lass es“ übst, bist du nächstes Mal vorbereitet."
+            },
+            {
+              "text": "Lass ihn nah herankommen und zieh ihn im letzten Moment weg.",
+              "grade": "poor",
+              "why": "Dann ist es zu schwer zu widerstehen, und ein plötzlicher Ruck kann ihn schneller zuschnappen lassen."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handle",
+      "title": "Anfassen mit Einverständnis",
+      "blurb": "Ja- und Nein-Signale und ein Startknopf für die Untersuchung.",
+      "intro": "Hilf deinem Welpen, gern angefasst zu werden, indem du ihn Ja oder Nein sagen lässt. Gute Übung für die Untersuchung in der Tierarztpraxis.",
+      "end": "Mach oft Pausen, lies Ja und Nein, nutze einen Startknopf, geh in kleinen Schritten vor und sag der Tierarztpraxis, was deinem Welpen hilft.",
+      "steps": [
+        {
+          "id": "lean",
+          "c": "Du streichelst seine Brust und machst eine Pause. Er lehnt sich an und stupst deine Hand an.",
+          "q": "Was sagt er dir?",
+          "opts": [
+            {
+              "text": "„Ja, bitte mehr“: Streichle noch ein bisschen und mach dann wieder eine Pause.",
+              "grade": "best",
+              "why": "Anlehnen und Anstupsen sind ein Ja. Häufige Pausen lassen ihn weiter wählen."
+            },
+            {
+              "text": "Hör trotzdem auf, sicher ist sicher.",
+              "grade": "ok",
+              "why": "Lieb, und nie falsch, aber er hat um mehr gebeten."
+            },
+            {
+              "text": "Nicht viel: Streichle ohne Pause weiter.",
+              "grade": "poor",
+              "why": "Ohne Pausen kann er dir nicht sagen, wann er genug hat."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "away",
+          "c": "Du berührst sein Ohr und machst eine Pause. Er geht weg, leckt sich die Lippen und dreht den Kopf weg.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Hör auf und lass ihn gehen. Versuch es an einem anderen Tag noch einmal, kürzer und mit einem Leckerli.",
+              "grade": "best",
+              "why": "Weggehen, Lippenlecken und Kopfwegdrehen heißen „Nein, jetzt nicht“. Zuhören schafft Vertrauen."
+            },
+            {
+              "text": "Warte eine Minute und versuch es dann noch einmal, sanfter.",
+              "grade": "ok",
+              "why": "Sanfter ist gut, aber ein neuer Versuch so bald kann sich wie Drängen anfühlen. Warte länger."
+            },
+            {
+              "text": "Halt ihn fest, damit er lernt, es auszuhalten.",
+              "grade": "poor",
+              "why": "Wer einen besorgten Welpen festhält, bringt ihm bei, dass Anfassen beängstigend ist und er nicht wegkann.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "start",
+          "c": "Ein „Startknopf“ lässt deinen Welpen sagen, wann er bereit ist: Er legt sein Kinn auf ein Handtuch, und du fasst ihn nur an, solange das Kinn unten bleibt.",
+          "q": "Bring diese Schritte für einen Pfoten-Check in die richtige Reihenfolge.",
+          "assume": "Fang mit ein bis zwei Sekunden Anfassen pro Leckerli an.",
+          "items": [
+            "Belohne ihn, wenn er sein Kinn auf ein gefaltetes Handtuch legt",
+            "Bau das Kinnauflegen auf ein paar Sekunden aus",
+            "Kinn unten: eine Pfote eine Sekunde lang berühren, dann ein Leckerli",
+            "Kinn unten: die Pfote halten und zwischen die Zehen schauen, dann ein Leckerli",
+            "Kinn unten: die Pfote mit der Krallenzange berühren, ohne zu schneiden, dann ein Leckerli"
+          ],
+          "why": "Winzige Schritte, jeder leicht. Dein Welpe bestimmt: Hebt er das Kinn, hört alles auf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "stop",
+          "c": "Du schaust in sein Ohr. Er hebt das Kinn vom Handtuch.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Hör sofort auf und warte. Legt er das Kinn wieder ab, mach weiter, sanfter oder kürzer.",
+              "grade": "best",
+              "why": "Das Kinnheben ist sein Stoppknopf. Ihn jedes Mal zu respektieren, schafft Vertrauen in das Spiel."
+            },
+            {
+              "text": "Mach das Ohr schnell fertig und hör dann auf.",
+              "grade": "ok",
+              "why": "Schnell ist lieb gemeint, aber wenn du nach einem „Stopp“ weitermachst, lernt er, dass der Knopf nicht funktioniert."
+            },
+            {
+              "text": "Drück seinen Kopf zurück aufs Handtuch.",
+              "grade": "poor",
+              "why": "Sein Stoppknopf funktioniert nicht mehr, und Anfassen wird zu etwas, dem er entkommen will."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "teeth",
+          "c": "Die Tierarztpraxis wird sich seine Zähne ansehen wollen.",
+          "q": "Wie bereitest du ihn vor?",
+          "opts": [
+            {
+              "text": "Heb eine Sekunde lang seitlich die Lefze an, gib ein Leckerli und steigere es über Tage langsam.",
+              "grade": "best",
+              "why": "Kurze, leichte, belohnte Blicke gewöhnen ihn daran, dass sein Maul untersucht wird."
+            },
+            {
+              "text": "Überlass die Zähne der Tierarztpraxis.",
+              "grade": "ok",
+              "why": "Die Praxis schafft das, aber Übung zu Hause macht Besuche für alle leichter."
+            },
+            {
+              "text": "Öffne sein Maul weit und halt es offen, damit er sich daran gewöhnt.",
+              "grade": "poor",
+              "why": "Zu viel auf einmal. Er wehrt sich vielleicht und lernt, Hände am Maul zu fürchten."
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "vet",
+          "c": "In der Tierarztpraxis ist er besorgt: Rute eingezogen, er zieht vom Tisch weg.",
+          "q": "Was tust du?",
+          "opts": [
+            {
+              "text": "Sag es dem Praxisteam. Frag nach Pausen, Leckerli oder der Untersuchung auf dem Boden, und sag, was deinem Welpen hilft.",
+              "grade": "best",
+              "why": "Auch die Praxis möchte, dass Besuche gut laufen. Kleine Änderungen können für einen besorgten Welpen viel ausmachen."
+            },
+            {
+              "text": "Bleib ruhig, sprich leise und lass die Praxis schnell machen.",
+              "grade": "ok",
+              "why": "Ruhe hilft, aber nach Pausen oder Leckerli zu fragen, kann noch mehr helfen."
+            },
+            {
+              "text": "Schimpf mit ihm, weil er sich so anstellt.",
+              "grade": "poor",
+              "why": "Er hat Angst, er stellt sich nicht an. Schimpfen verstärkt die Angst.",
+              "aversive": true
+            }
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spot",
+      "title": "Signale erkennen",
+      "blurb": "Kurze Szenen: entspannt, Spiel, Stress oder Angst?",
+      "intro": "Kurze Szenen. Sag in jedem Moment, was dir der Körper deines Welpen sagt. Antworte, solange der Moment zu sehen ist.",
+      "end": "Schau dir den ganzen Hund an. Stresssignale wie Lippenlecken und Gähnen kommen oft zuerst; Angst heißt, er will weg. Gib ihm früh Abstand.",
+      "legend": [
+        {
+          "sign": "relaxed",
+          "text": "Lockerer Körper, weicher Blick, schnüffelt oder ruht."
+        },
+        {
+          "sign": "play",
+          "text": "Hüpfend und wackelig, Spielverbeugung, abwechselnd."
+        },
+        {
+          "sign": "stress",
+          "text": "Unwohl: Lippenlecken, Gähnen, Wegschauen, das Weiße im Auge, wird steif."
+        },
+        {
+          "sign": "fear",
+          "text": "Will weg: Rute eingezogen, duckt sich, zittert, versteckt sich."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "park",
+          "title": "Im Park",
+          "frames": [
+            {
+              "c": "Schnüffelt im Gras, lockerer Körper, die Rute schwingt sanft.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Lockerer Körper, sanfte Rute"
+            },
+            {
+              "c": "Ein anderer Welpe kommt. Deiner senkt die Vorderbeine ab, den Po in der Luft.",
+              "f": "happy",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Spielverbeugung"
+            },
+            {
+              "c": "Sie jagen sich abwechselnd, hüpfend und wackelig, mit kleinen Pausen.",
+              "f": "hyper",
+              "pose": "walk",
+              "sign": "play",
+              "s": "Hüpfend, abwechselnd"
+            },
+            {
+              "c": "Ein großer Hund stürmt heran. Dein Welpe erstarrt und wird steif.",
+              "f": "stiff",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Erstarren, steif werden"
+            },
+            {
+              "c": "Er zieht die Rute ein, duckt sich und versucht, sich hinter deinen Beinen zu verstecken.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Rute eingezogen, geduckt, versteckt sich"
+            },
+            {
+              "c": "Der große Hund geht. Dein Welpe schüttelt sich und schnüffelt wieder.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Schütteln, dann Schnüffeln: kommt wieder zur Ruhe"
+            }
+          ],
+          "after": "Spielverbeugungen und Abwechseln bedeuten Spiel. Erstarren ist eine Warnung, Einziehen und Verstecken ist Angst. Greif früh ein: Geh mit deinem Welpen weg und gib ihm Abstand.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitor",
+          "title": "Besuch",
+          "frames": [
+            {
+              "c": "Liegt auf seinem Bett und kaut ein Spielzeug.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Ruhig, kaut"
+            },
+            {
+              "c": "Ein Gast beugt sich über ihn, um ihm den Kopf zu streicheln. Er leckt sich die Lippen.",
+              "f": "lick",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Lippenlecken"
+            },
+            {
+              "c": "Er dreht den Kopf weg und gähnt.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Wegschauen, Gähnen"
+            },
+            {
+              "c": "Der Gast macht weiter. Er weicht geduckt zurück, Ohren angelegt, Rute eingezogen.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Weicht geduckt zurück, Rute eingezogen"
+            },
+            {
+              "c": "Der Gast setzt sich und beachtet ihn nicht. Nach einer Weile kommt er und schnüffelt am Schuh, lockerer Körper.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Kommt von selbst schnüffeln, lockerer Körper"
+            },
+            {
+              "c": "Er bringt dem Gast ein Spielzeug und hüpft herum.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Lädt zum Spielen ein"
+            }
+          ],
+          "after": "Lippenlecken und Gähnen waren die ersten Zeichen. Bitte Gäste, sich nicht über deinen Welpen zu beugen, und lass ihn zu ihnen kommen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "bath",
+          "title": "Badezeit",
+          "frames": [
+            {
+              "c": "Döst auf seinem Bett.",
+              "f": "asleep",
+              "pose": "lie",
+              "sign": "relaxed",
+              "s": "Schläft"
+            },
+            {
+              "c": "Du holst das Handtuch. Er schaut es an und gähnt.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Gähnen, obwohl er nicht müde ist"
+            },
+            {
+              "c": "Du hebst ihn Richtung Badewanne. Man sieht das Weiße in seinen Augen.",
+              "f": "whale",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Das Weiße im Auge ist zu sehen"
+            },
+            {
+              "c": "Er zittert und strampelt, um herauszukommen.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Zittern, will weg"
+            },
+            {
+              "c": "Das Baden ist vorbei. Er flitzt durchs Zimmer und macht dann eine Spielverbeugung vor dir.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Herumflitzen und Spielverbeugung"
+            },
+            {
+              "c": "Er lässt sich auf sein Bett plumpsen, mit weichem Blick.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Weicher Blick, hingeplumpst"
+            }
+          ],
+          "after": "Das Gähnen und das Weiße im Auge kamen vor dem Zittern. Geh nächstes Mal langsamer vor: kurze, belohnte Schritte, und hör auf, wenn er Nein sagt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

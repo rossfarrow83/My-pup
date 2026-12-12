@@ -1,0 +1,1151 @@
+{
+  "type": "games2",
+  "version": 1,
+  "about": "Training games, second set (games2 flag, off by default): recall, loose lead (the next level), settle on a mat, leave it, handling with consent (choice and order steps: grade best, ok or poor; aversive marks a punishment-based option, which is always poor), and Spot the signals (timed scenes; each frame's sign is relaxed, play, stress or fear). assume is a number or rule of thumb with no source, shown as a game assumption. card and level: the lesson card that explains each step (adaptive learning). DRAFT: needs behaviourist review (docs/games2-review.md); the handling game and the chocolate step also need a vet.",
+  "items": [
+    {
+      "id": "recall",
+      "skill": "play",
+      "title": "Come when called",
+      "blurb": "Build a recall step by step.",
+      "intro": "Build a recall step by step, so that coming back to you is the best thing your puppy knows.",
+      "end": "Start easy, reward every return, never call when you cannot win, and do not let coming back mean the fun ends.",
+      "steps": [
+        {
+          "id": "name",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "At home. Your puppy is a step away, looking at you.",
+          "q": "How do you start teaching a recall?",
+          "opts": [
+            {
+              "text": "Say its name once in a happy voice, and give a treat the moment it looks at you or comes.",
+              "grade": "best",
+              "why": "Start where it cannot get it wrong. Its name and your call should always mean something good."
+            },
+            {
+              "text": "Wait until it wanders over by itself, then say “Come” and reward it.",
+              "grade": "ok",
+              "why": "That pairs the word with coming, which helps, but you also want it to come when you ask."
+            },
+            {
+              "text": "Call “Come!” from the garden while it is busy playing with the children.",
+              "grade": "poor",
+              "why": "Too hard for a first go. If it does not come, it learns that “Come” can be ignored."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "build",
+          "kind": "order",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "Make it a little harder each time, and only when the step before is easy.",
+          "q": "Put these recall steps in order, easiest first.",
+          "items": [
+            "Its name, then a treat, at home, one step away",
+            "Call across the room, reward, then let it go back to what it was doing",
+            "Call in the garden when nothing else is going on",
+            "Call on a long line in a quiet park",
+            "Call on a long line with another dog in the distance"
+          ],
+          "why": "Distance first, then distractions, one at a time. If it gets it wrong, go back a step.",
+          "assume": "Move on to the next step when it comes straight away about four times out of five.",
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cantwin",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "stiff",
+          "c": "In the park, on the long line. It is staring at two dogs playing close by, body stiff and leaning forward.",
+          "q": "Do you call it now?",
+          "opts": [
+            {
+              "text": "Not yet. Move away until it can look at you, then call and reward.",
+              "grade": "best",
+              "why": "Never call when you cannot win. Make the distance bigger first, so that coming back is possible."
+            },
+            {
+              "text": "Walk up calmly, hold the line, lead it away, and reward it when it follows.",
+              "grade": "ok",
+              "why": "Safe, and it keeps your recall word working, but it does not practise the recall."
+            },
+            {
+              "text": "Call louder, and keep calling until it comes.",
+              "grade": "poor",
+              "why": "Every call it ignores teaches it that the word means nothing here."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "endfun",
+          "kind": "choice",
+          "pose": "bow",
+          "mood": "happy",
+          "c": "Playtime in the park is nearly over. It is having a great time.",
+          "q": "How do you get it back on the lead?",
+          "opts": [
+            {
+              "text": "Call it a few times during play: reward, then let it go again. On the last one, clip the lead on and give something great.",
+              "grade": "best",
+              "why": "If coming back only ever means going home, it learns not to come. Make most recalls end in more fun."
+            },
+            {
+              "text": "Walk over calmly and clip the lead on without calling.",
+              "grade": "ok",
+              "why": "This keeps the recall word from meaning “fun over”, though it does not practise it."
+            },
+            {
+              "text": "Call it once, clip the lead on and leave straight away, every time.",
+              "grade": "poor",
+              "why": "Calling to end the fun teaches it that coming back is bad news."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "late",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "happy",
+          "c": "You called. It sniffed a bush for a while, then came running back.",
+          "q": "What do you do when it gets to you?",
+          "opts": [
+            {
+              "text": "Reward it warmly, then make the next call easier.",
+              "grade": "best",
+              "why": "Always reward the return, even a slow one. Then set it up to get it right sooner."
+            },
+            {
+              "text": "Say a quiet “good”, and stroke it if it likes that.",
+              "grade": "ok",
+              "why": "Kind, but for most puppies a treat or a game is a bigger reward than praise."
+            },
+            {
+              "text": "Tell it off for taking so long.",
+              "grade": "poor",
+              "why": "It learns that coming back gets it told off, so next time it stays away longer.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "safe",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "A field next to a road, with sheep at the far end. Its recall is getting better but is not reliable yet.",
+          "q": "Where do you let it off the lead to practise?",
+          "opts": [
+            {
+              "text": "Not here: keep it on the lead or a long line. Practise off the lead only in a safe, enclosed space.",
+              "grade": "best",
+              "why": "Near roads and farm animals, keep it on a lead until its recall is reliable. A dog chasing livestock can be an offence."
+            },
+            {
+              "text": "In a fenced field you have checked for gaps, with no animals in it.",
+              "grade": "ok",
+              "why": "A good place to practise once the recall works on the long line."
+            },
+            {
+              "text": "Near the sheep, so that it learns to come away from them.",
+              "grade": "poor",
+              "why": "Far too big a test, and dangerous for the puppy and the sheep."
+            }
+          ],
+          "card": "l4-c4",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lead",
+      "skill": "play",
+      "title": "Loose lead: the next level",
+      "blurb": "Longer walks, more going on.",
+      "intro": "A longer walk with more going on. Keep the lead slack, and make your side the best place to be.",
+      "end": "Stop when the lead goes tight, turn away from trouble, reward at your side, plan sniff breaks, and go somewhere quieter when it is all too much.",
+      "steps": [
+        {
+          "id": "tight",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "hyper",
+          "dist": 1,
+          "c": "A quiet street. It spots a lamp post and pulls. The lead goes tight.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Stop and stand still. When the lead goes slack, walk on.",
+              "grade": "best",
+              "why": "Pulling stops getting it anywhere, and a slack lead gets it moving again."
+            },
+            {
+              "text": "Call its name, and reward it when it comes back to your side.",
+              "grade": "ok",
+              "why": "This works too, as long as the reward comes at your side, not out in front."
+            },
+            {
+              "text": "Give the lead a sharp jerk to correct it.",
+              "grade": "poor",
+              "why": "A jerk on the lead can hurt its neck and makes walks something to worry about. It does not teach it where to walk.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "where",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "happy",
+          "dist": 1,
+          "c": "It walks nicely beside you for a few steps.",
+          "q": "Where do you give the treat?",
+          "opts": [
+            {
+              "text": "Right by your leg, where you want it to walk.",
+              "grade": "best",
+              "why": "Rewards at your side make your side the place to be."
+            },
+            {
+              "text": "From your hand, held in front of its nose the whole way.",
+              "grade": "ok",
+              "why": "Luring helps for the first few steps, but fade it quickly, or it only walks nicely when food is out."
+            },
+            {
+              "text": "Throw it ahead so that it runs forward to get it.",
+              "grade": "poor",
+              "why": "That rewards being out in front, which is where pulling starts."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sniff",
+          "kind": "choice",
+          "pose": "sniff",
+          "mood": "happy",
+          "dist": 1,
+          "c": "A hedge full of smells. It keeps trying to get to it.",
+          "q": "How do you handle sniffing?",
+          "opts": [
+            {
+              "text": "Say a cue like “Go sniff” and let it sniff on a slack lead, then carry on.",
+              "grade": "best",
+              "why": "Sniffing is a big part of a walk for a dog. A sniff break as a reward means it does not need to pull for it."
+            },
+            {
+              "text": "Walk on for now, and let it sniff when you get to the park.",
+              "grade": "ok",
+              "why": "All right, but sniffing on the way is good for it too. Plan some breaks."
+            },
+            {
+              "text": "Let it drag you to every smell it wants.",
+              "grade": "poor",
+              "why": "Pulling gets it to the smell, so pulling is what it learns."
+            }
+          ],
+          "card": "l10-c2",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "stiff",
+          "dist": 2,
+          "c": "Another dog appears across the road. Your puppy stares and starts to pull towards it.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Turn and walk calmly the other way, and reward it when it follows on a slack lead.",
+              "grade": "best",
+              "why": "Changing direction adds distance and gives it something easy to get right."
+            },
+            {
+              "text": "Stop and wait for it to look back at you.",
+              "grade": "ok",
+              "why": "This can work when the other dog is far away. Close up it may be too much to think, so turning away is easier."
+            },
+            {
+              "text": "Pull it back hard and shout “No!”",
+              "grade": "poor",
+              "why": "It may link other dogs with pain or being shouted at, and start to worry about them.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c1",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "squirrel",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "hyper",
+          "dist": 3,
+          "c": "A squirrel runs across the path. It lunges to the end of the lead.",
+          "q": "What now?",
+          "opts": [
+            {
+              "text": "Keep your hands and feet still. When it turns back to you, reward it and walk on.",
+              "grade": "best",
+              "why": "No yanking, and no going with it. Reward the moment it chooses you, then help it by moving on."
+            },
+            {
+              "text": "Hold still and wait until the squirrel has gone.",
+              "grade": "ok",
+              "why": "Safe, but you miss the chance to reward the moment it turns back to you."
+            },
+            {
+              "text": "Switch to a choke chain or a prong collar so that it stops lunging.",
+              "grade": "poor",
+              "why": "These work by causing pain or discomfort. Reward-based training works without them.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busy",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "whale",
+          "dist": 3,
+          "c": "A busy high street. People, noise and food smells everywhere. It will not take a treat and keeps looking around.",
+          "q": "What do you do?",
+          "assume": "A puppy that will not take a treat it usually loves is often too stressed or excited to learn.",
+          "opts": [
+            {
+              "text": "Go somewhere quieter and practise there. Build up to busy places slowly.",
+              "grade": "best",
+              "why": "Not taking food is often a sign that it is too worried or excited to learn. Make it easier."
+            },
+            {
+              "text": "Keep the walk short and head home.",
+              "grade": "ok",
+              "why": "Kind to the puppy. Next time, plan practice somewhere easier."
+            },
+            {
+              "text": "Keep going. It has to get used to it.",
+              "grade": "poor",
+              "why": "Pushing on when it is overwhelmed can make it more worried, not less."
+            }
+          ],
+          "card": "l8-c1",
+          "level": 3,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "settle",
+      "skill": "play",
+      "title": "Settle on a mat",
+      "blurb": "Rewarding calm, a little at a time.",
+      "intro": "Teach your puppy that lying calmly on its mat is a good place to be.",
+      "end": "Start when it is already a bit tired, reward calm quietly, stretch the time slowly, and let it go before it gives up.",
+      "steps": [
+        {
+          "id": "when",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "You have a mat and some small treats.",
+          "q": "When is the best time for the first session?",
+          "opts": [
+            {
+              "text": "After a walk or a game, when it is already a bit tired.",
+              "grade": "best",
+              "why": "Calm is easier to reward when your puppy is already on the way there."
+            },
+            {
+              "text": "Any quiet moment in the evening.",
+              "grade": "ok",
+              "why": "Fine. Keep it very short if it is still full of beans."
+            },
+            {
+              "text": "When visitors arrive and it is very excited.",
+              "grade": "poor",
+              "why": "Far too hard for a first go. Practise when it is easy, then use it at busy times."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "paw",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "happy",
+          "c": "It sniffs the mat and puts one paw on it.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Say “Yes!” and put a treat on the mat.",
+              "grade": "best",
+              "why": "Treats on the mat make the mat itself worth going to."
+            },
+            {
+              "text": "Wait until all four paws are on it, then reward.",
+              "grade": "ok",
+              "why": "That works, but rewarding the first small step keeps it trying."
+            },
+            {
+              "text": "Push it down into a lie on the mat.",
+              "grade": "poor",
+              "why": "Forcing it makes the mat unpleasant and teaches nothing it can choose to do.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "calm",
+          "kind": "choice",
+          "pose": "down",
+          "mood": "happy",
+          "c": "It lies down on the mat and lets out a big sigh.",
+          "q": "How do you reward this?",
+          "opts": [
+            {
+              "text": "Calmly put a treat between its paws, without any fuss.",
+              "grade": "best",
+              "why": "Quiet rewards keep it calm. You are rewarding the relaxing, not just the lying down."
+            },
+            {
+              "text": "Say “good” softly and leave it be.",
+              "grade": "ok",
+              "why": "Gentle, but a small treat now and then tells it more clearly that this is what you want."
+            },
+            {
+              "text": "Praise it in an excited voice and give it a big fuss.",
+              "grade": "poor",
+              "why": "Excited praise gets it up and bouncing again."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "longer",
+          "kind": "order",
+          "pose": "down",
+          "mood": "happy",
+          "c": "Now build up how long it stays settled.",
+          "q": "Put these steps in order.",
+          "items": [
+            "A treat as soon as it lies down",
+            "A treat every few seconds while it stays down",
+            "Treats further apart as it relaxes",
+            "You sit nearby with a book, with a treat now and then",
+            "Someone walks past while it stays settled"
+          ],
+          "why": "Add time first, then distractions. If it gets up, the step was too big: make the next one easier.",
+          "assume": "Stretch the gap between treats by a few seconds at a time, and only while it stays relaxed.",
+          "card": "l5-c4",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "release",
+          "kind": "choice",
+          "pose": "down",
+          "mood": "away",
+          "c": "It has been settled for a minute. Now its head is up and it is looking around.",
+          "q": "What do you do?",
+          "assume": "A first settle session of a minute or two is plenty.",
+          "opts": [
+            {
+              "text": "Say your release word now, while it is still calm, and end the session.",
+              "grade": "best",
+              "why": "End on a success. Letting it go before it gives up teaches that settling ends well."
+            },
+            {
+              "text": "Drop one more treat on the mat to see if it settles again.",
+              "grade": "ok",
+              "why": "This sometimes works, but it may have had enough. Short sessions build calm faster."
+            },
+            {
+              "text": "Wait until it gets up by itself, then put it back on the mat.",
+              "grade": "poor",
+              "why": "It learns that sessions end by getting up, and the mat starts to feel like a chore."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitors",
+          "kind": "choice",
+          "pose": "down",
+          "mood": "happy",
+          "c": "The mat is well practised. Friends are coming round.",
+          "q": "How do you use the mat?",
+          "opts": [
+            {
+              "text": "Put the mat somewhere quiet with a chew, and quietly reward calm while your friends settle in.",
+              "grade": "best",
+              "why": "A familiar calm place and a chew help it cope, and you can reward calm as it happens."
+            },
+            {
+              "text": "Put it in another room with a chew until things calm down.",
+              "grade": "ok",
+              "why": "Good management for a busy moment. Practise the mat with visitors another day."
+            },
+            {
+              "text": "Make it stay on the mat, and tell it off whenever it gets up.",
+              "grade": "poor",
+              "why": "Telling it off makes the mat a place to worry, and visitors more stressful.",
+              "aversive": true
+            }
+          ],
+          "card": "l10-c2",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leave",
+      "skill": "play",
+      "title": "Leave it",
+      "blurb": "Impulse control, and swaps not snatches.",
+      "intro": "Teach your puppy that leaving things pays better than grabbing them, and practise swaps for when it already has something.",
+      "end": "Teach “leave it” in small steps, swap rather than snatch, call the vet about anything poisonous, and never take things by force.",
+      "steps": [
+        {
+          "id": "steps",
+          "kind": "order",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "Impulse control starts small.",
+          "q": "Put these “leave it” steps in order.",
+          "items": [
+            "A treat in your closed hand: reward from your other hand when it backs off",
+            "An open hand: close it if it moves in, reward when it backs off",
+            "A treat on the floor, covered by your foot",
+            "A treat on the floor, uncovered, with you standing close",
+            "Walk past a treat on the floor, on the lead"
+          ],
+          "why": "Each step is a little harder. The reward always comes from you, never from the thing it left.",
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fist",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "hyper",
+          "c": "A treat is in your closed fist. It noses, licks and paws at your hand.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Keep your hand still and wait. The moment it backs off, say “Yes!” and reward from your other hand.",
+              "grade": "best",
+              "why": "It learns that backing off, not pushing, gets the treat."
+            },
+            {
+              "text": "Move your hand away, out of reach, and try again.",
+              "grade": "ok",
+              "why": "All right, but it learns more when it works out for itself that backing off pays."
+            },
+            {
+              "text": "Tap its nose and say “No”.",
+              "grade": "poor",
+              "why": "Even a light tap can make it shy of hands near its face.",
+              "aversive": true
+            }
+          ],
+          "card": "l8-c3",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sock",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "hyper",
+          "c": "It has grabbed a sock and is running off with it.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Offer a swap: show a tasty treat or a toy, take the sock when it lets go, then give the treat.",
+              "grade": "best",
+              "why": "Swaps teach that giving things up pays, so it does not need to run off or guard next time."
+            },
+            {
+              "text": "Walk away calmly, call it to you somewhere else, then swap.",
+              "grade": "ok",
+              "why": "Good: no chasing game. Have a swap ready when it comes."
+            },
+            {
+              "text": "Chase it and pull the sock out of its mouth.",
+              "grade": "poor",
+              "why": "Chasing turns it into a game, and snatching can teach it to swallow things fast or to guard them."
+            }
+          ],
+          "card": "l10-eyes",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "choc",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "lick",
+          "c": "It has picked up a chocolate wrapper with chocolate still on it.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Swap it for something great straight away. If it ate any chocolate, call your vet now.",
+              "grade": "best",
+              "why": "Chocolate is toxic to dogs. Do not wait for symptoms: your vet will tell you what to do."
+            },
+            {
+              "text": "Take it off it, then wait and see if it seems unwell.",
+              "grade": "poor",
+              "why": "Waiting wastes time. If it ate any, call your vet straight away."
+            },
+            {
+              "text": "Shout so that it drops it.",
+              "grade": "poor",
+              "why": "A shout can make it gulp the chocolate down, or run off with it.",
+              "aversive": true
+            }
+          ],
+          "card": "l6-c2",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "guard",
+          "kind": "choice",
+          "pose": "down",
+          "mood": "whale",
+          "c": "It is chewing a bone. As you walk past, it freezes, goes stiff and stares at you.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Walk on and leave it in peace. Later, practise swaps with things it cares less about, and get help from a qualified behaviourist if it keeps happening.",
+              "grade": "best",
+              "why": "Freezing and staring are warning signs. Giving it space keeps everyone safe while you build trust."
+            },
+            {
+              "text": "Leave it alone with the bone, and keep children away while it chews.",
+              "grade": "ok",
+              "why": "Sensible and safe. Add swap practice so it learns that people near its things are good news."
+            },
+            {
+              "text": "Take the bone off it to show it who is boss.",
+              "grade": "poor",
+              "why": "Taking things by force teaches it that people do take its things, which makes guarding worse.",
+              "aversive": true
+            }
+          ],
+          "card": "l9-c4",
+          "level": 3,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pavement",
+          "kind": "choice",
+          "pose": "walk",
+          "mood": "happy",
+          "c": "On a walk, there is a chicken bone on the pavement ahead.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Say “Leave it” as soon as you see it, and reward it for walking past.",
+              "grade": "best",
+              "why": "Asking early, before its nose is on the bone, makes it easy to get right."
+            },
+            {
+              "text": "Steer wide around it on a short lead.",
+              "grade": "ok",
+              "why": "Good management. Practising “leave it” as well means you are ready next time."
+            },
+            {
+              "text": "Let it get close, then pull it away at the last second.",
+              "grade": "poor",
+              "why": "By then it is too hard to resist, and a sudden pull can make it grab faster."
+            }
+          ],
+          "card": "l8-c3",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "handle",
+      "skill": "health",
+      "title": "Handling with consent",
+      "blurb": "Yes and no signals, and a start button for vet checks.",
+      "intro": "Help your puppy enjoy being handled by letting it tell you yes or no. Good practice for checks at the vet’s.",
+      "end": "Pause often, read yes and no, use a start button, go in small steps, and tell the vet what helps your puppy.",
+      "steps": [
+        {
+          "id": "lean",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "You stroke its chest, then pause. It leans in and nudges your hand.",
+          "q": "What is it telling you?",
+          "opts": [
+            {
+              "text": "“Yes, more please”: stroke it a little longer, then pause again.",
+              "grade": "best",
+              "why": "Leaning in and nudging are a yes. Pausing often lets it keep choosing."
+            },
+            {
+              "text": "Stop anyway, to be on the safe side.",
+              "grade": "ok",
+              "why": "Kind, and never wrong, but it was asking for more."
+            },
+            {
+              "text": "Not much: keep stroking without pausing.",
+              "grade": "poor",
+              "why": "Without pauses it has no way to tell you when it has had enough."
+            }
+          ],
+          "card": "l9-c1",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "away",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "away",
+          "c": "You touch its ear and pause. It moves away, licks its lips and turns its head.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Stop and let it go. Try again another day, for a shorter time, with a treat.",
+              "grade": "best",
+              "why": "Moving away, lip licking and turning the head mean “no, not now”. Listening builds trust."
+            },
+            {
+              "text": "Wait a minute, then try once more, more gently.",
+              "grade": "ok",
+              "why": "Gentler is good, but trying again so soon can feel like being pushed. Leave it longer."
+            },
+            {
+              "text": "Hold it still so that it learns to put up with it.",
+              "grade": "poor",
+              "why": "Holding a worried puppy still teaches it that handling is scary and it cannot get away.",
+              "aversive": true
+            }
+          ],
+          "card": "l9-c2",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "start",
+          "kind": "order",
+          "pose": "down",
+          "mood": "happy",
+          "c": "A “start button” lets your puppy say when it is ready: it rests its chin on a towel, and you only handle it while its chin stays down.",
+          "q": "Put these steps for a paw check in order.",
+          "items": [
+            "Reward it for resting its chin on a folded towel",
+            "Build the chin rest up to a few seconds",
+            "Chin down: touch a paw for one second, then treat",
+            "Chin down: hold the paw and look between the toes, then treat",
+            "Chin down: touch the paw with the nail clippers, without clipping, then treat"
+          ],
+          "why": "Tiny steps, each one easy. Your puppy is in charge: lifting its chin stops everything.",
+          "assume": "Start with a second or two of handling for each treat.",
+          "card": "l7-eyes",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "stop",
+          "kind": "choice",
+          "pose": "down",
+          "mood": "away",
+          "c": "You are looking in its ear. It lifts its chin off the towel.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Stop at once and wait. When it puts its chin back down, carry on, more gently or for less time.",
+              "grade": "best",
+              "why": "Lifting the chin is its stop button. Respecting it every time is what makes it trust the game."
+            },
+            {
+              "text": "Finish that ear quickly, then stop.",
+              "grade": "ok",
+              "why": "Quick is kind, but going on after a “stop” teaches it that the button does not work."
+            },
+            {
+              "text": "Hold its head back down on the towel.",
+              "grade": "poor",
+              "why": "Its stop button stops working, and handling becomes something to get away from."
+            }
+          ],
+          "card": "l9-c2",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "teeth",
+          "kind": "choice",
+          "pose": "sit",
+          "mood": "happy",
+          "c": "The vet will want to look at its teeth.",
+          "q": "How do you get it ready?",
+          "opts": [
+            {
+              "text": "Lift its lip at the side for a second, give a treat, and build up slowly over days.",
+              "grade": "best",
+              "why": "Short, easy, rewarded looks get it used to having its mouth checked."
+            },
+            {
+              "text": "Leave the teeth to the vet.",
+              "grade": "ok",
+              "why": "The vet can manage, but practice at home makes visits easier for everyone."
+            },
+            {
+              "text": "Open its mouth wide and hold it open so that it gets used to it.",
+              "grade": "poor",
+              "why": "Too much at once. It may struggle, and learn to dread hands near its mouth."
+            }
+          ],
+          "card": "l7-eyes",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "vet",
+          "kind": "choice",
+          "pose": "stand",
+          "mood": "whale",
+          "c": "At the vet’s it is worried: tail tucked, pulling away from the table.",
+          "q": "What do you do?",
+          "opts": [
+            {
+              "text": "Tell the vet. Ask about breaks, treats or doing the check on the floor, and say what helps your puppy.",
+              "grade": "best",
+              "why": "Vets want visits to go well too. Small changes can make a big difference to a worried puppy."
+            },
+            {
+              "text": "Stay calm, talk softly and let the vet get on with it quickly.",
+              "grade": "ok",
+              "why": "Calm helps, but asking for breaks or treats can help even more."
+            },
+            {
+              "text": "Tell it off for being silly.",
+              "grade": "poor",
+              "why": "It is scared, not silly. Telling it off adds to the fear.",
+              "aversive": true
+            }
+          ],
+          "card": "l7-eyes",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "spot",
+      "skill": "health",
+      "title": "Spot the signals",
+      "blurb": "Short scenes: relaxed, play, stress or fear?",
+      "intro": "Short scenes. At each moment, say what your puppy’s body is telling you. Answer while the moment is on screen.",
+      "end": "Look at the whole dog. Signs of stress, like lip licking and yawning, often come first; fear means it wants to get away. Give it space early.",
+      "legend": [
+        {
+          "sign": "relaxed",
+          "text": "Loose body, soft eyes, sniffing or resting."
+        },
+        {
+          "sign": "play",
+          "text": "Bouncy and wiggly, play bows, taking turns."
+        },
+        {
+          "sign": "stress",
+          "text": "Uneasy: lip licking, yawning, looking away, whites of the eyes, going stiff."
+        },
+        {
+          "sign": "fear",
+          "text": "Wants to get away: tail tucked, crouching, trembling, hiding."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "park",
+          "title": "In the park",
+          "frames": [
+            {
+              "c": "Sniffing along the grass, body loose, tail swinging gently.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Loose body, gentle tail"
+            },
+            {
+              "c": "Another puppy arrives. Yours drops its front end down, bottom in the air.",
+              "f": "happy",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Play bow"
+            },
+            {
+              "c": "They take turns chasing, bouncy and wiggly, stopping now and then.",
+              "f": "hyper",
+              "pose": "walk",
+              "sign": "play",
+              "s": "Bouncy, taking turns"
+            },
+            {
+              "c": "A big dog bounds over. Your puppy freezes and goes stiff.",
+              "f": "stiff",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Freezing, going stiff"
+            },
+            {
+              "c": "It tucks its tail, crouches low and tries to hide behind your legs.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Tail tucked, crouching, hiding"
+            },
+            {
+              "c": "The big dog leaves. Your puppy shakes itself off and goes back to sniffing.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Shaking off, then sniffing: settling again"
+            }
+          ],
+          "after": "Play bows and taking turns mean play. Freezing is a warning, and tucking and hiding is fear. Step in early: walk away with your puppy and give it space.",
+          "card": "l9-c1",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "visitor",
+          "title": "A visitor",
+          "frames": [
+            {
+              "c": "Lying on its bed, chewing a toy.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Settled, chewing"
+            },
+            {
+              "c": "A visitor leans over it to stroke its head. It licks its lips.",
+              "f": "lick",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Lip licking"
+            },
+            {
+              "c": "It turns its head away and yawns.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Looking away, yawning"
+            },
+            {
+              "c": "The visitor carries on. It backs away low, ears flat, tail tucked.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Backing away low, tail tucked"
+            },
+            {
+              "c": "The visitor sits down and ignores it. After a while it comes to sniff their shoe, body loose.",
+              "f": "happy",
+              "pose": "sniff",
+              "sign": "relaxed",
+              "s": "Choosing to come and sniff, body loose"
+            },
+            {
+              "c": "It brings the visitor a toy and bounces about.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Inviting play"
+            }
+          ],
+          "after": "Lip licking and yawning were the first signs. Ask visitors not to lean over your puppy, and let it come to them.",
+          "card": "l9-c2",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "bath",
+          "title": "Bath time",
+          "frames": [
+            {
+              "c": "Snoozing on its bed.",
+              "f": "asleep",
+              "pose": "lie",
+              "sign": "relaxed",
+              "s": "Asleep"
+            },
+            {
+              "c": "You get the towel out. It looks at it and yawns.",
+              "f": "yawn",
+              "pose": "sit",
+              "sign": "stress",
+              "s": "Yawning when it is not tired"
+            },
+            {
+              "c": "You lift it towards the bath. You can see the whites of its eyes.",
+              "f": "whale",
+              "pose": "stand",
+              "sign": "stress",
+              "s": "Whites of the eyes showing"
+            },
+            {
+              "c": "It trembles and scrambles to get out.",
+              "f": "whale",
+              "pose": "down",
+              "sign": "fear",
+              "s": "Trembling, trying to get away"
+            },
+            {
+              "c": "Bath over. It races round the room, then play-bows at you.",
+              "f": "hyper",
+              "pose": "bow",
+              "sign": "play",
+              "s": "Racing about and a play bow"
+            },
+            {
+              "c": "It flops down on its bed, eyes soft.",
+              "f": "happy",
+              "pose": "down",
+              "sign": "relaxed",
+              "s": "Soft eyes, flopped down"
+            }
+          ],
+          "after": "The yawn and the whites of the eyes came before the trembling. Next time go slower: short, rewarded steps, and stop when it says no.",
+          "card": "l9-c2",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
