@@ -58,6 +58,8 @@ const DEFAULTS = {
   deepLinks: false,      // one router for universal links, App Links and notification taps (with appLinks and nativePush; docs/store-polish.md)
   videoHub: false,       // micro-video hub: approved 20 to 40 second clips on lesson cards (0037, private bucket, signed links); needs accounts (docs/video.md)
   research: false,       // research data: a separate opt-in consent (18+, accounts only) to an anonymised outcomes dataset for a future university partner; admin export (docs/research-data.md)
+  usEdition: false,      // US edition: US spelling, US units beside metric and M/D dates for English in the United States, the US place's extra rules (to check, with sources), USD prices only (docs/i18n/us-edition.md)
+  regionalGerman: false, // Austrian and Swiss German wording overlays on de, picked by the place (Swiss ss for ß, Swiss quotes, Jänner); draft for native speakers (docs/i18n/regional-german.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

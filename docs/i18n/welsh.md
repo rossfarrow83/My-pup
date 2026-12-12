@@ -313,3 +313,10 @@ gyfer ymchwil"), the consent screen, the offer after a check-in ("Un peth arall,
 forms. The consent, withdrawal and "cannot be called back" sentences are legal wording (LEGAL P113): the Welsh must say
 exactly what the English says once the lawyer has approved it. A machine-assisted draft: **needs a native speaker**
 before the flag is switched on for Welsh.
+
+## Added with the regional editions (drafts)
+
+`strings-langs.json` (the variant note and reload offer in Settings) and the Welsh translation of the US edition's
+four extra rules (`us-edition.json` items; `usEdition` flag, off; `docs/i18n/us-edition.md`) are drafts for the native
+speaker. `regional-german.json` is data and stays as in English. To see what is missing or out of date in Welsh, and to
+send it to a translator as XLIFF or CSV: `node scripts/tm.mjs report --locale cy` and `export` (`docs/langs.md`).

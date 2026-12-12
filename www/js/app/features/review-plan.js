@@ -305,6 +305,8 @@ function defaultPlace(u) {
     case "lifecycle": return { area: "app", roles: ["native"] }; /* lifecycle flag: message cards, countdown and step wording (keywords add specialists; consent wording is LEGAL P70 to P74) */
     case "podcasts": return { area: "podcasts", roles: AREA_ROLES.podcasts }; /* podcasts flag: what is said about health and behaviour (keywords add legal) */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
+    case "us-edition": return k === "items" ? { area: "law", roles: ["legal"] } : { area: "app", roles: ["native"] }; /* usEdition flag: the US place's extra rules (a US lawyer); the spelling, kept names and units (a US English reader) */
+    case "regional-german": return { area: "app", roles: ["native"] }; /* regionalGerman flag: Austrian and Swiss conventions, each for a native speaker */
     case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
     default: return { area: "other", roles: AREA_ROLES.other };
   }

@@ -6,6 +6,7 @@
    S.sim = { phase, mode, difficulty, seed, save, dayStart, dayStartT, dayLearn, plan, skip, result, paused,
              session, settings, coach, counts, live, restored, saveFailed }
    phase: idle (setup screen) | play | planner | skip (the "What happened" card) | debrief | result */
+import { varyText } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { S, save } from "../../core/state.js";
 import { ymd } from "../../core/util.js";
@@ -26,7 +27,7 @@ export async function loadSimText(locale) {
   if (!locale || locale === "en" || window.TR_CONTENT) return;
   const parts = await Promise.all(SIM_TEXT_FILES.map((f) => fetch(`content/${locale}/sim/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   const text = {};
-  SIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = parts[i]; });
+  SIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = varyText("sim/" + f, parts[i]); });
   if (Object.keys(text).length) { useSimData(localiseSimData(SIM_DATA, text)); DATA = null; }
 }
 /* Interface numbers (tuning.json item "ui", tagged GA). */

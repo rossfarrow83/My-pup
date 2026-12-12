@@ -1,0 +1,11 @@
+{
+  "langs.variant.de-AT": "Austrian German",
+  "langs.variant.de-CH": "Swiss Standard German",
+  "langs.variant.en-US": "US English",
+  "langs.in_use": "Spelling and formats: {variant}. A draft, still being checked by a native speaker.",
+  "langs.reload_note": "The spelling for this place is used after the app reloads.",
+  "langs.reload": "Reload now",
+  "langs.more_rules": "More for the United States (US edition, to check)",
+  "langs.source": "Source: {title}",
+  "langs.new_tab": "(opens in a new tab)"
+}

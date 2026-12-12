@@ -7,6 +7,7 @@
    S.cat.ksim = { v, phase, seed, save, plan, skip, result, quick, lines, session, counts }
    phase: idle (set-up) | play (a key day) | planner (the routine for the weeks between) | skip ("What happened") | result
    quick: true when the person chose the hour-by-hour kitten trial instead (features/cats/trial.js) */
+import { varyText } from "../../core/content.js";
 import { hasT, t } from "../../core/i18n.js";
 import { S, addXp, save } from "../../core/state.js";
 import { track } from "../../core/util.js";
@@ -29,7 +30,7 @@ export async function loadKitText(locale) {
   if (!locale || locale === "en" || window.TR_CONTENT) return;
   const parts = await Promise.all(KITSIM_TEXT_FILES.map((f) => fetch(`content/${locale}/kitsim/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   const text = {};
-  KITSIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = parts[i]; });
+  KITSIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = varyText("kitsim/" + f, parts[i]); });
   useKittenText(text);
 }
 export const kitD = () => kittenData();

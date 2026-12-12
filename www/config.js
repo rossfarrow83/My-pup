@@ -127,6 +127,8 @@ window.TR_CONFIG = {
     ratingPrompt: false,
     deepLinks: false,
     videoHub: false,
-    research: false
+    research: false,
+    usEdition: false,
+    regionalGerman: false
   }
 };

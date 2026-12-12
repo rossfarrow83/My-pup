@@ -1,0 +1,1659 @@
+{
+  "type": "us-edition",
+  "version": 1,
+  "about": "The US edition (usEdition flag, off): extra rules for the United States place, shown after the place's own rules, every one 'To check' (checked 0) until a US lawyer has read it, with its primary sources; and for English in the United States, the reviewed spelling list (applied as whole words, case kept), the phrases kept as they are (names and titles), the units given in US measures beside metric figures, and US vocabulary candidates that are NOT applied (apply false: each needs a string-by-string decision). Federal rules only: state and local rules vary and none is listed. Researched December 2026 from the sources named; not legal advice. docs/i18n/us-edition.md.",
+  "items": [
+    {
+      "id": "us-x1",
+      "text": "Bringing a dog into the United States: federal (CDC) rules say every dog must be at least 6 months old, microchipped and have a CDC Dog Import Form receipt. Dogs that were in a high-risk country for dog rabies in the 6 months before arriving need more.",
+      "checked": 0,
+      "sources": [
+        {
+          "title": "CDC: Frequently Asked Questions on Dog Importations",
+          "url": "https://www.cdc.gov/importation/dogs/faqs.html"
+        },
+        {
+          "title": "CDC: CDC Dog Import Form and Instructions",
+          "url": "https://www.cdc.gov/importation/dogs/dog-import-form-instructions.html"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us-x2",
+      "text": "Dogs brought into the United States to be sold or rehomed need an import permit from USDA APHIS. They must be at least 6 months old and meet health and vaccination requirements under the Animal Welfare Act.",
+      "checked": 0,
+      "sources": [
+        {
+          "title": "USDA APHIS: How To Bring Dogs into the United States for Commercial Sale or Adoption",
+          "url": "https://www.aphis.usda.gov/live-animal-import/commercial-dog-import"
+        },
+        {
+          "title": "Federal Register, 18 August 2014: Animal Welfare; Importation of Live Dogs",
+          "url": "https://www.federalregister.gov/documents/2014/08/18/2014-19515/animal-welfare-importation-of-live-dogs"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us-x3",
+      "text": "Under the federal Animal Welfare Act, breeders who sell puppies without the buyer seeing them first (online, by phone or by mail) generally need a USDA licence. Someone who keeps four or fewer breeding females and sells only their puppies is generally exempt.",
+      "checked": 0,
+      "sources": [
+        {
+          "title": "Federal Register, 18 September 2013: Animal Welfare; Retail Pet Stores and Licensing Exemptions",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2013-09-18/html/2013-22616.htm"
+        },
+        {
+          "title": "Federal Register, 4 June 2018: Thresholds for De Minimis Activity and Exemptions From Licensing Under the Animal Welfare Act",
+          "url": "https://www.federalregister.gov/documents/2018/06/04/2018-11892/thresholds-for-de-minimis-activity-and-exemptions-from-licensing-under-the-animal-welfare-act"
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us-x4",
+      "text": "Rules on licences, dogs in public places, dangerous dogs and selling puppies are set by each state, county and city, and they differ. This list does not cover any state yet: check the rules where you live.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "spelling": [
+    {
+      "id": "colour",
+      "uk": "colour",
+      "us": "color",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "colours",
+      "uk": "colours",
+      "us": "colors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "coloured",
+      "uk": "coloured",
+      "us": "colored",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "colourful",
+      "uk": "colourful",
+      "us": "colorful",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "uk": "behaviour",
+      "us": "behavior",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviours",
+      "uk": "behaviours",
+      "us": "behaviors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behavioural",
+      "uk": "behavioural",
+      "us": "behavioral",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviourally",
+      "uk": "behaviourally",
+      "us": "behaviorally",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviourist",
+      "uk": "behaviourist",
+      "us": "behaviorist",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviourists",
+      "uk": "behaviourists",
+      "us": "behaviorists",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "neighbour",
+      "uk": "neighbour",
+      "us": "neighbor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "neighbours",
+      "uk": "neighbours",
+      "us": "neighbors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "neighbourhood",
+      "uk": "neighbourhood",
+      "us": "neighborhood",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "neighbourhoods",
+      "uk": "neighbourhoods",
+      "us": "neighborhoods",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "neighbouring",
+      "uk": "neighbouring",
+      "us": "neighboring",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "favour",
+      "uk": "favour",
+      "us": "favor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "favours",
+      "uk": "favours",
+      "us": "favors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "favourite",
+      "uk": "favourite",
+      "us": "favorite",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "favourites",
+      "uk": "favourites",
+      "us": "favorites",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "favourable",
+      "uk": "favourable",
+      "us": "favorable",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "honour",
+      "uk": "honour",
+      "us": "honor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "flavour",
+      "uk": "flavour",
+      "us": "flavor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "flavours",
+      "uk": "flavours",
+      "us": "flavors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "flavoured",
+      "uk": "flavoured",
+      "us": "flavored",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "odour",
+      "uk": "odour",
+      "us": "odor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "odours",
+      "uk": "odours",
+      "us": "odors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "humour",
+      "uk": "humour",
+      "us": "humor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "labour",
+      "uk": "labour",
+      "us": "labor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rumour",
+      "uk": "rumour",
+      "us": "rumor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organise",
+      "uk": "organise",
+      "us": "organize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organised",
+      "uk": "organised",
+      "us": "organized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organises",
+      "uk": "organises",
+      "us": "organizes",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organising",
+      "uk": "organising",
+      "us": "organizing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organiser",
+      "uk": "organiser",
+      "us": "organizer",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organisers",
+      "uk": "organisers",
+      "us": "organizers",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organisation",
+      "uk": "organisation",
+      "us": "organization",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organisations",
+      "uk": "organisations",
+      "us": "organizations",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "organisational",
+      "uk": "organisational",
+      "us": "organizational",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialise",
+      "uk": "socialise",
+      "us": "socialize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialised",
+      "uk": "socialised",
+      "us": "socialized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialises",
+      "uk": "socialises",
+      "us": "socializes",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialising",
+      "uk": "socialising",
+      "us": "socializing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialisation",
+      "uk": "socialisation",
+      "us": "socialization",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "recognise",
+      "uk": "recognise",
+      "us": "recognize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "recognised",
+      "uk": "recognised",
+      "us": "recognized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "recognises",
+      "uk": "recognises",
+      "us": "recognizes",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "recognising",
+      "uk": "recognising",
+      "us": "recognizing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "recognisable",
+      "uk": "recognisable",
+      "us": "recognizable",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "realise",
+      "uk": "realise",
+      "us": "realize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "realised",
+      "uk": "realised",
+      "us": "realized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "realises",
+      "uk": "realises",
+      "us": "realizes",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "realising",
+      "uk": "realising",
+      "us": "realizing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "apologise",
+      "uk": "apologise",
+      "us": "apologize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "apologised",
+      "uk": "apologised",
+      "us": "apologized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "authorise",
+      "uk": "authorise",
+      "us": "authorize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "authorised",
+      "uk": "authorised",
+      "us": "authorized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "authorisation",
+      "uk": "authorisation",
+      "us": "authorization",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "prioritise",
+      "uk": "prioritise",
+      "us": "prioritize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "prioritised",
+      "uk": "prioritised",
+      "us": "prioritized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "minimise",
+      "uk": "minimise",
+      "us": "minimize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "minimised",
+      "uk": "minimised",
+      "us": "minimized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "summarise",
+      "uk": "summarise",
+      "us": "summarize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "summarised",
+      "uk": "summarised",
+      "us": "summarized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "emphasise",
+      "uk": "emphasise",
+      "us": "emphasize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "memorise",
+      "uk": "memorise",
+      "us": "memorize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "specialised",
+      "uk": "specialised",
+      "us": "specialized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "familiarise",
+      "uk": "familiarise",
+      "us": "familiarize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sanitiser",
+      "uk": "sanitiser",
+      "us": "sanitizer",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "personalise",
+      "uk": "personalise",
+      "us": "personalize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "personalised",
+      "uk": "personalised",
+      "us": "personalized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "customise",
+      "uk": "customise",
+      "us": "customize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "criticise",
+      "uk": "criticise",
+      "us": "criticize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "finalise",
+      "uk": "finalise",
+      "us": "finalize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "categorise",
+      "uk": "categorise",
+      "us": "categorize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "utilise",
+      "uk": "utilise",
+      "us": "utilize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "analyse",
+      "uk": "analyse",
+      "us": "analyze",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "analysed",
+      "uk": "analysed",
+      "us": "analyzed",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "analysing",
+      "uk": "analysing",
+      "us": "analyzing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paralysed",
+      "uk": "paralysed",
+      "us": "paralyzed",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "licence",
+      "uk": "licence",
+      "us": "license",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "licences",
+      "uk": "licences",
+      "us": "licenses",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "offence",
+      "uk": "offence",
+      "us": "offense",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "offences",
+      "uk": "offences",
+      "us": "offenses",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "defence",
+      "uk": "defence",
+      "us": "defense",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pretence",
+      "uk": "pretence",
+      "us": "pretense",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "practise",
+      "uk": "practise",
+      "us": "practice",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "practised",
+      "uk": "practised",
+      "us": "practiced",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "practises",
+      "uk": "practises",
+      "us": "practices",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "practising",
+      "uk": "practising",
+      "us": "practicing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "centre",
+      "uk": "centre",
+      "us": "center",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "centres",
+      "uk": "centres",
+      "us": "centers",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "metre",
+      "uk": "metre",
+      "us": "meter",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "metres",
+      "uk": "metres",
+      "us": "meters",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litre",
+      "uk": "litre",
+      "us": "liter",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litres",
+      "uk": "litres",
+      "us": "liters",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fibre",
+      "uk": "fibre",
+      "us": "fiber",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "theatre",
+      "uk": "theatre",
+      "us": "theater",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cancelled",
+      "uk": "cancelled",
+      "us": "canceled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cancelling",
+      "uk": "cancelling",
+      "us": "canceling",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "labelled",
+      "uk": "labelled",
+      "us": "labeled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "labelling",
+      "uk": "labelling",
+      "us": "labeling",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "modelled",
+      "uk": "modelled",
+      "us": "modeled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "modelling",
+      "uk": "modelling",
+      "us": "modeling",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "travelled",
+      "uk": "travelled",
+      "us": "traveled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "travelling",
+      "uk": "travelling",
+      "us": "traveling",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "traveller",
+      "uk": "traveller",
+      "us": "traveler",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "travellers",
+      "uk": "travellers",
+      "us": "travelers",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "levelled",
+      "uk": "levelled",
+      "us": "leveled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fuelled",
+      "uk": "fuelled",
+      "us": "fueled",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "counsellor",
+      "uk": "counsellor",
+      "us": "counselor",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "counsellors",
+      "uk": "counsellors",
+      "us": "counselors",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "counselling",
+      "uk": "counselling",
+      "us": "counseling",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "jewellery",
+      "uk": "jewellery",
+      "us": "jewelry",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "enrol",
+      "uk": "enrol",
+      "us": "enroll",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "enrols",
+      "uk": "enrols",
+      "us": "enrolls",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "enrolment",
+      "uk": "enrolment",
+      "us": "enrollment",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fulfil",
+      "uk": "fulfil",
+      "us": "fulfill",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fulfilment",
+      "uk": "fulfilment",
+      "us": "fulfillment",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "instalment",
+      "uk": "instalment",
+      "us": "installment",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "skilful",
+      "uk": "skilful",
+      "us": "skillful",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "judgement",
+      "uk": "judgement",
+      "us": "judgment",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "judgements",
+      "uk": "judgements",
+      "us": "judgments",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ageing",
+      "uk": "ageing",
+      "us": "aging",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "catalogue",
+      "uk": "catalogue",
+      "us": "catalog",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "grey",
+      "uk": "grey",
+      "us": "gray",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mould",
+      "uk": "mould",
+      "us": "mold",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mouldy",
+      "uk": "mouldy",
+      "us": "moldy",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tyre",
+      "uk": "tyre",
+      "us": "tire",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tyres",
+      "uk": "tyres",
+      "us": "tires",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kerb",
+      "uk": "kerb",
+      "us": "curb",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "aluminium",
+      "uk": "aluminium",
+      "us": "aluminum",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pyjamas",
+      "uk": "pyjamas",
+      "us": "pajamas",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sceptical",
+      "uk": "sceptical",
+      "us": "skeptical",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "manoeuvre",
+      "uk": "manoeuvre",
+      "us": "maneuver",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "programme",
+      "uk": "programme",
+      "us": "program",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "programmes",
+      "uk": "programmes",
+      "us": "programs",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "diarrhoea",
+      "uk": "diarrhoea",
+      "us": "diarrhea",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faeces",
+      "uk": "faeces",
+      "us": "feces",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faecal",
+      "uk": "faecal",
+      "us": "fecal",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "oestrus",
+      "uk": "oestrus",
+      "us": "estrus",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "anaemia",
+      "uk": "anaemia",
+      "us": "anemia",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "haemorrhage",
+      "uk": "haemorrhage",
+      "us": "hemorrhage",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "paediatric",
+      "uk": "paediatric",
+      "us": "pediatric",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "orthopaedic",
+      "uk": "orthopaedic",
+      "us": "orthopedic",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "oesophagus",
+      "uk": "oesophagus",
+      "us": "esophagus",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "enquiry",
+      "uk": "enquiry",
+      "us": "inquiry",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "enquiries",
+      "uk": "enquiries",
+      "us": "inquiries",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "storey",
+      "uk": "storey",
+      "us": "story",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mum",
+      "uk": "mum",
+      "us": "mom",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mums",
+      "uk": "mums",
+      "us": "moms",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "towards",
+      "uk": "towards",
+      "us": "toward",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "learnt",
+      "uk": "learnt",
+      "us": "learned",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "keep": [
+    {
+      "id": "abtc",
+      "text": "Animal Behaviour and Training Council",
+      "note": "The UK register's own name.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "apbc",
+      "text": "Association of Pet Behaviour Counsellors",
+      "note": "A UK body's own name.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bsava-manual",
+      "text": "Manual of Canine and Feline Behavioural Medicine",
+      "note": "The title of a book (BSAVA).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "woah",
+      "text": "World Organisation for Animal Health",
+      "note": "The organisation's own name.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "kg",
+      "metric": "kg",
+      "us": "lb",
+      "factor": 2.20462,
+      "offset": 0,
+      "round": 0,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "g",
+      "metric": "g",
+      "us": "oz",
+      "factor": 0.035274,
+      "offset": 0,
+      "round": 1,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cm",
+      "metric": "cm",
+      "us": "in",
+      "factor": 0.393701,
+      "offset": 0,
+      "round": 0,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "m",
+      "metric": "m",
+      "us": "ft",
+      "factor": 3.28084,
+      "offset": 0,
+      "round": 0,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "km",
+      "metric": "km",
+      "us": "mi",
+      "factor": 0.621371,
+      "offset": 0,
+      "round": 1,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "celsius",
+      "metric": "°C",
+      "us": "°F",
+      "factor": 1.8,
+      "offset": 32,
+      "round": 0,
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "lead",
+      "uk": "lead",
+      "us": "leash",
+      "apply": false,
+      "note": "Also a verb (to lead) and a game's name (Loose lead): change string by string.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "garden",
+      "uk": "garden",
+      "us": "yard",
+      "apply": false,
+      "note": "A US garden is a planted bed; a UK garden is often a US yard.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "uk": "wee",
+      "us": "pee",
+      "apply": false,
+      "note": "Toilet-training wording; also the name of a road item.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "flat",
+      "uk": "flat",
+      "us": "apartment",
+      "apply": false,
+      "note": "Also an adjective (ears flat).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "holiday",
+      "uk": "holiday",
+      "us": "vacation",
+      "apply": false,
+      "note": "US holidays are public holidays.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "postcode",
+      "uk": "postcode",
+      "us": "ZIP code",
+      "apply": false,
+      "note": "UK postcode districts stay UK (insurer hand-off).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pavement",
+      "uk": "pavement",
+      "us": "sidewalk",
+      "apply": false,
+      "note": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rubbish",
+      "uk": "rubbish",
+      "us": "trash",
+      "apply": false,
+      "note": "Also bin, bin bag.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "car-park",
+      "uk": "car park",
+      "us": "parking lot",
+      "apply": false,
+      "note": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fortnight",
+      "uk": "fortnight",
+      "us": "two weeks",
+      "apply": false,
+      "note": "",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "autumn",
+      "uk": "autumn",
+      "us": "fall",
+      "apply": false,
+      "note": "Seasonal events are UK-first (docs/seasons.md).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

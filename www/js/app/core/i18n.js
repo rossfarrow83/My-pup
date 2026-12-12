@@ -45,7 +45,10 @@ function setLang(lang) { try { if (document.documentElement.lang !== lang) docum
 const REGIONS = {
   de: { AT: { intl: "de-AT" }, CH: { intl: "de-CH", currency: "CHF" } },
 };
-export const countryOf = (place) => (place === "at" ? "AT" : /^ch-/.test(place || "") ? "CH" : /^de-/.test(place || "") ? "DE" : "");
+export const countryOf = (place) => (place === "at" ? "AT" : place === "us" ? "US" : /^ch-/.test(place || "") ? "CH" : /^de-/.test(place || "") ? "DE" : "");
+/* A regional variant added by a flag-gated module (features/langs/: en-US for the United States with the usEdition
+   flag). Without one, a place keeps the locale's own conventions, as before. */
+export function addRegion(lang, country, r) { (REGIONS[lang] = REGIONS[lang] || {})[country] = r; }
 export function setPlace(place) {
   const r = (REGIONS[LOCALE.id] || {})[countryOf(place)] || null;
   LOCALE.intl = (r && r.intl) || BASE.intl;

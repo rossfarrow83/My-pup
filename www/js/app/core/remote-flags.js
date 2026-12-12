@@ -72,6 +72,8 @@ export const REMOTE_POLICY = {
   deepLinks:      { off: true,  on: false },                      // one router for links and notification taps: a release decides (docs/store-polish.md)
   videoHub:       { off: true,  on: false },                      // lesson clips: a release decides, after the legal review of releases and the first approved clips (docs/video.md)
   research:       { off: true,  on: false },                      // research consent and exports: a release decides, after the legal review and a signed data-sharing agreement (docs/research-data.md)
+  usEdition:      { off: true,  on: false },                      // US edition: a release decides, after the US lawyer and a US English reader (docs/i18n/us-edition.md)
+  regionalGerman: { off: true,  on: false },                      // Austrian and Swiss German: a release decides, after native speakers (docs/i18n/regional-german.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

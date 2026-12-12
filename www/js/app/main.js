@@ -104,7 +104,11 @@ later(partners, "partnersProgress", () => import("./features/partners/progress.j
 /* content review: review mode (flag), or launch mode's placeholders (config.js launchMode) */
 later(() => flags.flag("reviewMode") === true || cfg.launchMode === true, "reviewMode", () => import("./features/review-mode.js"));
 
-/* locales (German, Welsh) */
+/* locales (German, Welsh), and regional editions: Austrian and Swiss German, US English with the US place's extra rules
+   (usEdition and regionalGerman flags; docs/i18n/us-edition.md, docs/i18n/regional-german.md) */
+const langsOn = () => flags.flag("usEdition") === true || flags.flag("regionalGerman") === true;
+later(langsOn, "langsText", () => import("./features/langs/text.js"));
+later(langsOn, "langs", () => import("./features/langs/index.js"));
 
 /* cats */
 import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;

@@ -1,0 +1,136 @@
+{
+  "type": "regional-german",
+  "version": 1,
+  "about": "Austrian (de-AT) and Swiss (de-CH) German as overlays on de (regionalGerman flag, off): the place chosen in Where you live picks the variant when the language is German. items: the conventions, each 'to check by a native speaker'; only those with apply true change anything, and 'candidate' ones are listed for the reviewer, not applied. variants: which places use each, and strings, wording keys replaced outright for that variant (empty until a native speaker supplies them). Tierarzt, Tierärztin and the rest of the glossary stay as they are. Data, not wording: the same in every locale folder. docs/i18n/regional-german.md.",
+  "items": [
+    {
+      "id": "at-dates",
+      "variant": "de-AT",
+      "kind": "intl",
+      "apply": true,
+      "check": "native speaker",
+      "note": "Dates, numbers and euro amounts through Intl de-AT: month names such as Jänner, and € 19,99 with the sign first. Already done by setPlace() in core/i18n.js for every Austrian place, with or without this flag.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at-jaenner",
+      "variant": "de-AT",
+      "kind": "word",
+      "from": "Januar",
+      "to": "Jänner",
+      "apply": true,
+      "check": "native speaker",
+      "note": "Januar written in the text becomes Jänner (the Austrian standard form, and what Intl de-AT prints for dates). No current wording says Januar; the rule keeps future text in step with the dates.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-eszett",
+      "variant": "de-CH",
+      "kind": "eszett",
+      "apply": true,
+      "check": "native speaker",
+      "note": "Swiss standard German has no ß: it is written ss (Grösse, Strasse, muss). Every ß in the German wording and content becomes ss for Swiss cantons, and the capital ẞ becomes SS.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-quotes",
+      "variant": "de-CH",
+      "kind": "quotes",
+      "apply": true,
+      "check": "native speaker",
+      "note": "Swiss quotation marks: „…“ becomes «…» and ‚…‘ becomes ‹…›. Only matched pairs change, so English text shown as a fallback keeps its own quotes.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-money",
+      "variant": "de-CH",
+      "kind": "intl",
+      "apply": true,
+      "check": "native speaker",
+      "note": "Numbers and money through Intl de-CH: CHF 1’234.50 with the apostrophe for thousands. Already done by setPlace() for every Swiss canton.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at-l-tafel",
+      "variant": "de-AT",
+      "kind": "candidate",
+      "apply": false,
+      "check": "native speaker",
+      "note": "Not applied. Austrian learner drivers' plate is the L-Tafel (die Tafel), the German wording says L-Schild (das Schild): changing it needs each sentence rewritten (deinem L-Schild / deiner L-Tafel), so a native speaker decides string by string, through variants[].strings.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at-feber",
+      "variant": "de-AT",
+      "kind": "candidate",
+      "apply": false,
+      "check": "native speaker",
+      "note": "Not applied. Feber for Februar is used in Austria but less consistently than Jänner; one rule (places.json, a UK date) would change. A native speaker decides.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-euro-in-text",
+      "variant": "de-CH",
+      "kind": "candidate",
+      "apply": false,
+      "check": "native speaker",
+      "note": "Not applied. Amounts written into German sentences are in € (matcher bands, trial events, some lesson cards), while computed amounts show CHF. They are not converted: there is no exchange rate in the app. A Swiss reviewer decides whether to reword them.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-vocabulary",
+      "variant": "de-CH",
+      "kind": "candidate",
+      "apply": false,
+      "check": "native speaker",
+      "note": "Not applied. Helvetisms (for example Velo, parkieren, Robidog for dog-waste bags) are not guessed. A Swiss reviewer adds any that matter through variants[].strings.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "variants": [
+    {
+      "id": "de-AT",
+      "intl": "de-AT",
+      "places": [
+        "at"
+      ],
+      "strings": {},
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-CH",
+      "intl": "de-CH",
+      "currency": "CHF",
+      "places": [
+        "ch-zh",
+        "ch-fr",
+        "ch-ne",
+        "ch-bs"
+      ],
+      "strings": {},
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -124,9 +124,13 @@ so there are no Austrian or Swiss wording overrides. Differences that matter, fo
   trial are the UK figures shown in the local currency, not converted.
 - **Words**: Hundeabgabe (handled in the text), L-Tafel (AT), Robidog or Gackerlsackerl for poo bags (the text
   avoids the word), Jänner (only through Intl dates).
-- To add overrides: a `de-AT` or `de-CH` folder with only the changed keys and items, and a fallback chain in
-  `loadContent()` and `overlay()`. Until then, the Swiss and Austrian reviewers should read the de text with these
-  points in mind.
+- Overrides now exist behind the `regionalGerman` flag (off): `regional-german.json` applies the Swiss ss and
+  quotes and the Austrian Jänner to the de wording and content for Swiss and Austrian places, and can replace whole
+  wording keys per variant. The conventions and how to review them: `docs/i18n/regional-german.md`. Until the flag
+  is on, the Swiss and Austrian reviewers should read the de text with these points in mind.
+- New drafts for the native speaker: `strings-langs.json` (the variant note, the reload offer) and the German
+  translation of the US edition's extra rules (`us-edition.json` items, `docs/i18n/us-edition.md`). Missing and stale
+  translations: `node scripts/tm.mjs report --locale de` (`docs/langs.md`).
 
 ## Localisation choices in the content (for the reviewers)
 

@@ -1,0 +1,11 @@
+{
+  "langs.variant.de-AT": "Österreichisches Deutsch",
+  "langs.variant.de-CH": "Schweizer Hochdeutsch",
+  "langs.variant.en-US": "US-Englisch",
+  "langs.in_use": "Schreibweise und Formate: {variant}. Ein Entwurf, den Muttersprachler:innen noch prüfen.",
+  "langs.reload_note": "Die Schreibweise für diesen Ort gilt, sobald die App neu geladen ist.",
+  "langs.reload": "Jetzt neu laden",
+  "langs.more_rules": "Mehr zu den USA (US-Ausgabe, noch zu prüfen)",
+  "langs.source": "Quelle: {title}",
+  "langs.new_tab": "(öffnet einen neuen Tab)"
+}

@@ -32,6 +32,15 @@ export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
 const FILTERS = [];
 export function addContentFilter(fn, order = 500) { FILTERS.push({ fn, order }); FILTERS.sort((a, b) => a.order - b.order); }
 
+/* Regional wording (features/langs/: the usEdition and regionalGerman flags, both off). A flag-gated module may set one
+   function, called once every file has loaded and been laid over English, with the files and the locale, before the
+   wording is set: it returns (name, data) => data to rewrite each file's text for where the person lives (US spelling,
+   Swiss ss), or nothing to leave them as they are. Unset, as shipped, nothing changes. varyText(name, data) applies
+   the same to wording loaded later (the simulation's own text). */
+let VARIANT = null, vary = null;
+export function setTextVariant(fn) { VARIANT = fn; }
+export const varyText = (name, data) => (vary && data ? vary(name, data) : data);
+
 const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
 const isPlural = (o) => !!o && typeof o === "object" && !Array.isArray(o) && typeof o.other === "string" && Object.keys(o).every((k) => PLURAL_FORMS.includes(k));
 
@@ -79,6 +88,8 @@ export async function loadContent() {
   const lost = names.filter((n, i) => !en[i]);
   if (!brand || lost.length) throw new Error("Could not load " + (brand ? "" : "brand.json ") + lost.join(", "));
   names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); });
+  vary = VARIANT ? VARIANT(CONTENT, loc[0] ? locale : "en") || null : null;
+  if (vary) for (const n of names) CONTENT[n] = vary(n, CONTENT[n]);
   setBrand(brand);
   const merged = (list) => Object.assign({}, ...["strings"].concat(STRING_FILES).map((n) => list[names.indexOf(n)] || {}));
   setStrings(merged(names.map((n) => CONTENT[n])), merged(en), Object.assign({ id: loc[0] ? locale : "en" }, CONTENT.meta));

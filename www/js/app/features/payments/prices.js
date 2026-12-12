@@ -7,6 +7,7 @@
 import { onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE } from "../../core/i18n.js";
+import { regionalMarket } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { installId } from "./entitlements.js";
 import { storeBuild } from "./store.js";
@@ -20,6 +21,9 @@ if (flag("payments")) onContent("prices", (c) => {
 
 /* The market for a place id, or null when passes are not on sale there yet. */
 export function marketFor(place) {
+  /* the US edition (usEdition flag) shows a price in the United States only from a USD market (features/langs/) */
+  const r = regionalMarket(place, PRICES.markets);
+  if (r !== undefined) return r && r.onSale && r.learner > 0 && r.household > 0 ? r : null;
   const m = PRICES.markets.find((x) => x.places.includes(place)) || (PRICES.otherPlaces === "uk" ? PRICES.markets.find((x) => x.id === "uk") : null);
   return m && m.onSale && m.learner > 0 && m.household > 0 ? m : null;
 }

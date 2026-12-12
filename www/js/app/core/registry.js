@@ -121,3 +121,13 @@ const SOUND = { cue: null, html: null };
 export function registerSound(hooks) { Object.assign(SOUND, hooks); }
 export function soundCue(name, data) { return !!(SOUND.cue && SOUND.cue(name, data)); }
 export function soundHtml(where) { return (SOUND.html && SOUND.html(where)) || ""; }
+
+/* ---------- Regional editions ----------
+   features/langs/ (usEdition and regionalGerman flags, both off) sets these; called one line each from places.js (the
+   place card: the variant in use, a reload when the place changes it, and the US edition's extra rules) and
+   payments/prices.js (the market for a place: only a USD market in the US edition). Unset, they change nothing. */
+const REGIONAL = {};
+export function registerRegional(hooks) { Object.assign(REGIONAL, hooks); }
+export function regionalPlaceHtml(J) { return (REGIONAL.placeHtml && REGIONAL.placeHtml(J)) || ""; }
+/* undefined: no say, the usual market applies; null: not on sale here; or the market to use. */
+export function regionalMarket(place, markets) { return REGIONAL.market ? REGIONAL.market(place, markets) : undefined; }

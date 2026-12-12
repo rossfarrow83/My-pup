@@ -1,0 +1,11 @@
+{
+  "langs.variant.de-AT": "Almaeneg Awstria",
+  "langs.variant.de-CH": "Almaeneg Safonol y Swistir",
+  "langs.variant.en-US": "Saesneg UDA",
+  "langs.in_use": "Sillafu a fformatau: {variant}. Drafft yw hwn, sy'n dal i gael ei wirio gan siaradwr brodorol.",
+  "langs.reload_note": "Bydd y sillafu ar gyfer y lle hwn yn cael ei ddefnyddio ar ôl i'r ap ail-lwytho.",
+  "langs.reload": "Ail-lwytho nawr",
+  "langs.more_rules": "Mwy am yr Unol Daleithiau (argraffiad UDA, i'w wirio)",
+  "langs.source": "Ffynhonnell: {title}",
+  "langs.new_tab": "(yn agor mewn tab newydd)"
+}
