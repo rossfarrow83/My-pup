@@ -18,7 +18,7 @@ import { catMode } from "./species.js";
 import { catCoverIdx, catCredit, catDragging, catDutyNow, catExt, catFinish, catLive, catLiveAdvance, catLogLine, catMomentDone, catMomentWords, catNewTrial, catState } from "./trial.js";
 
 const GROUPS = ["morning", "day", "evening", "night"];
-/* The kinds of moment a kitten trial sends (supabase/migrations/0021_live_kittens.sql allows them). */
+/* The kinds of moment a kitten trial sends (supabase/migrations/0022_live_kittens.sql allows them). */
 export const KITTEN_KINDS = ["meal", "litter", "play", "bedtime", "vet", "night"];
 const ID = /^\d{4}-\d{2}-\d{2}-[a-z0-9]{1,20}$/;
 const T = () => S.cat && S.cat.trial;

@@ -14,7 +14,7 @@ one phone to the next, and the live trial's reminders are local notifications on
 | Where | What |
 |---|---|
 | `supabase/migrations/0011_live_households.sql` | Tables, row-level security, the functions every change goes through, Realtime rules, retention |
-| `supabase/migrations/0021_live_kittens.sql` | The kitten routine's kinds of moment, and the species kept in a trial's settings |
+| `supabase/migrations/0022_live_kittens.sql` | The kitten routine's kinds of moment, and the species kept in a trial's settings |
 | `supabase/tests/live_check.sql` | Checks of the rules (run by `supabase/tests/run.sh`) |
 | `www/js/cloud.js` | `TRCloud.liveLoad / liveStart / liveAct / liveSince / liveSnapshot / liveConnect` and `pushSubscribe / pushUnsubscribe / pushPrefs / pushSetPrefs` |
 | `www/js/app/features/live/sync.js` | The data flow: share, join, apply the log, offline queue, catch-up, snapshots, fallback |
@@ -68,7 +68,7 @@ kitten's live trial the same way, in kitten wording (`cats.over.live.*` in `stri
   (on the Today panel and in the phone reminders), credit by person, and "Who did what" at the end.
 - The moments sent to `live_start()` are the kitten routine's still to come: meals (`meal`), litter checks
   (`litter`), play (`play`), the game and supper before bed (`bedtime`), the first vet visit (`vet`) and the night of
-  zoomies (`night`), ids `YYYY-MM-DD-key` as for the puppy. **Migration `0021_live_kittens.sql`** allows these kinds
+  zoomies (`night`), ids `YYYY-MM-DD-key` as for the puppy. **Migration `0022_live_kittens.sql`** allows these kinds
   and keeps `species: "cat"` in the trial's settings; run it after 0011 before sharing kitten trials.
 - The snapshot is the kitten trial (`S.cat.trial`), cleaned against the shape of a new kitten trial before another
   phone adopts it (`cleanKitten`). An answer from another phone does the same care here, quietly, credited to them.
@@ -171,7 +171,7 @@ the Supabase anon key are public by design; everything else is a Worker secret.
 ### 1. Database
 
 1. Run `supabase/migrations/0011_live_households.sql` in the Supabase SQL editor (after 0001; it does not need 0002
-   to 0010), then `0021_live_kittens.sql` (for the kitten course; harmless without it).
+   to 0010), then `0022_live_kittens.sql` (for the kitten course; harmless without it).
 2. **Realtime:** Supabase dashboard, Project Settings, Realtime: make sure Realtime is enabled and **turn off
    "Allow public access"** (so private channels need the rules in the migration). Then, in the SQL editor:
    `select public.live_enable_realtime();` It adds `live_actions` to the `supabase_realtime` publication and the
