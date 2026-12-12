@@ -7,6 +7,13 @@
       console guesses the mapping; the admin checks it. Then each reward title gets a tier (guessed from the names and
       prices in data/backers.json; reward titles the console cannot place fall back to the pledge amount, or are
       skipped). Only the mapped columns are read; the rest of the file never leaves the browser.
+      Rows with a problem (no backer number, an email that is not an email, the same backer twice, a dropped pledge, a
+      reward set to skip) are listed with the reason before anything is sent. The file may use commas, semicolons or
+      tabs, and amounts like "£1,234.50", "45,00" or "EUR 25".
+      Two ways (0028_kickops.sql): "Make codes now" (below), or "Import only", which stores the backers with no code; their
+      codes are then downloaded or emailed from the Campaign tab (js/admin/kickops.js). Re-importing a later export of
+      the same report adds only new backers and fills in pledges, corrected emails and survey answers. Without 0028 on
+      the database, "Make codes now" uses 0019's import.
    2. The database makes one code per backer and returns the codes ONCE. The admin downloads them as CSV for the
       mailing (with the redeem link, household emails from the survey and the early access flag). The database keeps
       only a hash, and household emails are never sent to it.
@@ -20,16 +27,24 @@
 import { day, esc, toCsv } from "./util.js";
 
 /* ---------- CSV ---------- */
-/* RFC 4180: quoted fields with "" for a quote, commas and new lines inside quotes; a byte order mark is ignored. */
+/* RFC 4180: quoted fields with "" for a quote, commas and new lines inside quotes; a byte order mark is ignored. A file
+   saved by a spreadsheet set to another country may use semicolons or tabs instead of commas: the header line decides. */
+export function sniffDelimiter(s) {
+  const head = String(s || "").split(/\r?\n/)[0].replace(/"[^"]*"/g, "");
+  const n = (c) => head.split(c).length - 1;
+  const best = [",", ";", "\t"].sort((a, b) => n(b) - n(a))[0];
+  return n(best) > 0 ? best : ",";
+}
 export function parseCsv(text) {
-  const s = String(text || "").replace(/^﻿/, "");
+  const s = String(text || "").replace(/^\ufeff/, "");
+  const d = sniffDelimiter(s);
   const rows = []; let row = [], cell = "", q = false;
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (q) {
       if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c;
     } else if (c === '"') q = true;
-    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === d) { row.push(cell); cell = ""; }
     else if (c === "\n" || c === "\r") { if (c === "\r" && s[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
     else cell += c;
   }
@@ -44,6 +59,7 @@ export const FIELDS = [
   ["email", "Email", true, [/^e-?mail$/i, /e-?mail/i]],
   ["reward", "Reward title", false, [/^reward\s*title$/i, /^reward$/i, /reward.*(title|name)/i]],
   ["pledge", "Pledge amount", false, [/^pledge\s*amount$/i, /pledge.*amount|amount.*pledged/i, /^reward\s*minimum$/i]],
+  ["currency", "Pledge currency", false, [/^(pledge\s*)?currency$/i, /currency/i]],
   ["status", "Pledge status", false, [/^pledged?\s*status$/i, /pledge.*status/i]],
   ["name", "Name for the credits (survey)", false, [/credit/i, /supporters?\s*page/i, /name.*(show|display|list)/i]],
   ["rescue", "Rescue to sponsor (survey)", false, [/rescue/i]],
@@ -65,7 +81,23 @@ export function guessColumns(headers) {
    punctuation and a leading "£12 –"); otherwise the pledge amount decides: the tier with exactly that price, or the
    highest regular (not early bird) tier at or below it. */
 const norm = (s) => String(s || "").toLowerCase().replace(/£\s*\d+(\.\d+)?/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
-export function pounds(v) { const n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isFinite(n) ? n : NaN; }
+/* An amount from the file: "£45.00", "45", "1,234.50", or with a comma for the decimals ("45,00", "1.234,50"). */
+export function pounds(v) {
+  let s = String(v == null ? "" : v).replace(/[^0-9.,]/g, "");
+  if (/^\d+,\d{1,2}$/.test(s) || /^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else s = s.replace(/,/g, "");
+  const n = parseFloat(s); return isFinite(n) && /^\d+(\.\d+)?$/.test(s) ? n : NaN;
+}
+/* The currency: the currency column if it holds a three-letter code, else a code or symbol in the amount itself. */
+export function currencyOf(amountText, column) {
+  const c = String(column || "").trim().toUpperCase();
+  if (/^[A-Z]{3}$/.test(c)) return c;
+  const t = String(amountText || "");
+  const code = /\b([A-Z]{3})\b/.exec(t.toUpperCase());
+  if (code) return code[1];
+  return /£/.test(t) ? "GBP" : /€/.test(t) ? "EUR" : null;
+}
+const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:.]{2,}$/;
 export function tierForTitle(title, tiers) {
   const t = norm(title); if (!t) return "";
   const exact = tiers.find((x) => norm(x.name) === t); if (exact) return exact.id;
@@ -80,11 +112,12 @@ export function tierForAmount(amount, tiers) {
 }
 
 /* The rows to import, from the parsed CSV, the column map, the tier chosen for each reward title ("" = skip) and the
-   options. Returns { rows: [{ ref, tier, email, name, rescue }], extra: { ref: { household, reward } }, skipped: [{ line, ref, why }] }.
+   options. Returns { rows: [{ ref, tier, email, name, rescue, pledge, currency }], extra: { ref: { household, reward } },
+   skipped: [{ line, ref, why }], warnings: [{ line, ref, why }] } (warnings are imported anyway).
    Household emails stay here (for the codes CSV): they are never sent to the database. */
 export function importRows(csv, map, titleTiers, tiers, opts = {}) {
   const get = (r, k) => (map[k] >= 0 ? String(r[map[k]] == null ? "" : r[map[k]]).trim() : "");
-  const rows = [], extra = {}, skipped = [], seen = new Set();
+  const rows = [], extra = {}, skipped = [], warnings = [], seen = new Set();
   csv.rows.forEach((r, i) => {
     const line = i + 2, ref = get(r, "ref").slice(0, 80);
     if (!ref) return skipped.push({ line, ref: "", why: "no backer number" });
@@ -95,12 +128,19 @@ export function importRows(csv, map, titleTiers, tiers, opts = {}) {
     let tier = title && Object.prototype.hasOwnProperty.call(titleTiers, title) ? titleTiers[title] : "";
     if (!title || (!tier && !Object.prototype.hasOwnProperty.call(titleTiers, title))) tier = tierForAmount(pounds(get(r, "pledge")), tiers);
     if (!tier) return skipped.push({ line, ref, why: title ? "reward set to skip" : "no reward and no pledge amount" });
+    const email = get(r, "email").toLowerCase();
+    if (email && (email.length > 254 || !EMAIL_RE.test(email))) return skipped.push({ line, ref, why: "email not valid" });
     seen.add(ref);
-    rows.push({ ref, tier, email: get(r, "email").toLowerCase() || null, name: get(r, "name").slice(0, 60) || null, rescue: get(r, "rescue").slice(0, 80) || null });
+    const ptext = get(r, "pledge"), amount = pounds(ptext), currency = currencyOf(ptext, get(r, "currency"));
+    if (!email) warnings.push({ line, ref, why: "no email: their code can only go out by CSV or a Kickstarter message" });
+    if (ptext && !isFinite(amount)) warnings.push({ line, ref, why: "pledge amount not understood" });
+    if (currency && currency !== "GBP") warnings.push({ line, ref, why: "pledge in " + currency + " (not counted in the pounds total)" });
+    rows.push({ ref, tier, email: email || null, name: get(r, "name").slice(0, 60) || null, rescue: get(r, "rescue").slice(0, 80) || null,
+      pledge: isFinite(amount) && amount < 100000 ? amount.toFixed(2) : null, currency });
     const hh = get(r, "household").split(/[\s,;]+/).filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)).slice(0, 3).join(" ");
     extra[ref] = { household: hh, reward: title };
   });
-  return { rows, extra, skipped };
+  return { rows, extra, skipped, warnings };
 }
 
 /* The codes CSV for the mailing. created: [{ ref, tier, email, code }] from admin_backers_import. */
@@ -118,7 +158,7 @@ export function codesCsv(created, extra, tiers, siteUrl) {
 
 /* ---------- The tab ---------- */
 export function createBackers({ api, render, flash, download, msg, ask }) {
-  const BK = { tiers: [], data: null, search: "", credits: null, polls: null, csv: null, file: "", map: null, titles: {}, collectedOnly: true, batch: "", plan: null, created: null, extra: {}, exported: false, busy: false };
+  const BK = { tiers: [], data: null, search: "", credits: null, polls: null, csv: null, file: "", map: null, titles: {}, collectedOnly: true, mode: "codes", batch: "", plan: null, created: null, extra: {}, exported: false, busy: false };
   const on = !!(window.TR_CONFIG && TR_CONFIG.flags && TR_CONFIG.flags.backers === true);
   if (on) fetch("../data/backers.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => { BK.tiers = ((j && j.items) || []).map((x) => ({ id: x.id, price: x.price, name: x.name })); }).catch(() => {});
   const tierName = (id) => (BK.tiers.find((x) => x.id === id) || {}).name || id;
@@ -142,7 +182,7 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
         ${BK.exported ? `<p class="small">Downloaded. Send each backer their code from your mailing tool, then delete the file. When every code is sent, use "Delete all backer emails" below.</p>` : ""}</section>`;
     }
     const csv = BK.csv, m = BK.map;
-    let body = `<p class="small">From Kickstarter: Backer report, "Export all" (CSV). Only the columns you map below are read; nothing else leaves this browser.</p>
+    let body = `<p class="small">From Kickstarter: Backer report, "Export all" (CSV). Only the columns you map below are read; nothing else leaves this browser. The column names the console looks for are the ones Kickstarter's export is expected to use: check them against your file.</p>
       <div class="field"><label for="bk-file">Backer report CSV</label><input type="file" id="bk-file" accept=".csv,text/csv"></div>`;
     if (csv) {
       const sample = (i) => (i >= 0 ? csv.rows.slice(0, 3).map((r) => r[i] || "").filter(Boolean).slice(0, 2).join(", ") : "");
@@ -161,13 +201,17 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
       const plan = importRows(csv, m, titles, BK.tiers, { collectedOnly: BK.collectedOnly });
       BK.plan = plan;
       const by = {}; plan.rows.forEach((r) => { by[r.tier] = (by[r.tier] || 0) + 1; });
-      const ready = m.ref >= 0 && m.email >= 0 && plan.rows.length > 0;
-      body += `<h4>3. Check and import</h4><div id="bk-preview"><p><b>${esc(plan.rows.length)}</b> backer(s) will get a code${plan.skipped.length ? `, <b>${esc(plan.skipped.length)}</b> row(s) left out` : ""}.</p>
+      const ready = m.ref >= 0 && m.email >= 0 && plan.rows.length > 0, codesNow = BK.mode === "codes";
+      body += `<h4>3. Check and import</h4><div id="bk-preview"><p><b>${esc(plan.rows.length)}</b> backer(s) will ${codesNow ? "get a code" : "be imported"}${plan.skipped.length ? `, <b>${esc(plan.skipped.length)}</b> row(s) left out` : ""}.</p>
           <ul class="alist">${BK.tiers.filter((x) => by[x.id]).map((x) => `<li>${esc(x.name)}: ${esc(by[x.id])}</li>`).join("")}</ul>
-          ${plan.skipped.length ? `<details><summary>Rows left out</summary><ul class="alist small">${plan.skipped.slice(0, 200).map((s) => `<li>Line ${esc(s.line)} ${esc(s.ref)}: ${esc(s.why)}</li>`).join("")}</ul></details>` : ""}</div>
+          ${plan.skipped.length ? `<details id="bk-skipped" ${plan.skipped.length <= 20 ? "open" : ""}><summary>Rows left out</summary><ul class="alist small">${plan.skipped.slice(0, 200).map((s) => `<li>Line ${esc(s.line)} ${esc(s.ref)}: ${esc(s.why)}</li>`).join("")}</ul></details>` : ""}
+          ${(plan.warnings || []).length ? `<details id="bk-warnings"><summary>Imported, but check (${esc(plan.warnings.length)})</summary><ul class="alist small">${plan.warnings.slice(0, 200).map((s) => `<li>Line ${esc(s.line)} ${esc(s.ref)}: ${esc(s.why)}</li>`).join("")}</ul></details>` : ""}</div>
+        <fieldset class="field" id="bk-mode"><legend>Codes</legend>
+          <label class="choice"><input type="radio" name="bk-mode" value="codes" ${codesNow ? "checked" : ""}> Make codes now and download them once, for a mail-merge from your own email tool</label>
+          <label class="choice"><input type="radio" name="bk-mode" value="later" ${codesNow ? "" : "checked"}> Import only: download or email the codes later from the Campaign tab</label></fieldset>
         <div class="field"><label for="bk-batch">Batch label</label><input type="text" id="bk-batch" maxlength="60" value="${esc(BK.batch || "Kickstarter " + new Date().getFullYear())}"></div>
         ${m.ref < 0 || m.email < 0 ? `<p class="alert">Choose the backer number and email columns first.</p>` : ""}
-        <button class="btn" data-act="bk-import" ${ready && !BK.busy ? "" : "disabled"}>Make codes…</button>`;
+        <button class="btn" data-act="bk-import" ${ready && !BK.busy ? "" : "disabled"}>${codesNow ? "Make codes…" : "Import…"}</button>`;
     }
     return `<section class="card" id="bk-import"><h3>Import backers</h3>${body}</section>`;
   }
@@ -240,6 +284,7 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
     if (el.dataset && el.dataset.col && BK.map) { BK.map[el.dataset.col] = Number(el.value); render(); return true; }
     if (el.dataset && el.dataset.title !== undefined && el.id && el.id.startsWith("bk-title-")) { BK.titles[el.dataset.title] = el.value; render(); return true; }
     if (el.id === "bk-collected") { BK.collectedOnly = el.checked; render(); return true; }
+    if (el.name === "bk-mode") { BK.mode = el.value === "later" ? "later" : "codes"; render(); return true; }
     if (el.id === "bk-batch") { BK.batch = el.value; return true; }
     return false;
   }
@@ -249,19 +294,31 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
       const plan = BK.plan; if (!plan || !plan.rows.length || BK.busy) return;
       const batch = ((document.getElementById("bk-batch") || {}).value || "").trim().slice(0, 60);
       if (!batch) return flash("Give the batch a label.", "bad");
-      const a = await ask({ title: "Make backer codes", okLabel: "Make codes", intro: `This makes <b>${plan.rows.length}</b> single-use code(s) in batch <b>${esc(batch)}</b>. You can download them once, straight after.`, reasonHint: "Required, e.g. Kickstarter campaign ended, rewards sent." });
+      const codesNow = BK.mode === "codes";
+      const a = await ask({ title: codesNow ? "Make backer codes" : "Import backers", okLabel: codesNow ? "Make codes" : "Import",
+        intro: codesNow ? `This makes <b>${plan.rows.length}</b> single-use code(s) in batch <b>${esc(batch)}</b>. You can download them once, straight after.`
+          : `This imports <b>${plan.rows.length}</b> backer(s) in batch <b>${esc(batch)}</b> with no codes yet. Download or email their codes from the Campaign tab.`,
+        reasonHint: "Required, e.g. Kickstarter campaign ended, rewards sent." });
       if (!a) return;
       BK.busy = true; BK.batch = batch; render();
-      const created = [], invalid = [], skipped = [];
+      const created = [], invalid = [], skipped = [], updated = [], conflicts = [];
+      let legacy = false;
       try {
         for (let i = 0; i < plan.rows.length; i += 1000) {
-          const r = await api.rpc("admin_backers_import", { p_batch: batch, p_rows: plan.rows.slice(i, i + 1000), p_reason: a.reason });
-          if (!r.ok) { fail(r); break; }
-          created.push(...(r.data.created || [])); invalid.push(...(r.data.invalid || [])); skipped.push(...(r.data.skipped || []));
+          const chunk = plan.rows.slice(i, i + 1000);
+          /* 0028's import (pledges, import only, re-imports fill in what is new); 0019's when 0028 is not run yet. */
+          let r = legacy ? null : await api.rpc("admin_kickops_import", { p_batch: batch, p_rows: chunk, p_reason: a.reason, p_codes: codesNow });
+          if (!legacy && !r.ok && r.error.code === "not_set_up" && codesNow) legacy = true;
+          if (legacy) r = await api.rpc("admin_backers_import", { p_batch: batch, p_rows: chunk.map(({ ref, tier, email, name, rescue }) => ({ ref, tier, email, name, rescue })), p_reason: a.reason });
+          if (!r.ok) { if (r.error.code === "not_set_up") flash("Import only needs supabase/migrations/0028_kickops.sql on the database. Run it, or choose Make codes now.", "bad"); else fail(r); break; }
+          created.push(...(r.data.created || [])); invalid.push(...(r.data.invalid || [])); skipped.push(...(r.data.unchanged || r.data.skipped || []));
+          updated.push(...(r.data.updated || [])); conflicts.push(...(r.data.conflicts || []));
         }
       } finally { BK.busy = false; }
-      if (created.length) { BK.created = created; BK.extra = plan.extra; BK.csv = null; BK.map = null; BK.plan = null; BK.exported = false; }
-      flash(`${created.length} code(s) made.${skipped.length ? ` ${skipped.length} backer(s) were already imported (use New code if they lost theirs).` : ""}${invalid.length ? ` ${invalid.length} row(s) not imported: ${invalid.slice(0, 5).map((x) => (x.ref || "line " + x.row) + " " + x.problem).join("; ")}.` : ""}`, created.length ? "good" : "bad");
+      if (codesNow && created.length) { BK.created = created; BK.extra = plan.extra; BK.csv = null; BK.map = null; BK.plan = null; BK.exported = false; }
+      else if (created.length || updated.length) { BK.csv = null; BK.map = null; BK.plan = null; }
+      const done = codesNow ? `${created.length} code(s) made.` : `${created.length} backer(s) imported with no code yet: download or email their codes in the Campaign tab.`;
+      flash(`${done}${skipped.length ? ` ${skipped.length} backer(s) were already imported${updated.length ? "" : " (use New code if they lost theirs)"}.` : ""}${updated.length ? ` ${updated.length} already imported were updated (${[...new Set(updated.flatMap((x) => x.fields || []))].join(", ")}).` : ""}${conflicts.length ? ` ${conflicts.length} already imported with another tier, not changed: ${conflicts.slice(0, 5).map((x) => x.ref).join(", ")}.` : ""}${invalid.length ? ` ${invalid.length} row(s) not imported: ${invalid.slice(0, 5).map((x) => (x.ref || "line " + x.row) + " " + x.problem).join("; ")}.` : ""}`, created.length || updated.length ? "good" : "bad");
       reset(); load();
     },
     "bk-codes": async () => {
