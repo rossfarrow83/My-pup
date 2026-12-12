@@ -1,0 +1,96 @@
+{
+ "type": "sim-learning",
+ "version": 1,
+ "about": "Kitten learning values, laid over the puppy's (overlay merge: items with the same id replace the puppy's). Reward-based only: punishment, spraying or pulling out never change the target habit but raise stress and fear, as for the puppy.",
+ "overlay": "merge",
+ "status": "draft",
+ "items": [
+  {
+   "status": "draft",
+   "id": "habitStart",
+   "value": {
+    "settle|mat": 0,
+    "jumpUp": 0,
+    "mouth": 0.25,
+    "seekAttention": 0.2,
+    "cry|alone": 0.15,
+    "nightWake|company": 0,
+    "scratch|post": 0.2,
+    "scratch|furniture": 0.3,
+    "chew|toy": 0,
+    "chew|household": 0,
+    "binRaid": 0,
+    "sniffAround": 0.3
+   },
+   "tag": "GA",
+   "sourceIds": [
+    "K4",
+    "K5"
+   ],
+   "note": "Starting habits of a 9-week-old kitten.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "toiletSpotStart",
+   "value": {
+    "tray": 0.5,
+    "spare_corner": 0.1,
+    "living_rug": 0.12,
+    "behind_sofa": 0.12,
+    "plant_pot": 0.15,
+    "hall_mat": 0.1,
+    "kitchen_floor": 0.05,
+    "bedroom_floor": 0.08
+   },
+   "tag": "RT",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "Kittens usually come home already using a tray; soft soil and rugs are the usual other choices.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "attentionHabits",
+   "value": [
+    "seekAttention",
+    "mouth"
+   ],
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "aloneStartMin",
+   "value": 60,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Kittens cope with short absences better than puppies; long days alone are still too much.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "aloneStartMax",
+   "value": 180,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "aloneGoalMinutes",
+   "value": 120,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "sim-scenarios",
+ "version": 1,
+ "about": "No life scenarios for the kitten yet (the puppy's are dog-specific).",
+ "overlay": "replace",
+ "status": "draft",
+ "rules": {
+  "id": "rules",
+  "status": "draft",
+  "tag": "GA",
+  "sourceIds": [],
+  "gentleMaxRung": 5,
+  "gentleMaxPeak": 60,
+  "carryShowAbove": 0.1,
+  "scaleBase": 0.5,
+  "scaleTraitMul": 1,
+  "note": "Game assumptions. While a gentle scenario (fireworks) is on, the puppy's worry is capped: body language goes no further than a tucked tail (rung 5) and no exposure peaks above 60, so young players never see a terrified puppy. Real fear can be much stronger. Carry-forward values run from 0 to 1; a choice's value is scaled by 0.5 + the puppy's sensitivity (0.5 to 1.5), so a sensitive puppy is affected more. The debrief lists a carry-forward effect from 0.1.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "carry": [],
+ "items": []
+}

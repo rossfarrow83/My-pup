@@ -1,0 +1,50 @@
+{
+ "type": "sim-tuning",
+ "version": 1,
+ "about": "Kitten engine constants laid over the puppy's (overlay merge).",
+ "overlay": "merge",
+ "status": "draft",
+ "items": [
+  {
+   "status": "draft",
+   "id": "actionDefaults",
+   "value": {
+    "playMinutes": 10,
+    "trainReps": 5,
+    "leaveMinutes": 60,
+    "exposeMinutes": 5,
+    "carryOutMinutes": 15,
+    "walkMinutes": 10,
+    "visitorMinutes": 60,
+    "vetMinutes": 60,
+    "handleSeconds": 5
+   },
+   "tag": "GA",
+   "sourceIds": [
+    "K5"
+   ],
+   "note": "Kitten play: short sessions, little and often.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "playerMinutes",
+   "value": {
+    "feed": 3,
+    "clean": 5,
+    "fixHazard": 2,
+    "nightTrip": 10,
+    "comfortNight": 5,
+    "playAtNight": 20,
+    "scoop": 2,
+    "tray": 5,
+    "sitWith": 15
+   },
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

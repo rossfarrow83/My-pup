@@ -1,0 +1,186 @@
+{
+ "type": "sim-scoring",
+ "version": 1,
+ "about": "Scoring against the careful carer on the same seed and the same scripted events, as for the puppy (spec 9). Accessibility settings never change it.",
+ "overlay": "replace",
+ "status": "draft",
+ "items": [
+  {
+   "id": "gradeBands",
+   "value": [
+    {
+     "id": "asGood",
+     "atLeast": 0.9,
+     "text": "as good as a careful carer",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "close",
+     "atLeast": 0.7,
+     "text": "close to a careful carer",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "growing",
+     "atLeast": 0,
+     "text": "room to grow",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "decisionGradeValues",
+   "value": {
+    "best": 1,
+    "good": 0.8,
+    "poor": 0.3,
+    "harmful": 0
+   },
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "signals",
+   "value": {
+    "toilet": [
+     "carryToTray",
+     "scoopTray",
+     "addTray",
+     "moveTray"
+    ],
+    "crying": [
+     "comeBack",
+     "comfort",
+     "sitWith",
+     "stroke"
+    ],
+    "ladder": [
+     "giveSpace",
+     "stopHandling",
+     "stepIn",
+     "endVisit"
+    ]
+   },
+   "tag": "GA",
+   "sourceIds": [
+    "K3",
+    "K11"
+   ],
+   "note": "Signal types and the actions that count as a helpful response.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "responseCapMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "A signal with no helpful response counts as this many minutes.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "responsivenessFloorMinutes",
+   "value": 5,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Ratio = (carer median + floor) / (player median + floor), capped at 1.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "learningHabits",
+   "value": {
+    "tray": 1,
+    "scratch|post": 1,
+    "mouth": -1,
+    "handling": 0.5,
+    "socialConfidence": 1
+   },
+   "tag": "GA",
+   "sourceIds": [
+    "K3",
+    "K4",
+    "K5",
+    "K15"
+   ],
+   "note": "Weights for the learning part. Pouncing on hands counts against.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "learningFloor",
+   "value": 0.02,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "welfareFloor",
+   "value": 0.01,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "aloneToleranceScaleMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Alone tolerance counts in the learning part as its change divided by this many minutes."
+  },
+  {
+   "id": "aloneToleranceCountUpToMinutes",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "In the learning part, alone tolerance counts up to this many minutes. Beyond it the puppy copes with ordinary absences, and small ups and downs say nothing about the player."
+  },
+  {
+   "status": "draft",
+   "id": "lines",
+   "value": {
+    "decisions": "Decisions: {good} of {n} good or best.",
+    "welfareDays": "Welfare: as good as a careful carer on {k} of {n} days.",
+    "welfare": "Welfare: {band}.",
+    "responsiveness": "Reading your kitten: {band}.",
+    "learning": "What your kitten learned: {band}.",
+    "nights": "Night wakings handled calmly: {k} of {n}.",
+    "vetCalls": "You phoned the vet when unsure. That is always the right call."
+   },
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Plain lines for the trial summary.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "type": "sim-social",
+ "version": 1,
+ "about": "New experiences for a kitten (spec 3.7): confidence per category runs from -1 to 1. Kittens are most open to new things before about 7 weeks, mostly before they come home, so each experience weighs less than for a puppy of the same age (ages.json socialWeight).",
+ "overlay": "replace",
+ "status": "draft",
+ "categories": [
+  {
+   "status": "draft",
+   "id": "calmAdults",
+   "label": "calm adults",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "childrenCalm",
+   "label": "calm children",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "childrenLively",
+   "label": "lively children",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "visitingDog",
+   "label": "a calm dog, visiting",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "otherCats",
+   "label": "other cats",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "appliances",
+   "label": "the hoover and the washing machine",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "doorbell",
+   "label": "the doorbell and knocking",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "delivery",
+   "label": "delivery people at the door",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "carrier",
+   "label": "the cat carrier and the car",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "vetHandling",
+   "label": "being handled at the vet",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "grooming",
+   "label": "grooming",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "novelObjects",
+   "label": "odd new things, like a shopping bag",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "beingAlone",
+   "label": "being alone",
+   "tag": "GA",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "carer": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "goodPeakBelow",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "neutralPeakBelow",
+   "value": 50,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "badPeakAbove",
+   "value": 60,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Same model as the puppy's; kitten values are a game assumption.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "confidenceStep",
+   "value": 0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "firstGoodMul",
+   "value": 2,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "fearPeriodBadMul",
+   "value": 1.5,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "repeatDiminish",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Same model as the puppy's; kitten values are a game assumption.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakPerIntensity",
+   "value": 12,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakSensitivityBase",
+   "value": 0.6,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakSensitivityScale",
+   "value": 0.8,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakConfidenceScale",
+   "value": 0.7,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakForced",
+   "value": 35,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Same model as the puppy's; kitten values are a game assumption.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "peakRetreatRelief",
+   "value": 8,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakPairedRelief",
+   "value": 8,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakFearPeriodAdd",
+   "value": 8,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakLongExposurePerMinute",
+   "value": 0.5,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "peakCarriedRelief",
+   "value": 4,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "copeWellAbove",
+   "value": 0.25,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "mightFindHardBelow",
+   "value": -0.1,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": "",
+   "note": "Same model as the puppy's; kitten values are a game assumption."
+  },
+  {
+   "id": "laterFearNote",
+   "value": "Kittens are most open to new things before about 7 weeks, so much of this happened before yours came home. Gentle, positive experiences still help. This is a game estimate, not a prediction.",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

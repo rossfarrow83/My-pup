@@ -1,0 +1,209 @@
+{
+ "type": "sim-hazards",
+ "version": 1,
+ "about": "Hazards for the kitten-proofing challenge: a seeded pick each trial, each in one of its rooms. Found by exploring if left. Nothing is ever shown hurting the kitten: a hazard found leads to a calm decision, a near miss or a phone call to the vet.",
+ "overlay": "replace",
+ "status": "draft",
+ "pickPerTrial": 5,
+ "findChancePerMinute": {
+  "status": "draft",
+  "id": "findChancePerMinute",
+  "value": 0.04,
+  "tag": "GA",
+  "sourceIds": [],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "status": "draft",
+   "id": "lilies",
+   "label": "a vase of lilies",
+   "rooms": [
+    "living",
+    "kitchen"
+   ],
+   "spot": "the table",
+   "kind": "ingest",
+   "fix": "fix",
+   "fixLabel": "Take the lilies out of the house",
+   "why": "Every part of a lily, even the pollen and the vase water, is highly toxic to cats.",
+   "triage": "ateSomethingToxic",
+   "tag": "S",
+   "sourceIds": [
+    "K7"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "paracetamol",
+   "label": "paracetamol and other medicines",
+   "rooms": [
+    "bedroom",
+    "kitchen"
+   ],
+   "spot": "a bedside table or the counter",
+   "kind": "chemical",
+   "fix": "fix",
+   "fixLabel": "Put them away in a closed cupboard",
+   "why": "Paracetamol and many human medicines are poisonous to cats.",
+   "triage": "ateSomethingToxic",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hairBands",
+   "label": "hair bands and elastic bands",
+   "rooms": [
+    "living",
+    "bedroom",
+    "hall"
+   ],
+   "spot": "the floor",
+   "kind": "swallow",
+   "fix": "fix",
+   "fixLabel": "Tidy them into a closed box",
+   "why": "String, thread and elastic bands can be swallowed and cause serious gut problems.",
+   "triage": "swallowedSomething",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "wool",
+   "label": "a ball of wool and loose thread",
+   "rooms": [
+    "living"
+   ],
+   "spot": "a knitting bag",
+   "kind": "swallow",
+   "fix": "fix",
+   "fixLabel": "Put the knitting away",
+   "why": "Wool and thread are fun to chase but dangerous to swallow. Play with them only together, then put them away.",
+   "triage": "swallowedSomething",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "cables",
+   "label": "phone charger and lamp cables",
+   "rooms": [
+    "living",
+    "spare"
+   ],
+   "spot": "the floor by the socket",
+   "kind": "cable",
+   "fix": "fix",
+   "fixLabel": "Tidy, cover or unplug them",
+   "why": "Kittens may chew cables. Cover them or keep them out of reach.",
+   "triage": "chewedCable",
+   "tag": "RT",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "openWindow",
+   "label": "a window left wide open",
+   "rooms": [
+    "living",
+    "spare"
+   ],
+   "spot": "the window sill",
+   "kind": "fall",
+   "fix": "fix",
+   "fixLabel": "Close it, or fit a secure mesh screen",
+   "why": "Kittens can climb out of, or fall from, open windows.",
+   "triage": null,
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "washingMachine",
+   "label": "the washing machine door left open",
+   "rooms": [
+    "kitchen"
+   ],
+   "spot": "the kitchen",
+   "kind": "trap",
+   "fix": "fix",
+   "fixLabel": "Close it, and always check inside before a wash",
+   "why": "Kittens like to curl up in washing machines and tumble dryers. Keep the doors shut and check before every load.",
+   "triage": null,
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "cleaningProducts",
+   "label": "cleaning products",
+   "rooms": [
+    "kitchen"
+   ],
+   "spot": "under the sink",
+   "kind": "chemical",
+   "fix": "fix",
+   "fixLabel": "Fit a child lock or move them up",
+   "why": "Some cleaning products are toxic to cats, even on their paws. Keep them shut away and rinse surfaces.",
+   "triage": "ateSomethingToxic",
+   "tag": "RT",
+   "sourceIds": [
+    "K8"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "fine": [
+  {
+   "status": "draft",
+   "id": "waterBowlFine",
+   "label": "the water bowl",
+   "why": "Water should always be down.",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "scratchPostFine",
+   "label": "a tall, sturdy scratching post",
+   "why": "A post is exactly what a kitten needs.",
+   "tag": "S",
+   "sourceIds": [
+    "K4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

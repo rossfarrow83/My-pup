@@ -1,0 +1,197 @@
+{
+ "type": "sim-ages",
+ "version": 1,
+ "about": "Kitten curves by age in days (replaces the puppy's; overlay replace). 'linear' curves are interpolated between points; 'step' holds each value; 'ranges' are windows. Every item is a draft for vet and behaviourist review.",
+ "overlay": "replace",
+ "status": "draft",
+ "items": [
+  {
+   "status": "draft",
+   "id": "bladderAwakeMinutes",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "linear",
+   "unit": "minutes from empty to 'must go now' for a calm, awake kitten",
+   "points": [
+    [
+     56,
+     150
+    ],
+    [
+     84,
+     190
+    ],
+    [
+     112,
+     230
+    ],
+    [
+     168,
+     300
+    ]
+   ],
+   "note": "No source found. Kittens use a tray on their own, so this sets how often, not how much help they need.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "awakeSpellMinutes",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "linear",
+   "unit": "longest comfortable awake spell",
+   "points": [
+    [
+     56,
+     50
+    ],
+    [
+     98,
+     70
+    ],
+    [
+     168,
+     100
+    ]
+   ],
+   "note": "Kittens sleep a lot, in short spells. Game assumption.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sleepRecoveryMinutes",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "linear",
+   "unit": "minutes of sleep to clear sleep pressure from 100 to 0",
+   "points": [
+    [
+     56,
+     80
+    ],
+    [
+     168,
+     70
+    ]
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sleepNeedHours",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "linear",
+   "unit": "hours of sleep a day",
+   "points": [
+    [
+     56,
+     18
+    ],
+    [
+     98,
+     17
+    ],
+    [
+     168,
+     16
+    ]
+   ],
+   "note": "Commonly said; no source checked yet (reviewer question).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "mealsPerDay",
+   "tag": "RT",
+   "sourceIds": [
+    "K6",
+    "K2"
+   ],
+   "interp": "step",
+   "unit": "meals a day",
+   "points": [
+    [
+     56,
+     4
+    ],
+    [
+     98,
+     3
+    ],
+    [
+     182,
+     2
+    ]
+   ],
+   "note": "Small, frequent meals (K6). Game text says: follow the food pack and ask your vet.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "socialWeight",
+   "tag": "RT",
+   "sourceIds": [
+    "K11",
+    "K12"
+   ],
+   "interp": "linear",
+   "unit": "weight of a new experience by age",
+   "points": [
+    [
+     56,
+     0.8
+    ],
+    [
+     98,
+     0.5
+    ],
+    [
+     182,
+     0.3
+    ],
+    [
+     365,
+     0.2
+    ]
+   ],
+   "note": "Kittens are most open to new things before about 7 weeks, mostly before they come home; gentle experiences still count. Shape is a game assumption.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "fearPeriods",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "ranges",
+   "unit": "age-day windows where bad experiences weigh more",
+   "ranges": [],
+   "note": "None modelled for kittens (reviewer question).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "teething",
+   "tag": "GA",
+   "sourceIds": [],
+   "interp": "ranges",
+   "unit": "age-day window of teething",
+   "ranges": [
+    [
+     84,
+     180
+    ]
+   ],
+   "note": "Adult teeth come through at roughly 3 to 6 months; to check.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "type": "sim-breeds-traits",
+ "version": 1,
+ "about": "The kitten course has no breeds: one profile, an energetic young kitten.",
+ "overlay": "replace",
+ "status": "draft",
+ "default": "kitten",
+ "items": [
+  {
+   "status": "draft",
+   "id": "kitten",
+   "tag": "GA",
+   "sourceIds": [],
+   "energyPrior": 0.6,
+   "size": "M",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

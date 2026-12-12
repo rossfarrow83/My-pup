@@ -1,0 +1,862 @@
+{
+ "type": "sim-behaviours",
+ "version": 1,
+ "about": "What the kitten does, chosen by utility each minute as for the puppy (spec 3.5): U = sum of terms, plus inertia and seeded noise. Ids the engine knows (sleep, settle, toilet, eat, drink, cry, zoomies, mouth, greet, hide, explore, circle) keep their meaning; the rest are the kitten's own (features/kitsim/rules.js moves the kitten to the right place).",
+ "overlay": "replace",
+ "status": "draft",
+ "selection": {
+  "status": "draft",
+  "id": "selection",
+  "tag": "GA",
+  "sourceIds": [],
+  "inertia": 0.1,
+  "cooldownPenalty": 0.15,
+  "burstAppliesTo": [
+   "seekAttention",
+   "mouth"
+  ],
+  "arrivalWindowMinutes": 3,
+  "exploreMoveChance": 0.3,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "sleep",
+   "label": "asleep",
+   "pose": "curl",
+   "minMinutes": 20,
+   "startIf": [
+    {
+     "src": "need:sleepPressure",
+     "gt": 35
+    }
+   ],
+   "endIf": [
+    {
+     "src": "need:sleepPressure",
+     "lt": 4
+    }
+   ],
+   "blockIf": [
+    {
+     "src": "need:arousal",
+     "gt": 80,
+     "unless": {
+      "src": "need:sleepPressure",
+      "gt": 95
+     }
+    },
+    {
+     "src": "need:stress",
+     "gt": 70,
+     "unless": {
+      "src": "need:sleepPressure",
+      "gt": 95
+     }
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:sleepPressure",
+     "f": "q",
+     "w": 1.2
+    },
+    {
+     "src": "const",
+     "w": 0.1
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": -0.6
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": -0.4
+    },
+    {
+     "src": "ctx:quietRoom",
+     "w": 0.1
+    },
+    {
+     "src": "ctx:visitorPresent",
+     "w": -0.3
+    }
+   ],
+   "note": "Kittens sleep a great deal, in short spells.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "settle",
+   "label": "loafing, paws tucked under",
+   "pose": "loaf",
+   "minMinutes": 5,
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.12
+    },
+    {
+     "src": "need:sleepPressure",
+     "f": "l",
+     "w": 0.25
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": -0.3
+    },
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": -0.3
+    },
+    {
+     "src": "ctx:playerPresent",
+     "w": 0.06
+    }
+   ],
+   "sleepPressureMul": 0.5,
+   "arousalHalfLifeMul": 0.7,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "id": "toilet",
+   "label": "using the litter tray",
+   "pose": "toilet",
+   "minMinutes": 1,
+   "requires": [
+    "canToiletNow"
+   ],
+   "terms": [
+    {
+     "src": "toiletNeed",
+     "f": "q",
+     "w": 1.5
+    },
+    {
+     "src": "ctx:trayAppeal",
+     "f": "l",
+     "w": 0.5
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "id": "circle",
+   "label": "sniffing and scratching at the floor",
+   "pose": "sniff",
+   "minMinutes": 1,
+   "requires": [
+    "toiletUrgent"
+   ],
+   "terms": [
+    {
+     "src": "toiletNeed",
+     "f": "q",
+     "w": 0.9
+    }
+   ],
+   "note": "The sign a kitten needs its tray: pop it in gently.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "eat",
+   "label": "eating",
+   "pose": "eat",
+   "minMinutes": 3,
+   "requires": [
+    "foodReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:hunger",
+     "f": "q",
+     "w": 1.4
+    },
+    {
+     "src": "const",
+     "w": 0.5
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "drink",
+   "label": "drinking",
+   "pose": "eat",
+   "minMinutes": 1,
+   "requires": [
+    "waterReachable"
+   ],
+   "startIf": [
+    {
+     "src": "need:thirst",
+     "gt": 25
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:thirst",
+     "f": "q",
+     "w": 1.3
+    },
+    {
+     "src": "const",
+     "w": 0.2
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "seekFood",
+   "label": "miaowing for food",
+   "pose": "sit",
+   "minMinutes": 2,
+   "startIf": [
+    {
+     "src": "need:hunger",
+     "gt": 55
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:hunger",
+     "f": "q",
+     "w": 0.7
+    },
+    {
+     "src": "trait:foodDrive",
+     "f": "l",
+     "w": 0.15
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K11"
+   ],
+   "id": "groom",
+   "label": "washing itself",
+   "pose": "groom",
+   "minMinutes": 3,
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.04
+    },
+    {
+     "src": "ctx:justAte",
+     "w": 0.35
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.15
+    }
+   ],
+   "stressHalfLifeMul": 0.8,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K4"
+   ],
+   "id": "scratchPost",
+   "label": "scratching the scratching post",
+   "pose": "scratch",
+   "minMinutes": 1,
+   "maxMinutes": 3,
+   "requires": [
+    "postReachable"
+   ],
+   "terms": [
+    {
+     "src": "ctx:justWoke",
+     "w": 0.4
+    },
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.3
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.15
+    },
+    {
+     "src": "habit:scratch|post",
+     "f": "l",
+     "w": 0.5
+    },
+    {
+     "src": "ctx:postHere",
+     "w": 0.15
+    }
+   ],
+   "effects": {
+    "boredom": -1
+   },
+   "habit": "scratch|post",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K4"
+   ],
+   "id": "scratchFurniture",
+   "label": "scratching the sofa",
+   "pose": "scratch",
+   "minMinutes": 1,
+   "maxMinutes": 3,
+   "requires": [
+    "furnitureReachable"
+   ],
+   "terms": [
+    {
+     "src": "ctx:justWoke",
+     "w": 0.4
+    },
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.3
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.15
+    },
+    {
+     "src": "habit:scratch|furniture",
+     "f": "l",
+     "w": 0.5
+    }
+   ],
+   "effects": {
+    "boredom": -1
+   },
+   "habit": "scratch|furniture",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K5"
+   ],
+   "id": "mouth",
+   "label": "pouncing on hands and feet",
+   "pose": "pounce",
+   "minMinutes": 1,
+   "requires": [
+    "handInReach"
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.4
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.5,
+     "when": {
+      "src": "need:sleepPressure",
+      "gt": 60,
+      "mul": 1.3
+     }
+    },
+    {
+     "src": "habit:mouth",
+     "f": "l",
+     "w": 1.2
+    }
+   ],
+   "effects": {
+    "arousal": 1
+   },
+   "extinguishable": true,
+   "habit": "mouth",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "explore",
+   "label": "exploring",
+   "pose": "sniff",
+   "minMinutes": 2,
+   "blockIf": [
+    {
+     "src": "need:stress",
+     "gt": 50
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.6
+    },
+    {
+     "src": "const",
+     "w": 0.1
+    },
+    {
+     "src": "ctx:novelty",
+     "w": 0.2
+    }
+   ],
+   "effects": {
+    "boredom": -1.5
+   },
+   "arousalHalfLifeMul": 0.5,
+   "moveTo": "wander",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "playAlone",
+   "label": "batting a toy about",
+   "pose": "pounce",
+   "minMinutes": 2,
+   "requires": [
+    "toyReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:boredom",
+     "f": "q",
+     "w": 0.5
+    },
+    {
+     "src": "trait:energy",
+     "f": "l",
+     "w": 0.2
+    },
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.1
+    }
+   ],
+   "effects": {
+    "boredom": -1.5,
+    "arousal": 0.5
+   },
+   "sleepPressureMul": 1.25,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K13"
+   ],
+   "id": "perch",
+   "label": "watching from up high",
+   "pose": "loaf",
+   "minMinutes": 5,
+   "requires": [
+    "perchReachable"
+   ],
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.05
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.5
+    },
+    {
+     "src": "ctx:visitorPresent",
+     "w": 0.3
+    }
+   ],
+   "stressHalfLifeMul": 0.6,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "follow",
+   "label": "trotting after you, tail up",
+   "pose": "tailup",
+   "minMinutes": 1,
+   "requires": [
+    "playerElsewhereReachable"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "l",
+     "w": 0.6
+    },
+    {
+     "src": "trait:independence",
+     "f": "l",
+     "w": -0.3
+    },
+    {
+     "src": "const",
+     "w": 0.05
+    }
+   ],
+   "blockIf": [
+    {
+     "src": "need:stress",
+     "gt": 45
+    }
+   ],
+   "moveTo": "player",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "seekAttention",
+   "label": "rubbing round your legs",
+   "pose": "tailup",
+   "minMinutes": 1,
+   "requires": [
+    "playerPresent"
+   ],
+   "blockIf": [
+    {
+     "src": "need:stress",
+     "gt": 45
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "q",
+     "w": 0.8
+    },
+    {
+     "src": "habit:seekAttention",
+     "f": "l",
+     "w": 0.4
+    }
+   ],
+   "extinguishable": true,
+   "habit": "seekAttention",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "cry",
+   "label": "miaowing for you",
+   "pose": "sit",
+   "minMinutes": 1,
+   "requires": [
+    "separated"
+   ],
+   "terms": [
+    {
+     "src": "need:social",
+     "f": "q",
+     "w": 0.6
+    },
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.6
+    },
+    {
+     "src": "habit:cry|alone",
+     "f": "l",
+     "w": 0.3
+    }
+   ],
+   "habit": "cry|alone",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K5"
+   ],
+   "id": "zoomies",
+   "label": "racing about with the zoomies",
+   "pose": "pounce",
+   "minMinutes": 2,
+   "maxMinutes": 4,
+   "startIf": [
+    {
+     "src": "need:arousal",
+     "gt": 55
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:arousal",
+     "f": "l",
+     "w": 0.8,
+     "when": {
+      "src": "need:sleepPressure",
+      "gt": 85,
+      "mul": 1.2
+     }
+    },
+    {
+     "src": "need:boredom",
+     "f": "l",
+     "w": 0.3,
+     "if": {
+      "src": "need:boredom",
+      "gt": 60
+     }
+    },
+    {
+     "src": "const",
+     "w": -0.25
+    },
+    {
+     "src": "ctx:evening",
+     "w": 0.1
+    }
+   ],
+   "effects": {
+    "arousal": -2
+   },
+   "sleepPressureMul": 1.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K2",
+    "K11"
+   ],
+   "id": "hide",
+   "label": "hiding",
+   "pose": "hide",
+   "minMinutes": 5,
+   "requires": [
+    "retreatAvailable"
+   ],
+   "startIf": [
+    {
+     "src": "need:stress",
+     "gt": 30
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 1
+    },
+    {
+     "src": "ctx:fearTrigger",
+     "w": 0.3
+    },
+    {
+     "src": "ctx:newHome",
+     "f": "l",
+     "w": 0.2
+    }
+   ],
+   "stressHalfLifeMul": 0.6,
+   "note": "Hiding is how a cat copes. Let it come out in its own time.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "K11"
+   ],
+   "id": "freeze",
+   "label": "frozen, crouched low",
+   "pose": "crouch",
+   "minMinutes": 1,
+   "requires": [
+    "fearTrigger"
+   ],
+   "startIf": [
+    {
+     "src": "need:stress",
+     "gt": 40
+    }
+   ],
+   "terms": [
+    {
+     "src": "need:stress",
+     "f": "l",
+     "w": 0.7
+    },
+    {
+     "src": "ctx:noRetreat",
+     "w": 0.2
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "greet",
+   "label": "coming to see who is here",
+   "pose": "tailup",
+   "minMinutes": 1,
+   "requires": [
+    "arrival"
+   ],
+   "blockIf": [
+    {
+     "src": "need:stress",
+     "gt": 40
+    }
+   ],
+   "terms": [
+    {
+     "src": "const",
+     "w": 0.4
+    },
+    {
+     "src": "need:social",
+     "f": "l",
+     "w": 0.3
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "playWithYou",
+   "label": "chasing the toy with you",
+   "pose": "pounce",
+   "forced": true,
+   "effects": {
+    "boredom": -3,
+    "social": -3,
+    "arousal": 2
+   },
+   "sleepPressureMul": 1.5,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "training",
+   "label": "learning something with you",
+   "pose": "sit",
+   "forced": true,
+   "effects": {
+    "boredom": -2,
+    "social": -2
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "carried",
+   "label": "being carried",
+   "pose": "loaf",
+   "forced": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "onWalk",
+   "label": "out with you",
+   "pose": "loaf",
+   "forced": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "id": "away",
+   "label": "in the carrier, out with you",
+   "pose": "loaf",
+   "forced": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

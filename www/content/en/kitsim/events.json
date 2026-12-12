@@ -1,0 +1,2354 @@
+{
+ "type": "sim-events",
+ "version": 1,
+ "about": "The kitten's scripted moments, decision cards with rubric grades (best, good, poor, harmful), health conditions with kind resolutions, and its emergent lines. Grades judge the choice, not the luck. 'Phone the vet' is always there and never counts against anyone. No condition ever leads to the kitten being hurt or worse.",
+ "overlay": "replace",
+ "status": "draft",
+ "lessonMap": {
+  "K-first-days": 5,
+  "K-home": 4,
+  "K-food": 6,
+  "K-hazards": 6,
+  "K-litter": 7,
+  "K-play": 8,
+  "K-scratch": 8,
+  "K-handling": 9,
+  "K-reading": 9,
+  "K-others": 10,
+  "K-outdoors": 10,
+  "K-vet": 11,
+  "K-costs": 12
+ },
+ "director": {
+  "status": "draft",
+  "id": "director",
+  "tag": "GA",
+  "sourceIds": [],
+  "minCardGapMinutes": 20,
+  "quietAfterHardMinutes": 60,
+  "maxDelayMinutes": 120,
+  "liveCardExpiresMinutes": 30,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "phoneVet": {
+  "status": "draft",
+  "id": "phoneVet",
+  "tag": "GA",
+  "sourceIds": [],
+  "notNeededMinutes": 5,
+  "notNeededText": "The vet nurse says there is nothing to worry about this time, and that you were right to check. Phoning when you are unsure is always the right thing to do.",
+  "neededText": "The vet team listened and told you what to do. Ask your vet whenever you are unsure.",
+  "insuranceExcess": 99,
+  "note": "Insurance excess is a placeholder, as in the puppy trial.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "conditions": [
+  {
+   "status": "draft",
+   "tag": "S",
+   "visibleSignal": "quietOffColour",
+   "id": "tummyUpset",
+   "sourceIds": [
+    "K6"
+   ],
+   "durationMinutes": 2880,
+   "adviceDurationMul": 0.75,
+   "comfortDrop": 15,
+   "diarrhoea": true,
+   "card": "tummyUpsetMild",
+   "text": "Loose poos today. Food changes often upset young tummies.",
+   "cards": [
+    "tummyUpsetMild",
+    "tummyUpsetCheck"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "visibleSignal": "quietOffColour",
+   "id": "ingested",
+   "sourceIds": [
+    "K7",
+    "K8"
+   ],
+   "durationMinutes": 1440,
+   "delayedDurationMinutes": 2880,
+   "comfortDrop": 20,
+   "bill": 300,
+   "delayedBill": 600,
+   "escalateAfterMinutes": 360,
+   "card": "ateSomethingToxic",
+   "text": "It got hold of something that is poisonous to cats.",
+   "cards": [
+    "ateSomethingToxic",
+    "ateSomethingToxicLater"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "visibleSignal": "quietOffColour",
+   "id": "swallowedToy",
+   "sourceIds": [
+    "K8"
+   ],
+   "durationMinutes": 1440,
+   "delayedDurationMinutes": 2880,
+   "comfortDrop": 15,
+   "bill": 250,
+   "delayedBill": 500,
+   "escalateAfterMinutes": 360,
+   "card": "swallowedSomething",
+   "text": "It may have swallowed some thread or an elastic band.",
+   "cards": [
+    "swallowedSomething",
+    "swallowedSomethingLater"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "tag": "S",
+   "visibleSignal": "quietOffColour",
+   "id": "cableChew",
+   "sourceIds": [
+    "K8"
+   ],
+   "durationMinutes": 720,
+   "delayedDurationMinutes": 1440,
+   "comfortDrop": 10,
+   "bill": 75,
+   "delayedBill": 150,
+   "escalateAfterMinutes": 240,
+   "card": "chewedCable",
+   "text": "The charger has stopped working. The kitten jumped back and seems fine, but phone the vet to check its mouth.",
+   "cards": [
+    "chewedCable"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "cards": [
+  {
+   "status": "draft",
+   "id": "nightWaking",
+   "tag": "GA",
+   "sourceIds": [],
+   "hard": false,
+   "noCard": true,
+   "note": "Night wakings are answered with comfort, ignore or play actions, not a card.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "cableNearMiss",
+   "tag": "RT",
+   "sourceIds": [
+    "K8"
+   ],
+   "hard": true,
+   "card": {
+    "title": "Cable!",
+    "body": "The kitten is batting and chewing the phone charger cable.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "swap",
+      "label": "Calmly lift it away, play with the wand toy, then cover or unplug the cable",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "play",
+         "kind": "wand",
+         "minutes": 5
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "fixHazard",
+         "hazard": "cables"
+        }
+       }
+      ],
+      "why": "Cover or unplug cables a kitten can reach (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "shout",
+      "label": "Shout at it",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 1
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "tellOff"
+        }
+       }
+      ],
+      "why": "Shouting frightens a kitten and leaves the cable where it is (K14).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "nothing",
+      "label": "Leave it; it will get bored",
+      "grade": "harmful",
+      "costs": {
+       "money": 15,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New phone charger",
+        "amount": 15
+       },
+       {
+        "op": "condition",
+        "chance": 1,
+        "condition": "cableChew"
+       }
+      ],
+      "why": "Chewing a live cable is dangerous (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "tummyUpsetMild",
+   "tag": "S",
+   "sourceIds": [
+    "K6"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Loose poos",
+    "body": "The kitten has loose poos in the tray. It is bright, eating and drinking. It changed food recently.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "adviceToday",
+      "label": "Phone the vet for advice today",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "advice",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Kittens are small and can lose fluids quickly, so phone for advice. Keep fresh water down.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "advice",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Always fine when unsure. With these signs, advice today is enough.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "waitTwoDays",
+      "label": "Wait two days to see",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 720
+       }
+      ],
+      "why": "Young kittens can go downhill quickly; phone for advice.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "starve",
+      "label": "Stop its food for a day",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "add",
+        "path": "needs.hunger",
+        "value": 40
+       },
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 720
+       }
+      ],
+      "why": "Never starve a kitten. Phone the vet.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "tummyUpsetCheck",
+   "tag": "S",
+   "sourceIds": [
+    "K6"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Still loose",
+    "body": "The loose poos have not settled and the kitten is quieter than usual.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Quieter as well as loose: time to phone.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Wait another day",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "tummyUpsetCheck",
+        "afterMinutes": 720
+       }
+      ],
+      "why": "Phone the vet now.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "ateSomethingToxic",
+   "tag": "S",
+   "sourceIds": [
+    "K7",
+    "K8"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "It got hold of something",
+    "body": "The kitten has been at {hazard}. It seems fine right now.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now and say what and how much",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 90
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "ingested"
+       }
+      ],
+      "why": "Signs can be delayed, so phone straight away (K7, K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Wait and see; it seems fine",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "ateSomethingToxicLater",
+        "afterMinutes": 360
+       }
+      ],
+      "why": "Signs can be delayed. Phone the vet now.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "ateSomethingToxicLater",
+   "tag": "S",
+   "sourceIds": [
+    "K7"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Quiet and off its food",
+    "body": "Hours later, the kitten is hiding, quiet and not interested in its food.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 120
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vetDelayed",
+        "condition": "ingested"
+       }
+      ],
+      "why": "Phone now. Earlier is always better with poisons.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Wait until morning",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "ateSomethingToxicLater",
+        "afterMinutes": 240
+       }
+      ],
+      "why": "Phone the vet now.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "swallowedSomething",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Did it swallow it?",
+    "body": "You can't find the end of {hazard} the kitten was playing with.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "swallowedToy"
+       }
+      ],
+      "why": "Never pull on thread you can see. Phone the vet (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Wait to see if it passes",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "swallowedSomethingLater",
+        "afterMinutes": 360
+       }
+      ],
+      "why": "Swallowed thread can cause serious gut problems. Phone the vet.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "swallowedSomethingLater",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "Off its food",
+    "body": "The kitten has been sick and is off its food.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet now",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 120
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vetDelayed",
+        "condition": "swallowedToy"
+       }
+      ],
+      "why": "Phone now.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Wait until tomorrow",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "followUp",
+        "card": "swallowedSomethingLater",
+        "afterMinutes": 240
+       }
+      ],
+      "why": "Phone the vet now.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "chewedCable",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "hard": true,
+   "health": true,
+   "card": {
+    "title": "The cable",
+    "body": "The charger has stopped working. The kitten jumped back and seems fine.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "phoneNow",
+      "label": "Phone the vet to check its mouth, and cover the cables",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 60
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "vet",
+        "condition": "cableChew"
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "fixHazard",
+         "hazard": "cables"
+        }
+       }
+      ],
+      "why": "Phone the vet after any chewed cable, even if the kitten seems fine.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "It seems fine; carry on",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "resolveCondition",
+        "via": "time",
+        "condition": "cableChew"
+       }
+      ],
+      "why": "Phone the vet to be safe, and cover the cables.",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "emergent": [
+  {
+   "status": "draft",
+   "id": "accident",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}, not in the tray.",
+   "debrief": "It needed to go and nothing about the tray put it off. Keep the tray clean and close by.",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentDirty",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}: the tray was dirty.",
+   "debrief": "Cats avoid a dirty tray. Scoop at least daily, and after each use when you can (K3).",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentNearFood",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}: the tray is next to its food.",
+   "debrief": "Cats don't like to toilet near where they eat. Keep the tray away from food and water (K3).",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentBusy",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}: the tray is somewhere busy.",
+   "debrief": "A tray in a busy spot can feel unsafe. Put it somewhere quiet (K3).",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentFar",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}: the tray was too far away.",
+   "debrief": "A young kitten can't hold on long. One tray per cat plus one, in different places, helps (K3).",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentNoTray",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot}: it couldn't get to a tray.",
+   "debrief": "Shut away from its tray, a kitten has no choice. Make sure it can always reach one.",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentHabit",
+   "tag": "RT",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Wee on {spot} again.",
+   "debrief": "The smell draws it back. Clean with an enzymatic cleaner, not ordinary products.",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentHidden",
+   "tag": "RT",
+   "sourceIds": [
+    "K14"
+   ],
+   "text": "You find a wet patch behind the sofa.",
+   "debrief": "A kitten that has been told off learns to go where you can't see, not to use the tray (K14).",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "accidentTummy",
+   "tag": "S",
+   "sourceIds": [
+    "K6"
+   ],
+   "text": "An accident, while its tummy is upset. That's not its fault.",
+   "debrief": "A tummy upset gives far less warning. It passes.",
+   "lesson": "K-vet",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "weeOutside",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Used the litter tray.",
+   "debrief": "A clean, quiet tray it can reach easily: that is all a kitten needs.",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "pooOutside",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "text": "Poo in the tray, neatly buried.",
+   "debrief": "Scoop it out soon: kittens like a clean tray.",
+   "lesson": "K-litter",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "scratchedSofa",
+   "tag": "S",
+   "sourceIds": [
+    "K4"
+   ],
+   "text": "Scratching the sofa arm.",
+   "debrief": "Scratching is normal. Put a tall, sturdy post right by the sofa and calmly move it there (K4).",
+   "lesson": "K-scratch",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "cryingBehindGate",
+   "tag": "GA",
+   "sourceIds": [],
+   "text": "Miaowing at the door while you were out.",
+   "debrief": "It was on its own longer than it could cope with. Build up time alone slowly.",
+   "lesson": "K-first-days",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "zoomies",
+   "tag": "RT",
+   "sourceIds": [
+    "K5"
+   ],
+   "text": "Zoomies!",
+   "debrief": "Kittens race about at dusk and in the night. A good play and a meal before bed help.",
+   "lesson": "K-play",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hardMouthing",
+   "tag": "S",
+   "sourceIds": [
+    "K5"
+   ],
+   "text": "Biting and kicking your hand.",
+   "debrief": "Hands are not toys. Keep still, then offer the wand toy (K5).",
+   "lesson": "K-play",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hazardFound",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "text": "The kitten found {hazard}.",
+   "debrief": "It was left within reach during kitten-proofing.",
+   "lesson": "K-hazards",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hidesFromPerson",
+   "tag": "RT",
+   "sourceIds": [
+    "K14"
+   ],
+   "text": "It keeps its distance from you.",
+   "debrief": "Telling off, spraying or pulling it out teach worry, not manners (K14).",
+   "lesson": "K-reading",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "ladderSignal",
+   "tag": "S",
+   "sourceIds": [
+    "K11"
+   ],
+   "text": "Did you see that? {signal}",
+   "debrief": "Early signs of worry. Give space when you see them, so it doesn't need to hiss.",
+   "lesson": "K-reading",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightWaking",
+   "tag": "RT",
+   "sourceIds": [
+    "K2"
+   ],
+   "text": "Awake and miaowing in the night.",
+   "debrief": "First nights in a new home are a big change. A brief, calm check helps; play does not.",
+   "lesson": "K-first-days",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightZoomies",
+   "tag": "RT",
+   "sourceIds": [
+    "K5"
+   ],
+   "text": "Zoomies at three in the morning.",
+   "debrief": "Stay boring: no play in the night. Play and feed it before bed instead.",
+   "lesson": "K-play",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "huntCycle",
+   "tag": "RT",
+   "sourceIds": [
+    "K5"
+   ],
+   "text": "Play, then food, a wash and a long nap.",
+   "debrief": "Hunt, catch, eat, groom, sleep: food after play rounds off the hunt (K5).",
+   "lesson": "K-play",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "openedTooSoon",
+   "tag": "RT",
+   "sourceIds": [
+    "K2"
+   ],
+   "text": "It shot under the sofa and won't come out.",
+   "debrief": "The rest of the house was too much, too soon. Let it come out in its own time.",
+   "lesson": "K-first-days",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "cameOut",
+   "tag": "S",
+   "sourceIds": [
+    "K2"
+   ],
+   "text": "It came out on its own, tail up.",
+   "debrief": "Given time and space, kittens come out when they are ready.",
+   "lesson": "K-first-days",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "status": "draft",
+   "id": "comingHome",
+   "tag": "S",
+   "sourceIds": [
+    "K1",
+    "K2"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 420,
+    "minuteTo": 440
+   },
+   "hard": false,
+   "card": {
+    "title": "Coming home",
+    "body": "Your 9-week-old kitten is in the carrier. How will the first hours go?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "safeRoom",
+      "label": "A quiet safe room ready: litter tray, food, water, bed, a box to hide in and a scratching post. Sit quietly and let it come to you",
+      "grade": "best",
+      "costs": {
+       "money": 120,
+       "timeMin": 30
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Tray, bowls, bed, carrier, post and toys",
+        "amount": 120
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "sitWith"
+        }
+       }
+      ],
+      "why": "A safe room with everything it needs, and time, helps a kitten settle (K2).",
+      "lesson": "K-first-days",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "wholeHouse",
+      "label": "Open the carrier in the living room so it can explore the whole house, and invite friends round to meet it",
+      "grade": "poor",
+      "costs": {
+       "money": 120,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Tray, bowls, bed, carrier, post and toys",
+        "amount": 120
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "openDoor",
+         "door": "spareDoor"
+        }
+       },
+       {
+        "op": "visitor",
+        "category": "calmAdults",
+        "style": "excited",
+        "minutes": 90,
+        "briefed": false
+       },
+       {
+        "op": "add",
+        "path": "needs.stress",
+        "value": 20
+       }
+      ],
+      "why": "A whole house and new people at once is a lot for a kitten. Start small and quiet (K2).",
+      "lesson": "K-first-days",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "litterSetup",
+   "tag": "S",
+   "sourceIds": [
+    "K3",
+    "K13"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 540,
+    "minuteTo": 600
+   },
+   "hard": false,
+   "card": {
+    "title": "Where does the tray go?",
+    "body": "You are setting up the litter tray. Where will it go?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "quietCorner",
+      "label": "In a quiet corner of its room, away from its food and water, with the same litter it used before",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "moveTray",
+         "tray": 0,
+         "room": "spare",
+         "nearFood": false
+        }
+       }
+      ],
+      "why": "Away from food and water, somewhere quiet, with familiar litter (K3).",
+      "lesson": "K-litter",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "byBowls",
+      "label": "Next to the food and water, so everything is together",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "moveTray",
+         "tray": 0,
+         "room": "spare",
+         "nearFood": true
+        }
+       }
+      ],
+      "why": "Cats don't like to toilet next to where they eat and drink (K3, K13).",
+      "lesson": "K-litter",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "hall",
+      "label": "In the hall by the front door, out of the way",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "moveTray",
+         "tray": 0,
+         "room": "hall",
+         "nearFood": false
+        }
+       }
+      ],
+      "why": "A busy hall is not out of the way for a kitten, and its room is shut (K3).",
+      "lesson": "K-litter",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "insurance",
+   "tag": "RT",
+   "sourceIds": [
+    "K9"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 660,
+    "minuteTo": 720
+   },
+   "hard": false,
+   "card": {
+    "title": "Pet insurance",
+    "body": "The rescue centre gave you a few weeks' free cover. Will you keep insurance going?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "insure",
+      "label": "Compare policies and keep lifetime cover going",
+      "grade": "best",
+      "costs": {
+       "money": 12,
+       "timeMin": 15
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Pet insurance (a month)",
+        "amount": 12
+       },
+       {
+        "op": "set",
+        "path": "health.insured",
+        "value": true
+       }
+      ],
+      "why": "Vet bills can be large. Read what a policy covers before choosing.",
+      "lesson": "K-costs",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "noInsure",
+      "label": "Let it lapse and save the money",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "set",
+        "path": "health.insured",
+        "value": false
+       }
+      ],
+      "why": "Without insurance or savings, a vet bill can be hard to pay.",
+      "lesson": "K-costs",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "firstVet",
+   "tag": "S",
+   "sourceIds": [
+    "K9",
+    "K15"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 840,
+    "minuteTo": 960
+   },
+   "hard": false,
+   "card": {
+    "title": "First vet visit",
+    "body": "The vet can see the kitten this afternoon for a health check and its first vaccination.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "go",
+      "label": "Go, with the carrier left open in its room beforehand and treats for the visit",
+      "grade": "best",
+      "costs": {
+       "money": 60,
+       "timeMin": 90
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "vaccinate"
+        }
+       },
+       {
+        "op": "vetVisit",
+        "amount": 60,
+        "label": "Vet check and first vaccination",
+        "minutes": 90,
+        "carried": true,
+        "treats": true
+       }
+      ],
+      "why": "A first check and vaccination at about 8 to 9 weeks, and a carrier it knows (K9, K15).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "later",
+      "label": "Leave the vaccinations; it is staying indoors",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "flag",
+        "flag": "skippedVaccine",
+        "value": true
+       }
+      ],
+      "why": "Indoor kittens still need vaccinating: infections can come in on shoes and clothes. Ask your vet (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "firstNight",
+   "tag": "S",
+   "sourceIds": [
+    "K2"
+   ],
+   "when": {
+    "trialDay": 1,
+    "minuteFrom": 1320,
+    "minuteTo": 1370
+   },
+   "hard": false,
+   "card": {
+    "title": "First night",
+    "body": "Bedtime. Where will the kitten sleep tonight?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "safeRoom",
+      "label": "In its safe room with its bed, a warm hiding place, water and the tray. A brief, calm check if it cries",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "nightRoom",
+         "room": "spare"
+        }
+       }
+      ],
+      "why": "Everything it needs within reach, and a calm check if it is upset (K2).",
+      "lesson": "K-first-days",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "kitchenNoTray",
+      "label": "Shut in the kitchen with its bed; the tray stays in its room",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "nightRoom",
+         "room": "kitchen"
+        }
+       }
+      ],
+      "why": "Shut away from its tray, it has nowhere to go in the night (K3).",
+      "lesson": "K-first-days",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "bedroom",
+      "label": "In your bedroom with you, door shut, the tray left in its room",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "nightRoom",
+         "room": "bedroom"
+        }
+       }
+      ],
+      "why": "Fine for company, but it must be able to reach a tray, food and water.",
+      "lesson": "K-first-days",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "night": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "handPlayFriend",
+   "tag": "S",
+   "sourceIds": [
+    "K5"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 600,
+    "minuteTo": 720
+   },
+   "hard": false,
+   "card": {
+    "title": "Wriggling fingers",
+    "body": "A friend is visiting and wriggles their fingers under a blanket for the kitten to pounce on. It's very cute.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "wand",
+      "label": "Hand them the wand toy and ask them to keep hands still",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "play",
+         "kind": "wand",
+         "minutes": 10
+        }
+       }
+      ],
+      "why": "Play with toys, never hands: a kitten that learns hands are prey bites them later (K5).",
+      "lesson": "K-play",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "letThem",
+      "label": "Let them carry on; it's only a kitten",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "habit",
+        "key": "mouth",
+        "value": 0.15
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "play",
+         "kind": "hands",
+         "minutes": 10
+        }
+       }
+      ],
+      "why": "It is cute now, and painful later: hand play teaches biting (K5).",
+      "lesson": "K-play",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "foodChange",
+   "tag": "S",
+   "sourceIds": [
+    "K6"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 480,
+    "minuteTo": 600,
+    "orTrialDay": 2
+   },
+   "hard": false,
+   "card": {
+    "title": "Food change",
+    "body": "The rescue centre's food is running out. How will you change over?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "gradual",
+      "label": "Mix the new kitten food into the old over about a week",
+      "grade": "best",
+      "costs": {
+       "money": 15,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New kitten food",
+        "amount": 15
+       },
+       {
+        "op": "set",
+        "path": "food.change",
+        "value": "gradual"
+       },
+       {
+        "op": "condition",
+        "chanceKey": "gradual",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "Change food gradually (K6).",
+      "lesson": "K-food",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "overnight",
+      "label": "Switch to the new food from tonight",
+      "grade": "poor",
+      "costs": {
+       "money": 15,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "New kitten food",
+        "amount": 15
+       },
+       {
+        "op": "set",
+        "path": "food.change",
+        "value": "abrupt"
+       },
+       {
+        "op": "condition",
+        "chanceKey": "abrupt",
+        "condition": "tummyUpset"
+       }
+      ],
+      "why": "A sudden change often upsets a young kitten's tummy (K6).",
+      "lesson": "K-food",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "chances": {
+    "status": "draft",
+    "id": "tummyUpsetChances",
+    "tag": "GA",
+    "sourceIds": [],
+    "gradual": 0.1,
+    "abrupt": 0.6,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sofaScratching",
+   "tag": "S",
+   "sourceIds": [
+    "K4",
+    "K14"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 720,
+    "minuteTo": 840
+   },
+   "hard": false,
+   "card": {
+    "title": "The sofa",
+    "body": "The kitten has started scratching the arm of the sofa.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "post",
+      "label": "Put a tall, sturdy post right by the sofa, and calmly move it there when it scratches",
+      "grade": "best",
+      "costs": {
+       "money": 25,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "placePost",
+         "room": "living"
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "redirectScratch"
+        }
+       }
+      ],
+      "why": "Scratching is normal: give a better place right where it scratches (K4).",
+      "lesson": "K-scratch",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "spray",
+      "label": "Spray it with water when it scratches",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "spray"
+        }
+       }
+      ],
+      "why": "Spraying water frightens a kitten and does not stop scratching; it scratches where you can't see (K14).",
+      "lesson": "K-scratch",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "cover",
+      "label": "Cover the sofa and leave it at that",
+      "grade": "poor",
+      "costs": {
+       "money": 10,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Sofa cover",
+        "amount": 10
+       },
+       {
+        "op": "add",
+        "path": "habits.scratch|furniture",
+        "value": -0.05,
+        "min": 0,
+        "max": 1
+       }
+      ],
+      "why": "It still needs to scratch somewhere. Add a post nearby (K4).",
+      "lesson": "K-scratch",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "secondVaccine",
+   "tag": "S",
+   "sourceIds": [
+    "K9"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 840,
+    "minuteTo": 960
+   },
+   "hard": false,
+   "card": {
+    "title": "Second vaccination",
+    "body": "It is time for the second vaccination.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "go",
+      "label": "Go, with the carrier and treats",
+      "grade": "best",
+      "costs": {
+       "money": 50,
+       "timeMin": 90
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "vaccinate"
+        }
+       },
+       {
+        "op": "vetVisit",
+        "amount": 50,
+        "label": "Second vaccination",
+        "minutes": 90,
+        "carried": true,
+        "treats": true
+       }
+      ],
+      "why": "The second dose completes the first course (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "skip",
+      "label": "Skip it; one is enough",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "flag",
+        "flag": "skippedVaccine",
+        "value": true
+       }
+      ],
+      "why": "A kitten needs the full course to be protected. Ask your vet (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "microchip",
+   "tag": "S",
+   "sourceIds": [
+    "K10",
+    "K9"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 960,
+    "minuteTo": 1080
+   },
+   "hard": false,
+   "card": {
+    "title": "Microchip",
+    "body": "At the vet's, the nurse asks whether the kitten is microchipped. In England a cat must be microchipped by 20 weeks old and its details kept up to date. Check the current law where you live.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "chip",
+      "label": "Have it chipped and register your details",
+      "grade": "best",
+      "costs": {
+       "money": 20,
+       "timeMin": 20
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Microchip",
+        "amount": 20
+       },
+       {
+        "op": "flag",
+        "flag": "microchipped",
+        "value": true
+       }
+      ],
+      "why": "In England this is the law from 10 June 2024 (K10). It helps a lost cat come home.",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "indoor",
+      "label": "No need: it will be an indoor cat",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [],
+      "why": "Indoor cats get out by accident. In England the law applies to indoor cats too (K10).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "visitingDog",
+   "tag": "S",
+   "sourceIds": [
+    "K12"
+   ],
+   "when": {
+    "keyDay": 2,
+    "minuteFrom": 1020,
+    "minuteTo": 1140
+   },
+   "hard": false,
+   "card": {
+    "title": "A visiting dog",
+    "body": "Your sister wants to bring her calm, friendly dog round to meet the kitten.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "gradual",
+      "label": "Swap scents first, then a short meeting with the dog on a lead and high places and a way out for the kitten",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 20
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "visitingDog",
+        "intensity": 1,
+        "minutes": 10,
+        "canRetreat": true,
+        "paired": true,
+        "forced": false
+       }
+      ],
+      "why": "Introductions go slowly: scent first, then short, calm meetings with an escape route (K12).",
+      "lesson": "K-others",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "straight",
+      "label": "Let them meet nose to nose in the living room; they'll sort it out",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "expose",
+        "category": "visitingDog",
+        "intensity": 4,
+        "minutes": 20,
+        "canRetreat": false,
+        "paired": false,
+        "forced": true
+       }
+      ],
+      "why": "A sudden meeting with no way out can frighten a kitten for a long time (K12).",
+      "lesson": "K-others",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "lilyBouquet",
+   "tag": "S",
+   "sourceIds": [
+    "K7"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 540,
+    "minuteTo": 660
+   },
+   "hard": false,
+   "card": {
+    "title": "Flowers",
+    "body": "A bouquet arrives for your birthday. There are lilies in it.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "remove",
+      "label": "Take the lilies out of the house straight away and keep the rest",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [],
+      "why": "Lilies are highly toxic to cats, even the pollen and vase water (K7).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "high",
+      "label": "Put the vase up high on a shelf",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "addHazard",
+         "hazard": "lilies",
+         "room": "living"
+        }
+       }
+      ],
+      "why": "Kittens climb, and pollen falls. Lilies have to go (K7).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "openWindow",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 690,
+    "minuteTo": 780
+   },
+   "hard": false,
+   "card": {
+    "title": "A warm day",
+    "body": "It's warm and you want the windows open. The kitten loves the window sill.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "mesh",
+      "label": "Open them only a crack with a secure mesh screen, or keep them shut when it's in the room",
+      "grade": "best",
+      "costs": {
+       "money": 20,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Window mesh screen",
+        "amount": 20
+       }
+      ],
+      "why": "Kittens can fall from open windows (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "open",
+      "label": "Open them wide; it will be careful",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "addHazard",
+         "hazard": "openWindow",
+         "room": "living"
+        }
+       }
+      ],
+      "why": "Kittens are not careful. Keep windows safe (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "washingDay",
+   "tag": "S",
+   "sourceIds": [
+    "K8"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 780,
+    "minuteTo": 900
+   },
+   "hard": false,
+   "card": {
+    "title": "Washing day",
+    "body": "You find the kitten curled up asleep in the washing machine drum.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "checkHabit",
+      "label": "Lift it out gently, shut the door, and always check inside before a wash",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 2
+      },
+      "effects": [],
+      "why": "Keep washing machine and tumble dryer doors shut and check inside before every load (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "leaveOpen",
+      "label": "Leave the door open; it's a cosy bed",
+      "grade": "harmful",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [
+       {
+        "op": "action",
+        "action": {
+         "type": "addHazard",
+         "hazard": "washingMachine",
+         "room": "kitchen"
+        }
+       }
+      ],
+      "why": "Never let a machine become its bed. Shut the door and check every time (K8).",
+      "lesson": "K-hazards",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "grooming",
+   "tag": "S",
+   "sourceIds": [
+    "K15",
+    "K14"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 960,
+    "minuteTo": 1080
+   },
+   "hard": false,
+   "card": {
+    "title": "Grooming",
+    "body": "Time to get the kitten used to a soft brush and having its paws touched.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "short",
+      "label": "A few seconds at a time with treats, stopping while it is still relaxed",
+      "grade": "best",
+      "costs": {
+       "money": 5,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Soft brush",
+        "amount": 5
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "handle",
+         "area": "body",
+         "seconds": 5,
+         "treats": true,
+         "stopIfWorried": true
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "handle",
+         "area": "paws",
+         "seconds": 3,
+         "treats": true,
+         "stopIfWorried": true
+        }
+       }
+      ],
+      "why": "Short, gentle, positive sessions (K15).",
+      "lesson": "K-handling",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "holdOn",
+      "label": "Hold it firmly and keep going until it stops wriggling",
+      "grade": "harmful",
+      "costs": {
+       "money": 5,
+       "timeMin": 10
+      },
+      "effects": [
+       {
+        "op": "ledger",
+        "label": "Soft brush",
+        "amount": 5
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "handle",
+         "area": "body",
+         "seconds": 60,
+         "treats": false,
+         "stopIfWorried": false
+        }
+       },
+       {
+        "op": "action",
+        "action": {
+         "type": "handle",
+         "area": "paws",
+         "seconds": 30,
+         "treats": false,
+         "stopIfWorried": false
+        }
+       }
+      ],
+      "why": "Holding on through its worry teaches it to dread the brush (K15, K14).",
+      "lesson": "K-handling",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "neutering",
+   "tag": "S",
+   "sourceIds": [
+    "K9"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 1080,
+    "minuteTo": 1200
+   },
+   "hard": false,
+   "card": {
+    "title": "Neutering",
+    "body": "The vet asks about neutering. Kittens can have kittens of their own from about four months.",
+    "options": [
+     {
+      "status": "draft",
+      "id": "fourMonths",
+      "label": "Book neutering for about four months old, as UK cat welfare groups recommend",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "flag",
+        "flag": "neuterBooked",
+        "value": true
+       }
+      ],
+      "why": "Neutering at about four months prevents unplanned kittens (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "askVet",
+      "label": "Ask the vet what they advise for this kitten",
+      "grade": "good",
+      "costs": {
+       "money": 0,
+       "timeMin": 5
+      },
+      "effects": [
+       {
+        "op": "flag",
+        "flag": "neuterBooked",
+        "value": true
+       }
+      ],
+      "why": "Your vet will advise. Most UK welfare groups say about four months (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "litterFirst",
+      "label": "Wait and let it have one litter first",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [],
+      "why": "There is no benefit in having a litter first, and there are already many cats needing homes (K9).",
+      "lesson": "K-vet",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "goingOut",
+   "tag": "RT",
+   "sourceIds": [
+    "K9",
+    "K10"
+   ],
+   "when": {
+    "keyDay": 3,
+    "minuteFrom": 1200,
+    "minuteTo": 1260
+   },
+   "hard": false,
+   "card": {
+    "title": "Going outside",
+    "body": "The kitten sits by the back door, watching the birds. When can it go out?",
+    "options": [
+     {
+      "status": "draft",
+      "id": "wait",
+      "label": "Not until it is fully vaccinated, neutered, microchipped and settled; then short, supervised trips first",
+      "grade": "best",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [],
+      "why": "Wait for the full course of vaccinations, neutering and a microchip, then go slowly (K9, K10). Ask your vet.",
+      "lesson": "K-outdoors",
+      "reviewer": "",
+      "reviewedAt": ""
+     },
+     {
+      "status": "draft",
+      "id": "now",
+      "label": "Let it out now; it wants to go",
+      "grade": "poor",
+      "costs": {
+       "money": 0,
+       "timeMin": 0
+      },
+      "effects": [],
+      "why": "Too soon: it isn't protected, neutered or chipped yet (K9).",
+      "lesson": "K-outdoors",
+      "reviewer": "",
+      "reviewedAt": ""
+     }
+    ]
+   },
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

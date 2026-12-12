@@ -1,0 +1,391 @@
+{
+ "type": "sim-rooms",
+ "version": 1,
+ "about": "The kitten's home: a safe room to start in, the kitchen, living room and hall, and your bedroom. The garden is there but closed: the kitten stays in until it is vaccinated, neutered, microchipped and settled. The door ids are the puppy home's, so the engine's doors work as they are.",
+ "overlay": "replace",
+ "status": "draft",
+ "doors": [
+  {
+   "status": "draft",
+   "id": "kitchenLiving",
+   "label": "kitchen door",
+   "between": [
+    "kitchen",
+    "living"
+   ],
+   "open": true,
+   "gate": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "livingHall",
+   "label": "living room door",
+   "between": [
+    "living",
+    "hall"
+   ],
+   "open": true,
+   "gate": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "gardenDoor",
+   "label": "back door",
+   "between": [
+    "kitchen",
+    "garden"
+   ],
+   "open": false,
+   "gate": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "stairsGate",
+   "label": "your bedroom door",
+   "between": [
+    "hall",
+    "bedroom"
+   ],
+   "open": false,
+   "gate": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "spareDoor",
+   "label": "the kitten's room door",
+   "between": [
+    "hall",
+    "spare"
+   ],
+   "open": false,
+   "gate": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "spots": [
+  {
+   "status": "draft",
+   "id": "tray",
+   "room": null,
+   "label": "the litter tray",
+   "outside": false,
+   "hidden": false,
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "good": true,
+   "note": "Where the tray is comes from the kitten's set-up (rules.js), not from here.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "outAndAbout",
+   "room": null,
+   "label": "the absorbent pad in the carrier",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "good": true,
+   "note": "At the vet's or out in the carrier: not an accident.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "spare_corner",
+   "room": "spare",
+   "label": "a corner of the kitten's room",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "living_rug",
+   "room": "living",
+   "label": "the living room rug",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "behind_sofa",
+   "room": "living",
+   "label": "behind the sofa",
+   "outside": false,
+   "hidden": true,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "plant_pot",
+   "room": "living",
+   "label": "the soil in a pot plant",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hall_mat",
+   "room": "hall",
+   "label": "the hall mat",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "kitchen_floor",
+   "room": "kitchen",
+   "label": "the kitchen floor",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "bedroom_floor",
+   "room": "bedroom",
+   "label": "your bedroom floor",
+   "outside": false,
+   "hidden": false,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "objects": [
+  {
+   "status": "draft",
+   "id": "foodBowl",
+   "label": "food bowl",
+   "room": "spare",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "waterBowl",
+   "label": "water bowl",
+   "room": "spare",
+   "tag": "GA",
+   "sourceIds": [],
+   "down": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "litterTray",
+   "label": "litter tray",
+   "room": "spare",
+   "tag": "S",
+   "sourceIds": [
+    "K3"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "scratchPost",
+   "label": "scratching post",
+   "room": "spare",
+   "tag": "S",
+   "sourceIds": [
+    "K4"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hideyBox",
+   "label": "hiding box",
+   "room": "spare",
+   "tag": "S",
+   "sourceIds": [
+    "K13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "catTree",
+   "label": "cat tree (a high place)",
+   "room": null,
+   "tag": "S",
+   "sourceIds": [
+    "K13"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "bed",
+   "label": "covered bed",
+   "room": "spare",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "wandToy",
+   "label": "wand toy",
+   "room": "living",
+   "tag": "S",
+   "sourceIds": [
+    "K5"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "ballToy",
+   "label": "ball and crinkle toys",
+   "room": "living",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sofa",
+   "label": "sofa",
+   "room": "living",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "radio",
+   "label": "radio",
+   "room": "kitchen",
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "status": "draft",
+   "id": "kitchen",
+   "label": "kitchen",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": false,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "living",
+   "label": "living room",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": false,
+   "quiet": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hall",
+   "label": "hall",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": false,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "spare",
+   "label": "the kitten's room",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": false,
+   "quiet": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "bedroom",
+   "label": "your bedroom",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": false,
+   "quiet": true,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "garden",
+   "label": "garden",
+   "tag": "GA",
+   "sourceIds": [],
+   "outside": true,
+   "quiet": false,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

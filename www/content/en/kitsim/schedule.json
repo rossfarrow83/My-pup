@@ -1,0 +1,321 @@
+{
+ "type": "sim-schedule",
+ "version": 1,
+ "about": "Key days for the realistic kitten trial (9, 11 and 14 weeks) and the time skips between them, the routine planner's options, and the careful carer's routine (spec 3.11, 8.5, 9.1).",
+ "overlay": "replace",
+ "status": "draft",
+ "dayStartMinute": {
+  "status": "draft",
+  "id": "dayStartMinute",
+  "value": 420,
+  "tag": "GA",
+  "sourceIds": [],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "mealTimes": {
+  "status": "draft",
+  "id": "mealTimes",
+  "tag": "RT",
+  "sourceIds": [
+   "K6"
+  ],
+  "byCount": {
+   "2": [
+    450,
+    1080
+   ],
+   "3": [
+    450,
+    780,
+    1140
+   ],
+   "4": [
+    450,
+    690,
+    930,
+    1170
+   ]
+  },
+  "note": "Small meals spread through the day. Follow the food pack and ask your vet.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "routinePlan": {
+  "status": "draft",
+  "id": "routinePlan",
+  "tag": "GA",
+  "sourceIds": [],
+  "note": "Not used: the kitten has no live simulation trial yet.",
+  "moments": [],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "planOptions": {
+  "status": "draft",
+  "id": "planOptions",
+  "tag": "GA",
+  "sourceIds": [
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K12",
+   "K15"
+  ],
+  "litter": [
+   {
+    "status": "draft",
+    "id": "scoopOften",
+    "label": "Scoop after it goes, at least twice a day; two trays",
+    "scoopEveryMinutes": 120,
+    "secondTray": true,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "scoopDaily",
+    "label": "Scoop once a day; one tray",
+    "scoopEveryMinutes": 1440,
+    "secondTray": false,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "scoopRarely",
+    "label": "Change it when it smells",
+    "scoopEveryMinutes": 4320,
+    "secondTray": false,
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "play": [
+   {
+    "status": "draft",
+    "id": "wandOften",
+    "label": "Wand toy, little and often, with a meal after the evening game",
+    "sessions": 4,
+    "kind": "wand",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "handsPlay",
+    "label": "Rough and tumble with your hands",
+    "sessions": 4,
+    "kind": "hands",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "little",
+    "label": "Not much: it plays on its own",
+    "sessions": 0,
+    "kind": "wand",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "safeRoom": [
+   {
+    "status": "draft",
+    "id": "gradual",
+    "label": "Open up the house gradually, when it's confident",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "allAtOnce",
+    "label": "Whole house from the start",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "newThings": [
+   {
+    "status": "draft",
+    "id": "none",
+    "label": "None",
+    "perDay": 0,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "gentle",
+    "label": "One or two, gently",
+    "perDay": 2,
+    "intensity": 1,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "lots",
+    "label": "Lots, all at once",
+    "perDay": 6,
+    "intensity": 4,
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "handling": [
+   {
+    "status": "draft",
+    "id": "dailyGentle",
+    "label": "A few seconds a day, with treats",
+    "perDay": 2,
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "none",
+    "label": "None",
+    "perDay": 0,
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "foodChange": [
+   {
+    "status": "draft",
+    "id": "gradual",
+    "label": "Slowly over a week",
+    "reviewer": "",
+    "reviewedAt": ""
+   },
+   {
+    "status": "draft",
+    "id": "overnight",
+    "label": "Overnight",
+    "reviewer": "",
+    "reviewedAt": ""
+   }
+  ],
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "planSlips": {
+  "status": "draft",
+  "id": "planSlips",
+  "tag": "GA",
+  "sourceIds": [],
+  "tripLateChance": 0.1,
+  "tripLateMinutes": 20,
+  "mealLateChance": 0.1,
+  "mealLateMinutes": 30,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "carer": {
+  "status": "draft",
+  "id": "carer",
+  "tag": "GA",
+  "sourceIds": [
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K12",
+   "K14",
+   "K15"
+  ],
+  "note": "The careful carer (spec 9.1) for a kitten. It follows the kitten lessons and only uses what an owner can observe.",
+  "playAt": [
+   480,
+   780,
+   1080,
+   1290
+  ],
+  "playMinutes": 10,
+  "eveningMealAfterPlayMinutes": 10,
+  "scoopCheckEveryMinutes": 30,
+  "handlingAt": [
+   660,
+   1000
+  ],
+  "exposuresAt": [
+   600,
+   960
+  ],
+  "exposureMinutes": 5,
+  "sitWithAt": [
+   540,
+   840,
+   1140
+  ],
+  "openSafeRoomFromMinute": 600,
+  "openSafeRoomFromDay": 1,
+  "secondTrayRoom": "living",
+  "postRoom": "living",
+  "giveSpaceEveryMinutes": 5,
+  "nightComfortEveryMinutes": 10,
+  "markerDelaySec": 0.3,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "timeSkipSummary": {
+  "status": "draft",
+  "id": "timeSkipSummary",
+  "tag": "GA",
+  "sourceIds": [],
+  "habitsShown": [
+   "pref:tray",
+   "scratch|post",
+   "scratch|furniture",
+   "mouth",
+   "seekAttention"
+  ],
+  "minChangeToShow": 0.05,
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "items": [
+  {
+   "status": "draft",
+   "id": "day1",
+   "index": 1,
+   "ageDays": 63,
+   "tag": "RT",
+   "sourceIds": [
+    "K1"
+   ],
+   "focus": "Coming home at 9 weeks, the safe room, the litter tray, the first vet visit and the first night",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "day2",
+   "index": 2,
+   "ageDays": 77,
+   "skipDaysBefore": 14,
+   "tag": "GA",
+   "sourceIds": [],
+   "focus": "Second vaccination and microchip, a food change, scratching, play with toys not hands, a visiting dog",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "day3",
+   "index": 3,
+   "ageDays": 98,
+   "skipDaysBefore": 21,
+   "tag": "GA",
+   "sourceIds": [],
+   "focus": "Lilies, windows and the washing machine, grooming, neutering and when to go outside",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

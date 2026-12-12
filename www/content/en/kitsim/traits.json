@@ -1,0 +1,132 @@
+{
+ "type": "sim-traits",
+ "version": 1,
+ "about": "The kitten's profile: set once when it comes home and never re-rolled. As for the puppy, every trait but energy centres on 0.5: the kitten is an individual first.",
+ "status": "draft",
+ "items": [
+  {
+   "id": "energy",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "min": 0,
+   "max": 1,
+   "centre": "breed",
+   "spread": 0.2,
+   "meaning": "How fast boredom and arousal build; how much play it wants.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sensitivity",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "min": 0,
+   "max": 1,
+   "centre": 0.5,
+   "spread": 0.2,
+   "meaning": "How strongly it reacts to new things, noise and handling.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "sociability",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "min": 0,
+   "max": 1,
+   "centre": 0.5,
+   "spread": 0.2,
+   "meaning": "How much it seeks people and how fast social need rises.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "independence",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "min": 0,
+   "max": 1,
+   "centre": 0.5,
+   "spread": 0.2,
+   "meaning": "Starting alone tolerance; how much it follows you.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "foodDrive",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "min": 0,
+   "max": 1,
+   "centre": 0.5,
+   "spread": 0.2,
+   "meaning": "Value of food rewards; begging and bin-raiding.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "sizes": [
+  {
+   "id": "S",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "bladderScale": 0.95,
+   "portionScale": 0.6,
+   "walkScale": 0.8,
+   "foodCostPerDay": 0.6,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "M",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "bladderScale": 1,
+   "portionScale": 1,
+   "walkScale": 1,
+   "foodCostPerDay": 0.6,
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "L",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "bladderScale": 1.05,
+   "portionScale": 1.5,
+   "walkScale": 1,
+   "foodCostPerDay": 0.6,
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "energyPrior": {
+  "id": "energyPrior",
+  "status": "draft",
+  "tag": "GA",
+  "sourceIds": [],
+  "base": 0.2,
+  "perExercisePoint": 0.15,
+  "note": "energy prior = base + perExercisePoint x (ex - 1), using only the breed's exercise need.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "debriefLine": {
+  "id": "individualLine",
+  "status": "draft",
+  "tag": "GA",
+  "sourceIds": [],
+  "text": "Your kitten is an individual. Every kitten is different.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "overlay": "replace"
+}

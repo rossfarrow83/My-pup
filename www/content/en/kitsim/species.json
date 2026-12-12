@@ -1,0 +1,508 @@
+{
+ "type": "sim-species",
+ "version": 1,
+ "about": "The kitten's own model values, read by features/kitsim/rules.js. Tags: S sourced, RT rule of thumb, GA game assumption. Every item is a draft for vet and behaviourist review (docs/kitten-sim.md).",
+ "id": "kitten",
+ "status": "draft",
+ "items": [
+  {
+   "status": "draft",
+   "id": "trayUseFrom",
+   "value": 55,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "A kitten with a clean, well-placed tray in reach goes when its bladder or bowel need passes this.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayMinAppeal",
+   "value": 0.4,
+   "tag": "GA",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "A tray less appealing than this is avoided until the need is urgent.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayForcedMinAppeal",
+   "value": 0.15,
+   "tag": "GA",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "At the limit, a tray at least this appealing is still used; below it, the kitten goes elsewhere.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayDirtPerWee",
+   "value": 1,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayDirtPerPoo",
+   "value": 1.5,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayDirtPenalty",
+   "value": 0.2,
+   "tag": "RT",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "Appeal lost for each unit of dirt: dirty trays put cats off (K3).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayDirtVisibleAt",
+   "value": 1,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "An owner can see that a tray needs scooping at this much dirt.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayNearFoodPenalty",
+   "value": 0.35,
+   "tag": "RT",
+   "sourceIds": [
+    "K3",
+    "K13"
+   ],
+   "note": "A tray next to food and water is less appealing (K3, K13).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayBusyPenalty",
+   "value": 0.15,
+   "tag": "RT",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "A tray in a busy room (kitchen, hall) is less appealing.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayFarPenalty",
+   "value": 0.12,
+   "tag": "GA",
+   "sourceIds": [
+    "K3"
+   ],
+   "note": "Appeal lost for each room between the kitten and the tray; a second tray elsewhere helps.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayMax",
+   "value": 3,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "trayHabitMargin",
+   "value": 0.1,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "A spot used before (and not cleaned with an enzymatic cleaner) wins over the tray when its pull is this much stronger.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "carriedToTrayBonus",
+   "value": 0.3,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Popping the kitten in a clean tray when it sniffs and scratches at the floor makes the tray more likely for a few minutes.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "carriedToTrayMinutes",
+   "value": 3,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "costs",
+   "value": {
+    "tray": 15,
+    "post": 25,
+    "hidey": 0,
+    "perch": 40,
+    "food": 0.6,
+    "setup": 120
+   },
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Illustrative prices in pounds, as in the quick trial.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "handPlayMouthGainPerMinute",
+   "value": 0.02,
+   "tag": "RT",
+   "sourceIds": [
+    "K5"
+   ],
+   "note": "Playing with hands teaches pouncing on hands (K5). Wand play does not.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "scratchSelfRewardPerMinute",
+   "value": 0.015,
+   "tag": "RT",
+   "sourceIds": [
+    "K4"
+   ],
+   "note": "Scratching feels good, so whatever is scratched becomes a habit.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "redirectScratchGain",
+   "value": 0.06,
+   "tag": "GA",
+   "sourceIds": [
+    "K4"
+   ],
+   "note": "Calmly moving a scratching kitten to the post (and rewarding it there) builds the post habit.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "boredomStressAbove",
+   "value": 80,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "boredomStressPerMinute",
+   "value": 0.04,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "lonelyStressAbove",
+   "value": 85,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "lonelyStressPerMinute",
+   "value": 0.04,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "holdStressAbove",
+   "value": 85,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Holding on because the tray is off-putting is uncomfortable.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "holdStressPerMinute",
+   "value": 0.08,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "confidenceStart",
+   "value": 0.1,
+   "tag": "GA",
+   "sourceIds": [
+    "K2",
+    "K12"
+   ],
+   "note": "How settled the kitten feels in its new home, from 0 to 1.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "confidenceGainPerCalmMinute",
+   "value": 0.002,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "About five calm hours in the safe room before it is ready for more of the house.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "openReadyAt",
+   "value": 0.5,
+   "tag": "GA",
+   "sourceIds": [
+    "K2"
+   ],
+   "note": "Opening the safe room before this is too much too soon.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "openTooSoonStress",
+   "value": 25,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "hideyStressMul",
+   "value": 0.03,
+   "tag": "RT",
+   "sourceIds": [
+    "K13"
+   ],
+   "note": "Hiding in a box or covered bed lowers stress faster (K13).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sitWithMinutes",
+   "value": 15,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sitWithTrustGain",
+   "value": 0.05,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "firstNightStress",
+   "value": 25,
+   "tag": "GA",
+   "sourceIds": [
+    "K2"
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightAdaptPerNight",
+   "value": 0.3,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightToiletAt",
+   "value": 70,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "At night a kitten with a tray in reach gets up and uses it without waking you.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightZoomiesWindow",
+   "value": [
+    0,
+    300
+   ],
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Minutes after midnight when night-time zoomies happen.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightZoomiesChancePerMinute",
+   "value": 0.004,
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Raised by boredom; much lower after an evening play and meal (hunt, eat, groom, sleep).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightZoomiesAfterPlayMul",
+   "value": 0.2,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "eveningPlayFromMinute",
+   "value": 1140,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "nightZoomiesMinutes",
+   "value": 10,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "huntCycleWindowMinutes",
+   "value": 30,
+   "tag": "RT",
+   "sourceIds": [
+    "K5"
+   ],
+   "note": "Food soon after play completes the hunt: hunt, catch, eat, groom, sleep.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "huntCycleArousalDrop",
+   "value": 20,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "huntCycleSleepPressure",
+   "value": 15,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "pullOutStress",
+   "value": 20,
+   "tag": "RT",
+   "sourceIds": [
+    "K2",
+    "K14"
+   ],
+   "note": "Pulling a hiding kitten out frightens it.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "sprayStress",
+   "value": 15,
+   "tag": "RT",
+   "sourceIds": [
+    "K14"
+   ],
+   "note": "Spraying water frightens cats and teaches nothing (K14); added to the usual punishment rules.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "scratchedSofaCooldownMinutes",
+   "value": 120,
+   "tag": "GA",
+   "sourceIds": [],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "overGroomingStressAverage",
+   "value": 45,
+   "tag": "RT",
+   "sourceIds": [
+    "K11"
+   ],
+   "note": "Over-grooming shows when stress has stayed high for hours (K11).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "status": "draft",
+   "id": "homeAgeNote",
+   "value": "9 weeks",
+   "tag": "RT",
+   "sourceIds": [
+    "K1"
+   ],
+   "note": "The trial starts at 9 weeks: UK welfare guidance commonly says not before 8 weeks (K1).",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}
