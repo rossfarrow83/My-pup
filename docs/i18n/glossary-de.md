@@ -181,6 +181,11 @@ These were English at first and are now German, all `draft` for the native speak
   „Missgeschick“ for toilet trips and accidents, „Pipi“ and „Häufchen“ on the toilet buttons, „Übersicht für die
   Tierarztpraxis“ for the vet summary, „Kratzpfosten“, „Katzenklo“. Counts in the patterns are labels
   („Missgeschicke: 2“). The English is itself a draft waiting for the vet (`docs/companion.md`). [confirm]
+- **Seasons and weekly challenges** (`strings-seasons.json`, `seasons.json`, behind the `seasons` flag): „Diese Woche“,
+  „Wöchentliche Aufgaben“, „Aufgaben-Serie“ (paused, never lost: „pausiert, nicht verloren“), „Schnellcheck“,
+  „Sticker“, „Feuerwerkszeit“, „Gefahren an Weihnachten“, „Sommerhitze“. German-speaking learners see only the
+  universal events (Christmas, Silvester fireworks, summer heat), never Bonfire Night (`docs/seasons.md`), so the
+  German fireworks text is about Silvester. The health tips are drafts waiting for the vet. [confirm]
 
 - **Accessibility wording** (`strings-a11y.json`): „Ohne Zeitlimit“ (the No time limit speed), „Nächster Moment“,
   „Noch {count} Sekunden“ (read out in the hazard room), „Hilfe und Meldungen“ for Support and reporting [confirm:

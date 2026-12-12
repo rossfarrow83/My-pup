@@ -128,6 +128,12 @@ preferring it for services. If a partner needs a formal statement, the Commissio
     cymdeithasoli" for the socialisation checklist, "pi-pi" and "pw-pw" for the toilet buttons, "trin llyngyr" for
     worming, "cyntun" for a nap, "hambwrdd ysbwriel" for a litter tray. Counts in the patterns are written as
     labels ("Damweiniau: 2"), so no number mutates. **Confirm** "cydymaith" and the toilet words.
+15. **Seasons and weekly challenges** (`seasons` flag, off; `strings-seasons.json` and `seasons.json`): draft like
+    everything else, and the English health tips are waiting for the vet (`docs/seasons.md`). Welsh follows the UK
+    calendar, Bonfire Night included ("Noson Tân Gwyllt"). "Yr wythnos hon" for This week, "heriau wythnosol" for
+    weekly challenges, "rhediad heriau" for the challenge streak ("wedi oedi, nid wedi'i golli"), "prawf cyflym" for
+    the quick check, "sticeri", "Tymor tân gwyllt", "Peryglon y Nadolig", "Gwres yr haf". Plurals have all six
+    forms. **Confirm** "rhediad heriau" and "sticeri".
 
 ## Wording that needed a structural fix
 
