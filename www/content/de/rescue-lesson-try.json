@@ -1,0 +1,420 @@
+{
+  "type": "rescue-lesson-try",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: etwas zum Ausprobieren pro Lektion.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Bereit für einen erwachsenen Tierschutzhund oder besser warten?",
+      "bins": [
+        "Bereit",
+        "Besser warten"
+      ],
+      "items": [
+        {
+          "text": "Ein paar ruhige Wochen stehen an, oft ist jemand zu Hause",
+          "bin": 0
+        },
+        {
+          "text": "Nächsten Monat ist ein Umzug geplant",
+          "bin": 1
+        },
+        {
+          "text": "Geld für Tierarzt und, falls nötig, Verhaltensberatung ist zurückgelegt",
+          "bin": 0
+        },
+        {
+          "text": "Alle im Haushalt haben den Hund getroffen und wollen ihn",
+          "bin": 0
+        },
+        {
+          "text": "Ein neuer Hund wäre ab der ersten Woche den ganzen Tag allein",
+          "bin": 1
+        }
+      ],
+      "why": "Ein erwachsener Hund braucht Zeit, ein ruhiges Zuhause und einen Haushalt, der ihn will. Passt der Zeitpunkt nicht, ist Warten gut für dich und den Hund.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Passt der Hund zu einer ruhigen Wohnung mit Vollzeit-Job, oder nicht?",
+      "bins": [
+        "Passt",
+        "Passt nicht"
+      ],
+      "items": [
+        {
+          "text": "Ein ruhiger älterer Hund, der ein paar Stunden allein bleiben kann",
+          "bin": 0
+        },
+        {
+          "text": "Ein junger Arbeitshund, der Stunden Beschäftigung braucht",
+          "bin": 1
+        },
+        {
+          "text": "Ein Hund, der allein viel bellt",
+          "bin": 1
+        },
+        {
+          "text": "Ein kleiner, ruhiger Hund, der Wohnungsleben kennt",
+          "bin": 0
+        }
+      ],
+      "why": "Wähle nach Energie und Bedürfnissen passend zu deinem Leben. Eine gute Organisation hilft dir dabei.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Du schaust dir einen „Tierschutz“ an. Tippe jedes Warnzeichen an.",
+      "items": [
+        {
+          "text": "Er bietet an, dir den Hund zu liefern",
+          "problem": 1,
+          "why": "Eine seriöse Organisation will dich kennenlernen und meist dein Zuhause sehen."
+        },
+        {
+          "text": "Er fragt nach Arbeitszeiten und anderen Tieren",
+          "problem": 0,
+          "why": "Eine gute Organisation sucht das passende Zuhause."
+        },
+        {
+          "text": "Er hat viele junge Welpen beliebter Rassen",
+          "problem": 1,
+          "why": "Manche Händler geben sich als Tierschutz aus, um Welpen zu verkaufen."
+        },
+        {
+          "text": "Er will Geld, bevor du den Hund getroffen hast",
+          "problem": 1,
+          "why": "Zahl nie, bevor du den Hund getroffen hast."
+        },
+        {
+          "text": "Er gibt dir einen Schutzvertrag zum Lesen",
+          "problem": 0,
+          "why": "Ein Vertrag ist ein gutes Zeichen. Lies ihn vor dem Unterschreiben."
+        },
+        {
+          "text": "Er bietet Hilfe nach der Adoption an",
+          "problem": 0,
+          "why": "Gute Organisationen helfen auch, wenn der Hund eingezogen ist."
+        }
+      ],
+      "why": "Gute Organisationen fragen nach, sind offen und helfen weiter. Lieferung, Druck und viele beliebte Welpen sind Warnzeichen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "order",
+      "q": "Bring die Unterlagen nach der Adoption in die richtige Reihenfolge.",
+      "items": [
+        "Schutzvertrag lesen und unterschreiben",
+        "Gesundheitsunterlagen des Hundes mitnehmen",
+        "Prüfen, ob im Chip-Eintrag deine Daten stehen",
+        "Marke mit Name und Adresse ans Halsband"
+      ],
+      "why": "Zuerst der Vertrag, dann die Unterlagen, dann sorgen Chip und Marke dafür, dass der Hund zu dir zurückfindet. Rechtlich zu prüfen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "spot",
+      "q": "Tippe alles in diesem Raum an, was für einen neuen Hund ein Problem sein könnte.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Offene Haustür",
+          "problem": 1,
+          "why": "Neue Hunde entwischen oft in den ersten Tagen.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Ruhiges Bett in einer Ecke",
+          "problem": 0,
+          "why": "Ein sicherer Platz zum Ausruhen.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Mülleimer mit Essensresten",
+          "problem": 1,
+          "why": "Mülleimer werden gern geplündert.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Handy-Ladekabel",
+          "problem": 1,
+          "why": "Räum Kabel weg.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Wassernapf",
+          "problem": 0,
+          "why": "Frisches Wasser sollte immer bereitstehen.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Schuhe an der Tür",
+          "problem": 1,
+          "why": "Räum Kaubares außer Reichweite.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Kauspielzeug",
+          "problem": 0,
+          "why": "Etwas, das der Hund kauen darf.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Schokolade auf dem Tisch",
+          "problem": 1,
+          "why": "Schokolade ist giftig für Hunde.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Türen zu, Kabel, Mülleimer und Schuhe weg und Essen außer Reichweite. Gib dem Hund ein ruhiges Bett und etwas zum Kauen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "order",
+      "q": "Bring den ersten Tag des Hundes in die richtige Reihenfolge.",
+      "items": [
+        "Ruhig ankommen und direkt in den Garten gehen",
+        "Die ruhige Ecke mit Bett und Wasser zeigen",
+        "Den Hund in seinem Tempo erkunden lassen",
+        "Eine kleine Mahlzeit, dann ein ruhiger Abend"
+      ],
+      "why": "Ruhige Ankunft, ein Toilettengang, ein Rückzugsort und ruhige Zeit helfen einem neuen Hund, sich einzuleben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "feel",
+      "q": "Was sagt der Hund?",
+      "opts": [
+        "Gern gestreichelt",
+        "Jetzt nicht: gib Raum"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Lehnt sich mit weichem Gesicht an, wenn du aufhörst zu streicheln",
+          "answer": 0
+        },
+        {
+          "mood": "away",
+          "text": "Wendet den Kopf von deiner Hand ab",
+          "answer": 1
+        },
+        {
+          "mood": "lick",
+          "text": "Leckt sich die Lippen, während du sein Halsband hältst",
+          "answer": 1
+        },
+        {
+          "mood": "stiff",
+          "text": "Erstarrt, wenn du dich über ihn beugst",
+          "answer": 1
+        }
+      ],
+      "why": "Anlehnen heißt Ja. Abwenden, Lippenlecken und Erstarren heißen: Gib mir Raum.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Trennungsbedingte Not oder wahrscheinlich etwas anderes?",
+      "bins": [
+        "Wahrscheinlich Not",
+        "Etwas anderes"
+      ],
+      "items": [
+        {
+          "text": "Heult nur, nachdem du gegangen bist",
+          "bin": 0
+        },
+        {
+          "text": "Kaut nur allein am Türrahmen",
+          "bin": 0
+        },
+        {
+          "text": "Bellt den Postboten an, wenn du zu Hause bist",
+          "bin": 1
+        },
+        {
+          "text": "Pinkelt nur in die Wohnung, wenn er allein ist",
+          "bin": 0
+        },
+        {
+          "text": "Schläft laut Kamera ruhig, während du weg bist",
+          "bin": 1
+        }
+      ],
+      "why": "Probleme, die nur beim Alleinsein auftreten, deuten auf Not hin. Tierarzt und qualifizierte Verhaltensfachkraft können helfen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Was fühlt der Hund?",
+      "opts": [
+        "Entspannt",
+        "Besorgt: gib Raum"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Lockerer Körper, kaut im Garten an einem Spielzeug",
+          "answer": 0
+        },
+        {
+          "mood": "whale",
+          "text": "Erstarrt über dem Napf, wenn du vorbeigehst, das Weiße der Augen sichtbar",
+          "answer": 1
+        },
+        {
+          "mood": "growl",
+          "text": "Knurrt, als ein Kind nach seinem Knochen greift",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Dreht ab und geht weg, als ein anderer Hund näher kommt",
+          "answer": 1
+        }
+      ],
+      "why": "Erstarren, Knurren und Abwenden heißen: Geh weg. Gib Raum und hol dir Hilfe bei Verteidigen oder Angst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "Gute Hilfe oder besser meiden?",
+      "bins": [
+        "Gute Hilfe",
+        "Meiden"
+      ],
+      "items": [
+        {
+          "text": "Zuerst ein Tierarztcheck, um Schmerzen auszuschließen",
+          "bin": 0
+        },
+        {
+          "text": "Eine Fachkraft im ABTC-Register, die mit Belohnung arbeitet",
+          "bin": 0
+        },
+        {
+          "text": "Ein Trainer, der für eine schnelle Lösung ein Stromhalsband nutzt",
+          "bin": 1
+        },
+        {
+          "text": "Früh mit der Organisation reden, wenn du dir Sorgen machst",
+          "bin": 0
+        },
+        {
+          "text": "Jemand, der sagt, du musst dem Hund zeigen, wer der Chef ist",
+          "bin": 1
+        }
+      ],
+      "why": "Fang beim Tierarzt an und wähle dann qualifizierte Hilfe mit Belohnung. Sprich früh mit der Organisation.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "order",
+      "q": "Bring die Tierarzt-Schritte in die richtige Reihenfolge.",
+      "items": [
+        "Vor dem Einzug bei einer Praxis anmelden",
+        "Die Unterlagen der Organisation zum ersten Check mitnehmen",
+        "Nach bekannten Erkrankungen und ihren Kosten fragen",
+        "Prüfen, was die Versicherung ausschließt"
+      ],
+      "why": "Früh anmelden, Unterlagen teilen, bekannte Erkrankungen einplanen und wissen, was die Versicherung nicht zahlt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "spot",
+      "q": "Dein älterer Hund: Tippe jedes Zeichen an, das ein Tierarzt ansehen sollte.",
+      "items": [
+        {
+          "text": "Steif, wenn er nach dem Ausruhen aufsteht",
+          "problem": 1,
+          "why": "Ein häufiges Zeichen für Gelenkschmerzen."
+        },
+        {
+          "text": "Schläft mehr als als junger Hund",
+          "problem": 0,
+          "why": "Ältere Hunde schlafen oft mehr."
+        },
+        {
+          "text": "Mundgeruch und Sabbern",
+          "problem": 1,
+          "why": "Möglicherweise eine Zahnerkrankung."
+        },
+        {
+          "text": "Trinkt viel mehr als sonst",
+          "problem": 1,
+          "why": "Sollte der Tierarzt ansehen."
+        },
+        {
+          "text": "Genießt eine langsamere Schnüffelrunde",
+          "problem": 0,
+          "why": "Ganz normal."
+        },
+        {
+          "text": "Meidet die Treppe, die er früher hochlief",
+          "problem": 1,
+          "why": "Vielleicht Schmerzen oder Steifheit."
+        }
+      ],
+      "why": "Steifheit, Zahnzeichen und starke Änderungen beim Trinken sollte der Tierarzt ansehen. Etwas langsamer werden ist normal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

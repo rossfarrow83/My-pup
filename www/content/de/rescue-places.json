@@ -1,0 +1,88 @@
+{
+  "type": "rescue-places",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: Schritte bei der Übergabe und zusätzliche, noch zu prüfende Regeln.",
+  "general": [
+    {
+      "id": "meet",
+      "text": "Ich habe den Hund vor der Adoption mindestens einmal getroffen, mit allen, die mit ihm leben werden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "agreement",
+      "text": "Ich habe den Schutzvertrag vor dem Unterschreiben gelesen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "records",
+      "text": "Ich habe die Gesundheitsunterlagen des Hundes von der Organisation",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chip",
+      "text": "Im Chip-Eintrag stehen jetzt meine Daten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tag",
+      "text": "Der Hund hat ein Halsband und eine Marke mit meinem Namen und meiner Adresse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Ich bin bei einer Tierarztpraxis angemeldet und habe einen ersten Check vereinbart",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r-chip-keeper",
+      "places": [
+        "eng",
+        "sco",
+        "wal",
+        "ni"
+      ],
+      "text": "Wird ein Hund adoptiert, muss die neue Halterin oder der neue Halter dafür sorgen, dass die Chip-Datenbank ihre oder seine Daten zeigt.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-ecollar",
+      "places": [
+        "eng",
+        "wal"
+      ],
+      "text": "Elektrische Stromhalsbänder für Hunde sind in England und Wales verboten.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-contract",
+      "places": [
+        "*"
+      ],
+      "text": "Ein Schutzvertrag kann vorsehen, dass der Hund zur Organisation zurückgeht, wenn du ihn nicht behalten kannst, und Verkauf oder Weitergabe verbieten.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,691 @@
+{
+  "type": "rescue-lessons",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz (rescue-Flag): zwölf kurze Kartenlektionen. Entwurf zur Prüfung durch Tierärzt:in, Verhaltensfachleute und Recht (docs/rescue-track.md).",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Passt ein erwachsener Hund aus dem Tierschutz zu dir?",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Ein Hund mit Vorgeschichte",
+          "text": "Ein erwachsener Hund aus dem Tierschutz bringt Gewohnheiten, Vorlieben und Ängste mit, die du nicht geprägt hast. Manche leben sich in Tagen ein, manche brauchen Monate. Du nimmst den Hund, wie er ist, kein unbeschriebenes Blatt.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Was du gewinnst",
+          "text": "Viele erwachsene Hunde sind schon stubenrein und kauen nicht mehr alles an. Größe, Energie und Charakter sind besser zu erkennen als bei einem Welpen, so lässt sich die Passung leichter einschätzen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Zeit und Geduld",
+          "text": "Die ersten Wochen brauchen ein ruhiges, vorhersehbares Zuhause und jemanden, der oft da ist. Plane die Adoption in einer ruhigen Zeit, nicht kurz vor einem Urlaub, einem Umzug oder einem Baby.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Geld",
+          "text": "Meist gibt es eine Schutzgebühr, dazu Futter, Versicherung, Tierarzt und vielleicht Verhaltensberatung. Ein älterer Hund braucht oft mehr Tierarztbesuche. Plane das Geld, bevor du dich verliebst.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Alles bei dir ist neu für mich: die Gerüche, die Geräusche, die Menschen. Ich weiß noch nicht, dass ich bleibe. Gib mir Zeit, bevor du entscheidest, wer ich bin.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Kennenlernen und Passung",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Energie statt Aussehen",
+          "text": "Wähle nach Energie und Bedürfnissen, nicht nach Aussehen. Ein junger Arbeitshund braucht vielleicht Stunden Beschäftigung am Tag; ein älterer Hund will kurze Runden und ein weiches Bett. Sei ehrlich zu deiner Woche.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Andere Tiere und Kinder",
+          "text": "Frag, ob der Hund mit Katzen, Hunden oder Kindern gelebt hat und wie es lief. Gute Tierschutzorganisationen testen das, wo sie können, und sagen dir, wenn sie es nicht wissen.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Vorgeschichte und Unbekanntes",
+          "text": "Manche Hunde kommen mit voller Vorgeschichte, viele mit Lücken. Frag, was bekannt ist, was vermutet wird und wie der Hund auf der Pflegestelle oder im Tierheim war. Lücken sind normal, kein Warnzeichen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Mehr als einmal treffen",
+          "text": "Triff den Hund möglichst mehrmals und geh mit ihm spazieren. Bring alle mit, die mit ihm leben werden, und einen vorhandenen Hund, wenn die Organisation das möchte. Folge ihrem Rat zum Kennenlernen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 3,
+        "mood": "away",
+        "text": "Im Tierheim wirke ich vielleicht wild oder still. Das ist nicht alles von mir. Frag die Menschen, die mich kennen, wie ich an einem ruhigen Tag bin.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Eine Tierschutzorganisation verantwortungsvoll wählen",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Was gute Organisationen tun",
+          "text": "Seriöse Tierschutzorganisationen schätzen ihre Hunde ein, sagen offen, was sie wissen, fragen nach deinem Zuhause und Leben und helfen nach der Adoption. Viele große britische Organisationen gehören zur Association of Dogs and Cats Homes (ADCH).",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Vorkontrolle",
+          "text": "Eine Vorkontrolle, vor Ort oder per Video, ist normal. Sie ist kein Test, den du bestehst, indem du etwas verschweigst: Sie hilft, den passenden Hund zu finden. Sei ehrlich zu Arbeitszeiten, Tieren und Garten.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Gebühr und Vertrag",
+          "text": "Eine Schutzgebühr ist normal und deckt meist einen Teil der Tierarztkosten wie Kastration, Impfung und Chip. Lies den Schutzvertrag, bevor du unterschreibst. Oft steht darin, dass der Hund zur Organisation zurückgeht, wenn du ihn nicht behalten kannst.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Warnzeichen",
+          "text": "Sei vorsichtig bei einem „Tierschutz“, der viele junge Welpen beliebter Rassen hat, keinen Besuch erlaubt, zu schneller Entscheidung drängt, Geld vor dem Kennenlernen will oder den Hund liefert. Manche Händler geben sich als Tierschutz aus.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Ich kann nicht aussuchen, wer mich nimmt. Du kannst eine Organisation wählen, die mich kennt und hilft, wenn es schwer wird.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Das Recht bei der Adoption",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Chipdaten",
+          "text": "Im Vereinigten Königreich muss ein Hund gechippt sein, und die Halterdaten in der Datenbank müssen aktuell sein. Sorg bei der Adoption dafür, dass der Eintrag auf dich übertragen wird. Die Organisation macht das oder sagt dir, wie.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Halsband und Marke",
+          "text": "In Großbritannien muss ein Hund in der Öffentlichkeit ein Halsband mit Name und Adresse des Halters tragen, auf dem Halsband oder einer Marke, auch wenn er gechippt ist. Prüf die Regeln, wo du wohnst.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Deine Sorgfaltspflicht",
+          "text": "Das Tierschutzrecht im ganzen Vereinigten Königreich verlangt, dass du die Bedürfnisse deines Hundes erfüllst: ein passender Ort zum Leben, passendes Futter, normales Verhalten, Gesellschaft oder Abstand zu anderen Tieren nach Bedarf und Schutz vor Schmerz, Verletzung und Krankheit.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Unter Kontrolle",
+          "text": "Dein Hund muss in der Öffentlichkeit und auf privatem Grund unter Kontrolle sein. Ein Hund, der neu bei dir ist, ist schwerer einzuschätzen: Halte ihn an der Leine und fern von Menschenmengen, bis du ihn kennst.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Mein Chip bringt mich nach Hause, wenn ich mich verlaufe. Bitte sorg dafür, dass jetzt dein Name darauf steht.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Zuhause und ein sicherer Rückzugsort",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Ein Rückzugsort",
+          "text": "Richte vor dem Einzug eine ruhige Ecke mit Bett, Wasser und einem Kauartikel ein, weg von der Haustür und belebten Räumen. Das ist der Platz des Hundes: Dort stört ihn niemand.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Das Zuhause hundesicher machen",
+          "text": "Räum Schuhe, Kabel, Mülleimer und Essen weg. Prüf Gartenzaun und Tor. Ein neuer Hund versucht vielleicht wegzulaufen, bevor er weiß, dass er hier zu Hause ist.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Wieder stubenrein werden",
+          "text": "Auch ein stubenreiner Hund kann im neuen Zuhause Unfälle haben. Geh anfangs oft raus: nach dem Aufwachen, nach dem Fressen und nach Aufregung. Lob den richtigen Ort; mach Unfälle mit einem Enzymreiniger weg, ohne Schimpfen.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Türen und Ausbüxen",
+          "text": "In den ersten Tagen entwischen Hunde am häufigsten. Nutze die Leine, schau vor dem Öffnen der Tür, wo der Hund ist, und gewöhn dir eine doppelte Tür- oder Torroutine an. Halsband und Marke vom ersten Tag an.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Wenn es mir zu viel wird, brauche ich einen Ort, an den mir niemand folgt. Wenn ich den habe, schaffe ich den Rest.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Die ersten Wochen: Dekompression",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Die 3-3-3-Faustregel",
+          "text": "Tierschutzorganisationen beschreiben das Einleben oft mit drei Tagen, drei Wochen, drei Monaten: etwa drei Tage, bis der Hund nicht mehr überwältigt ist, drei Wochen für die Routine, drei Monate, um sich zu Hause zu fühlen. Eine Faustregel, kein Zeitplan.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Ruhig halten",
+          "text": "Halte die Welt in den ersten Tagen klein: Zuhause, Garten und kurze, ruhige Runden. Besuch, volle Parks, Ausflüge und Hundebegegnungen können warten. Lass den Hund zu dir kommen.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Routine hilft",
+          "text": "Fressen, Gassi, Toilettengänge und Schlafenszeit jeden Tag zur gleichen Zeit zeigen einem neuen Hund, was als Nächstes kommt. Vorhersehbare Tage senken Stress schneller als Leckerlis und Trubel.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Veränderung zeigt sich später",
+          "text": "Ein Hund ist anfangs vielleicht sehr ruhig und zeigt nach ein paar Wochen mehr von sich: mehr Spiel, mehr Bellen, manchmal neue Sorgen. Das ist normal. Behalte die Routine bei und frag die Organisation, wenn du unsicher bist.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 2,
+        "mood": "stiff",
+        "text": "Am Anfang schlafe ich vielleicht sehr viel oder gar nicht. Vielleicht fresse ich nicht. Ich bin nicht schwierig: Ich finde heraus, wo ich bin.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Vertrauen und Umgang mit Zustimmung",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Lass den Hund wählen",
+          "text": "Lass den Hund zu dir kommen. Streichle Brust oder Seite ein paar Sekunden und hör dann auf. Lehnt er sich an, mach weiter; geht er weg, lass ihn gehen. Das ist ein Zustimmungstest.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Körpersprache",
+          "text": "Lippenlecken, Gähnen, Abwenden, eingeklemmter Schwanz oder Erstarren heißen: Dem Hund ist unwohl. Hör auf mit dem, was du tust, und gib ihm Raum.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Belohne, was dir gefällt",
+          "text": "Training mit Belohnung schafft Vertrauen: Markiere und belohne, was du sehen willst. Schlag, schrei oder bestrafe einen Hund nie körperlich. Strafe kann Angst und Aggression verschlimmern.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Langsam anfassen",
+          "text": "Übe Anfassen für Tierarzt, Fellpflege und Krallen in kleinen Schritten: berühren, belohnen, aufhören. Manche Tierschutzhunde haben schlechte Erfahrungen mit Festhalten gemacht. Geh im Tempo des Hundes.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 2,
+        "mood": "away",
+        "text": "Wenn du fragst und auf mein Nein hörst, lerne ich, dass ich dir vertrauen kann. Dann sage ich öfter Ja.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Häufige Probleme: Alleinsein und Stubenreinheit",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Trennungsbedingtes Verhalten",
+          "text": "Manchen Tierschutzhunden fällt Alleinsein sehr schwer. Zeichen sind Bellen oder Heulen, Kratzen an Türen, Pinkeln und Kauen nur, wenn sie allein sind. Das ist Not, kein Trotz.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Alleinsein langsam aufbauen",
+          "text": "Fang mit sehr kurzen Abwesenheiten an, solange der Hund ruhig ist, und steigere langsam. Lass einen neuen Hund in den ersten Wochen keinen ganzen Arbeitstag allein. Plane eine Betreuung, etwa Hundesitter oder Gassigeher.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Rückfälle bei der Stubenreinheit",
+          "text": "Stress, neue Abläufe und ein neues Zuhause können Unfälle zurückbringen. Fang wieder von vorn an: oft raus, draußen loben, keine Strafe. Frag den Tierarzt, wenn es anhält, um eine medizinische Ursache auszuschließen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Früh Hilfe holen",
+          "text": "Wenn der Hund allein in Not ist, frag früh den Tierarzt und eine qualifizierte Verhaltensfachkraft. Trennungsprobleme lassen sich leichter angehen, bevor sie zur Gewohnheit werden.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Wenn du gehst, weiß ich nicht, dass du wiederkommst. Zeig mir in kleinen Schritten, dass du immer zurückkommst.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Häufige Probleme: Ressourcen verteidigen, Leinenreaktivität und Angst",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Ressourcen verteidigen",
+          "text": "Ein Hund, der über Futter, Spielzeug oder Liegeplatz erstarrt, schneller frisst oder knurrt, hat Angst, es zu verlieren. Lass ihn in Ruhe fressen, nimm ihm nie gewaltsam etwas aus dem Maul und tausch lieber gegen etwas Besseres.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Reaktiv an der Leine",
+          "text": "Ein Hund, der an der Leine andere Hunde oder Menschen anbellt oder nach vorn springt, ist meist besorgt, nicht aggressiv. Vergrößere den Abstand, dreh ruhig ab und belohne ihn, wenn er den Auslöser ansieht und ruhig bleibt.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Angst",
+          "text": "Ein ängstlicher Hund versteckt sich, erstarrt, zittert oder will fliehen. Zwing ihn nicht, sich der Angst zu stellen. Lass ihn aus Abstand zuschauen und geh in seinem Tempo. Manche Ängste lassen nach; manche brauchen eine Fachkraft.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Knurren ist eine Warnung",
+          "text": "Knurren heißt: „Mir ist unwohl.“ Bestrafe es nie: Ein Hund, der fürs Knurren bestraft wird, beißt vielleicht ohne Warnung. Hör auf, gib Raum und finde heraus, was es ausgelöst hat.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 1,
+        "mood": "whale",
+        "text": "Wenn ich knurre, rede ich mit dir. Wenn du zuhörst, muss ich nicht schreien.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Die richtige Hilfe finden",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Zuerst zum Tierarzt",
+          "text": "Schmerzen und Krankheit verändern oft das Verhalten. Wenn sich Verhalten ändert oder dich etwas beunruhigt, geh zuerst zum Tierarzt. Viele Verhaltensfachleute wollen eine tierärztliche Überweisung.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Wen wählen",
+          "text": "Jeder darf sich Hundetrainer:in oder Verhaltensberater:in nennen. Such jemanden im Register des Animal Behaviour and Training Council (ABTC) oder ein Mitglied einer Stelle wie der APBC, der nur mit Belohnung arbeitet.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Methoden, die du meiden solltest",
+          "text": "Meide alle, die Strom-, Sprüh- oder Stachelhalsbänder, „Alpha-Rolle“, Leinenruck oder Strafe einsetzen oder eine schnelle Lösung versprechen. Solche Methoden können Angst und Aggression verstärken.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Einen Hund zurückgeben",
+          "text": "Manchmal passen ein Hund und ein Zuhause trotz aller Mühe nicht zusammen. Früh mit der Organisation zu sprechen ist verantwortungsvoll. Eine gute Organisation hilft lieber oder nimmt den Hund zurück, als dass er leidet.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "Ich weiß nicht, was los ist, wenn mir etwas weh tut. Du kannst es herausfinden und die richtigen Menschen finden, die uns helfen.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Gesundheit und Tierarzt",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Früh anmelden",
+          "text": "Melde dich vor dem Einzug bei einer Tierarztpraxis an und vereinbare in den ersten Wochen einen Check. Bring die Unterlagen der Organisation mit: Impfungen, Entwurmung, Flohschutz, Kastration und Medikamente.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Bekannte Erkrankungen",
+          "text": "Frag nach bekannten Gesundheitsproblemen, Medikamenten und deren Kosten. Ein älterer Hund hat vielleicht schon eine Erkrankung, die lebenslange Pflege braucht.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Ausschlüsse in der Versicherung",
+          "text": "Versicherungen decken meist keine Erkrankungen, die der Hund vor Vertragsbeginn hatte oder deren Anzeichen er zeigte. Lies in den Bedingungen, was als Vorerkrankung gilt. Manche Organisationen geben eine kurze Versicherung mit; prüf, wann sie endet.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Parasiten und Impfungen",
+          "text": "Halte Floh- und Wurmschutz und Auffrischimpfungen nach Rat des Tierarztes ein. Nutze keine Mittel von einem anderen Tier oder aus dem Laden, ohne die Dosis mit dem Tierarzt zu klären.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "Vielleicht verstecke ich Schmerzen. Achte darauf, wenn ich mich verändere: wie ich laufe, fresse, trinke oder schlafe. Du kennst mich am besten.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Ältere Hunde",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Beweglichkeit",
+          "text": "Ältere Hunde bekommen oft steife Gelenke. Zeichen sind Steifheit nach dem Liegen, langsameres Gehen und Meiden von Treppen oder Springen. Rutschfeste Teppiche, Rampen und ein stützendes Bett helfen. Frag den Tierarzt nach Schmerzmitteln.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Zähne",
+          "text": "Zahnerkrankungen sind bei älteren Hunden häufig: Mundgeruch, Sabbern oder Kauen auf einer Seite können Schmerzen bedeuten. Der Tierarzt kann die Zähne bei jedem Besuch prüfen und zur Pflege beraten.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Futter und Gewicht",
+          "text": "Ältere Hunde brauchen vielleicht weniger Kalorien oder ein Futter wegen einer Erkrankung. Halte einen älteren Hund schlank: Übergewicht belastet die Gelenke. Frag den Tierarzt, bevor du das Futter wechselst.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Wohlbefinden und Checks",
+          "text": "Viele Tierärzte empfehlen älteren Hunden häufigere Kontrollen. Kürzere, häufigere Runden, ein warmes Bett und ein ruhiger Alltag helfen einem älteren Hund, seine späten Jahre zu genießen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Vielleicht bin ich grau um die Schnauze und langsamer beim Gassi. Ich will trotzdem schnüffeln, bei dir sein und mein Bett am warmen Platz haben.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

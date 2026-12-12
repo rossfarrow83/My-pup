@@ -1,0 +1,248 @@
+{
+  "type": "rescue-week",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: y gêm Cynllun yr wythnos gyntaf.",
+  "items": [
+    {
+      "id": "day1",
+      "kind": "order",
+      "lesson": 6,
+      "card": "l6-c3",
+      "level": 1,
+      "q": "Mae eich ci’n cyrraedd heddiw. Rhowch y prynhawn cyntaf yn y drefn iawn.",
+      "items": [
+        "Yn syth i’r ardd ar dennyn i fynd i’r tŷ bach",
+        "Dangos y gornel dawel gyda gwely a dŵr",
+        "Gadael iddo ffroeni o gwmpas ar ei gyflymder ei hun",
+        "Pryd bach, yna noson dawel gartref"
+      ],
+      "why": "Mae taith i’r tŷ bach, lle diogel ac amser i archwilio’n helpu ci newydd i deimlo’n fwy diogel. Cadwch y diwrnod cyntaf yn fach ac yn dawel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 1,
+      "q": "Diwrnod 2. Mae ffrindiau’n gofyn am ddod draw i gwrdd â’r ci. Beth ydych chi’n ei wneud?",
+      "opts": [
+        {
+          "id": "wait",
+          "good": true,
+          "label": "Gofyn iddyn nhw aros cwpl o wythnosau",
+          "why": "Mae angen dechrau tawel ar gi newydd cyn iddo gwrdd â phobl newydd gartref.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "good": false,
+          "label": "Eu gwahodd heno",
+          "why": "Gormod, yn rhy fuan. Gall pobl newydd yn ei gartref newydd lethu ci newydd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ignore",
+          "good": false,
+          "label": "Gadael iddyn nhw ddod ond cau’r ci i ffwrdd",
+          "why": "Gwell na pharti, ond mae’r sŵn a’r arogleuon yn dal i gyrraedd y ci. Mae aros yn fwy caredig.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Yn y dyddiau cyntaf, cadwch y byd yn fach. Rheol fras yw’r syniad 3-3-3: ychydig ddyddiau i beidio â theimlo’n llethol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hiding",
+      "kind": "choice",
+      "lesson": 7,
+      "card": "l7-c1",
+      "level": 1,
+      "q": "Diwrnod 3. Mae’r ci’n cuddio y tu ôl i’r soffa. Beth ydych chi’n ei wneud?",
+      "opts": [
+        {
+          "id": "sit",
+          "good": true,
+          "label": "Eistedd gerllaw yn dawel a gadael iddo ddod atoch chi",
+          "why": "Mae gadael iddo ddewis dod allan yn adeiladu ymddiriedaeth.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reach",
+          "good": false,
+          "label": "Estyn i mewn i’w fwytho",
+          "why": "Gall estyn i mewn i guddfan godi ofn ar gi ac arwain at chwyrnu neu frathu.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "good": false,
+          "label": "Ei dynnu allan er mwyn iddo ymuno â’r teulu",
+          "why": "Mae gorfodi cyswllt yn dysgu’r ci nad yw’n ddiogel cuddio. Mae ymddiriedaeth yn gostwng.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Mae ci sy’n cuddio yn ymdopi. Rhowch amser iddo, a gadewch iddo ddewis dod atoch chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walks",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 2,
+      "q": "Diwrnod 4. Ble ddylai’r teithiau fynd yr wythnos hon?",
+      "opts": [
+        {
+          "id": "quiet",
+          "good": true,
+          "label": "Teithiau byr ar lwybrau tawel, ar dennyn",
+          "why": "Mae llwybrau tawel a thennyn yn cadw’r ci’n ddiogel wrth iddo ddod i’ch adnabod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "park",
+          "good": false,
+          "label": "Y parc cŵn prysur i wneud ffrindiau",
+          "why": "Mae lleoedd prysur a chŵn newydd yn llawer i gi sy’n dal i setlo.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "offlead",
+          "good": false,
+          "label": "Oddi ar y tennyn ar rediad hir",
+          "why": "Efallai na fydd ci newydd yn dod yn ôl eto, a gallai ffoi os yw’n cael ofn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Cadwch deithiau’n fyr ac yn dawel ar y dechrau, bob amser ar dennyn, a gyda harnais sy’n ffitio’n dda os gallai’r ci lithro allan o’i goler.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "kind": "order",
+      "lesson": 8,
+      "card": "l8-c2",
+      "level": 2,
+      "q": "Diwrnod 5. Rhowch y camau ar gyfer adeiladu amser ar ei ben ei hun yn y drefn iawn.",
+      "items": [
+        "Setlo’r ci gyda rhywbeth i’w gnoi yn ei le diogel",
+        "Camu allan o’r ystafell am funud",
+        "Dod yn ôl yn dawel, heb ffwdan mawr",
+        "Gwneud yr amser ychydig yn hirach yn araf dros ddyddiau"
+      ],
+      "why": "Adeiladwch amser ar ei ben ei hun mewn camau bach iawn tra bod y ci’n dawel. Peidiwch â gadael ci newydd am ddiwrnod gwaith llawn yn ei wythnosau cyntaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bowl",
+      "kind": "choice",
+      "lesson": 9,
+      "card": "l9-c1",
+      "level": 2,
+      "q": "Diwrnod 6. Mae’r ci’n mynd yn stiff dros ei bowlen wrth i chi gerdded heibio. Beth ydych chi’n ei wneud?",
+      "opts": [
+        {
+          "id": "space",
+          "good": true,
+          "label": "Rhoi lle iddo fwyta, rhywle tawel",
+          "why": "Mae gan gi sy’n teimlo’n ddiogel wrth fwyta lai o reswm i warchod.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "take",
+          "good": false,
+          "label": "Cymryd y bowlen i ddangos pwy sy’n rheoli",
+          "why": "Mae cymryd bwyd yn profi bod y ci’n iawn i boeni, a gall gwarchod waethygu.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hand",
+          "good": false,
+          "label": "Ei fwydo â llaw tra mae’n chwyrnu",
+          "why": "Mae cyswllt agos tra mae’n poeni yn beryglus. Lle yn gyntaf, a gofyn i ymddygiadwr os yw’n parhau.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Poeni am golli rhywbeth yw gwarchod. Rhowch le, peidiwch byth â chymryd drwy rym, a chael cymorth cymwys os yw’n parhau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "week",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c4",
+      "level": 2,
+      "q": "Diwedd wythnos 1. Mae’r ci’n dal braidd yn ansicr. Beth nawr?",
+      "opts": [
+        {
+          "id": "time",
+          "good": true,
+          "label": "Cadw at y drefn a rhoi amser iddo",
+          "why": "Mae’r rhan fwyaf o gŵn yn cymryd wythnosau neu fisoedd i deimlo’n gartrefol. Cadwch at y drefn a gofynnwch i’r ganolfan os ydych chi’n poeni.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "return",
+          "good": false,
+          "label": "Penderfynu nad yw’n gweithio a’i ddychwelyd heddiw",
+          "why": "Mae un wythnos yn gynnar iawn. Siaradwch â’r ganolfan yn gyntaf: yn aml gallan nhw helpu, ac mae dychwelyd yn opsiwn os nad yw’n gweithio go iawn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busier",
+          "good": false,
+          "label": "Gwneud y dyddiau’n brysurach er mwyn iddo ddod i arfer â phethau",
+          "why": "Gall mwy o newid yn rhy fuan arafu setlo. Cadwch bethau’n dawel.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Mae setlo’n cymryd amser. Mae rheol fras 3-3-3 yn dweud tair wythnos i ddysgu’r drefn a thri mis i deimlo’n gartrefol.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

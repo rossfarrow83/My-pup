@@ -1,0 +1,640 @@
+{
+  "type": "rescue-question-bank",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: Fragen für den Theorietest, vier Blöcke mit je acht Fragen.",
+  "blocks": [
+    {
+      "id": "choose",
+      "title": "Organisation wählen und das Recht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match",
+      "title": "Kennenlernen, Passung und Gesundheit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "title": "Zuhause, Dekompression und Pflege",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Verhalten, Vertrauen und Hilfe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r1",
+      "block": 0,
+      "q": "Was ist ein Warnzeichen, dass ein „Tierschutz“ ein Händler sein könnte?",
+      "opts": [
+        "Viele junge Welpen beliebter Rassen, mit Lieferung",
+        "Eine Vorkontrolle vor der Adoption",
+        "Fragen zu deinen anderen Tieren",
+        "Ein Schutzvertrag"
+      ],
+      "a": 0,
+      "why": "Manche Händler geben sich als Tierschutz aus.",
+      "card": "l3-c4",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r2",
+      "block": 0,
+      "q": "Was tun seriöse Tierschutzorganisationen meist?",
+      "opts": [
+        "Dir am selben Tag ohne Fragen einen Hund mitgeben",
+        "Ihre Hunde einschätzen und nach der Adoption helfen",
+        "Hunde online mit Lieferung verkaufen",
+        "Nichts über den Hund erzählen"
+      ],
+      "a": 1,
+      "why": "Gute Organisationen schätzen ein, vermitteln passend und helfen weiter.",
+      "card": "l3-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r3",
+      "block": 0,
+      "q": "Warum ist eine Vorkontrolle normal?",
+      "opts": [
+        "Sie soll dich ertappen",
+        "Damit verdient die Organisation Geld",
+        "Sie hilft, den passenden Hund für dein Zuhause zu finden",
+        "Sie ist für jede Zoohandlung Pflicht"
+      ],
+      "a": 2,
+      "why": "Sie hilft, Hund und Zuhause zusammenzubringen.",
+      "card": "l3-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r4",
+      "block": 0,
+      "q": "Wofür ist eine Schutzgebühr meist gedacht?",
+      "opts": [
+        "Nichts: reiner Gewinn",
+        "Eine lebenslange Versicherung",
+        "Ein Jahr kostenloses Futter",
+        "Einen Teil der Tierarztkosten wie Kastration, Impfung und Chip"
+      ],
+      "a": 3,
+      "why": "Die Gebühr deckt meist einen Teil der Tierarztkosten. Die Beträge sind unterschiedlich.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r5",
+      "block": 0,
+      "q": "Was steht in vielen Schutzverträgen, wenn du den Hund nicht behalten kannst?",
+      "opts": [
+        "Er muss zur Organisation zurück",
+        "Du darfst ihn verkaufen",
+        "Er muss eingeschläfert werden",
+        "Nichts"
+      ],
+      "a": 0,
+      "why": "Lies den Vertrag. Oft geht der Hund zur Organisation zurück. Rechtlich zu prüfen.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r6",
+      "block": 0,
+      "q": "Du adoptierst einen gechippten Hund. Was musst du prüfen?",
+      "opts": [
+        "Dass der Chip entfernt wird",
+        "Dass die Datenbank dich mit deinen Daten als Halter:in zeigt",
+        "Nichts: Die Daten der Organisation reichen",
+        "Dass der Chip ein Foto hat"
+      ],
+      "a": 1,
+      "why": "Die Halterdaten müssen aktuell sein. Rechtlich zu prüfen.",
+      "card": "l4-c1",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r7",
+      "block": 0,
+      "q": "Muss ein gechippter Hund in Großbritannien in der Öffentlichkeit Halsband und Marke tragen?",
+      "opts": [
+        "Nein, der Chip reicht",
+        "Nur Welpen",
+        "Ja, mit Name und Adresse des Halters",
+        "Nur in Städten"
+      ],
+      "a": 2,
+      "why": "Ein Halsband mit Name und Adresse ist trotzdem nötig. Rechtlich zu prüfen.",
+      "card": "l4-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r8",
+      "block": 0,
+      "q": "Wer muss dafür sorgen, dass die Bedürfnisse eines Hundes erfüllt werden?",
+      "opts": [
+        "Nur die Organisation",
+        "Nur der Tierarzt",
+        "Gesetzlich niemand",
+        "Die Halterin oder der Halter"
+      ],
+      "a": 3,
+      "why": "Das Tierschutzrecht legt der verantwortlichen Person eine Sorgfaltspflicht auf.",
+      "card": "l4-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r9",
+      "block": 1,
+      "q": "Die Organisation weiß nicht, wie der Hund mit Katzen ist. Was ist am besten?",
+      "opts": [
+        "Fragen, wie man es testen kann, und ihrem Rat folgen",
+        "Adoptieren und abwarten",
+        "Ja annehmen",
+        "Die Katze draußen lassen"
+      ],
+      "a": 0,
+      "why": "Rate nicht, wenn es um die Sicherheit eines Tieres im Haushalt geht.",
+      "card": "l2-c4",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r10",
+      "block": 1,
+      "q": "Was zählt am meisten, wenn Hund und Zuhause zusammenpassen sollen?",
+      "opts": [
+        "Die Fellfarbe",
+        "Energie und Bedürfnisse des Hundes im Vergleich zu deinem Leben",
+        "Wie traurig das Foto aussieht",
+        "Wie lange er schon wartet"
+      ],
+      "a": 1,
+      "why": "Wähle nach Bedürfnissen, nicht nach Aussehen.",
+      "card": "l2-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r11",
+      "block": 1,
+      "q": "Die Vorgeschichte eines Hundes hat Lücken. Was ist fair zu denken?",
+      "opts": [
+        "Er muss gefährlich sein",
+        "Das ist völlig egal",
+        "Lücken sind häufig; frag, was bekannt und was vermutet ist",
+        "Die Organisation verheimlicht etwas"
+      ],
+      "a": 2,
+      "why": "Unbekanntes ist normal. Stell Fragen.",
+      "card": "l2-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r12",
+      "block": 1,
+      "q": "Wer sollte den Hund vor der Adoption treffen?",
+      "opts": [
+        "Nur du",
+        "Niemand: Fotos reichen",
+        "Nur die Kinder",
+        "Alle, die mit ihm leben werden, wie die Organisation rät"
+      ],
+      "a": 3,
+      "why": "Bring den ganzen Haushalt mit und folge dem Rat der Organisation zum Kennenlernen.",
+      "card": "l2-c2",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r13",
+      "block": 1,
+      "q": "Was schließt eine neue Versicherung wahrscheinlich aus?",
+      "opts": [
+        "Eine Erkrankung, die der Hund vor Vertragsbeginn hatte",
+        "Einen Unfall nächsten Monat",
+        "Eine neue Krankheit nächstes Jahr",
+        "Ein gebrochenes Bein nach einem Sturz"
+      ],
+      "a": 0,
+      "why": "Vorerkrankungen sind meist ausgeschlossen. Rechtlich und mit Versicherern zu prüfen.",
+      "card": "l11-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r14",
+      "block": 1,
+      "q": "Wann solltest du dich bei einer Tierarztpraxis anmelden?",
+      "opts": [
+        "Nach einem Jahr",
+        "Bevor der Hund einzieht",
+        "Nur im Notfall",
+        "Nie, das macht die Organisation"
+      ],
+      "a": 1,
+      "why": "Früh anmelden und einen Check vereinbaren.",
+      "card": "l11-c1",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r15",
+      "block": 1,
+      "q": "Was bringst du zum ersten Tierarztcheck mit?",
+      "opts": [
+        "Nichts",
+        "Nur das Halsband",
+        "Die Gesundheitsunterlagen der Organisation",
+        "Nur die Quittung der Schutzgebühr"
+      ],
+      "a": 2,
+      "why": "Unterlagen helfen dem Tierarzt bei der Planung.",
+      "card": "l11-c4",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r16",
+      "block": 1,
+      "q": "Dein älterer Hund ist nach dem Liegen steif. Was ist sinnvoll?",
+      "opts": [
+        "Länger laufen, damit er lockerer wird",
+        "Ignorieren",
+        "Auf Welpenfutter umstellen",
+        "Zum Tierarzt wegen möglicher Gelenkschmerzen"
+      ],
+      "a": 3,
+      "why": "Steifheit nach dem Liegen ist ein häufiges Zeichen für Gelenkschmerzen.",
+      "card": "l12-c2",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r17",
+      "block": 2,
+      "q": "Die Idee „3 Tage, 3 Wochen, 3 Monate“ ist:",
+      "opts": [
+        "Eine grobe Faustregel fürs Einleben",
+        "Ein gesetzlicher Zeitplan",
+        "Wie lange ein Hund ein Tierschutzhund bleibt",
+        "Ein Impfplan"
+      ],
+      "a": 0,
+      "why": "Eine Faustregel, kein Zeitplan.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r18",
+      "block": 2,
+      "q": "Was ist in den ersten Tagen am besten?",
+      "opts": [
+        "Ein voller Park",
+        "Eine kleine, ruhige Welt mit kurzen Runden",
+        "Eine Feier mit Freunden",
+        "Eine lange Autofahrt"
+      ],
+      "a": 1,
+      "why": "Halte es anfangs klein und ruhig.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r19",
+      "block": 2,
+      "q": "Was ist ein Rückzugsort für einen neuen Hund?",
+      "opts": [
+        "Der Flur an der Haustür",
+        "Die Mitte des Wohnzimmers",
+        "Eine ruhige Ecke, wo ihn niemand stört",
+        "Eine Box, in der er den ganzen Tag eingesperrt ist"
+      ],
+      "a": 2,
+      "why": "Ein ruhiger Platz, den der Hund selbst wählen kann.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r20",
+      "block": 2,
+      "q": "Dein stubenreiner Hund hat am zweiten Tag einen Unfall. Warum?",
+      "opts": [
+        "Aus Trotz",
+        "Er war nie stubenrein",
+        "Er will Aufmerksamkeit",
+        "Stress und ein neues Zuhause führen oft zu Unfällen"
+      ],
+      "a": 3,
+      "why": "Fang wieder von vorn an, ohne Strafe.",
+      "card": "l5-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r21",
+      "block": 2,
+      "q": "Wann entwischen neue Hunde am häufigsten?",
+      "opts": [
+        "In den ersten Tagen",
+        "Nach einem Jahr",
+        "Nur nachts",
+        "Nie, wenn sie gechippt sind"
+      ],
+      "a": 0,
+      "why": "Achte in den ersten Tagen auf Türen und nutze die Leine.",
+      "card": "l5-c2",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r22",
+      "block": 2,
+      "q": "Ein neuer Hund ist erst sehr still und zeigt nach Wochen mehr Bellen und Spiel. Das ist:",
+      "opts": [
+        "Ein Zeichen, dass er zurück muss",
+        "Normal beim Einleben",
+        "Immer ein medizinischer Notfall",
+        "Selten"
+      ],
+      "a": 1,
+      "why": "Hunde zeigen beim Einleben oft mehr von sich.",
+      "card": "l5-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r23",
+      "block": 2,
+      "q": "Was fragst du den Tierarzt, bevor du das Futter eines älteren Hundes wechselst?",
+      "opts": [
+        "Nichts, einfach wechseln",
+        "Nur nach dem Preis",
+        "Ob ein anderes Futter zu Alter und Gesundheit passt",
+        "Ob er Huhn mag"
+      ],
+      "a": 2,
+      "why": "Frag vor einem Futterwechsel den Tierarzt.",
+      "card": "l12-c1",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r24",
+      "block": 2,
+      "q": "Ein älterer Hund trinkt viel mehr als sonst. Was tust du?",
+      "opts": [
+        "Das Wasser wegnehmen",
+        "Ignorieren: Er ist alt",
+        "Salz ins Futter geben",
+        "Einen Tierarzttermin machen"
+      ],
+      "a": 3,
+      "why": "Starke Änderungen beim Trinken sollte der Tierarzt ansehen.",
+      "card": "l12-c4",
+      "level": 3,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r25",
+      "block": 3,
+      "q": "Wie streichelst du einen neuen Tierschutzhund?",
+      "opts": [
+        "Kurz, dann aufhören und schauen, ob er mehr will",
+        "Fest umarmen",
+        "Von oben auf den Kopf klopfen",
+        "Nur wenn er schläft"
+      ],
+      "a": 0,
+      "why": "Kurz streicheln, dann Pause: Lass den Hund wählen.",
+      "card": "l7-c1",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r26",
+      "block": 3,
+      "q": "Welche Körpersprache heißt „Gib mir Raum“?",
+      "opts": [
+        "Ein lockerer, wackelnder Körper",
+        "Lippenlecken und Abwenden",
+        "Ein weiches Gesicht",
+        "Spielaufforderung"
+      ],
+      "a": 1,
+      "why": "Das sind frühe Zeichen von Unwohlsein.",
+      "card": "l7-c2",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r27",
+      "block": 3,
+      "q": "Welche Trainingsmethode schafft Vertrauen?",
+      "opts": [
+        "Anschreien",
+        "Körperliche Strafe",
+        "Belohnen, was du sehen willst",
+        "Stromhalsbänder"
+      ],
+      "a": 2,
+      "why": "Training mit Belohnung schafft Vertrauen. Strafe kann Angst verstärken.",
+      "card": "l7-c3",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r28",
+      "block": 3,
+      "q": "Bellen, Kratzen und Pinkeln nur beim Alleinsein deuten auf:",
+      "opts": [
+        "Trotz",
+        "Nur Langeweile",
+        "Gute Gesundheit",
+        "Trennungsbedingte Not"
+      ],
+      "a": 3,
+      "why": "Das ist Not, kein Trotz.",
+      "card": "l8-c3",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r29",
+      "block": 3,
+      "q": "Dein Hund reagiert an der Leine auf andere Hunde. Was hilft?",
+      "opts": [
+        "Mehr Abstand und ruhiges Hinschauen belohnen",
+        "Direkt auf den anderen Hund zugehen",
+        "Schimpfen",
+        "Ihn ableinen"
+      ],
+      "a": 0,
+      "why": "Abstand und Belohnung helfen einem besorgten Hund.",
+      "card": "l9-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r30",
+      "block": 3,
+      "q": "Dein Hund knurrt, wenn du nach seinem Knochen greifst. Was ist am besten?",
+      "opts": [
+        "Den Knochen mit Gewalt nehmen",
+        "Aufhören, Raum geben und gegen etwas Besseres tauschen",
+        "Das Knurren bestrafen",
+        "Ihn umarmen"
+      ],
+      "a": 1,
+      "why": "Nimm nie etwas mit Gewalt und bestrafe Knurren nie.",
+      "card": "l9-c2",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r31",
+      "block": 3,
+      "q": "Zu wem gehst du zuerst bei einer plötzlichen Verhaltensänderung?",
+      "opts": [
+        "Zu einem Trainer mit schneller Lösung",
+        "Zu niemandem",
+        "Zum Tierarzt",
+        "Zu den Nachbarn"
+      ],
+      "a": 2,
+      "why": "Schmerzen verändern oft das Verhalten.",
+      "card": "l10-c1",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r32",
+      "block": 3,
+      "q": "Hund und Zuhause passen trotz echter Mühe nicht zusammen. Was ist verantwortungsvoll?",
+      "opts": [
+        "Den Hund online verkaufen",
+        "Ihn bei Fremden lassen",
+        "Nichts sagen und hoffen",
+        "Mit der Organisation über Hilfe oder Rückgabe sprechen"
+      ],
+      "a": 3,
+      "why": "Den Hund an die Organisation zurückzugeben kann die verantwortungsvolle Entscheidung sein.",
+      "card": "l10-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

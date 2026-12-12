@@ -1,0 +1,235 @@
+{
+  "type": "rescue-road",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: der Weg mit zehn Stationen.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Passt ein Tierschutzhund zu dir",
+      "description": "Ist jetzt der richtige Zeitpunkt für einen erwachsenen Tierschutzhund? Eine Auswahl an Hundetypen, deren Bedürfnisse du erfüllen kannst, und wie Hund und Zuhause zusammenpassen.",
+      "items": [
+        "match",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Eine Organisation wählen",
+      "description": "Wie du seriösen Tierschutz von Händlern unterscheidest, und ein zu schönes Inserat zum Prüfen.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Zuhause, Gesundheit und Tierarzt",
+      "description": "Ein Rückzugsort, ein hundesicheres Zuhause, Tierarzt und Versicherung und was ein Hund fressen darf.",
+      "items": [
+        "l5",
+        "l11",
+        "wee",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Dekompression",
+      "description": "Die ersten Wochen, die 3-3-3-Faustregel und das Spiel „Plan für die erste Woche“.",
+      "items": [
+        "l6",
+        "rescue-week"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Vertrauen, Training und Spaziergänge",
+      "description": "Umgang mit Zustimmung, Training mit Belohnung und zwei Spiele.",
+      "items": [
+        "l7",
+        "sit",
+        "walk"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Verhalten, Hilfe und ältere Hunde",
+      "description": "Alleinsein, Verteidigen, Reaktivität und Angst, die richtige Hilfe und ältere Hunde.",
+      "items": [
+        "l8",
+        "l9",
+        "l10",
+        "l12"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "Das Recht, wo du wohnst",
+      "description": "Chip und Marke bei der Adoption und die Regeln, wo du wohnst.",
+      "items": [
+        "place",
+        "l4"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "Der Probelauf",
+      "description": "Drei schnelle Tage mit einem erwachsenen Tierschutzhund: Einleben, Raum und Routine.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "Der Test",
+      "description": "Drei Teile: Theoriefragen, Gefahren erkennen und deinen Hund lesen.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Dein P-Schild",
+      "description": "Dein Vorbereitungsbericht für die Adoption, zum Zeigen bei einer Organisation.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "match",
+      "title": "Passende Hundetypen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "Erster Toilettengang",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Finde das zu schöne Inserat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Spiel: Darf er das fressen?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-week",
+      "title": "Spiel: Plan für die erste Woche",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "title": "Spiel: Erwisch das Sitz",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "title": "Spiel: Eine kurze Runde",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Wo du wohnst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Schneller Probelauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Testteil 1: Theoriefragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Testteil 2: Gefahren erkennen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Testteil 3: Deinen Hund lesen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Dein Vorbereitungsbericht für die Adoption",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

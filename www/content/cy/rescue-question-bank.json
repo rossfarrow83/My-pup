@@ -1,0 +1,640 @@
+{
+  "type": "rescue-question-bank",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: cwestiynau’r prawf theori, pedwar bloc o wyth.",
+  "blocks": [
+    {
+      "id": "choose",
+      "title": "Dewis canolfan achub a’r gyfraith",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match",
+      "title": "Cwrdd, paru ac iechyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "title": "Cartref, datgywasgu a gofal",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Ymddygiad, ymddiriedaeth a chymorth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r1",
+      "block": 0,
+      "q": "Pa un sy’n arwydd rhybudd y gallai “canolfan achub” fod yn ddeliwr?",
+      "opts": [
+        "Llawer o gŵn bach ifanc o fridiau ffasiynol, gyda chynnig i ddosbarthu",
+        "Gwiriad cartref cyn mabwysiadu",
+        "Cwestiynau am eich anifeiliaid eraill",
+        "Contract mabwysiadu"
+      ],
+      "a": 0,
+      "why": "Mae rhai delwyr yn esgus bod yn ganolfannau achub.",
+      "card": "l3-c4",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r2",
+      "block": 0,
+      "q": "Beth mae canolfannau achub dibynadwy fel arfer yn ei wneud?",
+      "opts": [
+        "Gadael i chi fynd â chi’r un diwrnod heb gwestiynau",
+        "Asesu eu cŵn a chynnig cymorth ar ôl mabwysiadu",
+        "Gwerthu cŵn ar-lein gyda dosbarthu",
+        "Gwrthod dweud dim am y ci"
+      ],
+      "a": 1,
+      "why": "Mae canolfannau da yn asesu, yn paru ac yn cefnogi.",
+      "card": "l3-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r3",
+      "block": 0,
+      "q": "Pam mae gwiriad cartref yn normal?",
+      "opts": [
+        "Prawf i’ch dal chi allan yw e",
+        "Dyna sut mae’r ganolfan yn gwneud arian",
+        "Mae’n helpu i baru’r ci â’ch cartref",
+        "Mae’n ofynnol ym mhob siop anifeiliaid anwes"
+      ],
+      "a": 2,
+      "why": "Mae’n helpu’r ganolfan i’ch paru â’r ci iawn.",
+      "card": "l3-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r4",
+      "block": 0,
+      "q": "Beth mae ffi fabwysiadu fel arfer yn helpu i dalu amdano?",
+      "opts": [
+        "Dim byd: elw yw e",
+        "Yswiriant oes",
+        "Bwyd ci am ddim am flwyddyn",
+        "Gofal milfeddyg fel ysbaddu, brechu a microsglodyn"
+      ],
+      "a": 3,
+      "why": "Mae ffioedd fel arfer yn helpu i dalu am ofal milfeddyg y ganolfan. Mae’r symiau’n amrywio.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r5",
+      "block": 0,
+      "q": "Mae llawer o gontractau mabwysiadu’n dweud beth os na allwch chi gadw’r ci?",
+      "opts": [
+        "Rhaid iddo fynd yn ôl i’r ganolfan",
+        "Cewch ei werthu",
+        "Rhaid ei roi i gysgu",
+        "Dim byd"
+      ],
+      "a": 0,
+      "why": "Darllenwch y contract. Mae llawer yn dweud bod y ci’n mynd yn ôl i’r ganolfan. Manylion cyfreithiol i’w gwirio.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r6",
+      "block": 0,
+      "q": "Rydych chi’n mabwysiadu ci gyda microsglodyn. Beth sy’n rhaid i chi ei wirio?",
+      "opts": [
+        "Bod y sglodyn yn cael ei dynnu",
+        "Bod y gronfa ddata’n eich dangos chi fel y ceidwad, gyda’ch manylion",
+        "Dim byd: mae manylion y ganolfan yn ddigon",
+        "Bod gan y sglodyn lun"
+      ],
+      "a": 1,
+      "why": "Rhaid cadw manylion y ceidwad yn gyfredol. Manylion cyfreithiol i’w gwirio.",
+      "card": "l4-c1",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r7",
+      "block": 0,
+      "q": "Mewn man cyhoeddus ym Mhrydain Fawr, oes rhaid i gi gyda microsglodyn wisgo coler a thag?",
+      "opts": [
+        "Nac oes, mae’r sglodyn yn ddigon",
+        "Dim ond cŵn bach",
+        "Oes, gydag enw a chyfeiriad y perchennog",
+        "Dim ond mewn dinasoedd"
+      ],
+      "a": 2,
+      "why": "Mae angen coler gydag enw a chyfeiriad o hyd. Manylion cyfreithiol i’w gwirio.",
+      "card": "l4-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r8",
+      "block": 0,
+      "q": "Pwy sy’n gorfod sicrhau bod anghenion lles ci’n cael eu diwallu?",
+      "opts": [
+        "Dim ond y ganolfan",
+        "Dim ond y milfeddyg",
+        "Neb, yn ôl y gyfraith",
+        "Y perchennog neu’r ceidwad"
+      ],
+      "a": 3,
+      "why": "Mae cyfraith lles anifeiliaid yn rhoi dyletswydd gofal ar y person sy’n gyfrifol am y ci.",
+      "card": "l4-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r9",
+      "block": 1,
+      "q": "Dydy’r ganolfan ddim yn gwybod sut mae’r ci gyda chathod. Beth sydd orau?",
+      "opts": [
+        "Gofyn sut y gellid ei brofi, a dilyn eu cyngor",
+        "Mabwysiadu a gweld",
+        "Tybio ei fod yn iawn",
+        "Cadw’r gath y tu allan"
+      ],
+      "a": 0,
+      "why": "Peidiwch â dyfalu gyda diogelwch anifail sydd gennych chi eisoes.",
+      "card": "l2-c4",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r10",
+      "block": 1,
+      "q": "Beth sydd bwysicaf wrth baru ci â’ch cartref?",
+      "opts": [
+        "Lliw ei gôt",
+        "Ei egni a’i anghenion o’u cymharu â’ch bywyd",
+        "Pa mor drist mae ei lun yn edrych",
+        "Pa mor hir mae wedi aros"
+      ],
+      "a": 1,
+      "why": "Parwch anghenion, nid golwg.",
+      "card": "l2-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r11",
+      "block": 1,
+      "q": "Mae bylchau yn hanes ci. Beth sy’n deg i’w feddwl?",
+      "opts": [
+        "Rhaid ei fod yn beryglus",
+        "Dydy e ddim yn bwysig o gwbl",
+        "Mae bylchau’n gyffredin; gofynnwch beth sy’n hysbys a beth sy’n ddyfaliad",
+        "Mae’r ganolfan yn cuddio rhywbeth"
+      ],
+      "a": 2,
+      "why": "Mae pethau anhysbys yn normal. Gofynnwch gwestiynau.",
+      "card": "l2-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r12",
+      "block": 1,
+      "q": "Pwy ddylai gwrdd â’r ci cyn i chi fabwysiadu?",
+      "opts": [
+        "Dim ond chi",
+        "Neb: mae lluniau’n ddigon",
+        "Dim ond y plant",
+        "Pawb a fydd yn byw gydag ef, fel mae’r ganolfan yn cynghori"
+      ],
+      "a": 3,
+      "why": "Dewch â phawb yn y cartref, a dilynwch gyngor y ganolfan ar gyflwyniadau.",
+      "card": "l2-c2",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r13",
+      "block": 1,
+      "q": "Mae polisi newydd yn debygol o eithrio pa un o’r rhain?",
+      "opts": [
+        "Cyflwr oedd gan y ci cyn i’r polisi ddechrau",
+        "Damwain fis nesaf",
+        "Salwch newydd flwyddyn nesaf",
+        "Coes wedi torri ar ôl cwympo"
+      ],
+      "a": 0,
+      "why": "Fel arfer mae cyflyrau sy’n bodoli eisoes wedi’u heithrio. Manylion cyfreithiol ac yswiriant i’w gwirio.",
+      "card": "l11-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r14",
+      "block": 1,
+      "q": "Pryd ddylech chi gofrestru gyda milfeddyg?",
+      "opts": [
+        "Ar ôl blwyddyn",
+        "Cyn i’r ci ddod adref",
+        "Dim ond mewn argyfwng",
+        "Byth, mae’r ganolfan yn gwneud hynny"
+      ],
+      "a": 1,
+      "why": "Cofrestrwch yn gynnar a threfnu archwiliad.",
+      "card": "l11-c1",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r15",
+      "block": 1,
+      "q": "Beth ddylech chi ddod ag ef i’r archwiliad milfeddyg cyntaf?",
+      "opts": [
+        "Dim byd",
+        "Dim ond y goler",
+        "Cofnodion iechyd y ganolfan",
+        "Dim ond derbynneb y ffi fabwysiadu"
+      ],
+      "a": 2,
+      "why": "Mae cofnodion yn helpu’r milfeddyg i gynllunio gofal.",
+      "card": "l11-c4",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r16",
+      "block": 1,
+      "q": "Mae eich ci hŷn yn stiff ar ôl gorffwys. Beth sy’n synhwyrol?",
+      "opts": [
+        "Mynd ag ef ymhellach i lacio",
+        "Ei anwybyddu",
+        "Newid i fwyd ci bach",
+        "Gweld y milfeddyg am boen posibl yn y cymalau"
+      ],
+      "a": 3,
+      "why": "Mae stiffrwydd ar ôl gorffwys yn arwydd cyffredin o boen yn y cymalau.",
+      "card": "l12-c2",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r17",
+      "block": 2,
+      "q": "Mae’r syniad “3 diwrnod, 3 wythnos, 3 mis” yn:",
+      "opts": [
+        "Rheol fras ar gyfer setlo",
+        "Amserlen gyfreithiol",
+        "Pa mor hir mae ci’n parhau’n gi achub",
+        "Amserlen frechu"
+      ],
+      "a": 0,
+      "why": "Rheol fras yw hi, nid amserlen.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r18",
+      "block": 2,
+      "q": "Yn y dyddiau cyntaf, beth sydd orau?",
+      "opts": [
+        "Parc prysur",
+        "Byd bach, tawel gyda theithiau byr",
+        "Parti i gwrdd â ffrindiau",
+        "Taith hir yn y car"
+      ],
+      "a": 1,
+      "why": "Cadwch bethau’n fach ac yn dawel ar y dechrau.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r19",
+      "block": 2,
+      "q": "Beth yw lle diogel i gi newydd?",
+      "opts": [
+        "Y cyntedd wrth y drws ffrynt",
+        "Canol yr ystafell fyw",
+        "Cornel dawel lle does neb yn tarfu arno",
+        "Crât sydd wedi’i gau arno drwy’r dydd"
+      ],
+      "a": 2,
+      "why": "Lle tawel y gall y ci ei ddewis.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r20",
+      "block": 2,
+      "q": "Mae eich ci, sydd wedi’i hyfforddi, yn cael damwain ar ddiwrnod dau. Pam?",
+      "opts": [
+        "Mae’n bod yn sbeitlyd",
+        "Chafodd e erioed ei hyfforddi",
+        "Mae eisiau sylw",
+        "Mae straen a chartref newydd yn aml yn achosi damweiniau"
+      ],
+      "a": 3,
+      "why": "Ewch yn ôl at y pethau sylfaenol, heb gosb.",
+      "card": "l5-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r21",
+      "block": 2,
+      "q": "Pryd mae cŵn newydd yn dianc amlaf?",
+      "opts": [
+        "Yn y dyddiau cyntaf",
+        "Ar ôl blwyddyn",
+        "Dim ond yn y nos",
+        "Byth os oes ganddyn nhw sglodyn"
+      ],
+      "a": 0,
+      "why": "Gwiriwch ddrysau a chadwch dennyn ymlaen yn y dyddiau cyntaf.",
+      "card": "l5-c2",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r22",
+      "block": 2,
+      "q": "Mae ci newydd yn ymddangos yn dawel iawn, yna ar ôl wythnosau’n cyfarth ac yn chwarae mwy. Mae hyn:",
+      "opts": [
+        "Yn arwydd bod rhaid iddo fynd yn ôl",
+        "Yn normal wrth iddo setlo",
+        "Yn argyfwng meddygol bob amser",
+        "Yn anghyffredin"
+      ],
+      "a": 1,
+      "why": "Mae cŵn yn aml yn dangos mwy ohonyn nhw eu hunain wrth setlo.",
+      "card": "l5-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r23",
+      "block": 2,
+      "q": "Beth ddylech chi ofyn i’r milfeddyg cyn newid bwyd ci hŷn?",
+      "opts": [
+        "Dim byd, dim ond ei newid",
+        "Dim ond y pris",
+        "A yw deiet gwahanol yn addas i’w oedran a’i iechyd",
+        "A yw’n hoffi cyw iâr"
+      ],
+      "a": 2,
+      "why": "Gofynnwch i’r milfeddyg cyn newid bwyd.",
+      "card": "l12-c1",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r24",
+      "block": 2,
+      "q": "Mae ci hŷn yn yfed llawer mwy nag arfer. Beth ddylech chi ei wneud?",
+      "opts": [
+        "Mynd â’r dŵr i ffwrdd",
+        "Ei anwybyddu: mae’n hen",
+        "Ychwanegu halen at ei fwyd",
+        "Trefnu archwiliad milfeddyg"
+      ],
+      "a": 3,
+      "why": "Mae newidiadau mawr mewn yfed yn werth archwiliad.",
+      "card": "l12-c4",
+      "level": 3,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r25",
+      "block": 3,
+      "q": "Sut ddylech chi fwytho ci achub newydd?",
+      "opts": [
+        "Yn fyr, yna stopio i weld a yw’n gofyn am fwy",
+        "Ei gofleidio’n dynn",
+        "Taro’i ben oddi uchod",
+        "Dim ond pan fydd yn cysgu"
+      ],
+      "a": 0,
+      "why": "Mwythau byr, yna saib: gadewch i’r ci ddewis.",
+      "card": "l7-c1",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r26",
+      "block": 3,
+      "q": "Pa iaith y corff sy’n golygu “rhowch le i mi”?",
+      "opts": [
+        "Corff llac sy’n siglo",
+        "Llyfu gwefusau a throi i ffwrdd",
+        "Wyneb meddal",
+        "Ymgrymu i chwarae"
+      ],
+      "a": 1,
+      "why": "Mae’r rhain yn arwyddion cynnar o anghysur.",
+      "card": "l7-c2",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r27",
+      "block": 3,
+      "q": "Pa ddull hyfforddi sy’n adeiladu ymddiriedaeth?",
+      "opts": [
+        "Gweiddi",
+        "Cosb gorfforol",
+        "Gwobrwyo’r hyn rydych chi eisiau ei weld",
+        "Coleri sioc"
+      ],
+      "a": 2,
+      "why": "Mae hyfforddiant gyda gwobrau’n adeiladu ymddiriedaeth. Gall cosb gynyddu ofn.",
+      "card": "l7-c3",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r28",
+      "block": 3,
+      "q": "Mae cyfarth, crafu a mynd i’r tŷ bach dim ond pan fydd ar ei ben ei hun yn awgrymu:",
+      "opts": [
+        "Sbeit",
+        "Diflastod yn unig",
+        "Iechyd da",
+        "Gofid yn ymwneud â gwahanu"
+      ],
+      "a": 3,
+      "why": "Gofid yw e, nid sbeit.",
+      "card": "l8-c3",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r29",
+      "block": 3,
+      "q": "Mae eich ci’n adweithio i gŵn eraill ar dennyn. Beth sy’n helpu?",
+      "opts": [
+        "Mwy o bellter, a gwobrwyo edrych yn dawel",
+        "Cerdded yn syth at y ci arall",
+        "Dweud y drefn wrtho",
+        "Ei ollwng oddi ar y tennyn"
+      ],
+      "a": 0,
+      "why": "Mae pellter a gwobrau’n helpu ci sy’n poeni.",
+      "card": "l9-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r30",
+      "block": 3,
+      "q": "Mae eich ci’n chwyrnu pan fyddwch chi’n estyn am ei asgwrn. Beth sydd orau?",
+      "opts": [
+        "Cymryd yr asgwrn drwy rym",
+        "Stopio, rhoi lle, a chyfnewid am rywbeth gwell",
+        "Cosbi’r chwyrnu",
+        "Ei gofleidio"
+      ],
+      "a": 1,
+      "why": "Peidiwch byth â chymryd pethau drwy rym na chosbi chwyrnu.",
+      "card": "l9-c2",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r31",
+      "block": 3,
+      "q": "Pwy ddylech chi ei weld gyntaf am newid sydyn mewn ymddygiad?",
+      "opts": [
+        "Hyfforddwr gydag ateb cyflym",
+        "Neb",
+        "Y milfeddyg",
+        "Y cymdogion"
+      ],
+      "a": 2,
+      "why": "Mae poen yn aml yn achosi newid mewn ymddygiad.",
+      "card": "l10-c1",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r32",
+      "block": 3,
+      "q": "Dydy ci a chartref ddim yn gweithio er gwaethaf ymdrech go iawn. Beth sy’n gyfrifol?",
+      "opts": [
+        "Gwerthu’r ci ar-lein",
+        "Ei adael gyda dieithryn",
+        "Dweud dim a gobeithio",
+        "Siarad â’r ganolfan am gymorth neu ddychwelyd"
+      ],
+      "a": 3,
+      "why": "Gall dychwelyd ci i’r ganolfan fod y dewis cyfrifol.",
+      "card": "l10-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

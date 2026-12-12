@@ -1,0 +1,415 @@
+{
+  "type": "rescue-check-questions",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: zwei Kontrollfragen pro Lektion.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Welcher Plan gibt einem neuen erwachsenen Tierschutzhund den besten Start?",
+      "opts": [
+        "Adoption kurz vor einem zweiwöchigen Urlaub",
+        "Adoption in ein paar ruhigen Wochen, in denen oft jemand zu Hause ist",
+        "Adoption in der Woche des Umzugs"
+      ],
+      "a": 1,
+      "why": "Die ersten Wochen brauchen ein ruhiges, vorhersehbares Zuhause. Plane die Adoption in einer ruhigen Zeit.",
+      "card": "l1-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Wie denkt man ehrlich über die Vergangenheit eines Tierschutzhundes?",
+      "opts": [
+        "In einem liebevollen Zuhause vergisst er alles",
+        "Seine Vergangenheit spielt keine Rolle",
+        "Er hat vielleicht Gewohnheiten und Ängste, an denen ihr arbeiten müsst"
+      ],
+      "a": 2,
+      "why": "Ein erwachsener Hund bringt seine Geschichte mit. Liebe hilft, aber manche Gewohnheiten und Ängste brauchen geduldige Arbeit.",
+      "card": "l1-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Die Organisation weiß nicht, wie der Hund mit Katzen ist. Du hast eine Katze. Was ist am besten?",
+      "opts": [
+        "Adoptieren und abwarten",
+        "Annehmen, dass es klappt, weil der Hund freundlich zu Menschen ist",
+        "Frag, wie man es testen könnte, und folge ihrem Rat, bevor du entscheidest"
+      ],
+      "a": 2,
+      "why": "Gute Organisationen sagen, wenn sie etwas nicht wissen. Frag nach einem Test und rate nicht, wenn es um die Sicherheit deiner Katze geht.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Dir gefällt ein junger Collie, aber du arbeitest lange und magst kurze Runden. Wonach solltest du wählen?",
+      "opts": [
+        "Nach Energie und Bedürfnissen des Hundes im Vergleich zu deiner Woche",
+        "Nach dem Aussehen",
+        "Danach, welcher Hund am längsten wartet"
+      ],
+      "a": 0,
+      "why": "Wähle nach Energie und Bedürfnissen, nicht nach Aussehen. Ein energiegeladener Hund in einem ruhigen Zuhause kann leiden.",
+      "card": "l2-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Was ist bei einem „Tierschutz“ ein Warnzeichen?",
+      "opts": [
+        "Viele junge Welpen beliebter Rassen und Lieferung angeboten",
+        "Fragen zu deinem Zuhause und deinen Arbeitszeiten",
+        "Ein Schutzvertrag zum Unterschreiben"
+      ],
+      "a": 0,
+      "why": "Manche Händler geben sich als Tierschutz aus. Viele beliebte Welpen und Lieferung sind Warnzeichen.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Warum machen Organisationen eine Vorkontrolle?",
+      "opts": [
+        "Um dich zu ertappen",
+        "Um den passenden Hund für dein Zuhause zu finden",
+        "Nur um eine Gebühr zu verlangen"
+      ],
+      "a": 1,
+      "why": "Eine Vorkontrolle hilft, Hund und Zuhause zusammenzubringen. Sei ehrlich zu deinem Leben.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Du adoptierst einen gechippten Hund. Was muss mit dem Chip-Eintrag passieren?",
+      "opts": [
+        "Nichts: Er bleibt auf die Organisation eingetragen",
+        "Er muss dich als Halter:in mit aktuellen Daten zeigen",
+        "Der Chip muss entfernt und ersetzt werden"
+      ],
+      "a": 1,
+      "why": "Die Halterdaten in der Datenbank müssen aktuell sein. Sorg dafür, dass der Eintrag auf dich übertragen wird. Rechtlich zu prüfen.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Dein Hund ist gechippt. Braucht er in Großbritannien in der Öffentlichkeit trotzdem eine Marke am Halsband?",
+      "opts": [
+        "Nein, der Chip reicht",
+        "Nur nachts",
+        "Ja, mit deinem Namen und deiner Adresse"
+      ],
+      "a": 2,
+      "why": "In Großbritannien muss ein Hund in der Öffentlichkeit ein Halsband mit Name und Adresse tragen, auch wenn er gechippt ist.",
+      "card": "l4-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Was ist ein guter Rückzugsort für einen neuen Hund?",
+      "opts": [
+        "Ein Platz an der Haustür, damit er alle sieht",
+        "Dort, wo die Familie am meisten ist",
+        "Eine ruhige Ecke mit Bett und Wasser, wo ihn niemand stört"
+      ],
+      "a": 2,
+      "why": "Ein Rückzugsort ist ruhig und wird in Ruhe gelassen. Dorthin kann sich ein neuer Hund zurückziehen, wenn es zu viel wird.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Dein stubenreiner Tierschutzhund pinkelt am zweiten Tag in die Wohnung. Was tust du?",
+      "opts": [
+        "Ruhig sauber machen und öfter rausgehen",
+        "Schimpfen, damit er es lernt",
+        "Annehmen, dass er nie stubenrein war"
+      ],
+      "a": 0,
+      "why": "Stress und ein neues Zuhause führen oft zu Unfällen. Fang wieder von vorn an, ohne Strafe.",
+      "card": "l5-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Die Idee „3 Tage, 3 Wochen, 3 Monate“ ist am besten:",
+      "opts": [
+        "Eine grobe Faustregel fürs Einleben",
+        "Ein fester Zeitplan, dem jeder Hund folgt",
+        "Eine gesetzliche Vorgabe"
+      ],
+      "a": 0,
+      "why": "Eine Faustregel, mit der Organisationen das Einleben beschreiben. Jeder Hund ist anders.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Was ist in den ersten Tagen am besten?",
+      "opts": [
+        "Ein voller Park, um andere Hunde zu treffen",
+        "Kurze, ruhige Runden und eine kleine, ruhige Welt",
+        "Eine Feier, damit die Familie den Hund kennenlernt"
+      ],
+      "a": 1,
+      "why": "Halte die Welt anfangs klein. Besuch, Menschenmengen und neue Hunde können warten.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Du streichelst deinen neuen Hund und er geht weg. Was tust du?",
+      "opts": [
+        "Ihm folgen und weitermachen",
+        "Ihn gehen lassen und ihm Raum geben",
+        "Ihn festhalten, damit er sich daran gewöhnt"
+      ],
+      "a": 1,
+      "why": "Weggehen heißt: jetzt nicht. Das zu respektieren schafft Vertrauen.",
+      "card": "l7-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Was ist ein Zeichen, dass dem Hund unwohl ist?",
+      "opts": [
+        "Ein lockerer, wackelnder Körper",
+        "Ein weiches Gesicht und entspanntes Maul",
+        "Lippenlecken und Kopf abwenden"
+      ],
+      "a": 2,
+      "why": "Lippenlecken und Abwenden sind frühe Zeichen von Unwohlsein.",
+      "card": "l7-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Dein neuer Hund bellt und kratzt nur an der Tür, wenn er allein ist. Was ist am wahrscheinlichsten?",
+      "opts": [
+        "Er will sich rächen",
+        "Ihm ist sein Spielzeug langweilig",
+        "Er ist in Not, weil er allein ist"
+      ],
+      "a": 2,
+      "why": "Bellen, Kratzen und Pinkeln nur beim Alleinsein deuten auf Not hin, nicht auf Trotz.",
+      "card": "l8-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Wie baust du Alleinsein auf?",
+      "opts": [
+        "Sehr kurze Abwesenheiten, solange der Hund ruhig ist, langsam gesteigert",
+        "Ab der ersten Woche ein ganzer Arbeitstag",
+        "Oft allein lassen, damit er sich schnell gewöhnt"
+      ],
+      "a": 0,
+      "why": "Steigere in kleinen Schritten und plane in den ersten Wochen eine Betreuung.",
+      "card": "l8-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Dein Hund erstarrt und knurrt, wenn du an seinem Napf vorbeigehst. Was ist am besten?",
+      "opts": [
+        "Ihn in Ruhe fressen lassen und Hilfe holen, wenn es anhält",
+        "Den Napf wegnehmen, um zu zeigen, wer das Sagen hat",
+        "Beim Fressen die Hand in den Napf halten"
+      ],
+      "a": 0,
+      "why": "Verteidigen ist Sorge, etwas zu verlieren. Wegnehmen macht es schlimmer.",
+      "card": "l9-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Warum solltest du Knurren nie bestrafen?",
+      "opts": [
+        "Knurren ist immer Spiel",
+        "Der Hund lernt vielleicht, ohne Warnung zu beißen",
+        "Der Hund wird davon hungrig"
+      ],
+      "a": 1,
+      "why": "Knurren ist eine Warnung. Fällt sie weg, beißt der Hund vielleicht direkt.",
+      "card": "l9-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Das Verhalten deines Hundes ändert sich plötzlich. Wen solltest du zuerst aufsuchen?",
+      "opts": [
+        "Einen Trainer, der eine schnelle Lösung verspricht",
+        "Den Tierarzt, um Schmerzen oder Krankheit auszuschließen",
+        "Niemanden: Das geht vorbei"
+      ],
+      "a": 1,
+      "why": "Schmerzen und Krankheit ändern oft das Verhalten. Zuerst zum Tierarzt.",
+      "card": "l10-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Du hast dich sehr bemüht, aber der Hund kommt bei dir nicht zurecht. Was ist der verantwortungsvolle Schritt?",
+      "opts": [
+        "Ihn online verkaufen",
+        "Ihn bei Freunden lassen und nichts sagen",
+        "Früh mit der Organisation über Hilfe oder Rückgabe sprechen"
+      ],
+      "a": 2,
+      "why": "Früh mit der Organisation zu sprechen ist verantwortungsvoll. Viele Verträge sehen vor, dass der Hund zu ihr zurückgeht.",
+      "card": "l10-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Was wird bei einer neuen Versicherung am ehesten ausgeschlossen?",
+      "opts": [
+        "Ein Unfall nach Vertragsbeginn",
+        "Eine neue Krankheit nach Vertragsbeginn",
+        "Eine Erkrankung, die der Hund schon vor Vertragsbeginn hatte"
+      ],
+      "a": 2,
+      "why": "Vorerkrankungen sind meist ausgeschlossen. Lies die Bedingungen. Rechtlich und mit Versicherern zu prüfen.",
+      "card": "l11-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Wann solltest du dich bei einer Tierarztpraxis anmelden?",
+      "opts": [
+        "Bevor der Hund einzieht",
+        "Erst wenn er krank ist",
+        "Nach dem ersten Jahr"
+      ],
+      "a": 0,
+      "why": "Melde dich vor dem Einzug an und vereinbare in den ersten Wochen einen Check.",
+      "card": "l11-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Dein älterer Hund ist nach dem Liegen steif und meidet die Treppe. Was könnte helfen?",
+      "opts": [
+        "Ein Tierarztcheck, rutschfeste Teppiche und ein stützendes Bett",
+        "Längere Läufe für mehr Kraft",
+        "Nichts: Das ist nur das Alter"
+      ],
+      "a": 0,
+      "why": "Das sind häufige Zeichen für Gelenkschmerzen. Der Tierarzt hilft, ebenso ein bequemes Zuhause.",
+      "card": "l12-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Dein älterer Hund hat Mundgeruch und kaut auf einer Seite. Was könnte das bedeuten?",
+      "opts": [
+        "Er mag diese Seite lieber",
+        "Zahnschmerzen, die der Tierarzt ansehen sollte",
+        "Er braucht härteres Futter"
+      ],
+      "a": 1,
+      "why": "Zahnerkrankungen sind bei älteren Hunden häufig und können schmerzhaft sein.",
+      "card": "l12-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "type": "rescue-game-advert",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: hysbyseb achub sy’n rhy dda i fod yn wir, wedi’i hysgrifennu ar gyfer yr ymarfer hwn. Mae pob enw a manylyn wedi’u dyfeisio.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "Cŵn bach Frenchie a Pomeranian “achub” ar gael nawr, pob lliw!",
+      "flag": true,
+      "why": "Mae llawer o gŵn bach ifanc ffasiynol yn arwydd o ddeliwr sy’n esgus bod yn ganolfan achub.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Dim angen gwiriad cartref, gallwn ni ddosbarthu yfory.",
+      "flag": true,
+      "why": "Mae canolfannau da eisiau cwrdd â chi, ac mae llawer yn gwneud gwiriad cartref. Mae dosbarthu’n cuddio o ble daeth y ci.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Mae Bella’n 7, yn hoffi teithiau byr ac wedi byw gyda chath.",
+      "flag": false,
+      "why": "Mae manylion gonest am gi sy’n oedolyn yn arwydd da.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Talwch y ffi nawr drwy drosglwyddiad banc i’w chadw, cyn i chi ymweld.",
+      "flag": true,
+      "why": "Peidiwch byth â thalu cyn i chi gwrdd â’r ci.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Mae hi wedi’i brechu, ei hysbaddu ac mae ganddi ficrosglodyn, gyda’i chofnodion.",
+      "flag": false,
+      "why": "Arwydd da: gofal milfeddyg a chofnodion o’r dechrau.",
+      "card": "l3-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Dim cwestiynau, perffaith gyda phawb, dim problemau o gwbl.",
+      "flag": true,
+      "why": "All neb addo bod ci’n berffaith gyda phawb. Mae canolfannau da yn dweud beth maen nhw’n ei wybod a beth dydyn nhw ddim yn ei wybod.",
+      "card": "l2-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Os nad yw’n gweithio, mae hi’n dod yn ôl atom ni. Rydyn ni’n cynnig cymorth ar ôl mabwysiadu.",
+      "flag": false,
+      "why": "Arwydd da: cymorth a pholisi dychwelyd.",
+      "card": "l3-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Dim ond dau ar ôl, penderfynwch heddiw neu ei cholli!",
+      "flag": false,
+      "why": "Mae pwysau i benderfynu’n gyflym yn arwydd rhybudd.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

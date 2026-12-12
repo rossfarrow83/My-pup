@@ -1,0 +1,88 @@
+{
+  "type": "rescue-places",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: camau trosglwyddo wrth fabwysiadu, a rheolau ychwanegol i’w gwirio.",
+  "general": [
+    {
+      "id": "meet",
+      "text": "Fe wnes i gwrdd â’r ci o leiaf unwaith cyn mabwysiadu, gyda phawb a fydd yn byw gydag ef",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "agreement",
+      "text": "Fe wnes i ddarllen y contract mabwysiadu cyn ei lofnodi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "records",
+      "text": "Mae gen i gofnodion iechyd y ci gan y ganolfan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chip",
+      "text": "Mae cofnod y microsglodyn nawr yn dangos fy manylion i",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tag",
+      "text": "Mae gan y ci goler a thag gyda fy enw a’m cyfeiriad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "Rydw i wedi cofrestru gyda milfeddyg ac wedi trefnu archwiliad cyntaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r-chip-keeper",
+      "places": [
+        "eng",
+        "sco",
+        "wal",
+        "ni"
+      ],
+      "text": "Pan gaiff ci ei fabwysiadu, rhaid i’r ceidwad newydd sicrhau bod cronfa ddata’r microsglodyn yn dangos ei fanylion.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-ecollar",
+      "places": [
+        "eng",
+        "wal"
+      ],
+      "text": "Mae coleri sioc drydan i gŵn wedi’u gwahardd yng Nghymru a Lloegr.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-contract",
+      "places": [
+        "*"
+      ],
+      "text": "Gall contract mabwysiadu ddweud bod rhaid i’r ci fynd yn ôl i’r ganolfan os na allwch chi ei gadw, a’ch atal rhag ei werthu neu ei roi i rywun arall.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

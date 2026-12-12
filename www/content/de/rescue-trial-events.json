@@ -1,0 +1,327 @@
+{
+  "type": "rescue-trial-events",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: Ereignisse im schnellen Probelauf. Kosten wie im Welpen-Probelauf, eine Spielannahme.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Ruhig bei ihm sitzen und einmal leise rausgehen",
+      "result": "Ruhig und langweilig hilft. Viele neue Hunde sind anfangs unruhig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Ihn völlig ignorieren",
+      "result": "Der Hund blieb unruhig und hatte einen Unfall. Ein neuer Hund braucht vielleicht Beruhigung und einen Toilettengang.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Aufstehen und spielen",
+      "result": "Spielen macht den Abend aufregend. Rechne mit einer späteren Nacht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Versicherung",
+      "text": "Eine Versicherung für diesen Hund kostet {cost} im Monat. In den Unterlagen steht ein altes Ohrproblem.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Abschließen und lesen, was ausgeschlossen ist",
+          "result": "Neue Probleme sind versichert. Das alte Ohrproblem ist wahrscheinlich als Vorerkrankung ausgeschlossen. Spätere Tierarztrechnungen kosten dich nur die Selbstbeteiligung.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Vorerst keine Versicherung",
+          "result": "Keine Versicherung. Du zahlst jede Tierarztrechnung voll.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "Du musst weg",
+      "text": "An einem normalen Werktag bist du {hours} Stunden weg.",
+      "hours": {
+        "2": "4 bis 6",
+        "3": "mehr als 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Gassi-Service buchen (15 €)",
+          "result": "Der Gassigeher unterbricht den Tag. Ein neuer Hund sollte in den ersten Wochen nicht lange allein sein.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Den Hund allein lassen",
+          "result": "So lange und so früh allein kann ein neuer Hund in Not geraten, bellen, kauen oder in die Wohnung machen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Küchenarbeitsplatte",
+      "text": "Auf der Arbeitsplatte liegt Schokolade, und dein neuer Hund ist groß genug, um sie zu erreichen.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Wegräumen",
+          "result": "Gut. Schokolade ist giftig für Hunde, und ein erwachsener Hund reicht an die Arbeitsplatte.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Liegen lassen",
+          "result": "Der Hund hat sie gefressen. Schokolade ist giftig für Hunde; du rufst den Tierarzt an.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "Erste Nacht",
+      "text": "Es ist mitten in der Nacht. Der Hund läuft hin und her und kommt in seinem neuen Bett nicht zur Ruhe.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Erster Tierarztcheck",
+      "text": "Der erste Check bei deiner neuen Praxis steht an. Bring die Unterlagen der Organisation mit.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Zum Tierarzt gehen",
+          "result": "Der Tierarzt untersucht den Hund und notiert das alte Ohrproblem. Du bist angemeldet, die Unterlagen liegen vor.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "Kind zu Besuch",
+      "text": "Ein Kind zu Besuch will deinen neuen Hund umarmen. Der Hund wendet den Kopf ab.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Ruhig eingreifen",
+          "result": "Richtig. Abwenden heißt, dem Hund ist unwohl. Umarmungen können einem Hund Angst machen, besonders einem, der neu bei dir ist.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Weitermachen lassen",
+          "result": "Der Hund hat gegrummelt und ist weggegangen. Er hat gezeigt, dass ihm unwohl war. Umarmen ist ein häufiger Grund für Bisse.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "Ein Geräusch in der Nacht",
+      "text": "Ein lautes Geräusch draußen weckt den Hund. Er fiept an der Schlafzimmertür.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "Fellpflege",
+      "text": "Das Fell des Hundes ist verfilzt und die Krallen sind lang. Er zuckt, wenn du seine Pfoten berührst.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Einen ruhigen Hundefriseur buchen und langsam vorgehen",
+          "result": "Ein geduldiger Hundefriseur und kleine Schritte helfen einem Hund, der Angst vor Anfassen hat.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Festhalten und selbst machen",
+          "result": "Der Hund geriet in Panik. Erzwungenes Anfassen kann die Angst verschlimmern.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Kauen",
+      "text": "Dein Hund kaut an einem Handy-Ladekabel.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Gegen einen Kauartikel tauschen",
+          "result": "Tauschen, dann das Kabel wegräumen. Zeig ihm, was er stattdessen kauen darf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Schimpfen",
+          "result": "Schimpfen zeigt nicht, was er kauen darf, und kann das Vertrauen eines neuen Hundes beschädigen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Magenverstimmung",
+      "text": "Der Hund hat zweimal erbrochen. Der Tierarzt will ihn heute sehen.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Zum Tierarzt gehen",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "Du hast 90 € Selbstbeteiligung bezahlt. Ohne Versicherung hätte die Rechnung 220 € betragen.",
+      "resultUninsured": "Du hast die vollen 220 € bezahlt. Mit Versicherung wären es nur 90 € Selbstbeteiligung gewesen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "title": "Freunde wollen kommen",
+      "text": "Freunde wollen heute Abend vorbeikommen, um den neuen Hund kennenzulernen.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Sie bitten, ein paar Wochen zu warten",
+          "result": "Gut. Ein neuer Hund braucht einen ruhigen Start. Besuch kann kommen, wenn er sich eingelebt hat.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "label": "Sie auf ein Getränk einladen",
+          "result": "Der Hund hat sich den ganzen Abend hinter dem Sofa versteckt und nicht gefressen. Zu viel, zu früh.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hide",
+      "title": "Verstecken",
+      "text": "Der Hund hat sich hinter dem Sofa versteckt und kommt nicht heraus.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Ruhig in der Nähe sitzen und ihn kommen lassen",
+          "result": "Nach einer Weile kam der Hund heraus und hat an dir geschnüffelt. Ihn wählen zu lassen schafft Vertrauen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Ihn am Halsband herausziehen",
+          "result": "Der Hund erstarrte und zeigte das Weiße der Augen. Erzwungener Kontakt kann Vertrauen beschädigen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunge",
+      "title": "Auf der Runde",
+      "text": "Ein anderer Hund taucht auf. Dein Hund erstarrt und fängt an zu bellen.",
+      "options": [
+        {
+          "id": "away",
+          "label": "Ruhig abdrehen und Abstand gewinnen",
+          "result": "Dein Hund wurde ruhiger, als der Abstand wuchs. Belohne beim nächsten Mal ruhiges Hinschauen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "past",
+          "label": "Direkt vorbeigehen",
+          "result": "Dein Hund sprang nach vorn und bellte. Zu nah, zu früh. Abstand hilft einem besorgten Hund.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

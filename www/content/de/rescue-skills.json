@@ -1,0 +1,322 @@
+{
+  "type": "rescue-skills",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: die sechs Fähigkeiten, neu benannt.",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Nicht begonnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "law",
+      "name": "Gut wählen und das Recht",
+      "evidence": [
+        {
+          "id": "r-lesson-1",
+          "label": "Lektion: Passt ein erwachsener Hund aus dem Tierschutz zu dir?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-2",
+          "label": "Lektion: Kennenlernen und Passung",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-3",
+          "label": "Lektion: Eine Tierschutzorganisation verantwortungsvoll wählen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-4",
+          "label": "Lektion: Das Recht bei der Adoption",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Jedes Warnzeichen im Inserat gefunden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Theorietest bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Fragen zu Auswahl und Recht richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toilet",
+      "name": "Zuhause und Routine",
+      "evidence": [
+        {
+          "id": "r-lesson-5",
+          "label": "Lektion: Zuhause und ein sicherer Rückzugsort",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Mit dem Hund zum ersten Mal raus",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Eine Frage zum Zuhause richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Einen Probelauf mit 6 oder mehr Toilettengängen beendet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Einen Probelauf mit höchstens einem Unfall beendet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Dekompression",
+      "evidence": [
+        {
+          "id": "r-lesson-6",
+          "label": "Lektion: Die ersten Wochen: Dekompression",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-played",
+          "label": "„Plan für die erste Woche“ gespielt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-all",
+          "label": "Jeden Schritt in „Plan für die erste Woche“ richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Im Probelauf die ersten Nächte ruhig gehalten",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "Im Probelauf keine Unfälle über Nacht",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Vertrauen und Training",
+      "evidence": [
+        {
+          "id": "r-lesson-7",
+          "label": "Lektion: Vertrauen und Umgang mit Zustimmung",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Zweimal das Sitz erwischt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "Fünf gute Entscheidungen auf einer Runde",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Fragen zu Vertrauen und Training richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Verhalten und Hilfe holen",
+      "evidence": [
+        {
+          "id": "r-lesson-8",
+          "label": "Lektion: Häufige Probleme: Alleinsein und Stubenreinheit",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-9",
+          "label": "Lektion: Häufige Probleme: Ressourcen verteidigen, Leinenreaktivität und Angst",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-10",
+          "label": "Lektion: Die richtige Hilfe finden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "„Deinen Hund lesen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Fragen zum Verhalten richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Gesundheit, Futter und ältere Hunde",
+      "evidence": [
+        {
+          "id": "r-lesson-11",
+          "label": "Lektion: Gesundheit und Tierarzt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-12",
+          "label": "Lektion: Ältere Hunde",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "„Darf er das fressen?“ gespielt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "9 Lebensmittel in „Darf er das fressen?“ richtig",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Fragen zur Gesundheit richtig beantwortet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "„Gefahren erkennen“ bestanden",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Einen Probelauf mit 6 Mahlzeiten beendet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

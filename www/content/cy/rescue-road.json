@@ -1,0 +1,235 @@
+{
+  "type": "rescue-road",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: y ffordd o ddeg arhosfan.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Ai ci achub yw’r dewis iawn i chi",
+      "description": "Ai nawr yw’r amser iawn i gi achub sy’n oedolyn? Rhestr fer o fathau o gŵn y gallwch chi ddiwallu eu hanghenion, a sut i baru ci â’ch cartref.",
+      "items": [
+        "match",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Dewis canolfan achub",
+      "description": "Sut i wahaniaethu rhwng canolfan achub ddibynadwy a deliwr, a hysbyseb sy’n rhy dda i fod yn wir i’w gwirio.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Cartref, iechyd a’r milfeddyg",
+      "description": "Lle diogel, cartref sy’n ddiogel i gi, y milfeddyg ac yswiriant, a’r hyn y gall ci ei fwyta.",
+      "items": [
+        "l5",
+        "l11",
+        "wee",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Datgywasgu",
+      "description": "Yr wythnosau cyntaf, rheol fras 3-3-3 a’r gêm Cynllun yr wythnos gyntaf.",
+      "items": [
+        "l6",
+        "rescue-week"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Ymddiriedaeth, hyfforddi a mynd am dro",
+      "description": "Trin gyda chydsyniad, hyfforddi gyda gwobrau a dwy gêm.",
+      "items": [
+        "l7",
+        "sit",
+        "walk"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Ymddygiad, cymorth a chŵn hŷn",
+      "description": "Bod ar ei ben ei hun, gwarchod, adweithio ac ofn, cael y cymorth iawn, a chŵn hŷn.",
+      "items": [
+        "l8",
+        "l9",
+        "l10",
+        "l12"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "Y gyfraith lle rydych chi’n byw",
+      "description": "Microsglodyn a thag wrth fabwysiadu, a’r rheolau lle rydych chi’n byw.",
+      "items": [
+        "place",
+        "l4"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "Y treial",
+      "description": "Tri diwrnod cyflym gyda chi achub sy’n oedolyn: setlo, lle a threfn.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "Y prawf",
+      "description": "Tair rhan: cwestiynau theori, gweld y peryglon, a deall eich ci.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Eich plât P",
+      "description": "Cofnod paratoi’r mabwysiadwr, i’w ddangos i ganolfan achub.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "match",
+      "title": "Rhestr fer paru",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "Y daith gyntaf i’r tŷ bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Gweld yr hysbyseb sy’n rhy dda i fod yn wir",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Gêm: Diogel i’w fwyta?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-week",
+      "title": "Gêm: Cynllun yr wythnos gyntaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "title": "Gêm: Dal yr eistedd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "title": "Gêm: Tro byr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Lle rydych chi’n byw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Treial cyflym",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Rhan 1 y prawf: Cwestiynau theori",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Rhan 2 y prawf: Gweld y peryglon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Rhan 3 y prawf: Deall eich ci",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Cofnod paratoi’r mabwysiadwr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

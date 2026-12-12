@@ -1,0 +1,322 @@
+{
+  "type": "rescue-skills",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: y chwe sgil, gydag enwau newydd.",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Heb ddechrau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Efydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Arian",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Aur",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "law",
+      "name": "Dewis yn dda a’r gyfraith",
+      "evidence": [
+        {
+          "id": "r-lesson-1",
+          "label": "Gwers: Ai ci achub sy’n oedolyn yw’r dewis iawn i chi?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-2",
+          "label": "Gwers: Cwrdd a pharu",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-3",
+          "label": "Gwers: Dewis canolfan achub yn gyfrifol",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-4",
+          "label": "Gwers: Y gyfraith wrth fabwysiadu",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Wedi dod o hyd i bob arwydd rhybudd yn yr hysbyseb achub",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Wedi pasio’r prawf theori",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Wedi ateb cwestiynau dewis a chyfraith yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toilet",
+      "name": "Cartref a threfn",
+      "evidence": [
+        {
+          "id": "r-lesson-5",
+          "label": "Gwers: Cartref a lle diogel",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Wedi mynd â’ch ci allan am ei daith gyntaf i’r tŷ bach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Wedi ateb cwestiwn am y cartref yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Wedi gorffen treial gyda 6 neu fwy o deithiau i’r tŷ bach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Wedi gorffen treial gydag un ddamwain neu lai",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Datgywasgu",
+      "evidence": [
+        {
+          "id": "r-lesson-6",
+          "label": "Gwers: Yr wythnosau cyntaf: datgywasgu",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-played",
+          "label": "Wedi chwarae Cynllun yr wythnos gyntaf",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-all",
+          "label": "Wedi cael pob cam o Gynllun yr wythnos gyntaf yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Wedi cadw’r nosweithiau cyntaf yn dawel yn y treial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "Dim damweiniau dros nos yn y treial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Ymddiriedaeth a hyfforddi",
+      "evidence": [
+        {
+          "id": "r-lesson-7",
+          "label": "Gwers: Ymddiriedaeth a thrin gyda chydsyniad",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Wedi dal dau eistedd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "Wedi gwneud pum penderfyniad da ar dro",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Wedi ateb cwestiynau ymddiriedaeth a hyfforddi yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Ymddygiad a chael cymorth",
+      "evidence": [
+        {
+          "id": "r-lesson-8",
+          "label": "Gwers: Problemau cyffredin: bod ar ei ben ei hun a’r tŷ bach",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-9",
+          "label": "Gwers: Problemau cyffredin: gwarchod, adweithio ac ofn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-10",
+          "label": "Gwers: Cael y cymorth iawn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Wedi pasio Deall eich ci",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Wedi ateb cwestiynau ymddygiad yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Iechyd, bwyd a chŵn hŷn",
+      "evidence": [
+        {
+          "id": "r-lesson-11",
+          "label": "Gwers: Iechyd a’r milfeddyg",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-12",
+          "label": "Gwers: Cŵn hŷn",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Wedi chwarae Diogel i’w fwyta?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Wedi cael 9 bwyd yn gywir yn Diogel i’w fwyta?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Wedi ateb cwestiynau iechyd yn gywir",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Wedi pasio Gweld y peryglon",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Wedi gorffen treial gyda 6 phryd bwyd",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

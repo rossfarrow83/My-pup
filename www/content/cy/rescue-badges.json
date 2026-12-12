@@ -1,0 +1,135 @@
+{
+  "type": "rescue-badges",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: bathodynnau.",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Y tŷ bach cyntaf",
+      "description": "Wedi mynd â’ch ci at ddrws yr ardd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "firstweek",
+      "title": "Wythnos gyntaf",
+      "description": "Wedi cael pob cam o Gynllun yr wythnos gyntaf yn gywir.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "decompress",
+      "title": "Datgywasgu",
+      "description": "Aur yn Datgywasgu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Bwyd diogel",
+      "description": "Aur yn Iechyd, bwyd a chŵn hŷn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Darllen yr arwyddion",
+      "description": "Wedi pasio Deall eich ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Llygad barcud",
+      "description": "Wedi pasio Gweld y peryglon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Heb gael eich twyllo",
+      "description": "Wedi dod o hyd i bob arwydd rhybudd yn yr hysbyseb achub.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "timing",
+      "title": "Amseru da",
+      "description": "Wedi dal pob eistedd mewn pryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "looselead",
+      "title": "Tennyn llac",
+      "description": "Wedi gwneud pob penderfyniad cywir ar dro byr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gardendoor",
+      "title": "Drws yr ardd",
+      "description": "Aur yn Cartref a threfn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Gwybod y rheolau",
+      "description": "Aur yn Dewis yn dda a’r gyfraith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Wedi cofio",
+      "description": "Wedi clirio cwestiwn a oedd yn anodd i chi unwaith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Hanner ffordd",
+      "description": "Pum arhosfan wedi’u gwneud ar y ffordd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "Plât P",
+      "description": "Wedi gorffen y treial a phasio pob un o dair rhan y prawf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Wedi dod o hyd i’m milfeddyg lleol",
+      "description": "Wedi agor chwiliwr milfeddygon a dod o hyd i filfeddyg y byddech chi’n ei ddefnyddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Wedi ymuno â chylch paratoi",
+      "description": "Wedi ymuno â chylch paratoi yn agos atoch chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

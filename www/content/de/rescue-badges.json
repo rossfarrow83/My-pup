@@ -1,0 +1,135 @@
+{
+  "type": "rescue-badges",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: Abzeichen.",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "Erstes Pipi",
+      "description": "Mit deinem Hund zur Gartentür gegangen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "firstweek",
+      "title": "Erste Woche",
+      "description": "Jeden Schritt im „Plan für die erste Woche“ richtig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "decompress",
+      "title": "Dekompression",
+      "description": "Gold in Dekompression.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Futtersicher",
+      "description": "Gold in Gesundheit, Futter und ältere Hunde.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Zeichen erkannt",
+      "description": "„Deinen Hund lesen“ bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Adlerauge",
+      "description": "„Gefahren erkennen“ bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Nicht reingelegt",
+      "description": "Jedes Warnzeichen im Inserat gefunden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "timing",
+      "title": "Gutes Timing",
+      "description": "Jedes Sitz rechtzeitig erwischt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "looselead",
+      "title": "Lockere Leine",
+      "description": "Jede Entscheidung auf einer kurzen Runde richtig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gardendoor",
+      "title": "Gartentür",
+      "description": "Gold in Zuhause und Routine.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Kennt die Regeln",
+      "description": "Gold in Gut wählen und das Recht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Gemerkt",
+      "description": "Eine Frage gelöst, die dir einmal schwerfiel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Halbzeit",
+      "description": "Fünf Stationen auf dem Weg geschafft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "P-Schild",
+      "description": "Probelauf beendet und alle drei Testteile bestanden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Tierarzt in der Nähe gefunden",
+      "description": "Eine Tierarztsuche geöffnet und eine Praxis gefunden, die du nutzen würdest.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Vorbereitungsgruppe",
+      "description": "Einer Vorbereitungsgruppe in deiner Nähe beigetreten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

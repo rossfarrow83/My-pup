@@ -1,0 +1,327 @@
+{
+  "type": "rescue-trial-events",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: digwyddiadau’r treial cyflym. Costau’r treial ci bach, rhagdybiaeth gêm.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Eistedd gydag ef yn dawel a mynd ag ef allan unwaith, yn dawel",
+      "result": "Mae tawel a diflas yn helpu. Mae llawer o gŵn newydd yn aflonydd ar y dechrau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Ei anwybyddu’n llwyr",
+      "result": "Arhosodd y ci yn aflonydd a chael damwain. Efallai y bydd angen cysur a thaith i’r tŷ bach ar gi newydd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Codi a chwarae",
+      "result": "Mae chwarae’n gwneud y noson yn gyffrous. Disgwyliwch noson hwyrach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Yswiriant",
+      "text": "Mae polisi i’r ci hwn yn costio {cost} y mis. Mae nodiadau’r ganolfan yn sôn am hen broblem clust.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Cymryd yr yswiriant, a darllen beth mae’n ei eithrio",
+          "result": "Rydych chi wedi’ch yswirio ar gyfer problemau newydd. Mae’r hen broblem clust yn debygol o gael ei heithrio fel cyflwr sy’n bodoli eisoes. Bydd biliau milfeddyg yn nes ymlaen yn costio’r tâl-dros-ben yn unig i chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Peidio ag yswirio am y tro",
+          "result": "Dim yswiriant. Byddwch chi’n talu unrhyw fil milfeddyg yn llawn.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "Rhaid i chi fynd allan",
+      "text": "Ar ddiwrnod gwaith arferol rydych chi allan am {hours} awr.",
+      "hours": {
+        "2": "4 i 6",
+        "3": "mwy na 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Trefnu rhywun i fynd â’r ci am dro (£15)",
+          "result": "Mae’r person yn torri’r diwrnod. Ddylai ci newydd ddim bod ar ei ben ei hun am amser hir yn ei wythnosau cyntaf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Gadael y ci ar ei ben ei hun",
+          "result": "O’i adael mor hir mor fuan, gall ci newydd fynd i ofid, cyfarth, cnoi neu fynd i’r tŷ bach yn y tŷ.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Wyneb gwaith y gegin",
+      "text": "Mae bar siocled ar wyneb gwaith y gegin, ac mae eich ci newydd yn ddigon tal i’w gyrraedd.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Ei roi i gadw",
+          "result": "Da iawn. Mae siocled yn wenwynig i gŵn, a gall ci sy’n oedolyn gyrraedd wynebau gwaith.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Ei adael yno",
+          "result": "Fe’i bwytaodd y ci. Mae siocled yn wenwynig i gŵn; rydych chi’n ffonio’r milfeddyg.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "Y noson gyntaf",
+      "text": "Mae’n ganol nos. Mae’r ci’n cerdded yn ôl ac ymlaen a dydy e ddim yn setlo yn ei wely newydd.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "Yr archwiliad milfeddyg cyntaf",
+      "text": "Mae’r archwiliad cyntaf gyda’ch milfeddyg newydd yn ddyledus. Dewch â chofnodion y ganolfan.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Mynd at y milfeddyg",
+          "result": "Mae’r milfeddyg yn archwilio’r ci ac yn nodi’r hen broblem clust. Rydych chi wedi cofrestru ac mae’r cofnodion ar ffeil.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "Plentyn yn ymweld",
+      "text": "Mae plentyn sy’n ymweld eisiau cofleidio eich ci newydd. Mae’r ci’n troi ei ben i ffwrdd.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Camu i mewn yn dawel",
+          "result": "Penderfyniad cywir. Mae troi i ffwrdd yn golygu bod y ci’n anghyfforddus. Gall cofleidio godi ofn ar gi, yn enwedig un sy’n newydd i chi.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Gadael iddyn nhw barhau",
+          "result": "Fe wnaeth y ci rwgnach a cherdded i ffwrdd. Roedd yn dweud ei fod yn anghyfforddus. Mae cofleidio’n achos cyffredin o frathiadau.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "Sŵn yn y nos",
+      "text": "Mae sŵn uchel y tu allan yn deffro’r ci. Mae’n cwyno wrth ddrws yr ystafell wely.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "Trin y blew",
+      "text": "Mae côt y ci wedi clymu ac mae ei ewinedd yn hir. Mae’n tynnu’n ôl pan fyddwch chi’n cyffwrdd â’i bawennau.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Trefnu triniwr cŵn tawel a mynd yn araf",
+          "result": "Mae triniwr amyneddgar a chamau bach yn helpu ci sy’n poeni am gael ei drin.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Ei ddal yn llonydd a’i wneud eich hun",
+          "result": "Fe aeth y ci i banig. Gall gorfodi trin wneud yr ofn yn waeth.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Cnoi",
+      "text": "Mae eich ci’n cnoi cebl gwefru ffôn.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Ei gyfnewid am rywbeth i’w gnoi",
+          "result": "Cyfnewidiwch, yna tacluswch y cebl i ffwrdd. Dysgwch beth i’w gnoi yn lle hynny.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Dweud y drefn wrtho",
+          "result": "Dydy dweud y drefn ddim yn dysgu beth i’w gnoi, a gall niweidio ymddiriedaeth ci newydd.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Stumog dost",
+      "text": "Mae’r ci wedi chwydu ddwywaith. Mae’r milfeddyg eisiau ei weld heddiw.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Mynd at y milfeddyg",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "Fe daloch chi’r tâl-dros-ben o £90. Heb yswiriant, byddai’r bil wedi bod yn £220.",
+      "resultUninsured": "Fe daloch chi’r £220 llawn. Gydag yswiriant, byddai wedi bod yn dâl-dros-ben o £90.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "title": "Ffrindiau eisiau ymweld",
+      "text": "Mae ffrindiau eisiau dod draw heno i gwrdd â’r ci newydd.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Gofyn iddyn nhw aros cwpl o wythnosau",
+          "result": "Da iawn. Mae angen dechrau tawel ar gi newydd. Gall ymwelwyr ddod pan fydd wedi setlo.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "label": "Eu gwahodd draw am ddiod",
+          "result": "Fe guddiodd y ci y tu ôl i’r soffa drwy’r nos a wnaeth e ddim bwyta. Gormod, yn rhy fuan.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hide",
+      "title": "Cuddio",
+      "text": "Mae’r ci wedi cuddio y tu ôl i’r soffa a dydy e ddim yn dod allan.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Eistedd gerllaw yn dawel a gadael iddo ddod allan",
+          "result": "Ar ôl ychydig fe ddaeth y ci allan i’ch ffroeni. Mae gadael iddo ddewis yn adeiladu ymddiriedaeth.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Ei dynnu allan gerfydd ei goler",
+          "result": "Fe rewodd y ci a dangos gwyn ei lygaid. Gall gorfodi cyswllt niweidio ymddiriedaeth.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunge",
+      "title": "Ar y tro",
+      "text": "Mae ci arall yn ymddangos ar eich tro. Mae eich ci’n mynd yn stiff ac yn dechrau cyfarth.",
+      "options": [
+        {
+          "id": "away",
+          "label": "Troi i ffwrdd yn dawel ac ychwanegu pellter",
+          "result": "Fe dawelodd eich ci wrth i’r pellter dyfu. Gwobrwywch edrych yn dawel y tro nesaf.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "past",
+          "label": "Cerdded yn syth heibio",
+          "result": "Fe neidiodd eich ci ymlaen a chyfarth. Rhy agos, rhy fuan. Mae pellter yn helpu ci sy’n poeni.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

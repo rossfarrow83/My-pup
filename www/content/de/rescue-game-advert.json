@@ -1,0 +1,95 @@
+{
+  "type": "rescue-game-advert",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: ein zu schönes Vermittlungsinserat, für diese Übung geschrieben. Alle Namen und Angaben sind erfunden.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "„Tierschutz“-Frenchie-Welpen und Zwergspitz-Welpen sofort verfügbar, alle Farben!",
+      "flag": true,
+      "why": "Viele junge, beliebte Welpen sind ein Zeichen für einen Händler, der sich als Tierschutz ausgibt.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "Keine Vorkontrolle nötig, wir liefern morgen.",
+      "flag": true,
+      "why": "Gute Organisationen wollen dich kennenlernen, viele machen eine Vorkontrolle. Lieferung verschleiert, woher der Hund kommt.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Bella ist 7, liebt kurze Runden und hat mit einer Katze gelebt.",
+      "flag": false,
+      "why": "Ehrliche Angaben zu einem erwachsenen Hund sind ein gutes Zeichen.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Zahl die Gebühr jetzt per Überweisung zum Reservieren, vor dem Besuch.",
+      "flag": true,
+      "why": "Zahl nie, bevor du den Hund getroffen hast.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "Sie ist geimpft, kastriert und gechippt, mit ihren Unterlagen.",
+      "flag": false,
+      "why": "Ein gutes Zeichen: Tierarztversorgung und Unterlagen von Anfang an.",
+      "card": "l3-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "Ohne Fragen, perfekt mit allen, überhaupt keine Probleme.",
+      "flag": true,
+      "why": "Niemand kann versprechen, dass ein Hund mit allen perfekt ist. Gute Organisationen sagen, was sie wissen und was nicht.",
+      "card": "l2-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "Wenn es nicht klappt, kommt sie zu uns zurück. Wir helfen auch nach der Adoption.",
+      "flag": false,
+      "why": "Ein gutes Zeichen: Hilfe und Rücknahme.",
+      "card": "l3-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Nur noch zwei da, heute entscheiden oder sie ist weg!",
+      "flag": false,
+      "why": "Druck zu schneller Entscheidung ist ein Warnzeichen.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "type": "rescue-week",
+  "version": 1,
+  "about": "Kurs für einen erwachsenen Hund aus dem Tierschutz: das Spiel „Plan für die erste Woche“.",
+  "items": [
+    {
+      "id": "day1",
+      "kind": "order",
+      "lesson": 6,
+      "card": "l6-c3",
+      "level": 1,
+      "q": "Dein Hund kommt heute. Bring den ersten Nachmittag in die richtige Reihenfolge.",
+      "items": [
+        "An der Leine direkt in den Garten zum Toilettengang",
+        "Die ruhige Ecke mit Bett und Wasser zeigen",
+        "In seinem Tempo herumschnüffeln lassen",
+        "Eine kleine Mahlzeit, dann ein ruhiger Abend zu Hause"
+      ],
+      "why": "Ein Toilettengang, ein Rückzugsort und Zeit zum Erkunden helfen einem neuen Hund, sich sicherer zu fühlen. Halte den ersten Tag klein und ruhig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 1,
+      "q": "Tag 2. Freunde wollen vorbeikommen und den Hund kennenlernen. Was tust du?",
+      "opts": [
+        {
+          "id": "wait",
+          "good": true,
+          "label": "Sie bitten, ein paar Wochen zu warten",
+          "why": "Ein neuer Hund braucht einen ruhigen Start, bevor er zu Hause neue Menschen trifft.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "good": false,
+          "label": "Sie für heute Abend einladen",
+          "why": "Zu viel, zu früh. Neue Menschen im neuen Zuhause können einen neuen Hund überfordern.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ignore",
+          "good": false,
+          "label": "Sie kommen lassen, aber den Hund wegsperren",
+          "why": "Besser als eine Feier, aber Lärm und Gerüche erreichen den Hund trotzdem. Warten ist freundlicher.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Halte die Welt in den ersten Tagen klein. Die 3-3-3-Idee ist eine Faustregel: ein paar Tage, bis der Hund nicht mehr überwältigt ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hiding",
+      "kind": "choice",
+      "lesson": 7,
+      "card": "l7-c1",
+      "level": 1,
+      "q": "Tag 3. Der Hund versteckt sich hinter dem Sofa. Was tust du?",
+      "opts": [
+        {
+          "id": "sit",
+          "good": true,
+          "label": "Ruhig in der Nähe sitzen und ihn zu dir kommen lassen",
+          "why": "Ihn selbst entscheiden zu lassen, wann er herauskommt, schafft Vertrauen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reach",
+          "good": false,
+          "label": "Hineingreifen, um ihn zu streicheln",
+          "why": "In ein Versteck zu greifen kann einen Hund erschrecken und zu Knurren oder Beißen führen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "good": false,
+          "label": "Ihn herausziehen, damit er bei der Familie ist",
+          "why": "Erzwungener Kontakt lehrt den Hund, dass Verstecken nicht sicher ist. Das Vertrauen sinkt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Ein Hund, der sich versteckt, bewältigt gerade etwas. Gib ihm Zeit und lass ihn wählen, wann er kommt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walks",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 2,
+      "q": "Tag 4. Wohin sollen die Spaziergänge diese Woche gehen?",
+      "opts": [
+        {
+          "id": "quiet",
+          "good": true,
+          "label": "Kurze Runden auf ruhigen Wegen, an der Leine",
+          "why": "Ruhige Wege und die Leine halten den Hund sicher, während er dich kennenlernt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "park",
+          "good": false,
+          "label": "In den vollen Hundepark, um Freunde zu finden",
+          "why": "Volle Orte und neue Hunde sind viel für einen Hund, der sich noch einlebt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "offlead",
+          "good": false,
+          "label": "Ohne Leine auf einer langen Strecke",
+          "why": "Ein neuer Hund kommt vielleicht noch nicht zurück und läuft weg, wenn er sich erschrickt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Halte die Runden anfangs kurz und ruhig, immer an der Leine und mit gut sitzendem Geschirr, wenn der Hund aus dem Halsband schlüpfen könnte.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "kind": "order",
+      "lesson": 8,
+      "card": "l8-c2",
+      "level": 2,
+      "q": "Tag 5. Bring die Schritte zum Üben des Alleinseins in die richtige Reihenfolge.",
+      "items": [
+        "Den Hund mit einem Kauartikel an seinem Rückzugsort zur Ruhe bringen",
+        "Für eine Minute aus dem Raum gehen",
+        "Ruhig zurückkommen, ohne großes Theater",
+        "Die Zeit über Tage langsam etwas verlängern"
+      ],
+      "why": "Übe Alleinsein in winzigen Schritten, solange der Hund ruhig ist. Lass einen neuen Hund in den ersten Wochen keinen ganzen Arbeitstag allein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bowl",
+      "kind": "choice",
+      "lesson": 9,
+      "card": "l9-c1",
+      "level": 2,
+      "q": "Tag 6. Der Hund erstarrt über seinem Napf, als du vorbeigehst. Was tust du?",
+      "opts": [
+        {
+          "id": "space",
+          "good": true,
+          "label": "Ihn an einem ruhigen Ort in Ruhe fressen lassen",
+          "why": "Ein Hund, der sich beim Fressen sicher fühlt, hat weniger Grund zu verteidigen.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "take",
+          "good": false,
+          "label": "Den Napf wegnehmen, um zu zeigen, wer das Sagen hat",
+          "why": "Wegnehmen gibt dem Hund recht mit seiner Sorge, und das Verteidigen kann schlimmer werden.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hand",
+          "good": false,
+          "label": "Ihn aus der Hand füttern, während er knurrt",
+          "why": "Nähe, während er besorgt ist, ist riskant. Erst Abstand, und eine Verhaltensfachkraft fragen, wenn es anhält.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Verteidigen ist Sorge, etwas zu verlieren. Gib Raum, nimm nie etwas mit Gewalt und hol qualifizierte Hilfe, wenn es anhält.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "week",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c4",
+      "level": 2,
+      "q": "Ende der ersten Woche. Der Hund ist noch etwas unsicher. Was jetzt?",
+      "opts": [
+        {
+          "id": "time",
+          "good": true,
+          "label": "Die Routine beibehalten und ihm Zeit geben",
+          "why": "Die meisten Hunde brauchen Wochen oder Monate, um sich zu Hause zu fühlen. Behalte die Routine bei und frag die Organisation, wenn du dir Sorgen machst.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "return",
+          "good": false,
+          "label": "Entscheiden, dass es nicht klappt, und ihn heute zurückgeben",
+          "why": "Eine Woche ist sehr früh. Sprich zuerst mit der Organisation: Sie kann oft helfen, und eine Rückgabe bleibt möglich, wenn es wirklich nicht passt.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busier",
+          "good": false,
+          "label": "Die Tage voller machen, damit er sich an alles gewöhnt",
+          "why": "Zu viel Neues zu früh kann das Einleben verlangsamen. Halte es ruhig.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Einleben braucht Zeit. Nach der 3-3-3-Faustregel dauert es drei Wochen, die Routine zu lernen, und drei Monate, sich zu Hause zu fühlen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

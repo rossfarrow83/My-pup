@@ -1,0 +1,420 @@
+{
+  "type": "rescue-lesson-try",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: un peth i roi cynnig arno ym mhob gwers.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Yn barod am gi achub sy’n oedolyn nawr, neu’n well aros?",
+      "bins": [
+        "Yn barod",
+        "Gwell aros"
+      ],
+      "items": [
+        {
+          "text": "Ychydig wythnosau tawel o’ch blaen, gyda rhywun gartref yn aml",
+          "bin": 0
+        },
+        {
+          "text": "Symud tŷ wedi’i gynllunio fis nesaf",
+          "bin": 1
+        },
+        {
+          "text": "Arian wedi’i gadw ar gyfer biliau milfeddyg ac ymddygiadwr os oes angen",
+          "bin": 0
+        },
+        {
+          "text": "Mae pawb gartref wedi cwrdd â’r ci ac eisiau ei gael",
+          "bin": 0
+        },
+        {
+          "text": "Byddai ci newydd ar ei ben ei hun drwy’r dydd o’r wythnos gyntaf",
+          "bin": 1
+        }
+      ],
+      "why": "Mae angen amser, cartref tawel a chartref sydd eisiau’r ci ar gi sy’n oedolyn. Os nad yw’r amseru’n iawn, mae aros yn garedig i chi ac i’r ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Yn addas i fflat tawel gyda rhywun sy’n gweithio’n llawn amser, neu ddim?",
+      "bins": [
+        "Addas",
+        "Ddim yn addas"
+      ],
+      "items": [
+        {
+          "text": "Ci hŷn tawel sy’n iawn ar ei ben ei hun am ychydig oriau",
+          "bin": 0
+        },
+        {
+          "text": "Ci gwaith ifanc sydd angen oriau o weithgarwch",
+          "bin": 1
+        },
+        {
+          "text": "Ci sy’n cyfarth llawer pan gaiff ei adael",
+          "bin": 1
+        },
+        {
+          "text": "Ci bach ei faint, egni isel, sy’n gyfarwydd â bywyd fflat",
+          "bin": 0
+        }
+      ],
+      "why": "Parwch egni ac anghenion â’ch bywyd. Bydd canolfan dda yn eich helpu i ddewis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "Rydych chi’n edrych ar “ganolfan achub”. Tapiwch bob arwydd rhybudd.",
+      "items": [
+        {
+          "text": "Mae’n cynnig dosbarthu’r ci i chi",
+          "problem": 1,
+          "why": "Mae canolfan ddibynadwy eisiau cwrdd â chi ac fel arfer gweld eich cartref."
+        },
+        {
+          "text": "Mae’n gofyn am eich oriau gwaith ac anifeiliaid eraill",
+          "problem": 0,
+          "why": "Mae canolfan dda yn paru cŵn â chartrefi."
+        },
+        {
+          "text": "Mae ganddi lawer o gŵn bach ifanc o fridiau ffasiynol",
+          "problem": 1,
+          "why": "Mae rhai delwyr yn esgus bod yn ganolfannau achub i werthu cŵn bach."
+        },
+        {
+          "text": "Mae eisiau taliad cyn i chi gwrdd â’r ci",
+          "problem": 1,
+          "why": "Peidiwch byth â thalu cyn cwrdd â’r ci."
+        },
+        {
+          "text": "Mae’n rhoi contract mabwysiadu i chi ei ddarllen",
+          "problem": 0,
+          "why": "Mae contract yn arwydd da. Darllenwch ef cyn llofnodi."
+        },
+        {
+          "text": "Mae’n cynnig cymorth ar ôl mabwysiadu",
+          "problem": 0,
+          "why": "Mae canolfannau da yn cynnig help ar ôl i’r ci fynd adref."
+        }
+      ],
+      "why": "Mae canolfannau da yn gofyn cwestiynau, yn agored ac yn cynnig cymorth. Mae dosbarthu, pwysau a llawer o gŵn bach ffasiynol yn arwyddion rhybudd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "order",
+      "q": "Rhowch y gwaith papur ar ôl mabwysiadu yn y drefn iawn.",
+      "items": [
+        "Darllen a llofnodi’r contract mabwysiadu",
+        "Mynd â chofnodion iechyd y ci adref",
+        "Gwirio bod cofnod y microsglodyn yn dangos eich manylion",
+        "Rhoi tag gyda’ch enw a’ch cyfeiriad ar y goler"
+      ],
+      "why": "Y contract yn gyntaf, yna’r cofnodion, yna gwnewch yn siŵr bod y sglodyn a’r tag yn pwyntio atoch chi. Manylion cyfreithiol i’w gwirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "spot",
+      "q": "Tapiwch bopeth yn yr ystafell hon a allai fod yn broblem i gi newydd.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Drws ffrynt ar agor",
+          "problem": 1,
+          "why": "Mae cŵn newydd yn aml yn llithro allan yn y dyddiau cyntaf.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Gwely tawel mewn cornel",
+          "problem": 0,
+          "why": "Lle diogel i orffwys.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Bin gyda bwyd ynddo",
+          "problem": 1,
+          "why": "Gall biniau bwyd gael eu chwilota.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Cebl gwefru ffôn",
+          "problem": 1,
+          "why": "Tacluswch geblau i ffwrdd.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Powlen ddŵr",
+          "problem": 0,
+          "why": "Dylai dŵr ffres fod ar gael bob amser.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Esgidiau wrth y drws",
+          "problem": 1,
+          "why": "Symudwch bethau y gellir eu cnoi o’i gyrraedd.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Tegan cnoi",
+          "problem": 0,
+          "why": "Rhywbeth mae’r ci’n cael ei gnoi.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Siocled ar y bwrdd",
+          "problem": 1,
+          "why": "Mae siocled yn wenwynig i gŵn.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Caewch ddrysau, tacluswch geblau, biniau ac esgidiau, a chadwch fwyd i ffwrdd. Rhowch wely tawel a rhywbeth i’w gnoi i’r ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "order",
+      "q": "Rhowch ddiwrnod cyntaf y ci yn y drefn iawn.",
+      "items": [
+        "Cyrraedd yn dawel a mynd yn syth i’r ardd",
+        "Dangos y gornel dawel gyda’i wely a’i ddŵr",
+        "Gadael iddo archwilio ar ei gyflymder ei hun",
+        "Pryd bach, yna noson dawel"
+      ],
+      "why": "Mae cyrraedd yn dawel, mynd i’r tŷ bach, lle diogel ac amser tawel yn helpu ci newydd i setlo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "feel",
+      "q": "Beth mae’r ci’n ei ddweud?",
+      "opts": [
+        "Hapus i gael mwythau",
+        "Ddim nawr: rhowch le iddo"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Yn pwyso tuag atoch gyda wyneb meddal pan fyddwch chi’n stopio mwytho",
+          "answer": 0
+        },
+        {
+          "mood": "away",
+          "text": "Yn troi ei ben i ffwrdd oddi wrth eich llaw",
+          "answer": 1
+        },
+        {
+          "mood": "lick",
+          "text": "Yn llyfu ei wefusau tra rydych chi’n dal ei goler",
+          "answer": 1
+        },
+        {
+          "mood": "stiff",
+          "text": "Yn mynd yn llonydd pan fyddwch chi’n pwyso drosto",
+          "answer": 1
+        }
+      ],
+      "why": "Mae pwyso tuag atoch yn golygu ie. Mae troi i ffwrdd, llyfu gwefusau a mynd yn llonydd yn golygu rhowch le i mi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Gofid yn ymwneud â gwahanu, neu rywbeth arall yn ôl pob tebyg?",
+      "bins": [
+        "Gofid tebygol",
+        "Rhywbeth arall"
+      ],
+      "items": [
+        {
+          "text": "Yn udo dim ond ar ôl i chi adael",
+          "bin": 0
+        },
+        {
+          "text": "Yn cnoi ffrâm y drws dim ond pan fydd ar ei ben ei hun",
+          "bin": 0
+        },
+        {
+          "text": "Yn cyfarth ar y postmon pan fyddwch chi gartref",
+          "bin": 1
+        },
+        {
+          "text": "Yn mynd i’r tŷ bach yn y tŷ dim ond pan gaiff ei adael",
+          "bin": 0
+        },
+        {
+          "text": "Yn cysgu’n dawel tra rydych chi allan, ar y camera",
+          "bin": 1
+        }
+      ],
+      "why": "Mae problemau sy’n digwydd dim ond pan fydd y ci ar ei ben ei hun yn awgrymu gofid. Gall milfeddyg ac ymddygiadwr cymwys helpu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "Beth mae’r ci’n ei deimlo?",
+      "opts": [
+        "Wedi ymlacio",
+        "Yn poeni: rhowch le iddo"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Corff llac, yn cnoi tegan yn yr ardd",
+          "answer": 0
+        },
+        {
+          "mood": "whale",
+          "text": "Yn rhewi dros ei bowlen wrth i chi gerdded heibio, gwyn ei lygaid yn dangos",
+          "answer": 1
+        },
+        {
+          "mood": "growl",
+          "text": "Yn chwyrnu pan fydd plentyn yn estyn am ei asgwrn",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Yn troi i ffwrdd ac yn cerdded i ffwrdd pan ddaw ci arall yn agos",
+          "answer": 1
+        }
+      ],
+      "why": "Mae rhewi, chwyrnu a throi i ffwrdd i gyd yn ffyrdd o ddweud cer o ’ma. Rhowch le a chael help gyda gwarchod neu ofn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "Cymorth da, neu gymorth i’w osgoi?",
+      "bins": [
+        "Cymorth da",
+        "Osgoi"
+      ],
+      "items": [
+        {
+          "text": "Archwiliad milfeddyg yn gyntaf i ddiystyru poen",
+          "bin": 0
+        },
+        {
+          "text": "Ymddygiadwr ar gofrestr yr ABTC sy’n defnyddio gwobrau",
+          "bin": 0
+        },
+        {
+          "text": "Hyfforddwr sy’n defnyddio coler sioc am ateb cyflym",
+          "bin": 1
+        },
+        {
+          "text": "Siarad â’r ganolfan yn gynnar pan fyddwch chi’n poeni",
+          "bin": 0
+        },
+        {
+          "text": "Rhywun sy’n dweud bod rhaid dangos i’r ci pwy yw’r bos",
+          "bin": 1
+        }
+      ],
+      "why": "Dechreuwch gyda’r milfeddyg, yna dewiswch gymorth cymwys sy’n defnyddio gwobrau. Siaradwch â’r ganolfan yn gynnar.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "order",
+      "q": "Rhowch gamau’r milfeddyg yn y drefn iawn.",
+      "items": [
+        "Cofrestru gyda milfeddyg cyn i’r ci ddod adref",
+        "Mynd â chofnodion y ganolfan i’r archwiliad cyntaf",
+        "Gofyn am gyflyrau hysbys a’u cost",
+        "Gwirio beth mae eich yswiriant yn ei eithrio"
+      ],
+      "why": "Cofrestrwch yn gynnar, rhannwch y cofnodion, cynlluniwch ar gyfer cyflyrau hysbys a gwybod beth na fydd yswiriant yn talu amdano.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "spot",
+      "q": "Eich ci hŷn: tapiwch bob arwydd sy’n werth archwiliad milfeddyg.",
+      "items": [
+        {
+          "text": "Yn stiff pan fydd yn codi ar ôl gorffwys",
+          "problem": 1,
+          "why": "Arwydd cyffredin o boen yn y cymalau."
+        },
+        {
+          "text": "Yn cysgu mwy nag oedd e’n ei wneud yn gi ifanc",
+          "problem": 0,
+          "why": "Mae cŵn hŷn yn aml yn cysgu mwy."
+        },
+        {
+          "text": "Anadl ddrwg a glafoerio",
+          "problem": 1,
+          "why": "Clefyd deintyddol o bosibl."
+        },
+        {
+          "text": "Yn yfed llawer mwy nag arfer",
+          "problem": 1,
+          "why": "Werth archwiliad milfeddyg."
+        },
+        {
+          "text": "Yn mwynhau tro arafach yn ffroeni",
+          "problem": 0,
+          "why": "Hollol normal."
+        },
+        {
+          "text": "Yn osgoi’r grisiau roedd e’n arfer eu dringo",
+          "problem": 1,
+          "why": "Poen neu stiffrwydd o bosibl."
+        }
+      ],
+      "why": "Mae stiffrwydd, arwyddion deintyddol a newidiadau mawr mewn yfed yn werth archwiliad milfeddyg. Mae arafu ychydig yn normal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

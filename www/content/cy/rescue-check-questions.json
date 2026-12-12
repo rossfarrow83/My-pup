@@ -1,0 +1,415 @@
+{
+  "type": "rescue-check-questions",
+  "version": 1,
+  "about": "Cwrs ci achub sy’n oedolyn: dau gwestiwn gwirio ym mhob gwers.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Pa gynllun sy’n rhoi’r dechrau gorau i gi achub newydd sy’n oedolyn?",
+      "opts": [
+        "Mabwysiadu ychydig cyn gwyliau pythefnos",
+        "Mabwysiadu yn ystod ychydig wythnosau tawel gyda rhywun gartref yn aml",
+        "Mabwysiadu yn yr wythnos rydych chi’n symud tŷ"
+      ],
+      "a": 1,
+      "why": "Mae angen cartref tawel a rhagweladwy yn yr wythnosau cyntaf. Cynlluniwch y mabwysiadu ar gyfer cyfnod tawel.",
+      "card": "l1-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "Beth yw ffordd onest o feddwl am orffennol ci achub?",
+      "opts": [
+        "Bydd yn anghofio popeth mewn cartref cariadus",
+        "Does dim gorffennol sy’n bwysig",
+        "Efallai fod ganddo arferion ac ofnau y bydd angen i chi weithio arnyn nhw"
+      ],
+      "a": 2,
+      "why": "Mae ci sy’n oedolyn yn dod â’i hanes gydag ef. Mae cariad yn helpu, ond mae angen gwaith amyneddgar ar rai arferion ac ofnau.",
+      "card": "l1-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "Dydy’r ganolfan ddim yn gwybod sut mae’r ci gyda chathod. Mae gennych chi gath. Beth sydd orau?",
+      "opts": [
+        "Mabwysiadu a gweld beth sy’n digwydd",
+        "Tybio y bydd yn iawn am fod y ci’n gyfeillgar â phobl",
+        "Gofyn sut y gallen nhw ei brofi, a dilyn eu cyngor cyn penderfynu"
+      ],
+      "a": 2,
+      "why": "Bydd canolfannau da yn dweud pan nad ydyn nhw’n gwybod. Gofynnwch sut y gellid ei brofi, a pheidiwch â dyfalu pan fo diogelwch eich cath yn y fantol.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "Rydych chi’n hoffi golwg ci defaid ifanc, ond rydych chi’n gweithio oriau hir ac yn hoffi teithiau byr. Beth ddylai arwain eich dewis?",
+      "opts": [
+        "Egni ac anghenion y ci o’u cymharu â’ch wythnos",
+        "Ei olwg",
+        "Pa gi sydd wedi aros hiraf"
+      ],
+      "a": 0,
+      "why": "Parwch egni ac anghenion, nid golwg. Gall ci llawn egni gael trafferth mewn cartref tawel.",
+      "card": "l2-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Pa un o’r rhain sy’n faner goch ar gyfer “canolfan achub”?",
+      "opts": [
+        "Mae ganddi lawer o gŵn bach ifanc o fridiau ffasiynol ac mae’n cynnig dosbarthu",
+        "Mae’n gofyn am eich cartref a’ch oriau gwaith",
+        "Mae’n gofyn i chi lofnodi contract mabwysiadu"
+      ],
+      "a": 0,
+      "why": "Mae rhai delwyr yn esgus bod yn ganolfannau achub. Mae llawer o gŵn bach ffasiynol a dosbarthu’n arwyddion rhybudd.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Pam mae canolfannau achub yn gwneud gwiriadau cartref?",
+      "opts": [
+        "I’ch dal chi allan",
+        "I helpu i baru’r ci â’ch cartref",
+        "Dim ond i godi ffi"
+      ],
+      "a": 1,
+      "why": "Mae gwiriad cartref yn helpu’r ganolfan i baru’r ci â’ch cartref. Byddwch yn onest am eich bywyd.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "Rydych chi’n mabwysiadu ci gyda microsglodyn. Beth sy’n rhaid digwydd i gofnod y sglodyn?",
+      "opts": [
+        "Dim byd: mae’r sglodyn yn cadw manylion y ganolfan",
+        "Rhaid iddo ddangos mai chi yw’r ceidwad, gyda’ch manylion yn gyfredol",
+        "Rhaid ei dynnu a’i newid"
+      ],
+      "a": 1,
+      "why": "Rhaid cadw manylion y ceidwad ar y gronfa ddata yn gyfredol. Gwnewch yn siŵr bod y cofnod yn cael ei drosglwyddo i chi. Manylion cyfreithiol i’w gwirio.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Mae gan eich ci ficrosglodyn. Oes angen tag ar ei goler mewn man cyhoeddus ym Mhrydain Fawr o hyd?",
+      "opts": [
+        "Nac oes, mae’r microsglodyn yn ddigon",
+        "Dim ond yn y nos",
+        "Oes, gyda’ch enw a’ch cyfeiriad"
+      ],
+      "a": 2,
+      "why": "Mewn man cyhoeddus ym Mhrydain Fawr rhaid i gi wisgo coler gydag enw a chyfeiriad y perchennog arni neu ar dag, hyd yn oed os oes ganddo ficrosglodyn.",
+      "card": "l4-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "Beth sy’n gwneud lle diogel da i gi newydd?",
+      "opts": [
+        "Lle wrth y drws ffrynt er mwyn iddo weld pawb",
+        "Lle bynnag mae’r teulu’n treulio’r rhan fwyaf o’u hamser",
+        "Cornel dawel gyda gwely a dŵr, lle does neb yn tarfu arno"
+      ],
+      "a": 2,
+      "why": "Mae lle diogel yn dawel ac yn cael ei adael i fod. Mae’n gadael i gi newydd ddianc pan fydd pethau’n ormod.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Mae eich ci achub, sydd wedi’i hyfforddi, yn gwneud dŵr yn y tŷ ar ei ail ddiwrnod. Beth ddylech chi ei wneud?",
+      "opts": [
+        "Ei lanhau’n dawel a mynd ag ef allan yn amlach",
+        "Dweud y drefn er mwyn iddo ddysgu",
+        "Tybio na chafodd ei hyfforddi erioed"
+      ],
+      "a": 0,
+      "why": "Mae straen a thŷ newydd yn aml yn achosi damweiniau. Ewch yn ôl at y pethau sylfaenol, heb gosb.",
+      "card": "l5-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "Mae’n well trin y syniad “3 diwrnod, 3 wythnos, 3 mis” fel:",
+      "opts": [
+        "Rheol fras ar gyfer setlo",
+        "Amserlen gaeth mae pob ci’n ei dilyn",
+        "Gofyniad cyfreithiol"
+      ],
+      "a": 0,
+      "why": "Rheol fras yw hi mae canolfannau achub yn ei defnyddio i ddisgrifio setlo. Mae pob ci’n wahanol.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "Yn y dyddiau cyntaf, beth sydd orau?",
+      "opts": [
+        "Parc prysur i gwrdd â chŵn eraill",
+        "Teithiau byr, tawel a byd bach, tawel",
+        "Parti er mwyn i’r teulu gwrdd â’r ci"
+      ],
+      "a": 1,
+      "why": "Cadwch y byd yn fach ar y dechrau. Gall ymwelwyr, tyrfaoedd a chŵn newydd aros.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "Rydych chi’n mwytho eich ci newydd ac mae’n symud i ffwrdd. Beth ddylech chi ei wneud?",
+      "opts": [
+        "Ei ddilyn a dal ati",
+        "Gadael iddo fynd a rhoi lle iddo",
+        "Ei ddal yn llonydd er mwyn iddo ddod i arfer"
+      ],
+      "a": 1,
+      "why": "Mae symud i ffwrdd yn golygu na am y tro. Mae parchu hynny’n adeiladu ymddiriedaeth.",
+      "card": "l7-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Pa un sy’n arwydd bod y ci’n anghyfforddus?",
+      "opts": [
+        "Corff llac sy’n siglo",
+        "Wyneb meddal a cheg ymlaciedig",
+        "Llyfu ei wefusau a throi ei ben i ffwrdd"
+      ],
+      "a": 2,
+      "why": "Mae llyfu gwefusau a throi i ffwrdd yn arwyddion cynnar o anghysur.",
+      "card": "l7-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Mae eich ci newydd yn cyfarth ac yn crafu’r drws dim ond pan fydd ar ei ben ei hun. Beth sydd fwyaf tebygol?",
+      "opts": [
+        "Mae’n talu’r pwyth yn ôl",
+        "Mae wedi diflasu ar ei deganau",
+        "Mae mewn gofid am fod ar ei ben ei hun"
+      ],
+      "a": 2,
+      "why": "Mae cyfarth, crafu a mynd i’r tŷ bach dim ond pan fydd ar ei ben ei hun yn awgrymu gofid, nid sbeit.",
+      "card": "l8-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "Sut ddylech chi adeiladu amser ar ei ben ei hun?",
+      "opts": [
+        "Absenoldebau byr iawn tra bod y ci’n dawel, wedi’u cynyddu’n araf",
+        "Diwrnod gwaith llawn o’r wythnos gyntaf",
+        "Ei adael yn aml er mwyn iddo ddod i arfer yn gyflym"
+      ],
+      "a": 0,
+      "why": "Cynyddwch mewn camau bach, a threfnwch rywun i helpu yn yr wythnosau cyntaf.",
+      "card": "l8-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Mae eich ci’n mynd yn stiff ac yn chwyrnu pan fyddwch chi’n cerdded heibio ei bowlen. Beth sydd orau?",
+      "opts": [
+        "Rhoi lle iddo fwyta, a gofyn am gymorth os yw’n parhau",
+        "Cymryd y bowlen i ddangos pwy sy’n rheoli",
+        "Rhoi eich llaw yn y bowlen tra mae’n bwyta"
+      ],
+      "a": 0,
+      "why": "Poeni am golli rhywbeth yw gwarchod. Mae cymryd pethau i ffwrdd yn ei wneud yn waeth.",
+      "card": "l9-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Pam na ddylech chi fyth gosbi chwyrnu?",
+      "opts": [
+        "Chwarae yw chwyrnu bob amser",
+        "Efallai y bydd y ci’n dysgu brathu heb rybudd",
+        "Mae’n gwneud y ci’n llwglyd"
+      ],
+      "a": 1,
+      "why": "Rhybudd yw chwyrnu. Ewch â hynny i ffwrdd ac efallai y bydd y ci’n mynd yn syth at frathu.",
+      "card": "l9-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Mae ymddygiad eich ci’n newid yn sydyn. Pwy ddylech chi ei weld gyntaf?",
+      "opts": [
+        "Hyfforddwr sy’n addo ateb cyflym",
+        "Y milfeddyg, i ddiystyru poen neu salwch",
+        "Neb: bydd yn pasio"
+      ],
+      "a": 1,
+      "why": "Mae poen a salwch yn aml yn newid ymddygiad. Ewch at y milfeddyg yn gyntaf.",
+      "card": "l10-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "Rydych chi wedi trio’n galed ond mae’r ci’n cael trafferth yn eich cartref. Beth yw’r cam cyfrifol?",
+      "opts": [
+        "Ei werthu ar-lein",
+        "Ei adael gyda ffrind a dweud dim",
+        "Siarad â’r ganolfan yn gynnar am gymorth neu ddychwelyd"
+      ],
+      "a": 2,
+      "why": "Mae siarad â’r ganolfan yn gynnar yn gyfrifol. Mae llawer o gontractau’n dweud bod rhaid i’r ci fynd yn ôl atyn nhw.",
+      "card": "l10-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Pa un sydd fwyaf tebygol o gael ei eithrio o bolisi yswiriant newydd?",
+      "opts": [
+        "Damwain ar ôl i’r polisi ddechrau",
+        "Salwch newydd ar ôl i’r polisi ddechrau",
+        "Cyflwr oedd gan y ci cyn i’r polisi ddechrau"
+      ],
+      "a": 2,
+      "why": "Fel arfer mae cyflyrau sy’n bodoli eisoes wedi’u heithrio. Darllenwch y polisi. Manylion cyfreithiol ac yswiriant i’w gwirio.",
+      "card": "l11-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "Pryd ddylech chi gofrestru gyda milfeddyg?",
+      "opts": [
+        "Cyn i’r ci ddod adref",
+        "Dim ond pan fydd yn sâl",
+        "Ar ôl y flwyddyn gyntaf"
+      ],
+      "a": 0,
+      "why": "Cofrestrwch cyn i’r ci ddod adref, a threfnwch archwiliad yn yr wythnosau cyntaf.",
+      "card": "l11-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Mae eich ci hŷn yn stiff ar ôl gorffwys ac yn osgoi’r grisiau. Beth allai helpu?",
+      "opts": [
+        "Archwiliad milfeddyg, rygiau nad ydyn nhw’n llithro a gwely cefnogol",
+        "Rhedeg yn hirach i gryfhau",
+        "Dim byd: henaint yw e"
+      ],
+      "a": 0,
+      "why": "Mae’r rhain yn arwyddion cyffredin o boen yn y cymalau. Gall y milfeddyg helpu, a chartref cyfforddus hefyd.",
+      "card": "l12-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Mae gan eich ci hŷn anadl ddrwg ac mae’n cnoi ar un ochr. Beth allai hyn ei olygu?",
+      "opts": [
+        "Mae’n well ganddo’r ochr honno",
+        "Poen deintyddol sy’n werth archwiliad milfeddyg",
+        "Mae angen bwyd caletach arno"
+      ],
+      "a": 1,
+      "why": "Mae clefyd deintyddol yn gyffredin mewn cŵn hŷn a gall fod yn boenus.",
+      "card": "l12-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

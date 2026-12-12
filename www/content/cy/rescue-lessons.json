@@ -1,0 +1,691 @@
+{
+  "type": "rescue-lessons",
+  "version": 1,
+  "about": "Cwrs mabwysiadu ci achub sy’n oedolyn (baner rescue): deuddeg gwers fer ar gardiau. Drafft i’w adolygu gan filfeddyg, ymddygiadwr a chyfreithiwr (docs/rescue-track.md).",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Ai ci achub sy’n oedolyn yw’r dewis iawn i chi?",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "Ci gyda gorffennol",
+          "text": "Mae ci achub sy’n oedolyn yn cyrraedd gydag arferion, hoffterau ac ofnau na wnaethoch chi eu llunio. Mae rhai’n setlo mewn dyddiau; mae eraill yn cymryd misoedd. Rydych chi’n derbyn y ci fel y mae, nid tudalen wag.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "Beth rydych chi’n ei ennill",
+          "text": "Mae llawer o gŵn sy’n oedolion eisoes wedi’u hyfforddi i fynd i’r tŷ bach ac wedi tyfu allan o gnoi popeth. Mae’n haws gweld eu maint, eu hegni a’u cymeriad nag mewn ci bach, felly mae’n haws barnu a ydyn nhw’n addas.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Amser ac amynedd",
+          "text": "Mae angen cartref tawel a rhagweladwy yn yr wythnosau cyntaf, a rhywun o gwmpas llawer o’r amser. Cynlluniwch y mabwysiadu ar gyfer cyfnod tawel, nid ychydig cyn gwyliau, symud tŷ neu fabi newydd.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Arian",
+          "text": "Fel arfer mae ffi fabwysiadu, yna bwyd, yswiriant, gofal milfeddyg ac efallai ymddygiadwr. Efallai y bydd angen mwy o ymweliadau â’r milfeddyg ar gi hŷn. Gwnewch gyllideb cyn i chi syrthio mewn cariad â wyneb.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Mae popeth yn eich cartref yn newydd i mi: yr arogleuon, y synau, y bobl. Dydw i ddim yn gwybod eto fy mod i’n aros. Rhowch amser i mi cyn penderfynu pwy ydw i.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Cwrdd a pharu",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Egni, nid golwg",
+          "text": "Dewiswch yn ôl egni ac anghenion, nid golwg. Efallai y bydd ci gwaith ifanc angen oriau o weithgarwch bob dydd; efallai y bydd ci hŷn eisiau teithiau byr a gwely meddal. Byddwch yn onest am eich wythnos.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Anifeiliaid eraill a phlant",
+          "text": "Gofynnwch a yw’r ci wedi byw gyda chathod, cŵn neu blant, a sut aeth pethau. Mae canolfannau achub da yn profi hyn lle gallan nhw, a byddan nhw’n dweud wrthych chi os nad ydyn nhw’n gwybod.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "Hanes a’r hyn sy’n anhysbys",
+          "text": "Mae rhai cŵn yn dod gyda hanes llawn; llawer gyda bylchau. Gofynnwch beth sy’n hysbys, beth sy’n ddyfaliad, a sut roedd y ci mewn cartref maeth neu gytiau. Mae bylchau’n normal, nid baner goch.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Cwrdd fwy nag unwaith",
+          "text": "Cwrddwch â’r ci fwy nag unwaith os gallwch chi, ac ewch ag ef am dro. Dewch â phawb a fydd yn byw gydag ef, ac unrhyw gi sydd gennych os yw’r ganolfan yn gofyn. Dilynwch gyngor y ganolfan ar sut i’w cyflwyno.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 3,
+        "mood": "away",
+        "text": "Yn y cytiau efallai fy mod i’n edrych yn wyllt neu’n fflat. Nid dyna’r cyfan ohonof i. Gofynnwch i’r bobl sy’n fy adnabod sut ydw i ar ddiwrnod tawel.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Dewis canolfan achub yn gyfrifol",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "Beth mae canolfannau da yn ei wneud",
+          "text": "Mae canolfannau achub dibynadwy yn asesu eu cŵn, yn agored am yr hyn maen nhw’n ei wybod, yn gofyn am eich cartref a’ch bywyd, ac yn cynnig cymorth ar ôl mabwysiadu. Mae llawer o ganolfannau mawr yn y DU yn aelodau o’r Association of Dogs and Cats Homes (ADCH).",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Gwiriadau cartref",
+          "text": "Mae gwiriad cartref, wyneb yn wyneb neu drwy fideo, yn normal. Nid prawf i’w basio drwy guddio pethau yw e: mae’n helpu’r ganolfan i baru’r ci â’ch cartref. Byddwch yn onest am oriau gwaith, anifeiliaid eraill a’ch gardd.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Ffioedd a chontractau",
+          "text": "Mae ffi fabwysiadu’n normal ac fel arfer yn helpu i dalu am ofal milfeddyg fel ysbaddu, brechu a microsglodyn. Darllenwch y contract mabwysiadu cyn ei lofnodi. Mae llawer yn dweud bod rhaid i’r ci fynd yn ôl i’r ganolfan os na allwch chi ei gadw.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Baneri coch",
+          "text": "Byddwch yn wyliadwrus o “ganolfan achub” sydd â llawer o gŵn bach ifanc o fridiau ffasiynol, sydd ddim yn gadael i chi ymweld, sy’n pwyso arnoch i benderfynu’n gyflym, sy’n gofyn am arian cyn i chi gwrdd â’r ci, neu sy’n cynnig ei ddosbarthu. Mae rhai delwyr yn esgus bod yn ganolfannau achub.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Alla i ddim dewis pwy sy’n mynd â fi. Gallwch chi ddewis canolfan achub sy’n fy adnabod ac a fydd yn helpu os bydd pethau’n anodd.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "Y gyfraith wrth fabwysiadu",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Manylion y microsglodyn",
+          "text": "Yn y DU rhaid i gi gael microsglodyn, a rhaid cadw manylion y ceidwad ar y gronfa ddata yn gyfredol. Wrth fabwysiadu, gwnewch yn siŵr bod y cofnod yn cael ei drosglwyddo i chi. Efallai y bydd y ganolfan yn gwneud hyn neu’n dweud wrthych chi sut.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Coler a thag",
+          "text": "Mewn man cyhoeddus ym Mhrydain Fawr, rhaid i gi wisgo coler gydag enw a chyfeiriad y perchennog arni neu ar dag, hyd yn oed os oes ganddo ficrosglodyn. Gwiriwch y rheolau lle rydych chi’n byw.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Eich dyletswydd gofal",
+          "text": "Mae cyfraith lles anifeiliaid ledled y DU yn dweud bod rhaid i chi ddiwallu anghenion eich ci: lle addas i fyw, deiet addas, gallu ymddwyn yn normal, cwmni neu le ar wahân i anifeiliaid eraill fel sydd ei angen, a’i ddiogelu rhag poen, anaf a chlefyd.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Dan reolaeth",
+          "text": "Rhaid cadw eich ci dan reolaeth mewn mannau cyhoeddus ac ar dir preifat. Mae’n anoddach rhagweld ci sy’n newydd i chi, felly cadwch ef ar dennyn ac i ffwrdd o dyrfaoedd nes eich bod yn ei adnabod.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Fy microsglodyn yw sut rydw i’n dod o hyd i’m ffordd adref os bydda i ar goll. Gwnewch yn siŵr ei fod yn dweud eich enw chi nawr.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Cartref a lle diogel",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "Lle diogel",
+          "text": "Cyn i’r ci gyrraedd, paratowch gornel dawel gyda gwely, dŵr a rhywbeth i’w gnoi, i ffwrdd o’r drws ffrynt ac ystafelloedd prysur. Gadewch iddo fod yn lle’r ci: does neb yn tarfu arno yno.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Gwneud y tŷ’n ddiogel i gi",
+          "text": "Symudwch esgidiau, ceblau, biniau a bwyd o’i gyrraedd. Gwiriwch ffens a giât yr ardd. Efallai y bydd ci newydd yn ceisio dianc cyn iddo wybod mai dyma’i gartref.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "Dysgu’r tŷ bach eto",
+          "text": "Gall ci sydd wedi’i hyfforddi gael damweiniau mewn cartref newydd. Ewch ag ef allan yn aml ar y dechrau: ar ôl deffro, ar ôl bwyd ac ar ôl cyffro. Canmolwch y lle iawn; glanhewch ddamweiniau gyda glanhawr ensymau a heb ddweud y drefn.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Drysau a dianc",
+          "text": "Mae cŵn yn llithro allan amlaf yn y dyddiau cyntaf. Defnyddiwch dennyn, gwiriwch cyn agor drysau, a meddyliwch am arfer dau ddrws neu ddwy giât. Cadwch y goler a’r tag ymlaen o’r diwrnod cyntaf.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "Pan fydd pethau’n ormod, mae angen rhywle arna i i fynd lle does neb yn fy nilyn. Os oes gen i hynny, galla i ymdopi â’r gweddill.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "Yr wythnosau cyntaf: datgywasgu",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "Rheol fras 3-3-3",
+          "text": "Mae canolfannau achub yn aml yn disgrifio setlo fel tri diwrnod, tair wythnos, tri mis: tua thri diwrnod i beidio â theimlo’n llethol, tair wythnos i ddysgu’r drefn, tri mis i deimlo’n gartrefol. Rheol fras yw hi, nid amserlen.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Cadw pethau’n dawel",
+          "text": "Yn y dyddiau cyntaf cadwch y byd yn fach: cartref, gardd a theithiau byr, tawel. Arhoswch cyn cael ymwelwyr, parciau prysur, tripiau a chyfarfod cŵn eraill. Gadewch i’r ci ddod atoch chi.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Mae trefn yn helpu",
+          "text": "Mae prydau bwyd, teithiau, mynd i’r tŷ bach ac amser gwely ar yr un amseroedd bob dydd yn dweud wrth gi newydd beth sy’n digwydd nesaf. Mae dyddiau rhagweladwy’n lleihau straen yn gynt na danteithion a ffwdan.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Mae newid yn dangos yn hwyrach",
+          "text": "Efallai y bydd ci’n dawel iawn ar y dechrau, yna’n dangos mwy ohono’i hun ar ôl rhai wythnosau: mwy o chwarae, mwy o gyfarth, weithiau pryderon newydd. Mae hyn yn normal. Cadwch at y drefn a gofynnwch i’r ganolfan os ydych chi’n ansicr.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 2,
+        "mood": "stiff",
+        "text": "Ar y dechrau efallai y bydda i’n cysgu llawer, neu ddim o gwbl. Efallai na fydda i’n bwyta. Dydw i ddim yn bod yn anodd: rydw i’n gweithio allan ble ydw i.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Ymddiriedaeth a thrin gyda chydsyniad",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Gadewch i’r ci ddewis",
+          "text": "Gadewch i’r ci ddod atoch chi am gyffyrddiad. Mwythwch y frest neu’r ochr am ychydig eiliadau, yna stopiwch. Os yw’n pwyso tuag atoch, daliwch ati; os yw’n symud i ffwrdd, gadewch iddo fynd. Prawf cydsyniad yw hwn.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Iaith y corff",
+          "text": "Mae llyfu gwefusau, dylyfu gên, troi i ffwrdd, cynffon wedi’i chuddio neu fynd yn llonydd yn golygu bod y ci’n anghyfforddus. Stopiwch yr hyn rydych chi’n ei wneud a rhowch le iddo.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Gwobrwyo’r hyn rydych chi’n ei hoffi",
+          "text": "Mae hyfforddiant gyda gwobrau’n adeiladu ymddiriedaeth: marciwch a gwobrwywch yr hyn rydych chi eisiau ei weld. Peidiwch byth â tharo, gweiddi ar gi na’i gosbi’n gorfforol. Gall cosb wneud ofn ac ymddygiad ymosodol yn waeth.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Trin yn araf",
+          "text": "Dysgwch drin mewn camau bach ar gyfer archwiliadau milfeddyg, trin y blew ac ewinedd: cyffwrdd, danteithyn, stopio. Mae rhai cŵn achub wedi cael profiadau gwael o gael eu dal. Ewch ar gyflymder y ci.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 2,
+        "mood": "away",
+        "text": "Os ydych chi’n gofyn, ac yn gwrando pan dw i’n dweud na, dw i’n dysgu y galla i ymddiried ynoch chi. Wedyn dw i’n dechrau dweud ie.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Problemau cyffredin: bod ar ei ben ei hun a’r tŷ bach",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Ymddygiad yn ymwneud â gwahanu",
+          "text": "Mae rhai cŵn achub yn ei chael yn anodd iawn bod ar eu pen eu hunain. Mae’r arwyddion yn cynnwys cyfarth neu udo, crafu drysau, mynd i’r tŷ bach a chnoi dim ond pan fyddan nhw ar eu pen eu hunain. Gofid yw hyn, nid sbeit.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Adeiladu amser ar ei ben ei hun yn araf",
+          "text": "Dechreuwch gydag absenoldebau byr iawn tra bod y ci’n dawel, a chynyddwch yn araf. Peidiwch â gadael ci newydd am ddiwrnod gwaith llawn yn ei wythnosau cyntaf. Trefnwch rywun i helpu, fel gwarchodwr neu rywun i fynd ag ef am dro.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "Mynd yn ôl gyda’r tŷ bach",
+          "text": "Gall straen, trefn newydd a thŷ newydd ddod â damweiniau yn ôl. Ewch yn ôl at y pethau sylfaenol: mynd allan yn aml, canmol y tu allan, dim cosb. Gofynnwch i’r milfeddyg os yw’n parhau, i ddiystyru achos meddygol.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Cymorth yn gynnar",
+          "text": "Os yw’r ci mewn gofid pan fydd ar ei ben ei hun, gofynnwch i’r milfeddyg ac ymddygiadwr cymwys yn gynnar. Mae’n haws helpu problemau gwahanu cyn iddyn nhw droi’n arfer.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "Pan fyddwch chi’n gadael, dydw i ddim yn gwybod y byddwch chi’n dod yn ôl. Dysgwch fi, mewn camau bach, eich bod chi bob amser yn dod yn ôl.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Problemau cyffredin: gwarchod, adweithio ac ofn",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Gwarchod adnoddau",
+          "text": "Mae ci sy’n mynd yn stiff, yn bwyta’n gynt neu’n chwyrnu dros fwyd, teganau neu le gorffwys yn poeni am ei golli. Rhowch le iddo fwyta, peidiwch byth â chymryd pethau o’i geg drwy rym, a chyfnewidiwch am rywbeth gwell yn lle hynny.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Adweithio ar dennyn",
+          "text": "Mae ci sy’n cyfarth neu’n neidio at gŵn neu bobl eraill ar dennyn fel arfer yn poeni, nid yn ymosodol. Cynyddwch y pellter, trowch i ffwrdd yn dawel, a gwobrwywch y ci am edrych ar y sbardun ac aros yn dawel.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Ofn",
+          "text": "Efallai y bydd ci ofnus yn cuddio, yn rhewi, yn crynu neu’n ceisio dianc. Peidiwch â’i orfodi i wynebu’r hyn sy’n ei ofni. Gadewch iddo wylio o bellter a mynd ar ei gyflymder ei hun. Mae rhai ofnau’n lleihau; mae angen ymddygiadwr ar rai.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "Rhybudd yw chwyrnu",
+          "text": "Mae chwyrnu’n golygu “Dydw i ddim yn gyfforddus”. Peidiwch byth â’i gosbi: efallai y bydd ci sy’n cael ei gosbi am chwyrnu’n dysgu brathu heb rybudd. Stopiwch, rhowch le, a gweithiwch allan beth achosodd hynny.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 1,
+        "mood": "whale",
+        "text": "Pan fydda i’n chwyrnu, rydw i’n siarad â chi. Os ydych chi’n gwrando, does dim rhaid i mi weiddi.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Cael y cymorth iawn",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Milfeddyg yn gyntaf",
+          "text": "Mae poen a salwch yn aml yn newid ymddygiad. Os yw ymddygiad yn newid, neu os oes rhywbeth yn eich poeni, ewch at y milfeddyg yn gyntaf. Mae llawer o ymddygiadwyr yn gofyn am atgyfeiriad gan filfeddyg.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Pwy i’w ddewis",
+          "text": "Gall unrhyw un alw ei hun yn hyfforddwr cŵn neu’n ymddygiadwr. Chwiliwch am rywun ar gofrestr yr Animal Behaviour and Training Council (ABTC), neu aelod o gorff fel yr APBC, sy’n defnyddio dulliau gwobrwyo yn unig.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Dulliau i’w hosgoi",
+          "text": "Osgowch unrhyw un sy’n defnyddio coleri sioc, chwistrell neu bigau, “alpha rolls”, plycio’r tennyn neu gosb, neu sy’n addo ateb cyflym. Gall y dulliau hyn gynyddu ofn ac ymddygiad ymosodol.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Dychwelyd ci",
+          "text": "Weithiau dydy ci a chartref ddim yn addas i’w gilydd, er gwaethaf ymdrech pawb. Siarad â’r ganolfan achub yn gynnar yw’r peth cyfrifol i’w wneud. Byddai’n well gan ganolfan dda helpu, neu gymryd y ci yn ôl, na’i weld yn cael trafferth.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "Dydw i ddim yn gwybod beth sydd o’i le pan dw i mewn poen. Gallwch chi gael gwybod, a dod o hyd i’r bobl iawn i’n helpu ni.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Iechyd a’r milfeddyg",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Cofrestru’n gynnar",
+          "text": "Cofrestrwch gyda milfeddyg cyn i’r ci ddod adref, a threfnwch archwiliad o fewn yr wythnosau cyntaf. Dewch â chofnodion y ganolfan: brechiadau, triniaeth llyngyr a chwain, ysbaddu ac unrhyw feddyginiaethau.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Cyflyrau hysbys",
+          "text": "Gofynnwch i’r ganolfan am unrhyw broblemau iechyd hysbys, meddyginiaethau a’u cost. Efallai bod gan gi hŷn gyflwr sydd angen gofal am weddill ei oes eisoes.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Eithriadau yswiriant",
+          "text": "Fel arfer, dydy yswiriant ddim yn talu am gyflyrau oedd gan y ci, neu y dangosodd arwyddion ohonyn nhw, cyn i’r polisi ddechrau. Darllenwch y polisi i weld beth sy’n cyfrif fel cyflwr sy’n bodoli eisoes. Mae rhai canolfannau’n cynnwys cyfnod byr o yswiriant; gwiriwch pryd mae’n dod i ben.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Parasitiaid a brechiadau",
+          "text": "Daliwch ati gyda thriniaeth chwain a llyngyr a brechiadau atgyfnerthu yn ôl cyngor y milfeddyg. Peidiwch â defnyddio triniaethau cŵn gan anifail arall neu o siop heb wirio’r dos gyda’ch milfeddyg.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "Efallai y bydda i’n cuddio poen. Sylwch pan fydda i’n newid: sut dw i’n cerdded, bwyta, yfed neu gysgu. Chi sy’n fy adnabod orau.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Cŵn hŷn",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Symudedd",
+          "text": "Mae cŵn hŷn yn aml yn cael cymalau stiff. Mae’r arwyddion yn cynnwys stiffrwydd ar ôl gorffwys, arafu ar deithiau ac osgoi grisiau neu neidio. Mae rygiau nad ydyn nhw’n llithro, rampiau a gwely cefnogol yn helpu. Gofynnwch i’r milfeddyg am leddfu poen.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Dannedd",
+          "text": "Mae clefyd deintyddol yn gyffredin mewn cŵn hŷn: gall anadl ddrwg, glafoerio neu gnoi ar un ochr olygu poen. Gall y milfeddyg wirio’r dannedd ym mhob ymweliad a chynghori ar ofal.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Bwyd a phwysau",
+          "text": "Efallai y bydd angen llai o galorïau ar gŵn hŷn, neu ddeiet ar gyfer problem iechyd. Cadwch gi hŷn yn denau: mae pwysau ychwanegol yn galed ar gymalau. Gofynnwch i’r milfeddyg cyn newid bwyd.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Cysur ac archwiliadau",
+          "text": "Mae llawer o filfeddygon yn awgrymu archwiliadau amlach i gŵn hŷn. Mae teithiau byrrach, amlach, gwely cynnes a threfn dawel yn helpu ci hŷn i fwynhau ei flynyddoedd olaf.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "Efallai fy mod i’n llwyd o gwmpas fy wyneb ac yn arafach ar deithiau. Dw i dal eisiau ffroeni, bod gyda chi, a chael fy ngwely yn y man cynnes.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
