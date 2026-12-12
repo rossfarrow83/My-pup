@@ -174,6 +174,8 @@ export class Sim {
     const maxStep = Math.max(...Object.values(L.bedPlaceSteps));
     if (step > 0) this.addStress(D.N.nightAloneStress * step / maxStep * (1 - Math.min(D.N.nightSeparationAdaptMax, s.bed.nightsAtPlace * D.N.nightSeparationAdaptPerNight)));
     if (s.bed.tooFast) { this.addStress(L.bedMoveTooFastStress); s.bed.tooFast = false; }
+    /* A scenario that left the crate or the night harder (scenarios.json carry, nightStressAdd) adds worry at bedtime apart from you. */
+    if (step > 0 || s.crate.closed) for (const cd of D.carryList || []) if (cd.nightStressAdd && s.carry && s.carry[cd.id]) this.addStress(s.carry[cd.id] * cd.nightStressAdd);
     s.bed.nightsAtPlace++;
     s.nightSleep = { start: s.t, minutes: 0, wakings: 0, last: s.nightSleep ? s.nightSleep.last : null };
     if (s.beh.id !== "sleep") startBehaviour(this, "sleep");

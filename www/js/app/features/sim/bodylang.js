@@ -13,6 +13,7 @@ export function ladderRung(s, D, trigger) {
   let rung = 0;
   for (const r of D.ladder) if (discomfort >= r.discomfortAt) rung = r.rung;
   if (s.visitor && s.visitor.child && rung > R.maxRungWithChild) rung = R.maxRungWithChild;
+  if (s.scen && s.scen.gentleUntil > s.t && D.scenarioRules && rung > D.scenarioRules.gentleMaxRung) rung = D.scenarioRules.gentleMaxRung;
   const suppressed = Math.floor(s.skip * 10 * R.skipPerTenth + 1e-9);
   const shown = rung === 0 ? 0 : rung <= suppressed ? 0 : rung;
   return { rung, shown, discomfort };

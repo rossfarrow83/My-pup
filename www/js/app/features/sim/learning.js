@@ -305,6 +305,8 @@ export function exposurePeak(s, D, rtAge, { category, intensity = 1, minutes = 5
   if (rtAge.fearPeriod) peak += S.peakFearPeriodAdd;
   peak += Math.min(T.exposureLongPeakCap, Math.max(0, minutes - T.exposureLongFromMinutes) * S.peakLongExposurePerMinute);
   peak += s.needs.stress * T.exposureStressCarry;
+  /* What a life scenario left behind (scenarios.json "carry"): a puppy frightened by fireworks finds later bangs harder. */
+  if (s.carry) for (const cd of D.carryList || []) if (cd.peakAdd && s.carry[cd.id] && cd.categories && cd.categories.includes(category)) peak += s.carry[cd.id] * cd.peakAdd;
   return clamp(peak, 0, 100);
 }
 
@@ -314,6 +316,8 @@ export function exposure(sim, ex) {
   if (!led) return null;
   let peak = exposurePeak(s, D, age, ex);
   if (ex.peakOverride != null) peak = Math.max(ex.peakOverride, ex.forced ? peak : 0);
+  /* A gentle scenario (fireworks) never shows more than mild worry, for young players (scenarios.json rules). */
+  if (s.scen && s.scen.gentleUntil > s.t && D.scenarioRules && D.scenarioRules.gentleMaxPeak != null) peak = Math.min(peak, D.scenarioRules.gentleMaxPeak);
   let q;
   if (ex.forced || peak > S.badPeakAbove) q = -1;
   else if (peak < S.goodPeakBelow && ex.canRetreat && ex.paired) q = 1;

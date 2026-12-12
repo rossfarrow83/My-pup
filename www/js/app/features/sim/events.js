@@ -4,8 +4,9 @@
 import { L } from "./words.js";
 import { STREAMS, draw } from "./rng.js";
 import { addNeed, ageDays, dayIndex, logEvent, trialDay } from "./state.js";
-import { exposure } from "./learning.js";
+import { credit, exposure, learningFactor } from "./learning.js";
 import { visitorArrives } from "./world.js";
+import { startBehaviour } from "./behaviour.js";
 
 const GRADE_ORDER = { best: 0, good: 1, poor: 2, harmful: 3 };
 
@@ -13,6 +14,8 @@ const GRADE_ORDER = { best: 0, good: 1, poor: 2, harmful: 3 };
 export function planMilestones(sim) {
   const s = sim.s, D = sim.D, day = dayIndex(s), base = day * 1440 - s.startMinute, age = ageDays(s);
   const plan = [];
+  /* The practice room plays one scenario on its own: no other milestones (scenarios.js queues its beats). */
+  if (s.scen && s.scen.practice) { s.events.dayPlan = plan; return; }
   for (const m of D.milestones) {
     if (s.events.fired[m.id]) continue;
     const w = m.when;
@@ -29,6 +32,7 @@ export function planMilestones(sim) {
       }
     }
     if (ok && w.requires && !w.requires.every((f) => s.flags[f])) ok = false;
+    if (ok && w.maxAgeDays != null && age > w.maxAgeDays) ok = false;
     if (!ok) continue;
     const at = base + w.minuteFrom + Math.floor(draw(s.seed, STREAMS.events, day, hashId(m.id) ^ 7) * Math.max(1, w.minuteTo - w.minuteFrom));
     if (at + D.director.maxDelayMinutes < s.t) continue;
@@ -56,7 +60,7 @@ export function directorTick(sim) {
     if (s.t < f.at) continue;
     E.followUps.splice(i, 1);
     if (f.start) startCondition(sim, f.start, f.vars || {});
-    else E.queue.push({ card: f.card, vars: f.vars || {}, health: true, at: f.at });
+    else E.queue.push({ card: f.card, vars: f.vars || {}, health: !f.scene, scene: !!f.scene, at: f.at });
   }
   if (E.dayPlan) while (E.dayPlan.length && E.dayPlan[0].at <= s.t) {
     const p = E.dayPlan.shift();
@@ -64,20 +68,23 @@ export function directorTick(sim) {
     E.queue.push({ card: p.id, vars: {}, milestone: true, at: p.at });
   }
   if (!E.queue.length) return;
-  /* Health cards first; then the oldest. */
-  E.queue.sort((a, b) => (b.health ? 1 : 0) - (a.health ? 1 : 0) || a.at - b.at);
+  /* Health cards first, then the next beat of a scenario already under way (it follows the beat before at its own
+     time: at the vet, at night, in the middle of something); then the oldest. */
+  const rank = (q) => (q.health ? 2 : q.scene ? 1 : 0);
+  E.queue.sort((a, b) => rank(b) - rank(a) || a.at - b.at);
   const next = E.queue[0];
-  const busy = s.activity && !next.health;
+  const urgent = next.health || next.scene;
+  const busy = s.activity && !urgent;
   const spaced = s.t - E.lastCardAt >= dir.minCardGapMinutes && s.t >= E.quietUntil;
-  if (s.night && !next.health) {
+  if (s.night && !urgent) {
     const def = D.cards[next.card];
-    if (!(def && def.id === "firstNight")) return;
+    if (!(def && (def.id === "firstNight" || def.night))) return;
   }
-  if (!next.health && (busy || !spaced)) {
+  if (!urgent && (busy || !spaced)) {
     if (next.milestone && s.t - next.at > dir.maxDelayMinutes) { E.queue.shift(); logEvent(s, "milestoneSkipped", { id: next.card }); }
     return;
   }
-  if (next.health && s.t - E.lastCardAt < 1) return;
+  if (urgent && s.t - E.lastCardAt < 1) return;
   E.queue.shift();
   showCard(sim, next);
 }
@@ -86,10 +93,43 @@ function showCard(sim, q) {
   const s = sim.s, D = sim.D, def = D.cards[q.card];
   if (!def || !def.card) return;
   if (D.milestones.some((m) => m.id === q.card)) s.events.fired[q.card] = true;
-  s.events.pending = { card: q.card, vars: q.vars || {}, shownAt: s.t, health: !!def.health };
+  const vars = Object.assign({}, q.vars || {}, cardVars(sim, def));
+  s.events.pending = { card: q.card, vars, shownAt: s.t, health: !!def.health };
   s.events.lastCardAt = s.t;
   logEvent(s, "card", { card: q.card });
+  scenarioShown(sim, q.card, def, vars);
   sim.emit("decision", cardView(sim));
+}
+
+/* Numbers a card's text shows, read from the state when it opens: "varsFrom": { "minutes": "alone.T" } (rounded down). */
+function cardVars(sim, def) {
+  const out = {};
+  for (const [k, path] of Object.entries(def.varsFrom || {})) out[k] = Math.max(1, Math.floor(getPath(sim.s, path) || 0));
+  return out;
+}
+const getPath = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+
+/* ---------- Life scenarios (scenarios.json) ---------- */
+/* A scenario's beat opens: it is met, a gentle scenario keeps the puppy's reactions mild for a while, and the beat's
+   onShow effects set the scene (rain, bangs outside, a waking in the night). */
+function scenarioShown(sim, cardId, def, vars) {
+  const s = sim.s, D = sim.D, sid = D.cardScenario[cardId];
+  if (!sid) return;
+  const sc = D.scenarios[sid];
+  if (s.scen.met[sid] == null) { s.scen.met[sid] = s.t; logEvent(s, "scenario", { id: sid, started: true }); }
+  if (sc.gentle) s.scen.gentleUntil = Math.max(s.scen.gentleUntil, s.t + (sc.gentleMinutes || 0));
+  for (const e of def.onShow || []) applyEffect(sim, e, vars, def);
+}
+
+/* After a beat is answered: the next beat follows (in the practice room, every beat does), or the scenario is done. */
+function scenarioDecided(sim, cardId, vars) {
+  const s = sim.s, D = sim.D, sid = D.cardScenario[cardId];
+  if (!sid) return;
+  const chain = (s.scen.practice ? D.practiceChain : D.chain)[cardId];
+  /* A beat marked afterReturn (coming home) waits until you are back from going out. */
+  if (chain) { s.events.followUps.push({ card: chain.next, at: (chain.afterReturn && s.player.away ? Math.max(s.t, s.player.away.until) : s.t) + chain.afterMinutes, vars: vars || {}, scene: true }); return; }
+  const ids = D.scenarios[sid].beatIds;
+  if (ids[ids.length - 1] === cardId && s.scen.done[sid] == null) { s.scen.done[sid] = s.t; logEvent(s, "scenario", { id: sid, done: true }); }
 }
 
 export function queueCard(sim, card, vars, health) {
@@ -125,6 +165,7 @@ export function decide(sim, optionId, { expired = false } = {}) {
   logEvent(s, "decided", { card: p.card, option: opt.id, grade: opt.grade, expired });
   if (isPhone) { s.vetCalls.push({ t: s.t, needed: true, card: p.card, auto: !!sim.autoDeciding }); s.stats.vetCalls++; s.day.vetCalls++; }
   for (const e of opt.effects || []) applyEffect(sim, e, p.vars, def);
+  scenarioDecided(sim, p.card, p.vars);
   sim.emit("decided", { card: p.card, option: opt.id });
   return { ok: true, why: opt.why, lesson: opt.lesson, line: opt.why };
 }
@@ -132,17 +173,45 @@ export function decide(sim, optionId, { expired = false } = {}) {
 function expireCard(sim) {
   const s = sim.s, def = sim.D.cards[s.events.pending.card];
   const opts = def.card.options;
-  const fallback = opts.find((o) => /wait|nothing/.test(o.id)) || opts.slice().sort((a, b) => GRADE_ORDER[b.grade] - GRADE_ORDER[a.grade])[0];
+  const fallback = opts.find((o) => o.onExpire) || opts.find((o) => /wait|nothing/.test(o.id)) || opts.slice().sort((a, b) => GRADE_ORDER[b.grade] - GRADE_ORDER[a.grade])[0];
   decide(sim, fallback.id, { expired: true });
 }
 
 /* ---------- Effects ---------- */
-function setPath(obj, path, value, add) {
+function setPath(obj, path, value, add, min, max) {
   const parts = path.split(".");
   let o = obj;
   for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]] || (o[parts[i]] = {});
   const k = parts[parts.length - 1];
-  o[k] = add ? (o[k] || 0) + value : value;
+  let v = add ? (o[k] || 0) + value : value;
+  if (min != null && v < min) v = min;
+  if (max != null && v > max) v = max;
+  o[k] = v;
+}
+
+/* Something a scenario leaves behind for later (scenarios.json "carry"): a value from 0 to 1, raised by poor handling and
+   lowered by good handling. scaleBy scales it by a trait (a sensitive puppy is affected more). Its "state" entries move
+   the model's own values with it (a habit, the crate's association, separation sensitivity); its categories make later
+   meetings with those things more worrying (learning.js exposurePeak); carryChance raises a condition's chance. */
+function carryForward(sim, e) {
+  const s = sim.s, D = sim.D, R = D.scenarioRules, id = e.carry, cd = D.carry[id];
+  if (!cd) throw new Error("Unknown carry " + id);
+  let v = e.value;
+  if (e.scaleBy) v *= R.scaleBase + (s.profile[e.scaleBy] || 0) * R.scaleTraitMul;
+  const before = s.carry[id] || 0, after = Math.max(0, Math.min(1, before + v)), d = after - before;
+  s.carry[id] = after;
+  for (const st of cd.state || []) setPath(s, st.path, d * st.perUnit, true, st.min == null ? 0 : st.min, st.max == null ? 1 : st.max);
+  if (d) logEvent(s, "carry", { id, from: Math.round(before * 1000) / 1000, to: Math.round(after * 1000) / 1000 });
+}
+
+/* The model's own night waking, started by a scenario's beat (the crate at night). */
+function nightWaking(sim, reason) {
+  const s = sim.s;
+  if (!s.night || s.nightAwake) return;
+  s.nightAwake = { since: s.t, reason };
+  s.nightSleep.wakings++;
+  s.stats.nightWakings++; s.day.nightWakings++;
+  startBehaviour(sim, "cry");
 }
 
 export function applyEffect(sim, e, vars, def) {
@@ -152,13 +221,33 @@ export function applyEffect(sim, e, vars, def) {
     case "playerTime": s.playerMinutes += e.minutes; break;
     case "set": setPath(s, e.path, e.value, false); break;
     case "add":
-      if (e.path.startsWith("needs.")) addNeed(s, e.path.slice(6), e.value); else setPath(s, e.path, e.value, true);
+      if (e.path.startsWith("needs.")) addNeed(s, e.path.slice(6), e.value); else setPath(s, e.path, e.value, true, e.min, e.max);
       break;
+    case "carry": carryForward(sim, e); break;
+    /* A habit learned from the scenario: a gain goes through the learning rules (state factors, diminishing near 1). */
+    case "habit": {
+      const h = s.habits[e.key] || 0;
+      if (e.value > 0) credit(s, e.key, e.value * learningFactor(s, D)); else s.habits[e.key] = Math.max(0, h + e.value);
+      break;
+    }
+    /* Effects that depend on what the puppy has learned so far: { path, atLeast, then: [...], else: [...] }. */
+    case "if": for (const x of (getPath(s, e.path) || 0) >= e.atLeast ? e.then || [] : e.else || []) applyEffect(sim, x, vars, def); break;
+    case "until": setPath(s, e.path, s.t + e.minutes, false); break;
+    case "weather": s.world.weather = { kind: e.kind, warm: false, bad: e.kind !== "dry" }; break;
+    case "noise": s.world.noise = { id: e.noise, until: s.t + e.minutes }; break;
+    case "nightWaking": nightWaking(sim, e.reason || "company"); break;
     case "flag": s.flags[e.flag] = e.value; break;
-    case "action": sim.act(Object.assign({ fromCard: true }, e.action)); break;
+    case "action": {
+      const a = Object.assign({ fromCard: true }, e.action);
+      /* A length read from the state, such as "as long as it has coped with alone" (minutesFrom: "alone.T"). */
+      if (e.minutesFrom) a.minutes = Math.max(1, Math.floor(getPath(s, e.minutesFrom) || 0));
+      sim.act(a);
+      break;
+    }
     case "condition": {
       let chance = e.chance;
       if (e.chanceKey && def && def.chances) chance = def.chances[e.chanceKey];
+      if (e.carryChance) chance += (s.carry[e.carryChance.carry] || 0) * e.carryChance.mul;
       if (draw(s.seed, STREAMS.outcomes, s.t, hashId(e.condition)) < chance) {
         if (e.condition === "tummyUpset") s.events.followUps.push({ card: null, at: s.t + D.T.tummyUpsetDelayMinutes, start: "tummyUpset" });
         else startCondition(sim, e.condition, vars || {});

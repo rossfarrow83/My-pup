@@ -121,7 +121,7 @@ export function computeContext(sim) {
   c.matHere = w.mat.down && w.mat.room === s.room ? 1 : 0;
   c.matReachable = w.mat.down && reach.includes(w.mat.room) ? 1 : 0;
   c.quietRoom = D.rooms[s.room] && D.rooms[s.room].quiet && !s.visitor && !w.noise ? 1 : 0;
-  c.teething = sim.rt.age.teething ? 1 : 0;
+  c.teething = sim.rt.age.teething || (s.scen && s.scen.teethingUntil > s.t) ? 1 : 0;
   c.fearTrigger = sim.rt.trigger > 0 ? 1 : 0;
   c.retreatAvailable = reach.length > 1 || s.room === "kitchen" ? 1 : 0;
   c.noRetreat = 1 - c.retreatAvailable;

@@ -97,6 +97,9 @@ export function createState(D, opts = {}) {
     world: null,
     health: { vaccines: [], wormed: false, fleaPlan: false, vetRegistered: false, insured: false, conditions: [] },
     flags: {},
+    /* Life scenarios (scenarios.json): which were met and finished, the practice room's scenario, and what each left
+       behind for later (carry: id -> 0 to 1, for example noiseSensitivity). */
+    scen: newScen(), carry: {},
     food: { change: null, bowl: 0, treatsToday: 0, mealsToday: 0, overfeed: 0 },
     events: { pending: null, queue: [], lastCardAt: -1e9, quietUntil: -1e9, fired: {}, followUps: [], dayPlan: null },
     decisions: [],
@@ -112,6 +115,8 @@ export function createState(D, opts = {}) {
   };
   return s;
 }
+
+export const newScen = () => ({ met: {}, done: {}, practice: null, gentleUntil: -1, teethingUntil: -1 });
 
 export function newStats() {
   return { minutes: 0, awakeMinutes: 0, sleepMinutes: 0, welfareOk: 0, welfareOkAwake: 0, stressSum: 0, accidents: 0, hiddenAccidents: 0, accidentsIndoorsSeen: 0, weesOutside: 0, poosOutside: 0, trips: 0, tripsNoWee: 0, tripsInWindow: 0, meals: 0, naps: 0, aloneSessions: 0, maxAloneMinutes: 0, nightWakings: 0, mouthMinutes: 0, overtiredMinutes: 0, mouthOvertired: 0, restedMinutes: 0, mouthRested: 0, chewedItems: 0, punishments: 0, rewards: 0, lateRewards: 0, crying: 0, zoomies: 0, binRaids: 0, hazardsFound: 0, vetCalls: 0, ladderSignals: 0, nightSleepMinutes: 0, toiletSignals: 0, signalsAnswered: 0, nightCalm: 0, lat: [], maxStress: 0, maxStressAlone: 0 };
@@ -162,5 +167,6 @@ export function checkInvariants(s) {
   for (const [k, v] of Object.entries(s.prefs)) if (!(v >= 0 && v <= 1)) bad.push("pref " + k + "=" + v);
   if (!(s.alone.T > 0) || !Number.isFinite(s.alone.T)) bad.push("aloneT=" + s.alone.T);
   if (!(s.crate.assoc >= -1 && s.crate.assoc <= 1)) bad.push("crate=" + s.crate.assoc);
+  for (const [k, v] of Object.entries(s.carry || {})) if (!(v >= 0 && v <= 1)) bad.push("carry " + k + "=" + v);
   return bad;
 }

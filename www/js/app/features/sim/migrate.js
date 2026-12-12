@@ -8,5 +8,8 @@ export function migrateSimState(s) {
   if (!s || typeof s !== "object" || !s.needs) throw new Error("Not a sim save");
   if (s.v > STATE_VERSION) throw new Error("Save is from a newer version");
   s.v = STATE_VERSION;
+  /* Added with the life scenarios: older saves start with none met and nothing carried forward. */
+  if (!s.scen) s.scen = { met: {}, done: {}, practice: null, gentleUntil: -1, teethingUntil: -1 };
+  if (!s.carry) s.carry = {};
   return s;
 }

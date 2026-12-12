@@ -1,0 +1,808 @@
+{
+  "type": "sim-scenarios",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "carry": [
+    {
+      "id": "vetWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Tierarztbesuche",
+      "debrief": "Der nächste Tierarztbesuch macht ihm vielleicht mehr Sorgen. Übe zu Hause sanftes Anfassen mit kleinen Leckerli und nimm Leckerli mit in die Praxis (S67)."
+    },
+    {
+      "id": "noiseSensitivity",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "laute Geräusche",
+      "debrief": "Knallen und andere laute Geräusche machen ihm beim nächsten Mal vielleicht mehr Sorgen. Geräuschtraining in kleinster Lautstärke, über Wochen langsam gesteigert, während er entspannt ist, kann helfen (S59, S60)."
+    },
+    {
+      "id": "travelWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Autofahrten",
+      "debrief": "Autofahrten machen ihm vielleicht mehr Sorgen, und ihm wird eher übel. Geh zurück zum Sitzen im geparkten Auto mit Leckerli, dann zu sehr kurzen, langsamen Fahrten (S64, S65)."
+    },
+    {
+      "id": "handlingAversion",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Fellpflege und Pfotenanfassen",
+      "debrief": "Fellpflege und Krallenschneiden sind beim nächsten Mal vielleicht schwieriger. Geh zurück zu wenigen Sekunden mit kleinen Leckerli und hör auf, bevor er sich Sorgen macht (S67, S68)."
+    },
+    {
+      "id": "childWariness",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kinder",
+      "debrief": "Bei Kindern ist er beim nächsten Mal vielleicht vorsichtiger und weicht schneller aus oder knurrt. Halte Besuche kurz, gib Kindern eine Aufgabe und greif bei den ersten Anzeichen ein (S35)."
+    },
+    {
+      "id": "separationDistress",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Alleinbleiben",
+      "debrief": "Alleinbleiben fällt ihm eine Zeit lang vielleicht schwerer. Geh zurück zur letzten Dauer, die er ruhig geschafft hat, und steigere wieder in kleinen Schritten (S21, S22)."
+    },
+    {
+      "id": "recallLoss",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Kommen auf Rufen",
+      "debrief": "Das Kommen auf Rufen ist vielleicht schwächer. Sorg dafür, dass sein Name wieder Gutes bedeutet: einmal rufen, gut belohnen und ihn wieder spielen lassen."
+    },
+    {
+      "id": "householdChewing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Anknabbern von Haushaltsdingen",
+      "debrief": "Er geht vielleicht öfter an Haushaltsdinge. Räum weg, was er nicht kauen soll, und tausch gegen einen geeigneten Kauartikel, wenn er das Falsche erwischt (S16)."
+    },
+    {
+      "id": "crateWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "die Box und Nächte ohne dich",
+      "debrief": "Die Box und Nächte ohne dich fallen ihm vielleicht schwerer. Lass ihn nachts vorerst in deiner Nähe, mach die Box tagsüber zu einem schönen Ort und reagiere ruhig auf Weinen (S26, S62)."
+    },
+    {
+      "id": "restless",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "langweilige, unruhige Tage drinnen",
+      "debrief": "Am nächsten Tag drinnen kaut und schnappt er vielleicht mehr. Kurze Schnüffelspiele und Training, dann ein Nickerchen, helfen (S17, S18)."
+    }
+  ],
+  "items": [
+    {
+      "id": "firstVetVisit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Erster Tierarztbesuch",
+      "body": "Ruhig hinkommen und ihm helfen, die Untersuchung gut zu überstehen.",
+      "text": "Trag ihn hinein, setz dich weg von anderen Hunden, nimm kleine Leckerli mit und bitte die Praxis, langsam und mit Pausen vorzugehen. Übe vorher zu Hause sanftes Anfassen.",
+      "debrief": "Beim ersten Mal festgehalten zu werden, kann spätere Tierarztbesuche schwieriger machen.",
+      "beats": [
+        {
+          "id": "firstVet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "vetExam",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Im Behandlungsraum",
+            "body": "Die Tierärztin will in Ohren und Maul schauen und das Herz abhören. Der Welpe zappelt auf dem Tisch.",
+            "options": [
+              {
+                "id": "slowly",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Bleib nah dran, gib kleine Leckerli und bitte darum, langsam und mit kurzen Pausen vorzugehen",
+                "why": "Kurze Berührungen mit Leckerli, und eine Pause, wenn er sich sorgt, machen das Anfassen beim nächsten Mal leichter (S67, S68). Die meisten Praxen gehen gern langsam vor."
+              },
+              {
+                "id": "quick",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Lass die Praxis einfach machen und gib dabei Leckerli",
+                "why": "Leckerli helfen, aber langsam und mit Pausen hilft mehr, wenn er zappelt (S67)."
+              },
+              {
+                "id": "holdDown",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Halt ihn fest, damit es schnell geht",
+                "why": "Weitermachen, wenn ein Welpe sich sorgt, macht das Anfassen beim nächsten Mal schwerer (S68). Bitte lieber um Pausen."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Feuerwerk und laute Geräusche",
+      "body": "Ein Abend mit Knallen draußen, und wie du ihm hilfst, sich sicher zu fühlen.",
+      "text": "Bereite alles vor, bevor es knallt: Vorhänge zu, Hintergrundgeräusche, eine gemütliche Höhle, und du bist zu Hause. Bleib ruhig, lass ihn selbst wählen, wo er sein will, und verbinde jeden Knall mit etwas Gutem.",
+      "debrief": "Wenn er sich dem Knallen stellen muss oder für seine Sorge geschimpft wird, können laute Geräusche später schwieriger werden.",
+      "beats": [
+        {
+          "id": "fireworksPrep",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Heute Abend Feuerwerk",
+            "body": "Bei Nachbarn gibt es heute Abend eine Feier mit Feuerwerk. Es geht bald los.",
+            "options": [
+              {
+                "id": "den",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Vorhänge zu, Radio an, eine gemütliche Höhle mit Kauartikel einrichten und mit ihm zu Hause bleiben",
+                "why": "Eine sichere Höhle, geschlossene Vorhänge und Hintergrundgeräusche helfen, und an den großen Abenden zu Hause zu bleiben auch (S59, S60)."
+              },
+              {
+                "id": "watch",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Mit ihm rausgehen und zuschauen, damit er sich daran gewöhnt",
+                "why": "Nimm einen Welpen nie mit zum Feuerwerk. Geräuschtraining beginnt in kleinster Lautstärke, nie mit dem echten Knall aus der Nähe (S59, S60)."
+              },
+              {
+                "id": "normal",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Einfach weitermachen wie immer; es wird schon gut gehen",
+                "why": "Wenn du vor dem ersten Knall alles vorbereitest, wird der Abend viel leichter (S59, S60)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "fireworksBangs",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Knallen draußen",
+            "body": "Das Feuerwerk hat angefangen. Der Welpe hat aufgehört zu spielen und schaut mit angelegten Ohren zum Fenster.",
+            "options": [
+              {
+                "id": "calm",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Bleib ruhig in der Nähe, lass ihn in die Höhle gehen, wenn er will, und leg nach jedem Knall ein Leckerli neben ihn",
+                "why": "Wenn er sich einen sicheren Platz aussuchen darf und das Knallen mit etwas Gutem verbunden wird, kommt er besser zurecht (S59, S60). Ruhiges Trösten ist hier in Ordnung."
+              },
+              {
+                "id": "phone",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Die Tierarztpraxis anrufen und fragen, wie du ihm durch den Abend hilfst",
+                "why": "Immer in Ordnung. Die Praxis kann dich beraten und mehr helfen, wenn ein Hund große Angst vor Geräuschen hat (S60)."
+              },
+              {
+                "id": "window",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn zum Fenster tragen, um ihm zu zeigen, dass nichts passiert",
+                "why": "Einen besorgten Welpen nah an das heranzuhalten, was ihm Sorgen macht, macht Angst wahrscheinlicher, nicht weniger (S13, S60)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihm sagen, er soll sich nicht so anstellen",
+                "why": "Einen besorgten Welpen auszuschimpfen, macht mehr Stress und nimmt nie die Angst (S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "carTravel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Autofahren",
+      "body": "Sich ans Auto gewöhnen, bevor es richtig losgeht.",
+      "text": "Fang im geparkten Auto mit Leckerli an, dann eine langsame Fahrt von fünf Minuten, immer gesichert, und steigere langsam. Wenn ihm übel wird, mach ruhig sauber und halte die nächsten Fahrten kurz.",
+      "debrief": "Eine lange oder holprige erste Fahrt kann ihn im Auto ängstlich machen, und ihm wird beim nächsten Mal eher übel.",
+      "beats": [
+        {
+          "id": "carPractice",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Ans Auto gewöhnen",
+            "body": "Heute Nachmittag musst du quer durch die Stadt fahren. Seit dem Tag seiner Ankunft war er nicht mehr im Auto.",
+            "options": [
+              {
+                "id": "parked",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ein paar Minuten mit Leckerli im geparkten Auto sitzen, Motor aus, dann langsam fünf Minuten fahren, mit ihm in seiner Box",
+                "why": "Fang mit kurzen, langsamen, sanften Fahrten von höchstens fünf Minuten an und steigere dann (S64, S65). Hunde sollten im Auto gesichert sein (S66)."
+              },
+              {
+                "id": "loose",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn lose auf den Rücksitz setzen und schnell eine Runde durch die Stadt drehen",
+                "why": "Eine erste Fahrt sollte kurz und langsam sein, und Hunde sollten im Auto gesichert sein (S64, S66)."
+              },
+              {
+                "id": "skip",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Das sparen wir uns; die Fahrt heute Nachmittag reicht",
+                "why": "Ein bisschen Übung vorher macht die echte Fahrt viel leichter (S64)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "carJourney",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "groomingHandling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Fellpflege und Anfassen",
+      "body": "Krallen, Bürsten und ein Welpe, der zappelt.",
+      "text": "Immer nur ein paar Sekunden mit kleinen Leckerli, eine Kralle, wenn er entspannt ist, und aufhören, sobald er ausweicht, schnappt oder besorgt wirkt. Über Tage steigern.",
+      "debrief": "Wer trotz seiner Sorge weitermacht, kann Fellpflege, Krallenschneiden und Untersuchungen später schwerer machen.",
+      "beats": [
+        {
+          "id": "groomingStart",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Krallen und Bürsten",
+            "body": "Seine Krallen werden lang und sein Fell braucht eine Bürste. Seine Pfoten wurden noch nie lange gehalten.",
+            "options": [
+              {
+                "id": "short",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Immer nur ein paar Sekunden: Pfote berühren, Leckerli, loslassen. Eine Kralle schneiden, wenn er entspannt ist, und ein bisschen bürsten",
+                "why": "Fang da an, wo es ihm angenehm ist, verbinde Berührung mit kleinen Leckerli und steigere langsam (S67, S68)."
+              },
+              {
+                "id": "allNails",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn festhalten und alle Krallen auf einmal schneiden",
+                "why": "Hör auf, wenn er ausweicht, schnappt oder besorgt wirkt; weitermachen macht das Anfassen schwerer (S68)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "groomingWriggle",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Zappeln",
+            "body": "Während du seinen Bauch bürstest, fängt er an, nach der Bürste zu schnappen und sich wegzuziehen.",
+            "options": [
+              {
+                "id": "stopTreat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Aufhören, ihn loslassen und an einem anderen Tag mit kürzeren Einheiten weitermachen",
+                "why": "Schnappen und Wegziehen heißt: Es reicht. Rechtzeitig aufzuhören hält die nächste Einheit leicht (S68, S35)."
+              },
+              {
+                "id": "finish",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Festhalten und fertig machen; er muss das lernen",
+                "why": "Weitermachen, wenn ein Welpe Sorge zeigt, senkt seine Toleranz und macht Stress (S68)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn fürs Schnappen ausschimpfen",
+                "why": "Schnappen ist hier ein Signal, keine Frechheit. Schimpfen macht Angst und bringt ihm bei, die Warnung nächstes Mal auszulassen (S35, S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitorsChildren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Besuch und Kinder",
+      "body": "Ein lebhaftes Kind kommt zu Besuch, und die ersten Anzeichen von Sorge beim Welpen.",
+      "text": "Sprich vorher mit dem Besuch, gib Kindern eine Aufgabe, halte das Körbchen des Welpen tabu und seinen Rückzugsweg frei, und greif beim ersten Gähnen, Lecken oder Wegdrehen ein. Lass sie nie allein zusammen.",
+      "debrief": "Übersehene Warnsignale können ihn bei Kindern vorsichtiger machen, und er überspringt schneller die Vorstufen bis zum Knurren.",
+      "beats": [
+        {
+          "id": "visitorsAndChild",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "childBed",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Ins Körbchen",
+            "body": "Das Kind folgt dem Welpen in sein Körbchen, um ihn zu streicheln. Der Welpe dreht den Kopf weg und leckt sich die Lippen.",
+            "options": [
+              {
+                "id": "stepIn",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ruhig eingreifen: das Kind wegrufen und ihm eine Aufgabe geben, zum Beispiel ein paar Leckerli weit weg vom Körbchen auf den Boden streuen",
+                "why": "Wegdrehen und Lippenlecken sind frühe Anzeichen von Sorge. Greif früh ein und lass ihn in seinem Körbchen ausruhen (S35)."
+              },
+              {
+                "id": "letThem",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Sie weitermachen lassen; er wird ja nur gestreichelt",
+                "why": "Ein Welpe, dessen frühe Signale übersehen werden, lässt sie nächstes Mal vielleicht aus und knurrt gleich (S35)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Den Welpen ausschimpfen, weil er so muffelig ist",
+                "why": "Bestraf nie Warnsignale: Das bringt einem Hund bei, sie zu verstecken, nicht, sich besser zu fühlen (S35, S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "leftAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Alleinbleiben",
+      "body": "Eine Besorgung, die eine Stunde dauert, und ein Welpe, der gerade erst angefangen hat zu üben.",
+      "text": "Lass ihn nur so lange allein, wie er es ruhig geschafft hat, mit Kauartikel und leisem Abschied, oder bitte jemanden, bei ihm zu bleiben. Komm leise zurück und begrüß ihn, wenn er ruhig ist.",
+      "debrief": "Eine lange Abwesenheit, bevor er so weit ist, oder großer Trubel oder Schimpfen, wenn du zurückkommst, können das Alleinbleiben eine Zeit lang schwerer machen.",
+      "beats": [
+        {
+          "id": "aloneErrand",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Kurz weg",
+            "body": "Du musst ein Paket abholen, das dauert etwa eine Stunde. Bisher hat er etwa {minutes} Minuten allein ruhig geschafft.",
+            "options": [
+              {
+                "id": "short",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Nur so lange weggehen, wie er es geschafft hat, nach dem Pipi-Gang, mit Kauartikel und leisem Abschied; das Paket später holen",
+                "why": "Steigere von wenigen Minuten aus, komm zurück, solange er noch entspannt ist, und geh einen Schritt zurück, wenn er sich sorgt (S21, S22)."
+              },
+              {
+                "id": "sitter",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Eine Nachbarin, die er kennt, bitten, bei ihm zu bleiben, während du weg bist",
+                "why": "In Ordnung, solange du das Alleinbleiben aufbaust: Er bleibt nicht länger allein, als er schafft (S21, S25)."
+              },
+              {
+                "id": "hour",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn die Stunde mit einem Kauartikel allein lassen; er muss es lernen",
+                "why": "Weit über das hinauszugehen, was er schafft, macht das Alleinbleiben schwerer, nicht leichter (S21). Steigere in kleinen Schritten."
+              }
+            ]
+          }
+        },
+        {
+          "id": "aloneBack",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Nach Hause kommen",
+            "body": "Du kommst zurück. Der Welpe rennt zur Tür, springt hoch und fiept.",
+            "options": [
+              {
+                "id": "calm",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Leise hallo sagen, warten, bis alle vier Pfoten am Boden sind, ihn dann ruhig begrüßen und zum Pipimachen rausbringen",
+                "why": "Unaufgeregtes Kommen und Gehen macht Abschied und Rückkehr zu etwas Alltäglichem (S21, S24)."
+              },
+              {
+                "id": "fuss",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn zur Entschuldigung ganz doll begrüßen",
+                "why": "Großer Trubel beim Gehen oder Zurückkommen macht diese Momente aufregender und schwerer für den Welpen (S21)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn fürs Weinen und die Unordnung ausschimpfen",
+                "why": "Schimpfen hinterher bringt ihm nichts übers Alleinbleiben bei, und harte Reaktionen hängen mit mehr Trennungsproblemen zusammen (S27)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "parkRecall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Rückruf im Park",
+      "body": "Ihn an der Schleppleine zurückrufen, und Zeit, nach Hause zu gehen.",
+      "text": "Nimm eine Schleppleine an einem ruhigen Ort, ruf seinen Namen einmal mit fröhlicher Stimme, mach das Zurückkommen jedes Mal lohnend und lass ihn dann wieder Spaß haben. Ruf ihn nie, um zu schimpfen.",
+      "debrief": "Immer wieder rufen, hinterherrennen oder Schimpfen, wenn er ankommt, bringt ihm bei, dass sein Name Ärger bedeutet.",
+      "beats": [
+        {
+          "id": "recallCall",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Rückruf im Park",
+            "body": "Du bist in einer ruhigen Ecke des Parks, der Welpe ist an der Schleppleine. Er schnüffelt ein paar Meter entfernt fröhlich herum.",
+            "options": [
+              {
+                "id": "nameTreat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Einmal fröhlich seinen Namen rufen, ein paar Schritte zurückgehen und ihm ein richtig gutes Leckerli geben, wenn er bei dir ist; dann darf er weiterschnüffeln",
+                "why": "Belohne das Zurückkommen mit etwas, das er liebt, und lass ihn wieder los, damit Zurückkommen nie den Spaß beendet. Training mit Belohnung wirkt am besten (S54)."
+              },
+              {
+                "id": "repeat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "„Komm, komm, KOMM!“ rufen, bis er hochschaut",
+                "why": "Ein Signal, das immer wieder ungehört bleibt, verliert seine Bedeutung. Ruf einmal und mach es ihm leicht, richtig zu reagieren."
+              },
+              {
+                "id": "chase",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihm hinterherlaufen, um ihn zurückzuholen",
+                "why": "Wer einem Welpen hinterherläuft, macht aus dem Rückruf ein Fangspiel. Geh lieber von ihm weg, damit er dir folgt."
+              }
+            ]
+          }
+        },
+        {
+          "id": "recallHome",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Zeit, nach Hause zu gehen",
+            "body": "Es ist Zeit zu gehen. Der Welpe spielt am anderen Ende der Leine mit einem Stock.",
+            "options": [
+              {
+                "id": "callPlay",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Einmal rufen, Leckerli, Leine dran, noch eine Minute spielen, dann nach Hause",
+                "why": "Wenn die Leine nur drankommt, wenn der Spaß vorbei ist, bedeutet Zurückkommen bald „Ende“. Mach es abwechslungsreich."
+              },
+              {
+                "id": "reel",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn an der Leine einholen und gehen",
+                "why": "Zur Sicherheit ab und zu in Ordnung, aber so verpasst du eine Chance, das Zurückkommen zu belohnen."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn rufen und schimpfen, weil es so lange gedauert hat",
+                "why": "Wenn auf das Zurückkommen Schimpfen folgt, lernt er, nicht zu kommen. Mach das Ankommen immer schön (S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teething",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Zahnwechsel",
+      "body": "Wundes Zahnfleisch, alles wird angeknabbert, und ein winziger Zahn auf dem Teppich.",
+      "text": "Räum weg, was er nicht kauen soll, biete viele geeignete Kauartikel an, tausch, wenn er das Falsche erwischt, und sorg dafür, dass er sich ausruht. Ein Milchzahn auf dem Boden ist normal.",
+      "debrief": "Wenn Dinge herumliegen oder er fürs Kauen geschimpft wird, kann daraus die Gewohnheit werden, Haushaltsdinge anzuknabbern.",
+      "beats": [
+        {
+          "id": "teethingStart",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Wundes Zahnfleisch",
+            "body": "Heute knabbert er alles an: das Tischbein, deinen Ärmel, den Teppich. Der Zahnwechsel beginnt meist mit etwa drei Monaten.",
+            "options": [
+              {
+                "id": "chews",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Wegräumen, was er nicht kauen soll, ein paar geeignete Kauartikel anbieten, tauschen, wenn er das Falsche erwischt, und ihn schlafen lassen",
+                "why": "Kauen ist im Zahnwechsel ein Bedürfnis, und der dauert bis etwa 6 bis 7 Monate. Gib ihm das Richtige zum Kauen und genug Ruhe (S16, S17)."
+              },
+              {
+                "id": "leave",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Alles liegen lassen; das wächst sich aus",
+                "why": "Was er jetzt zu kauen übt, sucht er sich auch später. Räum Dinge außer Reichweite (S16)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn jedes Mal ausschimpfen, wenn er das Falsche kaut",
+                "why": "Kauen ist im Zahnwechsel ein Bedürfnis, und Schimpfen nimmt kein Bedürfnis weg. Tausch lieber gegen einen Kauartikel (S16, S54)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "teethingWeek",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "crateNight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Die Box in der Nacht",
+      "body": "Wo die Box steht, und Weinen mitten in der Nacht.",
+      "text": "Lass die Box anfangs neben deinem Bett stehen und stell sie nach und nach um. Wenn er nachts weint, reagiere: ein ruhiger, langweiliger Gang nach draußen, kurz trösten und zurück ins Bett.",
+      "debrief": "Ihn allein wegzusperren, ihn weinen zu lassen oder zu schimpfen, kann die Box und die Nächte schwerer machen.",
+      "beats": [
+        {
+          "id": "crateBedtime",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Schlafenszeit in der Box",
+            "body": "Tagsüber mag er seine Box inzwischen. Wo steht die Box heute Nacht?",
+            "options": [
+              {
+                "id": "beside",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Neben deinem Bett, mit weicher Decke und etwas, das nach Zuhause riecht, die Tür offen",
+                "why": "Lass den Welpen anfangs in deinem Schlafzimmer schlafen und stell das Bett dann nach und nach um (S61, S63). Sperr einen Welpen nachts nicht allein in eine Box (S26)."
+              },
+              {
+                "id": "kitchenShut",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn in der Küche in die Box sperren und schlafen gehen; er muss das lernen",
+                "why": "Dogs Trust rät davon ab, einen Welpen nachts allein in eine Box zu sperren (S26). Stell das Bett nach und nach um, alle paar Nächte einen Schritt (S63)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "crateCry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Weinen in der Nacht",
+            "body": "Es ist mitten in der Nacht, und der Welpe ist wach und weint in seiner Box.",
+            "options": [
+              {
+                "id": "tripComfort",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ruhig und leise zum Pipimachen raus, dann zurück ins Bett mit einem kurzen, sanften Wort",
+                "why": "Kummer in der Nacht heißt, dass er dich braucht: Pipi-Gang anbieten, kurz trösten und alles langweilig halten (S4, S62)."
+              },
+              {
+                "id": "ignore",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn sich ausweinen lassen",
+                "why": "Lass einen jungen Welpen nicht einfach weinen; vielleicht muss er mal, und er muss wissen, dass du da bist (S62)."
+              },
+              {
+                "id": "play",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Aufstehen und mit ihm spielen, bis er müde ist",
+                "why": "Spielen in der Nacht bringt ihm bei, dass Aufwachen Spaß macht. Halte nächtliche Gänge ruhig und langweilig (S4)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihm sagen, er soll still sein",
+                "why": "Ein weinender Welpe braucht Trost, kein Schimpfen. Strafe macht Stress und Angst (S54, S62)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rainyDay",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Langeweile an Regentagen",
+      "body": "Ein nasser Tag drinnen: Pipi-Gänge im Regen und ein unruhiger Welpe.",
+      "text": "Geh bei jedem Pipi-Gang mit raus, mit Schirm zu einer geschützten Stelle. Drinnen beschäftigen kurze Schnüffelspiele und ein bisschen Training seinen Kopf, dann hilf ihm, zu schlafen.",
+      "debrief": "Wilde Spiele, um ihn müde zu machen, oder den ganzen Tag Langeweile können Kau- und Schnappgewohnheiten aufbauen.",
+      "beats": [
+        {
+          "id": "rainyMorning",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Ein nasser Tag",
+            "body": "Es schüttet, und laut Vorhersage hört es den ganzen Tag nicht auf.",
+            "options": [
+              {
+                "id": "together",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Bei jedem Pipi-Gang mit rausgehen, mit Schirm zu einer geschützten Stelle, und kurze Denkspiele für drinnen planen",
+                "why": "Viele Hunde mögen keinen Regen. Wenn du mit rausgehst, zu einer geschützten Stelle, klappt es besser (S6)."
+              },
+              {
+                "id": "doorOpen",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Die Hintertür offen lassen, damit er rausgehen kann, wenn er muss",
+                "why": "Allein im Regen kommt ein Welpe oft wieder rein, ohne gemacht zu haben. Geh mit raus (S6)."
+              },
+              {
+                "id": "pads",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Für heute Welpenunterlagen an die Hintertür legen",
+                "why": "Unterlagen bringen ihm bei, drinnen zu machen, und das muss er dann wieder verlernen. Geh lieber mit raus (S6)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "rainyBored",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Die Decke fällt ihm auf den Kopf",
+            "body": "Er war den ganzen Vormittag drinnen. Er ist unruhig, knabbert am Stuhlbein und springt dir auf die Füße.",
+            "options": [
+              {
+                "id": "brainGames",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Einen Teil des Mittagessens in einem Handtuch zum Erschnüffeln verstecken, zwei Minuten Sitz üben, dann ein Nickerchen machen lassen",
+                "why": "Schnüffeln und kurzes Training beschäftigen den Kopf. Müde oder gelangweilte Welpen schnappen mehr, darum hilft danach ein Nickerchen (S17, S18)."
+              },
+              {
+                "id": "rough",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ein langes, wildes Fang- und Zerrspiel, um ihn müde zu machen",
+                "why": "Wilde Spiele machen einen Welpen aufgedrehter, nicht ruhiger, und ein übermüdeter Welpe schnappt mehr (S17, S18)."
+              },
+              {
+                "id": "ignore",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ihn ignorieren und weiterarbeiten",
+                "why": "Ein gelangweilter Welpe sucht sich selbst Beschäftigung, zum Beispiel das Stuhlbein. Gib ihm etwas Besseres zu tun (S17)."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

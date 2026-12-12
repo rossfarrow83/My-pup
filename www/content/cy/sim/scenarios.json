@@ -1,0 +1,808 @@
+{
+  "type": "sim-scenarios",
+  "about": "Translation of the wording in content/en/sim/ (text fields only; numbers and rules come from the English). See features/sim/data.js.",
+  "carry": [
+    {
+      "id": "vetWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "ymweliadau â’r milfeddyg",
+      "debrief": "Efallai y bydd yr ymweliad nesaf â’r milfeddyg yn ei boeni’n fwy. Ymarferwch drin yn dyner gartref gyda danteithion bach, a ewch â danteithion i’r milfeddyg (S67)."
+    },
+    {
+      "id": "noiseSensitivity",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "synau uchel",
+      "debrief": "Efallai y bydd glec a synau uchel eraill yn ei boeni’n fwy y tro nesaf. Gall ymarfer synau ar y lefel isaf, wedi’i gynyddu’n araf dros wythnosau tra mae wedi ymlacio, helpu (S59, S60)."
+    },
+    {
+      "id": "travelWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "teithiau car",
+      "debrief": "Efallai y bydd teithiau car yn ei boeni’n fwy, ac efallai y bydd yn fwy tebygol o fod yn sâl. Ewch yn ôl i eistedd yn y car wedi’i barcio gyda danteithion, yna teithiau byr iawn, araf (S64, S65)."
+    },
+    {
+      "id": "handlingAversion",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "trin ei gôt a dal ei bawennau",
+      "debrief": "Efallai y bydd trin ei gôt a thorri ewinedd yn anoddach y tro nesaf. Ewch yn ôl i ychydig eiliadau ar y tro gyda danteithion bach, a stopiwch cyn iddo boeni (S67, S68)."
+    },
+    {
+      "id": "childWariness",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "plant",
+      "debrief": "Efallai y bydd yn fwy gwyliadwrus o blant y tro nesaf, ac yn gyflymach i symud i ffwrdd neu gwyno. Cadwch ymweliadau’n fyr, rhowch dasg i blant, a chamwch i mewn ar yr arwyddion cyntaf (S35)."
+    },
+    {
+      "id": "separationDistress",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cael ei adael ar ei ben ei hun",
+      "debrief": "Efallai y bydd cael ei adael yn anoddach am gyfnod. Ewch yn ôl i’r hyd olaf a wnaeth ymdopi ag ef yn dawel ac adeiladu eto mewn camau bach (S21, S22)."
+    },
+    {
+      "id": "recallLoss",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "dod yn ôl pan gaiff ei alw",
+      "debrief": "Efallai y bydd dod yn ôl pan gaiff ei alw yn wannach. Gwnewch i’w enw olygu pethau da eto: galwch unwaith, gwobrwywch yn dda, a gadewch iddo fynd yn ôl i chwarae."
+    },
+    {
+      "id": "householdChewing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "cnoi pethau’r tŷ",
+      "debrief": "Efallai y bydd yn mynd am bethau’r tŷ yn amlach. Cadwch bethau na ddylai eu cnoi allan o gyrraedd, a chyfnewidiwch am rywbeth addas i’w gnoi bob tro y bydd yn codi’r peth anghywir (S16)."
+    },
+    {
+      "id": "crateWorry",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "y crât a nosweithiau ar wahân i chi",
+      "debrief": "Efallai y bydd y crât a nosweithiau ar wahân i chi yn anoddach. Cadwch ef yn agos atoch chi yn y nos am y tro, gwnewch y crât yn lle braf yn ystod y dydd, ac atebwch grio’n dawel (S26, S62)."
+    },
+    {
+      "id": "restless",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "diwrnodau diflas, aflonydd dan do",
+      "debrief": "Ar y diwrnod nesaf yn sownd dan do efallai y bydd yn cnoi ac yn cegio mwy. Mae gemau ffroeni byr a hyfforddi, yna cyntun, yn helpu (S17, S18)."
+    }
+  ],
+  "items": [
+    {
+      "id": "firstVetVisit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Ymweliad cyntaf â’r milfeddyg",
+      "body": "Cyrraedd yn dawel, a’i helpu i ymdopi â chael ei archwilio.",
+      "text": "Cariwch ef i mewn, eisteddwch i ffwrdd o gŵn eraill, ewch â danteithion bach, a gofynnwch i’r milfeddyg fynd yn araf gyda seibiau. Ymarferwch drin yn dyner gartref yn gyntaf.",
+      "debrief": "Gall cael ei ddal i lawr ar gyfer yr archwiliad cyntaf wneud ymweliadau diweddarach yn anoddach.",
+      "beats": [
+        {
+          "id": "firstVet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "vetExam",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Yn yr ystafell ymgynghori",
+            "body": "Mae’r milfeddyg eisiau edrych yn ei glustiau a’i geg a gwrando ar ei galon. Mae’n gwingo ar y bwrdd.",
+            "options": [
+              {
+                "id": "slowly",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Arhoswch yn agos, rhowch ddanteithion bach, a gofynnwch i’r milfeddyg fynd yn araf gyda seibiau byr",
+                "why": "Mae cyffyrddiadau byr gyda danteithion, gan stopio pan fydd yn poeni, yn gwneud ei drin yn haws y tro nesaf (S67, S68). Mae’r rhan fwyaf o filfeddygon yn hapus i fynd yn araf."
+              },
+              {
+                "id": "quick",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gadewch i’r milfeddyg fwrw ymlaen tra rydych chi’n rhoi danteithion",
+                "why": "Mae danteithion yn helpu, ond mae mynd yn araf gyda seibiau yn helpu mwy pan fydd yn gwingo (S67)."
+              },
+              {
+                "id": "holdDown",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Daliwch ef yn gadarn er mwyn i’r milfeddyg fod yn gyflym",
+                "why": "Mae dal ati pan fydd ci bach yn poeni yn gwneud ei drin yn anoddach y tro nesaf (S68). Gofynnwch am seibiau yn lle hynny."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Tân gwyllt a synau uchel",
+      "body": "Noson o glecian y tu allan, a sut i’w helpu i deimlo’n ddiogel.",
+      "text": "Paratowch cyn i’r glecian ddechrau: llenni ar gau, sŵn yn y cefndir, ffau glyd, a chi gartref. Arhoswch yn dawel, gadewch iddo ddewis ble i fod, a chysylltwch bob glec â rhywbeth da.",
+      "debrief": "Gall cael ei orfodi i wynebu’r glecian, neu gael ei geryddu am boeni, wneud synau uchel yn anoddach yn nes ymlaen.",
+      "beats": [
+        {
+          "id": "fireworksPrep",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Tân gwyllt heno",
+            "body": "Mae cymydog yn cael parti tân gwyllt heno. Bydd yn dechrau cyn bo hir.",
+            "options": [
+              {
+                "id": "den",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Cau’r llenni, rhoi’r radio ymlaen, gwneud ffau glyd gyda rhywbeth i’w gnoi, ac aros gartref gydag ef",
+                "why": "Mae ffau ddiogel, llenni ar gau a sŵn cefndir yn helpu, ac felly hefyd aros gartref ar y nosweithiau mawr (S59, S60)."
+              },
+              {
+                "id": "watch",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Cynllunio i fynd ag ef allan i wylio, er mwyn iddo arfer â nhw",
+                "why": "Peidiwch byth â mynd â chi bach at dân gwyllt. Mae ymarfer synau’n dechrau ar y lefel isaf, byth gyda’r peth go iawn yn agos (S59, S60)."
+              },
+              {
+                "id": "normal",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Bwrw ymlaen fel arfer; bydd yn iawn mae’n debyg",
+                "why": "Mae paratoi cyn i’r glecian ddechrau yn gwneud y noson yn llawer haws (S59, S60)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "fireworksBangs",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Glecian y tu allan",
+            "body": "Mae’r tân gwyllt wedi dechrau. Mae’r ci bach wedi stopio chwarae ac mae’n edrych tua’r ffenest, a’i glustiau’n ôl.",
+            "options": [
+              {
+                "id": "calm",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Arhoswch yn dawel ac yn agos, gadewch iddo guddio yn y ffau os yw eisiau, a gollyngwch ddanteithion wrth ei ymyl ar ôl pob glec",
+                "why": "Mae gadael iddo ddewis lle diogel a chysylltu’r glecian â rhywbeth da yn ei helpu i ymdopi (S59, S60). Mae cysuro’n dawel yn iawn yma."
+              },
+              {
+                "id": "phone",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ffonio’r milfeddyg am gyngor ar ei helpu drwy’r noson",
+                "why": "Mae bob amser yn iawn. Gall eich milfeddyg roi cyngor, a helpu mwy os yw ci yn ofnus iawn o synau (S60)."
+              },
+              {
+                "id": "window",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei gario at y ffenest i ddangos nad oes dim i’w ofni",
+                "why": "Mae dal ci bach pryderus yn agos at yr hyn sy’n ei boeni yn gwneud ofn yn fwy tebygol, nid yn llai (S13, S60)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud wrtho am beidio â bod yn wirion",
+                "why": "Mae dweud y drefn wrth gi bach pryderus yn ychwanegu straen a byth yn cael gwared ar yr ofn (S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "carTravel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Teithio mewn car",
+      "body": "Dod i arfer â’r car cyn taith go iawn.",
+      "text": "Dechreuwch yn y car wedi’i barcio gyda danteithion, yna taith araf o bum munud, wedi’i ddiogelu bob amser, ac adeiladu. Glanhewch yn dawel os yw’n sâl, a chadwch y teithiau nesaf yn fyr.",
+      "debrief": "Gall taith gyntaf hir neu anwastad ei wneud yn bryderus yn y car, ac yn fwy tebygol o fod yn sâl y tro nesaf.",
+      "beats": [
+        {
+          "id": "carPractice",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Dod i arfer â’r car",
+            "body": "Bydd angen i chi yrru ar draws y dref y prynhawn yma. Dydy e ddim wedi bod yn y car ers y diwrnod y daeth adref.",
+            "options": [
+              {
+                "id": "parked",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Eistedd gydag ef yn y car wedi’i barcio am ychydig funudau gyda danteithion, injan i ffwrdd, yna taith araf o bum munud gydag ef yn ei grât",
+                "why": "Dechreuwch gyda theithiau byr, araf a thyner o ddim mwy na phum munud, ac adeiladu (S64, S65). Dylai cŵn gael eu diogelu mewn ceir (S66)."
+              },
+              {
+                "id": "loose",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei roi’n rhydd ar y sedd gefn am dro cyflym o gwmpas y dref i weld sut mae’n mynd",
+                "why": "Dylai’r daith gyntaf fod yn fyr ac yn araf, a dylai cŵn gael eu diogelu mewn ceir (S64, S66)."
+              },
+              {
+                "id": "skip",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei hepgor; bydd y daith y prynhawn yma’n ddigon",
+                "why": "Mae ychydig o ymarfer yn gyntaf yn gwneud y daith go iawn yn llawer haws (S64)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "carJourney",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "groomingHandling",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Trin y gôt a thrafod",
+      "body": "Ewinedd, brwsio, a chi bach sy’n gwingo.",
+      "text": "Ychydig eiliadau ar y tro gyda danteithion bach, un ewin os yw wedi ymlacio, a stopio cyn gynted ag y bydd yn symud i ffwrdd, yn cegio neu’n edrych yn bryderus. Adeiladu dros ddyddiau.",
+      "debrief": "Gall dal ati drwy ei bryder wneud trin y gôt, torri ewinedd ac archwiliadau milfeddyg yn anoddach yn nes ymlaen.",
+      "beats": [
+        {
+          "id": "groomingStart",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Ewinedd a brwsio",
+            "body": "Mae ei ewinedd yn mynd yn hir ac mae angen brwsio ei gôt. Dydy ei bawennau erioed wedi cael eu dal am hir.",
+            "options": [
+              {
+                "id": "short",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ychydig eiliadau ar y tro: cyffwrdd pawen, danteithion, gollwng. Torri un ewin os yw wedi ymlacio, a brwsio ychydig",
+                "why": "Dechreuwch lle mae’n gyfforddus, cysylltwch gyffwrdd â danteithion bach ac adeiladu’n araf (S67, S68)."
+              },
+              {
+                "id": "allNails",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei ddal yn llonydd a thorri’r ewinedd i gyd ar unwaith",
+                "why": "Stopiwch os yw’n symud i ffwrdd, yn cegio neu’n edrych yn bryderus; mae dal ati yn gwneud ei drin yn anoddach (S68)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "groomingWriggle",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Gwingo",
+            "body": "Tra rydych chi’n brwsio ei fol, mae’n dechrau cegio’r brwsh a thynnu i ffwrdd.",
+            "options": [
+              {
+                "id": "stopTreat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Stopio, ei ollwng, a rhoi cynnig arall arni ddiwrnod arall gyda sesiynau byrrach",
+                "why": "Mae cegio a thynnu i ffwrdd yn golygu ei fod wedi cael digon. Mae stopio mewn pryd yn cadw’r sesiwn nesaf yn hawdd (S68, S35)."
+              },
+              {
+                "id": "finish",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dal ymlaen a gorffen; mae angen iddo ddysgu",
+                "why": "Mae dal ati pan fydd ci bach yn dangos pryder yn gostwng ei oddefgarwch ac yn ychwanegu straen (S68)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud y drefn wrtho am gegio",
+                "why": "Arwydd yw cegio yma, nid drygioni. Mae dweud y drefn yn ychwanegu ofn ac yn ei ddysgu i hepgor y rhybudd y tro nesaf (S35, S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitorsChildren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Ymwelwyr a phlant",
+      "body": "Plentyn bywiog yn ymweld, ac arwyddion cynnar pryder y ci bach.",
+      "text": "Rhowch gyfarwyddyd i ymwelwyr cyn iddyn nhw gyrraedd, rhowch dasg i blant, cadwch wely’r ci bach yn ardal waharddedig a’i ffordd allan ar agor, a chamwch i mewn ar y dylyfu gên, llyfu gwefusau neu droi i ffwrdd cyntaf. Peidiwch byth â’u gadael ar eu pen eu hunain gyda’i gilydd.",
+      "debrief": "Gall arwyddion rhybudd sy’n cael eu hanwybyddu ei wneud yn fwy gwyliadwrus o blant, ac yn gyflymach i neidio’n syth at gwyno.",
+      "beats": [
+        {
+          "id": "visitorsAndChild",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "childBed",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "I mewn i’w wely",
+            "body": "Mae’r plentyn yn dilyn y ci bach i mewn i’w wely i’w fwytho. Mae’r ci bach yn troi ei ben i ffwrdd ac yn llyfu ei wefusau.",
+            "options": [
+              {
+                "id": "stepIn",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Camu i mewn yn dawel: galw’r plentyn draw a rhoi tasg iddo, fel taenu ychydig o ddanteithion ar y llawr i ffwrdd o’r gwely",
+                "why": "Mae troi i ffwrdd a llyfu gwefusau yn arwyddion cynnar o bryder. Camwch i mewn yn gynnar a gadewch iddo orffwys yn ei wely (S35)."
+              },
+              {
+                "id": "letThem",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gadael iddyn nhw fwrw ymlaen; dim ond cael ei fwytho mae e",
+                "why": "Efallai y bydd ci bach y mae ei arwyddion cynnar yn cael eu hanwybyddu yn eu hepgor y tro nesaf ac yn mynd yn syth at chwyrnu (S35)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud y drefn wrth y ci bach am fod yn bigog",
+                "why": "Peidiwch byth â chosbi arwyddion rhybudd: mae’n dysgu ci i’w cuddio, nid i deimlo’n well (S35, S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "leftAlone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Cael ei adael ar ei ben ei hun",
+      "body": "Neges sy’n cymryd awr, a chi bach sydd newydd ddechrau ymarfer.",
+      "text": "Dim ond ei adael am gyhyd ag y mae wedi ymdopi ag ef yn dawel, gyda rhywbeth i’w gnoi a ffarwél dawel, neu ofyn i rywun eistedd gydag ef. Dewch yn ôl i mewn yn dawel a’i gyfarch unwaith y bydd yn dawel.",
+      "debrief": "Gall absenoldeb hir cyn ei fod yn barod, neu ffws mawr neu ddweud y drefn pan ddewch yn ôl, wneud bod ar ei ben ei hun yn anoddach am gyfnod.",
+      "beats": [
+        {
+          "id": "aloneErrand",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Picio allan",
+            "body": "Mae angen i chi gasglu parsel, sy’n cymryd tua awr. Hyd yma mae wedi ymdopi’n dawel â thua {minutes} munud ar ei ben ei hun.",
+            "options": [
+              {
+                "id": "short",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Mynd allan dim ond am gyhyd ag y mae wedi ymdopi, ar ôl mynd i’r tŷ bach, gyda rhywbeth i’w gnoi a ffarwél dawel; nôl y parsel wedyn",
+                "why": "Adeiladwch o ychydig funudau, dewch yn ôl tra mae’n dal wedi ymlacio, a chamwch yn ôl os yw’n poeni (S21, S22)."
+              },
+              {
+                "id": "sitter",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gofyn i gymydog y mae wedi’i gyfarfod eistedd gydag ef tra rydych chi allan",
+                "why": "Iawn tra rydych chi’n adeiladu amser ar ei ben ei hun: dydy e ddim yn cael ei adael yn hirach nag y gall ymdopi (S21, S25)."
+              },
+              {
+                "id": "hour",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei adael am yr awr gyda rhywbeth i’w gnoi; mae’n rhaid iddo ddysgu",
+                "why": "Mae mynd ymhell y tu hwnt i’r hyn y gall ymdopi ag ef yn gwneud amser ar ei ben ei hun yn anoddach, nid yn haws (S21). Adeiladwch mewn camau bach."
+              }
+            ]
+          }
+        },
+        {
+          "id": "aloneBack",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Dod adref",
+            "body": "Rydych chi’n dod yn ôl i mewn. Mae’r ci bach yn rhuthro at y drws, yn neidio i fyny ac yn cwyno.",
+            "options": [
+              {
+                "id": "calm",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud helo’n dawel, aros am bedair pawen ar y llawr, yna ei gyfarch yn dawel a mynd ag ef allan i’r tŷ bach",
+                "why": "Mae mynd a dod heb ffws yn cadw gadael a dychwelyd yn bethau cyffredin (S21, S24)."
+              },
+              {
+                "id": "fuss",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gwneud ffws mawr ohono i ddweud sori",
+                "why": "Mae ffws mawr wrth adael neu ddod yn ôl yn gwneud yr eiliadau hynny’n fwy cyffrous ac yn anoddach i’r ci bach (S21)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud y drefn wrtho am y crio a’r llanast",
+                "why": "Dydy dweud y drefn ar ôl y digwyddiad ddim yn dysgu dim am fod ar ei ben ei hun, ac mae ymatebion llym yn gysylltiedig â mwy o broblemau gwahanu (S27)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "parkRecall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Galw’n ôl yn y parc",
+      "body": "Ei alw’n ôl ar dennyn hir, ac amser mynd adref.",
+      "text": "Defnyddiwch dennyn hir mewn lle tawel, galwch ei enw unwaith mewn llais hapus, gwnewch ddod yn ôl yn werth chweil bob tro, a gadewch iddo fynd yn ôl i gael hwyl. Peidiwch byth â’i alw i ddweud y drefn.",
+      "debrief": "Mae galw dro ar ôl tro, rhedeg ar ei ôl, neu ddweud y drefn pan fydd yn cyrraedd yn ei ddysgu bod ei enw’n golygu trwbl.",
+      "beats": [
+        {
+          "id": "recallCall",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Galw’n ôl yn y parc",
+            "body": "Rydych chi mewn cornel dawel o’r parc gyda’r ci bach ar dennyn hir. Mae’n ffroeni’n hapus ychydig fetrau i ffwrdd.",
+            "options": [
+              {
+                "id": "nameTreat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud ei enw unwaith mewn llais hapus, camu’n ôl ychydig gamau, a rhoi danteithyn da iawn pan fydd yn eich cyrraedd; yna gadael iddo fynd yn ôl i ffroeni",
+                "why": "Gwobrwywch ddod yn ôl gyda rhywbeth y mae’n ei garu, a gadewch iddo fynd eto, fel nad yw dod yn ôl byth yn dod â’r hwyl i ben. Hyfforddi gyda gwobrau sy’n gweithio orau (S54)."
+              },
+              {
+                "id": "repeat",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Galw ‘dere, dere, DERE!’ nes iddo edrych i fyny",
+                "why": "Mae gorchymyn sy’n cael ei ailadrodd tra mae’n cael ei anwybyddu yn colli ei ystyr. Galwch unwaith, a gwnewch hi’n hawdd iddo lwyddo."
+              },
+              {
+                "id": "chase",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Rhedeg ar ei ôl i ddod ag ef yn ôl",
+                "why": "Mae rhedeg ar ôl ci bach yn troi galw’n ôl yn gêm erlid. Symudwch i ffwrdd oddi wrtho yn lle hynny, fel ei fod yn eich dilyn."
+              }
+            ]
+          }
+        },
+        {
+          "id": "recallHome",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Amser mynd adref",
+            "body": "Mae’n amser mynd. Mae’r ci bach yn chwarae gyda ffon ym mhen draw’r tennyn.",
+            "options": [
+              {
+                "id": "callPlay",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei alw unwaith, danteithyn, clipio’r tennyn ymlaen, chwarae am funud arall, yna mynd adref",
+                "why": "Os mai dim ond pan fydd yr hwyl yn dod i ben y mae’r tennyn yn mynd ymlaen, mae dod yn ôl yn dechrau golygu’r diwedd. Cymysgwch bethau."
+              },
+              {
+                "id": "reel",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei dynnu i mewn ar y tennyn a mynd",
+                "why": "Iawn er diogelwch bob hyn a hyn, ond mae’n colli cyfle i wobrwyo dod yn ôl."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei alw, a dweud y drefn wrtho am gymryd cyhyd",
+                "why": "Os yw dod yn ôl yn arwain at ddweud y drefn, mae’n dysgu peidio â dod yn ôl. Gwnewch gyrraedd yn beth da bob amser (S54)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teething",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Torri dannedd",
+      "body": "Deintgig poenus, cnoi popeth, a dant bach ar y ryg.",
+      "text": "Cadwch draw yr hyn na ddylai ei gnoi, cynigiwch ddigon o bethau addas i’w cnoi a chyfnewid pan fydd yn codi’r peth anghywir, a gwnewch yn siŵr ei fod yn gorffwys. Mae dant babi ar y llawr yn normal.",
+      "debrief": "Gall gadael pethau o fewn cyrraedd, neu ddweud y drefn wrtho am gnoi, greu arfer o gnoi pethau’r tŷ.",
+      "beats": [
+        {
+          "id": "teethingStart",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Deintgig poenus",
+            "body": "Mae’n cnoi popeth heddiw: coes y bwrdd, eich llawes, y ryg. Mae torri dannedd fel arfer yn dechrau tua thri mis oed.",
+            "options": [
+              {
+                "id": "chews",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Cadw draw yr hyn na ddylai ei gnoi, cynnig ychydig o bethau addas i’w cnoi, cyfnewid pan fydd yn codi’r peth anghywir, a gadael iddo gysgu",
+                "why": "Mae cnoi yn angen wrth dorri dannedd, sy’n para tan tua 6 i 7 mis. Rhowch y pethau cywir iddo eu cnoi, a digon o orffwys (S16, S17)."
+              },
+              {
+                "id": "leave",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gadael pethau lle maen nhw; bydd yn tyfu allan ohono",
+                "why": "Yr hyn y mae’n ymarfer ei gnoi nawr yw’r hyn y bydd yn mynd amdano wedyn. Cadwch bethau allan o gyrraedd (S16)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud y drefn wrtho bob tro y mae’n cnoi’r peth anghywir",
+                "why": "Mae cnoi yn angen wrth dorri dannedd, a dydy dweud y drefn byth yn cael gwared ar angen. Cyfnewidiwch am rywbeth i’w gnoi yn lle hynny (S16, S54)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "teethingWeek",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "crateNight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Y crât yn y nos",
+      "body": "Ble mae’r crât yn mynd, a chrio yn oriau mân y bore.",
+      "text": "Cadwch y crât wrth ymyl eich gwely i ddechrau a’i symud yn raddol. Pan fydd yn crio yn y nos, atebwch: taith dawel, ddiflas allan, cysur byr, ac yn ôl i’r gwely.",
+      "debrief": "Gall ei gau i ffwrdd ar ei ben ei hun, ei adael i grio, neu ddweud y drefn wrtho wneud y crât a’r nosweithiau’n anoddach.",
+      "beats": [
+        {
+          "id": "crateBedtime",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Amser gwely yn y crât",
+            "body": "Mae wedi dechrau hoffi ei grât yn ystod y dydd. Heno, ble bydd y crât yn mynd?",
+            "options": [
+              {
+                "id": "beside",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Wrth ymyl eich gwely, gyda blanced feddal a rhywbeth sy’n arogli o gartref, y drws ar agor",
+                "why": "Cadwch y ci bach yn eich ystafell wely i ddechrau, yna symudwch y gwely’n raddol (S61, S63). Peidiwch â chau ci bach ar ei ben ei hun mewn crât yn y nos (S26)."
+              },
+              {
+                "id": "kitchenShut",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei gau yn y crât yn y gegin a mynd i’r gwely; mae’n rhaid iddo ddysgu",
+                "why": "Mae Dogs Trust yn cynghori yn erbyn cau ci bach ar ei ben ei hun mewn crât yn y nos (S26). Symudwch y gwely’n raddol, cam bob ychydig nosweithiau (S63)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "crateCry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Crio yn y nos",
+            "body": "Mae’n ganol nos, ac mae’r ci bach yn effro ac yn crio yn ei grât.",
+            "options": [
+              {
+                "id": "tripComfort",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Taith dawel, ddistaw allan i’r tŷ bach, yna’n ôl i’r gwely gyda gair byr, tyner",
+                "why": "Mae gofid yn y nos yn golygu bod arno eich angen chi: gwirio am y tŷ bach, cysuro’n fyr, a’i gadw’n ddiflas (S4, S62)."
+              },
+              {
+                "id": "ignore",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei adael i grio nes iddo stopio",
+                "why": "Peidiwch â gadael ci bach ifanc i grio nes iddo stopio; efallai bod angen y tŷ bach arno, ac mae angen iddo wybod eich bod chi yno (S62)."
+              },
+              {
+                "id": "play",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Codi a chwarae gydag ef nes ei fod wedi blino",
+                "why": "Mae chwarae yn y nos yn ei ddysgu bod deffro’n hwyl. Cadwch deithiau nos yn dawel ac yn ddiflas (S4)."
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Dweud wrtho am fod yn dawel",
+                "why": "Mae angen cysur ar gi bach sy’n crio, nid dweud y drefn. Mae cosb yn ychwanegu straen ac ofn (S54, S62)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rainyDay",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Diflastod ar ddiwrnod glawog",
+      "body": "Diwrnod gwlyb yn sownd dan do: teithiau i’r tŷ bach yn y glaw a chi bach aflonydd.",
+      "text": "Ewch allan gydag ef ar bob taith i’r tŷ bach, o dan ymbarél i fan cysgodol. Dan do, mae gemau ffroeni byr ac ychydig o hyfforddi yn defnyddio ei ymennydd, yna helpwch ef i gysgu.",
+      "debrief": "Gall gemau gwyllt i’w flino, neu gael ei adael yn ddiflas drwy’r dydd, greu arferion cnoi a chegio.",
+      "beats": [
+        {
+          "id": "rainyMorning",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Diwrnod gwlyb",
+            "body": "Mae’n arllwys y glaw, ac mae’r rhagolygon yn dweud na fydd yn stopio drwy’r dydd.",
+            "options": [
+              {
+                "id": "together",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Mynd allan gydag ef ar bob taith i’r tŷ bach, o dan ymbarél i fan cysgodol, a chynllunio gemau ymennydd byr dan do",
+                "why": "Dydy llawer o gŵn ddim yn hoffi glaw. Mae mynd allan gyda nhw, i fan cysgodol, yn eu helpu i fynd (S6)."
+              },
+              {
+                "id": "doorOpen",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gadael y drws cefn ar agor fel y gall fynd allan pan fydd angen",
+                "why": "Ar ei ben ei hun yn y glaw, mae ci bach yn aml yn dod yn ôl i mewn heb fynd. Ewch allan gydag ef (S6)."
+              },
+              {
+                "id": "pads",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Rhoi padiau cŵn bach i lawr wrth y drws cefn am heddiw",
+                "why": "Mae padiau’n ei ddysgu i fynd dan do, ac wedyn mae’n rhaid dadwneud hynny. Ewch allan gydag ef yn lle hynny (S6)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "rainyBored",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "card": {
+            "title": "Methu setlo",
+            "body": "Mae wedi bod dan do drwy’r bore. Mae’n aflonydd, yn cnoi coes y gadair ac yn neidio ar eich traed.",
+            "options": [
+              {
+                "id": "brainGames",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Taenu rhan o’i ginio mewn tywel iddo ei ffroeni, dwy funud o ymarfer eistedd, yna ei setlo am gyntun",
+                "why": "Mae ffroeni a hyfforddi byr yn defnyddio ei ymennydd. Mae cŵn bach blinedig neu ddiflas yn cegio mwy, felly mae cyntun wedyn yn helpu (S17, S18)."
+              },
+              {
+                "id": "rough",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Gêm hir, wyllt o erlid a thynnu i’w flino",
+                "why": "Mae gemau gwyllt yn gwneud ci bach yn fwy cynhyrfus, nid yn dawelach, ac mae ci bach gorflinedig yn cegio mwy (S17, S18)."
+              },
+              {
+                "id": "ignore",
+                "status": "draft",
+                "reviewer": "",
+                "reviewedAt": "",
+                "label": "Ei anwybyddu a bwrw ymlaen â’ch gwaith",
+                "why": "Mae ci bach diflas yn dod o hyd i’w swyddi ei hun, fel coes y gadair. Rhowch rywbeth gwell iddo i’w wneud (S17)."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

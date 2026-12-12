@@ -20,7 +20,8 @@
   "L9-reading": 9,
   "L10-exercise": 10,
   "L10-travel": 10,
-  "L11-alone": 10
+  "L11-alone": 10,
+  "L10-brains": 10
  },
  "status": "draft",
  "director": {
@@ -861,6 +862,12 @@
         "canRetreat": false,
         "paired": false,
         "forced": false
+       },
+       {
+        "op": "carry",
+        "carry": "travelWorry",
+        "value": 0.2,
+        "scaleBy": "sensitivity"
        }
       ],
       "why": "Build up slowly from five minutes (S65).",
@@ -1408,6 +1415,12 @@
         "canRetreat": false,
         "paired": false,
         "forced": true
+       },
+       {
+        "op": "carry",
+        "carry": "vetWorry",
+        "value": 0.1,
+        "scaleBy": "sensitivity"
        }
       ],
       "why": "Before vaccines, keep the puppy off the floor in public places, and never force greetings (S13, S31).",
@@ -1710,6 +1723,11 @@
         "minutes": 60,
         "briefed": true,
         "childJob": true
+       },
+       {
+        "op": "carry",
+        "carry": "childWariness",
+        "value": -0.05
        }
       ],
       "why": "Let the puppy choose, keep visits short and positive, and never force a greeting (S13). Step in early when you see signals (S35).",
@@ -1734,6 +1752,12 @@
         "minutes": 60,
         "briefed": false,
         "childJob": false
+       },
+       {
+        "op": "carry",
+        "carry": "childWariness",
+        "value": 0.15,
+        "scaleBy": "sensitivity"
        }
       ],
       "why": "Being picked up and hugged is a lot for a puppy. Watch for yawning, lip licking and turning away (S35).",
@@ -1934,6 +1958,11 @@
         "canRetreat": true,
         "paired": true,
         "forced": false
+       },
+       {
+        "op": "carry",
+        "carry": "travelWorry",
+        "value": -0.05
        }
       ],
       "why": "Start with short, slow, gentle journeys (S64, S65). Restrain dogs in vehicles (S66).",
@@ -1963,7 +1992,17 @@
        {
         "op": "condition",
         "chance": 0.5,
-        "condition": "carSick"
+        "condition": "carSick",
+        "carryChance": {
+         "carry": "travelWorry",
+         "mul": 0.3
+        }
+       },
+       {
+        "op": "carry",
+        "carry": "travelWorry",
+        "value": 0.25,
+        "scaleBy": "sensitivity"
        }
       ],
       "why": "Long first trips can make a puppy sick and worried (S65), and dogs must be restrained in cars (S66).",
@@ -2069,6 +2108,11 @@
         "action": {
          "type": "giveChew"
         }
+       },
+       {
+        "op": "carry",
+        "carry": "householdChewing",
+        "value": -0.05
        }
       ],
       "why": "A tooth on the floor is normal at this age (S20). Teething lasts until about 6 to 7 months (S16, S20).",
@@ -2091,6 +2135,12 @@
         "action": {
          "type": "tellOff"
         }
+       },
+       {
+        "op": "carry",
+        "carry": "householdChewing",
+        "value": 0.2,
+        "scaleBy": "sensitivity"
        }
       ],
       "why": "Chewing is a need while teething. Give it the right things to chew instead (S16).",

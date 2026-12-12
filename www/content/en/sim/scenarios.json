@@ -1,0 +1,2928 @@
+{
+ "type": "sim-scenarios",
+ "version": 1,
+ "about": "Ten life scenarios (plan item B2): first vet visit, fireworks and loud noises, car travel, grooming and handling, visitors and children, being left alone, recall in the park, teething, the crate at night, rainy-day boredom. Each scenario is a short run of decision cards (beats). A beat with \"when\" appears in the full game like any milestone; a beat with \"ref\" is an existing card in events.json that the scenario builds on; a beat with afterMinutes follows the one before it. \"practice\" sets up the practice room (age, start time, set-up), \"outcome\" names what good handling should improve, and \"carry\" lists what poor handling leaves for later. Every number not from a source is a game assumption (tag GA) with a note for the behaviourist; docs/scenarios-review.md summarises them. Draft: needs behaviourist review.",
+ "status": "draft",
+ "rules": {
+  "id": "rules",
+  "status": "draft",
+  "tag": "GA",
+  "sourceIds": [],
+  "gentleMaxRung": 5,
+  "gentleMaxPeak": 60,
+  "carryShowAbove": 0.1,
+  "scaleBase": 0.5,
+  "scaleTraitMul": 1,
+  "note": "Game assumptions. While a gentle scenario (fireworks) is on, the puppy's worry is capped: body language goes no further than a tucked tail (rung 5) and no exposure peaks above 60, so young players never see a terrified puppy. Real fear can be much stronger. Carry-forward values run from 0 to 1; a choice's value is scaled by 0.5 + the puppy's sensitivity (0.5 to 1.5), so a sensitive puppy is affected more. The debrief lists a carry-forward effect from 0.1.",
+  "reviewer": "",
+  "reviewedAt": ""
+ },
+ "carry": [
+  {
+   "id": "vetWorry",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S67",
+    "S13"
+   ],
+   "categories": [
+    "vetHandling"
+   ],
+   "peakAdd": 20,
+   "state": [
+    {
+     "path": "handling.still",
+     "perUnit": -0.2
+    }
+   ],
+   "label": "vet visits",
+   "debrief": "The next vet visit may worry it more. Practise gentle handling at home with tiny treats, and take treats to the vet (S67).",
+   "lesson": "L7-health",
+   "note": "How much a rough exam adds to worry at the next visit (peakAdd 20 per unit) and how much it lowers tolerance of being held still (0.2 per unit) are game numbers.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "noiseSensitivity",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S59",
+    "S60",
+    "S57"
+   ],
+   "categories": [
+    "fireworksThunder",
+    "doorbell",
+    "appliances",
+    "traffic"
+   ],
+   "peakAdd": 20,
+   "label": "loud noises",
+   "debrief": "Bangs and other loud noises may worry it more next time. Sound practice at the lowest volume, built up slowly over weeks while it is relaxed, can help (S59, S60).",
+   "lesson": "L8-socialisation",
+   "note": "Whether one frightening evening raises later noise fear, and by how much, is a game assumption shaped by S57 (non-social fears) and S59/S60. The categories it spreads to (doorbell, appliances, traffic) are a guess.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "travelWorry",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S64",
+    "S65"
+   ],
+   "categories": [
+    "car"
+   ],
+   "peakAdd": 20,
+   "label": "car journeys",
+   "debrief": "Car journeys may worry it more, and it may be more likely to be sick. Go back to sitting in the parked car with treats, then very short, slow trips (S64, S65).",
+   "lesson": "L10-travel",
+   "note": "The link between a hard first journey and later travel worry or sickness (peakAdd 20; carSick chance +0.3 per unit) is a game assumption; S65 supports building up from short trips.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "handlingAversion",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S67",
+    "S68"
+   ],
+   "categories": [
+    "grooming",
+    "vetHandling"
+   ],
+   "peakAdd": 20,
+   "state": [
+    {
+     "path": "handling.paws",
+     "perUnit": -0.3
+    }
+   ],
+   "label": "grooming and having its paws held",
+   "debrief": "Grooming and nail trims may be harder next time. Go back to a few seconds at a time with tiny treats, and stop before it gets worried (S67, S68).",
+   "lesson": "L9-reading",
+   "note": "The size of the setback (paw tolerance -0.3 per unit, peakAdd 20 for grooming and vet handling) is a game number.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "childWariness",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S35",
+    "S56"
+   ],
+   "categories": [
+    "childrenLively",
+    "childrenCalm"
+   ],
+   "peakAdd": 20,
+   "label": "children",
+   "debrief": "It may be warier of children next time, and quicker to move away or grumble. Keep visits short, give children a job, and step in at the first signs (S35).",
+   "lesson": "L9-children",
+   "note": "How much one poor meeting raises later wariness of children (peakAdd 20 per unit) is a game assumption; S56 is correlational.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "separationDistress",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S21",
+    "S22",
+    "S27"
+   ],
+   "categories": [
+    "beingAlone"
+   ],
+   "peakAdd": 15,
+   "state": [
+    {
+     "path": "sepSensitivity",
+     "perUnit": 0.3
+    }
+   ],
+   "label": "being left alone",
+   "debrief": "Being left may be harder for a while. Go back to the last length it coped with calmly and build up again in small steps (S21, S22).",
+   "lesson": "L11-alone",
+   "note": "The rise in separation sensitivity (0.3 per unit) and the extra worry when alone (peakAdd 15) are game numbers. S27 links aversive responses to more separation-related behaviour (correlational).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "recallLoss",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S54"
+   ],
+   "categories": [],
+   "peakAdd": 0,
+   "state": [
+    {
+     "path": "habits.recall",
+     "perUnit": -0.4
+    }
+   ],
+   "label": "coming back when called",
+   "debrief": "Coming back when called may be weaker. Make its name mean good things again: call once, reward well, and let it go back to playing.",
+   "lesson": "L8-rewards",
+   "note": "No source in the spec covers recall directly; the rule (name then something good builds it, name then something unpleasant weakens it) is from spec 3.6.8 and the reward-based principle (S54). Sizes are game numbers.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "householdChewing",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S16"
+   ],
+   "categories": [],
+   "peakAdd": 0,
+   "state": [
+    {
+     "path": "habits.chew|household",
+     "perUnit": 0.4
+    },
+    {
+     "path": "habits.chew|toy",
+     "perUnit": -0.2
+    }
+   ],
+   "label": "chewing household things",
+   "debrief": "It may go for household things more often. Keep things it should not chew out of reach, and swap for a suitable chew whenever it picks up the wrong thing (S16).",
+   "lesson": "L9-chewing",
+   "note": "How much a poorly handled teething week shifts chewing habits (household +0.4, toy -0.2 per unit) is a game number.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateWorry",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S26",
+    "S62"
+   ],
+   "categories": [],
+   "peakAdd": 0,
+   "nightStressAdd": 20,
+   "state": [
+    {
+     "path": "crate.assoc",
+     "perUnit": -0.5,
+     "min": -1,
+     "max": 1
+    }
+   ],
+   "label": "the crate and nights apart from you",
+   "debrief": "The crate and nights apart from you may be harder. Keep it close to you at night for now, make the crate a nice place in the day, and answer crying calmly (S26, S62).",
+   "lesson": "L4-sleep",
+   "note": "The worry added at bedtime apart from you (20 per unit) and the drop in how it feels about the crate (0.5 per unit) are game numbers.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "restless",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S17",
+    "S18"
+   ],
+   "categories": [],
+   "peakAdd": 0,
+   "state": [
+    {
+     "path": "habits.chew|household",
+     "perUnit": 0.3
+    },
+    {
+     "path": "habits.mouth",
+     "perUnit": 0.2
+    }
+   ],
+   "label": "bored, restless days indoors",
+   "debrief": "On the next day stuck indoors it may chew and mouth more. Short sniffing games and training, then a nap, help (S17, S18).",
+   "lesson": "L10-brains",
+   "note": "That a bored day builds chewing and mouthing habits (household chewing +0.3, mouthing +0.2 per unit) is a game assumption; S17/S18 support that tired or under-occupied puppies mouth more.",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "firstVetVisit",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S13",
+    "S28",
+    "S31",
+    "S67",
+    "S68"
+   ],
+   "lesson": "L7-health",
+   "extends": [
+    "firstVet"
+   ],
+   "title": "First vet visit",
+   "body": "Getting there calmly, and helping it cope with being examined.",
+   "text": "Carry it in, sit away from other dogs, bring tiny treats, and ask the vet to go slowly with breaks. Practise gentle handling at home first.",
+   "debrief": "Being held down for a first exam can make later vet visits harder.",
+   "practice": {
+    "ageDays": 56,
+    "startMinute": 780,
+    "leadMinutes": 30,
+    "tailMinutes": 90
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "vetWorry",
+     "better": "lower"
+    },
+    {
+     "kind": "social",
+     "key": "vetHandling",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "firstVet",
+     "status": "draft",
+     "ref": "firstVet",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "vetExam",
+     "status": "draft",
+     "afterMinutes": 15,
+     "tag": "S",
+     "sourceIds": [
+      "S67",
+      "S68"
+     ],
+     "card": {
+      "title": "In the consulting room",
+      "body": "The vet wants to look in its ears and mouth and listen to its heart. It is wriggling on the table.",
+      "options": [
+       {
+        "id": "slowly",
+        "status": "draft",
+        "label": "Stay close, feed tiny treats, and ask the vet to go slowly with short breaks",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "vetHandling",
+          "intensity": 1,
+          "minutes": 10,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "ears",
+           "seconds": 6,
+           "treats": true,
+           "stopIfWorried": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "vetWorry",
+          "value": -0.1
+         }
+        ],
+        "why": "Short touches paired with treats, stopping when it is worried, make handling easier next time (S67, S68). Most vets are happy to go slowly.",
+        "lesson": "L7-health",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "quick",
+        "status": "draft",
+        "label": "Let the vet get on with it while you feed treats",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "vetHandling",
+          "intensity": 2,
+          "minutes": 10,
+          "canRetreat": false,
+          "paired": true,
+          "forced": false
+         }
+        ],
+        "why": "Treats help, but going slowly with breaks helps more when it is wriggling (S67).",
+        "lesson": "L7-health",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "holdDown",
+        "status": "draft",
+        "label": "Hold it firmly so the vet can be quick",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "vetHandling",
+          "intensity": 3,
+          "minutes": 10,
+          "canRetreat": false,
+          "paired": false,
+          "forced": true
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "still",
+           "seconds": 60,
+           "treats": false,
+           "stopIfWorried": false
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "vetWorry",
+          "value": 0.3,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Pushing on when a puppy is worried makes handling harder next time (S68). Ask for breaks instead.",
+        "lesson": "L7-health",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "fv-timing",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The exam comes 15 minutes into the 60-minute visit; the practice room starts at 13:00 at 8 weeks.",
+     "ask": "Is a first check at 8 weeks, with ears, mouth and heart, a fair picture of what happens?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fv-exposure",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Exam intensity 1 (slow, with breaks) to 3 (held down); 6 seconds of ear handling with treats, or 60 seconds held still without.",
+     "ask": "Is asking the vet to go slowly realistic advice for owners? What should an owner do if their puppy is very worried on the table?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fv-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Being held down adds 0.3 (scaled by sensitivity) to vet worry; a slow exam takes 0.1 away.",
+     "ask": "Does one rough first exam plausibly make later visits harder, and by roughly how much?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "fireworks",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S59",
+    "S60"
+   ],
+   "lesson": "L8-socialisation",
+   "gentle": true,
+   "gentleMinutes": 180,
+   "title": "Fireworks and loud noises",
+   "body": "An evening of bangs outside, and how to help it feel safe.",
+   "text": "Get ready before the bangs start: curtains closed, background sound, a cosy den, and you at home. Stay calm, let it choose where to be, and pair each bang with something good.",
+   "debrief": "Being made to face the bangs, or told off for being worried, can make loud noises harder later.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 1140,
+    "leadMinutes": 20,
+    "tailMinutes": 60
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "noiseSensitivity",
+     "better": "lower"
+    },
+    {
+     "kind": "social",
+     "key": "fireworksThunder",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "fireworksPrep",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S59",
+      "S60"
+     ],
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 1215,
+      "minuteTo": 1245
+     },
+     "card": {
+      "title": "Fireworks tonight",
+      "body": "A neighbour is having a fireworks party this evening. It will start soon.",
+      "options": [
+       {
+        "id": "den",
+        "status": "draft",
+        "label": "Close the curtains, put the radio on, set up a cosy den with a chew, and stay home with it",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "radio",
+           "on": true
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "giveChew"
+          }
+         },
+         {
+          "op": "flag",
+          "flag": "fireworksDen",
+          "value": true
+         }
+        ],
+        "why": "A safe den, closed curtains and background sound help, and so does staying home on the big nights (S59, S60).",
+        "lesson": "L8-socialisation",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "watch",
+        "status": "draft",
+        "label": "Plan to take it outside to watch, so it gets used to them",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "flag",
+          "flag": "fireworksOutside",
+          "value": true
+         }
+        ],
+        "why": "Never take a puppy to fireworks. Sound practice starts at the lowest volume, never with the real thing up close (S59, S60).",
+        "lesson": "L8-socialisation",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "normal",
+        "status": "draft",
+        "label": "Carry on as normal; it will probably be fine",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [],
+        "why": "Getting ready before the bangs start makes the evening much easier (S59, S60).",
+        "lesson": "L8-socialisation",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fireworksBangs",
+     "status": "draft",
+     "afterMinutes": 40,
+     "tag": "S",
+     "sourceIds": [
+      "S59",
+      "S60"
+     ],
+     "onShow": [
+      {
+       "op": "noise",
+       "noise": "fireworks",
+       "minutes": 90
+      },
+      {
+       "op": "if",
+       "path": "flags.fireworksOutside",
+       "atLeast": 1,
+       "then": [
+        {
+         "op": "expose",
+         "category": "fireworksThunder",
+         "intensity": 3,
+         "minutes": 10,
+         "canRetreat": false,
+         "paired": false,
+         "forced": true
+        },
+        {
+         "op": "carry",
+         "carry": "noiseSensitivity",
+         "value": 0.25,
+         "scaleBy": "sensitivity"
+        }
+       ]
+      }
+     ],
+     "card": {
+      "title": "Bangs outside",
+      "body": "The fireworks have started. The puppy has stopped playing and is looking towards the window, ears back.",
+      "options": [
+       {
+        "id": "calm",
+        "status": "draft",
+        "label": "Stay calm and close by, let it hide in the den if it wants, and drop a treat near it after each bang",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "if",
+          "path": "flags.fireworksDen",
+          "atLeast": 1,
+          "then": [
+           {
+            "op": "expose",
+            "category": "fireworksThunder",
+            "intensity": 1,
+            "minutes": 20,
+            "canRetreat": true,
+            "paired": true,
+            "forced": false
+           }
+          ],
+          "else": [
+           {
+            "op": "expose",
+            "category": "fireworksThunder",
+            "intensity": 2,
+            "minutes": 20,
+            "canRetreat": true,
+            "paired": true,
+            "forced": false
+           }
+          ]
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "comfort",
+           "brief": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "noiseSensitivity",
+          "value": -0.05
+         }
+        ],
+        "why": "Letting it choose a safe spot and pairing the bangs with something good helps it cope (S59, S60). Calm comfort is fine here.",
+        "lesson": "L8-socialisation",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "phone",
+        "status": "draft",
+        "label": "Phone the vet for advice on helping it through the evening",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "fireworksThunder",
+          "intensity": 2,
+          "minutes": 20,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         }
+        ],
+        "why": "Always fine. Your vet can advise, and can help more if a dog is very frightened by noises (S60).",
+        "lesson": "L8-socialisation",
+        "isPhoneVet": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "window",
+        "status": "draft",
+        "label": "Carry it to the window to show it there is nothing to fear",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "fireworksThunder",
+          "intensity": 3,
+          "minutes": 5,
+          "canRetreat": false,
+          "paired": false,
+          "forced": true,
+          "carried": true
+         },
+         {
+          "op": "carry",
+          "carry": "noiseSensitivity",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Holding a worried puppy close to what worries it makes fear more likely, not less (S13, S60).",
+        "lesson": "L8-socialisation",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it to stop being silly",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "expose",
+          "category": "fireworksThunder",
+          "intensity": 2,
+          "minutes": 20,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "noiseSensitivity",
+          "value": 0.3,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Telling off a worried puppy adds stress and never takes the fear away (S54).",
+        "lesson": "L8-rewards",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "fw-gentle",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Shown gently for young players: worry is capped at a tucked tail (rung 5) and exposure peaks at 60 for three hours from the first card. The bangs last 90 minutes.",
+     "ask": "Is the capped presentation still honest enough to teach that fireworks can frighten dogs badly?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-exposure",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Bangs from inside a prepared den are intensity 1, unprepared 2, at the window or outside 3 (forced).",
+     "ask": "Is the den, curtains, background sound and staying home advice complete? Anything to add (for example a walk earlier in the day, food puzzles)?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-comfort",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Calm comfort lowers stress in the game. Whether comforting a frightened dog affects fear is listed in the spec as not found (spec 2.2).",
+     "ask": "Are you happy for the game to say calm comfort is fine during fireworks?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "fw-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Outside to watch +0.25, carried to the window +0.2, told off +0.3 (each scaled by sensitivity); a calm evening -0.05. Noise sensitivity then adds up to 20 to later peaks for bangs, the doorbell, appliances and traffic.",
+     "ask": "Is it fair to spread noise sensitivity to the doorbell, appliances and traffic?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "carTravel",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S64",
+    "S65",
+    "S66"
+   ],
+   "lesson": "L10-travel",
+   "extends": [
+    "carJourney",
+    "carSickOnce"
+   ],
+   "title": "Car travel",
+   "body": "Getting used to the car before a real journey.",
+   "text": "Start in the parked car with treats, then a slow five-minute drive, always restrained, and build up. Clean up calmly if it is sick, and keep the next trips short.",
+   "debrief": "A long or bumpy first journey can make it worried in the car, and more likely to be sick next time.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 480,
+    "leadMinutes": 20,
+    "tailMinutes": 150
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "travelWorry",
+     "better": "lower"
+    },
+    {
+     "kind": "social",
+     "key": "car",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "carPractice",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S64",
+      "S65",
+      "S66"
+     ],
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 525,
+      "minuteTo": 555
+     },
+     "card": {
+      "title": "Getting used to the car",
+      "body": "You will need to drive across town this afternoon. It has not been in the car since the day it came home.",
+      "options": [
+       {
+        "id": "parked",
+        "status": "draft",
+        "label": "Sit with it in the parked car for a few minutes with treats, engine off, then a slow five-minute drive with it in its crate",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 1,
+          "minutes": 5,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": -0.1
+         }
+        ],
+        "why": "Start with short, slow, gentle journeys of no more than five minutes, and build up (S64, S65). Dogs should be restrained in cars (S66).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "loose",
+        "status": "draft",
+        "label": "Pop it loose on the back seat for a quick spin round town to see how it goes",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 3,
+          "minutes": 15,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A first trip should be short and slow, and dogs should be restrained in cars (S64, S66).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "skip",
+        "status": "draft",
+        "label": "Skip it; the trip this afternoon will do",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [],
+        "why": "A little practice first makes the real journey much easier (S64).",
+        "lesson": "L10-travel",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "carJourney",
+     "status": "draft",
+     "ref": "carJourney",
+     "practiceAfterMinutes": 60,
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "ct-exposure",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Parked car then five minutes is intensity 1; loose on the back seat for 15 minutes is 3, with no way to retreat.",
+     "ask": "Is a crate the best example of restraint for a 13-week-old, or should the card name a harness and seat belt too?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "ct-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "A loose spin +0.15, the long first journey +0.25, longer trips straight after sickness +0.2 (scaled by sensitivity); practice -0.1 and a short trip -0.05. Each unit adds 20 to later car peaks and 0.3 to the chance of car sickness on a long trip.",
+     "ask": "Is the 50% chance of sickness on a long first journey (carJourney) plus this extra reasonable for a 13-week-old?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "ct-timing",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Practice at 08:45 to 09:15 on key day 3, the journey at 14:00 to 16:00 (an hour later in the practice room).",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "groomingHandling",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S67",
+    "S68"
+   ],
+   "lesson": "L9-reading",
+   "title": "Grooming and handling",
+   "body": "Nails, brushing, and a puppy that wriggles.",
+   "text": "A few seconds at a time with tiny treats, one nail if it is relaxed, and stop as soon as it moves away, mouths or looks worried. Build up over days.",
+   "debrief": "Holding on through its worry can make grooming, nail trims and vet checks harder later.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 690,
+    "leadMinutes": 20,
+    "tailMinutes": 60
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "handlingAversion",
+     "better": "lower"
+    },
+    {
+     "kind": "handling",
+     "key": "paws",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "groomingStart",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S67",
+      "S68"
+     ],
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 735,
+      "minuteTo": 780
+     },
+     "card": {
+      "title": "Nails and brushing",
+      "body": "Its nails are getting long and its coat needs a brush. It has never had its paws held for long.",
+      "options": [
+       {
+        "id": "short",
+        "status": "draft",
+        "label": "A few seconds at a time: touch a paw, treat, let go. Trim one nail if it is relaxed, and brush a little",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "paws",
+           "seconds": 5,
+           "treats": true,
+           "stopIfWorried": true
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "body",
+           "seconds": 8,
+           "treats": true,
+           "stopIfWorried": true
+          }
+         },
+         {
+          "op": "expose",
+          "category": "grooming",
+          "intensity": 1,
+          "minutes": 5,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "handlingAversion",
+          "value": -0.1
+         }
+        ],
+        "why": "Start where it is comfortable, pair touch with tiny treats and build up slowly (S67, S68).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "allNails",
+        "status": "draft",
+        "label": "Hold it still and do all the nails in one go",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "paws",
+           "seconds": 60,
+           "treats": false,
+           "stopIfWorried": false
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "still",
+           "seconds": 60,
+           "treats": false,
+           "stopIfWorried": false
+          }
+         },
+         {
+          "op": "expose",
+          "category": "grooming",
+          "intensity": 3,
+          "minutes": 15,
+          "canRetreat": false,
+          "paired": false,
+          "forced": true
+         },
+         {
+          "op": "carry",
+          "carry": "handlingAversion",
+          "value": 0.25,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Stop if it moves away, mouths or looks worried; pushing on makes handling harder (S68).",
+        "lesson": "L9-reading",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "groomingWriggle",
+     "status": "draft",
+     "afterMinutes": 10,
+     "tag": "S",
+     "sourceIds": [
+      "S68",
+      "S35"
+     ],
+     "card": {
+      "title": "Wriggling",
+      "body": "While you brush its tummy, it starts to mouth the brush and pull away.",
+      "options": [
+       {
+        "id": "stopTreat",
+        "status": "draft",
+        "label": "Stop, let it go, and try again another day with shorter sessions",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 2
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "body",
+           "seconds": 3,
+           "treats": true,
+           "stopIfWorried": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "handlingAversion",
+          "value": -0.05
+         }
+        ],
+        "why": "Mouthing and pulling away mean it has had enough. Stopping in time keeps the next session easy (S68, S35).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "finish",
+        "status": "draft",
+        "label": "Hold on and finish; it needs to learn",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "handle",
+           "area": "body",
+           "seconds": 45,
+           "treats": false,
+           "stopIfWorried": false
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "handlingAversion",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Pushing on when a puppy shows worry lowers its tolerance and adds stress (S68).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it off for mouthing",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "add",
+          "path": "skip",
+          "value": 0.05,
+          "min": 0,
+          "max": 1
+         },
+         {
+          "op": "carry",
+          "carry": "handlingAversion",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Mouthing here is a signal, not naughtiness. Telling off adds fear and teaches it to skip the warning next time (S35, S54).",
+        "lesson": "L9-reading",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "gh-handling",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Good handling: 5 seconds of paws and 8 of body with treats, stopping if worried. Poor: 60 seconds of paws and of being held still without treats.",
+     "ask": "Is one nail at a time sensible advice for a first session at 13 weeks?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "gh-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "All nails at once +0.25, finishing anyway +0.15, telling off +0.2 (scaled by sensitivity); short sessions -0.1 and -0.05. Each unit lowers paw tolerance by 0.3 and adds 20 to later grooming and vet peaks.",
+     "ask": "Should the scenario mention a groomer visit for long-coated breeds (the spec's groomer milestone), or is home handling enough at this age?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "visitorsChildren",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S12",
+    "S13",
+    "S35"
+   ],
+   "lesson": "L9-children",
+   "extends": [
+    "visitorsAndChild"
+   ],
+   "title": "Visitors and children",
+   "body": "A lively child visits, and the puppy's early signs of worry.",
+   "text": "Brief visitors before they arrive, give children a job, keep the puppy's bed a no-go zone and its escape route open, and step in at the first yawn, lip lick or turn away. Never leave them alone together.",
+   "debrief": "Ignored warning signs can make it warier of children, and quicker to skip straight to a grumble.",
+   "practice": {
+    "ageDays": 70,
+    "startMinute": 570,
+    "leadMinutes": 20,
+    "tailMinutes": 60
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "childWariness",
+     "better": "lower"
+    },
+    {
+     "kind": "social",
+     "key": "childrenLively",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "visitorsAndChild",
+     "status": "draft",
+     "ref": "visitorsAndChild",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "childBed",
+     "status": "draft",
+     "afterMinutes": 20,
+     "tag": "S",
+     "sourceIds": [
+      "S35",
+      "S13"
+     ],
+     "card": {
+      "title": "Into its bed",
+      "body": "The child follows the puppy into its bed to stroke it. The puppy turns its head away and licks its lips.",
+      "options": [
+       {
+        "id": "stepIn",
+        "status": "draft",
+        "label": "Step in calmly: call the child away and give them a job, like scattering a few treats on the floor away from the bed",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "stepIn"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "childJob"
+          }
+         },
+         {
+          "op": "expose",
+          "category": "childrenLively",
+          "intensity": 1,
+          "minutes": 5,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": -0.05
+         }
+        ],
+        "why": "Turning away and lip licking are early signs of worry. Step in early and let it rest in its bed (S35).",
+        "lesson": "L9-children",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "letThem",
+        "status": "draft",
+        "label": "Let them carry on; it is only being stroked",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "childrenLively",
+          "intensity": 3,
+          "minutes": 5,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "add",
+          "path": "skip",
+          "value": 0.05,
+          "min": 0,
+          "max": 1
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A puppy whose early signals are ignored may skip them next time and go straight to a growl (S35).",
+        "lesson": "L9-children",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell the puppy off for being grumpy",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "add",
+          "path": "skip",
+          "value": 0.1,
+          "min": 0,
+          "max": 1
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.3,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Never punish warning signs: it teaches a dog to hide them, not to feel better (S35, S54).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "vc-timing",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The bed moment comes 20 minutes into the visit.",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "vc-skip",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Letting it carry on adds 0.05 to ladder skipping, telling off 0.1 (S35 describes skipped steps; the sizes are game numbers).",
+     "ask": "Is it right to model ignored signals as making later warnings less visible?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "vc-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Hug +0.15, carrying on +0.2, telling off +0.3 (scaled by sensitivity); stepping in -0.05. Each unit adds 20 to later peaks with children.",
+     "ask": "Is giving the child a job (scatter treats, roll a ball) the advice you would give families with a 10-week-old?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "leftAlone",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S21",
+    "S22",
+    "S24",
+    "S25",
+    "S27"
+   ],
+   "lesson": "L11-alone",
+   "title": "Being left alone",
+   "body": "An errand that takes an hour, and a puppy that has only just started practising.",
+   "text": "Only leave it for as long as it has coped with calmly, with a chew and a quiet goodbye, or ask someone to sit with it. Come back in quietly and greet it once it is calm.",
+   "debrief": "A long absence before it is ready, or a big fuss or telling off when you get back, can make being alone harder for a while.",
+   "practice": {
+    "ageDays": 70,
+    "startMinute": 1020,
+    "leadMinutes": 20,
+    "tailMinutes": 30,
+    "setup": [
+     {
+      "op": "set",
+      "path": "alone.T",
+      "value": 10
+     }
+    ]
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "separationDistress",
+     "better": "lower"
+    },
+    {
+     "kind": "aloneT",
+     "key": "T",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "aloneErrand",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S21",
+      "S22",
+      "S25"
+     ],
+     "when": {
+      "keyDay": 2,
+      "minuteFrom": 1050,
+      "minuteTo": 1095
+     },
+     "varsFrom": {
+      "minutes": "alone.T"
+     },
+     "card": {
+      "title": "Popping out",
+      "body": "You need to collect a parcel, which takes about an hour. So far it has coped calmly with about {minutes} minutes on its own.",
+      "options": [
+       {
+        "id": "short",
+        "status": "draft",
+        "label": "Go out only for as long as it has coped with, after a toilet trip, with a chew and a quiet goodbye; fetch the parcel later",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "leave",
+           "chew": true,
+           "lowKey": true
+          },
+          "minutesFrom": "alone.T"
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": -0.05
+         }
+        ],
+        "why": "Build up from a few minutes, come back while it is still relaxed, and step back if it is worried (S21, S22).",
+        "lesson": "L11-alone",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "sitter",
+        "status": "draft",
+        "label": "Ask a neighbour it has met to sit with it while you go",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 60
+        },
+        "effects": [
+         {
+          "op": "visitor",
+          "category": "calmAdults",
+          "style": "calm",
+          "minutes": 60,
+          "briefed": true,
+          "childJob": false
+         }
+        ],
+        "why": "Fine while you build up alone time: it is not left for longer than it can cope with (S21, S25).",
+        "lesson": "L11-alone",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "hour",
+        "status": "draft",
+        "label": "Leave it for the hour with a chew; it has to learn",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 60
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "leave",
+           "minutes": 60,
+           "chew": true,
+           "lowKey": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Going far past what it can cope with makes alone time harder, not easier (S21). Build up in small steps.",
+        "lesson": "L11-alone",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "aloneBack",
+     "status": "draft",
+     "afterMinutes": 1,
+     "afterReturn": true,
+     "tag": "S",
+     "sourceIds": [
+      "S21",
+      "S24",
+      "S27"
+     ],
+     "card": {
+      "title": "Coming home",
+      "body": "You come back in. The puppy rushes to the door, jumping up and whining.",
+      "options": [
+       {
+        "id": "calm",
+        "status": "draft",
+        "label": "Say a quiet hello, wait for four paws on the floor, then greet it calmly and take it out to the toilet",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "takeOut",
+           "together": true
+          }
+         },
+         {
+          "op": "habit",
+          "key": "jumpUp",
+          "value": -0.03
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": -0.05
+         }
+        ],
+        "why": "Low-key comings and goings keep departures and returns ordinary (S21, S24).",
+        "lesson": "L11-alone",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "fuss",
+        "status": "draft",
+        "label": "Make a big fuss of it to say sorry",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "add",
+          "path": "needs.arousal",
+          "value": 15
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "attend"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": 0.1,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A big fuss on leaving or coming back makes those moments more exciting and harder for the puppy (S21).",
+        "lesson": "L11-alone",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it off for the crying and the mess",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Telling off after the event teaches nothing about being alone, and harsh responses are linked to more separation problems (S27).",
+        "lesson": "L11-alone",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "la-practice",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "In the practice room the puppy has already built up to 10 minutes alone (a game stand-in for two weeks of practice).",
+     "ask": "Is 10 minutes after two weeks a fair picture for a 10-week-old with steady practice?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "la-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The hour +0.15, a big fuss +0.1, telling off +0.2 (scaled by sensitivity); a short absence and a calm return -0.05 each. Each unit raises separation sensitivity by 0.3 and adds 15 to later peaks when alone. A big fuss adds 15 to arousal (spec 3.6.6).",
+     "ask": "Is a neighbour sitting with the puppy best, or only good, while alone time is being built up?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "la-hour",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "An hour is the example of too long: four hours is too long for a young puppy (S25), and the goal is about 30 minutes (S21).",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "parkRecall",
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [
+    "S54"
+   ],
+   "lesson": "L8-rewards",
+   "title": "Recall in the park",
+   "body": "Calling it back on a long line, and time to go home.",
+   "text": "Use a long line in a quiet place, call its name once in a happy voice, make coming back worth it every time, and let it go back to having fun. Never call it to tell it off.",
+   "debrief": "Calling again and again, chasing it, or a telling off when it arrives teaches it that its name means trouble.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 960,
+    "leadMinutes": 15,
+    "tailMinutes": 30,
+    "flags": {
+     "walkOk": true
+    }
+   },
+   "outcome": [
+    {
+     "kind": "habit",
+     "key": "recall",
+     "better": "higher"
+    },
+    {
+     "kind": "carry",
+     "key": "recallLoss",
+     "better": "lower"
+    }
+   ],
+   "beats": [
+    {
+     "id": "recallCall",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [
+      "S54"
+     ],
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 990,
+      "minuteTo": 1035,
+      "requires": [
+       "walkOk"
+      ]
+     },
+     "onShow": [
+      {
+       "op": "action",
+       "action": {
+        "type": "walk",
+        "minutes": 25,
+        "sniff": true,
+        "quiet": true
+       }
+      }
+     ],
+     "card": {
+      "title": "Recall in the park",
+      "body": "You are in a quiet corner of the park with the puppy on a long line. It is sniffing happily a few metres away.",
+      "options": [
+       {
+        "id": "nameTreat",
+        "status": "draft",
+        "label": "Say its name once in a happy voice, step back a few paces, and give a really good treat when it reaches you; then let it go back to sniffing",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": 0.15
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": -0.05
+         }
+        ],
+        "why": "Reward coming back with something it loves, and let it go again, so coming back never ends the fun. Reward-based training works best (S54).",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "repeat",
+        "status": "draft",
+        "label": "Call 'come, come, COME!' until it looks up",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": -0.05
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": 0.1
+         }
+        ],
+        "why": "A cue repeated while it is ignored loses its meaning. Call once, and make it easy to succeed.",
+        "lesson": "L8-rewards",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "chase",
+        "status": "draft",
+        "label": "Run after it to bring it back",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": -0.05
+         },
+         {
+          "op": "add",
+          "path": "needs.arousal",
+          "value": 15
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": 0.15
+         }
+        ],
+        "why": "Running after a puppy turns recall into a chasing game. Move away from it instead, so it follows you.",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "recallHome",
+     "status": "draft",
+     "afterMinutes": 15,
+     "tag": "GA",
+     "sourceIds": [
+      "S54"
+     ],
+     "card": {
+      "title": "Time to go home",
+      "body": "It is time to go. The puppy is playing with a stick at the far end of the line.",
+      "options": [
+       {
+        "id": "callPlay",
+        "status": "draft",
+        "label": "Call it once, treat, clip the lead on, play for a minute more, then head home",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": 0.1
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": -0.05
+         }
+        ],
+        "why": "If the lead only goes on when the fun ends, coming back starts to mean the end. Mix it up.",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "reel",
+        "status": "draft",
+        "label": "Reel it in on the line and go",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 2
+        },
+        "effects": [
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": -0.03
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": 0.05
+         }
+        ],
+        "why": "Fine for safety now and then, but it misses a chance to reward coming back.",
+        "lesson": "L8-rewards",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Call it, and tell it off for taking so long",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 2
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "habit",
+          "key": "recall",
+          "value": -0.1
+         },
+         {
+          "op": "carry",
+          "carry": "recallLoss",
+          "value": 0.25,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "If coming back leads to a telling off, it learns not to come back. Always make arriving good (S54).",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "pr-source",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The spec's sources do not cover recall. The rules come from spec 3.6.8 (name then something good builds recall; name then something unpleasant weakens it) and the reward-based principle (S54).",
+     "ask": "Please give or confirm a UK source for recall training advice (long line, call once, reward, release).",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "pr-habit",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "A rewarded recall adds 0.15 (then 0.1) to the recall habit through the usual learning rules; repeating the cue or chasing takes 0.05, reeling in 0.03, telling off 0.1. Recall loss takes a further 0.4 per unit.",
+     "ask": "Is a long line the right advice for a 13-week-old's first park visits?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "pr-walk",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The park visit is a 25-minute quiet walk, and the second card comes 15 minutes in.",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "teething",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S16",
+    "S17",
+    "S20"
+   ],
+   "lesson": "L9-chewing",
+   "extends": [
+    "teethingWeek"
+   ],
+   "title": "Teething",
+   "body": "Sore gums, chewing everything, and a tiny tooth on the rug.",
+   "text": "Put away what it should not chew, offer plenty of suitable chews and swap when it picks up the wrong thing, and make sure it rests. A baby tooth on the floor is normal.",
+   "debrief": "Leaving things in reach, or telling it off for chewing, can build a habit of chewing household things.",
+   "practice": {
+    "ageDays": 112,
+    "startMinute": 420,
+    "leadMinutes": 20,
+    "tailMinutes": 120
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "householdChewing",
+     "better": "lower"
+    },
+    {
+     "kind": "habit",
+     "key": "chew|household",
+     "better": "lower"
+    }
+   ],
+   "beats": [
+    {
+     "id": "teethingStart",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S16",
+      "S17"
+     ],
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 450,
+      "minuteTo": 495
+     },
+     "onShow": [
+      {
+       "op": "until",
+       "path": "scen.teethingUntil",
+       "minutes": 480
+      }
+     ],
+     "card": {
+      "title": "Sore gums",
+      "body": "It is chewing everything today: the table leg, your sleeve, the rug. Teething usually starts from about three months.",
+      "options": [
+       {
+        "id": "chews",
+        "status": "draft",
+        "label": "Put away what it should not chew, offer a few suitable chews, swap when it picks up the wrong thing, and let it nap",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tidy"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "giveChew"
+          }
+         },
+         {
+          "op": "habit",
+          "key": "chew|toy",
+          "value": 0.1
+         },
+         {
+          "op": "carry",
+          "carry": "householdChewing",
+          "value": -0.05
+         }
+        ],
+        "why": "Chewing is a need while teething, which lasts until about 6 to 7 months. Give it the right things to chew, and enough rest (S16, S17).",
+        "lesson": "L9-chewing",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "leave",
+        "status": "draft",
+        "label": "Leave things where they are; it will grow out of it",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "carry",
+          "carry": "householdChewing",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "What it practises chewing now is what it will go for later. Keep things out of reach (S16).",
+        "lesson": "L9-chewing",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it off every time it chews the wrong thing",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "householdChewing",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Chewing is a need while teething, and telling off never takes a need away. Swap for a chew instead (S16, S54).",
+        "lesson": "L9-chewing",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "teethingWeek",
+     "status": "draft",
+     "ref": "teethingWeek",
+     "practiceAfterMinutes": 180,
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "te-age",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "In the full game the first card comes on key day 3 (13 weeks), with chewing raised for eight hours; the model's teething curve starts at 16 weeks (ages.json). S16 gives 3 to 7 months, S20 baby teeth from about 4 months.",
+     "ask": "Is it fair to show the start of teething at 13 weeks?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "te-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Leaving things +0.15, telling off +0.2 (scaled by sensitivity); chews and swaps -0.05. Each unit adds 0.4 to the household-chewing habit and takes 0.2 from chewing toys.",
+     "ask": "Should the card mention frozen or cold chews? Any to avoid at this age?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "crateNight",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S26",
+    "S61",
+    "S62",
+    "S63",
+    "S4"
+   ],
+   "lesson": "L4-sleep",
+   "title": "The crate at night",
+   "body": "Where the crate goes, and crying in the small hours.",
+   "text": "Keep the crate beside your bed at first and move it gradually. When it cries in the night, answer: a calm, boring trip out, brief comfort, and back to bed.",
+   "debrief": "Shutting it away alone, leaving it to cry, or telling it off can make the crate and nights harder.",
+   "practice": {
+    "ageDays": 70,
+    "startMinute": 1230,
+    "leadMinutes": 20,
+    "tailMinutes": 60,
+    "setup": [
+     {
+      "op": "set",
+      "path": "crate.assoc",
+      "value": 0.4
+     }
+    ]
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "crateWorry",
+     "better": "lower"
+    },
+    {
+     "kind": "crate",
+     "key": "assoc",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "crateBedtime",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S26",
+      "S61",
+      "S63"
+     ],
+     "when": {
+      "keyDay": 2,
+      "minuteFrom": 1275,
+      "minuteTo": 1305,
+      "maxAgeDays": 84
+     },
+     "card": {
+      "title": "Bedtime in the crate",
+      "body": "It has started to like its crate in the day. Tonight, where will the crate go?",
+      "options": [
+       {
+        "id": "beside",
+        "status": "draft",
+        "label": "Beside your bed, with a soft blanket and something that smells of home, the door open",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "bedPlace",
+           "place": "bedroom"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "crate",
+           "night": true,
+           "door": "open"
+          }
+         },
+         {
+          "op": "add",
+          "path": "crate.assoc",
+          "value": 0.05,
+          "min": -1,
+          "max": 1
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": -0.05
+         }
+        ],
+        "why": "Keep the puppy in your bedroom at first, then move the bed gradually (S61, S63). Do not shut a puppy alone in a crate at night (S26).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "kitchenShut",
+        "status": "draft",
+        "label": "Shut it in the crate in the kitchen and go to bed; it has to learn",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 2
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "bedPlace",
+           "place": "kitchen"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "crate",
+           "night": true,
+           "door": "closed"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Dogs Trust advises against shutting a puppy alone in a crate at night (S26). Move the bed gradually, a step every few nights (S63).",
+        "lesson": "L4-sleep",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "crateCry",
+     "status": "draft",
+     "afterMinutes": 240,
+     "night": true,
+     "tag": "S",
+     "sourceIds": [
+      "S4",
+      "S62",
+      "S54"
+     ],
+     "onShow": [
+      {
+       "op": "nightWaking",
+       "reason": "company"
+      }
+     ],
+     "card": {
+      "title": "Crying in the night",
+      "body": "It is the middle of the night, and the puppy is awake and crying in its crate.",
+      "options": [
+       {
+        "id": "tripComfort",
+        "status": "draft",
+        "label": "A calm, quiet trip out to the toilet, then back to bed with a brief, gentle word",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "comfort",
+           "brief": true
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "nightTrip",
+           "calm": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": -0.05
+         }
+        ],
+        "why": "Distress at night means it needs you: check for the toilet, comfort briefly, and keep it boring (S4, S62).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "ignore",
+        "status": "draft",
+        "label": "Leave it to cry it out",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "ignoreCry"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Do not leave a young puppy to cry it out; it may need the toilet, and it needs to know you are there (S62).",
+        "lesson": "L4-sleep",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "play",
+        "status": "draft",
+        "label": "Get up and play with it until it is tired",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "playAtNight"
+          }
+         }
+        ],
+        "why": "Play at night teaches it that waking up is fun. Keep night trips calm and boring (S4).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it to be quiet",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A crying puppy needs comfort, not a telling off. Punishment adds stress and fear (S54, S62).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "cn-practice",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "In the practice room the puppy already likes its crate a little in the day (association 0.4 out of -1 to 1).",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "cn-timing",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Bedtime card at 21:15 to 21:45 on key day 2, only for puppies up to 12 weeks old (84 days); the crying card four hours later, when the scenario wakes the puppy (one waking a night is typical at this age in the model).",
+     "ask": "Is one waking a night at 10 weeks a fair example?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "cn-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Shut in the kitchen +0.15, crying it out +0.15, telling off +0.2 (scaled by sensitivity); beside the bed and a calm night trip -0.05 each. Each unit adds 20 stress at bedtime apart from you and takes 0.5 from how it feels about the crate.",
+     "ask": "Is a crate beside the bed with the door open the advice you would give, or door closed with you there?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "rainyDay",
+   "status": "draft",
+   "tag": "S",
+   "sourceIds": [
+    "S6",
+    "S17",
+    "S18"
+   ],
+   "lesson": "L10-brains",
+   "title": "Rainy-day boredom",
+   "body": "A wet day stuck indoors: toilet trips in the rain and a restless puppy.",
+   "text": "Go out with it for every toilet trip, under an umbrella to a sheltered spot. Indoors, short sniffing games and a little training use its brain, then help it nap.",
+   "debrief": "Wild games to tire it out, or being left bored all day, can build chewing and mouthing habits.",
+   "practice": {
+    "ageDays": 70,
+    "startMinute": 420,
+    "leadMinutes": 10,
+    "tailMinutes": 90
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "restless",
+     "better": "lower"
+    },
+    {
+     "kind": "stat",
+     "key": "mouthMinutes",
+     "better": "lower"
+    }
+   ],
+   "beats": [
+    {
+     "id": "rainyMorning",
+     "status": "draft",
+     "tag": "S",
+     "sourceIds": [
+      "S6"
+     ],
+     "when": {
+      "keyDay": 2,
+      "minuteFrom": 435,
+      "minuteTo": 465
+     },
+     "onShow": [
+      {
+       "op": "weather",
+       "kind": "rain"
+      }
+     ],
+     "card": {
+      "title": "A wet day",
+      "body": "It is pouring with rain, and the forecast says it will not stop all day.",
+      "options": [
+       {
+        "id": "together",
+        "status": "draft",
+        "label": "Go out with it for every toilet trip, under an umbrella to a sheltered spot, and plan short brain games indoors",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "flag",
+          "flag": "rainyTogether",
+          "value": true
+         }
+        ],
+        "why": "Many dogs dislike rain. Going out with them, to a sheltered spot, helps them go (S6).",
+        "lesson": "L5-toilet",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "doorOpen",
+        "status": "draft",
+        "label": "Leave the back door open so it can go out when it needs to",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "openDoor",
+           "door": "gardenDoor"
+          }
+         }
+        ],
+        "why": "Alone in the rain, a puppy often comes back in without going. Go out with it (S6).",
+        "lesson": "L5-toilet",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "pads",
+        "status": "draft",
+        "label": "Put puppy pads down by the back door for today",
+        "grade": "poor",
+        "costs": {
+         "money": 5,
+         "timeMin": 2
+        },
+        "effects": [
+         {
+          "op": "add",
+          "path": "prefs.kitchen_floor",
+          "value": 0.1,
+          "min": 0,
+          "max": 1
+         }
+        ],
+        "why": "Pads teach it to go indoors, which then has to be untaught. Go out with it instead (S6).",
+        "lesson": "L5-toilet",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "rainyBored",
+     "status": "draft",
+     "afterMinutes": 210,
+     "tag": "S",
+     "sourceIds": [
+      "S17",
+      "S18"
+     ],
+     "card": {
+      "title": "Climbing the walls",
+      "body": "It has been indoors all morning. It is restless, chewing the chair leg and pouncing on your feet.",
+      "options": [
+       {
+        "id": "brainGames",
+        "status": "draft",
+        "label": "Scatter part of its lunch in a towel to sniff out, do two minutes of sit practice, then settle it for a nap",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "add",
+          "path": "needs.boredom",
+          "value": -40
+         },
+         {
+          "op": "add",
+          "path": "needs.arousal",
+          "value": -10
+         },
+         {
+          "op": "habit",
+          "key": "chew|toy",
+          "value": 0.05
+         },
+         {
+          "op": "habit",
+          "key": "sit|cue",
+          "value": 0.03
+         },
+         {
+          "op": "carry",
+          "carry": "restless",
+          "value": -0.05
+         }
+        ],
+        "why": "Sniffing and short training use its brain. Tired or bored puppies mouth more, so a nap afterwards helps (S17, S18).",
+        "lesson": "L10-brains",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "rough",
+        "status": "draft",
+        "label": "A long, wild game of chase and tug to tire it out",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "play",
+           "minutes": 20,
+           "kind": "tug"
+          }
+         },
+         {
+          "op": "add",
+          "path": "needs.arousal",
+          "value": 20
+         },
+         {
+          "op": "carry",
+          "carry": "restless",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Wild games make a puppy more excited, not calmer, and an overtired puppy mouths more (S17, S18).",
+        "lesson": "L9-mouthing",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "ignore",
+        "status": "draft",
+        "label": "Ignore it and get on with your work",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "add",
+          "path": "needs.boredom",
+          "value": 20
+         },
+         {
+          "op": "carry",
+          "carry": "restless",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A bored puppy finds its own jobs, like the chair leg. Give it something better to do (S17).",
+        "lesson": "L10-brains",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "rd-sources",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The spec's sources cover rain and toileting (S6) and overtired mouthing (S17, S18), not brain games. Sniffing games and short training are from lesson 10 (Brains need work too).",
+     "ask": "Please confirm or give a source for indoor enrichment advice for a 10-week-old.",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "rd-effects",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Brain games take 40 from boredom and 10 from arousal; a wild game is 20 minutes of tug and adds 20 arousal; ignoring adds 20 boredom. Pads add 0.1 to the preference for the kitchen floor.",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "rd-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Wild game +0.2, ignoring +0.2 (scaled by sensitivity); brain games -0.05. Each unit adds 0.3 to the household-chewing habit and 0.2 to mouthing.",
+     "ask": "",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

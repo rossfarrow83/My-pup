@@ -11,3 +11,4 @@ export { simEvidence, EVIDENCE } from "./evidence.js";
 export { readyForTheWorld } from "./learning.js";
 export { sceneSummary, accidentEvents, decisionEvents, vetCallEvents, sessionStart } from "./telemetry.js";
 export { hhmm, ageDays, ageWeeks, dayIndex, minuteOfDay } from "./state.js";
+export { scenarioDefs, startScenario, runScenario, scenarioFinished, scenarioCarer, scenarioMeasures, scenarioReport, carryShown, worstOption, asGoodAs } from "./scenarios.js";

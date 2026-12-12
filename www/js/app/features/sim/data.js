@@ -3,7 +3,7 @@
    caching) the bundled copy in defaults.generated.js is used, which is generated from the same JSON
    by tools/sim-bundle-data.mjs and checked by tests/sim/content.test.mjs. */
 
-export const DATA_FILES = ["ages", "needs", "learning", "traits", "breeds-traits", "behaviours", "bodylang", "rooms", "hazards", "events", "difficulty", "social", "schedule", "scoring", "sources", "world", "tuning"];
+export const DATA_FILES = ["ages", "needs", "learning", "traits", "breeds-traits", "behaviours", "bodylang", "rooms", "hazards", "events", "difficulty", "social", "schedule", "scoring", "sources", "world", "tuning", "scenarios"];
 
 const byId = (items) => { const m = Object.create(null); for (const it of items || []) m[it.id] = it; return m; };
 const values = (items) => { const m = Object.create(null); for (const it of items || []) m[it.id] = it.value; return m; };
@@ -69,8 +69,35 @@ export function prepareData(raw) {
     visitorStyles: byId(raw.world.visitorStyles),
     sourceIds: new Set(raw.sources.items.map((s) => s.id))
   };
+  prepareScenarios(D, raw.scenarios);
   cache.set(raw, D);
   return D;
+}
+
+/* Life scenarios (scenarios.json): each is a short chain of decision cards ("beats"). A beat is a new card, or a ref to a
+   card that already exists in events.json. A beat with its own "when" is a milestone; one with "afterMinutes" follows
+   the beat before it. In the practice room every beat follows the one before (afterMinutes or practiceAfterMinutes).
+   D.chain says which beat follows a card in the full game, D.practiceChain in the practice room. */
+function prepareScenarios(D, sc) {
+  D.scenarios = Object.create(null); D.scenarioList = []; D.chain = Object.create(null); D.practiceChain = Object.create(null);
+  D.cardScenario = Object.create(null); D.carry = byId(sc.carry); D.carryList = sc.carry || []; D.scenarioRules = sc.rules || {};
+  for (const def of sc.items) {
+    const ids = def.beats.map((b) => b.ref || b.id);
+    def.beatIds = ids;
+    D.scenarios[def.id] = def; D.scenarioList.push(def);
+    def.beats.forEach((b, i) => {
+      const id = ids[i];
+      D.cardScenario[id] = def.id;
+      if (!b.ref) {
+        const card = Object.assign({}, b, { scenario: def.id });
+        D.cards[id] = card;
+        if (b.when) D.milestones = D.milestones.concat([card]);
+      }
+      const next = def.beats[i + 1];
+      if (next && next.afterMinutes != null) D.chain[id] = { next: ids[i + 1], afterMinutes: next.afterMinutes, afterReturn: !!next.afterReturn };
+      if (next) D.practiceChain[id] = { next: ids[i + 1], afterMinutes: next.afterMinutes != null ? next.afterMinutes : next.practiceAfterMinutes || 60, afterReturn: !!next.afterReturn };
+    });
+  }
 }
 
 /* Browser loader. fetchJson defaults to window.fetch; base is the folder holding the JSON files. */
@@ -93,7 +120,7 @@ export async function loadSimData({ base = "content/en/sim/", fetchJson, fallbac
    with their ids. Numbers, ids and rules always come from the English, so a translation can never change how the
    puppy behaves; a field it lacks stays English. Developer notes (about, note), the sources list and the tuning
    files are not translated. tests/structure.js checks every translation is complete. */
-export const SIM_TEXT_FILES = ["behaviours", "bodylang", "difficulty", "events", "hazards", "rooms", "schedule", "scoring", "social", "traits"];
+export const SIM_TEXT_FILES = ["behaviours", "bodylang", "difficulty", "events", "hazards", "rooms", "schedule", "scoring", "social", "traits", "scenarios"];
 export const SIM_TEXT_KEYS = new Set(["label", "caption", "text", "title", "body", "why", "fixLabel", "spot", "debrief", "notNeededText", "neededText", "snapCutawayText",
   // scoring.json "lines" (the trial summary) and social.json laterFearNote
   "decisions", "welfareDays", "welfare", "responsiveness", "learning", "nights", "vetCalls", "value"]);
