@@ -231,6 +231,7 @@ Every file is `{ type: "sim-<name>", version, about, items: [...] }`, following 
 | `world.json` | Weather by month, trip failure in bad weather, deliveries, household, visitor styles, the child, the vet visit |
 | `tuning.json` | Engine constants that are not curves: action defaults, night comfort, crate, handling, exposure, vet and swallow chances, cooldowns and so on |
 | `sources.json` | The 77 sources (S1 to S77) cited by the other files |
+| `scenarios.json` | The ten life scenarios (plan item B2): their beats (cards), triggers, practice-room set-up, outcome measures, carry-forward effects and rules for gentle scenes, with the game assumptions and questions for the behaviourist (summary in `docs/scenarios-review.md`) |
 
 `defaults.generated.js` is a bundled copy of all of these, so the engine works with no fetch (in tests, the single-file build, and offline before the cache is warm). After any change to the JSON, run `node tools/sim-bundle-data.mjs`. The content test fails if the bundle is stale (`--check` mode).
 
@@ -250,6 +251,7 @@ SIM_SEEDS=20 node --test tests/sim/*.test.mjs    # quick local run
 | `properties-scoring.test.mjs` | The careful carer passes. Luck does not change grades. Decisions are graded on the choice only. "Phone the vet" is never penalised. A whole quick trial |
 | `performance.test.mjs` | 7 days (10,080 steps) in well under a second, with the numbers printed |
 | `evidence.test.mjs` | Skills evidence: the careful carer earns it, neglect does not, telling off loses the kind-handling items, every hazard fixed is puppy-proofing |
+| `scenarios.test.mjs` | The ten life scenarios: good handling beats poor on each scenario's own outcome, the careful carer handles each one well and leaves no carry-forward effect, random choices never hold the day up, "Phone the vet" on every card, comfort at night, fireworks shown gently, all ten come up in a quick trial the carer still passes. `SIM_SCENARIO_SEEDS` sets the seeds (default 60) |
 
 Each property test prints a `# name {json}` line with its measured numbers.
 
@@ -267,6 +269,7 @@ The engine is wired into the app behind the `sim2` flag, **on by default** (`sim
 | `hints.js` | Just-in-time coaching on the first key day, one step at a time, and help when stuck (an urgent need ignored, long idle, drops on nothing, late marks): look, then a hint, then "Show me". Hints setting: off, some, lots. |
 | `debrief.js` | End of day: the timeline strip and list (routine counted on one line), "Why?" chains for accidents and upsets, three things that went well and one to try (with lessons), habit changes, costs, What if? for each decision; then the planner (six choices used in the skip), the skip summary, the next key day, and the result, which ends with the hour-by-hour trial's go-ahead question ("Do you still want this breed?": yes, another breed, not yet), kept where that trial keeps it (`S.trial.decision`). |
 | `practice.js` | A room where nothing counts: the signal gallery (with slow motion), poses, a timing trainer that measures screen delay (saved as `latencyMs`, at most 120 ms), and the gesture table. |
+| `scenarios.js` | The life scenarios in the practice room: the list (open once met in a trial), one scenario played on its own with "Phone the vet" always there, the why and lesson link for each choice, and the report; "May be harder later" on the debrief and result. |
 | `settings.js` | Difficulty (Gentle, Realistic; Real-life live is the live mode), indicators (auto, always, hints only, off), hints, pace, motion, hold time, timing help, describe, captions, vibration, left-handed, one-handed, pause when I leave, simpler screen. Shown in play and in Me. Settings never change a grade. |
 | `feedback.js` | Live regions (polite and urgent), haptics (`@capacitor/haptics` on native, `navigator.vibrate` on the web, only when switched on), reduced motion, telemetry. |
 | `view.js` | Registers the trial view, clicks, keys and the Me card; mounts the loop after each render; sends the day's telemetry. |
@@ -331,6 +334,19 @@ Keep `features/trial/reminders.js` (the reminder plumbing the simulation and the
 - **Native-speaker review** of the German and Welsh simulation wording (`strings-sim.json`, `strings-kitten-live.json`, `content/<locale>/sim/`); when the English changes, the structure test fails until the translations follow.
 - **The one-phone hand-over** (`#take=` links) is for the hour-by-hour trial; with the simulation, households share through `liveHouseholds`. The "Live sharing is not available right now" panel suggests a hand-over link only with the hour-by-hour trial (`live.fallback.text_handover`); with the simulation (and the kitten trial) it says to take turns with one phone (`live.fallback.text`).
 
+## Life scenarios (`scenarios.json`, `sim/scenarios.js`, `simui/scenarios.js`)
+
+Ten situations every new owner meets: the first vet visit, fireworks and loud noises, car travel, grooming and handling, visitors and children, being left alone, recall in the park, teething, the crate at night and rainy-day boredom. Each is data: a short run of decision cards (beats) with graded options, a "why" and a lesson for each option.
+
+- **Triggers.** A beat with `when` is a milestone like any other (key day and time window; `requires` flags; `maxAgeDays`). A beat with `ref` is an existing card that the scenario builds on (`firstVet`, `carJourney`, `visitorsAndChild`, `teethingWeek`). A beat with `afterMinutes` follows the one before it as a "scene" follow-up, which the director shows ahead of other cards (`afterReturn` waits until you are back from going out; `night: true` may show at night).
+- **Effects.** Beats and options use the usual effect ops plus `carry` (a carry-forward effect, optionally scaled by the puppy's sensitivity), `habit`, `if`, `until`, `weather`, `noise` and `nightWaking`; `onShow` effects run when the card appears; `varsFrom` fills a card's placeholders from the state.
+- **Carry-forward effects** (`carry` in the file, `state.carry`, 0 to 1) are what poor handling leaves for later: noise sensitivity, travel worry, handling aversion, wariness of children, separation distress, weaker recall, household chewing, crate worry, restlessness. Each one raises the peak of later exposures in its categories (`peakAdd`), adds worry at bedtime apart from you (`nightStressAdd`) or shifts the state once (`state`). The debrief and result list those over `rules.carryShowAbove`.
+- **Gentle scenes.** Fireworks are `gentle`: for `gentleMinutes` after the first card, the ladder stops at `rules.gentleMaxRung` (a tucked tail) and exposure peaks at `rules.gentleMaxPeak`, so young players never see a terrified puppy.
+- **Practice room.** `startScenario({ id, seed })` makes a puppy of the scenario's `practice.ageDays` at `practice.startMinute`, applies `practice.setup` and `practice.flags`, and queues the first beat; no other milestones run. `runScenario(sim, policy)` plays on (stopping at each card for the UI), `scenarioReport(sim)` gives the choices with their "why", the carry-forward effects and the outcome next to the careful carer's on the same seed. The run is never saved.
+- **Unlocking.** In the app a scenario opens in the practice room once it has come up in a trial (`state.scen.met`, remembered in `S.sim.scenSeen`), and all ten once a trial is finished.
+
+Every number not from a source is tagged `GA` with a note; each scenario lists its `assumptions` with a question for the behaviourist (`ask`). `docs/scenarios-review.md` is the reviewer's summary. All of it is draft.
+
 ## Changes from the spec, and what is not built yet
 
 Changed, with the reason:
@@ -351,7 +367,7 @@ Changed, with the reason:
 
 Not built yet:
 
-- **The groomer milestone.** Handling tolerance is modelled, but there is no groomer card.
-- **The fireworks-season chapter.** Sound practice and noise sensitivity exist, but there is no fireworks night event.
+- **The groomer milestone.** Home grooming and handling is a life scenario (`groomingHandling`); a visit to a groomer is not built.
+- **The fireworks-season chapter.** A fireworks evening is a life scenario (`fireworks`, key day 3); a season of several nights is not built.
 - **Sound.** Noises are captioned, not played.
 - **Gamepad.** Keyboard, touch, mouse and screen readers are covered; gamepads are not.
