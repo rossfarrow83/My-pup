@@ -136,6 +136,10 @@ jobs:
         run: node tests/rescue.js
       - name: Realistic kitten trial (kitSim flag off and on; fallback when it cannot load, a key day by keyboard, planner, result, skills, certificate, analytics, reduced motion, 320 px light and dark, German; axe)
         run: node tests/kitsim.js
+      - name: Experiments, rules (validation, denylist, assignment stability and spread, z-test)
+        run: node --test tests/experiments.test.mjs
+      - name: Experiments in the app (flag off unchanged; consent first; sticky draw and one exposure; invalid definitions ignored; paywall prices unchanged; admin Experiments section; de; 320 px; axe)
+        run: node tests/experiments.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)
