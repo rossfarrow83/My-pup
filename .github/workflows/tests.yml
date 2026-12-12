@@ -130,6 +130,8 @@ jobs:
         run: node tests/replay.js
       - name: Training games, second set (games2 flag off and on; good and poor runs, keyboard only, Spot the signals timed and with No time limit, reduced motion)
         run: node tests/games2.js
+      - name: Verified provider directory (directory flag off and on; area letters only, filtered on the phone; labels and report link; provider-apply.html; admin Directory tab for both roles; de; 320 px; axe)
+        run: node tests/directory.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
