@@ -59,8 +59,8 @@ if [ -n "${KEEP_STACK:-}" ] && "$SUPA" status --workdir "$WORK" >/dev/null 2>&1;
   "$SUPA" db reset --workdir "$WORK"
 else
   echo "run.sh: starting the local Supabase (the first run pulls its images, which takes a few minutes)"
-  # Only Postgres, the API gateway, PostgREST, Auth, Realtime and Mailpit: the rest is not used by the app.
-  start() { "$SUPA" start --workdir "$WORK" -x studio,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta; }
+  # Postgres, the API gateway, PostgREST, Auth, Realtime, Storage (0037 makes the lesson-videos bucket) and Mailpit.
+  start() { "$SUPA" start --workdir "$WORK" -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta; }
   if ! start; then
     # Most often an image pull refused by the registry ("Rate exceeded"): the CLI retries each pull a few times, but
     # can still give up. Clear what started, wait, and try once more; the images already pulled are kept.

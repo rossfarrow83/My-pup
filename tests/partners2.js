@@ -463,8 +463,14 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   await p.focus('[data-tab="cohort"]');
   await p.keyboard.press('Enter');
   await p.waitForSelector('#p2-weeks');
-  await p.focus('[data-act="p2csv"]');
-  const ring = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
+  /* On slow machines the tab can redraw after focus moves (taking focus with it): settle, then focus and look again. */
+  let ring = false;
+  for (let i = 0; i < 4 && !ring; i++) {
+    await p.waitForLoadState('networkidle').catch(() => {});
+    await p.focus('[data-act="p2csv"]');
+    await p.waitForTimeout(150);
+    ring = await p.evaluate(() => { const a = document.activeElement; if (!a || !a.matches('[data-act="p2csv"]')) return false; const s = getComputedStyle(a); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
+  }
   check(ring, 'keyboard: the Cohort tab opens with Enter, and focus is visible');
   await p.context().close();
 
