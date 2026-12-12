@@ -87,3 +87,15 @@ export function runLinkRoute(hash) {
   fn(value.slice(0, 200));
   return true;
 }
+
+/* Learning (the adaptive flag, features/adaptive/; docs/adaptive-learning.md). Every answer, game call and
+   simulation choice is reported with noteLearning(ref, right), and a wrong one can show whyLink(ref): a "Why?" button
+   to the lesson card that explains it. ref names the item: "q:<question id>", "food:<n>", "advert:<n>",
+   "walk:<moment>", "sit", "hz:<object>", "rd:<n>", "catgame:<game>:<n>", "sim:<lesson tag>". pickLearning(kind,
+   options) lets the adaptive module choose the next practice or daily question. With nothing registered (the flag
+   off) noteLearning does nothing, whyLink returns "" and pickLearning returns null, so every screen is as before. */
+const LEARNING = { note: null, why: null, pick: null };
+export function registerLearning(hooks) { Object.assign(LEARNING, hooks); }
+export function noteLearning(ref, right) { if (LEARNING.note) LEARNING.note(ref, right); }
+export function whyLink(ref) { return (LEARNING.why && LEARNING.why(ref)) || ""; }
+export function pickLearning(kind, options) { return (LEARNING.pick && LEARNING.pick(kind, options)) || null; }
