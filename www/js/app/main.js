@@ -194,6 +194,13 @@ const games2On = () => flags.flag("games2") === true && !catsSpecies.catMode;
 later(games2On, "games2", () => import("./features/games2/games.js"));
 later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
 
+/* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
+   imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
+   Last, so the order modules run in is unchanged. */
+import "./core/remote-flags.js";
+import "./core/untrusted.js";
+import "./core/version.js";
+import "./features/sim/migrate.js";
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();

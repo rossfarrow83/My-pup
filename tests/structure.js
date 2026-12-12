@@ -55,6 +55,12 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m) && !GATED(m)).length} modules; ${LATER.length} more only with their flags on)`, missing);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     check(LATER.length > 20 && modules.filter(GATED).every((m) => !loaded.has(m)), 'with their flags off (as shipped), no flag-gated module is fetched', modules.filter((m) => GATED(m) && loaded.has(m)));
+    /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it
+       there), so all of them are fetched as soon as main.js arrives, not a round trip or more later (tests/perf.js). */
+    const importsOf = (f) => [...fs.readFileSync(f, 'utf8').matchAll(/^\s*import\s+(?:[^"'();]*?from\s+)?["']([^"']+)["']/gm)].map((m) => rel(path.resolve(path.dirname(f), m[1])));
+    const direct = new Set(importsOf(path.join(APP, 'main.js'))), deep = new Set(), todo = [...direct];
+    while (todo.length) { const m = todo.pop(); for (const d of importsOf(path.join(ROOT, m))) if (!direct.has(d) && !deep.has(d)) { deep.add(d); todo.push(d); } }
+    check(deep.size === 0, `every module loaded up front is imported by main.js itself (${direct.size}), so all are fetched in one round trip`, [...deep]);
     // visit every view, in two states, so every view function runs at least once
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
     for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
@@ -76,7 +82,12 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Failed to load resource|ERR_|fonts/.test(m.text())) logs.push(m.type() + ': ' + m.text()); });
     p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
     await p.goto(URL);
-    check(await p.evaluate(() => window.TR && window.TR.ready === true && TR.simLoadedOk === true), 'sim2 on: the app starts with the simulation loaded');
+    check(await p.evaluate(() => window.TR && window.TR.ready === true && TR.interactive === true && TR.simLoadedOk === true), 'sim2 on: the app starts, and the simulation loads after the first screen');
+    /* simui/load.js hints every module of the simulation at once (SIM_FILES), so its import tree is one round trip. */
+    const simFiles = (await p.evaluate(() => TR.SIM_FILES)).map((f) => 'js/app/' + f.slice(2));
+    const simAll = walk(path.join(APP, 'features/sim'), /\.js$/).concat(walk(path.join(APP, 'features/simui'), /\.js$/)).map(rel)
+      .filter((m) => !['simui/load.js', 'simui/skills.js', 'sim/migrate.js', 'sim/evidence-ids.js'].some((x) => m.endsWith('/features/' + x)));
+    check(simAll.length > 30 && simAll.every((m) => simFiles.includes(m)) && simFiles.every((m) => simAll.includes(m)), `simui/load.js SIM_FILES lists every module of the simulation (${simAll.length})`, { missing: simAll.filter((m) => !simFiles.includes(m)), extra: simFiles.filter((m) => !simAll.includes(m)) });
     const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !GATED(m) && !loaded.has(m));
     check(missing.length === 0, `sim2 on: every module in www/js/app but the flag-gated ones is loaded (${modules.length - modules.filter(GATED).length} modules)`, missing);
     const views = await p.evaluate(() => Object.keys(TR.VIEWS));
