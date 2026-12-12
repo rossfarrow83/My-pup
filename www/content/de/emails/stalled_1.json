@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "First of up to three reminders for someone who started and then stopped: 2 to 4 days after their progress last changed. Stops when they pass, turn reminders off or unsubscribe.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mach da weiter, wo du aufgehört hast",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt ist gespeichert. Der nächste Schritt ist kurz.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dein nächster Schritt wartet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast mit {brand} gut angefangen. Alles ist gespeichert, und der nächste Schritt dauert etwa fünf Minuten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Weitermachen",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Das ist die erste von höchstens drei Erinnerungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

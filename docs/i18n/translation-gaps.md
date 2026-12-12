@@ -1,0 +1,112 @@
+# Translation gaps filled (December 2026)
+
+A note for the German and Welsh native reviewers: what was still missing from `www/content/de/` and
+`www/content/cy/`, what was drafted to fill it, and what is the same as English on purpose. Every new text is a
+**draft** (`status: "draft"`, empty reviewer), like the rest of both translations, and needs a native speaker. Texts
+about health, behaviour, money or the law are translated faithfully from the English and need the same specialist
+review as the English as well (`docs/content-review.md`). Style and terms: `glossary-de.md` (du) and
+`glossary-cy.md` (chi).
+
+## Counts (`npm run tm:check`)
+
+| | Untranslated | Same as English | Not recorded |
+|---|---|---|---|
+| German before | 126 | 105 | 504 |
+| German after | 1 | 104 | 0 |
+| Welsh before | 18 | 60 | 528 |
+| Welsh after | 10 | 60 | 0 |
+
+"Not recorded" meant a translation with no entry in the translation memory baseline (`tm-baseline.json`): the
+feature translations made since the last `node scripts/tm.mjs record` (Expert Q&A, council, podcasts, research, Me
+groups, video, widgets, examiners, store captions). They were already translated; `record` was run, nothing was
+retranslated.
+
+## Translated now
+
+German, 140 texts, all in `emails/` (the German emails were English until now; German had only the Kickstarter,
+lifecycle and partner bulk-invite emails):
+
+| File | Texts |
+|---|---|
+| `emails/auth_confirm_signup.json` | 7 |
+| `emails/auth_magic_link.json` | 7 |
+| `emails/certificate.json` | 8 |
+| `emails/checkin_due.json` | 8 |
+| `emails/household_invite.json` | 8 |
+| `emails/layout.json` (the 18 items it lacked) | 18 |
+| `emails/moderator_alert.json` | 7 |
+| `emails/partner_invite.json` | 8 |
+| `emails/pass_receipt.json` | 8 |
+| `emails/reengage.json` | 7 |
+| `emails/stalled_1.json` | 7 |
+| `emails/stalled_2.json` | 7 |
+| `emails/stalled_3.json` | 8 |
+| `emails/waitlist_confirm.json` | 8 |
+| `emails/welcome.json` | 9 |
+| `kitsim/events.json` (`emergent[zoomies].text`, "Zoomies!" → „Wildes Toben!“, as the glossary's „nächtliches Toben“) | 1 |
+
+Welsh, 8 texts: `emails/moderator_alert.json` (7, the one email Welsh did not have) and `emails/layout.json`
+`footer_staff` (1, the moderators' footer).
+
+The emails keep the English's ids, kinds, `{placeholders}` and button links exactly; there is no markup in email
+text (the Worker escapes it). `worker/email` rebuilds `src/templates.gen.json`, and its tests now render every email
+in German and Welsh and compare each file with the English (`test/render.test.ts`). The sign-in emails
+(`auth_*`) are drafted too, but Supabase sends one template for everyone, which stays English
+(`worker/email/auth-templates/`).
+
+### For the German reviewer: please confirm
+
+- „{wave}-Monats-Check-in“ in `checkin_due` (works for 1, 6 and 12; the app says „Check-in nach 6 Monaten“).
+- `reengage` button „{puppy}: jetzt besuchen“: „{puppy} besuchen“ would read „Dein Welpe besuchen“ when the
+  Worker uses the fallback name („dein Welpe“), which is the wrong case. The English is "Visit {puppy}".
+- `household_invite` subject „{inviter} hat dich in einen {brand}-Haushalt eingeladen“ ("their household",
+  without a gendered pronoun).
+- `footer_staff` „weil du für {brand} moderierst“ (neutral wording, glossary step 1).
+- `layout` `sender` „{brand} wird betrieben von {company}, {address}.“ keeps the address last, so the Worker's
+  rule for an empty address (it removes ", ." at the end) still works.
+- `pass_receipt` keeps „Quittung“ (as the payments wording) and „Referenz“. Consumer and receipt wording also
+  needs the lawyer (the email is off: `PASS_RECEIPTS`).
+- `certificate` note: „kein amtlicher Nachweis und keine offizielle Qualifikation“ for "not an official licence or
+  qualification" (the glossary's rule that the app never claims to be a Sachkundenachweis still holds).
+
+### For the Welsh reviewer: please confirm
+
+- "consol gweinyddu" for the admin console, "rhybudd" for the alert, "Pryderon o’r dudalen gymorth" for concerns
+  from the support page, "Worker e-bost" (Worker is the Cloudflare product's name) in `footer_staff`.
+
+## The same as English on purpose
+
+`tm.mjs` counts a text as "same" whenever it equals the English, and has no list of intended ones; the content lint
+shows them to each reviewer as "translate it, or confirm it stays". These were checked one by one and stay, and are
+recorded in `tm-baseline.json` with `node scripts/tm.mjs record`:
+
+In German 104 texts: 16 names, 12 places, 5 medicines, 6 badge levels, 37 words, 23 placeholder lines and 5 notes. In
+Welsh 60: 15 names, 12 places, 5 medicines, 5 words and 23 placeholder lines.
+
+- **Badge levels (German):** Bronze and Gold in the three skills files.
+- **Names:** breeds (Labrador Retriever, Cockapoo, Border Collie, Cavalier King Charles Spaniel, and in German
+  Greyhound), XL Bully, Rottweiler, the sample people and pets (Tom, Ewa, Asha, Leila, Dev, Sam, Miso, Luna, Toffee,
+  Olive, Mango), the brand (`{brand}`, "Trial Run").
+- **Places that are spelt the same:** Bremen and Berlin (both), England and Wales and "in England", "in Wales",
+  "in Bremen", "in Berlin" (German); "Canton Fribourg", "Canton Neuchâtel", "Canton Basel-Stadt" (Welsh, as its
+  "Canton Zürich") and "Oceania" (Welsh).
+- **Medicines:** Paracetamol, Ibuprofen, Aspirin (the question about human painkillers; German spells them the same.
+  Welsh: please confirm "Aspirin" or "Asbrin").
+- **Words that are the same in German:** Bronze, Gold, Tricks, Pause, Plan, Name, Stress, Live, Offline, Café,
+  Check-ins (glossary), Feedback, System, Browser, Position, Details, Training, Ball, Vibration, Normal, Video, Code,
+  „Text: {text}“, „Version {version}“, „Person {v1}“, and the marker word „Yes!“ (kept in English, glossary
+  [confirm]).
+- **Words that are the same in Welsh:** Rota, System, Person {v1}, Pat (as in "Rhoi pat") and Log (as in "Log y ci
+  bach").
+- **Only placeholders and punctuation:** "{type}: {label}", "{date}, {time}", "{what} {when}", "{rate}×",
+  "{pct}%", "{all} / {some} / {none}", `{brand}` alone and the like (23 in each language).
+- **Internal notes:** the five `prices.json` notes in German (developer notes about pricing, never shown;
+  `glossary-de.md`, "Left in English").
+
+## Still untranslated on purpose
+
+- `lifecycle.json` `countdown.device.days` ("7 1 0", both languages): the days a device reminder fires, data that the
+  translation memory reads as text because it has spaces. A translation that copied it would override the English
+  if the days change, so the app takes it from the English.
+- `prices.json` `country` and `note` (Welsh, 9): ISO country codes and developer notes. The Welsh file holds only the
+  market names, so prices, codes and notes always come from the English (`welsh.md`).

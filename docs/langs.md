@@ -78,8 +78,9 @@ node scripts/tm.mjs check                                 CI
   Changed items that were in review or approved need `npm run review:refresh -- --locale <loc>`.
 - **`check`** (CI, in `tests.yml` and `tests/langs.js`) fails only on structural problems: placeholders or markup that
   differ, a translation that is not text, a key that is not unique, a broken baseline. Drafts, missing, stale and
-  unrecorded texts are counted, never failures. Today: de 9,407 texts (126 untranslated, mostly emails not yet in
-  German), cy 9,631 (18 untranslated); none stale.
+  unrecorded texts are counted, never failures. Today: de 9,911 texts (1 untranslated, 104 the same as English),
+  cy 10,159 (10 untranslated, 60 the same as English); none stale, all recorded. What is left is data or names, on
+  purpose: `docs/i18n/translation-gaps.md`.
 
 ## Owner steps
 

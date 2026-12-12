@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "A receipt for a Learner or Household pass. Off by default (PASS_RECEIPTS in worker/email/wrangler.toml): Stripe, Apple and Google already send receipts. Switch it on only if the payments set-up stops using Stripe's.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Deine Quittung für den {pass}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Einmal zahlen, kein Abo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Danke",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Danke, dass du den {pass} gekauft hast. Es ist eine einmalige Zahlung: Es gibt kein Abo und nichts weiter zu bezahlen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Betrag: {amount}. Datum: {date}. Referenz: {ref}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "{brand} öffnen",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Bewahre diese E-Mail als Quittung auf. Wenn du eine Frage zu deiner Zahlung hast, antworte auf diese E-Mail.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

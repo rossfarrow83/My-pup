@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once when someone gets a check code for their certificate (TRCloud.issueCertificate). {checkUrl} is the public check page for the code.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Zertifikat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Prüfcode lautet {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Herzlichen Glückwunsch zum Bestehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Aus deinem L-Schild ist jetzt ein P-Schild geworden. Dein Prüfcode lautet {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Eine Zucht oder ein Tierschutzverein kann den Code auf unserer Seite zur Zertifikatsprüfung prüfen. Dort sieht man nur den ersten Buchstaben deines Vornamens, wo du wohnst, das Datum und ob der Code gültig ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Seite zur Zertifikatsprüfung öffnen",
+      "url": "{checkUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Das Zertifikat hält fest, was du in {brand} gelernt und geübt hast. Es ist kein amtlicher Nachweis und keine offizielle Qualifikation.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

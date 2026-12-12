@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "\"Your puppy misses you\": marketing, so only ever sent with marketing consent. At least 21 days without progress, at most once every 90 days, never to someone who has passed.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{puppy} vermisst dich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Übungswelpe wartet genau dort, wo du aufgehört hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "{puppy} vermisst dich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} wartet seit deinem letzten Besuch auf dem Weg. Es ist ein Übungswelpe, also geht es ihm bestens, aber über einen weiteren Spaziergang würde er sich sehr freuen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dein Fortschritt ist gespeichert, wann immer du so weit bist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "{puppy}: jetzt besuchen",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

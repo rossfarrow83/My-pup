@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Double opt-in for the waitlist: sent once a day at most per address after someone joins at join.html. Nothing else is sent to a waitlist address until it is confirmed. {confirmUrl} opens join.html?confirm=TOKEN.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Bestätige deinen Platz auf der {brand}-Warteliste",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein Tippen zum Bestätigen. Wenn du das nicht warst, ignoriere diese E-Mail.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bitte bestätige deine E-Mail-Adresse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Danke, dass du dich auf die {brand}-Warteliste gesetzt hast. Bitte bestätige, dass das deine E-Mail-Adresse ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "E-Mail-Adresse bestätigen",
+      "url": "{confirmUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Der Link funktioniert 7 Tage lang. Bis du bestätigst, schreiben wir dir keine weitere E-Mail.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du dich nicht eingetragen hast, kannst du diese E-Mail ignorieren: Es passiert nichts, solange du nicht auf den Button tippst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

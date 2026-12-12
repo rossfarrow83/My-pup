@@ -1,0 +1,8 @@
+{
+  "type": "question-bank", "version": 1, "about": "Test questions.",
+  "items": [
+    { "id": "q1", "q": "How long do puppies sleep?", "options": ["Up to 18 hours", "Two hours"], "answer": 0, "card": "l1-c1", "status": "draft", "reviewer": "", "reviewedAt": "" },
+    { "id": "q2", "q": "What does it see?", "options": ["Everything", "Nothing"], "answer": 0, "card": "l1-eyes", "status": "draft", "reviewer": "", "reviewedAt": "" },
+    { "id": "q3", "q": "Where is this card?", "options": ["Gone", "Here"], "answer": 0, "card": "l4-c2", "status": "draft", "reviewer": "", "reviewedAt": "" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "t.hello": "Hallo <b>{nom}</b>, willkommen zurück.",
+  "t.weeks": { "one": "{count} Woche", "other": "{count} Wochen" },
+  "t.age": "Welpen verlassen ihre Mutter mit 10 Wochen, nie früher.",
+  "t.tags": "Header t=<time>,v1=<signature> on every request.",
+  "t.unclosed": "Lies <b>das zuerst.",
+  "t.page": "Siehe <a href=\"page.html\">die Seite</a> oder <a href=\"missing.html\">diese</a>.",
+  "t.long": "Lang.",
+  "t.us": "Wähle deine Lieblingsfarbe.",
+  "t.gloss": "Halte deinen Welpen an der Leine.",
+  "t.law": "Es ist verboten.",
+  "t.ext": "Mehr unter https://example.test/advice/page und https://www.example.test/other.",
+  "t.empty": "",
+  "t.only-german": "Nicht im Englischen."
+}

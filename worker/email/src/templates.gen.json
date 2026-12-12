@@ -415,6 +415,11 @@
       "text": "Gofynnodd rhywun i ni anfon yr un e-bost hwn atoch chi. Dydyn ni ddim wedi eich ychwanegu at unrhyw restr bostio."
      },
      {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod yn gymedrolwr ar gyfer {brand}. Y Worker e-bost sy’n penderfynu pwy sy’n cael y rhain (MODERATOR_EMAIL)."
+     },
+     {
       "id": "footer_checkins",
       "kind": "text",
       "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i wiriadau ar ôl i’ch ci bach neu’ch cath fach ddod adref, ac wedi gofyn am e-bost pan fydd un yn barod."
@@ -678,6 +683,47 @@
       "id": "note",
       "kind": "small",
       "text": "Fe wnaethoch chi ofyn am e-byst cyfri’r dyddiau yn yr ap a dewis cadw’r dyddiad gyda’ch cyfrif. Gallwch newid neu dynnu’r dyddiad yn Fi, o dan Negeseuon."
+     }
+    ]
+   },
+   "moderator_alert": {
+    "category": "staff",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: adroddiadau newydd i’w gwirio ({count})"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Edrychwch arnyn nhw o fewn 24 awr, os gwelwch yn dda."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae adroddiadau newydd yn aros"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Newydd ers y rhybudd diwethaf: {count}. Cyfarfodydd: {meetup}. Pobl: {person}. Pryderon o’r dudalen gymorth: {concern}. Atebion AI: {ai_answer}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Agorwch y consol gweinyddu i’w darllen a phenderfynu beth i’w wneud. Ein targed yw ymateb o fewn 24 awr."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y consol gweinyddu",
+      "url": "{adminUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Does dim manylion am yr adroddiadau yn yr e-bost hwn, yn fwriadol. Mewngofnodwch i’r consol i’w gweld."
      }
     ]
    },
@@ -1092,6 +1138,88 @@
    }
   },
   "de": {
+   "auth_confirm_signup": {
+    "category": "auth",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Bestätige deine E-Mail-Adresse für {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tippe zum Bestätigen oder gib den Code in der App ein."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bestätige deine E-Mail-Adresse"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tippe auf den Button, um deine E-Mail-Adresse zu bestätigen und dich bei {brand} anzumelden."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Bestätigen und anmelden",
+      "url": "{link}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Du nutzt die App? Gib stattdessen diesen Code ein: {code}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren: Ein Konto wird nur angelegt, wenn du bestätigst."
+     }
+    ]
+   },
+   "auth_magic_link": {
+    "category": "auth",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein Anmeldelink für {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tippe zum Anmelden oder gib den Code in der App ein."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bei {brand} anmelden"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tippe auf den Button, um dich auf diesem Gerät anzumelden."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Anmelden",
+      "url": "{link}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Du nutzt die App? Gib stattdessen diesen Code ein: {code}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Der Link und der Code funktionieren einmal und laufen nach einer Stunde ab. Wenn du keine Anmeldung angefordert hast, kannst du diese E-Mail ignorieren."
+     }
+    ]
+   },
    "backer_code": {
     "category": "service",
     "items": [
@@ -1199,18 +1327,246 @@
      }
     ]
    },
+   "certificate": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Zertifikat"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Prüfcode lautet {code}."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Herzlichen Glückwunsch zum Bestehen"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Aus deinem L-Schild ist jetzt ein P-Schild geworden. Dein Prüfcode lautet {code}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Eine Zucht oder ein Tierschutzverein kann den Code auf unserer Seite zur Zertifikatsprüfung prüfen. Dort sieht man nur den ersten Buchstaben deines Vornamens, wo du wohnst, das Datum und ob der Code gültig ist."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Seite zur Zertifikatsprüfung öffnen",
+      "url": "{checkUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Das Zertifikat hält fest, was du in {brand} gelernt und geübt hast. Es ist kein amtlicher Nachweis und keine offizielle Qualifikation."
+     }
+    ]
+   },
+   "checkin_due": {
+    "category": "checkins",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {wave}-Monats-Check-in ist bereit"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein paar freiwillige Fragen dazu, wie es läuft. Weniger als 2 Minuten."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wie läuft es?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Es ist Zeit für deinen {wave}-Monats-Check-in. Du hast ein paar kurzen, freiwilligen Fragen zum Leben seit dem Einzug deines Neuzugangs zugestimmt: Das dauert weniger als 2 Minuten, und du kannst jede Frage überspringen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Deine Antworten werden immer nur zusammen mit denen anderer Menschen gezählt, in Gruppen von mindestens 10. Niemand sieht deine Antworten einzeln."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Check-in beantworten",
+      "url": "{siteUrl}#checkin"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Du bekommst höchstens eine E-Mail für jeden der drei Check-ins. Um sie zu beenden, nutze den Link unten oder beende die Check-ins in der App unter Ich."
+     }
+    ]
+   },
+   "household_invite": {
+    "category": "invite",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{inviter} hat dich in einen {brand}-Haushalt eingeladen"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Teilt euch einen Übungswelpen, bevor der echte einzieht."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Tritt dem Haushalt bei"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{inviter} bereitet sich mit {brand} auf einen Welpen vor und möchte den Übungswelpen mit dir teilen: Wer macht die nächtliche Pipi-Runde, wer geht Gassi?"
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Dem Haushalt beitreten",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Der Link funktioniert einmal und läuft nach 7 Tagen ab."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "{inviter} hat deine E-Mail-Adresse in die App eingegeben. Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren."
+     }
+    ]
+   },
    "layout": {
     "category": null,
     "items": [
+     {
+      "id": "greeting_fallback",
+      "kind": "text",
+      "text": "Hallo,"
+     },
+     {
+      "id": "puppy_fallback",
+      "kind": "text",
+      "text": "dein Welpe"
+     },
+     {
+      "id": "inviter_fallback",
+      "kind": "text",
+      "text": "Jemand, den du kennst"
+     },
+     {
+      "id": "org_fallback",
+      "kind": "text",
+      "text": "Eine Organisation, die du kennst"
+     },
+     {
+      "id": "button_fallback",
+      "kind": "text",
+      "text": "Falls der Button nicht funktioniert, kopiere diesen Link in deinen Browser:"
+     },
+     {
+      "id": "footer_service",
+      "kind": "text",
+      "text": "Das ist eine Service-E-Mail zu deinem {brand}-Konto oder deiner Anmeldung. Wir senden sie auch, wenn du andere E-Mails abbestellt hast."
+     },
+     {
+      "id": "footer_reminders",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du den {brand}-Kurs begonnen hast. Erinnerungen sind freiwillig: Du kannst sie jederzeit ausschalten."
+     },
+     {
+      "id": "footer_marketing",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du Neuigkeiten und Tipps von {brand} zugestimmt hast. Du kannst dich jederzeit abmelden."
+     },
+     {
+      "id": "footer_invite",
+      "kind": "text",
+      "text": "Jemand hat uns gebeten, dir diese eine E-Mail zu senden. Wir haben dich auf keine Mailingliste gesetzt."
+     },
+     {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du für {brand} moderierst. Wer sie bekommt, wird im E-Mail-Worker festgelegt (MODERATOR_EMAIL)."
+     },
+     {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du Check-ins nach dem Einzug deines Welpen oder Kätzchens zugestimmt und um eine E-Mail gebeten hast, wenn einer bereit ist."
+     },
      {
       "id": "footer_lifecycle",
       "kind": "text",
       "text": "Du bekommst diese E-Mail, weil du in der {brand}-App E-Mails zu deinem Fortschritt und deinem Einzugstag angefordert hast. Du kannst sie jederzeit über den Link unten ausschalten oder unter Ich, bei Nachrichten."
      },
      {
+      "id": "unsubscribe_reminders",
+      "kind": "text",
+      "text": "Erinnerungen ausschalten"
+     },
+     {
+      "id": "unsubscribe_marketing",
+      "kind": "text",
+      "text": "Abmelden"
+     },
+     {
+      "id": "unsubscribe_invite",
+      "kind": "text",
+      "text": "Schickt mir nie wieder E-Mails"
+     },
+     {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Check-in-E-Mails beenden"
+     },
+     {
       "id": "unsubscribe_lifecycle",
       "kind": "text",
       "text": "Diese E-Mails beenden"
+     },
+     {
+      "id": "preferences",
+      "kind": "text",
+      "text": "E-Mail-Einstellungen"
+     },
+     {
+      "id": "sender",
+      "kind": "text",
+      "text": "{brand} wird betrieben von {company}, {address}."
+     },
+     {
+      "id": "privacy",
+      "kind": "text",
+      "text": "Datenschutzhinweis"
      }
     ]
    },
@@ -1429,6 +1785,47 @@
      }
     ]
    },
+   "moderator_alert": {
+    "category": "staff",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: neue Meldungen zu prüfen ({count})"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Bitte sieh sie dir innerhalb von 24 Stunden an."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Neue Meldungen warten"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Neu seit der letzten Benachrichtigung: {count}. Treffen: {meetup}. Personen: {person}. Anliegen über die Support-Seite: {concern}. KI-Antworten: {ai_answer}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Öffne die Admin-Konsole, um sie zu lesen und zu entscheiden, was zu tun ist. Unser Ziel ist, innerhalb von 24 Stunden zu reagieren."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Admin-Konsole öffnen",
+      "url": "{adminUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Diese E-Mail enthält absichtlich keine Details zu den Meldungen. Melde dich in der Konsole an, um sie zu sehen."
+     }
+    ]
+   },
    "partner_bulk_invite": {
     "category": "service",
     "items": [
@@ -1477,6 +1874,364 @@
       "id": "footer",
       "kind": "footer",
       "text": "Du bekommst diese eine E-Mail, weil {org} uns deine Adresse gegeben hat, um dich einzuladen, und uns gesagt hat, dass du damit einverstanden bist. Wir setzen dich auf keine Liste."
+     }
+    ]
+   },
+   "partner_invite": {
+    "category": "invite",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} hat dich zu {brand} eingeladen"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein kurzer Kurs für Menschen, die bald einen Hund bekommen."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Du wurdest eingeladen"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} hat dich zu {brand} eingeladen, einem kurzen Kurs für Menschen, die bald einen Hund bekommen: Kümmere dich um einen Übungswelpen, mach zwölf kurze Lektionen und bestehe einen Test in drei Teilen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} sieht nicht, wie du vorankommst, außer du entscheidest dich, es zu teilen."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Einladung annehmen",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "{org} hat uns deine E-Mail-Adresse mit deinem Einverständnis gegeben. Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren."
+     }
+    ]
+   },
+   "pass_receipt": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Deine Quittung für den {pass}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Einmal zahlen, kein Abo."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Danke"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Danke, dass du den {pass} gekauft hast. Es ist eine einmalige Zahlung: Es gibt kein Abo und nichts weiter zu bezahlen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Betrag: {amount}. Datum: {date}. Referenz: {ref}."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "{brand} öffnen",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Bewahre diese E-Mail als Quittung auf. Wenn du eine Frage zu deiner Zahlung hast, antworte auf diese E-Mail."
+     }
+    ]
+   },
+   "reengage": {
+    "category": "marketing",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{puppy} vermisst dich"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Übungswelpe wartet genau dort, wo du aufgehört hast."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "{puppy} vermisst dich"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} wartet seit deinem letzten Besuch auf dem Weg. Es ist ein Übungswelpe, also geht es ihm bestens, aber über einen weiteren Spaziergang würde er sich sehr freuen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Dein Fortschritt ist gespeichert, wann immer du so weit bist."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "{puppy}: jetzt besuchen",
+      "url": "{siteUrl}"
+     }
+    ]
+   },
+   "stalled_1": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mach da weiter, wo du aufgehört hast"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt ist gespeichert. Der nächste Schritt ist kurz."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dein nächster Schritt wartet"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast mit {brand} gut angefangen. Alles ist gespeichert, und der nächste Schritt dauert etwa fünf Minuten."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Weitermachen",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Das ist die erste von höchstens drei Erinnerungen."
+     }
+    ]
+   },
+   "stalled_2": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Fünf Minuten auf einmal: bereit für einen Welpen"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Eine Lektion oder eine Station auf dem Weg reicht völlig."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Kurz und regelmäßig klappt am besten"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Den meisten fällt der Kurs in kurzen Etappen am leichtesten: eine Lektion oder eine Station auf dem Weg nach der anderen. Du kannst aufhören und weitermachen, wann immer du willst."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Zum Weg",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Das ist die zweite von höchstens drei Erinnerungen."
+     }
+    ]
+   },
+   "stalled_3": {
+    "category": "reminders",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Unsere letzte Erinnerung"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt bleibt gespeichert, wann immer du ihn brauchst."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Komm zurück, wann es dir passt"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Das ist die letzte Erinnerung, die wir dir schicken. Dein Fortschritt bleibt gespeichert, du kannst also zurückkommen, wann es dir passt."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Und falls du entschieden hast, dass jetzt nicht der richtige Zeitpunkt für einen Hund ist, ist das auch ein gutes Ergebnis."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Weitermachen",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Wir schicken dir keine weiteren Erinnerungen."
+     }
+    ]
+   },
+   "waitlist_confirm": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Bestätige deinen Platz auf der {brand}-Warteliste"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein Tippen zum Bestätigen. Wenn du das nicht warst, ignoriere diese E-Mail."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bitte bestätige deine E-Mail-Adresse"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Danke, dass du dich auf die {brand}-Warteliste gesetzt hast. Bitte bestätige, dass das deine E-Mail-Adresse ist."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "E-Mail-Adresse bestätigen",
+      "url": "{confirmUrl}"
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Der Link funktioniert 7 Tage lang. Bis du bestätigst, schreiben wir dir keine weitere E-Mail."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du dich nicht eingetragen hast, kannst du diese E-Mail ignorieren: Es passiert nichts, solange du nicht auf den Button tippst."
+     }
+    ]
+   },
+   "welcome": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Konto ist bereit"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt wird jetzt in deinem Konto gespeichert."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Willkommen bei {brand}"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Dein Konto ist eingerichtet. Dein Welpe, deine Lektionen und dein Testfortschritt werden jetzt darin gespeichert, sodass du auf einem anderen Handy oder Computer weitermachen kannst."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Wann immer du so weit bist, zeigt dir der Weg deinen nächsten Schritt."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "{brand} öffnen",
+      "url": "{siteUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "text",
+      "text": "Melde dich jedes Mal mit dieser E-Mail-Adresse an. Wir schicken dir einen neuen Anmeldelink, wann immer du ihn anforderst, und fragen nie nach einem Passwort."
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du dieses Konto nicht angelegt hast, antworte auf diese E-Mail, und wir löschen es."
      }
     ]
    }

@@ -76,6 +76,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod yn gymedrolwr ar gyfer {brand}. Y Worker e-bost sy’n penderfynu pwy sy’n cael y rhain (MODERATOR_EMAIL).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "footer_checkins",
       "kind": "text",
       "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i wiriadau ar ôl i’ch ci bach neu’ch cath fach ddod adref, ac wedi gofyn am e-bost pan fydd un yn barod.",

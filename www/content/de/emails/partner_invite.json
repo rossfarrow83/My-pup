@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, only when a verified partner organisation typed the person's email and ticked that they agreed to give it (partner portal). {inviteUrl} is the #partner= link.",
+  "category": "invite",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} hat dich zu {brand} eingeladen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein kurzer Kurs für Menschen, die bald einen Hund bekommen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Du wurdest eingeladen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} hat dich zu {brand} eingeladen, einem kurzen Kurs für Menschen, die bald einen Hund bekommen: Kümmere dich um einen Übungswelpen, mach zwölf kurze Lektionen und bestehe einen Test in drei Teilen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} sieht nicht, wie du vorankommst, außer du entscheidest dich, es zu teilen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Einladung annehmen",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "{org} hat uns deine E-Mail-Adresse mit deinem Einverständnis gegeben. Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

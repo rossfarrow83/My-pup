@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Supabase's Confirm signup email (the first sign-in with a new address). Pasted into Supabase like auth_magic_link.",
+  "category": "auth",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Bestätige deine E-Mail-Adresse für {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tippe zum Bestätigen oder gib den Code in der App ein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bestätige deine E-Mail-Adresse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tippe auf den Button, um deine E-Mail-Adresse zu bestätigen und dich bei {brand} anzumelden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Bestätigen und anmelden",
+      "url": "{link}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Du nutzt die App? Gib stattdessen diesen Code ein: {code}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren: Ein Konto wird nur angelegt, wenn du bestätigst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

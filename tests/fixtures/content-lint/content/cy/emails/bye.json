@@ -1,0 +1,16 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Fixture.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Hwyl fawr gan {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Second reminder: 5 to 11 days without progress, only if the first was sent.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Fünf Minuten auf einmal: bereit für einen Welpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Eine Lektion oder eine Station auf dem Weg reicht völlig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Kurz und regelmäßig klappt am besten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Den meisten fällt der Kurs in kurzen Etappen am leichtesten: eine Lektion oder eine Station auf dem Weg nach der anderen. Du kannst aufhören und weitermachen, wann immer du willst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Zum Weg",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Das ist die zweite von höchstens drei Erinnerungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

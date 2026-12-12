@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Third and last reminder: 12 to 18 days without progress, only if the second was sent.",
+  "category": "reminders",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Unsere letzte Erinnerung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt bleibt gespeichert, wann immer du ihn brauchst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Komm zurück, wann es dir passt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Das ist die letzte Erinnerung, die wir dir schicken. Dein Fortschritt bleibt gespeichert, du kannst also zurückkommen, wann es dir passt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Und falls du entschieden hast, dass jetzt nicht der richtige Zeitpunkt für einen Hund ist, ist das auch ein gutes Ergebnis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Weitermachen",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Wir schicken dir keine weiteren Erinnerungen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

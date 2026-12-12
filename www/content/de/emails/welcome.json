@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, the first time someone signs in to an account (js/cloud.js asks for it). Service only: no offers.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Konto ist bereit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Fortschritt wird jetzt in deinem Konto gespeichert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Willkommen bei {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Dein Konto ist eingerichtet. Dein Welpe, deine Lektionen und dein Testfortschritt werden jetzt darin gespeichert, sodass du auf einem anderen Handy oder Computer weitermachen kannst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Wann immer du so weit bist, zeigt dir der Weg deinen nächsten Schritt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "{brand} öffnen",
+      "url": "{siteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "text",
+      "text": "Melde dich jedes Mal mit dieser E-Mail-Adresse an. Wir schicken dir einen neuen Anmeldelink, wann immer du ihn anforderst, und fragen nie nach einem Passwort.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du dieses Konto nicht angelegt hast, antworte auf diese E-Mail, und wir löschen es.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

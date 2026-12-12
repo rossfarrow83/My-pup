@@ -1,0 +1,12 @@
+{
+  "type": "lessons", "version": 1, "about": "Test lessons.",
+  "items": [
+    { "id": "lesson-1", "title": "Y dyddiau cyntaf", "eyes": { "text": "Mae popeth yn arogli’n newydd." },
+      "cards": [
+        { "id": "l1-c1", "title": "Cwsg", "text": "Mae cŵn bach yn cysgu hyd at 18 awr y dydd. Gadewch i gi bach sy’n cysgu orffwys bob amser.", "status": "draft", "reviewer": "", "reviewedAt": "" },
+        { "id": "l1-c2", "title": "Bwyd", "text": "Bwydwch bedwar pryd bach y dydd yn 9 wythnos.", "status": "draft", "reviewer": "", "reviewedAt": "" },
+        { "id": "l1-c2", "title": "Dŵr", "text": "", "status": "draft", "reviewer": "", "reviewedAt": "" }
+      ],
+      "status": "draft", "reviewer": "", "reviewedAt": "" }
+  ]
+}

@@ -96,8 +96,16 @@ describe("moderator alert", () => {
   });
   it("is a staff email: sent whenever there is an address, with the staff footer", () => {
     expect(decide({ ...alert(), email: "m@example.org" }, {})).toEqual({ send: true });
-    const out = render({ template: "moderator_alert", locale: "de", vars: { adminUrl: "https://example.org/admin/", count: "1", meetup: "1", person: "0", concern: "0", ai_answer: "0" }, category: "staff", links: {}, company: { name: "", address: "" } });
+    const vars = { adminUrl: "https://example.org/admin/", count: "1", meetup: "1", person: "0", concern: "0", ai_answer: "0" };
+    const out = render({ template: "moderator_alert", locale: "en", vars, category: "staff", links: {}, company: { name: "", address: "" } });
     expect(out.text).toContain("you are a moderator");
+    /* German and Welsh drafts, with their own staff footer */
+    for (const [loc, footer] of [["de", "weil du für Trial Run moderierst"], ["cy", "am eich bod yn gymedrolwr ar gyfer Trial Run"]]) {
+      const r = render({ template: "moderator_alert", locale: loc, vars, category: "staff", links: {}, company: { name: "", address: "" } });
+      expect(r.lang).toBe(loc);
+      expect(r.text).toContain(footer);
+      expect(r.text).toContain("https://example.org/admin/");
+    }
   });
 });
 

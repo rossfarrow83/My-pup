@@ -257,7 +257,7 @@
         },
         {
           "id": "l5-c3",
-          "title": "House-training again",
+          "title": "Toilet training again",
           "text": "Even a house-trained dog may have accidents in a new home. Take it out often at first: after waking, after meals and after excitement. Praise the right place; clean accidents with an enzyme cleaner and no telling off.",
           "level": 1,
           "status": "draft",
@@ -405,7 +405,7 @@
     {
       "id": "lesson-8",
       "n": 8,
-      "title": "Common issues: alone time and house-training",
+      "title": "Common issues: alone time and toilet training",
       "skill": "health",
       "cards": [
         {
@@ -428,7 +428,7 @@
         },
         {
           "id": "l8-c3",
-          "title": "House-training regression",
+          "title": "Toilet training regression",
           "text": "Stress, a new routine and a new house can all bring back accidents. Go back to basics: frequent trips out, praise outside, no punishment. Ask the vet if it carries on, to rule out a medical cause.",
           "level": 2,
           "status": "draft",
@@ -543,7 +543,7 @@
         {
           "id": "l10-c3",
           "title": "Methods to avoid",
-          "text": "Avoid anyone who uses shock, spray or prong collars, alpha rolls, leash jerks or punishment, or who promises a quick fix. These methods can increase fear and aggression.",
+          "text": "Avoid anyone who uses shock, spray or prong collars, alpha rolls, lead jerks or punishment, or who promises a quick fix. These methods can increase fear and aggression.",
           "level": 1,
           "status": "draft",
           "reviewer": "",

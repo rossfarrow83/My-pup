@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BRAND, CATEGORY, LOCALES, TEMPLATES, esc, fill, items, render, type Category } from "../src/render";
 import { templatesUpToDate } from "./fsutil.mjs";
+import GEN from "../src/templates.gen.json";
 
 const ALL_VARS = {
   name: "Rosie", puppy: "Biscuit", inviter: "Sam", org: "Happy Paws Rescue", siteUrl: "https://example.org/",
@@ -67,17 +68,65 @@ describe("templates", () => {
     expect(() => render({ template: "waitlist_confirm", locale: "en", vars: { ...ALL_VARS, confirmUrl: "javascript:alert(1)" }, category: "service", links, company })).toThrow(/bad_url/);
   });
 
-  it("falls back to English for a locale with no emails yet, keeping the requested language base", () => {
-    const de = render({ template: "welcome", locale: "de", vars: ALL_VARS, category: "service", links, company });
+  it("falls back to English for a locale with no emails, saying so in lang", () => {
+    const fr = render({ template: "welcome", locale: "fr", vars: ALL_VARS, category: "service", links, company });
     const en = render({ template: "welcome", locale: "en", vars: ALL_VARS, category: "service", links, company });
-    expect(de.subject).toBe(en.subject);
-    expect(de.lang).toBe("en");                       // the email says it is English, because it is
+    expect(fr.subject).toBe(en.subject);
+    expect(fr.lang).toBe("en");                       // the email says it is English, because it is
+    expect(render({ template: "welcome", locale: "de-AT", vars: ALL_VARS, category: "service", links, company }).lang).toBe("de");
     expect(items("welcome", "en-GB").map((x) => x.text)).toEqual(items("welcome", "en").map((x) => x.text));
   });
 
   it("fill() leaves unknown placeholders alone and always knows the brand", () => {
     expect(fill("{brand} {x} {name}", { name: "Al" })).toBe(`${BRAND.name} {x} Al`);
   });
+});
+
+/* German and Welsh: drafts of every email (docs/i18n/translation-gaps.md), each with the English's items and
+   placeholders, rendered whole in the person's language. */
+describe("German and Welsh emails", () => {
+  const G = GEN as unknown as { locales: Record<string, Record<string, { items: { id: string; text: string; url?: string }[] }>> };
+  const holes = (s: string) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
+  for (const loc of ["de", "cy"]) {
+    it(`${loc}: every English email and the layout has a ${loc} file with every item and the same placeholders and links`, () => {
+      expect(LOCALES).toContain(loc);
+      for (const [name, en] of Object.entries(G.locales.en)) {
+        const f = G.locales[loc][name];
+        expect(f, `${loc}/emails/${name}.json`).toBeTruthy();
+        for (const it of en.items) {
+          const t = f.items.find((x) => x.id === it.id);
+          expect(t, `${loc} ${name} ${it.id}`).toBeTruthy();
+          expect(t!.text.trim().length, `${loc} ${name} ${it.id}`).toBeGreaterThan(0);
+          expect(holes(t!.text), `${loc} ${name} ${it.id}`).toBe(holes(it.text));
+          expect(t!.url || "", `${loc} ${name} ${it.id} url`).toBe(it.url || "");
+        }
+        expect(f.items.map((x) => x.id).sort()).toEqual(en.items.map((x) => x.id).sort());
+      }
+    });
+    for (const t of TEMPLATES) {
+      it(`${loc}: ${t} renders in ${loc}, with nothing unfilled and the footer in ${loc}`, () => {
+        const out = render({ template: t, locale: loc, vars: ALL_VARS, category: CATEGORY[t], links, company });
+        const en = render({ template: t, locale: "en", vars: ALL_VARS, category: CATEGORY[t], links, company });
+        expect(out.lang).toBe(loc);
+        expect(out.html).toMatch(new RegExp(`<html lang="${loc}"`));
+        expect(out.subject).not.toMatch(/[{}]/);
+        expect(out.html).not.toMatch(/\{\w+\}/);
+        expect(out.text).not.toMatch(/\{\w+\}/);
+        expect(out.subject).not.toBe(en.subject);
+        expect(out.text).toContain("Trial Run Ltd");
+        expect(out.text).toContain("1 High Street, Leeds");
+        /* every link of the English is in the translation too */
+        for (const u of en.html.match(/href="[^"]+"/g) || []) expect(out.html).toContain(u);
+        /* no English sentence of the body or footer is left (the brand and the addresses aside) */
+        const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter((x) => x && !/^https?:|^--$/.test(x));
+        const enLines = new Set(lines(en.text));
+        expect(lines(out.text).filter((x) => enLines.has(x) && /[a-z]{3,} [a-z]{3,}/i.test(x.replace(/Trial Run( Ltd)?|1 High Street, Leeds/g, "")))).toEqual([]);
+      });
+    }
+    it(`${loc}: the sign-in emails (sent by Supabase) are drafted too`, () => {
+      for (const t of ["auth_magic_link", "auth_confirm_signup"]) expect(items(t, loc).map((x) => x.text)).not.toEqual(items(t, "en").map((x) => x.text));
+    });
+  }
 });
 
 describe("footers by category", () => {

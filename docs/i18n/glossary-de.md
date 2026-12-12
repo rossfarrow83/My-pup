@@ -248,7 +248,8 @@ These were English at first and are now German, all `draft` for the native speak
   „Nachrichten von {brand}“ for the Messages screen, „Station“ for a stop (as on the Road), „einziehen“ / „Einzugstag“
   for the day the puppy comes home, „dein Welpe“ when the companion has no name. The five lifecycle emails
   (`emails/lifecycle_*.json`) and the two lifecycle lines of `emails/layout.json` are drafted in German too, like
-  `backer_code` and `campaign_live`; the other emails stay English. du throughout. They must not read as veterinary
+  `backer_code` and `campaign_live`; since December 2026 every other email is drafted in German too
+  (`docs/i18n/translation-gaps.md`). du throughout. They must not read as veterinary
   advice. Draft: every item needs the native reviewer.
 - **Store screenshot captions** (`store-captions.json`; `docs/store-polish.md`): one line per screenshot, drawn by
   `scripts/store-screenshots.mjs --captions`, never shown in the app. „Station für Station“ for the Road, „Theorietest“,
@@ -285,13 +286,14 @@ These were English at first and are now German, all `draft` for the native speak
 
 ## Left in English
 
-- **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings
-  (`strings-emails.json`) are.
+- **Email templates**: none now. Every email in `content/de/emails/` is a German draft (December 2026,
+  `docs/i18n/translation-gaps.md`), but the Supabase sign-in emails are sent from one English template
+  (`worker/email/auth-templates/`), so `auth_*.json` in German is ready for when Supabase sends per language.
 - Internal notes: every file's `about`, `prices.json` names and notes, review-tool area titles and role names.
 - The load-failure card in `main.js` (fixed English on purpose: the wording file may be what failed).
 - Pages outside `content/`: `privacy.html`, `terms.html`, `join.html`, `verify.html`, `support.html`,
   `delete-account.html`, the partner portal (`www/partners/`, which loads English wording only, so `portal.*` in
-  `strings-partners.json` is not translated), the admin console and emails.
+  `strings-partners.json` is not translated) and the admin console.
 - `www/data/local-links.json` (official registers and directories): UK and Ireland only; there are no German,
   Austrian or Swiss links yet, so Local shows the How-to-choose cards and meet-ups only.
 - `ask.short_answers` names UK and Irish sources (translated, but the sources are not German).

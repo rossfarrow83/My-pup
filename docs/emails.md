@@ -128,7 +128,9 @@ Supabase's built-in email is for testing only (a few emails an hour). Point it a
 Every email is i18n-ready: the wording lives in `www/content/<locale>/emails/*.json` with the same ids and review
 fields as the rest of the content. A locale only needs the items it translates; anything missing falls back to
 English item by item (`de-at` falls back to `de`, then `en`). The outbox row keeps the person's locale (from their
-saved progress). After adding a locale: `npm run templates` in `worker/email`. The waitlist confirmation is sent in
+saved progress). After adding a locale: `npm run templates` in `worker/email`. German and Welsh have every email, as
+drafts for the native reviewers (`docs/i18n/translation-gaps.md`); `npm run content:lint` fails if an email file or
+item is missing in either. The waitlist confirmation is sent in
 English for now (join.html is English only).
 
 ## GetResponse (not integrated)

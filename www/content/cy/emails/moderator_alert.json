@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent to our own moderator (the email Worker's MODERATOR_EMAIL setting), never to a user, when a meet-up, a person, a concern or an AI answer is reported (supabase/migrations/0010_moderator_alerts.sql). It holds no report text, names or addresses: those stay in the admin console.",
+  "category": "staff",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: adroddiadau newydd i’w gwirio ({count})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Edrychwch arnyn nhw o fewn 24 awr, os gwelwch yn dda.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae adroddiadau newydd yn aros",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Newydd ers y rhybudd diwethaf: {count}. Cyfarfodydd: {meetup}. Pobl: {person}. Pryderon o’r dudalen gymorth: {concern}. Atebion AI: {ai_answer}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Agorwch y consol gweinyddu i’w darllen a phenderfynu beth i’w wneud. Ein targed yw ymateb o fewn 24 awr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor y consol gweinyddu",
+      "url": "{adminUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Does dim manylion am yr adroddiadau yn yr e-bost hwn, yn fwriadol. Mewngofnodwch i’r consol i’w gweld.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

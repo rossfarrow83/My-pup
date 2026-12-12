@@ -1,0 +1,5 @@
+{
+  "type": "road", "version": 1, "about": "Test road.",
+  "items": [ { "id": "stop-1", "n": 1, "title": "Start", "items": ["l1", "match", "l7", "quiz"], "status": "draft", "reviewer": "", "reviewedAt": "" } ],
+  "roadItems": [ { "id": "match", "title": "Breed matcher", "status": "draft", "reviewer": "", "reviewedAt": "" } ]
+}

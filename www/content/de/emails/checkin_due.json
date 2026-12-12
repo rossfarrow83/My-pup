@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Outcome check-in reminder (docs/outcomes.md): one per check-in (1, 6 and 12 months after the puppy or kitten came home), queued by checkin_requeue in supabase/migrations/0024_checkins.sql only for people who agreed to check-ins and ticked \"Email me when a check-in is ready\". Cancelled when they answer, skip, turn the emails off or stop check-ins. {wave} is 1, 6 or 12. No answers or animal details are ever in the email.",
+  "category": "checkins",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {wave}-Monats-Check-in ist bereit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein paar freiwillige Fragen dazu, wie es läuft. Weniger als 2 Minuten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wie läuft es?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Es ist Zeit für deinen {wave}-Monats-Check-in. Du hast ein paar kurzen, freiwilligen Fragen zum Leben seit dem Einzug deines Neuzugangs zugestimmt: Das dauert weniger als 2 Minuten, und du kannst jede Frage überspringen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Deine Antworten werden immer nur zusammen mit denen anderer Menschen gezählt, in Gruppen von mindestens 10. Niemand sieht deine Antworten einzeln.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Check-in beantworten",
+      "url": "{siteUrl}#checkin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Du bekommst höchstens eine E-Mail für jeden der drei Check-ins. Um sie zu beenden, nutze den Link unten oder beende die Check-ins in der App unter Ich.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

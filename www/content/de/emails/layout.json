@@ -1,8 +1,96 @@
 {
   "type": "email-layout",
   "version": 1,
-  "about": "German draft of the shared email wording: only the lifecycle emails' footer so far. Everything else falls back to English item by item (worker/email/src/render.ts). Needs native review.",
+  "about": "German draft of the wording shared by every email: greetings and fallbacks, the footer for each kind of email, and the unsubscribe and preferences links. Rendered by worker/email (src/render.ts) around each template. {company} and {address} come from the Worker's settings (COMPANY_NAME, COMPANY_ADDRESS). Needs native review.",
   "items": [
+    {
+      "id": "greeting_fallback",
+      "kind": "text",
+      "text": "Hallo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "puppy_fallback",
+      "kind": "text",
+      "text": "dein Welpe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "inviter_fallback",
+      "kind": "text",
+      "text": "Jemand, den du kennst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "org_fallback",
+      "kind": "text",
+      "text": "Eine Organisation, die du kennst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button_fallback",
+      "kind": "text",
+      "text": "Falls der Button nicht funktioniert, kopiere diesen Link in deinen Browser:",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_service",
+      "kind": "text",
+      "text": "Das ist eine Service-E-Mail zu deinem {brand}-Konto oder deiner Anmeldung. Wir senden sie auch, wenn du andere E-Mails abbestellt hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_reminders",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du den {brand}-Kurs begonnen hast. Erinnerungen sind freiwillig: Du kannst sie jederzeit ausschalten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_marketing",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du Neuigkeiten und Tipps von {brand} zugestimmt hast. Du kannst dich jederzeit abmelden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_invite",
+      "kind": "text",
+      "text": "Jemand hat uns gebeten, dir diese eine E-Mail zu senden. Wir haben dich auf keine Mailingliste gesetzt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_staff",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du für {brand} moderierst. Wer sie bekommt, wird im E-Mail-Worker festgelegt (MODERATOR_EMAIL).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer_checkins",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du Check-ins nach dem Einzug deines Welpen oder Kätzchens zugestimmt und um eine E-Mail gebeten hast, wenn einer bereit ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
     {
       "id": "footer_lifecycle",
       "kind": "text",
@@ -12,9 +100,65 @@
       "reviewedAt": ""
     },
     {
+      "id": "unsubscribe_reminders",
+      "kind": "text",
+      "text": "Erinnerungen ausschalten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_marketing",
+      "kind": "text",
+      "text": "Abmelden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_invite",
+      "kind": "text",
+      "text": "Schickt mir nie wieder E-Mails",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_checkins",
+      "kind": "text",
+      "text": "Check-in-E-Mails beenden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_lifecycle",
       "kind": "text",
       "text": "Diese E-Mails beenden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preferences",
+      "kind": "text",
+      "text": "E-Mail-Einstellungen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sender",
+      "kind": "text",
+      "text": "{brand} wird betrieben von {company}, {address}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "privacy",
+      "kind": "text",
+      "text": "Datenschutzhinweis",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

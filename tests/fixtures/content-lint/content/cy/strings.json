@@ -1,0 +1,15 @@
+{
+  "t.hello": "Helo <b>{name}</b>, croeso nôl.",
+  "t.weeks": { "zero": "{count} wythnos", "one": "{count} wythnos", "two": "{count} wythnos", "few": "{count} wythnos", "many": "{count} wythnos", "other": "{count} wythnos" },
+  "t.age": "Mae cŵn bach yn gadael eu mam yn 8 wythnos, byth cyn hynny.",
+  "t.tags": "Header t=<time>,v1=<signature> on every request.",
+  "t.unclosed": "Darllenwch <b>hwn yn gyntaf.",
+  "t.page": "Gweler <a href=\"page.html\">y dudalen</a> neu <a href=\"missing.html\">hon</a>.",
+  "t.long": "Hir.",
+  "t.us": "Dewiswch eich hoff liw.",
+  "t.gloss": "Cadwch eich ci bach ar dennyn.",
+  "t.law": "Mae'n anghyfreithlon.",
+  "t.ext": "Mwy yn https://example.test/advice/page a https://www.example.test/other.",
+  "t.empty": "",
+  "t.extra-in-de": ""
+}

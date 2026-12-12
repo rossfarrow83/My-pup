@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Supabase's Magic Link email (sign-in for people who already have an account). Not sent by the Worker: npm run auth-templates in worker/email turns it into worker/email/auth-templates/magic_link.html to paste into Supabase (Authentication, Emails). {link} and {code} become Supabase's {{ .ConfirmationURL }} and {{ .Token }}.",
+  "category": "auth",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein Anmeldelink für {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Tippe zum Anmelden oder gib den Code in der App ein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Bei {brand} anmelden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Tippe auf den Button, um dich auf diesem Gerät anzumelden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Anmelden",
+      "url": "{link}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Du nutzt die App? Gib stattdessen diesen Code ein: {code}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Der Link und der Code funktionieren einmal und laufen nach einer Stunde ab. Wenn du keine Anmeldung angefordert hast, kannst du diese E-Mail ignorieren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

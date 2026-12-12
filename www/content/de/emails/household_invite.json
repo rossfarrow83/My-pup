@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once per invite and address, when a household owner types someone's email in the app. The address is deleted once the email is sent. {inviteUrl} is the #invite= link.",
+  "category": "invite",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{inviter} hat dich in einen {brand}-Haushalt eingeladen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Teilt euch einen Übungswelpen, bevor der echte einzieht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Tritt dem Haushalt bei",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{inviter} bereitet sich mit {brand} auf einen Welpen vor und möchte den Übungswelpen mit dir teilen: Wer macht die nächtliche Pipi-Runde, wer geht Gassi?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Dem Haushalt beitreten",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Der Link funktioniert einmal und läuft nach 7 Tagen ab.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "{inviter} hat deine E-Mail-Adresse in die App eingegeben. Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

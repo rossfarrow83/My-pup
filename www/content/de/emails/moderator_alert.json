@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent to our own moderator (the email Worker's MODERATOR_EMAIL setting), never to a user, when a meet-up, a person, a concern or an AI answer is reported (supabase/migrations/0010_moderator_alerts.sql). It holds no report text, names or addresses: those stay in the admin console.",
+  "category": "staff",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand}: neue Meldungen zu prüfen ({count})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Bitte sieh sie dir innerhalb von 24 Stunden an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Neue Meldungen warten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Neu seit der letzten Benachrichtigung: {count}. Treffen: {meetup}. Personen: {person}. Anliegen über die Support-Seite: {concern}. KI-Antworten: {ai_answer}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Öffne die Admin-Konsole, um sie zu lesen und zu entscheiden, was zu tun ist. Unser Ziel ist, innerhalb von 24 Stunden zu reagieren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Admin-Konsole öffnen",
+      "url": "{adminUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Diese E-Mail enthält absichtlich keine Details zu den Meldungen. Melde dich in der Konsole an, um sie zu sehen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

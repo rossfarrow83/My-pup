@@ -25,6 +25,7 @@
     "review:sources": "node scripts/content-sources.mjs",
     "tm": "node scripts/tm.mjs",
     "tm:check": "node scripts/tm.mjs check",
+    "content:lint": "node scripts/content-lint.mjs",
     "release": "node scripts/release.mjs",
     "version:check": "node scripts/version.mjs --check",
     "podcast:feed": "node scripts/podcast-feed.mjs",

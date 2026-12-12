@@ -52,7 +52,7 @@ rules and the theory test are reused as they are.
 5. Home and a safe space
 6. The first weeks: decompression (the "3 days, 3 weeks, 3 months" rule of thumb, labelled as one)
 7. Trust and consent-based handling
-8. Common issues: alone time and house-training
+8. Common issues: alone time and toilet training
 9. Common issues: guarding, reactivity and fear
 10. Getting the right help (a qualified, reward-based behaviourist, no aversive methods; returning a dog to the
     rescue as a responsible option, in non-judgemental wording)

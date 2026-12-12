@@ -19,7 +19,7 @@ const chip = (text, kind, extra) => `<span class="chip ${kind || ""}" ${extra ||
 const NOT_RUN = "The Q&A functions are not in the database yet. Run supabase/migrations/0036_expert_qa.sql on the project.";
 const QUEUES = [["pending", "Waiting for a moderator"], ["reported", "Reported"], ["published", "On the board"], ["hidden", "Hidden (30 days)"], ["rejected", "Rejected (30 days)"]];
 const ADMIN_VIEWS = [["experts", "Experts"], ["audit", "Q&A audit log"]];
-const TOPICS = { house_training: "House training", sleep: "Sleep and nights", feeding: "Feeding", chewing_biting: "Chewing and biting", training: "Training",
+const TOPICS = { house_training: "Toilet training", sleep: "Sleep and nights", feeding: "Feeding", chewing_biting: "Chewing and biting", training: "Training",
   socialising: "Socialising", behaviour: "Behaviour", health_care: "Health and care", grooming: "Grooming", getting_ready: "Getting ready", other: "Something else" };
 const AGES = { not_home: "Not home yet", under_12w: "Under 12 weeks", "3_6m": "3 to 6 months", "6_12m": "6 to 12 months", over_1y: "Over a year" };
 const PROFESSIONS = { vet: "Vet", trainer: "Dog trainer", behaviourist: "Behaviourist" };

@@ -1,0 +1,15 @@
+{
+  "t.hello": "Hello <b>{name}</b>, welcome back.",
+  "t.weeks": { "one": "{count} week", "other": "{count} weeks" },
+  "t.age": "Puppies leave their mother at 8 weeks, never before.",
+  "t.tags": "Header t=<time>,v1=<signature> on every request.",
+  "t.unclosed": "Read <b>this first.",
+  "t.page": "See <a href=\"page.html\">the page</a> or <a href=\"missing.html\">this one</a>.",
+  "t.long": "This sentence goes on and on with one more clause and then another clause and yet another clause so that it ends up being far longer than thirty words in total, which is too long.",
+  "t.us": "Pick your favorite color for the collar.",
+  "t.gloss": "Keep your puppy on a leash near roads; the American Society of Leash Studies agrees.",
+  "t.law": "It is illegal to sell a puppy under eight weeks old.",
+  "t.ext": "More at https://example.test/advice/page and https://www.example.test/other.",
+  "t.empty": "",
+  "t.extra-in-de": "Only in English and Welsh."
+}

@@ -1,0 +1,9 @@
+{
+  "type": "lifecycle", "version": 1, "about": "Test steps.",
+  "items": [
+    { "id": "a", "title": "Start", "go": "stop:1", "status": "draft", "reviewer": "", "reviewedAt": "" },
+    { "id": "b", "title": "Learn", "go": "learn", "status": "draft", "reviewer": "", "reviewedAt": "" },
+    { "id": "c", "title": "Nowhere", "go": "nowhere", "status": "draft", "reviewer": "", "reviewedAt": "" },
+    { "id": "d", "title": "Far", "go": "stop:9", "status": "draft", "reviewer": "", "reviewedAt": "" }
+  ]
+}

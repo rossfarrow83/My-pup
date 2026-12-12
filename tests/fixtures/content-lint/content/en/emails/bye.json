@@ -1,0 +1,16 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Fixture: an email German does not have.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Goodbye from {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

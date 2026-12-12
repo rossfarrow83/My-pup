@@ -26,7 +26,7 @@ on for itself by serving a changed `config.js`, so the real file stays as it is 
 | Kitten course (`cats` flag: the seventeen `cat-*.json` files) | 409 items, about 1,330 texts and 10,800 English words |
 | Pet insurance guide (`insurer.json`, `insurer` flag) | 13 items, about 340 English words |
 | Puppy simulation wording (`sim2` flag: `content/cy/sim/`, the text of the ten sim data files that people see) | 387 texts, about 2,600 English words |
-| Email templates (`emails/*.json`, 13 emails; `worker/email/src/templates.gen.json` rebuilt) | 107 items, about 970 English words |
+| Email templates (`emails/*.json`: every email and `layout.json`; `worker/email/src/templates.gen.json` rebuilt) | every item; the moderator alert and its footer added in December 2026 (`docs/i18n/translation-gaps.md`) |
 | `meta.json` | `cy`, `cy-GB`, GBP, labels lowercased mid-sentence (as in English) |
 | `prices.json` | market names, and the places lists copied from English (the translation check wants every plain list); prices, currencies and notes always come from the English file |
 

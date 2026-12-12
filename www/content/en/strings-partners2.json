@@ -240,7 +240,7 @@
   "portal.p2.hook_off.too_many_failures": "Off (too many failed deliveries in a row; check your address, then turn it on)",
   "portal.p2.how_title": "What we send",
   "portal.p2.how_body": "An HTTPS POST with a small JSON body: an event id, the event type, the time and a member number that means nothing outside your organisation. Never a name, an email address, answers or a certificate code. For example:",
-  "portal.p2.how_sign": "Each request has the header X-TrialRun-Signature: t=<time>,v1=<signature>. The signature is the HMAC-SHA256, in hex, of the time, a full stop and the exact body, made with your secret. Work it out yourself, compare in constant time, and refuse requests more than 5 minutes old. For 24 hours after you make a new secret, a second v1 signed with the old secret is added.",
+  "portal.p2.how_sign": "Each request has the header X-TrialRun-Signature: t=&lt;time&gt;,v1=&lt;signature&gt;. The signature is the HMAC-SHA256, in hex, of the time, a full stop and the exact body, made with your secret. Work it out yourself, compare in constant time, and refuse requests more than 5 minutes old. For 24 hours after you make a new secret, a second v1 signed with the old secret is added.",
   "portal.p2.how_retry": "Answer with any 2xx status to confirm. Other answers are tried again after 1, 4, 16 and 64 minutes, and so on up to every 12 hours, 8 times in all; 410 Gone stops at once. After 10 failed deliveries in a row the connection turns itself off.",
   "portal.p2.how_privacy": "Events are sent only for people who chose to share their progress with you, and stop when they stop sharing. The delivery log is kept for 30 days.",
   "portal.p2.hook_title": "Connect your own system",

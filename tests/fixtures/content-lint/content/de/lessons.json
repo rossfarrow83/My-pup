@@ -1,0 +1,11 @@
+{
+  "type": "lessons", "version": 1, "about": "Test lessons.",
+  "items": [
+    { "id": "lesson-1", "title": "Die ersten Tage", "eyes": { "text": "Alles riecht neu." },
+      "cards": [
+        { "id": "l1-c1", "title": "Schlaf", "text": "Welpen schlafen bis zu 18 Stunden am Tag. Lass einen schlafenden Welpen immer ruhen.", "status": "draft", "reviewer": "", "reviewedAt": "" },
+        { "id": "l1-c9", "title": "Extra", "text": "Nicht im Englischen.", "status": "draft", "reviewer": "", "reviewedAt": "" }
+      ],
+      "status": "draft", "reviewer": "", "reviewedAt": "" }
+  ]
+}

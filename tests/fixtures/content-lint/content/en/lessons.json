@@ -1,0 +1,12 @@
+{
+  "type": "lessons", "version": 1, "about": "Test lessons.",
+  "items": [
+    { "id": "lesson-1", "n": 1, "title": "First days", "eyes": { "at": 1, "mood": "happy", "text": "Everything smells new." },
+      "cards": [
+        { "id": "l1-c1", "title": "Sleep", "text": "Puppies sleep up to 18 hours a day. Always let a sleeping puppy rest.", "status": "draft", "reviewer": "", "reviewedAt": "" },
+        { "id": "l1-c2", "title": "Food", "text": "Feed four small meals a day at 9 weeks.", "status": "draft", "reviewer": "", "reviewedAt": "" },
+        { "id": "l1-c2", "title": "Water", "text": "Fresh water every day.", "status": "draft", "reviewer": "", "reviewedAt": "" }
+      ],
+      "status": "draft", "reviewer": "", "reviewedAt": "" }
+  ]
+}
