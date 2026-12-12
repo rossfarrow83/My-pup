@@ -20,8 +20,9 @@ export function allowedFor(name, policy = REMOTE_POLICY) {
 /* Checks a proposed set of switches against REMOTE_POLICY and the deployment's config.js, the same way the app will
    (applyRemote), and returns the file to commit.
    base: the flags in config.js (this deployment). wanted: { flag: true | false | [values] }. cfg: window.TR_CONFIG.
+   keep: other parts of the live file to carry over unchanged (its "experiments" list: docs/experiments.md).
    Returns { ok, errors: [{ flag, message }], notes: [string], flags, text, effect }. Nothing is written anywhere. */
-export function proposeFlags({ base, wanted, cfg = {}, expires = "", about = "", now = Date.now(), policy = REMOTE_POLICY }) {
+export function proposeFlags({ base, wanted, cfg = {}, expires = "", about = "", now = Date.now(), policy = REMOTE_POLICY, keep = null }) {
   const errors = [], notes = [], flags = {};
   const err = (flag, message) => errors.push({ flag, message });
   for (const k of Object.keys(wanted || {}).sort()) {
@@ -60,6 +61,7 @@ export function proposeFlags({ base, wanted, cfg = {}, expires = "", about = "",
   }
   const file = { about: about || DEFAULT_ABOUT, flags };
   if (expires && !errors.some((e) => e.flag === "expires")) file.expires = expires;
+  if (keep && Array.isArray(keep.experiments)) file.experiments = keep.experiments;
   return { ok: errors.length === 0, errors, notes, flags, effect, text: JSON.stringify(file, null, 2) + "\n" };
 }
 export const DEFAULT_ABOUT = "Remote switches, read by the app at start-up. Only the flags and directions allowed in js/app/core/remote-flags.js (REMOTE_POLICY) take effect; anything else is ignored. Optional: \"expires\": an ISO date after which this file is ignored. See docs/release.md.";

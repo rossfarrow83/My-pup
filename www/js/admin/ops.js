@@ -221,7 +221,7 @@ export function createOps({ api, render, flash, msg, ask, download, role, openPe
   }
   function checkSwitches() {
     const W = O.switches;
-    W.result = proposeFlags({ base: baseFlags(), wanted: W.wanted, cfg: cfg(), expires: W.expires, about: W.live && typeof W.live.about === "string" ? W.live.about : "" });
+    W.result = proposeFlags({ base: baseFlags(), wanted: W.wanted, cfg: cfg(), expires: W.expires, about: W.live && typeof W.live.about === "string" ? W.live.about : "", keep: W.live });
     render();
   }
 
