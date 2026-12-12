@@ -16,6 +16,13 @@ my data across every table, retention clean-ups that stay off until periods are 
 `www/js/telemetry.js`, and three more checks: `supabase/tests/privacy_check.sql`, `supabase/tests/retention_check.sql`
 and `tests/privacy.js` (the real Sentry SDK with a stubbed transport).
 
+**Security programme** (E8, branch `feat/security-programme`; findings 21 to 24): dependency and secret scanning in a
+new Security workflow, Dependabot, actions pinned by commit SHA, security headers on every Worker response, a
+Content-Security-Policy on every page, policy-violation reports (`worker/reports`, `cspReports` flag, off), a page for
+reporting security problems with a draft disclosure policy and `security.txt`, the pen-test preparation pack
+(`docs/pentest-prep.md`) and a security smoke suite (`tests/security-smoke.js`). Sections from "Dependency scanning"
+on describe each.
+
 Every confirmed issue below had a check that failed before its fix. "Hardening" means nothing was shown to be
 exploitable; the change or setting just narrows what could go wrong.
 
@@ -43,6 +50,10 @@ exploitable; the change or setting just narrows what could go wrong.
 | 18 | Medium (privacy) | App: error reports | Sentry SDK 11 (the version `telemetry.js` loads) no longer reads `sendDefaultPii: false`. Its replacement, `dataCollection`, defaults to collecting user info, so with a DSN set every report asked Sentry to infer the sender's IP address (`sdk.settings.infer_ip: "auto"`, and `{{auto}}` on session pings), and page addresses kept their query string. Reports also carried the page's `#fragment` (invite, hand-over, pilot, backer and partner codes, sign-in tokens), console messages, error messages with names or emails, and clicked elements' `aria-label`s. Shown by `tests/privacy.js`, which runs the real SDK with a stubbed transport. | Fixed: every `dataCollection` option off, no session pings, and `beforeSend` / `beforeBreadcrumb` rebuild each report from an allow-list (error type, message and stack, page address without query values or fragment value, User-Agent, a trail of navigation, taps and requests) with emails, tokens, codes, long numbers, anything typed on the page and the names the app holds (`features/privacy.js`) replaced; `infer_ip` forced to `"never"`. Off until `sentryDsn` is set |
 | 19 | Low (privacy) | DB: subject access and erasure | No self-service export, and `admin_export_user` still missed tables added since 0012 (AI answer reports, test attempts, the pilot, backers, partner invitations received, emails and insurer records in one place). Deletion left the email typed on support-page concerns and on partner invitations sent to the person, and a household named after them kept the name. | Fixed in 0021: `export_my_data()` and the app's "Download my data"; `admin_export_user` returns the same sections; `delete_user_data()` clears those emails, renames such households and writes an `account_deletions` note. `supabase/tests/privacy_check.sql` fails if a new column pointing at `auth.users` is not exported or explicitly withheld, and if a deleted person's id, name or email is left anywhere but the records kept on purpose |
 | 20 | Info (privacy) | DB: retention | Several kinds of data had no deletion at all (expired invite and pilot codes, unconfirmed waitlist sign-ups, closed reports and concerns, AI answer reports, replaced consent answers). The periods are an open owner decision (D10). | Built, off: `run_retention()` in 0021 with one period per item in `retention_settings` (empty = off), scheduled daily by pg_cron if installed. `supabase/tests/retention_check.sql` checks each item deletes exactly the rows due and nothing while off. **Owner action** 13 |
+| 21 | Low (privacy) | App: offline cache | The service worker stored every same-origin response under its full address, so `email-preferences.html?t=<token>` (the signed link that changes someone's email choices) and `join.html?confirm=<token>` stayed on the device as Cache Storage keys, readable by anyone with the device or by any script on the origin. Shown by `tests/security-smoke.js` (fails on the old `sw.js`). | Fixed: `sw.js` stores responses without the query string (the cache was already read with `ignoreSearch`) |
+| 22 | Hardening | Public pages: CSP | `privacy`, `terms`, `verify`, `join`, `support`, `delete-account` and `email-preferences` had no Content-Security-Policy (the email preferences page handles a token, join and verify have inline scripts). | Added: a strict `<meta>` policy on each (inline scripts by hash, Turnstile only where used, `form-action 'none'` where there is no form); `tests/security-smoke.js` checks every page |
+| 23 | Hardening | Workers: headers | Worker responses set `nosniff` on JSON only; no HSTS, CSP, `Referrer-Policy`, `Permissions-Policy` or framing protection, and the push Worker set none. | Added: `worker/shared/security-headers.ts` on every response of every Worker, tested per Worker |
+| 24 | Hardening | CI and dependencies | Actions pinned to major tags; Workers' lockfiles out of step (`npm install` in CI); Playwright unpinned; no dependency or secret scanning (the "Hardening, CI" row below). | Fixed: actions pinned to commit SHAs, lockfiles synced and `npm ci` everywhere, Playwright 1.63.0, the Security workflow (npm audit with threshold and allow-list, secret scan over the history) and Dependabot |
 
 ### Accepted, or for the owner to decide
 
@@ -57,8 +68,9 @@ exploitable; the change or setting just narrows what could go wrong.
 | Low | Partner portal | A verified partner can change its logo and welcome text without being verified again. A moderation process question. |
 | Low | Partner counts | `partner_counts` rounds small numbers, but two looks at slightly different moments could tell one person apart. Accepted for the pilot. |
 | Low | Live snapshots | The server stores any JSON a member sends (#2): accepted, since readers clean it. |
+| Hardening | Hosting | GitHub Pages cannot send response headers: no `frame-ancestors` (clickjacking protection), no CSP reporting endpoint, CSP only as `<meta>`; and the live site, `/staging/` and any other Pages site of the account share the `rossfarrow83.github.io` origin (storage). Accepted for the pilot; a custom domain or a host with headers fixes it (owner action 18, `docs/pentest-prep.md` section 8). |
 | Hardening | CSP | `style-src 'unsafe-inline'` (the app sets `style` attributes) and `connect-src https: wss:` (the Supabase and Worker addresses come from `config.js`). If `posthogHost` is self-hosted or changed, add its assets host to `script-src`. |
-| Hardening | CI | Actions are pinned to major tags (`@v4`), not commit SHAs; `npm i --no-save playwright` is unpinned; the Workers' lockfiles are out of step with their `package.json` (`npm ci` fails), which is why CI uses `npm install`. Pin by SHA (with Dependabot to update), sync the lockfiles and switch to `npm ci`. |
+| Hardening | CI | Resolved by #24: actions pinned by SHA (Dependabot updates them), Worker lockfiles synced and `npm ci` everywhere, Playwright pinned. Still open: branch protection with the Tests and Security workflows required, and GitHub secret scanning with push protection (owner action 15). |
 
 ## What was checked and found fine
 
@@ -122,6 +134,165 @@ the hash**: `tests/security.js` fails and prints the right one. `scripts/build-s
 the single-file build (everything is inline there). A `<meta>` policy cannot set `frame-ancestors`; set
 `Content-Security-Policy: frame-ancestors 'none'` as a header where the host allows it (not on GitHub Pages).
 
+Since #22 every other page has its own policy too (`privacy`, `terms`, `verify`, `join`, `support`, `delete-account`,
+`email-preferences`, `security`, `security-policy`): scripts from the site only, each inline script by its hash,
+Turnstile (`https://challenges.cloudflare.com`, script and frame) only on `join` and `support`, `object-src 'none'`,
+`base-uri 'self'`, `form-action` set. `tests/security-smoke.js` checks every HTML page in `www/`, including new ones:
+a page without a policy, with `'unsafe-inline'` or `'unsafe-eval'` for scripts, a wildcard or scheme-wide script
+source, a missing or stale hash, or the policy after a script fails it (and the message gives the right hash).
+
+## Dependency scanning
+
+`scripts/security/audit.mjs` runs `npm audit` from each lockfile (nothing is installed, so no install script runs) for
+the app (`package.json`: the Capacitor plugins that ship in the apps, and the build tools), every Worker in `worker/*`
+and `tests/integration`, twice each: `--omit=dev` (what ships or runs in production) and in full.
+
+| Scope | Fails the build at | Listed as a warning |
+|---|---|---|
+| Production dependencies | **high** or **critical** | moderate, low |
+| Development-only (build and test tools, wrangler, vitest) | **critical** | high, moderate, low |
+
+Development tools never reach people's phones or Cloudflare, but they run in CI and on developers' machines with the
+repository checked out, so a critical one still stops the build. It runs in `.github/workflows/security.yml` on every
+push to `main`, every pull request and every Monday (new advisories appear for packages that have not changed).
+
+**Accepting an advisory**: only when it cannot affect Trial Run (for example the vulnerable function is never called,
+or only on a developer's machine on trusted input). Add it to `security/audit-allowlist.json` with the GHSA id, the
+package, optionally the folders (`"where": ["worker/ask"]`), a reason, and `expires` at most 180 days ahead. An expired
+entry fails the build, so each acceptance is looked at again; entries that no longer match are listed for removal.
+`tests/security-tools.test.js` checks these rules.
+
+**Dependabot** (`.github/dependabot.yml`): weekly (Mondays) grouped pull requests for npm (the app, with Capacitor's
+packages grouped and majors apart; the Workers together; the integration suite), GitHub Actions (which keeps the
+SHA pins current) and, monthly, the fastlane Gemfile. Gradle gets security updates only: Capacitor owns those versions
+(`npx cap migrate`). The iOS app uses Swift Package Manager through `ios/App/CapApp-SPM`, which the Capacitor CLI writes
+from the npm packages, so the npm updates cover it. `@sentry/browser` is left out: it must match the version
+`telemetry.js` loads (owner action 14). Turn on Dependabot alerts and security updates in the repository settings
+(owner action 15).
+
+Today: no advisory in any of the 7 packages (production or development).
+
+## Secret scanning
+
+`scripts/security/secrets.mjs` looks for documented key formats only, so a match is almost always real: private keys
+with key material after the header, AWS, GitHub, Anthropic, OpenAI, Stripe secret and restricted keys, webhook signing
+secrets (`whsec_`), Supabase secret keys and any JWT whose payload says `service_role`, Resend, Slack, Google API keys,
+npm, Sentry auth tokens, PostHog personal keys; and files that should never be committed (`.env`, `.dev.vars`,
+`.p8`, `.p12`, `.pfx`, `.mobileprovision`, `.cer`, `.jks`, `.keystore`). The public keys the app is meant to ship (the
+Supabase anon key, PostHog `phc_`, RevenueCat `appl_`/`goog_`, the Turnstile site key, the VAPID public key) are not
+flagged. It prints a fingerprint (the first 12 hex characters of the SHA-256), never the value. The Security
+workflow scans every tracked file and every line ever added in the history (full clone) on each push, pull request
+and weekly; `tests/security-smoke.js` also scans `www/` and the single-file build. A false positive goes in
+`security/secret-scan-allowlist.json` (fingerprint, path, reason).
+
+Today: nothing in any tracked file or in the history. (Two test files build a PEM header around a key generated at
+run time; the pattern needs key material after the header, so they are not findings.)
+
+GitHub's own secret scanning and push protection (free for public repositories) catch more provider formats and
+block a push before it lands: switch them on too (owner action 15).
+
+### If a secret is committed
+
+1. **Treat it as leaked** the moment it is pushed, even if the commit is reverted, the branch deleted or the pull
+   request closed: the repository is public and mirrored.
+2. **Revoke and replace it with the provider first** (Stripe, Supabase service role or JWT secret, Anthropic,
+   Resend or Postmark, Cloudflare API token, Apple or Google keys, VAPID, webhook secrets), then put the new value
+   where it belongs: `npx wrangler secret put <NAME>` for a Worker, Settings > Secrets for GitHub Actions. Never in
+   the repository or `config.js`.
+3. **Check the provider's logs** for use between the leak and the revocation (Stripe events, Supabase API and auth
+   logs, Anthropic usage, email provider activity), and decide whether it is a personal data breach (72 hours to tell
+   the ICO if it is likely to affect people).
+4. **Remove it from the code**; rewriting history is optional and does not un-leak it. Record what happened here.
+
+## Policy-violation reports
+
+A `<meta>` Content-Security-Policy cannot name a `report-uri` or `report-to` endpoint, and GitHub Pages cannot send
+the `Content-Security-Policy` or `Reporting-Endpoints` headers, so the browser never reports violations by itself.
+Instead, with the `cspReports` flag on and `cspReportUrl` set in `config.js`, the app loads
+`www/js/app/features/security/csp-reports.js` (lazily: with the flag off it is not even fetched), which listens for
+`securitypolicyviolation` events and sends each new kind to `worker/reports`:
+
+- **Cut down on the phone**: what was blocked as a keyword (`inline`, `eval`), a scheme (`data`, `blob`) or an origin,
+  never a path or query; the page's and the script's path on this site, never the query string or `#fragment` (where
+  hand-over, invite and sign-in codes live), or only the origin of another site; directive, enforce or report, line,
+  column, status, app version. No code sample, referrer or policy text. Violations caused by browser extensions are
+  ignored. At most 20 a page load, each kind once, in batches of up to 10, without cookies or a referrer, as a
+  `text/plain` simple request (no preflight).
+- **Cleaned again by the Worker** (`worker/reports`): the same fields only, page paths only on `ALLOWED_ORIGINS`,
+  reports from other sites' pages and extensions dropped; 16 KB and 10 reports per request; 30 requests a minute per IP
+  (Workers rate limiting; the IP is the key and is never logged; over the limit or on a limiter error the batch is
+  dropped); off (503) until `REPORTS = "on"` and without the limiter binding. One `console.log` line per report
+  (Workers Logs, a few days), optionally Analytics Engine. It also accepts the browsers' native formats
+  (`application/csp-report`, `application/reports+json`) for a future host that can send headers.
+- **Reading them**: Cloudflare dashboard > Workers > trial-run-reports > Logs, `event: "csp_report"`. A burst of
+  `inline` on `script-src-elem` from the app's own pages after a release usually means a changed inline script whose
+  hash was not updated; anything else blocked from an unknown origin is worth a look.
+
+To switch on: deploy `worker/reports` (its README), then set `cspReportUrl` and `flags.cspReports: true` (owner
+action 17). The flag is not remotely switchable (`REMOTE_POLICY`): a release switches it.
+
+## Worker headers
+
+`worker/shared/security-headers.ts` adds, to every response of every Worker (each `handle()` passes its route's
+response through it, so preflights, errors and redirects get them too):
+
+```
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+Cross-Origin-Opener-Policy: same-origin
+```
+
+The Workers serve JSON, CSV and redirects, never HTML, so the policy allows nothing. A header a route set itself is
+kept (CORS, the unsubscribe redirect's `Referrer-Policy`). Each Worker's `test/security-headers.test.ts` (and
+`worker/reports`'s tests) checks them on each kind of response; `tests/security-smoke.js` checks every Worker is wired.
+A new Worker should import it the same way.
+
+## Reporting security problems
+
+- `www/security.html`: how to report privately, what to include, and the response targets (acknowledge in 3 working
+  days, assessment in 10, updates every 2 weeks, serious fixes in 30 days, others in 90). Linked from the privacy,
+  terms and support footers.
+- `www/security-policy.html`: the vulnerability disclosure policy (scope, out of scope, how to test safely, safe
+  harbour, 90-day disclosure, no rewards). **A draft for legal review**: LEGAL S01 to S06 in
+  `docs/legal-review-list.md`, where the safe-harbour wording is quoted.
+- `www/.well-known/security.txt` (RFC 9116): `Contact` is a placeholder (`security@trialrun.example`, marked
+  `TODO(owner)`), `Expires` 2027-06-12, `Policy`, `Canonical`, `Preferred-Languages`. `pages.yml` publishes it
+  (`actions/upload-pages-artifact` leaves out hidden folders, so the workflow packs the site itself). RFC 9116 wants
+  it at the root of the host (`https://<host>/.well-known/security.txt`): on GitHub Pages this copy is under
+  `/My-pup/`, so it becomes fully compliant with a custom domain (or a copy in the `rossfarrow83.github.io` site).
+  `tests/security-smoke.js` fails once `Expires` has passed and warns 30 days before; renew it every 6 months.
+
+## Security smoke suite and the pen test
+
+`tests/security-smoke.js` (Security workflow): a strict CSP on every page; no inline event handlers, `javascript:`
+links or `http://` addresses; no secrets in `www/` or the single-file build; every Worker wired to the shared headers;
+`security.txt` valid; every page loads with no violation in Chromium; CSP reports off, on without an address, and on
+(cleaned, each kind once, no cookies or referrer); the service worker caches nothing cross-origin, nothing under
+`admin/` and no query string (#21).
+
+`docs/pentest-prep.md` is the pack for the outside test: system overview and data flow, assets, trust boundaries,
+STRIDE per component, the auth and RLS model, every endpoint with its expected access, known issues, the staging
+stack with test accounts and seed data, a rules-of-engagement template and the owner's checklist.
+
+## Remaining items
+
+- **The outside pen test itself** (owner action 16): a tester, a signed scope and a separate staging stack on its
+  own origin (`docs/pentest-prep.md` sections 9 to 11).
+- **Security contact**: the real, monitored address in `security.html`, `security-policy.html` and `security.txt`.
+- **Legal review** of the disclosure policy (S01 to S06) before it is linked from the app.
+- **GitHub settings**: secret scanning with push protection, Dependabot alerts and security updates, private
+  vulnerability reporting, branch protection requiring Tests and Security.
+- **Hosting with headers** (custom domain or another static host): `frame-ancestors`, native CSP reporting, HSTS
+  under our control, `security.txt` at the root, and an origin not shared with staging.
+- **CSP reports**: deploy `worker/reports` and switch `cspReports` on, first on staging.
+- **The app's CSP** still allows `style-src 'unsafe-inline'` and `connect-src https: wss:` (accepted above);
+  narrowing `connect-src` to the configured service hosts needs the policy built per deployment.
+- **Admin MFA** in the database (`aal2` in `require_admin()`), once every admin uses MFA (owner action 3).
+
 ## Owner actions
 
 1. **Supabase, Realtime**: in Realtime settings, turn off public channel access ("allow public access" off / private
@@ -146,7 +317,7 @@ the single-file build (everything is inline there). A `<meta>` policy cannot set
    browser or `config.js`.
 9. **Native apps**: build the iOS and Android apps and check they start with the CSP (they serve the app from
    `capacitor://localhost` and `https://localhost`, both allowed; this was not tested on devices here).
-10. **CI**: pin actions by commit SHA with Dependabot, sync the Worker lockfiles and use `npm ci`.
+10. **CI**: done (#24): actions pinned by commit SHA with Dependabot, Worker lockfiles synced, `npm ci` everywhere.
 11. **Insurer**: decide whether a lead's email must be the account's own.
 12. **Certificates** (#17): run `0017_server_marking.sql` and `supabase/answer-key.sql`, turn on `serverMarking` (with
     accounts), and once that app version is what people use, `update public.marking_settings set require_server_marking =
@@ -159,3 +330,15 @@ the single-file build (everything is inline there). A `<meta>` policy cannot set
 14. **Sentry** (#18): when setting `sentryDsn`, keep the SDK version in `telemetry.js` and the `@sentry/browser` dev
     dependency the same (`tests/privacy.js` checks), and in Sentry's project settings also turn on "Prevent storing of
     IP addresses" and data scrubbing, and set the data region and retention.
+15. **GitHub settings** (Settings > Code security): secret scanning and push protection, Dependabot alerts and
+    Dependabot security updates, private vulnerability reporting; branch protection on `main` (and `staging`) with the
+    Tests and Security workflows required and at least one review.
+16. **Pen test**: choose a tester, sign off the scope and rules of engagement, and stand up the separate staging stack
+    (`docs/pentest-prep.md` sections 9 to 11), before launch.
+17. **Security contact and reports**: set up a monitored role address (for example `security@` on the company domain)
+    and put it in `www/security.html`, `www/security-policy.html` and `www/.well-known/security.txt` (renew `Expires`);
+    have the lawyer review `security-policy.html` (S01 to S06); deploy `worker/reports` with `REPORTS = "on"` and its
+    own `namespace_id`, then set `cspReportUrl` and `flags.cspReports`.
+18. **Hosting**: consider a custom domain or a static host that can send headers (`frame-ancestors 'none'`, a CSP
+    header with `report-to`, HSTS), which also gives the site an origin not shared with staging and puts
+    `security.txt` at the root.
