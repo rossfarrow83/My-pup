@@ -42,6 +42,7 @@ const DEFAULTS = {
   seasonEvents: ["fireworks", "christmas", "summer"], // with seasons: the seasonal events shown; the remote switches can narrow it to switch one off
   replay: false,         // replay and coaching: after a key day, your choices beside the careful carer's on the same seed (features/replay, docs/replay.md)
   games2: false,         // training games, second set: recall, loose lead 2.0, settle, leave it, handling with consent, Spot the signals; draft, needs behaviourist review (docs/games2-review.md)
+  directory: false,      // verified provider directory in Near you (vets, trainers, groomers, walkers, boarding, rescues checked by staff); needs accounts; draft, needs legal review (docs/directory.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

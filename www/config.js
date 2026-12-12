@@ -91,6 +91,7 @@ window.TR_CONFIG = {
     seasons: false,
     seasonEvents: ["fireworks", "christmas", "summer"],
     replay: false,
-    games2: false
+    games2: false,
+    directory: false
   }
 };
