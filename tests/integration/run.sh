@@ -37,6 +37,13 @@ cp "$ROOT/worker/email/auth-templates/magic_link.html" "$ROOT/worker/email/auth-
 
 stop() {
   local code=$?
+  local auth
+  auth=$(docker ps -a --filter name=supabase_auth_trialrun --format '{{.Names}}' 2>/dev/null | head -n 1 || true)
+  if [ "$code" != 0 ] && [ -n "$auth" ]; then
+    # Auth's own account of the emails it sent (template loads, SMTP), for a failed sign-in.
+    echo "run.sh: Supabase Auth's mail log ($auth, the last 40 lines about templates and mail):"
+    docker logs "$auth" 2>&1 | grep -iE 'templatemailer|mail|smtp' | tail -n 40 | cut -c1-400 || true
+  fi
   if [ -z "${KEEP_STACK:-}" ]; then
     echo "run.sh: stopping the local Supabase"
     "$SUPA" stop --workdir "$WORK" --no-backup >/dev/null 2>&1 || true
@@ -53,7 +60,15 @@ if [ -n "${KEEP_STACK:-}" ] && "$SUPA" status --workdir "$WORK" >/dev/null 2>&1;
 else
   echo "run.sh: starting the local Supabase (the first run pulls its images, which takes a few minutes)"
   # Only Postgres, the API gateway, PostgREST, Auth, Realtime and Mailpit: the rest is not used by the app.
-  "$SUPA" start --workdir "$WORK" -x studio,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
+  start() { "$SUPA" start --workdir "$WORK" -x studio,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta; }
+  if ! start; then
+    # Most often an image pull refused by the registry ("Rate exceeded"): the CLI retries each pull a few times, but
+    # can still give up. Clear what started, wait, and try once more; the images already pulled are kept.
+    echo "run.sh: supabase start failed; trying once more in 30 seconds" >&2
+    "$SUPA" stop --workdir "$WORK" --no-backup >/dev/null 2>&1 || true
+    sleep 30
+    start
+  fi
 fi
 
 # Where it is, under the names journeys.mjs reads (IT_API_URL="http://127.0.0.1:55321" and so on).

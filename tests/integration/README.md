@@ -44,10 +44,13 @@ bash tests/integration/run.sh
 
 1. Builds `tests/integration/.stack/supabase/`: `stack/config.jsonc`, the migrations, the seed files and the sign-in
    email templates from `worker/email/auth-templates`.
-2. Starts the local Supabase. The first run pulls the images, which takes a few minutes.
+2. Starts the local Supabase. The first run pulls the images, which takes a few minutes. If `supabase start` fails
+   (most often an image registry answering "Rate exceeded"), it stops what started and tries once more.
 3. Reads the stack's addresses and keys from `supabase status`.
-4. Runs `journeys.mjs`.
-5. Stops the stack and deletes its data.
+4. Runs `journeys.mjs`. Before the first journey it waits until Supabase Auth sends the app's own sign-in email
+   (see the note below).
+5. Stops the stack and deletes its data. If the run failed, it first prints Supabase Auth's log lines about
+   templates and mail.
 
 `.stack/` is ignored by git.
 
@@ -66,7 +69,7 @@ Options:
 | Setting | What it does |
 |---|---|
 | `KEEP_STACK=1` | Leaves the stack running afterwards. The next run resets its database (`supabase db reset`) and reuses it. |
-| `IT_ONLY=signin,household` | Runs only these journeys. They build on each other in the order above, so list the earlier ones too. |
+| `IT_ONLY=signin,household` | Runs only these journeys. They build on each other in the order above, so list the earlier ones too. A journey (or part of one) whose prerequisite is missing, because the journey that makes it failed or was not run, is reported as skipped with the reason, and the run fails. |
 | `IT_HEADED=1` | Shows the browser. |
 | `IT_VERBOSE=1` | Shows the Workers' logs. |
 | `IT_REALTIME=0` | For a stack without Realtime: skips the `live` journey. Sharing a live trial waits for the household's Realtime channel. |
@@ -90,6 +93,11 @@ The `integration` job in `.github/workflows/tests.yml` runs `run.sh` on `ubuntu-
     dashboard.
   - It marks the hazard and road parts of the test as passed on the phone. Those parts are not marked by the server.
   - It counts a change to progress through the app's own `save()`.
+- **Sign-in emails right after start.** The Supabase CLI has Auth fetch the email templates over HTTP from the API
+  gateway (Kong). Auth loads them as it starts, usually before Kong answers. Until it tries again, about 10 seconds
+  later, it sends its own default email: subject "Your sign-in link", with a link but no six-digit code.
+  `supabase start` returns before that. So `journeys.mjs` first asks for a code for a probe address, every 2 seconds
+  for up to 90 seconds, until the email has the app's subject and a code. Then the journeys start.
 - **Live households need Realtime.** That journey can only run where `supabase start` brings up Realtime, as in CI.
   The seed and `journeys.mjs` both call `live_enable_realtime()`. The CLI can apply the seed before Realtime has
   created its tables.

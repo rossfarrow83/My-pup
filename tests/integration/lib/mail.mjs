@@ -37,20 +37,56 @@ export function mailbox(baseUrl) {
   }
   /* The ids already there for an address, so waitForCode() only accepts a newer email. */
   async function seen(address) { return new Set((await list(address.toLowerCase())).map((m) => m.id)); }
-  /* Waits for a new email to address and returns the six-digit code in it. */
+  /* The six-digit code in an email. The app's template puts the code on its own; a link's token is longer, so six
+     digits alone are the code. */
+  const codeIn = (body) => (/(?:^|[^0-9A-Za-z])(\d{6})(?![0-9A-Za-z])/.exec(body.replace(/<[^>]+>/g, " ")) || [])[1] || null;
+  /* Waits for a new email to address and returns the six-digit code in it. An email that arrives without a code is
+     named in the error: that is Supabase Auth's own default template, not the app's (see waitForTemplates). */
   async function waitForCode(address, before, { timeout = 30000 } = {}) {
-    const end = Date.now() + timeout, to = address.toLowerCase();
+    const end = Date.now() + timeout, to = address.toLowerCase(), noCode = new Map();
     while (Date.now() < end) {
-      const fresh = (await list(to)).filter((m) => !before.has(m.id) && (!m.to.length || m.to.includes(to))).sort((a, b) => b.at - a.at);
+      const fresh = (await list(to)).filter((m) => !before.has(m.id) && !noCode.has(m.id) && (!m.to.length || m.to.includes(to))).sort((a, b) => b.at - a.at);
       for (const m of fresh) {
-        const body = await text(m);
-        /* The app's template puts the code on its own; a link's token is longer, so six digits alone are the code. */
-        const code = /(?:^|[^0-9A-Za-z])(\d{6})(?![0-9A-Za-z])/.exec(body.replace(/<[^>]+>/g, " "));
-        if (code) return { code: code[1], subject: m.subject };
+        const code = codeIn(await text(m));
+        if (code) return { code, subject: m.subject };
+        noCode.set(m.id, m.subject);
       }
       await sleep(500);
     }
-    throw new Error(`no sign-in code for ${address} within ${timeout} ms (mail catcher: ${base}, ${kind})`);
+    const got = noCode.size ? `; ${noCode.size} email(s) came without a code, subject ${[...noCode.values()].map((s) => JSON.stringify(s)).join(", ")} (probably Supabase Auth's default template, not the app's)` : "; no email came";
+    throw new Error(`no sign-in code for ${address} within ${timeout} ms (mail catcher: ${base}, ${kind})${got}`);
   }
-  return { detect, list, seen, waitForCode };
+  /* Waits until Supabase Auth sends the app's own sign-in email (worker/email/auth-templates), by asking for a code
+     for a probe address, as the app does, until the email that comes has the app's subject and a six-digit code.
+     Why: the Supabase CLI has Auth fetch the templates over HTTP from the API gateway (Kong, port 8088), and Auth
+     loads them once when it starts. Auth usually starts before Kong answers, so that load fails and Auth sends its
+     built-in default templates (subject "Your sign-in link", a link but no code) until it tries again, 10 seconds
+     later. "supabase start" returns before that, so the first sign-in of a run could get an email with no code. */
+  async function waitForTemplates({ api, anonKey, address, subject = /Trial Run/, timeout = 90000 }) {
+    const end = Date.now() + timeout, to = address.toLowerCase(), tries = [];
+    while (Date.now() < end) {
+      const before = await seen(to);
+      const res = await fetch(`${api.replace(/\/+$/, "")}/auth/v1/otp`, {
+        method: "POST",
+        headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: address, create_user: true })
+      }).catch((e) => ({ ok: false, status: String(e && e.message || e) }));
+      if (res.ok) {
+        const wait = Math.min(end, Date.now() + 10000);
+        let m = null;
+        while (!m && Date.now() < wait) {
+          m = (await list(to)).filter((x) => !before.has(x.id)).sort((a, b) => b.at - a.at)[0] || null;
+          if (!m) await sleep(300);
+        }
+        if (m) {
+          const code = codeIn(await text(m));
+          if (code && subject.test(m.subject || "")) return { tries: tries.length + 1, subject: m.subject };
+          tries.push(`${JSON.stringify(m.subject)}${code ? "" : " (no code)"}`);
+        } else tries.push("no email");
+      } else tries.push(`Auth answered ${res.status}`);
+      await sleep(2000);
+    }
+    throw new Error(`Supabase Auth did not send the app's sign-in email template within ${timeout} ms (${tries.length} tries: ${tries.slice(-3).join("; ")})`);
+  }
+  return { detect, list, seen, waitForCode, waitForTemplates };
 }
