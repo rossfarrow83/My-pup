@@ -3,7 +3,7 @@
 # entitlement (payments) checks, the partner checks, the admin and moderation checks, the email checks, the
 # insurer checks, the store readiness checks, the live household checks, the usage statistics checks, the pilot kit
 # checks, the backer rewards checks, the outcome check-in checks, the security checks, then the retention clean-ups,
-# download and delete my data, and the "Puppy's here" companion.
+# download and delete my data, the "Puppy's here" companion, and admin and operations (0025).
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -56,3 +56,5 @@ fresh defaults                                # download and delete my data (002
 check supabase/tests/privacy_check.sql
 fresh                                         # the "Puppy's here" companion (0023): records, entries, household sharing, download and delete
 check supabase/tests/companion_check.sql
+fresh                                         # admin and operations (0025): the Support inbox, Purchases and the Service health backlog
+check supabase/tests/ops_check.sql
