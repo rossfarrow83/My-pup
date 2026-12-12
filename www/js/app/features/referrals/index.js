@@ -22,7 +22,7 @@ import { onAfterRender, onBoot, registerAction, registerBadge, registerLinkRoute
 import { render, setHash } from "../../core/router.js";
 import { baseUrl } from "../../core/site.js";
 import { S, save } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 import { badgeCheck } from "../badges.js";
 import * as store from "../payments/store.js";
@@ -190,7 +190,7 @@ registerAction("rfdismiss", () => { setPendingRef(""); RF.ok = ""; RF.msg = ""; 
 const giftsSellable = () => !storeBuild() && flag("payments") === true && !!String((window.TR_CONFIG || {}).paymentsUrl || "").trim();
 export function meCardHtml() {
   const gift = giftsSellable() && cloudOn();
-  return `<div class="card" id="rf-me"><h2 class="h3">${t("referrals.me_heading")}</h2><p class="small">${gift ? t("referrals.me_intro") : t("referrals.me_intro_no_gifts")}</p>
+  return `<div class="card" id="rf-me">${meHead(t("referrals.me_heading"))}<p class="small">${gift ? t("referrals.me_intro") : t("referrals.me_intro_no_gifts")}</p>
     ${pendingRef() ? `<p class="small" id="rf-me-invited"><b>${t("referrals.invited_heading")}</b> <button class="linkish" data-go="invited">${t("referrals.invited_open")}</button></p>` : ""}
     <div class="row wrap">
       ${gift ? `<button class="btn ghost" data-go="giftbuy">${t("referrals.gift_button")}</button>` : ""}

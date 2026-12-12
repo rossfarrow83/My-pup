@@ -5,7 +5,7 @@ import { t } from "../../core/i18n.js";
 import { paceHtml } from "../../core/pace.js";
 import { soundCue, soundHtml } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { esc } from "../../core/ui.js";
+import { esc, meHead, meSubHead } from "../../core/ui.js";
 import { tel } from "./feedback.js";
 import { UI, persist, simS } from "./store.js";
 
@@ -25,14 +25,16 @@ export function settingsHtml(where) {
   const tog = (key) => `<button class="btn opt ${s[key] ? "sel" : ""}" role="switch" aria-checked="${!!s[key]}" data-sim-set="${key}:${s[key] ? "off" : "on"}">${esc(t("sim.ui.set." + key))}<span class="why">${esc(t("sim.ui.set." + key + "_note"))}</span></button>`;
   const U = UI().holdMs;
   const running = st.save && st.phase !== "result";
-  return `<div class="card sim-settings" id="sim-settings-${where}"><h3>${t("sim.ui.play_settings")}</h3>
-    <h4 id="set-difficulty-${where}">${t("sim.ui.set.difficulty")}</h4>${seg("difficulty", st.nextDifficulty || st.difficulty || "realistic", CHOICES.difficulty)}${running ? `<p class="small">${t("sim.ui.set.difficulty_next")}</p>` : ""}
-    <h4 id="set-indicators-${where}">${t("sim.ui.set.indicators")}</h4>${seg("indicators", s.indicators, CHOICES.indicators)}
-    <h4 id="set-hints-${where}">${t("sim.ui.set.hints")}</h4>${seg("hints", s.hints, CHOICES.hints)}
-    <h4>${t("sim.ui.set.speed")}</h4>${paceHtml("")}
-    <h4 id="set-motion-${where}">${t("sim.ui.set.motion")}</h4>${seg("motion", s.motion, CHOICES.motion)}
+  /* On Me the headings follow Me's (core/ui.js meHead); in the game's own sheet they stay h3 and h4. */
+  const me = where === "me", h4 = (html, id) => (me ? meSubHead(html, "", id ? `id="${id}"` : "") : `<h4${id ? ` id="${id}"` : ""}>${html}</h4>`);
+  return `<div class="card sim-settings" id="sim-settings-${where}">${me ? meHead(t("sim.ui.play_settings")) : `<h3>${t("sim.ui.play_settings")}</h3>`}
+    ${h4(t("sim.ui.set.difficulty"), `set-difficulty-${where}`)}${seg("difficulty", st.nextDifficulty || st.difficulty || "realistic", CHOICES.difficulty)}${running ? `<p class="small">${t("sim.ui.set.difficulty_next")}</p>` : ""}
+    ${h4(t("sim.ui.set.indicators"), `set-indicators-${where}`)}${seg("indicators", s.indicators, CHOICES.indicators)}
+    ${h4(t("sim.ui.set.hints"), `set-hints-${where}`)}${seg("hints", s.hints, CHOICES.hints)}
+    ${h4(t("sim.ui.set.speed"))}${paceHtml("")}
+    ${h4(t("sim.ui.set.motion"), `set-motion-${where}`)}${seg("motion", s.motion, CHOICES.motion)}
     <label for="sim-hold-${where}">${t("sim.ui.set.hold", { ms: s.holdMs })}</label><input type="range" class="sim-hold" id="sim-hold-${where}" min="${U.min}" max="${U.max}" step="100" value="${s.holdMs}">
-    <h4 id="set-keys-${where}">${t("sim.ui.set.keys")}</h4>${seg("keys", s.keys, CHOICES.keys)}<p class="small">${t("sim.ui.set.keys_note")}</p>
+    ${h4(t("sim.ui.set.keys"), `set-keys-${where}`)}${seg("keys", s.keys, CHOICES.keys)}<p class="small">${t("sim.ui.set.keys_note")}</p>
     <div class="stack">${TOGGLES.filter((k) => !soundCue("owns", k)).map(tog).join("")}</div>${soundHtml("sim-" + where)}
     <p class="small">${t("sim.ui.set.never_scored")}</p></div>`;
 }

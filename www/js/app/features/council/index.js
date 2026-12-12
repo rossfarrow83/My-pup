@@ -14,7 +14,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 import { stopsDone } from "../road.js";
 registerMeCard("me-council", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
@@ -144,10 +144,10 @@ export async function loadLinks() {
 }
 const day = (iso) => formatDate(Date.parse(iso), { day: "numeric", month: "long", year: "numeric" });
 export function meCard() {
-  if (!signedIn()) return pending() ? `<div class="card" id="me-council"><h3>${t("council.me.title")}</h3><p>${t("council.me.waiting")}</p><button class="btn ghost" data-go="council">${t("council.me.open")}</button></div>` : "";
-  if (CV.links === null) return `<div class="card" id="me-council"><h3>${t("council.me.title")}</h3><p class="small" role="status">${t("council.me.loading")}</p></div>`;
+  if (!signedIn()) return pending() ? `<div class="card" id="me-council">${meHead(t("council.me.title"))}<p>${t("council.me.waiting")}</p><button class="btn ghost" data-go="council">${t("council.me.open")}</button></div>` : "";
+  if (CV.links === null) return `<div class="card" id="me-council">${meHead(t("council.me.title"))}<p class="small" role="status">${t("council.me.loading")}</p></div>`;
   if (!CV.links.length && !pending()) return "";
-  return `<div class="card" id="me-council"><h3>${t("council.me.title")}</h3><p class="small">${t("council.me.intro")}</p>
+  return `<div class="card" id="me-council">${meHead(t("council.me.title"))}<p class="small">${t("council.me.intro")}</p>
     ${CV.links.length ? `<ul class="pgroups">${CV.links.map((l) => `<li><p>${t("council.me.linked_since", { org: esc(clip(l.org_name, 80)), date: esc(day(l.linked_at)) })}</p>
       <button class="btn ghost" data-act="cxstop" data-org="${esc(l.org_id)}" ${CV.busy ? "disabled" : ""}>${t("council.me.stop", { org: esc(clip(l.org_name, 80)) })}</button></li>`).join("")}</ul>` : ""}
     ${pending() ? `<p>${t("council.me.waiting")}</p><button class="btn ghost" data-go="council">${t("council.me.open")}</button>` : ""}

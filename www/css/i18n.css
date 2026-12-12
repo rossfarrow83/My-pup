@@ -2,8 +2,11 @@
    laid out for phones from 320px wide. The html lang attribute follows the locale (core/i18n.js), so these rules
    only apply to German text and the English layout is untouched. Hyphenation needs lang="de" to pick the right
    dictionary; overflow-wrap is the fallback where the browser has none. Only words of 10 letters or more are
-   hyphenated, so short labels stay whole. */
-:lang(de) #view, :lang(de) #top, :lang(de) #tabs, :lang(de) .toast {
+   hyphenated, so short labels stay whole. Welsh runs about a fifth longer than English (Perchennog sy'n dysgu,
+   Hepgor y cyflwyniad) and gets the same rules: hyphenation where the browser has a Welsh dictionary, overflow-wrap
+   where it has none. */
+:lang(de) #view, :lang(de) #top, :lang(de) #tabs, :lang(de) .toast,
+:lang(cy) #view, :lang(cy) #top, :lang(cy) #tabs, :lang(cy) .toast {
   -webkit-hyphens: auto;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
@@ -12,5 +15,5 @@
 /* In a row of text and buttons, longer German button labels (Fortsetzen, Nächste Stunde) would otherwise squeeze
    the text beside them to a column a letter wide, or push the buttons past the edge. Keep the text readable and
    let the buttons move to a line of their own when they do not fit. */
-:lang(de) .row { flex-wrap: wrap; }
-:lang(de) .row > .grow { min-width: min(40%, 8rem); }
+:lang(de) .row, :lang(cy) .row { flex-wrap: wrap; }
+:lang(de) .row > .grow, :lang(cy) .row > .grow { min-width: min(40%, 8rem); }

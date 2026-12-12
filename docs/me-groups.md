@@ -19,7 +19,7 @@ The flag is **off** by default (`core/flags.js`, `config.js`). Remote switches m
   A section with no card is not shown, nor its link.
 - **A contents list** ("Jump to a section") at the top: a link to each section. Following one opens the section, scrolls it to the top and puts focus on its button; the address does not change.
 - **Remembered**: which sections and "More" disclosures are open, and whether all badges show, are kept on this phone (`localStorage` `trialrun.me.v1`: `{ v, open, folds, badges }`, nothing else) and survive a new render and a reload.
-- **Headings**: every card's own heading is an `h3`, under its section's `h2`; any heading inside a card below that becomes an `h4` (the cards that used `h2` (the companion, weekly challenges, gifts and the lifecycle message) are retagged, keeping their classes and ids).
+- **Headings**: every card's own heading is an `h3`, under its section's `h2`; any heading inside a card below that becomes an `h4` (the cards that used `h2` (the companion, weekly challenges, gifts and the lifecycle message) are retagged, keeping their classes and ids). Cards that take their heading from `meHead()` / `meSubHead()` (`core/ui.js`) already come as `h3` / `h4` with the flag on, so nothing is retagged for them.
 - **Shorter cards**, nothing removed (each behind a native `<details>`):
   - Your puppy: the name stays; the look, coat pattern and accessories go under "Look and accessories".
   - Settings: the place's rules under "Rules where you live"; with the sound engine, its volumes, Fewer sounds, captions and vibration under "More sound options" (the on/off switch stays).

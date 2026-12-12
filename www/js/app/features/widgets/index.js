@@ -30,7 +30,7 @@ import { addStrings, onContent, plain } from "../../core/content.js";
 import { fill, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, onChange, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { $, esc } from "../../core/ui.js";
+import { $, esc, meHead } from "../../core/ui.js";
 import { hm } from "../../core/util.js";
 import { Pname } from "../puppy/growth.js";
 import { nextStep } from "../road.js";
@@ -183,7 +183,7 @@ function redrawPreview() { const n = $("#wg-show-now"); if (n) n.innerHTML = pre
 export function widgetsMeHtml() {
   const p = widgetPrefs(), caps = WG.caps || {};
   const live = caps.liveActivities ? `<label class="check"><input type="checkbox" data-wg="live"${p.live ? " checked" : ""} aria-describedby="wg-live-h"> ${t("widgets.me.live")}</label><p class="small" id="wg-live-h">${t("widgets.me.live_hint")}</p>` : "";
-  return `<div class="card" id="wg-me"><h3>${t("widgets.me.title")}</h3><p class="small">${t("widgets.me.text")}</p><div id="wg-show-now">${previewHtml()}</div>
+  return `<div class="card" id="wg-me">${meHead(t("widgets.me.title"))}<p class="small">${t("widgets.me.text")}</p><div id="wg-show-now">${previewHtml()}</div>
     <label class="check"><input type="checkbox" data-wg="show"${p.show && !p.signedOut ? " checked" : ""} aria-describedby="wg-show-h"> ${t("widgets.me.show")}</label><p class="small" id="wg-show-h">${t("widgets.me.show_hint")}</p>
     ${live}<p class="small" id="wg-msg" role="status" aria-live="polite">${esc(WG.msg)}</p></div>`;
 }

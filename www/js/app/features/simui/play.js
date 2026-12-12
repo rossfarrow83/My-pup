@@ -73,7 +73,7 @@ function statusInner(v) {
   const weather = c.weather && c.weather.kind ? t("sim.ui.weather." + (["dry", "rain", "storm", "hot", "cold", "showers"].includes(c.weather.kind) ? c.weather.kind : "dry")) : "";
   const paused = st.mode !== "live" && st.paused ? `<span class="chip">${t("sim.ui.paused")}</span>` : "";
   const state = v.player.away ? t("sim.ui.state_away", { min: v.player.awayFor }) : c.isNight && !v.puppy.awakeAtNight ? t("sim.ui.state_night") : v.activity ? t("sim.ui.activity." + (["trip", "play", "training", "walk", "outing", "vet"].includes(v.activity.kind) ? v.activity.kind : "other"), { min: v.activity.endsIn }) : "";
-  return `<div class="row"><div class="grow"><div class="clock" id="sim-clock">${esc(c.time)}</div><p class="small">${esc(day)} · ${t("sim.ui.weeks_old", { w: c.ageWeeks })}${weather ? " · " + esc(weather) : ""} ${paused}</p>${state ? `<p class="small" id="sim-state">${esc(state)}</p>` : ""}</div>
+  return `<div class="row sim-statusrow"><div class="grow"><div class="clock" id="sim-clock">${esc(c.time)}</div><p class="small">${esc(day)} · ${t("sim.ui.weeks_old", { w: c.ageWeeks })}${weather ? " · " + esc(weather) : ""} ${paused}</p>${state ? `<p class="small" id="sim-state">${esc(state)}</p>` : ""}</div>
     <div class="sim-tools">${st.mode === "live" ? "" : `<button class="btn ghost sq" data-sim="pause" aria-label="${st.paused ? t("sim.ui.resume") : t("sim.ui.pause")}" aria-keyshortcuts="Escape">${st.paused ? "▶" : "❚❚"}</button>`}
     <button class="btn ghost sq" data-sim="what" aria-label="${t("sim.ui.what_doing")}" aria-expanded="${P.what}">?</button>
     <button class="btn ghost sq" data-sim="log" aria-label="${t("sim.ui.puppy_log")}" aria-expanded="${P.log}">${t("sim.ui.log_short")}</button>

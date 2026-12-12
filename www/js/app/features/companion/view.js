@@ -11,7 +11,7 @@ import { t } from "../../core/i18n.js";
 import { onAfterRender, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { ymd } from "../../core/util.js";
 import { acct, cloudOn } from "../account.js";
 import { certReady } from "../certificate.js";
@@ -167,8 +167,8 @@ registerAction("cmptnote", (d) => {
 
 /* ---------- Me, and the certificate ---------- */
 function meCardHtml() {
-  if (!D.pet) return `<div class="card" id="cmp-me"><h2 class="h3">${ts("me_title")}</h2><p class="small">${ts("me_text")}</p><button class="btn" data-go="companion-setup">${t("companion.me.start")}</button></div>`;
-  return `<div class="card" id="cmp-me"><h2 class="h3">${t("companion.me.title_pet", { name: nm() })}</h2><p class="small">${esc(ageLine())}</p><button class="btn" data-go="companion">${t("companion.open")}</button></div>`;
+  if (!D.pet) return `<div class="card" id="cmp-me">${meHead(ts("me_title"))}<p class="small">${ts("me_text")}</p><button class="btn" data-go="companion-setup">${t("companion.me.start")}</button></div>`;
+  return `<div class="card" id="cmp-me">${meHead(t("companion.me.title_pet", { name: nm() }))}<p class="small">${esc(ageLine())}</p><button class="btn" data-go="companion">${t("companion.open")}</button></div>`;
 }
 onAfterRender(() => {
   const view = $("#view"); if (!view) return;

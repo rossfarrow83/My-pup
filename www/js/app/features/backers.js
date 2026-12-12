@@ -26,7 +26,7 @@ import { formatDate, t } from "../core/i18n.js";
 import { onAfterRender, onBoot, onInput, registerAction, registerBadge, registerLinkRoute, registerMeCard, registerView } from "../core/registry.js";
 import { render, setHash } from "../core/router.js";
 import { S, save } from "../core/state.js";
-import { $, esc, toast } from "../core/ui.js";
+import { $, esc, meHead, toast } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { cloudOn } from "./account.js";
 import { badgeCheck } from "./badges.js";
@@ -283,7 +283,7 @@ registerAction("bkvote", async (d) => {
 /* ---------- Me: the backer card, under the badge shelf; and a link on the paywall ---------- */
 export function backerMeCard() {
   const f = founding() || !!S.badges.founder;
-  return `<div class="card" id="backer-me"><div class="row">${f ? rosetteSvg(40) : ""}<div class="grow"><h3>${t("backers.me_heading")}</h3>
+  return `<div class="card" id="backer-me"><div class="row">${f ? rosetteSvg(40) : ""}<div class="grow">${meHead(t("backers.me_heading"))}
       <p class="small">${f ? t("backers.me_founding") : t("backers.me_intro")}</p></div></div>
     <button class="btn ghost" data-go="redeem">${t("backers.redeem_heading")}</button>
     <button class="btn ghost" data-go="credits">${t("backers.credits_link")}</button>

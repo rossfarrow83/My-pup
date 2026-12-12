@@ -15,7 +15,7 @@ import { flag } from "../../core/flags.js";
 import { formatDate, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBoot, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { $, esc } from "../../core/ui.js";
+import { $, esc, meHead } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 registerMeCard("ai-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
@@ -64,7 +64,7 @@ function meCardHtml() {
   const c = loadAi().consent; if (!c || !c.at) return "";
   const date = esc(formatDate(c.at, { day: "numeric", month: "long", year: "numeric" }));
   const on = c.granted === true && c.version === CONSENT_VERSION;
-  return `<div class="card" id="ai-me"><h3>${t("store.me_title")}</h3><p class="small">${on ? t("store.me_on", { date }) : t("store.me_off", { date })}</p>
+  return `<div class="card" id="ai-me">${meHead(t("store.me_title"))}<p class="small">${on ? t("store.me_on", { date }) : t("store.me_off", { date })}</p>
     ${on ? `<button class="btn ghost" data-act="aiwithdraw">${t("store.me_withdraw")}</button>` : ""}<p class="small" id="ai-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
 }
 

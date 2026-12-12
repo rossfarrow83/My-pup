@@ -17,7 +17,7 @@ import { LOCALE, formatDate, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { certReady } from "../certificate.js";
 import { CI_BEHAVIOURS, CONSENT_VERSION, CI_REASONS, CI_SNOOZE_MS, CI_WAVES, ciAddMonths, ciAnchorOk, ciClean, ciEnrolArgs, ciLoad, ciMine, ciNextDue,
   ciCompanionArrival, ciOpenWave, ciPersist, ciRpc, ciServerReady, ciSpecies, ciSync, ciToday, ciValidYmd, ciYmdMs } from "./model.js";
@@ -83,7 +83,7 @@ function meCard() {
       : `<div class="row wrap"><button class="btn ghost" data-act="ciopen">${t("checkins.change")}</button><button class="btn ghost" data-act="cistop">${t("checkins.stop")}</button></div>`;
     body = `<p class="small">${c.server ? t("checkins.me_on_server", { date: longDate(todayFrom(c.at)) }) : t("checkins.me_on_device", { date: longDate(todayFrom(c.at)) })}</p>${when}${emails}${stop}`;
   }
-  return `<div class="card ci-card" id="ci-me"><h3>${t("checkins.me_title." + sp)}</h3>${body}<p class="small" id="ci-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
+  return `<div class="card ci-card" id="ci-me">${meHead(t("checkins.me_title." + sp))}${body}<p class="small" id="ci-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
 }
 const todayFrom = (ms) => { const d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 

@@ -3,7 +3,7 @@ import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
 import { BADGE_RULES, onBoot, registerBadge, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
-import { esc, toast } from "../core/ui.js";
+import { esc, meHead, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
 import { certReady } from "./certificate.js";
 import { meetupsOn } from "./circles-state.js";
@@ -50,7 +50,7 @@ export function badgeSvg(on) {
 }
 export function badgeShelfHtml() {
   const B = shownBadges(), got = B.filter((x) => S.badges[x.id]).length;
-  return `<div class="card" id="badges"><div class="row"><h3 class="grow">${t("badges.badges")}</h3><span class="chip ${got ? "good" : ""}">${t("badges.of", { got, length: B.length })}</span></div><p class="small">${t("badges.each_badge_marks_something_you")}</p>
+  return `<div class="card" id="badges"><div class="row">${meHead(t("badges.badges"), "grow")}<span class="chip ${got ? "good" : ""}">${t("badges.of", { got, length: B.length })}</span></div><p class="small">${t("badges.each_badge_marks_something_you")}</p>
     <ul class="shelf">${B.map((x) => { const on = !!S.badges[x.id]; return `<li class="${on ? "on" : ""}">${badgeSvg(on)}<b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span><span class="sr">${on ? t("badges.earned") : t("badges.not_earned_yet")}</span></li>`; }).join("")}</ul></div>`;
 }
 export function rewardsNoteHtml() {

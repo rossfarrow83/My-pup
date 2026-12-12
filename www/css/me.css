@@ -18,7 +18,7 @@
 .road-pup svg { display: block; width: 100%; height: auto; }
 .road-pup:focus-visible, .acc:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 10px; }
 .tricks { display: flex; flex-wrap: wrap; gap: 6px; }
-.tricks .btn { margin: 0; min-height: 40px; padding: 6px 12px; font-size: 14px; flex: 0 1 auto; display: inline-flex; gap: 4px; align-items: center; }
+.tricks .btn { margin: 0; min-height: 44px; padding: 6px 12px; font-size: 14px; flex: 0 1 auto; display: inline-flex; gap: 4px; align-items: center; }
 .tricks .btn svg { width: 14px; height: 14px; }
 .dog.zoomies svg { animation: zoomies 2.6s ease-in-out .6s 2; }
 .dog.zoomy-once svg { animation: zoomies 2.6s ease-in-out .6s 1; }
@@ -35,7 +35,8 @@
 .accs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .acc { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 8px 6px; display: grid; justify-items: center; gap: 4px; cursor: pointer; }
 .acc.sel { border-color: var(--green); background: var(--green-soft); }
-.acc[disabled] { opacity: .55; cursor: default; }
+.acc[disabled] { color: var(--muted); border-style: dashed; cursor: default; }   /* locked: the swatch fades, the name and "After 2 stops" stay readable (at 55% the small text was 2.4:1 in light mode and 3.2:1 in dark; now 6.1:1 and 7.3:1) */
+.acc[disabled] i { opacity: .55; }
 .acc i { width: 34px; height: 10px; border-radius: 6px; display: block; margin: 12px 0; }
 .acc i.tri { width: 0; height: 0; border-radius: 0; border-left: 17px solid transparent; border-right: 17px solid transparent; border-top: 22px solid; margin: 6px 0; background: none; }
 .acc small { font-weight: 400; color: var(--muted); }
@@ -53,3 +54,4 @@ label.check { display: flex; gap: 10px; align-items: center; font-weight: 700; m
 label.check input { width: 22px; height: 22px; }
 .rules-list { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .dog.zoomies svg, .dog.zoomy-once svg, .dog.trick svg, .dog.t-come svg, .dog.t-settle svg, .dog.t-down svg { animation: none; } }
+select#me-locale { width: auto; max-width: 60%; }   /* the language menu in Me: drawn as the other lists (it was the browser's plain 19 px list) */

@@ -19,7 +19,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { str } from "../local.js";
@@ -232,7 +232,7 @@ export function partnerMeCard() {
       <p class="small">${c.sharing ? t("partners.sharing_since", { date: c.sharing_since ? formatDate(Date.parse(c.sharing_since), { day: "numeric", month: "long", year: "numeric" }) : "" }) : t("partners.not_sharing")}</p>
       <div class="acts">${c.sharing ? `<button class="btn ghost" data-act="punshare" data-org="${esc(c.org_id)}">${t("partners.stop_sharing")}</button>` : partnersOn() ? `<button class="btn ghost" data-act="pchoose" data-org="${esc(c.org_id)}">${t("partners.choose_what_to_share")}</button>` : ""}
       <button class="linkbtn" data-act="pleave" data-org="${esc(c.org_id)}">${t("partners.leave_group")}</button></div></li>`).join("")}</ul>`;
-  return `<div class="card" id="me-partners"><h3>${t("partners.organisations")}</h3><p class="small">${t("partners.me_intro")}</p>${body}${PV.msg ? `<p class="small" role="status">${esc(PV.msg)}</p>` : ""}</div>`;
+  return `<div class="card" id="me-partners">${meHead(t("partners.organisations"))}<p class="small">${t("partners.me_intro")}</p>${body}${PV.msg ? `<p class="small" role="status">${esc(PV.msg)}</p>` : ""}</div>`;
 }
 registerAction("pjoin", async () => {
   if (!S.partner) return; S.partner.started = true; save();

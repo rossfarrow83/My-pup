@@ -4,7 +4,7 @@ import { t, whenStrings } from "../core/i18n.js";
 import { onBoot, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
-import { $, esc } from "../core/ui.js";
+import { $, esc, meHead } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { circlesCard, comm } from "./circles-state.js";
 import { jur } from "./places.js";
@@ -88,7 +88,7 @@ export function localRoadCard() {
     <p class="small">${t("local.official_registers_for_vets_reward")}</p><button class="btn ghost" data-go="local">${t("local.find_help_near_you")}</button></div>`;
 }
 export function localMeCard() {
-  return `<div class="card" id="me-local"><h3>${t("local.local_help")}</h3><p class="small">${S.local.area ? t("local.your_area_saved", { area: esc(S.local.area) }) : t("local.find_vets_trainers_classes_and")}</p><button class="btn ghost" data-go="local">${t("local.open_local")}</button></div>`;
+  return `<div class="card" id="me-local">${meHead(t("local.local_help"))}<p class="small">${S.local.area ? t("local.your_area_saved", { area: esc(S.local.area) }) : t("local.find_vets_trainers_classes_and")}</p><button class="btn ghost" data-go="local">${t("local.open_local")}</button></div>`;
 }
 
 export function vLocal() {

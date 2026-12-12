@@ -16,7 +16,7 @@ import { flag } from "../../core/flags.js";
 import { LOCALE, formatDate, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, registerAction, registerMeCard } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { $ } from "../../core/ui.js";
+import { $, meHead } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { certReady } from "../certificate.js";
 import { allPassed } from "../test/view.js";
@@ -114,7 +114,7 @@ function meCard() {
   const st = consentState(), r = T() && T().record ? T().record() : null;
   const date = r && r.at ? formatDate(r.at, { day: "numeric", month: "long", year: "numeric" }) : "";
   const body = st === "granted" ? t("analytics.me_on", { date }) : st === "declined" ? t("analytics.me_off") : t("analytics.me_unset");
-  return `<div class="card" id="an-me"><h3>${t("analytics.me_title")}</h3><p class="small">${body}</p><p class="small">${t("analytics.me_what")}</p>
+  return `<div class="card" id="an-me">${meHead(t("analytics.me_title"))}<p class="small">${body}</p><p class="small">${t("analytics.me_what")}</p>
     ${st === "granted" ? `<button class="btn ghost" data-act="anoff">${t("analytics.me_turn_off")}</button>` : `<button class="btn ghost" data-act="anon">${t("analytics.me_turn_on")}</button>`}
     <p class="small" id="an-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
 }

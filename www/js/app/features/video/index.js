@@ -19,7 +19,7 @@ import { LOCALE, formatNumber, t } from "../../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc } from "../../core/ui.js";
+import { $, esc, meHead } from "../../core/ui.js";
 import { fmtDur } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { videoExt } from "../learn/media.js";
@@ -146,7 +146,7 @@ registerAction("vhtx", (d) => {
 /* ---------- Me: the settings, once there is a clip for this course ---------- */
 export function meCardHtml() {
   const p = prefs();
-  return `<div class="card" id="vh-me"><h2 class="h3">${t("video.me_heading")}</h2><p class="small">${t("video.me_intro")}</p>
+  return `<div class="card" id="vh-me">${meHead(t("video.me_heading"))}<p class="small">${t("video.me_intro")}</p>
     <label class="check"><input type="checkbox" id="vh-me-captions" ${p.captions ? "checked" : ""}> ${t("video.me_captions")}</label>
     <label class="check"><input type="checkbox" id="vh-me-save" ${p.saveData ? "checked" : ""} aria-describedby="vh-me-save-note"> ${t("video.me_save")}</label>
     <p class="small" id="vh-me-save-note">${t("video.me_save_note")}</p>

@@ -15,7 +15,7 @@ import { LOCALE, fill, formatDate, formatNumber, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { certReady } from "../certificate.js";
 import { catMode } from "../cats/species.js";
 import { COUNCIL_VERSION, cRpc, signedIn } from "./index.js";
@@ -181,7 +181,7 @@ onAfterRender(() => {
   if (HO.mine === null) { if (!mineBusy) { mineBusy = true; loadMine().then(() => { mineBusy = false; if (S.view === "me") render(); }); } return; }
   if (!HO.mine.length) return;
   const v = $("#view"); if (!v) return;
-  const html = `<div class="card" id="me-handoffs"><h3>${t("council.ho.yours")}</h3>${mineHtml(false)}</div>`;
+  const html = `<div class="card" id="me-handoffs">${meHead(t("council.ho.yours"))}${mineHtml(false)}</div>`;
   const after = $("#me-council") || $("#me-p2") || $("#me-partners");
   if (after) after.insertAdjacentHTML("afterend", html);
   else { const before = $("#acct") || v.querySelector(".note"); if (before) before.insertAdjacentHTML("beforebegin", html); else v.insertAdjacentHTML("beforeend", html); }

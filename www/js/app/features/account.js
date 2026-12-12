@@ -3,7 +3,7 @@ import { t } from "../core/i18n.js";
 import { registerAction, registerMeCard } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { KEY, S, migrate, save, setS } from "../core/state.js";
-import { $, esc } from "../core/ui.js";
+import { $, esc, meHead } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { comm } from "./circles-state.js";
 import { markCert } from "./test/marking.js";
@@ -15,12 +15,12 @@ export let acct = { email: "", sent: false, msg: "", busy: false, invite: "", ho
 export const acctMsg = () => `<p class="small" id="acct-msg" role="status" aria-live="polite">${esc(acct.msg)}</p>`;
 export function acctCard() {
   if (!cloudOn()) return "";
-  if (!TRCloud.user()) return `<div class="card" id="acct"><h3>${t("account.save_your_progress_online")}</h3><p class="small">${t("account.optional_sign_in_with_your")}</p>
+  if (!TRCloud.user()) return `<div class="card" id="acct">${meHead(t("account.save_your_progress_online"))}<p class="small">${t("account.optional_sign_in_with_your")}</p>
     ${acct.sent ? `<p class="small">${t("account.emailed_sign_in_link", { email: esc(acct.email) })}</p><label for="acct-code">${t("account.code_from_the_email")}</label><input type="text" id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="btn" data-act="acode">${t("account.sign_in_with_the_code")}</button><button class="btn ghost" data-act="aagain">${t("account.use_a_different_email")}</button>`
     : `<label for="acct-email">${t("account.email")}</label><input type="email" id="acct-email" autocomplete="email" value="${esc(acct.email)}" maxlength="120"><button class="btn" data-act="asend">${t("account.email_me_a_sign_in")}</button>`}
     ${pendingInvite ? `<p class="small"><b>${t("account.sign_in_to_join_the")}</b></p>` : ""}<p class="small"><a href="privacy.html">${t("account.how_we_use_your_email")}</a></p>${acctMsg()}</div>`;
   const h = acct.house;
-  return `<div class="card" id="acct"><h3>${t("account.your_account")}</h3><p class="small">${t("account.signed_in_your_progress_saves")}</p>
+  return `<div class="card" id="acct">${meHead(t("account.your_account"))}<p class="small">${t("account.signed_in_your_progress_saves")}</p>
     ${h ? `<p><b>${esc(h.name || t("account.your_household"))}:</b> ${h.members.map((m) => esc(m.display_name || t("account.someone")) + (m.is_me ? t("account.you") : "")).join(", ")}</p>${h.my_role === "owner" ? `<button class="btn ghost" data-act="ainvite">${t("account.invite_someone_to_the_household")}</button>` : ""}` : `<button class="btn ghost" data-act="ahouse">${t("account.set_up_a_household")}</button>`}
     ${acct.invite ? `<label for="acct-invite">${t("account.send_this_link_to_them")}</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
     ${TRCloud.exportMyData ? `<button class="btn ghost" data-act="aexport">${t("privacy.download_my_data")}</button>` : ""}<button class="btn ghost" data-act="aout">${t("account.sign_out_on_this_device")}</button><button class="btn ghost" data-act="adelete">${t("account.delete_my_account")}</button>${acctMsg()}</div>`;

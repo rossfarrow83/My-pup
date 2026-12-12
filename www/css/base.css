@@ -25,12 +25,14 @@ main > * { flex-shrink: 0; }
 h1 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; margin: 6px 0 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; text-wrap: balance; }
 h3 { font-family: var(--display); font-weight: 700; font-size: 17px; margin: 0; }
+h2.h3 { font-size: 17px; line-height: inherit; }   /* a card's h2 drawn as the other cards' h3 (a heading level, not a size) */
 p { margin: 0; }
 .lede { color: var(--muted); }
 .small { font-size: 13px; color: var(--muted); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .row { display: flex; align-items: center; gap: 12px; }
 .row > .grow { flex: 1; min-width: 0; }
+.row.wrap { flex-wrap: wrap; }   /* a row of buttons that may not fit side by side (Gifts and friends, check-ins...) */
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .btn { font: inherit; font-weight: 700; border: 2px solid var(--green); background: var(--green); color: var(--on-green); padding: 12px 16px; border-radius: 12px; cursor: pointer; text-align: center; min-height: 48px; }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
@@ -75,7 +77,8 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 .cert .small, .cert .lede { color: #55635B; }
 .cert h2 { font-size: 24px; }
 .cert .sample { position: absolute; top: 14px; right: 14px; background: #C8202F; color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px; letter-spacing: 0.06em; }
-.cert dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.cert dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 14px; }
+/* (the labels column is at most 45% wide: "Abgeschlossene Lektionen" took the whole width at 320 px and left the answers a word a line) */
 .cert dt { color: #55635B; }
 .cert dd { margin: 0; font-weight: 700; }
 .certqr { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; } .certqr svg { flex: none; background: #fff; border-radius: 6px; }

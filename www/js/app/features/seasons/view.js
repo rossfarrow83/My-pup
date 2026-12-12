@@ -7,7 +7,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { onAfterRender, onBeforeRender, registerClick, registerMeCard, registerView, whyLink } from "../../core/registry.js";
 import { go, render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { $, esc, focusView } from "../../core/ui.js";
+import { $, esc, focusView, meHead } from "../../core/ui.js";
 import { seeded } from "../../core/util.js";
 import { MODULES } from "../learn/lessons.js";
 import { loadSim, simLoadedOk, simPending } from "../simui/load.js";
@@ -35,7 +35,7 @@ function cardHtml(where) {
   const SK = challengeStreakNow();
   const extra = where === "me" ? `<p class="small">${t("seasons.streak.count", { count: SK.n })}. ${t("seasons.streak.state." + SK.state)}</p>` : "";
   return `<section class="card tw-card tw-${lead}" id="${id}" aria-labelledby="${id}-h"><div class="row"><span class="tw-badge">${ICON[lead] || ICON.week}</span><div class="grow">
-    <h2 class="h3" id="${id}-h">${where === "me" ? t("seasons.me.title") : t("seasons.card.title")}</h2>
+    ${where === "me" ? meHead(t("seasons.me.title"), "", `id="${id}-h"`) : `<h2 class="h3" id="${id}-h">${t("seasons.card.title")}</h2>`}
     <ul class="tw-lines small"><li>${done ? t("seasons.card.challenge_done", { title: esc(ch ? ch.title : "") }) : t("seasons.card.challenge_todo", { title: esc(ch ? ch.title : "") })}</li>${seasons}</ul>${extra}</div></div>
     <button class="btn ghost" data-go="thisweek">${where === "me" ? t("seasons.me.open") : t("seasons.card.open")}</button></section>`;
 }

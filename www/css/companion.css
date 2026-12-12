@@ -1,6 +1,6 @@
 /* "Puppy's here" companion (features/companion/, the companion flag; docs/companion.md). */
 .cmp-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
-.cmp-nav .btn { flex: none; width: auto; min-height: 40px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }
+.cmp-nav .btn { flex: none; width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }
 .cmp-nav .btn[aria-current="page"] { background: var(--green-soft); border-color: var(--green); color: var(--ink); }
 .cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
 .cmp-grid .btn { width: 100%; min-height: 48px; }
@@ -10,7 +10,7 @@
 .cmp-fieldset legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
 .cmp-extra { gap: 8px; flex-wrap: wrap; align-items: flex-end; }
 .cmp-extra > * { flex: 1 1 140px; }
-.cmp-small { width: auto; min-height: 40px; padding: 6px 12px; font-size: 14px; }
+.cmp-small { width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
 .cmp-end { margin-top: 8px; }
 .cmp-list, .cmp-facts, .cmp-checks, .cmp-weeks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .cmp-facts li { padding-left: 14px; position: relative; }

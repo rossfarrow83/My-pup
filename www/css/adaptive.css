@@ -1,5 +1,5 @@
 /* Adaptive learning (adaptive flag; features/adaptive/): Your learning, the practice session and "Why?" links. */
-.why-link { display: inline-block; width: auto; min-height: 40px; margin: 8px 0 0; padding: 6px 12px; font-size: 15px; text-align: left; }
+.why-link { display: inline-block; width: auto; min-height: 44px; margin: 8px 0 0; padding: 6px 12px; font-size: 15px; text-align: left; }
 .ad-skills { list-style: none; margin: 0; padding: 0; }
 .ad-h { font-size: 17px; }
 .ad-bar { height: 8px; margin: 8px 0 4px; background: var(--line); border-radius: 999px; overflow: hidden; }

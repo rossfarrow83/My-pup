@@ -20,7 +20,7 @@ import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, loadSaved, save } from "../../core/state.js";
-import { focusView } from "../../core/ui.js";
+import { focusView, meHead } from "../../core/ui.js";
 import { catMode, catsOn, SHARED_KEYS, speciesNow, swapProgress, switchSpecies } from "../cats/species.js";
 import { KLOOKS, kittenBody } from "../cats/drawing.js";
 import { BREEDS } from "../match.js";
@@ -165,7 +165,7 @@ export function trackCardHtml() {
   const cur = courseNow();
   const btn = (k) => `<button class="btn opt ${cur === k ? "sel" : ""}" data-act="course" data-course="${k}" aria-pressed="${cur === k}">${courseName(k)}</button>`;
   const kept = COURSES().filter((k) => k !== cur && hasSpare(k));
-  return `<div class="card" id="track-card"><h3>${t("rescue.track.your_course")}</h3><p class="small">${t("rescue.track.you_are_preparing_for", { v1: midSentence(courseName(cur)) })}</p>
+  return `<div class="card" id="track-card">${meHead(t("rescue.track.your_course"))}<p class="small">${t("rescue.track.you_are_preparing_for", { v1: midSentence(courseName(cur)) })}</p>
     <div class="stack" role="group" aria-label="${t("rescue.track.courses")}">${COURSES().map(btn).join("")}</div>
     <p class="small">${kept.length ? t("rescue.track.progress_kept", { v1: kept.map((k) => midSentence(courseName(k))).join(", ") }) : t("rescue.track.each_keeps_its_own")}</p></div>`;
 }

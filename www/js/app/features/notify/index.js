@@ -23,7 +23,7 @@ import { t } from "../../core/i18n.js";
 import { VIEWS, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, meSubHead, toast } from "../../core/ui.js";
 import { longDate, pad2 } from "../../core/util.js";
 import { shared } from "../household.js";
 import { lnPlugin, notifyExt, remOf, remindOn, remindWeb, webNote } from "../trial/reminders.js";
@@ -240,9 +240,9 @@ export function ntMeCardHtml() {
   const hours = Array.from({ length: 24 }, (x, h) => h);
   const opt = (v, cur, label) => `<option value="${v}"${String(v) === String(cur) ? " selected" : ""}>${label}</option>`;
   const push = typeof notifyExt.pushHtml === "function" ? notifyExt.pushHtml() : "";
-  return `<div class="card" id="nt-me"><h3>${t("notify.me.title")}</h3>${statusHtml()}
+  return `<div class="card" id="nt-me">${meHead(t("notify.me.title"))}${statusHtml()}
     <fieldset class="nt-cats"><legend>${t("notify.me.cats")}</legend>${cats}</fieldset>
-    <h3>${t("notify.me.quiet_title")}</h3><p class="small" id="nt-quiet-text">${t("notify.me.quiet_text")}</p>
+    ${meSubHead(t("notify.me.quiet_title"))}<p class="small" id="nt-quiet-text">${t("notify.me.quiet_text")}</p>
     <div class="pair"><div><label for="nt-qf">${t("notify.me.from")}</label><select id="nt-qf" class="sel" aria-describedby="nt-quiet-text">${opt("", none ? "" : q.from, t("notify.me.no_quiet"))}${hours.map((h) => opt(h, none ? "" : q.from, hh(h))).join("")}</select></div>
     <div><label for="nt-qt">${t("notify.me.to")}</label><select id="nt-qt" class="sel"${none ? " disabled" : ""}>${hours.map((h) => opt(h, none ? 7 : q.to, hh(h))).join("")}</select></div></div>
     <label for="nt-cap">${t("notify.me.cap_label")}</label><select id="nt-cap" class="sel">${NOTIFY_CAPS.map((n) => opt(n, p.cap, t("notify.me.cap_n", { count: n }))).join("")}</select>

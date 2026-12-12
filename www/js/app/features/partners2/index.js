@@ -18,7 +18,7 @@ import { t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, onChange, onInput, registerAction, registerMeCard } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, toast } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 registerMeCard("me-p2", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
@@ -86,9 +86,9 @@ function orgBlock(m, i) {
 }
 export function meCard() {
   if (!signedIn()) return "";
-  if (P2.mine === null) return `<div class="card" id="me-p2"><h3>${t("partners2.me.title")}</h3><p class="small" role="status">${t("partners2.me.loading")}</p></div>`;
+  if (P2.mine === null) return `<div class="card" id="me-p2">${meHead(t("partners2.me.title"))}<p class="small" role="status">${t("partners2.me.loading")}</p></div>`;
   if (!P2.mine.length) return "";
-  return `<div class="card" id="me-p2"><h3>${t("partners2.me.title")}</h3><p class="small">${t("partners2.me.intro")}</p>
+  return `<div class="card" id="me-p2">${meHead(t("partners2.me.title"))}<p class="small">${t("partners2.me.intro")}</p>
     <ul class="pgroups">${P2.mine.map(orgBlock).join("")}</ul><p class="small" id="p2-msg" role="status">${esc(P2.msg)}</p></div>`;
 }
 const find = (org) => (P2.mine || []).find((m) => m.org_id === org) || null;

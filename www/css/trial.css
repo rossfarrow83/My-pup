@@ -1,6 +1,6 @@
 /* Speed control, pettable puppy, training game, snack sorter */
 .pace { margin-top: 2px; }
-.pace .btn { min-height: 40px; padding: 8px 10px; }
+.pace .btn { min-height: 44px; padding: 8px 10px; }
 .pwrap { position: relative; flex: none; }
 button.puppy { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 16px; display: block; }
 button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
@@ -76,7 +76,7 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 .diary { font-size: 13px; color: var(--muted); gap: 4px; margin-top: 4px; }
 .diary li { display: flex; gap: 8px; }
 .diary time { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
-details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
 details > summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 h2:focus { outline: none; }

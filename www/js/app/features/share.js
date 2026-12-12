@@ -6,7 +6,7 @@ import { onChange, onInput, registerAction, registerMeCard } from "../core/regis
 import { render } from "../core/router.js";
 import { HOSTED } from "../core/site.js";
 import { S, save } from "../core/state.js";
-import { $, esc } from "../core/ui.js";
+import { $, esc, meHead } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { certReady } from "./certificate.js";
 import { dogBody } from "./puppy/drawing.js";
@@ -23,7 +23,7 @@ export function shareText(withName) {
 }
 export function shareHtml() {
   const H = S.share;
-  return `<div class="card" id="share"><h3>${t("share.share_your_progress")}</h3><p class="small">${t("share.makes_a_picture_of_your")}</p>
+  return `<div class="card" id="share">${meHead(t("share.share_your_progress"))}<p class="small">${t("share.makes_a_picture_of_your")}</p>
     <label class="check"><input type="checkbox" id="share-only" ${H.withName ? "" : "checked"}> ${t("share.use_puppys_name_only")}</label>
     ${H.withName ? `<label for="share-me">${t("share.your_first_name")}</label><input type="text" id="share-me" maxlength="20" autocomplete="given-name" value="${esc(H.me || "")}">` : ""}
     <p class="small" id="share-line">“${esc(shareText(H.withName))}”</p>

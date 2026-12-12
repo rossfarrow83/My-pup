@@ -20,7 +20,7 @@ import { formatDate, t } from "../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard, registerView } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S } from "../core/state.js";
-import { $, esc } from "../core/ui.js";
+import { $, esc, meHead } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { LOCAL, areaKey } from "./local.js";
 import { breed } from "./match.js";
@@ -194,7 +194,7 @@ function stopCardHtml() {
     <div class="row"><button class="btn ghost" data-act="insopen">${t("insurer.read_guide")}</button><button class="btn ghost" data-act="insdismiss">${t("insurer.not_now")}</button></div></div>`;
 }
 function meCardHtml(leads) {
-  return `<div class="card" id="ins-me"><h3>${t("insurer.me_title")}</h3><ul class="ins-list">${leads.map((l) => {
+  return `<div class="card" id="ins-me">${meHead(t("insurer.me_title"))}<ul class="ins-list">${leads.map((l) => {
     const name = esc(l.name || l.insurer), date = formatDate(l.at || Date.now(), { day: "numeric", month: "long", year: "numeric" });
     return l.withdrawn_at ? `<li>${t("insurer.withdrawn", { insurer: name, date: formatDate(l.withdrawn_at, { day: "numeric", month: "long", year: "numeric" }) })}</li>`
       : `<li>${t("insurer.me_item", { insurer: name, date })} <button class="btn ghost" data-act="inswithdraw" data-lead="${esc(l.lead_id)}">${t("insurer.withdraw")}</button></li>`;

@@ -1,5 +1,5 @@
 /* Pilot kit (features/pilot/, the pilot flag): the Feedback button in the top bar, the feedback dialog and the Me card. */
-.pfb-top { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; min-height: 40px; padding: 0 9px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.pfb-top { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 9px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
 .pfb-top span { display: none; }
 .pfb-top:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 @media (min-width: 420px) { .pfb-top span { display: inline; } }

@@ -14,7 +14,7 @@ import { flag } from "../core/flags.js";
 import { t } from "../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerMeCard } from "../core/registry.js";
 import { S } from "../core/state.js";
-import { $, esc } from "../core/ui.js";
+import { $, esc, meHead } from "../core/ui.js";
 registerMeCard("em-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const ON = flag("emails");
@@ -39,7 +39,7 @@ function cardHtml() {
     : `${p.never ? `<p class="small">${t("emails.never_note")}</p>` : ""}
       <label class="eng-tick"><input type="checkbox" id="em-reminders" ${p.reminders ? "checked" : ""}> <span>${t("emails.reminders")}</span></label>
       <label class="eng-tick"><input type="checkbox" id="em-marketing" ${p.marketing ? "checked" : ""}> <span>${esc(t("emails.marketing_wording"))}</span></label>`;
-  return `<div class="card" id="em-me"><h3>${t("emails.me_title")}</h3><p class="small">${t("emails.me_lede")}</p>${body}<p class="small" id="em-msg" role="status" aria-live="polite">${esc(EM.msg)}</p></div>`;
+  return `<div class="card" id="em-me">${meHead(t("emails.me_title"))}<p class="small">${t("emails.me_lede")}</p>${body}<p class="small" id="em-msg" role="status" aria-live="polite">${esc(EM.msg)}</p></div>`;
 }
 function refreshCard() { const c = $("#em-me"); if (c) c.outerHTML = cardHtml(); }
 

@@ -1,4 +1,5 @@
 /* Shared UI helpers: $, esc, sound and vibration (fx), toasts, focus, icons. */
+import { flag } from "./flags.js";
 import { t } from "./i18n.js";
 import { soundCue } from "./registry.js";
 import { S } from "./state.js";
@@ -7,6 +8,15 @@ export const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 export const ICON_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
 export let audio = null;
 export const $ = (s) => document.querySelector(s);
+/* Card headings on Me, one level for every feature's card. Me is a flat list of cards under the page's h1, so a card's
+   own heading is an h2, drawn at h3 size (class "h3"), and a heading inside a card is an h3. With the meGroups flag
+   (Me in sections, each with its own h2) a card's heading is an h3 and one inside it an h4. cls adds classes (as
+   "grow"), attrs other attributes (as 'id="x-h"'). Use these only for markup drawn on Me: a card that is also drawn on
+   another screen keeps its own heading there. */
+const meLevel = (sub) => (flag("meGroups") === true ? 3 : 2) + (sub ? 1 : 0);
+const hTag = (n, cls, attrs, html) => `<h${n}${cls ? ` class="${cls}"` : ""}${attrs ? " " + attrs : ""}>${html}</h${n}>`;
+export const meHead = (html, cls = "", attrs = "") => { const n = meLevel(false); return hTag(n, (n === 2 ? "h3 " + cls : cls).trim(), attrs, html); };
+export const meSubHead = (html, cls = "", attrs = "") => hTag(meLevel(true), cls, attrs, html);
 /* Escapes text for HTML: element content and attribute values in double or single quotes. */
 export const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export function fx(kind) {

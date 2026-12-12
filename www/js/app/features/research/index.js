@@ -18,7 +18,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, registerAction, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, toast } from "../../core/ui.js";
+import { $, meHead, toast } from "../../core/ui.js";
 registerMeCard("rs-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("research");
@@ -93,7 +93,7 @@ function meCard() {
       : `<button class="btn ghost" data-act="rsstop">${t("research.withdraw")}</button>`;
     body = `<p class="small">${t("research.me_on", { date: longDate(c.at) })}</p>${old}${stop}`;
   }
-  return `<div class="card" id="rs-me" role="region" aria-labelledby="rs-me-h"><h3 id="rs-me-h">${t("research.title")}</h3>${body}<p class="small" id="rs-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
+  return `<div class="card" id="rs-me" role="region" aria-labelledby="rs-me-h">${meHead(t("research.title"), "", 'id="rs-me-h"')}${body}<p class="small" id="rs-me-msg" role="status" aria-live="polite">${meMsg}</p></div>`;
 }
 function offerCard() {
   return `<div class="card" id="rs-offer" role="region" aria-labelledby="rs-offer-h"><h3 id="rs-offer-h">${t("research.offer_title")}</h3>

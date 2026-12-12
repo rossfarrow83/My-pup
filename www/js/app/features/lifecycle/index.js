@@ -17,7 +17,7 @@ import { LOCALE, fill, formatDate, t } from "../../core/i18n.js";
 import { RENDER, VIEWS, onAfterRender, onBoot, onChange, registerAction, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, RM, esc, focusView, toast } from "../../core/ui.js";
+import { $, RM, esc, focusView, meHead, toast } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { certReady } from "../certificate.js";
@@ -120,10 +120,10 @@ function currentStep(now = Date.now()) {
   noteTimes(lcFacts(now), now);
   return lcPick(PLAN, lcFacts(now), lcState(), now);
 }
-function cardHtml(step, now) {
+function cardHtml(step, now, where) {
   const c = cardText(step, now), fresh = !seenNow.has(step.id) && !RM();
   return `<section class="card lc-card${fresh ? " lc-new" : ""}" id="lc-card" data-step="${esc(step.id)}" aria-labelledby="lc-card-h">
-    <p class="small lc-from">${esc(t("lifecycle.region"))}</p><h2 class="h3" id="lc-card-h">${esc(c.title)}</h2>${c.body ? `<p>${esc(c.body)}</p>` : ""}
+    <p class="small lc-from">${esc(t("lifecycle.region"))}</p>${where === "me" ? meHead(esc(c.title), "", 'id="lc-card-h"') : `<h2 class="h3" id="lc-card-h">${esc(c.title)}</h2>`}${c.body ? `<p>${esc(c.body)}</p>` : ""}
     <div class="row wrap"><button class="btn" data-act="lcgo" data-step="${esc(step.id)}">${esc(c.action)}</button>
     <button class="btn ghost" data-act="lcdismiss" data-step="${esc(step.id)}" aria-label="${esc(t("lifecycle.dismiss_label", { title: c.title }))}">${esc(t("lifecycle.dismiss"))}</button></div></section>`;
 }
@@ -140,7 +140,7 @@ function shown(step, now) {
 function meCard() {
   const st = lcState();
   const status = st.off ? t("lifecycle.me_all_off") : t("lifecycle.me_on") + (st.email.on ? " " + t("lifecycle.me_emails_on") : "");
-  return `<div class="card" id="lc-me"><h3>${esc(t("lifecycle.me_title"))}</h3><p class="small">${esc(t("lifecycle.me_lede"))}</p>
+  return `<div class="card" id="lc-me">${meHead(esc(t("lifecycle.me_title")))}<p class="small">${esc(t("lifecycle.me_lede"))}</p>
     <p class="small">${esc(status)}</p><button class="btn ghost" data-go="lifecycle">${esc(t("lifecycle.me_choose"))}</button></div>`;
 }
 onAfterRender(() => {
@@ -149,7 +149,7 @@ onAfterRender(() => {
   if ((S.view === "road" || S.view === "me") && !$("#lc-card")) {
     const step = currentStep(now);
     if (step) {
-      const html = cardHtml(step, now);
+      const html = cardHtml(step, now, S.view);
       const head = S.view === "road" ? view.querySelector(".road-head") : view.querySelector(":scope > h1, :scope > h2");
       if (head) head.insertAdjacentHTML("afterend", html); else view.insertAdjacentHTML("afterbegin", html);
       shown(step, now);

@@ -179,7 +179,7 @@ Also, in other core modules:
 2. Link to it with `data-go="name"` or call `go("name")`. `#name` deep links work automatically.
 
 **Add a card to Me.**
-1. Give the card an id and an `h3` heading, and add it just before the "Start over" card (`#me-start`), which stays last, above the footer.
+1. Give the card an id and a heading from `meHead(text)` (`core/ui.js`; `meSubHead(text)` for a heading inside the card), which gives the same level as every other card with `meGroups` off and on, and add it just before the "Start over" card (`#me-start`), which stays last, above the footer.
 2. Say which part of Me it belongs to, beside your imports: `registerMeCard("<card id>", "reminders")` (`progress`, the default, `reminders`, `settings`, `community` or `account`; see `docs/me-groups.md`). A button elsewhere that leads to the card: `data-go="me" data-me="<card id>"`.
 
 **Add a road stop or item.**

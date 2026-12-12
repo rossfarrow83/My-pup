@@ -26,7 +26,7 @@ const lessonLink = (n) => `<button class="btn ghost" data-lesson="${n}">${t("res
 
 export function vWeek() {
   const r = W(), total = RESCUE_WEEK.length;
-  const close = `<button class="btn ghost" data-go="road" style="min-height:40px;padding:6px 12px">${t("rescue.week.close")}</button>`;
+  const close = `<button class="btn ghost" data-go="road" style="min-height:44px;padding:6px 12px">${t("rescue.week.close")}</button>`;
   if (!total) return `<p>${t("rescue.week.none")}</p>${close}`;
   if (r.i >= total) {
     const full = r.right === total;

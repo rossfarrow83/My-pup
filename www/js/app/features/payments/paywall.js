@@ -14,7 +14,7 @@ import { t } from "../../core/i18n.js";
 import { onAfterRender, onBeforeRender, onBoot, onChange, registerAction, registerClick, registerMeCard, registerView } from "../../core/registry.js";
 import { go, render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { $, ICON_LOCK, esc } from "../../core/ui.js";
+import { $, ICON_LOCK, esc, meHead } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { PAYWALL_POINT } from "../experiments/points.js";
 import { GEN_STEPS, jur } from "../places.js";
@@ -154,7 +154,7 @@ export function meCardHtml() {
   const a = payAccess(), web = payStore().web.filter((w) => !w.revoked), eu = web.some((w) => { const m = PRICES.markets.find((x) => x.id === w.market); return m && m.withdrawal === "eu"; });
   const body = a.pass ? `<p><b>${passName(a.pass)}</b> · ${t("payments.source." + a.source)}</p>${a.pass === "household" ? `<p class="small">${cloudOn() ? t("payments.household_accounts") : t("payments.household_device")}</p>` : ""}`
     : `<p class="small">${t("payments.me_free")}</p><button class="btn" data-act="paysee">${t("payments.see_passes")}</button>`;
-  return `<div class="card" id="pay-me"><h3>${t("payments.me_heading")}</h3>${body}<button class="btn ghost" data-act="payrestore">${t("payments.restore")}</button><p class="small" id="pay-me-msg" role="status" aria-live="polite">${esc(PW.view === "me" ? PW.msg : "")}</p>${eu ? `<p class="small"><button class="linkish" data-go="withdraw">${t("payments.withdraw_link")}</button></p>` : ""}</div>`;
+  return `<div class="card" id="pay-me">${meHead(t("payments.me_heading"))}${body}<button class="btn ghost" data-act="payrestore">${t("payments.restore")}</button><p class="small" id="pay-me-msg" role="status" aria-live="polite">${esc(PW.view === "me" ? PW.msg : "")}</p>${eu ? `<p class="small"><button class="linkish" data-go="withdraw">${t("payments.withdraw_link")}</button></p>` : ""}</div>`;
 }
 function decorate() {
   const view = $("#view"); if (!view) return;

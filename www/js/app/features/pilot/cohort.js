@@ -13,7 +13,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc } from "../../core/ui.js";
+import { $, esc, meHead } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { flushOutbox, outbox } from "./feedback.js";
@@ -134,7 +134,7 @@ export function pilotMeCard() {
   }
   const waiting = n ? `<p class="small" id="pilot-waiting">${t("pilot.waiting", { count: n })}</p>
     <div class="acts">${signedIn() ? `<button class="btn ghost" data-act="pfbflush">${t("pilot.waiting_send_now")}</button>` : ""}<button class="linkbtn" data-act="pfbdrop">${t("pilot.waiting_delete")}</button></div>` : "";
-  return `<div class="card" id="me-pilot"><h3>${t("pilot.card_title")}</h3>${group}
+  return `<div class="card" id="me-pilot">${meHead(t("pilot.card_title"))}${group}
     <button class="btn ghost" data-act="pfbopen" data-from="me">${t("pilot.send_feedback")}</button>${waiting}
     ${PL.msg ? `<p class="small" role="status">${esc(PL.msg)}</p>` : ""}</div>`;
 }

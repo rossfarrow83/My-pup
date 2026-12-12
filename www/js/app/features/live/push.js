@@ -7,7 +7,7 @@
    Everyone sets their own quiet hours, kept with their account. */
 import { t } from "../../core/i18n.js";
 import { onChange, registerAction, registerMeCard } from "../../core/registry.js";
-import { $, esc } from "../../core/ui.js";
+import { $, esc, meHead, meSubHead } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
 import { notifyExt } from "../trial/reminders.js";
 import { LH_ON } from "./sync.js";
@@ -101,10 +101,10 @@ export function pushHtml() {
     : PUSH.state === "unsupported" ? `<p class="small">${t("live.push.unsupported")}</p>`
     : PUSH.state === "busy" ? "" : `<button class="btn ghost" data-act="lhpushon">${t("live.push.turn_on")}</button>`;
   const q = p.quiet_from == null ? "" : p.quiet_from;
-  return `<div class="card" id="lh-push"><h3>${t("live.push.title")}</h3><p class="small">${t("live.push.text")}</p>
+  return `<div class="card" id="lh-push">${meHead(t("live.push.title"))}<p class="small">${t("live.push.text")}</p>
     ${device}
     <label class="row"><input type="checkbox" id="lh-rem" ${p.live_reminders ? "checked" : ""}> <span class="grow">${t("live.push.for_live")}</span></label>
-    <h3>${t("live.push.quiet_title")}</h3><p class="small">${t("live.push.quiet_text")}</p>
+    ${meSubHead(t("live.push.quiet_title"))}<p class="small">${t("live.push.quiet_text")}</p>
     <div class="pair"><div><label for="lh-qf">${t("live.push.from")}</label><select id="lh-qf" class="sel">${opt("", q)}${HOURS.map((h) => opt(h, q)).join("")}</select></div>
     <div><label for="lh-qt">${t("live.push.to")}</label><select id="lh-qt" class="sel" ${q === "" ? "disabled" : ""}>${HOURS.map((h) => opt(h, p.quiet_to == null ? 7 : p.quiet_to)).join("")}</select></div></div>
     <p class="small" id="lh-push-msg" role="status" aria-live="polite">${esc(PUSH.msg)}</p></div>`;

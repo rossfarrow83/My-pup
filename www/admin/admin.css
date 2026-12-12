@@ -37,6 +37,9 @@ textarea { resize: vertical; }
 input:focus-visible, textarea:focus-visible, .linkbtn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 select.sel.short { width: auto; min-width: 150px; }
 .row.wrap { flex-wrap: wrap; }
+/* A tab's title row (title, then Show and its list, Reload...): the title keeps its own width and the controls wrap
+   under it on a narrow screen, instead of the title being squeezed to a word a line under "Show". */
+.row.wrap > h2.grow { flex: 1 1 auto; overflow-wrap: anywhere; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .btn.danger { background: var(--red); border-color: var(--red); color: var(--surface); }
 .btn.ghost.danger { background: transparent; color: var(--red); border-color: var(--red); }
@@ -81,6 +84,14 @@ select.sel.short { width: auto; min-width: 150px; }
   .anav { flex-direction: row; flex-wrap: wrap; position: static; }
   .agrid.two { grid-template-columns: minmax(0, 1fr); }
   .admin { padding: 0 14px 32px; }
+}
+/* Narrow screens: the signed-in line (email, role, Sign out) goes under the name, as on the partner portal, instead of
+   squeezing "Admin and moderation" into a column that ran into the email at 320 to 390 px. */
+@media (max-width: 760px) {
+  .atop { flex-wrap: wrap; }
+  .atop .who { width: 100%; margin-left: 0; justify-content: flex-start; }
+  .atop .who .small { overflow-wrap: anywhere; min-width: 0; }
+  .row.wrap > h2.grow { flex-basis: 100%; }   /* the title on its own line; "Show" stays beside its list */
 }
 
 /* Partner tools (js/admin/partners2.js): an uploaded logo, on white as on a certificate */

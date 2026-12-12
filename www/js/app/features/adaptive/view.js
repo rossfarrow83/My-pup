@@ -4,7 +4,7 @@ import { midSentence, t } from "../../core/i18n.js";
 import { onAfterRender, registerAction, registerClick, registerMeCard, registerView, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { $, esc, focusView, fx } from "../../core/ui.js";
+import { $, esc, focusView, fx, meHead } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
 import { noteAnswer, qOf, reviewDue } from "../learn/review.js";
 import { SKILLS, SK_NAMES } from "../skills.js";
@@ -83,7 +83,7 @@ registerAction("adnext", () => {
 /* ---------- The card in Me ---------- */
 function meCard() {
   const weak = weakestSkill(), k = weak && M.mastery(model(), weak);
-  return `<div class="card" id="ad-me"><h3>${t("adaptive.title")}</h3><p class="small">${weak ? esc(t("adaptive.me_line", { skill: name(weak), band: midSentence(t("adaptive.band." + k.band)) })) : esc(t("adaptive.next_none"))}</p>
+  return `<div class="card" id="ad-me">${meHead(t("adaptive.title"))}<p class="small">${weak ? esc(t("adaptive.me_line", { skill: name(weak), band: midSentence(t("adaptive.band." + k.band)) })) : esc(t("adaptive.next_none"))}</p>
     ${weak ? `<button class="btn" data-act="adpractise" data-skill="${weak}">${esc(t("adaptive.practise_weakest", { skill: name(weak) }))}</button>` : ""}<button class="btn ghost" data-go="learning">${t("adaptive.see_learning")}</button></div>`;
 }
 onAfterRender(() => {

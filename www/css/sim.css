@@ -3,6 +3,18 @@
 .sim-play { display: flex; flex-direction: column; gap: 10px; }
 .sim-status .clock { font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
 .sim-tools { display: flex; gap: 6px; }
+/* On a phone the four tools sit beside the clock (or under it, where both do not fit, as with German's "Protokoll")
+   and the day line runs the full width below, instead of "Key day 1 · 8 weeks old · Raining" being squeezed into a
+   column a word wide beside the tools. The .grow wrapper only groups (no role), so display: contents changes nothing
+   for screen readers; the reading order stays. */
+@media (max-width: 480px) {
+  .sim-statusrow { flex-wrap: wrap; column-gap: 8px; row-gap: 4px; }
+  .sim-statusrow > .grow { display: contents; }
+  .sim-statusrow > .grow > .clock { flex: 1 0 auto; white-space: nowrap; }
+  .sim-statusrow > .sim-tools { order: 1; }
+  .sim-statusrow > .grow > :not(.clock) { order: 2; flex-basis: 100%; }
+}
+@media (max-width: 340px) { .sim-tools .btn.sq { min-width: 44px; } }   /* so that the clock and the tools still fit on one line at 320 px */
 .btn.sq { min-width: 48px; padding: 8px 10px; }
 .sim-what { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
 .sim-log { font-size: 14px; margin-top: 6px; width: 100%; }
@@ -40,7 +52,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-room .paw { position: absolute; top: -6px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); }
 .sim-line { min-height: 44px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .sim-coach, .sim-hintline { background: var(--green-soft); border-left: 4px solid var(--green); border-radius: 8px; padding: 8px 10px; }
-.small-btn { min-height: 40px; padding: 6px 10px; font-size: 14px; }
+.small-btn { min-height: 44px; padding: 6px 10px; font-size: 14px; }
 .sim-glow { box-shadow: 0 0 0 4px var(--sun); border-radius: 12px; }
 .sim-showme { display: inline-block; animation: sim-nudge 1s ease-in-out infinite; }
 @keyframes sim-nudge { 50% { transform: translateY(-4px); } }
@@ -76,13 +88,13 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .linkish { font: inherit; background: none; border: 0; padding: 4px 0; color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left; min-height: 32px; }
 .sim-why { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .sim-why ol { margin: 4px 0; padding-left: 20px; }
-.sim-habit { display: grid; grid-template-columns: 96px 1fr 84px; gap: 8px; align-items: center; font-size: 14px; }
+.sim-habit { display: grid; grid-template-columns: 96px 1fr minmax(70px, auto); gap: 8px; align-items: center; font-size: 14px; }
 .bar.two { position: relative; }
 .bar.two i { position: absolute; left: 0; top: 0; background: var(--line); border: 1px solid var(--muted); }
 .bar.two b { position: absolute; left: 0; top: 3px; height: 6px; background: var(--green); border-radius: 999px; }
-.sim-habit em { font-style: normal; font-size: 12px; text-align: right; }
+.sim-habit em { font-style: normal; font-size: 12px; text-align: right; white-space: nowrap; }   /* "30 % auf 97 %" stays on one line */
 .sim-wires table { width: 100%; }
-.sim-settings h4 { margin: 6px 0 2px; font-size: 14px; }
+.sim-settings h4, .sim-settings > h3:not(:first-child) { margin: 6px 0 2px; font-size: 14px; }   /* on Me its sub-headings are h3 (core/ui.js meSubHead) */
 .sim-settings input[type="range"] { width: 100%; min-height: 44px; }
 .sim-scene.practice { height: 200px; background: #F3E9D8; }
 .sim-scene.practice .sim-pup { left: calc(50% - 65px); }
@@ -90,7 +102,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-cert { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
 .ghost-item { position: fixed; pointer-events: none; z-index: 50; transform: translate(-50%, -50%); opacity: 0.85; }
 .sim-foot { justify-content: flex-end; }
-@media (max-width: 340px) { .sim-acts { grid-template-columns: repeat(3, 1fr); } .sim-scene { height: 200px; } .sim-habit { grid-template-columns: 80px 1fr 70px; } }
+@media (max-width: 340px) { .sim-acts { grid-template-columns: repeat(3, 1fr); } .sim-scene { height: 200px; } .sim-habit { grid-template-columns: 80px 1fr minmax(60px, auto); } }
 @media (prefers-reduced-motion: reduce) { .sim-showme, .sim-pup.look { animation: none; } }
 @media (forced-colors: active) { .sim-pup .rig { forced-color-adjust: none; } .sim-pup { outline: 2px solid CanvasText; } }
 .sim-tapwhat { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 4; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 14px; pointer-events: none; }
