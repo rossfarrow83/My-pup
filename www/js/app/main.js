@@ -174,6 +174,8 @@ later(on("companion"), "companionSummary", () => import("./features/companion/su
 later(on("companion"), "companionView", () => import("./features/companion/view.js"));
 /* animated puppy (animatedPuppy flag; features/pupanim/, docs/puppy-art-spec.md): never on a kitten page load */
 later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupanim", () => import("./features/pupanim/index.js"));
+/* replay and coaching (replay flag; features/replay/, docs/replay.md): the day beside the careful carer's */
+later(on("replay"), "replay", () => import("./features/replay/index.js"));
 
 /* outcome check-ins at 1, 6 and 12 months, with consent (docs/outcomes.md) */
 later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"));

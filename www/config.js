@@ -82,6 +82,7 @@ window.TR_CONFIG = {
     animatedPuppy: false,
     checkins: false,
     seasons: false,
-    seasonEvents: ["fireworks", "christmas", "summer"]
+    seasonEvents: ["fireworks", "christmas", "summer"],
+    replay: false
   }
 };
