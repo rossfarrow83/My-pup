@@ -25,6 +25,7 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
 /* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js). */
 const LATER = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*import\("\.\/([^"]+)"\)\);$/gm)].map((m) => 'js/app/' + m[1]);
 const LATER_DEPS = ['js/app/features/review-plan.js', 'js/app/features/cats/share.js'];   // imported only by flag-gated modules
+LATER_DEPS.push(...['rig', 'states', 'style', 'looks', 'art', 'art/standin'].map((f) => 'js/app/features/pupanim/' + f + '.js'));   // the animated puppy rig (animatedPuppy flag)
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {

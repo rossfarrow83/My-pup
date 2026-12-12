@@ -172,6 +172,8 @@ later(on("companion"), "companionLogs", () => import("./features/companion/logs.
 later(on("companion"), "companionDates", () => import("./features/companion/dates.js"));
 later(on("companion"), "companionSummary", () => import("./features/companion/summary.js"));
 later(on("companion"), "companionView", () => import("./features/companion/view.js"));
+/* animated puppy (animatedPuppy flag; features/pupanim/, docs/puppy-art-spec.md): never on a kitten page load */
+later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupanim", () => import("./features/pupanim/index.js"));
 
 
 function start(data) {

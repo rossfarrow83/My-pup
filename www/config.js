@@ -78,6 +78,7 @@ window.TR_CONFIG = {
     backers: false,
     pilot: false,
     adaptive: false,
-    companion: false
+    companion: false,
+    animatedPuppy: false
   }
 };
