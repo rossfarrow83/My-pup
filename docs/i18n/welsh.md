@@ -227,3 +227,10 @@ uses "oedolyn" so that it reads after "yn" ("Mae Rex yn oedolyn").
 
 **To check:** whether "datgywasgu" is understood, or whether a phrase such as "cyfnod setlo" is better.
 
+## Offline-first households (`strings-offline.json`)
+
+Behind the `offlineHouseholds` flag (off; `docs/offline-households.md`): the offline banner ("Rydych chi all-lein"),
+"{count} cam yn aros i gysoni", "Wedi cysoni", and the notes when something done offline did not count ("wnaeth ...
+ddim sefyll", "dadwneud", "cofnod yr aelwyd"). Plural keys have all six Welsh forms; the soft and nasal mutations of
+"cam" ("gam", "cham") follow the number and need checking. A machine-assisted draft like the rest: **needs a native
+speaker** before the flag is switched on for Welsh.

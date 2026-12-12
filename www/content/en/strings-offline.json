@@ -1,0 +1,39 @@
+{
+  "offline.bar.offline": "You are offline. Carry on: what you do is kept on this phone and shared with your household when you are back online.",
+  "offline.bar.waiting": {
+    "one": "1 action waiting to sync.",
+    "other": "{count} actions waiting to sync."
+  },
+  "offline.bar.syncing": {
+    "one": "Back online: sharing 1 action with your household…",
+    "other": "Back online: sharing {count} actions with your household…"
+  },
+  "offline.bar.synced": {
+    "one": "Synced. The 1 thing you did offline is now shared with your household.",
+    "other": "Synced. The {count} things you did offline are now shared with your household."
+  },
+  "offline.notes.title": "What happened to your changes",
+  "offline.notes.text": "Nothing you did is lost: it is in the household's record even when it did not count.",
+  "offline.note.also": "{label}: {name} had already done it, at {time}. It counts once, for {name}. What you did is in the household's record too.",
+  "offline.note.also_plain": "{label}: someone else had already done it. It counts once, for them. What you did is in the household's record too.",
+  "offline.note.took_over": "{label}: {name} did it first, at {time}, while their phone was offline. It counts once, for {name}. What you did is in the household's record too.",
+  "offline.note.superseded": "{part}: your change (to {to}) did not stand. {name} had already changed it, at {time}, so {holder} is on duty.",
+  "offline.note.superseded_plain": "{part}: your change (to {to}) did not stand, so {holder} is on duty.",
+  "offline.note.overruled": "{part}: your change (to {to}) was undone. {name} had changed it earlier, at {time}, while offline, so {holder} is on duty.",
+  "offline.note.refused": "{what}: not shared. {why}",
+  "offline.note.dropped": {
+    "one": "1 thing you did offline could not be shared, because {why}",
+    "other": "{count} things you did offline could not be shared, because {why}"
+  },
+  "offline.why.ended": "the shared trial had ended.",
+  "offline.why.replaced": "this phone started or joined another trial.",
+  "offline.why.household": "this phone is now in another household.",
+  "offline.what.cover": "{part} on the rota",
+  "offline.what.swap": "Swap request",
+  "offline.what.end": "Ending the trial",
+  "offline.what.other": "A change",
+  "offline.ok": "Got it",
+  "offline.ok_all": "Clear all",
+  "offline.line.also": "{name}: {label} too (counted once)",
+  "offline.line.superseded": "{name}: a change to {part} that did not stand"
+}

@@ -298,3 +298,10 @@ These were English at first and are now German, all `draft` for the native speak
   and four kitten-course packs: 1,121 items for the native speaker (about 19 hours by the script's estimate).
 - `tests/de.js` lists any English left on a German screen; `tests/structure.js` fails if a key or item is missing,
   a placeholder differs or a plural form is missing.
+
+- **Offline-first households** (`strings-offline.json`, behind the `offlineHouseholds` flag, off;
+  `docs/offline-households.md`): the offline banner, „{count} Aktionen warten auf die Synchronisierung“,
+  „Synchronisiert“, and the notes when something done offline did not count („gilt nicht“, „rückgängig gemacht“,
+  „steht auch im Verlauf des Haushalts“). „Dienstplan“ for the rota and „Dienst haben“ for on duty, as in
+  `strings-live.json`. Machine-assisted draft: **needs a native speaker's review** before the flag is switched on for
+  German. [confirm]

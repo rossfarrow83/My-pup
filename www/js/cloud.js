@@ -1333,6 +1333,17 @@
       .then(function (r) { return r.ok ? { ok: true, result: r.data } : r; });
   }, { user: true });
 
+  // One action replayed from the offline queue (supabase/migrations/0032_offline_households.sql, offlineHouseholds flag):
+  // as liveAct, plus the phone's clock when sending (p_sent_at), so the server can move the action's time onto its own
+  // clock before settling conflicts. Resolves to { ok, result: { status: applied | already_done | superseded | duplicate, ... } }.
+  var liveReplay = guarded(function (trialId, a) {
+    a = a || {};
+    if (!UUID.test(String(trialId || "")) || !CLIENT_ID.test(String(a.client_id || "")) || !CLIENT_ID.test(String(a.cid || ""))) return Promise.resolve(fail("invalid_input"));
+    return liveCall("live_replay", { p_trial: trialId, p_kind: String(a.kind || ""), p_moment: a.moment || null, p_payload: a.payload || {},
+      p_client_id: a.client_id, p_client_action_id: a.cid, p_occurred_at: new Date(a.at || Date.now()).toISOString(), p_sent_at: new Date().toISOString() })
+      .then(function (r) { return r.ok ? { ok: true, result: r.data } : r; });
+  }, { user: true });
+
   // What happened after seq `after`: { ok, data: { status, seq, cover, swaps, actions } }.
   var liveSince = guarded(function (trialId, after) {
     if (!UUID.test(String(trialId || ""))) return Promise.resolve(fail("invalid_input"));
@@ -1551,6 +1562,7 @@
     liveLoad: liveLoad,
     liveStart: liveStart,
     liveAct: liveAct,
+    liveReplay: liveReplay,
     liveSince: liveSince,
     liveSnapshot: liveSnapshot,
     liveConnect: liveConnect,

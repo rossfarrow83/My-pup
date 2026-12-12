@@ -99,6 +99,10 @@ kitten's live trial the same way, in kitten wording (`cats.over.live.*` in `stri
   (`trialrun.live.v1`), then sent in order when the connection is back. If the server says a moment was already
   done by someone else meanwhile, the phone corrects itself. Actions the server refuses for good (window closed,
   not allowed) are dropped from the queue with a message; network errors are kept and retried.
+- **Offline-first** (`offlineHouseholds` flag, off): the queue is replayed with the phone's clock through
+  `live_replay()` (0032), conflicts are settled by deterministic rules whatever order phones reconnect in, and the
+  phone shows an offline banner, what is waiting, "Synced", and a plain note for anything that did not stand. See
+  `docs/offline-households.md`.
 - **No Realtime** (blocked network, the service down, the channel refused): the phone checks the log every 20
   seconds instead, while online.
 - **No server at all** (Supabase not set up, signed out, no household, or `realtime_unavailable` with no log

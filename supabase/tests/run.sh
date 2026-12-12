@@ -72,3 +72,5 @@ fresh defaults                                # native notifications (0027): whi
 check supabase/tests/native_push_check.sql
 fresh                                         # meet-ups, second version (0030): verification, venue safety, waitlists, check-ins, moderation, retention
 check supabase/tests/meetups2_check.sql
+fresh                                         # offline-first households (0032): live_replay, the phone's clock, moments counted once, the rota in either order
+check supabase/tests/offline_households_check.sql

@@ -61,6 +61,7 @@ export const REMOTE_POLICY = {
   experiments:    { off: true,  on: false },                      // A/B tests: a release decides; the definitions are the file's "experiments" list (docs/experiments.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
   nativePush:     { off: true,  on: false },                      // notifications and remote push: a release decides (docs/notifications.md)
+  offlineHouseholds: { off: true, on: false },                    // offline queue and merge rules for shared trials: needs 0032 first, so a release decides (docs/offline-households.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

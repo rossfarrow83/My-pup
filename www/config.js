@@ -105,6 +105,7 @@ window.TR_CONFIG = {
     rescue: false,
     kitSim: false,
     experiments: false,
-    nativePush: false
+    nativePush: false,
+    offlineHouseholds: false
   }
 };

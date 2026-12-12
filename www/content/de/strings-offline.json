@@ -1,0 +1,39 @@
+{
+  "offline.bar.offline": "Du bist offline. Mach einfach weiter: Was du tust, bleibt auf diesem Handy und wird mit deinem Haushalt geteilt, sobald du wieder online bist.",
+  "offline.bar.waiting": {
+    "one": "1 Aktion wartet auf die Synchronisierung.",
+    "other": "{count} Aktionen warten auf die Synchronisierung."
+  },
+  "offline.bar.syncing": {
+    "one": "Wieder online: 1 Aktion wird mit deinem Haushalt geteilt …",
+    "other": "Wieder online: {count} Aktionen werden mit deinem Haushalt geteilt …"
+  },
+  "offline.bar.synced": {
+    "one": "Synchronisiert. Das, was du offline getan hast, ist jetzt mit deinem Haushalt geteilt.",
+    "other": "Synchronisiert. Die {count} Dinge, die du offline getan hast, sind jetzt mit deinem Haushalt geteilt."
+  },
+  "offline.notes.title": "Was aus deinen Änderungen wurde",
+  "offline.notes.text": "Nichts von dem, was du getan hast, geht verloren: Es steht im Verlauf des Haushalts, auch wenn es nicht gezählt hat.",
+  "offline.note.also": "{label}: {name} hatte es schon um {time} erledigt. Es zählt einmal, für {name}. Was du getan hast, steht auch im Verlauf des Haushalts.",
+  "offline.note.also_plain": "{label}: Jemand anderes hatte es schon erledigt. Es zählt einmal, für diese Person. Was du getan hast, steht auch im Verlauf des Haushalts.",
+  "offline.note.took_over": "{label}: {name} war zuerst dran, um {time}, während das Handy offline war. Es zählt einmal, für {name}. Was du getan hast, steht auch im Verlauf des Haushalts.",
+  "offline.note.superseded": "{part}: Deine Änderung (an {to}) gilt nicht. {name} hatte es schon um {time} geändert, deshalb hat {holder} Dienst.",
+  "offline.note.superseded_plain": "{part}: Deine Änderung (an {to}) gilt nicht, deshalb hat {holder} Dienst.",
+  "offline.note.overruled": "{part}: Deine Änderung (an {to}) wurde rückgängig gemacht. {name} hatte es früher geändert, um {time}, während das Handy offline war, deshalb hat {holder} Dienst.",
+  "offline.note.refused": "{what}: nicht geteilt. {why}",
+  "offline.note.dropped": {
+    "one": "1 Sache, die du offline getan hast, konnte nicht geteilt werden, weil {why}",
+    "other": "{count} Dinge, die du offline getan hast, konnten nicht geteilt werden, weil {why}"
+  },
+  "offline.why.ended": "der gemeinsame Probelauf schon beendet war.",
+  "offline.why.replaced": "dieses Handy einen anderen Probelauf begonnen hat oder einem anderen beigetreten ist.",
+  "offline.why.household": "dieses Handy jetzt zu einem anderen Haushalt gehört.",
+  "offline.what.cover": "{part} im Dienstplan",
+  "offline.what.swap": "Tauschanfrage",
+  "offline.what.end": "Probelauf beenden",
+  "offline.what.other": "Eine Änderung",
+  "offline.ok": "Verstanden",
+  "offline.ok_all": "Alle entfernen",
+  "offline.line.also": "{name}: {label} ebenfalls (einmal gezählt)",
+  "offline.line.superseded": "{name}: eine Änderung an {part}, die nicht gilt"
+}

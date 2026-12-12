@@ -45,6 +45,17 @@ export function lhKeep() { try { localStorage.setItem(LH_KEY, JSON.stringify(LH)
 /* What is happening right now (not kept). status: off | idle | connecting | live | offline | fallback. */
 export const RT = { status: "off", online: [], conn: null, server: null, msg: "", busy: false, retry: 0, timer: null, poller: null, lastSnap: 0, pending: null, loadedAt: 0 };
 
+/* Hooks for offline-first households (features/offline/, offlineHouseholds flag). All empty unless that flag is on, and
+   then nothing below changes: each is called only when set. send(C, trial, action): sends one queued action instead of
+   liveAct; sent(action, reply): the server answered for good (not a network error); flushed(): the queue was sent as far
+   as it could be; queued(action): an action was just queued; dropped(actions, why): queued actions are about to be
+   cleared without being sent; heard(row): a log row was applied; mine(row, host): a row this phone sent came back;
+   batch(rows): seqs of rows whose moment a later row in the same batch replaces; overlay(cover): puts queued rota
+   changes over the server's rota; line(row): words for a log row the panel does not know; offline: the rota can be
+   changed while offline; flushFirst: on reconnecting, send the queue before catching up. */
+export const lhExt = { send: null, sent: null, flushed: null, queued: null, dropped: null, heard: null, mine: null, batch: null, overlay: null, line: null, offline: false, flushFirst: false };
+const dropQueue = (why) => { if (LH.queue.length && lhExt.dropped) { try { lhExt.dropped(LH.queue.slice(), why); } catch (e) { /* never block leaving */ } } LH.queue = []; };
+
 export const lhFirstName = (s) => String(s || "").trim().split(/\s+/)[0].slice(0, 20);
 
 /* ---------- The live trial this phone shares ----------
@@ -137,7 +148,7 @@ export async function lhConnect() {
   if (!lhEligible() || RT.busy) return;
   const C = api(), h = lhHouse();
   RT.busy = true; clearTimeout(RT.timer);
-  if (LH.hid && LH.hid !== h.id) { LH = Object.assign(fresh(), { cid: LH.cid }); lhKeep(); }
+  if (LH.hid && LH.hid !== h.id) { dropQueue("household"); LH = Object.assign(fresh(), { cid: LH.cid }); lhKeep(); }
   LH.hid = h.id;
   RT.status = "connecting";
   try {
@@ -176,7 +187,7 @@ async function loaded(d) {
   LH.me = d.me || LH.me;
   RT.server = d.trial ? d : null;
   if (!d.trial) {
-    if (LH.trial && lhLinked()) { LH.trial = null; LH.lid = null; lhHost().log(t("live.diary.stopped_sharing")); save(); }
+    if (LH.trial && lhLinked()) { if (lhExt.dropped) dropQueue("ended"); LH.trial = null; LH.lid = null; lhHost().log(t("live.diary.stopped_sharing")); save(); }
     LH.trial = null; LH.members = lhMembers(); LH.swaps = []; lhKeep(); return;
   }
   LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner }));
@@ -184,6 +195,7 @@ async function loaded(d) {
   if (LH.trial === d.trial.id && lhLinked()) {
     LH.cover = d.trial.cover || {}; LH.swaps = d.swaps || []; lhKeep();
     namesToPeople();
+    if (lhExt.flushFirst) await lhFlush();
     await lhCatchUp();
   } else lhKeep();
 }
@@ -227,10 +239,11 @@ export async function lhJoin() {
   LH.me = d.me; LH.members = d.members.map((m) => ({ id: m.id, name: m.name, owner: !!m.owner })); LH.started_by = d.trial.started_by;
   const lid = H.join(d);
   if (!lid) { RT.msg = t("live.error.unknown"); lhPaint(); return false; }
+  dropQueue("replaced");
   LH.trial = d.trial.id; LH.lid = lid; LH.seq = d.trial.snapshot_seq; LH.snapSeq = d.trial.snapshot_seq; LH.queue = []; LH.mine = []; LH.endSent = false;
   LH.timeline = []; LH.cover = d.trial.cover || {}; LH.swaps = d.swaps || [];
   namesToPeople();
-  for (const a of d.actions) lhApply(a);
+  { const skip = lhExt.batch ? lhExt.batch(d.actions) : null; for (const a of d.actions) lhApply(a, !!(skip && skip.has(a.seq))); }
   H.serverMoments(d.moments);
   coverFromServer();
   H.log(t("live.diary.joined", { name: lhName(LH.me) }));
@@ -239,7 +252,7 @@ export async function lhJoin() {
   return true;
 }
 /* Stops following the shared trial on this phone. The trial carries on here, on its own. */
-export function lhLeave() { LH.trial = null; LH.lid = null; LH.queue = []; LH.swaps = []; lhKeep(); lhPaint(); }
+export function lhLeave() { dropQueue("ended"); LH.trial = null; LH.lid = null; LH.swaps = []; lhKeep(); lhPaint(); }
 let refreshing = null;
 function refreshMembers() {
   const C = api(); if (!C || !lhHouse() || refreshing) return;
@@ -269,14 +282,17 @@ function namesToPeople() {
 }
 function coverFromServer() {
   const H = lhHost(); if (!H.lid()) return;
+  if (lhExt.overlay) lhExt.overlay(LH.cover);
   LH_GROUPS.forEach((g) => { const i = lhIdx(LH.cover[g]); if (i >= 0) H.setCover(g, i); });
 }
 
 /* ---------- Sending: the queue ---------- */
 export function lhEnqueue(kind, moment, payload) {
   const cid = kind.slice(0, 6) + "-" + lhId(14);
-  LH.queue.push({ cid, kind, moment: moment || null, payload: payload || {}, at: Date.now() });
+  const item = { cid, kind, moment: moment || null, payload: payload || {}, at: Date.now() };
+  LH.queue.push(item);
   if (kind === "moment") { LH.mine.push(cid); if (LH.mine.length > 300) LH.mine.splice(0, LH.mine.length - 300); }
+  if (lhExt.queued) lhExt.queued(item);
   lhKeep(); lhPaint();
   lhFlush();
   return cid;
@@ -288,11 +304,13 @@ export function lhFlush() {
     const C = api();
     while (C && LH.trial && LH.queue.length && online()) {
       const a = LH.queue[0];
-      const r = await C.liveAct(LH.trial, { kind: a.kind, moment: a.moment, payload: a.payload, client_id: LH.cid, cid: a.cid, at: a.at });
+      const req = { kind: a.kind, moment: a.moment, payload: a.payload, client_id: LH.cid, cid: a.cid, at: a.at };
+      const r = await (lhExt.send ? lhExt.send(C, LH.trial, req) : C.liveAct(LH.trial, req));
       if (!r.ok) {
         const code = r.error && r.error.code;
         if (["offline", "network", "session_expired", "too_many_requests", "unknown"].includes(code)) { if (code === "offline" || code === "network") RT.status = RT.status === "live" ? "offline" : RT.status; break; }
         LH.queue.shift();
+        if (lhExt.sent) lhExt.sent(a, r);
         RT.msg = a.kind === "moment" && code === "window_closed" ? t("live.msg.not_counted_late") : lhErr(r.error);
         if (a.kind === "cover") { coverFromServer(); refresh(); }
         if (code === "trial_ended" || code === "trial_not_found") { lhLeave(); break; }
@@ -301,7 +319,9 @@ export function lhFlush() {
       LH.queue.shift();
       const res = r.result || {};
       if (res.status === "already_done" && a.moment) settle(a.moment, res.done_by, res.name);
+      if (lhExt.sent) lhExt.sent(a, r);
     }
+    if (lhExt.flushed) lhExt.flushed();
     lhKeep(); lhPaint();
   })().finally(() => { flushing = null; });
   return flushing;
@@ -331,7 +351,8 @@ export async function lhCatchUp() {
     const r = await C.liveSince(LH.trial, LH.seq);
     if (!r.ok) { if (r.error && (r.error.code === "trial_not_found" || r.error.code === "not_household_member")) lhLeave(); return; }
     const d = r.data; let n = 0;
-    for (const a of d.actions) if (a.seq === LH.seq + 1) { lhApply(a); n++; }
+    const skip = lhExt.batch ? lhExt.batch(d.actions) : null;
+    for (const a of d.actions) if (a.seq === LH.seq + 1) { lhApply(a, !!(skip && skip.has(a.seq))); n++; }
     LH.cover = d.cover || LH.cover; LH.swaps = d.swaps || []; coverFromServer();
     lhKeep();
     if (n) { save(); lhSnapshot(false); }
@@ -340,8 +361,9 @@ export async function lhCatchUp() {
   }
   refresh();
 }
-/* One log row, in order. Answers this phone already applied (its own) only move the sequence on. */
-export function lhApply(a) {
+/* One log row, in order. Answers this phone already applied (its own) only move the sequence on, as do answers a later
+   row in the same batch replaces (quiet; offlineHouseholds only). */
+export function lhApply(a, quiet) {
   LH.seq = Math.max(LH.seq, a.seq);
   LH.timeline.unshift({ seq: a.seq, at: Date.parse(a.occurred_at) || Date.now(), actor: a.actor, kind: a.kind, moment: a.moment_id, payload: a.payload || {} });
   if (LH.timeline.length > 60) LH.timeline.length = 60;
@@ -349,8 +371,10 @@ export function lhApply(a) {
   /* Someone who joined the household after the trial started: add them now, and fetch their name. */
   if (a.actor && lhIdx(a.actor) < 0 && LH.members.length < 6) { LH.members.push({ id: a.actor, name: null, owner: false }); namesToPeople(); refreshMembers(); }
   const p = a.payload || {}, i = Math.max(0, lhIdx(a.actor));
+  if (lhExt.heard) lhExt.heard(a);
   if (a.kind === "moment") {
-    if (LH.mine.includes(a.client_action_id)) return;
+    if (LH.mine.includes(a.client_action_id)) { if (lhExt.mine && !quiet) lhExt.mine(a, H); return; }
+    if (quiet) return;
     H.applyMoment(a.moment_id, i, +p.opt || 0, Date.parse(a.occurred_at) || Date.now(), a.actor);
   } else if (a.kind === "cover" || (a.kind === "swap_answer" && p.accept)) {
     const g = p.grp, to = a.kind === "cover" ? p.to : a.actor;
@@ -363,7 +387,8 @@ export function lhApply(a) {
   } else if (a.kind === "end") {
     RT.server = null;
     if (H.running()) { H.log(t("live.diary.ended_by", { name: lhName(a.actor) })); H.finish(); }
-    LH.trial = null; LH.lid = null; LH.queue = [];
+    dropQueue("ended");
+    LH.trial = null; LH.lid = null;
   }
 }
 export const lhPart = (g) => { const c = COVER.find((x) => x[0] === g); return c ? c[1] : g; };
@@ -382,6 +407,8 @@ export function lhSnapshot(force) {
 /* ---------- What this phone does ---------- */
 function told(x, i, opt) { if (lhLinked()) lhEnqueue("moment", x.id, { opt: +opt || 0 }); }
 /* Duty actions from the household panel. They are not applied here until the server has (they come back in the log). */
+/* The rota as the server last said, with any queued changes over it, applied on this phone (offlineHouseholds). */
+export function lhCoverApply() { coverFromServer(); const H = lhHost(); if (H.lid()) H.reschedule(); }
 export const lhSetCover = (g, uid) => lhEnqueue("cover", null, { grp: g, to: uid });
 export const lhAskSwap = (g, uid) => lhEnqueue("swap_request", null, { grp: g, to: uid || null });
 export const lhAnswerSwap = (id, yes) => lhEnqueue("swap_answer", null, { swap: id, accept: !!yes });
@@ -395,7 +422,7 @@ function watch() {
   if (!lhEligible()) { if (RT.status !== "off" && !cloudOn()) lhDisconnect(); return; }
   if (RT.status === "off") { RT.status = "idle"; lhConnect(); return; }
   /* "Run the trial again" or a hand-over replaced the shared trial on this phone: stop following it. */
-  if (LH.trial && !lhLinked()) { LH.trial = null; LH.lid = null; LH.queue = []; lhKeep(); }
+  if (LH.trial && !lhLinked()) { dropQueue("replaced"); LH.trial = null; LH.lid = null; lhKeep(); }
   const H = lhHost();
   if (lhLinked() && H.done() && !LH.endSent) {
     LH.endSent = true; lhKeep();

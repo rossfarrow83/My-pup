@@ -1,0 +1,55 @@
+{
+  "offline.bar.offline": "Rydych chi all-lein. Daliwch ati: mae beth rydych chi'n ei wneud yn cael ei gadw ar y ffôn hwn a'i rannu â'ch aelwyd pan fyddwch chi ar-lein eto.",
+  "offline.bar.waiting": {
+    "zero": "{count} cam yn aros i gysoni.",
+    "one": "1 cam yn aros i gysoni.",
+    "two": "{count} gam yn aros i gysoni.",
+    "few": "{count} cam yn aros i gysoni.",
+    "many": "{count} cham yn aros i gysoni.",
+    "other": "{count} cam yn aros i gysoni."
+  },
+  "offline.bar.syncing": {
+    "zero": "Ar-lein eto: yn rhannu {count} cam â'ch aelwyd…",
+    "one": "Ar-lein eto: yn rhannu 1 cam â'ch aelwyd…",
+    "two": "Ar-lein eto: yn rhannu {count} gam â'ch aelwyd…",
+    "few": "Ar-lein eto: yn rhannu {count} cam â'ch aelwyd…",
+    "many": "Ar-lein eto: yn rhannu {count} cham â'ch aelwyd…",
+    "other": "Ar-lein eto: yn rhannu {count} cam â'ch aelwyd…"
+  },
+  "offline.bar.synced": {
+    "zero": "Wedi cysoni. Mae'r {count} peth a wnaethoch chi all-lein wedi'u rhannu â'ch aelwyd nawr.",
+    "one": "Wedi cysoni. Mae'r 1 peth a wnaethoch chi all-lein wedi'i rannu â'ch aelwyd nawr.",
+    "two": "Wedi cysoni. Mae'r {count} beth a wnaethoch chi all-lein wedi'u rhannu â'ch aelwyd nawr.",
+    "few": "Wedi cysoni. Mae'r {count} peth a wnaethoch chi all-lein wedi'u rhannu â'ch aelwyd nawr.",
+    "many": "Wedi cysoni. Mae'r {count} peth a wnaethoch chi all-lein wedi'u rhannu â'ch aelwyd nawr.",
+    "other": "Wedi cysoni. Mae'r {count} peth a wnaethoch chi all-lein wedi'u rhannu â'ch aelwyd nawr."
+  },
+  "offline.notes.title": "Beth ddigwyddodd i'ch newidiadau",
+  "offline.notes.text": "Does dim byd a wnaethoch chi wedi'i golli: mae yng nghofnod yr aelwyd hyd yn oed pan na wnaeth gyfrif.",
+  "offline.note.also": "{label}: roedd {name} wedi'i wneud yn barod, am {time}. Mae'n cyfrif unwaith, i {name}. Mae beth wnaethoch chi yng nghofnod yr aelwyd hefyd.",
+  "offline.note.also_plain": "{label}: roedd rhywun arall wedi'i wneud yn barod. Mae'n cyfrif unwaith, iddyn nhw. Mae beth wnaethoch chi yng nghofnod yr aelwyd hefyd.",
+  "offline.note.took_over": "{label}: {name} wnaeth e gyntaf, am {time}, tra oedd eu ffôn all-lein. Mae'n cyfrif unwaith, i {name}. Mae beth wnaethoch chi yng nghofnod yr aelwyd hefyd.",
+  "offline.note.superseded": "{part}: wnaeth eich newid (i {to}) ddim sefyll. Roedd {name} wedi'i newid yn barod, am {time}, felly {holder} sydd ar ddyletswydd.",
+  "offline.note.superseded_plain": "{part}: wnaeth eich newid (i {to}) ddim sefyll, felly {holder} sydd ar ddyletswydd.",
+  "offline.note.overruled": "{part}: cafodd eich newid (i {to}) ei ddadwneud. Roedd {name} wedi'i newid yn gynharach, am {time}, tra oedd all-lein, felly {holder} sydd ar ddyletswydd.",
+  "offline.note.refused": "{what}: heb ei rannu. {why}",
+  "offline.note.dropped": {
+    "zero": "Doedd dim modd rhannu {count} peth a wnaethoch chi all-lein, oherwydd {why}",
+    "one": "Doedd dim modd rhannu 1 peth a wnaethoch chi all-lein, oherwydd {why}",
+    "two": "Doedd dim modd rhannu {count} beth a wnaethoch chi all-lein, oherwydd {why}",
+    "few": "Doedd dim modd rhannu {count} peth a wnaethoch chi all-lein, oherwydd {why}",
+    "many": "Doedd dim modd rhannu {count} peth a wnaethoch chi all-lein, oherwydd {why}",
+    "other": "Doedd dim modd rhannu {count} peth a wnaethoch chi all-lein, oherwydd {why}"
+  },
+  "offline.why.ended": "roedd y treial a rannwyd wedi dod i ben.",
+  "offline.why.replaced": "mae'r ffôn hwn wedi dechrau neu ymuno â threial arall.",
+  "offline.why.household": "mae'r ffôn hwn mewn aelwyd arall nawr.",
+  "offline.what.cover": "{part} ar y rota",
+  "offline.what.swap": "Cais i gyfnewid",
+  "offline.what.end": "Gorffen y treial",
+  "offline.what.other": "Newid",
+  "offline.ok": "Iawn",
+  "offline.ok_all": "Clirio'r cyfan",
+  "offline.line.also": "{name}: {label} hefyd (wedi'i gyfrif unwaith)",
+  "offline.line.superseded": "{name}: newid i {part} na wnaeth sefyll"
+}

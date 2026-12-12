@@ -219,6 +219,9 @@ later(on("nativePush"), "notifyPolicy", () => import("./features/notify/policy.j
 later(on("nativePush"), "notify", () => import("./features/notify/index.js"));
 later(on("nativePush"), "notifyPush", () => import("./features/notify/push.js"));
 
+/* offline-first households: the offline queue replayed with the phone's clock, merge rules, the offline banner (offlineHouseholds flag, with liveHouseholds; docs/offline-households.md) */
+later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHouseholds") === true, "offlineHouseholds", () => import("./features/offline/index.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

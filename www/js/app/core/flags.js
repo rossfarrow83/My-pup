@@ -47,6 +47,7 @@ const DEFAULTS = {
   kitSim: false,         // the realistic kitten trial: the simulation engine with the kitten's data, in the kitten course; draft, needs vet and behaviourist review (docs/kitten-sim.md)
   experiments: false,    // A/B tests of the experiment points in features/experiments/points.js, defined in flags.json, only for people who agreed to usage statistics (docs/experiments.md)
   nativePush: false,     // notifications, one flow for every reminder (explain first, categories, quiet hours, a daily cap, deep links) and remote push in the apps (docs/notifications.md)
+  offlineHouseholds: false, // with liveHouseholds: each phone keeps working offline in a shared live trial and merges cleanly when back (0032; docs/offline-households.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

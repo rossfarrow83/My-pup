@@ -10,7 +10,7 @@ import { $, esc } from "../../core/ui.js";
 import { hm } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { PUSH, pushHtml } from "./push.js";
-import { LH_GROUPS, LH, LH_ON, RT, lhHost, lhAnswerSwap, lhAskSwap, lhCancelSwap, lhEligible, lhMembers, lhIsOwner, lhJoin, lhLinked, lhMe, lhName, lhPart, lhSetCover, setLhPaint, setLhShare, lhShare } from "./sync.js";
+import { LH_GROUPS, LH, LH_ON, RT, lhExt, lhHost, lhAnswerSwap, lhAskSwap, lhCancelSwap, lhEligible, lhMembers, lhIsOwner, lhJoin, lhLinked, lhMe, lhName, lhPart, lhSetCover, setLhPaint, setLhShare, lhShare } from "./sync.js";
 
 const statusChip = () => {
   const n = LH.queue.length;
@@ -31,7 +31,7 @@ export function lhLineText(e) {
     case "swap_answer": return p.accept ? t("live.line.swap_yes", { name: who, part: lhPart(p.grp).toLowerCase() }) : t("live.line.swap_no", { name: who, part: lhPart(p.grp).toLowerCase() });
     case "swap_cancel": return t("live.line.swap_cancel", { name: who, part: lhPart(p.grp).toLowerCase() });
     case "end": return t("live.line.end", { name: who });
-    default: return "";
+    default: return lhExt.line ? lhExt.line(e) : "";
   }
 }
 
@@ -106,7 +106,7 @@ function place() {
   if (lhLinked()) {
     document.querySelectorAll("#view select[data-cover], #view select[data-kcover]").forEach((sel) => {
       const g = sel.dataset.cover || sel.dataset.kcover, may = lhIsOwner() || LH.cover[g] === LH.me;
-      sel.removeAttribute("data-cover"); sel.removeAttribute("data-kcover"); sel.setAttribute("data-lhcover", g); sel.disabled = !may || RT.status !== "live";
+      sel.removeAttribute("data-cover"); sel.removeAttribute("data-kcover"); sel.setAttribute("data-lhcover", g); sel.disabled = !may || (RT.status !== "live" && !lhExt.offline);
     });
   }
 }
