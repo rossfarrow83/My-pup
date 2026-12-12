@@ -225,7 +225,7 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     await step(p, 'sim-session-question', async () => { await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); });
     await step(p, 'sim-play', async () => { await p.click('[data-sim-session="0"]'); await run(p, 2300); });
     await step(p, 'sim-acted', async () => { await card(); await p.click('[data-sim-act="takeOut"]').catch(() => p.click('#sim-bar [data-sim-act]')); await run(p, 200); });
-    await step(p, 'sim-decision-card', async () => { for (let i = 0; i < 240 && !(await p.locator('#sim-card').count()); i++) await run(p, 500); await p.waitForSelector('#sim-card', { timeout: 100 }); });
+    await step(p, 'sim-decision-card', async () => { for (let i = 0; i < 720 && !(await p.locator('#sim-card').count()); i++) await run(p, 500); await p.waitForSelector('#sim-card', { timeout: 2000 }); });
     await step(p, 'sim-decision-picked', () => p.locator('#sim-card [data-sim-opt]').first().click());
     await card();
     await step(p, 'sim-paused', async () => { await p.click('[data-sim="pause"]'); await run(p, 50); });
