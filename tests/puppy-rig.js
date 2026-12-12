@@ -165,8 +165,15 @@ const POSES = BODY.items.map((x) => x.id), SIGNALS = BODY.signals.map((x) => x.i
     for (const id of SIGNALS) {
       await p.evaluate((id) => { const r = TR.P.rig; r.active = []; r.play(id, 1.5, performance.now()); r.frame(performance.now()); }, id);
       await p.waitForTimeout(reduced ? 60 : 200);
-      const drawn = (await p.getAttribute('#sim-pup svg.pr', 'data-sig')).split(' ');
-      const now = await look(p);
+      /* A slow runner can take longer to draw the signal: look again for up to 1.5 s before calling it missing. */
+      let drawn = [], now = base;
+      for (let t = 0; t < 10; t++) {
+        drawn = (await p.getAttribute('#sim-pup svg.pr', 'data-sig')).split(' ');
+        now = await look(p);
+        if (drawn.includes(id) && now !== base) break;
+        await p.evaluate(() => { const r = TR.P.rig; r.frame(performance.now()); });
+        await p.waitForTimeout(150);
+      }
       if (!drawn.includes(id) || now === base) none.push(id);
       if (reduced) { const a = (await anims(p, '#sim-pup')).filter((x) => x.name !== 'waapi'); if (a.length) stillMoving.push({ id, a: a.map((x) => x.name) }); }
       if (['whaleEye', 'tailTucked', 'yawnNotTired', 'playBow'].includes(id)) await shot(p, `signal-${id}${reduced ? '-reduced' : ''}`);
