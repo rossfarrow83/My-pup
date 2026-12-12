@@ -166,3 +166,31 @@ test("lessonOfCard reads deck card ids", () => {
   assert.equal(MAP.lessonOfCard("l5-c3"), 5); assert.equal(MAP.lessonOfCard("l10-eyes"), 10);
   assert.equal(MAP.lessonOfCard("l5-try"), 0); assert.equal(MAP.lessonOfCard(""), 0);
 });
+
+test("every seasonal quick-check question and tip card (seasons.json) names a card in its course; the map matches", () => {
+  const dog = deckIds("lessons.json"), cat = deckIds("cat-lessons.json"), bad = [];
+  const S = json("seasons.json");
+  const tags = (x) => ({ dog: x.only === "cat" ? null : { card: x.card, level: x.level }, cat: x.only === "dog" ? null : x.only === "cat" ? { card: x.card, level: x.level } : x.kitten && { card: x.kitten.card, level: x.kitten.level } });
+  let n = 0;
+  for (const e of S.items) {
+    for (const q of e.questions) {
+      n++;
+      const want = tags(q), have = MAP.SEASON_TAGS[q.id] || {};
+      for (const sp of ["dog", "cat"]) {
+        const w = want[sp];
+        if (!w) { if (have[sp]) bad.push(q.id + " " + sp + " is mapped but not in that course"); continue; }
+        if (!(sp === "dog" ? dog : cat).has(w.card) || ![1, 2, 3].includes(w.level)) bad.push(q.id + " " + sp + " card " + w.card + " level " + w.level);
+        if (!have[sp] || have[sp].card !== w.card || have[sp].level !== w.level) bad.push(q.id + " " + sp + ": map.js SEASON_TAGS does not match seasons.json");
+      }
+    }
+    for (const c of e.cards) {
+      n++;
+      if (c.only !== "cat" && !dog.has(c.card)) bad.push(c.id + " dog card " + c.card);
+      if (c.only === "cat" && !cat.has(c.card)) bad.push(c.id + " cat card " + c.card);
+      if (!c.only && !(c.kitten && cat.has(c.kitten.card))) bad.push(c.id + " kitten card " + (c.kitten && c.kitten.card));
+    }
+  }
+  for (const id of Object.keys(MAP.SEASON_TAGS)) if (!S.items.some((e) => e.questions.some((q) => q.id === id))) bad.push(id + " is in SEASON_TAGS but not in seasons.json");
+  assert.deepEqual(bad, [], "seasonal items without a card that exists, or a map out of step");
+  assert.ok(n >= 25, n + " seasonal items checked");
+});

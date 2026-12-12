@@ -43,3 +43,22 @@ export const GAME_CARDS = Object.freeze({
 
 /* A card id's lesson number, or 0. */
 export const lessonOfCard = (card) => { const m = /^l(\d+)-(c\d+|eyes)$/.exec(card || ""); return m ? +m[1] : 0; };
+
+/* The seasonal quick checks (seasons flag, features/seasons/; content/en/seasons.json): the card and level of each question
+   in each course, the same as its card and level fields in seasons.json (tests/adaptive.test.mjs checks they match and
+   that each card exists). Evidence comes in as noteLearning("season:<question id>"). */
+export const SEASON_TAGS = Object.freeze({
+  "fw-q1": { dog: { card: "l8-c1", level: 1 }, cat: { card: "l9-c2", level: 1 } },
+  "fw-q2": { dog: { card: "l9-c2", level: 2 }, cat: { card: "l9-c4", level: 1 } },
+  "fw-q3": { dog: { card: "l10-c1", level: 2 } },
+  "fw-q3k": { cat: { card: "l10-c1", level: 1 } },
+  "xm-q1": { dog: { card: "l6-c1", level: 1 } },
+  "xm-q1k": { cat: { card: "l4-c4", level: 1 } },
+  "xm-q2": { dog: { card: "l6-c2", level: 1 }, cat: { card: "l6-c4", level: 1 } },
+  "xm-q3": { dog: { card: "l9-c3", level: 2 }, cat: { card: "l5-c1", level: 1 } },
+  "su-q1": { dog: { card: "l10-c1", level: 1 } },
+  "su-q1k": { cat: { card: "l6-c3", level: 1 } },
+  "su-q2": { dog: { card: "l10-c4", level: 1 } },
+  "su-q2k": { cat: { card: "l4-c4", level: 2 } },
+  "su-q3": { dog: { card: "l11-c2", level: 2 }, cat: { card: "l11-c4", level: 2 } }
+});

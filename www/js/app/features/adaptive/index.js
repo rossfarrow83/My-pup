@@ -23,7 +23,7 @@ import { LESSONS } from "../learn/lessons.js";
 import { qOf, skOfQ } from "../learn/review.js";
 import { LSK } from "../skills.js";
 import { simLoaded } from "../simui/load.js";
-import { COACH_TAGS, GAME_CARDS, SIM_TAGS, lessonOfCard } from "./map.js";
+import { COACH_TAGS, GAME_CARDS, SEASON_TAGS, SIM_TAGS, lessonOfCard } from "./map.js";
 import * as M from "./model.js";
 
 addStrings("adaptive");
@@ -55,6 +55,7 @@ export function resolve(ref) {
   else if (kind === "rd") tag = CLIPS[+key];
   else if (kind === "sit") tag = GAME_CARDS.sit;
   else if (kind === "catgame") { const [g, i] = key.split(":"); tag = CATGAMES[g] && CATGAMES[g][+i]; }
+  else if (kind === "season") tag = SEASON_TAGS[key] && SEASON_TAGS[key][catMode ? "cat" : "dog"];
   else if (kind === "sim" || kind === "coach") { tag = SIM_TAGS[kind === "coach" ? COACH_TAGS[key] : key]; src = "sim"; skill = tag && tag.skill; }
   if (!tag || !tag.card) return null;
   return { ref, card: tag.card, level: tag.level, src, skill: skill || tag.skill || cardSkill(tag.card) };
