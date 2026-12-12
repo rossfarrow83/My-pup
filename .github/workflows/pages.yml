@@ -31,6 +31,9 @@ jobs:
       # (docs/content-review.md). With it off, only checks that every approval is backed by the review log.
       - name: Content review gate
         run: node scripts/content-review.mjs check
+      # The podcast feed (docs/podcasts.md): only approved, ready episodes; valid; current; no feed file while unpublished.
+      - name: Podcast feed gate
+        run: node scripts/podcast-feed.mjs --check
       - id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: The staging branch, if there is one

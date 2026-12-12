@@ -34,6 +34,7 @@ jobs:
           node scripts/answer-key.mjs --check
           node scripts/version.mjs --check
           node scripts/seo-pages.mjs --check   # search pages (www/guides/) and robots.txt match content and config.js seo (docs/seo.md)
+          node scripts/podcast-feed.mjs --check   # the podcast feed: valid, current, and absent while unpublished
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
@@ -163,6 +164,10 @@ jobs:
         run: node tests/seo.js
       - name: Partner portal, second version (partners2 flag off and on; cohort counts with fewer than 5, codes shown once, email list with consent, hand-over packs, logo approval, branded certificate and the public check, signed webhook with the secret shown once, owners only, breeder licence gate, admin Partner tools; 320 px; axe)
         run: node tests/partners2.js
+      - name: Podcasts, rules and feed (episode readiness, transcripts and search, the review gate, RSS 2.0 with iTunes and Podcasting 2.0 tags from the test fixture, written only when published)
+        run: node --test tests/podcasts.test.mjs
+      - name: Podcasts in the app (podcasts flag off and on; shipped empty; the test fixture's approved episodes only; player, chapters, speed, sleep timer, resume on the phone, keyboard, Media Session, searchable transcript, review mode, feed link, 320 px light and dark, de and cy)
+        run: node tests/podcasts.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

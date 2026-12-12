@@ -274,3 +274,13 @@ check passes. Translate them only if the portal is ever offered in Welsh.
 **To check:** the two consent sentences recorded word for word (`partners2.name.wording`, `partners2.cert.wording`,
 and their "stop" versions), which are a record of what the person agreed to (legal review P85), and the bulk
 invitation's footer, which gives the reason for the email (P86).
+
+## Podcasts and panels (`strings-podcasts.json`, `podcasts.json`)
+
+Behind the `podcasts` flag (off; `docs/podcasts.md`). The wording for Listen and its player: "Gwrando" for Listen,
+"podlediad" for the podcast, "trafodaeth panel", "trawsgrifiad" (as the existing Listen card), "adrannau" for an
+episode's chapters (to keep "pennod" for the episode itself), "amserydd cysgu" for the sleep timer, "Buddiannau a
+ddatganwyd" for declared interests, "bysellau hwylus" for keyboard shortcuts. Plural keys have all six forms; the
+mutations after numbers ("funud", "ganlyniad", "chanlyniad", "bennod") are a best guess. `podcasts.json` has no
+episodes yet; translated titles and summaries go in when there are some. A machine-assisted draft: **needs a native
+speaker** before the flag is switched on for Welsh.

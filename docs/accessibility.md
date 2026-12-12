@@ -77,7 +77,7 @@ listed below. N/A: nothing in the product it applies to.
 | Criterion | Level | Result | Notes |
 | --- | --- | --- | --- |
 | 1.1.1 Non-text content | A | Fixed | The simulation's puppy drawing was an unlabelled `svg`; it is hidden when its button has the name. Plate, badges, charts and icons already had names or `aria-hidden`. |
-| 1.2.1 Audio-only and video-only | A | N/A | No media is published yet (`media/manifest.json` is empty). An episode without a transcript is left out of the manifest (`features/learn/media.js`, `episodeReady`). |
+| 1.2.1 Audio-only and video-only | A | N/A | No media is published yet (`media/manifest.json` is empty). An episode without a transcript is left out of the manifest (`features/learn/media.js`, `episodeReady`). Podcasts (`podcasts` flag, `docs/podcasts.md`): an episode without a transcript is never shown or published and cannot be approved; the transcript sits beside the player, searchable, with follow-along for WebVTT; the player's single-key shortcuts work only with focus in the player (2.1.4); `tests/podcasts.js` runs under the axe hook. |
 | 1.2.2 Captions (prerecorded) | A | N/A | As above. Enforced in code: a video is shown only with a WebVTT captions track (switched on by default) and a transcript, linked under the player (`videoReady`); tested in `tests/a11y.js` and `tests/road.js`. |
 | 1.2.3 Audio description or media alternative | A | N/A | As above; every video has a transcript (the media alternative). |
 | 1.2.4 Captions (live) | AA | N/A | No live media. |

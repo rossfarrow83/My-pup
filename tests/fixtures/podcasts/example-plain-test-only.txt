@@ -1,0 +1,5 @@
+Test fixture only: a made-up plain text transcript, not a real recording.
+
+The example owner talks about the first week at home.
+
+A last paragraph, so there are three to search.

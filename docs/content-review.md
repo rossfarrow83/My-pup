@@ -65,6 +65,7 @@ The review plan is `www/js/app/features/review-plan.js` (shared by the app and t
 | App wording: road, badges, skills, the puppy, sample ranking | no | native speaker |
 | Search pages (`seo.json`, `docs/seo.md`): page wording and "in <place>" phrases for `www/guides/` | the disclaimer and the Checked / To check key only (legal) | native speaker (lawyer for those two) |
 | "Puppy's here" companion: the plan to 16 weeks and the socialisation checklist, puppy and kitten (`companion.json`, `docs/companion.md`) | yes | vet and behaviourist |
+| Podcasts and panels (`podcasts` flag, off): each episode's title, summary, chapters, guests and their declared interests, with the audio and transcript sent alongside (`docs/podcasts.md`). An episode cannot be approved without a transcript and audio (the import refuses it, `review-plan.js notReady`), and drafts do not block launch because they are never shown | no | vet and behaviourist |
 | Not yet sorted (a new content file the plan does not know) | yes | vet and behaviourist, until it is given an area |
 
 Run `npm run review:check` to see the counts per area. A new content file (for example the simulation's data) works straight away: its items block launch and go to a vet and a behaviourist, and `check` warns until you give the file an area in `review-plan.js`. The simulation's files in `content/en/sim/` are read as `sim/<name>` and have their own pack ("The puppy simulation"); `SIM_ROLES` in `review-plan.js` says who checks each file.

@@ -48,6 +48,7 @@ export const AREAS = [
   { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
   { id: "kitsim", title: "The realistic kitten trial (kitSim flag): the kitten's needs, behaviour, cards and hazards in the simulation" },
   { id: "seo", title: "Search pages (www/guides/): page wording and \"in <place>\" phrases (docs/seo.md)" },
+  { id: "podcasts", title: "Podcasts and panels (podcasts flag): each episode's title, summary, chapters, guests and their declared interests; listen to the audio and read the transcript with it" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -143,6 +144,7 @@ const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet",
 const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], games2: ["behaviourist"], other: ["vet", "behaviourist"],
   "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"],
   kitsim: ["vet", "behaviourist"], seo: ["native"] };
+  kitsim: ["vet", "behaviourist"], podcasts: ["vet", "behaviourist"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
 const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
@@ -301,6 +303,7 @@ function defaultPlace(u) {
     case "companion": return { area: "companion", roles: ["vet", "behaviourist"] }; /* "Puppy's here" companion (companion flag): plan and checklist, puppy and kitten */
     case "seasons": return { area: "seasons", roles: k === "challenges" ? ["native"] : ["vet", "behaviourist"] }; /* seasons flag: seasonal tips and quick checks (vet, behaviourist); challenge wording (keywords add specialists) */
     case "lifecycle": return { area: "app", roles: ["native"] }; /* lifecycle flag: message cards, countdown and step wording (keywords add specialists; consent wording is LEGAL P70 to P74) */
+    case "podcasts": return { area: "podcasts", roles: AREA_ROLES.podcasts }; /* podcasts flag: what is said about health and behaviour (keywords add legal) */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
     case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
     default: return { area: "other", roles: AREA_ROLES.other };
@@ -322,7 +325,22 @@ export function classify(u, locale = "en") {
   }
   if (locale !== "en") roles.add("native");
   const list = ROLE_IDS.filter((r) => roles.has(r));
-  return { area, roles: list, blocking: list.some((r) => SPECIALISTS.includes(r)) };
+  return { area, roles: list, blocking: list.some((r) => SPECIALISTS.includes(r)) && !SHOWN_ONLY_APPROVED.includes(u.file) };
+}
+
+/* Content the app never shows until it is approved (podcast episodes: features/podcasts/model.js shown()), so a draft
+   there does not hold back launch: it simply is not published yet. */
+export const SHOWN_ONLY_APPROVED = ["podcasts"];
+
+/* Why an item cannot be approved yet, or "" when it can. The import refuses an approval and the CI check fails an
+   approved item while this says why. A podcast episode needs its audio file and a transcript (captions): one without
+   them cannot be approved (docs/podcasts.md). */
+export function notReady(u) {
+  if (u.file !== "podcasts" || u.parent) return "";
+  const it = u.item || {}, given = (s) => typeof s === "string" && s.trim() !== "";
+  if (!/\.(vtt|txt)([?#].*)?$/i.test(String(it.transcript || "").trim())) return "an episode needs a transcript file (.vtt or .txt) before it can be approved";
+  if (!it.audio || !given(it.audio.src)) return "an episode needs its audio file (audio.src) before it can be approved";
+  return "";
 }
 
 /* Every unit of every loaded content file, classified. content is { name: data }. */

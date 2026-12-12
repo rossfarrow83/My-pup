@@ -65,7 +65,11 @@ export function mediaCache(src, extra) {
     sw.postMessage({ type: "cache-media", urls: [src].concat(extra || []).filter(Boolean).map((u) => new URL(u, location.href).href) });
   } catch (e) { /* caching is optional */ }
 }
+/* A flag-gated module can take over the Listen card (podcasts flag: features/podcasts/index.js). html() returns the
+   card, or "" to leave this one as it is. Empty unless that flag is on. */
+export const listenExt = { html: null };
 export function listenHtml() {
+  if (listenExt.html) { const h = listenExt.html(); if (h) return h; }
   const eps = MEDIA.episodes; if (!eps.length) return "";
   const M = S.media, cur = eps.find((x) => x.id === M.cur);
   const row = (x) => { const pos = M.pos[x.id] || 0; return `<li><span class="grow"><b>${esc(x.title)}</b><span class="small" style="display:block">${[x.duration ? fmtDur(x.duration) : "", x.skill ? SK_NAMES[x.skill] : "", pos > 5 ? t("learn.media.stopped_at", { pos: fmtDur(pos) }) : ""].filter(Boolean).join(" · ")}</span></span><button class="btn ${cur === x ? "" : "ghost"}" data-ep="${esc(x.id)}" aria-pressed="${cur === x}">${cur === x ? t("learn.media.playing") : pos > 5 ? t("learn.media.carry_on") : t("learn.media.listen")}</button></li>`; };

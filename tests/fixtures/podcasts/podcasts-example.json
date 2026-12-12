@@ -1,0 +1,77 @@
+{
+  "type": "podcasts",
+  "version": 1,
+  "about": "TEST FIXTURE ONLY (tests/podcasts.js, tests/podcasts.test.mjs). Made-up example episodes: not real recordings, guests or advice. Never copy into www/content.",
+  "items": [
+    {
+      "id": "example-panel",
+      "status": "approved",
+      "reviewer": "EX (vet), EX (behaviourist)",
+      "reviewedAt": "2026-12-01",
+      "title": "Example panel (test fixture, not a real recording)",
+      "summary": "A made-up panel used by the tests: the first nights with a crate, and settling in.",
+      "kind": "panel",
+      "number": 1,
+      "published": "2026-12-01",
+      "lang": "en",
+      "audio": { "src": "media/podcasts/example-test-only.wav", "type": "audio/wav" },
+      "duration": 300,
+      "transcript": "media/podcasts/example-test-only.vtt",
+      "chapters": [
+        { "t": 0, "title": "Introductions" },
+        { "t": 60, "title": "The first night" },
+        { "t": 150, "title": "Crates and settling" },
+        { "t": 240, "title": "Questions from new owners" }
+      ],
+      "guests": [
+        { "name": "Example Host", "role": "Host", "kind": "host", "conflicts": "none" },
+        { "name": "Example Vet", "role": "Vet (example)", "kind": "vet", "conflicts": "none" },
+        { "name": "Example Behaviourist", "role": "Behaviourist (example)", "kind": "behaviourist", "conflicts": "Example declared interest: paid talks for a made-up training school" }
+      ],
+      "courses": ["puppy"],
+      "topics": [{ "course": "puppy", "lesson": 5 }, { "course": "puppy", "lesson": 9 }]
+    },
+    {
+      "id": "example-plain",
+      "status": "approved",
+      "reviewer": "EX (vet), EX (behaviourist)",
+      "reviewedAt": "2026-11-20",
+      "title": "Example episode with a plain transcript (test fixture)",
+      "summary": "A made-up episode used by the tests, with a plain text transcript and no chapters.",
+      "kind": "episode",
+      "published": "2026-11-20",
+      "audio": { "src": "media/podcasts/example-test-only.wav", "type": "audio/wav" },
+      "duration": 300,
+      "transcript": "media/podcasts/example-plain-test-only.txt",
+      "guests": [{ "name": "Example Owner", "role": "New owner (example)", "kind": "owner", "conflicts": "none" }]
+    },
+    {
+      "id": "example-draft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "title": "Example draft episode (test fixture)",
+      "summary": "Ready, but not approved: shown only in review mode.",
+      "kind": "episode",
+      "published": "2026-12-05",
+      "audio": { "src": "media/podcasts/example-test-only.wav", "type": "audio/wav" },
+      "duration": 300,
+      "transcript": "media/podcasts/example-test-only.vtt",
+      "guests": [{ "name": "Example Rescue Worker", "role": "Rescue staff (example)", "kind": "rescue", "conflicts": "none" }]
+    },
+    {
+      "id": "example-no-transcript",
+      "status": "approved",
+      "reviewer": "EX (vet), EX (behaviourist)",
+      "reviewedAt": "2026-12-02",
+      "title": "Example approved episode with no transcript (test fixture)",
+      "summary": "Approved by mistake without a transcript: never shown or published.",
+      "kind": "episode",
+      "published": "2026-12-02",
+      "audio": { "src": "media/podcasts/example-test-only.wav", "type": "audio/wav" },
+      "duration": 300,
+      "transcript": "",
+      "guests": [{ "name": "Example Host", "role": "Host", "kind": "host", "conflicts": "none" }]
+    }
+  ]
+}

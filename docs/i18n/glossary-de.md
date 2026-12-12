@@ -339,3 +339,9 @@ These were English at first and are now German, all `draft` for the native speak
 sentences recorded word for word (`partners2.name.wording`, `partners2.cert.wording` and their "stop" versions; legal
 review P85, including whether they need checking under the GDPR and the Swiss FADP, as for partner sharing), and the
 bulk invitation's footer, which gives the reason for the email (P86; for Germany and Austria also UWG § 7).
+
+- **Podcasts and panels** (`strings-podcasts.json`, `podcasts.json`, behind the `podcasts` flag; `docs/podcasts.md`):
+  „Hören“ for Listen (as the existing card), „Folge“ for an episode, „Gesprächsrunde“ for a panel, „Abschrift“ for the
+  transcript (as the existing card), „Kapitel“, „Schlaf-Timer“, „Angegebene Interessen“ for declared conflicts of
+  interest [confirm: „Interessenkonflikte“ is the formal term], „Tastenkürzel“. Speeds are written by `Intl` (0,75×).
+  The audio stays English; the screen says „Gesprochen auf Englisch“. Draft: **needs a native speaker**.

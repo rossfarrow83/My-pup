@@ -239,6 +239,9 @@ later(on("soundEngine"), "sound", () => import("./features/sound/index.js"));
    on the certificate, and the organisation's hand-over pack in the companion; only for people in a partner's group */
 later(on("partners2"), "partners2", () => import("./features/partners2/index.js"));
 
+/* podcasts and panels: Listen in Learn with chapters, transcripts and the player (podcasts flag; docs/podcasts.md) */
+later(on("podcasts"), "podcasts", () => import("./features/podcasts/index.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

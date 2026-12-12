@@ -1,0 +1,35 @@
+WEBVTT
+
+NOTE Test fixture only: a made-up transcript, not a real recording.
+
+1
+00:00:00.000 --> 00:00:20.000
+<v Example Host>Welcome to this example panel. It is a test fixture, not a real recording.
+
+2
+00:00:20.000 --> 00:00:40.000
+<v Example Vet>Hello. I am the example vet for the tests.
+
+3
+00:00:40.000 --> 00:01:00.000
+<v Example Behaviourist>And I am the example behaviourist. We will talk about the first night.
+
+4
+00:01:00.000 --> 00:01:30.000
+<v Example Host>So, the first night. What happens?
+
+5
+00:01:30.000 --> 00:02:30.000
+<v Example Vet>This line is only here so the search has something to find, like the word Café.
+
+6
+00:02:30.000 --> 00:03:10.000
+<v Example Behaviourist>Now the crate. The test searches for the word crate.
+
+7
+00:03:10.000 --> 00:04:00.000
+<v Example Host>A second line about the crate &amp; settling in.
+
+8
+00:04:00.000 --> 00:05:00.000
+<v Example Host>Questions from new owners, and goodbye.

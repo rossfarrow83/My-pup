@@ -169,6 +169,8 @@ export async function importSheet(sheetFile, opts = {}) {
     seen.add(key);
     if (!r.version) { errors.push(`${where}: the version is empty`); continue; }
     if (r.version !== u.version) { skipped.push({ u, row: r, decision }); warnings.push(`${where}: the item has changed since this sheet was made (sheet ${r.version}, now ${u.version}); not recorded, send it again`); continue; }
+    const why = decision === "approve" && P.notReady ? P.notReady(u) : "";
+    if (why) { errors.push(`${where}: cannot be approved: ${why}`); continue; }
     if (role && decision && !u.roles.includes(role)) warnings.push(`${where}: this item does not need a ${role} review; the decision is logged as a comment and does not change its status`);
     take.push({ u, decision: decision || "comment", comment, source, role, ini, date });
   }
@@ -230,6 +232,8 @@ export async function check(opts = {}) {
     if (u.status === "approved") {
       const s = L.statusFromLog(u, idx.get(u.ref));
       if (!s || s.status !== "approved") errors.push(`${u.ref}: marked approved, but the review log has no approval of its current text by ${u.roles.join(" and ")} (changed since it was approved, or approved by hand). Run: node scripts/content-review.mjs refresh`);
+      const why = P.notReady ? P.notReady(u) : "";
+      if (why) errors.push(`${u.ref}: approved, but ${why}`);
     }
   }
   const unmapped = [...new Set(units.filter((u) => u.area === "other").map((u) => u.file))];

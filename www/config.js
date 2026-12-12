@@ -62,6 +62,11 @@ window.TR_CONFIG = {
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
   kickstarterUrl: "",
   kickstarterLaunch: "",
+  // Podcasts (docs/podcasts.md): true publishes the RSS feed (www/podcast/feed.xml, written by npm run podcast:feed from
+  // approved episodes only) and shows "Subscribe" in Listen. Needs flags.podcasts too; with either off there is no feed.
+  podcastFeed: false,
+  // The feed's owner email (itunes:owner), which Apple Podcasts asks for when you submit the feed. Public in the feed.
+  podcastOwnerEmail: "",
   // Remote switches (docs/release.md): a small JSON file read at start-up that can switch some flags on or off without a
   // release, within the rules in js/app/core/remote-flags.js (anything unsafe is refused). A relative address is the
   // copy deployed with this site; the iOS and Android builds point at the live site's copy (the release workflow sets
@@ -116,6 +121,7 @@ window.TR_CONFIG = {
     referrals: false,
     lifecycle: false,
     soundEngine: false,
-    partners2: false
+    partners2: false,
+    podcasts: false
   }
 };

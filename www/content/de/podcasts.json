@@ -1,0 +1,6 @@
+{
+  "type": "podcasts",
+  "version": 1,
+  "about": "Podcast episodes and panel discussions for Listen in Learn (podcasts flag) and the RSS feed (scripts/podcast-feed.mjs). Empty on purpose: there are no recordings yet, and nothing here may stand in for one. An episode is shown and published only when it is approved and ready (features/podcasts/model.js: audio, transcript, every guest's role and declared conflicts of interest). How to record a panel and add an episode: docs/podcast-recording-guide.md. Fields: docs/podcasts.md.",
+  "items": []
+}

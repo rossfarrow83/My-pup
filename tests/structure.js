@@ -29,6 +29,7 @@ LATER_DEPS.push(...['rig', 'states', 'style', 'looks', 'art', 'art/standin'].map
 LATER_DEPS.push(...['record', 'view', 'style'].map((f) => 'js/app/features/replay/' + f + '.js'));   // replay and coaching (replay flag)
 LATER_DEPS.push(...['all', 'data', 'data.generated', 'rules', 'evidence', 'index', 'store', 'view'].map((f) => 'js/app/features/kitsim/' + f + '.js'));   // the realistic kitten trial (kitSim flag, kitten course)
 LATER_DEPS.push('js/app/features/offline/merge.js');   // offline-first households' merge rules (offlineHouseholds flag), imported by features/offline/index.js
+LATER_DEPS.push(...['model', 'style'].map((f) => 'js/app/features/podcasts/' + f + '.js'));   // podcasts and panels (podcasts flag), imported by features/podcasts/index.js
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {
