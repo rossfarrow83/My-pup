@@ -15,7 +15,7 @@ import { onAfterRender, onBoot, registerAction, registerView } from "../../core/
 import { render } from "../../core/router.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
-import { lnPlugin, webNote, webShowNote } from "../trial/reminders.js";
+import { lnPlugin, notifyExt, webNote, webShowNote } from "../trial/reminders.js";
 import { DATE_TYPES, D, LISTEN, REMIND, addEntry, entries, msOf, store, updateEntry } from "./store.js";
 import { describeEntry, fmtDate, navHtml, nm, petName } from "./words.js";
 
@@ -52,6 +52,13 @@ async function cancelOurs(ln) {
 export function schedule() {
   return queue(async () => {
     const ln = lnPlugin(); if (!ln) return;
+    /* With the notifications module (nativePush flag): handed to it, in the "dates" category. */
+    if (notifyExt.submit) {
+      const list = D.pet && D.rem.native === "on" ? reminders().slice(0, MAX) : [];
+      const r = await notifyExt.submit("dates", list.map((x, i) => ({ id: CID + i, at: x.at, win: 12 * 60, title: x.title, body: x.body, cat: "dates", route: "companion-dates", extra: { companion: x.id } })));
+      if (list.length) { D.rem.inexact = !!(r && r.warning); store(); }
+      return;
+    }
     await cancelOurs(ln);
     if (!D.pet || D.rem.native !== "on") return;
     const list = reminders().slice(0, MAX); if (!list.length) return;
@@ -61,7 +68,8 @@ export function schedule() {
 }
 async function remindOn() {
   const ln = lnPlugin(); if (!ln) return;
-  try { const p = await ln.requestPermissions(); D.rem.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { D.rem.native = "denied"; }
+  if (notifyExt.ask) { const a = await notifyExt.ask("dates"); if (a === "later") { render(); return; } D.rem.native = a === "granted" ? "on" : "denied"; }
+  else try { const p = await ln.requestPermissions(); D.rem.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { D.rem.native = "denied"; }
   store(); render();
   if (D.rem.native === "on") { await schedule(); render(); }
 }
@@ -69,7 +77,8 @@ function remindOff() { D.rem.native = "off"; store(); schedule(); render(); }
 async function remindWeb() {
   if (!webNote()) return;
   let p = "denied";
-  try { p = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); } catch (e) { p = "denied"; }
+  if (notifyExt.ask) { p = await notifyExt.ask("dates"); if (p === "later") { render(); return; } }
+  else try { p = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); } catch (e) { p = "denied"; }
   D.rem.web = p === "granted" ? "on" : p === "denied" ? "denied" : "off"; store(); render();
 }
 /* A browser notification for a reminder that has just come due, while a tab is open. */
@@ -78,7 +87,7 @@ export function webBeat(now = Date.now()) {
   for (const x of reminders(now - 10 * 60000)) {
     if (now < x.at || D.rem.seen.includes(x.id)) continue;
     D.rem.seen.push(x.id); store();
-    webShowNote(D.rem, { title: x.title, body: x.body }, "trialrun-" + x.id);
+    webShowNote(D.rem, { title: x.title, body: x.body, cat: "dates" }, "trialrun-" + x.id);
   }
 }
 const remindersOf = (e) => reminders(0).filter((x) => x.entry.id === e.id);

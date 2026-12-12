@@ -5,6 +5,7 @@
 # checks, the backer rewards checks, the outcome check-in checks, the security checks, then the retention clean-ups,
 # download and delete my data, the "Puppy's here" companion, admin and operations (0025), the verified provider
 # directory (0026) and the Kickstarter operations (0028).
+# download and delete my data, the "Puppy's here" companion, admin and operations (0025), and native notifications (0027).
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -65,3 +66,5 @@ fresh                                         # experiments (0029): the exposure
 check supabase/tests/experiments_check.sql
 fresh                                         # Kickstarter operations (0028): import without codes, emailing codes, the launch email, the dashboard
 check supabase/tests/kickops_check.sql
+fresh defaults                                # native notifications (0027): which kinds of remote reminder each person allows
+check supabase/tests/native_push_check.sql

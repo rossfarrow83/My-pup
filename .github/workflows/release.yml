@@ -86,8 +86,8 @@ jobs:
           bundler-cache: true
       - name: Install packages
         run: npm ci --no-audit --no-fund
-      - name: Point the app's remote switches at the live site
-        run: node scripts/native-config.mjs
+      - name: Point the app's remote switches at the live site (and say whether remote push can work)
+        run: node scripts/native-config.mjs ios
       - name: Copy the web app into the iOS project
         run: npx cap sync ios
       - name: Build, sign and upload
@@ -129,8 +129,18 @@ jobs:
           bundler-cache: true
       - name: Install packages
         run: npm ci --no-audit --no-fund
-      - name: Point the app's remote switches at the live site
-        run: node scripts/native-config.mjs
+      - name: Firebase file for remote push, if the owner set one (docs/notifications.md)
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+            echo "google-services.json written: remote push can be turned on in this build."
+          else
+            echo "No GOOGLE_SERVICES_JSON_BASE64 secret: this build never asks for a push token."
+          fi
+      - name: Point the app's remote switches at the live site (and say whether remote push can work)
+        run: node scripts/native-config.mjs android
       - name: Copy the web app into the Android project
         run: npx cap sync android
       - name: Build, sign and upload

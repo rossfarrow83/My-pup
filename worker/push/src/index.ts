@@ -6,15 +6,20 @@
                    reminded twice, even by overlapping runs) -> send to each device -> push_report
      "41 3 * * *"  purge_old_live_data(): the retention in docs/live-households.md
    GET /health -> {ok, version, sending}
+   POST /native/test (Authorization: Bearer <the person's Supabase access token>) -> sends one test notification to
+                   the person's iPhone and Android app devices (APNs, FCM). "not_configured" (503) unless the Supabase
+                   settings, PUSH_SENDING = "on" and the APNs or FCM keys are set; nothing is sent then. The app's
+                   Notifications card calls it (www/js/app/features/notify/push.js; docs/notifications.md).
 
    Nothing is sent unless PUSH_SENDING = "on" (and the Supabase settings and at least one adapter are set up).
    Logs hold counts and outcomes only: never names, endpoints, tokens or IP addresses. */
 import { apnsAdapter, fcmAdapter, webAdapter, type PushAdapter, type SendOutcome } from "./adapters";
-import { compose } from "./messages";
+import { compose, type Message } from "./messages";
 import { fit, plan, type DueRow, type Sub } from "./plan";
 import { rpc, type Db, type Fetch } from "./supabase";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
+import brand from "../../../www/brand.json";
 
 export interface Env {
   /** Secret. Supabase service role key: bypasses row-level security, so it must never reach a browser. */
@@ -121,13 +126,93 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   return withSecurityHeaders(await route(req, env));
 }
 
-async function route(req: Request, env: Env): Promise<Response> {
+async function route(req: Request, env: Env, deps: Deps = live()): Promise<Response> {
   const url = new URL(req.url);
   if (req.method === "GET" && url.pathname === "/health") {
     return new Response(JSON.stringify({ ok: true, version: VERSION, sending: mode(env) }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" } });
   }
+  if (url.pathname === "/native/test") {
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (req.method === "POST") return nativeTest(req, env, deps);
+  }
   return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 }
+
+/* ---------- POST /native/test ----------
+   One test notification to the signed-in person's app devices, so they (and the owner, when setting up APNs and FCM)
+   can see the whole path works. Who they are comes from their Supabase access token, checked with Supabase's Auth
+   API; nothing in the request names a device. At most one test a minute per person (per Worker instance). Web Push
+   devices are left out: the browser shows the app's own test. */
+
+/* The app calls this from capacitor://localhost, https://localhost or the PWA's origin, with a bearer token and no
+   cookies, so any origin may ask. */
+const CORS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Authorization, Content-Type",
+  "Access-Control-Max-Age": "600",
+  "Cache-Control": "no-store"
+};
+const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+const TESTS = new Map<string, number>();
+const TEST_EVERY_MS = 60_000;
+
+export function testMessage(): Message {
+  const name = (brand as { name: string }).name;
+  return { title: name, body: "Notifications are working on this phone.", tag: "trialrun-test", url: "./#me", route: "me", cat: "test", ttl: 600 };
+}
+
+/** The person behind a Supabase access token, or null. */
+async function whoIs(env: Env, deps: Deps, token: string): Promise<string | null> {
+  const res = await deps.fetch(`${env.SUPABASE_URL!.replace(/\/+$/, "")}/auth/v1/user`, {
+    method: "GET",
+    headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY!, Authorization: `Bearer ${token}` }
+  });
+  if (!res.ok) return null;
+  const j = (await res.json().catch(() => null)) as { id?: string } | null;
+  return j && typeof j.id === "string" && /^[0-9a-f-]{36}$/i.test(j.id) ? j.id : null;
+}
+
+export async function nativeTest(req: Request, env: Env, deps: Deps): Promise<Response> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return json({ error: "not_configured" }, 503);
+  const m = /^Bearer\s+([A-Za-z0-9._-]{20,4096})$/.exec(req.headers.get("Authorization") || "");
+  if (!m) return json({ error: "not_signed_in" }, 401);
+  const uid = await whoIs(env, deps, m[1]).catch(() => null);
+  if (!uid) return json({ error: "not_signed_in" }, 401);
+  const adapters = (deps.adapters || adaptersFor(env, deps.fetch)).filter((a) => a.platform !== "web" && a.ready());
+  if (mode(env) !== "on" || !adapters.length) { log({ at: "native_test", outcome: "not_configured" }); return json({ error: "not_configured" }, 503); }
+  const now = deps.now();
+  const last = TESTS.get(uid);
+  if (last && now.getTime() - last < TEST_EVERY_MS) return json({ error: "too_many_requests" }, 429);
+  const base = env.SUPABASE_URL.replace(/\/+$/, "");
+  const res = await deps.fetch(`${base}/rest/v1/push_subscriptions?select=id,platform,endpoint&user_id=eq.${uid}&platform=in.(apns,fcm)&failures=lt.10&order=created_at.desc&limit=10`, {
+    method: "GET",
+    headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, Accept: "application/json" }
+  });
+  if (!res.ok) return json({ error: "failed" }, 502);
+  const byPlatform = new Map(adapters.map((a) => [a.platform, a]));
+  const subs = ((await res.json().catch(() => [])) as Sub[]).filter((s) => byPlatform.has(s.platform));
+  if (!subs.length) return json({ error: "no_devices" }, 404);
+  TESTS.set(uid, now.getTime());
+  const msg = testMessage(), ok: string[] = [], failed: string[] = [], gone: string[] = [];
+  for (const s of subs) {
+    let out: SendOutcome;
+    try { out = await byPlatform.get(s.platform)!.send(s, msg, now); } catch (e) { out = "failed"; }
+    if (out === "ok") ok.push(s.id); else if (out === "gone") gone.push(s.id); else if (out === "failed") failed.push(s.id);
+  }
+  try { await rpc(db(env, deps), "push_report", { p_ok: ok, p_failed: failed, p_gone: gone }); }
+  catch (e) { log({ at: "push_report", outcome: "error", error: String((e as Error).message || e) }); }
+  log({ at: "native_test", devices: subs.length, ok: ok.length, failed: failed.length, gone: gone.length });
+  return ok.length ? json({ ok: true, sent: ok.length }, 200) : json({ error: "failed", gone: gone.length }, 502);
+}
+
+/** For tests: the route with fakes in place of the network and the clock. */
+export async function handleWith(req: Request, env: Env, deps: Deps): Promise<Response> {
+  return withSecurityHeaders(await route(req, env, deps));
+}
+
+/** For tests: forget the one-a-minute limit. */
+export function resetTestLimit(): void { TESTS.clear(); }
 
 const live = (): Deps => ({ fetch: (i, init) => fetch(i, init), now: () => new Date() });
 

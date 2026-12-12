@@ -440,6 +440,16 @@ deletes the person's records, passing a record shared with a household to the me
 in the app until the `companion` flag is on (`docs/companion.md`, which also lists what the vet must review first).
 Checks: `supabase/tests/companion_check.sql` and `privacy_check.sql` (both in `supabase/tests/run.sh`).
 
+## 17. Native notifications (0027)
+
+Run `supabase/migrations/0027_native_push.sql` after 0011 (and after 0026, if you have it). It adds
+`push_prefs.categories` (which kinds of remote reminder a person allows: `moments`, `nights`, `handovers`; the
+default keeps 0011's behaviour), `push_set_categories()` for the app, and returns the categories from
+`live_push_due()` so the push Worker leaves out the kinds someone turned off. No new table: the apps' device tokens
+are rows in `push_subscriptions` (platform `apns` or `fcm`), which go when the account is deleted. Nothing changes in
+the app until the `nativePush` flag is on (`docs/notifications.md`).
+Checks: `supabase/tests/native_push_check.sql` (in `supabase/tests/run.sh`).
+
 ## Testing the rules on your own computer
 
 `supabase/tests/run.sh` loads a small stand-in for Supabase's `auth` schema and roles

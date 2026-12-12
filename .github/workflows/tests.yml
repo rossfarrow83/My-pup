@@ -142,6 +142,8 @@ jobs:
         run: node --test tests/experiments.test.mjs
       - name: Experiments in the app (flag off unchanged; consent first; sticky draw and one exposure; invalid definitions ignored; paywall prices unchanged; admin Experiments section; de; 320 px; axe)
         run: node tests/experiments.js
+      - name: Notifications (nativePush flag off and on; explain first, not now for 7 days, categories, quiet hours, the cap, deep links, remote push in the apps, browser, kitten, German; stand-in plugins)
+        run: node tests/notifications.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

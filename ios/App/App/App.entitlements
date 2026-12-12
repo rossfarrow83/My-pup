@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Push Notifications (docs/notifications.md): remote reminders for shared live trials, nativePush flag only.
+	     "development" here; an App Store export signs with the distribution profile's "production". The App ID needs
+	     Push Notifications ticked. The release lane (fastlane/Fastfile) leaves this file out, and push off, when the
+	     provisioning profile has no aps-environment. -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

@@ -14,6 +14,7 @@ store listing text, privacy label and data safety answers are in the private bus
 | 6. Universal links and App Links | `flags.appLinks`, `config.js` `appLinkHosts` | `features/store/links.js`, `www/.well-known/` | A custom domain, Apple team ID, Android signing fingerprint, native project changes (below) |
 | 7. Moderator email alerts | Worker `MODERATOR_EMAIL` | migration 0010, `worker/email` | Migrations 0006 and 0010, the email Worker running |
 | 8. Turnstile checked on the server | `config.js` `turnstileSiteKey` + `waitlistUrl` (and `concernUrl`); Worker `TURNSTILE_SECRET` | `join.html`, `js/pages.js`, `worker/email/src/store.ts` (`/forms/waitlist`, `/forms/concern`) | A Turnstile widget in Cloudflare |
+| 9. Notifications and remote push | `flags.nativePush`, `config.js` `nativePushReady`; Worker `PUSH_SENDING` + APNs/FCM keys | `features/notify/`, `worker/push`, migration 0027, `App.entitlements`, `scripts/native-config.mjs` | APNs key, Firebase project, privacy label and data safety answers (below) |
 
 Tests: `tests/store.js` (browser, every item with stand-ins), `worker/email/test/store.test.ts`,
 `supabase/tests/store_check.sql`, `tests/admin-api.test.mjs`.
@@ -216,6 +217,33 @@ drop policy "waitlist: anyone can join" on public.waitlist;   -- the Worker (ser
 `submit_concern()` is still callable with the public key (with its own rate limits), so for concerns Turnstile is a
 check on the page's path only; moving that grant to the service role would need a small change to the Worker.
 
+## 9. Notifications and remote push
+
+Built and **off** (`nativePush`; full description and owner set-up in `docs/notifications.md`). With it on, every
+local reminder goes through one explain-first permission flow (never on the first launch on its own, "Not now" for 7
+days), with categories, quiet hours and a daily cap in Me; in the apps, signed-in people can also turn on remote
+reminders from their household (APNs, FCM).
+
+- **App Review (Guideline 4.5.4):** push is not required to use the app, is never used for advertising or marketing,
+  and the permission prompt only follows the person's own tap on "Allow notifications" after the explain-first card.
+  Review notes can say: "Notifications are optional reminders during a live trial; Me, Notifications turns each kind
+  on or off."
+- **iOS:** `App.entitlements` has `aps-environment`; the App ID needs Push Notifications and a regenerated profile.
+  If the profile lacks it, the release lane builds without the entitlement and remote push stays off (warning in the
+  build log).
+- **Android 13+:** `POST_NOTIFICATIONS` (already declared) is asked for at run time, after the card. FCM needs
+  `google-services.json`, never committed (CI secret `GOOGLE_SERVICES_JSON_BASE64`); without it the app never asks
+  for a token.
+- **Privacy label and data safety** (in the business repo, `trial-run-business/docs/store-listing.md`; update there
+  before a build with `nativePush` on and push set up):
+  - App Store privacy label: **Identifiers, Device ID** (the push token), **linked to the user**, used for **App
+    Functionality**, not for tracking. Notification choices (categories, quiet hours, time zone) are already covered
+    by the live households' reminder choices (Other User Content / App Functionality, as the listing has it).
+  - Google Play data safety: **Device or other IDs**, collected, not shared (FCM is a service provider), required only
+    if the person turns remote reminders on, purpose **App functionality**; deleted with the account or on sign-out.
+- **Privacy notice:** `www/privacy.html` (shared live trials and reminders) now says which kinds of reminder the person
+  chooses, that signing out removes the phone's token, and lists `trialrun.notify.v1` (LEGAL P62).
+
 ## Owner checklist
 
 - [ ] Apple Developer Program and Google Play developer accounts; the real app ID in `brand.json` (`npm run brand`).
@@ -231,3 +259,6 @@ check on the page's path only; moving that grant to the service role would need 
       filter, `appLinks` on.
 - [ ] `npx cap sync` after pulling (new plugins: app, filesystem, share).
 - [ ] Turn on `aiConsent`, `nativeShare` and `appLinks` for the store builds once each is checked on a device.
+- [ ] Notifications (`docs/notifications.md`): migration 0027; Push Notifications on the App ID and a new profile; APNs
+      key and Worker settings; Firebase project, `GOOGLE_SERVICES_JSON_BASE64`, `FCM_SERVICE_ACCOUNT`; privacy label
+      and data safety answers in the business repo; then `nativePush` on for the store builds once tested on devices.

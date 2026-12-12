@@ -93,7 +93,9 @@ describe("wording", () => {
     expect(momentKey("2026-12-14-afterbreakfast")).toBe("afterbreakfast");
     expect(label("2026-12-14-breakfast", "meal")).toBe("Breakfast");
     const m = compose({ ...base, moment_id: "2026-12-14-breakfast", stage: "duty", duty_name: "Ben", has_duty: true });
-    expect(m).toEqual({ title: "Trial Run: Breakfast", body: "Your turn. You have 12 minutes.", tag: "trialrun-2026-12-14-breakfast", url: "./#trial", ttl: 720 });
+    /* route (and cat, when the ping has one) were added for the apps' notifications (0027, docs/notifications.md):
+       tapping the reminder opens the trial screen. */
+    expect(m).toEqual({ title: "Trial Run: Breakfast", body: "Your turn. You have 12 minutes.", tag: "trialrun-2026-12-14-breakfast", url: "./#trial", route: "trial", ttl: 720 });
   });
   it("tells the others whose turn it is, by first name only", () => {
     expect(compose({ ...base, moment_id: "2026-12-14-lunch", stage: "escalate", duty_name: "Ada", has_duty: true }).body).toBe("Ada’s turn, and it is not done yet. 12 minutes left.");

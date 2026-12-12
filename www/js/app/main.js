@@ -211,6 +211,10 @@ import * as experimentCore from "./core/experiment-points.js"; M.experimentCore 
 import * as experimentPoints from "./features/experiments/points.js"; M.experimentPoints = experimentPoints;
 later(on("experiments"), "experimentsModel", () => import("./features/experiments/model.js"));
 later(on("experiments"), "experiments", () => import("./features/experiments/index.js"));
+/* notifications: one flow for every reminder, and remote push in the apps (nativePush flag; docs/notifications.md) */
+later(on("nativePush"), "notifyPolicy", () => import("./features/notify/policy.js"));
+later(on("nativePush"), "notify", () => import("./features/notify/index.js"));
+later(on("nativePush"), "notifyPush", () => import("./features/notify/push.js"));
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

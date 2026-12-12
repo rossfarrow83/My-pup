@@ -25,9 +25,17 @@ export const webNote = () => { try { return !window.claude && !lnPlugin() && typ
    in time order. A forecast moment (a night waking the model expects) is reminded but left out of the calendar file.
    With no other trial (flags off), everything here is exactly as before. */
 export const remExt = { src: null };
+/* Notifications (nativePush flag, features/notify/): once that module has loaded it sets these, and every reminder
+   goes through it (one permission flow, categories, quiet hours, a daily cap, deep links on tap). They stay null with
+   the flag off, and everything here is exactly as before.
+     submit(source, items)  schedules a source's reminders: [{ id, at, win, title, body, cat, route, extra }]
+     ask(cat)               the explain-first card, then the system prompt: "granted" | "denied" | "later"
+     tap                    set when it handles taps on a reminder itself
+     web(n, tag)            false to hold back a browser notification (category off, quiet hours, the cap) */
+export const notifyExt = { submit: null, ask: null, tap: null, web: null };
 const other = () => { try { return remExt.src ? remExt.src() : null; } catch (e) { return null; } };
 /* The reminder settings of the live trial on this phone, or null when there is none. */
-function remOf() { const o = other(); if (o) return o.running ? o.rem : null; const tt = S.trial; return isLive(tt) ? tt.live.rem : null; }
+export function remOf() { const o = other(); if (o) return o.running ? o.rem : null; const tt = S.trial; return isLive(tt) ? tt.live.rem : null; }
 export let remChain = Promise.resolve();
 export const remDo = (fn) => (remChain = remChain.then(fn).catch(() => { /* reminders are optional: never break the trial */ }));
 export function noteText(x) {
@@ -43,6 +51,7 @@ export async function lnCancelOurs(ln) {
 export function liveSchedule() {
   return remDo(async () => {
     const ln = lnPlugin(), t = S.trial; if (!ln) return;
+    if (notifyExt.submit) return notifyItems();
     await lnCancelOurs(ln);
     const o = other();
     if (o) {
@@ -60,14 +69,29 @@ export function liveSchedule() {
     L.rem.inexact = !!(r && r.warning);
   });
 }
-export function liveCancel() { return remDo(async () => { const ln = lnPlugin(); if (ln) await lnCancelOurs(ln); }); }
+/* With the notifications module (nativePush flag): the same reminders, handed to it with their category. */
+async function notifyItems() {
+  const o = other(), t = S.trial;
+  let items = [], R = null;
+  if (o) {
+    if (o.running && o.rem.native === "on") { R = o.rem; items = o.moments().filter((x) => x.at > Date.now()).slice(0, 60).map((x, i) => ({ id: NID + i, at: x.at, win: x.win, title: x.title, body: x.body, cat: x.kind === "night" ? "nights" : "moments", route: "trial", extra: { moment: x.id } })); }
+  } else if (isLive(t) && t.status === "running" && t.live.rem.native === "on") {
+    const L = t.live, now = Date.now(); R = L.rem;
+    items = L.moments.filter((x) => x.st === "due" && x.at > now).slice(0, 60).map((x) => Object.assign({ id: NID + L.moments.indexOf(x), at: x.at, win: x.win, route: "trial", extra: { moment: x.id },
+      cat: x.kind === "night" ? "nights" : shared() && !isYou(coverOf(x)) ? "handovers" : "moments" }, noteText(x)));
+  }
+  const r = await notifyExt.submit("live", items);
+  if (R) R.inexact = !!(r && r.warning);
+}
+export function liveCancel() { return remDo(async () => { const ln = lnPlugin(); if (ln && notifyExt.submit) return notifyExt.submit("live", []); if (ln) await lnCancelOurs(ln); }); }
 export function liveListen() {
-  const ln = lnPlugin(); if (!ln || lnListening || typeof ln.addListener !== "function") return; setLnListening(true);
+  const ln = lnPlugin(); if (!ln || notifyExt.tap || lnListening || typeof ln.addListener !== "function") return; setLnListening(true);
   try { const r = ln.addListener("localNotificationActionPerformed", () => { if (S.view !== "trial") go("trial"); }); if (r && typeof r.catch === "function") r.catch(() => {}); } catch (e) { /* no listener: the reminder still opens the app */ }
 }
 export async function remindOn() {
   const R = remOf(), ln = lnPlugin(); if (!R || !ln) return;
-  try { const p = await ln.requestPermissions(); R.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { R.native = "denied"; }
+  if (notifyExt.ask) { const a = await notifyExt.ask("moments"); if (a === "later") { render(); return; } R.native = a === "granted" ? "on" : "denied"; }
+  else try { const p = await ln.requestPermissions(); R.native = p && p.display === "granted" ? "on" : "denied"; } catch (e) { R.native = "denied"; }
   S.liveSetup.remNative = R.native === "on" ? "on" : "off";
   save(); render();
   if (R.native === "on") { await liveSchedule(); save(); if (S.view === "trial") render(); }
@@ -77,7 +101,8 @@ export async function remindExact() { const ln = lnPlugin(); if (ln && typeof ln
 export async function remindWeb() {
   const R = remOf(); if (!R || !webNote()) return;
   let p = "denied";
-  try { p = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); } catch (e) { p = "denied"; }
+  if (notifyExt.ask) { p = await notifyExt.ask("moments"); if (p === "later") { render(); return; } }
+  else try { p = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); } catch (e) { p = "denied"; }
   R.web = p === "granted" ? "on" : p === "denied" ? "denied" : "off"; S.liveSetup.remWeb = R.web === "on" ? "on" : "off";
   save(); render();
 }
@@ -88,6 +113,7 @@ export function webShow(x) {
 /* A browser notification now, if they are switched on for this trial (rem.web) and allowed. */
 export function webShowNote(R, n, tag) {
   if (!R || R.web !== "on" || !webNote() || Notification.permission !== "granted") return;
+  if (notifyExt.web && !notifyExt.web(n, tag)) return;
   const opt = { body: n.body, tag };
   try { new Notification(n.title, opt); }
   catch (e) { try { if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then((r) => r.showNotification(n.title, opt)).catch(() => {}); } catch (e2) { /* no notifications here */ } }

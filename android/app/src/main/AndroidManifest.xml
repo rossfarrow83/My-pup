@@ -34,6 +34,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Remote push (@capacitor/push-notifications, nativePush flag; docs/notifications.md): the same small icon as
+             the local reminders. Firebase needs android/app/google-services.json, which is never committed. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_trialrun" />
     </application>
 
     <!-- Permissions -->

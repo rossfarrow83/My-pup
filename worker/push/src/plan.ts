@@ -11,7 +11,11 @@
    - If nobody on duty can be reached (nobody is on duty, they turned reminders off or have no device), everyone
      else is reminded at once, still outside their quiet hours.
    - Nobody who turned live reminders off, or has no device, is reminded. Nobody is reminded twice for one moment
-     (live_pings, claimed in the database before anything is sent). */
+     (live_pings, claimed in the database before anything is sent).
+   - Categories (0027_native_push.sql, docs/notifications.md): the person on duty needs "moments" ("nights" for a
+     night waking), everyone else "handovers" (and "nights" for a night waking). Someone on duty who turned their
+     kind off counts as unreachable, so the others are reminded at once. A row without categories (a database
+     before 0027) allows them all. */
 
 export interface Sub { id: string; platform: "web" | "apns" | "fcm"; endpoint: string; p256dh?: string | null; auth?: string | null }
 
@@ -31,6 +35,8 @@ export interface DueRow {
   quiet_to: number | null;
   pinged: string | null;
   subs: Sub[];
+  /** The kinds of reminder the person allows (0027); missing means all of them. */
+  categories?: string[] | null;
 }
 
 export type Stage = "duty" | "escalate";
@@ -48,6 +54,23 @@ export interface Ping {
   duty_name: string | null;
   has_duty: boolean;
   subs: Sub[];
+  /** The reminder's category, as the app's Notifications settings name it: moments, nights or handovers. */
+  cat: Category;
+}
+
+export type Category = "moments" | "nights" | "handovers";
+
+/** The category a reminder at this stage falls in. */
+export function categoryOf(kind: string, stage: Stage): Category {
+  return kind === "night" ? "nights" : stage === "duty" ? "moments" : "handovers";
+}
+
+/** Does the person allow this reminder? Night wakings for the others need both nights and handovers. */
+export function allows(r: Pick<DueRow, "categories" | "kind">, stage: Stage): boolean {
+  if (!Array.isArray(r.categories)) return true;
+  const c = r.categories;
+  if (r.kind === "night") return c.includes("nights") && (stage === "duty" || c.includes("handovers"));
+  return c.includes(stage === "duty" ? "moments" : "handovers");
 }
 
 /** Is this hour (0-23, where the person is) inside their quiet hours? from == to, or either missing, means none. */
@@ -79,14 +102,17 @@ export function plan(rows: DueRow[], now: Date, escalateMin: number): Ping[] {
     const left = Math.max(1, Math.ceil((ends - t) / 60_000));
     const duty = list.find((r) => r.on_duty) || null;
     const reachable = (r: DueRow) => r.reminders && Array.isArray(r.subs) && r.subs.length > 0;
-    const dutyReachable = !!duty && reachable(duty);
+    const dutyReachable = !!duty && reachable(duty) && allows(duty, "duty");
     const escalateNow = !dutyReachable || t >= opened + escalateAfter(first.win_min, escalateMin) * 60_000;
     const base = { trial_id: first.trial_id, moment_id: first.moment_id, kind: first.kind, left, win: first.win_min, duty_name: duty ? duty.first_name : null, has_duty: !!duty };
     for (const r of list) {
       if (r.pinged || !reachable(r)) continue;
-      if (r.on_duty) { out.push({ ...base, user_id: r.user_id, stage: "duty", subs: r.subs }); continue; }
-      if (!escalateNow || inQuiet(r.local_hour, r.quiet_from, r.quiet_to)) continue;
-      out.push({ ...base, user_id: r.user_id, stage: "escalate", subs: r.subs });
+      if (r.on_duty) {
+        if (allows(r, "duty")) out.push({ ...base, user_id: r.user_id, stage: "duty", subs: r.subs, cat: categoryOf(r.kind, "duty") });
+        continue;
+      }
+      if (!escalateNow || inQuiet(r.local_hour, r.quiet_from, r.quiet_to) || !allows(r, "escalate")) continue;
+      out.push({ ...base, user_id: r.user_id, stage: "escalate", subs: r.subs, cat: categoryOf(r.kind, "escalate") });
     }
   }
   /* The people on duty first, so a busy run never leaves them for the next minute. Array sort is stable. */

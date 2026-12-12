@@ -132,6 +132,10 @@ at once. Each person chooses on the Me screen:
 The Worker never reminds anyone twice for one moment, and stops once the moment is done or its window has closed.
 Wording is the same as the app's own reminders, with first names only. See `worker/push/README.md`.
 
+With the `nativePush` flag (docs/notifications.md), the apps show one Notifications card in Me in place of this one,
+and the person also chooses which kinds the server sends (training moments, night wakings, household hand-overs;
+`push_prefs.categories`, 0027).
+
 ## Privacy
 
 - **First names only.** Other members see the first word of a member's household display name (at most 20
@@ -196,14 +200,16 @@ the Supabase anon key are public by design; everything else is a Worker secret.
 
 ### 3. iPhone app (APNs)
 
-Needs `@capacitor/push-notifications` added to the app and the Push Notifications capability in Xcode, then an APNs
-key from the Apple Developer account (`.p8`, its Key ID and the Team ID). Steps and the open TODOs (the adapter is
+The app has `@capacitor/push-notifications` and the Push Notifications capability (`App.entitlements`) and uses them
+with the `nativePush` flag (docs/notifications.md). It needs an APNs key from the Apple Developer account (`.p8`,
+its Key ID and the Team ID). Steps and the open TODOs (the adapter is
 untested against Apple, and Apple's API needs HTTP/2) are in `worker/push/README.md`, "APNs".
 
 ### 4. Android app (FCM)
 
-Needs a Firebase project with the Android app added, `google-services.json` in `android/app/`,
-`@capacitor/push-notifications`, and a service account key for the Worker. Steps and TODOs are in
+Needs a Firebase project with the Android app added, `google-services.json` in `android/app/` (never committed: the
+release workflow writes it from `GOOGLE_SERVICES_JSON_BASE64`), and a service account key for the Worker. The app
+has `@capacitor/push-notifications` (docs/notifications.md). Steps and TODOs are in
 `worker/push/README.md`, "FCM".
 
 ### 5. The push Worker
@@ -241,7 +247,7 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 
 ## Not done yet
 
-- APNs and FCM adapters are untested against Apple and Google, and the app does not yet include
-  `@capacitor/push-notifications` (see `worker/push/README.md`).
+- APNs and FCM adapters are untested against Apple and Google (tested against mocks; see `worker/push/README.md`).
+  The app includes `@capacitor/push-notifications`, used only with the `nativePush` flag.
 - Reminder wording from the Worker is English only.
 - The panel's wording is in `strings-live.json` (English); other languages fall back to English until translated.

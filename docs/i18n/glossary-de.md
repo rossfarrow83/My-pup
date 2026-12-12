@@ -233,6 +233,12 @@ These were English at first and are now German, all `draft` for the native speak
     erwachsener Hund“.
   - [confirm] whether German rescues' practice (Schutzvertrag terms, Vorkontrolle and Nachkontrolle) needs a
     German-law note. The law content stays UK.
+- **Notifications** (`strings-notify.json`, behind the `nativePush` flag; `docs/notifications.md`): „Mitteilungen“
+  for notifications (Apple's German word; Android says „Benachrichtigungen“, so the card says „auf diesem Handy“ and
+  avoids the system's own setting names), „Erinnerungen“ for reminders, „Ruhezeiten“ for quiet hours, „Nicht jetzt“
+  for "Not now", and the categories „Trainingsmomente“, „Nächtliches Aufwachen“, „Übergaben im Haushalt“,
+  „Check-ins“ (as in `strings-checkins.json`), „Tipps zur Jahreszeit“, „Pflegetermine“. Me is „Ich“, as in the tab.
+  du throughout, like the rest. [confirm „Mitteilungen“ vs „Benachrichtigungen“ with the native speaker] Draft.
 
 ## Left in English
 

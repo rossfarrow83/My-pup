@@ -25,3 +25,6 @@ build/release/
 # Integration suite stack (tests/integration)
 tests/integration/.stack/
 tests/integration/node_modules/
+# Firebase and Apple push files (docs/notifications.md): the owner keeps them; CI writes google-services.json from a secret
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist

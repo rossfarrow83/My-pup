@@ -11,12 +11,18 @@ adapter (Web Push, APNs or FCM) has its keys. The design, privacy notes and full
 cron "* * * * *"  live_push_due(now) -> plan -> live_push_claim -> adapter.send (per device) -> push_report
 cron "41 3 * * *" purge_old_live_data()   (retention; runs whenever Supabase is set, whatever PUSH_SENDING says)
 GET  /health      {ok, sending}
+POST /native/test one test notification to the signed-in person's iPhone and Android app devices (nativePush flag)
 ```
 
 - **Who is reminded** (`src/plan.ts`): the person on duty for that part of the day as soon as the moment opens (their
   quiet hours do not apply: they are on duty); the others if it is still not done after `ESCALATE_AFTER_MIN` minutes
   (never later than half the moment's window) and outside their own quiet hours; everyone at once if nobody on duty
   can be reached. Nobody who turned live reminders off. Nothing once the moment is done or its window has closed.
+- **Categories** (`0027_native_push.sql`, the app's Notifications card with the `nativePush` flag): the person on
+  duty needs `moments` (`nights` for a night waking), the others `handovers` (and `nights`). Someone on duty who
+  turned theirs off counts as unreachable. Before 0027, or for someone who never chose, all three are allowed.
+- **Tapping a reminder** opens the trial screen: the payload carries `url`, `route` and `cat` (APNs: top-level keys;
+  FCM: `data`), which `www/js/app/features/notify/push.js` reads on a cold or warm start.
 - **Never twice.** Each (trial, moment, person) is claimed in `public.live_pings` before anything is sent, so
   overlapping runs and retries cannot remind anyone twice. A claimed reminder that fails is not retried: the moment
   is short and the app shows it anyway.
@@ -44,8 +50,10 @@ are reminded once it is set up) and count as unreachable (so the others are remi
 
 TODO before turning it on:
 
-1. The app needs `@capacitor/push-notifications` (not yet in package.json) and the Push Notifications capability in
-   Xcode. `www/js/app/features/live/push.js` already uses the plugin when it is there.
+1. The app has `@capacitor/push-notifications` and the Push Notifications capability (`ios/App/App/App.entitlements`).
+   It registers only with the `nativePush` flag on, signed in, and after the person turns the app's remote
+   reminders on (docs/notifications.md). Your App ID needs Push Notifications ticked, and the provisioning profile
+   regenerated after that.
 2. In the Apple Developer account: Certificates, Identifiers & Profiles, Keys, create a key with Apple Push
    Notifications service. Download the `.p8` once (Apple will not show it again). Note its Key ID and your Team ID.
 3. `npx wrangler secret put APNS_KEY` and paste the whole `.p8` text. Set `APNS_KEY_ID`, `APNS_TEAM_ID`, and
@@ -60,10 +68,12 @@ TODO before turning it on:
 TODO before turning it on:
 
 1. Create a Firebase project, add the Android app (the `appId` in `www/brand.json`), and put `google-services.json`
-   in `android/app/` (it is not a secret, but keep it out of the web build). Add `@capacitor/push-notifications`.
+   in `android/app/` on the build machine (git ignores it; in CI, the `GOOGLE_SERVICES_JSON_BASE64` secret). Without
+   it the app never asks for a token: `nativePushReady` stays false (docs/notifications.md).
 2. Firebase console, Project settings, Service accounts: generate a new private key (a JSON file).
 3. `npx wrangler secret put FCM_SERVICE_ACCOUNT` and paste the whole JSON. Set `FCM_PROJECT_ID`.
-4. Send a test reminder to a real Android device (Android 13 and later also asks for notification permission).
+4. Send a test reminder to a real Android device (Android 13 and later also asks for notification permission): the
+   app's Me, Notifications, "Send a test" calls `POST /native/test`.
 
 ## Set-up
 
@@ -85,4 +95,5 @@ Changing the VAPID key pair invalidates every browser subscription: people turn 
 
 `npm test` (vitest) and `npm run typecheck`. Supabase and the push services are fakes: no network and no keys.
 The SQL side (`live_push_due`, `live_push_claim`, `push_report`, retention) is checked by
-`supabase/tests/live_check.sql`.
+`supabase/tests/live_check.sql`, the categories by `supabase/tests/native_push_check.sql`. `test/native.test.ts`
+covers the categories, the apps' payload and `POST /native/test` against mocked APNs, FCM and Supabase Auth.

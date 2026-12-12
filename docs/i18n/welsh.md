@@ -40,6 +40,13 @@ Codes, ids, answers, numbers and media addresses are copied from the English. De
 English. The partner portal (`www/partners/`) still loads English only; its Welsh wording is ready for when it follows
 the locale.
 
+**Notifications** (`strings-notify.json`, behind the `nativePush` flag; `docs/notifications.md`) are drafted in
+Welsh too: "Hysbysiadau" for notifications (the word iOS and Android use in Welsh), "nodiadau atgoffa" for reminders,
+"oriau tawel" for quiet hours, "Nid nawr" for "Not now", "Fi" for Me, and the categories "Adegau hyfforddi",
+"Deffro yn y nos", "Trosglwyddo yn y cartref", "Gwiriadau", "Awgrymiadau tymhorol", "Dyddiadau gofal". *Chi* forms
+throughout. The two plural keys (`notify.ask.cap`, `notify.me.cap_n`) have all six forms; "{count} y dydd" does not
+mutate. Draft for the reviewer like the rest.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

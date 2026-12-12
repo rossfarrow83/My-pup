@@ -46,6 +46,7 @@ const DEFAULTS = {
   rescue: false,         // a third course, adopting an adult rescue dog: road, lessons, test, First week plan game, adult-dog quick trial; draft for vet, behaviourist and legal review (docs/rescue-track.md)
   kitSim: false,         // the realistic kitten trial: the simulation engine with the kitten's data, in the kitten course; draft, needs vet and behaviourist review (docs/kitten-sim.md)
   experiments: false,    // A/B tests of the experiment points in features/experiments/points.js, defined in flags.json, only for people who agreed to usage statistics (docs/experiments.md)
+  nativePush: false,     // notifications, one flow for every reminder (explain first, categories, quiet hours, a daily cap, deep links) and remote push in the apps (docs/notifications.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

@@ -9,6 +9,7 @@ import { t } from "../../core/i18n.js";
 import { onChange, registerAction } from "../../core/registry.js";
 import { $, esc } from "../../core/ui.js";
 import { pad2 } from "../../core/util.js";
+import { notifyExt } from "../trial/reminders.js";
 import { LH_ON } from "./sync.js";
 
 const KEY = "trialrun.push.v1";
@@ -89,6 +90,8 @@ async function savePrefs(change) {
 
 const HOURS = Array.from({ length: 24 }, (x, h) => h);
 export function pushHtml() {
+  /* In the apps with the nativePush flag, the Notifications card in Me (features/notify/push.js) does this instead. */
+  if (notifyExt.ownsPush) return "";
   if (!PUSH.loaded) { loadPrefs(); }
   const p = PUSH.prefs || { live_reminders: true, quiet_from: null, quiet_to: null };
   const opt = (v, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${v === "" ? t("live.push.no_quiet") : pad2(v) + ":00"}</option>`;

@@ -8,7 +8,11 @@ import catSchedule from "../../../www/content/en/cat-live-schedule.json";
 import schedule from "../../../www/content/en/live-schedule.json";
 import type { Ping } from "./plan";
 
-export interface Message { title: string; body: string; tag: string; url: string; ttl: number }
+export interface Message {
+  title: string; body: string; tag: string; url: string; ttl: number;
+  /** The app's screen to open when the reminder is tapped (features/notify, ntRouteTo), and its category. */
+  route?: string; cat?: string;
+}
 
 const LABELS: Record<string, string> = {}, CAT_LABELS: Record<string, string> = {};
 for (const it of (schedule as { items: { id: string; label: string }[] }).items) LABELS[it.id] = it.label;
@@ -46,6 +50,8 @@ export function compose(p: Ping): Message {
     body,
     tag: "trialrun-" + p.moment_id,
     url: "./#trial",
+    route: "trial",
+    cat: p.cat,
     /* No use after the window closes. */
     ttl: p.left * 60
   };

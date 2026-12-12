@@ -53,6 +53,16 @@ platform :ios do
     info = FastlaneCore::ProvisioningProfile.parse(profile)
     profile_name = info["Name"]
     team_id = Array(info["TeamIdentifier"]).first
+    # Push Notifications (docs/notifications.md): a profile made before the App ID had Push ticked has no
+    # aps-environment, and signing with App.entitlements would fail. Build without it, with the app's remote push off.
+    unless (info["Entitlements"] || {}).key?("aps-environment")
+      UI.important("The provisioning profile has no Push Notifications (aps-environment): building without " \
+                   "App.entitlements, remote push off in this build (docs/notifications.md).")
+      pbx = File.join(project, "project.pbxproj")
+      File.write(pbx, File.read(pbx).gsub(%r{^\s*CODE_SIGN_ENTITLEMENTS = App/App\.entitlements;\n}, ""))
+      cfg = File.join(ROOT, "ios/App/App/public/config.js")
+      File.write(cfg, File.read(cfg).sub(/nativePushReady:\s*true/, "nativePushReady: false")) if File.exist?(cfg)
+    end
 
     update_code_signing_settings(path: project, use_automatic_signing: false, targets: ["App"], team_id: team_id,
                                  code_sign_identity: "Apple Distribution", profile_name: profile_name, bundle_identifier: bundle_id)

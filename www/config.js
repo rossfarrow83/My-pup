@@ -51,6 +51,12 @@ window.TR_CONFIG = {
   // The push Worker's address (worker/push). Used only by the admin console's Service health screen (its /health);
   // the app never calls it. Empty: shown as "Not set up".
   pushUrl: "",
+  // Notifications (only used when flags.nativePush is on; docs/notifications.md): true once the iOS and Android apps are
+  // set up for remote push (APNs key, Firebase project, android/app/google-services.json). Until then the apps never
+  // register for push (on Android that would stop the app). scripts/native-config.mjs sets it for each release build:
+  // Android when the Firebase file is there, iOS when App.entitlements has aps-environment (fastlane turns it off again if
+  // the profile lacks Push). With nativePush, the app's Me card can also ask pushUrl's /native/test for a test push.
+  nativePushReady: false,
   // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
   // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
@@ -98,6 +104,7 @@ window.TR_CONFIG = {
     directory: false,
     rescue: false,
     kitSim: false,
-    experiments: false
+    experiments: false,
+    nativePush: false
   }
 };

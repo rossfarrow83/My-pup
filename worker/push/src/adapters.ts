@@ -115,7 +115,7 @@ export function apnsAdapter(cfg: ApnsConfig, fetch: Fetch): PushAdapter {
           "apns-collapse-id": msg.tag.slice(0, 64),
           "content-type": "application/json"
         },
-        body: JSON.stringify({ aps: { alert: { title: msg.title, body: msg.body }, sound: "default", "thread-id": "trialrun-live" }, url: msg.url })
+        body: JSON.stringify({ aps: { alert: { title: msg.title, body: msg.body }, sound: "default", "thread-id": "trialrun-live" }, url: msg.url, route: msg.route || "", cat: msg.cat || "" })
       });
       if (res.status === 200) return "ok";
       if (res.status === 410) return "gone";
@@ -176,7 +176,7 @@ export function fcmAdapter(cfg: FcmConfig, fetch: Fetch): PushAdapter {
           message: {
             token: sub.endpoint,
             notification: { title: msg.title, body: msg.body },
-            data: { url: msg.url, tag: msg.tag },
+            data: { url: msg.url, tag: msg.tag, route: msg.route || "", cat: msg.cat || "" },
             android: { priority: "HIGH", ttl: `${Math.max(0, Math.floor(msg.ttl))}s`, collapse_key: msg.tag.slice(0, 64), notification: { tag: msg.tag } }
           }
         })
