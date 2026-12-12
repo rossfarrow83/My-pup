@@ -681,6 +681,57 @@
      }
     ]
    },
+   "partner_bulk_invite": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {org} wedi eich gwahodd i {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Cwrs byr i bobl sydd ar fin cael ci."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydych chi wedi cael gwahoddiad"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae {org} wedi eich gwahodd i {brand}, cwrs byr i bobl sydd ar fin cael ci: gofalu am gi bach ymarfer, gwneud deuddeg gwers fer a phasio prawf tair rhan."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Fydd {org} ddim yn gweld sut rydych chi’n dod ymlaen oni bai eich bod yn dewis rhannu hynny, a gallwch roi’r gorau i rannu unrhyw bryd."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Derbyn y gwahoddiad",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Os nad oeddech chi’n disgwyl hyn, gallwch ei anwybyddu. Fyddwn ni ddim yn anfon e-bost atoch chi amdano eto."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael yr un e-bost hwn oherwydd i {org} roi eich cyfeiriad i ni er mwyn eich gwahodd, a dweud wrthym eich bod wedi cytuno i hynny. Dydyn ni ddim yn eich ychwanegu at unrhyw restr."
+     }
+    ]
+   },
    "partner_invite": {
     "category": "invite",
     "items": [
@@ -1377,6 +1428,57 @@
       "text": "Du hast Countdown-E-Mails in der App angefordert und das Datum bei deinem Konto gespeichert. Ändern oder entfernen kannst du es unter Ich, bei Nachrichten."
      }
     ]
+   },
+   "partner_bulk_invite": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} hat dich zu {brand} eingeladen"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein kurzer Kurs für Menschen, die bald einen Hund bekommen."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Du wurdest eingeladen"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} hat dich zu {brand} eingeladen, einem kurzen Kurs für Menschen, die bald einen Hund bekommen: Kümmere dich um einen Übungswelpen, mach zwölf kurze Lektionen und bestehe einen Test in drei Teilen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} sieht nicht, wie du vorankommst, außer du entscheidest dich, es zu teilen. Du kannst das Teilen jederzeit beenden."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Einladung annehmen",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren. Wir schreiben dir dazu nicht noch einmal."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese eine E-Mail, weil {org} uns deine Adresse gegeben hat, um dich einzuladen, und uns gesagt hat, dass du damit einverstanden bist. Wir setzen dich auf keine Liste."
+     }
+    ]
    }
   },
   "en": {
@@ -2065,6 +2167,57 @@
       "id": "note",
       "kind": "small",
       "text": "This email has no details of the reports on purpose. Sign in to the console to see them."
+     }
+    ]
+   },
+   "partner_bulk_invite": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} invited you to {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "A short course for people about to get a dog."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "You have been invited"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hello,"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} has invited you to {brand}, a short course for people about to get a dog: look after a practice puppy, take twelve short lessons and pass a three-part test."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} will not see how you are getting on unless you choose to share it, and you can stop sharing at any time."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Accept the invite",
+      "url": "{inviteUrl}"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "If you were not expecting this, you can ignore it. We will not email you about it again."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this one email because {org} gave us your address to invite you, and told us you agreed to that. We do not add you to any list."
      }
     ]
    },
