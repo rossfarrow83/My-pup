@@ -197,6 +197,13 @@ later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
 /* verified provider directory in Near you (docs/directory.md): shows only with accounts configured too */
 later(on("directory"), "directory", () => import("./features/directory.js"));
 
+/* adult rescue dog course (rescue flag; features/rescue/, docs/rescue-track.md): a third course beside puppy and kitten.
+   track.js also loads for a save left in the rescue course with the flag off, to put the puppy course back. */
+const rescueSaved = () => (loadSaved() || {}).track === "rescue";
+later(() => flags.flag("rescue") === true || rescueSaved(), "rescueTrack", () => import("./features/rescue/track.js"));
+later(on("rescue"), "rescueWeek", () => import("./features/rescue/week.js"));
+later(on("rescue"), "rescueTrial", () => import("./features/rescue/trial.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */
