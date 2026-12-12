@@ -45,8 +45,10 @@ or holding a pass; the caps; whether the apps may show invites). A lesson pack o
 **Partner codes.** An admin issues a code to a rescue, breeder, club, council or vet practice (a name of an
 organisation, never a person), with the pass it gives, a use limit (1 to 10,000) and a last day (up to 2 years). The
 code is shown once. Each account can use it once; uses, limit and expiry are checked in the database, and the pass is
-written there too. The partner may only be told counts (`partner_code_counts`, for members of the linked partner
-organisation; not shown in the partner portal yet).
+written there too. The partner may only be told counts: with the `partners2` flag on too, the partner portal's Cohort
+tab shows each of the organisation's codes with its uses, 1 to 4 as "fewer than 5" and never who
+(`partners2_code_counts`, 0039; `docs/followups.md`). 0033's exact `partner_code_counts` is no longer open to
+signed-in people.
 
 **Limits (all in 0033, never only in the app).**
 
@@ -98,5 +100,4 @@ my data" includes a `referrals` section. LEGAL P83.
 - Legal: P80 (reward and incentive rules), P81 (gift consent and refunds), P82 (refund after redemption), P83
   (retention and privacy notice), P84 (partner codes and store rules).
 - Store rules: our reading of App Store Guidelines 3.1.1 and 3.1.3 and Google Play's payments policy (item 10).
-- Not built yet: granting a lesson pack or a discount as a reward; showing partner code counts in the partner portal;
-  emailing gift codes (deliberately not done: the buyer gives the code).
+- Not built yet: granting a lesson pack or a discount as a reward; emailing gift codes (deliberately not done: the buyer gives the code).

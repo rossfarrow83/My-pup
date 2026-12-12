@@ -237,7 +237,8 @@ These were English at first and are now German, all `draft` for the native speak
   for notifications (Apple's German word; Android says „Benachrichtigungen“, so the card says „auf diesem Handy“ and
   avoids the system's own setting names), „Erinnerungen“ for reminders, „Ruhezeiten“ for quiet hours, „Nicht jetzt“
   for "Not now", and the categories „Trainingsmomente“, „Nächtliches Aufwachen“, „Übergaben im Haushalt“,
-  „Check-ins“ (as in `strings-checkins.json`), „Tipps zur Jahreszeit“, „Pflegetermine“. Me is „Ich“, as in the tab.
+  „Check-ins“ (as in `strings-checkins.json`), „Tipps zur Jahreszeit“, „Pflegetermine“, „Treffen“ (meet-ups, as in
+  `strings-meetups.json`; added with `docs/followups.md`, draft for review). Me is „Ich“, as in the tab.
   du throughout, like the rest. [confirm „Mitteilungen“ vs „Benachrichtigungen“ with the native speaker] Draft.
 - **Lifecycle messages** (`lifecycle.json`, `strings-lifecycle.json`, behind the `lifecycle` flag; `docs/lifecycle.md`):
   „Nachrichten von {brand}“ for the Messages screen, „Station“ for a stop (as on the Road), „einziehen“ / „Einzugstag“

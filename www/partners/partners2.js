@@ -3,7 +3,9 @@
 
    - Cohort:       counts for people who joined through this organisation's invites and chose to share their progress,
                    with every count from 1 to 4 shown as "fewer than 5", a 12-week trend, names only of people who
-                   chose to show theirs, and a CSV by opaque member id.
+                   chose to show theirs, and a CSV by opaque member id. With the referrals flag on too, a card of the
+                   partner codes Trial Run issued to the organisation, with how often each was used (counts only, the
+                   same "fewer than 5"; partners2_code_counts, 0039_followups.sql).
    - Bulk invites: up to 200 single-use codes at a time (shown once, kept only as a hash), or a CSV of email addresses
                    of people who agreed to get one email, sent as a service email by the email Worker's outbox.
    - Hand-over packs: notes and a checklist from a fixed list of choices (no free text, so no health records), which
@@ -16,6 +18,7 @@
    Data: Supabase functions partners2_* (supabase/migrations/0034_partners2.sql), called with the signed-in session.
    Wording: content/en/strings-partners2.json, portal.p2.* (English only, like the rest of the portal); the pack's
    choices use the app's partners2.pack.* wording. */
+import { flag } from "../js/app/core/flags.js";
 import { t } from "../js/app/core/i18n.js";
 import { EXT, PORTAL, ST } from "./portal.js";
 
@@ -36,8 +39,8 @@ const ERRORS = ["not_signed_in", "not_partner_member", "not_partner_owner", "org
 
 /* Runtime state for these tabs; nothing is saved in the browser. codes and secret are shown once and dropped when the
    person leaves the tab, signs out or picks another organisation. */
-export const P = { ov: null, cohort: null, codes: null, rows: null, rowsNote: "", emailResult: null, secret: null, deliveries: null, edit: null, busy: false };
-const reset = () => Object.assign(P, { ov: null, cohort: null, codes: null, rows: null, rowsNote: "", emailResult: null, secret: null, deliveries: null, edit: null, busy: false });
+export const P = { ov: null, cohort: null, pcodes: null, codes: null, rows: null, rowsNote: "", emailResult: null, secret: null, deliveries: null, edit: null, busy: false };
+const reset = () => Object.assign(P, { ov: null, cohort: null, pcodes: null, codes: null, rows: null, rowsNote: "", emailResult: null, secret: null, deliveries: null, edit: null, busy: false });
 
 /* ---------- The server ---------- */
 export async function rpc(name, args) {
@@ -63,9 +66,12 @@ async function loadOverview() {
   const r = await rpc("partners2_overview", { p_org: o.id });
   if (r.ok) P.ov = r.data; else say(errText(r.code), "bad");
 }
+/* Partner codes (0033) are a referrals feature: their counts are asked for only with that flag on too. */
+const pcodesOn = () => flag("referrals") === true;
 async function loadCohort() {
-  const r = await rpc("partners2_cohort", { p_org: org().id });
+  const [r, pc] = await Promise.all([rpc("partners2_cohort", { p_org: org().id }), pcodesOn() ? rpc("partners2_code_counts", { p_org: org().id }) : null]);
   P.cohort = r.ok ? r.data : null;
+  P.pcodes = !pc ? null : pc.ok ? pc.data || [] : "error";
   if (!r.ok) say(errText(r.code), "bad");
 }
 async function loadDeliveries() {
@@ -105,7 +111,19 @@ function vCohort() {
       ${named.length ? `<table class="ptable" id="p2-named"><caption class="sr">${t("portal.p2.named_title")}</caption><thead><tr><th scope="col">${t("portal.p2.col.name")}</th><th scope="col">${t("portal.col.road")}</th><th scope="col">${t("portal.col.test")}</th><th scope="col">${t("portal.col.certificate")}</th></tr></thead>
         <tbody>${named.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td data-label="${t("portal.col.road")}">${t("portal.stops_of_10", { n: p.stops_done || 0 })}</td><td data-label="${t("portal.col.test")}">${p.test_passed ? t("portal.p2.yes") : t("portal.none_yet")}</td><td data-label="${t("portal.col.certificate")}">${p.certificate ? t("portal.p2.yes") : t("portal.none_yet")}</td></tr>`).join("")}</tbody></table>` : `<p>${t("portal.p2.named_none")}</p>`}</div>
     <div class="card"><div class="row wrap"><h2 class="grow">${t("portal.p2.export_title")}</h2><button class="btn ghost" data-act="p2csv">${t("portal.download_csv")}</button></div>
-      <p class="small">${t("portal.p2.export_note")}</p>${msgHtml()}</div>`;
+      <p class="small">${t("portal.p2.export_note")}</p>${msgHtml()}</div>${pcodesCard()}`;
+}
+/* Partner codes: counts only. uses is null for 1 to 4; the last day is the day before expires_at (midnight, UTC). */
+const lastDay = (iso) => { const ms = Date.parse(iso); return Number.isFinite(ms) ? day(new Date(ms - 1).toISOString().slice(0, 10)) : ""; };
+const pcodeState = (c) => (c.active ? `<span class="chip good">${t("portal.p2.pstate.active")}</span>` : `<span class="chip">${Date.parse(c.expires_at) <= Date.now() ? t("portal.p2.pstate.expired") : t("portal.p2.pstate.withdrawn")}</span>`);
+function pcodesCard() {
+  if (!pcodesOn() || P.pcodes == null) return "";
+  const list = P.pcodes, col = (k) => t("portal.p2.pcol." + k);
+  const body = list === "error" ? `<p role="status">${t("portal.p2.pcodes_error")}</p>`
+    : !list.length ? `<p>${t("portal.p2.pcodes_none")}</p>`
+    : `<table class="ptable" id="p2-pcodes-table"><caption class="sr">${t("portal.p2.pcodes_caption")}</caption><thead><tr><th scope="col">${col("label")}</th><th scope="col">${col("code")}</th><th scope="col">${col("pass")}</th><th scope="col">${col("used")}</th><th scope="col">${col("limit")}</th><th scope="col">${col("until")}</th><th scope="col">${col("status")}</th></tr></thead>
+        <tbody>${list.map((c) => `<tr><th scope="row">${esc(c.label)}</th><td data-label="${col("code")}">${t("portal.p2.pcode_ending", { hint: esc(c.hint) })}</td><td data-label="${col("pass")}">${["learner", "household"].includes(c.pass) ? t("portal.p2.pass." + c.pass) : ""}</td><td data-label="${col("used")}" class="p2-used">${num(c.uses)}</td><td data-label="${col("limit")}">${esc(c.max_uses)}</td><td data-label="${col("until")}">${esc(lastDay(c.expires_at))}</td><td data-label="${col("status")}">${pcodeState(c)}</td></tr>`).join("")}</tbody></table>`;
+  return `<div class="card" id="p2-pcodes"><h2 id="p2-pcodes-h">${t("portal.p2.pcodes_title")}</h2><p class="small">${t("portal.p2.pcodes_note")}</p>${body}</div>`;
 }
 const EXPORT_COLUMNS = ["member", "name", "sharing_since", "stops_done", "test_passed", "certificate_issued", "updated"];
 async function exportCsv() {

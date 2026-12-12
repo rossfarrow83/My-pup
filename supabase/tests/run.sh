@@ -84,3 +84,5 @@ fresh defaults                                # the expert Q&A board (0036): pre
 check supabase/tests/expert_qa_check.sql
 fresh defaults                                # the micro-video hub (0037): roles, the private bucket's policies, checks on attach, reviews, withdraw, delete
 check supabase/tests/video_check.sql
+fresh defaults                                # follow-ups (0039): grants of the partner code counts and the reworked hourly invite limit
+check supabase/tests/followups_check.sql

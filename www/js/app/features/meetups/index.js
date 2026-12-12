@@ -4,7 +4,8 @@
    - a venue type from a short list of public places, the town, a map search link (never coordinates), daylight hours
    - waitlists, cancelling with a note, in-app notices (cancelled, a place came up, approved, rejected, taken down)
    - "Your meet-ups", with "Did everything go OK?" afterwards (a quick safety report), a calendar file with an alarm the
-     day before, and phone reminders the day before where this phone already allows notifications.
+     day before, and phone reminders the day before where this phone already allows notifications (through
+     features/notify, in its "meetups" category, when the nativePush flag is on).
    The database (0030_meetups2.sql) checks every rule again. With a cloud.js that has no second-version calls (an older
    copy), nothing here runs and the card is as before. */
 import { addStrings } from "../../core/content.js";
@@ -16,7 +17,7 @@ import { BRAND } from "../../core/brand.js";
 import { CONDUCT, REASONS, circlesExt, comm, loadMeetups, val, whenText } from "../circles.js";
 import { CONTACT_MSG, hasContact } from "../local.js";
 import { STOPS, stopInfo } from "../road.js";
-import { lnPlugin } from "../trial/reminders.js";
+import { lnPlugin, notifyExt } from "../trial/reminders.js";
 import { REMINDER_ID, REMINDER_MAX, VENUE_TYPES, icsFor, inDaylight, mapLink, reminderList, stopsInARow } from "./rules.js";
 
 addStrings("meetups");
@@ -51,18 +52,27 @@ circlesExt.wire = () => {
 circlesExt.loaded = () => { if (v2() && X.rules) loadAll(); };
 
 /* ---------- Phone reminders the day before ----------
-   Only where this phone already allows notifications (the trial's or the companion's reminders asked). Asking for the
-   permission here, and web push for meet-ups, are left to the notifications workstream: TODO(notifications) offer
-   "Remind me the day before" with its own opt-in, and a push from the server when a meet-up is cancelled. */
+   Only where this phone already allows notifications (the trial's or the companion's reminders asked); never asked for
+   here. With the nativePush flag on, features/notify schedules them with every other reminder (notifyExt.submit): the
+   "meetups" category, which the person can switch off in Me, quiet hours and the daily cap; a tap opens Near you.
+   Without it, they are scheduled here as before. A cancelled meet-up drops out of the list (goingSoon), so its
+   reminder is cancelled at the next load; the cancellation itself is an in-app notice (0030), never a push. */
 let chain = Promise.resolve();
+const reminderWords = { title: () => t("meetups.reminder.title"), body: (m) => t("meetups.reminder.body", { title: m.title, when: whenText(m.starts_at), venue: m.venue }) };
 function scheduleReminders() {
+  if (typeof notifyExt.submit === "function") {
+    if (!X.mine) return;
+    chain = chain.then(() => notifyExt.submit("meetups", reminderList(X.mine, reminderWords).map((x) => ({ id: x.id, at: x.at, win: 12 * 60, cat: "meetups", route: "local",
+      title: x.title, body: x.body, extra: { meetup: x.meetup } })))).catch(() => { /* reminders are optional: never break meet-ups */ });
+    return;
+  }
   chain = chain.then(async () => {
     const ln = lnPlugin(); if (!ln || !X.mine) return;
     if (typeof ln.checkPermissions === "function") { const p = await ln.checkPermissions(); if (!p || p.display !== "granted") return; }
     let ids = [];
     if (typeof ln.getPending === "function") { const p = await ln.getPending(); ids = ((p && p.notifications) || []).map((n) => +n.id).filter((id) => id >= REMINDER_ID && id < REMINDER_ID + REMINDER_MAX); }
     if (ids.length && typeof ln.cancel === "function") await ln.cancel({ notifications: ids.map((id) => ({ id })) });
-    const list = reminderList(X.mine, { title: () => t("meetups.reminder.title"), body: (m) => t("meetups.reminder.body", { title: m.title, when: whenText(m.starts_at), venue: m.venue }) });
+    const list = reminderList(X.mine, reminderWords);
     if (list.length) await ln.schedule({ notifications: list.map((x) => ({ id: x.id, title: x.title, body: x.body, schedule: { at: new Date(x.at), allowWhileIdle: true }, extra: { meetup: x.meetup } })) });
   }).catch(() => { /* reminders are optional: never break meet-ups */ });
 }

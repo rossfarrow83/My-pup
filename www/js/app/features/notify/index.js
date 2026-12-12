@@ -5,7 +5,8 @@
    Every feature that reminds goes through this one module (features/trial/reminders.js notifyExt):
    - the live trials (the hour-by-hour trial, the simulation's and the kitten's) hand over their moments ("live");
    - the companion hands over the care dates the person entered ("dates");
-   - a check-in the person agreed to (checkins flag) gets one nudge on the day it is due ("checkins"), here.
+   - a check-in the person agreed to (checkins flag) gets one nudge on the day it is due ("checkins"), here;
+   - meet-ups (meetups flag) hand over the day-before reminders of the meet-ups the person is going to ("meetups").
    It then
    - asks once, explain-first: a card says what will come and when before the system prompt; never on the first
      launch on its own, and after "Not now" it does not offer again for 7 days;
@@ -220,6 +221,7 @@ const catShown = (c) => {
   if (c === "seasonal") return flag("seasons");
   if (c === "dates") return flag("companion");
   if (c === "lifecycle") return flag("lifecycle");
+  if (c === "meetups") return flag("meetups");
   if (c === "handovers") return flag("liveHouseholds") || shared();   // the server's reminders need live households
   return true;
 };

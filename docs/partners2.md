@@ -12,7 +12,9 @@ organisations:
   progress (sharing, started, halfway, all 10 stops, test passed, certificate), a 12-week trend, names only of people
   who separately chose to show theirs to that organisation, and a CSV by opaque member id. Every count from 1 to 4,
   the weekly ones too, is shown as "fewer than 5"; the database returns it as null, so the exact number never reaches
-  the browser.
+  the browser. With the `referrals` flag on too, a **Partner codes** card lists the codes Trial Run issued to the
+  organisation (`docs/referrals.md`) with how many times each was used, the same "fewer than 5" rule, and never who
+  (`partners2_code_counts`, 0039; `docs/followups.md`).
 - **Bulk invites**: up to 200 single-use codes at a time, shown once (a CSV download) and kept only as a SHA-256 hash;
   or a CSV of up to 100 email addresses of people who agreed to get one email, each sent once as a **service email**
   through the existing email Worker's outbox, with the reason in the footer.
@@ -84,9 +86,9 @@ check, rate or recommend breeders.
 
 5 code batches and 1,000 codes a day per organisation (200 a batch); 100 addresses an upload and 300 a day; 10 hand-over
 packs; 5 logo uploads a day; 10 test events an hour and 10 secret rotations a day. Every bulk invite is an ordinary
-0004 invite, so it counts towards the plan's invites a year, **and towards 0004's 30 invites an hour**: after a
-batch of 30 or more, single invite links can be made again an hour later (`too_many_invites`). Tell partners, or
-raise 0004's limit, before a pilot that uses large batches.
+0004 invite, so it counts towards the plan's invites a year. Since 0039 (`docs/followups.md`) bulk invites no longer
+count towards 0004's 30 single invites an hour, so a large batch does not block single invite links; the hourly limit
+still applies to single invites, and batches keep their own daily limits above.
 
 ## Owner steps
 
@@ -155,4 +157,5 @@ portal keys in English so the key check passes.
 - P85 to P89 in `docs/legal-review-list.md` (consent wordings for the name and the certificate, the bulk email's basis,
   the webhook and CSV as data sharing, the breeder licence check and logo rights, retention).
 - The native speakers: the German and Welsh drafts above.
-- The partner guide (`docs/partner-guide.md`) describes the first version; add the new tabs once the flag is on.
+- The partner guide (`docs/partner-guide.md`) now describes these tabs and partner codes, marked as switched on
+  separately; check it against what is switched on before sending it to partners.

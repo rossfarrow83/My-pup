@@ -82,8 +82,12 @@ waiting for or organising, with "Add to my calendar" (a calendar file with an al
 
 **Reminders.** On a phone that already allows notifications (the trial's or the companion's reminders asked),
 the app schedules a local reminder the day before each meet-up someone is going to (ids 45000 to 45049). It never
-asks for the permission itself. **TODO (notifications workstream):** a "Remind me the day before" opt-in of its own,
-and a push when a meet-up is cancelled (`features/meetups/index.js`, `TODO(notifications)`).
+asks for the permission itself. With the `nativePush` flag on, these go through the notifications module
+(`docs/notifications.md`) in their own **Meet-ups** category: the person can switch it off in Me, Notifications, and
+quiet hours and the daily cap apply; tapping one opens Near you. With `nativePush` off, meet-ups schedules them itself,
+as before. A cancelled meet-up's reminder is cancelled at the next load. A cancellation reaches the people going and
+waiting as an in-app notice (0030's trigger), never as a push; there is no separate "Remind me the day before" opt-in
+(`docs/followups.md`).
 
 **Email.** None. There is no email Worker path for meet-ups, so cancellations and the rest are in-app notices only
 (shown at the top of the prep circles card until "OK, got it").

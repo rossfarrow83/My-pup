@@ -6,7 +6,7 @@
    2. The reward rule: shown as a placeholder until the owner decides; saving it records the decision.
    3. Partner codes for rescues, breeders, clubs, councils and vets: issue one (with a use limit and an expiry date; the
       code is shown once, the database keeps a hash), see uses against the limit, revoke. Partners themselves may only ever
-      see counts (partner_code_counts; not shown in the partner portal yet).
+      see counts (partners2_code_counts, 0039: in the partner portal's Cohort tab, 1 to 4 as "fewer than 5").
    4. Referrals: newest first, by state, with the account ids only. Revoke one (and its reward), or switch off a person's
       invite link.
    5. Gifts: find one by the last four characters of its code (a reason is recorded), revoke it.

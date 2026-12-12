@@ -35,6 +35,7 @@ Android build never asks Firebase for a token without `google-services.json`.
 | Seasonal tips (`seasons` flag) | `seasonal` | Nothing schedules these yet: the switch is there for when the seasons feature plans reminders | - |
 | Server reminders for a shared live trial (apps only, remote push) | `moments`, `nights`, `handovers` | As `worker/push` decides (docs/live-households.md) | Trial |
 | Puppy day countdown (`lifecycle` flag, only when the person turns on "Remind me on this phone before puppy day" in Me, Messages; `docs/lifecycle.md`) | `lifecycle` | 09:00 seven days before, the day before and on the day the person entered | Pass |
+| Meet-ups the person is going to (`meetups` flag; `docs/meetups.md`) | `meetups` | 24 hours before the start (still useful for 12 hours if quiet hours move it) | Near you |
 
 Each source keeps its own notification ids (live trial 41000-41999, companion 43000-43099, check-in 44000, meet-ups 45000-45049, lifecycle 46000-46009), so
 rescheduling or cancelling one source never touches another. Everything is scheduled together, at most 60 at a time
@@ -59,14 +60,15 @@ On Android every reminder is inexact, as before (docs/store-review.md section 4)
 ## Categories, quiet hours and the cap (Me, "Notifications")
 
 - **Categories**: Training moments, Night wakings, Household hand-overs, Check-ins, Seasonal tips, Care dates,
-  Countdown to puppy day. Each is shown only where its feature is on (check-ins with `checkins`, seasonal tips with
-  `seasons`, care dates with `companion`, the countdown with `lifecycle`, hand-overs with `liveHouseholds` or a shared household). Defaults: on, except night wakings and
+  Countdown to puppy day, Meet-ups. Each is shown only where its feature is on (check-ins with `checkins`, seasonal tips with
+  `seasons`, care dates with `companion`, the countdown with `lifecycle`, meet-ups with `meetups`, hand-overs with
+  `liveHouseholds` or a shared household). Defaults: on, except night wakings and
   seasonal tips.
 - **Quiet hours**: 22:00 to 07:00 by default, any whole hours, or "No quiet hours". A reminder in quiet hours moves
   to when they end if its window is still open then (the moment's own window; 12 hours for care dates, 8 for a
   check-in), and is dropped otherwise. Night wakings the person opted into are the only reminders that come in quiet hours.
 - **Daily cap**: 6, 10, 16 (default) or 24 a day. Over the cap, the most important kinds win (night wakings, then
-  moments, hand-overs, dates, check-ins, seasonal), then the earliest. On the website, where reminders are shown while
+  moments, hand-overs, dates, meet-ups, check-ins, seasonal, the countdown), then the earliest. On the website, where reminders are shown while
   the app is open, the same cap counts what was shown today.
 - The server follows the same choices for remote push: categories with `push_set_categories` (0027), quiet hours and
   time zone with `push_set_prefs` (0011). On the server, the person on duty is reminded for `moments` (`nights` at

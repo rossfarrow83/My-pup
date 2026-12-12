@@ -270,6 +270,7 @@ reset role;
 \echo '--- 8. partner codes: issued by admins, limits, expiry, counts only'
 insert into public.partner_orgs (id, name, type, area, verification) values (:'ORG', 'Hope Rescue', 'rescue', 'Leeds', 'verified');
 insert into public.partner_members (org_id, user_id, role) values (:'ORG', :'STF', 'owner');
+update public.partner_orgs set verification = 'verified' where id = :'ORG';   -- the insert trigger starts every organisation as pending
 set role authenticated;
 select test.as_user(:'ADM');
 select test.expect_error($$ select public.admin_partner_code_issue('Hope Rescue', 'rescue', 'learner', 2, current_date + 30, '') $$, 'reason_required', 'a reason is needed');
@@ -286,11 +287,14 @@ select test.ok((public.backer_redeem(test.get('p1')::jsonb ->> 'code') ->> 'ok')
 select test.as_user(:'OLA');
 select test.ok(test.err(public.backer_redeem(test.get('p1')::jsonb ->> 'code')) = 'code_used_up', 'the limit of 2 is reached');
 select test.as_user(:'STF');
-select test.ok((select (x -> 0 ->> 'uses')::int = 2 and (x -> 0 ->> 'max_uses')::int = 2 and jsonb_array_length(x) = 1 from (select public.partner_code_counts(:'ORG') x) y),
-  'the partner sees counts for its own codes');
-select test.ok((select position(:'RIA' in public.partner_code_counts(:'ORG')::text) = 0 and position(:'NED' in public.partner_code_counts(:'ORG')::text) = 0), 'never who used them');
+-- 0039: partners see their codes' counts through partners2_code_counts (the portal's Cohort tab), with 1 to 4 as null
+-- ("fewer than 5"); 0033's exact partner_code_counts is no longer open to signed-in people.
+select test.ok((select (x -> 0 ->> 'uses') is null and (x -> 0 ->> 'max_uses')::int = 2 and jsonb_array_length(x) = 1 from (select public.partners2_code_counts(:'ORG') x) y),
+  'the partner sees counts for its own codes (2 uses: "fewer than 5")');
+select test.ok((select position(:'RIA' in public.partners2_code_counts(:'ORG')::text) = 0 and position(:'NED' in public.partners2_code_counts(:'ORG')::text) = 0), 'never who used them');
+select test.expect_error(format('select public.partner_code_counts(%L)', :'ORG'), '42501', 'the exact counts are not open to partner staff');
 select test.as_user(:'RIA');
-select test.expect_error(format('select public.partner_code_counts(%L)', :'ORG'), 'not_allowed', 'nobody else sees them');
+select test.expect_error(format('select public.partners2_code_counts(%L)', :'ORG'), 'not_partner_member', 'nobody else sees them');
 reset role;
 set role service_role;
 select test.ok(public.partner_code_lookup(test.get('p2')::jsonb ->> 'code') ->> 'pass' = 'household', 'the Worker can look up a code that works');

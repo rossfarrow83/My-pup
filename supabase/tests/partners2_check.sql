@@ -490,4 +490,74 @@ select test.as_user(:'A2');
 select test.ok((select org_name = 'Happy Paws Rescue' from public.accept_partner_invite(test.id('plain'))), 'and can be accepted as before');
 select test.ok((select pack -> 'values' ->> 'meals' = 'two' from public.partners2_my() where org_id = test.uid('hp')), 'an invite with no pack brings the organisation''s default pack');
 reset role;
+
+\echo '--- 0039: partner code counts in the portal, own codes only, "fewer than 5"'
+set role authenticated;
+select test.as_user(:'ADM');
+insert into test.ids values ('pc_few',  public.admin_partner_code_issue('Happy Paws adopters', 'rescue', 'learner', 10, current_date + 30, 'Pilot partner (test)', test.uid('hp')) ->> 'id');
+insert into test.ids values ('pc_many', public.admin_partner_code_issue('Happy Paws open day', 'rescue', 'household', 50, current_date + 60, 'Pilot partner (test)', test.uid('hp')) ->> 'id');
+insert into test.ids values ('pc_none', public.admin_partner_code_issue('Happy Paws spare', 'rescue', 'learner', 5, current_date + 90, 'Pilot partner (test)', test.uid('hp')) ->> 'id');
+insert into test.ids values ('pc_br',   public.admin_partner_code_issue('Hilltop buyers', 'breeder', 'learner', 5, current_date + 30, 'Pilot partner (test)', test.uid('br')) ->> 'id');
+insert into test.ids values ('pc_free', public.admin_partner_code_issue('Riverside vets', 'vet', 'learner', 5, current_date + 30, 'Vet pilot (test)') ->> 'id');
+reset role;
+update public.partner_codes set uses = 3 where id = test.uid('pc_few');
+update public.partner_codes set uses = 7 where id = test.uid('pc_many');
+update public.partner_codes set uses = 2 where id in (test.uid('pc_br'), test.uid('pc_free'));
+insert into public.partner_code_uses (code_id, user_id) values (test.uid('pc_few'), :'A1'), (test.uid('pc_few'), :'A3'), (test.uid('pc_many'), :'A4');
+set role anon;
+select test.expect_error(format('select public.partners2_code_counts(%L)', test.id('hp')), '42501', 'the public key cannot ask for partner code counts');
+reset role;
+set role authenticated;
+select test.as_user(:'S');
+create temporary table pcc as select public.partners2_code_counts(test.uid('hp')) j;
+select test.ok((select jsonb_array_length(j) = 3 from pcc), 'staff see their own organisation''s three codes, not the breeder''s or an unlinked one');
+select test.ok((select j -> 0 ->> 'label' = 'Happy Paws spare' and (j -> 0 ->> 'uses')::int = 0 from pcc), 'newest first; no uses shows as 0');
+select test.ok((select x ->> 'uses' is null and (x ->> 'max_uses')::int = 10 and x ->> 'pass' = 'learner' and (x ->> 'active')::boolean
+                from pcc, jsonb_array_elements(j) x where x ->> 'label' = 'Happy Paws adopters'), '3 uses come back as null ("fewer than 5"), with the limit and the pass');
+select test.ok((select (x ->> 'uses')::int = 7 from pcc, jsonb_array_elements(j) x where x ->> 'label' = 'Happy Paws open day'), '7 uses are shown');
+select test.ok((select bool_and(x ->> 'hint' ~ '^[A-Z0-9]{4}$') and bool_and(not (x ? 'id') and not (x ? 'code') and not (x ? 'total')) from pcc, jsonb_array_elements(j) x),
+  'each code shows only its last 4 characters; no id, no code, no total across codes');
+select test.ok((select position(:'A1' in j::text) = 0 and position(:'A3' in j::text) = 0 and position(:'A4' in j::text) = 0 and position('used_at' in j::text) = 0 from pcc),
+  'never who used a code, or when');
+select test.expect_error(format('select public.partner_code_counts(%L)', test.id('hp')), '42501', '0033''s exact counts are no longer open to signed-in people');
+select test.as_user(:'B');
+select test.expect_error(format('select public.partners2_code_counts(%L)', test.id('hp')), 'not_partner_member', 'another organisation''s staff cannot see them');
+select test.ok((select jsonb_array_length(public.partners2_code_counts(test.uid('br'))) = 1), 'the licence-checked breeder sees its own code only');
+select test.as_user(:'A1');
+select test.expect_error(format('select public.partners2_code_counts(%L)', test.id('hp')), 'not_partner_member', 'nor can someone who used a code');
+reset role;
+update public.partner_orgs set verification = 'pending' where id = test.uid('hp');
+set role authenticated;
+select test.as_user(:'S');
+select test.expect_error(format('select public.partners2_code_counts(%L)', test.id('hp')), 'org_pending', 'an organisation waiting for its check sees nothing yet');
+reset role;
+update public.partner_orgs set verification = 'verified' where id = test.uid('hp');
+update public.partner_codes set revoked_at = now() where id = test.uid('pc_many');
+set role authenticated;
+select test.as_user(:'S');
+select test.ok((select not (x ->> 'active')::boolean from jsonb_array_elements(public.partners2_code_counts(test.uid('hp'))) x where x ->> 'label' = 'Happy Paws open day'),
+  'a revoked code shows as no longer active');
+reset role;
+
+\echo '--- 0039: bulk invites do not count towards the hourly limit for single invites'
+update public.partner_invites set created_at = now() - interval '2 hours' where org_id = test.uid('hp');   -- a clean hour
+set role authenticated;
+select test.as_user(:'S');
+select test.ok((select count(*) = 40 from public.partners2_create_codes(test.uid('hp'), 40, 'Open day April')), 'a batch of 40 codes');
+select test.ok((select count(*) = 30 from generate_series(1, 30) g, lateral public.create_partner_invite(test.uid('hp'), 'Single ' || g)),
+  'straight after it, 30 single invites can still be made in the hour');
+select test.expect_error(format('select * from public.create_partner_invite(%L, %L)', test.id('hp'), 'Single 31'), 'too_many_invites', 'the 31st single invite in the hour is refused, as before');
+select test.ok((select count(*) = 5 from public.partners2_create_codes(test.uid('hp'), 5, 'Open day May')), 'a bulk batch is not held back by the single-invite limit (it has its own)');
+reset role;
+update public.partner_orgs set plan = 'pilot' where id = test.uid('hp');   -- 60 a year; far more made already
+set role authenticated;
+select test.as_user(:'S');
+select test.expect_error(format('select * from public.partners2_create_codes(%L, 1, %L)', test.id('hp'), 'Over plan'), 'plan_limit', 'bulk invites still count towards the plan''s invites a year');
+reset role;
+update public.partner_invites set created_at = now() - interval '2 hours' where org_id = test.uid('hp');
+set role authenticated;
+select test.as_user(:'S');
+select test.expect_error(format('select * from public.create_partner_invite(%L, %L)', test.id('hp'), 'Over plan'), 'plan_limit', 'and so towards the single invites'' yearly limit too');
+reset role;
+update public.partner_orgs set plan = 'rescue' where id = test.uid('hp');
 \echo 'partners2: all checks passed'

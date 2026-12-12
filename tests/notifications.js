@@ -205,7 +205,7 @@ const WEBNOTE = () => {
   await p.evaluate(() => TR.go('me')); await settle(p);
   const me = await p.locator('#nt-me').innerText();
   check(/Notifications/.test(me) && /allowed on this phone/.test(me) && /Training moments/.test(me) && /Night wakings/.test(me) && /Quiet hours/.test(me) && /Most reminders in one day/.test(me), 'Me has a Notifications card: status, categories, quiet hours and the cap', me);
-  check(!/Check-ins|Seasonal tips|Care dates/.test(me), 'categories only for features that are switched on');
+  check(!/Check-ins|Seasonal tips|Care dates|Meet-ups/.test(me), 'categories only for features that are switched on');
   await p.uncheck('input[data-ntcat="nights"]'); await settle(p);
   s = await ln(p);
   check(s.pending.length && !s.pending.some((x) => x.extra.cat === 'nights') && !s.pending.some((x) => quiet(x.at)), 'night wakings off: they are cancelled, and nothing is left in quiet hours');

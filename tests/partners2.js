@@ -34,6 +34,7 @@ const SUPA = 'https://proj.supabase.co';
 const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const ACCOUNTS = (c) => c.replace('partnerPortal: false', 'partnerPortal: true').replace('supabaseUrl: ""', `supabaseUrl: "${SUPA}"`).replace('supabaseAnonKey: ""', 'supabaseAnonKey: "anon"');
 const ON = (c) => c.replace('partners2: false', 'partners2: true');
+const REFERRALS = (c) => c.replace('referrals: false', 'referrals: true');
 const COMPANION = (c) => c.replace('companion: false', 'companion: true');
 const STRINGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-partners2.json'), 'utf8'));
 const CERT = 'TRC7Q4K9MZP', VERSION = '2026-12-p2';
@@ -99,6 +100,11 @@ const overview = (org) => {
 const RPC = {
   partners2_overview: (uid, a) => { if (!member(uid, a.p_org)) no('not_partner_member'); return overview(a.p_org); },
   partners2_cohort: (uid, a) => { need(uid, a.p_org); return { sharing: 7, started: 7, halfway: 5, all_stops: null, test_passed: null, certificate: 5, weeks: weeks(), named: [{ name: 'Ash', stops_done: 10, test_passed: true, certificate: true }] }; },
+  /* 0039: the organisation's partner codes, counts only (1 to 4 come back as null) */
+  partners2_code_counts: (uid, a) => { need(uid, a.p_org); return a.p_org !== 'org-hp' ? [] : [
+    { label: 'Happy Paws adopters', hint: 'K7QM', pass: 'learner', max_uses: 10, uses: null, expires_at: '2027-01-11T00:00:00Z', active: true },
+    { label: 'Happy Paws open day', hint: 'Z2DH', pass: 'household', max_uses: 50, uses: 12, expires_at: '2027-02-01T00:00:00Z', active: false },
+    { label: 'Happy Paws spare', hint: 'N8WB', pass: 'learner', max_uses: 5, uses: 0, expires_at: '2026-12-01T00:00:00Z', active: false }]; },
   partners2_export: (uid, a) => { need(uid, a.p_org); return [{ member: 'm_k7qmxrapz2dhn8wb', name: 'Ash', sharing_since: '2026-11-02', stops_done: 10, test_passed: true, certificate_issued: true, updated: '2026-12-01' },
     { member: 'm_a2b3c4d5e6f7g8h9', name: null, sharing_since: '2026-11-03', stops_done: 3, test_passed: false, certificate_issued: false, updated: '2026-12-02' }]; },
   partners2_create_codes: (uid, a) => {
@@ -329,6 +335,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(/fewer than 5/.test(await text(p, '#p2-weeks tbody tr:nth-child(11)')), 'cohort: small weekly numbers are suppressed too');
   check(await p.locator('#p2-named tbody tr').count() === 1 && /Ash/.test(await text(p, '#p2-named')), 'cohort: names only of people who chose to show theirs');
   check(/only people who joined through your invites and chose to share/i.test(await text(p, '#tab-cohort')), 'cohort: says whom the counts include');
+  check(await p.locator('#p2-pcodes').count() === 0 && !calls('partners2_code_counts').length, 'referrals off: no partner codes card, and their counts are not asked for');
   const csv = await download(p, '[data-act="p2csv"]');
   check(csv.split('\r\n')[0] === 'member,name,sharing_since,stops_done,test_passed,certificate_issued,updated', 'cohort CSV: the columns', csv.split('\r\n')[0]);
   check(/"m_k7qmxrapz2dhn8wb","Ash"/.test(csv) && /"m_a2b3c4d5e6f7g8h9",""/.test(csv) && !/@/.test(csv), 'cohort CSV: opaque member ids, a name only where agreed, no email address');
@@ -473,6 +480,37 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
     check(/licensed breeders only/.test(await text(p, '#tab-' + t)) && await p.locator('#tab-' + t + ' form').count() === 0, `breeder: ${t} waits for the licence check`);
   }
   await axe(p, 'portal licence notice');
+  await p.context().close();
+
+  /* With the referrals flag on too: the partner codes Trial Run issued, counts only (0039) */
+  DB.rpc.length = 0;
+  p = await mk({ uid: 'staff1', config: REFERRALS(ON(ACCOUNTS(CONFIG))) });
+  await p.goto(URL + 'partners/');
+  await p.waitForSelector('.ptabs');
+  await tab(p, 'cohort');
+  await p.waitForSelector('#p2-pcodes');
+  check(calls('partners2_code_counts').length === 1 && calls('partners2_code_counts')[0].args.p_org === 'org-hp', 'referrals on: the partner code counts are asked for this organisation only');
+  const pc = await text(p, '#p2-pcodes');
+  check(/Partner codes/.test(pc) && /never who used it or when/.test(pc) && /fewer than 5/.test(pc), 'partner codes: the card says it shows counts only, never who', pc);
+  const rows = await p.locator('#p2-pcodes-table tbody tr').evaluateAll((n) => n.map((r) => r.innerText.replace(/\s+/g, ' ')));
+  check(rows.length === 3, 'partner codes: one row per code', rows);
+  check(/Happy Paws adopters/.test(rows[0]) && /ending K7QM/.test(rows[0]) && /fewer than 5/.test(rows[0]) && /Learner pass/.test(rows[0]) && /10 Jan 2027/.test(rows[0]) && /Active/.test(rows[0]),
+    'partner codes: 1 to 4 uses show as "fewer than 5", with the last 4 characters, the pass, the last day', rows[0]);
+  check(/12/.test(rows[1]) && /Household pass/.test(rows[1]) && /Withdrawn/.test(rows[1]), 'partner codes: 12 uses are shown; a withdrawn code says so', rows[1]);
+  check(/\b0\b/.test(rows[2]) && /Expired/.test(rows[2]), 'partner codes: no uses shows 0; an expired code says so', rows[2]);
+  check(!/@|person1|ash/i.test(pc), 'partner codes: nothing about who used them');
+  await axe(p, 'portal Cohort with partner codes');
+  await p.setViewportSize({ width: 320, height: 720 });
+  check(!(await overflow(p)), '320 px: the partner codes card fits');
+  await p.context().close();
+  p = await mk({ uid: 'owner1', config: REFERRALS(ON(ACCOUNTS(CONFIG))), init: { fn: () => { localStorage.setItem('trialrun.partners.org', 'org-br'); }, arg: null } });
+  DB.p2['org-br'].licence = true;
+  await p.goto(URL + 'partners/');
+  await p.waitForSelector('.ptabs');
+  await tab(p, 'cohort');
+  await p.waitForSelector('#p2-pcodes');
+  check(/has not issued any partner codes/.test(await text(p, '#p2-pcodes')) && await p.locator('#p2-pcodes table').count() === 0, 'partner codes: an organisation with none is told so');
+  DB.p2['org-br'].licence = false;
   await p.context().close();
 
   /* ---------- 3. The admin console: logos and licences ---------- */

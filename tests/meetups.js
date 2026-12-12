@@ -32,6 +32,23 @@ const CLOUD = fs.readFileSync(path.join(ROOT, 'js', 'cloud.js'), 'utf8');
 const ON = (c) => c.replace('meetups: false', 'meetups: true');
 const ACCOUNTS = (c) => c.replace('supabaseUrl: ""', `supabaseUrl: "${SUPA}"`).replace('supabaseAnonKey: ""', 'supabaseAnonKey: "anon"');
 const GERMAN = (c) => c.replace(/locales:\s*\[[^\]]*\]/, 'locales: ["en", "de"]');
+const PUSH = (c) => c.replace('nativePush: false', 'nativePush: true');
+/* A stand-in for @capacitor/local-notifications on a phone that already allows notifications (another feature asked).
+   What it keeps (window.__ln()) survives a reload, as on a phone. notify: the notifications settings to start with. */
+const NATIVE = (o) => {
+  if (o && o.notify && !localStorage.getItem('trialrun.notify.v1')) localStorage.setItem('trialrun.notify.v1', JSON.stringify(o.notify));
+  const load = () => { try { return JSON.parse(localStorage.getItem('__ln')) || { perm: 'granted', pending: [] }; } catch (e) { return { perm: 'granted', pending: [] }; } };
+  const keep = (x) => localStorage.setItem('__ln', JSON.stringify(x));
+  window.__ln = load; window.__lnl = {};
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: { LocalNotifications: {
+    checkPermissions: async () => ({ display: load().perm }),
+    requestPermissions: async () => ({ display: load().perm }),
+    schedule: async (o) => { const x = load(), list = o.notifications.map((n) => ({ id: n.id, at: +new Date(n.schedule.at), title: n.title, body: n.body, extra: n.extra })); x.pending = x.pending.filter((q) => !list.some((n) => n.id === q.id)).concat(list); keep(x); return {}; },
+    getPending: async () => ({ notifications: load().pending.map((n) => ({ id: n.id })) }),
+    cancel: async (o) => { const x = load(), ids = o.notifications.map((n) => n.id); x.pending = x.pending.filter((n) => !ids.includes(n.id)); keep(x); },
+    addListener: (name, fn) => { (window.__lnl[name] = window.__lnl[name] || []).push(fn); return Promise.resolve({ remove: async () => {} }); }
+  } } };
+};
 const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'en', 'strings-meetups.json'), 'utf8'));
 const DE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'de', 'strings-meetups.json'), 'utf8'));
 /* A save that has finished the first run, with the first two Road stops done and an area. */
@@ -412,6 +429,57 @@ const ADMIN_STUB = `(function () {
   await p.waitForSelector('#mu-verify');
   check((await p.textContent('#mu-verify h4')).trim() === DE['meetups.verify.heading'], 'German: the organiser step');
   await axe(p, 'meet-ups in German');
+  await p.context().close();
+
+  /* ---------- 5b. Phone reminders the day before ---------- */
+  const pending = (p) => p.evaluate(() => window.__ln().pending);
+  const m3At = (p) => p.evaluate(() => { const d = new Date(Date.now() + 4 * 864e5); d.setHours(12, 0, 0, 0); return d.getTime() - 864e5; });
+  // nativePush off: as before, scheduled here straight away (where the phone already allows notifications)
+  p = await mk({ init: { fn: NATIVE }, opts: { noNotices: true } });
+  await ready(p);
+  await p.waitForFunction(() => window.__ln().pending.length > 0);
+  let rem = await pending(p);
+  check(rem.length === 1 && rem[0].id === 45000 && rem[0].at === await m3At(p) && rem[0].extra.meetup === 'm3' && !('cat' in rem[0].extra) && /Questions for a vet nurse/.test(rem[0].body),
+    'nativePush off: one reminder the day before the meet-up you are going to, scheduled by meet-ups itself as before', rem);
+  await p.context().close();
+  // nativePush on: through features/notify, in the "meetups" category
+  p = await mk({ config: PUSH(ON(CONFIG)), init: { fn: NATIVE, arg: { notify: { v: 1, launches: 2 } } }, opts: { noNotices: true } });
+  await ready(p);
+  await p.waitForFunction(() => window.__ln().pending.some((n) => n.id === 45000));
+  rem = await pending(p);
+  check(rem.length === 1 && rem[0].id === 45000 && rem[0].at === await m3At(p) && rem[0].extra.cat === 'meetups' && rem[0].extra.route === 'local' && rem[0].extra.meetup === 'm3',
+    'nativePush on: the same reminder goes through notifications, in the meet-ups category, opening Near you', rem);
+  check(await p.evaluate(() => TR.notifyPlanned().some((x) => x.id === 45000 && x.cat === 'meetups')), 'notifications plans it with every other reminder');
+  await p.evaluate(() => TR.go('me')); await p.waitForSelector('#nt-me');
+  check(/Meet-ups/.test(await p.locator('#nt-me').innerText()) && await p.locator('input[data-ntcat="meetups"]').isChecked(), 'Me: a Meet-ups category, on by default');
+  await p.selectOption('#nt-qf', '11'); await p.selectOption('#nt-qt', '13');
+  await p.waitForFunction((at) => window.__ln().pending.some((n) => n.id === 45000 && n.at !== at), await m3At(p));
+  rem = await pending(p);
+  const moved = await p.evaluate((x) => [new Date(x.at).getHours(), new Date(x.at).getMinutes(), new Date(x.at).toDateString() === new Date(x.was).toDateString()], { at: rem[0].at, was: await m3At(p) });
+  check(rem.length === 1 && JSON.stringify(moved) === '[13,0,true]', 'quiet hours 11:00 to 13:00: the 12:00 reminder moves to 13:00 the same day', moved);
+  await p.selectOption('#nt-qf', '22'); await p.selectOption('#nt-qt', '7');
+  await p.uncheck('input[data-ntcat="meetups"]');
+  await p.waitForFunction(() => !window.__ln().pending.length);
+  check(true, 'switching the category off cancels the reminder');
+  await p.check('input[data-ntcat="meetups"]');
+  await p.waitForFunction(() => window.__ln().pending.some((n) => n.id === 45000));
+  check(true, 'and switching it on brings it back');
+  await axe(p, 'Me notifications card with meet-ups');
+  const capped = await p.evaluate(() => {
+    const day = new Date(Date.now() + 2 * 864e5); day.setHours(9, 0, 0, 0);
+    const items = Array.from({ length: 6 }, (x, i) => ({ id: 46000 + i, at: day.getTime() + i * 60000, cat: 'lifecycle' })).concat([{ id: 45000, at: day.getTime() + 3600e3, cat: 'meetups' }]);
+    return TR.notifyPlan(items, { cap: 6 }, Date.now()).map((x) => x.id);
+  });
+  check(capped.length === 6 && capped.includes(45000), 'the daily cap counts meet-up reminders too (ranked above the countdown)', capped);
+  await p.evaluate(() => TR.go('learn'));
+  await p.evaluate(() => (window.__lnl.localNotificationActionPerformed || []).forEach((f) => f({ actionId: 'tap', notification: { id: 45000, extra: { route: 'local', cat: 'meetups', meetup: 'm3' } } })));
+  await p.waitForFunction(() => TR.S.view === 'local');
+  check(true, 'tapping the reminder opens Near you');
+  await p.context().close();
+  // nativePush on, meet-ups off: no Meet-ups category in Me
+  p = await mk({ config: PUSH(CONFIG), init: { fn: NATIVE }, opts: { noNotices: true } });
+  await p.goto(URL + '#me'); await p.waitForSelector('#nt-me');
+  check(!/Meet-ups/.test(await p.locator('#nt-me').innerText()) && await p.locator('input[data-ntcat="meetups"]').count() === 0, 'meet-ups off: no Meet-ups category in Me');
   await p.context().close();
 
   /* ---------- 6. The admin console ---------- */
