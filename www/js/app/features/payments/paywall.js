@@ -16,6 +16,7 @@ import { go, render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, ICON_LOCK, esc } from "../../core/ui.js";
 import { track } from "../../core/util.js";
+import { PAYWALL_POINT } from "../experiments/points.js";
 import { GEN_STEPS, jur } from "../places.js";
 import { STOPS } from "../road.js";
 import { PAY_ACCESS, gateNeedsPass, gateOfClick, gateOfView, lockedOnStop, stopOfGate } from "./access.js";
@@ -110,13 +111,16 @@ export function vPaywall() {
     : `<h1 class="h2">${g ? t("payments.needs_a_pass") : t("payments.passes")}</h1><p class="lede">${st ? t("payments.reached_stop", { n: st.id, title: esc(st.t) }) : t("payments.lede")}</p>`;
   const m = payMarket();
   const buy = have.pass ? "" : storeBuild() ? storeCards() : m ? webCards(m) : `<div class="alert"><p>${t("payments.not_on_sale", { place: esc(jur().name) })}</p></div>`;
+  /* Where "Always free" sits: an experiment point (features/experiments/points.js), order only, read only when shown. */
+  const freeFirst = !have.pass && PAYWALL_POINT.value() === "free_first";
   return `<button class="btn ghost" data-go="${esc(PW.from || "road")}" style="align-self:flex-start">${t("payments.back")}</button>
     ${head}${PW.cancelled ? `<div class="ok"><p>${t("payments.cancelled")}</p></div>` : ""}
+    ${freeFirst ? freeHtml() : ""}
     ${have.pass ? "" : `<div class="card"><h3>${t("payments.included_heading")}</h3><p>${t("payments.included")}</p></div>`}
     ${buy}
     <p class="small" id="pay-msg" role="status" aria-live="polite">${esc(PW.msg)}</p>
     <div class="card"><h3>${t("payments.already_bought")}</h3><p class="small">${storeBuild() ? t("payments.restore_store") : signedIn() ? t("payments.restore_web_signed_in") : cloudOn() ? t("payments.restore_web_sign_in") : t("payments.restore_web_device")}</p><button class="btn ghost" data-act="payrestore" ${PW.busy ? "disabled" : ""}>${t("payments.restore")}</button></div>
-    ${freeHtml()}${g === "cert" ? stepsHtml() : ""}`;
+    ${freeFirst ? "" : freeHtml()}${g === "cert" ? stepsHtml() : ""}`;
 }
 
 /* ---------- After Stripe sends people back (#paid) ---------- */

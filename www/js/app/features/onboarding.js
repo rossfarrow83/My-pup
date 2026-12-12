@@ -7,6 +7,7 @@ import { S, addXp, save } from "../core/state.js";
 import { $, RM, esc, focusView, fx, toast } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { cloudOn } from "./account.js";
+import { INTRO_POINT } from "./experiments/points.js";
 import { BREEDS } from "./match.js";
 import { dogBody } from "./puppy/drawing.js";
 import { LOOKS, Pname, pname, pupDog } from "./puppy/growth.js";
@@ -47,7 +48,8 @@ export function vIntro() {
         <button class="btn" data-act="obsave">${t("onboarding.save_your_puppy")}</button><button class="btn ghost" data-act="obdone">${t("onboarding.not_now")}</button></div>`
       : `<div class="coach" id="ob-coach" role="status" aria-live="polite" ${O.cue ? "" : "hidden"}>${O.cue ? coachText() : ""}</div>${skip}`}</div>`;
   }
-  return `<div class="intro-wrap"><p class="small">${t("onboarding.step_1_of_3")}</p><h1>${t("onboarding.name_your_puppy")}</h1><p class="lede">${t("onboarding.you_will_look_after_it")}</p>
+  const xv = INTRO_POINT.value();   /* "" (the control) unless an experiment says otherwise: features/experiments/points.js */
+  return `<div class="intro-wrap"><p class="small">${t("onboarding.step_1_of_3")}</p><h1>${xv ? t("experiments." + xv + "_title") : t("onboarding.name_your_puppy")}</h1><p class="lede">${xv ? t("experiments." + xv + "_lede") : t("onboarding.you_will_look_after_it")}</p>
     <div class="stack" style="gap:6px"><label for="ob-name">${t("onboarding.puppys_name")}</label><input type="text" id="ob-name" value="${esc(S.pup.name || O.sug)}" maxlength="20" autocomplete="off" autocapitalize="words"></div>
     <button class="btn" data-act="obname">${t("onboarding.next")}</button><button class="btn ghost" data-act="obnameskip">${t("onboarding.no_name_for_now")}</button>${skip}</div>`;
 }
