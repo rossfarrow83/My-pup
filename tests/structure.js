@@ -24,7 +24,7 @@ const server = http.createServer((req, res) => {
 const PORT = 5191, URL = `http://localhost:${PORT}/`;
 /* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js). */
 const LATER = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*import\("\.\/([^"]+)"\)\);$/gm)].map((m) => 'js/app/' + m[1]);
-const LATER_DEPS = ['js/app/features/review-plan.js'];   // imported only by a flag-gated module
+const LATER_DEPS = ['js/app/features/review-plan.js', 'js/app/features/cats/share.js'];   // imported only by flag-gated modules
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {
