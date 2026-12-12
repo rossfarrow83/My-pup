@@ -15,6 +15,7 @@ const STUB = `(function () {
   var u = null, subs = [], log = window.__cloudLog = [];
   var ok = function (x) { return Promise.resolve(Object.assign({ ok: true }, x || {})); };
   var set = function (v) { u = v; subs.forEach(function (f) { f(u, v ? "SIGNED_IN" : "SIGNED_OUT"); }); };
+  window.__cloudFire = set;   /* a sign-in or sign-out arriving from elsewhere (another tab, a link, a token refresh) */
   var house = null;
   window.TRCloud = {
     enabled: true,
@@ -98,6 +99,7 @@ const STUB = `(function () {
   });
   const ready = await p.evaluate(() => allPassed() && S.trial.status === 'done');
   if (ready) {
+    check(await p.evaluate(() => !window.TRQR && !document.querySelector('script[src*="qr"]')), 'the QR code scripts are not fetched until a check code is drawn');
     await p.click('button[data-act="acert"]');
     await p.waitForSelector('.certqr svg');
     check((await p.evaluate(() => window.__cloudLog)).includes('cert:Sam'), 'certificate uses the first name only');
@@ -110,6 +112,57 @@ const STUB = `(function () {
   check(await p.evaluate(() => S.certOnline === null) && /Account deleted/.test(await p.textContent('#acct-msg')), 'deleting the account signs out and forgets the certificate code');
   const wide = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!wide, 'nothing runs off the side of the screen');
+  await p.context().close();
+
+  // 3. Keyboard focus when a sign-in redraws Me (docs/ARCHITECTURE.md, "Keeping focus"; WCAG 2.4.3). The account
+  // listener redraws Me whenever the session changes; focus stays on the same control, or goes to the screen's
+  // heading if that control is gone or focus was on the heading, and is left alone when it was elsewhere.
+  p = await mk(true);
+  await p.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 }, nation: 'sco', road: { seeded: true } })); } });
+  await p.goto(URL);
+  const fire = (on) => p.evaluate((v) => window.__cloudFire(v ? { id: 'u1' } : null), on);
+  const focused = () => p.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, id: a.id, inView: !!a.closest('#view'), h1: a.matches('#view h1'), text: (a.textContent || '').trim().slice(0, 40), value: a.value, caret: a.selectionStart }; });
+  // Open Me from the tab bar with the keyboard: focus goes to its heading
+  await p.focus('#tabs [data-go="me"]'); await p.keyboard.press('Enter');
+  await p.waitForSelector('#acct-email');
+  let f = await focused();
+  check(f.h1, 'keyboard: opening Me from the tab bar puts focus on its heading');
+  await fire(true);
+  await p.waitForSelector('[data-act="aout"], [data-act="ahouse"]');
+  f = await focused();
+  check(f.h1, 'sign-in redraw: focus on the heading stays on the heading, not the page body', f);
+  // A text field keeps focus and the caret
+  await p.focus('#me-pup'); await p.keyboard.press('End'); await p.keyboard.type('o'); await p.keyboard.press('ArrowLeft');
+  await fire(false);
+  await p.waitForSelector('#acct-email');
+  f = await focused();
+  check(f.id === 'me-pup' && f.value === 'Biscuito' && f.caret === 7, 'sign-out redraw: the puppy name field keeps focus and the caret', f);
+  // A link with no id or data key of its own keeps focus too, and Tab goes on from it
+  const link = await p.evaluate(() => {
+    const keyed = (e) => e.id || [...e.attributes].some((x) => /^data-/.test(x.name));
+    const all = [...document.querySelectorAll('#view a[href], #view button')].filter((e) => !keyed(e) && e.getClientRects().length);
+    const a = all[all.length - 1]; if (!a) return null; a.focus(); return { text: a.textContent.trim().slice(0, 40), i: all.indexOf(a) };
+  });
+  check(!!link, 'Me has a control with no id or data key to test with');
+  if (link) {
+    const nextBefore = await p.evaluate(() => { const r = document.activeElement; const all = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter((e) => !e.disabled && e.getClientRects().length); return (all[all.indexOf(r) + 1] || {}).textContent || ''; });
+    await fire(true);
+    await p.waitForSelector('[data-act="aout"], [data-act="ahouse"]');
+    f = await focused();
+    check(f.inView && f.text === link.text, 'sign-in redraw: a control with no id or data key keeps focus', { f, link });
+    await p.keyboard.press('Tab');
+    const after = await p.evaluate(() => (document.activeElement.textContent || '').trim());
+    check(after === nextBefore.trim(), 'keyboard: Tab after the redraw goes on to the next control, not back to the top of the page', { after, nextBefore });
+  }
+  // Focus elsewhere is not moved: a control outside the redrawn screen, and no focus at all
+  await p.evaluate(() => { const b = document.createElement('button'); b.id = 'outside'; b.textContent = 'Outside'; document.body.appendChild(b); b.focus(); });
+  await fire(false);
+  await p.waitForSelector('#acct-email');
+  check((await focused()).id === 'outside', 'sign-out redraw: focus outside the screen (a dialog, say) stays where it is');
+  await p.evaluate(() => { document.activeElement.blur(); document.getElementById('outside').remove(); });
+  await fire(true);
+  await p.waitForSelector('[data-act="aout"], [data-act="ahouse"]');
+  check((await focused()).tag === 'BODY', 'sign-in redraw: with nothing focused, focus is not pulled to the screen');
   console.log('errors', JSON.stringify(errs));
   await b.close(); server.close();
   process.exit(errs.length ? 1 : 0);

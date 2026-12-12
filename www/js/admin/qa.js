@@ -13,7 +13,7 @@
      Nothing here looks anything up on a register: the admin checks by hand and writes down what they checked.
 
    createQA(deps) returns { tabs, views, load, reset, actions, forms, onChange, clear }, wired in js/admin/console.js. */
-import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, when } from "./util.js";
+import { PRIORITY_REASONS, SLA_HOURS, day, esc, html, sla, when } from "./util.js";
 
 const chip = (text, kind, extra) => `<span class="chip ${kind || ""}" ${extra || ""}>${esc(text)}</span>`;
 const NOT_RUN = "The Q&A functions are not in the database yet. Run supabase/migrations/0036_expert_qa.sql on the project.";
@@ -170,7 +170,7 @@ export function createQA({ api, render, flash, msg, ask, role }) {
   };
   const sanction = (kind) => async (b) => {
     const q = find(b.dataset.id); if (!q || !q.asker || !q.asker.id) return;
-    const susp = kind === "suspension", name = esc(q.asker.first_name || "the asker");
+    const susp = kind === "suspension", name = q.asker.first_name || "the asker";
     const r0 = await ask({ title: susp ? "Suspend the asker" : "Warn the asker",
       intro: susp ? `${name} cannot ask, vote or use meet-ups for the days you choose (the same community suspension as Reports).` : `Recorded against ${name}. Write to them from Reports or People if they need to know now.`,
       okLabel: susp ? "Suspend" : "Warn", danger: susp, fields: susp ? [{ id: "days", label: "Days", type: "number", value: 30, min: 1, max: 365 }] : [] });
@@ -181,14 +181,14 @@ export function createQA({ api, render, flash, msg, ask, role }) {
   const nul = (v) => { const s = String(v == null ? "" : v).trim(); return s ? s : null; };
   const actions = {
     "qa-reload": () => loadView(),
-    "qa-approve": decide("approve", "Approve this question", (q) => `<b>${esc(q.title)}</b> goes on the board, without the asker's name, and experts can answer it.`, "Approve", "Approved. It is on the board."),
-    "qa-reject": decide("reject", "Reject this question", (q) => `<b>${esc(q.title)}</b> is not published. The asker sees the category you choose in My questions, never your reason.`, "Reject", "Rejected.", true,
+    "qa-approve": decide("approve", "Approve this question", (q) => html`<b>${q.title}</b> goes on the board, without the asker's name, and experts can answer it.`, "Approve", "Approved. It is on the board."),
+    "qa-reject": decide("reject", "Reject this question", (q) => html`<b>${q.title}</b> is not published. The asker sees the category you choose in My questions, never your reason.`, "Reject", "Rejected.", true,
       [{ id: "category", label: "What the asker is told", type: "select", value: "unsuitable", options: CATEGORIES }]),
-    "qa-hide": decide((b) => (b.dataset.hidden === "true" ? "hide" : "unhide"), "Hide or show again", (q) => (q.hidden ? `<b>${esc(q.title)}</b> goes back on the board.` : `<b>${esc(q.title)}</b> and its answers leave the board. The asker sees it was taken off.`), "Save", "Saved."),
+    "qa-hide": decide((b) => (b.dataset.hidden === "true" ? "hide" : "unhide"), "Hide or show again", (q) => (q.hidden ? html`<b>${q.title}</b> goes back on the board.` : html`<b>${q.title}</b> and its answers leave the board. The asker sees it was taken off.`), "Save", "Saved."),
     "qa-answer-hide": async (b) => {
       const x = findAnswer(b.dataset.id); if (!x) return;
       const hide = b.dataset.hidden === "true";
-      const r0 = await ask({ title: hide ? "Hide this answer" : "Show this answer again", intro: hide ? `The answer by <b>${esc((x.a.expert || {}).name || "")}</b> leaves the board. The expert still sees their own answer count.` : "The answer goes back on the board.", okLabel: hide ? "Hide answer" : "Show again" });
+      const r0 = await ask({ title: hide ? "Hide this answer" : "Show this answer again", intro: hide ? html`The answer by <b>${(x.a.expert || {}).name || ""}</b> leaves the board. The expert still sees their own answer count.` : "The answer goes back on the board.", okLabel: hide ? "Hide answer" : "Show again" });
       if (!r0) return;
       await after(await api.rpc("admin_qa_answer_hide", { p_answer: x.a.id, p_hidden: hide, p_reason: r0.reason }), hide ? "Answer hidden." : "Answer shown again.");
     },
@@ -216,7 +216,7 @@ export function createQA({ api, render, flash, msg, ask, role }) {
     },
     "qa-recheck": async (b) => {
       const e = findExpert(b.dataset.id); if (!e) return;
-      const r0 = await ask({ title: "Record a re-check", okLabel: "Save re-check", intro: `Check <b>${esc(e.name)}</b>'s registration or membership again by hand, then write down what you checked.`,
+      const r0 = await ask({ title: "Record a re-check", okLabel: "Save re-check", intro: html`Check <b>${e.name}</b>'s registration or membership again by hand, then write down what you checked.`,
         fields: [{ id: "evidence", label: "What you checked", type: "textarea" }, { id: "verified", label: "Verified on", type: "date", value: today() },
           { id: "recheck", label: "Re-check by (optional)", type: "date", hint: "Empty: the default (12 months). At most 24 months." }] });
       if (!r0) return;
@@ -235,7 +235,7 @@ export function createQA({ api, render, flash, msg, ask, role }) {
         active: ["Reinstate this expert", "Their answers go back on the board. Check their registration is still current first.", "Reinstate"],
         revoked: ["Revoke this expert", "Permanent: their answers leave the board for good. To bring them back, add them again with new evidence.", "Revoke"] }[st];
       if (!words) return;
-      const r0 = await ask({ title: words[0], intro: `<b>${esc(e.name)}</b>: ${words[1]}`, okLabel: words[2], danger: st !== "active", confirmWord: st === "revoked" ? "REVOKE" : undefined });
+      const r0 = await ask({ title: words[0], intro: html`<b>${e.name}</b>: ${words[1]}`, okLabel: words[2], danger: st !== "active", confirmWord: st === "revoked" ? "REVOKE" : undefined });
       if (!r0) return;
       await after(await api.rpc("admin_qa_expert_status", { p_user: e.id, p_status: st, p_reason: r0.reason, p_confirm: r0.confirm || null }), "Saved.");
     }

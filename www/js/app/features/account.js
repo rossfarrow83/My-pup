@@ -25,11 +25,21 @@ export function acctCard() {
     ${acct.invite ? `<label for="acct-invite">${t("account.send_this_link_to_them")}</label><input type="text" readonly id="acct-invite" value="${esc(acct.invite)}">` : ""}
     ${TRCloud.exportMyData ? `<button class="btn ghost" data-act="aexport">${t("privacy.download_my_data")}</button>` : ""}<button class="btn ghost" data-act="aout">${t("account.sign_out_on_this_device")}</button><button class="btn ghost" data-act="adelete">${t("account.delete_my_account")}</button>${acctMsg()}</div>`;
 }
+/* The QR code scripts (vendor/qrcode-generator.js and js/qr.js, about 59 KB) draw only a certificate's check code,
+   which needs accounts: fetched when that card is first drawn (and at start-up when a code is already saved), not
+   with every page. They then run as before, in order, setting window.TRQR. */
+let qrLoad = null;
+export function loadQr() {
+  if (window.TRQR) return Promise.resolve(true);
+  const add = (src) => new Promise((ok, no) => { const n = document.createElement("script"); n.src = src; n.onload = ok; n.onerror = no; document.head.appendChild(n); });
+  return qrLoad || (qrLoad = add("vendor/qrcode-generator.js").then(() => add("js/qr.js")).then(() => !!window.TRQR, () => { qrLoad = null; return false; }));
+}
 export function certOnline(ready) {
   if (!ready || !cloudOn()) return "";
   const m = markCert(ready); if (m != null) return m;   /* serverMarking: the theory pass must be confirmed online first */
   const c = S.certOnline;
   if (c && c.link) { let qr = ""; try { qr = window.TRQR ? TRQR.svg(c.link, 160) : ""; } catch (e) { qr = ""; }
+    if (!window.TRQR) loadQr().then((ok) => { const box = document.querySelector(".certqr"); if (ok && box && !box.querySelector("svg") && S.certOnline === c) try { box.insertAdjacentHTML("afterbegin", TRQR.svg(c.link, 160)); } catch (e) { /* no code */ } });
     return `<div class="card certqr">${qr}<div><h3>${t("account.check_code", { code: esc(c.code) })}</h3><p class="small">${t("account.breeder_can_check", { page: `<a href="${esc(c.link)}">${t("account.the_certificate_check_page")}</a>` })}</p></div></div>`; }
   if (!TRCloud.user()) return `<p class="small">${t("account.sign_in_on_the_home")}</p>`;
   return `<button class="btn ghost" data-act="acert">${t("account.get_a_code_breeders_can")}</button>${acctMsg()}`;
@@ -51,6 +61,7 @@ export async function afterSignIn() {
 export function cloudStart() {
   if (cloudStarted || !cloudOn()) return; cloudStarted = true;
   TRCloud.onChange((u, ev) => { if (!u) acct.house = null; Object.assign(comm, { profile: undefined, list: null, listArea: "", report: null, create: false }); if (["road", "me", "pass", "local"].includes(S.view)) render(); });
+  if (S.certOnline && S.certOnline.link) loadQr();
   TRCloud.init().then(async (r) => {
     if (r.linkError) acct.msg = r.linkError.message;
     if (r.ok && r.user) await afterSignIn();

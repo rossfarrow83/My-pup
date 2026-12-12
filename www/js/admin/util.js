@@ -8,6 +8,20 @@ export const PRIORITY_REASONS = ["unsafe", "under_18", "home_address"];
 
 export const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* Markup built on purpose. html`<b>${name}</b> loses access` escapes every value put in (a value that is itself
+   html`...` goes in as it is; an array is joined), and marks the result as safe to insert. The console's dialog
+   (ask(): intro and confirmLabel) inserts only such values as HTML: a plain string is shown as text. */
+class SafeHtml { constructor(s) { this.html = s; } toString() { return this.html; } }
+const part = (v) => (v instanceof SafeHtml ? v.html : Array.isArray(v) ? v.map(part).join("") : esc(v));
+export function html(strings, ...vals) {
+  let out = strings[0];
+  for (let i = 0; i < vals.length; i++) out += part(vals[i]) + strings[i + 1];
+  return new SafeHtml(out);
+}
+export const isHtml = (v) => v instanceof SafeHtml;
+/* A dialog's text or html`...` value, ready to insert. */
+export const textOrHtml = (v) => (v == null ? "" : part(v));
+
 /* One CSV cell. A value starting with = + - @ tab or carriage return could run as a formula in Excel or Sheets, so it
    gets a leading apostrophe; every cell is quoted. */
 export function csvCell(v) {

@@ -33,6 +33,8 @@ const RUNS = +process.env.PERF_RUNS || 3;
    (three loads each: Road interactive 6379, 6320, 6315 ms before; 4722, 4701, 4689 ms after)
      + scripts deferred,     fcp 1.6 s, Road interactive  4.7 s,  699 KB (264 KB gzipped) in  82 files (js/app/hints.js
        lazy-files hints        and core/lazy-files.js); everything in by 6.6 s
+     + headroom              fcp 1.6 s, Road interactive  4.7 s,  646 KB (253 KB gzipped) in  80 files (from 706 KB in 82:
+                               core/lazy-files.js compact, the QR code scripts fetched only for a certificate's check code)
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 370 KB on the wire
    (HTML; 23 stylesheets, 6 classic scripts and a font, 100 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
@@ -135,7 +137,7 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     check(all.every((r) => !r.pageErrs.length), 'everything on: no page errors', all.map((r) => r.pageErrs));
     check(all.every((r) => r.simOk), 'everything on: the simulation then loads behind the Road', all.map((r) => r.simOk));
     /* The modules main.js marks { after: true } (core/lazy-files.js) load after the first screen, never before it. */
-    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'core', 'lazy-files.js'), 'utf8').matchAll(/^  "\.\/([^"]+)": \{[^\n]*"after": true/gm)].map((x) => 'js/app/' + x[1]);
+    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'core', 'lazy-files.js'), 'utf8').matchAll(/"\.\/([^"]+)": ?\{[^}]*"after": ?true/g)].map((x) => 'js/app/' + x[1]);
     check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (core/lazy-files.js)`);
     const early = all[0].files.filter((f) => AFTER.includes(f));
     check(!early.length, 'everything on: none of them is fetched before the Road is interactive', early);

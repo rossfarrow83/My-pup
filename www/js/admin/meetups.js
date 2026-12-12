@@ -10,7 +10,7 @@
      hide or show again, and warn or suspend the organiser (0005's admin_sanction_user, as in Reports).
 
    createMeetups(deps) returns { tabs, views, load, reset, actions, forms, onChange, clear }, wired in js/admin/console.js. */
-import { PRIORITY_REASONS, SLA_HOURS, esc, sla, when } from "./util.js";
+import { PRIORITY_REASONS, SLA_HOURS, esc, html, sla, when } from "./util.js";
 
 const chip = (text, kind, extra) => `<span class="chip ${kind || ""}" ${extra || ""}>${esc(text)}</span>`;
 const NOT_RUN = "The meet-up moderation functions are not in the database yet. Run supabase/migrations/0030_meetups2.sql on the project.";
@@ -95,7 +95,7 @@ export function createMeetups({ api, render, flash, msg, ask }) {
   };
   const sanction = (kind) => async (b) => {
     const m = find(b.dataset.id); if (!m || !m.organiser) return;
-    const susp = kind === "suspension", name = esc(m.organiser.first_name || "the organiser");
+    const susp = kind === "suspension", name = m.organiser.first_name || "the organiser";
     const r0 = await ask({ title: susp ? "Suspend the organiser" : "Warn the organiser",
       intro: susp ? `${name} cannot use meet-ups for the days you choose. Their upcoming meet-ups are cancelled (everyone going is told in the app), and they leave the ones they joined.`
         : `Recorded against ${name} (they see it in their downloaded data). Write to them from Reports or People if they need to know now.`,
@@ -106,10 +106,10 @@ export function createMeetups({ api, render, flash, msg, ask }) {
   };
   const actions = {
     "mu-reload": () => loadQueue(),
-    "mu-approve": decide("approve", "Approve this meet-up", (m) => `<b>${esc(m.title)}</b> becomes visible to people in ${esc(m.area)}, and the organiser's next meet-ups go up without waiting.`, "Approve", "Approved. It is listed now."),
-    "mu-reject": decide("reject", "Reject this meet-up", (m) => `<b>${esc(m.title)}</b> is cancelled and the organiser is told in the app that a moderator could not list it. Say why for the audit log.`, "Reject", "Rejected.", true),
-    "mu-cancel": decide("cancel", "Cancel this meet-up", (m) => `Everyone going to <b>${esc(m.title)}</b> (${esc(m.going)}), and anyone waiting, is told in the app that a moderator cancelled it.`, "Cancel meet-up", "Cancelled. Everyone going has been told in the app.", true),
-    "mu-hide": decide((b) => (b.dataset.hidden === "true" ? "hide" : "unhide"), "Hide or show again", (m) => (m.hidden ? `<b>${esc(m.title)}</b> shows in lists again.` : `<b>${esc(m.title)}</b> disappears from every list but the organiser's; nobody new can join, and the people going are told it was taken down.`), "Save", "Saved."),
+    "mu-approve": decide("approve", "Approve this meet-up", (m) => html`<b>${m.title}</b> becomes visible to people in ${m.area}, and the organiser's next meet-ups go up without waiting.`, "Approve", "Approved. It is listed now."),
+    "mu-reject": decide("reject", "Reject this meet-up", (m) => html`<b>${m.title}</b> is cancelled and the organiser is told in the app that a moderator could not list it. Say why for the audit log.`, "Reject", "Rejected.", true),
+    "mu-cancel": decide("cancel", "Cancel this meet-up", (m) => html`Everyone going to <b>${m.title}</b> (${m.going}), and anyone waiting, is told in the app that a moderator cancelled it.`, "Cancel meet-up", "Cancelled. Everyone going has been told in the app.", true),
+    "mu-hide": decide((b) => (b.dataset.hidden === "true" ? "hide" : "unhide"), "Hide or show again", (m) => (m.hidden ? html`<b>${m.title}</b> shows in lists again.` : html`<b>${m.title}</b> disappears from every list but the organiser's; nobody new can join, and the people going are told it was taken down.`), "Save", "Saved."),
     "mu-warn": sanction("warning"),
     "mu-suspend": sanction("suspension")
   };

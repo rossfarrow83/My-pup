@@ -14,7 +14,7 @@
 
    Every change needs a reason, which goes in the audit log. createCouncil(deps) returns
    { M, view, load, reset, actions, forms, onChange, clear }. */
-import { esc, when } from "./util.js";
+import { esc, html, when } from "./util.js";
 
 const NOT_RUN = "The council and examiner functions are not in the database yet. Run supabase/migrations/0035_council.sql on the project.";
 const KINDS = { council: "Council or public body", examiner: "Examiner organisation" };
@@ -98,9 +98,9 @@ export function createCouncil({ api, render, flash, msg, ask }) {
   const decide = (decision) => async (b) => {
     const o = orgById(b.dataset.id); if (!o) return;
     const texts = {
-      verified: ["Verify this organisation", `Opens the ${o.type === "examiner" ? "examiner" : "council"} tools to <b>${esc(o.name)}</b>. Verify only after checking it is who it says it is (for a council, a contact on its official website; for an examiner, the authority that recognises it).`, "Verify"],
-      rejected: ["Reject this organisation", `<b>${esc(o.name)}</b> sees your note in its portal, and its tools stay closed.`, "Reject"],
-      pending: ["Back to pending", `Closes the tools to <b>${esc(o.name)}</b> until it is verified again.`, "Back to pending"]
+      verified: ["Verify this organisation", html`Opens the ${o.type === "examiner" ? "examiner" : "council"} tools to <b>${o.name}</b>. Verify only after checking it is who it says it is (for a council, a contact on its official website; for an examiner, the authority that recognises it).`, "Verify"],
+      rejected: ["Reject this organisation", html`<b>${o.name}</b> sees your note in its portal, and its tools stay closed.`, "Reject"],
+      pending: ["Back to pending", html`Closes the tools to <b>${o.name}</b> until it is verified again.`, "Back to pending"]
     }[decision];
     const r0 = await ask({ title: texts[0], intro: texts[1], okLabel: texts[2], danger: decision !== "verified",
       fields: decision === "rejected" ? [{ id: "note", label: "Note for the organisation", hint: "Why it was not verified. The organisation sees this.", type: "textarea" }] : [] });
@@ -126,7 +126,7 @@ export function createCouncil({ api, render, flash, msg, ask }) {
     },
     "cx-owner": async (b) => {
       const o = orgById(b.dataset.id); if (!o) return;
-      const r0 = await ask({ title: "New owner link", intro: `A one-time link that makes its holder an owner of <b>${esc(o.name)}</b>. Send it only to someone the organisation named, through a contact you have checked.`, okLabel: "Make the link" });
+      const r0 = await ask({ title: "New owner link", intro: html`A one-time link that makes its holder an owner of <b>${o.name}</b>. Send it only to someone the organisation named, through a contact you have checked.`, okLabel: "Make the link" });
       if (!r0) return;
       const r = await api.rpc("admin_council_owner_link", { p_org: o.org_id, p_reason: r0.reason });
       if (!r.ok) return flash(errText(r), "bad");
@@ -138,13 +138,13 @@ export function createCouncil({ api, render, flash, msg, ask }) {
     "cx-pending": decide("pending"),
     "cx-list": async (b) => {
       const place = b.dataset.place, sel = document.getElementById("cx-add-" + place), o = sel && orgById(sel.value); if (!o) return;
-      const r0 = await ask({ title: "Add to the examiner list", intro: `Learners who pass in ${esc(PLACE_NAMES[place] || place)} can then choose <b>${esc(o.name)}</b> and send it the details they pick. Add it only if you have checked it is recognised for the official test there.`, okLabel: "Add" });
+      const r0 = await ask({ title: "Add to the examiner list", intro: html`Learners who pass in ${PLACE_NAMES[place] || place} can then choose <b>${o.name}</b> and send it the details they pick. Add it only if you have checked it is recognised for the official test there.`, okLabel: "Add" });
       if (!r0) return;
       await after(await api.rpc("admin_examiner_listing", { p_org: o.org_id, p_place: place, p_listed: true, p_reason: r0.reason }), "Added to the list.");
     },
     "cx-unlist": async (b) => {
       const o = orgById(b.dataset.id), place = b.dataset.place; if (!o) return;
-      const r0 = await ask({ title: "Remove from the examiner list", intro: `Learners can no longer choose <b>${esc(o.name)}</b> in ${esc(PLACE_NAMES[place] || place)}. Hand-offs already sent stay until they expire or the person withdraws.`, okLabel: "Remove", danger: true });
+      const r0 = await ask({ title: "Remove from the examiner list", intro: html`Learners can no longer choose <b>${o.name}</b> in ${PLACE_NAMES[place] || place}. Hand-offs already sent stay until they expire or the person withdraws.`, okLabel: "Remove", danger: true });
       if (!r0) return;
       await after(await api.rpc("admin_examiner_listing", { p_org: o.org_id, p_place: place, p_listed: false, p_reason: r0.reason }), "Removed from the list.");
     }

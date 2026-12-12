@@ -16,6 +16,6 @@ const catPage = (() => { try { const d = JSON.parse(localStorage.getItem("trialr
 for (const [path, x] of Object.entries(LATER_FILES)) {
   if (!x.flag || x.after || flag(x.flag) !== true || (x.dog && catPage)) continue;
   preloadModule(path);
-  x.deps.forEach(preloadModule);
-  prefetchContent(contentFiles(x.content));
+  (x.deps || []).forEach(preloadModule);
+  prefetchContent(contentFiles(x.content || []));
 }

@@ -24,7 +24,7 @@
 
    Pure helpers (CSV parsing, guessing columns and tiers, the rows to import, the codes CSV) are exported for
    tests/backers.js. */
-import { day, esc, toCsv } from "./util.js";
+import { day, esc, html, toCsv } from "./util.js";
 
 /* ---------- CSV ---------- */
 /* RFC 4180: quoted fields with "" for a quote, commas and new lines inside quotes; a byte order mark is ignored. A file
@@ -296,8 +296,8 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
       if (!batch) return flash("Give the batch a label.", "bad");
       const codesNow = BK.mode === "codes";
       const a = await ask({ title: codesNow ? "Make backer codes" : "Import backers", okLabel: codesNow ? "Make codes" : "Import",
-        intro: codesNow ? `This makes <b>${plan.rows.length}</b> single-use code(s) in batch <b>${esc(batch)}</b>. You can download them once, straight after.`
-          : `This imports <b>${plan.rows.length}</b> backer(s) in batch <b>${esc(batch)}</b> with no codes yet. Download or email their codes from the Campaign tab.`,
+        intro: codesNow ? html`This makes <b>${plan.rows.length}</b> single-use code(s) in batch <b>${batch}</b>. You can download them once, straight after.`
+          : html`This imports <b>${plan.rows.length}</b> backer(s) in batch <b>${batch}</b> with no codes yet. Download or email their codes from the Campaign tab.`,
         reasonHint: "Required, e.g. Kickstarter campaign ended, rewards sent." });
       if (!a) return;
       BK.busy = true; BK.batch = batch; render();
@@ -356,7 +356,7 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
       if (!o.ok) return fail(o);
       const rescues = (o.orgs || []).filter((g) => g.type === "rescue");
       if (!rescues.length) return flash("No rescue has a partner account yet. Ask the rescue to sign up in the partner portal, verify it in Partners, then come back.", "bad");
-      const a = await ask({ title: "Give the sponsored licence", okLabel: "Give the licence", intro: `Backer ${esc(x.ref)} chose: <b>${esc(x.rescue_name || "no rescue named")}</b>. A year of the rescue plan, added after any plan the rescue already has.`,
+      const a = await ask({ title: "Give the sponsored licence", okLabel: "Give the licence", intro: html`Backer ${x.ref} chose: <b>${x.rescue_name || "no rescue named"}</b>. A year of the rescue plan, added after any plan the rescue already has.`,
         fields: [{ id: "org", label: "Rescue", type: "select", options: rescues.map((g) => [g.id, g.name + (g.area ? ", " + g.area : "") + " (" + g.verification + ")"]) }] });
       if (!a) return;
       const r = await api.rpc("admin_backer_sponsor_licence", { p_backer: b.dataset.id, p_org: a.values.org, p_reason: a.reason });
@@ -397,7 +397,7 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
     "bk-newpoll": async (f) => {
       const q = ((f.querySelector("#bk-pq") || {}).value || "").trim(), opts = ((f.querySelector("#bk-po") || {}).value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       if (q.length < 3 || opts.length < 2 || opts.length > 10) return flash("Give a question and 2 to 10 options, one per line.", "bad");
-      const a = await ask({ title: "Create a poll", okLabel: "Create", intro: `${esc(q)}: ${opts.map(esc).join(", ")}. It starts as a draft; open it when you are ready.` });
+      const a = await ask({ title: "Create a poll", okLabel: "Create", intro: `${q}: ${opts.join(", ")}. It starts as a draft; open it when you are ready.` });
       if (!a) return;
       const r = await api.rpc("admin_backer_poll_create", { p_question: q, p_options: opts, p_reason: a.reason });
       if (!r.ok) return fail(r);

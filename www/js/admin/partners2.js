@@ -11,7 +11,7 @@
 
    Every decision needs a reason, which goes in the audit log. createPartners2(deps) returns
    { tabs, views, load, reset, actions, forms, onChange, clear }, wired in js/admin/console.js. */
-import { esc, when } from "./util.js";
+import { esc, html, when } from "./util.js";
 
 const NOT_RUN = "The partner tools functions are not in the database yet. Run supabase/migrations/0034_partners2.sql on the project.";
 const TYPES = { rescue: "Rescue or rehoming centre", breeder: "Breeder", club: "Breed club", council: "Council" };
@@ -70,27 +70,27 @@ export function createPartners2({ api, render, flash, msg, ask }) {
     "p2-reload": () => loadAll(),
     "p2-approve": async (b) => {
       const l = find("logos", "id", b.dataset.id); if (!l) return;
-      const r0 = await ask({ title: "Approve this logo", intro: `It replaces any logo <b>${esc(l.org)}</b> had, and shows next to their name on the certificates of people who chose to show them.`, okLabel: "Approve" });
+      const r0 = await ask({ title: "Approve this logo", intro: html`It replaces any logo <b>${l.org}</b> had, and shows next to their name on the certificates of people who chose to show them.`, okLabel: "Approve" });
       if (!r0) return;
       await after(await api.rpc("admin_partners2_logo", { p_logo: l.id, p_decision: "approve", p_reason: r0.reason, p_note: null }), "Approved. It is in use now.");
     },
     "p2-reject": async (b) => {
       const l = find("logos", "id", b.dataset.id); if (!l) return;
-      const r0 = await ask({ title: "Reject this logo", intro: `<b>${esc(l.org)}</b> sees your note in their portal. Their name still shows without a logo.`, okLabel: "Reject", danger: true,
+      const r0 = await ask({ title: "Reject this logo", intro: html`<b>${l.org}</b> sees your note in their portal. Their name still shows without a logo.`, okLabel: "Reject", danger: true,
         fields: [{ id: "note", label: "Note for the organisation", hint: "For example: please upload your logo on a plain background.", type: "textarea" }] });
       if (!r0) return;
       await after(await api.rpc("admin_partners2_logo", { p_logo: l.id, p_decision: "reject", p_reason: r0.reason, p_note: r0.values.note }), "Rejected. The organisation can see your note.");
     },
     "p2-licence": async (b) => {
       const o = find("breeders", "org_id", b.dataset.id); if (!o) return;
-      const r0 = await ask({ title: "Record a licence check", intro: `Opens the partner tools to <b>${esc(o.org)}</b>. Only record this after you have found their licence on the council's public register.`, okLabel: "Record the check",
+      const r0 = await ask({ title: "Record a licence check", intro: html`Opens the partner tools to <b>${o.org}</b>. Only record this after you have found their licence on the council's public register.`, okLabel: "Record the check",
         fields: [{ id: "note", label: "What you checked", hint: "The council and licence number, for example: York, LIC-2026-77. Kept with the check.", type: "text" }] });
       if (!r0) return;
       await after(await api.rpc("admin_partners2_licence", { p_org: o.org_id, p_checked: true, p_reason: r0.reason, p_note: r0.values.note || null }), "Licence check recorded.");
     },
     "p2-unlicence": async (b) => {
       const o = find("breeders", "org_id", b.dataset.id); if (!o) return;
-      const r0 = await ask({ title: "Clear the licence check", intro: `<b>${esc(o.org)}</b> loses the partner tools at once: their name comes off certificates and their connection is turned off.`, okLabel: "Clear the check", danger: true });
+      const r0 = await ask({ title: "Clear the licence check", intro: html`<b>${o.org}</b> loses the partner tools at once: their name comes off certificates and their connection is turned off.`, okLabel: "Clear the check", danger: true });
       if (!r0) return;
       await after(await api.rpc("admin_partners2_licence", { p_org: o.org_id, p_checked: false, p_reason: r0.reason, p_note: null }), "Licence check cleared.");
     }

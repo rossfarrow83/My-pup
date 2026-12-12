@@ -162,7 +162,7 @@ export function createReferrals({ api, render, flash, msg, ask }) {
       const v = { reward: val(f, "rr-reward"), step: val(f, "rr-step"), month: num(f, "rr-month"), total: num(f, "rr-total"), age: num(f, "rr-age"), store: !!(f.querySelector("#rr-store") || {}).checked, note: val(f, "rr-note") };
       const bad = [!(v.month >= 0 && v.month <= 50) && "a monthly limit from 0 to 50", !(v.total >= 0 && v.total <= 500) && "an overall limit from 0 to 500", !(v.age >= 1 && v.age <= 365) && "a number of days from 1 to 365"].filter(Boolean);
       if (bad.length) return flash("Give " + bad.join(", ") + ".", "bad");
-      const a = await ask({ title: "Save the reward rule", okLabel: "Save", intro: `${esc(label(REWARDS, v.reward))}, after: ${esc(label(STEPS, v.step).toLowerCase())}. At most ${v.month} a month and ${v.total} in all. ${v.store ? "Shown in the apps." : "Not shown in the apps."} This replaces the placeholder: people see the new rule straight away.`, reasonHint: "Required, e.g. Owner's decision of 1 March." });
+      const a = await ask({ title: "Save the reward rule", okLabel: "Save", intro: `${label(REWARDS, v.reward)}, after: ${label(STEPS, v.step).toLowerCase()}. At most ${v.month} a month and ${v.total} in all. ${v.store ? "Shown in the apps." : "Not shown in the apps."} This replaces the placeholder: people see the new rule straight away.`, reasonHint: "Required, e.g. Owner's decision of 1 March." });
       if (!a) return;
       const r = await api.rpc("admin_referral_rule_set", { p_reward: v.reward, p_step: v.step, p_monthly_cap: v.month, p_total_cap: v.total, p_max_age_days: v.age, p_store_ok: v.store, p_note: v.note || null, p_reason: a.reason });
       if (!r.ok) return fail(r);
@@ -173,7 +173,7 @@ export function createReferrals({ api, render, flash, msg, ask }) {
       const bad = [v.label.length < 2 && "the partner's name", !(v.max >= 1 && v.max <= 10000) && "a number of uses from 1 to 10,000", !/^\d{4}-\d{2}-\d{2}$/.test(v.exp) && "the last day it works",
         v.org && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.org) && "the organisation id as it appears in Partners (or leave it empty)"].filter(Boolean);
       if (bad.length) return flash("Give " + bad.join(", ") + ".", "bad");
-      const a = await ask({ title: "Issue a code for " + v.label, okLabel: "Issue", intro: `${esc(label(PASSES, v.pass))}, up to ${v.max} uses, until ${esc(v.exp)}. The code is shown once.`, reasonHint: "Required, e.g. Partnership agreed by email on 1 March." });
+      const a = await ask({ title: "Issue a code for " + v.label, okLabel: "Issue", intro: `${label(PASSES, v.pass)}, up to ${v.max} uses, until ${v.exp}. The code is shown once.`, reasonHint: "Required, e.g. Partnership agreed by email on 1 March." });
       if (!a) return;
       const r = await api.rpc("admin_partner_code_issue", { p_label: v.label, p_kind: v.kind, p_pass: v.pass, p_max_uses: v.max, p_expires: v.exp, p_reason: a.reason, p_org: v.org || null });
       if (!r.ok) return fail(r);

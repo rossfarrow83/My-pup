@@ -14,7 +14,7 @@
    database checks the role and writes the audit log.
 
    createDirectory(deps) returns { tabs, views, load, reset, actions, forms, onChange, clear }, wired in js/admin/console.js. */
-import { day, esc, when } from "./util.js";
+import { day, esc, html, when } from "./util.js";
 
 const chip = (text, kind, extra) => `<span class="chip ${kind || ""}" ${extra || ""}>${esc(text)}</span>`;
 const link = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
@@ -184,7 +184,7 @@ export function createDirectory({ api, render, flash, msg, ask, download, role }
       if (!allChecked(a)) return flash("Every check on the list must be ticked (or marked not needed) before approving.", "bad");
       const today = new Date().toISOString().slice(0, 10);
       const r0 = await ask({ title: a.status === "suspended" ? "Reinstate" : a.status === "pending" || a.status === "in_review" ? "Approve" : "Re-verify",
-        intro: `<b>${esc(a.business_name)}</b> will show in Near you, marked as verified today with the checks ticked. Only approve when every check was done against a public register or a document you saw.`,
+        intro: html`<b>${a.business_name}</b> will show in Near you, marked as verified today with the checks ticked. Only approve when every check was done against a public register or a document you saw.`,
         okLabel: "Approve", fields: [{ id: "reverify", label: "Re-verify by", type: "date", value: plusMonths(12), min: today, max: plusMonths(24), hint: "12 months by default, at most 24. The listing lapses after this date until it is checked again." }] });
       if (!r0) return;
       await after(await api.rpc("admin_directory_decide", { p_id: a.id, p_status: "approved", p_reason: r0.reason, p_reverify: r0.values.reverify || null }), "Approved. It shows in Near you.");
@@ -209,8 +209,8 @@ export function createDirectory({ api, render, flash, msg, ask, download, role }
     },
     "d-remove": async (b) => {
       const a = find(b.dataset.id); if (!a) return;
-      const r0 = await ask({ title: "Remove for good", intro: `Deletes <b>${esc(a.business_name)}</b>'s application or listing, its checks, notes and history. It cannot be undone. The audit log keeps the reference only.`,
-        okLabel: "Remove", danger: true, confirmWord: a.reference, confirmLabel: `Type the reference <b>${esc(a.reference)}</b> to confirm`, confirmMatch: (v) => v.toUpperCase() === a.reference });
+      const r0 = await ask({ title: "Remove for good", intro: html`Deletes <b>${a.business_name}</b>'s application or listing, its checks, notes and history. It cannot be undone. The audit log keeps the reference only.`,
+        okLabel: "Remove", danger: true, confirmWord: a.reference, confirmLabel: html`Type the reference <b>${a.reference}</b> to confirm`, confirmMatch: (v) => v.toUpperCase() === a.reference });
       if (!r0) return;
       await after(await api.rpc("admin_directory_remove", { p_id: a.id, p_reason: r0.reason, p_confirm: r0.confirm }), "Removed.");
     },

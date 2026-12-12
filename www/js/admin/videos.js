@@ -276,7 +276,7 @@ export function createVideos({ api, render, flash, msg, ask }) {
   }
   async function upload() {
     const f = V.files, c = V.open; if (!f || !c || f.video.errors.length || f.captions.errors.length) return;
-    const a = await ask({ title: "Upload and attach these files", intro: `${esc(f.file.name)} (${esc(mb(f.file.size))}), its captions and the poster go to the private bucket. The clip stays a draft until you send it for review.`, okLabel: "Upload" });
+    const a = await ask({ title: "Upload and attach these files", intro: `${f.file.name} (${mb(f.file.size)}), its captions and the poster go to the private bucket. The clip stays a draft until you send it for review.`, okLabel: "Upload" });
     if (!a) return;
     const ext = f.video.mime === "video/webm" ? "webm" : "mp4", paths = { video: `${c.id}/clip.${ext}`, captions: `${c.id}/captions.vtt`, poster: `${c.id}/poster.jpg` };
     const s3 = S3(), steps = [["video", f.file, f.video.mime, "the clip"], ["captions", new Blob([f.captions.text], { type: "text/vtt" }), "text/vtt", "the captions"], ["poster", f.probe.poster, "image/jpeg", "the poster"]];
@@ -303,7 +303,7 @@ export function createVideos({ api, render, flash, msg, ask }) {
   const after = async (r, ok) => { if (!r.ok) return fail(r); flash(ok, "good"); await Promise.all([loadList(), V.open ? loadOpen(V.open.id) : null]); render(); return true; };
   async function decide(id, decision) {
     const words = { approve: ["Approve this clip", "Approve", "Note: anything the editor should know (at least 3 characters; \"Fine\" will do)."], change: ["Ask for changes", "Send back", "What to change (required). It goes to the editor."], reject: ["Reject this clip", "Reject", "Why (required). It goes to the editor."] }[decision];
-    const a = await ask({ title: words[0], intro: decision === "approve" ? "You approve this version, as a " + esc(ROLES[reviewRole()].toLowerCase()) + ". It reaches lessons once every reviewer it needs has approved it." : "", okLabel: words[1], danger: decision === "reject", reasonLabel: "Note", reasonHint: words[2] });
+    const a = await ask({ title: words[0], intro: decision === "approve" ? "You approve this version, as a " + ROLES[reviewRole()].toLowerCase() + ". It reaches lessons once every reviewer it needs has approved it." : "", okLabel: words[1], danger: decision === "reject", reasonLabel: "Note", reasonHint: words[2] });
     if (!a) return;
     const r = await api.rpc("video_review", { p_id: id, p_decision: decision, p_note: a.reason });
     return after(r, decision === "approve" ? "Approved." : decision === "change" ? "Sent back to the editor." : "Rejected.");
@@ -345,7 +345,7 @@ export function createVideos({ api, render, flash, msg, ask }) {
       if (p.title.length < 3) return flash("Give the clip a title (at least 3 characters).", "bad");
       if (!p.card_id) return flash("Choose the lesson card it goes on.", "bad");
       if (!p.reviewers_needed.length) return flash("Choose at least one reviewer.", "bad");
-      const a = await ask({ title: "Add this clip", intro: `“${esc(p.title)}” for ${esc(p.card_id)}, as a draft.`, okLabel: "Add" });
+      const a = await ask({ title: "Add this clip", intro: `“${p.title}” for ${p.card_id}, as a draft.`, okLabel: "Add" });
       if (!a) return;
       const r = await api.rpc("video_create", { p, p_reason: a.reason });
       if (!r.ok) return fail(r);

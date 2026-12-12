@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MESSAGES, classify, createAdminApi, fail } from "../www/js/admin/api.js";
-import { csvCell, sla, toCsv, waitlistCsv } from "../www/js/admin/util.js";
+import { csvCell, html, isHtml, sla, textOrHtml, toCsv, waitlistCsv } from "../www/js/admin/util.js";
 import { readList, toSql } from "../scripts/word-filter.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -151,4 +151,36 @@ test("AI answer reports: the queue and closing one (reason required) call the 00
   assert.equal(f.calls.length, 1);
   assert.equal((await a.aiReportAction("a", "actioned", "  changed the prompt ")).ok, true);
   assert.deepEqual(f.calls[1].body, { p_report: "a", p_status: "actioned", p_reason: "changed the prompt" });
+});
+
+/* docs/security-review.md, finding 30: the console's dialog (ask() in console.js) shows intro and confirmLabel as
+   text unless they are built with html`...`, which escapes every value it is given. */
+test("html`...` escapes every value and keeps its own markup", () => {
+  const name = '<img src=x onerror="alert(1)">Eve\'s';
+  const h = html`<b>${name}</b> loses access (${3} days).`;
+  assert.ok(isHtml(h));
+  assert.equal(String(h), "<b>&lt;img src=x onerror=&quot;alert(1)&quot;&gt;Eve&#39;s</b> loses access (3 days).");
+  assert.equal(String(html`${["<a>", html`<i>ok</i>`]} and ${null}`), "&lt;a&gt;<i>ok</i> and ");
+  assert.equal(String(html`for ${1 === 1 ? html`each of <b>${"<n>"}</b>` : "one"}`), "for each of <b>&lt;n&gt;</b>");
+  assert.ok(!isHtml("<b>x</b>"));
+});
+
+test("the dialog inserts plain text escaped, and only html`...` as markup", () => {
+  assert.equal(textOrHtml("Tom & <b>Jerry</b>'s"), "Tom &amp; &lt;b&gt;Jerry&lt;/b&gt;&#39;s");
+  assert.equal(textOrHtml(html`<b>${"Tom & Jerry"}</b>`), "<b>Tom &amp; Jerry</b>");
+  assert.equal(textOrHtml(undefined), "");
+});
+
+test("no dialog caller passes markup as a plain string, or escapes a value twice", () => {
+  const dir = path.join(ROOT, "www/js/admin"), bad = [];
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".js"))) {
+    fs.readFileSync(path.join(dir, f), "utf8").split("\n").forEach((line, i) => {
+      const at = `${f}:${i + 1}`;
+      /* intro and confirmLabel values, and the intro builders handed to decide() in meetups.js and qa.js */
+      if (!/\b(intro|confirmLabel): |decide\(.*=> \(?/.test(line) || /^\s*(\/\*|\*)/.test(line)) return;
+      if (/(^|[^l])`[^`$]*<(b|code|i|a|br)\b/.test(line)) bad.push(at + ": markup in a plain template (use html`...`)");
+      if (/html`[^`]*\$\{esc\(/.test(line) || /(intro|confirmLabel): `[^`]*\$\{esc\(/.test(line)) bad.push(at + ": esc() inside a dialog text (it is escaped already)");
+    });
+  }
+  assert.deepEqual(bad, []);
 });

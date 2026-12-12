@@ -38,7 +38,7 @@ import { createPartners2 } from "./partners2.js";
 import { createQA } from "./qa.js";
 import { createVideos } from "./videos.js";
 import { createResearch } from "./research.js";
-import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
+import { PRIORITY_REASONS, SLA_HOURS, day, esc, html, sla, slug, textOrHtml, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
 const API = pageApi();
@@ -139,7 +139,8 @@ const safeUrl = (u) => (/^https?:\/\/[^\s"<>']+$/.test(u || "") ? u : "");
 
 /* ---------- The action dialog: a reason, optional fields, and a typed confirmation for destructive actions ---------- */
 /* opts: { title, intro, okLabel, danger, confirmWord, confirmLabel, confirmMatch(typed), reasonLabel, reasonHint, fields: [{ id, label, type, value, min, max, options, hint }] }
-   Resolves to { reason, confirm, values } or null when cancelled. */
+   Every option is text, escaped here. intro and confirmLabel may instead be built with html`...` (util.js) for bold
+   or code around values, which escapes each value. Resolves to { reason, confirm, values } or null when cancelled. */
 export function ask(opts) {
   return new Promise((resolve) => {
     let dlg = $("#dlg");
@@ -149,11 +150,11 @@ export function ask(opts) {
         : f.type === "textarea" ? `<textarea id="dlg-${f.id}" rows="3" maxlength="500">${esc(f.value || "")}</textarea>`
         : `<input id="dlg-${f.id}" type="${f.type || "text"}" value="${esc(f.value == null ? "" : f.value)}" ${f.min != null ? `min="${f.min}"` : ""} ${f.max != null ? `max="${f.max}"` : ""}>`}</div>`;
     const match = opts.confirmMatch || ((v) => v === opts.confirmWord);
-    dlg.innerHTML = `<form method="dialog" class="stack" id="dlg-form"><h2 id="dlg-title">${esc(opts.title)}</h2>${opts.intro ? `<p>${opts.intro}</p>` : ""}
+    dlg.innerHTML = `<form method="dialog" class="stack" id="dlg-form"><h2 id="dlg-title">${esc(opts.title)}</h2>${opts.intro ? `<p id="dlg-intro">${textOrHtml(opts.intro)}</p>` : ""}
       ${(opts.fields || []).map(field).join("")}
       <div class="field"><label for="dlg-reason">${esc(opts.reasonLabel || "Reason")}</label><span class="hint">${esc(opts.reasonHint || "Required. It goes in the audit log with your name and the time.")}</span>
         <textarea id="dlg-reason" rows="3" maxlength="1000" required></textarea></div>
-      ${opts.confirmWord ? `<div class="field confirmbox"><label for="dlg-confirm">${opts.confirmLabel || `Type <b>${esc(opts.confirmWord)}</b> to confirm`}</label>
+      ${opts.confirmWord ? `<div class="field confirmbox"><label for="dlg-confirm">${opts.confirmLabel ? textOrHtml(opts.confirmLabel) : `Type <b>${esc(opts.confirmWord)}</b> to confirm`}</label>
         <input id="dlg-confirm" type="text" autocomplete="off" spellcheck="false"></div>` : ""}
       <div class="acts"><button class="btn ${opts.danger ? "danger" : ""}" id="dlg-ok" value="ok" disabled>${esc(opts.okLabel || "Confirm")}</button><button class="btn ghost" id="dlg-cancel" value="cancel" type="button">Cancel</button></div></form>`;
     const ok = $("#dlg-ok", dlg), reason = $("#dlg-reason", dlg), confirm = $("#dlg-confirm", dlg);
@@ -546,7 +547,7 @@ const ACTIONS = {
   "u-revokecert": async (b) => {
     const code = b.dataset.code, norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
     const a = await ask({ title: "Revoke certificate " + code, intro: "Anyone checking it will see that it is not valid.", okLabel: "Revoke certificate", danger: true, confirmWord: code,
-      confirmLabel: `Type the certificate code <b>${esc(code)}</b> to confirm`, confirmMatch: (v) => norm(v) === norm(code) });
+      confirmLabel: html`Type the certificate code <b>${code}</b> to confirm`, confirmMatch: (v) => norm(v) === norm(code) });
     if (!a) return; const r = await API.revokeCertificate(code, a.reason, a.confirm);
     if (r.ok) { say("Certificate revoked.", "good"); await reloadPerson(); } else flash(r.error.message, "bad");
   },
@@ -560,8 +561,8 @@ const ACTIONS = {
   },
   "u-delete": async () => {
     const u = ST.person;
-    const a = await ask({ title: "Delete this account", intro: `Deletes <b>${esc(u.email)}</b> and everything about them, through the same path as "Delete my account" in the app. This cannot be undone.`, okLabel: "Delete account", danger: true,
-      confirmWord: u.email, confirmLabel: `Type their email address <b>${esc(u.email)}</b> to confirm`, confirmMatch: (v) => v.toLowerCase() === u.email.toLowerCase(), reasonHint: "The erasure request reference, or the report." });
+    const a = await ask({ title: "Delete this account", intro: html`Deletes <b>${u.email}</b> and everything about them, through the same path as "Delete my account" in the app. This cannot be undone.`, okLabel: "Delete account", danger: true,
+      confirmWord: u.email, confirmLabel: html`Type their email address <b>${u.email}</b> to confirm`, confirmMatch: (v) => v.toLowerCase() === u.email.toLowerCase(), reasonHint: "The erasure request reference, or the report." });
     if (!a) return; const r = await API.deleteUser(u.id, a.reason, a.confirm, u.email);
     if (!r.ok) return flash(r.error.message, "bad");
     ST.person = null; ST.lookup.email = ""; say("Account deleted.", "good"); render();

@@ -17,8 +17,6 @@
      once (core/flags.js reads it, and js/app/hints.js may run early); the others are deferred, so the rest of the page
      is read, and the hints at the end of it found, while they load. They still run in order, before js/app/main.js. -->
 <link rel="preload" href="js/cloud.js" as="script">
-<link rel="preload" href="vendor/qrcode-generator.js" as="script">
-<link rel="preload" href="js/qr.js" as="script">
 <link rel="preload" href="js/telemetry.js" as="script">
 <link rel="preload" href="js/ask.js" as="script">
 <link rel="modulepreload" href="js/app/main.js">
@@ -77,8 +75,6 @@
 
 <script src="config.js"></script>
 <script src="js/cloud.js" defer></script>
-<script src="vendor/qrcode-generator.js" defer></script>
-<script src="js/qr.js" defer></script>
 <script src="js/telemetry.js" defer></script>
 <script src="js/ask.js" defer></script>
 </head>

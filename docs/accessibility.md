@@ -104,7 +104,7 @@ listed below. N/A: nothing in the product it applies to.
 | 2.3.1 Three flashes | A | Pass | |
 | 2.4.1 Bypass blocks | A | Pass | The app has no repeated header block before the content; pages have a `main`. |
 | 2.4.2 Page titled | A | Pass | |
-| 2.4.3 Focus order | A | Fixed | As 2.1.1; opening a stop or lesson moves focus to its heading; the pilot feedback dialog keeps focus when it is redrawn. |
+| 2.4.3 Focus order | A | Fixed | As 2.1.1; opening a stop or lesson moves focus to its heading; the pilot feedback dialog keeps focus when it is redrawn. A screen redrawn by something the person did not do (a sign-in finishing, the account or council portal answering) kept focus only on controls with an id or `data-` key: focus on the heading, or on a link or button with neither, fell to the page body. It now stays on the same control (a control with no key of its own is found by its place under the nearest one that has), or goes to the screen's heading if the control is gone; focus outside the redrawn screen is left where it is (`tests/account.js`, section 3, by keyboard). |
 | 2.4.4 Link purpose (in context) | A | Pass | Downloads used a hidden link with no text in the page for a moment; now `hidden`. |
 | 2.4.5 Multiple ways | AA | Pass | Tabs, the Road and stop pages reach every part. |
 | 2.4.6 Headings and labels | AA | Pass | One `h1` per screen, drawn as before (`<h1 class="h2">`, `<h1 class="h3">`); screens with no heading on show (the running trial, the simulation, a lesson card, a theory question, a game in progress) have one for screen readers. |

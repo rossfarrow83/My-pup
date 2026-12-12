@@ -52,6 +52,9 @@ html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[
 html = html.replace(/<!-- js\/app\/hints\.js[\s\S]*?-->\n/, "").replace('<script type="module" src="js/app/hints.js" async></script>\n', "");
 /* The page's Content-Security-Policy allows only its own files and one hashed inline script; here everything is inline. */
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, "");
+/* The QR code scripts, which the app fetches only when it draws a certificate's check code (features/account.js,
+   loadQr()): inline here, after the account script, as nothing can be fetched. */
+html = html.replace('<script src="js/cloud.js" defer></script>\n', (m) => m + '<script src="vendor/qrcode-generator.js"></script>\n<script src="js/qr.js"></script>\n');
 html = html.replace(/<script src="([^"]+)"(?: defer)?><\/script>/g, (m, src) => `<script>/* ${src} */\n${safeScript(read(src))}</script>`);
 html = html.replace('<script type="module" src="js/app/main.js"></script>', () =>
   `<script>window.TR_BRAND = ${safeScript(JSON.stringify(brand))};\nwindow.TR_CONTENT = ${safeScript(JSON.stringify(content))};</script>\n<script>/* js/app (bundled) */\n${safeScript(appJs)}</script>`);

@@ -16,7 +16,7 @@
    The import of the backer report itself is in the Backers tab (js/admin/backers.js).
 
    createKickops(deps) returns { tabs, views, load, reset, actions, forms, onChange, clear }, wired in js/admin/console.js. */
-import { day, esc, when } from "./util.js";
+import { day, esc, html, when } from "./util.js";
 import { healthUrl } from "./ops-lib.js";
 import { codesCsv } from "./backers.js";
 import { CHECKLIST, STAGES, STAGE_LABEL, WHY, UPDATE_KINDS, cleanUpdate, emailGate, emailable, figures, gbp, issuable, launchCsv,
@@ -155,7 +155,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
   async function sendCodes(list, title) {
     const n = list.length, lang = { id: "lang", label: "Language of the email", type: "select", value: "en", options: LANGS };
     const a = await ask({ title, okLabel: "Send", danger: true, confirmWord: "SEND " + n,
-      intro: `Makes a <b>new code</b> for ${n === 1 ? "this backer" : `each of these <b>${n}</b> backers`} (any code they had stops working) and emails it through the email Worker, 10 a minute. People on the suppression list, redeemed or revoked backers and anyone with an email already waiting are skipped.`,
+      intro: html`Makes a <b>new code</b> for ${n === 1 ? "this backer" : html`each of these <b>${n}</b> backers`} (any code they had stops working) and emails it through the email Worker, 10 a minute. People on the suppression list, redeemed or revoked backers and anyone with an email already waiting are skipped.`,
       fields: [lang], reasonHint: "Required, e.g. Rewards for the Kickstarter campaign." });
     if (!a) return;
     K.busy = true; render();
@@ -192,7 +192,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
     },
     "ko-funded-import": async () => {
       const f = figures(K.dash, K.goal);
-      const a = await ask({ title: "Use the import's total", okLabel: "Use it", intro: `${esc(gbp(f.importedGbp))} from ${esc(f.imported)} imported backer(s), pounds only. It leaves out pledges that were dropped or in another currency.` });
+      const a = await ask({ title: "Use the import's total", okLabel: "Use it", intro: `${gbp(f.importedGbp)} from ${f.imported} imported backer(s), pounds only. It leaves out pledges that were dropped or in another currency.` });
       if (!a) return;
       const r = await api.rpc("admin_kickops_set_funded", { p_gbp: f.importedGbp, p_backers: f.imported, p_source: "import", p_reason: a.reason });
       if (!r.ok) return fail(r);
@@ -201,7 +201,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
     "ko-issue": async () => {
       const list = issuable(K.rows, K.stage), had = list.filter((x) => x.stage !== "imported").length;
       const a = await ask({ title: "Download codes for a mail-merge", okLabel: "Make codes and download", danger: had > 0,
-        intro: `Makes a new code for each of <b>${list.length}</b> backer(s) and downloads them as a CSV, once: the database keeps only a hash.${had ? ` <b>${had} already had a code: theirs stops working.</b>` : ""} Send them from your mailing tool, then delete the file.`,
+        intro: html`Makes a new code for each of <b>${list.length}</b> backer(s) and downloads them as a CSV, once: the database keeps only a hash.${had ? html` <b>${had} already had a code: theirs stops working.</b>` : ""} Send them from your mailing tool, then delete the file.`,
         reasonHint: "Required, e.g. Mail-merge of reward codes." });
       if (!a) return;
       K.busy = true; render();
@@ -276,7 +276,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
       const ref = val(f, "ko-a-ref"), tier = val(f, "ko-a-tier"), email = val(f, "ko-a-email").toLowerCase(), pledge = val(f, "ko-a-pledge").replace(/[£,\s]/g, ""), source = val(f, "ko-a-source");
       const bad = [!ref && "a backer number or UID", email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && "an email in the right format", pledge && !/^\d{1,6}(\.\d{1,2})?$/.test(pledge) && "the pledge as a number of pounds"].filter(Boolean);
       if (bad.length) return flash("Give " + bad.join(", ") + ".", "bad");
-      const a = await ask({ title: "Add backer " + ref, okLabel: "Add", intro: `${esc(tierName(tier))}${email ? ", " + esc(email) : ""}. No code yet: send or download one in Send the rewards.` });
+      const a = await ask({ title: "Add backer " + ref, okLabel: "Add", intro: `${tierName(tier)}${email ? ", " + email : ""}. No code yet: send or download one in Send the rewards.` });
       if (!a) return;
       const r = await api.rpc("admin_kickops_import", { p_batch: source === "late" ? "Late pledges" : "Added by hand", p_rows: [{ ref, tier, email: email || null, pledge: pledge || null, currency: pledge ? "GBP" : null, source }], p_reason: a.reason, p_codes: false });
       if (!r.ok) return fail(r);

@@ -1,6 +1,6 @@
 /* Locale, interface wording and formatting.
-   t(key, vars) returns the wording for key in the current locale, falling back to English, with {name}
-   placeholders filled from vars ({brand} is always the product name). The wording lives in
+   t(key, vars) returns the wording for key in the current locale, falling back to English (then to MISSING, never
+   the key), with {name} placeholders filled from vars ({brand} is always the product name). The wording lives in
    www/content/<locale>/strings.json; keys are grouped by the module that uses them (road.*, me.*, ...).
    The result is inserted as HTML, as the wording was before: keep markup out of translations except the simple
    tags the English already has (<b>, <i>, <br>), and never use a double quote in wording used inside an attribute.
@@ -81,10 +81,17 @@ export function fill(text, vars) {
   return String(text).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : k === "brand" ? BRAND.name : m));
 }
 
+/* Wording missing in the locale and in English shows this, never the key (an internal name on screen), and never
+   nothing (a button or heading keeps a visible name). On a development or test server (localhost) each missing key
+   is also logged once as a console warning, which the browser suites fail on. */
+export const MISSING = "…";
+const devServer = () => {
+  try { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; }
+};
 export function t(key, vars) {
   let s = strings[key];
   if (s == null) s = english[key];
-  if (s == null) { if (!missing.has(key)) { missing.add(key); console.warn("Missing wording: " + key); } return key; }
+  if (s == null) { if (!missing.has(key)) { missing.add(key); if (devServer()) console.warn("Missing wording: " + key); } return MISSING; }
   if (typeof s === "object") s = pluralOf(s, vars);
   return s.indexOf("{") < 0 ? s : fill(s, vars);
 }

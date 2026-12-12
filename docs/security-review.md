@@ -85,9 +85,19 @@ exploitable; the change or setting just narrows what could go wrong.
 | Low (privacy) | Videos (#27) | Withdrawing a clip should perhaps also delete or move its files, so that long-lived links stop working. An owner decision; until then, delete the clip when it must stop being reachable. Editors can also delete the files of a clip in review (only approved clips' files are protected), which the audit log records. |
 | Low | Referrals and codes | Each account is held to 5 failed tries in 15 minutes and 20 a day, and everyone is paused after 300 failed tries in 10 minutes (referral codes; gift, partner and backer codes share the redeem box's limit). About 15 accounts trying together can pause the box for everyone for ten minutes. The same trade-off as the report caps above; accepted for the pilot. Codes are 10 to 16 characters from a 32-letter alphabet (about 50 to 80 bits), so guessing them is not practical. |
 | Info | Staff records after deletion | Reviewer and actor ids in `video_reviews`, `video_audit`, the expert Q&A review fields and `research_exports.actor_email` are kept when a staff account is deleted, like `admin_audit`. An audit trail by design; the owner may want it stated in the privacy notice. |
-| Hardening | App escaping | `esc()` escapes `& < > "` but not `'`, and `t()` returns its key, unescaped, when a string is missing. Nothing in scope puts user text in a single-quoted attribute or builds a key from user text, so neither is a sink today. The admin console's `ask()` puts `intro` in as HTML; every caller escapes the names it includes (meet-up and Q&A sanctions included). |
+| Hardening | App escaping | **Resolved by findings 28 to 30.** `esc()` escapes `& < > "` but not `'`, and `t()` returns its key, unescaped, when a string is missing. Nothing in scope puts user text in a single-quoted attribute or builds a key from user text, so neither is a sink today. The admin console's `ask()` puts `intro` in as HTML; every caller escapes the names it includes (meet-up and Q&A sanctions included). |
 | Hardening | Partner webhooks | The webhook sender (0034's queue) is not built yet. When it is, it must check the resolved address of each delivery is public (not only the URL when it was saved), as `docs/partners2.md` says. |
 | Hardening | CI | Resolved by #24: actions pinned by SHA (Dependabot updates them), Worker lockfiles synced and `npm ci` everywhere, Playwright pinned. Still open: branch protection with the Tests and Security workflows required, and GitHub secret scanning with push protection (owner action 15). |
+
+### App hardening (findings 28 to 30, branch `feat/harden`)
+
+Numbered after the review of migrations 0030 to 0039 (findings 25 to 27, branch `feat/secreview`), whose "App escaping" note above these fixes resolve.
+
+| # | Severity | Area | Issue | Status |
+|---|---|---|---|---|
+| 28 | Hardening | App: escaping | The app's shared `esc()` (`core/ui.js`) escaped `& < > "` but not the single quote, unlike the admin console's and the partner portal's. No attribute in the app is written in single quotes today, so nothing was exploitable, but one written that way later would have been open to an injected `' onfocus='...`. One caller also put `esc()`'s output into `textContent` (the insurer's Share button), which showed `&amp;` for a name with an ampersand. | Fixed: `esc()` escapes `'` as `&#39;`; the insurer button uses the plain name. `tests/escape.test.mjs` checks the escaping and fails if any HTML escaper in `www/` leaves the quote out |
+| 29 | Hardening | App: missing wording | `t()` returned the key itself (`road.stop`, `council.ho.wording`) when a string was missing in the locale and in English, so internal names reached the screen, and any key ever built from outside data would have been inserted as HTML unescaped. | Fixed: it falls back to English, then to a placeholder (`…`, never the key, never empty). On a development or test server (localhost) each missing key is still logged once as `Missing wording: <key>`, which the browser suites fail on. `tests/i18n.test.mjs` |
+| 30 | Hardening | Admin console: action dialog | `ask()` (`js/admin/console.js`) inserted its `intro` and `confirmLabel` as raw HTML, so every one of its 80-odd callers had to remember to `esc()` each name it included (organisation, business, meet-up and question titles, first names, emails). All did, but one forgotten `esc()` would have run a moderator-supplied or user-supplied name as markup in an admin's session. | Fixed: both are text, escaped inside `ask()`; a caller that wants bold or code builds the value with `html\`...\`` (`js/admin/util.js`), which escapes every value it is given. Every caller updated (and the values they had escaped by hand, which would now be escaped twice, unwrapped). `tests/admin-api.test.mjs` checks the builder and fails on a caller passing markup as a plain string or escaping inside a dialog text; `tests/admin.js` shows a name holding `<img onerror>` as text in both forms, with the handler never run |
 
 ## What was checked and found fine
 
@@ -120,7 +130,7 @@ exploitable; the change or setting just narrows what could go wrong.
   formulas.
 - **Ask Worker**: inputs are trimmed and capped, source links are filtered to https on allowed hosts, answers are
   drawn with text nodes (`ask.js`), not HTML.
-- **Admin console and partner portal**: every value from the database goes through `esc()`; CSV exports quote cells
+- **Admin console and partner portal**: every value from the database goes through `esc()` (the console's action dialog escapes its own text, finding 30); CSV exports quote cells
   and neutralise `= + - @`, tab and CR; the console sets `referrer` to `no-referrer`; the service worker never caches
   `admin/` or cross-origin responses.
 - **Links**: `#partner=`, `#invite=` and app links are matched against strict patterns and the site's own hosts

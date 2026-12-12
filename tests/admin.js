@@ -646,6 +646,31 @@ const signedIn = (uid) => { const u = user(uid); DB.sessions[uid] = { id: uid, e
   await p.waitForSelector('#u-none');
   check(true, 'people: an unknown email says so');
 
+  /* The action dialog (docs/security-review.md, finding 30): intro and confirmLabel are text, escaped inside ask(),
+     unless built with html`...`, which escapes each value. A name holding markup shows as typed and runs nothing. */
+  const evil = '<img src=x onerror="window.__pwned=1">Eve\'s';
+  const dlgRuns = await p.evaluate(async (name) => {
+    const C = await import(location.origin + '/js/admin/console.js'), U = await import(location.origin + '/js/admin/util.js');
+    const out = [];
+    for (const [intro, confirmLabel] of [[name + ' is warned.', 'Type ' + name], [U.html`<b>${name}</b> is warned.`, U.html`Type <b>${name}</b>`]]) {
+      const done = C.ask({ title: 'Warn ' + name, intro, okLabel: 'Warn', confirmWord: 'WARN', confirmLabel });
+      await new Promise((r) => setTimeout(r, 100));
+      const d = document.getElementById('dlg');
+      out.push({ imgs: d.querySelectorAll('img').length, intro: d.querySelector('#dlg-intro').textContent, bold: d.querySelectorAll('#dlg-intro b, label[for="dlg-confirm"] b').length,
+        label: d.querySelector('label[for="dlg-confirm"]').textContent, title: d.querySelector('#dlg-title').textContent });
+      document.getElementById('dlg-cancel').click();
+      out[out.length - 1].result = await done;
+    }
+    await new Promise((r) => setTimeout(r, 300));
+    return { out, pwned: !!window.__pwned };
+  }, evil);
+  const [asText, asHtml] = dlgRuns.out;
+  check(asText.imgs === 0 && asText.intro === evil + ' is warned.' && asText.label === 'Type ' + evil && asText.title === 'Warn ' + evil && asText.bold === 0 && asText.result === null,
+    'dialog: a plain intro and confirmation label with <img onerror> in a name show as text', asText);
+  check(asHtml.imgs === 0 && asHtml.intro === evil + ' is warned.' && asHtml.label === 'Type ' + evil && asHtml.bold === 2,
+    'dialog: html`...` keeps its own bold but shows the name inside it as text', asHtml);
+  check(!dlgRuns.pwned, 'dialog: the onerror never ran');
+
   /* Waitlist */
   await p.click('[data-tab="waitlist"]');
   await p.waitForSelector('#w-table');

@@ -12,7 +12,7 @@
      never who sent them. Opening the list is recorded in the audit log.
    - CSV: counts only (no feedback text, no codes), recorded in the audit log (admin_pilot_export). */
 import { barsSvg } from "./insights.js";
-import { day, esc, toCsv, when } from "./util.js";
+import { day, esc, html, toCsv, when } from "./util.js";
 
 const num = (v) => (typeof v === "number" && isFinite(v) ? v : Number(v) || 0);
 const pct = (n, d) => (d > 0 ? Math.round((100 * n) / d) + "%" : "–");
@@ -181,7 +181,7 @@ export function createPilot({ api, render, flash, download, msg, ask }) {
     "pi-made-close": () => { PI.made = null; render(); },
     "pi-revoke": async (b) => {
       const code = b.dataset.code;
-      const a = await ask({ title: "Cancel this code?", intro: `Nobody new can join with <code>${esc(showCode(code))}</code>. People who already joined stay in the group.`, okLabel: "Cancel the code", danger: true });
+      const a = await ask({ title: "Cancel this code?", intro: html`Nobody new can join with <code>${showCode(code)}</code>. People who already joined stay in the group.`, okLabel: "Cancel the code", danger: true });
       if (!a) return;
       const r = await api.rpc("admin_pilot_revoke_code", { p_code: code, p_reason: a.reason });
       if (!r.ok) return flash(r.error.message, "bad");

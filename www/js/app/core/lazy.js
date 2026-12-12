@@ -38,7 +38,7 @@ import { LATER_FILES } from "./lazy-files.js";
 const LATER = [];
 export function later(when, name, load, opts = {}) {
   const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  LATER.push({ when, name, load, after: opts.after === true, files: (m && LATER_FILES[m[1]]) || { deps: [], content: [] }, path: m && m[1] });
+  LATER.push({ when, name, load, after: opts.after === true, files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
 
 /* Fetch hints only. preloadModule(path) hints a module by its path from js/app/ ("./features/..."); preload(x) hints
@@ -55,11 +55,11 @@ export function preloadModule(path) {
   document.head.appendChild(l);
 }
 function preload(x) {
-  if (x.path) [x.path].concat(x.files.deps).forEach(preloadModule);
+  if (x.path) [x.path].concat(x.files.deps || []).forEach(preloadModule);
 }
 /* The content and wording files these modules ask for (lazy-files.js): "name@flag" only with that flag on. */
 export const contentFiles = (names) => names.filter((n) => !n.includes("@") || flag(n.split("@")[1]) === true).map((n) => n.split("@")[0]);
-const contentOf = (list) => [...new Set(contentFiles(list.flatMap((x) => x.files.content)))];
+const contentOf = (list) => [...new Set(contentFiles(list.flatMap((x) => x.files.content || [])))];
 
 let settleEarly, settleAll, rest = [], pending = false;
 export const earlyLoaded = new Promise((resolve, reject) => { settleEarly = { resolve, reject }; });

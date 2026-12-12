@@ -7,7 +7,8 @@ export const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 export const ICON_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
 export let audio = null;
 export const $ = (s) => document.querySelector(s);
-export const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* Escapes text for HTML: element content and attribute values in double or single quotes. */
+export const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export function fx(kind) {
   if (soundCue("fx", kind)) return; /* the sound engine (soundEngine flag) plays it, or stays quiet */
   if (!S.sound) return;
@@ -78,30 +79,41 @@ export function focusView() {
 }
 
 /* ---------- Keeping focus across render() (WCAG 2.4.3, 2.1.1) ----------
-   render() replaces #view and the tab bar, which would drop keyboard and screen reader focus back to the top of the
-   page. focusKey() notes the focused control by its id or data-* attributes; restoreFocus() puts focus back on the
-   same control in the new screen. If that control is now disabled (an answered question), focus goes to the feedback
-   that follows it, or else to the next control; if it is gone, to the screen's heading. Code that moves focus itself
-   (after render, or in an onAfterRender hook) wins. */
+   render() replaces the top bar, #view and the tab bar, whether the person moved or something else redrew the screen
+   (a sign-in finishing, an account or council portal answer arriving). That would drop keyboard and screen reader
+   focus back to the top of the page. focusKey() notes the focused control by its id or data-* attributes, or, if it
+   has neither, by its place under the nearest element that has; restoreFocus() puts focus back on the same control
+   in the new screen. If that control is now disabled (an answered question), focus goes to the feedback that follows
+   it, or else to the next control; if it is gone, or focus was on the screen's heading, to the screen's heading.
+   Focus anywhere else (a dialog, the page itself) is left alone, and code that moves focus itself (after render, or
+   in an onAfterRender hook) wins. */
 const SKIP_DATA = /^data-(wired)$/;
+const REDRAWN = "#top, #view, #tabs";
+function keyOf(el) {
+  if (el.id) return "#" + CSS.escape(el.id);
+  let sel = "";
+  for (const at of el.attributes) if (/^data-/.test(at.name) && !SKIP_DATA.test(at.name)) sel += `[${at.name}="${CSS.escape(at.value)}"]`;
+  return sel ? el.tagName.toLowerCase() + sel : "";
+}
 export function focusKey() {
   const a = document.activeElement;
-  if (!a || a === document.body || !a.closest || !a.closest("#view, #tabs")) return null;
-  if (a.matches("#view, #view h1, #view h2, #view .kicker, #view [role=status]")) return null;
-  let sel = a.tagName.toLowerCase();
-  if (a.id) sel = "#" + CSS.escape(a.id);
-  else for (const at of a.attributes) if (/^data-/.test(at.name) && !SKIP_DATA.test(at.name)) sel += `[${at.name}="${CSS.escape(at.value)}"]`;
-  if (sel === a.tagName.toLowerCase()) return null;
+  if (!a || a === document.body || !a.closest || !a.closest(REDRAWN) || a.matches(REDRAWN)) return null;
+  const inView = !!a.closest("#view");
+  if (a.matches("#view h1, #view h2, #view .kicker, #view [role=status]")) return { sel: "", i: 0, inView, caret: null };
+  let sel = keyOf(a);
+  /* No key of its own: its place among the same tags under the nearest keyed ancestor inside the redrawn part. */
+  if (!sel) for (let up = a.parentElement; up && !up.matches(REDRAWN); up = up.parentElement) { const k = keyOf(up); if (k) { sel = k + " " + a.tagName.toLowerCase(); break; } }
+  if (!sel) { const box = a.closest(REDRAWN); sel = "#" + box.id + " " + a.tagName.toLowerCase(); }
   const all = [...document.querySelectorAll(sel)];
   let caret = null; try { if (/^(INPUT|TEXTAREA)$/.test(a.tagName) && a.selectionStart != null) caret = [a.value, a.selectionStart, a.selectionEnd]; } catch (e) { /* no selection on this input type */ }
-  return { sel, i: Math.max(0, all.indexOf(a)), inView: !!a.closest("#view"), caret };
+  return { sel, i: Math.max(0, all.indexOf(a)), inView, caret };
 }
 const FOCUSABLE = "button, [href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])";
 const usable = (n) => n && !n.disabled && n.getAttribute("aria-hidden") !== "true" && !n.closest("[hidden], [inert]") && n.getClientRects().length > 0;
 export function restoreFocus(k) {
   if (!k) return;
   const a = document.activeElement; if (a && a !== document.body && document.contains(a)) return;
-  const all = [...document.querySelectorAll(k.sel)], n = all[Math.min(k.i, all.length - 1)];
+  const all = k.sel ? [...document.querySelectorAll(k.sel)] : [], n = all[Math.min(k.i, all.length - 1)];
   const put = (x) => { if (x.matches && !x.matches(FOCUSABLE) && !x.hasAttribute("tabindex")) x.setAttribute("tabindex", "-1"); try { x.focus({ preventScroll: true }); } catch (e) { /* old browser */ } };
   if (usable(n)) { put(n); if (k.caret && n.value === k.caret[0]) try { n.setSelectionRange(k.caret[1], k.caret[2]); } catch (e) { /* not a text field */ } return; }
   if (n) {
@@ -112,7 +124,7 @@ export function restoreFocus(k) {
       if (x.matches(FOCUSABLE) && usable(x)) return put(x);
     }
   }
-  if (k.inView) focusView();
+  focusView();
 }
 
 /* ---------- Screen reader announcements ----------

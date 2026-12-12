@@ -164,7 +164,7 @@ async function share(d) {
     track("insurer_shared", { insurer: p.id });
     return render();
   }
-  if (btn) { btn.disabled = !box.checked; btn.textContent = t("insurer.share", { insurer: esc(p.name) }); }
+  if (btn) { btn.disabled = !box.checked; btn.textContent = t("insurer.share", { insurer: p.name }); }
   const code = out && out.error;
   say(!res ? t("insurer.err.network") : errorText(code));
 }
