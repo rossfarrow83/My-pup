@@ -56,6 +56,7 @@ export const REMOTE_POLICY = {
   replay:         { off: true,  on: { flags: ["sim2"] } },         // a screen after the simulation's key days; needs the simulation
   games2:         { off: true,  on: false },                      // draft behaviour content: a release decides, after the behaviourist review (docs/games2-review.md)
   directory:      { off: true,  on: false },                      // verified provider directory: a release decides, after the legal review (docs/directory.md)
+  rescue:         { off: true,  on: false },                      // the adult rescue dog course: draft content, a release decides after the vet, behaviourist and legal review (docs/rescue-track.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 
