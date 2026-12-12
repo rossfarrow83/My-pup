@@ -84,6 +84,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const browser = await chromium.launch({ headless: !process.env.IT_HEADED });
   console.log(`stack: ${STACK.api} (realtime ${STACK.realtime ? "on" : "off"}), mail ${STACK.mail} (${await mail.detect()}), app ${APP}`);
   console.log(`workers: payments ${workers.payments}, ask ${workers.ask}, email ${workers.email}`);
+  /* Before the first sign-in: Supabase Auth must be sending the app's own sign-in email, with its six-digit code. Right
+     after "supabase start" it can still be sending its built-in default (no code), see waitForTemplates in lib/mail.mjs. */
+  try {
+    const t = await mail.waitForTemplates({ api: STACK.api, anonKey: STACK.anonKey, address: who("probe") });
+    console.log(`auth: sends the app's sign-in email (${JSON.stringify(t.subject)}, after ${t.tries} ${t.tries === 1 ? "try" : "tries"})`);
+  } catch (e) { errs.push(`FAIL stack: ${e.message}`); }
 
   const pages = new Set();
   /* A phone: its own browser context (storage), the app's real cloud.js and Supabase client. The Content-Security-Policy
@@ -120,9 +126,27 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   };
   const ids = {};
   const want = (name) => !ONLY.length || ONLY.includes(name);
-  const journey = async (name, body) => {
+  /* What later journeys need from earlier ones. Where one is missing (the journey that makes it failed, or IT_ONLY left
+     it out), the journey or the part that needs it is skipped and says why, instead of failing on an undefined page. */
+  const have = {};
+  const NEEDS = {
+    ada: "Ada signed in (journey signin)",
+    ben: "Ben signed in (journey household)",
+    house: "Ben in Ada's household (journey household)",
+    cat: "Cat signed in (journey backers)"
+  };
+  const skipped = [];
+  const skip = (what, needs) => {
+    const lack = needs.filter((n) => !have[n]);
+    if (!lack.length) return false;
+    const line = `SKIP ${what}: needs ${lack.map((n) => NEEDS[n]).join(", ")}`;
+    console.log(line); skipped.push(line);
+    return true;
+  };
+  const journey = async (name, needs, body) => {
     if (!want(name)) return;
     console.log(`\n== ${name}`);
+    if (skip(name, needs)) return;
     const before = errs.length;
     try { await body(); } catch (e) { errs.push(`FAIL ${name}: ${e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e}`); }
     if (errs.length > before) for (const p of pages) await p.screenshot({ path: path.join(SHOTS, `${name}-${p.label}.png`), fullPage: true }).catch(() => {});
@@ -131,13 +155,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let ada, ben, cat;
 
   /* ---------- Sign-in by email code; progress synced across two browsers ---------- */
-  await journey("signin", async () => {
+  await journey("signin", [], async () => {
     ada = await phone("ada", SAVE("Ada Lovelace"));
     await ada.goto(APP + "#me");
     const s = await signIn(ada, ADA);
     check(s.ok && /Trial Run/.test(s.subject), "sign-in: the emailed code (the app's own email template) signs Ada in", s);
     ids.ada = await db.userId(ADA);
-    check(!!ids.ada, "sign-in: the account exists in Supabase Auth");
+    have.ada = check(!!ids.ada, "sign-in: the account exists in Supabase Auth") && s.ok;
     const first = await db.until(() => db.one("select state from public.progress where user_id = $1", [ids.ada]));
     check(first && first.state.name === "Ada Lovelace" && first.state.pup.name === "Biscuit", "sync: this phone's progress is uploaded at the first sign-in", first && first.state.name);
     /* A change on phone A, saved the way the app saves (save(): local storage, then the upload after a quiet pause). */
@@ -160,7 +184,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
 
   /* ---------- Household: invite by email, join from the link, a shared live trial ---------- */
-  await journey("household", async () => {
+  await journey("household", ["ada"], async () => {
     await ada.evaluate(() => go("me"));
     await ada.click('[data-act="ahouse"]');
     await ada.waitForSelector('[data-act="ainvite"]');
@@ -191,14 +215,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(/sign in to join/i.test(await text(ben, "#acct")), "household: the invite link asks Ben to sign in to join");
     const s = await signIn(ben, BEN);
     ids.ben = await db.userId(BEN);
+    have.ben = s.ok && !!ids.ben;
     await until(ben, () => /Ada/.test((document.querySelector("#acct") || {}).textContent || "") && /Ben/.test((document.querySelector("#acct") || {}).textContent || ""), null, "Ben sees the household");
     const members = await db.q("select user_id, role, display_name from public.household_members where household_id = $1 order by joined_at", [ids.house]);
-    check(s.ok && members.length === 2 && members[1].user_id === ids.ben && members[1].role === "member", "household: after signing in, Ben is a member of Ada's household", members.map((m) => [m.role, m.display_name]));
+    have.house = check(s.ok && members.length === 2 && members[1].user_id === ids.ben && members[1].role === "member", "household: after signing in, Ben is a member of Ada's household", members.map((m) => [m.role, m.display_name]));
     check(!!(await db.one("select used_at from public.household_invites where code = $1 and used_at is not null", [code])), "household: the invite is used up");
   });
 
   /* ---------- Web checkout; a signed Stripe webhook grants the pass (to the household); RevenueCat ---------- */
-  await journey("stripe", async () => {
+  await journey("stripe", ["ada"], async () => {
     /* Stripe's hosted Checkout page, stood in for: "Pay" sends the webhook Stripe would, then goes back to the app. */
     const hooks = [];
     await ada.context().route("https://checkout.stripe.com/**", async (route) => {
@@ -236,10 +261,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await until(ada, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "the pass in Me");
     check(/Household pass/.test(await text(ada, "#pay-me")), "stripe: Me shows the pass from the account");
     /* Ben, in Ada's household, is covered by it on his own phone. */
-    await ben.reload();
-    await ben.evaluate(() => go("me"));
-    await until(ben, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "Ben covered by the household pass");
-    check(/Household pass/.test(await text(ben, "#pay-me")), "stripe: Ben's phone has the Household pass through Ada's household");
+    if (!skip("stripe: Ben covered by the household pass", ["ben", "house"])) {
+      await ben.reload();
+      await ben.evaluate(() => go("me"));
+      await until(ben, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "Ben covered by the household pass");
+      check(/Household pass/.test(await text(ben, "#pay-me")), "stripe: Ben's phone has the Household pass through Ada's household");
+    }
     /* The same event again: counted once. A forged signature: refused, nothing granted. */
     const ev = hooks[0] && hooks[0].event, body = JSON.stringify(ev);
     const again = await fetch(workers.payments + "/webhooks/stripe", { method: "POST", headers: { "Stripe-Signature": stripeSignature(body) }, body }).then((r) => r.json());
@@ -248,16 +275,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const bad = await fetch(workers.payments + "/webhooks/stripe", { method: "POST", headers: { "Stripe-Signature": stripeSignature(forged, "whsec_wrong_secret") }, body: forged });
     check(bad.status === 400 && !(await db.one("select 1 from public.entitlements where source_ref = $1", ["cs_test_forged" + RUN])), "stripe: a webhook signed with another secret is refused and grants nothing", bad.status);
     /* RevenueCat (the app stores): its webhook, with the shared secret, grants a store purchase to the account. */
-    const rc = { api_version: "1.0", event: { id: "rc-" + RUN, type: "NON_RENEWING_PURCHASE", product_id: "learner_pass", store: "APP_STORE", transaction_id: "it-tx-" + RUN, app_user_id: ids.ben, environment: "SANDBOX" } };
-    const noAuth = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rc) });
-    const rcRes = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json", Authorization: TEST_KEYS.REVENUECAT_WEBHOOK_AUTH }, body: JSON.stringify(rc) });
-    const rcEnt = await db.one("select pass, source, sandbox from public.entitlements where user_id = $1 and source = 'app_store'", [ids.ben]);
-    check(noAuth.status === 401 && rcRes.status === 200 && rcEnt && rcEnt.pass === "learner" && rcEnt.sandbox, "revenuecat: the webhook needs its secret, then grants the store purchase to the account", { noAuth: noAuth.status, rc: rcRes.status, rcEnt });
+    if (!skip("revenuecat: a store purchase for Ben's account", ["ben"])) {
+      const rc = { api_version: "1.0", event: { id: "rc-" + RUN, type: "NON_RENEWING_PURCHASE", product_id: "learner_pass", store: "APP_STORE", transaction_id: "it-tx-" + RUN, app_user_id: ids.ben, environment: "SANDBOX" } };
+      const noAuth = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rc) });
+      const rcRes = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json", Authorization: TEST_KEYS.REVENUECAT_WEBHOOK_AUTH }, body: JSON.stringify(rc) });
+      const rcEnt = await db.one("select pass, source, sandbox from public.entitlements where user_id = $1 and source = 'app_store'", [ids.ben]);
+      check(noAuth.status === 401 && rcRes.status === 200 && rcEnt && rcEnt.pass === "learner" && rcEnt.sandbox, "revenuecat: the webhook needs its secret, then grants the store purchase to the account", { noAuth: noAuth.status, rc: rcRes.status, rcEnt });
+    }
     check(stubs.log.refused.length === 0, "no Worker tried to reach anything but the local Supabase and the stubs", stubs.log.refused);
   });
 
   /* ---------- The same puppy on both phones: a live trial shared with the household ---------- */
-  await journey("live", async () => {
+  await journey("live", ["ada", "ben", "house"], async () => {
     /* Sharing needs the household's Realtime channel (lhShare waits for it), so a stack without Realtime skips this. */
     if (!STACK.realtime) { notes.push("live: skipped, the stack has no Realtime (IT_REALTIME=0)"); return; }
     /* The same puppy on both phones: Ada starts a live trial shared with the household; Ben joins it. */
@@ -292,7 +321,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
 
   /* ---------- Theory test marked by the database; certificate checked on verify.html ---------- */
-  await journey("marking", async () => {
+  await journey("marking", ["ada"], async () => {
     await ada.evaluate(() => go("test"));
     await until(ada, () => /marks your answers/.test((document.querySelector("#mark-note") || {}).textContent || ""), null, "the marking note");
     await ada.click('button[data-act="mcstart"]');
@@ -326,14 +355,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(!/Genuine certificate/.test(await v.locator("body").innerText()), "verify.html: an unknown code is not genuine");
     await v.context().close();
     /* Server marking is required (seed.sql): without a server-marked pass the database refuses a certificate. */
-    if (ben) {
+    if (!skip("marking: Ben's certificate refused without a server-marked pass", ["ben"])) {
       const r = await ben.evaluate(() => window.TRCloud.issueCertificate({ first_name: "Ben", nation: "eng", parts: { mc: 20, hz: 10, rd: 12 } }));
       check(r && !r.ok && !(await db.one("select 1 from public.certificates where user_id = $1", [ids.ben])), "certificate: refused without a pass marked by the database", r);
     }
   });
 
   /* ---------- AI question (ask Worker; Anthropic stubbed) ---------- */
-  await journey("ask", async () => {
+  await journey("ask", ["ada"], async () => {
     await ada.evaluate(() => go("learn"));
     await ada.waitForSelector("#ask-box textarea");
     await ada.fill("#ask-box textarea", "How long should a training session be for a 10 week old puppy?");
@@ -345,7 +374,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
 
   /* ---------- Pilot: join with a code, send feedback ---------- */
-  await journey("pilot", async () => {
+  await journey("pilot", ["ben"], async () => {
     await ben.evaluate(() => go("me"));
     await ben.waitForSelector("#pilot-code");
     await ben.fill("#pilot-code", PILOT_CODE);
@@ -368,11 +397,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
 
   /* ---------- Kickstarter backer code ---------- */
-  await journey("backers", async () => {
+  await journey("backers", [], async () => {
     cat = await phone("cat", SAVE("Cat Smith"));
     await cat.goto(APP + "#me");
     check((await signIn(cat, CAT)).ok, "backers: Cat signs in");
     ids.cat = await db.userId(CAT);
+    have.cat = !!ids.cat && !!(await cat.evaluate(() => window.TRCloud.user()));
     await cat.goto(APP + "#redeem=" + BACKER_CODE);
     await cat.waitForSelector("#bk-code");
     check(await cat.inputValue("#bk-code") === BACKER_CODE, "backers: the #redeem= link fills in the code");
@@ -383,6 +413,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const e = await db.one("select pass, source from public.entitlements where user_id = $1 and revoked_at is null", [ids.cat]);
     check(b && b.redeemed_by === ids.cat && e && e.pass === "household", "backers: the code is redeemed by Cat's account and gives a Household pass", { b, e });
     /* A used code says so, for anyone else. */
+    if (skip("backers: a used code refused for Ben", ["ben"])) return;
     await ben.goto(APP + "#redeem=" + BACKER_CODE);
     await ben.waitForSelector("#bk-code");
     await ben.click('[data-act="bkredeem"]');
@@ -391,7 +422,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
 
   /* ---------- Data export (admin console) and account deletion ---------- */
-  await journey("account", async () => {
+  await journey("account", [], async () => {
     ids.admin = await createUser(STACK.api, STACK.serviceKey, ADMIN);
     await db.q("insert into public.admin_users (user_id, role, note) values ($1, 'admin', 'Integration test')", [ids.admin]);
     const adm = await phone("admin");
@@ -405,6 +436,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await adm.click('form[data-form="signin"] button[type="submit"]');
     await adm.waitForSelector(".anav");
     check(await adm.locator('.anav [data-tab="people"]').count() === 1, "admin: the admin signs in to the console with an emailed code");
+    if (skip("account: Cat's data exported by the admin, then her account deleted", ["cat"])) { await adm.context().close(); return; }
     await adm.click('[data-tab="people"]');
     await adm.fill("#u-email", CAT);
     await adm.fill("#u-reason", "Subject access request IT-" + RUN);
@@ -436,7 +468,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await web.close();
   await db.close();
   if (notes.length) console.log("\nnotes:\n  " + notes.slice(0, 30).join("\n  "));
+  if (skipped.length) console.log("\nskipped (a prerequisite failed or was not run):\n  " + skipped.join("\n  "));
   console.log("\nerrors", JSON.stringify(errs, null, 1));
   if (errs.length) console.log(`screenshots of the pages at each failure: ${SHOTS}`);
-  process.exit(errs.length ? 1 : 0);
+  process.exit(errs.length || skipped.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
