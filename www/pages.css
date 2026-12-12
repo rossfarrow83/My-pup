@@ -103,3 +103,7 @@ input[type="tel"], input[type="date"] { font: inherit; width: 100%; min-height: 
 input[type="tel"][aria-invalid="true"], input[type="date"][aria-invalid="true"] { border-color: var(--red); }
 .ev { display: flex; flex-direction: column; gap: 12px; }
 .ev[hidden] { display: none; }
+/* Campaign updates and stretch goals (data/campaign-updates.json, with the backers flag): back.html and supporters.html */
+.updates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.update h3 { margin: 0; }
+.update.stretch { border-left: 6px solid var(--green); }

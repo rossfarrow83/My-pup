@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Campaign updates and stretch goals for back.html and supporters.html, newest first. Shown only while the backers flag is on in config.js. Edit in the admin console (Campaign tab, Campaign updates), download, replace this file and deploy. English only, like the pages. kind: update or stretch; goal: whole pounds (stretch goals); reached: true once the funded total passes it. Never put backers' names, emails or amounts here.",
+  "items": []
+}

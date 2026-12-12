@@ -65,5 +65,36 @@
     }
   }
 
-  window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, workerPost: workerPost, ukDate: ukDate };
+  // Campaign updates and stretch goals (data/campaign-updates.json; edited in the admin console's Campaign tab) for
+  // back.html and supporters.html. Only with the backers flag on; nothing shows when the file is empty or missing.
+  // Built with textContent only: the file is ours, but nothing in it can add markup.
+  function campaignUpdates(section) {
+    var raw = window.TR_CONFIG || {};
+    if (!section || !(raw.flags && raw.flags.backers === true)) return;
+    fetch("data/campaign-updates.json", { cache: "no-cache", credentials: "same-origin" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      var items = (d && Array.isArray(d.items) ? d.items : []).filter(function (u) { return u && typeof u.title === "string" && u.title; }).slice(0, 30);
+      if (!items.length) return;
+      var list = section.querySelector(".updates");
+      items.forEach(function (u) {
+        var li = document.createElement("li"), h = document.createElement("h3"), meta = document.createElement("p");
+        li.className = "card update" + (u.kind === "stretch" ? " stretch" : "");
+        h.textContent = String(u.title).slice(0, 120);
+        meta.className = "small";
+        var when = /^\d{4}-\d{2}-\d{2}$/.test(String(u.date)) ? ukDate(u.date + "T12:00:00Z") : "";
+        if (u.kind === "stretch") {
+          var goal = typeof u.goal === "number" && u.goal > 0 ? "£" + u.goal.toLocaleString("en-GB") : "";
+          meta.textContent = "Stretch goal" + (goal ? " at " + goal : "") + ": " + (u.reached ? "reached" : "not reached yet") + (when ? " · " + when : "");
+        } else meta.textContent = when;
+        li.appendChild(h); if (meta.textContent) li.appendChild(meta);
+        if (typeof u.text === "string" && u.text) { var p = document.createElement("p"); p.textContent = u.text.slice(0, 1000); li.appendChild(p); }
+        list.appendChild(li);
+      });
+      section.hidden = false;
+    }).catch(function () { /* no updates: nothing to show */ });
+  }
+
+  window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, workerPost: workerPost, ukDate: ukDate,
+    campaignUpdates: campaignUpdates };
 })();

@@ -43,6 +43,7 @@
     status.textContent = shown === 1 ? "1 supporter." : shown + " supporters.";
   }
 
+  window.TRPages.campaignUpdates($("updates"));   // only with the backers flag (data/campaign-updates.json)
   if (!on || !cfg.ready) return later();
   var ctl = typeof AbortController === "function" ? new AbortController() : null;
   var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : 0;

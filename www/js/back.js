@@ -5,7 +5,8 @@
      kickstarterLaunch  the launch date (ISO, like "2027-03-01"). Set: the date is shown. Empty: no date.
    The sign-up is the waitlist (the email Worker's /forms/waitlist, as join.html uses it) with source "kickstarter".
    It is on only when waitlistUrl and turnstileSiteKey are both set; otherwise nothing is sent from this page and it
-   offers the support email address instead. The funding goal and reward tiers come from data/backers.json.
+   offers the support email address instead. The funding goal and reward tiers come from data/backers.json. With the
+   backers flag on, campaign updates and stretch goals from data/campaign-updates.json are shown too.
    Nothing is stored in the browser. */
 (function () {
   "use strict";
@@ -81,6 +82,9 @@
       list.appendChild(li);
     });
   }).catch(function () { $("tiers-fail").hidden = false; });
+
+  /* ---------- Campaign updates and stretch goals (the backers flag; js/pages.js) ---------- */
+  window.TRPages.campaignUpdates($("updates"));
 
   /* ---------- "Tell me when it launches" ---------- */
   if (ksUrl) return;
