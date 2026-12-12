@@ -179,6 +179,11 @@ later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupan
 later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"));
 later(on("checkins"), "checkins", () => import("./features/checkins/index.js"));
 
+/* seasons and weekly challenges (docs/seasons.md): the "This week" card, seasonal events, challenge stickers */
+later(on("seasons"), "seasonsCalendar", () => import("./features/seasons/calendar.js"));
+later(on("seasons"), "seasons", () => import("./features/seasons/index.js"));
+later(on("seasons"), "seasonsView", () => import("./features/seasons/view.js"));
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();

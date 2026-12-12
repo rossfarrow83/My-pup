@@ -1,0 +1,38 @@
+/* Seasons and weekly challenges (features/seasons/, the seasons flag; docs/seasons.md). The seasonal look is decoration
+   only: an accent colour for the card's edge and icon, and a thin line under the top bar while an event is on. Text keeps
+   the usual colours. The accents are checked against the card's surface in light and dark mode (3:1 or more, for the
+   icon as a graphic), and the fireworks sparkle moves only when the device does not ask for reduced motion. */
+:root { --tw-accent: var(--green); --tw-fireworks: #5B3FA0; --tw-christmas: #A3243A; --tw-summer: #8A5300; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F2C230; } }
+:root[data-theme="dark"] { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F2C230; }
+.tw-fireworks { --tw-accent: var(--tw-fireworks); }
+.tw-christmas { --tw-accent: var(--tw-christmas); }
+.tw-summer { --tw-accent: var(--tw-summer); }
+
+.tw-card, .tw-season { border-left: 4px solid var(--tw-accent); }
+.tw-card .row { align-items: flex-start; gap: 12px; }
+.tw-badge { flex: none; width: 40px; height: 40px; color: var(--tw-accent); }
+.tw-icon { display: block; width: 100%; height: 100%; }
+.tw-lines { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tw-tips { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tw-draft { border-left: 3px solid var(--line); padding-left: 8px; }
+.tw-qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; }
+.tw-q p { margin: 0 0 6px; }
+.tw-quick { margin-top: 12px; }
+.tw-stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.tw-sticker { display: flex; align-items: center; gap: 8px; border: 2px solid var(--tw-accent); border-radius: 12px; padding: 6px 8px; font-size: 14px; }
+.tw-sticker .tw-icon { flex: none; width: 28px; height: 28px; color: var(--tw-accent); }
+
+/* A thin seasonal line under the top bar (data-season on <html>, set while an event is on). */
+:root[data-season="fireworks"] { --tw-accent: var(--tw-fireworks); }
+:root[data-season="christmas"] { --tw-accent: var(--tw-christmas); }
+:root[data-season="summer"] { --tw-accent: var(--tw-summer); }
+:root[data-season] #top { box-shadow: inset 0 -3px 0 var(--tw-accent); }
+
+/* The only movement: a slow twinkle on the fireworks icon, and only without a reduced-motion request. */
+@media (prefers-reduced-motion: no-preference) {
+  .tw-fireworks .tw-spark { animation: tw-twinkle 2.4s ease-in-out infinite; }
+  .tw-fireworks .tw-spark2 { animation-delay: 0.8s; }
+  .tw-fireworks .tw-spark3 { animation-delay: 1.6s; }
+}
+@keyframes tw-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }

@@ -37,6 +37,8 @@ const DEFAULTS = {
   companion: false,      // "Puppy's here" companion: the first 16 weeks' plan, checklist, logs, dates and vet summary (docs/companion.md)
   animatedPuppy: false,  // the animated, illustrated puppy rig in the simulation's room and the Puppy tab (features/pupanim, docs/puppy-art-spec.md)
   checkins: false,       // outcome check-ins: opt-in questions 1, 6 and 12 months after the puppy or kitten comes home; on the phone only without accounts (docs/outcomes.md)
+  seasons: false,        // weekly challenges and seasonal events (fireworks, Christmas, summer heat) with stickers; draft tips for vet review (docs/seasons.md)
+  seasonEvents: ["fireworks", "christmas", "summer"], // with seasons: the seasonal events shown; the remote switches can narrow it to switch one off
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};
