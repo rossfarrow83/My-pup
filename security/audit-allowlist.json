@@ -1,0 +1,4 @@
+{
+  "about": "Advisories accepted for a limited time by scripts/security/audit.mjs (docs/security-review.md, \"Dependency scanning\"). Each entry: id (GHSA-...), package, optional where (package folders such as \"worker/ask\"; every folder if left out), reason (why it cannot affect Trial Run), expires (YYYY-MM-DD, at most 180 days ahead). An expired entry fails the audit.",
+  "advisories": []
+}

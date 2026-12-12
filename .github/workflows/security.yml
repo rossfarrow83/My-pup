@@ -1,0 +1,44 @@
+name: Security
+# Dependency audit and secret scan (docs/security-review.md, "Dependency scanning" and "Secret scanning").
+# Weekly as well as on changes, because new advisories are published for packages that have not changed here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays 05:23 UTC, before Dependabot's run
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependencies:
+    name: Dependency audit (npm audit; production high+, development-only critical; allow-list with expiry)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      # Reads each package-lock.json only: nothing is installed, so no install script runs.
+      - name: npm audit for the app, every Worker and the integration suite
+        run: node scripts/security/audit.mjs
+
+  secrets:
+    name: Secret scan (tracked files and the whole history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0               # the whole history: a key removed in a later commit is still leaked
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Keys and tokens in the code and its history (scripts/security/secrets.mjs)
+        run: node scripts/security/secrets.mjs --history
+      - name: The scanner's own patterns and the audit's threshold rules
+        run: node --test tests/security-tools.test.js

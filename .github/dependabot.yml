@@ -1,0 +1,112 @@
+# Dependabot: weekly update pull requests, grouped so there are few of them (docs/security-review.md, "Dependency
+# scanning"). Security updates for known advisories also need "Dependabot security updates" switched on in the
+# repository's Settings > Code security; they are raised whatever the limits below say.
+# Every pull request runs the full Tests workflow and the Security workflow (npm audit and the secret scan).
+version: 2
+updates:
+  # The app: Capacitor and its plugins ship inside the iOS and Android apps; the rest are build and test tools.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(app)"
+    groups:
+      # Capacitor's packages move together (core, cli, ios, android, plugins), and a major version needs
+      # `npx cap migrate` and a native build, so majors come in their own group.
+      capacitor:
+        patterns: ["@capacitor/*", "@revenuecat/purchases-capacitor"]
+        update-types: [minor, patch]
+      capacitor-major:
+        patterns: ["@capacitor/*", "@revenuecat/purchases-capacitor"]
+        update-types: [major]
+      tools:
+        dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # @sentry/browser must match the version www/js/telemetry.js loads from Sentry's CDN (tests/privacy.js checks);
+      # update both together by hand.
+      - dependency-name: "@sentry/browser"
+
+  # The Cloudflare Workers: wrangler, vitest, TypeScript and the Workers types; the ask Worker also has the Anthropic SDK.
+  - package-ecosystem: npm
+    directories:
+      - "/worker/ask"
+      - "/worker/email"
+      - "/worker/insurer"
+      - "/worker/payments"
+      - "/worker/push"
+      - "/worker/reports"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Europe/London
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps(workers)"
+    groups:
+      workers:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # The integration suite (Supabase CLI, Miniflare, pg, Playwright).
+  - package-ecosystem: npm
+    directory: "/tests/integration"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Europe/London
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "deps(integration)"
+    groups:
+      integration:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # GitHub Actions, pinned to commit SHAs in .github/workflows/*.yml (the version in a comment); Dependabot updates both.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Europe/London
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps(actions)"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # fastlane (Gemfile): runs in the release workflow with the signing keys, so it is kept current.
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/London
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "deps(fastlane)"
+    groups:
+      fastlane:
+        patterns: ["*"]
+
+  # Android (Gradle): the versions in android/variables.gradle and android/build.gradle are the ones Capacitor sets
+  # (npx cap migrate updates them), so routine version updates are off (limit 0). Security updates still come.
+  # iOS uses Swift Package Manager through ios/App/CapApp-SPM, which the Capacitor CLI writes from the npm packages, so
+  # the npm updates above cover it; there is no CocoaPods Podfile.
+  - package-ecosystem: gradle
+    directory: "/android"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Europe/London
+    open-pull-requests-limit: 0
