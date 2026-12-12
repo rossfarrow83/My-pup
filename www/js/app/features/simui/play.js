@@ -9,6 +9,7 @@ import { t } from "../../core/i18n.js";
 import { whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
+import { puppyRig } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 import { SIM_DATA, hhmm, snapshotLearning } from "../sim/index.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
@@ -47,7 +48,7 @@ export function playHtml() {
   const head = `<div class="sim-status" id="sim-status">${statusInner(v)}</div>`;
   const scene = `<div class="sim-stage ${st.settings.leftHanded ? "lefty" : ""}" id="sim-stage">
     <div class="sim-scene" id="sim-scene" data-room="${esc(v.player.room)}"><div id="sim-room">${roomInner(v)}</div>
-      <div class="sim-pup" id="sim-pup" role="button" tabindex="0" aria-label="${esc(pupLabel(v))}" style="width:${pupWidth(v.puppy)}px">${rigSvg(pupDog(), "")}<span class="sim-bubble" id="sim-bubble" aria-hidden="true" hidden></span></div>
+      <div class="sim-pup" id="sim-pup" role="button" tabindex="0" aria-label="${esc(pupLabel(v))}" style="width:${pupWidth(v.puppy)}px">${(puppyRig() || { svg: rigSvg }).svg(pupDog(), "")}<span class="sim-bubble" id="sim-bubble" aria-hidden="true" hidden></span></div>
       <div class="sim-caption" id="sim-caption" aria-hidden="true"></div>
       <div class="sim-tapwhat" id="sim-tapwhat" aria-hidden="true" hidden></div>
       <div class="sim-noise" id="sim-noise">${esc(noiseCaption(v))}</div>
@@ -343,7 +344,8 @@ export function rerender() {
 function mountRig() {
   const n = document.getElementById("sim-pup");
   if (!n) return;
-  P.rig = new Rig(n, { reduced: reducedMotion() });
+  const ar = puppyRig();   /* the animated puppy (animatedPuppy flag), or this rig */
+  P.rig = ar ? ar.create(n, { reduced: reducedMotion() }) : new Rig(n, { reduced: reducedMotion() });
   P.rig.slow = S.sim.settings.timingAssist ? UI().timingAssistWindowMul : 1;
 }
 /* After every simulated minute and every action: the parts of the page that follow the sim. */

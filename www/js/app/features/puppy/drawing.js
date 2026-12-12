@@ -7,6 +7,13 @@ import { esc } from "../../core/ui.js";
    out stays the puppy's. With no sibling set, nothing changes. */
 let ALT = null;
 export function setAltDrawing(d) { ALT = d || null; }
+/* The animated puppy (animatedPuppy flag, features/pupanim/) registers itself here when it loads: { svg, body, create }.
+   Only the live puppy uses it (the Puppy tab's home room, the simulation's room and practice room); everywhere else,
+   and with the flag off, the drawings below stay as they are. Never for the kitten. */
+let RIG = null;
+export function setPuppyRig(r) { RIG = r || null; }
+export const puppyRig = () => (ALT ? null : RIG);
+export function animatedBody(b, pose) { const r = puppyRig(); return r ? r.body(b, pose) : dogBody(b, pose); }
 
 /* ---------- Puppy drawing ---------- */
 export function puppy(b, mood) {

@@ -9,7 +9,7 @@ import { breed } from "../match.js";
 import { absHour, act, isNapping, isNight } from "../trial/quick.js";
 import { liveMood, vTrial } from "../trial/view.js";
 import { ACC, accOn } from "./accessories.js";
-import { bedSvg, dogBody } from "./drawing.js";
+import { animatedBody, bedSvg, dogBody } from "./drawing.js";
 import { Pname, dogW, pupAgeChip, pupDog, pupWeeks } from "./growth.js";
 import { TRICKS, trickNeed, trickOn } from "./tricks.js";
 
@@ -90,7 +90,7 @@ export function homeRoomHtml() {
   const pd = pupDog();
   return `<div class="card"><div class="row"><h1 class="h3 grow">${esc(Pname())}</h1>${pupAgeChip()}</div>
     <div class="scene" id="home-scene"><span class="fix" style="left:3%">${t("puppy.room.bed_2", { v1: S.pup.bed && accOn(ACC[4]) ? bedSvg() : ICONS.nap })}</span><span class="fix" style="left:24%">${t("puppy.room.bowl", { feed: ICONS.feed })}</span><span class="fix" style="right:3%">${t("puppy.room.garden", { toilet: ICONS.toilet })}</span>
-      <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${homeTapLabel(esc(Pname()))}">${dogBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
+      <button class="dog ${homeDogCls()}" id="home-dog" data-act="homepet" style="left:52%;width:${dogW()}px" aria-label="${homeTapLabel(esc(Pname()))}">${animatedBody(pd, homePose())}</button></div>${homeRoomBelow()}</div>`;
 }
 export function gamesHtml() {
   const row = (tt, d, attrs, chip) => `<li><span class="grow"><b>${tt}</b><span class="small" style="display:block">${d}</span></span>${chip ? `<span class="chip good">${chip}</span>` : ""}<button class="btn ghost" ${attrs}>${t("puppy.room.play")}</button></li>`;

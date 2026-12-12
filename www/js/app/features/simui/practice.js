@@ -5,6 +5,7 @@
 import { t } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
+import { puppyRig } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
 import { Rig, rigSvg } from "./rig.js";
@@ -20,7 +21,7 @@ export function practiceHtml() {
   const D = simData(), sig = (id) => D.signals[id] || { caption: id };
   const T = PR.trainer;
   return `<h1 class="h2" tabindex="-1">${t("sim.ui.practice_title")}</h1><p class="lede">${t("sim.ui.practice_lede")}</p>
-    <div class="card"><div class="sim-scene practice" id="pr-scene"><div class="sim-pup" id="pr-pup" role="img" aria-label="${esc(t("sim.ui.practice_pup"))}" style="width:130px;transform:translate3d(0,0,0)">${rigSvg(pupDog(), "")}</div><div class="sim-caption" id="pr-caption" aria-live="polite">${esc(PR.caption)}</div></div>
+    <div class="card"><div class="sim-scene practice" id="pr-scene"><div class="sim-pup" id="pr-pup" role="img" aria-label="${esc(t("sim.ui.practice_pup"))}" style="width:130px;transform:translate3d(0,0,0)">${(puppyRig() || { svg: rigSvg }).svg(pupDog(), "")}</div><div class="sim-caption" id="pr-caption" aria-live="polite">${esc(PR.caption)}</div></div>
       <label class="row"><input type="checkbox" id="pr-slow" ${PR.slow ? "checked" : ""}> ${t("sim.ui.slow_motion")}</label></div>
     <div class="card"><h3>${t("sim.ui.practice_signals")}</h3><p class="small">${t("sim.ui.practice_signals_note")}</p><div class="sim-acts">${GALLERY.map((id) => `<button class="btn ghost" data-pr-sig="${id}">${esc(sig(id).caption)}</button>`).join("")}</div>
       <h3>${t("sim.ui.practice_poses")}</h3><div class="sim-acts">${POSES_SHOWN.map((p) => `<button class="btn ghost" data-pr-pose="${p}" aria-pressed="${PR.pose === p}">${esc(t("sim.ui.pose." + p))}</button>`).join("")}</div></div>
@@ -34,7 +35,8 @@ export function practiceHtml() {
 
 export function mountPractice() {
   const n = document.getElementById("pr-pup"); if (!n) return;
-  PR.rig = new Rig(n, { reduced: reducedMotion() });
+  const ar = puppyRig();   /* the animated puppy (animatedPuppy flag), or the simulation's rig */
+  PR.rig = ar ? ar.create(n, { reduced: reducedMotion() }) : new Rig(n, { reduced: reducedMotion() });
   PR.rig.slow = PR.slow ? 3 : 1;
   PR.rig.update({ pose: PR.pose, layers: {}, signals: [], asleep: PR.pose === "lieAsleep" }, performance.now());
   const slow = document.getElementById("pr-slow");

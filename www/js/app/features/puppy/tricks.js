@@ -4,7 +4,7 @@ import { midSentence, t } from "../../core/i18n.js";
 import { registerAction, registerClick } from "../../core/registry.js";
 import { $, fx } from "../../core/ui.js";
 import { LEVELS, SK_NAMES, skillLevel } from "../skills.js";
-import { dogBody } from "./drawing.js";
+import { animatedBody } from "./drawing.js";
 import { Pname, pupDog } from "./growth.js";
 import { homeDogCls, homePose } from "./room.js";
 
@@ -19,10 +19,10 @@ export function doTrick(id) {
   const tk = TRICKS.find((x) => x.id === id), n = $("#home-dog"); if (!n || !tk || !trickOn(tk)) return;
   clearTimeout(trickT);
   n.className = "dog trick t-" + tk.id; void n.offsetWidth;
-  n.innerHTML = dogBody(pupDog(), tk.pose);
+  n.innerHTML = animatedBody(pupDog(), tk.pose);
   const st = $("#trick-status"); if (st) st.textContent = Pname() + " " + tk.say + ".";
   fx("good");
-  trickT = setTimeout(() => { const m = $("#home-dog"); if (!m) return; m.className = "dog " + homeDogCls().replace(/zoom\S*/g, ""); m.innerHTML = dogBody(pupDog(), homePose()); }, 2200);
+  trickT = setTimeout(() => { const m = $("#home-dog"); if (!m) return; m.className = "dog " + homeDogCls().replace(/zoom\S*/g, ""); m.innerHTML = animatedBody(pupDog(), homePose()); }, 2200);
 }
 export function homeTap() {
   const on = TRICKS.filter(trickOn);
