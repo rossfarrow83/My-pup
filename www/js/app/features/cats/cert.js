@@ -17,18 +17,20 @@ import { CAT_TYPES } from "./games.js";
 import { catMode } from "./species.js";
 import { catLive, catTotals } from "./trial.js";
 
+/* One answer to the cat-type questions, or "Not answered" when none was kept (as the puppy record, certificate.js). */
+const catAnswer = (q, a) => { const v = a && a[q.id], o = Number.isInteger(v) ? q.opts[v] : null; return o && typeof o.text === "string" ? o.text : t("certificate.not_answered"); };
 export function vCatPass() {
   const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, kt = S.cat.trial, J = jur(), ready = certReady(), C = S.cat.ctype;
   const need = [[t("cats.cert.need_type"), C.done, "ctype"], [t("cats.cert.need_trial"), S.trial.status === "done", "trial"], [t("cats.cert.need_mc"), mc.passed, "test"], [t("cats.cert.need_hz"), hz.passed, "test"], [t("cats.cert.need_rd"), rd.passed, "test"]];
   if (ready && !S.code) { S.code = "TR-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); S.passDate = Date.now(); save(); }
-  const { spent, care } = catTotals(), done = kt.status === "done";
+  const { spent, care, missing } = catTotals(), done = kt.status === "done";
   const date = formatDate(S.passDate || Date.now(), { day: "numeric", month: "long", year: "numeric" });
   const allSteps = GEN_STEPS.map(([k, l]) => ["g:" + k, l]).concat((J.steps || []).map(([k, l]) => [J.id + ":" + k, l])), ticks = allSteps.filter(([k]) => S.jsteps[k]).length;
   const stepBtn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
-  const prof = C.done ? CAT_TYPES.map((q) => `<dt>${esc(q.q)}</dt><dd>${esc(q.opts[C.a[q.id]].text)}</dd>`).join("") : `<dt>${t("cats.cert.profile")}</dt><dd>${t("cats.cert.answer_type")}</dd>`;
+  const prof = C.done ? CAT_TYPES.map((q) => `<dt>${esc(q.q)}</dt><dd>${esc(catAnswer(q, C.a))}</dd>`).join("") : `<dt>${t("cats.cert.profile")}</dt><dd>${t("cats.cert.answer_type")}</dd>`;
   /* The realistic kitten trial (features/kitsim, kitSim flag) is named as such; its wording is only there with the flag on. */
   const sim = done && kt.kitsim && hasT("kitsim.cert_line");
-  const trialLine = sim ? t("kitsim.cert_line", { care, good: kt.kitsim.good, n: kt.kitsim.decisions, spent: money(spent) }) : done ? t("cats.cert.trial_line", { care, spent: money(spent), v1: catLive(kt) ? t("cats.cert.live_days", { n: kt.live.days }) : "" }) : t("cats.cert.not_finished");
+  const trialLine = done && missing ? t("certificate.trial_summary_unavailable", { v1: "" }) : sim ? t("kitsim.cert_line", { care, good: kt.kitsim.good, n: kt.kitsim.decisions, spent: money(spent) }) : done ? t("cats.cert.trial_line", { care, spent: money(spent), v1: catLive(kt) ? t("cats.cert.live_days", { n: kt.live.days }) : "" }) : t("cats.cert.not_finished");
   return `<h1 class="h2">${ready ? t("cats.cert.you_passed") : t("cats.cert.your_certificate")}</h1>
     ${ready ? "" : `<div class="card"><h3>${t("cats.cert.still_to_do")}</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">${t("cats.cert.done")}</span>` : `<button class="btn ghost" data-go="${n[2]}">${t("cats.cert.go")}</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">${t("cats.cert.name_on")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("cats.cert.your_name")}" autocomplete="name" maxlength="40"></div>

@@ -215,7 +215,8 @@ const EXPECT = {
   lesson: (s, p) => s.view === 'learn' && p.evaluate(() => TR.S.learn.open === 1 || TR.S.learn.open === '1'),
   theory: (s, p) => s.view === 'test' && p.evaluate(() => TR.S.test.mc.status === 'run' && !!document.querySelector('#view [data-tq]')),
   certificate: (s, p) => s.view === 'pass' && p.evaluate(() => !!document.querySelector('#view .cert')),
-  household: (s, p) => s.view === 'trial' && p.evaluate(() => !!document.querySelector('#lh-panel')),
+  /* the demo's live connection is up (demo-kit/net.js TRDemoCloud), not stuck "connecting" until the app gives up */
+  household: (s, p) => s.view === 'trial' && p.evaluate(() => !!document.querySelector('#lh-panel') && TR.RT.status === 'live'),
   companion: (s) => s.view === 'companion',
   meetups: (s, p) => s.view === 'local' && p.evaluate(() => document.querySelectorAll('#meetups .meetup').length >= 2),
   qa: (s, p) => s.view === 'qa' && p.evaluate(() => document.querySelectorAll('#view .qa-list > li').length >= 2),
@@ -254,6 +255,14 @@ async function tour(b, URL, o) {
     const st = await stop(p, info, id, o.lang);
     const good = await EXPECT[id](st, p);
     check(good, `${combo}: tour stop "${id}" shows its screen (${st.url} ${st.view || ''} ${st.h1.join(' | ')})`);
+    /* The household panel stays as it is past the app's connect timeout (10 s, features/live/sync.js): before the demo's
+       live connection said it was up, the panel then said "Live sharing is not available right now" and kept coming
+       back to it (seen after the puppy game's clock had been run on). */
+    if (id === 'household' && o.width === 390 && o.lang === 'en') {
+      await p.waitForTimeout(11500);
+      const lh = await p.evaluate(() => ({ status: TR.RT.status, panel: (document.querySelector('#lh-panel') || {}).innerText || '', share: !!document.querySelector('#lh-panel [data-act="lhshareon"]') }));
+      check(lh.status === 'live' && lh.share && !/not available/i.test(lh.panel), `${combo}: the household panel still offers sharing after the connect timeout (never "Live sharing is not available")`, lh);
+    }
     /* 320 px: the banner still covers nothing (it wraps onto more lines and pushes the page down). */
     if (o.width === 390 && ['first', 'sim', 'certificate', 'cohort', 'insights'].includes(id)) {
       await p.setViewportSize({ width: 320, height: 640 }); await p.waitForTimeout(200);

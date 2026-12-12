@@ -151,7 +151,8 @@ const STUB = `(function () {
       return bus("connect", [h, meta]).then(function (r) {
         if (!r.ok) return r;
         window.__liveH = handlers; setTimeout(function () { handlers.status("live"); }, 10);
-        return { ok: true, close: function () { window.__liveH = null; window.__bus(uid, "disconnect", []); }, retrack: function () {} };
+        /* As Supabase's removeChannel: the closed channel's own handlers hear "closed" once the server has let it go. */
+        return { ok: true, close: function () { window.__liveH = null; window.__bus(uid, "disconnect", []); setTimeout(function () { handlers.status("closed"); }, 30); }, retrack: function () {} };
       });
     },
     pushPrefs: function () { return ok({ prefs: null }); },
@@ -241,8 +242,14 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   await until(ben, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, 'join card');
   check(/Ada started it/.test(await ben.locator('#lh-panel').innerText()), 'Ben, whose app was already open, is offered the household\'s running trial without reloading');
   check(benLoads() > loadsBefore && benLoads() - loadsBefore <= 2, 'the open app loads the household once more to find it (not in a loop)', { before: loadsBefore, after: benLoads() });
+  /* Joining replaces Ben's connection. The replaced channel's late "closed" (and its connect timeout) must not touch the
+     new one: Ben's panel never says "Live sharing is not available" on the way (features/live/sync.js lhConnect). */
+  await ben.evaluate(() => { const RT = TR.RT; let v = RT.status; window.__st = []; Object.defineProperty(RT, 'status', { configurable: true, enumerable: true, get: () => v, set: (x) => { v = x; window.__st.push(x); } }); });
   await ben.click('button[data-act="lhjoin"]');
   await until(ben, () => TR.lhLinked() && TR.RT.status === 'live', null, 'Ben joins');
+  await ben.waitForTimeout(400);
+  { const st = await ben.evaluate(() => ({ seen: window.__st, now: TR.RT.status, fallback: /Live sharing is not available/.test(document.body.innerText) }));
+    check(st.now === 'live' && !st.seen.some((x) => x === 'offline' || x === 'fallback') && !st.fallback, 'joining replaces the connection without a moment of "Live sharing is not available" (the replaced channel\'s late "closed" is ignored)', st); }
   await decide(ben);
   const same = await Promise.all([ada, ben].map((p) => p.evaluate(() => ({ id: S.trial.live.id, n: S.trial.live.moments.length, breed: S.breed, people: S.house.people }))));
   check(same[0].id === same[1].id && same[0].n === same[1].n && same[1].breed === 'lab' && same[1].people.join() === 'Ada,Ben', 'both phones have the same puppy, moments and people', same);

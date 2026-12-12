@@ -177,11 +177,15 @@ export function skipHtml() {
 }
 
 /* ---------- The result (spec 9.5): plain lines, no single number ---------- */
+/* A result saved without its lines or totals (an old or partial save) says the summary is not available rather than
+   show "undefined" or invent figures. */
+const RES_TOTALS = ["meals", "weesOutside", "accidents", "nightCalm", "nightWakings"];
 export function resultHtml() {
   const st = simS(), r = st.result; if (!r) return "";
-  return `<h1 class="h2" tabindex="-1">${t("sim.ui.result_title")}</h1><div class="card"><h3>${st.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (st.difficulty === "gentle" ? "gentle" : "realistic")) })}</h3><ul class="sim-result">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
-    <p class="small">${t("sim.ui.result_note")}</p></div>
-    <div class="card"><table><tr><td>${t("sim.ui.res.meals")}</td><td class="n">${r.totals.meals}</td></tr><tr><td>${t("sim.ui.res.outside")}</td><td class="n">${r.totals.weesOutside}</td></tr><tr><td>${t("sim.ui.res.accidents")}</td><td class="n">${r.totals.accidents}</td></tr><tr><td>${t("sim.ui.res.nights")}</td><td class="n">${t("sim.ui.of", { a: r.totals.nightCalm, b: r.totals.nightWakings })}</td></tr></table></div>
+  const lines = (Array.isArray(r.lines) ? r.lines : []).filter((l) => typeof l === "string" && l), tot = r.totals, has = !!tot && RES_TOTALS.every((k) => Number.isFinite(tot[k]));
+  return `<h1 class="h2" tabindex="-1">${t("sim.ui.result_title")}</h1><div class="card"><h3>${st.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (st.difficulty === "gentle" ? "gentle" : "realistic")) })}</h3>${lines.length ? `<ul class="sim-result">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+    <p class="small">${t("sim.ui.result_note")}</p>` : `<p>${t("trial.view.summary_unavailable")}</p>`}</div>
+    ${has ? `<div class="card"><table><tr><td>${t("sim.ui.res.meals")}</td><td class="n">${tot.meals}</td></tr><tr><td>${t("sim.ui.res.outside")}</td><td class="n">${tot.weesOutside}</td></tr><tr><td>${t("sim.ui.res.accidents")}</td><td class="n">${tot.accidents}</td></tr><tr><td>${t("sim.ui.res.nights")}</td><td class="n">${t("sim.ui.of", { a: tot.nightCalm, b: tot.nightWakings })}</td></tr></table></div>` : ""}
     ${goAheadHtml()}
     ${S.trial.decision === "other" ? `<button class="btn" data-go="match">${t("trial.view.back_to_the_shortlist")}</button>` : `<button class="btn" data-go="learn">${t("sim.ui.go_lessons")}</button>`}<button class="btn ghost" data-sim="again">${t("sim.ui.run_again")}</button>`;
 }

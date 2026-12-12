@@ -143,6 +143,12 @@ function refresh() {
 }
 
 /* ---------- Connecting ---------- */
+/* Each connection attempt has a number. A connection that has been replaced (reconnecting, joining a trial, signing
+   out) can still report: Realtime tells a closed channel's handlers "closed" once the server has let it go, which can
+   be after the new connection is live, and an earlier attempt's connect timeout can fire while a later attempt is
+   still connecting (timers that were held back fire together after a phone sleeps or the clock jumps). Only the
+   current attempt may change the status, so a working connection never shows "Live sharing is not available". */
+let attempts = 0;
 export async function lhConnect() {
   if (simPending()) return;   // see watch()
   if (!lhEligible() || RT.busy) return;
@@ -151,20 +157,21 @@ export async function lhConnect() {
   if (LH.hid && LH.hid !== h.id) { dropQueue("household"); LH = Object.assign(fresh(), { cid: LH.cid }); lhKeep(); }
   LH.hid = h.id;
   RT.status = "connecting";
+  const n = ++attempts, current = () => n === attempts;
   try {
     const r = await C.liveLoad(h.id);
     if (!r.ok) { lost(r.error && r.error.code); return; }
     await loaded(r.data);
-    if (RT.conn) { try { RT.conn.close(); } catch (e) { /* gone */ } RT.conn = null; }
+    if (RT.conn) { const old = RT.conn; RT.conn = null; try { old.close(); } catch (e) { /* gone */ } }
     const me = LH.members.find((m) => m.id === LH.me);
     const c = await C.liveConnect(h.id, { name: (me && me.name) || lhFirstName(S.name) }, {
       action: (a) => { heard(a); },
-      presence: (list) => { RT.online = list; lhPaint(); },
-      status: (s) => { if (s === "live") { RT.status = "live"; RT.retry = 0; stopPolling(); lhFlush().then(lhCatchUp); lhPaint(); } else if (RT.status === "live" || RT.status === "connecting") lost(s === "closed" ? "offline" : "realtime_unavailable"); }
+      presence: (list) => { if (!current()) return; RT.online = list; lhPaint(); },
+      status: (s) => { if (!current()) return; if (s === "live") { RT.status = "live"; RT.retry = 0; stopPolling(); lhFlush().then(lhCatchUp); lhPaint(); } else if (RT.status === "live" || RT.status === "connecting") lost(s === "closed" ? "offline" : "realtime_unavailable"); }
     });
     if (!c.ok) { lost("realtime_unavailable"); return; }
     RT.conn = c;
-    setTimeout(() => { if (RT.status === "connecting") lost("realtime_unavailable"); }, CONNECT_TIMEOUT);
+    setTimeout(() => { if (current() && RT.status === "connecting") lost("realtime_unavailable"); }, CONNECT_TIMEOUT);
   } finally { RT.busy = false; lhPaint(); }
 }
 /* Realtime or the server could not be reached. A shared trial keeps queuing and polls; otherwise the trial stays on
@@ -179,7 +186,7 @@ function lost(code) {
 }
 function startPolling() { if (!RT.poller) RT.poller = setInterval(() => { if (online()) { lhFlush().then(lhCatchUp); } }, POLL); }
 function stopPolling() { clearInterval(RT.poller); RT.poller = null; }
-export function lhDisconnect() { clearTimeout(RT.timer); stopPolling(); if (RT.conn) { try { RT.conn.close(); } catch (e) { /* gone */ } } RT.conn = null; RT.status = "off"; RT.online = []; }
+export function lhDisconnect() { attempts++; clearTimeout(RT.timer); stopPolling(); if (RT.conn) { try { RT.conn.close(); } catch (e) { /* gone */ } } RT.conn = null; RT.status = "off"; RT.online = []; }
 
 /* The server's view of the household (live_load). */
 async function loaded(d) {

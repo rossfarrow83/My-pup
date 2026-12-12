@@ -110,3 +110,16 @@ Welsh 60: 15 names, 12 places, 5 medicines, 5 words and 23 placeholder lines.
   if the days change, so the app takes it from the English.
 - `prices.json` `country` and `note` (Welsh, 9): ISO country codes and developer notes. The Welsh file holds only the
   market names, so prices, codes and notes always come from the English (`welsh.md`).
+
+## Added since (certificate fixes, December 2026)
+
+Three new texts in `strings.json`, drafted in German and Welsh, need a native speaker's review like the rest:
+
+| Key | English | German draft | Welsh draft |
+|---|---|---|---|
+| `certificate.not_answered` | Not answered | Nicht beantwortet | Heb ei ateb |
+| `certificate.trial_summary_unavailable` | Finished; the trial summary is not available{v1} | Abgeschlossen; die Zusammenfassung des Probelaufs ist nicht verfügbar{v1} | Wedi’i orffen; nid yw crynodeb y treial ar gael{v1} |
+| `trial.view.summary_unavailable` | The trial summary is not available. | Die Zusammenfassung des Probelaufs ist nicht verfügbar. | Nid yw crynodeb y treial ar gael. |
+
+They are shown when saved progress lacks the breed (or cat-type) answers or a finished trial's figures: an old or
+partial save, or the App Review demo account's seed. `{v1}` is the kind of trial that was run, when known.

@@ -105,6 +105,10 @@ kitten's live trial the same way, in kitten wording (`cats.over.live.*` in `stri
   `docs/offline-households.md`.
 - **No Realtime** (blocked network, the service down, the channel refused): the phone checks the log every 20
   seconds instead, while online.
+- **Reconnecting** (joining a trial, coming back online, a retry): only the newest connection attempt may change the
+  status. A replaced channel's late "closed" (Realtime sends it once the server has let the channel go, which can be
+  after the new one is live) and an earlier attempt's 10-second connect timeout are ignored, so a working connection
+  never flips to "Live sharing is not available".
 - **No server at all** (Supabase not set up, signed out, no household, or `realtime_unavailable` with no log
   either): the panel offers the one-phone flow, the existing hand-over link, so the household can carry on with
   one phone at a time.

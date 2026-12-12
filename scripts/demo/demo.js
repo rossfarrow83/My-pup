@@ -129,8 +129,8 @@
         Object.assign(X.hz, { status: "done", passed: true, found: [1, 2, 3, 4, 5, 6] });
         Object.assign(X.rd, { status: "done", passed: true, score: 2 });
         T.S.trial.status = "done"; T.S.road.trialDone = true; T.S.certOnline = T.S.certOnline || { code: "TRDEMO0SAMPLE", link: "" };
-        /* The seed has the breed questions done but no answers kept; the certificate lists them, so the sample
-           learner gets sample answers (option numbers in content/<lang>/matcher.json), never shown as "undefined". */
+        /* The seed has the breed questions done but no answers kept (the certificate would say "Not answered"), so the
+           sample learner gets sample answers (option numbers in content/<lang>/matcher.json) for the tour. */
         if (T.S.match && T.S.match.done && (!T.S.match.a || T.S.match.a.alone === undefined)) T.S.match.a = Object.assign({ alone: 1, ex: 1, home: 1, groom: 1, budget: 1, exp: 0, kids: 1 }, T.S.match.a);
         T.save();
         return show("pass");

@@ -100,10 +100,15 @@ export function tick() {
   updateLive(); save(); syncTimer();
 }
 export function finishTrial() { const t = S.trial; if (isLive(t)) liveWrapUp(); t.status = "done"; S.road.trialDone = true; bestFromTrial(S.best, t); track("trial_finished", { day: t.day || 0, household: S.house.people.filter(Boolean).length || 1, mode: t.mode || "quick" }); t.pending = null; t.result = null; addXp(40); save(); render(); }
+/* The needs met (% of waking hours) and the spend. missing: the figures were not kept (no waking hours or no cost
+   ledger: an old or partial save, the App Review demo account's seed), so the certificate and the result say the
+   summary is not available instead of showing 0% and £0.00. */
 export function trialTotals() {
-  const t = S.trial, spent = t.ledger.reduce((s, l) => s + l.amount, 0);
-  const care = t.st.wakeHours ? Math.round(100 * t.st.okHours / t.st.wakeHours) : 0;
-  return { spent, care };
+  const t = S.trial, st = t.st || {}, ledger = Array.isArray(t.ledger) ? t.ledger : null;
+  const spent = ledger ? ledger.reduce((s, l) => s + (l && Number.isFinite(l.amount) ? l.amount : 0), 0) : 0;
+  const missing = !ledger || !(st.wakeHours > 0) || !Number.isFinite(st.okHours);
+  const care = missing ? 0 : Math.round(100 * st.okHours / st.wakeHours);
+  return { spent, care, missing };
 }
 export function syncTimer() {
   clearTimeout(timer); timer = null;

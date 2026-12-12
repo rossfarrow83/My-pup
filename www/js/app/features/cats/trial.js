@@ -202,9 +202,12 @@ export function catFinish() {
   S.trial.status = "done"; S.road.trialDone = true;
   track("trial_finished", { mode: tt.mode, species: "cat" }); addXp(40); save(); render();
 }
+/* As trialTotals() (trial/quick.js): missing when a finished trial's figures were not kept, so nothing shows 0% and £0.00. */
 export function catTotals() {
-  const tt = T(), spent = tt.ledger.reduce((s, l) => s + l.amount, 0), care = tt.st.wakeHours ? Math.round(100 * tt.st.okHours / tt.st.wakeHours) : 0;
-  return { spent, care };
+  const tt = T(), st = tt.st || {}, ledger = Array.isArray(tt.ledger) ? tt.ledger : null;
+  const spent = ledger ? ledger.reduce((s, l) => s + (l && Number.isFinite(l.amount) ? l.amount : 0), 0) : 0;
+  const missing = !ledger || !(st.wakeHours > 0) || !Number.isFinite(st.okHours);
+  return { spent, care: missing ? 0 : Math.round(100 * st.okHours / st.wakeHours), missing };
 }
 
 /* ---------- Decisions ---------- */
@@ -384,8 +387,9 @@ function metersHtml() {
   return Object.keys(names).map((k) => { const v = m[k], s = v >= 60 ? t("cats.trial.fine") : v >= 30 ? t("cats.trial.soon") : t("cats.trial.now"); return `<div class="meter"><span>${names[k]}</span><div class="bar"><i class="${v < 30 ? "low" : ""}" style="width:${v}%"></i></div><em>${s}</em></div>`; }).join("");
 }
 function ledgerHtml(full) {
-  const tt = T(), rows = {}; tt.ledger.forEach((l) => { rows[l.label] = (rows[l.label] || 0) + l.amount; });
-  const keys = Object.keys(rows), total = tt.ledger.reduce((s, l) => s + l.amount, 0);
+  const tt = T(), rows = {}, ledger = (Array.isArray(tt.ledger) ? tt.ledger : []).filter((l) => l && Number.isFinite(l.amount));
+  ledger.forEach((l) => { rows[l.label] = (rows[l.label] || 0) + l.amount; });
+  const keys = Object.keys(rows), total = ledger.reduce((s, l) => s + l.amount, 0);
   return `<table>${(full ? keys : keys.slice(-4)).map((k) => `<tr><td>${esc(k)}</td><td class="n">${money(rows[k])}</td></tr>`).join("")}<tr class="total"><td>${t("cats.trial.spent_so_far")}</td><td class="n">${money(total)}</td></tr></table>`;
 }
 /* Where the kitten is in the room, and how it holds itself. Body language follows its needs. */
@@ -472,12 +476,12 @@ export function vCatTrial() {
   const tt = T(), live = catLive(tt), pd = pupDog();
   if (tt.status === "idle") return setupHtml();
   if (tt.status === "done") {
-    const { spent, care } = catTotals(), s = tt.st, L = live ? tt.live : null, ran = L ? L.moments.filter((x) => x.st !== "due") : [], met = ran.filter((x) => x.st === "done").length;
+    const { care, missing } = catTotals(), s = tt.st, L = live ? tt.live : null, ran = L ? L.moments.filter((x) => x.st !== "due") : [], met = ran.filter((x) => x.st === "done").length;
     const dec = tt.decision ? `<div class="ok"><p>${tt.decision === "yes" ? t("cats.trial.dec_yes_note") : t("cats.trial.dec_no_note")}</p></div>` : "";
-    return `<h2>${t("cats.trial.complete")}</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pd, "slowblink")}</div><div class="grow"><h3>${(L && L.days === 7 ? t("cats.trial.days_with_7") : t("cats.trial.days_with_3"))}</h3><p class="small">${t("cats.trial.needs_met", { care })}</p></div></div>
-      <table>${L ? `<tr><td>${t("cats.trial.moments_on_time")}</td><td class="n">${met} / ${ran.length}</td></tr>` : ""}<tr><td>${t("cats.trial.r_meals")}</td><td class="n">${s.meals}</td></tr><tr><td>${t("cats.trial.r_litters")}</td><td class="n">${s.litters}</td></tr><tr><td>${t("cats.trial.r_plays")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("cats.trial.r_cycles")}</td><td class="n">${s.cycles}</td></tr><tr><td>${t("cats.trial.r_night")}</td><td class="n">${s.nightOk ? t("cats.trial.calm") : s.nightBad ? t("cats.trial.not_calm") : "–"}</td></tr><tr><td>${t("cats.trial.r_misses")}</td><td class="n">${s.misses}</td></tr><tr><td>${t("cats.trial.r_scratches")}</td><td class="n">${s.scratches}</td></tr><tr><td>${t("cats.trial.r_haz")}</td><td class="n">${s.hazOk} / ${s.hazOk + s.hazBad}</td></tr></table></div>
+    return `<h2>${t("cats.trial.complete")}</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${kittenFace(pd, "slowblink")}</div><div class="grow"><h3>${(L && L.days === 7 ? t("cats.trial.days_with_7") : t("cats.trial.days_with_3"))}</h3><p class="small">${missing ? t("trial.view.summary_unavailable") : t("cats.trial.needs_met", { care })}</p></div></div>
+      ${missing ? "" : `<table>${L ? `<tr><td>${t("cats.trial.moments_on_time")}</td><td class="n">${met} / ${ran.length}</td></tr>` : ""}<tr><td>${t("cats.trial.r_meals")}</td><td class="n">${s.meals}</td></tr><tr><td>${t("cats.trial.r_litters")}</td><td class="n">${s.litters}</td></tr><tr><td>${t("cats.trial.r_plays")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("cats.trial.r_cycles")}</td><td class="n">${s.cycles}</td></tr><tr><td>${t("cats.trial.r_night")}</td><td class="n">${s.nightOk ? t("cats.trial.calm") : s.nightBad ? t("cats.trial.not_calm") : "–"}</td></tr><tr><td>${t("cats.trial.r_misses")}</td><td class="n">${s.misses}</td></tr><tr><td>${t("cats.trial.r_scratches")}</td><td class="n">${s.scratches}</td></tr><tr><td>${t("cats.trial.r_haz")}</td><td class="n">${s.hazOk} / ${s.hazOk + s.hazBad}</td></tr></table>`}</div>
       ${sharesHtml(tt, live ? t("household.in_a_live_trial_who") : "")}
-      <div class="card"><h3>${t("cats.trial.what_it_cost")}</h3>${ledgerHtml(true)}<p class="small">${t("cats.trial.illustrative_ins", { v1: tt.insured ? t("cats.trial.had_ins") : t("cats.trial.no_ins") })}</p></div>
+      <div class="card"><h3>${t("cats.trial.what_it_cost")}</h3>${Array.isArray(tt.ledger) ? ledgerHtml(true) : `<p>${t("trial.view.summary_unavailable")}</p>`}<p class="small">${t("cats.trial.illustrative_ins", { v1: tt.insured ? t("cats.trial.had_ins") : t("cats.trial.no_ins") })}</p></div>
       <div class="card"><h3>${t("cats.trial.still_want")}</h3><div class="stack"><button class="btn opt ${tt.decision === "yes" ? "sel" : ""}" data-kdec="yes">${t("cats.trial.dec_yes")}</button><button class="btn opt ${tt.decision === "no" ? "sel" : ""}" data-kdec="no">${t("cats.trial.dec_no")}</button></div>${dec}</div>
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("cats.trial.to_lessons")}</button>` : ""}<button class="btn ghost" data-act="tsetup">${t("cats.trial.again")}</button>`;
   }

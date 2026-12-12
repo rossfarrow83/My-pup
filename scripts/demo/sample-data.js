@@ -79,6 +79,8 @@
   };
 
   window.TRDemoSample = {
+    /* Who the household panel shows online once the demo's live connection is up (demo-kit/net.js): two of the three. */
+    ONLINE: [{ uid: me, name: "Sam" }, { uid: HOUSE.members[1].user_id, name: "Alex" }],
     /* The payments Worker: the tour's sample pass checks out; paying is not possible in the demo (no checkout page). */
     HTTP: {
       "GET pay.example.test/session": function () { return { paid: true, refunded: false, pass: "learner", market: "uk" }; },

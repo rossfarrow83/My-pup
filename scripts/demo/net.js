@@ -54,6 +54,29 @@
     return new Promise(function (res) { setTimeout(function () { res(a.result); }, 40); });
   };
 
+  /* ---- the live connection (live households) ----
+     The stand-in TRCloud hands no functions to the answers (they are copied as data), so its liveConnect could never
+     say the connection was up: the app waited its connect timeout (10 s, features/live/sync.js), said "Live sharing is
+     not available right now" and tried again, over and over, so the household panel showed it after anything that
+     took a while, such as the puppy game's clock being run on. Here the demo's connection says it is live straight
+     away, with the sample household's people who are online (TRDemoSample.ONLINE), and closes quietly. Called on the
+     stand-in TRCloud by js/cloud.js in the demo (scripts/demo.mjs). */
+  window.TRDemoCloud = function (C) {
+    if (!C || typeof C.liveConnect !== "function" || C.demoLive) return;
+    var connect = C.liveConnect;
+    C.liveConnect = function (h, meta, handlers) {
+      return connect(h, meta).then(function (r) {
+        if (!r || !r.ok) return r;
+        var open = true;
+        var say = function (k, v) { if (open && handlers && typeof handlers[k] === "function") handlers[k](v); };
+        setTimeout(function () { say("status", "live"); say("presence", ((window.TRDemoSample && window.TRDemoSample.ONLINE) || []).slice()); }, 40);
+        note("live connected");
+        return { ok: true, close: function () { open = false; }, retrack: function () {} };
+      });
+    };
+    C.demoLive = true;
+  };
+
   /* ---- beacons ---- */
   if (navigator.sendBeacon) {
     var beacon = navigator.sendBeacon.bind(navigator);

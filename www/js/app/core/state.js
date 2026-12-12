@@ -47,6 +47,8 @@ export function migrate(d) {
   if (!Array.isArray(o.house.people) || !o.house.people.length) o.house.people = [""];
   if (o.house.duty >= o.house.people.length) o.house.duty = 0;
   if (o.test.rd.status === "run") o.test.rd = DEF().test.rd;
+  /* Lists a damaged save left out are empty lists, so the Test screen and the record can still be drawn. */
+  for (const k of ["found", "wrong"]) if (!Array.isArray(o.test.hz[k])) o.test.hz[k] = [];
   if (!JURIS.some((j) => j.id === o.nation)) o.nation = "eng";
   if (!PACE[o.pace]) o.pace = "normal";
   o.trial.tr = null; if (o.trial.walk && o.trial.walk.phase === "run") { o.trial.walk.phase = "ready"; o.trial.walk.i = 0; o.trial.walk.res = []; o.trial.walk.answered = null; }

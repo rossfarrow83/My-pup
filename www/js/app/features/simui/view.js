@@ -193,8 +193,9 @@ if (SIM_ON) {
   onAfterRender(() => {
     if (S.view !== "pass" || !S.sim || !S.sim.result || !S.trial.sim) return;
     const cert = document.querySelector("#view .cert"); if (!cert || cert.querySelector(".sim-cert")) return;
-    const r = S.sim.result;
-    cert.insertAdjacentHTML("beforeend", `<div class="sim-cert"><h3>${t("sim.ui.cert_title")}</h3><ul>${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p class="small">${r.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (r.difficulty === "gentle" ? "gentle" : "realistic")) })}</p></div>`);
+    /* a result saved without its lines (an old or partial save) adds nothing rather than an empty list */
+    const r = S.sim.result, lines = (Array.isArray(r.lines) ? r.lines : []).filter((l) => typeof l === "string" && l); if (!lines.length) return;
+    cert.insertAdjacentHTML("beforeend", `<div class="sim-cert"><h3>${t("sim.ui.cert_title")}</h3><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p class="small">${r.mode === "live" ? t("sim.ui.result_live") : t("sim.ui.result_quick", { mode: t("sim.ui.diff." + (r.difficulty === "gentle" ? "gentle" : "realistic")) })}</p></div>`);
   }, 70);
   /* Play settings in Me (spec 8.7). */
   onAfterRender(() => {

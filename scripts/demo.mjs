@@ -72,7 +72,8 @@ window.TR_DEMO = true;
 Object.assign(window.TR_CONFIG, ${JSON.stringify(SETTINGS)});
 window.TR_CONFIG.flags = Object.assign({}, window.TR_CONFIG.flags, ${JSON.stringify(FLAGS)});
 `);
-fs.writeFileSync(path.join(OUT, "js", "cloud.js"), "/* The demo's accounts client (scripts/demo.mjs): tests/lib/standins.js cloudStub(), answered in the page by demo-kit/net.js. */\n" + SI.cloudStub() + "\n");
+fs.writeFileSync(path.join(OUT, "js", "cloud.js"), "/* The demo's accounts client (scripts/demo.mjs): tests/lib/standins.js cloudStub(), answered in the page by demo-kit/net.js. */\n" + SI.cloudStub() +
+  "\n/* The demo's live connection says it is up (demo-kit/net.js TRDemoCloud). */\nif (window.TRDemoCloud) window.TRDemoCloud(window.TRCloud);\n");
 
 /* ---------- 3. The demo kit ---------- */
 const KIT = path.join(OUT, "demo-kit");

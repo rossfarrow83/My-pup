@@ -257,6 +257,49 @@ const playSimQuickTrial = require('./lib/sim');
   await p.click('button[data-act="mcstart"]');
   console.log('legacy retake qs', await p.evaluate(() => S.test.mc.qs.length));
 
+  // saved progress with missing fields (old saves, partial saves, the App Review demo account's seed, a damaged
+  // simulation result): nothing on the Road, the record, Me or the trial's result says "undefined", "null", "NaN" or
+  // "[object Object]", and nothing fails to draw. Breed answers that were not kept say "Not answered"; a finished
+  // trial whose figures were not kept says its summary is not available instead of "Needs met 0% ... £0.00".
+  {
+    const SEED = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'store', 'screenshots.json'), 'utf8')).demoState.state;
+    const passedAll = { mc: { status: 'done', passed: true, score: 18, total: 20 }, hz: { status: 'done', passed: true, found: ['choc', 'grapes', 'pills', 'cable', 'door', 'gum'] }, rd: { status: 'done', passed: true, score: 2 } };
+    const v2 = { v: 1, ver: 2, onboard: { done: true, step: 'done' }, breed: 'lab' };
+    const STATES = {
+      /* the App Review seed as it is, and with the test and the trial marked done (as the demo's certificate stop) */
+      review: { flags: null, state: SEED, pass: { answered: 0 } },
+      reviewPassed: { flags: null, state: Object.assign({}, SEED, { test: passedAll, trial: { status: 'done' } }), pass: { answered: 0, noSummary: true } },
+      /* an old save: the questions done before answers were kept, a finished hour-by-hour trial without its figures */
+      oldSave: { flags: { sim2: false }, state: { v: 1, name: 'Old Saver', match: { step: 0, done: true }, breed: 'lab', trial: { status: 'done', day: 3, hour: 22, ledger: null }, test: passedAll }, pass: { answered: 0, noSummary: true }, trial: /The trial summary is not available/ },
+      /* a partial save: answers out of range or empty, a sim live trial without its counts, a hazard list lost, a gap in the household */
+      partial: { flags: null, state: Object.assign({}, v2, { name: null, match: { a: { alone: 7, ex: null, home: 1 }, done: true }, house: { people: [null, 'Alex'], duty: 0 }, trial: { status: 'done', sim: true, simTrial: { mode: 'live' } }, test: { mc: passedAll.mc, hz: { status: 'done', passed: true, found: null }, rd: passedAll.rd } }), pass: { answered: 1, noSummary: true } },
+      /* a simulation result saved without its lines or totals */
+      simResult: { flags: null, state: Object.assign({}, v2, { match: { a: { alone: 1, ex: 1, home: 1, groom: 1, budget: 1, exp: 0, kids: 1 }, done: true }, trial: { status: 'done', sim: true, simTrial: { mode: 'quick', weeks: [] } }, sim: { phase: 'result', mode: 'quick', result: { days: [] } } }), pass: { answered: 5, noSummary: true }, trial: /The trial summary is not available/ },
+      /* the kitten course (cats flag): the cat-type questions done with no answers kept, a finished kitten trial without its figures */
+      kitten: { flags: { cats: true }, state: Object.assign({}, v2, { species: 'cat', speciesSet: true, trackSet: true, breed: null, cat: { ctype: { a: {}, done: true }, trial: { status: 'done', m: { food: 50, litter: 50, play: 50, company: 50, rest: 50 }, st: null, ledger: null } }, test: passedAll }), pass: { answered: 0, noSummary: true } }
+    };
+    const BAD = /\b(undefined|null|NaN)\b|\[object Object\]/;
+    for (const [name, c] of Object.entries(STATES)) {
+      const q = await mk(c.flags);
+      await q.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, c.state);
+      await q.goto(URL);
+      const seen = {};
+      for (const v of ['road', 'pass', 'me', 'trial']) {
+        try { await q.evaluate((v) => TR.go(v), v); } catch (e) { errs.push(`MISSING ${name}: ${v} could not be drawn: ${e.message.split('\n')[0]}`); continue; }
+        await q.waitForTimeout(250);
+        seen[v] = await q.evaluate(() => document.body.innerText);
+        const bad = seen[v].split('\n').filter((l) => BAD.test(l));
+        if (bad.length) errs.push(`MISSING ${name}: ${v} shows ${JSON.stringify(bad.slice(0, 5))}`);
+      }
+      const rec = seen.pass || '', na = (rec.match(/\bNot answered\b/g) || []).length, want = 5 - c.pass.answered;
+      if (na !== want) errs.push(`MISSING ${name}: the record should say "Not answered" ${want} times, not ${na}`);
+      if (c.pass.noSummary && (!/the trial summary is not available/.test(rec) || /\b0% of waking hours|0\.00 simulated/.test(rec))) errs.push(`MISSING ${name}: the record should say the trial summary is not available, not show zeros`);
+      if (c.trial && !c.trial.test(seen.trial || '')) errs.push(`MISSING ${name}: the trial's result should say its summary is not available`);
+      console.log('missing fields', name, JSON.stringify({ notAnswered: na, summary: /the trial summary is not available/.test(rec) }));
+      await q.context().close();
+    }
+  }
+
   // dark theme look
   p = await mk();
   await p.emulateMedia({ colorScheme: 'dark' });

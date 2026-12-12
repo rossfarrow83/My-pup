@@ -23,8 +23,9 @@ export function metersHtml() {
   return Object.keys(names).map((k) => { const v = m[k], s = v >= 60 ? t("trial.view.fine") : v >= 30 ? t("trial.view.soon") : t("trial.view.now"); return `<div class="meter"><span>${names[k]}</span><div class="bar"><i class="${v < 30 ? "low" : ""}" style="width:${v}%"></i></div><em>${s}</em></div>`; }).join("");
 }
 export function ledgerHtml(full) {
-  const tt = S.trial, rows = {}; tt.ledger.forEach((l) => { rows[l.label] = (rows[l.label] || 0) + l.amount; });
-  const keys = Object.keys(rows), total = tt.ledger.reduce((s, l) => s + l.amount, 0);
+  const tt = S.trial, rows = {}, ledger = (Array.isArray(tt.ledger) ? tt.ledger : []).filter((l) => l && Number.isFinite(l.amount));
+  ledger.forEach((l) => { rows[l.label] = (rows[l.label] || 0) + l.amount; });
+  const keys = Object.keys(rows), total = ledger.reduce((s, l) => s + l.amount, 0);
   const shown = full ? keys : keys.slice(-4);
   return `<table>${shown.map((k) => `<tr><td>${esc(k)}</td><td class="n">${money(rows[k])}</td></tr>`).join("")}<tr class="total"><td>${t("trial.view.spent_so_far")}</td><td class="n">${money(total)}</td></tr></table>`;
 }
@@ -86,15 +87,15 @@ export function vTrial() {
       <p class="note">${lv ? t("trial.view.reminders_are_set_up_once") : t("trial.view.for_the_real_thing_choose")}</p>`;
   }
   if (tt.status === "done") {
-    const { spent, care } = trialTotals(), s = tt.st, L = live ? tt.live : null;
+    const { care, missing } = trialTotals(), s = tt.st, L = live ? tt.live : null;
     const seven = !!(L && L.days === 7);
     const ran = L ? L.moments.filter((x) => x.st !== "due") : [], met = ran.filter((x) => x.st === "done").length, nights = L ? ran.filter((x) => x.kind === "night").length : 2;
     const dec = tt.decision ? `<div class="ok"><p>${tt.decision === "yes" ? t("trial.view.you_are_going_ahead_with") : tt.decision === "other" ? t("trial.view.pick_another_breed_and_run") : t("trial.view.deciding_not_yet_is_a")}</p></div>` : "";
-    return `<h2>${t("trial.view.trial_complete")}</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(pd, "happy")}</div><div class="grow"><h3>${(seven ? t("trial.view.seven_days_with_a", { name: esc(b.name) }) : t("trial.view.three_days_with_a", { name: esc(b.name) }))}</h3><p class="small">${t("trial.view.needs_met_for_of_waking", { care, v1: L ? t("trial.view.a_live_trial_on_the") : "" })}</p></div></div>
-      <table>${L ? `<tr><td>${t("trial.view.moments_answered_on_time")}</td><td class="n">${t("trial.view.of", { met, length: ran.length })}</td></tr>` : ""}<tr><td>${t("trial.view.meals_given")}</td><td class="n">${s.feeds}</td></tr><tr><td>${t("trial.view.toilet_breaks")}</td><td class="n">${s.toilets}</td></tr><tr><td>${t("trial.view.games_and_walks")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("trial.view.training_sessions")}</td><td class="n">${s.trains}</td></tr><tr><td>${t("trial.view.night_wakings_handled_well")}</td><td class="n">${t("trial.view.of_2", { nightOk: s.nightOk, nights })}</td></tr><tr><td>${t("trial.view.accidents_indoors")}</td><td class="n">${s.accidents}</td></tr><tr><td>${t("trial.view.things_chewed")}</td><td class="n">${s.chews}</td></tr><tr><td>${t("trial.view.hazards_handled_well")}</td><td class="n">${t("trial.view.of_3", { hazOk: s.hazOk, v1: s.hazOk + s.hazBad })}</td></tr></table></div>
+    return `<h2>${t("trial.view.trial_complete")}</h2><div class="card"><div class="row"><div class="puppy" style="width:84px">${puppy(pd, "happy")}</div><div class="grow"><h3>${(seven ? t("trial.view.seven_days_with_a", { name: esc(b.name) }) : t("trial.view.three_days_with_a", { name: esc(b.name) }))}</h3><p class="small">${missing ? t("trial.view.summary_unavailable") : t("trial.view.needs_met_for_of_waking", { care, v1: L ? t("trial.view.a_live_trial_on_the") : "" })}</p></div></div>
+      ${missing ? "" : `<table>${L ? `<tr><td>${t("trial.view.moments_answered_on_time")}</td><td class="n">${t("trial.view.of", { met, length: ran.length })}</td></tr>` : ""}<tr><td>${t("trial.view.meals_given")}</td><td class="n">${s.feeds}</td></tr><tr><td>${t("trial.view.toilet_breaks")}</td><td class="n">${s.toilets}</td></tr><tr><td>${t("trial.view.games_and_walks")}</td><td class="n">${s.plays}</td></tr><tr><td>${t("trial.view.training_sessions")}</td><td class="n">${s.trains}</td></tr><tr><td>${t("trial.view.night_wakings_handled_well")}</td><td class="n">${t("trial.view.of_2", { nightOk: s.nightOk, nights })}</td></tr><tr><td>${t("trial.view.accidents_indoors")}</td><td class="n">${s.accidents}</td></tr><tr><td>${t("trial.view.things_chewed")}</td><td class="n">${s.chews}</td></tr><tr><td>${t("trial.view.hazards_handled_well")}</td><td class="n">${t("trial.view.of_3", { hazOk: s.hazOk, v1: s.hazOk + s.hazBad })}</td></tr></table>`}</div>
       ${sharesHtml()}
       ${L ? daysHtml() : ""}
-      <div class="card"><h3>${(seven ? t("trial.view.what_seven_days_cost") : t("trial.view.what_three_days_cost"))}</h3>${ledgerHtml(true)}<p class="small">${t("trial.view.illustrative_figures", { v1: tt.insured ? t("trial.view.you_took_insurance") : t("trial.view.you_had_no_insurance") })}</p>${lifetimeHtml(b)}</div>
+      <div class="card"><h3>${(seven ? t("trial.view.what_seven_days_cost") : t("trial.view.what_three_days_cost"))}</h3>${Array.isArray(tt.ledger) ? ledgerHtml(true) : `<p>${t("trial.view.summary_unavailable")}</p>`}<p class="small">${t("trial.view.illustrative_figures", { v1: tt.insured ? t("trial.view.you_took_insurance") : t("trial.view.you_had_no_insurance") })}</p>${lifetimeHtml(b)}</div>
       ${L ? diaryHtml(true) : ""}
       <div class="card"><h3>${t("trial.view.do_you_still_want_this")}</h3><div class="stack"><button class="btn opt ${tt.decision === "yes" ? "sel" : ""}" data-dec="yes">${t("trial.view.yes_carry_on")}</button><button class="btn opt ${tt.decision === "other" ? "sel" : ""}" data-dec="other">${t("trial.view.try_another_breed")}</button><button class="btn opt ${tt.decision === "no" ? "sel" : ""}" data-dec="no">${t("trial.view.not_yet")}</button></div>${dec}</div>
       ${tt.decision === "yes" ? `<button class="btn" data-go="learn">${t("trial.view.go_to_the_lessons")}</button>` : tt.decision === "other" ? `<button class="btn" data-go="match">${t("trial.view.back_to_the_shortlist")}</button>` : ""}

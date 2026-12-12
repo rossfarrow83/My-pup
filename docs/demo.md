@@ -26,6 +26,11 @@ Every page carries a dark banner at the top:
   so the tour has something to show: a household of three, three meet-ups, an answered expert question, a partner's
   cohort, two directory listings, admin insights, the payments Worker confirming the sample pass, and server marking
   using the app's own question bank. Every name, place, organisation and figure is made up and labelled "sample".
+  The household's live connection (`TRDemoCloud` in `scripts/demo/net.js`, applied to the stand-in client by
+  `js/cloud.js`) says it is up at once, with two of the three online: the stand-in client copies its answers as data,
+  so it cannot call the app back, and without this the app gave up after its 10-second connect timeout and the panel
+  said "Live sharing is not available right now" again and again. Starting a shared live trial is not answered in
+  the demo.
 - **nothing leaves the browser.** Every page has a strict Content-Security-Policy: `default-src 'self'`,
   `connect-src 'self'`, no outside address anywhere (the fonts' online fallback copies are dropped). Anything the
   stand-ins miss is blocked and shows as an error, which `tests/demo.js` fails on.

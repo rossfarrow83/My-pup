@@ -94,8 +94,8 @@ export const SEGMENTS = [
   { id: "lesson", stop: "lesson", seconds: 6, during: [["wait", 2600], ["tap", '#view [data-act="lnext"]']] },
   { id: "theory", stop: "theory", seconds: 5.5, during: [["wait", 2300], ["tap", "#view [data-tq]"]] },
   { id: "certificate", stop: "certificate", seconds: 5.5, before: [["into", "#view .cert"]] },
-  /* After the puppy game the household panel can say "Live sharing is not available right now" for a moment while the
-     stand-in reconnects: wait for the sharing choice to be there and stay. */
+  /* The household panel: wait for the sharing choice to be there and stay (the demo's live connection now says it is
+     up at once, demo-kit/net.js, so the panel no longer falls back to "Live sharing is not available right now"). */
   { id: "household", stop: "household", seconds: 5, before: [["steady", '#lh-panel [data-act="lhshareon"]', 1500], ["into", "#lh-panel"]] },
   { id: "companion", stop: "companion", seconds: 5, during: [["wait", 2000], ["glide", "#view .cmp-fieldset"]] },
   { id: "meetups", stop: "meetups", seconds: 5.5, during: [["wait", 1800], ["scroll", "#view", 230]] },
