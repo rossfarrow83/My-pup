@@ -1,0 +1,89 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "A Kickstarter backer's reward code (0028_kickops.sql; docs/kickstarter-operations.md). Sent only when an admin emails codes from the console's Campaign tab. {code} is the backer's new single-use code; {redeemUrl} opens the app's redeem screen with it. Service email: about the reward they paid for, so no offers.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Your {brand} Kickstarter reward code",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Thank you for backing {brand}. Your code is {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Thank you for backing us",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Your Kickstarter reward is ready. Your code is {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Sign in to {brand} on our website (or make a free account), then press the button. The reward goes on the account you are signed in to.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Redeem your reward",
+      "url": "{redeemUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "The code works once, and replaces any code we sent you before. Keep this email until you have used it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Refunds and changes to your pledge are handled by Kickstarter, not by us.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you backed {brand} on Kickstarter. It is about your reward, so we send it even if you have turned off other emails.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

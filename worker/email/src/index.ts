@@ -205,6 +205,18 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     if (!/^(1|6|12)$/.test(String(vars.wave ?? ""))) throw new Error("bad_wave");
     for (const k of Object.keys(vars)) if (!["wave", "siteUrl", "name"].includes(k)) delete vars[k];
   }
+  /* A Kickstarter reward code (0028_kickops.sql): the code, its redeem link and nothing else. The code is checked for
+     its shape, so a stray outbox value can never become a link. */
+  if (row.template === "backer_code") {
+    if (!row.ref || !/^[A-Z2-9]{4}(-[A-Z2-9]{4}){3}$/.test(row.ref)) throw new Error("bad_code");
+    vars.redeemUrl = site + "#redeem=" + encodeURIComponent(row.ref);
+    for (const k of Object.keys(vars)) if (!["code", "redeemUrl", "siteUrl"].includes(k)) delete vars[k];
+  }
+  /* "We are live on Kickstarter" (0028): the campaign's https address, and the first name if the sign-up gave one. */
+  if (row.template === "campaign_live") {
+    if (!/^https:\/\/[^\s"<>]{4,300}$/.test(String(vars.campaignUrl ?? ""))) throw new Error("bad_campaign_url");
+    for (const k of Object.keys(vars)) if (!["campaignUrl", "siteUrl", "name"].includes(k)) delete vars[k];
+  }
   if (row.template === "moderator_alert") {
     vars.adminUrl = site + "admin/";
     for (const k of ["count", "meetup", "person", "concern", "ai_answer"]) vars[k] = /^\d{1,6}$/.test(String(vars[k] ?? "")) ? String(vars[k]) : "0";

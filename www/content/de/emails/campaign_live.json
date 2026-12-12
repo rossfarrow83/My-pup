@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The one-off \"we are live on Kickstarter\" email (0028_kickops.sql), only to people who asked on back.html to be told when the campaign launches and confirmed their address. Marketing category: one-click unsubscribe. {campaignUrl} is the campaign's address, typed by the admin.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand} ist jetzt auf Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Du wolltest wissen, wann es losgeht. Jetzt ist es so weit.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wir sind live auf Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast uns gebeten, dir Bescheid zu geben, wenn die Kickstarter-Kampagne von {brand} startet. Sie läuft jetzt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Kickstarter funktioniert nach dem Alles-oder-nichts-Prinzip: Wenn wir unser Ziel nicht erreichen, zahlt niemand etwas.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Zur Kampagne",
+      "url": "{campaignUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "Das ist die einzige E-Mail, die wir dir zum Start schicken.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du uns gebeten hast, dir den Start der Kickstarter-Kampagne von {brand} mitzuteilen. Du kannst dich jederzeit abmelden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

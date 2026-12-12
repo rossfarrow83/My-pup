@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The one-off \"we are live on Kickstarter\" email (0028_kickops.sql), only to people who asked on back.html to be told when the campaign launches and confirmed their address. Marketing category: one-click unsubscribe. {campaignUrl} is the campaign's address, typed by the admin.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand} is live on Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "You asked us to tell you when it launched. It has.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "We are live on Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "You asked us to tell you when the {brand} Kickstarter campaign launched. It is live now.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Kickstarter is all-or-nothing: if we do not reach our goal, nobody is charged.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "See the campaign",
+      "url": "{campaignUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "This is the only email we send you about the launch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you asked us to tell you when the {brand} Kickstarter campaign launched. You can unsubscribe at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

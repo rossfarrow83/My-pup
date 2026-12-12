@@ -121,6 +121,113 @@
      }
     ]
    },
+   "backer_code": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich cod gwobr Kickstarter {brand}"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Diolch am gefnogi {brand}. Eich cod yw {code}."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Diolch am ein cefnogi"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich gwobr Kickstarter yn barod. Eich cod yw {code}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mewngofnodwch i {brand} ar ein gwefan (neu gwnewch gyfrif am ddim), yna pwyswch y botwm. Mae’r wobr yn mynd ar y cyfrif rydych chi wedi mewngofnodi iddo."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Hawliwch eich gwobr",
+      "url": "{redeemUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "Mae’r cod yn gweithio unwaith, ac mae’n disodli unrhyw god a anfonon ni atoch o’r blaen. Cadwch yr e-bost hwn nes i chi ei ddefnyddio."
+     },
+     {
+      "id": "p4",
+      "kind": "small",
+      "text": "Kickstarter sy’n delio ag ad-daliadau a newidiadau i’ch addewid, nid ni."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cefnogi {brand} ar Kickstarter. Mae’n ymwneud â’ch gwobr, felly rydyn ni’n ei anfon hyd yn oed os ydych chi wedi diffodd negeseuon e-bost eraill."
+     }
+    ]
+   },
+   "campaign_live": {
+    "category": "marketing",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {brand} yn fyw ar Kickstarter"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Gofynnoch i ni ddweud wrthych pan fyddai’n lansio. Mae wedi lansio."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydyn ni’n fyw ar Kickstarter"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Gofynnoch i ni ddweud wrthych pan fyddai ymgyrch Kickstarter {brand} yn lansio. Mae’n fyw nawr."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae Kickstarter yn bopeth-neu-ddim: os na fyddwn ni’n cyrraedd ein targed, fydd neb yn talu."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Gweld yr ymgyrch",
+      "url": "{campaignUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "Dyma’r unig e-bost y byddwn ni’n ei anfon atoch am y lansiad."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn i ni ddweud wrthych pan fyddai ymgyrch Kickstarter {brand} yn lansio. Gallwch ddad-danysgrifio unrhyw bryd."
+     }
+    ]
+   },
    "certificate": {
     "category": "service",
     "items": [
@@ -708,6 +815,115 @@
     ]
    }
   },
+  "de": {
+   "backer_code": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Code für deine Kickstarter-Belohnung"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Danke, dass du {brand} unterstützt hast. Dein Code lautet {code}."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Danke für deine Unterstützung"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Deine Kickstarter-Belohnung ist bereit. Dein Code lautet {code}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Melde dich auf unserer Website bei {brand} an (oder lege ein kostenloses Konto an) und tippe dann auf den Button. Die Belohnung wird dem Konto gutgeschrieben, mit dem du angemeldet bist."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Belohnung einlösen",
+      "url": "{redeemUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "Der Code funktioniert einmal und ersetzt jeden Code, den wir dir vorher geschickt haben. Bewahre diese E-Mail auf, bis du ihn eingelöst hast."
+     },
+     {
+      "id": "p4",
+      "kind": "small",
+      "text": "Erstattungen und Änderungen an deiner Unterstützung laufen über Kickstarter, nicht über uns."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du {brand} auf Kickstarter unterstützt hast. Sie betrifft deine Belohnung, deshalb senden wir sie auch, wenn du andere E-Mails abbestellt hast."
+     }
+    ]
+   },
+   "campaign_live": {
+    "category": "marketing",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand} ist jetzt auf Kickstarter"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Du wolltest wissen, wann es losgeht. Jetzt ist es so weit."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wir sind live auf Kickstarter"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast uns gebeten, dir Bescheid zu geben, wenn die Kickstarter-Kampagne von {brand} startet. Sie läuft jetzt."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Kickstarter funktioniert nach dem Alles-oder-nichts-Prinzip: Wenn wir unser Ziel nicht erreichen, zahlt niemand etwas."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Zur Kampagne",
+      "url": "{campaignUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "Das ist die einzige E-Mail, die wir dir zum Start schicken."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du uns gebeten hast, dir den Start der Kickstarter-Kampagne von {brand} mitzuteilen. Du kannst dich jederzeit abmelden."
+     }
+    ]
+   }
+  },
   "en": {
    "auth_confirm_signup": {
     "category": "auth",
@@ -788,6 +1004,113 @@
       "id": "note",
       "kind": "small",
       "text": "The link and the code work once and run out after an hour. If you did not ask to sign in, you can ignore this email."
+     }
+    ]
+   },
+   "backer_code": {
+    "category": "service",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Your {brand} Kickstarter reward code"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Thank you for backing {brand}. Your code is {code}."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Thank you for backing us"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Your Kickstarter reward is ready. Your code is {code}."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Sign in to {brand} on our website (or make a free account), then press the button. The reward goes on the account you are signed in to."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Redeem your reward",
+      "url": "{redeemUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "The code works once, and replaces any code we sent you before. Keep this email until you have used it."
+     },
+     {
+      "id": "p4",
+      "kind": "small",
+      "text": "Refunds and changes to your pledge are handled by Kickstarter, not by us."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you backed {brand} on Kickstarter. It is about your reward, so we send it even if you have turned off other emails."
+     }
+    ]
+   },
+   "campaign_live": {
+    "category": "marketing",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{brand} is live on Kickstarter"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "You asked us to tell you when it launched. It has."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "We are live on Kickstarter"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "You asked us to tell you when the {brand} Kickstarter campaign launched. It is live now."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Kickstarter is all-or-nothing: if we do not reach our goal, nobody is charged."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "See the campaign",
+      "url": "{campaignUrl}"
+     },
+     {
+      "id": "p3",
+      "kind": "small",
+      "text": "This is the only email we send you about the launch."
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you asked us to tell you when the {brand} Kickstarter campaign launched. You can unsubscribe at any time."
      }
     ]
    },

@@ -1,12 +1,15 @@
 /* Who may get which email. Decided again at the moment of sending (not only when the email was queued), so turning
    reminders off, unsubscribing, a bounce, a complaint or passing the course stops anything still waiting.
 
-   service    waitlist confirmation, welcome, certificate, pass receipt: about something the person did or asked for.
+   service    waitlist confirmation, welcome, certificate, pass receipt, a Kickstarter reward code (backer_code): about
+              something the person did or asked for.
               Sent unless the address is suppressed (hard bounce, complaint, "never email me", manual).
    reminders  the three "carry on" emails. Need reminders on (the default for people who signed up; a lawyer is to
               confirm this under PECR, see docs/emails.md) and stop once the person has passed. With
               REMINDERS_NEED_CONSENT = "on" they also need marketing consent.
-   marketing  "your puppy misses you". Only with recorded marketing consent, never after passing.
+   marketing  "your puppy misses you". Only with recorded marketing consent, never after passing. The Kickstarter
+              launch email (campaign_live) too: the database sets "marketing" for it only for a confirmed back.html
+              "Tell me when it launches" sign-up with no unsubscribe since (0028_kickops.sql).
    invite     an email to someone who is not a user, asked for by a household owner or a partner. Sent once.
    staff      to our own moderator (MODERATOR_EMAIL), never to a user: the moderator alert. Sent when an address is set.
    checkins   "your check-in is ready" (outcome check-ins, docs/outcomes.md). Queued only for people who agreed to
@@ -48,6 +51,7 @@ export function decide(row: Claimed, env: PolicyEnv): Decision {
       if (row.template === "waitlist_confirm" && (row.confirmed || !row.confirm_token)) return { send: false, reason: "already_confirmed" };
       if (row.template === "pass_receipt" && env.PASS_RECEIPTS !== "on") return { send: false, reason: "receipts_off" };
       if (row.template === "certificate" && !row.ref) return { send: false, reason: "no_certificate" };
+      if (row.template === "backer_code" && !row.ref) return { send: false, reason: "no_code" };
       return { send: true };
     case "reminders":
       if (row.passed) return { send: false, reason: "completed" };

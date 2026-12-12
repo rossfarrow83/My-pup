@@ -11,16 +11,17 @@
 import GEN from "./templates.gen.json";
 
 export type Category = "service" | "reminders" | "marketing" | "invite" | "staff" | "checkins" | "auth";
-export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert", "checkin_due"] as const;
+export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert", "checkin_due", "backer_code", "campaign_live"] as const;
 export type Template = (typeof TEMPLATES)[number];
-/** Must match public.email_category() in supabase/migrations/0006_email.sql (and 0010, 0024). */
+/** Must match public.email_category() in supabase/migrations/0006_email.sql (and 0010, 0024, 0028). */
 export const CATEGORY: Record<Template, Category> = {
   waitlist_confirm: "service", welcome: "service", pass_receipt: "service", certificate: "service",
   stalled_1: "reminders", stalled_2: "reminders", stalled_3: "reminders",
   reengage: "marketing",
   household_invite: "invite", partner_invite: "invite",
   moderator_alert: "staff",
-  checkin_due: "checkins"
+  checkin_due: "checkins",
+  backer_code: "service", campaign_live: "marketing"   // 0028_kickops.sql: a Kickstarter reward code; "we are live on Kickstarter"
 };
 export const isTemplate = (v: unknown): v is Template => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
 
@@ -75,7 +76,9 @@ export interface Rendered { subject: string; preheader: string; html: string; te
 const okUrl = (u: string) => /^https:\/\/[^\s"<>]+$/.test(u) || /^\{\{ ?\.\w+ ?\}\}$/.test(u) || /^http:\/\/localhost(:\d+)?\//.test(u);
 
 export function render(input: RenderInput): Rendered {
-  const loc = chain(input.locale)[0];
+  /* The first locale in the chain that has this email: a locale with only some emails translated (de) still sends the
+     others wholly in English, saying so in lang. */
+  const loc = chain(input.locale).find((l) => !!G.locales[l][input.template]) || "en";
   const L = Object.fromEntries(items("layout", loc).map((x) => [x.id, x.text]));
   const raw = input.vars || {};
   const v: Record<string, string> = {};
@@ -94,7 +97,7 @@ export function render(input: RenderInput): Rendered {
 
   const html: string[] = [], text: string[] = [];
   for (const it of its) {
-    if (it.kind === "subject" || it.kind === "preheader") continue;
+    if (it.kind === "subject" || it.kind === "preheader" || it.kind === "footer") continue;
     if (it.kind === "greeting") {
       const g = v.name ? f(it.text) : L.greeting_fallback;
       html.push(`<p style="margin:0 0 16px">${esc(g)}</p>`); text.push(g); continue;
@@ -113,9 +116,10 @@ export function render(input: RenderInput): Rendered {
     html.push(`<p style="margin:0 0 16px">${esc(s)}</p>`); text.push(s);
   }
 
-  /* Footer: why they got it, the right unsubscribe link, preferences, who we are (PECR regulation 23). */
+  /* Footer: why they got it, the right unsubscribe link, preferences, who we are (PECR regulation 23). An email whose
+     reason differs from its category's usual one (a Kickstarter reward, the launch email) says so in its own "footer" item. */
   const foot: string[] = [], footText: string[] = [];
-  const reason = input.category === "auth" ? "" : f(L["footer_" + input.category] || "");
+  const reason = input.category === "auth" ? "" : f(get("footer")?.text || L["footer_" + input.category] || "");
   if (reason) { foot.push(esc(reason)); footText.push(reason); }
   const links: string[] = [], linksText: string[] = [];
   const unsubLabel = L["unsubscribe_" + (input.category === "invite" ? "invite" : input.category)];

@@ -1,0 +1,89 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "A Kickstarter backer's reward code (0028_kickops.sql; docs/kickstarter-operations.md). Sent only when an admin emails codes from the console's Campaign tab. {code} is the backer's new single-use code; {redeemUrl} opens the app's redeem screen with it. Service email: about the reward they paid for, so no offers.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein {brand}-Code für deine Kickstarter-Belohnung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Danke, dass du {brand} unterstützt hast. Dein Code lautet {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Danke für deine Unterstützung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Deine Kickstarter-Belohnung ist bereit. Dein Code lautet {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Melde dich auf unserer Website bei {brand} an (oder lege ein kostenloses Konto an) und tippe dann auf den Button. Die Belohnung wird dem Konto gutgeschrieben, mit dem du angemeldet bist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Belohnung einlösen",
+      "url": "{redeemUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "Der Code funktioniert einmal und ersetzt jeden Code, den wir dir vorher geschickt haben. Bewahre diese E-Mail auf, bis du ihn eingelöst hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Erstattungen und Änderungen an deiner Unterstützung laufen über Kickstarter, nicht über uns.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du {brand} auf Kickstarter unterstützt hast. Sie betrifft deine Belohnung, deshalb senden wir sie auch, wenn du andere E-Mails abbestellt hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

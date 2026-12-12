@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The one-off \"we are live on Kickstarter\" email (0028_kickops.sql), only to people who asked on back.html to be told when the campaign launches and confirmed their address. Marketing category: one-click unsubscribe. {campaignUrl} is the campaign's address, typed by the admin.",
+  "category": "marketing",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {brand} yn fyw ar Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Gofynnoch i ni ddweud wrthych pan fyddai’n lansio. Mae wedi lansio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydyn ni’n fyw ar Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Gofynnoch i ni ddweud wrthych pan fyddai ymgyrch Kickstarter {brand} yn lansio. Mae’n fyw nawr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae Kickstarter yn bopeth-neu-ddim: os na fyddwn ni’n cyrraedd ein targed, fydd neb yn talu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Gweld yr ymgyrch",
+      "url": "{campaignUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "Dyma’r unig e-bost y byddwn ni’n ei anfon atoch am y lansiad.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn i ni ddweud wrthych pan fyddai ymgyrch Kickstarter {brand} yn lansio. Gallwch ddad-danysgrifio unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "A Kickstarter backer's reward code (0028_kickops.sql; docs/kickstarter-operations.md). Sent only when an admin emails codes from the console's Campaign tab. {code} is the backer's new single-use code; {redeemUrl} opens the app's redeem screen with it. Service email: about the reward they paid for, so no offers.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Eich cod gwobr Kickstarter {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Diolch am gefnogi {brand}. Eich cod yw {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Diolch am ein cefnogi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae eich gwobr Kickstarter yn barod. Eich cod yw {code}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mewngofnodwch i {brand} ar ein gwefan (neu gwnewch gyfrif am ddim), yna pwyswch y botwm. Mae’r wobr yn mynd ar y cyfrif rydych chi wedi mewngofnodi iddo.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Hawliwch eich gwobr",
+      "url": "{redeemUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "small",
+      "text": "Mae’r cod yn gweithio unwaith, ac mae’n disodli unrhyw god a anfonon ni atoch o’r blaen. Cadwch yr e-bost hwn nes i chi ei ddefnyddio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Kickstarter sy’n delio ag ad-daliadau a newidiadau i’ch addewid, nid ni.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi cefnogi {brand} ar Kickstarter. Mae’n ymwneud â’ch gwobr, felly rydyn ni’n ei anfon hyd yn oed os ydych chi wedi diffodd negeseuon e-bost eraill.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
