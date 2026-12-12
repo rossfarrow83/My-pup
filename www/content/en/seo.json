@@ -1,0 +1,513 @@
+{
+  "type": "seo",
+  "version": 1,
+  "about": "Wording for the search pages in www/guides/ (scripts/seo-pages.mjs, docs/seo.md): page titles, headings, labels and notices. Not loaded by the app. The facts on those pages come only from breeds, places and lessons; nothing here may state a fact, a figure or a rule. {breed}, {in}, {brand}, {n}, {who} and {date} are filled in by the script. places: how to say \"in <place>\" for each place that gets a page (a place without one gets no page); breed and place combinations are made only for the places listed in config.js seo.combos.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Skip to content",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "all",
+      "text": "All checklists",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-title",
+      "text": "Getting a {breed}: a checklist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-desc",
+      "text": "What to check before you get a {breed}: the breed's needs, choosing well, and a checklist for collecting the puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-lede",
+      "text": "What to think about before you get a {breed}, and what to check when you collect the puppy. Everything on this page comes from the {brand} course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-about",
+      "text": "About the {breed}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size",
+      "text": "Size",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-S",
+      "text": "Small",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-M",
+      "text": "Medium",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-L",
+      "text": "Large",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-ex",
+      "text": "Exercise",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-groom",
+      "text": "Grooming",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-health",
+      "text": "Health risks",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score",
+      "text": "{n} of 5",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-key",
+      "text": "How demanding the breed is, from 1 (least) to 5 (most).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-title",
+      "text": "Getting a puppy {in}: a checklist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-desc",
+      "text": "The rules for dog owners {in} that the {brand} course covers, and a checklist for collecting a puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-lede",
+      "text": "The rules for dog owners {in} that the {brand} course covers, and what to check when you collect the puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "text": "The rules {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked",
+      "text": "Checked",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "to-check",
+      "text": "To check",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked-key",
+      "text": "Checked: found on an official or primary source. To check: not yet confirmed from one.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-title",
+      "text": "Getting a {breed} {in}: a checklist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-desc",
+      "text": "Getting a {breed} {in}: the breed's needs, the rules there and a checklist for collecting the puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-lede",
+      "text": "What to know about the {breed}, the rules for dog owners {in}, and what to check when you collect the puppy. Everything on this page comes from the {brand} course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect",
+      "text": "When you collect the puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-intro",
+      "text": "Tick these off before the puppy comes home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-place",
+      "text": "Extra steps {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-combos",
+      "text": "The {breed} checklist with local rules",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-combos",
+      "text": "Breed checklists {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "more",
+      "text": "More checklists",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-heading",
+      "text": "Before you decide",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-text",
+      "text": "Look after a simulated puppy for three days, before you get a real one.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta",
+      "text": "Try a 3-day puppy trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "Draft: parts of this page have not been reviewed yet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "Each part marked Draft has not yet been checked by the specialist it needs. Do not rely on it alone.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-item",
+      "text": "Draft. Not yet reviewed by: {who}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-vet",
+      "text": "a vet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-behaviourist",
+      "text": "a behaviourist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-legal",
+      "text": "a lawyer",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-native",
+      "text": "a native speaker",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "reviewed",
+      "text": "Last reviewed {date}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-reviewed",
+      "text": "Not yet reviewed in full.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sources",
+      "text": "Sources",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "disclaimer",
+      "text": "General information to help you prepare. It is not veterinary or legal advice: for your own situation, ask a vet, and your council or government.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "languages",
+      "text": "This page in other languages",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-title",
+      "text": "Checklists for getting a puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-desc",
+      "text": "Checklists for getting a puppy, by breed and by where you live, from the {brand} course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-lede",
+      "text": "Checklists by breed and by where you live. Everything in them comes from the {brand} course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-breeds",
+      "text": "By breed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-places",
+      "text": "By where you live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-combos",
+      "text": "By breed and where you live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-empty",
+      "text": "No checklists yet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "places": [
+    {
+      "id": "eng",
+      "in": "in England",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "in": "in Scotland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "in": "in Wales",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "in": "in Northern Ireland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "in": "in the Republic of Ireland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "in": "in France",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "in": "in the Netherlands",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "in": "in Spain",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "in": "in Austria",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "in": "in Lower Saxony",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "in": "in Bremen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "in": "in Berlin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "in": "in North Rhine-Westphalia",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "in": "in the Canton of Zurich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "in": "in the Canton of Fribourg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "in": "in the Canton of Neuchâtel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "in": "in the Canton of Basel-Stadt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "in": "in the United States",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "in": "in New Zealand",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -1,2 +1,3 @@
+# Written by scripts/seo-pages.mjs from www/config.js seo (docs/seo.md). The app itself is never indexed.
 User-agent: *
 Disallow: /

@@ -324,3 +324,9 @@ These were English at first and are now German, all `draft` for the native speak
   „steht auch im Verlauf des Haushalts“). „Dienstplan“ for the rota and „Dienst haben“ for on duty, as in
   `strings-live.json`. Machine-assisted draft: **needs a native speaker's review** before the flag is switched on for
   German. [confirm]
+
+- **Search pages** (`seo.json`, `www/guides/de/`, `docs/seo.md`; not published, `config.js` `seo.publish` off): page
+  titles ("{breed}: Checkliste vor dem Kauf", "Einen Welpen {in} holen: Checkliste"), notices ("Entwurf. Noch nicht
+  geprüft von: …", with roles as "Tierärzt*in", "Jurist*in") and the "in <Ort>" phrases ("im Kanton Zürich", "in den
+  Niederlanden", "in den USA"). Draft translation without a native speaker: needs review, especially the titles, which
+  are what people see in search results.

@@ -1,0 +1,513 @@
+{
+  "type": "seo",
+  "version": 1,
+  "about": "Drafft (cyfieithiad, i'w wirio gan siaradwr Cymraeg; docs/i18n/welsh.md). Wording for the search pages in www/guides/ (scripts/seo-pages.mjs, docs/seo.md): page titles, headings, labels and notices. Not loaded by the app. The facts on those pages come only from breeds, places and lessons; nothing here may state a fact, a figure or a rule. {breed}, {in}, {brand}, {n}, {who} and {date} are filled in by the script. places: how to say \"in <place>\" for each place that gets a page (a place without one gets no page); breed and place combinations are made only for the places listed in config.js seo.combos.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Neidio i'r cynnwys",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "all",
+      "text": "Pob rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-title",
+      "text": "Cael {breed}: rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-desc",
+      "text": "Beth i'w wirio cyn cael {breed}: anghenion y brîd, dewis yn dda, a rhestr wirio ar gyfer casglu'r ci bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-lede",
+      "text": "Beth i feddwl amdano cyn cael {breed}, a beth i'w wirio pan fyddwch chi'n casglu'r ci bach. Mae popeth ar y dudalen hon yn dod o gwrs {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-about",
+      "text": "Am y brîd: {breed}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size",
+      "text": "Maint",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-S",
+      "text": "Bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-M",
+      "text": "Canolig",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-L",
+      "text": "Mawr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-ex",
+      "text": "Ymarfer corff",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-groom",
+      "text": "Trin y blew",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-health",
+      "text": "Risgiau iechyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score",
+      "text": "{n} o 5",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-key",
+      "text": "Pa mor heriol yw'r brîd, o 1 (lleiaf) i 5 (mwyaf).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-title",
+      "text": "Cael ci bach {in}: rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-desc",
+      "text": "Y rheolau i berchnogion cŵn {in} y mae cwrs {brand} yn eu trafod, a rhestr wirio ar gyfer casglu ci bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-lede",
+      "text": "Y rheolau i berchnogion cŵn {in} y mae cwrs {brand} yn eu trafod, a beth i'w wirio pan fyddwch chi'n casglu'r ci bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "text": "Y rheolau {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked",
+      "text": "Wedi'i wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "to-check",
+      "text": "I'w wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked-key",
+      "text": "Wedi'i wirio: wedi'i ganfod mewn ffynhonnell swyddogol neu wreiddiol. I'w wirio: heb ei gadarnhau o ffynhonnell felly eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-title",
+      "text": "Cael {breed} {in}: rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-desc",
+      "text": "Cael {breed} {in}: anghenion y brîd, y rheolau yno a rhestr wirio ar gyfer casglu'r ci bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-lede",
+      "text": "Beth i'w wybod am y brîd {breed}, y rheolau i berchnogion cŵn {in}, a beth i'w wirio pan fyddwch chi'n casglu'r ci bach. Mae popeth ar y dudalen hon yn dod o gwrs {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect",
+      "text": "Pan fyddwch chi'n casglu'r ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-intro",
+      "text": "Ticiwch y rhain cyn i'r ci bach ddod adref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-place",
+      "text": "Camau ychwanegol {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-combos",
+      "text": "Rhestr wirio {breed} gyda'r rheolau lleol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-combos",
+      "text": "Rhestrau gwirio fesul brîd {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "more",
+      "text": "Rhagor o restrau gwirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-heading",
+      "text": "Cyn i chi benderfynu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-text",
+      "text": "Gofalwch am gi bach efelychiadol am dri diwrnod, cyn i chi gael un go iawn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta",
+      "text": "Rhowch gynnig ar dreial ci bach 3 diwrnod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "Drafft: nid yw rhannau o'r dudalen hon wedi'u hadolygu eto",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "Nid yw pob rhan sydd wedi'i marcio'n Drafft wedi'i gwirio eto gan yr arbenigwr sydd ei angen. Peidiwch â dibynnu arni hi yn unig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-item",
+      "text": "Drafft. Heb ei adolygu eto gan: {who}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-vet",
+      "text": "milfeddyg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-behaviourist",
+      "text": "arbenigwr ymddygiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-legal",
+      "text": "cyfreithiwr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-native",
+      "text": "siaradwr Cymraeg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "reviewed",
+      "text": "Adolygwyd ddiwethaf {date}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-reviewed",
+      "text": "Heb ei adolygu'n llawn eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sources",
+      "text": "Ffynonellau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "disclaimer",
+      "text": "Gwybodaeth gyffredinol i'ch helpu i baratoi. Nid cyngor milfeddygol na chyfreithiol yw hyn: ar gyfer eich sefyllfa chi, gofynnwch i filfeddyg, ac i'ch cyngor neu'ch llywodraeth.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "languages",
+      "text": "Y dudalen hon mewn ieithoedd eraill",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-title",
+      "text": "Rhestrau gwirio ar gyfer cael ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-desc",
+      "text": "Rhestrau gwirio ar gyfer cael ci bach, fesul brîd a fesul lle rydych chi'n byw, o gwrs {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-lede",
+      "text": "Rhestrau gwirio fesul brîd a fesul lle rydych chi'n byw. Mae popeth ynddyn nhw'n dod o gwrs {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-breeds",
+      "text": "Fesul brîd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-places",
+      "text": "Fesul lle rydych chi'n byw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-combos",
+      "text": "Fesul brîd a lle rydych chi'n byw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-empty",
+      "text": "Dim rhestrau gwirio eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "places": [
+    {
+      "id": "eng",
+      "in": "yn Lloegr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "in": "yn yr Alban",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "in": "yng Nghymru",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "in": "yng Ngogledd Iwerddon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "in": "yng Ngweriniaeth Iwerddon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "in": "yn Ffrainc",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "in": "yn yr Iseldiroedd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "in": "yn Sbaen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "in": "yn Awstria",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "in": "yn Sacsoni Isaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "in": "yn Bremen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "in": "yn Berlin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "in": "yn Nordrhein-Westfalen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "in": "yng Nghanton Zürich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "in": "yng Nghanton Fribourg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "in": "yng Nghanton Neuchâtel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "in": "yng Nghanton Basel-Stadt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "in": "yn yr Unol Daleithiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "in": "yn Seland Newydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

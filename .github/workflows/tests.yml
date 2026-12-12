@@ -33,6 +33,7 @@ jobs:
           node scripts/word-filter.mjs --check
           node scripts/answer-key.mjs --check
           node scripts/version.mjs --check
+          node scripts/seo-pages.mjs --check   # search pages (www/guides/) and robots.txt match content and config.js seo (docs/seo.md)
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
@@ -156,6 +157,10 @@ jobs:
         run: node tests/lifecycle.js
       - name: Sound and haptics (soundEngine flag off and on; never autoplay, sim moments to sounds, rate limits, Fewer sounds, night, hidden page, captions, haptics with reduced motion, settings in Me and the game panel, 320 px light and dark, German; stand-in AudioContext and vibrate)
         run: node tests/sound.js
+      - name: Search pages, without a browser (shipped closed; every word from approved-or-draft content items; links and hreflang; the publish gate; translations)
+        run: node --test tests/seo.test.mjs
+      - name: Search pages in the browser (publish off - the app unchanged and never linking them; pages at 320 px, keyboard, axe light and dark; published on a stand-in domain)
+        run: node tests/seo.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

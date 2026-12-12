@@ -63,6 +63,17 @@ test("the staging service worker has its own caches and never deletes the live a
   assert.equal(sw.replace(/trialrun-staging-/g, "trialrun-").replace('k.startsWith("trialrun-") && ', ""), live, "nothing else changes");
 });
 
+test("search pages in a staging copy are never indexable, even when the live copy's are (docs/seo.md)", () => {
+  const dir = tmp(), from = path.join(dir, "www"), out = path.join(dir, "s");
+  fs.cpSync(path.join(REPO, "www"), from, { recursive: true, filter: (f) => !/[\\/](media|vendor)$/.test(f) });
+  const page = path.join(from, "guides", "de", "wales.html");
+  fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="index, follow">'));
+  assert.equal(stage(["--from", from, "--out", out]).status, 0);
+  const pages = fs.readdirSync(path.join(out, "guides"), { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length > 20);
+  for (const f of pages) assert.match(fs.readFileSync(path.join(out, "guides", f), "utf8"), /<meta name="robots" content="noindex, nofollow">/, f);
+});
+
 test("an overlay with banner false adds no label; bad arguments stop", () => {
   const dir = tmp(), ov = path.join(dir, "o.json");
   fs.writeFileSync(ov, JSON.stringify({ banner: false, config: { supabaseUrl: "http://127.0.0.1:54321" } }));

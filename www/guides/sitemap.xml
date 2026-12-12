@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by scripts/seo-pages.mjs (docs/seo.md): only pages that may be indexed. Empty while config.js seo.publish is off. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+</urlset>

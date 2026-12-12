@@ -1,0 +1,513 @@
+{
+  "type": "seo",
+  "version": 1,
+  "about": "Entwurf (Übersetzung, muss von einer Muttersprachlerin oder einem Muttersprachler geprüft werden; docs/i18n/glossary-de.md). Wording for the search pages in www/guides/ (scripts/seo-pages.mjs, docs/seo.md): page titles, headings, labels and notices. Not loaded by the app. The facts on those pages come only from breeds, places and lessons; nothing here may state a fact, a figure or a rule. {breed}, {in}, {brand}, {n}, {who} and {date} are filled in by the script. places: how to say \"in <place>\" for each place that gets a page (a place without one gets no page); breed and place combinations are made only for the places listed in config.js seo.combos.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Zum Inhalt springen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "all",
+      "text": "Alle Checklisten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-title",
+      "text": "{breed}: Checkliste vor dem Kauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-desc",
+      "text": "Was du prüfen solltest, bevor ein {breed} bei dir einzieht: die Bedürfnisse der Rasse, gut auswählen und eine Checkliste für die Abholung des Welpen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-lede",
+      "text": "Woran du denken solltest, bevor ein {breed} bei dir einzieht, und was du bei der Abholung des Welpen prüfst. Alles auf dieser Seite stammt aus dem Kurs von {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-about",
+      "text": "Über die Rasse {breed}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size",
+      "text": "Größe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-S",
+      "text": "Klein",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-M",
+      "text": "Mittel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "size-L",
+      "text": "Groß",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-ex",
+      "text": "Bewegung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-groom",
+      "text": "Fellpflege",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-health",
+      "text": "Gesundheitsrisiken",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score",
+      "text": "{n} von 5",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "score-key",
+      "text": "Wie anspruchsvoll die Rasse ist, von 1 (am wenigsten) bis 5 (am meisten).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-title",
+      "text": "Einen Welpen {in} holen: Checkliste",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-desc",
+      "text": "Die Regeln für Hundehalter*innen {in}, die der Kurs von {brand} behandelt, und eine Checkliste für die Abholung eines Welpen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-lede",
+      "text": "Die Regeln für Hundehalter*innen {in}, die der Kurs von {brand} behandelt, und was du bei der Abholung des Welpen prüfst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "text": "Die Regeln {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked",
+      "text": "Geprüft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "to-check",
+      "text": "Noch zu prüfen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "checked-key",
+      "text": "Geprüft: in einer amtlichen oder Primärquelle gefunden. Noch zu prüfen: noch nicht anhand einer solchen Quelle bestätigt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-title",
+      "text": "{breed} {in}: Checkliste vor dem Kauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-desc",
+      "text": "{breed} {in}: die Bedürfnisse der Rasse, die Regeln vor Ort und eine Checkliste für die Abholung des Welpen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "combo-lede",
+      "text": "Was du über die Rasse {breed} wissen solltest, die Regeln für Hundehalter*innen {in} und was du bei der Abholung des Welpen prüfst. Alles auf dieser Seite stammt aus dem Kurs von {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect",
+      "text": "Bei der Abholung des Welpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-intro",
+      "text": "Hake diese Punkte ab, bevor der Welpe einzieht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "collect-place",
+      "text": "Zusätzliche Schritte {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-combos",
+      "text": "Die Checkliste für {breed} mit den Regeln vor Ort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place-combos",
+      "text": "Checklisten nach Rasse {in}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "more",
+      "text": "Weitere Checklisten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-heading",
+      "text": "Bevor du dich entscheidest",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-text",
+      "text": "Kümmere dich drei Tage lang um einen simulierten Welpen, bevor ein echter einzieht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta",
+      "text": "3-Tage-Welpenprobe starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "Entwurf: Teile dieser Seite sind noch nicht geprüft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "Jeder als Entwurf markierte Teil wurde noch nicht von der nötigen Fachperson geprüft. Verlass dich nicht allein darauf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-item",
+      "text": "Entwurf. Noch nicht geprüft von: {who}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-vet",
+      "text": "Tierärzt*in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-behaviourist",
+      "text": "Verhaltensberater*in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-legal",
+      "text": "Jurist*in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "role-native",
+      "text": "Muttersprachler*in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "reviewed",
+      "text": "Zuletzt geprüft am {date}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-reviewed",
+      "text": "Noch nicht vollständig geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sources",
+      "text": "Quellen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "disclaimer",
+      "text": "Allgemeine Informationen zur Vorbereitung. Das ist keine tierärztliche oder rechtliche Beratung: Frag für deine eigene Situation eine Tierärztin oder einen Tierarzt und deine Gemeinde oder Behörde.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "languages",
+      "text": "Diese Seite in anderen Sprachen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-title",
+      "text": "Checklisten für einen Welpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-desc",
+      "text": "Checklisten für einen Welpen, nach Rasse und nach Wohnort, aus dem Kurs von {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-lede",
+      "text": "Checklisten nach Rasse und nach Wohnort. Alles darin stammt aus dem Kurs von {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-breeds",
+      "text": "Nach Rasse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-places",
+      "text": "Nach Wohnort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-combos",
+      "text": "Nach Rasse und Wohnort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-empty",
+      "text": "Noch keine Checklisten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "places": [
+    {
+      "id": "eng",
+      "in": "in England",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sco",
+      "in": "in Schottland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wal",
+      "in": "in Wales",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ni",
+      "in": "in Nordirland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ie",
+      "in": "in der Republik Irland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fr",
+      "in": "in Frankreich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nl",
+      "in": "in den Niederlanden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "es",
+      "in": "in Spanien",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "at",
+      "in": "in Österreich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-ni",
+      "in": "in Niedersachsen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-hb",
+      "in": "in Bremen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-be",
+      "in": "in Berlin",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "de-nw",
+      "in": "in Nordrhein-Westfalen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-zh",
+      "in": "im Kanton Zürich",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-fr",
+      "in": "im Kanton Freiburg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-ne",
+      "in": "im Kanton Neuenburg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ch-bs",
+      "in": "im Kanton Basel-Stadt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "us",
+      "in": "in den USA",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nz",
+      "in": "in Neuseeland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

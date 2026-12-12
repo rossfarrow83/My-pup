@@ -69,6 +69,15 @@ for (const f of overlay.banner === false ? [] : fs.readdirSync(OUT).filter((f) =
   if (out !== html) { fs.writeFileSync(file, out); labelled++; }
 }
 
+/* Search pages (www/guides/, docs/seo.md): a staging or preview copy is never to be indexed, whatever the live site's
+   config.js seo says, so every page there is noindex (its canonical address still points at the live page). */
+const guides = path.join(OUT, "guides");
+if (fs.existsSync(guides)) for (const f of fs.readdirSync(guides, { recursive: true }).map(String).filter((f) => f.endsWith(".html"))) {
+  const file = path.join(guides, f), html = fs.readFileSync(file, "utf8");
+  const out = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
+  if (out !== html) fs.writeFileSync(file, out);
+}
+
 /* Offline caches: the browser keeps one set per site, and staging shares the live site's address. Staging's service
    worker uses its own cache names and only ever deletes its own, so it never empties the live app's offline copy. */
 const swFile = path.join(OUT, "sw.js");

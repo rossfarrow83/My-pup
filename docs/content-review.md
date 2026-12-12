@@ -63,6 +63,7 @@ The review plan is `www/js/app/features/review-plan.js` (shared by the app and t
 | Test questions: theory, hazards, reading your dog | yes; block titles are wording only | vet, behaviourist, legal |
 | Local help and meet-ups: how to choose, partner criteria, the code of conduct | yes; link group names and report reasons are wording only | vet, behaviourist, legal |
 | App wording: road, badges, skills, the puppy, sample ranking | no | native speaker |
+| Search pages (`seo.json`, `docs/seo.md`): page wording and "in <place>" phrases for `www/guides/` | the disclaimer and the Checked / To check key only (legal) | native speaker (lawyer for those two) |
 | "Puppy's here" companion: the plan to 16 weeks and the socialisation checklist, puppy and kitten (`companion.json`, `docs/companion.md`) | yes | vet and behaviourist |
 | Not yet sorted (a new content file the plan does not know) | yes | vet and behaviourist, until it is given an area |
 

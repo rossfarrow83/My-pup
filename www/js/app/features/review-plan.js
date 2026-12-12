@@ -47,6 +47,7 @@ export const AREAS = [
   { id: "rescue-behaviour", title: "Adult rescue dogs: decompression, trust, common issues and getting help (rescue flag)" },
   { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
   { id: "kitsim", title: "The realistic kitten trial (kitSim flag): the kitten's needs, behaviour, cards and hazards in the simulation" },
+  { id: "seo", title: "Search pages (www/guides/): page wording and \"in <place>\" phrases (docs/seo.md)" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
 export const AREA_IDS = AREAS.map((a) => a.id);
@@ -141,7 +142,7 @@ export const words = (item) => texts(item).join(" ").split(/\s+/).filter(Boolean
 const LESSON_AREA = { 1: "breeds", 2: "breeds", 3: "law", 4: "law", 5: "toilet", 6: "feeding", 7: "health", 8: "play", 9: "health", 10: "play", 11: "health", 12: "health" };
 const AREA_ROLES = { toilet: ["behaviourist"], feeding: ["vet"], sleep: ["behaviourist"], play: ["behaviourist"], health: ["vet"], law: ["legal"], breeds: ["vet"], games: ["vet"], test: ["vet"], local: ["vet"], sim: ["vet", "behaviourist"], app: ["native"], games2: ["behaviourist"], other: ["vet", "behaviourist"],
   "cat-choose": ["legal"], "cat-care": ["vet"], "cat-behaviour": ["behaviourist"], "cat-app": ["native"], companion: ["vet", "behaviourist"], seasons: ["vet", "behaviourist"],
-  kitsim: ["vet", "behaviourist"] };
+  kitsim: ["vet", "behaviourist"], seo: ["native"] };
 /* The kitten course (content/en/cat-*.json): its own areas, so feline specialists can review it on its own.
    Lessons by number: [area, reviewers]. */
 const CAT_LESSON = { 1: ["cat-choose", ["vet", "behaviourist"]], 2: ["cat-choose", ["legal", "vet"]], 3: ["cat-choose", ["legal"]], 4: ["cat-care", ["vet"]], 5: ["cat-behaviour", ["behaviourist"]], 6: ["cat-care", ["vet"]], 7: ["cat-behaviour", ["behaviourist", "vet"]], 8: ["cat-behaviour", ["behaviourist"]], 9: ["cat-behaviour", ["behaviourist"]], 10: ["cat-behaviour", ["behaviourist", "vet"]], 11: ["cat-care", ["vet"]], 12: ["cat-care", ["vet"]] };
@@ -238,7 +239,9 @@ const PLACE = {
   "local/conduct/": { roles: ["legal"] },
   "games2/handle": { roles: ["vet", "behaviourist"] },   /* handling for the vet: paws, ears and teeth */
   "games2/leave/steps/choc": { roles: ["vet", "behaviourist"] },
-  "games2/leave/steps/sock": { roles: ["vet", "behaviourist"] }   /* swallowed objects */
+  "games2/leave/steps/sock": { roles: ["vet", "behaviourist"] },   /* swallowed objects */
+  "seo/disclaimer": { roles: ["legal"] },   /* search pages: "not veterinary or legal advice" (docs/seo.md, P91) */
+  "seo/checked-key": { roles: ["legal"] }   /* what Checked and To check mean on the public rules card */
 };
 function placed(ref) {
   const out = {};
@@ -299,6 +302,7 @@ function defaultPlace(u) {
     case "seasons": return { area: "seasons", roles: k === "challenges" ? ["native"] : ["vet", "behaviourist"] }; /* seasons flag: seasonal tips and quick checks (vet, behaviourist); challenge wording (keywords add specialists) */
     case "lifecycle": return { area: "app", roles: ["native"] }; /* lifecycle flag: message cards, countdown and step wording (keywords add specialists; consent wording is LEGAL P70 to P74) */
     case "badges": case "road": case "skills": case "puppy": case "cohort": case "access": return { area: "app", roles: ["native"] };
+    case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
     default: return { area: "other", roles: AREA_ROLES.other };
   }
 }

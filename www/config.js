@@ -70,6 +70,12 @@ window.TR_CONFIG = {
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
+  // Search pages (www/guides/, written by scripts/seo-pages.mjs; docs/seo.md). Not read by the app. publish: false keeps
+  // every page noindex, out of the sitemap and out of robots.txt, and nothing in the app links to them. publish: true
+  // makes a page indexable only when every content item on it is approved; includeDrafts: true would also let pages
+  // with draft items be indexed (not advised). publish: true is refused while brand.json siteUrl is a GitHub Pages
+  // address or not the root of its host. combos: the places that get breed-and-place pages. After a change: npm run seo.
+  seo: { publish: false, includeDrafts: false, combos: ["eng", "sco", "wal", "ni"] },
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,

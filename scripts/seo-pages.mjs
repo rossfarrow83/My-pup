@@ -1,0 +1,351 @@
+#!/usr/bin/env node
+/* Search pages: static, script-free checklist pages in www/guides/ built only from the course's content files, so people
+   searching for "getting a Labrador in Wales" can find the course. See docs/seo.md.
+
+     node scripts/seo-pages.mjs            write www/guides/ (pages, guides.css, sitemap.xml) and www/robots.txt
+     node scripts/seo-pages.mjs --check    exit 1 if any of them is out of date (CI)
+     node scripts/seo-pages.mjs --out DIR  write the same files under DIR instead of www/ (tests, previews)
+
+   What goes on a page, and from where (nothing else: no figure, rule or claim is written here):
+     breed page    breeds.json (the breed's note, size and 1-5 needs), lessons.json lesson 2 (Choosing well) and the
+                   general handover checklist in places.json
+     place page    places.json: the place's rules (with Checked or To check), the general checklist, the place's own
+                   steps and their note
+     breed+place   both of the above for one breed and one place, only for the places in config.js seo.combos
+     index         links to the pages (when published: only to the indexable ones)
+   Page wording (titles, headings, labels, notices) is content/<locale>/seo.json, reviewed like every other content
+   file. The brand name and site address come from www/brand.json (scripts/brand.mjs's source).
+
+   The gate (config.js seo): with publish false every page is noindex, the sitemap is empty and robots.txt disallows
+   everything, as before. With publish true, a page is indexable only when every content item on it (wording
+   included) is approved, or with includeDrafts; robots.txt then allows /guides/ and names the sitemap. The app itself
+   stays disallowed and noindex either way. publish is refused while brand.json siteUrl is a GitHub Pages address or a
+   sub-path (robots.txt only counts at the root of a host).
+
+   A page is made in a language only when every item it shows exists in that language's content (no English mixed
+   in); hreflang links the languages a page exists in. Approval is read from each item's status; CI's
+   content-review check makes sure an approved status is backed by the review log. */
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import * as L from "./review/lib.mjs";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const WWW = path.join(ROOT, "www");
+export const DIR = "guides";
+export const LOCALES = ["en", "de", "cy"];
+const HREFLANG = { en: "en", de: "de", cy: "cy" };
+const OG_LOCALE = { en: "en_GB", de: "de_DE", cy: "cy_GB" };
+
+export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const slugify = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+class Missing extends Error {}
+
+/* ---------- Settings ---------- */
+export function settings(config, brand) {
+  const seo = Object.assign({ publish: false, includeDrafts: false, combos: [] }, (config && config.seo) || {});
+  seo.publish = seo.publish === true; seo.includeDrafts = seo.includeDrafts === true;
+  if (!Array.isArray(seo.combos)) seo.combos = [];
+  const site = new URL(brand.siteUrl);
+  if (!site.pathname.endsWith("/")) site.pathname += "/";
+  if (seo.publish) {
+    if (/\.github\.io$/i.test(site.hostname)) throw new Error(`seo.publish is on, but brand.json siteUrl is the GitHub Pages address ${site.href}. Choose the name and domain first, set siteUrl to it, then publish (docs/seo.md).`);
+    if (site.pathname !== "/") throw new Error(`seo.publish is on, but brand.json siteUrl ${site.href} is not the root of its host: robots.txt and the sitemap only count at the root (docs/seo.md).`);
+    if (site.protocol !== "https:") throw new Error(`seo.publish is on, but brand.json siteUrl ${site.href} is not https.`);
+  }
+  return { seo, site: site.href };
+}
+
+/* ---------- Paths ---------- */
+const pagePath = (loc, slug) => [DIR + "/", loc === "en" ? "" : loc + "/", slug === "index" ? "index.html" : slug + ".html"].join("");
+/* The address of a page as it is linked and canonical: an index is its folder. */
+const urlPath = (p) => p.replace(/(^|\/)index\.html$/, "$1");
+function rel(from, to) {
+  const dir = to === "" || to.endsWith("/");
+  const r = path.posix.relative(path.posix.dirname(from), dir ? to.replace(/\/$/, "") || "." : to);
+  return dir ? (r ? r + "/" : "./") : r;
+}
+
+/* ---------- Building ---------- */
+export async function build(opts = {}) {
+  const www = opts.www || WWW;
+  const contentDir = opts.content || path.join(www, "content");
+  const config = opts.config || L.readConfig(path.join(www, "config.js"));
+  const brand = opts.brand || JSON.parse(fs.readFileSync(path.join(www, "brand.json"), "utf8"));
+  const { seo, site } = settings(config, brand);
+  const iconOk = fs.existsSync(path.join(www, "icons/icon-512.png"));
+
+  /* Content per language, with every review unit by its ref. */
+  const C = {};
+  for (const loc of LOCALES) {
+    if (!fs.existsSync(path.join(contentDir, loc, "seo.json"))) continue;
+    const { content, units } = await L.collect(contentDir, loc);
+    C[loc] = { content, meta: content.meta || { intl: loc }, units: new Map(units.map((u) => [u.ref, u])) };
+  }
+  const locs = LOCALES.filter((l) => C[l]);
+  const EN = C.en.content;
+
+  /* The pages, keyed the same in every language; slugs from the English names. */
+  const phrases = new Set((EN.seo.places || []).map((p) => p.id));
+  const breeds = EN.breeds.items.map((b) => ({ key: "breed:" + b.id, kind: "breed", breed: b.id, slug: slugify(b.name) }));
+  const places = EN.places.items.filter((p) => phrases.has(p.id)).map((p) => ({ key: "place:" + p.id, kind: "place", place: p.id, slug: slugify(p.name) }));
+  const combos = [];
+  for (const pl of places) if (seo.combos.includes(pl.place)) for (const b of breeds) combos.push({ key: `combo:${b.breed}:${pl.place}`, kind: "combo", breed: b.breed, place: pl.place, slug: `${b.slug}-in-${pl.slug}` });
+  const specs = [...breeds, ...places, ...combos];
+  const byKey = new Map(specs.map((s) => [s.key, s]));
+  const index = { key: "index", kind: "index", slug: "index" };
+
+  const state = { exists: () => false, indexable: () => false, listed: () => [] };
+  const render = (spec, loc) => renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk });
+
+  /* 1. Which pages exist in which language (every item they show is translated). */
+  const exists = new Map();
+  for (const loc of locs) for (const s of specs) { try { render(s, loc); exists.set(s.key + "@" + loc, true); } catch (e) { if (!(e instanceof Missing)) throw e; } }
+  state.exists = (key, loc) => key === "index" || exists.has(key + "@" + loc);
+
+  /* 2. What each page shows, whether all of it is approved, and so whether it may be indexed. */
+  const info = new Map();
+  const judge = (s, loc) => {
+    const r = render(s, loc);
+    const approved = r.units.every((u) => u.status === "approved");
+    return { spec: s, loc, path: pagePath(loc, s.slug), units: r.units, approved, reviewed: approved ? r.units.map((u) => u.item.reviewedAt || "").sort().pop() || "" : "" };
+  };
+  for (const loc of locs) for (const s of specs) if (state.exists(s.key, loc)) {
+    const i = judge(s, loc); i.indexable = seo.publish && (i.approved || seo.includeDrafts); info.set(s.key + "@" + loc, i);
+  }
+  state.indexable = (key, loc) => !!(info.get(key + "@" + loc) || {}).indexable;
+  state.listed = (loc) => specs.filter((s) => state.exists(s.key, loc) && (!seo.publish || seo.includeDrafts || state.indexable(s.key, loc)));
+  for (const loc of locs) {
+    const i = judge(index, loc); i.indexable = seo.publish && (i.approved || seo.includeDrafts) && state.listed(loc).length > 0; info.set("index@" + loc, i);
+  }
+
+  /* 3. The pages themselves. */
+  const files = new Map();
+  const pages = [];
+  for (const loc of locs) for (const s of [index, ...specs]) {
+    const i = info.get(s.key + "@" + loc); if (!i) continue;
+    const r = render(s, loc);
+    files.set(i.path, r.html);
+    pages.push({ key: s.key, kind: s.kind, loc, path: i.path, url: site + urlPath(i.path), indexable: i.indexable, approved: i.approved, reviewed: i.reviewed, units: i.units.map((u) => u.ref), title: r.title });
+  }
+  files.set(DIR + "/guides.css", CSS);
+  const indexed = pages.filter((p) => p.indexable);
+  files.set(DIR + "/sitemap.xml", sitemap(indexed));
+  files.set("robots.txt", robots(indexed.length > 0, site));
+  return { files, pages, seo, site };
+}
+
+/* ---------- One page ---------- */
+function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk }) {
+  const L10 = C[loc], used = new Map();
+  const unit = (ref) => { const u = L10.units.get(ref); if (!u) throw new Missing(loc + ": " + ref); used.set(ref, u); return u; };
+  const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k === "brand" ? brand.name : vars && vars[k] !== undefined ? vars[k] : m));
+  const w = (id, vars) => fill(unit("seo/" + id).item.text, vars);
+  const inPlace = (id) => unit("seo/places/" + id).item.in;
+  const breedName = (id) => unit("breeds/" + id).item.name;
+  const fmtDate = (d) => new Intl.DateTimeFormat(L10.meta.intl || loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  const me = pagePath(loc, spec.slug);
+  const link = (key, l = loc) => rel(me, urlPath(pagePath(l, key === "index" ? "index" : byKey.get(key).slug)));
+  const titleOf = (s) => (s.kind === "breed" ? w("breed-title", { breed: breedName(s.breed) }) : s.kind === "place" ? w("place-title", { in: inPlace(s.place) }) : w("combo-title", { breed: breedName(s.breed), in: inPlace(s.place) }));
+
+  /* A draft notice for one content item that is not approved, naming who still has to check it. */
+  const flag = (u) => (u.status === "approved" ? "" : `<p class="flag">${esc(w("draft-item", { who: u.roles.map((r) => w("role-" + r)).join(", ") }))}</p>`);
+  const sources = (u) => (Array.isArray(u.item.sources) && u.item.sources.length ? `<p class="small">${esc(w("sources"))}: ${u.item.sources.filter((s) => /^https:\/\//.test(s.url || "")).map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.title || s.url)}</a>`).join(", ")}</p>` : "");
+  const text = (u, k = "text") => esc(fill(u.item[k]));
+
+  const blocks = [];
+  const card = (id, heading, body, cls = "") => `<section class="card${cls}" aria-labelledby="${id}"><h2 id="${id}">${esc(heading)}</h2>${body}</section>`;
+  const breedCard = (b) => {
+    const u = unit("breeds/" + b), it = u.item;
+    const facts = [["size", w("size-" + it.size)], ["score-ex", w("score", { n: it.ex })], ["score-groom", w("score", { n: it.groom })], ["score-health", w("score", { n: it.health })]];
+    return card("about", w("breed-about", { breed: it.name }), `<p>${text(u, "note")}</p>${flag(u)}${sources(u)}
+<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(w(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+<p class="small">${esc(w("score-key"))}</p>`);
+  };
+  const choosing = () => {
+    const lesson = EN.lessons.items.find((l) => l.n === 2);
+    const lu = unit("lessons/" + lesson.id);
+    const cards = lesson.cards.map((c) => { const u = unit(`lessons/${lesson.id}/cards/${c.id}`); return `<div class="item"><h3>${text(u, "title")}</h3><p>${text(u)}</p>${flag(u)}${sources(u)}</div>`; });
+    return card("choose", fill(lu.item.title), cards.join(""));
+  };
+  const rulesCard = (p) => {
+    const en = EN.places.items.find((x) => x.id === p);
+    const lis = en.rules.map((r) => { const u = unit(`places/${p}/rules/${r.id}`); return `<li><span class="chip${u.item.checked ? " good" : ""}">${esc(w(u.item.checked ? "checked" : "to-check"))}</span> ${text(u)}${flag(u)}${sources(u)}</li>`; });
+    return card("rules", w("rules", { in: inPlace(p) }), `<ul class="rules">${lis.join("")}</ul><p class="small">${esc(w("checked-key"))}</p>`);
+  };
+  const steps = (p) => {
+    const gen = EN.places.general.map((s) => { const u = unit("places/general/" + s.id); return `<li>${text(u)}${flag(u)}</li>`; });
+    let body = `<p class="small">${esc(w("collect-intro"))}</p><ul class="checklist">${gen.join("")}</ul>`;
+    const en = p && EN.places.items.find((x) => x.id === p);
+    if (en && en.steps && en.steps.length) {
+      const lis = en.steps.map((s) => { const u = unit(`places/${p}/steps/${s.id}`); return `<li>${text(u)}${flag(u)}</li>`; });
+      body += `<h3>${esc(w("collect-place", { in: inPlace(p) }))}</h3><ul class="checklist">${lis.join("")}</ul>`;
+      if (en.stepsNote) { const pu = unit("places/" + p); body += `<p class="note">${text(pu, "stepsNote")}</p>${flag(pu)}`; }
+    }
+    return card("collect", w("collect"), body);
+  };
+  const cta = () => card("try", w("cta-heading"), `<p>${esc(w("cta-text"))}</p><a class="btn" href="${rel(me, "")}">${esc(w("cta"))}</a>`, " cta");
+  const links = (id, heading, list) => (list.length ? `<nav class="card" aria-labelledby="${id}"><h2 id="${id}">${esc(heading)}</h2><ul class="links">${list.map((s) => `<li><a href="${link(s.key)}">${esc(titleOf(s))}</a></li>`).join("")}</ul></nav>` : "");
+  const here = (keys) => keys.map((k) => byKey.get(k)).filter((s) => s && state.exists(s.key, loc));
+
+  let title, desc, lede;
+  if (spec.kind === "breed") {
+    const name = breedName(spec.breed);
+    title = w("breed-title", { breed: name }); desc = w("breed-desc", { breed: name }); lede = w("breed-lede", { breed: name });
+    blocks.push(breedCard(spec.breed), choosing(), steps(null), cta());
+    blocks.push(links("more", w("breed-combos", { breed: name }), here(specs.filter((s) => s.kind === "combo" && s.breed === spec.breed).map((s) => s.key))));
+  } else if (spec.kind === "place") {
+    const where = inPlace(spec.place);
+    title = w("place-title", { in: where }); desc = w("place-desc", { in: where }); lede = w("place-lede", { in: where });
+    blocks.push(rulesCard(spec.place), steps(spec.place), cta());
+    blocks.push(links("more", w("place-combos", { in: where }), here(specs.filter((s) => s.kind === "combo" && s.place === spec.place).map((s) => s.key))));
+  } else if (spec.kind === "combo") {
+    const name = breedName(spec.breed), where = inPlace(spec.place);
+    title = w("combo-title", { breed: name, in: where }); desc = w("combo-desc", { breed: name, in: where }); lede = w("combo-lede", { breed: name, in: where });
+    blocks.push(breedCard(spec.breed), rulesCard(spec.place), steps(spec.place), cta());
+    blocks.push(links("more", w("more"), here(["breed:" + spec.breed, "place:" + spec.place])));
+  } else {
+    title = w("index-title"); desc = w("index-desc"); lede = w("index-lede");
+    const listed = state.listed(loc);
+    const group = (id, heading, kind) => links(id, heading, listed.filter((s) => s.kind === kind));
+    const groups = [group("by-breed", w("index-breeds"), "breed"), group("by-place", w("index-places"), "place"), group("by-combo", w("index-combos"), "combo")].filter(Boolean);
+    blocks.push(...(groups.length ? groups : [`<p>${esc(w("index-empty"))}</p>`]), cta());
+  }
+
+  /* The wording every page carries (header, footer, the review line and the draft notices) counts too, shown or not, so a
+     page is only approved once its notices are: then everything this page can show is in used. */
+  for (const id of ["skip", "all", "disclaimer", "reviewed", "not-reviewed", "draft-page", "draft-page-more", "draft-item", "role-vet", "role-behaviourist", "role-legal", "role-native"]) w(id);
+  if (locs.some((l) => l !== loc && state.exists(spec.key, l))) w("languages");
+  const units = [...used.values()];
+  const approved = units.every((u) => u.status === "approved");
+  const reviewed = approved ? units.map((u) => u.item.reviewedAt || "").sort().pop() : "";
+  const indexable = state.indexable(spec.key, loc);
+  const allLocs = locs.filter((l) => state.exists(spec.key, l));
+  /* hreflang: from an indexable page, only to the languages whose page is indexable too; otherwise to every one. */
+  const alts = indexable ? allLocs.filter((l) => state.indexable(spec.key, l)) : allLocs;
+  const urlOf = (l) => site + urlPath(pagePath(l, spec.slug));
+  const canonical = urlOf(loc);
+  const up = rel(me, "");   // the www/ root, relative to this page
+  const lang = L10.meta.intl || loc;
+  const status = approved ? (reviewed ? esc(w("reviewed", { date: fmtDate(reviewed) })) : "") : esc(w("not-reviewed"));
+  const banner = approved ? "" : `<div class="draft" role="note">${esc(w("draft-page"))}<span>${esc(w("draft-page-more"))}</span></div>`;
+  const ld = indexable && spec.kind !== "index" ? `\n<script type="application/ld+json">${JSON.stringify(Object.assign({ "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, inLanguage: HREFLANG[loc], url: canonical, mainEntityOfPage: canonical,
+    publisher: { "@type": "Organization", name: brand.name, url: site } }, iconOk ? { image: site + "icons/icon-512.png" } : {}, reviewed ? { dateModified: reviewed } : {})).replace(/</g, "\\u003c")}</script>` : "";
+  const others = allLocs.filter((l) => l !== loc);
+  const html = `<!DOCTYPE html>
+<html lang="${esc(lang)}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="${esc(brand.colours.light.paper)}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${esc(brand.colours.dark.paper)}" media="(prefers-color-scheme: dark)">
+<title>${esc(title)} – ${esc(brand.name)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+${alts.length > 1 ? alts.map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${esc(urlOf(l))}">\n`).join("") + (alts.includes("en") ? `<link rel="alternate" hreflang="x-default" href="${esc(urlOf("en"))}">\n` : "") : ""}<meta property="og:type" content="${spec.kind === "index" ? "website" : "article"}">
+<meta property="og:site_name" content="${esc(brand.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:locale" content="${OG_LOCALE[loc]}">${alts.filter((l) => l !== loc).map((l) => `\n<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("")}${iconOk ? `\n<meta property="og:image" content="${esc(site + "icons/icon-512.png")}">` : ""}
+<link rel="icon" href="${up}icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="${up}pages.css">
+<link rel="stylesheet" href="${rel(me, DIR + "/guides.css")}">${ld}
+</head>
+<body class="guide">
+<a class="skip" href="#main">${esc(w("skip"))}</a>
+<div class="wrap wide">
+  <header class="top">
+    <a class="home" href="${link("index")}"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>${esc(brand.name)}</b><span>${esc(w("all"))}</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    ${banner}
+    <div class="card intro">
+      <h1>${esc(title)}</h1>
+      <p class="lede">${esc(lede)}</p>${status ? `\n      <p class="small">${status}</p>` : ""}
+    </div>
+    ${blocks.filter(Boolean).join("\n    ")}
+  </main>
+  <footer class="foot">
+    <p class="small">${esc(w("disclaimer"))}</p>${others.length ? `
+    <nav aria-label="${esc(w("languages"))}"><ul class="langs">${others.map((l) => `<li><a href="${link(spec.key, l)}" hreflang="${HREFLANG[l]}" lang="${esc(C[l].meta.intl || l)}">${esc(C[l].meta.name || l)}</a></li>`).join("")}</ul></nav>` : ""}
+  </footer>
+</div>
+</body>
+</html>
+`;
+  return { html, units, title };
+}
+
+/* ---------- Sitemap and robots.txt ---------- */
+function sitemap(pages) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by scripts/seo-pages.mjs (docs/seo.md): only pages that may be indexed. Empty while config.js seo.publish is off. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p) => `  <url><loc>${esc(p.url)}</loc>${p.reviewed ? `<lastmod>${p.reviewed}</lastmod>` : ""}</url>\n`).join("")}</urlset>
+`;
+}
+function robots(open, site) {
+  const head = "# Written by scripts/seo-pages.mjs from www/config.js seo (docs/seo.md). The app itself is never indexed.\n";
+  if (!open) return head + "User-agent: *\nDisallow: /\n";
+  const base = new URL(site).pathname;
+  /* The search pages and what they need to render (their styles, fonts and icon); nothing else. */
+  return head + `User-agent: *\nDisallow: ${base}\nAllow: ${base}${DIR}/\nAllow: ${base}pages.css\nAllow: ${base}fonts/\nAllow: ${base}icons/\n\nSitemap: ${site}${DIR}/sitemap.xml\n`;
+}
+
+/* ---------- Styles (on top of pages.css) ---------- */
+export const CSS = `/* Search pages (www/guides/). Written by scripts/seo-pages.mjs: edit it there. Loaded after pages.css. */
+.guide h1 { overflow-wrap: break-word; hyphens: auto; }
+.guide main { margin-bottom: 8px; }
+.guide .card h2 { overflow-wrap: break-word; }
+.guide .item { display: flex; flex-direction: column; gap: 4px; }
+.guide .item + .item { border-top: 1px solid var(--line); padding-top: 10px; }
+.guide ul.checklist, .guide ul.rules, .guide ul.links, .guide ul.langs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.guide ul.checklist li { position: relative; padding-left: 32px; min-height: 24px; }
+.guide ul.checklist li::before { content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 6px; box-sizing: border-box; }
+.guide .chip { display: inline-block; font-size: 13px; font-weight: 700; line-height: 1.5; padding: 0 8px; border-radius: 999px; border: 1px solid var(--muted); background: var(--paper); color: var(--ink); margin-right: 4px; }
+.guide .chip.good { background: var(--green-soft); border-color: var(--green); }
+.guide .flag { margin-top: 4px; font-size: 14px; border-left: 4px solid var(--sun); padding: 2px 0 2px 10px; }
+.guide dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 0; }
+.guide dl.facts div { background: var(--paper); border-radius: 10px; padding: 8px 10px; }
+.guide dl.facts dt { font-size: 13px; color: var(--muted); }
+.guide dl.facts dd { margin: 0; font-weight: 700; }
+.guide ul.links a, .guide ul.langs a { display: inline-block; padding: 2px 0; min-height: 24px; }
+.guide ul.langs { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+.guide .cta .btn { align-self: flex-start; }
+.guide footer.foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+@media print { .guide .cta, .guide .skip { display: none; } }
+`;
+
+/* ---------- Command line ---------- */
+async function main() {
+  const args = process.argv.slice(2);
+  const check = args.includes("--check");
+  const outAt = args.indexOf("--out");
+  const out = outAt >= 0 ? path.resolve(args[outAt + 1]) : WWW;
+  let r;
+  try { r = await build(); } catch (e) { console.error("seo-pages: " + e.message); process.exit(1); }
+  const want = r.files;
+  const have = new Map();
+  const walk = (d) => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else have.set(path.relative(out, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")); } };
+  walk(path.join(out, DIR));
+  const robotsFile = path.join(out, "robots.txt");
+  if (fs.existsSync(robotsFile)) have.set("robots.txt", fs.readFileSync(robotsFile, "utf8"));
+  const stale = [...want].filter(([f, t]) => have.get(f) !== t).map(([f]) => f);
+  const extra = [...have.keys()].filter((f) => !want.has(f));
+  const summary = `${r.pages.length} pages (${r.pages.filter((p) => p.indexable).length} indexable; publish ${r.seo.publish ? "on" : "off"}${r.seo.includeDrafts ? ", drafts included" : ""})`;
+  if (check) {
+    if (!stale.length && !extra.length) { console.log("Search pages are up to date: " + summary + "."); return; }
+    console.error("www/guides/ or www/robots.txt is out of date. Run: npm run seo");
+    if (stale.length) console.error("  changed or missing: " + stale.slice(0, 20).join(", ") + (stale.length > 20 ? ` and ${stale.length - 20} more` : ""));
+    if (extra.length) console.error("  no longer made: " + extra.join(", "));
+    process.exit(1);
+  }
+  for (const f of extra) fs.rmSync(path.join(out, f));
+  for (const f of stale) { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, want.get(f)); }
+  console.log(`Search pages: ${summary}; ${stale.length} files written, ${extra.length} removed.`);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

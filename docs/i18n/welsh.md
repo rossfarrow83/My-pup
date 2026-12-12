@@ -253,3 +253,10 @@ Behind the `offlineHouseholds` flag (off; `docs/offline-households.md`): the off
 ddim sefyll", "dadwneud", "cofnod yr aelwyd"). Plural keys have all six Welsh forms; the soft and nasal mutations of
 "cam" ("gam", "cham") follow the number and need checking. A machine-assisted draft like the rest: **needs a native
 speaker** before the flag is switched on for Welsh.
+
+
+**Search pages** (`seo.json`, `www/guides/cy/`, `docs/seo.md`; not published, `config.js` `seo.publish` off): page
+titles ("Cael {breed}: rhestr wirio", "Cael ci bach {in}: rhestr wirio"), notices ("Drafft. Heb ei adolygu eto gan: …")
+and the "yn <lle>" phrases with their mutations ("yng Nghymru", "yng Ngogledd Iwerddon", "yng Nghanton Zürich").
+Foreign names were left unmutated ("yn Berlin", "yn Bremen"). Draft without a native speaker: to check, especially the
+mutations and the titles, which are what people see in search results.
