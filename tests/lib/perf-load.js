@@ -1,0 +1,92 @@
+/* The load measurement of tests/perf.js, shared with tests/all-flags.js (the same method with every flag on).
+   A returning visitor opens the app cold (empty cache, no service worker) on a mid-range Android phone, emulated with
+   Chrome's CPU throttling (4x) and its "Slow 4G" network profile (562.5 ms latency, 1.6 Mbps down, 750 kbps up).
+   Files are served over HTTP/2 and gzipped, as GitHub Pages does. tests/perf.js says what each number means.
+   startServer({ port, files }) serves www/ (files: { "/config.js": "body" } served instead of those files, so they go
+   through the same throttled network); measureLoad(browser, url, save, { prepare }) loads the app once (prepare(ctx)
+   can add routes, for stand-ins) and returns the timings, bytes and files. */
+const http2 = require('http2'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..', '..', 'www');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
+
+/* Budgets for the median load (tests/perf.js has the history behind them). */
+const BUDGET = { fcp: 2500, ready: 6300, loaded: 9000, jsBytes: 750 * 1024, jsFiles: 90 };
+const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+/* Static server over HTTP/2 with gzip, like the hosted site (GitHub Pages). Browsers speak HTTP/2 only over TLS, so
+   a throwaway self-signed certificate for localhost is made with openssl. Compressed copies are kept in memory. */
+async function startServer({ port = 0, files = {} } = {}) {
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-perf-'));
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost', '-keyout', path.join(TMP, 'key.pem'), '-out', path.join(TMP, 'cert.pem')], { stdio: 'ignore' });
+  const gz = new Map();
+  const server = http2.createSecureServer({ key: fs.readFileSync(path.join(TMP, 'key.pem')), cert: fs.readFileSync(path.join(TMP, 'cert.pem')), allowHTTP1: true }, (req, res) => {
+    const p = decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html'));
+    const f = path.join(ROOT, p);
+    const given = Object.prototype.hasOwnProperty.call(files, p) ? Buffer.from(files[p]) : null;
+    if (!given && (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory())) { res.writeHead(404); return res.end(); }
+    const type = TYPES[path.extname(f)] || 'application/octet-stream';
+    if (/gzip/.test(req.headers['accept-encoding'] || '') && /text|json|javascript|svg/.test(type)) {
+      if (!gz.has(p)) gz.set(p, zlib.gzipSync(given || fs.readFileSync(f), { level: 9 }));
+      res.writeHead(200, { 'Content-Type': type, 'Content-Encoding': 'gzip', 'Cache-Control': 'no-cache' });
+      return res.end(gz.get(p));
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' }); res.end(given || fs.readFileSync(f));
+  });
+  await new Promise((r, j) => { server.once('error', j); server.listen(port, r); });
+  return { url: `https://localhost:${server.address().port}/`, close: () => { server.close(); fs.rmSync(TMP, { recursive: true, force: true }); } };
+}
+
+async function measureLoad(b, url, save, { prepare } = {}) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
+  if (prepare) await prepare(ctx);
+  await ctx.addInitScript((s) => {
+    localStorage.setItem('trialrun.v1', s);
+    /* The moment the app says it is on screen (TR.interactive), then the first moment after it that the main thread is
+       free; and when everything else this page load wants has loaded too (TR.ready: the simulation, after the Road). */
+    const TR = {}; let interactive, ready;
+    Object.defineProperty(TR, 'interactive', { configurable: true, enumerable: true, get: () => interactive, set: (v) => {
+      interactive = v; if (v !== true) return;
+      window.__readyAt = performance.now();
+      setTimeout(() => requestAnimationFrame(() => { window.__idleAt = performance.now(); }), 0);
+    } });
+    Object.defineProperty(TR, 'ready', { configurable: true, enumerable: true, get: () => ready, set: (v) => { ready = v; if (v === true) window.__loadedAt = performance.now(); } });
+    window.TR = TR;
+    /* Long tasks (50 ms or more), for the report: the longest once the Road is interactive (the simulation loading
+       behind it) shows whether that load keeps a tap waiting. */
+    window.__longest = 0; window.__lt = [];
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]); if (window.__readyAt && e.startTime >= window.__readyAt) window.__longest = Math.max(window.__longest, e.duration); } }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* no long task timing */ }
+  }, save);
+  const p = await ctx.newPage();
+  const pageErrs = [];
+  p.on('pageerror', (e) => pageErrs.push(e.message));
+  const cdp = await ctx.newCDPSession(p);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1.6 * 1024 * 1024 / 8 * 0.9, uploadThroughput: 750 * 1024 / 8 * 0.9 });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.goto(url, { waitUntil: 'commit' });
+  await p.waitForFunction(() => window.__idleAt, null, { timeout: 30000, polling: 50 });
+  const idle = await p.evaluate(() => ({ view: window.TR.S && window.TR.S.view, road: !!document.querySelector('#view .stop, #view [data-stop]') }));
+  await p.waitForFunction(() => window.__loadedAt, null, { timeout: 60000, polling: 100 });
+  const r = await p.evaluate(() => {
+    const fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime;
+    const js = performance.getEntriesByType('resource').filter((e) => /\.js(\?|$)/.test(e.name) && e.startTime < window.__readyAt);
+    const all = performance.getEntriesByType('resource').filter((e) => e.startTime < window.__readyAt).concat(performance.getEntriesByType('navigation'));
+    return {
+      wire: all.reduce((s, e) => s + e.transferSize, 0), requests: all.length,
+      fcp: Math.round(fcp), ready: Math.round(window.__idleAt), loaded: Math.round(window.__loadedAt), longest: Math.round(window.__longest), lt: window.__lt, simOk: window.TR.simLoadedOk === true,
+      jsBytes: js.reduce((s, e) => s + e.decodedBodySize, 0), jsWire: js.reduce((s, e) => s + e.transferSize, 0), jsFiles: js.length,
+      files: js.map((e) => new URL(e.name).pathname.slice(1)),
+      proto: (performance.getEntriesByType('navigation')[0] || {}).nextHopProtocol,
+      waterfall: performance.getEntriesByType('resource').map((e) => [Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize, new URL(e.name).pathname.slice(1)]),
+    };
+  });
+  await ctx.close();
+  return Object.assign(r, idle, { pageErrs });
+}
+
+/* One line per load, as tests/perf.js prints it. */
+const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
+const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)) });
+
+module.exports = { BUDGET, median, medians, describe, startServer, measureLoad };

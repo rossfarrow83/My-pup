@@ -199,6 +199,8 @@ if (SIM_ON) {
   onAfterRender(() => {
     if (S.view !== "me") return;
     const v = document.getElementById("view"); if (!v || v.querySelector("#sim-settings-me")) return;
-    v.insertAdjacentHTML("beforeend", settingsHtml("me"));
+    /* before "Start over", which stays the last card, above the page's footer */
+    const last = v.querySelector('[data-act="reset"]'), card = last && last.closest(".card");
+    if (card) card.insertAdjacentHTML("beforebegin", settingsHtml("me")); else v.insertAdjacentHTML("beforeend", settingsHtml("me"));
   }, 80);
 }

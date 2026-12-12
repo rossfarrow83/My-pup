@@ -1,0 +1,360 @@
+/* Everything switched on together (docs/all-flags.md). Each feature behind a flag has its own suite, which runs it with
+   the other flags off; this one runs the app with EVERY flag in core/flags.js DEFAULTS on at once (read from the file,
+   so a new flag is included without changing this suite), against stand-ins for every outside service
+   (tests/lib/standins.js: accounts, payments, emails, insurer, AI helper, reports, push), signed in as an admin.
+   1. Without a browser: the offline file list (sw.js) holds every module main.js can load, flag-gated ones and what
+      they import included; the notification id ranges (features/notify NT_RANGES) do not overlap, and every source's
+      ids fall inside its own range.
+   2. At 390 and 1280 px, light and dark, in English, German and Welsh: the app opened fresh (the course choice and
+      the first run), the four tabs (Road, Puppy, Learn, Me), every screen their buttons and links lead to, each
+      feature's entry point on them (a lesson, a Road stop, practice, Q&A, the paywall, feedback, check-ins...), then
+      the admin console's tabs and the partner portal's tabs. On every screen: no uncaught error and no console
+      error, no failed request (the stand-ins answer every call the app makes; a call they do not know is a failure,
+      so a new feature's calls get a stand-in answer here), no duplicate element id, exactly one h1, no card drawn
+      twice (by two features, or by one feature on a second render), nothing wider than the screen, and axe
+      (WCAG 2.2 AA, the allow-list in tests/lib/a11y-rules.js) with no violations. The Me screen, which now holds a
+      card from many features: its height (reported), a heading on every card to jump between, the footer last.
+   3. Load with everything on, measured as tests/perf.js does (tests/lib/perf-load.js), reported against the budget
+      (not failed on: the budget is for the shipped flags).
+   4. Every file the app fetched during part 2 is in the offline file list.
+   ALLFLAGS_QUICK=1 runs part 2 at 390 px light in English only, and part 3 once (under tests/a11y.js: quick, without part 3). SHOTS=/some/folder saves screenshots.
+   Run with: NODE_PATH=$(npm root -g) node tests/all-flags.js */
+const { chromium } = require('playwright');
+const { AxeBuilder } = require('@axe-core/playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const SI = require('./lib/standins');
+const PL = require('./lib/perf-load');
+const { TAGS, falsePositive } = require('./lib/a11y-rules');
+const ROOT = SI.WWW, APP = path.join(ROOT, 'js', 'app');
+const SHOTS = process.env.SHOTS || '';
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+/* Under tests/a11y.js (tests/lib/a11y-hook.js, which checks each screen at 320 and 1280 px, light and dark, itself): the
+   quick run, without the load measurement, which the checks would only slow down. */
+const HOOKED = !!process.env.A11Y_OUT;
+const QUICK = !!process.env.ALLFLAGS_QUICK || HOOKED;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.vtt': 'text/vtt', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.webm': 'video/webm' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html')));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+let URL = '';
+const FLAGS = SI.everyFlagOn();
+const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 900) : '')); else console.log('ok', m); };
+const SHELL = JSON.parse(/^const SHELL = (\[.*\]);$/m.exec(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))[1]);
+/* What sw.js leaves out on purpose (scripts/sw-list.mjs and sw.js): media, the remote switches, the admin console and
+   partner portal, the search pages' wording, and the partner insurers list (features/insurer.js fetches it fresh each
+   time; offline there is no offer card, as the offer needs the insurer Worker anyway, and the neutral guide is content). */
+const NOT_OFFLINE = (f) => /^media\/(?!manifest\.json$)|^sounds\/(?!manifest\.json$)|^flags\.json$|^(js\/)?admin\/|^partners\/|^content\/[\w-]+\/seo\.json$|^guides\/|^data\/insurers\.json$/.test(f);
+
+/* ---------- 1. Without a browser ---------- */
+function staticChecks() {
+  const bools = Object.keys(FLAGS).filter((k) => FLAGS[k] === true);
+  console.log(`flags on: ${bools.length} (${bools.join(', ')}); lists: ${Object.keys(FLAGS).filter((k) => Array.isArray(FLAGS[k])).map((k) => k + '=' + FLAGS[k].join('/')).join(', ')}`);
+  check(bools.length >= 40 && Object.keys(SI.flagDefaults()).every((k) => k in FLAGS), `every flag in flags.js DEFAULTS is in the run (${Object.keys(FLAGS).length} flags, ${bools.length} switched on)`);
+
+  /* Every module main.js can load: its static imports, the later(...) ones and, from there, every import of either
+     kind, followed through the files. */
+  const seen = new Set(), queue = ['js/app/main.js'];
+  const importsOf = (rel) => {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const out = [];
+    for (const m of src.matchAll(/(?:\bimport\s*(?:[\w*{}\s,$]+\s*from\s*)?|\bimport\s*\(\s*|\bexport\s*(?:\*|\{[^}]*\})\s*from\s*)["'](\.{1,2}\/[^"']+)["']/g)) out.push(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
+    return out;
+  };
+  while (queue.length) { const f = queue.shift(); if (seen.has(f)) continue; seen.add(f); if (fs.existsSync(path.join(ROOT, f))) queue.push(...importsOf(f)); }
+  const mods = [...seen];
+  const lazy = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/later\([^;]*?import\("\.\/([^"]+)"\)/g)].map((m) => 'js/app/' + m[1]);
+  check(lazy.length >= 60 && lazy.every((m) => seen.has(m)), `main.js lazy-loads ${lazy.length} flag-gated modules; with what they import, it can load ${mods.length} modules in all`);
+  check(mods.every((m) => fs.existsSync(path.join(ROOT, m))), 'every module main.js can load exists', mods.filter((m) => !fs.existsSync(path.join(ROOT, m))));
+  check(mods.every((m) => SHELL.includes(m)), 'the offline file list (sw.js) holds every module main.js can load, flag-gated ones and their imports included', mods.filter((m) => !SHELL.includes(m)));
+  /* and every font the app's styles name (the accented-letter subsets were missing: Welsh and German fell back offline) */
+  const fonts = [...new Set(fs.readdirSync(path.join(ROOT, 'css')).flatMap((f) => [...fs.readFileSync(path.join(ROOT, 'css', f), 'utf8').matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)].map((m) => m[1])))];
+  check(fonts.length >= 6 && fonts.every((f) => SHELL.includes(f)), `the offline file list holds every font the app's styles name (${fonts.length})`, fonts.filter((f) => !SHELL.includes(f)));
+
+  /* Notification ids: NT_RANGES in features/notify, and each source's first id. */
+  const nsrc = fs.readFileSync(path.join(APP, 'features', 'notify', 'index.js'), 'utf8');
+  const ranges = Function('return (' + /export const NT_RANGES = (\{[^;]*\});/.exec(nsrc)[1] + ');')();
+  const list = Object.entries(ranges).map(([k, [a, n]]) => ({ k, a, b: a + n - 1 })).sort((x, y) => x.a - y.a);
+  const overlaps = list.slice(1).filter((r, i) => r.a <= list[i].b).map((r, i) => `${list[i].k} ${list[i].a}-${list[i].b} and ${r.k} ${r.a}-${r.b}`);
+  check(!overlaps.length, `the notification id ranges do not overlap (${list.map((r) => `${r.k} ${r.a}-${r.b}`).join(', ')})`, overlaps);
+  /* Every notification id constant in the app: the ones NT_RANGES names, and any other (ID, NID, CID... = a number of
+     four digits or more), which must fall inside exactly one range. */
+  const SOURCES = { live: ['features/trial/live.js', 'NID'], dates: ['features/companion/dates.js', 'CID'], checkins: ['features/notify/index.js', 'CHECKIN_ID'], meetups: ['features/meetups/rules.js', 'REMINDER_ID'], lifecycle: ['features/lifecycle/index.js', 'LC_NOTIFY_ID'] };
+  const bad = [];
+  for (const [k, [file, name]] of Object.entries(SOURCES)) {
+    const m = new RegExp('\\b' + name + '\\s*=\\s*(\\d+)').exec(fs.readFileSync(path.join(APP, file), 'utf8'));
+    if (!ranges[k]) bad.push(`${k}: no range in NT_RANGES`); else if (!m) bad.push(`${k}: ${name} not found in ${file}`); else if (+m[1] !== ranges[k][0]) bad.push(`${k}: ${name} is ${m[1]}, its range starts at ${ranges[k][0]}`);
+  }
+  for (const k of Object.keys(ranges)) if (!SOURCES[k]) bad.push(`${k}: a range with no known source (add it to SOURCES in tests/all-flags.js)`);
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.js$/.test(e.name) && !/generated/.test(e.name) ? [path.join(d, e.name)] : []));
+  for (const f of walk(APP)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(\w*(?:NOTIFY|NOTE|REMINDER|CHECKIN|_N?ID|^N?ID|CID))\s*=\s*(\d{4,})\b/gm)) {
+    const id = +m[2], inside = list.filter((r) => id >= r.a && id <= r.b);
+    if (inside.length !== 1) bad.push(`${path.relative(APP, f)} ${m[1]} = ${id} is inside ${inside.length} ranges`);
+  }
+  check(!bad.length, 'every notification source starts at its own range, and every notification id constant in the app falls inside exactly one range', bad);
+  return ranges;
+}
+
+/* ---------- 2. Every screen, every way ---------- */
+const LOCALE = { en: 'en-GB', de: 'de-DE', cy: 'cy-GB' };
+/* Buttons that open a feature's screen or panel without changing what is saved (others, such as "Start again from
+   scratch", are left alone). Each is tried on any tab that shows it. */
+const ENTRY_ACTS = ['qago', 'pracgo', 'adpractise', 'ciopen', 'pfbopen', 'paysee', 'homepet', 'lcgo'];
+const report = { me: [], axe: new Map(), screens: 0, unanswered: new Set(), served: new Set(), timings: [], where: new Map() };
+
+async function audit(p, ctxInfo, where) {
+  const label = `${ctxInfo.combo} ${where}`;
+  report.screens++;
+  if (!report.where.has(ctxInfo.combo)) report.where.set(ctxInfo.combo, []);
+  const r = await p.evaluate(() => {
+    const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [aria-hidden="true"]');
+    const ids = {}; document.querySelectorAll('[id]').forEach((e) => { ids[e.id] = (ids[e.id] || 0) + 1; });
+    const host = document.getElementById('view') || document.querySelector('main') || document.body;
+    /* The cards on the screen, by their own heading: two with the same heading are the same card drawn twice. */
+    const cards = [...host.querySelectorAll('.card, section')].filter((c) => !c.parentElement.closest('.card, section') || c.parentElement === host)
+      .map((c) => { const h = c.querySelector('h2, h3, h4'); return (c.id ? '#' + c.id : '') + '|' + (h ? h.textContent.trim().replace(/\s+/g, ' ').replace(/\d+/g, '#') : ''); });
+    const byHead = {}; for (const c of cards) { const h = c.split('|')[1]; if (h) (byHead[h] = byHead[h] || []).push(c.split('|')[0] || '(no id)'); }
+    return {
+      view: window.TR && TR.S ? TR.S.view : location.pathname.split('/').slice(-2).join('/'),
+      h1: [...document.querySelectorAll('h1')].filter(vis).map((h) => h.textContent.trim().slice(0, 60)),
+      dupIds: Object.keys(ids).filter((k) => ids[k] > 1),
+      dupCards: Object.entries(byHead).filter(([, v]) => v.length > 1).map(([h, v]) => h + ' (' + v.join(', ') + ')'),
+      cards,
+      wide: document.documentElement.scrollWidth > innerWidth + 1 ? document.documentElement.scrollWidth : 0,
+    };
+  });
+  report.where.get(ctxInfo.combo).push(`${where} (${r.view})`);
+  if (r.h1.length !== 1) errs.push(`FAIL ${label}: ${r.h1.length} h1 on the screen ${JSON.stringify(r.h1)}`);
+  if (r.dupIds.length) errs.push(`FAIL ${label}: duplicate ids ${r.dupIds.join(', ')}`);
+  if (r.dupCards.length) errs.push(`FAIL ${label}: the same card twice: ${r.dupCards.join('; ')}`);
+  if (r.wide) errs.push(`FAIL ${label}: wider than the screen (${r.wide} px)`);
+  /* A second render draws the same cards (a feature that adds its card after each render adds it once). */
+  if (await p.evaluate(() => !!(window.TR && TR.render && document.getElementById('view')))) {
+    const again = await p.evaluate(() => { TR.render(); return new Promise((res) => setTimeout(() => res([...(document.getElementById('view')).querySelectorAll('.card, section')].filter((c) => !c.parentElement.closest('.card, section') || c.parentElement === document.getElementById('view')).map((c) => { const h = c.querySelector('h2, h3, h4'); return (c.id ? '#' + c.id : '') + '|' + (h ? h.textContent.trim().replace(/\s+/g, ' ').replace(/\d+/g, '#') : ''); })), 150)); });
+    if (JSON.stringify(again) !== JSON.stringify(r.cards)) errs.push(`FAIL ${label}: a second render draws different cards: ${JSON.stringify({ before: r.cards.filter((c) => !again.includes(c)), after: again.filter((c) => !r.cards.includes(c)) })}`);
+  }
+  await axe(p, label);
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, label.replace(/[^\w-]+/g, '_') + '.png') }).catch(() => {});
+  return r;
+}
+async function axe(p, label) {
+  const sig = await p.evaluate(() => { const s = location.pathname + '|' + document.documentElement.className + '|' + document.body.innerHTML.replace(/\d+/g, '#'); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; });
+  if (axe.seen.has(sig)) return; axe.seen.add(sig);
+  let timer;
+  const r = await Promise.race([new AxeBuilder({ page: p }).withTags(TAGS).setLegacyMode(true).analyze(), new Promise((res) => { timer = setTimeout(() => res(null), 30000); })]);
+  clearTimeout(timer);
+  if (!r) { errs.push(`FAIL ${label}: axe did not finish`); return; }
+  for (const v of r.violations) for (const n of v.nodes) {
+    if (await falsePositive(p, v.id, n)) continue;
+    const k = v.id + ' ' + n.target.join(' ');
+    if (!report.axe.has(k)) report.axe.set(k, { id: v.id, impact: v.impact, html: n.html.slice(0, 160), msg: (n.failureSummary || '').split('\n').slice(1, 2).join(' ').slice(0, 200), where: [] });
+    report.axe.get(k).where.push(label);
+  }
+}
+axe.seen = new Set();
+
+/* A browser context with every stand-in, and the page's problems collected against the screen it was on. */
+async function open(b, { width, scheme, lang }, combo) {
+  /* Under tests/a11y.js, reduced motion: its checks run straight after each click, and a card still fading in
+     (the lifecycle card's 0.25 s ease-in) would be measured half transparent. This suite's own axe runs once the
+     screen has settled. */
+  const ctx = await b.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, colorScheme: scheme, locale: LOCALE[lang], timezoneId: 'Europe/London', serviceWorkers: 'block', reducedMotion: HOOKED ? 'reduce' : 'no-preference' });
+  const log = await SI.installStandIns(ctx, { flags: FLAGS });
+  const info = { combo, where: 'start', log, pending: 0 };
+  const p = await ctx.newPage();
+  require('./lib/ready')(p);
+  p.on('pageerror', (e) => errs.push(`FAIL ${combo} ${info.where}: uncaught ${e.message} ${(e.stack || '').split('\n').slice(1, 3).join(' ').trim()}`));
+  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(`FAIL ${combo} ${info.where}: console error ${m.text().slice(0, 300)}`); });
+  p.on('request', (r) => { info.pending++; const u = new globalThis.URL(r.url()); if (u.origin + '/' === URL && info.app) report.served.add(decodeURIComponent(u.pathname.slice(1)) || './'); });
+  const done = () => { info.pending = Math.max(0, info.pending - 1); };
+  p.on('requestfinished', (r) => { done(); r.response().then((res) => { if (res && res.status() >= 400 && new globalThis.URL(r.url()).origin + '/' === URL) errs.push(`FAIL ${combo} ${info.where}: ${res.status()} for ${r.url()}`); }).catch(() => {}); });
+  p.on('requestfailed', (r) => { done(); const why = (r.failure() || {}).errorText || ''; if (!/ERR_ABORTED/.test(why)) errs.push(`FAIL ${combo} ${info.where}: request failed ${r.url()} ${why}`); });
+  return { ctx, p, info };
+}
+/* Until no request is in flight (stand-in answers included) for a moment, at most 6 s. */
+async function settle(p, info) {
+  const until = Date.now() + 6000; let quiet = 0;
+  while (Date.now() < until && quiet < 3) { await p.waitForTimeout(100); quiet = info.pending ? 0 : quiet + 1; }
+}
+const unanswered = (info) => { for (const u of info.log.unanswered.splice(0)) { report.unanswered.add(u); errs.push(`FAIL ${info.combo} ${info.where}: the stand-ins do not answer ${u} (add an answer to tests/lib/standins.js)`); } };
+async function at(p, info, where) { info.where = where; await settle(p, info); const r = await audit(p, info, where); unanswered(info); return r; }
+const tab = async (p, info, id) => { await p.click(`#tabs .tab[data-go="${id}"]`); await settle(p, info); };
+
+async function walkApp(b, o, course = 'puppy') {
+  const combo = `${o.width}px ${o.scheme} ${o.lang}${course === 'puppy' ? '' : ' ' + course}`;
+  const { ctx, p, info } = await open(b, o, combo);
+  info.app = true;
+  await p.goto(URL);
+  /* The course choice (the kitten and rescue courses are on), then the first run. */
+  await at(p, info, 'course choice');
+  check(await p.locator('[data-course]').count() >= 3, `${combo}: a fresh start asks which course (puppy, rescue dog, kitten)`);
+  await p.click(`[data-course="${course}"]`);
+  await at(p, info, 'first run: name');
+  await p.fill('#ob-name', 'Biscuit'); await p.click('[data-act="obname"]');
+  await at(p, info, 'first run: look');
+  await p.locator('[data-look]').first().click();
+  if (await p.waitForSelector('#ob-door', { timeout: 4000 }).catch(() => null)) {
+    await at(p, info, 'first run: room');
+    await p.click('#ob-door'); await p.waitForSelector('[data-act="obdone"]');
+    await at(p, info, 'first run: done');
+    await p.click('[data-act="obdone"]');
+  } else await p.click('[data-act="obskip"]');
+  await settle(p, info);
+  check(await p.evaluate(() => TR.S.onboard.done && TR.S.view === 'road'), `${combo}: the first run ends on the Road`);
+  const visited = new Set();
+  const TABS = [['road', 'Road'], ['trial', 'Puppy'], ['learn', 'Learn'], ['me', 'Me']];
+  for (const [id, name] of TABS) {
+    await tab(p, info, id);
+    const r = await at(p, info, name);
+    if (id === 'me') await meScreen(p, info, combo, r);
+    /* Every screen the tab's own buttons and links lead to. */
+    const gos = await p.evaluate(() => [...new Set([...document.querySelectorAll('#view [data-go]')].filter((e) => !e.closest('#tabs')).map((e) => e.dataset.go))]);
+    for (const g of gos) {
+      if (visited.has(g) || g === id || TABS.some(([t]) => t === g)) continue;
+      visited.add(g);
+      await tab(p, info, id);
+      const btn = p.locator(`#view [data-go="${g}"]`).first();
+      if (!(await btn.count())) continue;
+      info.where = `${name} → ${g}`;
+      await btn.click();
+      await at(p, info, `${name} → ${g}`);
+    }
+    for (const a of ENTRY_ACTS) {
+      if (visited.has('act:' + a)) continue;
+      await tab(p, info, id);
+      const btn = p.locator(`#view [data-act="${a}"]`).first();
+      if (!(await btn.count())) continue;
+      visited.add('act:' + a);
+      info.where = `${name} → ${a}`;
+      await btn.click();
+      await at(p, info, `${name} → ${a}`);
+      await p.keyboard.press('Escape'); await settle(p, info);
+    }
+    if (id === 'road' && await p.locator('#view [data-stop="1"]').count()) { await tab(p, info, 'road'); info.where = 'Road → stop 1'; await p.click('#view [data-stop="1"]'); await at(p, info, 'Road → stop 1'); }
+    if (id === 'learn' && await p.locator('#view [data-lesson="1"]').count()) {
+      await tab(p, info, 'learn'); info.where = 'Learn → lesson 1'; await p.click('#view [data-lesson="1"]');
+      await at(p, info, 'Learn → lesson 1');
+      if (await p.locator('[data-act="lclose"]').count()) await p.click('[data-act="lclose"]');
+    }
+  }
+  report.timings.push(combo);
+  await ctx.close();
+}
+
+/* Me holds a card from many features: it must stay usable. */
+async function meScreen(p, info, combo, r) {
+  const m = await p.evaluate(() => {
+    const v = document.getElementById('view');
+    const top = [...v.children];
+    const cards = top.filter((e) => e.matches('.card, section'));
+    return {
+      height: v.scrollHeight, screen: v.clientHeight, cards: cards.length,
+      headings: [...v.querySelectorAll('h2, h3')].length,
+      noHeading: cards.filter((c) => !c.querySelector('h2, h3')).map((c) => c.id || c.className),
+      /* The page's footer (the prototype note, the site links, the version) comes after every card. */
+      afterFooter: top.slice(top.findIndex((e) => e.matches('p.note'))).filter((e) => e.matches('.card, section')).map((c) => c.id || c.className),
+      startOverLast: (() => { const last = cards[cards.length - 1]; return !!(last && last.querySelector('[data-act="reset"]')); })(),
+    };
+  });
+  report.me.push(Object.assign({ combo }, m));
+  console.log(`${combo}: Me is ${m.height} px tall (${(m.height / m.screen).toFixed(1)} screens of ${m.screen} px), ${m.cards} cards, ${m.headings} headings`);
+  /* "Sensible": the budget is 20 screens on a phone (each card has a heading, so screen reader users and keyboard
+     users with heading navigation can jump between them); the report prints the actual figure. */
+  check(m.height <= 20 * m.screen, `${combo}: Me stays under 20 screens tall (${m.height} px)`);
+  /* (#rewards is a folded "How rewards work" note: its summary is what you jump to) */
+  check(!m.noHeading.filter((x) => x !== 'rewards').length, `${combo}: every card on Me has a heading to jump to`, m.noHeading);
+  check(!m.afterFooter.length && m.startOverLast, `${combo}: on Me, "Start over" is the last card and the footer (note, links, version) comes after every card`, m.afterFooter);
+}
+
+async function walkAdmin(b, o) {
+  const combo = `${o.width}px ${o.scheme} ${o.lang}`;
+  const { ctx, p, info } = await open(b, o, combo);
+  await p.goto(URL + 'admin/');
+  info.where = 'admin: sign-in';
+  if (!(await p.waitForSelector('.anav .tab', { timeout: 15000 }).catch(() => null))) { unanswered(info); check(false, `${combo}: the admin console opens for an admin`, (await p.locator('main').innerText().catch(() => '')).slice(0, 300)); return ctx.close(); }
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('.anav .tab')].map((t) => t.dataset.tab));
+  check(tabs.length >= 20, `${combo}: the admin console shows ${tabs.length} tabs with everything on (${tabs.join(', ')})`);
+  for (const t of tabs) { info.where = 'admin: ' + t; await p.click(`.anav .tab[data-tab="${t}"]`); await at(p, info, 'admin: ' + t); }
+  await ctx.close();
+}
+async function walkPortal(b, o) {
+  const combo = `${o.width}px ${o.scheme} ${o.lang}`;
+  const { ctx, p, info } = await open(b, o, combo);
+  await p.goto(URL + 'partners/');
+  info.where = 'portal: sign-in';
+  if (!(await p.waitForSelector('.ptabs .tab', { timeout: 15000 }).catch(() => null))) { unanswered(info); check(false, `${combo}: the partner portal opens for an organisation's owner`, (await p.locator('main').innerText().catch(() => '')).slice(0, 300)); return ctx.close(); }
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('.ptabs .tab')].map((t) => t.dataset.tab));
+  check(tabs.length >= 6, `${combo}: the partner portal shows ${tabs.length} tabs with everything on (${tabs.join(', ')})`);
+  for (const t of tabs) { info.where = 'portal: ' + t; await p.click(`.ptabs .tab[data-tab="${t}"]`); await at(p, info, 'portal: ' + t); }
+  await ctx.close();
+}
+
+/* ---------- 3. Load with everything on ---------- */
+async function load(b) {
+  const srv = await PL.startServer({ files: { '/config.js': SI.configJs(SI.SERVICES, FLAGS), '/js/cloud.js': SI.cloudStub() } });
+  const prepare = (ctx) => SI.installStandIns(ctx, { flags: FLAGS, files: false });
+  let save;
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+    await prepare(ctx);
+    const p = await ctx.newPage(); require('./lib/ready')(p);
+    await p.goto(srv.url);
+    await p.click('[data-course="puppy"]');
+    await p.click('button[data-act="obskip"]');
+    save = await p.evaluate(() => localStorage.getItem('trialrun.v1'));
+    await ctx.close();
+  }
+  const runs = [];
+  for (let i = 0; i < (QUICK ? 1 : 3); i++) { const r = await PL.measureLoad(b, srv.url, save, { prepare }); runs.push(r); console.log(`everything on, load ${i + 1}: ${PL.describe(r)}`); }
+  srv.close();
+  check(runs.every((r) => r.view === 'road' && r.road && !r.pageErrs.length), 'with everything on, each load ends on the Road with no page errors', runs.map((r) => [r.view, r.pageErrs]));
+  const m = PL.medians(runs);
+  const over = Object.keys(PL.BUDGET).filter((k) => m[k] > PL.BUDGET[k]);
+  console.log('everything on, median', JSON.stringify(m), 'budget (for the shipped flags)', JSON.stringify(PL.BUDGET), over.length ? 'over the budget: ' + over.join(', ') : 'within the budget');
+  return { m, over, runs };
+}
+
+(async () => {
+  staticChecks();
+  await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
+  const b = await chromium.launch();
+  const combos = [];
+  for (const width of [390, 1280]) for (const scheme of ['light', 'dark']) for (const lang of ['en', 'de', 'cy']) combos.push({ width, scheme, lang });
+  const run = QUICK ? combos.slice(0, 1) : combos;
+  for (const o of run) {
+    const t0 = Date.now();
+    await walkApp(b, o);
+    /* The rescue dog and kitten courses: in English at both widths and in both schemes, and in German and Welsh at
+       390 px light (their tabs and entry points are mostly the puppy course's, already walked in every combination). */
+    if (!QUICK && (o.lang === 'en' || (o.width === 390 && o.scheme === 'light'))) for (const c of ['rescue', 'cat']) await walkApp(b, o, c);
+    await walkPortal(b, o);
+    if (o.lang === 'en') await walkAdmin(b, o);   /* the admin console is in English only */
+    console.log(`${o.width}px ${o.scheme} ${o.lang}: walked in ${((Date.now() - t0) / 1000).toFixed(0)} s (${report.screens} screens so far)`);
+  }
+  /* The notification ranges as the app has them, with every module loaded. */
+  {
+    const { ctx, p } = await open(b, { width: 390, scheme: 'light', lang: 'en' }, 'ids');
+    await p.goto(URL); await p.click('[data-course="puppy"]'); await p.click('[data-act="obskip"]');
+    const ids = await p.evaluate(() => ({ ranges: TR.NT_RANGES, live: TR.NID, dates: TR.CID, meetups: TR.REMINDER_ID, lifecycle: TR.LC_NOTIFY_ID }));
+    check(ids.ranges && ['live', 'dates', 'meetups', 'lifecycle'].every((k) => ids[k] === ids.ranges[k][0]), 'in the running app, each loaded source\'s first notification id is the start of its NT_RANGES range', ids);
+    await ctx.close();
+  }
+  const perf = HOOKED ? { m: {}, over: [] } : await load(b);
+  await b.close(); server.close();
+
+  /* ---------- 4. Every file fetched is in the offline list ---------- */
+  const missing = [...report.served].filter((f) => !NOT_OFFLINE(f) && !SHELL.includes(f) && f !== 'index.html');
+  check(report.served.size > 300 && !missing.length, `every one of the ${report.served.size} files the app fetched with everything on is in the offline file list (sw.js)`, missing);
+
+  const axeList = [...report.axe.values()];
+  for (const f of axeList) console.error(`axe ${f.id} [${f.impact}] ${f.html}\n   ${f.msg}\n   in ${f.where.slice(0, 4).join(', ')}${f.where.length > 4 ? ' +' + (f.where.length - 4) : ''}`);
+  check(!axeList.length, `axe (WCAG 2.2 AA) finds no violations on ${axe.seen.size} distinct screens`, axeList.map((f) => f.id));
+  const [first, screens] = [...report.where.entries()][0];
+  console.log(`\nscreens checked in each combination (${first}): ${screens.join('; ')}`);
+  console.log(`\nsummary: ${run.length} combinations, ${report.screens} screens checked, ${axe.seen.size} distinct screens through axe`);
+  console.log('Me heights: ' + report.me.map((m) => `${m.combo} ${m.height} px (${(m.height / m.screen).toFixed(1)} screens)`).join('; '));
+  console.log('load with everything on (median): ' + JSON.stringify(perf.m) + (perf.over.length ? ' - over the shipped-flags budget for ' + perf.over.join(', ') : ''));
+  if (errs.length) { console.error([...new Set(errs)].join('\n')); process.exit(1); }
+  console.log('all-flags: all checks passed');
+})().catch((e) => { console.error(e); process.exit(1); });

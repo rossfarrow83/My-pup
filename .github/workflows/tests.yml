@@ -13,7 +13,7 @@ jobs:
   app:
     name: App, pages and accounts
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # about 17 minutes on a hosted runner in December 2026, and growing with each feature's suite
+    timeout-minutes: 50   # about 17 minutes on a hosted runner in December 2026 before tests/all-flags.js (about 15 more), and growing with each feature's suite
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -183,6 +183,8 @@ jobs:
         run: node tests/widgets.js
       - name: Council and examiner portal (councilPortal flag off and on; consented council links and stopping, area totals with fewer than 5 and their CSV, invite links, the pending gate, "not the official test", examiner list empty by default, field-by-field hand-off, the examiner's own hand-offs only, booked, expiry, withdrawing, admin Councils & examiners; keyboard, 320 px, de and cy, axe)
         run: node tests/council.js
+      - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported)
+        run: node tests/all-flags.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

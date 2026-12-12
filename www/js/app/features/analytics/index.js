@@ -135,7 +135,8 @@ onAfterRender(() => {
     const head = view.querySelector(".road-head"); if (head) head.insertAdjacentHTML("afterend", askCard()); else view.insertAdjacentHTML("afterbegin", askCard());
   }
   if (S.view === "me" && !$("#an-me")) {
-    const cards = view.querySelectorAll(":scope > .card"), last = cards[cards.length - 1];
+    /* just before "Start over" (the last card, whatever other features add after it) */
+    const cards = view.querySelectorAll(":scope > .card"), reset = view.querySelector(':scope > .card [data-act="reset"]'), last = (reset && reset.closest(".card")) || cards[cards.length - 1];
     if (last) last.insertAdjacentHTML("beforebegin", meCard()); else view.insertAdjacentHTML("beforeend", meCard());
   }
   if (S.view !== "me") meMsg = "";
