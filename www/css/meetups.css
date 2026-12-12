@@ -1,0 +1,10 @@
+/* Meet-ups, second version (features/meetups/; docs/meetups.md) */
+ul.mu-notes, ul.mu-mine, ul.mu-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.mu-notes li { overflow-wrap: anywhere; border-left: 3px solid var(--sun); padding-left: 8px; }
+.mu-mine-item { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.mu-mine-item:first-child { border-top: 0; padding-top: 0; }
+.mu-mine-item .row, ul.mu-checks li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+ul.mu-checks .grow { flex: 1; min-width: 0; }
+.mu-checkin { display: flex; flex-direction: column; gap: 6px; }
+.mu-where a { color: var(--ink); font-weight: 700; }
+.mu-where a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }

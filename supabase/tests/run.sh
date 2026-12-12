@@ -6,6 +6,8 @@
 # download and delete my data, the "Puppy's here" companion, admin and operations (0025), the verified provider
 # directory (0026) and the Kickstarter operations (0028).
 # download and delete my data, the "Puppy's here" companion, admin and operations (0025), and native notifications (0027).
+# download and delete my data, the "Puppy's here" companion, admin and operations (0025), and the verified provider
+# directory (0026), and meet-ups v2 (0030).
 # Needs a running PostgreSQL 15+ you can reach with psql as a superuser, for example:
 #   PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 # It creates (and drops first) a database called trialrun_rls_test, or TEST_DB if set. Never point it at a real project.
@@ -68,3 +70,5 @@ fresh                                         # Kickstarter operations (0028): i
 check supabase/tests/kickops_check.sql
 fresh defaults                                # native notifications (0027): which kinds of remote reminder each person allows
 check supabase/tests/native_push_check.sql
+fresh                                         # meet-ups, second version (0030): verification, venue safety, waitlists, check-ins, moderation, retention
+check supabase/tests/meetups2_check.sql

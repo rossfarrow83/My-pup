@@ -124,6 +124,9 @@ later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"))
 later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"));
 
 /* moderation and admin */
+/* meet-ups, second version (docs/meetups.md): waitlists, the organiser step, venue safety, check-ins, notices */
+later(on("meetups"), "meetupsRules", () => import("./features/meetups/rules.js"));
+later(on("meetups"), "meetups", () => import("./features/meetups/index.js"));
 
 /* analytics (usage statistics with consent; docs/analytics.md): the flag, or PostHog's key in config.js */
 const analyticsOn = () => flags.flag("analytics") === true || !!cfg.posthogKey;

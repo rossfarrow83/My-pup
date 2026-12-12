@@ -25,6 +25,7 @@ import { createOps } from "./ops.js";
 import { createDirectory } from "./directory.js";
 import { createExperiments } from "./experiments.js";
 import { createKickops } from "./kickops.js";
+import { createMeetups } from "./meetups.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -73,6 +74,9 @@ window.TRAdmin.EXP = EXP;
 /* Kickstarter operations (js/admin/kickops.js, flags.backers): the Campaign tab. */
 const KO = createKickops({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(KO.tabs); window.TRAdmin.KO = KO;
+/* Meet-ups, second version (js/admin/meetups.js, flags.meetups): approvals, reported and cancelled meet-ups. */
+const MTS = createMeetups({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
+addTabs(MTS.tabs); window.TRAdmin.MTS = MTS;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -325,7 +329,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -353,6 +357,7 @@ async function load(tab = ST.tab) {
   if (OPS.views[tab]) return OPS.load(tab);
   if (DIR.views[tab]) return DIR.load(tab);
   if (KO.views[tab]) return KO.load(tab);
+  if (MTS.views[tab]) return MTS.load(tab);
   render();
 }
 function go(tab) {
@@ -360,7 +365,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -504,6 +509,7 @@ Object.assign(ACTIONS, OPS.actions, { signout: ((out) => async (b) => { OPS.clea
 Object.assign(ACTIONS, DIR.actions, { signout: ((out) => async (b) => { DIR.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, EXP.actions);
 Object.assign(ACTIONS, KO.actions, { signout: ((out) => async (b) => { KO.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, MTS.actions, { signout: ((out) => async (b) => { MTS.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -550,6 +556,7 @@ function onChange(e) {
   if (DIR.onChange(el)) return;
   if (ST.tab === "insights" && EXP.onChange(el)) return;
   if (ST.tab === "campaign" && KO.onChange(el)) return;
+  if (MTS.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }

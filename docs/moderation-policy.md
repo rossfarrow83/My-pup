@@ -187,3 +187,20 @@ pull request so they are recorded.
 - [ ] Retention periods decided and added to the nightly job
 - [ ] Insurance checked for meet-ups
 - [ ] A test run on a test project with two accounts and a moderator, end to end
+
+## 12. Meet-ups, second version
+
+`docs/meetups.md` (0030, behind the same `meetups` flag) adds a moderated pilot layer: an organiser step before a first
+meet-up (account age, the first Road stops, the code of conduct; no ID), a new organiser's first meet-up held until a
+moderator approves it, public venue types and daylight hours, waiting lists, in-app notices, and "Did everything go
+OK?" after each meet-up (a "No" is a report like any other, and Priority rules apply).
+
+- **Queue:** the admin console's **Meet-ups** tab: waiting for approval, reported, recently cancelled, upcoming.
+- **Response times:** first meet-ups approved or rejected within **24 hours** of being set up, shown as "Due in" or
+  "Overdue by" as in Reports (section 3). Reported meet-ups use the oldest open report's time.
+- **Actions:** approve, reject, cancel, hide or show again, warn or suspend the organiser, each with a reason in the
+  audit log (section 4). Act on the reports themselves in Reports.
+- **Alerts:** a held meet-up and a "No" check-in queue a moderator alert (0010), like a new report.
+- **What is not checked** (Road stops are counted by the app, the venue type and town are not verified, 18+ is
+  self-declared): `docs/meetups.md`. Moderators should not treat an approved organiser as vetted.
+- **Before the pilot:** the checklist at the end of `docs/meetups.md`, on top of section 11.

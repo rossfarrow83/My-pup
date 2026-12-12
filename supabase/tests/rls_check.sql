@@ -38,6 +38,9 @@ grant all on test.ids to authenticated;
 insert into auth.users (id, email) values (:'A', 'a@example.com'), (:'B', 'b@example.com'), (:'C', 'c@example.com'), (:'D', 'd@example.com'), (:'E', 'e@example.com');
 insert into public.profiles (id, first_name, adult_confirmed) values
   (:'A', 'Alice Smith', true), (:'B', 'Bob', true), (:'C', 'Cara', false), (:'D', 'Dan', true), (:'E', 'Eve', true);
+-- Meet-ups v2 (0030) rules off: these checks are about 0002 and 0005. meetups2_check.sql checks them with the rules on.
+update public.meetup_settings set require_verification = false, new_organiser_approval = false, require_venue_type = false,
+  winter_from = null, winter_to = null, summer_from = null, summer_to = null, max_upcoming_organised = null, max_cancellations_30_days = null;
 
 \echo '--- 18+ gate'
 set role authenticated;

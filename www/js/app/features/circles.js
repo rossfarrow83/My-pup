@@ -24,6 +24,11 @@ onContent("local", (c) => {
    and meet-ups off (docs/moderation-policy.md). On, everything is exactly as before the flag existed. */
 export const meetupsOn = () => flag("meetups") === true;
 export let comm = { profile: undefined, list: null, listArea: "", loading: false, busy: false, msg: "", create: false, report: null };
+/* Meet-ups, second version (features/meetups/index.js, loaded only with the meetups flag; docs/meetups.md) fills these
+   in: top (notices, my meet-ups), gate (the organiser step instead of the form), form (venue type, town), item and acts
+   (one meet-up), createCheck, created, do (its own buttons), wire and loaded. Without it, everything is as before. */
+export const circlesExt = {};
+const ext = (name, ...a) => (typeof circlesExt[name] === "function" ? circlesExt[name](...a) : null);
 
 export function circlesHtml() {
   if (!meetupsOn()) return "";
@@ -46,7 +51,7 @@ export function meetupsHtml() {
   if (!S.local.area) return `<p class="small">${t("circles.add_your_area_above_to")}</p>`;
   const list = comm.list && comm.listArea === S.local.area ? comm.list : null;
   return `<div id="meetups" class="stack"><div class="row"><h4 class="grow">${t("circles.near", { area: esc(S.local.area) })}</h4><button class="btn ghost" data-mt="new" aria-expanded="${comm.create}">${t("circles.set_up_a_meet_up")}</button></div>
-    ${comm.create ? createHtml() : ""}${comm.report ? reportHtml() : ""}${commMsg()}
+    ${ext("top") || ""}${comm.create ? ext("gate") || createHtml() : ""}${comm.report ? reportHtml() : ""}${commMsg()}
     ${list === null ? `<p class="small">${t("circles.loading_meet_ups")}</p>` : list.length ? `<ul class="meetups">${list.map(meetupHtml).join("")}</ul>` : `<p class="small" id="no-meetups">${t("circles.no_meet_ups_near_yet", { area: esc(S.local.area) })}</p>`}</div>`;
 }
 export const whenText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : formatDateTime(d.getTime(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
@@ -54,10 +59,11 @@ export function meetupHtml(m) {
   const off = m.status !== "open", full = m.going >= m.max_people;
   const people = m.joined && m.attendees ? `<ul class="people">${m.attendees.map((a) => `<li><span class="grow">${esc(a.first_name)}${a.organiser ? t("circles.organiser") : ""}${a.me ? t("circles.you") : ""}</span>${a.me ? "" : `<button class="linkbtn" data-mt="reportuser" data-id="${esc(m.id)}" data-att="${esc(a.id)}">${t("circles.report")}</button><button class="linkbtn" data-mt="block" data-id="${esc(m.id)}" data-att="${esc(a.id)}">${t("circles.block")}</button>`}</li>`).join("")}</ul>`
     : `<p class="small">${t("circles.going_youll_see_first_names", { going: m.going })}</p>`;
-  const acts = off ? "" : m.mine ? `<button class="btn ghost" data-mt="cancel" data-id="${esc(m.id)}">${t("circles.cancel_meet_up")}</button>`
+  const v2 = ext("acts", m);
+  const acts = v2 != null ? v2 : off ? "" : m.mine ? `<button class="btn ghost" data-mt="cancel" data-id="${esc(m.id)}">${t("circles.cancel_meet_up")}</button>`
     : m.joined ? `<button class="btn ghost" data-mt="leave" data-id="${esc(m.id)}">${t("circles.leave")}</button>` : `<button class="btn" data-mt="join" data-id="${esc(m.id)}" ${full ? "disabled" : ""}>${full ? t("circles.full") : t("circles.join")}</button>`;
   return `<li class="meetup" data-meetup="${esc(m.id)}"><div class="row"><b class="grow">${esc(m.title)}</b><span class="chip ${off ? "warn" : ""}">${off ? t("circles.cancelled") : esc(FORMATS[m.format] || "")}</span></div>
-    <p class="small">${t("circles.min_up_to_people", { v1: esc(whenText(m.starts_at)), count: m.duration_minutes, venue: esc(m.venue), area: esc(m.area), max_people: m.max_people })}</p>${people}
+    <p class="small">${t("circles.min_up_to_people", { v1: esc(whenText(m.starts_at)), count: m.duration_minutes, venue: esc(m.venue), area: esc(m.area), max_people: m.max_people })}</p>${ext("item", m) || ""}${people}
     <div class="acts">${acts}${m.mine ? "" : `<button class="linkbtn" data-mt="reportmeetup" data-id="${esc(m.id)}">${t("circles.report_meet_up")}</button>${m.joined ? "" : `<button class="linkbtn" data-mt="block" data-id="${esc(m.id)}">${t("circles.block_organiser")}</button>`}`}</div></li>`;
 }
 export function createHtml() {
@@ -69,7 +75,7 @@ export function createHtml() {
     <label for="mu-when">${t("circles.date_and_time")}</label><input type="datetime-local" id="mu-when" value="${local(min)}">
     <label for="mu-mins">${t("circles.how_long")}</label><select id="mu-mins" class="sel">${[30, 45, 60, 90, 120].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${t("circles.minutes", { count: n })}</option>`).join("")}</select>
     <label for="mu-venue">${t("circles.name_of_a_public_place")}</label><input type="text" id="mu-venue" maxlength="80" placeholder="${t("circles.for_example_leith_library_or")}">
-    <p class="small"><b>${t("circles.never_a_home_address")}</b> ${t("circles.use_a_named_public_place")}</p>
+    <p class="small"><b>${t("circles.never_a_home_address")}</b> ${t("circles.use_a_named_public_place")}</p>${ext("form") || ""}
     <label for="mu-area">${t("circles.area")}</label><input type="text" id="mu-area" maxlength="40" value="${esc(S.local.area)}">
     <label for="mu-max">${t("circles.most_people_including_you")}</label><select id="mu-max" class="sel">${Array.from({ length: 11 }, (x, i) => i + 2).map((n) => `<option value="${n}" ${n === 6 ? "selected" : ""}>${n}</option>`).join("")}</select>
     <details open><summary>${t("circles.organiser_code_of_conduct")}</summary><ul class="small rules-list">${CONDUCT.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></details>
@@ -91,6 +97,7 @@ export function localWire() {
     TRCloud.getProfile().then((r) => { comm.loading = false; comm.profile = r.ok ? r.profile : null; if (!r.ok) comm.msg = r.error.message; if (S.view === "local") render(); });
     return;
   }
+  if (comm.profile && comm.profile.adult_confirmed && comm.profile.first_name) ext("wire");
   if (comm.profile && comm.profile.adult_confirmed && comm.profile.first_name && S.local.area && comm.listArea !== S.local.area) loadMeetups();
 }
 export function loadMeetups() {
@@ -99,6 +106,7 @@ export function loadMeetups() {
     comm.loading = false;
     if (area !== S.local.area) { if (S.view === "local") render(); return; }   /* the area changed meanwhile: load the new one */
     comm.list = r.ok ? r.meetups : []; if (!r.ok) comm.msg = r.error.message;
+    ext("loaded");
     if (S.view === "local") { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; }
   });
 }
@@ -109,6 +117,7 @@ export async function commDo(kind, id, att) {
   const keep = (sel) => { const y = $("#view").scrollTop; render(); $("#view").scrollTop = y; const f = sel && $(sel); if (f) f.focus(); };
   if (kind === "new") { comm.create = !comm.create; comm.report = null; comm.msg = ""; return keep(comm.create ? "#mu-title" : "[data-mt=new]"); }
   if (kind === "closereport") { comm.report = null; comm.msg = ""; return keep(); }
+  if (circlesExt.do && await circlesExt.do(kind, id, att, { say, keep })) return;
   if (kind === "reportmeetup" || kind === "reportuser") { comm.report = { id, att: kind === "reportuser" ? att : null }; comm.create = false; comm.msg = ""; return keep("#rp-reason"); }
   let r = { ok: true }, reload = false;
   comm.busy = true;
@@ -131,9 +140,10 @@ export async function commDo(kind, id, att) {
         if (m.area.length < 2) { say(t("circles.add_the_area_a_postcode")); return; }
         if (hasContact(m.title) || hasContact(m.venue) || hasContact(m.area)) { say(CONTACT_MSG); return; }
         if (isNaN(m.starts_at) || m.starts_at < Date.now() + 3600e3) { say(t("circles.pick_a_time_at_least")); return; }
+        const no = ext("createCheck", m); if (no) { say(no); return; }
         say("Creating...");
         r = await TRCloud.createMeetup(Object.assign(m, { conduct_version: CONDUCT_VERSION }));
-        if (r.ok) { comm.create = false; comm.msg = t("circles.your_meet_up_is_listed"); S.local.conduct = CONDUCT_VERSION; reload = true; track("meetup_created", { format: m.format }); }
+        if (r.ok) { comm.create = false; comm.msg = ext("created", r) || t("circles.your_meet_up_is_listed"); S.local.conduct = CONDUCT_VERSION; reload = true; track("meetup_created", { format: m.format }); }
         break;
       }
       case "join": say("Joining..."); r = await TRCloud.joinMeetup(id); if (r.ok) { comm.msg = t("circles.youve_joined_you_can_now"); S.local.circle = true; reload = true; track("meetup_joined"); } break;

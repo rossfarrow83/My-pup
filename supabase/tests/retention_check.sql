@@ -60,7 +60,7 @@ grant execute on all functions in schema test to anon, authenticated, service_ro
 select test.ok((select array_agg(item order by item) from public.retention_settings)
                = (select array_agg(distinct item order by item) from public.retention_targets()),
   'every item in retention_settings has a clean-up, and every clean-up has a setting');
-select test.ok((select count(*) from public.retention_settings) = 11, 'eleven kinds of data are covered');
+select test.ok((select count(*) from public.retention_settings) = 12, 'twelve kinds of data are covered');
 select test.ok(not exists (select 1 from public.retention_settings where period is not null), 'every period starts empty: nothing is deleted until D10 is decided');
 
 -- ---------------------------------------------------------------------------------------------------
@@ -156,7 +156,7 @@ insert into public.checkin_answers (user_id, species, wave, still_have, confiden
 \echo '--- 1. off by default: nothing is deleted'
 select test.put('before', test.counts()::text);
 create temporary table r1 as select public.run_retention() as j;
-select test.ok((select count(*) from r1, jsonb_each(r1.j) e where e.value = '"off"') = 11, 'every item reports "off"');
+select test.ok((select count(*) from r1, jsonb_each(r1.j) e where e.value = '"off"') = 12, 'every item reports "off"');
 select test.ok(test.counts()::text = test.get('before'), 'and not one row of any table is deleted');
 select test.ok((select count(*) from public.retention_runs) = 1, 'the run is recorded');
 
@@ -166,7 +166,7 @@ create temporary table r2 as select public.run_retention(true) as j;
 select test.ok((select j from r2) = jsonb_build_object(
   'waitlist_unconfirmed', 1, 'household_invites', 2, 'partner_staff_invites', 1, 'pilot_codes', 2, 'pilot_feedback', 1,
   'ai_answer_reports', 1, 'consent_history', 1, 'account_deletions', 1, 'moderation_reports', 2, 'moderation_reports_escalated', 2,
-  'checkin_answers', 1),
+  'checkin_answers', 1, 'meetups_past', 0),
   'the dry run counts the rows past each 30-day cut-off');
 select test.ok(test.counts()::text = test.get('before'), 'and deletes nothing');
 select test.ok((select count(*) from public.retention_runs) = 1, 'a dry run is not recorded as a run');

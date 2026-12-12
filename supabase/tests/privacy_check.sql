@@ -220,7 +220,9 @@ insert into coverage values
   ('pilot_members.user_id', 'pilot'), ('pilot_code_tries.user_id', 'pilot'), ('pilot_feedback.user_id', 'pilot'),
   ('backers.redeemed_by', 'backers'), ('backer_attempts.user_id', 'backers'), ('backer_votes.user_id', 'backers'),
   ('companion_pets.owner_id', 'companion'), ('companion_entries.entered_by', 'companion'),
-  ('checkin_enrolments.user_id', 'checkins'), ('checkin_consents.user_id', 'checkins'), ('checkin_answers.user_id', 'checkins');
+  ('checkin_enrolments.user_id', 'checkins'), ('checkin_consents.user_id', 'checkins'), ('checkin_answers.user_id', 'checkins'),
+  ('meetup_waitlist.user_id', 'meetup_activity'), ('meetup_organisers.user_id', 'meetup_activity'),
+  ('meetup_checkins.user_id', 'meetup_activity'), ('meetup_notices.user_id', 'meetup_activity');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)

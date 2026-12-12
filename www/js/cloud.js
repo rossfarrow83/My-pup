@@ -110,6 +110,21 @@
     pilot_code_invalid: "That pilot code did not work. Check it, or ask the person who gave it to you for a new one.",
     pilot_already_joined: "You are already in another pilot group. Leave it in Me first, then try the code again.",
     pilot_too_many_tries: "That is a lot of codes in a short time. Please wait an hour and try again.",
+    // Meet-ups, second version (0030_meetups2.sql)
+    venue_address: "That looks like a home or street address. Use the name of a public place, like a café, library, community hall or park entrance.",
+    venue_type_required: "Choose what kind of public place it is.",
+    town_required: "Add the town, so people can find the place on a map.",
+    too_long: "That is longer than meet-ups can be. Make it shorter.",
+    outside_daylight: "Meet-ups are in daylight hours. Pick a time that starts and ends within them.",
+    organiser_not_verified: "Before your first meet-up, complete the organiser step.",
+    too_many_upcoming: "You already have as many upcoming meet-ups as allowed. Set up another after one has happened.",
+    too_many_cancellations: "You have cancelled several meet-ups recently, so you cannot set up a new one for now.",
+    waitlist_full: "That meet-up's waiting list is full.",
+    account_too_new: "Your account is too new to organise meet-ups yet. Try again in a few days.",
+    road_stops_required: "Finish the first stops on your Road first.",
+    checkin_too_early: "You can answer once the meet-up has finished.",
+    checkin_closed: "It is too late to answer for that meet-up. You can still report a problem from the meet-up or the contact page.",
+    already_checked_in: "You have already answered for that meet-up. Thank you.",
     unknown:"Something went wrong. Your progress is still saved on this device."
   };
 
@@ -709,6 +724,25 @@
   var CONDUCT_VERSION = "2026-12";
   var FORMATS = ["before", "walk"];
   var REASONS = ["unsafe", "home_address", "contact_details", "under_18", "harassment", "dog_welfare", "spam", "other"];
+  // The kinds of public place a meet-up can be at (0030_meetups2.sql).
+  var VENUE_TYPES = ["cafe", "community_hall", "park_entrance", "library"];
+
+  // The same checks as venue_looks_like_address() in 0030_meetups2.sql: a venue name never needs a house number or
+  // someone's home. The database runs them again.
+  var ADDRESS_PATTERNS = [
+    /^\s*[0-9]/,                                                                   // starts with a number
+    /\b[0-9]{1,4}[a-z]?,?\s+[a-zà-öø-ÿŵŷ]{2,}/i,                                    // a house number and a name
+    /\b(no\.?|number|nr\.?|nummer|rhif)\s*[0-9]/i,                                // "No. 12"
+    /\b(my|our|his|her|their|your|unser[a-z]*|mein[a-z]*|fy|ein)\s+(house|home|flat|place|garden|address|drive|driveway|haus|wohnung|garten|tŷ|ty|cartref|fflat|gardd)(?![a-zà-ÿ])/i,
+    /[a-z]['’]s\s+(house|home|flat|place|garden|driveway)(?![a-z])/i,               // "Sam's house"
+    /\b(back|front)\s+garden\b/i
+  ];
+  function looksLikeAddress(text) {
+    var t = String(text == null ? "" : text);
+    if (!t) return false;
+    for (var i = 0; i < ADDRESS_PATTERNS.length; i++) if (ADDRESS_PATTERNS[i].test(t)) return true;
+    return false;
+  }
 
   // The same checks as has_contact_details() in 0002_community.sql, so people get a clear message before
   // anything is sent. The database runs them again.
@@ -743,10 +777,16 @@
       id: r.id, title: r.title, format: r.format, starts_at: r.starts_at, duration_minutes: r.duration_minutes,
       venue: r.venue, area: r.area, max_people: r.max_people, going: r.going, joined: r.joined === true,
       mine: r.mine === true, status: r.status,
-      // First names of fellow attendees, only for meet-ups you have joined (null otherwise).
+      // First names of fellow attendees, only for meet-ups you have joined (null otherwise). A person either of you
+      // blocked has no name (null).
       attendees: Array.isArray(r.attendees) ? r.attendees.map(function (a) {
         return { id: a.id, first_name: a.first_name, organiser: a.organiser === true, me: a.me === true };
-      }) : null
+      }) : null,
+      // Second version (0030): absent from an older database.
+      venue_type: r.venue_type || null, town: r.town || null, approval: r.approval || "approved",
+      waitlist: Number(r.waitlist) || 0, on_waitlist: r.on_waitlist === true, waitlist_position: r.waitlist_position || null,
+      cancelled_by: r.cancelled_by || null, cancel_note: r.cancel_note || null, checkin: r.checkin || null,
+      checkin_open: r.checkin_open === true, ended: r.ended === true
     };
   }
 
@@ -775,21 +815,28 @@
   }, { user: true });
 
   // m: { title, format ("before" or "walk"), starts_at (Date or ISO text), venue, area, max_people (2-12),
-  //      duration_minutes (15-120, default 60), conduct_version (must be TRCloud.CONDUCT_VERSION) }
+  //      duration_minutes (15-120, default 60), conduct_version (must be TRCloud.CONDUCT_VERSION),
+  //      venue_type (one of TRCloud.VENUE_TYPES) and town: optional here, required by the second version's rules }
   var createMeetup = guarded(async function (m) {
     m = m || {};
     if (m.conduct_version !== CONDUCT_VERSION) return fail("conduct_required");
-    var title = clip(m.title, 80), venue = clip(m.venue, 80), area = areaKey(m.area);
+    var title = clip(m.title, 80), venue = clip(m.venue, 80), area = areaKey(m.area), town = clip(m.town, 40);
+    if (m.venue_type != null && VENUE_TYPES.indexOf(m.venue_type) < 0) return fail("invalid_input");
+    if (town && town.length < 2) return fail("invalid_input");
     var when = m.starts_at instanceof Date ? m.starts_at : new Date(m.starts_at);
     var max = Number(m.max_people), mins = m.duration_minutes == null ? 60 : Number(m.duration_minutes);
     if (area.length < 2) return fail("area_required");
     if (!title || title.length < 3 || !venue || venue.length < 3 || FORMATS.indexOf(m.format) < 0 ||
         !(max >= 2 && max <= 12 && Math.floor(max) === max) || !(mins >= 15 && mins <= 120) || isNaN(when.getTime())) return fail("invalid_input");
-    if (hasContactDetails(title) || hasContactDetails(venue) || hasContactDetails(area)) return fail("contact_details");
-    var res = await client.rpc("create_meetup", {
+    if (hasContactDetails(title) || hasContactDetails(venue) || hasContactDetails(area) || hasContactDetails(town)) return fail("contact_details");
+    if (looksLikeAddress(venue) || looksLikeAddress(town)) return fail("venue_address");
+    var args = {
       p_title: title, p_format: m.format, p_starts_at: when.toISOString(), p_venue: venue, p_area: area,
       p_max_people: max, p_conduct_version: CONDUCT_VERSION, p_duration_minutes: Math.round(mins)
-    });
+    };
+    if (m.venue_type != null) args.p_venue_type = m.venue_type;
+    if (town) args.p_town = town;
+    var res = await client.rpc("create_meetup", args);
     if (res && res.error) return fail(classify(res.error));
     return { ok: true, id: res.data };
   }, { user: true });
@@ -806,11 +853,68 @@
     return rpcVoid("leave_meetup", { p_meetup: id });
   }, { user: true });
 
-  // Organiser only. The meet-up stays listed as cancelled for the people who had joined.
-  var cancelMeetup = guarded(function (id) {
+  // Organiser only. The meet-up stays listed as cancelled for the people who had joined, and they (and anyone waiting)
+  // get an in-app notice. note: optional, up to 200 characters, no contact details.
+  var cancelMeetup = guarded(function (id, note) {
     if (badId(id)) return fail("invalid_input");
-    return rpcVoid("cancel_meetup", { p_meetup: id });
+    var n = clip(note, 200);
+    if (n && hasContactDetails(n)) return fail("contact_details");
+    return rpcVoid("cancel_meetup", n ? { p_meetup: id, p_note: n } : { p_meetup: id });
   }, { user: true });
+
+  // Second version (0030_meetups2.sql): the rules, the organiser step, waitlists, my meet-ups, check-ins, notices.
+  function rpcData(name, args, shape) {
+    return client.rpc(name, args).then(function (res) {
+      if (res && res.error) return fail(classify(res.error));
+      return shape(res ? res.data : null);
+    });
+  }
+
+  // { ok, rules: { conduct_version, venue_types, min_account_days, min_road_stops, winter: {from, to} or null, summer,
+  //   max_duration_minutes, waitlist_max, checkin_days, require_verification, new_organiser_approval, ... } }
+  var meetupRules = guarded(function () {
+    return rpcData("meetup_rules", {}, function (d) { return { ok: true, rules: d && typeof d === "object" ? d : {} }; });
+  }, { user: true });
+
+  // { ok, status: { required, verified, account_days, min_account_days, account_ok, road_stops, min_road_stops, needs_approval, ... } }
+  var organiserStatus = guarded(function () {
+    return rpcData("organiser_status", {}, function (d) { return { ok: true, status: d && typeof d === "object" ? d : {} }; });
+  }, { user: true });
+
+  // The organiser step: accepts the code of conduct, with the number of Road stops done in a row from the first.
+  var organiserVerify = guarded(function (roadStops) {
+    var n = Math.max(0, Math.min(20, Math.floor(Number(roadStops) || 0)));
+    return rpcData("organiser_verify", { p_conduct_version: CONDUCT_VERSION, p_road_stops: n },
+      function (d) { return { ok: true, status: d && typeof d === "object" ? d : {} }; });
+  }, { user: true });
+
+  // Join, or wait for a place when it is full: { ok, state: "going" or "waitlist" }.
+  var joinMeetupWaitlist = guarded(function (id) {
+    if (badId(id)) return fail("invalid_input");
+    return rpcData("join_meetup_waitlist", { p_meetup: id }, function (d) {
+      return d === "going" || d === "waitlist" ? { ok: true, state: d } : fail("unknown");
+    });
+  }, { user: true });
+
+  // The meet-ups you organise, are going to or waiting for, from a week ago (for the check-in) onwards.
+  var myMeetups = guarded(function () {
+    return rpcData("my_meetups", {}, function (d) { return { ok: true, meetups: (Array.isArray(d) ? d : []).map(meetupRow) }; });
+  }, { user: true });
+
+  // After a meet-up: answer "ok" or "not_ok" (with a reason from REPORT_REASONS and an optional note: a report).
+  var meetupCheckin = guarded(function (id, answer, reason, note) {
+    if (badId(id) || (answer !== "ok" && answer !== "not_ok")) return fail("invalid_input");
+    if (answer === "ok") return rpcVoid("meetup_checkin", { p_meetup: id, p_answer: "ok" });
+    if (REASONS.indexOf(reason || "unsafe") < 0) return fail("invalid_input");
+    return rpcVoid("meetup_checkin", { p_meetup: id, p_answer: "not_ok", p_reason: reason || "unsafe", p_note: clip(note, 500) });
+  }, { user: true });
+
+  // { ok, notices: [{ id, kind (cancelled, promoted, approved, rejected, hidden), by, created_at, read, meetup: {...} }] }
+  var meetupNotices = guarded(function () {
+    return rpcData("my_meetup_notices", {}, function (d) { return { ok: true, notices: Array.isArray(d) ? d : [] }; });
+  }, { user: true });
+
+  var meetupNoticesSeen = guarded(function () { return rpcVoid("meetup_notices_seen", {}); }, { user: true });
 
   // reason: one of TRCloud.REPORT_REASONS. note: optional, up to 500 characters.
   var reportMeetup = guarded(function (id, reason, note) {
@@ -1427,6 +1531,16 @@
     reportMeetup: reportMeetup,
     reportUser: reportUser,
     blockUser: blockUser,
+    meetupRules: meetupRules,
+    organiserStatus: organiserStatus,
+    organiserVerify: organiserVerify,
+    joinMeetupWaitlist: joinMeetupWaitlist,
+    myMeetups: myMeetups,
+    meetupCheckin: meetupCheckin,
+    meetupNotices: meetupNotices,
+    meetupNoticesSeen: meetupNoticesSeen,
+    looksLikeAddress: looksLikeAddress,
+    VENUE_TYPES: VENUE_TYPES.slice(),
     hasContactDetails: hasContactDetails,
     areaKey: areaKey,
     listEntitlements: listEntitlements,

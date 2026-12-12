@@ -93,7 +93,7 @@ function load({ config = ON, client = null, online = true, storage = fakeStorage
   const cloud = {};
   for (const [k, v] of Object.entries(win.TRCloud)) {
     if (typeof v !== 'function') cloud[k] = v;
-    else if (['onChange', 'hasContactDetails', 'areaKey', 'partnerLink', 'colleagueLink', 'partnerColourOk', 'contrastWithWhite'].includes(k)) cloud[k] = v;
+    else if (['onChange', 'hasContactDetails', 'looksLikeAddress', 'areaKey', 'partnerLink', 'colleagueLink', 'partnerColourOk', 'contrastWithWhite'].includes(k)) cloud[k] = v;
     else if (k === 'user') cloud[k] = () => plain(v());
     else cloud[k] = (...a) => { const r = v(...a); assert.ok(r && typeof r.then === 'function', k + ' returns a promise'); return r.then(plain); };
   }
@@ -672,6 +672,80 @@ test('meet-ups: database refusals become friendly messages', async () => {
   const signedOut = load({ client: mockClient({ user: null }) });
   isFriendly(await signedOut.cloud.listMeetups('EH6'), 'signed_out');
   isFriendly(await signedOut.cloud.getProfile(), 'signed_out');
+});
+
+test('meet-ups v2: venue type, town and address patterns are checked before anything is sent', async () => {
+  const client = mockClient({ user: ALICE, responses: { 'rpc:create_meetup': { data: 'm10', error: null } } });
+  const { cloud } = load({ client });
+  assert.deepEqual(copy(cloud.VENUE_TYPES), ['cafe', 'community_hall', 'park_entrance', 'library']);
+  for (const t of ['4 Example Way', '12a Sample', 'Cafe at No. 7', "Sam's house", 'Our flat', 'The back garden', 'Unser Haus']) {
+    assert.equal(cloud.looksLikeAddress(t), true, t);
+  }
+  for (const t of ['Testville Library', 'Community hall, room 2', 'Glass House Café', 'Park entrance by the bandstand', '', null]) {
+    assert.equal(cloud.looksLikeAddress(t), false, String(t));
+  }
+  const V2 = Object.assign({}, MEETUP, { venue: 'Testville Library', venue_type: 'library', town: ' Testville ' });
+  isFriendly(await cloud.createMeetup(Object.assign({}, V2, { venue_type: 'pub' })), 'invalid_input');
+  isFriendly(await cloud.createMeetup(Object.assign({}, V2, { venue: '4 Example Way' })), 'venue_address');
+  isFriendly(await cloud.createMeetup(Object.assign({}, V2, { town: '07700 900123' })), 'contact_details');
+  assert.equal(client.calls.length, 0, 'nothing sent while the form is wrong');
+  assert.deepEqual(await cloud.createMeetup(V2), { ok: true, id: 'm10' });
+  assert.deepEqual(copy(client.calls[0].args), {
+    p_title: 'Before your puppy: checklists', p_format: 'before', p_starts_at: '2026-12-20T10:00:00.000Z', p_venue: 'Testville Library',
+    p_area: 'EH6', p_max_people: 6, p_conduct_version: '2026-12', p_duration_minutes: 60, p_venue_type: 'library', p_town: 'Testville'
+  });
+});
+
+test('meet-ups v2: rules, the organiser step, waitlist, my meet-ups, check-in, notices and cancelling with a note', async () => {
+  const client = mockClient({
+    user: ALICE,
+    responses: {
+      'rpc:meetup_rules': { data: { conduct_version: '2026-12', min_road_stops: 2 }, error: null },
+      'rpc:organiser_status': { data: { verified: false, needs_approval: true }, error: null },
+      'rpc:organiser_verify': { data: { verified: true }, error: null },
+      'rpc:join_meetup_waitlist': { data: 'waitlist', error: null },
+      'rpc:my_meetups': { data: [{ id: 'm1', title: 'Prep chat', format: 'before', starts_at: '2026-12-20T10:00:00Z', duration_minutes: 60, venue: 'Testville Library',
+        area: 'ZZ1', max_people: 3, going: 3, joined: true, mine: false, status: 'open', attendees: [], venue_type: 'library', town: 'Testville',
+        approval: 'approved', waitlist: 2, on_waitlist: false, waitlist_position: null, checkin: null, checkin_open: true, ended: true }], error: null },
+      'rpc:my_meetup_notices': { data: [{ id: 'n1', kind: 'cancelled', by: 'organiser', read: false, meetup: { id: 'm2', title: 'Walk' } }], error: null }
+    }
+  });
+  const { cloud } = load({ client });
+  assert.equal((await cloud.meetupRules()).rules.min_road_stops, 2);
+  assert.equal((await cloud.organiserStatus()).status.needs_approval, true);
+  assert.equal((await cloud.organiserVerify(3.7)).status.verified, true);
+  assert.deepEqual(await cloud.joinMeetupWaitlist('m1'), { ok: true, state: 'waitlist' });
+  const mine = await cloud.myMeetups();
+  assert.equal(mine.meetups[0].checkin_open, true);
+  assert.equal(mine.meetups[0].venue_type, 'library');
+  assert.equal(mine.meetups[0].waitlist, 2);
+  assert.deepEqual(await cloud.meetupCheckin('m1', 'ok'), { ok: true });
+  assert.deepEqual(await cloud.meetupCheckin('m1', 'not_ok', 'harassment', '  Kept asking for my address  '), { ok: true });
+  isFriendly(await cloud.meetupCheckin('m1', 'maybe'), 'invalid_input');
+  isFriendly(await cloud.meetupCheckin('m1', 'not_ok', 'because'), 'invalid_input');
+  assert.equal((await cloud.meetupNotices()).notices[0].kind, 'cancelled');
+  assert.deepEqual(await cloud.meetupNoticesSeen(), { ok: true });
+  isFriendly(await cloud.cancelMeetup('m2', 'Ring 07700 900123 instead'), 'contact_details');
+  assert.deepEqual(await cloud.cancelMeetup('m2', '  Park closed for an event  '), { ok: true });
+  const sent = copy(client.calls).map((c) => [c.rpc, c.args]);
+  assert.deepEqual(sent, [
+    ['meetup_rules', {}], ['organiser_status', {}], ['organiser_verify', { p_conduct_version: '2026-12', p_road_stops: 3 }],
+    ['join_meetup_waitlist', { p_meetup: 'm1' }], ['my_meetups', {}],
+    ['meetup_checkin', { p_meetup: 'm1', p_answer: 'ok' }],
+    ['meetup_checkin', { p_meetup: 'm1', p_answer: 'not_ok', p_reason: 'harassment', p_note: 'Kept asking for my address' }],
+    ['my_meetup_notices', {}], ['meetup_notices_seen', {}],
+    ['cancel_meetup', { p_meetup: 'm2', p_note: 'Park closed for an event' }]
+  ]);
+});
+
+test('meet-ups v2: new database refusals become friendly messages', async () => {
+  const codes = ['venue_address', 'venue_type_required', 'town_required', 'too_long', 'outside_daylight', 'organiser_not_verified', 'too_many_upcoming',
+    'too_many_cancellations', 'waitlist_full', 'account_too_new', 'road_stops_required', 'checkin_too_early', 'checkin_closed', 'already_checked_in'];
+  for (const code of codes) {
+    const client = mockClient({ user: ALICE, responses: { 'rpc:join_meetup_waitlist': { data: null, error: { message: code, code: 'P0001' } } } });
+    const { cloud } = load({ client });
+    isFriendly(await cloud.joinMeetupWaitlist('m1'), code);
+  }
 });
 
 test('getProfile reads only your own profile', async () => {
