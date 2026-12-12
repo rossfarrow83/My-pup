@@ -106,6 +106,7 @@ finished; otherwise **Realistic**.
 | Food, advert, walk, "Yes!" timing games | `food:<n>`, `advert:<n>`, `walk:<moment>`, `sit` | game |
 | Hazard room, reading your dog | `hz:<object>`, `rd:<n>` | game |
 | Kitten games | `catgame:<game>:<step>` | game |
+| Training games, second set (`games2` flag): each step; Spot the signals, each moment of a scene | `train:<game>:<step>`, `train:spot:<scene>` | game |
 | Simulation decisions (best or good: right; poor or harmful: wrong; automatic ones ignored), telling off or pushing away (wrong) | `sim:<lesson tag>` | simulation, each once per seed and time |
 
 The theory test's answers count as evidence (they are answers like any other), but nothing about the person changes
@@ -114,7 +115,7 @@ the test itself.
 ## Mistake to lesson card: the mapping
 
 - Every question (theory bank and lesson check questions, puppy and kitten), food and advert game item, walk moment,
-  hazard, reading clip and kitten game step carries `card` (a deck card id: `l<n>-c<k>` for an idea card,
+  hazard, reading clip, kitten game step and training game (second set) step or scene carries `card` (a deck card id: `l<n>-c<k>` for an idea card,
   `l<n>-eyes` for "Through your puppy's eyes") and `level` (1 to 3) in its content file. Lesson cards carry `level`
   too. Draft tags, for review with the content (`docs/content-review.md`); translations inherit them from English.
 - The simulation's lesson tags (on every decision option and event in `content/en/sim/events.json`, and the debrief's

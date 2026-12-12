@@ -17,6 +17,7 @@ import { render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
 import { today } from "../../core/util.js";
+import { flag } from "../../core/flags.js";
 import { catMode } from "../cats/species.js";
 import { deck, openLesson } from "../learn/cards.js";
 import { LESSONS } from "../learn/lessons.js";
@@ -29,7 +30,7 @@ import * as M from "./model.js";
 addStrings("adaptive");
 
 /* ---------- What each item is: its card, level and skill, from the content ---------- */
-const QTAG = {}, FOOD = [], ADVERT = [], WALK = {}, HZ = {}, CLIPS = [], CATGAMES = {}, CARDS = {};
+const QTAG = {}, FOOD = [], ADVERT = [], WALK = {}, HZ = {}, CLIPS = [], CATGAMES = {}, CARDS = {}, TRAIN = {};
 const tagOf = (x) => ({ card: x.card || "", level: x.level || 2 });
 onContent("question-bank", (c) => { for (const x of c.items) QTAG[x.id] = tagOf(x); });
 onContent("check-questions", (c) => { for (const x of c.items) QTAG[x.id] = tagOf(x); });
@@ -40,6 +41,8 @@ onContent("hazards", (c) => { for (const x of c.items) HZ[x.id] = tagOf(x); });
 onContent("reading-clips", (c) => { CLIPS.push(...c.items.map(tagOf)); });
 onContent("lessons", (c) => { for (const l of c.items) { for (const k of l.cards) CARDS[k.id] = { title: k.title, level: k.level || 2 }; CARDS[l.eyes.id] = { title: "", level: l.eyes.level || 1 }; } });
 if (catMode) onContent("cat-games", (c) => { for (const g of c.items) CATGAMES[g.id] = g.steps.map(tagOf); });
+/* The training games' second set (games2 flag): "train:<game>:<step or scene>". */
+if (flag("games2") === true && !catMode) onContent("games2", (c) => { for (const g of c.items) TRAIN[g.id] = Object.fromEntries((g.steps || g.scenes).map((x) => [x.id, tagOf(x)])); });
 
 /* A ref (core/registry.js) as a piece of evidence: { ref, skill, card, level, src }, or null if it is not known. */
 const cardSkill = (card) => LSK[lessonOfCard(card)] || null;
@@ -54,6 +57,7 @@ export function resolve(ref) {
   else if (kind === "hz") tag = HZ[key];
   else if (kind === "rd") tag = CLIPS[+key];
   else if (kind === "sit") tag = GAME_CARDS.sit;
+  else if (kind === "train") { const [g, i] = key.split(":"); tag = TRAIN[g] && TRAIN[g][i]; }
   else if (kind === "catgame") { const [g, i] = key.split(":"); tag = CATGAMES[g] && CATGAMES[g][+i]; }
   else if (kind === "season") tag = SEASON_TAGS[key] && SEASON_TAGS[key][catMode ? "cat" : "dog"];
   else if (kind === "sim" || kind === "coach") { tag = SIM_TAGS[kind === "coach" ? COACH_TAGS[key] : key]; src = "sim"; skill = tag && tag.skill; }

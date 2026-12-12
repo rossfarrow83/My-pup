@@ -135,6 +135,10 @@ test("every question, game item, hazard and reading clip names a card in its cou
   const kg = deckIds("cat-lessons.json"), bad = [];
   for (const g of json("cat-games.json").items) for (const s of g.steps) { n++; if (!kg.has(s.card) || ![1, 2, 3].includes(s.level)) bad.push(g.id + ":" + s.id); }
   assert.deepEqual(bad, [], "kitten game steps without a card or level");
+  /* The training games' second set (games2 flag): each step and Spot the signals scene, as "train:<game>:<id>". */
+  const pg = deckIds("lessons.json"), bad2 = [];
+  for (const g of json("games2.json").items) for (const s of g.steps || g.scenes) { n++; if (!pg.has(s.card) || ![1, 2, 3].includes(s.level)) bad2.push(g.id + ":" + s.id); }
+  assert.deepEqual(bad2, [], "games2 steps and scenes without a puppy lesson card or level");
   assert.ok(n > 200, n + " items checked");
 });
 
