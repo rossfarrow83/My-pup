@@ -21,6 +21,10 @@ and the `backer_tiers` rows in a new migration together (`tests/backers.js` chec
 
 ## After the campaign: importing backers and sending codes
 
+Running the campaign and fulfilling rewards (the campaign dashboard, the import-only mode, emailing codes through the
+email Worker, the launch list, campaign updates, the timeline and retention) is in `docs/kickstarter-operations.md`
+(0028, the console's Campaign tab). The steps below are the 0019 way: codes made at import, for a mail-merge.
+
 1. Run `0019_backers.sql` (after 0001 to 0005 and 0014) and switch on `backers` in `www/config.js` (accounts must be on).
 2. On Kickstarter, open the Backer report and choose "Export all" (CSV). If the reward survey asked for a credit name,
    a rescue to sponsor or household emails, those answers are columns in the same file.
