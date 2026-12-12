@@ -22,6 +22,7 @@ import { createOutcomes } from "./outcomes.js";
 import { createPilot } from "./pilot.js";
 import { createOps } from "./ops.js";
 import { createDirectory } from "./directory.js";
+import { createExperiments } from "./experiments.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -63,6 +64,10 @@ addTabs(OPS.tabs); window.TRAdmin.OPS = OPS;
 /* The verified provider directory (js/admin/directory.js, flags.directory). */
 const DIR = createDirectory({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o), role: () => ST.role });
 addTabs(DIR.tabs); window.TRAdmin.DIR = DIR;
+/* Experiments, a section under Insights after its counts (admins only, flags.experiments): js/admin/experiments.js. */
+const EXP = createExperiments({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty) });
+((view, load) => { INS.view = () => view() + (flagOn("experiments") ? EXP.view() : ""); INS.load = () => { if (flagOn("experiments")) EXP.load(); return load(); }; })(INS.view, INS.load);
+window.TRAdmin.EXP = EXP;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -491,6 +496,7 @@ const ACTIONS = {
 Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions, OUT.actions);
 Object.assign(ACTIONS, OPS.actions, { signout: ((out) => async (b) => { OPS.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, DIR.actions, { signout: ((out) => async (b) => { DIR.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, EXP.actions);
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -520,6 +526,7 @@ const FORMS = {
 Object.assign(FORMS, INS.forms, PIL.forms, BKS.forms);
 Object.assign(FORMS, OPS.forms);
 Object.assign(FORMS, DIR.forms);
+Object.assign(FORMS, EXP.forms);
 /* From the Support inbox: the person's record in People, looked up with the reason given there (recorded). */
 async function openPerson(email, reason) {
   ST.lookup = { email, reason }; ST.person = null;
@@ -533,6 +540,7 @@ function onChange(e) {
   if (ST.tab === "backers" && BKS.onChange(el)) return;
   if (OPS.onChange(el)) return;
   if (DIR.onChange(el)) return;
+  if (ST.tab === "insights" && EXP.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }
