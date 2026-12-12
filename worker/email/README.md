@@ -83,6 +83,7 @@ Turning `SENDING` back to `"off"` stops all sending at once; anything waiting ex
 | `POST /review/sign-in` | the app (`reviewerDemo` flag) | The App Review demo account: fixed code, then a one-time Supabase token hash (`src/store.ts`) |
 | `POST /forms/waitlist` | join.html and back.html (`waitlistUrl` + Turnstile) | Checks the Turnstile token, then saves the waitlist row. Optional `source` ("join" or "kickstarter", 0020_waitlist_source.sql) |
 | `POST /forms/concern` | support.html (`concernUrl` + Turnstile) | Checks the Turnstile token, then calls `submit_concern()` |
+| `POST /forms/directory` | provider-apply.html (`directoryApplyUrl` + Turnstile, `directory` flag) | Checks the Turnstile token (action "directory"), then calls `directory_apply()` (0026); never approves anything |
 | `GET /health` | anyone | `{ok, sending, provider}` |
 
 `c` is `reminders`, `marketing`, `all` or `never` (never: the address goes on the suppression list as
@@ -96,7 +97,7 @@ Turning `SENDING` back to `"off"` stops all sending at once; anything waiting ex
   never report text, names or addresses.
 - **Demo sign-in.** Off unless `REVIEW_DEMO = "on"` and the secrets `REVIEW_DEMO_EMAIL` and `REVIEW_DEMO_CODE` (8 to 10
   digits) are set. See `docs/store-review.md` for the whole set-up and the App Review notes.
-- **Turnstile.** `/forms/*` are off until `TURNSTILE_SECRET` is set; `/forms/concern` also needs `SUPABASE_ANON_KEY`.
+- **Turnstile.** `/forms/*` are off until `TURNSTILE_SECRET` is set; `/forms/concern` and `/forms/directory` also need `SUPABASE_ANON_KEY`.
   The token is checked with Cloudflare (no IP address is sent) and must be for the right form (`action`), and for one
   of `TURNSTILE_HOSTNAMES` when that is set.
 
