@@ -1,11 +1,11 @@
 {
   "adaptive.title": "Eich dysgu",
-  "adaptive.lede": "Pa mor siŵr ydyn ni eich bod wedi meistroli pob sgìl, o'ch atebion yn y gwersi, yr ymarfer, y cwestiwn dyddiol, y gemau a'r efelychiad. Canllaw yw e i'ch helpu i ddewis beth i'w ymarfer. Dydy e byth yn newid eich medalau, y prawf na'ch tystysgrif.",
+  "adaptive.lede": "Pa mor siŵr ydyn ni eich bod wedi meistroli pob sgil, o'ch atebion yn y gwersi, yr ymarfer, y cwestiwn dyddiol, y gemau a'r efelychiad. Canllaw yw e i'ch helpu i ddewis beth i'w ymarfer. Dydy e byth yn newid eich medalau, y prawf na'ch tystysgrif.",
   "adaptive.next_title": "Beth i'w ymarfer nesaf",
   "adaptive.next_why": "Mae eich atebion am {skill} yn dangos mai yno mae fwyaf o le i wella, felly dechreuwch yno. Mae'r cwestiynau wedi'u dewis i chi: rhai haws yn gyntaf, rhai anoddach wrth i chi eu cael yn iawn.",
   "adaptive.next_why_unknown": "Am {skill} rydyn ni'n gwybod leiaf hyd yma, felly dechreuwch yno. Mae'r cwestiynau wedi'u dewis i chi: rhai haws yn gyntaf, rhai anoddach wrth i chi eu cael yn iawn.",
   "adaptive.next_none": "Atebwch ychydig o gwestiynau yn gyntaf, ac fe awgrymwn ni beth i'w ymarfer.",
-  "adaptive.practise_weakest": "Ymarfer fy sgìl gwannaf: {skill}",
+  "adaptive.practise_weakest": "Ymarfer fy sgil gwannaf: {skill}",
   "adaptive.due": {
     "zero": "Mae {count} cwestiwn o Ci bach yn cofio i'w hateb heddiw.",
     "one": "Mae un cwestiwn o Ci bach yn cofio i'w ateb heddiw.",

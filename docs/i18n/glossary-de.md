@@ -182,6 +182,10 @@ These were English at first and are now German, all `draft` for the native speak
   the link goes to the English support page], the simulation's „Buchstabentasten“ setting (An, Mit Alt+Umschalt, Aus;
   „Umschalt“ as printed on German keyboards, as „Strg“ is used elsewhere) and „Abschrift: {title}“ for a video's
   transcript link, as „Abschrift“ is for episodes.
+- **Adaptive learning** (`strings-adaptive.json`, behind the `adaptive` flag): „Dein Lernstand“ (Your learning), the
+  bands „Noch zu wenige Antworten“, „Am Anfang“, „Auf gutem Weg“, „Sicher“, „Sehr sicher“, „Warum? Lektion {n}: {title}“
+  for the link from a mistake to its card, and the simulation's own difficulty names (Sanft, Realistisch,
+  Schlüsseltage) in the suggestion. Draft like everything else.
 
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).

@@ -116,6 +116,11 @@ preferring it for services. If a partner needs a formal statement, the Commissio
     Alt+Shift, I ffwrdd; "Shift" kept, as "Ctrl" is elsewhere) and "Trawsgrifiad: {title}" (a colon, not "o", which
     would mutate a title it cannot change) for a video's transcript link. Draft like everything else. **Confirm**
     "Cymorth a rhoi gwybod" and "Y foment nesaf".
+13. **Adaptive learning** (`adaptive` flag, off; `strings-adaptive.json`): "Eich dysgu" (Your learning), the bands
+    "Dim digon o atebion eto", "Newydd ddechrau", "Yn dod yn ei flaen", "Cadarn", "Cryf", "Pam? Gwers {n}: {title}"
+    for the link from a mistake to its card (a colon, so the title never needs to mutate) and "Ymarfer fy sgil
+    gwannaf" (the skill names follow a colon for the same reason). Plurals have all six forms. Draft like everything
+    else. **Confirm** "Yn dod yn ei flaen" and "Cadarn".
 
 ## Wording that needed a structural fix
 

@@ -67,6 +67,8 @@ Run `npm run review:check` to see the counts per area. A new content file (for e
 
 Pass prices (`prices.json`) are business settings, not course content, and are not in the packs: `docs/payments.md` sends prices and the withdrawal terms to the accountant and lawyer. What is free (`access.json`) is in the app wording pack. Interface wording in `strings*.json` has no review fields and is not in the packs; read it through in the app with a native speaker before launch. Translations (`www/content/<locale>/`) carry their own statuses and also need a native speaker for every item (`--locale de`).
 
+Questions, game items, hazards, reading clips and kitten game steps carry two draft tags for adaptive learning (`adaptive` flag, `docs/adaptive-learning.md`): `card`, the lesson card that explains the item (a wrong answer links to it), and `level`, 1 (easy) to 3 (hard); lesson cards carry `level`. Reviewers can correct either while reviewing the item; `tests/adaptive.test.mjs` checks that each card exists. Translations take them from English.
+
 ## Commands
 
 | Command | What it does |
