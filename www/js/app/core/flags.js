@@ -36,6 +36,7 @@ const DEFAULTS = {
   adaptive: false,       // adaptive learning: a learner model per skill, practice and the daily question near your level, "Why?" links to the card, Your learning in Me (docs/adaptive-learning.md)
   companion: false,      // "Puppy's here" companion: the first 16 weeks' plan, checklist, logs, dates and vet summary (docs/companion.md)
   animatedPuppy: false,  // the animated, illustrated puppy rig in the simulation's room and the Puppy tab (features/pupanim, docs/puppy-art-spec.md)
+  checkins: false,       // outcome check-ins: opt-in questions 1, 6 and 12 months after the puppy or kitten comes home; on the phone only without accounts (docs/outcomes.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

@@ -175,6 +175,10 @@ later(on("companion"), "companionView", () => import("./features/companion/view.
 /* animated puppy (animatedPuppy flag; features/pupanim/, docs/puppy-art-spec.md): never on a kitten page load */
 later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupanim", () => import("./features/pupanim/index.js"));
 
+/* outcome check-ins at 1, 6 and 12 months, with consent (docs/outcomes.md) */
+later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"));
+later(on("checkins"), "checkins", () => import("./features/checkins/index.js"));
+
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();

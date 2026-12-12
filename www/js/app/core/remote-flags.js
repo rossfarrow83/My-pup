@@ -50,6 +50,7 @@ export const REMOTE_POLICY = {
   adaptive:       { off: true,  on: {} },                         // practice and learning only; the theory test is the same for everyone
   companion:      { off: true,  on: false },                      // health records: needs the vet review in docs/companion.md
   animatedPuppy:  { off: true,  on: {} },                         // only how the puppy is drawn
+  checkins:       { off: true,  on: false },                      // needs the legal review of the consent wording (docs/outcomes.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 
