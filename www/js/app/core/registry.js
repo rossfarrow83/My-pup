@@ -110,3 +110,14 @@ export function registerLearning(hooks) { Object.assign(LEARNING, hooks); }
 export function noteLearning(ref, right) { if (LEARNING.note) LEARNING.note(ref, right); }
 export function whyLink(ref, plain) { return (LEARNING.why && LEARNING.why(ref, plain)) || ""; }
 export function pickLearning(kind, options) { return (LEARNING.pick && LEARNING.pick(kind, options)) || null; }
+
+/* Sound and haptics (the soundEngine flag, features/sound/; docs/sound.md). soundCue(name, data) hands a moment to the
+   sound engine: "fx" (core/ui.js fx(kind)), "vibrate" (a one-off buzz, such as the first-run celebration), "haptic"
+   (the simulation's haptic(kind)), "sim" (the simulation's view after each minute and action) and "owns" (does the
+   engine take over a simulation setting, "captions" or "haptics"?). It returns true when the engine dealt with it.
+   soundHtml(where) is the engine's settings section for Me or the game's settings panel. With nothing registered (the
+   flag off) soundCue returns false and soundHtml returns "", so every caller does exactly what it did before. */
+const SOUND = { cue: null, html: null };
+export function registerSound(hooks) { Object.assign(SOUND, hooks); }
+export function soundCue(name, data) { return !!(SOUND.cue && SOUND.cue(name, data)); }
+export function soundHtml(where) { return (SOUND.html && SOUND.html(where)) || ""; }

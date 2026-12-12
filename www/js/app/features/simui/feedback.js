@@ -2,6 +2,7 @@
    playing (input method, for telemetry), reduced motion, and the sim_* telemetry events (spec 10). Telemetry goes
    through the app's track(), which is off unless keys are set. Only short ids, numbers and booleans are sent:
    never a name, never free text, never a wall-clock time. */
+import { soundCue } from "../../core/registry.js";
 import { track } from "../../core/util.js";
 import { S } from "../../core/state.js";
 import { UI } from "./store.js";
@@ -23,6 +24,7 @@ export function announce(text, urgent) {
 /* ---------- Haptics: Capacitor Haptics in the native app, navigator.vibrate on the web (iOS web has none) ---------- */
 const PATTERNS = { pickUp: ["LIGHT", 12], drop: ["MEDIUM", 24], mark: ["HEAVY", 16], lead: ["LIGHT", 18], urgent: ["LIGHT", [14, 60, 14]], decision: ["MEDIUM", [30, 30, 30]] };
 export function haptic(kind) {
+  if (soundCue("haptic", kind)) return; /* the sound engine (soundEngine flag) decides */
   const st = S.sim;
   if (!st || !st.settings.haptics) return;
   const p = PATTERNS[kind] || PATTERNS.pickUp;

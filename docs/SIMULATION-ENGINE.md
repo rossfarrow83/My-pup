@@ -369,7 +369,7 @@ Not built yet:
 
 - **The groomer milestone.** Home grooming and handling is a life scenario (`groomingHandling`); a visit to a groomer is not built.
 - **The fireworks-season chapter.** A fireworks evening is a life scenario (`fireworks`, key day 3); a season of several nights is not built.
-- **Sound.** Noises are captioned, not played.
+- **Sound.** Noises are captioned, not played, unless the `soundEngine` flag is on (`docs/sound.md`): then `play.js` hands each view to the sound engine, which plays room and puppy sounds from it (whines, crying, barks, play noises), with rate limits and optional captions, and takes over the panel's captions and vibration switches.
 - **Gamepad.** Keyboard, touch, mouse and screen readers are covered; gamepads are not.
 
 ## Species: the kitten (`kitSim` flag)

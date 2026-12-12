@@ -230,6 +230,12 @@ later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHousehol
 later(on("referrals"), "referrals", () => import("./features/referrals/index.js"));
 later(on("referrals"), "referralsGifts", () => import("./features/referrals/gifts.js"));
 
+/* sound and haptics (soundEngine flag; docs/sound.md): room sounds, puppy noises with captions, gentle vibration; all optional */
+later(on("soundEngine"), "soundCues", () => import("./features/sound/cues.js"));
+later(on("soundEngine"), "soundSynth", () => import("./features/sound/synth.js"));
+later(on("soundEngine"), "soundMix", () => import("./features/sound/engine.js"));
+later(on("soundEngine"), "sound", () => import("./features/sound/index.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

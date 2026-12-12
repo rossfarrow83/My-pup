@@ -50,6 +50,7 @@ const DEFAULTS = {
   offlineHouseholds: false, // with liveHouseholds: each phone keeps working offline in a shared live trial and merges cleanly when back (0032; docs/offline-households.md)
   referrals: false,      // referrals and gifting: gift a pass (web only), invite a friend, partner codes; limits enforced in the database (docs/referrals.md)
   lifecycle: false,      // lifecycle messages: welcome, nudges and a countdown to puppy day as cards; emails only with opt-in through the email Worker (docs/lifecycle.md)
+  soundEngine: false,    // sound and haptics: room sounds, puppy noises, captions for them, gentle vibration; all optional, sound still off by default (docs/sound.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

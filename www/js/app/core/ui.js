@@ -1,5 +1,6 @@
 /* Shared UI helpers: $, esc, sound and vibration (fx), toasts, focus, icons. */
 import { t } from "./i18n.js";
+import { soundCue } from "./registry.js";
 import { S } from "./state.js";
 
 export const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -8,6 +9,7 @@ export let audio = null;
 export const $ = (s) => document.querySelector(s);
 export const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export function fx(kind) {
+  if (soundCue("fx", kind)) return; /* the sound engine (soundEngine flag) plays it, or stays quiet */
   if (!S.sound) return;
   try { if (navigator.vibrate) navigator.vibrate(kind === "bad" ? [60, 40, 60] : kind === "event" ? [30, 30, 30] : 25); } catch (e) { /* no vibration */ }
   try {

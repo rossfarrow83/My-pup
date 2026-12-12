@@ -6,7 +6,7 @@
    Every input method ends in doAct(), which calls sim.act() with the same commands, so the score never depends
    on how the player played (spec 7.2). */
 import { t } from "../../core/i18n.js";
-import { whyLink } from "../../core/registry.js";
+import { soundCue, whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { puppyRig } from "../puppy/drawing.js";
@@ -381,6 +381,7 @@ function refreshNow(force) {
   if (sigText !== P.announced) { P.announced = sigText; if (v.puppy.ladderRung >= 3 || v.indicators.bubbles.some((b) => b.id === "toilet")) announce(pupLabel(v), v.puppy.ladderRung >= 5); }
   if (v.decision && !P.cardShown) { P.cardShown = Date.now(); haptic("decision"); announce(v.decision.title, true); }
   if (!v.decision) P.cardShown = 0;
+  soundCue("sim", v); /* room and puppy sounds (soundEngine flag) */
 }
 const barKey = (v) => [v.actions.join(), v.player.away, v.clock.isNight, v.puppy.awakeAtNight, v.puppy.asleep, v.activity && v.activity.kind, !!v.world.visitor, !!undoInfo(), canRewind(), P.ff, P.menu, !!P.moment, !!P.training, !!P.walk, S.sim.paused].join("|");
 

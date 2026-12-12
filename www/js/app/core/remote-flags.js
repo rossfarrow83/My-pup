@@ -64,6 +64,7 @@ export const REMOTE_POLICY = {
   offlineHouseholds: { off: true, on: false },                    // offline queue and merge rules for shared trials: needs 0032 first, so a release decides (docs/offline-households.md)
   referrals:      { off: true,  on: false },                      // referrals and gifting: a release decides (docs/referrals.md)
   lifecycle:      { off: true,  on: false },                      // messages and opt-in emails: a release decides, after the legal review (docs/lifecycle.md)
+  soundEngine:    { off: true,  on: false },                      // sound and haptics: a release decides (docs/sound.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

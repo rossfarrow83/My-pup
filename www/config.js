@@ -108,6 +108,7 @@ window.TR_CONFIG = {
     nativePush: false,
     offlineHouseholds: false,
     referrals: false,
-    lifecycle: false
+    lifecycle: false,
+    soundEngine: false
   }
 };

@@ -61,6 +61,11 @@ lifecycle lines of `emails/layout.json`; behind the `lifecycle` flag; `docs/life
 (`lifecycle.device.title` and the countdown card) have all six forms. They must not read as veterinary advice. Draft:
 every item needs the native reviewer.
 
+**Sound and haptics** (`strings-sound.json`, behind the `soundEngine` flag; `docs/sound.md`) are drafted in Welsh:
+"Sain a dirgryniad" as in Me, "synau’r ystafell" for room sounds, "Llai o synau" for "Fewer sounds", "capsiynau" for
+captions, and the captions in square brackets as verb-nouns ("[cwyno]", "[cyfarth]"). *Chi* forms throughout. Draft,
+needs native review like the rest.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

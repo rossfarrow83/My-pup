@@ -730,7 +730,7 @@ const want = (n) => (n === '8' || SHARD === 1) && (!ONLY.length || ONLY.some((o)
   await b.close(); server.close();
 
   /* ---------- 8. The other suites' screens, through tests/lib/a11y-hook.js ---------- */
-  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy', 'backers', 'adaptive', 'checkins', 'seasons', 'replay', 'games2', 'ops', 'directory', 'rescue', 'kitsim', 'experiments', 'kickops', 'notifications', 'meetups', 'offline-households', 'referrals', 'lifecycle'];   /* not marking or pilot: their timed and request-counting steps cannot wait for the scans; the pilot dialog is section 5b */
+  const SUITES = ['account', 'admin', 'analytics', 'partners', 'live-households', 'local', 'payments', 'store', 'engage', 'pages', 'review', 'live', 'de', 'cy', 'backers', 'adaptive', 'checkins', 'seasons', 'replay', 'games2', 'ops', 'directory', 'rescue', 'kitsim', 'experiments', 'kickops', 'notifications', 'meetups', 'offline-households', 'referrals', 'lifecycle', 'sound'];   /* not marking or pilot: their timed and request-counting steps cannot wait for the scans; the pilot dialog is section 5b */
   const fromSuites = [];
   if (!process.env.A11Y_QUICK && want('8')) {
     const out = path.join(require('os').tmpdir(), `a11y-${process.pid}.jsonl`);

@@ -3,6 +3,7 @@
    next trial, because the careful carer plays the same world the trial started in. */
 import { t } from "../../core/i18n.js";
 import { paceHtml } from "../../core/pace.js";
+import { soundCue, soundHtml } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 import { tel } from "./feedback.js";
@@ -32,7 +33,7 @@ export function settingsHtml(where) {
     <h4 id="set-motion-${where}">${t("sim.ui.set.motion")}</h4>${seg("motion", s.motion, CHOICES.motion)}
     <label for="sim-hold-${where}">${t("sim.ui.set.hold", { ms: s.holdMs })}</label><input type="range" class="sim-hold" id="sim-hold-${where}" min="${U.min}" max="${U.max}" step="100" value="${s.holdMs}">
     <h4 id="set-keys-${where}">${t("sim.ui.set.keys")}</h4>${seg("keys", s.keys, CHOICES.keys)}<p class="small">${t("sim.ui.set.keys_note")}</p>
-    <div class="stack">${TOGGLES.map(tog).join("")}</div>
+    <div class="stack">${TOGGLES.filter((k) => !soundCue("owns", k)).map(tog).join("")}</div>${soundHtml("sim-" + where)}
     <p class="small">${t("sim.ui.set.never_scored")}</p></div>`;
 }
 

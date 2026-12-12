@@ -253,6 +253,12 @@ These were English at first and are now German, all `draft` for the native speak
   sentence (`referrals.gift_consent`) is legal wording (LEGAL P81) and needs the lawyer as well as the native
   speaker. [confirm „Dankeschön“ and „Gute Nachbarschaft“ with the native speaker] Draft.
 
+- **Sound and haptics** (`strings-sound.json`, behind the `soundEngine` flag; `docs/sound.md`): „Ton und Vibration“
+  as in Me, „Raumklang“ for room sounds, „Welpengeräusche“, „Tastentöne“, „Weniger Töne“ for "Fewer sounds",
+  „Untertitel“ for captions, and the captions in square brackets as nouns („[Winseln]“, „[Bellen]“). „{n} %“ with the
+  German space before the percent sign. du throughout. [confirm „Untertitel“ vs „Beschriftung“ with the native
+  speaker] Draft, needs native review.
+
 ## Left in English
 
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings

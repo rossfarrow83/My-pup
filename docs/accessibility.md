@@ -88,7 +88,7 @@ listed below. N/A: nothing in the product it applies to.
 | 1.3.4 Orientation | AA | Pass | Works in both orientations; the simulation's action bar scrolls with the page on short (landscape) screens. |
 | 1.3.5 Identify input purpose | AA | Pass | `autocomplete` on email, name, given name, one-time code. |
 | 1.4.1 Use of colour | A | Pass | Road stop state, test results and chips also use text or icons; the kitten stage chips were told apart only by fading (fixed, see 1.4.3). |
-| 1.4.2 Audio control | A | Pass | Sounds are short effects, and can be turned off in Me. |
+| 1.4.2 Audio control | A | Pass | Sounds are short effects, and can be turned off in Me. With the `soundEngine` flag (docs/sound.md) the simulation's room sound loops while the game runs: it never starts before a tap, stops when the game is paused or the page hidden, and has its own volume and Fewer sounds (no room sounds) in Me and the game's settings; captions for puppy sounds are an option, and every sound goes with something on screen. |
 | 1.4.3 Contrast (minimum) | AA | Fixed | "Through your puppy's eyes" kicker (4.46:1); Phone the vet and the bubble, captions, noise line and tap notes over the simulation's room were light text on white in dark mode; kitten stage chips; links in success boxes; review mode's In review label in dark mode; the waitlist button after joining (a regression in this branch, caught by the suite run). |
 | 1.4.4 Resize text | AA | Fixed | Road stop labels ran into the next stop with longer text; stops now grow. Checked at 200% zoom. |
 | 1.4.5 Images of text | AA | Pass | The plate letters are live text. |

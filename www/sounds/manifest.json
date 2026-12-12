@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Recorded sounds that replace the made-in-code placeholders (features/sound/synth.js). Empty: every sound is made in code. Format and file budget: docs/sound.md. Only list files the project has the rights to use.",
+  "sounds": {}
+}

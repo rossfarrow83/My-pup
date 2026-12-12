@@ -18,7 +18,7 @@ const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png",
   "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/atkinson-hyperlegible-400-latin.woff2", "fonts/atkinson-hyperlegible-700-latin.woff2",
   "config.js", "brand.json", "js/telemetry.js", "js/ask.js", "pages.css", "js/pages.js", "join.html", "verify.html", "privacy.html", "terms.html",
   "support.html", "js/support.js", "delete-account.html", "js/delete-account.js", "back.html", "back.css", "js/back.js", "data/backers.json", "supporters.html", "js/supporters.js",
-  "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "data/local-links.json", "data/partners.json"];
+  "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "sounds/manifest.json", "data/local-links.json", "data/partners.json"];
 
 /* Folders whose files all go in. */
 const FOLDERS = [["css", /\.css$/], ["js/app", /\.js$/], ["content", /\.json$/]];

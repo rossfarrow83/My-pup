@@ -1,7 +1,7 @@
 /* First run: name, look, first wee. */
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
-import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView } from "../core/registry.js";
+import { onAfterRender, onBeforeRender, onBoot, registerAction, registerRoadItem, registerView, soundCue } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, save } from "../core/state.js";
 import { $, RM, esc, focusView, fx, toast } from "../core/ui.js";
@@ -16,7 +16,7 @@ import { ICONS } from "./puppy/room.js";
 export const PUP_NAMES = [];
 onContent("puppy", (c) => { PUP_NAMES.push(...c.names); });
 export function celebrate(host) {
-  try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ }
+  if (!soundCue("vibrate", "celebrate")) try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) { /* no vibration */ }
   fx("good"); /* fx() is silent unless sound is on */
   if (RM() || !host) return;
   const b = document.createElement("div"); b.className = "burst"; b.setAttribute("aria-hidden", "true");
