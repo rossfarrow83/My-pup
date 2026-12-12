@@ -1,0 +1,725 @@
+{
+  "type": "companion",
+  "version": 1,
+  "about": "\"Puppy's here\" companion (companion flag, features/companion, docs/companion.md): the week-by-week plan from 8 to 16 weeks old and the socialisation checklist, for a puppy and for a kitten. DRAFT for vet and behaviourist review: not checked yet, no sources. Positive framing only; nothing here is medical advice, a schedule or a dose.",
+  "items": [
+    {
+      "id": "plan-dog",
+      "species": "dog",
+      "title": "The first weeks with a puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "weeks": [
+        {
+          "id": "dog-w8",
+          "week": 8,
+          "title": "Coming home",
+          "focus": "Let your puppy settle in. Keep the first days calm and the routine simple.",
+          "tries": [
+            "Give your puppy a quiet place to rest that is always there.",
+            "Take your puppy to their toilet spot often, and praise them quietly when they go there."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w9",
+          "week": 9,
+          "title": "Getting to know the house",
+          "focus": "Gentle firsts around the home, a few at a time.",
+          "tries": [
+            "Let your puppy explore one room at a time, with you nearby.",
+            "Touch paws, ears and mouth for a second or two, with a treat each time."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w10",
+          "week": 10,
+          "title": "Short, happy meetings",
+          "focus": "Calm meetings with new people and sounds, at your puppy's pace.",
+          "tries": [
+            "Invite one calm visitor to say hello and offer a treat.",
+            "Play everyday sounds quietly while your puppy eats or plays."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w11",
+          "week": 11,
+          "title": "Watching the world",
+          "focus": "See the world from a safe place, without rushing.",
+          "tries": [
+            "Carry your puppy, or sit together, to watch traffic, people and other animals from a distance.",
+            "Ask your vet when your puppy can walk in public places, and write it in Dates."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w12",
+          "week": 12,
+          "title": "Little lessons",
+          "focus": "Short, fun training moments, a few times a day.",
+          "tries": [
+            "Reward your puppy for coming to you when you say their name.",
+            "Reward a few calm seconds on their bed, then let them go."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w13",
+          "week": 13,
+          "title": "A moment apart",
+          "focus": "Build up short times apart, so being alone feels ordinary.",
+          "tries": [
+            "Step out of the room for a moment and come back calmly.",
+            "Leave your puppy with a safe chew while you are nearby but out of sight."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w14",
+          "week": 14,
+          "title": "New ground",
+          "focus": "Different floors, steps and outdoor ground, when your puppy chooses.",
+          "tries": [
+            "Put a treat on a new surface and let your puppy choose to step on it.",
+            "Visit a quiet new place and leave before your puppy is tired."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w15",
+          "week": 15,
+          "title": "Grooming as a routine",
+          "focus": "Brushing and checking ears and teeth as a calm, rewarding habit.",
+          "tries": [
+            "Brush for a few seconds, then reward and stop.",
+            "Practise standing on a scale or a table, with plenty of praise."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w16",
+          "week": 16,
+          "title": "Looking back",
+          "focus": "Look back over the checklist and your notes, and enjoy what has gone well.",
+          "tries": [
+            "Pick one or two things from the checklist to keep practising.",
+            "Take the vet summary to your next vet visit if it helps."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-cat",
+      "species": "cat",
+      "title": "The first weeks with a kitten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "weeks": [
+        {
+          "id": "cat-w8",
+          "week": 8,
+          "title": "Coming home",
+          "focus": "Let your kitten settle in one quiet room first, with food, water, a litter tray and a bed.",
+          "tries": [
+            "Let your kitten come to you, rather than picking them up straight away.",
+            "Keep the litter tray in the same place, away from food and water."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w9",
+          "week": 9,
+          "title": "One room at a time",
+          "focus": "Open up more of the home gradually.",
+          "tries": [
+            "Let your kitten explore a new room while you sit quietly nearby.",
+            "Offer places to hide, both high up and low down."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w10",
+          "week": 10,
+          "title": "Gentle handling",
+          "focus": "Short, pleasant handling: paws, ears, mouth and being picked up.",
+          "tries": [
+            "Stroke and touch gently for a few seconds, then reward with a treat or a game.",
+            "Lift your kitten briefly and put them down calmly."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w11",
+          "week": 11,
+          "title": "Play every day",
+          "focus": "Several short play sessions with a wand toy.",
+          "tries": [
+            "End each game with your kitten catching the toy.",
+            "Keep hands and feet out of games: play with toys."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w12",
+          "week": 12,
+          "title": "Meeting people",
+          "focus": "Calm visitors, one at a time, at your kitten's pace.",
+          "tries": [
+            "Ask a visitor to sit quietly and let your kitten come to them.",
+            "Make sure your kitten can always walk away or hide."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w13",
+          "week": 13,
+          "title": "Everyday sounds",
+          "focus": "Sounds of the home at a low volume, while something nice happens.",
+          "tries": [
+            "Run the hoover in another room while you play with your kitten.",
+            "Play recorded sounds quietly at meal times."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w14",
+          "week": 14,
+          "title": "The carrier",
+          "focus": "Make the carrier a normal, comfortable place.",
+          "tries": [
+            "Leave the carrier open, with a blanket and a treat inside.",
+            "Close the door for a moment, then open it and reward."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w15",
+          "week": 15,
+          "title": "Scratching and climbing",
+          "focus": "Give good places to scratch and climb, and reward your kitten for using them.",
+          "tries": [
+            "Put a scratching post near where your kitten sleeps.",
+            "Praise and play when your kitten uses the post."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w16",
+          "week": 16,
+          "title": "Looking back",
+          "focus": "Look back over the checklist and your notes, and enjoy what has gone well.",
+          "tries": [
+            "Pick one or two things from the checklist to keep practising.",
+            "Take the vet summary to your next vet visit if it helps."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "social-dog",
+      "species": "dog",
+      "title": "Socialisation checklist for a puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "groups": [
+        {
+          "id": "dog-sights",
+          "group": "sights",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-sights-traffic",
+              "text": "Traffic going past, watched from a distance",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-bikes",
+              "text": "Bicycles and pushchairs",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-umbrella",
+              "text": "An umbrella opening",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-hats",
+              "text": "People in hats, hoods or sunglasses",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-sounds",
+          "group": "sounds",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-sounds-hoover",
+              "text": "The hoover",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-doorbell",
+              "text": "The doorbell",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-sirens",
+              "text": "Traffic and sirens",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-bangs",
+              "text": "Recordings of fireworks or thunder, played quietly",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-surfaces",
+          "group": "surfaces",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-surfaces-grass",
+              "text": "Grass",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-gravel",
+              "text": "Gravel or a rough path",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-shiny",
+              "text": "Shiny floors",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-steps",
+              "text": "A few low steps",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-people",
+          "group": "people",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-people-adults",
+              "text": "Different adults: men and women, young and old",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-children",
+              "text": "Calm children, with an adult watching",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-aids",
+              "text": "People with walking sticks, wheelchairs or pushchairs",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-visitor",
+              "text": "A visitor at the door",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-handling",
+          "group": "handling",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-handling-paws",
+              "text": "Paws held gently",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-ears",
+              "text": "Ears and mouth looked at",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-brush",
+              "text": "Being brushed",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-lift",
+              "text": "Being lifted onto a scale or a table",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-animals",
+          "group": "animals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-animals-dog",
+              "text": "A calm, friendly adult dog",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-cat",
+              "text": "A cat, from a distance",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-farm",
+              "text": "Horses or farm animals, from a distance",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-birds",
+              "text": "Birds in a park or garden",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "social-cat",
+      "species": "cat",
+      "title": "Socialisation checklist for a kitten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "groups": [
+        {
+          "id": "cat-sights",
+          "group": "sights",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-sights-people",
+              "text": "People moving around the home",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-box",
+              "text": "A cardboard box to explore",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-window",
+              "text": "The view from a window",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-carrier",
+              "text": "The carrier, left open",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-sounds",
+          "group": "sounds",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-sounds-hoover",
+              "text": "The hoover, in another room",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-doorbell",
+              "text": "The doorbell",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-washer",
+              "text": "The washing machine",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-tv",
+              "text": "Music or the television",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-surfaces",
+          "group": "surfaces",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-surfaces-floors",
+              "text": "Carpet and hard floors",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-post",
+              "text": "A scratching post",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-tree",
+              "text": "A climbing shelf or cat tree",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-blanket",
+              "text": "A blanket in the carrier",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-people",
+          "group": "people",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-people-household",
+              "text": "Everyone in the household",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-visitor",
+              "text": "A calm visitor",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-children",
+              "text": "Calm children, with an adult watching",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-coats",
+              "text": "Someone in a hat or a big coat",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-handling",
+          "group": "handling",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-handling-stroke",
+              "text": "Being stroked all over",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-paws",
+              "text": "Paws touched gently",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-mouth",
+              "text": "Mouth and ears looked at",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-lift",
+              "text": "Being picked up and put down",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-animals",
+          "group": "animals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-animals-dog",
+              "text": "A calm, friendly dog, from a distance or behind a gate",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-cat",
+              "text": "Another cat at home, introduced slowly",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-birds",
+              "text": "Birds seen through a window",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-smell",
+              "text": "The smell of another animal, on a cloth",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

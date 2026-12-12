@@ -164,6 +164,14 @@ later(on("adaptive"), "adaptiveModel", () => import("./features/adaptive/model.j
 later(on("adaptive"), "adaptiveMap", () => import("./features/adaptive/map.js"));
 later(on("adaptive"), "adaptive", () => import("./features/adaptive/index.js"));
 later(on("adaptive"), "adaptiveView", () => import("./features/adaptive/view.js"));
+/* "Puppy's here" companion (docs/companion.md): the first 16 weeks' plan, checklist, logs, dates and vet summary */
+later(on("companion"), "companionStore", () => import("./features/companion/store.js"));
+later(on("companion"), "companionWords", () => import("./features/companion/words.js"));
+later(on("companion"), "companionSync", () => import("./features/companion/sync.js"));
+later(on("companion"), "companionLogs", () => import("./features/companion/logs.js"));
+later(on("companion"), "companionDates", () => import("./features/companion/dates.js"));
+later(on("companion"), "companionSummary", () => import("./features/companion/summary.js"));
+later(on("companion"), "companionView", () => import("./features/companion/view.js"));
 
 
 function start(data) {

@@ -1,0 +1,725 @@
+{
+  "type": "companion",
+  "version": 1,
+  "about": "\"Puppy's here\" companion (companion flag, features/companion, docs/companion.md): the week-by-week plan from 8 to 16 weeks old and the socialisation checklist, for a puppy and for a kitten. DRAFT for vet and behaviourist review: not checked yet, no sources. Positive framing only; nothing here is medical advice, a schedule or a dose.",
+  "items": [
+    {
+      "id": "plan-dog",
+      "species": "dog",
+      "title": "Yr wythnosau cyntaf gyda chi bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "weeks": [
+        {
+          "id": "dog-w8",
+          "week": 8,
+          "title": "Dod adref",
+          "focus": "Gadewch i’ch ci bach setlo. Cadwch y dyddiau cyntaf yn dawel a’r drefn yn syml.",
+          "tries": [
+            "Rhowch le tawel i’ch ci bach orffwys sydd yno bob amser.",
+            "Ewch â’ch ci bach i’w fan tŷ bach yn aml, a’i ganmol yn dawel pan fydd yn mynd yno."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w9",
+          "week": 9,
+          "title": "Dod i adnabod y tŷ",
+          "focus": "Profiadau cyntaf tyner o gwmpas y cartref, ychydig ar y tro.",
+          "tries": [
+            "Gadewch i’ch ci bach archwilio un ystafell ar y tro, gyda chi gerllaw.",
+            "Cyffyrddwch â’r pawennau, y clustiau a’r geg am eiliad neu ddwy, gyda danteithyn bob tro."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w10",
+          "week": 10,
+          "title": "Cyfarfodydd byr, hapus",
+          "focus": "Cyfarfod pobl a synau newydd yn dawel, ar gyflymder eich ci bach.",
+          "tries": [
+            "Gwahoddwch un ymwelydd tawel i ddweud helo a chynnig danteithyn.",
+            "Chwaraewch synau bob dydd yn dawel tra bo’ch ci bach yn bwyta neu’n chwarae."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w11",
+          "week": 11,
+          "title": "Gwylio’r byd",
+          "focus": "Gweld y byd o le diogel, heb frysio.",
+          "tries": [
+            "Cariwch eich ci bach, neu eisteddwch gyda’ch gilydd, i wylio traffig, pobl ac anifeiliaid eraill o bellter.",
+            "Gofynnwch i’ch milfeddyg pryd y gall eich ci bach gerdded mewn mannau cyhoeddus, a’i nodi yn Dyddiadau."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w12",
+          "week": 12,
+          "title": "Gwersi bach",
+          "focus": "Eiliadau hyfforddi byr, hwyliog, ychydig o weithiau’r dydd.",
+          "tries": [
+            "Gwobrwywch eich ci bach am ddod atoch chi pan fyddwch chi’n dweud ei enw.",
+            "Gwobrwywch ychydig eiliadau tawel ar ei wely, yna gadewch iddo fynd."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w13",
+          "week": 13,
+          "title": "Eiliad ar wahân",
+          "focus": "Adeiladu cyfnodau byr ar wahân, fel bod bod ar ei ben ei hun yn teimlo’n arferol.",
+          "tries": [
+            "Camwch allan o’r ystafell am eiliad a dewch yn ôl yn dawel.",
+            "Gadewch eich ci bach gyda rhywbeth diogel i’w gnoi tra byddwch chi gerllaw ond o’r golwg."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w14",
+          "week": 14,
+          "title": "Tir newydd",
+          "focus": "Lloriau, grisiau a thir gwahanol y tu allan, pan fydd eich ci bach yn dewis.",
+          "tries": [
+            "Rhowch ddanteithyn ar arwyneb newydd a gadewch i’ch ci bach ddewis camu arno.",
+            "Ewch i le newydd tawel a gadael cyn i’ch ci bach flino."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w15",
+          "week": 15,
+          "title": "Ymbincio fel arfer",
+          "focus": "Brwsio a gwirio’r clustiau a’r dannedd fel arfer tawel sy’n dod â gwobr.",
+          "tries": [
+            "Brwsiwch am ychydig eiliadau, yna gwobrwyo a stopio.",
+            "Ymarferwch sefyll ar glorian neu fwrdd, gyda digon o ganmoliaeth."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "dog-w16",
+          "week": 16,
+          "title": "Edrych yn ôl",
+          "focus": "Edrychwch yn ôl dros y rhestr wirio a’ch nodiadau, a mwynhewch beth sydd wedi mynd yn dda.",
+          "tries": [
+            "Dewiswch un neu ddau beth o’r rhestr wirio i ddal ati i’w hymarfer.",
+            "Ewch â’r crynodeb i’r milfeddyg i’ch ymweliad nesaf os yw’n helpu."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-cat",
+      "species": "cat",
+      "title": "Yr wythnosau cyntaf gyda chath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "weeks": [
+        {
+          "id": "cat-w8",
+          "week": 8,
+          "title": "Dod adref",
+          "focus": "Gadewch i’ch cath fach setlo mewn un ystafell dawel yn gyntaf, gyda bwyd, dŵr, hambwrdd ysbwriel a gwely.",
+          "tries": [
+            "Gadewch i’ch cath fach ddod atoch chi, yn hytrach na’i chodi ar unwaith.",
+            "Cadwch yr hambwrdd ysbwriel yn yr un lle, i ffwrdd o’r bwyd a’r dŵr."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w9",
+          "week": 9,
+          "title": "Un ystafell ar y tro",
+          "focus": "Agor mwy o’r cartref fesul tipyn.",
+          "tries": [
+            "Gadewch i’ch cath fach archwilio ystafell newydd tra byddwch chi’n eistedd yn dawel gerllaw.",
+            "Cynigiwch leoedd i guddio, yn uchel ac yn isel."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w10",
+          "week": 10,
+          "title": "Trin yn dyner",
+          "focus": "Trin byr, dymunol: pawennau, clustiau, ceg a chael ei chodi.",
+          "tries": [
+            "Mwythwch a chyffwrdd yn dyner am ychydig eiliadau, yna gwobrwyo gyda danteithyn neu gêm.",
+            "Codwch eich cath fach am ennyd a’i rhoi i lawr yn dawel."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w11",
+          "week": 11,
+          "title": "Chwarae bob dydd",
+          "focus": "Sawl sesiwn chwarae fer gyda thegan gwialen.",
+          "tries": [
+            "Gorffennwch bob gêm gyda’ch cath fach yn dal y tegan.",
+            "Cadwch ddwylo a thraed allan o’r gemau: chwaraewch gyda theganau."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w12",
+          "week": 12,
+          "title": "Cwrdd â phobl",
+          "focus": "Ymwelwyr tawel, un ar y tro, ar gyflymder eich cath fach.",
+          "tries": [
+            "Gofynnwch i ymwelydd eistedd yn dawel a gadael i’ch cath fach ddod ato.",
+            "Gwnewch yn siŵr y gall eich cath fach gerdded i ffwrdd neu guddio bob amser."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w13",
+          "week": 13,
+          "title": "Synau bob dydd",
+          "focus": "Synau’r cartref yn isel, tra bo rhywbeth braf yn digwydd.",
+          "tries": [
+            "Rhedwch yr hwfer mewn ystafell arall tra byddwch chi’n chwarae gyda’ch cath fach.",
+            "Chwaraewch synau wedi’u recordio yn dawel amser bwyd."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w14",
+          "week": 14,
+          "title": "Y cludydd",
+          "focus": "Gwneud y cludydd yn lle arferol, cyfforddus.",
+          "tries": [
+            "Gadewch y cludydd ar agor, gyda blanced a danteithyn y tu mewn.",
+            "Caewch y drws am eiliad, yna ei agor a gwobrwyo."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w15",
+          "week": 15,
+          "title": "Crafu a dringo",
+          "focus": "Rhowch leoedd da i grafu a dringo, a gwobrwywch eich cath fach am eu defnyddio.",
+          "tries": [
+            "Rhowch bostyn crafu yn agos at ble mae eich cath fach yn cysgu.",
+            "Canmolwch a chwaraewch pan fydd eich cath fach yn defnyddio’r postyn."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "cat-w16",
+          "week": 16,
+          "title": "Edrych yn ôl",
+          "focus": "Edrychwch yn ôl dros y rhestr wirio a’ch nodiadau, a mwynhewch beth sydd wedi mynd yn dda.",
+          "tries": [
+            "Dewiswch un neu ddau beth o’r rhestr wirio i ddal ati i’w hymarfer.",
+            "Ewch â’r crynodeb i’r milfeddyg i’ch ymweliad nesaf os yw’n helpu."
+          ],
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ]
+    },
+    {
+      "id": "social-dog",
+      "species": "dog",
+      "title": "Rhestr wirio cymdeithasoli ar gyfer ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "groups": [
+        {
+          "id": "dog-sights",
+          "group": "sights",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-sights-traffic",
+              "text": "Traffig yn mynd heibio, wedi’i wylio o bellter",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-bikes",
+              "text": "Beiciau a chadeiriau gwthio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-umbrella",
+              "text": "Ymbarél yn agor",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sights-hats",
+              "text": "Pobl mewn hetiau, cyflau neu sbectol haul",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-sounds",
+          "group": "sounds",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-sounds-hoover",
+              "text": "Yr hwfer",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-doorbell",
+              "text": "Cloch y drws",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-sirens",
+              "text": "Traffig a seirenau",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-sounds-bangs",
+              "text": "Recordiadau o dân gwyllt neu daranau, wedi’u chwarae’n dawel",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-surfaces",
+          "group": "surfaces",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-surfaces-grass",
+              "text": "Glaswellt",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-gravel",
+              "text": "Graean neu lwybr garw",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-shiny",
+              "text": "Lloriau sgleiniog",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-surfaces-steps",
+              "text": "Ychydig o risiau isel",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-people",
+          "group": "people",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-people-adults",
+              "text": "Oedolion gwahanol: dynion a menywod, ifanc a hen",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-children",
+              "text": "Plant tawel, gydag oedolyn yn gwylio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-aids",
+              "text": "Pobl gyda ffyn cerdded, cadeiriau olwyn neu gadeiriau gwthio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-people-visitor",
+              "text": "Ymwelydd wrth y drws",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-handling",
+          "group": "handling",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-handling-paws",
+              "text": "Dal y pawennau’n dyner",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-ears",
+              "text": "Edrych ar y clustiau a’r geg",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-brush",
+              "text": "Cael ei frwsio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-handling-lift",
+              "text": "Cael ei godi ar glorian neu fwrdd",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "dog-animals",
+          "group": "animals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "dog-animals-dog",
+              "text": "Ci oedolyn tawel, cyfeillgar",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-cat",
+              "text": "Cath, o bellter",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-farm",
+              "text": "Ceffylau neu anifeiliaid fferm, o bellter",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "dog-animals-birds",
+              "text": "Adar mewn parc neu ardd",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "social-cat",
+      "species": "cat",
+      "title": "Rhestr wirio cymdeithasoli ar gyfer cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "groups": [
+        {
+          "id": "cat-sights",
+          "group": "sights",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-sights-people",
+              "text": "Pobl yn symud o gwmpas y cartref",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-box",
+              "text": "Bocs cardbord i’w archwilio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-window",
+              "text": "Yr olygfa o ffenest",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sights-carrier",
+              "text": "Y cludydd, wedi’i adael ar agor",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-sounds",
+          "group": "sounds",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-sounds-hoover",
+              "text": "Yr hwfer, mewn ystafell arall",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-doorbell",
+              "text": "Cloch y drws",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-washer",
+              "text": "Y peiriant golchi",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-sounds-tv",
+              "text": "Cerddoriaeth neu’r teledu",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-surfaces",
+          "group": "surfaces",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-surfaces-floors",
+              "text": "Carped a lloriau caled",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-post",
+              "text": "Postyn crafu",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-tree",
+              "text": "Silff ddringo neu goeden gath",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-surfaces-blanket",
+              "text": "Blanced yn y cludydd",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-people",
+          "group": "people",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-people-household",
+              "text": "Pawb yn yr aelwyd",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-visitor",
+              "text": "Ymwelydd tawel",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-children",
+              "text": "Plant tawel, gydag oedolyn yn gwylio",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-people-coats",
+              "text": "Rhywun mewn het neu gôt fawr",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-handling",
+          "group": "handling",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-handling-stroke",
+              "text": "Cael ei mwytho drosti i gyd",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-paws",
+              "text": "Cyffwrdd â’r pawennau’n dyner",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-mouth",
+              "text": "Edrych ar y geg a’r clustiau",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-handling-lift",
+              "text": "Cael ei chodi a’i rhoi i lawr",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        },
+        {
+          "id": "cat-animals",
+          "group": "animals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": "",
+          "items": [
+            {
+              "id": "cat-animals-dog",
+              "text": "Ci tawel, cyfeillgar, o bellter neu y tu ôl i giât",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-cat",
+              "text": "Cath arall yn y cartref, wedi’i chyflwyno’n araf",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-birds",
+              "text": "Adar wedi’u gweld drwy ffenest",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            },
+            {
+              "id": "cat-animals-smell",
+              "text": "Arogl anifail arall, ar gadach",
+              "status": "draft",
+              "reviewer": "",
+              "reviewedAt": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
