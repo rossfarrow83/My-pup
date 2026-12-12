@@ -79,6 +79,12 @@ screenshot, drawn by `scripts/store-screenshots.mjs --captions` and never shown 
 "prawf theori", *chi* forms, ’ for apostrophes. Advertising wording: no rankings, ratings, prices or "am ddim". Draft:
 the native reviewer and the legal (advertising) review.
 
+**Micro-video hub** (`strings-video.json`, behind the `videoHub` flag; `docs/video.md`) is drafted in Welsh too:
+"capsiynau" for captions, "trawsgrifiad" for transcript, "Arbed data" for Save data, "Fideos y gwersi" for the Me
+card, "milfeddyg" and "ymddygiadwr" for the reviewers. *Chi* forms throughout. Draft: it needs a native speaker like
+the rest. A clip with Welsh speech needs Welsh captions written by a Welsh speaker; until there is one, Welsh pages
+show the English clip with English captions, labelled "English".
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

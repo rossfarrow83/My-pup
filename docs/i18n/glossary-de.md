@@ -272,6 +272,12 @@ These were English at first and are now German, all `draft` for the native speak
   needs a vet and the lawyer as well as the native speaker; the out-of-hours line names no number, as in English.
   [confirm „Verhaltensberater/in“ and the gender forms with the native speaker] Draft.
 
+- **Micro-video hub** (`strings-video.json`, behind the `videoHub` flag; `docs/video.md`): „Untertitel“ for captions,
+  „Abschrift“ for transcript, „Datensparen“ for Save data (as Android's „Datensparmodus“, which the hint names),
+  „Videos in den Lektionen“ for the Me card, „Lektionskarten“ for lesson cards, „Verhaltensfachkraft“ for
+  behaviourist (gender-neutral; the content review may prefer „Verhaltenstherapeutin oder -therapeut“). du throughout.
+  [confirm „Abschrift“ vs „Transkript“ with the native speaker] Draft.
+
 ## Left in English
 
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings

@@ -229,7 +229,8 @@ insert into coverage values
   ('lifecycle_settings.user_id', 'lifecycle'),
   ('partner2_logos.uploaded_by', 'withheld: an organisation''s logo uploads'), ('partner2_logos.decided_by', 'withheld: admin decisions on logos'),
   ('partner2_packs.created_by', 'withheld: an organisation''s hand-over packs'), ('partner2_batches.created_by', 'withheld: invitations staff sent to other people'),
-  ('qa_questions.user_id', 'expert_qa'), ('qa_answers.expert_id', 'expert_qa'), ('qa_votes.user_id', 'expert_qa'), ('qa_experts.user_id', 'expert_qa');
+  ('qa_questions.user_id', 'expert_qa'), ('qa_answers.expert_id', 'expert_qa'), ('qa_votes.user_id', 'expert_qa'), ('qa_experts.user_id', 'expert_qa'),
+  ('video_staff.user_id', 'staff');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)

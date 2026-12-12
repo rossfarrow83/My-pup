@@ -172,6 +172,8 @@ jobs:
         run: node tests/expert-qa.js
       - name: Store polish (ratingPrompt and deepLinks flags off and on; the store's rating prompt after a positive moment only, never on the first run, after an error or during a trial, 120 days, 3 a year; one router for links and notification taps; app link files, icons and splash screens, store screenshots)
         run: node tests/store-polish.js
+      - name: Micro-video hub (videoHub flag off and on; the checks before upload, captions, the Videos tab for editors and reviewers, upload to a stand-in private bucket, review, approved clips on lesson cards with captions and transcript, save data, withdraw, delete, German and Welsh, 320 px; a real WebM only where ffmpeg is installed)
+        run: node tests/video-hub.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

@@ -70,6 +70,7 @@ export const REMOTE_POLICY = {
   expertQA:       { off: true,  on: false },                      // the expert Q&A board: needs 0036 and verified experts first, so a release decides (docs/expert-qa.md)
   ratingPrompt:   { off: true,  on: false },                      // the stores' rating prompt: a release decides (docs/store-polish.md)
   deepLinks:      { off: true,  on: false },                      // one router for links and notification taps: a release decides (docs/store-polish.md)
+  videoHub:       { off: true,  on: false },                      // lesson clips: a release decides, after the legal review of releases and the first approved clips (docs/video.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

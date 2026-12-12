@@ -1,0 +1,17 @@
+{
+  "video.captions_on": "Capsiynau ymlaen",
+  "video.captions_off": "Capsiynau i ffwrdd (trowch nhw ymlaen yn y chwaraewr)",
+  "video.saving": "Arbed data: mae'n llwytho pan fyddwch chi'n pwyso chwarae ({size})",
+  "video.size_mb": "{n} MB",
+  "video.could_not_load": "Doedd dim modd llwytho'r fideo hwn. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+  "video.show_transcript": "Dangos y trawsgrifiad",
+  "video.hide_transcript": "Cuddio'r trawsgrifiad",
+  "video.transcript_of": "Trawsgrifiad: {title}",
+  "video.what_it_shows": "Beth mae'r fideo'n ei ddangos:",
+  "video.me_heading": "Fideos y gwersi",
+  "video.me_intro": "Mae gan rai cardiau gwers fideo byr, wedi'i wirio gan filfeddyg neu ymddygiadwr cyn ei ddangos. Dydy fideos byth yn chwarae ar eu pennau eu hunain.",
+  "video.me_captions": "Troi capsiynau ymlaen pan fydd fideo'n dechrau",
+  "video.me_save": "Arbed data: llwytho fideo dim ond pan fydda i'n pwyso chwarae",
+  "video.me_save_note": "Ar ddata symudol, neu gydag arbedwr data eich porwr ymlaen, mae hyn yn digwydd beth bynnag.",
+  "video.me_offline": "Mae angen cysylltiad ar fideos: dydyn nhw ddim yn cael eu cadw ar y ffôn hwn i'w defnyddio all-lein."
+}

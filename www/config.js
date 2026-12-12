@@ -125,6 +125,7 @@ window.TR_CONFIG = {
     podcasts: false,
     expertQA: false,
     ratingPrompt: false,
-    deepLinks: false
+    deepLinks: false,
+    videoHub: false
   }
 };

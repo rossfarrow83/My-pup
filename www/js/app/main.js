@@ -253,6 +253,8 @@ later(on("ratingPrompt"), "ratingRules", () => import("./features/polish/rating-
 later(on("ratingPrompt"), "rating", () => import("./features/polish/rating.js"));
 later(on("deepLinks"), "linkMap", () => import("./features/polish/linkmap.js"));
 later(on("deepLinks"), "deepLinks", () => import("./features/polish/deeplinks.js"));
+/* micro-video hub: approved lesson clips from the private bucket, through signed links (videoHub flag; docs/video.md) */
+later(on("videoHub"), "videoHub", () => import("./features/video/index.js"));
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

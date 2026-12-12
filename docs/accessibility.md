@@ -149,6 +149,11 @@ listed below. N/A: nothing in the product it applies to.
 - **Videos.** None are published. The code now refuses a video without a WebVTT captions track and a transcript, and
   an episode without a transcript; the captions themselves (accuracy, speaker names, sounds) need a human check when
   the media is made.
+  Lesson clips from the micro-video hub (`videoHub` flag, `docs/video.md`) cannot be uploaded without a WebVTT file
+  that parses, covers the clip, keeps to 42 characters a line and 2 lines, and reads at no more than 17 characters a
+  second (our conventions); captions are on by default, each clip has a transcript and an alt description, and it never
+  plays by itself. Reviewers check caption accuracy as they watch. Audio description (1.2.5) is still to decide when
+  the first clip is published (LEGAL P108).
 
 Closed on `feat/a11y-followups`: the simulation's letter keys can be turned off or made to need Alt+Shift (2.1.4);
 every screen has one `h1`; the accessibility wording is in German and Welsh (drafts); toasts are always announced

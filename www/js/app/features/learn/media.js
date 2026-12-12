@@ -21,12 +21,17 @@ export const videoReady = (v) => !!(v && given(v.src) && isVtt(v.captions) && gi
 export const episodeReady = (x) => !!(x && given(x.src) && (given(x.transcript) || (typeof x.transcriptText === "string" && x.transcriptText.trim() !== "")));
 /* Micro videos: nothing is shown until a card has a file. No autoplay; captions on by default; the file loads only when
    the card is shown; the transcript is linked under the player. */
+/* Another source of clips (the micro-video hub, features/video/, videoHub flag) can give a card its own clip and player:
+   card(id) returns a clip or null, html(clip) draws it, wire() runs after each render. All empty with the flag off. */
+export const videoExt = { card: null, html: null, wire: null };
 export function videoHtml(v) {
+  if (v && v.hub && videoExt.html) return videoExt.html(v);
   if (!videoReady(v)) return "";
   const title = v.title || t("learn.media.short_video");
   return `<figure class="vid"><video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} data-src="${esc(v.src)}" aria-label="${esc(title)}"><track kind="captions" srclang="${esc(capLang(v))}" label="${capLang(v) === "en" ? t("learn.media.english") : esc(LOCALE.name)}" src="${esc(v.captions)}" default></video><figcaption class="small">${v.duration ? `${esc(v.title || t("learn.media.video"))} · ${fmtDur(v.duration)}${t("learn.media.captions_on")} · ` : ""}<a href="${esc(v.transcript)}" target="_blank" rel="noopener" data-transcript>${t("a11y.video_transcript", { title: esc(title) })}</a></figcaption></figure>`;
 }
 export function videoWire() {
+  if (videoExt.wire) videoExt.wire();
   document.querySelectorAll("#view video[data-src]").forEach((vd) => {
     if (vd.dataset.wired) return; vd.dataset.wired = "1";
     vd.autoplay = false; vd.src = vd.dataset.src;

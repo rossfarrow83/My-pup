@@ -1,0 +1,17 @@
+{
+  "video.captions_on": "Captions on",
+  "video.captions_off": "Captions off (switch them on in the player)",
+  "video.saving": "Saving data: it loads when you press play ({size})",
+  "video.size_mb": "{n} MB",
+  "video.could_not_load": "This video could not load. Check your connection and try again.",
+  "video.show_transcript": "Show the transcript",
+  "video.hide_transcript": "Hide the transcript",
+  "video.transcript_of": "Transcript: {title}",
+  "video.what_it_shows": "What the video shows:",
+  "video.me_heading": "Lesson videos",
+  "video.me_intro": "Some lesson cards have a short video, checked by a vet or a behaviourist before it is shown. Videos never play by themselves.",
+  "video.me_captions": "Switch captions on when a video starts",
+  "video.me_save": "Save data: load a video only when I press play",
+  "video.me_save_note": "On mobile data, or with your browser's data saver on, this happens anyway.",
+  "video.me_offline": "Videos need a connection: they are not saved on this phone for offline use."
+}

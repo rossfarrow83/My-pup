@@ -1,0 +1,17 @@
+{
+  "video.captions_on": "Untertitel an",
+  "video.captions_off": "Untertitel aus (im Player einschalten)",
+  "video.saving": "Datensparen: Das Video lädt erst, wenn du auf Abspielen tippst ({size})",
+  "video.size_mb": "{n} MB",
+  "video.could_not_load": "Dieses Video konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "video.show_transcript": "Abschrift zeigen",
+  "video.hide_transcript": "Abschrift ausblenden",
+  "video.transcript_of": "Abschrift: {title}",
+  "video.what_it_shows": "Was das Video zeigt:",
+  "video.me_heading": "Videos in den Lektionen",
+  "video.me_intro": "Manche Lektionskarten haben ein kurzes Video, das vorher eine Tierärztin, ein Tierarzt oder eine Verhaltensfachkraft geprüft hat. Videos starten nie von selbst.",
+  "video.me_captions": "Untertitel einschalten, wenn ein Video startet",
+  "video.me_save": "Datensparen: Ein Video erst laden, wenn ich auf Abspielen tippe",
+  "video.me_save_note": "Über mobile Daten oder mit dem Datensparmodus deines Browsers passiert das sowieso.",
+  "video.me_offline": "Videos brauchen eine Verbindung: Sie werden nicht für die Offline-Nutzung auf diesem Handy gespeichert."
+}

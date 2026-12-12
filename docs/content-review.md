@@ -105,6 +105,13 @@ If two reviewers return the same item, both decisions are kept; an item needing 
 - **CI:** `tests.yml` runs `review:check` on every push and pull request, and `pages.yml` runs it before deploying, so with launch mode on, the site cannot be deployed while any blocking item is unapproved. The iOS and Android workflows do not run it yet: run `npm run review:check` before a store build.
 - **In the app:** as a safety net, every blocking item that is not approved is replaced by a placeholder ("Being checked by a specialist. Back soon."). Questions become a one-option "carry on" question so lessons and the test still work; rules lose their *Checked* mark. Approved items and wording-only items show as written. With launch mode off, the app shows everything, as before.
 
+## Lesson clips
+
+Short lesson videos (`videoHub` flag, `docs/video.md`) follow the same gate in the admin console's Videos tab rather
+than the sheet: draft, in review, approved (or changes asked, or rejected), with the reviewer roles they need (vet,
+behaviourist), reviewers shown by initials and role, and a note required to ask for changes or reject. Only approved
+clips appear in lessons; any change makes a new version that needs approving again; withdrawing takes a clip out at once.
+
 ## Review mode in the app
 
 For reviewers who want to see content in place, and for the team. Set the `reviewMode` flag to `true` in `www/config.js` on a preview deployment (or locally), then open the app with `?review=1` (for example `https://…/?review=1#learn`). It stays on for that browser tab; `?review=0` switches it off. With the flag off, `?review=1` does nothing, so the public site cannot be put into review mode.

@@ -9,7 +9,7 @@ import { shuffle, track } from "../../core/util.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
 import { LESSONS, MODULES, lessonsDone } from "./lessons.js";
-import { videoHtml, videoWire } from "./media.js";
+import { videoExt, videoHtml, videoWire } from "./media.js";
 import { noteAnswer } from "./review.js";
 import { TRY, tryHtml } from "./try.js";
 
@@ -26,7 +26,7 @@ export function deck(n) {
   const ideas = L.cards.map((c, i) => ({ id: "l" + n + "-c" + (i + 1), k: "idea", t: c[0], b: c[1] }));
   const E = EYES[n], out = ideas.slice(0, E.at).concat([{ id: "l" + n + "-eyes", k: "eyes", t: t("learn.cards.through_your_puppys_eyes"), b: E.t, mood: E.mood }], ideas.slice(E.at),
     [{ id: "l" + n + "-try", k: "try", t: t("learn.cards.try_it") }, { id: "l" + n + "-check", k: "check", t: t("learn.cards.quick_check") }]);
-  out.forEach((c) => { if (CARD_MEDIA[c.id]) c.video = CARD_MEDIA[c.id]; });
+  out.forEach((c) => { const v = (videoExt.card && videoExt.card(c.id)) || CARD_MEDIA[c.id]; if (v) c.video = v; });
   return out;
 }
 export const checkIndex = (n) => (S.learn.seen[n] || 0) % LESSONS[n].quiz.length;

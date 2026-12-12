@@ -82,3 +82,5 @@ fresh                                         # partner portal, second version (
 check supabase/tests/partners2_check.sql
 fresh defaults                                # the expert Q&A board (0036): pre-moderation, the emergency screen, verified experts, no messages
 check supabase/tests/expert_qa_check.sql
+fresh defaults                                # the micro-video hub (0037): roles, the private bucket's policies, checks on attach, reviews, withdraw, delete
+check supabase/tests/video_check.sql

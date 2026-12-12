@@ -129,6 +129,11 @@ media-src 'self' capacitor://localhost blob: https:; connect-src 'self' capacito
 manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
 ```
 
+`admin/index.html` also has `media-src 'self' blob: https:` (the micro-video hub, `docs/video.md`): the Videos tab plays
+a chosen file from a `blob:` address to measure it and make its poster before upload, and reviewers watch clips through
+short-lived signed `https:` links to the private bucket. The app's clips come through the same signed links
+(`media-src ... https:` above, unchanged).
+
 The hash is of the one inline script (the line that loads `vendor/supabase.js`). **If you change that script, change
 the hash**: `tests/security.js` fails and prints the right one. `scripts/build-single.mjs` removes the policy from
 the single-file build (everything is inline there). A `<meta>` policy cannot set `frame-ancestors`; set

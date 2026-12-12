@@ -43,6 +43,15 @@ export const MESSAGES = {
   already_expert: "That account is already an expert. Use Re-check on their card instead.",
   expert_not_found: "That expert record no longer exists, or was revoked (grant again with new evidence).",
   listing_not_found: "No approved, in-date directory listing has that reference.",
+  /* the micro-video hub (js/admin/videos.js, 0037_video.sql) */
+  video_not_staff: "Your account is not a video editor or reviewer for this (video_staff, docs/video.md).",
+  video_wrong_state: "That clip is not at the right step for this any more. Reload it.",
+  video_files_missing: "Upload the clip, its captions and the poster first (they must be in storage).",
+  video_files_invalid: "The files do not meet the video rules (docs/video.md). Check them again.",
+  video_details_missing: "Fill in every detail first: the alt description, and, where they apply, who appears with the release on file, and the welfare check.",
+  video_not_your_review: "This clip does not need a review from your role, or you made it.",
+  video_note_required: "Please write a note saying what to change, or why.",
+  video_storage_not_empty: "Its files are still in storage, so it was kept. Try again: the console deletes the files first.",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));
