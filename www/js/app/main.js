@@ -256,6 +256,9 @@ later(on("deepLinks"), "deepLinks", () => import("./features/polish/deeplinks.js
 /* micro-video hub: approved lesson clips from the private bucket, through signed links (videoHub flag; docs/video.md) */
 later(on("videoHub"), "videoHub", () => import("./features/video/index.js"));
 
+/* research data (research flag; docs/research-data.md): a separate opt-in research consent in Me and once after a check-in; withdrawal */
+later(on("research"), "research", () => import("./features/research/index.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

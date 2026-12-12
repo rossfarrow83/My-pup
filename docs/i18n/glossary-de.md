@@ -365,3 +365,10 @@ bulk invitation's footer, which gives the reason for the email (P86; for Germany
   transcript (as the existing card), „Kapitel“, „Schlaf-Timer“, „Angegebene Interessen“ for declared conflicts of
   interest [confirm: „Interessenkonflikte“ is the formal term], „Tastenkürzel“. Speeds are written by `Intl` (0,75×).
   The audio stays English; the screen says „Gesprochen auf Englisch“. Draft: **needs a native speaker**.
+
+- **Research data** (`strings-research.json`, behind the `research` flag, off; `docs/research-data.md`): „Nutzung deiner
+  Antworten für die Forschung“ for the card, „Forschungsnutzung beenden“ for withdrawing, „Ich stimme der
+  Forschungsnutzung zu“ for agreeing, „Datenweitergabevereinbarung“ is not used in the app (the admin console is English
+  only). du throughout. The consent, withdrawal and "cannot be called back" sentences are legal wording (LEGAL P113) and
+  must match the approved English. Machine-assisted draft: **needs a native speaker's review** before the flag is
+  switched on for German. [confirm „Forschungsnutzung“ reads naturally]

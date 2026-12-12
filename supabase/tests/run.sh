@@ -86,3 +86,5 @@ fresh defaults                                # the micro-video hub (0037): role
 check supabase/tests/video_check.sql
 fresh defaults                                # follow-ups (0039): grants of the partner code counts and the reworked hourly invite limit
 check supabase/tests/followups_check.sql
+fresh defaults                                # research data (0038): separate consent, 18+, the research view, k-anonymity, exports for a named agreement
+check supabase/tests/research_check.sql

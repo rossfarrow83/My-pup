@@ -52,6 +52,8 @@ export const MESSAGES = {
   video_not_your_review: "This clip does not need a review from your role, or you made it.",
   video_note_required: "Please write a note saying what to change, or why.",
   video_storage_not_empty: "Its files are still in storage, so it was kept. Try again: the console deletes the files first.",
+  /* research data (js/admin/research.js, 0038_research.sql) */
+  too_few_people: "Too few people could be included without anyone standing out (fewer than k), so nothing was exported.",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));

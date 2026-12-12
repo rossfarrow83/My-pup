@@ -15,6 +15,7 @@
    answers; admins also manage experts and read the Q&A audit log. Q&A reports arrive in Reports with the rest.
    With flags.videoHub on, admins and video staff (content editors, vets and behaviourists in video_staff, who may have no
    moderator role at all: they then see only this tab) get the Videos tab (js/admin/videos.js, docs/video.md).
+   With flags.research on, admins also get the Research data tab (js/admin/research.js, docs/research-data.md).
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -36,6 +37,7 @@ import { createReferrals } from "./referrals.js";
 import { createPartners2 } from "./partners2.js";
 import { createQA } from "./qa.js";
 import { createVideos } from "./videos.js";
+import { createResearch } from "./research.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -104,6 +106,9 @@ addTabs(QA.tabs); window.TRAdmin.QA = QA;
 /* The micro-video hub (js/admin/videos.js, flags.videoHub): the Videos tab, for admins and video staff. */
 const VID = createVideos({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(VID.tabs); window.TRAdmin.VID = VID;
+/* Research data (js/admin/research.js, flags.research): consenting people, de-identification settings, exports for a named data-sharing agreement. */
+const RS = createResearch({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), flagOn: (f) => flagOn(f), msg: () => msgHtml() });
+addTabs(RS.tabs); window.TRAdmin.RS = RS;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator") || (min === "video" && VID.staff());
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -366,7 +371,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views, RS.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -399,6 +404,7 @@ async function load(tab = ST.tab) {
   if (P2.views[tab]) return P2.load(tab);
   if (QA.views[tab]) return QA.load(tab);
   if (VID.views[tab]) return VID.load(tab);
+  if (RS.views[tab]) return RS.load(tab);
   render();
 }
 function go(tab) {
@@ -406,7 +412,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab); RS.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -562,6 +568,7 @@ Object.assign(ACTIONS, RF.actions, { signout: ((out) => async (b) => { RF.clear(
 Object.assign(ACTIONS, P2.actions, { signout: ((out) => async (b) => { P2.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, QA.actions, { signout: ((out) => async (b) => { QA.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, VID.actions, { signout: ((out) => async (b) => { VID.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, RS.actions, { signout: ((out) => async (b) => { RS.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -595,6 +602,7 @@ Object.assign(FORMS, EXP.forms);
 Object.assign(FORMS, KO.forms);
 Object.assign(FORMS, RF.forms);
 Object.assign(FORMS, VID.forms);
+Object.assign(FORMS, RS.forms);
 /* From the Support inbox: the person's record in People, looked up with the reason given there (recorded). */
 async function openPerson(email, reason) {
   ST.lookup = { email, reason }; ST.person = null;
@@ -614,6 +622,7 @@ function onChange(e) {
   if (ST.tab === "referrals" && RF.onChange(el)) return;
   if (ST.tab === "qa" && QA.onChange(el)) return;
   if (ST.tab === "videos" && VID.onChange(el)) return;
+  if (ST.tab === "research" && RS.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }

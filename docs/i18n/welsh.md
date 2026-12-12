@@ -304,3 +304,12 @@ ddatganwyd" for declared interests, "bysellau hwylus" for keyboard shortcuts. Pl
 mutations after numbers ("funud", "ganlyniad", "chanlyniad", "bennod") are a best guess. `podcasts.json` has no
 episodes yet; translated titles and summaries go in when there are some. A machine-assisted draft: **needs a native
 speaker** before the flag is switched on for Welsh.
+
+## Research data (`strings-research.json`)
+
+Behind the `research` flag (off; `docs/research-data.md`): the research consent card in Me ("Defnyddio eich atebion ar
+gyfer ymchwil"), the consent screen, the offer after a check-in ("Un peth arall, os hoffech chi") and withdrawal
+("Stopio defnydd ymchwil"). *Chi* forms throughout, ’ for apostrophes. `research.stopped_past` has all six plural
+forms. The consent, withdrawal and "cannot be called back" sentences are legal wording (LEGAL P113): the Welsh must say
+exactly what the English says once the lawyer has approved it. A machine-assisted draft: **needs a native speaker**
+before the flag is switched on for Welsh.

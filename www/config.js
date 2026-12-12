@@ -126,6 +126,7 @@ window.TR_CONFIG = {
     expertQA: false,
     ratingPrompt: false,
     deepLinks: false,
-    videoHub: false
+    videoHub: false,
+    research: false
   }
 };
