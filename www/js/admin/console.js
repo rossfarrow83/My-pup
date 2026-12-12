@@ -15,6 +15,7 @@ import { pageApi } from "./api.js";
 import { ESCALATION, REASON_HINTS } from "./guidance.js";
 import { createBackers } from "./backers.js";
 import { createInsights } from "./insights.js";
+import { createOutcomes } from "./outcomes.js";
 import { createPilot } from "./pilot.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
@@ -42,6 +43,8 @@ export const ST = {
 window.TRAdmin = { ST, API };   /* for tests and the console */
 /* The Insights tab (admins only): js/admin/insights.js. */
 const INS = createInsights({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml() });
+/* The Outcomes section under Insights (admins only, with flags.checkins): js/admin/outcomes.js. */
+const OUT = createOutcomes({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty) });
 /* The Backers tab (admins only, with flags.backers): js/admin/backers.js. */
 const BKS = createBackers({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 /* The Pilot tab (admins only, flags.pilot): js/admin/pilot.js. */
@@ -298,7 +301,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: INS.view, pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide };
+  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide };
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -320,7 +323,7 @@ async function load(tab = ST.tab) {
   if (tab === "partners") { const r = await API.partnerOrgs(ST.orgStatus); ST.orgs = r.ok ? r.orgs : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "waitlist") { const r = await API.waitlist(ST.consentOnly); ST.waitlist = r.ok ? r.rows : []; if (!r.ok) say(r.error.message, "bad"); }
   if (tab === "audit") { const r = await API.audit(200, ST.auditTarget || null); ST.audit = r.ok ? r.items : []; if (!r.ok) say(r.error.message, "bad"); }
-  if (tab === "insights") return INS.load();
+  if (tab === "insights") { if (flagOn("checkins")) OUT.load(); return INS.load(); }
   if (tab === "backers") return BKS.load();
   if (tab === "pilot") return PIL.load();
   render();
@@ -468,7 +471,7 @@ const ACTIONS = {
     flash("Downloaded " + out.rows + " row(s). The download is recorded in the audit log.", "good");
   }
 };
-Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions);
+Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions, OUT.actions);
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
