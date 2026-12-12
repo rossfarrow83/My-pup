@@ -132,6 +132,8 @@ jobs:
         run: node tests/games2.js
       - name: Verified provider directory (directory flag off and on; area letters only, filtered on the phone; labels and report link; provider-apply.html; admin Directory tab for both roles; de; 320 px; axe)
         run: node tests/directory.js
+      - name: Adult rescue dog course (rescue flag off and on; course choice, road, a lesson, the rescue listing, First week plan by keyboard, test pass rules, certificate wording, adult-dog quick trial, switching courses, de, reduced motion, 320 px light and dark; axe)
+        run: node tests/rescue.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
