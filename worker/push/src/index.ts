@@ -100,6 +100,9 @@ export async function sendDue(env: Env, deps: Deps): Promise<RunResult> {
     if (out === "ok") ok.push(s.id); else if (out === "gone") gone.push(s.id); else if (out === "failed") failed.push(s.id); else r.skipped++;
   });
   r.ok = ok.length; r.failed = failed.length; r.gone = gone.length;
+  /* sends finish in any order (six at a time): report in the order the subscriptions came, so the report is stable */
+  const at = new Map(jobs.map((j, i) => [j.s.id, i]));
+  for (const l of [ok, failed, gone]) l.sort((a, b) => (at.get(a) ?? 0) - (at.get(b) ?? 0));
   if (ok.length || failed.length || gone.length) {
     try { await rpc(d, "push_report", { p_ok: ok, p_failed: failed, p_gone: gone }); }
     catch (e) { log({ at: "push_report", outcome: "error", error: String((e as Error).message || e) }); }
