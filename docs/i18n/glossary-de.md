@@ -330,3 +330,12 @@ These were English at first and are now German, all `draft` for the native speak
   geprüft von: …", with roles as "Tierärzt*in", "Jurist*in") and the "in <Ort>" phrases ("im Kanton Zürich", "in den
   Niederlanden", "in den USA"). Draft translation without a native speaker: needs review, especially the titles, which
   are what people see in search results.
+
+## Partner portal, second version (`partners2` flag)
+
+`strings-partners2.json` (the app's `partners2.*` keys only; the portal is English only) and
+`emails/partner_bulk_invite.json` are German **drafts** for the native speaker (`docs/partners2.md`). Terms used:
+"Übergabepaket" for the hand-over pack, "Ausgestellt mit {org}" for "Issued with {org}". To check: the two consent
+sentences recorded word for word (`partners2.name.wording`, `partners2.cert.wording` and their "stop" versions; legal
+review P85, including whether they need checking under the GDPR and the Swiss FADP, as for partner sharing), and the
+bulk invitation's footer, which gives the reason for the email (P86; for Germany and Austria also UWG § 7).

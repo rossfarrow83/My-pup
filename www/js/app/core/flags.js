@@ -51,6 +51,7 @@ const DEFAULTS = {
   referrals: false,      // referrals and gifting: gift a pass (web only), invite a friend, partner codes; limits enforced in the database (docs/referrals.md)
   lifecycle: false,      // lifecycle messages: welcome, nudges and a countdown to puppy day as cards; emails only with opt-in through the email Worker (docs/lifecycle.md)
   soundEngine: false,    // sound and haptics: room sounds, puppy noises, captions for them, gentle vibration; all optional, sound still off by default (docs/sound.md)
+  partners2: false,      // partner portal, second version: cohort counts, branded certificates, bulk invites, hand-over packs, webhooks; needs accounts and partnerPortal (docs/partners2.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

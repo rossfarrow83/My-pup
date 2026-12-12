@@ -74,7 +74,8 @@ select test.none('functions the public key can run that are not on the list:', a
     and p.proname not in ('normalise_code', 'verify_certificate', 'partner_share_version', 'partner_colour_ok',
                           'partner_invite_info', 'submit_concern', 'email_category', 'confirm_waitlist', 'report_ai_answer',
                           'analytics_ingest', 'analytics_forget',   -- 0014: usage statistics by install id, no account
-                          'directory_apply', 'directory_listings')  -- 0026: the provider application page; approved listings (public fields)
+                          'directory_apply', 'directory_listings',  -- 0026: the provider application page; approved listings (public fields)
+                          'partners2_certificate_brand')            -- 0034: "issued with <partner>" on the public certificate check
   order by 1),
   'the public key can run only the functions the signed-out pages need');
 

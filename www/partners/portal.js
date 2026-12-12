@@ -34,9 +34,14 @@ export const ST = {
 };
 window.TRPortal = { ST };   /* for tests and the console */
 
+/* Extensions: partners2.js (the partners2 flag, docs/partners2.md) adds tabs, their views, actions, forms, loaders and
+   input handlers here. Empty with the flag off, so the portal is exactly as before. noLink(code): rows of the people
+   table whose own link does not work (bulk codes). activity: more audit actions with labels (portal.activity.*). */
+export const EXT = { tabs: [], views: {}, actions: {}, forms: {}, load: [], input: [], clear: [], noLink: () => false, activity: [] };
+
 const org = () => (ST.orgs || []).find((o) => o.id === ST.orgId) || null;
 const isOwner = () => !!org() && org().my_role === "owner";
-const say = (msg, kind) => { ST.msg = msg || ""; ST.msgKind = kind || "info"; };
+export const say = (msg, kind) => { ST.msg = msg || ""; ST.msgKind = kind || "info"; };
 /* Shows a message without drawing the page again, so what someone typed in a form stays there. */
 function flash(msg, kind) {
   say(msg, kind);
@@ -114,7 +119,7 @@ function vCreate() {
 }
 
 function tabsHtml() {
-  return `<nav class="ptabs" aria-label="${t("portal.sections")}">${TABS.map((x) => `<button class="tab" data-tab="${x}" ${ST.tab === x ? 'aria-current="page"' : ""}>${t("portal.tab." + x)}</button>`).join("")}</nav>`;
+  return `<nav class="ptabs" aria-label="${t("portal.sections")}">${TABS.concat(EXT.tabs).map((x) => `<button class="tab" data-tab="${x}" ${ST.tab === x ? 'aria-current="page"' : ""}>${t("portal.tab." + x)}</button>`).join("")}</nav>`;
 }
 
 function vPeople() {
@@ -133,7 +138,7 @@ function vPeople() {
       <td data-label="${t("portal.col.road")}">${p.shared ? t("portal.stops_of_10", { n: p.stops_done || 0 }) : notShared}</td>
       <td data-label="${t("portal.col.test")}">${p.shared ? ((p.test_parts || []).length ? p.test_parts.map(partName).join(", ") : t("portal.none_yet")) : notShared}</td>
       <td data-label="${t("portal.col.certificate")}">${p.shared && p.certificate_code ? `<code>${esc(p.certificate_code)}</code> <button class="linkbtn" data-act="checkcert" data-code="${esc(p.certificate_code)}">${t("portal.check")}</button>` : p.shared ? t("portal.none_yet") : notShared}</td>
-      <td class="rowacts"><button class="linkbtn" data-act="showlink" data-code="${esc(p.code)}" aria-expanded="${open}">${open ? t("portal.hide_link") : t("portal.show_link")}</button>${s === "invited" ? `<button class="linkbtn" data-act="revoke" data-code="${esc(p.code)}">${t("portal.cancel_link")}</button>` : ""}</td></tr>
+      <td class="rowacts">${EXT.noLink(p.code) ? "" : `<button class="linkbtn" data-act="showlink" data-code="${esc(p.code)}" aria-expanded="${open}">${open ? t("portal.hide_link") : t("portal.show_link")}</button>`}${s === "invited" ? `<button class="linkbtn" data-act="revoke" data-code="${esc(p.code)}">${t("portal.cancel_link")}</button>` : ""}</td></tr>
       ${open ? `<tr class="detail"><td colspan="7">${linkCard(p.link, p.reference, p.expires_at)}</td></tr>` : ""}`;
   };
   return `<section class="tiles" aria-label="${t("portal.totals")}"><div class="tile"><b id="n-invites">${c.invites}</b><span>${t("portal.count_invites")}</span></div>
@@ -226,7 +231,7 @@ function vOrg() {
     ${own && ST.activity ? `<div class="card"><h2>${t("portal.activity")}</h2><ul class="plist small">${ST.activity.slice(0, 20).map((a) => `<li><span class="grow">${esc(activityLabel(a))}</span><span>${day(a.created_at)}</span></li>`).join("") || `<li>${t("portal.none_yet")}</li>`}</ul></div>` : ""}`;
 }
 const ACTIVITY = ["org_created", "org_updated", "verification_changed", "plan_changed", "member_joined", "member_left", "owner_promoted", "colleague_link_created", "invite_created", "invite_revoked", "csv_exported"];
-const activityLabel = (a) => (ACTIVITY.includes(a.action) ? t("portal.activity." + a.action) : a.action);
+const activityLabel = (a) => (ACTIVITY.includes(a.action) || EXT.activity.includes(a.action) ? t("portal.activity." + a.action) : a.action);
 function contrastText(ratio, colour) {
   if (!colour) return t("portal.contrast_default");
   if (!ratio) return t("portal.contrast_bad_format");
@@ -252,7 +257,7 @@ function vPlan() {
 
 function vMain() {
   const o = org();
-  const body = { people: vPeople, invite: vInvite, check: vCheck, org: vOrg, plan: vPlan }[ST.tab]();
+  const body = Object.assign({ people: vPeople, invite: vInvite, check: vCheck, org: vOrg, plan: vPlan }, EXT.views)[ST.tab]();
   return `<div class="phead"><h1>${esc(o.name)}</h1><span class="chip">${t("portal.type." + o.type)} · ${esc(o.area)}</span></div>${banner()}${tabsHtml()}<section class="pbody" id="tab-${ST.tab}">${body}</section>`;
 }
 
@@ -279,6 +284,7 @@ async function loadTab() {
   if (ST.tab === "org" || ST.tab === "plan") { const m = await TRCloud.listPartnerMembers(o.id); ST.members = m.ok ? m.members : []; }
   if (ST.tab === "org" && isOwner()) { const a = await TRCloud.partnerActivity(o.id); ST.activity = a.ok ? a.items : null; }
   if (ST.tab === "plan" && !ST.caps) { const c = await billing.capabilities(); ST.caps = c.ok ? c : {}; }
+  for (const f of EXT.load) await f(ST.tab, o);
   render();
 }
 async function afterSignIn() {
@@ -298,7 +304,7 @@ const go = (tab) => { ST.tab = tab; ST.open = null; ST.invite = tab === "invite"
 const val = (id) => (($("#" + id) || {}).value || "").trim();
 const ACTIONS = {
   again: () => { ST.sent = false; say(""); render(); },
-  signout: async () => { await TRCloud.signOut(); Object.assign(ST, { user: null, orgs: null, orgId: null, dash: null, members: null, activity: null, invite: null, phase: "signin" }); say(""); render(); },
+  signout: async () => { await TRCloud.signOut(); EXT.clear.forEach((f) => f()); Object.assign(ST, { user: null, orgs: null, orgId: null, dash: null, members: null, activity: null, invite: null, phase: "signin" }); say(""); render(); },
   showlink: (b) => { ST.open = ST.open === b.dataset.code ? null : b.dataset.code; render(); },
   revoke: async (b) => {
     if (typeof window.confirm === "function" && !window.confirm(t("portal.cancel_confirm"))) return;
@@ -392,10 +398,11 @@ const FORMS = {
 /* Live form helpers: the email box, the colour contrast and the preview. */
 function onInput(e) {
   const el = e.target;
+  if (EXT.input.some((f) => f(e) === true)) return;
   if (el.name === "i-mode") { ST.inviteMode = el.value; const box = $("#i-email-box"); if (box) box.hidden = el.value !== "email"; return; }
   if (el.id === "f-q") { ST.filter.q = el.value; const pos = el.selectionStart; render(); const n = $("#f-q"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) { /* type=search */ } } return; }
   if (el.id === "f-status") { ST.filter.status = el.value; render(); const n = $("#f-status"); if (n) n.focus(); return; }
-  if (el.id === "org-pick") { ST.orgId = el.value; store(ORG_KEY, el.value); ST.dash = null; ST.members = null; ST.activity = null; render(); loadTab(); return; }
+  if (el.id === "org-pick") { EXT.clear.forEach((f) => f()); ST.orgId = el.value; store(ORG_KEY, el.value); ST.dash = null; ST.members = null; ST.activity = null; render(); loadTab(); return; }
   if (["o-colour", "o-colour-pick", "o-welcome", "o-name"].includes(el.id)) {
     if (el.id === "o-colour-pick") { const txt = $("#o-colour"); if (txt) txt.value = el.value.toUpperCase(); }
     if (el.id === "o-colour" && /^#[0-9a-f]{6}$/i.test(el.value)) { const pick = $("#o-colour-pick"); if (pick) pick.value = el.value; }
@@ -405,27 +412,40 @@ function onInput(e) {
   }
 }
 
+/* A file to download (CSV), made here in the browser. */
+function saveFile(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = name; a.hidden = true; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const slug = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "partner";
+/* What partners2.js uses from here. */
+export const PORTAL = { $, esc, day, org, isOwner, say, flash, cell, saveFile, slug, render: () => render(), loadTab: () => loadTab(), msgHtml: () => msgHtml() };
+
 /* ---------- Start-up ---------- */
 async function start() {
   const getJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [brand, s1, s2] = await Promise.all([getJson("../brand.json"), getJson("../content/en/strings.json"), getJson("../content/en/strings-partners.json")]);
   setBrand(brand || { name: "Trial Run" });
-  const all = Object.assign({}, s1 || {}, s2 || {});
+  /* partners2 (its flag): its wording, then its tabs (partners2.js fills EXT) */
+  const s3 = flag("partners2") === true ? await getJson("../content/en/strings-partners2.json") : null;
+  const all = Object.assign({}, s1 || {}, s2 || {}, s3 || {});
   setStrings(all, all, { id: "en" });
   document.title = t("portal.page_title");
   $("#brand-name").textContent = BRAND.name; $("#brand-sub").textContent = t("portal.title");
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-act], [data-tab]"); if (!b || b.disabled) return;
     if (b.dataset.tab) { e.preventDefault(); return go(b.dataset.tab); }
-    const fn = ACTIONS[b.dataset.act]; if (fn) { e.preventDefault(); fn(b); }
+    const fn = ACTIONS[b.dataset.act] || EXT.actions[b.dataset.act]; if (fn) { e.preventDefault(); fn(b); }
   });
-  document.addEventListener("submit", (e) => { const f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault(); const fn = FORMS[f.dataset.form]; if (fn) fn(f); });
+  document.addEventListener("submit", (e) => { const f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault(); const fn = FORMS[f.dataset.form] || EXT.forms[f.dataset.form]; if (fn) fn(f); });
   document.addEventListener("input", onInput);
-  document.addEventListener("change", (e) => { if (["f-status", "org-pick"].includes(e.target.id) || e.target.name === "i-mode") onInput(e); });
+  document.addEventListener("change", (e) => { if (["f-status", "org-pick"].includes(e.target.id) || e.target.name === "i-mode" || e.target.dataset.change != null) onInput(e); });
 
   const join = /^#join=([A-Za-z0-9-]{6,40})$/.exec(location.hash);
   if (!flag("partnerPortal")) { ST.phase = "closed"; return render(); }
   if (!window.TRCloud || !TRCloud.enabled) { ST.phase = "noaccounts"; return render(); }
+  if (s3) { try { (await import("./partners2.js")).install(); } catch (e) { console.error(e); } }
   if (join) { store(JOIN_KEY, join[1]); try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ } }
   await loadPlans("../");
   render();

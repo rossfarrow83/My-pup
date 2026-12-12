@@ -29,6 +29,7 @@ import { createLifecycle } from "./lifecycle.js";
 import { createKickops } from "./kickops.js";
 import { createMeetups } from "./meetups.js";
 import { createReferrals } from "./referrals.js";
+import { createPartners2 } from "./partners2.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -87,6 +88,9 @@ addTabs(MTS.tabs); window.TRAdmin.MTS = MTS;
 /* Gift codes, invite-a-friend and partner codes (js/admin/referrals.js, flags.referrals): the Codes and referrals tab. */
 const RF = createReferrals({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(RF.tabs); window.TRAdmin.RF = RF;
+/* Partner tools (js/admin/partners2.js, flags.partners2): logo approvals, breeder licence checks, connections. */
+const P2 = createPartners2({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
+addTabs(P2.tabs); window.TRAdmin.P2 = P2;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -339,7 +343,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -369,6 +373,7 @@ async function load(tab = ST.tab) {
   if (KO.views[tab]) return KO.load(tab);
   if (MTS.views[tab]) return MTS.load(tab);
   if (RF.views[tab]) return RF.load(tab);
+  if (P2.views[tab]) return P2.load(tab);
   render();
 }
 function go(tab) {
@@ -376,7 +381,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -522,6 +527,7 @@ Object.assign(ACTIONS, EXP.actions);
 Object.assign(ACTIONS, KO.actions, { signout: ((out) => async (b) => { KO.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, MTS.actions, { signout: ((out) => async (b) => { MTS.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, RF.actions, { signout: ((out) => async (b) => { RF.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, P2.actions, { signout: ((out) => async (b) => { P2.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {

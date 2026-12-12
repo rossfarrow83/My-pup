@@ -115,6 +115,7 @@ window.TR_CONFIG = {
     offlineHouseholds: false,
     referrals: false,
     lifecycle: false,
-    soundEngine: false
+    soundEngine: false,
+    partners2: false
   }
 };

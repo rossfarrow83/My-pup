@@ -107,3 +107,7 @@ input[type="tel"][aria-invalid="true"], input[type="date"][aria-invalid="true"] 
 .updates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .update h3 { margin: 0; }
 .update.stretch { border-left: 6px solid var(--green); }
+/* partners2 (docs/partners2.md): "Issued with <organisation>" in a genuine certificate's result */
+.p2issued { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.p2issued p { margin: 0; font-weight: 700; }
+.p2logo { width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; object-fit: contain; flex: none; }

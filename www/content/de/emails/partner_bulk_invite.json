@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, only when a verified partner organisation uploaded a list of addresses in the partner portal's Bulk invites tab and confirmed that each person agreed to get one email about the course (0034_partners2.sql; docs/partners2.md). {inviteUrl} is the #partner= link. Service email: it exists only to deliver the invitation the person agreed to; no offers, sent once.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} hat dich zu {brand} eingeladen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein kurzer Kurs für Menschen, die bald einen Hund bekommen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Du wurdest eingeladen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} hat dich zu {brand} eingeladen, einem kurzen Kurs für Menschen, die bald einen Hund bekommen: Kümmere dich um einen Übungswelpen, mach zwölf kurze Lektionen und bestehe einen Test in drei Teilen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} sieht nicht, wie du vorankommst, außer du entscheidest dich, es zu teilen. Du kannst das Teilen jederzeit beenden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Einladung annehmen",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Wenn du das nicht erwartet hast, kannst du diese E-Mail ignorieren. Wir schreiben dir dazu nicht noch einmal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese eine E-Mail, weil {org} uns deine Adresse gegeben hat, um dich einzuladen, und uns gesagt hat, dass du damit einverstanden bist. Wir setzen dich auf keine Liste.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

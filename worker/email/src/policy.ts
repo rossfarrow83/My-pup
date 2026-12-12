@@ -2,7 +2,9 @@
    reminders off, unsubscribing, a bounce, a complaint or passing the course stops anything still waiting.
 
    service    waitlist confirmation, welcome, certificate, pass receipt, a Kickstarter reward code (backer_code): about
-              something the person did or asked for.
+              something the person did or asked for. Also a partner's bulk invitation (partner_bulk_invite, 0034): one email,
+              queued only when the partner confirmed the person agreed to it; the database reads the address at sending
+              time only while the invite is still open, and its footer says why it was sent.
               Sent unless the address is suppressed (hard bounce, complaint, "never email me", manual).
    reminders  the three "carry on" emails. Need reminders on (the default for people who signed up; a lawyer is to
               confirm this under PECR, see docs/emails.md) and stop once the person has passed. With
@@ -57,6 +59,7 @@ export function decide(row: Claimed, env: PolicyEnv): Decision {
       if (row.template === "pass_receipt" && env.PASS_RECEIPTS !== "on") return { send: false, reason: "receipts_off" };
       if (row.template === "certificate" && !row.ref) return { send: false, reason: "no_certificate" };
       if (row.template === "backer_code" && !row.ref) return { send: false, reason: "no_code" };
+      if (row.template === "partner_bulk_invite" && !row.ref) return { send: false, reason: "no_invite" };
       return { send: true };
     case "reminders":
       if (row.passed) return { send: false, reason: "completed" };

@@ -65,6 +65,7 @@ export const REMOTE_POLICY = {
   referrals:      { off: true,  on: false },                      // referrals and gifting: a release decides (docs/referrals.md)
   lifecycle:      { off: true,  on: false },                      // messages and opt-in emails: a release decides, after the legal review (docs/lifecycle.md)
   soundEngine:    { off: true,  on: false },                      // sound and haptics: a release decides (docs/sound.md)
+  partners2:      { off: true,  on: false },                      // partner portal v2: a release decides, after the legal review (docs/partners2.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

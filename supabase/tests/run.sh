@@ -78,3 +78,5 @@ fresh                                         # referrals and gifting (0033): no
 check supabase/tests/referrals_check.sql
 fresh defaults                                # lifecycle messages (0031): opt-in emails, the caps and stop conditions, the claim, unsubscribe, counts only
 check supabase/tests/lifecycle_check.sql
+fresh                                         # partner portal, second version (0034): cohorts, bulk invites, packs, logos, webhooks
+check supabase/tests/partners2_check.sql

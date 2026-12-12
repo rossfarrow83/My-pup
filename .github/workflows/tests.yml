@@ -161,6 +161,8 @@ jobs:
         run: node --test tests/seo.test.mjs
       - name: Search pages in the browser (publish off - the app unchanged and never linking them; pages at 320 px, keyboard, axe light and dark; published on a stand-in domain)
         run: node tests/seo.js
+      - name: Partner portal, second version (partners2 flag off and on; cohort counts with fewer than 5, codes shown once, email list with consent, hand-over packs, logo approval, branded certificate and the public check, signed webhook with the secret shown once, owners only, breeder licence gate, admin Partner tools; 320 px; axe)
+        run: node tests/partners2.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

@@ -77,6 +77,14 @@ ul.plist .grow { flex: 1; min-width: 0; }
 .pinit { display: grid; place-items: center; color: var(--pc); font-weight: 800; font-family: var(--display); }
 .pquote { margin: 0; border-left: 4px solid var(--line); padding: 4px 0 4px 12px; font-style: italic; }
 
+/* partners2 (its flag; partners2.js): the webhook example, the connection's details */
+.p2code { margin: 0; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 13px; }
+.p2dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+.p2dl dt { font-weight: 700; }
+.p2dl dd { margin: 0; overflow-wrap: anywhere; }
+.ptable code { overflow-wrap: anywhere; }
+input[type="file"] { font: inherit; max-width: 100%; }
+
 @media (max-width: 900px) {
   .pgrid.two { grid-template-columns: minmax(0, 1fr); }
 }
@@ -93,6 +101,7 @@ ul.plist .grow { flex: 1; min-width: 0; }
   .ptable tbody th, .ptable td { border: 0; padding: 4px 0; }
   .ptable td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
   .pqr svg { width: 150px; height: 150px; }
+  .p2dl { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Printing an invite: only the QR code and link. */

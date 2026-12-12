@@ -44,6 +44,17 @@ Totals (invites, starts, completions) include people not sharing, but under 5 th
   (completions are worked out from Trial Run's certificate records). The small-number rule is meant to keep
   them anonymous; confirm the threshold of 5 is enough.
 
+With the `partners2` flag (`docs/partners2.md`, not switched on), the partner may also receive, only about people who
+share their progress: a name the person chose to share with that partner; a cohort CSV by opaque member id (when sharing started, stops done, test passed,
+certificate issued, last change); and webhook events (started, test passed, certificate issued, sharing stopped) with that
+id, sent to an address the partner chooses. The partner's logo and the person's choice to show the partner on their
+certificate are kept by Trial Run, and the public certificate check shows the partner's name to anyone with the code.
+Hand-over pack ticks stay on the person's phone and are never shared. Cohort counts in that version include only
+people who share, and any count from 1 to 4 shows as "fewer than 5".
+
+- **[Legal]** Clauses the partner must accept before using the CSV or a webhook (security of the receiving system,
+  deleting what it holds after "sharing stopped", no attempt to re-identify beyond its own invites): legal review P87.
+
 ## 3. Lawful bases (proposed)
 
 - Trial Run sharing progress with the partner: the person's **consent** (Article 6(1)(a)), freely given,

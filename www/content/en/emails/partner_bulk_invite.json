@@ -1,0 +1,81 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Sent once, only when a verified partner organisation uploaded a list of addresses in the partner portal's Bulk invites tab and confirmed that each person agreed to get one email about the course (0034_partners2.sql; docs/partners2.md). {inviteUrl} is the #partner= link. Service email: it exists only to deliver the invitation the person agreed to; no offers, sent once.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{org} invited you to {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "A short course for people about to get a dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "You have been invited",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hello,",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{org} has invited you to {brand}, a short course for people about to get a dog: look after a practice puppy, take twelve short lessons and pass a three-part test.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{org} will not see how you are getting on unless you choose to share it, and you can stop sharing at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Accept the invite",
+      "url": "{inviteUrl}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "If you were not expecting this, you can ignore it. We will not email you about it again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this one email because {org} gave us your address to invite you, and told us you agreed to that. We do not add you to any list.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -260,3 +260,17 @@ titles ("Cael {breed}: rhestr wirio", "Cael ci bach {in}: rhestr wirio"), notice
 and the "yn <lle>" phrases with their mutations ("yng Nghymru", "yng Ngogledd Iwerddon", "yng Nghanton Zürich").
 Foreign names were left unmutated ("yn Berlin", "yn Bremen"). Draft without a native speaker: to check, especially the
 mutations and the titles, which are what people see in search results.
+
+## Partner portal, second version (`partners2` flag)
+
+`strings-partners2.json` (the app's `partners2.*` keys: the name and certificate choices in Me, "Issued with" on the
+certificate, the hand-over pack) and `emails/partner_bulk_invite.json` are Welsh **drafts** for the native speaker
+(`docs/partners2.md`). The portal keys (`portal.*`) in the Welsh file are the English, on purpose: the portal and the
+certificate check's "Issued with" line are English only and never read the Welsh file; the keys are there so the key
+check passes. Translate them only if the portal is ever offered in Welsh.
+
+**Terms:** "pecyn trosglwyddo" for the hand-over pack; "Cyhoeddwyd gyda {org}" for "Issued with {org}".
+
+**To check:** the two consent sentences recorded word for word (`partners2.name.wording`, `partners2.cert.wording`,
+and their "stop" versions), which are a record of what the person agreed to (legal review P85), and the bulk
+invitation's footer, which gives the reason for the email (P86).

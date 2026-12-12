@@ -95,6 +95,15 @@
     }).catch(function () { /* no updates: nothing to show */ });
   }
 
+  // "Issued with <organisation>" on the certificate check (verify.html), only with the partners2 flag on in config.js
+  // (docs/partners2.md). With it off, nothing more is loaded.
+  (function partners2Verify() {
+    var raw = window.TR_CONFIG || {};
+    if (!(raw.flags && raw.flags.partners2 === true) || !document.getElementById("out") || !document.querySelector("form#check input#code")) return;
+    var s = document.createElement("script"); s.type = "module"; s.src = "partners/verify-brand.js";
+    document.head.appendChild(s);
+  })();
+
   window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, workerPost: workerPost, ukDate: ukDate,
     campaignUpdates: campaignUpdates };
 })();

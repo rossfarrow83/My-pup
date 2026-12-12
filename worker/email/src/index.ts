@@ -217,6 +217,14 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     vars.redeemUrl = site + "#redeem=" + encodeURIComponent(row.ref);
     for (const k of Object.keys(vars)) if (!["code", "redeemUrl", "siteUrl"].includes(k)) delete vars[k];
   }
+  /* A partner's bulk invitation (0034_partners2.sql): the organisation's name and the #partner= link, nothing else.
+     The invite code is checked for its shape (random_code's alphabet), so a stray outbox value never becomes a link. */
+  if (row.template === "partner_bulk_invite") {
+    if (!row.ref || !/^[A-HJ-NP-Z2-9]{8,16}$/.test(row.ref)) throw new Error("bad_invite");
+    if (!vars.org || !/^[^<>{}]{1,80}$/.test(String(vars.org))) throw new Error("bad_org");
+    vars.inviteUrl = site + "#partner=" + encodeURIComponent(row.ref);
+    for (const k of Object.keys(vars)) if (!["org", "inviteUrl", "siteUrl"].includes(k)) delete vars[k];
+  }
   /* "We are live on Kickstarter" (0028): the campaign's https address, and the first name if the sign-up gave one. */
   if (row.template === "campaign_live") {
     if (!/^https:\/\/[^\s"<>]{4,300}$/.test(String(vars.campaignUrl ?? ""))) throw new Error("bad_campaign_url");

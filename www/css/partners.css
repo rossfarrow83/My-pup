@@ -15,3 +15,10 @@ ul.pdont li::before { content: "\2715"; color: var(--red); font-weight: 800; mar
 ul.pgroups { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
 ul.pgroups li { display: flex; flex-direction: column; gap: 6px; }
 .intro-wrap > .pband { align-self: stretch; text-align: left; }
+/* Partner portal, second version (the partners2 flag, docs/partners2.md): "Issued with" on the certificate (white on
+   the band, not the certificate's grey small print) and the hand-over pack in the companion. */
+.cert .pband.small { color: #FFFFFF; }
+dl.p2pack { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+dl.p2pack dd { margin: 0; font-weight: 700; }
+fieldset.p2ticks { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+fieldset.p2ticks label.row { align-items: center; gap: 8px; min-height: 44px; }

@@ -82,3 +82,7 @@ select.sel.short { width: auto; min-width: 150px; }
   .agrid.two { grid-template-columns: minmax(0, 1fr); }
   .admin { padding: 0 14px 32px; }
 }
+
+/* Partner tools (js/admin/partners2.js): an uploaded logo, on white as on a certificate */
+.p2logo-big { width: 96px; height: 96px; object-fit: contain; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; flex: none; }
+.p2-block, #p2-breeders .block { display: block; font-weight: 400; }
