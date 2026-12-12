@@ -273,4 +273,4 @@ const CLOUD = `(function () {
   await b.close(); web.close();
   console.log(errs.length ? errs.join('\n') : 'all widget checks passed');
   process.exit(errs.length ? 1 : 0);
-})().catch((e) => { console.error(errs.join('\n')); console.error(e); process.exit(1); });
+})().catch((e) => { console.error(e); process.exit(1); });

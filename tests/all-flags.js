@@ -15,7 +15,9 @@
       so a new feature's calls get a stand-in answer here), no duplicate element id, exactly one h1, no card drawn
       twice (by two features, or by one feature on a second render), nothing wider than the screen, and axe
       (WCAG 2.2 AA, the allow-list in tests/lib/a11y-rules.js) with no violations. The Me screen, which now holds a
-      card from many features: its height (reported), a heading on every card to jump between, the footer last.
+      card from many features, in sections (meGroups): its height as it opens, with every section closed (under 4
+      phone screens) and with everything open (both reported), an h2 per section and an h3 per card, every card in a
+      section, "Start over" last with the footer after it, the contents list's links; then once with everything open.
    3. Load with everything on, measured as tests/perf.js does (tests/lib/perf-load.js), reported against the budget
       (not failed on: the budget is for the shipped flags).
    4. Every file the app fetched during part 2 is in the offline file list.
@@ -27,6 +29,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const SI = require('./lib/standins');
 const PL = require('./lib/perf-load');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
+const ME = require('./lib/me');
 const ROOT = SI.WWW, APP = path.join(ROOT, 'js', 'app');
 const SHOTS = process.env.SHOTS || '';
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -218,6 +221,7 @@ async function walkApp(b, o, course = 'puppy') {
       await tab(p, info, id);
       const btn = p.locator(`#view [data-go="${g}"]`).first();
       if (!(await btn.count())) continue;
+      if (id === 'me') await ME.openMeFor(p, `#view [data-go="${g}"]`);   /* in a closed section of Me (meGroups) */
       info.where = `${name} → ${g}`;
       await btn.click();
       await at(p, info, `${name} → ${g}`);
@@ -227,6 +231,7 @@ async function walkApp(b, o, course = 'puppy') {
       await tab(p, info, id);
       const btn = p.locator(`#view [data-act="${a}"]`).first();
       if (!(await btn.count())) continue;
+      if (id === 'me') await ME.openMeFor(p, `#view [data-act="${a}"]`);
       visited.add('act:' + a);
       info.where = `${name} → ${a}`;
       await btn.click();
@@ -286,33 +291,37 @@ async function walkRegional(b, o, place) {
   await ctx.close();
 }
 
-/* Me holds a card from many features: it must stay usable. */
+/* Me holds a card from many features: it must stay usable. With meGroups (docs/me-groups.md) its cards sit in five
+   sections that open and close, with a contents list; tests/lib/me.js reads the structure and the heights. */
 async function meScreen(p, info, combo, r) {
-  const m = await p.evaluate(() => {
-    const v = document.getElementById('view');
-    const top = [...v.children];
-    const cards = top.filter((e) => e.matches('.card, section'));
-    return {
-      height: v.scrollHeight, screen: v.clientHeight, cards: cards.length,
-      headings: [...v.querySelectorAll('h2, h3')].length,
-      noHeading: cards.filter((c) => !c.querySelector('h2, h3')).map((c) => c.id || c.className),
-      /* The page's footer (the prototype note, the site links, the version) comes after every card. */
-      afterFooter: top.slice(top.findIndex((e) => e.matches('p.note'))).filter((e) => e.matches('.card, section')).map((c) => c.id || c.className),
-      startOverLast: (() => { const last = cards[cards.length - 1]; return !!(last && last.querySelector('[data-act="reset"]')); })(),
-    };
-  });
   /* the cards of features that need the stand-ins' answers (research data; the council link and hand-off) */
   const want = ['rs-me', 'me-council', 'me-handoffs'];
   const have = await p.evaluate((ids) => ids.filter((id) => document.getElementById(id)), want);
   check(have.length === want.length, `${combo}: Me has the research, council link and hand-off cards`, want.filter((x) => !have.includes(x)));
-  report.me.push(Object.assign({ combo }, m));
-  console.log(`${combo}: Me is ${m.height} px tall (${(m.height / m.screen).toFixed(1)} screens of ${m.screen} px), ${m.cards} cards, ${m.headings} headings`);
-  /* "Sensible": the budget is 20 screens on a phone (each card has a heading, so screen reader users and keyboard
-     users with heading navigation can jump between them); the report prints the actual figure. */
-  check(m.height <= 20 * m.screen, `${combo}: Me stays under 20 screens tall (${m.height} px)`);
-  /* (#rewards is a folded "How rewards work" note: its summary is what you jump to) */
-  check(!m.noHeading.filter((x) => x !== 'rewards').length, `${combo}: every card on Me has a heading to jump to`, m.noHeading);
-  check(!m.afterFooter.length && m.startOverLast, `${combo}: on Me, "Start over" is the last card and the footer (note, links, version) comes after every card`, m.afterFooter);
+  const s = await ME.meStructure(p), h = await ME.meHeights(p);
+  report.me.push(Object.assign({ combo }, h, { cards: s.cards }));
+  console.log(`${combo}: Me is ${h.now} px tall as it opens (${(h.now / h.screen).toFixed(1)} screens of ${h.screen} px), ${h.closed} px with every section closed (${(h.closed / h.screen).toFixed(1)}), ${h.open} px with everything open (${(h.open / h.screen).toFixed(1)}); ${s.cards} cards in ${s.sections.length} sections`);
+  check(s.grouped, `${combo}: Me is in sections (meGroups)`);
+  /* The budget: with every section closed, under 4 phone screens. Everything open (every section, every "More"
+     disclosure, all badges with their words) is reported, not budgeted: it is the old long page plus the contents
+     list, the section headings and the disclosures' summaries (about 950 px more), there to compare with it. */
+  check(h.closed <= 4 * h.screen, `${combo}: with every section closed, Me is under 4 phone screens (${h.closed} px)`);
+  check(s.h2 === s.sections.length && s.sectionHeads.every((x) => x.h2 === 1 && x.first === 'H2' && x.button && x.body), `${combo}: on Me, one h2 for each of the ${s.sections.length} sections, holding the button that opens it`, s.sectionHeads.map((x) => x.id));
+  check(!s.notH3.length && !s.bigInside.length, `${combo}: every card on Me has an h3 heading to jump to, and no h1 or h2 inside a card`, { notH3: s.notH3, bigInside: s.bigInside });
+  check(!s.outside.length, `${combo}: every card on Me is inside a section`, s.outside);
+  check(s.startOverLast && !s.afterFooter.length, `${combo}: on Me, "Start over" is the last card, after the sections, and the footer (note, links, version) comes after it`, s.afterFooter);
+  /* the contents list: each link opens its section and puts focus on its button */
+  const toc = [];
+  for (const sec of s.toc) {
+    await p.evaluate(() => TR.meSecAll(false));
+    await p.click(`#view .me-toc a[data-me-toc="${sec}"]`);
+    toc.push(await p.evaluate((sec) => { const b = document.getElementById(`me-sec-${sec}-btn`); return b && b.getAttribute('aria-expanded') === 'true' && document.activeElement === b ? '' : sec; }, sec));
+  }
+  check(s.toc.length === s.sections.length && s.tocHrefs && !toc.filter(Boolean).length, `${combo}: each link in Me's contents list opens its section and moves focus to it`, toc.filter(Boolean));
+  /* everything open once, so the cards in closed sections are checked too (axe, ids, overflow) */
+  await ME.openAllMe(p);
+  await at(p, info, 'Me, everything open');
+  await p.evaluate(() => { TR.meSecAll(false); TR.meSecOpen('progress', true); });
 }
 
 async function walkAdmin(b, o) {
@@ -412,7 +421,7 @@ async function load(b) {
   const [first, screens] = [...report.where.entries()][0];
   console.log(`\nscreens checked in each combination (${first}): ${screens.join('; ')}`);
   console.log(`\nsummary: ${run.length} combinations, ${report.screens} screens checked, ${axe.seen.size} distinct screens through axe`);
-  console.log('Me heights: ' + report.me.map((m) => `${m.combo} ${m.height} px (${(m.height / m.screen).toFixed(1)} screens)`).join('; '));
+  console.log('Me heights (as it opens / every section closed / everything open): ' + report.me.map((m) => `${m.combo} ${m.now} / ${m.closed} / ${m.open} px (${(m.now / m.screen).toFixed(1)} / ${(m.closed / m.screen).toFixed(1)} / ${(m.open / m.screen).toFixed(1)} screens)`).join('; '));
   console.log('load with everything on (median): ' + JSON.stringify(perf.m) + (perf.over.length ? ' - over the shipped-flags budget for ' + perf.over.join(', ') : ''));
   if (errs.length) { console.error([...new Set(errs)].join('\n')); process.exit(1); }
   console.log('all-flags: all checks passed');
