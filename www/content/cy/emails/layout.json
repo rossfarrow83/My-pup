@@ -84,6 +84,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn yn ap {brand} am e-byst am eich cynnydd a diwrnod eich ci bach. Gallwch eu diffodd unrhyw bryd gyda’r ddolen isod, neu yn Fi, o dan Negeseuon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Diffodd nodiadau atgoffa",
@@ -111,6 +119,14 @@
       "id": "unsubscribe_checkins",
       "kind": "text",
       "text": "Atal e-byst y gwiriadau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Atal yr e-byst hyn",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

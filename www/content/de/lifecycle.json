@@ -1,0 +1,68 @@
+{
+  "type": "lifecycle",
+  "version": 1,
+  "about": "Deutscher Entwurf der Nachrichten (lifecycle-Flag; docs/lifecycle.md). Nur der Wortlaut: Zeiten und Regeln kommen immer aus der englischen Datei. Braucht muttersprachliche und rechtliche Prüfung; keine tierärztliche Beratung.",
+  "items": [
+    {
+      "id": "welcome",
+      "title": "Willkommen bei {brand}",
+      "body": "Dein Weg hat 10 Stationen. Jede besteht aus ein paar kurzen Schritten, und dein Fortschritt wird laufend gespeichert. Fang mit Station 1 an, wann immer du bereit bist.",
+      "action": "Station 1 starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first_stop",
+      "title": "Mach da weiter, wo du aufgehört hast",
+      "body": "Station 1 wartet noch auf dich. So siehst du am schnellsten, wie der Kurs ist, und du kannst jederzeit aufhören.",
+      "action": "Mit Station 1 weitermachen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test_ready",
+      "title": "Dein Test ist bereit",
+      "body": "Du hast die Stationen vor dem Test geschafft. Mach seine drei Teile, wenn du dich bereit fühlst.",
+      "action": "Zum Test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "certificate",
+      "title": "Bestanden",
+      "body": "Gut gemacht. Wenn du weißt, an welchem Tag {puppy} zu dir kommt, trag ihn hier ein, und wir zählen mit dir die Tage. Das Datum bleibt auf diesem Handy, außer du entscheidest dich anders.",
+      "action": "Datum eintragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "countdown",
+      "title": {
+        "one": "Noch {count} Tag, bis {puppy} einzieht",
+        "other": "Noch {count} Tage, bis {puppy} einzieht"
+      },
+      "titleTomorrow": "Morgen zieht {puppy} ein",
+      "titleToday": "Heute zieht {puppy} ein",
+      "body": "Ein guter Moment, um deine Übergabe-Checkliste und die Dinge, die du bereit haben wolltest, noch einmal anzusehen.",
+      "action": "Checkliste öffnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "arrived",
+      "title": "Ist {puppy} schon da?",
+      "body": "Deine Lektionen sind weiter hier, wann immer du etwas noch einmal nachlesen möchtest.",
+      "action": "Zu Lernen",
+      "bodyCompanion": "Der Begleiter hält die ersten Wochen an einem Ort fest: einen Plan für jede Woche, einfache Protokolle und die Termine, die du einträgst.",
+      "actionCompanion": "Begleiter öffnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

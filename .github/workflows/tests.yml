@@ -152,6 +152,8 @@ jobs:
         run: node tests/offline-households.js
       - name: Referrals and gifting (referrals flag off and on; invite links, gift a pass through a stand-in payments Worker, gift and partner codes, store builds, the admin tab, German)
         run: node tests/referrals.js
+      - name: Lifecycle messages (lifecycle flag off and on; cards on the Road and in Me, dismiss, the plan's days and caps, settings, puppy day date, opt-in emails and sync with stand-ins, phone reminders through notify, admin counts, German and Welsh, 320 px, reduced motion)
+        run: node tests/lifecycle.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

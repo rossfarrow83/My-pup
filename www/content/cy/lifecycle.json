@@ -1,0 +1,72 @@
+{
+  "type": "lifecycle",
+  "version": 1,
+  "about": "Drafft Cymraeg o’r negeseuon (baner lifecycle; docs/lifecycle.md). Y geiriad yn unig: daw’r amseroedd a’r rheolau o’r ffeil Saesneg bob amser. Angen adolygiad gan siaradwr Cymraeg ac adolygiad cyfreithiol; dim cyngor milfeddygol.",
+  "items": [
+    {
+      "id": "welcome",
+      "title": "Croeso i {brand}",
+      "body": "Mae 10 arhosfan ar eich Ffordd. Ychydig o gamau byr yw pob un, ac mae eich cynnydd yn cael ei gadw wrth fynd. Dechreuwch gydag arhosfan 1 pryd bynnag rydych chi’n barod.",
+      "action": "Dechrau arhosfan 1",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first_stop",
+      "title": "Ewch ymlaen o’r fan lle gwnaethoch chi stopio",
+      "body": "Mae arhosfan 1 yn dal i aros amdanoch chi. Dyma’r ffordd gyflymaf o weld sut mae’r cwrs, a gallwch stopio unrhyw bryd.",
+      "action": "Parhau gydag arhosfan 1",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test_ready",
+      "title": "Mae eich prawf yn barod",
+      "body": "Rydych chi wedi gwneud yr arosfannau sy’n dod cyn y prawf. Gwnewch ei dair rhan pan fyddwch chi’n teimlo’n barod.",
+      "action": "Mynd i’r prawf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "certificate",
+      "title": "Rydych chi wedi pasio",
+      "body": "Da iawn. Pan fyddwch chi’n gwybod pa ddiwrnod mae {puppy} yn dod adref, ychwanegwch ef yma a byddwn ni’n cyfrif y dyddiau gyda chi. Mae’r dyddiad yn aros ar y ffôn hwn oni bai eich bod chi’n dewis yn wahanol.",
+      "action": "Ychwanegu’r dyddiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "countdown",
+      "title": {
+        "zero": "{count} diwrnod nes daw {puppy} adref",
+        "one": "{count} diwrnod nes daw {puppy} adref",
+        "two": "{count} ddiwrnod nes daw {puppy} adref",
+        "few": "{count} diwrnod nes daw {puppy} adref",
+        "many": "{count} diwrnod nes daw {puppy} adref",
+        "other": "{count} diwrnod nes daw {puppy} adref"
+      },
+      "titleTomorrow": "Mae {puppy} yn dod adref yfory",
+      "titleToday": "Mae {puppy} yn dod adref heddiw",
+      "body": "Amser da i edrych dros eich rhestr wirio trosglwyddo a’r pethau roeddech chi’n bwriadu eu cael yn barod.",
+      "action": "Agor eich rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "arrived",
+      "title": "Ydy {puppy} adref?",
+      "body": "Mae eich gwersi yma o hyd pryd bynnag rydych chi eisiau edrych ar rywbeth eto.",
+      "action": "Mynd i Dysgu",
+      "bodyCompanion": "Mae’r cydymaith yn cadw’r wythnosau cyntaf mewn un lle: cynllun ar gyfer pob wythnos, cofnodion syml a’r dyddiadau rydych chi’n eu rhoi.",
+      "actionCompanion": "Agor y cydymaith",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -14,8 +14,13 @@
    staff      to our own moderator (MODERATOR_EMAIL), never to a user: the moderator alert. Sent when an address is set.
    checkins   "your check-in is ready" (outcome check-ins, docs/outcomes.md). Queued only for people who agreed to
               check-ins and asked for these emails; turning them off, stopping check-ins or answering cancels what is
-              waiting (0024). Here: sent unless suppressed, always with its own unsubscribe link. */
-import type { Category, Template } from "./render";
+              waiting (0024). Here: sent unless suppressed, always with its own unsubscribe link.
+   lifecycle  the lifecycle nudges and the puppy day countdown (docs/lifecycle.md; 0031_lifecycle.sql). Queued only for
+              people who turned them on in the app (recorded wording). The database decides again at the claim and
+              says so: vars.skip is the reason it may not go (turned off, step off, done, cap, gap, ignored...),
+              passed means the thing was done, reminders means it may go now. lifecycle_arrival is marketing in kind
+              and also needs recorded marketing consent. Always with its own unsubscribe link. */
+import { LIFECYCLE_MARKETING, type Category, type Template } from "./render";
 
 export interface Claimed {
   id: string;
@@ -44,7 +49,7 @@ export type Decision = { send: true } | { send: false; reason: string };
 export function decide(row: Claimed, env: PolicyEnv): Decision {
   if (!row.email) return { send: false, reason: "no_address" };
   if (row.suppressed) return { send: false, reason: "suppressed" };
-  const needsUnsubscribe = row.category === "reminders" || row.category === "marketing" || row.category === "invite" || row.category === "checkins";
+  const needsUnsubscribe = row.category === "reminders" || row.category === "marketing" || row.category === "invite" || row.category === "checkins" || row.category === "lifecycle";
   if (needsUnsubscribe && (!env.UNSUBSCRIBE_SECRET || !env.WORKER_URL || !row.pref_id)) return { send: false, reason: "no_unsubscribe_link" };
   switch (row.category) {
     case "service":
@@ -69,6 +74,14 @@ export function decide(row: Claimed, env: PolicyEnv): Decision {
       return { send: true };
     case "checkins":
       return { send: true };
+    case "lifecycle": {
+      const skip = row.vars && typeof row.vars.skip === "string" ? row.vars.skip : "";
+      if (row.passed) return { send: false, reason: "completed" };
+      if (skip) return { send: false, reason: "lifecycle_" + skip.replace(/[^a-z_]/g, "").slice(0, 20) };
+      if (!row.reminders) return { send: false, reason: "lifecycle_off" };
+      if (LIFECYCLE_MARKETING.includes(row.template) && !row.marketing) return { send: false, reason: "no_consent" };
+      return { send: true };
+    }
     default:
       return { send: false, reason: "unknown_category" };
   }

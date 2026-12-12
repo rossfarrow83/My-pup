@@ -39,6 +39,8 @@
   "notify.cat_hint.seasonal": "Tips for times of year, such as fireworks or hot weather. Off unless you turn it on.",
   "notify.cat.dates": "Care dates",
   "notify.cat_hint.dates": "The vaccinations, worming, vet visits and other dates you entered.",
+  "notify.cat.lifecycle": "Countdown to puppy day",
+  "notify.cat_hint.lifecycle": "A week before, the day before and on the day your puppy comes home, if you asked for it in Me, under Messages.",
   "notify.me.quiet_title": "Quiet hours",
   "notify.me.quiet_text": "No reminders between these times, except night wakings if you chose them. A reminder that falls in them comes when they end if there is still time, and not at all otherwise.",
   "notify.me.from": "From",

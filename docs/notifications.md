@@ -34,8 +34,9 @@ Android build never asks Firebase for a token without `google-services.json`.
 | Companion care dates the person entered (`companion` flag) | `dates` | As before | Companion dates |
 | Seasonal tips (`seasons` flag) | `seasonal` | Nothing schedules these yet: the switch is there for when the seasons feature plans reminders | - |
 | Server reminders for a shared live trial (apps only, remote push) | `moments`, `nights`, `handovers` | As `worker/push` decides (docs/live-households.md) | Trial |
+| Puppy day countdown (`lifecycle` flag, only when the person turns on "Remind me on this phone before puppy day" in Me, Messages; `docs/lifecycle.md`) | `lifecycle` | 09:00 seven days before, the day before and on the day the person entered | Pass |
 
-Each source keeps its own notification ids (live trial 41000-41999, companion 43000-43099, check-in 44000), so
+Each source keeps its own notification ids (live trial 41000-41999, companion 43000-43099, check-in 44000, meet-ups 45000-45049, lifecycle 46000-46009), so
 rescheduling or cancelling one source never touches another. Everything is scheduled together, at most 60 at a time
 (iOS keeps 64). Ending or abandoning a trial cancels its reminders; turning a category off cancels that category's.
 On Android every reminder is inexact, as before (docs/store-review.md section 4).
@@ -57,9 +58,9 @@ On Android every reminder is inexact, as before (docs/store-review.md section 4)
 
 ## Categories, quiet hours and the cap (Me, "Notifications")
 
-- **Categories**: Training moments, Night wakings, Household hand-overs, Check-ins, Seasonal tips, Care dates. Each
-  is shown only where its feature is on (check-ins with `checkins`, seasonal tips with `seasons`, care dates with
-  `companion`, hand-overs with `liveHouseholds` or a shared household). Defaults: on, except night wakings and
+- **Categories**: Training moments, Night wakings, Household hand-overs, Check-ins, Seasonal tips, Care dates,
+  Countdown to puppy day. Each is shown only where its feature is on (check-ins with `checkins`, seasonal tips with
+  `seasons`, care dates with `companion`, the countdown with `lifecycle`, hand-overs with `liveHouseholds` or a shared household). Defaults: on, except night wakings and
   seasonal tips.
 - **Quiet hours**: 22:00 to 07:00 by default, any whole hours, or "No quiet hours". A reminder in quiet hours moves
   to when they end if its window is still open then (the moment's own window; 12 hours for care dates, 8 for a

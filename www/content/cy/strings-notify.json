@@ -43,6 +43,8 @@
   "notify.cat_hint.seasonal": "Awgrymiadau ar gyfer adegau o’r flwyddyn, fel tân gwyllt neu dywydd poeth. I ffwrdd oni bai eich bod chi’n ei droi ymlaen.",
   "notify.cat.dates": "Dyddiadau gofal",
   "notify.cat_hint.dates": "Y brechiadau, y triniaethau llyngyr, yr ymweliadau â’r milfeddyg a’r dyddiadau eraill rydych chi wedi’u rhoi i mewn.",
+  "notify.cat.lifecycle": "Cyfri’r dyddiau at ddiwrnod y ci bach",
+  "notify.cat_hint.lifecycle": "Wythnos cyn, y diwrnod cyn ac ar y diwrnod mae eich ci bach yn dod adref, os gofynnoch chi amdano yn Fi, o dan Negeseuon.",
   "notify.me.quiet_title": "Oriau tawel",
   "notify.me.quiet_text": "Dim nodiadau atgoffa rhwng yr amseroedd hyn, ac eithrio deffro yn y nos os dewisoch chi hynny. Mae nodyn atgoffa sy’n disgyn ynddyn nhw yn dod pan fyddan nhw’n gorffen os oes amser o hyd, a ddim o gwbl fel arall.",
   "notify.me.from": "O",

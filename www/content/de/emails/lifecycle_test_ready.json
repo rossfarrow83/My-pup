@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Lifecycle nudge (docs/lifecycle.md; 0031_lifecycle.sql): 3 to 32 days after the app reported the test ready, while it is not passed. Only with lifecycle emails on. Service type. Same caps as every nudge. Draft for review.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein Test ist bereit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mach seine drei Teile, wenn du dich bereit fühlst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dein Test ist bereit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast die Stationen vor dem Test geschafft. Mach ihn, wann immer du dich bereit fühlst: Es eilt nicht, und dein Fortschritt ist gespeichert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Zum Test",
+      "url": "{siteUrl}#test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast diese E-Mails in der App angefordert. Du bekommst höchstens einen Anstoß pro Woche und keinen mehr, wenn du auf drei nicht reagiert hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

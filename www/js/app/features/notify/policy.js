@@ -8,14 +8,15 @@
      checkins   a check-in the person agreed to is due (checkins flag)
      seasonal   seasonal tips (seasons flag); nothing schedules these on the phone yet
      dates      the care dates the person entered in the companion (companion flag)
+     lifecycle  the countdown to puppy day the person asked for in Me, Messages (lifecycle flag; docs/lifecycle.md)
    Quiet hours (default 22:00 to 07:00): a reminder that falls in them moves to when they end if its window is still
    open then, and is dropped otherwise. Night wakings the person opted into are not moved.
    Daily cap (default 16): at most that many reminders on any one day; the most important kinds win (NOTIFY_PRI), then the
    earliest. */
-export const NOTIFY_CATS = ["moments", "nights", "handovers", "checkins", "seasonal", "dates"];
-export const NOTIFY_PRI = { nights: 0, moments: 1, handovers: 2, dates: 3, checkins: 4, seasonal: 5 };
+export const NOTIFY_CATS = ["moments", "nights", "handovers", "checkins", "seasonal", "dates", "lifecycle"];
+export const NOTIFY_PRI = { nights: 0, moments: 1, handovers: 2, dates: 3, checkins: 4, seasonal: 5, lifecycle: 6 };
 export const NOTIFY_CAPS = [6, 10, 16, 24];
-export const notifyDefaults = () => ({ cats: { moments: true, nights: false, handovers: true, checkins: true, seasonal: false, dates: true }, quiet: { from: 22, to: 7 }, cap: 16 });
+export const notifyDefaults = () => ({ cats: { moments: true, nights: false, handovers: true, checkins: true, seasonal: false, dates: true, lifecycle: true }, quiet: { from: 22, to: 7 }, cap: 16 });
 
 const ymdOf = (ms) => { const d = new Date(ms); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
 

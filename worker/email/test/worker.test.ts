@@ -39,6 +39,7 @@ class FakeDb {
   calls: { method: string; path: string }[] = [];
   failMark = false;
   checkinsOff: string[] = [];
+  lifecycleOff: string[] = [];
 
   fetch = async (input: string, init: RequestInit = {}): Promise<Response> => {
     const url = new URL(input), method = (init.method || "GET").toUpperCase();
@@ -61,6 +62,7 @@ class FakeDb {
       case "rpc/email_reminder_candidates": return ok(this.candidates);
       case "rpc/purge_old_email_data": this.purged++; return ok(null);
       case "rpc/checkin_emails_off": this.checkinsOff.push(body.p_user); return ok(null);
+      case "rpc/lifecycle_emails_off": this.lifecycleOff.push(body.p_user); return ok(null);
       case "rpc/email_prefs_id": {
         const h = await emailHash(body.p_email);
         let p = this.prefs.find((x) => x.email_hash === h);
@@ -390,9 +392,10 @@ describe("unsubscribe and preferences", () => {
     expect(fake.events[0]).toMatchObject({ event: "unsubscribed", detail: { choice: "checkins", source: "one_click" } });
   });
 
-  it("unsubscribing from everything also turns check-in emails off", async () => {
+  it("unsubscribing from everything also turns check-in and lifecycle emails off", async () => {
     await handle(new Request(`https://email.example.workers.dev/u/${token}?c=all`, { method: "POST", body: "List-Unsubscribe=One-Click" }), ENV, deps);
     expect(fake.checkinsOff).toEqual([ALICE]);
+    expect(fake.lifecycleOff).toEqual([ALICE]);
     expect(fake.prefs[0]).toMatchObject({ reminders: false, marketing: false });
   });
 

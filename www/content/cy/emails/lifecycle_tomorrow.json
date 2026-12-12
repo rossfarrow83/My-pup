@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Puppy day countdown (docs/lifecycle.md; 0031_lifecycle.sql): the day before the expected arrival date, same conditions as lifecycle_week. Draft for review; no veterinary advice.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {puppy} yn dod adref yfory",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich rhestr wirio trosglwyddo yn yr ap.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Yfory yw’r diwrnod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae disgwyl i {puppy} ddod adref yfory. Mae eich rhestr wirio trosglwyddo a’ch nodiadau o’r cwrs yn yr ap os ydych chi eisiau cael un olwg olaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor eich rhestr wirio",
+      "url": "{siteUrl}#pass",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am e-byst cyfri’r dyddiau yn yr ap a dewis cadw’r dyddiad gyda’ch cyfrif. Gallwch newid neu dynnu’r dyddiad yn Fi, o dan Negeseuon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

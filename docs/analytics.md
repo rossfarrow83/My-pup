@@ -185,6 +185,7 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `pilot_joined` | `via` id | An account joins a pilot group: `link` (#pilot=) or `code` (typed in Me). Never the code or the group. | features/pilot/cohort.js |
 | `pilot_left` | none | Someone leaves their pilot group. | features/pilot/cohort.js |
 | `experiment_exposure` | `experiment` id, `variant` id | The first time a point in a running experiment is shown to someone taking part (experiments flag; only people who agreed take part). Once per experiment and install, the control included. | features/experiments/index.js |
+| `lifecycle_message` | `step` id, `action` id | A lifecycle message card (lifecycle flag) is `shown` (once per step and install), `opened` (its button) or `dismissed`. The step's id only (`welcome`, `first_stop`, `test_ready`, `certificate`, `countdown`, `arrived`): never a date, a name or anything typed. | features/lifecycle/index.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
 

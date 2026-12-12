@@ -76,3 +76,5 @@ fresh                                         # offline-first households (0032):
 check supabase/tests/offline_households_check.sql
 fresh                                         # referrals and gifting (0033): no self-referral, rewards after the step, caps, gift and partner codes, admin revoke
 check supabase/tests/referrals_check.sql
+fresh defaults                                # lifecycle messages (0031): opt-in emails, the caps and stop conditions, the claim, unsubscribe, counts only
+check supabase/tests/lifecycle_check.sql

@@ -51,6 +51,10 @@ SUPABASE_ANON_KEY = ""
 # "on" sends the three "carry on" reminders only to people with marketing consent. Off means they go to everyone
 # who signed up and has not turned reminders off. Ask the lawyer (docs/emails.md, "Reminders and PECR").
 REMINDERS_NEED_CONSENT = "off"
+# "on": the daily cron also queues the lifecycle emails that are due (supabase/migrations/0031_lifecycle.sql,
+# lifecycle_queue_due; docs/lifecycle.md). Leave "off" if the owner schedules that function with pg_cron instead, or
+# until the legal review of the lifecycle emails is done. Nothing is sent either way while SENDING is "off".
+LIFECYCLE_EMAILS = "off"
 # Stripe sends its own receipts, so ours stays off unless Stripe receipts are turned off.
 PASS_RECEIPTS = "off"
 # Postmark message streams: transactional, and the broadcast stream for marketing.

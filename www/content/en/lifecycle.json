@@ -1,0 +1,138 @@
+{
+  "type": "lifecycle",
+  "version": 1,
+  "about": "The lifecycle plan (lifecycle flag; docs/lifecycle.md): the message cards on the Road and in Me, the lifecycle emails and the puppy day reminders on the phone. Each step: kind (info, nudge, countdown, handoff), when it starts (from: start, a milestone, or arrival_date), delayDays and showDays for the card, stopWhen (space-separated: it stops once any of these is done), priority (lower first; one card shows at a time), where its button goes, its emails and its phone reminders. rules: at most one nudge card or email a week, none after 3 ignored, and the email caps. The numbers here and the emails' timing must match lifecycle_email_plan() in supabase/migrations/0031_lifecycle.sql (supabase/tests/lifecycle_check.sql compares them). Translations carry only the wording: timings and rules always come from this English file. All wording is a draft for review and gives no veterinary advice.",
+  "rules": {
+    "nudgeGapDays": 7,
+    "stopAfterIgnored": 3,
+    "ignoredAfterDays": 7,
+    "maxEmailsPerWeek": 2,
+    "otherNudges": "stalled_1 stalled_2 stalled_3"
+  },
+  "items": [
+    {
+      "id": "welcome",
+      "kind": "info",
+      "from": "start",
+      "delayDays": 0,
+      "showDays": 7,
+      "stopWhen": "first_stop",
+      "priority": 50,
+      "go": "stop:1",
+      "title": "Welcome to {brand}",
+      "body": "Your Road has 10 stops. Each one is a few short steps, and your progress is saved as you go. Start with stop 1 whenever you are ready.",
+      "action": "Start stop 1",
+      "emails": [
+        { "template": "welcome", "type": "service", "existing": true }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first_stop",
+      "kind": "nudge",
+      "from": "start",
+      "delayDays": 3,
+      "showDays": 30,
+      "stopWhen": "first_stop certificate",
+      "priority": 40,
+      "go": "stop:1",
+      "title": "Pick up where you left off",
+      "body": "Stop 1 is still waiting for you. It is the quickest way to see what the course is like, and you can stop at any point.",
+      "action": "Carry on with stop 1",
+      "emails": [
+        { "template": "lifecycle_first_stop", "type": "service", "kind": "nudge", "from": "signed_up", "delayDays": 3, "windowDays": 30 }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test_ready",
+      "kind": "nudge",
+      "from": "test_ready",
+      "delayDays": 0,
+      "showDays": 30,
+      "stopWhen": "test_passed certificate",
+      "priority": 30,
+      "go": "test",
+      "title": "Your test is ready",
+      "body": "You have done the stops that come before the test. Take its three parts when you feel ready.",
+      "action": "Go to the test",
+      "emails": [
+        { "template": "lifecycle_test_ready", "type": "service", "kind": "nudge", "from": "test_ready", "delayDays": 3, "windowDays": 30 }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "certificate",
+      "kind": "info",
+      "from": "certificate",
+      "delayDays": 0,
+      "showDays": 30,
+      "stopWhen": "arrival_set arrived",
+      "priority": 20,
+      "go": "lifecycle",
+      "title": "You passed",
+      "body": "Well done. When you know the day {puppy} is coming home, add it here and we will count down with you. The date stays on this phone unless you choose otherwise.",
+      "action": "Add the date",
+      "emails": [
+        { "template": "certificate", "type": "service", "existing": true }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "countdown",
+      "kind": "countdown",
+      "from": "arrival_date",
+      "delayDays": -60,
+      "showDays": 61,
+      "stopWhen": "arrived",
+      "priority": 10,
+      "go": "pass",
+      "title": {
+        "one": "{count} day until {puppy} comes home",
+        "other": "{count} days until {puppy} comes home"
+      },
+      "titleTomorrow": "{puppy} comes home tomorrow",
+      "titleToday": "{puppy} comes home today",
+      "body": "A good moment to look over your handover checklist and the things you planned to have ready.",
+      "action": "Open your checklist",
+      "device": { "days": "7 1 0", "hour": 9 },
+      "emails": [
+        { "template": "lifecycle_week", "type": "service", "kind": "countdown", "from": "arrival_date", "delayDays": -7, "windowDays": 2 },
+        { "template": "lifecycle_tomorrow", "type": "service", "kind": "countdown", "from": "arrival_date", "delayDays": -1, "windowDays": 1 }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "arrived",
+      "kind": "handoff",
+      "from": "arrival_date",
+      "delayDays": 1,
+      "showDays": 14,
+      "stopWhen": "companion",
+      "priority": 15,
+      "go": "learn",
+      "goCompanion": "companion-setup",
+      "title": "Is {puppy} home?",
+      "body": "Your lessons are still here whenever you want to look something up again.",
+      "action": "Go to Learn",
+      "bodyCompanion": "The companion keeps the first weeks in one place: a plan for each week, simple logs and the dates you enter.",
+      "actionCompanion": "Open the companion",
+      "emails": [
+        { "template": "lifecycle_arrival", "type": "marketing", "kind": "nudge", "from": "arrival_date", "delayDays": 2, "windowDays": 12 }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

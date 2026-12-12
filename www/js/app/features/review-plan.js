@@ -162,6 +162,7 @@ function catPlace(u) {
     case "reading-clips": case "games": return { area: "cat-behaviour", roles: ["behaviourist"] };
     case "trial-events": { const area = k === "night" ? "cat-behaviour" : CAT_EVENTS[top.id] || "cat-behaviour"; return { area, roles: AREA_ROLES[area] }; }
     case "live-schedule": return { area: "cat-behaviour", roles: top.id === "vet" ? ["vet"] : ["behaviourist"] };
+    case "lifecycle": return { area: "app", roles: ["legal"] }; /* lifecycle messages (lifecycle flag): consent, nudges and the countdown, no veterinary advice (docs/lifecycle.md) */
     case "badges": case "road": case "skills": case "kitten": return { area: "cat-app", roles: ["native"] };
     default: return { area: "other", roles: AREA_ROLES.other };
   }

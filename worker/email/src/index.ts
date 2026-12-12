@@ -3,11 +3,12 @@
    Cron (wrangler.toml):
      "* * * * *"   send what is due in the outbox (public.scheduled_sends), each one checked against preferences,
                    suppression and progress at the moment of sending, then marked sent / skipped / retry / failed
-     "17 9 * * *"  plan the day's "carry on" reminders and re-engagement emails, and purge old outbox rows
+     "17 9 * * *"  plan the day's "carry on" reminders and re-engagement emails, queue the lifecycle emails that are
+                   due (lifecycle_queue_due, 0031) when LIFECYCLE_EMAILS = "on", and purge old outbox rows
    From the preferences page and the app (browser origins in ALLOWED_ORIGINS only):
      GET  /prefs?t=TOKEN                                   -> {reminders, marketing, never}
      POST /prefs      {t, reminders?, marketing?, wording?, never?}
-     POST /unsubscribe {t, c}                              c: reminders | marketing | checkins | all | never
+     POST /unsubscribe {t, c}                              c: reminders | marketing | checkins | lifecycle | all | never
      GET  /me/prefs   (signed in)                          -> {reminders, marketing, never}
      POST /me/prefs   (signed in) {reminders?, marketing?, wording?}
    From mail apps (no browser origin):
@@ -30,7 +31,7 @@ import { emailHash, signPref, verifyPref, type Fetch } from "./crypto";
 import { pickProvider, type EmailProvider, type OutMessage } from "./providers";
 import { decide, type Claimed } from "./policy";
 import { planReminders, type Candidate } from "./plan";
-import { render, isTemplate, CATEGORY } from "./render";
+import { render, isTemplate, CATEGORY, LIFECYCLE_MARKETING } from "./render";
 import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
 import { concernForm, directoryForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
@@ -64,6 +65,8 @@ export interface Env extends StoreEnv {
   POSTMARK_BROADCAST_STREAM?: string;
   SENDING?: string;
   REMINDERS_NEED_CONSENT?: string;
+  /** "on": the daily cron also queues the lifecycle emails that are due (lifecycle_queue_due, 0031). */
+  LIFECYCLE_EMAILS?: string;
   PASS_RECEIPTS?: string;
   /** The moderator's address for moderator alerts (supabase/migrations/0010_moderator_alerts.sql). Empty: no alerts. */
   MODERATOR_EMAIL?: string;
@@ -96,10 +99,10 @@ async function readJson(req: Request, max: number): Promise<Record<string, any> 
 /* ---------- Preferences ---------- */
 
 interface PrefRow { id: string; email_hash: string; reminders: boolean; marketing: boolean; user_id?: string | null }
-export type Choice = "reminders" | "marketing" | "checkins" | "all" | "never";
-export const CHOICES: Choice[] = ["reminders", "marketing", "checkins", "all", "never"];
+export type Choice = "reminders" | "marketing" | "checkins" | "lifecycle" | "all" | "never";
+export const CHOICES: Choice[] = ["reminders", "marketing", "checkins", "lifecycle", "all", "never"];
 /** Which unsubscribe link each category of email carries. Invites go to people who never signed up: "never". */
-export const UNSUB_CHOICE: Record<string, Choice> = { reminders: "reminders", marketing: "marketing", invite: "never", checkins: "checkins" };
+export const UNSUB_CHOICE: Record<string, Choice> = { reminders: "reminders", marketing: "marketing", invite: "never", checkins: "checkins", lifecycle: "lifecycle" };
 const toChoice = (c: unknown): Choice | null => (c === "invites" ? "never" : CHOICES.includes(c as Choice) ? (c as Choice) : null);
 
 async function prefById(d: Db, id: string): Promise<PrefRow | null> {
@@ -125,6 +128,8 @@ async function unsubscribe(d: Db, p: PrefRow, c: Choice, source: string): Promis
   if (Object.keys(patch).length) await rest(d, "PATCH", `email_preferences?id=eq.${p.id}`, patch, "return=minimal");
   /* Check-in emails (0024) are switched off on the person's enrolment, which also cancels what is waiting. */
   if ((c === "checkins" || c === "all" || c === "never") && p.user_id) await rpc(d, "checkin_emails_off", { p_user: p.user_id });
+  /* Lifecycle emails (0031) the same way: their settings row is deleted and what is waiting cancelled. */
+  if ((c === "lifecycle" || c === "all" || c === "never") && p.user_id) await rpc(d, "lifecycle_emails_off", { p_user: p.user_id });
   await event(d, { email_hash: p.email_hash, event: "unsubscribed", detail: { choice: c, source } });
   log({ event: "email_unsubscribed", choice: c, source });
 }
@@ -217,6 +222,15 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     if (!/^https:\/\/[^\s"<>]{4,300}$/.test(String(vars.campaignUrl ?? ""))) throw new Error("bad_campaign_url");
     for (const k of Object.keys(vars)) if (!["campaignUrl", "siteUrl", "name"].includes(k)) delete vars[k];
   }
+  /* The lifecycle emails (0031): only the puppy's name if the database gave one (it does not today, so the layout's
+     "your puppy" is used), and for the countdown how many days. Nothing else from the outbox row, never a date. */
+  if (row.category === "lifecycle") {
+    if (row.template === "lifecycle_week" || row.template === "lifecycle_tomorrow") {
+      if (!/^(7|1)$/.test(String(vars.days ?? ""))) throw new Error("bad_days");
+    }
+    if (vars.puppy != null && !/^[\p{L}\p{M}' .-]{1,40}$/u.test(String(vars.puppy))) delete vars.puppy;
+    for (const k of Object.keys(vars)) if (!["puppy", "days", "siteUrl", "name"].includes(k)) delete vars[k];
+  }
   if (row.template === "moderator_alert") {
     vars.adminUrl = site + "admin/";
     for (const k of ["count", "meetup", "person", "concern", "ai_answer"]) vars[k] = /^\d{1,6}$/.test(String(vars[k] ?? "")) ? String(vars[k]) : "0";
@@ -233,13 +247,15 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
   if (unsub) { headers["List-Unsubscribe"] = `<${unsub}>`; headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"; }
   return {
     to: row.email as string,
-    from: row.category === "marketing" && env.EMAIL_FROM_MARKETING ? env.EMAIL_FROM_MARKETING : env.EMAIL_FROM,
+    from: marketingKind(row) && env.EMAIL_FROM_MARKETING ? env.EMAIL_FROM_MARKETING : env.EMAIL_FROM,
     replyTo: env.REPLY_TO || undefined,
     subject: out.subject, html: out.html, text: out.text, headers,
     tags: { template: row.template, category: row.category },
-    idempotencyKey: row.id, category: row.category
+    idempotencyKey: row.id, category: marketingKind(row) ? "marketing" : row.category
   };
 }
+/** Marketing in kind: the marketing category, and the lifecycle emails the plan marks as marketing (sender and stream). */
+const marketingKind = (row: Claimed) => row.category === "marketing" || (row.category === "lifecycle" && LIFECYCLE_MARKETING.includes(row.template));
 
 export async function sendDue(env: Env, deps: Deps): Promise<SendReport> {
   const r: SendReport = { claimed: 0, sent: 0, skipped: 0, retry: 0, failed: 0 };
@@ -282,9 +298,13 @@ export async function planDaily(env: Env, deps: Deps): Promise<{ planned: number
   const cands = ((await rpc(d, "email_reminder_candidates")) || []) as Candidate[];
   const planned = planReminders(cands, deps.now(), { remindersNeedConsent: env.REMINDERS_NEED_CONSENT === "on" });
   if (planned.length) await rest(d, "POST", "scheduled_sends?on_conflict=dedupe_key", planned, "resolution=ignore-duplicates,return=minimal");
+  /* Lifecycle emails (0031_lifecycle.sql): the database works out who is due and applies the caps. Off unless
+     LIFECYCLE_EMAILS = "on" (the owner may schedule lifecycle_queue_due with pg_cron instead). */
+  let lifecycle = 0;
+  if (env.LIFECYCLE_EMAILS === "on") lifecycle = Number(await rpc(d, "lifecycle_queue_due")) || 0;
   await rpc(d, "purge_old_email_data");
-  log({ event: "email_planned", candidates: cands.length, planned: planned.length });
-  return { planned: planned.length };
+  log({ event: "email_planned", candidates: cands.length, planned: planned.length, lifecycle });
+  return { planned: planned.length + lifecycle };
 }
 
 export async function scheduled(cron: string, env: Env, deps: Deps): Promise<unknown> {

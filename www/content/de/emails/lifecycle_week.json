@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Puppy day countdown (docs/lifecycle.md; 0031_lifecycle.sql): about a week before the expected arrival date, only when the person kept that date with their account and turned lifecycle emails on. Service type. {puppy} is always the fallback (\"your puppy\"): no name is sent from the outbox. Draft for review; no veterinary advice.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Noch eine Woche, bis {puppy} einzieht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein guter Moment, um deine Übergabe-Checkliste anzusehen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Noch eine Woche",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} soll in einer Woche einziehen. Ein guter Moment, um deine Übergabe-Checkliste und die Dinge, die du bereit haben wolltest, noch einmal anzusehen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Das ist eine Erinnerung an deine eigenen Pläne, keine tierärztliche Beratung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Checkliste öffnen",
+      "url": "{siteUrl}#pass",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast Countdown-E-Mails in der App angefordert und das Datum bei deinem Konto gespeichert. Ändern oder entfernen kannst du es unter Ich, bei Nachrichten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -225,7 +225,8 @@ insert into coverage values
   ('meetup_checkins.user_id', 'meetup_activity'), ('meetup_notices.user_id', 'meetup_activity'),
   ('referral_links.user_id', 'referrals'), ('referral_devices.user_id', 'referrals'), ('referrals.referrer', 'referrals'),
   ('referrals.referred', 'referrals'), ('referral_rewards.referrer', 'referrals'), ('referral_attempts.user_id', 'referrals'),
-  ('gifts.buyer', 'referrals'), ('gifts.redeemed_by', 'referrals'), ('partner_code_uses.user_id', 'referrals');
+  ('gifts.buyer', 'referrals'), ('gifts.redeemed_by', 'referrals'), ('partner_code_uses.user_id', 'referrals'),
+  ('lifecycle_settings.user_id', 'lifecycle');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)

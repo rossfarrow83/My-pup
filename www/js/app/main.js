@@ -219,6 +219,10 @@ later(on("experiments"), "experiments", () => import("./features/experiments/ind
 later(on("nativePush"), "notifyPolicy", () => import("./features/notify/policy.js"));
 later(on("nativePush"), "notify", () => import("./features/notify/index.js"));
 later(on("nativePush"), "notifyPush", () => import("./features/notify/push.js"));
+/* lifecycle messages: welcome, nudges and a countdown to puppy day, cards and opt-in emails (lifecycle flag;
+   docs/lifecycle.md). After notify, so the countdown's phone reminders can go through it when nativePush is on. */
+later(on("lifecycle"), "lifecyclePlan", () => import("./features/lifecycle/plan.js"));
+later(on("lifecycle"), "lifecycle", () => import("./features/lifecycle/index.js"));
 
 /* offline-first households: the offline queue replayed with the phone's clock, merge rules, the offline banner (offlineHouseholds flag, with liveHouseholds; docs/offline-households.md) */
 later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHouseholds") === true, "offlineHouseholds", () => import("./features/offline/index.js"));

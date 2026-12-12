@@ -54,6 +54,13 @@ the referral thank-you, the badge "Cymydog da", and "Ddim yn derfynol" for the p
 throughout. The gift consent sentence (`referrals.gift_consent`) is legal wording (LEGAL P81). Draft: it needs a
 native speaker like the rest.
 
+**Lifecycle messages** (`lifecycle.json`, `strings-lifecycle.json`, the five `emails/lifecycle_*.json` and the two
+lifecycle lines of `emails/layout.json`; behind the `lifecycle` flag; `docs/lifecycle.md`) are drafted in Welsh:
+"Negeseuon gan {brand}" for the Messages screen, "Y Ffordd" for the Road, "dod adref" for the puppy coming home,
+"eich ci bach" when the companion has no name. *Chi* forms throughout, ’ for apostrophes. The plural countdown titles
+(`lifecycle.device.title` and the countdown card) have all six forms. They must not read as veterinary advice. Draft:
+every item needs the native reviewer.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

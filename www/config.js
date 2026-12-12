@@ -107,6 +107,7 @@ window.TR_CONFIG = {
     experiments: false,
     nativePush: false,
     offlineHouseholds: false,
-    referrals: false
+    referrals: false,
+    lifecycle: false
   }
 };

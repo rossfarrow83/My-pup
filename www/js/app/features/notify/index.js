@@ -33,8 +33,8 @@ addStrings("notify");
 export const NOTIFY_KEY = "trialrun.notify.v1";
 export const NT_NOT_NOW_MS = 7 * 864e5;
 export const NT_MAX_PENDING = 60;
-/* Notification ids each source owns (the live trial 41000-41999, the companion 43000-43099, check-ins 44000-44009). */
-export const NT_RANGES = { live: [41000, 1000], dates: [43000, 100], checkins: [44000, 10] };
+/* Notification ids each source owns (the live trial 41000-41999, the companion 43000-43099, check-ins 44000-44009, meet-ups 45000-45049, the lifecycle countdown 46000-46009). */
+export const NT_RANGES = { live: [41000, 1000], dates: [43000, 100], checkins: [44000, 10], lifecycle: [46000, 10], meetups: [45000, 50] };
 const CHECKIN_ID = 44000, CHECKIN_HOUR = 10;
 
 /* ---------- What is kept on this phone ---------- */
@@ -219,6 +219,7 @@ const catShown = (c) => {
   if (c === "checkins") return flag("checkins");
   if (c === "seasonal") return flag("seasons");
   if (c === "dates") return flag("companion");
+  if (c === "lifecycle") return flag("lifecycle");
   if (c === "handovers") return flag("liveHouseholds") || shared();   // the server's reminders need live households
   return true;
 };

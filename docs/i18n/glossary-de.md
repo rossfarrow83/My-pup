@@ -239,6 +239,12 @@ These were English at first and are now German, all `draft` for the native speak
   for "Not now", and the categories „Trainingsmomente“, „Nächtliches Aufwachen“, „Übergaben im Haushalt“,
   „Check-ins“ (as in `strings-checkins.json`), „Tipps zur Jahreszeit“, „Pflegetermine“. Me is „Ich“, as in the tab.
   du throughout, like the rest. [confirm „Mitteilungen“ vs „Benachrichtigungen“ with the native speaker] Draft.
+- **Lifecycle messages** (`lifecycle.json`, `strings-lifecycle.json`, behind the `lifecycle` flag; `docs/lifecycle.md`):
+  „Nachrichten von {brand}“ for the Messages screen, „Station“ for a stop (as on the Road), „einziehen“ / „Einzugstag“
+  for the day the puppy comes home, „dein Welpe“ when the companion has no name. The five lifecycle emails
+  (`emails/lifecycle_*.json`) and the two lifecycle lines of `emails/layout.json` are drafted in German too, like
+  `backer_code` and `campaign_live`; the other emails stay English. du throughout. They must not read as veterinary
+  advice. Draft: every item needs the native reviewer.
 
 - **Referrals and gifting** (`strings-referrals.json`, behind the `referrals` flag; `docs/referrals.md`): „Pass
   verschenken“ for "Gift a pass", „Freund einladen“ for "Invite a friend", „Code einlösen“ for "Redeem a code", the

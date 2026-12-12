@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Lifecycle nudge (docs/lifecycle.md; 0031_lifecycle.sql): 3 to 32 days after signing up when stop 1 is not finished. Only for signed-in people who turned lifecycle emails on in the app (recorded consent wording). Service type. At most one nudge a week (the \"carry on\" reminders count too), none after three ignored. Draft for review.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae arhosfan 1 yn aros amdanoch chi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae’n cymryd ychydig funudau, ac mae eich cynnydd yn cael ei gadw wrth fynd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ewch ymlaen o’r fan lle gwnaethoch chi stopio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Fe wnaethoch chi gofrestru gyda {brand} ychydig ddyddiau yn ôl. Arhosfan 1 yw’r ffordd gyflymaf o weld sut mae’r cwrs, a gallwch stopio unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau gydag arhosfan 1",
+      "url": "{siteUrl}#road",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am yr e-byst hyn yn yr ap. Byddwch chi’n cael un hwb yr wythnos ar y mwyaf, a dim ar ôl tri nad ydych chi’n gweithredu arnyn nhw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import { createPilot } from "./pilot.js";
 import { createOps } from "./ops.js";
 import { createDirectory } from "./directory.js";
 import { createExperiments } from "./experiments.js";
+import { createLifecycle } from "./lifecycle.js";
 import { createKickops } from "./kickops.js";
 import { createMeetups } from "./meetups.js";
 import { createReferrals } from "./referrals.js";
@@ -73,6 +74,10 @@ addTabs(DIR.tabs); window.TRAdmin.DIR = DIR;
 const EXP = createExperiments({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty) });
 ((view, load) => { INS.view = () => view() + (flagOn("experiments") ? EXP.view() : ""); INS.load = () => { if (flagOn("experiments")) EXP.load(); return load(); }; })(INS.view, INS.load);
 window.TRAdmin.EXP = EXP;
+/* Lifecycle messages, a read-only section under Insights (admins only, flags.lifecycle): js/admin/lifecycle.js. */
+const LCA = createLifecycle({ api: API, render: () => render() });
+((view, load) => { INS.view = () => view() + (flagOn("lifecycle") ? LCA.view() : ""); INS.load = () => { if (flagOn("lifecycle")) LCA.load(); return load(); }; })(INS.view, INS.load);
+window.TRAdmin.LCA = LCA;
 /* Kickstarter operations (js/admin/kickops.js, flags.backers): the Campaign tab. */
 const KO = createKickops({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(KO.tabs); window.TRAdmin.KO = KO;

@@ -91,7 +91,9 @@ export const ANALYTICS_EVENTS = {
   pilot_joined: { via: D },
   pilot_left: {},
   /* Experiments (experiments flag; docs/experiments.md): the first time a point in a running experiment is shown */
-  experiment_exposure: { experiment: D, variant: D }
+  experiment_exposure: { experiment: D, variant: D },
+  /* Lifecycle messages (lifecycle flag; docs/lifecycle.md): a message card shown, opened or dismissed. The step only. */
+  lifecycle_message: { step: D, action: D }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

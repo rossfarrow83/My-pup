@@ -86,8 +86,15 @@ Turning `SENDING` back to `"off"` stops all sending at once; anything waiting ex
 | `POST /forms/directory` | provider-apply.html (`directoryApplyUrl` + Turnstile, `directory` flag) | Checks the Turnstile token (action "directory"), then calls `directory_apply()` (0026); never approves anything |
 | `GET /health` | anyone | `{ok, sending, provider}` |
 
-`c` is `reminders`, `marketing`, `all` or `never` (never: the address goes on the suppression list as
+`c` is `reminders`, `marketing`, `lifecycle`, `all` or `never` (`lifecycle`, `all` and `never` also turn the lifecycle
+emails off through `lifecycle_emails_off`; never: the address goes on the suppression list as
 "do not contact"; invite emails use this, since the person has no account).
+
+**Lifecycle emails** (category `lifecycle`, 0031, `docs/lifecycle.md`). Off unless `LIFECYCLE_EMAILS = "on"`: then
+the daily cron also calls `lifecycle_queue_due()` (or the owner schedules it with pg_cron instead). Only people who
+opted in to them in the app get them; `lifecycle_arrival` also needs marketing consent and uses the marketing sender
+and stream. The server checks the caps again at claim time and passes `vars.skip` with the reason when an email is
+no longer due. `SENDING` still decides whether anything goes out.
 
 ### Store readiness (none of these sends an email)
 

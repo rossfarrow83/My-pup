@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Lifecycle nudge (docs/lifecycle.md; 0031_lifecycle.sql): 3 to 32 days after the app reported the test ready, while it is not passed. Only with lifecycle emails on. Service type. Same caps as every nudge. Draft for review.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae eich prawf yn barod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Gwnewch ei dair rhan pan fyddwch chi’n teimlo’n barod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae eich prawf yn barod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Rydych chi wedi gwneud yr arosfannau sy’n dod cyn y prawf. Gwnewch ef pryd bynnag rydych chi’n teimlo’n barod: does dim brys, ac mae eich cynnydd wedi’i gadw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Mynd i’r prawf",
+      "url": "{siteUrl}#test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am yr e-byst hyn yn yr ap. Byddwch chi’n cael un hwb yr wythnos ar y mwyaf, a dim ar ôl tri nad ydych chi’n gweithredu arnyn nhw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

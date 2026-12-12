@@ -63,6 +63,7 @@ export const REMOTE_POLICY = {
   nativePush:     { off: true,  on: false },                      // notifications and remote push: a release decides (docs/notifications.md)
   offlineHouseholds: { off: true, on: false },                    // offline queue and merge rules for shared trials: needs 0032 first, so a release decides (docs/offline-households.md)
   referrals:      { off: true,  on: false },                      // referrals and gifting: a release decides (docs/referrals.md)
+  lifecycle:      { off: true,  on: false },                      // messages and opt-in emails: a release decides, after the legal review (docs/lifecycle.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

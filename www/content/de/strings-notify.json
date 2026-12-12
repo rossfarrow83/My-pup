@@ -39,6 +39,8 @@
   "notify.cat_hint.seasonal": "Tipps für bestimmte Zeiten im Jahr, etwa Feuerwerk oder Hitze. Aus, bis du sie einschaltest.",
   "notify.cat.dates": "Pflegetermine",
   "notify.cat_hint.dates": "Die Impfungen, Wurmkuren, Termine in der Tierarztpraxis und anderen Termine, die du eingetragen hast.",
+  "notify.cat.lifecycle": "Countdown bis zum Einzugstag",
+  "notify.cat_hint.lifecycle": "Eine Woche vorher, am Tag davor und am Einzugstag deines Welpen, wenn du es unter Ich, bei Nachrichten, eingeschaltet hast.",
   "notify.me.quiet_title": "Ruhezeiten",
   "notify.me.quiet_text": "In dieser Zeit keine Erinnerungen, außer zum nächtlichen Aufwachen, wenn du das gewählt hast. Eine Erinnerung, die in diese Zeit fällt, kommt an ihrem Ende, wenn dann noch Zeit ist, sonst gar nicht.",
   "notify.me.from": "Von",

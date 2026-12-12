@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "After puppy day (docs/lifecycle.md; 0031_lifecycle.sql): 2 to 13 days after the expected arrival date, until the companion is started. Marketing type: needs lifecycle emails on AND recorded marketing consent; its own footer says so. Draft for review; no veterinary advice.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ist {puppy} schon da?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Deine Lektionen und dein Nachweis sind weiter in der App.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ist {puppy} schon da?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Der Tag, den du für den Einzug von {puppy} angegeben hast, ist ein paar Tage her. Hat sich das Datum verschoben, kannst du es unter Ich, bei Nachrichten, ändern.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Deine Lektionen und dein Nachweis sind weiter in der App, wann immer du etwas noch einmal nachlesen möchtest.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "App öffnen",
+      "url": "{siteUrl}#learn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du in der App diese Nachrichten per E-Mail angefordert und Neuigkeiten und Tipps von {brand} zugestimmt hast. Du kannst dich jederzeit abmelden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

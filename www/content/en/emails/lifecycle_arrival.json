@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "After puppy day (docs/lifecycle.md; 0031_lifecycle.sql): 2 to 13 days after the expected arrival date, until the companion is started. Marketing type: needs lifecycle emails on AND recorded marketing consent; its own footer says so. Draft for review; no veterinary advice.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Is {puppy} home?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Your lessons and your record are still in the app.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Is {puppy} home?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "The day you gave for {puppy} coming home was a few days ago. If the date moved, you can change it in Me, under Messages.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Your lessons and your record are still in the app whenever you want to look something up again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Open the app",
+      "url": "{siteUrl}#learn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you asked for lifecycle emails in the app and agreed to news and tips from {brand}. You can unsubscribe at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

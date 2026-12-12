@@ -1,0 +1,73 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "After puppy day (docs/lifecycle.md; 0031_lifecycle.sql): 2 to 13 days after the expected arrival date, until the companion is started. Marketing type: needs lifecycle emails on AND recorded marketing consent; its own footer says so. Draft for review; no veterinary advice.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ydy {puppy} adref?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich gwersi a’ch cofnod yn yr ap o hyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ydy {puppy} adref?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Roedd y diwrnod a roesoch chi ar gyfer {puppy} yn dod adref ychydig ddyddiau yn ôl. Os symudodd y dyddiad, gallwch ei newid yn Fi, o dan Negeseuon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae eich gwersi a’ch cofnod yn yr ap o hyd pryd bynnag rydych chi eisiau edrych ar rywbeth eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor yr ap",
+      "url": "{siteUrl}#learn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn am yr e-byst hyn yn yr ap ac wedi cytuno i gael newyddion ac awgrymiadau gan {brand}. Gallwch ddad-danysgrifio unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

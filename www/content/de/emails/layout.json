@@ -1,0 +1,23 @@
+{
+  "type": "email-layout",
+  "version": 1,
+  "about": "German draft of the shared email wording: only the lifecycle emails' footer so far. Everything else falls back to English item by item (worker/email/src/render.ts). Needs native review.",
+  "items": [
+    {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du in der {brand}-App E-Mails zu deinem Fortschritt und deinem Einzugstag angefordert hast. Du kannst sie jederzeit über den Link unten ausschalten oder unter Ich, bei Nachrichten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Diese E-Mails beenden",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

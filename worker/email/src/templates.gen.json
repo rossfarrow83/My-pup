@@ -420,6 +420,11 @@
       "text": "Rydych chi’n cael hwn am eich bod wedi cytuno i wiriadau ar ôl i’ch ci bach neu’ch cath fach ddod adref, ac wedi gofyn am e-bost pan fydd un yn barod."
      },
      {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn yn ap {brand} am e-byst am eich cynnydd a diwrnod eich ci bach. Gallwch eu diffodd unrhyw bryd gyda’r ddolen isod, neu yn Fi, o dan Negeseuon."
+     },
+     {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Diffodd nodiadau atgoffa"
@@ -440,6 +445,11 @@
       "text": "Atal e-byst y gwiriadau"
      },
      {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Atal yr e-byst hyn"
+     },
+     {
       "id": "preferences",
       "kind": "text",
       "text": "Dewisiadau e-bost"
@@ -453,6 +463,221 @@
       "id": "privacy",
       "kind": "text",
       "text": "Hysbysiad preifatrwydd"
+     }
+    ]
+   },
+   "lifecycle_arrival": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ydy {puppy} adref?"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich gwersi a’ch cofnod yn yr ap o hyd."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ydy {puppy} adref?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Roedd y diwrnod a roesoch chi ar gyfer {puppy} yn dod adref ychydig ddyddiau yn ôl. Os symudodd y dyddiad, gallwch ei newid yn Fi, o dan Negeseuon."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Mae eich gwersi a’ch cofnod yn yr ap o hyd pryd bynnag rydych chi eisiau edrych ar rywbeth eto."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor yr ap",
+      "url": "{siteUrl}#learn"
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych chi’n cael hwn am eich bod wedi gofyn am yr e-byst hyn yn yr ap ac wedi cytuno i gael newyddion ac awgrymiadau gan {brand}. Gallwch ddad-danysgrifio unrhyw bryd."
+     }
+    ]
+   },
+   "lifecycle_first_stop": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae arhosfan 1 yn aros amdanoch chi"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae’n cymryd ychydig funudau, ac mae eich cynnydd yn cael ei gadw wrth fynd."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ewch ymlaen o’r fan lle gwnaethoch chi stopio"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Fe wnaethoch chi gofrestru gyda {brand} ychydig ddyddiau yn ôl. Arhosfan 1 yw’r ffordd gyflymaf o weld sut mae’r cwrs, a gallwch stopio unrhyw bryd."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Parhau gydag arhosfan 1",
+      "url": "{siteUrl}#road"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am yr e-byst hyn yn yr ap. Byddwch chi’n cael un hwb yr wythnos ar y mwyaf, a dim ar ôl tri nad ydych chi’n gweithredu arnyn nhw."
+     }
+    ]
+   },
+   "lifecycle_test_ready": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae eich prawf yn barod"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Gwnewch ei dair rhan pan fyddwch chi’n teimlo’n barod."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mae eich prawf yn barod"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Rydych chi wedi gwneud yr arosfannau sy’n dod cyn y prawf. Gwnewch ef pryd bynnag rydych chi’n teimlo’n barod: does dim brys, ac mae eich cynnydd wedi’i gadw."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Mynd i’r prawf",
+      "url": "{siteUrl}#test"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am yr e-byst hyn yn yr ap. Byddwch chi’n cael un hwb yr wythnos ar y mwyaf, a dim ar ôl tri nad ydych chi’n gweithredu arnyn nhw."
+     }
+    ]
+   },
+   "lifecycle_tomorrow": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Mae {puppy} yn dod adref yfory"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mae eich rhestr wirio trosglwyddo yn yr ap."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Yfory yw’r diwrnod"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae disgwyl i {puppy} ddod adref yfory. Mae eich rhestr wirio trosglwyddo a’ch nodiadau o’r cwrs yn yr ap os ydych chi eisiau cael un olwg olaf."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor eich rhestr wirio",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am e-byst cyfri’r dyddiau yn yr ap a dewis cadw’r dyddiad gyda’ch cyfrif. Gallwch newid neu dynnu’r dyddiad yn Fi, o dan Negeseuon."
+     }
+    ]
+   },
+   "lifecycle_week": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Wythnos nes daw {puppy} adref"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Amser da i edrych dros eich rhestr wirio trosglwyddo."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wythnos i fynd"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae disgwyl i {puppy} ddod adref ymhen wythnos. Mae’n amser da i edrych dros eich rhestr wirio trosglwyddo a’r pethau roeddech chi’n bwriadu eu cael yn barod."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Nodyn atgoffa am eich cynlluniau eich hun yw hwn, nid cyngor milfeddygol."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Agor eich rhestr wirio",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Fe wnaethoch chi ofyn am e-byst cyfri’r dyddiau yn yr ap a dewis cadw’r dyddiad gyda’ch cyfrif. Gallwch newid neu dynnu’r dyddiad yn Fi, o dan Negeseuon."
      }
     ]
    },
@@ -922,6 +1147,236 @@
       "text": "Du bekommst diese E-Mail, weil du uns gebeten hast, dir den Start der Kickstarter-Kampagne von {brand} mitzuteilen. Du kannst dich jederzeit abmelden."
      }
     ]
+   },
+   "layout": {
+    "category": null,
+    "items": [
+     {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "Du bekommst diese E-Mail, weil du in der {brand}-App E-Mails zu deinem Fortschritt und deinem Einzugstag angefordert hast. Du kannst sie jederzeit über den Link unten ausschalten oder unter Ich, bei Nachrichten."
+     },
+     {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Diese E-Mails beenden"
+     }
+    ]
+   },
+   "lifecycle_arrival": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Ist {puppy} schon da?"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Deine Lektionen und dein Nachweis sind weiter in der App."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Ist {puppy} schon da?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Der Tag, den du für den Einzug von {puppy} angegeben hast, ist ein paar Tage her. Hat sich das Datum verschoben, kannst du es unter Ich, bei Nachrichten, ändern."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Deine Lektionen und dein Nachweis sind weiter in der App, wann immer du etwas noch einmal nachlesen möchtest."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "App öffnen",
+      "url": "{siteUrl}#learn"
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil du in der App diese Nachrichten per E-Mail angefordert und Neuigkeiten und Tipps von {brand} zugestimmt hast. Du kannst dich jederzeit abmelden."
+     }
+    ]
+   },
+   "lifecycle_first_stop": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Station 1 wartet auf dich"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Sie dauert ein paar Minuten, und dein Fortschritt wird laufend gespeichert."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Mach da weiter, wo du aufgehört hast"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast dich vor ein paar Tagen bei {brand} angemeldet. Mit Station 1 siehst du am schnellsten, wie der Kurs ist, und du kannst jederzeit aufhören."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Mit Station 1 weitermachen",
+      "url": "{siteUrl}#road"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast diese E-Mails in der App angefordert. Du bekommst höchstens einen Anstoß pro Woche und keinen mehr, wenn du auf drei nicht reagiert hast."
+     }
+    ]
+   },
+   "lifecycle_test_ready": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Dein Test ist bereit"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Mach seine drei Teile, wenn du dich bereit fühlst."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Dein Test ist bereit"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "Du hast die Stationen vor dem Test geschafft. Mach ihn, wann immer du dich bereit fühlst: Es eilt nicht, und dein Fortschritt ist gespeichert."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Zum Test",
+      "url": "{siteUrl}#test"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast diese E-Mails in der App angefordert. Du bekommst höchstens einen Anstoß pro Woche und keinen mehr, wenn du auf drei nicht reagiert hast."
+     }
+    ]
+   },
+   "lifecycle_tomorrow": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Morgen zieht {puppy} ein"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Deine Übergabe-Checkliste ist in der App."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Morgen ist es so weit"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} soll morgen einziehen. Deine Übergabe-Checkliste und deine Notizen aus dem Kurs sind in der App, falls du noch einmal hineinschauen möchtest."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Checkliste öffnen",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast Countdown-E-Mails in der App angefordert und das Datum bei deinem Konto gespeichert. Ändern oder entfernen kannst du es unter Ich, bei Nachrichten."
+     }
+    ]
+   },
+   "lifecycle_week": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Noch eine Woche, bis {puppy} einzieht"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Ein guter Moment, um deine Übergabe-Checkliste anzusehen."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Noch eine Woche"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} soll in einer Woche einziehen. Ein guter Moment, um deine Übergabe-Checkliste und die Dinge, die du bereit haben wolltest, noch einmal anzusehen."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Das ist eine Erinnerung an deine eigenen Pläne, keine tierärztliche Beratung."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Checkliste öffnen",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "Du hast Countdown-E-Mails in der App angefordert und das Datum bei deinem Konto gespeichert. Ändern oder entfernen kannst du es unter Ich, bei Nachrichten."
+     }
+    ]
    }
   },
   "en": {
@@ -1311,6 +1766,11 @@
       "text": "You are getting this because you agreed to check-ins after your puppy or kitten came home, and asked for an email when one is ready."
      },
      {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "You are getting this because you asked in the {brand} app for emails about your progress and your puppy day. Turn them off at any time with the link below, or in Me, under Messages."
+     },
+     {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders"
@@ -1331,6 +1791,11 @@
       "text": "Stop check-in emails"
      },
      {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Stop these emails"
+     },
+     {
       "id": "preferences",
       "kind": "text",
       "text": "Email preferences"
@@ -1344,6 +1809,221 @@
       "id": "privacy",
       "kind": "text",
       "text": "Privacy notice"
+     }
+    ]
+   },
+   "lifecycle_arrival": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Is {puppy} home?"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Your lessons and your record are still in the app."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Is {puppy} home?"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "The day you gave for {puppy} coming home was a few days ago. If the date moved, you can change it in Me, under Messages."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "Your lessons and your record are still in the app whenever you want to look something up again."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Open the app",
+      "url": "{siteUrl}#learn"
+     },
+     {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because you asked for lifecycle emails in the app and agreed to news and tips from {brand}. You can unsubscribe at any time."
+     }
+    ]
+   },
+   "lifecycle_first_stop": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Stop 1 is waiting for you"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "It takes a few minutes, and your progress is saved as you go."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Pick up where you left off"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "You signed up to {brand} a few days ago. Stop 1 is the quickest way to see what the course is like, and you can stop at any point."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Carry on with stop 1",
+      "url": "{siteUrl}#road"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "You asked for these emails in the app. You get at most one nudge a week, and none after three you do not act on."
+     }
+    ]
+   },
+   "lifecycle_test_ready": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Your test is ready"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Take its three parts when you feel ready."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Your test is ready"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "You have done the stops that come before the test. Take it whenever you feel ready: there is no rush, and your progress is saved."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Go to the test",
+      "url": "{siteUrl}#test"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "You asked for these emails in the app. You get at most one nudge a week, and none after three you do not act on."
+     }
+    ]
+   },
+   "lifecycle_tomorrow": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "{puppy} comes home tomorrow"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Your handover checklist is in the app."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Tomorrow is the day"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} is due home tomorrow. Your handover checklist and your notes from the course are in the app if you want one last look."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Open your checklist",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "You asked for countdown emails in the app and chose to keep the date with your account. Change or remove the date in Me, under Messages."
+     }
+    ]
+   },
+   "lifecycle_week": {
+    "category": "lifecycle",
+    "items": [
+     {
+      "id": "subject",
+      "kind": "subject",
+      "text": "A week until {puppy} comes home"
+     },
+     {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "A good moment to look over your handover checklist."
+     },
+     {
+      "id": "heading",
+      "kind": "heading",
+      "text": "One week to go"
+     },
+     {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},"
+     },
+     {
+      "id": "p1",
+      "kind": "text",
+      "text": "{puppy} is due home in a week. It is a good moment to look over your handover checklist and the things you planned to have ready."
+     },
+     {
+      "id": "p2",
+      "kind": "text",
+      "text": "This is a reminder about your own plans, not veterinary advice."
+     },
+     {
+      "id": "button",
+      "kind": "button",
+      "text": "Open your checklist",
+      "url": "{siteUrl}#pass"
+     },
+     {
+      "id": "note",
+      "kind": "small",
+      "text": "You asked for countdown emails in the app and chose to keep the date with your account. Change or remove the date in Me, under Messages."
      }
     ]
    },

@@ -1,0 +1,65 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "Lifecycle nudge (docs/lifecycle.md; 0031_lifecycle.sql): 3 to 32 days after signing up when stop 1 is not finished. Only for signed-in people who turned lifecycle emails on in the app (recorded consent wording). Service type. At most one nudge a week (the \"carry on\" reminders count too), none after three ignored. Draft for review.",
+  "category": "lifecycle",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Stop 1 is waiting for you",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "It takes a few minutes, and your progress is saved as you go.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Pick up where you left off",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "You signed up to {brand} a few days ago. Stop 1 is the quickest way to see what the course is like, and you can stop at any point.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "button",
+      "kind": "button",
+      "text": "Carry on with stop 1",
+      "url": "{siteUrl}#road",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "note",
+      "kind": "small",
+      "text": "You asked for these emails in the app. You get at most one nudge a week, and none after three you do not act on.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -92,6 +92,14 @@
       "reviewedAt": ""
     },
     {
+      "id": "footer_lifecycle",
+      "kind": "text",
+      "text": "You are getting this because you asked in the {brand} app for emails about your progress and your puppy day. Turn them off at any time with the link below, or in Me, under Messages.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "unsubscribe_reminders",
       "kind": "text",
       "text": "Turn off reminders",
@@ -119,6 +127,14 @@
       "id": "unsubscribe_checkins",
       "kind": "text",
       "text": "Stop check-in emails",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "unsubscribe_lifecycle",
+      "kind": "text",
+      "text": "Stop these emails",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
