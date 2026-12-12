@@ -244,6 +244,29 @@ reminders from their household (APNs, FCM).
 - **Privacy notice:** `www/privacy.html` (shared live trials and reminders) now says which kinds of reminder the person
   chooses, that signing out removes the phone's token, and lists `trialrun.notify.v1` (LEGAL P62).
 
+## 10. Gifts, invites and partner codes (web only where it matters)
+
+Built and **off** (`referrals`; full description in `docs/referrals.md`). What the iOS and Android apps do with it on:
+
+- **Buying a gift is website only, and hidden in the apps.** A pass bought for someone else is a digital good used in
+  the app, so in the apps Apple and Google would expect it to go through their own in-app purchase (App Store Review
+  Guideline 3.1.1, which also covers gifting digital content; Google Play's payments policy). We do not sell gifts in
+  the apps at all: Me shows no "Gift a pass" or "Your gifts", the gift screens say it is website only, and the app
+  never links to the website to buy (3.1.1 and 3.1.3 forbid steering to other ways to pay). `storeBuild()` decides.
+- **Redeeming a code follows the backer-code approach.** Gift and partner codes are typed in on the website's redeem
+  screen only; in the apps the redeem screen shows no code box, just a sentence that codes are used on the Trial Run
+  website. A pass given by a code is honoured in the apps like any pass on the account (as for backer codes in
+  `docs/backers.md`, and RevenueCat purchases in reverse). This needs the same check as backer codes: Guideline 3.1.3
+  allows content bought elsewhere to be used in the app when the app does not point people to buy it.
+- **Invite a friend** shows in the apps only while the reward rule says so (`store_ok`, on by default because the
+  default reward is a badge, with no money or paid content involved). If the owner chooses a lesson pack or a discount
+  as the reward, check Guideline 3.1.1 (unlocking content with a referral or code) and 3.2.2 (incentives) first, and
+  untick "Show Invite a friend in the iOS and Android apps" in the admin tab if in doubt.
+- **To check before turning `referrals` on in a store build** (LEGAL P84): read the current Guideline 3.1.1, 3.1.3 and
+  Google Play's payments policy again; they change, and this note is our reading of them, not advice. The review notes
+  can say: "Codes from gifts and partner organisations are redeemed on our website; the app does not sell or link to
+  them."
+
 ## Owner checklist
 
 - [ ] Apple Developer Program and Google Play developer accounts; the real app ID in `brand.json` (`npm run brand`).
@@ -262,3 +285,5 @@ reminders from their household (APNs, FCM).
 - [ ] Notifications (`docs/notifications.md`): migration 0027; Push Notifications on the App ID and a new profile; APNs
       key and Worker settings; Firebase project, `GOOGLE_SERVICES_JSON_BASE64`, `FCM_SERVICE_ACCOUNT`; privacy label
       and data safety answers in the business repo; then `nativePush` on for the store builds once tested on devices.
+- [ ] Referrals and gifting (`docs/referrals.md`): before `referrals` is on in a store build, check item 10 against the
+      current store rules (LEGAL P84).

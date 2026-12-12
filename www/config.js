@@ -106,6 +106,7 @@ window.TR_CONFIG = {
     kitSim: false,
     experiments: false,
     nativePush: false,
-    offlineHouseholds: false
+    offlineHouseholds: false,
+    referrals: false
   }
 };

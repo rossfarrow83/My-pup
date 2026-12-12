@@ -87,5 +87,18 @@
   "backers.error.offline": "Du scheinst offline zu sein.",
   "backers.error.network": "Wir konnten den Server nicht erreichen. Prüfe deine Verbindung und versuche es noch einmal.",
   "backers.error.disabled": "Unterstützer-Codes funktionieren, sobald es Konten gibt.",
-  "backers.error.unknown": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal."
+  "backers.error.unknown": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal.",
+  "backers.redeem_any_heading": "Code einlösen",
+  "backers.redeem_any_lede": "Ein Geschenkcode, ein Code von einem Partner wie einem Tierschutzverein oder einer Tierarztpraxis oder ein Kickstarter-Unterstützercode. Jeder Code funktioniert einmal, auf einem Konto.",
+  "backers.code_any_label": "Code",
+  "backers.store_build_any": "Codes werden auf der Trial-Run-Website eingelöst, nicht in der App. Melde dich dort mit derselben E-Mail-Adresse an. Was der Code dir gibt, kommt über dein Konto in diese App.",
+  "backers.redeemed_gift": "Fertig: Ein {pass} ist als Geschenk auf deinem Konto.",
+  "backers.redeemed_partner": "Fertig: Ein {pass} ist auf deinem Konto.",
+  "backers.gift_message": "Die Nachricht dazu: „{message}“",
+  "backers.gift_opens": "Dieses Geschenk gilt ab dem {date}. Versuch es dann noch einmal.",
+  "backers.pass.learner": "Lernpass",
+  "backers.pass.household": "Haushaltspass",
+  "backers.error.own_gift": "Das ist ein Geschenk, das du gekauft hast. Gib den Code der Person, für die es gedacht ist: Er funktioniert auf ihrem Konto.",
+  "backers.error.code_expired": "Dieser Code ist abgelaufen oder wurde abgeschaltet.",
+  "backers.error.code_used_up": "Dieser Code wurde so oft benutzt, wie er erlaubt."
 }

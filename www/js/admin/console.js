@@ -10,6 +10,7 @@
    Feature switches (read-only) and Content status for admins.
    With flags.directory on, the Directory tab (js/admin/directory.js, docs/directory.md): moderators review, admins decide.
    With flags.backers on, admins also get the Campaign tab (js/admin/kickops.js, docs/kickstarter-operations.md).
+   With flags.referrals on, admins also get the Codes and referrals tab (js/admin/referrals.js, docs/referrals.md).
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -26,6 +27,7 @@ import { createDirectory } from "./directory.js";
 import { createExperiments } from "./experiments.js";
 import { createKickops } from "./kickops.js";
 import { createMeetups } from "./meetups.js";
+import { createReferrals } from "./referrals.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -77,6 +79,9 @@ addTabs(KO.tabs); window.TRAdmin.KO = KO;
 /* Meet-ups, second version (js/admin/meetups.js, flags.meetups): approvals, reported and cancelled meet-ups. */
 const MTS = createMeetups({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(MTS.tabs); window.TRAdmin.MTS = MTS;
+/* Gift codes, invite-a-friend and partner codes (js/admin/referrals.js, flags.referrals): the Codes and referrals tab. */
+const RF = createReferrals({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
+addTabs(RF.tabs); window.TRAdmin.RF = RF;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -329,7 +334,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -358,6 +363,7 @@ async function load(tab = ST.tab) {
   if (DIR.views[tab]) return DIR.load(tab);
   if (KO.views[tab]) return KO.load(tab);
   if (MTS.views[tab]) return MTS.load(tab);
+  if (RF.views[tab]) return RF.load(tab);
   render();
 }
 function go(tab) {
@@ -365,7 +371,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -510,6 +516,7 @@ Object.assign(ACTIONS, DIR.actions, { signout: ((out) => async (b) => { DIR.clea
 Object.assign(ACTIONS, EXP.actions);
 Object.assign(ACTIONS, KO.actions, { signout: ((out) => async (b) => { KO.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, MTS.actions, { signout: ((out) => async (b) => { MTS.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, RF.actions, { signout: ((out) => async (b) => { RF.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -541,6 +548,7 @@ Object.assign(FORMS, OPS.forms);
 Object.assign(FORMS, DIR.forms);
 Object.assign(FORMS, EXP.forms);
 Object.assign(FORMS, KO.forms);
+Object.assign(FORMS, RF.forms);
 /* From the Support inbox: the person's record in People, looked up with the reason given there (recorded). */
 async function openPerson(email, reason) {
   ST.lookup = { email, reason }; ST.person = null;
@@ -557,6 +565,7 @@ function onChange(e) {
   if (ST.tab === "insights" && EXP.onChange(el)) return;
   if (ST.tab === "campaign" && KO.onChange(el)) return;
   if (MTS.onChange(el)) return;
+  if (ST.tab === "referrals" && RF.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }

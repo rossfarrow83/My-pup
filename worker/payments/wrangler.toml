@@ -29,6 +29,11 @@ PRICE_TEST = "off"
 STRIPE_AUTOMATIC_TAX = "off"
 # "on" makes Checkout ask people to accept the terms (needs a terms URL in the Stripe dashboard's public details).
 STRIPE_TERMS_CONSENT = "off"
+# "on" turns on gifts (POST /gift, and the gift branches of the Stripe webhook) for the referrals flag. Needs
+# supabase/migrations/0033_referrals.sql. Try it with Stripe test keys first (docs/referrals.md).
+GIFTS = "off"
+# "on" makes partner codes issued in the admin console (0033) work in the website's code box (/code, /redeem).
+PARTNER_CODES = "off"
 
 # Limits /code, /redeem and /checkout to 20 a minute per IP address (Cloudflare Workers rate limiting), so codes
 # cannot be tried in bulk. Remove the block to turn it off. namespace_id is any number unique to this account.

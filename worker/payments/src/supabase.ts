@@ -7,7 +7,7 @@ import type { Pass } from "./prices";
 
 export interface Db { url: string; key: string; fetch: Fetch }
 
-export type Source = "stripe" | "app_store" | "play_store" | "partner" | "admin";
+export type Source = "stripe" | "app_store" | "play_store" | "partner" | "admin" | "gift";
 export interface Grant {
   user_id: string | null;
   pass: Pass;
@@ -76,4 +76,10 @@ export async function userFromToken(db: Db, token: string): Promise<string | nul
   if (!res.ok) return null;
   const u = (await res.json().catch(() => null)) as { id?: string } | null;
   return u && isUuid(u.id) ? u.id : null;
+}
+
+/** Calls a database function that only the service role may run (0033_referrals.sql: gift_checkout_info,
+    gift_mark_paid, gift_refunded, partner_code_lookup, partner_code_redeem_for). */
+export async function rpc<T = unknown>(db: Db, name: string, args: Record<string, unknown>): Promise<T> {
+  return (await rest(db, "POST", `rpc/${name}`, args)) as T;
 }

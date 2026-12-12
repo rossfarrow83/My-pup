@@ -74,3 +74,5 @@ fresh                                         # meet-ups, second version (0030):
 check supabase/tests/meetups2_check.sql
 fresh                                         # offline-first households (0032): live_replay, the phone's clock, moments counted once, the rota in either order
 check supabase/tests/offline_households_check.sql
+fresh                                         # referrals and gifting (0033): no self-referral, rewards after the step, caps, gift and partner codes, admin revoke
+check supabase/tests/referrals_check.sql

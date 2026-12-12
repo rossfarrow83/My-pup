@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, type Deps, type Env } from "../src/index";
-import { NO_PARTNER_CODES, type PartnerCodes } from "../src/codes";
+import { databasePartnerCodes, NO_PARTNER_CODES, type PartnerCodes } from "../src/codes";
 import { formEncode, hmacHex, verifyStripeSignature } from "../src/stripe";
 import { priceFor, MARKETS, PRICE_TEST } from "../src/prices";
 import { passOf, rcAction } from "../src/revenuecat";
@@ -25,6 +25,9 @@ class Fake {
   calls: { method: string; url: string; headers: Record<string, string> }[] = [];
   failDb = false;
   n = 0;
+  /* Database functions (POST /rest/v1/rpc/<name>), answered by the test; every call is kept. */
+  rpcs: Record<string, (args: Record<string, any>) => unknown> = {};
+  rpcCalls: { name: string; args: Record<string, any> }[] = [];
 
   fetch = async (input: string, init: RequestInit = {}): Promise<Response> => {
     const url = new URL(input), method = (init.method || "GET").toUpperCase();
@@ -61,6 +64,12 @@ class Fake {
       if (this.failDb) return ok({ message: "down" }, 503);
       expect(headers.Authorization).toBe("Bearer service-role-secret");
       const table = url.pathname.replace("/rest/v1/", "");
+      if (table.startsWith("rpc/")) {
+        const name = table.slice(4), args = JSON.parse(String(init.body || "{}"));
+        this.rpcCalls.push({ name, args });
+        if (!this.rpcs[name]) return ok({ code: "PGRST202", message: "not found" }, 404);
+        return ok(this.rpcs[name](args) ?? null);
+      }
       const q = new URLSearchParams(url.search);
       const match = (r: Row) => [...q.entries()].every(([k, v]) => {
         if (k === "on_conflict" || k === "select") return true;
@@ -404,5 +413,84 @@ describe("RevenueCat webhook", () => {
 describe("form encoding", () => {
   it("encodes nested objects and arrays the way Stripe expects", () => {
     expect(formEncode({ a: 1, b: { c: "x y" }, d: [{ e: 2 }], f: ["g"], skip: undefined })).toBe("a=1&b%5Bc%5D=x%20y&d%5B0%5D%5Be%5D=2&f%5B0%5D=g");
+  });
+});
+
+/* ---------- Gifts and partner codes (the referrals flag; supabase/migrations/0033_referrals.sql) ---------- */
+describe("gifts (GIFTS = on)", () => {
+  const GIFT = "22222222-2222-4222-8222-222222222222";
+  const giftEnv = () => env({ GIFTS: "on" });
+  const giftBody = (over: Record<string, unknown> = {}) => ({ gift: GIFT, market: "uk", consent: true, requestId: "gift-12345678", ...over });
+  beforeEach(() => {
+    fake.rpcs.gift_checkout_info = (a) => (a.p_gift === GIFT && a.p_user === ALICE ? { pass: "household" } : null);
+    fake.rpcs.gift_mark_paid = () => "paid";
+    fake.rpcs.gift_refunded = () => "revoked";
+  });
+  it("is off unless the Worker's GIFTS setting is on", async () => {
+    expect((await call(post("/gift", giftBody(), { token: "good-token" }))).status).toBe(404);
+    expect(fake.created.length).toBe(0);
+  });
+  it("needs sign-in, the tick, and a gift of the buyer's own that is waiting for payment", async () => {
+    expect((await call(post("/gift", giftBody()), giftEnv())).status).toBe(401);
+    expect((await call(post("/gift", giftBody({ consent: false }), { token: "good-token" }), giftEnv())).status).toBe(400);
+    expect((await call(post("/gift", giftBody({ gift: "not-a-uuid" }), { token: "good-token" }), giftEnv())).status).toBe(400);
+    expect((await call(post("/gift", giftBody({ gift: "33333333-3333-4333-8333-333333333333" }), { token: "good-token" }), giftEnv())).status).toBe(404);
+    expect((await call(post("/gift", giftBody({ market: "eu-later" }), { token: "good-token" }), giftEnv())).status).toBe(400);
+    expect(fake.created.length).toBe(0);
+  });
+  it("charges the market's normal price for the pass the database says, never a price from the browser or a price test", async () => {
+    const res = await call(post("/gift", giftBody({ pass: "learner", amount: 1, variant: "a" }), { token: "good-token" }), env({ GIFTS: "on", PRICE_TEST: "on" }));
+    expect(res.status).toBe(200);
+    const p = fake.created[0].params;
+    expect(p.get("line_items[0][price_data][unit_amount]")).toBe(String(MARKETS.find((m) => m.id === "uk")!.household));
+    expect(p.get("line_items[0][price_data][product_data][name]")).toBe("Gift: Household pass");
+    expect(p.get("metadata[kind]")).toBe("gift");
+    expect(p.get("metadata[gift_id]")).toBe(GIFT);
+    expect(p.get("metadata[consent]")).toMatch(/^gift:/);
+    expect(p.get("success_url")).toBe("https://rossfarrow83.github.io/My-pup/?gift={CHECKOUT_SESSION_ID}#gifts");
+    expect(p.get("allow_promotion_codes")).toBeNull();
+    expect(p.get("discounts[0][coupon]")).toBeNull();
+    expect(fake.created[0].key).toBe("gift-gift-12345678");
+    /* The message and the send date never reach Stripe. */
+    expect([...p.values()].join(" ")).not.toMatch(/birthday|send_on/i);
+  });
+  it("a paid gift is marked paid in the database and gives nobody a pass", async () => {
+    const ev = completed({ id: "cs_test_gift000000", payment_intent: "pi_gift" }, { kind: "gift", gift_id: GIFT, pass: "household", user_id: ALICE });
+    expect((await call(await stripeHook(ev), giftEnv())).status).toBe(200);
+    expect(fake.rows.length).toBe(0);
+    expect(fake.rpcCalls).toEqual([{ name: "gift_mark_paid", args: { p_gift: GIFT, p_session: "cs_test_gift000000", p_payment: "pi_gift", p_market: "uk", p_sandbox: true } }]);
+  });
+  it("with GIFTS off, a gift payment is ignored (and never granted as a pass)", async () => {
+    const ev = completed({}, { kind: "gift", gift_id: GIFT, pass: "household", user_id: ALICE });
+    expect((await call(await stripeHook(ev))).status).toBe(200);
+    expect(fake.rows.length).toBe(0);
+    expect(fake.rpcCalls.length).toBe(0);
+  });
+  it("a refund or chargeback of a gift asks the database to revoke its code; a pass refund does not", async () => {
+    await call(await stripeHook({ id: "evt_gift_refund", type: "charge.refunded", data: { object: { payment_intent: "pi_gift", refunded: true } } }), giftEnv());
+    expect(fake.rpcCalls).toEqual([{ name: "gift_refunded", args: { p_payment: "pi_gift", p_reason: "refund" } }]);
+    await call(await stripeHook({ id: "evt_gift_dispute", type: "charge.dispute.created", data: { object: { payment_intent: "pi_gift2" } } }), giftEnv());
+    expect(fake.rpcCalls[1]).toEqual({ name: "gift_refunded", args: { p_payment: "pi_gift2", p_reason: "chargeback" } });
+    await call(await stripeHook(completed({}, { user_id: ALICE })), giftEnv());
+    await call(await stripeHook({ id: "evt_pass_refund", type: "charge.refunded", data: { object: { payment_intent: "pi_1", refunded: true } } }), giftEnv());
+    expect(fake.rows[0].revoke_reason).toBe("refund");
+    expect(fake.rpcCalls.length).toBe(2);
+  });
+});
+
+describe("partner codes from the admin console (PARTNER_CODES = on)", () => {
+  const CODE = "K7QM-3XRA-PZ2D-HN8W";
+  it("are looked up and used in the database, which writes the pass itself (no code in any record here)", async () => {
+    const db = { url: "https://demo.supabase.co", key: "service-role-secret", fetch: fake.fetch };
+    const used = new Set<string>();
+    fake.rpcs.partner_code_lookup = (a) => (a.p_code === CODE ? { id: "pc-1", pass: "learner", expires_at: "2027-12-31T00:00:00Z" } : null);
+    fake.rpcs.partner_code_redeem_for = (a) => { if (a.p_code !== CODE) return { ok: false, error: "code_invalid" }; if (used.has(a.p_user)) return { ok: true, already: true }; used.add(a.p_user); return { ok: true, kind: "partner", pass: "learner" }; };
+    const d = deps({ partners: databasePartnerCodes(db) });
+    expect(await (await call(post("/code", { code: CODE.toLowerCase() }), env(), d)).json()).toMatchObject({ ok: true, kind: "free_pass", pass: "learner" });
+    expect(await (await call(post("/redeem", { code: CODE }, { token: "good-token" }), env(), d)).json()).toEqual({ ok: true, pass: "learner" });
+    expect(fake.rows.length).toBe(0);
+    expect((await call(post("/redeem", { code: CODE }, { token: "good-token" }), env(), d)).status).toBe(409);
+    expect((await call(post("/code", { code: "PILOT50" }), env(), d)).status).toBe(404);
+    expect(fake.rpcCalls.filter((c) => c.name === "partner_code_lookup").length).toBe(3);
   });
 });

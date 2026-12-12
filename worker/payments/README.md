@@ -21,6 +21,7 @@ Every key lives in the Worker as a Cloudflare secret. None is ever in the app, i
 | `GET /session?id=cs_...` | the website, after Stripe sends people back | `{paid, refunded, pass, market}`. No email or card details |
 | `POST /code` | the website | `{code}` → `{ok, kind, percentOff?, amountOff?}` for a pilot (Stripe promotion) code or a partner code |
 | `POST /redeem` | the website, signed in | partner free-pass codes (none exist until the partner portal does) |
+| `POST /gift` | the website, signed in (only with `GIFTS = "on"`) | `{gift, market, consent: true, requestId}`: a Stripe Checkout page for a gift the buyer started in the database (`gift_create`, 0033). The pass comes from the database, the price from `prices.json` (never a price test or a code). The message and send date never reach Stripe. See `docs/referrals.md` |
 | `POST /claim` | the website and the apps, signed in | `{refs: [...]}`: Checkout session ids or RevenueCat anonymous ids held on the device. Attaches those passes to the account if they have no account yet |
 | `POST /webhooks/stripe` | Stripe | signature checked with `STRIPE_WEBHOOK_SECRET` (HMAC-SHA256, 5-minute tolerance) |
 | `POST /webhooks/revenuecat` | RevenueCat | `Authorization` header checked against `REVENUECAT_WEBHOOK_AUTH` |
@@ -89,6 +90,18 @@ npx tsc --noEmit
 ```
 
 Stripe and Supabase are replaced by one fake `fetch` with an in-memory entitlements table: no network and no keys. The tests cover prices per market and the price test, the consent rule, idempotent checkout, pilot and partner codes, signature checks (missing, wrong, tampered, stale), grants, repeats, refunds, chargebacks, claims, and the RevenueCat events.
+
+## Gifts and partner codes from the admin console (referrals flag)
+
+Both are off until you set them in `wrangler.toml` and have run `supabase/migrations/0033_referrals.sql`:
+
+- `GIFTS = "on"`: `POST /gift`, and in the Stripe webhook a paid gift session calls `gift_mark_paid` (it grants no
+  pass: the recipient gets one when they redeem the code), and a full refund or chargeback that matches no pass calls
+  `gift_refunded` (an unredeemed gift's code stops working; a redeemed one is flagged for an admin). Try it in Stripe
+  test mode first.
+- `PARTNER_CODES = "on"`: the `PartnerCodes` provider becomes `databasePartnerCodes` (`src/codes.ts`), so codes an admin
+  issued in the console's "Codes and referrals" tab also work in the website's code box. The database checks the
+  limit, the expiry and once per account, and writes the pass itself.
 
 ## Partner codes (later)
 

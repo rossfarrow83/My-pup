@@ -6,6 +6,7 @@
      POST /code      {code, market, pass}                                       -> {ok, kind, percentOff?, amountOff?}
      POST /redeem    {code}                    (signed in)                      -> {ok, pass}   partner free passes
      POST /claim     {refs: [...]}             (signed in)                      -> {ok, claimed}
+     POST /gift      {gift, market, consent: true, requestId}  (signed in)      -> {url, id}   a gift (GIFTS = "on"; 0033_referrals.sql)
      GET  /health                                                              -> {ok, version, configured}   admin console Service health
    From Stripe and RevenueCat (no browser):
      POST /webhooks/stripe        Stripe-Signature checked; writes or revokes entitlements
@@ -13,12 +14,12 @@
 
    "Signed in" means an Authorization: Bearer <Supabase access token> header, which the Worker checks with Supabase.
    Every key is a Worker secret. Logs never hold names, emails, card details, IP addresses or tokens. */
-import { checkoutMessage, consentText, CONSENT_VERSION } from "./consent";
-import { findCode, NO_PARTNER_CODES, normaliseCode, validCode, type PartnerCodes } from "./codes";
+import { checkoutMessage, consentText, CONSENT_VERSION, GIFT_CONSENT_VERSION, giftCheckoutMessage, giftConsentText } from "./consent";
+import { databasePartnerCodes, findCode, NO_PARTNER_CODES, normaliseCode, validCode, type PartnerCodes } from "./codes";
 import { isPass, priceFor, type Pass } from "./prices";
 import { rcAction, type RcEvent } from "./revenuecat";
 import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
-import { claim, eventSeen, grant, isUuid, recordEvent, revoke, userFromToken, type Db } from "./supabase";
+import { claim, eventSeen, grant, isUuid, recordEvent, revoke, rpc, userFromToken, type Db } from "./supabase";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
 
@@ -37,6 +38,10 @@ export interface Env {
   PRICE_TEST?: string;
   STRIPE_AUTOMATIC_TAX?: string;
   STRIPE_TERMS_CONSENT?: string;
+  /** "on": POST /gift and the gift branches of the Stripe webhook (needs 0033_referrals.sql). Off by default. */
+  GIFTS?: string;
+  /** "on": partner codes issued in the admin console (0033) work in /code and /redeem. Off by default. */
+  PARTNER_CODES?: string;
   /** Optional Cloudflare rate limiting binding (wrangler.toml): limits /code, /redeem and /checkout per IP address, so
       codes cannot be tried in bulk and Stripe's API limits are not used up. */
   CODE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -132,6 +137,40 @@ async function code(req: Request, env: Env, deps: Deps, h: Record<string, string
   return json({ ok: true, kind: found.kind, percentOff: found.percentOff ?? null, amountOff: found.amountOff ?? null, currency: found.currency ?? null, pass: found.pass ?? null }, 200, h);
 }
 
+/* A gift (docs/referrals.md): the gift row was made by the signed-in buyer in the database (gift_create, with its
+   message and send date, which never pass through here or Stripe). This only takes the payment. No price test, no
+   codes: always the market's normal price. The code is made later, in the database, when the buyer asks for it. */
+async function gift(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const b = r.body;
+  if (b.consent !== true) return json({ error: "consent_required" }, 400, h);
+  if (typeof b.requestId !== "string" || !REQUEST_ID.test(b.requestId) || !isUuid(b.gift)) return json({ error: "bad_request" }, 400, h);
+  const user = await userFromToken(db(env, deps), bearer(req));
+  if (!user) return json({ error: "signed_out" }, 401, h);
+  const info = await rpc<{ pass?: string } | null>(db(env, deps), "gift_checkout_info", { p_gift: b.gift, p_user: user });
+  if (!info || !isPass(info.pass)) return json({ error: "not_found" }, 404, h);
+  const priced = priceFor(b.market, info.pass, undefined, false);
+  if (!priced) return json({ error: "not_on_sale" }, 400, h);
+  const meta = { app: APP, kind: "gift", gift_id: b.gift, pass: priced.pass, market: priced.market.id, user_id: user, consent: `gift:${GIFT_CONSENT_VERSION}`, consent_at: deps.now().toISOString(), consent_text: giftConsentText(priced.pass) };
+  const params: Record<string, unknown> = {
+    mode: "payment",
+    line_items: [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.amount, tax_behavior: "inclusive", product_data: { name: `Gift: ${PASS_NAME[priced.pass]}`, description: "A single-use gift code. Pay once, no subscription." } } }],
+    success_url: `${env.SITE_URL}?gift={CHECKOUT_SESSION_ID}#gifts`,
+    cancel_url: `${env.SITE_URL}?gift=cancelled#giftbuy`,
+    client_reference_id: user,
+    metadata: meta,
+    payment_intent_data: { metadata: meta, description: `Gift: ${PASS_NAME[priced.pass]}. ${giftConsentText(priced.pass)}` },
+    custom_text: { submit: { message: giftCheckoutMessage(priced.pass) } },
+    locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB",
+    submit_type: "pay"
+  };
+  if (env.STRIPE_AUTOMATIC_TAX === "on") params.automatic_tax = { enabled: true };
+  if (env.STRIPE_TERMS_CONSENT === "on") params.consent_collection = { terms_of_service: "required" };
+  const s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "POST", "checkout/sessions", params, `gift-${b.requestId}`);
+  log({ event: "gift_checkout_created", pass: priced.pass, market: priced.market.id });
+  return json({ url: s.url, id: s.id }, 200, h);
+}
+
 async function redeem(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
   const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
   const user = await userFromToken(db(env, deps), bearer(req));
@@ -140,7 +179,7 @@ async function redeem(req: Request, env: Env, deps: Deps, h: Record<string, stri
   const found = validCode(c) ? await findCode(deps.fetch, env.STRIPE_SECRET_KEY, deps.partners, c, deps.now()) : null;
   if (!found || found.kind !== "free_pass" || !found.pass) return json({ ok: false, error: "unknown_code" }, 404, h);
   if (!(await deps.partners.redeem(c, user))) return json({ ok: false, error: "code_used" }, 409, h);
-  await grant(db(env, deps), { user_id: user, pass: found.pass, source: "partner", source_ref: `${c}:${user}` });
+  if (!deps.partners.grantsPass) await grant(db(env, deps), { user_id: user, pass: found.pass, source: "partner", source_ref: `${c}:${user}` });
   log({ event: "partner_pass", pass: found.pass });
   return json({ ok: true, pass: found.pass }, 200, h);
 }
@@ -169,17 +208,30 @@ async function stripeWebhook(req: Request, env: Env, deps: Deps): Promise<Respon
   if (await eventSeen(d, ev.id)) return json({ received: true, duplicate: true }, 200);
   const o = (ev.data && ev.data.object) || {};
   let outcome = "ignored";
+  const gifts = env.GIFTS === "on";
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     const m = o.metadata || {};
-    if (m.app === APP && isPass(m.pass) && o.payment_status === "paid") {
+    if (m.kind === "gift") {
+      /* A gift gives nobody a pass now: the database marks it paid, and the recipient's pass comes when they redeem it. */
+      if (gifts && m.app === APP && isUuid(m.gift_id) && o.payment_status === "paid")
+        outcome = "gift_" + (await rpc<string>(d, "gift_mark_paid", { p_gift: m.gift_id, p_session: o.id, p_payment: typeof o.payment_intent === "string" ? o.payment_intent : null, p_market: m.market || null, p_sandbox: ev.livemode === false }));
+      else outcome = "gift_ignored";
+    } else if (m.app === APP && isPass(m.pass) && o.payment_status === "paid") {
       await grant(d, { user_id: isUuid(m.user_id) ? m.user_id : isUuid(o.client_reference_id) ? o.client_reference_id : null, pass: m.pass, source: "stripe", source_ref: o.id, payment_ref: typeof o.payment_intent === "string" ? o.payment_intent : null, claim_ref: o.id, market: m.market || null, price_variant: m.variant || null, sandbox: ev.livemode === false });
       outcome = "granted";
     }
   } else if (ev.type === "charge.refunded") {
     // Only a full refund takes the pass away; a partial goodwill refund leaves it.
-    if (o.refunded === true && typeof o.payment_intent === "string") outcome = (await revoke(d, { payment_ref: o.payment_intent }, "refund", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+    if (o.refunded === true && typeof o.payment_intent === "string") {
+      outcome = (await revoke(d, { payment_ref: o.payment_intent }, "refund", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+      /* An unredeemed gift's code stops working; a redeemed one is flagged for an admin (0033 gift_refunded). */
+      if (gifts && outcome === "nothing_to_revoke") outcome = "gift_" + (await rpc<string>(d, "gift_refunded", { p_payment: o.payment_intent, p_reason: "refund" }));
+    }
   } else if (ev.type === "charge.dispute.created") {
-    if (typeof o.payment_intent === "string") outcome = (await revoke(d, { payment_ref: o.payment_intent }, "chargeback", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+    if (typeof o.payment_intent === "string") {
+      outcome = (await revoke(d, { payment_ref: o.payment_intent }, "chargeback", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+      if (gifts && outcome === "nothing_to_revoke") outcome = "gift_" + (await rpc<string>(d, "gift_refunded", { p_payment: o.payment_intent, p_reason: "chargeback" }));
+    }
   }
   await recordEvent(d, ev.id, "stripe", ev.type);
   log({ event: "stripe_webhook", type: ev.type, outcome, livemode: ev.livemode === true });
@@ -225,12 +277,13 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
       return path === "/webhooks/stripe" ? await stripeWebhook(req, env, deps) : await revenuecatWebhook(req, env, deps);
     }
     const routes: Record<string, string> = { "/checkout": "POST", "/session": "GET", "/code": "POST", "/redeem": "POST", "/claim": "POST" };
+    if (env.GIFTS === "on") routes["/gift"] = "POST";
     if (!routes[path]) return json({ error: "not_found" }, 404);
     if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
     if (!allowed) return json({ error: "origin" }, 403, h);
     if (req.method !== routes[path]) return json({ error: "method" }, 405, { ...h, Allow: routes[path] + ", OPTIONS" });
     if (!configured) return json({ error: "not_configured" }, 503, h);
-    if (env.CODE_LIMITER && (path === "/code" || path === "/redeem" || path === "/checkout")) {
+    if (env.CODE_LIMITER && (path === "/code" || path === "/redeem" || path === "/checkout" || path === "/gift")) {
       /* Keyed by the IP address, which is used for nothing else and never logged. A limiter error lets the request on. */
       const r = await env.CODE_LIMITER.limit({ key: req.headers.get("CF-Connecting-IP") || "unknown" }).catch(() => ({ success: true }));
       if (!r.success) { log({ event: "rate_limited", path }); return json({ ok: false, error: "too_many_requests" }, 429, h); }
@@ -239,6 +292,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
     if (path === "/session") return await session(url, env, deps, h);
     if (path === "/code") return await code(req, env, deps, h);
     if (path === "/redeem") return await redeem(req, env, deps, h);
+    if (path === "/gift") return await gift(req, env, deps, h);
     return await claimRefs(req, env, deps, h);
   } catch (e) {
     const kind = e instanceof StripeError ? e.message : e instanceof Error && e.message.startsWith("db_") ? e.message : "internal";
@@ -250,6 +304,8 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
-    return handle(req, env, { fetch: (i, init) => fetch(i, init), now: () => new Date(), partners: NO_PARTNER_CODES });
+    const f: Fetch = (i, init) => fetch(i, init);
+    const partners = env.PARTNER_CODES === "on" ? databasePartnerCodes({ url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY, fetch: f }) : NO_PARTNER_CODES;
+    return handle(req, env, { fetch: f, now: () => new Date(), partners });
   }
 } satisfies ExportedHandler<Env>;

@@ -87,5 +87,18 @@
   "backers.error.offline": "Mae’n edrych fel eich bod chi all-lein.",
   "backers.error.network": "Doedden ni ddim yn gallu cyrraedd y gweinydd. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "backers.error.disabled": "Bydd codau cefnogwyr yn gweithio pan fydd cyfrifon ar gael.",
-  "backers.error.unknown": "Aeth rhywbeth o’i le. Rhowch gynnig arall arni."
+  "backers.error.unknown": "Aeth rhywbeth o’i le. Rhowch gynnig arall arni.",
+  "backers.redeem_any_heading": "Defnyddio cod",
+  "backers.redeem_any_lede": "Cod rhodd, cod gan bartner fel canolfan achub neu filfeddyg, neu god cefnogwr Kickstarter. Mae pob cod yn gweithio unwaith ar un cyfrif.",
+  "backers.code_any_label": "Cod",
+  "backers.store_build_any": "Mae codau’n cael eu defnyddio ar wefan Trial Run, nid yn yr ap. Mewngofnodwch yno gyda’r un cyfeiriad e-bost, a bydd yr hyn mae’r cod yn ei roi yn cyrraedd yr ap hwn drwy’ch cyfrif.",
+  "backers.redeemed_gift": "Wedi’i wneud: mae {pass} ar eich cyfrif, fel rhodd.",
+  "backers.redeemed_partner": "Wedi’i wneud: mae {pass} ar eich cyfrif.",
+  "backers.gift_message": "Eu neges: “{message}”",
+  "backers.gift_opens": "Mae’r rhodd hon yn agor ar {date}. Rhowch gynnig arall bryd hynny.",
+  "backers.pass.learner": "Tocyn Dysgwr",
+  "backers.pass.household": "Tocyn Aelwyd",
+  "backers.error.own_gift": "Rhodd a brynoch chi yw hon. Rhowch y cod i’r person mae ar ei gyfer: mae’n gweithio ar ei gyfrif ef neu hi.",
+  "backers.error.code_expired": "Mae’r cod hwn wedi dod i ben neu wedi’i ddiffodd.",
+  "backers.error.code_used_up": "Mae’r cod hwn wedi’i ddefnyddio cymaint o weithiau ag y mae’n ei ganiatáu."
 }

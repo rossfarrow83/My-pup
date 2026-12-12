@@ -9,6 +9,7 @@
      reaches the app through the account, Apple 3.1.3(b); see the store plan's note to check this with the lawyer). */
 import type { Pass } from "./prices";
 import { stripe, type Fetch } from "./stripe";
+import { rpc, type Db } from "./supabase";
 
 export interface PartnerCode {
   code: string;
@@ -28,6 +29,8 @@ export interface PartnerCodes {
   find(code: string): Promise<PartnerCode | null>;
   /** Uses the code up once (for free passes). Returns false if it can no longer be used. */
   redeem(code: string, userId: string): Promise<boolean>;
+  /** True when redeem() also writes the pass itself (the database provider), so POST /redeem must not grant again. */
+  grantsPass?: boolean;
 }
 
 /** Until the partner portal exists: no partner codes. */
@@ -66,4 +69,24 @@ export async function findCode(fetchFn: Fetch, stripeKey: string, partners: Part
   if (pc.kind === "free_pass" && pc.pass) return { kind: "free_pass", pass: pc.pass, partner: true };
   if (pc.kind === "discount" && pc.stripeCoupon) return { kind: "discount", coupon: pc.stripeCoupon, percentOff: pc.percentOff, partner: true };
   return null;
+}
+
+/** Partner codes issued in the admin console (supabase/migrations/0033_referrals.sql, the referrals flag). Only the
+    code's hash is stored; the database checks the limit, the expiry and once per account, and writes the pass (the
+    same rules as the app's redeem box). Used when the Worker's PARTNER_CODES setting is "on". */
+export function databasePartnerCodes(db: Db): PartnerCodes {
+  const shape = (c: string) => /^[A-Z0-9]{16}$/.test(c.replace(/-/g, ""));
+  return {
+    grantsPass: true,
+    async find(code) {
+      if (!shape(code)) return null;
+      const r = await rpc<{ id: string; pass: Pass; expires_at: string } | null>(db, "partner_code_lookup", { p_code: code });
+      return r && r.id ? { code, partnerId: r.id, kind: "free_pass", pass: r.pass, expiresAt: r.expires_at } : null;
+    },
+    async redeem(code, userId) {
+      if (!shape(code)) return false;
+      const r = await rpc<{ ok?: boolean; already?: boolean } | null>(db, "partner_code_redeem_for", { p_code: code, p_user: userId });
+      return !!(r && r.ok && !r.already);
+    }
+  };
 }

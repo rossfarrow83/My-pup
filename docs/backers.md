@@ -41,6 +41,10 @@ email Worker, the launch list, campaign updates, the timeline and retention) is 
 7. Once every code is sent, press **Delete all backer emails** (type DELETE). Otherwise they are deleted on the
    timetable below.
 
+The same redeem screen (`#redeem=CODE`, `backer_redeem`) also takes gift codes and partner codes when the `referrals`
+flag is on (`docs/referrals.md`; 0033 wraps `backer_redeem`, and a code that is neither goes to this flow unchanged).
+With only `referrals` on, the screen redeems codes but shows none of the backer rewards.
+
 Support: find a backer by number, email or the last 4 characters of their code. **New code** replaces a lost code
 (the old one stops working); **Revoke** (type REVOKE) is for a refunded pledge and also revokes the pass it gave.
 For a sponsored rescue, **Give the licence** once the rescue has signed up in the partner portal (verify it in

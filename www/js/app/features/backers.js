@@ -14,10 +14,15 @@
    Store builds: no box to type a code (the same rule as partner codes, invite.js): backers redeem on the website and
    the pass reaches the app through their account.
 
-   With the flag off, nothing here shows, #redeem= links are ignored, and nothing is fetched. */
+   With the flag off, nothing here shows, #redeem= links are ignored, and nothing is fetched.
+
+   The referrals flag (features/referrals/, 0033_referrals.sql, docs/referrals.md) reuses the redeem screen for gift codes
+   and partner codes: with it on, this module loads even with the backers flag off, but then registers only the redeem
+   screen and the #redeem= route (no badge, credits, vote or backer card), titled "Redeem a code". The database tells the
+   kinds apart (backer_redeem, wrapped in 0033): { ok, kind: "gift" | "partner", pass, message? }. */
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
-import { t } from "../core/i18n.js";
+import { formatDate, t } from "../core/i18n.js";
 import { onAfterRender, onBoot, onInput, registerAction, registerBadge, registerLinkRoute, registerView } from "../core/registry.js";
 import { render, setHash } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -32,6 +37,9 @@ const storeBuild = () => !!store.storeBuild?.();
 import { SHARE_DRAW } from "./share.js";
 
 export const backersOn = () => flag("backers") === true;
+/* Gift and partner codes (referrals flag): the redeem screen is for any code. */
+const anyCodes = () => flag("referrals") === true;
+const redeemOn = () => backersOn() || anyCodes();
 const signedIn = () => cloudOn() && !!TRCloud.user();
 
 /* The tiers, by the ids in www/data/backers.json and backer_tiers (0019). The words are in strings-backers.json. */
@@ -46,7 +54,8 @@ addStrings("backers");
 
 /* ---------- Talking to Supabase (REST, like the admin console: www/js/admin/api.js) ---------- */
 const ERRORS = ["code_invalid", "code_used", "too_many_attempts", "needs_org", "org_not_allowed", "not_signed_in", "session_expired", "contact_details",
-  "invalid_input", "not_found", "not_allowed", "not_backer", "poll_closed", "already_voted", "offline", "network", "disabled", "unknown"];
+  "invalid_input", "not_found", "not_allowed", "not_backer", "poll_closed", "already_voted", "offline", "network", "disabled", "unknown",
+  "own_gift", "code_expired", "code_used_up"];
 const errText = (code) => t("backers.error." + (ERRORS.includes(code) ? code : "unknown"));
 function base() {
   const c = window.TR_CONFIG || {}, url = typeof c.supabaseUrl === "string" ? c.supabaseUrl.trim().replace(/\/+$/, "") : "";
@@ -148,20 +157,21 @@ function myRewardsHtml() {
 }
 export function vRedeem() {
   const back = `<button class="btn ghost" data-go="me" style="align-self:flex-start">${t("backers.back")}</button>`;
-  const head = `${back}<h1>${t("backers.redeem_heading")}</h1><p class="lede">${t("backers.redeem_lede")}</p>`;
-  if (storeBuild()) return `${head}<div class="card"><p>${t("backers.store_build")}</p></div>`;
+  const head = anyCodes() ? `${back}<h1>${t("backers.redeem_any_heading")}</h1><p class="lede">${t("backers.redeem_any_lede")}</p>`
+    : `${back}<h1>${t("backers.redeem_heading")}</h1><p class="lede">${t("backers.redeem_lede")}</p>`;
+  if (storeBuild()) return `${head}<div class="card"><p>${anyCodes() ? t("backers.store_build_any") : t("backers.store_build")}</p></div>`;
   if (!cloudOn()) return `${head}<div class="card" id="bk-off"><h3>${t("backers.accounts_off_heading")}</h3><p>${t("backers.accounts_off")}</p>${BK.code ? `<p class="small">${t("backers.keep_your_code", { code: esc(BK.code) })}</p>` : ""}</div>`;
   if (!TRCloud.user()) return `${head}<div class="card" id="bk-signin"><h3>${t("backers.sign_in_heading")}</h3><p>${t("backers.sign_in_first")}</p>${BK.code ? `<p class="small">${t("backers.code_kept", { code: esc(BK.code) })}</p>` : ""}<button class="btn" data-go="me">${t("backers.go_sign_in")}</button></div>`;
   const orgs = BK.orgs ? `<fieldset class="card" id="bk-orgs"><legend>${t("backers.choose_org")}</legend>${BK.orgs.map((o) => `<button class="btn ghost" data-act="bkredeem" data-org="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</fieldset>` : "";
   return `${head}
-    <div class="card" id="bk-form"><label for="bk-code">${t("backers.code_label")}</label>
+    <div class="card" id="bk-form"><label for="bk-code">${anyCodes() ? t("backers.code_any_label") : t("backers.code_label")}</label>
       <input type="text" id="bk-code" value="${esc(BK.code)}" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
       <button class="btn" data-act="bkredeem" ${BK.busy ? "disabled" : ""}>${t("backers.redeem")}</button>
       <p class="small">${t("backers.code_where")}</p></div>
     ${orgs}
     ${BK.ok ? `<div class="ok" id="bk-ok" role="status"><p>${BK.ok}</p></div>` : ""}
     ${BK.msg ? `<div class="alert" id="bk-msg" role="alert"><p>${BK.msg}</p></div>` : ""}
-    ${myRewardsHtml()}
+    ${backersOn() ? myRewardsHtml() : ""}
     ${founding() ? `<div class="card"><button class="btn ghost" data-go="backervote">${t("backers.vote_link")}</button><button class="btn ghost" data-go="credits">${t("backers.credits_link")}</button></div>` : ""}`;
 }
 registerAction("bkredeem", async (d) => {
@@ -174,7 +184,14 @@ registerAction("bkredeem", async (d) => {
   try {
     const r = await rpc("backer_redeem", { p_code: code, p_org: d.org || null });
     const x = r.ok ? r.data || {} : { ok: false, error: r.code };
-    if (x.ok) {
+    if (x.ok && (x.kind === "gift" || x.kind === "partner")) {
+      /* A gift or partner code (0033): a pass on the account, and a gift's message from the buyer. */
+      const pass = x.pass === "household" || x.pass === "learner" ? t("backers.pass." + x.pass) : "";
+      BK.orgs = null; BK.code = ""; stash("");
+      BK.ok = (x.already ? t("backers.already_yours") : (x.kind === "gift" ? t("backers.redeemed_gift", { pass: esc(pass) }) : t("backers.redeemed_partner", { pass: esc(pass) })))
+        + (x.kind === "gift" && typeof x.message === "string" && x.message ? " " + t("backers.gift_message", { message: esc(x.message) }) : "");
+      if (paywall.payOn?.()) await paywall.syncAccount?.();
+    } else if (x.ok) {
       const b = x.backer || {};
       BK.orgs = null; BK.code = ""; stash("");
       BK.ok = (x.already ? t("backers.already_yours") : t("backers.redeemed", { tier: esc(tierName(b.tier)) })) + " " + rewardLines(b).join(" ");
@@ -183,6 +200,10 @@ registerAction("bkredeem", async (d) => {
       if (paywall.payOn?.() && b.pass) await paywall.syncAccount?.();
     } else if (x.error === "choose_org") {
       BK.orgs = Array.isArray(x.orgs) ? x.orgs.filter((o) => o && o.id && o.name) : [];
+    } else if (x.error === "gift_not_yet") {
+      BK.orgs = null;
+      const d = Date.parse(x.opens_on || "");
+      BK.msg = t("backers.gift_opens", { date: esc(isNaN(d) ? "" : formatDate(d, { day: "numeric", month: "long", year: "numeric" })) });
     } else {
       BK.orgs = null;
       BK.msg = errText(x.error) + (x.error === "needs_org" ? ` <a href="partners/">${t("backers.partner_portal")}</a>` : "");
@@ -280,13 +301,15 @@ onAfterRender(() => {
 });
 
 /* ---------- Start-up ---------- */
-if (backersOn()) {
+if (redeemOn()) {
   registerLinkRoute("redeem", openRedeem);
   registerView("redeem", vRedeem, { tab: "me" });
+  onBoot(() => { if (!BK.code) BK.code = stashed(); });
+}
+if (backersOn()) {
   registerView("credits", vCredits, { tab: "me" });
   registerView("backervote", vVote, { tab: "me" });
   onBoot(() => {
-    if (!BK.code) BK.code = stashed();
     if (!cloudOn()) return;
     TRCloud.onChange((u) => {
       if (!u) { BK.status = null; BK.polls = null; return; }

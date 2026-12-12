@@ -240,6 +240,13 @@ These were English at first and are now German, all `draft` for the native speak
   „Check-ins“ (as in `strings-checkins.json`), „Tipps zur Jahreszeit“, „Pflegetermine“. Me is „Ich“, as in the tab.
   du throughout, like the rest. [confirm „Mitteilungen“ vs „Benachrichtigungen“ with the native speaker] Draft.
 
+- **Referrals and gifting** (`strings-referrals.json`, behind the `referrals` flag; `docs/referrals.md`): „Pass
+  verschenken“ for "Gift a pass", „Freund einladen“ for "Invite a friend", „Code einlösen“ for "Redeem a code", the
+  passes „Lernpass“ and „Haushaltspass“ (as in `strings-backers.json`), „Dankeschön“ for the referral thank-you, the
+  badge „Gute Nachbarschaft“, „Noch nicht endgültig“ for the placeholder label. du throughout. The gift consent
+  sentence (`referrals.gift_consent`) is legal wording (LEGAL P81) and needs the lawyer as well as the native
+  speaker. [confirm „Dankeschön“ and „Gute Nachbarschaft“ with the native speaker] Draft.
+
 ## Left in English
 
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings

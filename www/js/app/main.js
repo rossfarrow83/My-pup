@@ -156,8 +156,9 @@ later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.j
 later(() => flags.flag("nativeShare") === true || nativeApp(), "storeNative", () => import("./features/store/native.js"));
 later(on("appLinks"), "storeLinks", () => import("./features/store/links.js"));
 
-/* backer rewards (Kickstarter; docs/backers.md) */
-later(on("backers"), "backers", () => import("./features/backers.js"));
+/* backer rewards (Kickstarter; docs/backers.md). The referrals flag also loads it, for its redeem screen (gift and
+   partner codes; docs/referrals.md); the backer rewards themselves still need the backers flag. */
+later(() => flags.flag("backers") === true || flags.flag("referrals") === true, "backers", () => import("./features/backers.js"));
 /* pilot kit (feedback, pilot invite codes; docs/pilot.md) */
 later(on("pilot"), "pilotStore", () => import("./features/pilot/store.js"));
 later(on("pilot"), "pilotFeedback", () => import("./features/pilot/feedback.js"));
@@ -221,6 +222,9 @@ later(on("nativePush"), "notifyPush", () => import("./features/notify/push.js"))
 
 /* offline-first households: the offline queue replayed with the phone's clock, merge rules, the offline banner (offlineHouseholds flag, with liveHouseholds; docs/offline-households.md) */
 later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHouseholds") === true, "offlineHouseholds", () => import("./features/offline/index.js"));
+/* referrals and gifting: invite a friend, gift a pass (web only), partner codes (referrals flag; docs/referrals.md) */
+later(on("referrals"), "referrals", () => import("./features/referrals/index.js"));
+later(on("referrals"), "referralsGifts", () => import("./features/referrals/gifts.js"));
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

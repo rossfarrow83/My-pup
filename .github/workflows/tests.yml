@@ -150,6 +150,8 @@ jobs:
         run: node --test tests/offline-households.test.mjs
       - name: Offline-first households in the app (offlineHouseholds flag off and on; two phones offline with setOffline, reconnecting in either order, banner, waiting count, synced, superseded notes, a trial ended while offline, keyboard, 320 px; stand-in Supabase)
         run: node tests/offline-households.js
+      - name: Referrals and gifting (referrals flag off and on; invite links, gift a pass through a stand-in payments Worker, gift and partner codes, store builds, the admin tab, German)
+        run: node tests/referrals.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

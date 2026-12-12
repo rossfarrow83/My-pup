@@ -87,5 +87,18 @@
   "backers.error.offline": "You seem to be offline.",
   "backers.error.network": "We could not reach the server. Check your connection and try again.",
   "backers.error.disabled": "Backer codes work once accounts are switched on.",
-  "backers.error.unknown": "Something went wrong. Please try again."
+  "backers.error.unknown": "Something went wrong. Please try again.",
+  "backers.redeem_any_heading": "Redeem a code",
+  "backers.redeem_any_lede": "A gift code, a code from a partner such as a rescue or a vet, or a Kickstarter backer code. Each code works once on an account.",
+  "backers.code_any_label": "Code",
+  "backers.store_build_any": "Codes are redeemed on the Trial Run website, not in the app. Sign in there with the same email, and what the code gives reaches this app through your account.",
+  "backers.redeemed_gift": "Done: a {pass} is on your account, as a gift.",
+  "backers.redeemed_partner": "Done: a {pass} is on your account.",
+  "backers.gift_message": "Their message: “{message}”",
+  "backers.gift_opens": "This gift opens on {date}. Try again then.",
+  "backers.pass.learner": "Learner pass",
+  "backers.pass.household": "Household pass",
+  "backers.error.own_gift": "This is a gift you bought. Give the code to the person it is for: it works on their account.",
+  "backers.error.code_expired": "This code has expired or has been switched off.",
+  "backers.error.code_used_up": "This code has been used as many times as it allows."
 }

@@ -47,6 +47,13 @@ Welsh too: "Hysbysiadau" for notifications (the word iOS and Android use in Wels
 throughout. The two plural keys (`notify.ask.cap`, `notify.me.cap_n`) have all six forms; "{count} y dydd" does not
 mutate. Draft for the reviewer like the rest.
 
+**Referrals and gifting** (`strings-referrals.json` and the new keys in `strings-backers.json`, behind the `referrals`
+flag; `docs/referrals.md`) are drafted in Welsh too: "Rhoi tocyn yn rhodd" for "Gift a pass", "Gwahodd ffrind" for
+"Invite a friend", "Defnyddio cod" for "Redeem a code", "Tocyn Dysgwr" and "Tocyn Aelwyd" for the passes, "diolch" for
+the referral thank-you, the badge "Cymydog da", and "Ddim yn derfynol" for the placeholder label. *Chi* forms
+throughout. The gift consent sentence (`referrals.gift_consent`) is legal wording (LEGAL P81). Draft: it needs a
+native speaker like the rest.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

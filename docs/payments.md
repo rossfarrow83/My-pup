@@ -110,6 +110,7 @@ See `worker/payments/README.md` for the Worker, its endpoints and deployment.
 
 - **Pilot codes** are Stripe promotion codes (for example `PILOT50`, 50% off). People enter them in the paywall's code box or on Stripe's page.
 - **Partner codes** (for rescues and other partners) go through the `PartnerCodes` interface in `worker/payments/src/codes.ts`. It knows no codes until the partner portal provides them. A partner code is a discount or a free pass for a signed-in account.
+- **Gifts and partner codes from the admin console** (the `referrals` flag, `docs/referrals.md`): a gift is bought through the Worker's `POST /gift` at the market's normal price (never a price test or discount; prices are unchanged) and gives a single-use code instead of a pass; a refund before it is used revokes the code. Partner codes issued in the admin tab are free-pass codes kept in the database (`PARTNER_CODES = "on"` lets the Worker's `/code` and `/redeem` read them). Both are website only, and both are off (`GIFTS` and `PARTNER_CODES` in `wrangler.toml`).
 
 ## In-app purchases (iOS and Android)
 

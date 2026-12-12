@@ -23,3 +23,17 @@ export function consentText(kind: "uk" | "eu", pass: Pass): string {
 export function checkoutMessage(kind: "uk" | "eu", pass: Pass): string {
   return `${consentText(kind, pass)} Pay once: no subscription, nothing renews. Your receipt comes from Stripe by email.`.slice(0, 1200);
 }
+
+/* Gifts (the referrals flag; docs/referrals.md). DRAFT FOR LEGAL REVIEW (LEGAL P81): a gift is not started by the
+   buyer, so there is no waiver of the right to cancel here. What we offer instead, as our own policy: the buyer can
+   ask for a refund until the code is redeemed, and the code then stops working. The app shows an unticked box with
+   the same meaning (strings-referrals.json, referrals.gift_consent) and the Worker refuses a gift checkout without it. */
+export const GIFT_CONSENT_VERSION = "2026-12-gift-draft";
+
+export function giftConsentText(pass: Pass): string {
+  return `A ${PASS_NAME[pass]} as a gift. The code works once. Until it is redeemed you can ask us for a refund, and the code then stops working.`;
+}
+
+export function giftCheckoutMessage(pass: Pass): string {
+  return `${giftConsentText(pass)} Pay once: no subscription, nothing renews. Your receipt comes from Stripe by email.`.slice(0, 1200);
+}
