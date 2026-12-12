@@ -254,7 +254,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
 
   /* ---------- 0. Static: the flag, the shared screen, the text rules ---------- */
   const FLAGS = fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8'), REMOTE = fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8'), MAIN = fs.readFileSync(path.join(ROOT, 'js/app/main.js'), 'utf8');
-  check(/\n\s*expertQA: false,/.test(FLAGS) && /\n\s*expertQA: false\n/.test(CONFIG), 'the expertQA flag defaults to false in flags.js and config.js');
+  check(/\n\s*expertQA: false,/.test(FLAGS) && /\n\s*expertQA: false,?\n/.test(CONFIG), 'the expertQA flag defaults to false in flags.js and config.js');
   check(/expertQA:\s*\{ off: true,\s*on: false \}/.test(REMOTE), 'remote flags may only switch expertQA off');
   const iQa = MAIN.indexOf('import("./features/qa/index.js")'), iHints = MAIN.indexOf('import "./core/remote-flags.js";');
   check(iQa > 0 && iQa < iHints && /later\(on\("expertQA"\), "qaScreen"/.test(MAIN) && /later\(on\("expertQA"\), "qaRules"/.test(MAIN), 'the Q&A modules are later(...) lines before the fetch hints');
