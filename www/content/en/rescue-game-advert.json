@@ -1,0 +1,95 @@
+{
+  "type": "rescue-game-advert",
+  "version": 1,
+  "about": "The adult rescue dog course: a too-good-to-be-true rescue listing, written for this exercise. Every name and detail is made up.",
+  "items": [
+    {
+      "id": "ad-1",
+      "t": "“Rescue” Frenchie puppies and Pomeranian puppies available now, all colours!",
+      "flag": true,
+      "why": "Lots of young fashionable puppies is a sign of a dealer posing as a rescue.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-2",
+      "t": "No home check needed, we can deliver tomorrow.",
+      "flag": true,
+      "why": "Good rescues want to meet you, and many do a home check. Delivery hides where the dog came from.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-3",
+      "t": "Bella is 7, loves short walks and has lived with a cat.",
+      "flag": false,
+      "why": "Honest detail about an adult dog is a good sign.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-4",
+      "t": "Pay the fee now by bank transfer to reserve, before you visit.",
+      "flag": true,
+      "why": "Never pay before you have met the dog.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-5",
+      "t": "She is vaccinated, neutered and microchipped, with her records.",
+      "flag": false,
+      "why": "A good sign: vet care and records up front.",
+      "card": "l3-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-6",
+      "t": "No questions asked, perfect with everyone, no problems at all.",
+      "flag": true,
+      "why": "Nobody can promise a dog is perfect with everyone. Good rescues tell you what they know and what they do not.",
+      "card": "l2-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-7",
+      "t": "If it does not work out, she comes back to us. We offer support after adoption.",
+      "flag": false,
+      "why": "A good sign: support and a return policy.",
+      "card": "l3-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad-8",
+      "t": "Only two left, decide today or lose her!",
+      "flag": false,
+      "why": "Pressure to decide fast is a warning sign.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

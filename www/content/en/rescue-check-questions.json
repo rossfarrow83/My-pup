@@ -1,0 +1,415 @@
+{
+  "type": "rescue-check-questions",
+  "version": 1,
+  "about": "The adult rescue dog course: two check questions per lesson. The correct option is not always first.",
+  "items": [
+    {
+      "id": "L1.0",
+      "lesson": 1,
+      "q": "Which plan gives a new adult rescue dog the best start?",
+      "opts": [
+        "Adopt just before a two-week holiday",
+        "Adopt during a quiet few weeks with someone home a lot",
+        "Adopt the week you move house"
+      ],
+      "a": 1,
+      "why": "The first weeks need a calm, predictable home. Plan the adoption for a quiet stretch.",
+      "card": "l1-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L1.1",
+      "lesson": 1,
+      "q": "What is an honest way to think about a rescue dog’s past?",
+      "opts": [
+        "It will forget everything once it is in a loving home",
+        "It has no past that matters",
+        "It may have habits and fears you will need to work with"
+      ],
+      "a": 2,
+      "why": "An adult dog brings its history with it. Love helps, but some habits and fears need patient work.",
+      "card": "l1-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.0",
+      "lesson": 2,
+      "q": "A rescue says it does not know how the dog is with cats. You have a cat. What is best?",
+      "opts": [
+        "Adopt and see what happens",
+        "Assume it will be fine because the dog is friendly with people",
+        "Ask how they could test it, and take their advice before deciding"
+      ],
+      "a": 2,
+      "why": "Good rescues will say when they do not know. Ask how it could be tested, and do not guess where your cat’s safety is at stake.",
+      "card": "l2-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L2.1",
+      "lesson": 2,
+      "q": "You love how a young collie looks, but you work long days and like short walks. What should guide your choice?",
+      "opts": [
+        "The dog’s energy and needs compared with your week",
+        "Its looks",
+        "Which dog has waited longest"
+      ],
+      "a": 0,
+      "why": "Match energy and needs, not looks. A high-energy dog in a quiet home can struggle.",
+      "card": "l2-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.0",
+      "lesson": 3,
+      "q": "Which of these is a red flag for a “rescue”?",
+      "opts": [
+        "It has many young puppies of fashionable breeds and offers delivery",
+        "It asks about your home and work hours",
+        "It asks you to sign an adoption contract"
+      ],
+      "a": 0,
+      "why": "Some dealers pose as rescues. Many fashionable puppies and delivery are warning signs.",
+      "card": "l3-c4",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L3.1",
+      "lesson": 3,
+      "q": "Why do rescues do home checks?",
+      "opts": [
+        "To catch you out",
+        "To help match the dog to your home",
+        "Only to charge a fee"
+      ],
+      "a": 1,
+      "why": "A home check helps the rescue match the dog to your home. Be honest about your life.",
+      "card": "l3-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.0",
+      "lesson": 4,
+      "q": "You adopt a microchipped dog. What must happen to the chip record?",
+      "opts": [
+        "Nothing: the chip stays with the rescue’s details",
+        "It must show you as the keeper, with your details up to date",
+        "It must be removed and replaced"
+      ],
+      "a": 1,
+      "why": "The keeper’s details on the database must be kept up to date. Make sure the record is transferred to you. Legal detail to check.",
+      "card": "l4-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L4.1",
+      "lesson": 4,
+      "q": "Your dog is microchipped. Does it still need a tag on its collar in public in Great Britain?",
+      "opts": [
+        "No, the microchip is enough",
+        "Only at night",
+        "Yes, with your name and address"
+      ],
+      "a": 2,
+      "why": "In a public place in Great Britain a dog must wear a collar with the owner’s name and address on it or on a tag, even if microchipped.",
+      "card": "l4-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.0",
+      "lesson": 5,
+      "q": "What makes a good safe space for a new dog?",
+      "opts": [
+        "A spot by the front door so it can see everyone",
+        "Wherever the family spends most time",
+        "A quiet corner with a bed and water, where nobody disturbs it"
+      ],
+      "a": 2,
+      "why": "A safe space is quiet and left alone. It lets a new dog escape when things are too much.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L5.1",
+      "lesson": 5,
+      "q": "Your house-trained rescue dog wees indoors on its second day. What should you do?",
+      "opts": [
+        "Clean it calmly and take it out more often",
+        "Tell it off so it learns",
+        "Assume it was never house-trained"
+      ],
+      "a": 0,
+      "why": "Stress and a new house often cause accidents. Go back to basics, without punishment.",
+      "card": "l5-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.0",
+      "lesson": 6,
+      "q": "The “3 days, 3 weeks, 3 months” idea is best treated as:",
+      "opts": [
+        "A rough rule of thumb for settling in",
+        "A strict timetable every dog follows",
+        "A legal requirement"
+      ],
+      "a": 0,
+      "why": "It is a rule of thumb rescues use to describe settling in. Every dog is different.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L6.1",
+      "lesson": 6,
+      "q": "In the first days, which is best?",
+      "opts": [
+        "A busy park to meet other dogs",
+        "Short quiet walks and a small, calm world",
+        "A party so the family can meet the dog"
+      ],
+      "a": 1,
+      "why": "Keep the world small at first. Visitors, crowds and new dogs can wait.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.0",
+      "lesson": 7,
+      "q": "You stroke your new dog and it moves away. What should you do?",
+      "opts": [
+        "Follow it and carry on",
+        "Let it go and give it space",
+        "Hold it still so it gets used to it"
+      ],
+      "a": 1,
+      "why": "Moving away means no for now. Respecting it builds trust.",
+      "card": "l7-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L7.1",
+      "lesson": 7,
+      "q": "Which is a sign the dog is uncomfortable?",
+      "opts": [
+        "A loose, wiggly body",
+        "A soft face and relaxed mouth",
+        "Licking its lips and turning its head away"
+      ],
+      "a": 2,
+      "why": "Lip licking and turning away are early signs of discomfort.",
+      "card": "l7-c3",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.0",
+      "lesson": 8,
+      "q": "Your new dog barks and scratches the door only when left alone. What is most likely?",
+      "opts": [
+        "It is getting back at you",
+        "It is bored of its toys",
+        "It is distressed at being alone"
+      ],
+      "a": 2,
+      "why": "Barking, scratching and toileting only when alone point to distress, not spite.",
+      "card": "l8-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L8.1",
+      "lesson": 8,
+      "q": "How should you build up alone time?",
+      "opts": [
+        "Very short absences while the dog is calm, built up slowly",
+        "A full working day from the first week",
+        "Leave it alone often so it gets used to it fast"
+      ],
+      "a": 0,
+      "why": "Build up in small steps, and plan cover in the first weeks.",
+      "card": "l8-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.0",
+      "lesson": 9,
+      "q": "Your dog stiffens and growls when you walk past its food bowl. What is best?",
+      "opts": [
+        "Give it space to eat, and ask for help if it continues",
+        "Take the bowl away to show who is in charge",
+        "Put your hand in the bowl while it eats"
+      ],
+      "a": 0,
+      "why": "Guarding is worry about losing something. Taking things away makes it worse.",
+      "card": "l9-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L9.1",
+      "lesson": 9,
+      "q": "Why should you never punish a growl?",
+      "opts": [
+        "Growling is always play",
+        "The dog may learn to bite without warning",
+        "It makes the dog hungry"
+      ],
+      "a": 1,
+      "why": "A growl is a warning. Take it away and the dog may skip straight to biting.",
+      "card": "l9-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.0",
+      "lesson": 10,
+      "q": "Your dog’s behaviour changes suddenly. Who should you see first?",
+      "opts": [
+        "A trainer who promises a quick fix",
+        "The vet, to rule out pain or illness",
+        "Nobody: it will pass"
+      ],
+      "a": 1,
+      "why": "Pain and illness often change behaviour. See the vet first.",
+      "card": "l10-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L10.1",
+      "lesson": 10,
+      "q": "You have tried hard but the dog is struggling in your home. What is the responsible step?",
+      "opts": [
+        "Sell it online",
+        "Leave it with a friend and say nothing",
+        "Talk to the rescue early about support or return"
+      ],
+      "a": 2,
+      "why": "Talking to the rescue early is responsible. Many contracts say the dog must go back to them.",
+      "card": "l10-c4",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.0",
+      "lesson": 11,
+      "q": "Which is most likely to be excluded from a new insurance policy?",
+      "opts": [
+        "An accident after the policy started",
+        "A new illness after the policy started",
+        "A condition the dog already had before the policy started"
+      ],
+      "a": 2,
+      "why": "Pre-existing conditions are usually excluded. Read the policy. Legal and insurer detail to check.",
+      "card": "l11-c3",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L11.1",
+      "lesson": 11,
+      "q": "When should you register with a vet?",
+      "opts": [
+        "Before the dog comes home",
+        "Only when it is ill",
+        "After the first year"
+      ],
+      "a": 0,
+      "why": "Register before the dog comes home, and book a check in the first weeks.",
+      "card": "l11-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.0",
+      "lesson": 12,
+      "q": "Your older dog is stiff after rest and avoids the stairs. What might help?",
+      "opts": [
+        "A vet check, non-slip rugs and a supportive bed",
+        "Longer runs to build strength",
+        "Nothing: it is just old age"
+      ],
+      "a": 0,
+      "why": "These are common signs of joint pain. The vet can help, and so can a comfortable home.",
+      "card": "l12-c1",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "L12.1",
+      "lesson": 12,
+      "q": "Your older dog has bad breath and chews on one side. What could this mean?",
+      "opts": [
+        "It prefers that side",
+        "Dental pain worth a vet check",
+        "It needs harder food"
+      ],
+      "a": 1,
+      "why": "Dental disease is common in older dogs and can be painful.",
+      "card": "l12-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

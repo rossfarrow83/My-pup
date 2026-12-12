@@ -1,0 +1,640 @@
+{
+  "type": "rescue-question-bank",
+  "version": 1,
+  "about": "The adult rescue dog course: the theory test bank, four blocks of eight; the test draws five a block and the usual pass rules apply (17 of 20, at least 3 in each block).",
+  "blocks": [
+    {
+      "id": "choose",
+      "title": "Choosing a rescue and the law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match",
+      "title": "Meeting, matching and health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home",
+      "title": "Home, decompression and care",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "behaviour",
+      "title": "Behaviour, trust and help",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r1",
+      "block": 0,
+      "q": "Which is a warning sign that a “rescue” may be a dealer?",
+      "opts": [
+        "Many young puppies of fashionable breeds, with delivery offered",
+        "A home check before adoption",
+        "Questions about your other pets",
+        "An adoption contract"
+      ],
+      "a": 0,
+      "why": "Some dealers pose as rescues.",
+      "card": "l3-c4",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r2",
+      "block": 0,
+      "q": "What do reputable rescues usually do?",
+      "opts": [
+        "Let you take a dog the same day without questions",
+        "Assess their dogs and offer support after adoption",
+        "Sell dogs online with delivery",
+        "Refuse to tell you anything about the dog"
+      ],
+      "a": 1,
+      "why": "Good rescues assess, match and support.",
+      "card": "l3-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r3",
+      "block": 0,
+      "q": "Why is a home check normal?",
+      "opts": [
+        "It is a test to catch you out",
+        "It is how the rescue makes money",
+        "It helps match the dog to your home",
+        "It is required for every pet shop"
+      ],
+      "a": 2,
+      "why": "It helps the rescue match the dog to you.",
+      "card": "l3-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r4",
+      "block": 0,
+      "q": "What does an adoption fee usually help cover?",
+      "opts": [
+        "Nothing: it is profit",
+        "Lifetime insurance",
+        "Free dog food for a year",
+        "Vet care such as neutering, vaccination and a microchip"
+      ],
+      "a": 3,
+      "why": "Fees usually help cover the rescue’s vet care. Amounts vary.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r5",
+      "block": 0,
+      "q": "Many adoption contracts say what if you cannot keep the dog?",
+      "opts": [
+        "It must go back to the rescue",
+        "You may sell it",
+        "You must have it put to sleep",
+        "Nothing"
+      ],
+      "a": 0,
+      "why": "Read the contract. Many say the dog returns to the rescue. Legal detail to check.",
+      "card": "l3-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r6",
+      "block": 0,
+      "q": "You adopt a microchipped dog. What must you check?",
+      "opts": [
+        "The chip is removed",
+        "The database shows you as the keeper, with your details",
+        "Nothing: the rescue’s details are enough",
+        "That the chip has a photo"
+      ],
+      "a": 1,
+      "why": "Keeper details must be kept up to date. Legal detail to check.",
+      "card": "l4-c1",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r7",
+      "block": 0,
+      "q": "In a public place in Great Britain, must a microchipped dog wear a collar and tag?",
+      "opts": [
+        "No, the chip is enough",
+        "Only puppies",
+        "Yes, with the owner’s name and address",
+        "Only in cities"
+      ],
+      "a": 2,
+      "why": "A collar with name and address is still needed. Legal detail to check.",
+      "card": "l4-c2",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r8",
+      "block": 0,
+      "q": "Who must make sure a dog’s welfare needs are met?",
+      "opts": [
+        "Only the rescue",
+        "Only the vet",
+        "Nobody, by law",
+        "The owner or keeper"
+      ],
+      "a": 3,
+      "why": "Animal welfare law places a duty of care on the person responsible for the dog.",
+      "card": "l4-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r9",
+      "block": 1,
+      "q": "A rescue says it does not know how the dog is with cats. What is best?",
+      "opts": [
+        "Ask how it could be tested, and follow their advice",
+        "Adopt and see",
+        "Assume yes",
+        "Keep the cat outside"
+      ],
+      "a": 0,
+      "why": "Do not guess with a resident pet’s safety.",
+      "card": "l2-c4",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r10",
+      "block": 1,
+      "q": "What matters most when matching a dog to your home?",
+      "opts": [
+        "Its coat colour",
+        "Its energy and needs compared with your life",
+        "How sad its photo looks",
+        "How long it has waited"
+      ],
+      "a": 1,
+      "why": "Match needs, not looks.",
+      "card": "l2-c1",
+      "level": 1,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r11",
+      "block": 1,
+      "q": "A dog’s history has gaps. What is fair to think?",
+      "opts": [
+        "It must be dangerous",
+        "It does not matter at all",
+        "Gaps are common; ask what is known and what is guessed",
+        "The rescue is hiding something"
+      ],
+      "a": 2,
+      "why": "Unknowns are normal. Ask questions.",
+      "card": "l2-c3",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r12",
+      "block": 1,
+      "q": "Who should meet the dog before you adopt?",
+      "opts": [
+        "Just you",
+        "Nobody: photos are enough",
+        "Only the children",
+        "Everyone who will live with it, as the rescue advises"
+      ],
+      "a": 3,
+      "why": "Bring the whole household, and follow the rescue’s advice on introductions.",
+      "card": "l2-c2",
+      "level": 2,
+      "skill": "law",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r13",
+      "block": 1,
+      "q": "A new policy is likely to exclude which of these?",
+      "opts": [
+        "A condition the dog had before the policy started",
+        "An accident next month",
+        "A new illness next year",
+        "A broken leg after a fall"
+      ],
+      "a": 0,
+      "why": "Pre-existing conditions are usually excluded. Legal and insurer detail to check.",
+      "card": "l11-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r14",
+      "block": 1,
+      "q": "When should you register with a vet?",
+      "opts": [
+        "After a year",
+        "Before the dog comes home",
+        "Only in an emergency",
+        "Never, the rescue does it"
+      ],
+      "a": 1,
+      "why": "Register early and book a check.",
+      "card": "l11-c1",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r15",
+      "block": 1,
+      "q": "What should you bring to the first vet check?",
+      "opts": [
+        "Nothing",
+        "Only the collar",
+        "The rescue’s health records",
+        "The adoption fee receipt only"
+      ],
+      "a": 2,
+      "why": "Records help the vet plan care.",
+      "card": "l11-c4",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r16",
+      "block": 1,
+      "q": "Your older dog is stiff after rest. What is sensible?",
+      "opts": [
+        "Walk it further to loosen up",
+        "Ignore it",
+        "Change to a puppy diet",
+        "See the vet about possible joint pain"
+      ],
+      "a": 3,
+      "why": "Stiffness after rest is a common sign of joint pain.",
+      "card": "l12-c2",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r17",
+      "block": 2,
+      "q": "The “3 days, 3 weeks, 3 months” idea is:",
+      "opts": [
+        "A rough rule of thumb for settling in",
+        "A legal timetable",
+        "How long a dog stays a rescue dog",
+        "A vaccine schedule"
+      ],
+      "a": 0,
+      "why": "It is a rule of thumb, not a timetable.",
+      "card": "l6-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r18",
+      "block": 2,
+      "q": "In the first days, what is best?",
+      "opts": [
+        "A busy park",
+        "A small, quiet world with short walks",
+        "A party to meet friends",
+        "A long car trip"
+      ],
+      "a": 1,
+      "why": "Keep it small and calm at first.",
+      "card": "l6-c2",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r19",
+      "block": 2,
+      "q": "What is a safe space for a new dog?",
+      "opts": [
+        "The hallway by the front door",
+        "The middle of the living room",
+        "A quiet corner where nobody disturbs it",
+        "A crate it is shut in all day"
+      ],
+      "a": 2,
+      "why": "A quiet place the dog can choose.",
+      "card": "l5-c1",
+      "level": 1,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r20",
+      "block": 2,
+      "q": "Your house-trained dog has an accident on day two. Why?",
+      "opts": [
+        "It is being spiteful",
+        "It was never trained",
+        "It wants attention",
+        "Stress and a new home often cause accidents"
+      ],
+      "a": 3,
+      "why": "Go back to basics, without punishment.",
+      "card": "l5-c3",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r21",
+      "block": 2,
+      "q": "When do new dogs most often escape?",
+      "opts": [
+        "In the first days",
+        "After a year",
+        "Only at night",
+        "Never if chipped"
+      ],
+      "a": 0,
+      "why": "Check doors and keep a lead on in the first days.",
+      "card": "l5-c2",
+      "level": 1,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r22",
+      "block": 2,
+      "q": "A new dog seems very quiet, then after weeks shows more barking and play. This is:",
+      "opts": [
+        "A sign it must go back",
+        "Normal as it settles in",
+        "Always a medical emergency",
+        "Rare"
+      ],
+      "a": 1,
+      "why": "Dogs often show more of themselves as they settle.",
+      "card": "l5-c2",
+      "level": 2,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r23",
+      "block": 2,
+      "q": "What should you ask the vet about before changing an older dog’s food?",
+      "opts": [
+        "Nothing, just change it",
+        "Only the price",
+        "Whether a different diet suits its age and health",
+        "Whether it likes chicken"
+      ],
+      "a": 2,
+      "why": "Ask the vet before changing food.",
+      "card": "l12-c1",
+      "level": 2,
+      "skill": "feeding",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r24",
+      "block": 2,
+      "q": "An older dog drinks much more than usual. What should you do?",
+      "opts": [
+        "Take the water away",
+        "Ignore it: it is old",
+        "Add salt to its food",
+        "Book a vet check"
+      ],
+      "a": 3,
+      "why": "Big changes in drinking are worth a check.",
+      "card": "l12-c4",
+      "level": 3,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r25",
+      "block": 3,
+      "q": "How should you stroke a new rescue dog?",
+      "opts": [
+        "Briefly, then stop and see if it asks for more",
+        "Hug it tightly",
+        "Pat its head from above",
+        "Only when it is asleep"
+      ],
+      "a": 0,
+      "why": "A short stroke, then a pause: let the dog choose.",
+      "card": "l7-c1",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r26",
+      "block": 3,
+      "q": "Which body language means “give me space”?",
+      "opts": [
+        "A loose, wiggly body",
+        "Lip licking and turning away",
+        "A soft face",
+        "Play bows"
+      ],
+      "a": 1,
+      "why": "These are early signs of discomfort.",
+      "card": "l7-c2",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r27",
+      "block": 3,
+      "q": "Which training method builds trust?",
+      "opts": [
+        "Shouting",
+        "Physical punishment",
+        "Rewarding what you want to see",
+        "Shock collars"
+      ],
+      "a": 2,
+      "why": "Reward-based training builds trust. Punishment can increase fear.",
+      "card": "l7-c3",
+      "level": 1,
+      "skill": "play",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r28",
+      "block": 3,
+      "q": "Barking, scratching and toileting only when alone suggest:",
+      "opts": [
+        "Spite",
+        "Boredom only",
+        "Good health",
+        "Separation-related distress"
+      ],
+      "a": 3,
+      "why": "It is distress, not spite.",
+      "card": "l8-c3",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r29",
+      "block": 3,
+      "q": "Your dog is reactive to other dogs on lead. What helps?",
+      "opts": [
+        "More distance, and reward calm looking",
+        "Walking straight at the other dog",
+        "Telling it off",
+        "Letting it off the lead"
+      ],
+      "a": 0,
+      "why": "Distance and rewards help a worried dog.",
+      "card": "l9-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r30",
+      "block": 3,
+      "q": "Your dog growls when you reach for its bone. What is best?",
+      "opts": [
+        "Take the bone by force",
+        "Stop, give space, and swap for something better",
+        "Punish the growl",
+        "Hug it"
+      ],
+      "a": 1,
+      "why": "Never take things by force or punish a growl.",
+      "card": "l9-c2",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r31",
+      "block": 3,
+      "q": "Who should you see first about a sudden behaviour change?",
+      "opts": [
+        "A trainer with a quick fix",
+        "Nobody",
+        "The vet",
+        "The neighbours"
+      ],
+      "a": 2,
+      "why": "Pain often causes behaviour change.",
+      "card": "l10-c1",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r32",
+      "block": 3,
+      "q": "A dog and a home are not working out despite real effort. What is responsible?",
+      "opts": [
+        "Sell the dog online",
+        "Leave it with a stranger",
+        "Say nothing and hope",
+        "Talk to the rescue about support or return"
+      ],
+      "a": 3,
+      "why": "Returning a dog to the rescue can be the responsible choice.",
+      "card": "l10-c4",
+      "level": 2,
+      "skill": "health",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

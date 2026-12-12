@@ -1,0 +1,322 @@
+{
+  "type": "rescue-skills",
+  "version": 1,
+  "about": "The adult rescue dog course: the six skills relabelled, and the evidence that counts.",
+  "levels": [
+    {
+      "id": "none",
+      "title": "Not started",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "silver",
+      "title": "Silver",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gold",
+      "title": "Gold",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "law",
+      "name": "Choosing well and the law",
+      "evidence": [
+        {
+          "id": "r-lesson-1",
+          "label": "Lesson: Is an adult rescue dog right for you?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-2",
+          "label": "Lesson: Meeting and matching",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-3",
+          "label": "Lesson: Choosing a rescue responsibly",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-4",
+          "label": "Lesson: The law when you adopt",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "advert-all",
+          "label": "Found every warning sign in the rescue listing",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "theory-passed",
+          "label": "Passed the theory test",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "law-questions",
+          "label": "Answered choosing and law questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toilet",
+      "name": "Home and routine",
+      "evidence": [
+        {
+          "id": "r-lesson-5",
+          "label": "Lesson: Home and a safe space",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "first-wee",
+          "label": "Took your dog out for its first wee",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "toilet-question",
+          "label": "Answered a home question right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-toilets",
+          "label": "Finished a trial with 6 or more toilet trips",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-few-accidents",
+          "label": "Finished a trial with no more than one accident",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sleep",
+      "name": "Decompression",
+      "evidence": [
+        {
+          "id": "r-lesson-6",
+          "label": "Lesson: The first weeks: decompression",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-played",
+          "label": "Played First week plan",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-week-all",
+          "label": "Got every step of First week plan right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-calm",
+          "label": "Kept the first evenings calm in the trial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "night-clean",
+          "label": "No accidents overnight in the trial",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "name": "Trust and training",
+      "evidence": [
+        {
+          "id": "r-lesson-7",
+          "label": "Lesson: Trust and consent-based handling",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sit-2",
+          "label": "Caught two sits",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "walk-5",
+          "label": "Made five good calls on a walk",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "play-questions",
+          "label": "Answered trust and training questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health",
+      "name": "Behaviour and getting help",
+      "evidence": [
+        {
+          "id": "r-lesson-8",
+          "label": "Lesson: Common issues: alone time and house-training",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-9",
+          "label": "Lesson: Common issues: guarding, reactivity and fear",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-10",
+          "label": "Lesson: Getting the right help",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reading-passed",
+          "label": "Passed Reading your dog",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "health-questions",
+          "label": "Answered behaviour questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "feeding",
+      "name": "Health, food and older dogs",
+      "evidence": [
+        {
+          "id": "r-lesson-11",
+          "label": "Lesson: Health and the vet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "r-lesson-12",
+          "label": "Lesson: Older dogs",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "played-food",
+          "label": "Played Safe to eat?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-9-right",
+          "label": "Got 9 foods right in Safe to eat?",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "food-questions",
+          "label": "Answered health questions right",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hazards-passed",
+          "label": "Passed Spot the hazards",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "trial-6-meals",
+          "label": "Finished a trial with 6 meals",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

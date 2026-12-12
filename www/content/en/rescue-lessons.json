@@ -1,0 +1,691 @@
+{
+  "type": "rescue-lessons",
+  "version": 1,
+  "about": "The adult rescue dog course (rescue flag, features/rescue/): twelve short card lessons. Draft for vet, behaviourist and legal review (docs/rescue-track.md). Bodies are named, not linked; unsourced values are marked game assumption there.",
+  "items": [
+    {
+      "id": "lesson-1",
+      "n": 1,
+      "title": "Is an adult rescue dog right for you?",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l1-c1",
+          "title": "A dog with a past",
+          "text": "An adult rescue dog arrives with habits, likes and fears you did not shape. Some settle in days; some take months. You are taking on the dog as it is, not a blank page.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c2",
+          "title": "What you gain",
+          "text": "Many adult dogs are already house-trained and past chewing everything. Their size, energy and character are easier to see than a puppy’s, so a good match is easier to judge.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c3",
+          "title": "Time and patience",
+          "text": "The first weeks need a calm, predictable home and someone around a lot of the time. Plan the adoption for a quiet stretch, not just before a holiday, a move or a new baby.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l1-c4",
+          "title": "Money",
+          "text": "There is usually an adoption fee, then food, insurance, vet care and perhaps a behaviourist. An older dog may need more vet visits. Budget before you fall for a face.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l1-eyes",
+        "at": 2,
+        "mood": "needy",
+        "text": "Everything in your home is new to me: the smells, the noises, the people. I do not know yet that I am staying. Give me time before you decide who I am.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-2",
+      "n": 2,
+      "title": "Meeting and matching",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l2-c1",
+          "title": "Energy, not looks",
+          "text": "Choose for energy and needs, not looks. A young working-type dog may need hours of activity a day; an older dog may want short walks and a soft bed. Be honest about your week.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c2",
+          "title": "Other pets and children",
+          "text": "Ask whether the dog has lived with cats, dogs or children, and how it went. Good rescues test this where they can, and will tell you if they do not know.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c3",
+          "title": "History and unknowns",
+          "text": "Some dogs come with a full history; many with gaps. Ask what is known, what is guessed, and what the dog was like in foster or kennels. Unknowns are normal, not a red flag.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l2-c4",
+          "title": "Meet more than once",
+          "text": "Meet the dog more than once if you can, and walk it. Bring everyone who will live with it, and any resident dog if the rescue asks. Take the rescue’s advice on how to introduce them.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l2-eyes",
+        "at": 3,
+        "mood": "away",
+        "text": "In kennels I may look wild or flat. That is not the whole of me. Ask the people who know me what I am like on a quiet day.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-3",
+      "n": 3,
+      "title": "Choosing a rescue responsibly",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l3-c1",
+          "title": "What good rescues do",
+          "text": "Reputable rescues assess their dogs, are open about what they know, ask about your home and life, and offer support after adoption. Many large UK rescues belong to the Association of Dogs and Cats Homes (ADCH).",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c2",
+          "title": "Home checks",
+          "text": "A home check, in person or by video, is normal. It is not a test you pass by hiding things: it helps the rescue match the dog to your home. Be honest about work hours, other pets and your garden.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c3",
+          "title": "Fees and contracts",
+          "text": "An adoption fee is normal and usually helps cover vet care such as neutering, vaccination and a microchip. Read the adoption contract before you sign it. Many say the dog must come back to the rescue if you cannot keep it.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l3-c4",
+          "title": "Red flags",
+          "text": "Be wary of a “rescue” that has many young puppies of fashionable breeds, will not let you visit, pushes you to decide fast, asks for money before you meet the dog, or offers delivery. Some dealers pose as rescues.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l3-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "I cannot choose who takes me. You can choose a rescue that knows me and will help if things get hard.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-4",
+      "n": 4,
+      "title": "The law when you adopt",
+      "skill": "law",
+      "cards": [
+        {
+          "id": "l4-c1",
+          "title": "Microchip details",
+          "text": "In the UK a dog must be microchipped, and the keeper’s details on the database must be kept up to date. When you adopt, make sure the record is transferred to you. The rescue may do this or tell you how.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c2",
+          "title": "Collar and tag",
+          "text": "In a public place in Great Britain, a dog must wear a collar with the owner’s name and address on it or on a tag, even if it is microchipped. Check the rules where you live.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c3",
+          "title": "Your duty of care",
+          "text": "Animal welfare law across the UK says you must meet your dog’s needs: a suitable place to live, a suitable diet, normal behaviour, company or space from other animals as it needs, and protection from pain, injury and disease.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l4-c4",
+          "title": "Under control",
+          "text": "Your dog must be kept under control in public and on private property. A dog that is new to you is harder to predict, so keep it on a lead and away from crowds until you know it.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l4-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "My chip is how I find my way home if I get lost. Please make sure it says your name now.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-5",
+      "n": 5,
+      "title": "Home and a safe space",
+      "skill": "toilet",
+      "cards": [
+        {
+          "id": "l5-c1",
+          "title": "A safe space",
+          "text": "Before the dog arrives, set up a quiet corner with a bed, water and a chew, away from the front door and busy rooms. Let it be the dog’s place: nobody disturbs it there.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c2",
+          "title": "Dog-proof the house",
+          "text": "Move shoes, cables, bins and food out of reach. Check the garden fence and gate. A new dog may try to escape before it knows this is home.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c3",
+          "title": "House-training again",
+          "text": "Even a house-trained dog may have accidents in a new home. Take it out often at first: after waking, after meals and after excitement. Praise the right place; clean accidents with an enzyme cleaner and no telling off.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l5-c4",
+          "title": "Doors and escapes",
+          "text": "Dogs most often slip out in the first days. Use a lead, check doors before opening them, and think about a double-gate habit. Keep the collar and tag on from day one.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l5-eyes",
+        "at": 1,
+        "mood": "away",
+        "text": "When it is too much, I need somewhere to go where nobody follows me. If I have that, I can cope with the rest.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-6",
+      "n": 6,
+      "title": "The first weeks: decompression",
+      "skill": "sleep",
+      "cards": [
+        {
+          "id": "l6-c1",
+          "title": "The 3-3-3 rule of thumb",
+          "text": "Rescues often describe settling in as three days, three weeks, three months: about three days to stop feeling overwhelmed, three weeks to learn the routine, three months to feel at home. It is a rule of thumb, not a timetable.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c2",
+          "title": "Keep it quiet",
+          "text": "In the first days keep the world small: home, garden and short, quiet walks. Hold off on visitors, busy parks, trips and dog meetings. Let the dog come to you.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c3",
+          "title": "Routine helps",
+          "text": "Meals, walks, toilet trips and bedtime at the same times each day tell a new dog what happens next. Predictable days lower stress faster than treats and fuss.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l6-c4",
+          "title": "Change shows later",
+          "text": "A dog may be very quiet at first, then show more of itself after a few weeks: more play, more barking, sometimes new worries. This is normal. Keep the routine and ask the rescue if you are unsure.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l6-eyes",
+        "at": 2,
+        "mood": "stiff",
+        "text": "At first I may sleep a lot, or not at all. I may not eat. I am not being difficult: I am working out where I am.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-7",
+      "n": 7,
+      "title": "Trust and consent-based handling",
+      "skill": "play",
+      "cards": [
+        {
+          "id": "l7-c1",
+          "title": "Let the dog choose",
+          "text": "Let the dog come to you for contact. Stroke the chest or side for a few seconds, then stop. If it leans in, carry on; if it moves away, let it go. This is a consent test.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c2",
+          "title": "Body language",
+          "text": "Lip licking, yawning, turning away, a tucked tail or going still mean the dog is uncomfortable. Stop what you are doing and give it space.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c3",
+          "title": "Reward what you like",
+          "text": "Reward-based training builds trust: mark and reward what you want to see. Never hit, shout at or physically punish a dog. Punishment can make fear and aggression worse.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l7-c4",
+          "title": "Handling slowly",
+          "text": "Teach handling in small steps for vet checks, grooming and nail care: touch, treat, stop. Some rescue dogs have had bad experiences of being held. Go at the dog’s pace.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l7-eyes",
+        "at": 2,
+        "mood": "away",
+        "text": "If you ask, and listen when I say no, I learn that I can trust you. Then I start saying yes.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-8",
+      "n": 8,
+      "title": "Common issues: alone time and house-training",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l8-c1",
+          "title": "Separation-related behaviour",
+          "text": "Some rescue dogs find being alone very hard. Signs include barking or howling, scratching at doors, toileting and chewing only when left. It is distress, not spite.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c2",
+          "title": "Build alone time slowly",
+          "text": "Start with very short absences while the dog is calm, and build up slowly. Do not leave a new dog for a full working day in its first weeks. Plan cover, such as a sitter or a walker.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c3",
+          "title": "House-training regression",
+          "text": "Stress, a new routine and a new house can all bring back accidents. Go back to basics: frequent trips out, praise outside, no punishment. Ask the vet if it carries on, to rule out a medical cause.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l8-c4",
+          "title": "Help early",
+          "text": "If the dog is distressed when alone, ask the vet and a qualified behaviourist early. Separation problems are easier to help before they become a habit.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l8-eyes",
+        "at": 1,
+        "mood": "needy",
+        "text": "When you leave, I do not know you will come back. Teach me, in little steps, that you always do.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-9",
+      "n": 9,
+      "title": "Common issues: guarding, reactivity and fear",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l9-c1",
+          "title": "Resource guarding",
+          "text": "A dog that stiffens, eats faster or growls over food, toys or a resting place is worried about losing it. Give it space to eat, never take things from its mouth by force, and swap for something better instead.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c2",
+          "title": "Reactivity on lead",
+          "text": "A dog that barks or lunges at other dogs or people on lead is usually worried, not aggressive. Increase the distance, turn away calmly, and reward the dog for looking at the trigger and staying calm.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c3",
+          "title": "Fear",
+          "text": "A scared dog may hide, freeze, shake or try to escape. Do not force it to face what it fears. Let it watch from a distance and go at its pace. Some fears ease; some need a behaviourist.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l9-c4",
+          "title": "A growl is a warning",
+          "text": "A growl means “I am uncomfortable”. Never punish it: a dog punished for growling may learn to bite without warning. Stop, give space, and work out what caused it.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l9-eyes",
+        "at": 1,
+        "mood": "whale",
+        "text": "When I growl, I am talking to you. If you listen, I do not have to shout.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-10",
+      "n": 10,
+      "title": "Getting the right help",
+      "skill": "health",
+      "cards": [
+        {
+          "id": "l10-c1",
+          "title": "Vet first",
+          "text": "Pain and illness often cause behaviour changes. If behaviour changes, or something worries you, see the vet first. Many behaviourists ask for a vet referral.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c2",
+          "title": "Who to choose",
+          "text": "Anyone can call themselves a dog trainer or behaviourist. Look for someone on the register of the Animal Behaviour and Training Council (ABTC), or a member of a body such as the APBC, and who uses reward-based methods only.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c3",
+          "title": "Methods to avoid",
+          "text": "Avoid anyone who uses shock, spray or prong collars, alpha rolls, leash jerks or punishment, or who promises a quick fix. These methods can increase fear and aggression.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l10-c4",
+          "title": "Returning a dog",
+          "text": "Sometimes a dog and a home are not the right match, despite everyone’s best effort. Talking to the rescue early is the responsible thing to do. A good rescue would rather help, or take the dog back, than have it struggle.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l10-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "I do not know what is wrong when I hurt. You can find out, and you can find the right people to help us.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-11",
+      "n": 11,
+      "title": "Health and the vet",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l11-c1",
+          "title": "Register early",
+          "text": "Register with a vet before the dog comes home, and book a check within the first weeks. Bring the rescue’s records: vaccinations, worming, flea treatment, neutering and any medicines.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c2",
+          "title": "Known conditions",
+          "text": "Ask the rescue about any known health problems, medicines and what they cost. An older dog may already have a condition that needs lifelong care.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c3",
+          "title": "Insurance exclusions",
+          "text": "Insurance usually does not cover conditions the dog had, or showed signs of, before the policy started. Read the policy for what counts as pre-existing. Some rescues include a short period of cover; check when it ends.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l11-c4",
+          "title": "Parasites and vaccines",
+          "text": "Keep up flea and worm treatment and vaccine boosters with the vet’s advice. Do not use dog treatments from another pet or a shop without checking the dose with your vet.",
+          "level": 1,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l11-eyes",
+        "at": 3,
+        "mood": "needy",
+        "text": "I may hide pain. Notice when I change: how I walk, eat, drink or sleep. You know me best.",
+        "level": 2,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lesson-12",
+      "n": 12,
+      "title": "Older dogs",
+      "skill": "feeding",
+      "cards": [
+        {
+          "id": "l12-c1",
+          "title": "Mobility",
+          "text": "Older dogs often get stiff joints. Signs include stiffness after rest, slowing on walks and avoiding stairs or jumping. Non-slip rugs, ramps and a supportive bed help. Ask the vet about pain relief.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c2",
+          "title": "Teeth",
+          "text": "Dental disease is common in older dogs: bad breath, drooling or chewing on one side can mean pain. The vet can check teeth at each visit and advise on care.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c3",
+          "title": "Food and weight",
+          "text": "Older dogs may need fewer calories, or a diet for a health problem. Keep an older dog slim: extra weight is hard on joints. Ask the vet before changing food.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "l12-c4",
+          "title": "Comfort and checks",
+          "text": "Many vets suggest more frequent check-ups for older dogs. Shorter, more frequent walks, a warm bed and a calm routine help an older dog enjoy its later years.",
+          "level": 2,
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "eyes": {
+        "id": "l12-eyes",
+        "at": 2,
+        "mood": "happy",
+        "text": "I may be grey around the face and slower on walks. I still want to sniff, to be with you, and to have my bed in the warm spot.",
+        "level": 1,
+        "status": "draft",
+        "reviewer": "",
+        "reviewedAt": ""
+      },
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

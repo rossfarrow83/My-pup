@@ -1,0 +1,135 @@
+{
+  "type": "rescue-badges",
+  "version": 1,
+  "about": "The adult rescue dog course: badges, relabelled for an adult dog.",
+  "items": [
+    {
+      "id": "firstwee",
+      "title": "First wee",
+      "description": "Took your dog to the garden door.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "firstweek",
+      "title": "First week",
+      "description": "Got every step of the First week plan right.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "decompress",
+      "title": "Decompression",
+      "description": "Gold in Decompression.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foodsafe",
+      "title": "Food safe",
+      "description": "Gold in Health, food and older dogs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "readsigns",
+      "title": "Read the signs",
+      "description": "Passed Reading your dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eagle",
+      "title": "Eagle eye",
+      "description": "Passed Spot the hazards.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "notfooled",
+      "title": "Not fooled",
+      "description": "Found every warning sign in the rescue listing.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "timing",
+      "title": "Good timing",
+      "description": "Caught every sit on time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "looselead",
+      "title": "Loose lead",
+      "description": "Made every right call on a short walk.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "gardendoor",
+      "title": "Garden door",
+      "description": "Gold in Home and routine.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rules",
+      "title": "Knows the rules",
+      "description": "Gold in Choosing well and the law.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "remembered",
+      "title": "Remembered",
+      "description": "Cleared a question you once found hard.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "halfway",
+      "title": "Halfway",
+      "description": "Five stops done on the road.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pplate",
+      "title": "P-plate",
+      "description": "Finished the trial and passed all three parts of the test.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "localvet",
+      "title": "Found my local vet",
+      "description": "Opened a vet finder and found a vet you’d use.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "circle",
+      "title": "Joined a prep circle",
+      "description": "Joined a prep circle near you.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

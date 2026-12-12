@@ -1,0 +1,248 @@
+{
+  "type": "rescue-week",
+  "version": 1,
+  "about": "The adult rescue dog course: the First week plan game. Order and choice steps about decompression, each with why and a lesson.",
+  "items": [
+    {
+      "id": "day1",
+      "kind": "order",
+      "lesson": 6,
+      "card": "l6-c3",
+      "level": 1,
+      "q": "Your dog arrives today. Put the first afternoon in order.",
+      "items": [
+        "Straight to the garden on a lead for a toilet trip",
+        "Show it the quiet corner with bed and water",
+        "Let it sniff around at its own pace",
+        "A small meal, then a calm evening at home"
+      ],
+      "why": "A toilet trip, a safe space and time to explore help a new dog feel safer. Keep the first day small and calm.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 1,
+      "q": "Day 2. Friends ask to come round and meet the dog. What do you do?",
+      "opts": [
+        {
+          "id": "wait",
+          "good": true,
+          "label": "Ask them to wait a couple of weeks",
+          "why": "A new dog needs a quiet start before it meets new people at home.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "good": false,
+          "label": "Invite them tonight",
+          "why": "Too much, too soon. New people in its new home can overwhelm a new dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ignore",
+          "good": false,
+          "label": "Let them come but leave the dog shut away",
+          "why": "Better than a party, but the noise and smells still reach the dog. Waiting is kinder.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "In the first days, keep the world small. The 3-3-3 idea is a rule of thumb: a few days to stop feeling overwhelmed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hiding",
+      "kind": "choice",
+      "lesson": 7,
+      "card": "l7-c1",
+      "level": 1,
+      "q": "Day 3. The dog hides behind the sofa. What do you do?",
+      "opts": [
+        {
+          "id": "sit",
+          "good": true,
+          "label": "Sit nearby quietly and let it come to you",
+          "why": "Letting it choose to come out builds trust.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "reach",
+          "good": false,
+          "label": "Reach in to stroke it",
+          "why": "Reaching into a hiding place can scare a dog and lead to a growl or a bite.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "good": false,
+          "label": "Pull it out so it joins the family",
+          "why": "Forcing contact teaches the dog it is not safe to hide. Trust drops.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "A hiding dog is coping. Give it time, and let it choose to approach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walks",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c2",
+      "level": 2,
+      "q": "Day 4. Where should walks go this week?",
+      "opts": [
+        {
+          "id": "quiet",
+          "good": true,
+          "label": "Short walks on quiet routes, on lead",
+          "why": "Quiet routes and a lead keep the dog safe while it learns you.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "park",
+          "good": false,
+          "label": "The busy dog park to make friends",
+          "why": "Busy places and new dogs are a lot for a dog that is still settling.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "offlead",
+          "good": false,
+          "label": "Off lead on a long run",
+          "why": "A new dog may not come back yet, and may bolt if scared.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Keep walks short and quiet at first, always on a lead, and in a well-fitted harness if the dog might slip its collar.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "kind": "order",
+      "lesson": 8,
+      "card": "l8-c2",
+      "level": 2,
+      "q": "Day 5. Put the steps for building alone time in order.",
+      "items": [
+        "Settle the dog with a chew in its safe space",
+        "Step out of the room for a minute",
+        "Come back calmly, with no big fuss",
+        "Slowly make the time a little longer over days"
+      ],
+      "why": "Build alone time in tiny steps while the dog is calm. Do not leave a new dog for a full working day in its first weeks.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "bowl",
+      "kind": "choice",
+      "lesson": 9,
+      "card": "l9-c1",
+      "level": 2,
+      "q": "Day 6. The dog stiffens over its bowl as you walk past. What do you do?",
+      "opts": [
+        {
+          "id": "space",
+          "good": true,
+          "label": "Give it space to eat, somewhere quiet",
+          "why": "A dog that feels safe while eating has less reason to guard.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "take",
+          "good": false,
+          "label": "Take the bowl away to show who is in charge",
+          "why": "Taking food away proves the dog right to worry, and guarding can get worse.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "hand",
+          "good": false,
+          "label": "Feed it by hand while it growls",
+          "why": "Close contact while it is worried is risky. Space first, and ask a behaviourist if it continues.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Guarding is worry about losing something. Give space, never take by force, and get qualified help if it continues.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "week",
+      "kind": "choice",
+      "lesson": 6,
+      "card": "l6-c4",
+      "level": 2,
+      "q": "End of week 1. The dog is still a bit unsure. What now?",
+      "opts": [
+        {
+          "id": "time",
+          "good": true,
+          "label": "Keep the routine and give it time",
+          "why": "Most dogs take weeks or months to feel at home. Keep the routine and ask the rescue if you are worried.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "return",
+          "good": false,
+          "label": "Decide it is not working and return it today",
+          "why": "One week is very early. Talk to the rescue first: they can often help, and returning is an option if it really does not work.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "busier",
+          "good": false,
+          "label": "Make the days busier so it gets used to things",
+          "why": "More change too soon can slow settling. Keep things calm.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "why": "Settling in takes time. The 3-3-3 rule of thumb says three weeks to learn the routine and three months to feel at home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

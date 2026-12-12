@@ -1,0 +1,235 @@
+{
+  "type": "rescue-road",
+  "version": 1,
+  "about": "The adult rescue dog course: the road of ten stops and its tick-box titles.",
+  "items": [
+    {
+      "id": "stop-1",
+      "n": 1,
+      "title": "Is a rescue dog right for you",
+      "description": "Is now the right time for an adult rescue dog? A shortlist of dog types whose needs you can meet, and how to match a dog to your home.",
+      "items": [
+        "match",
+        "l1",
+        "l2"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-2",
+      "n": 2,
+      "title": "Choosing a rescue",
+      "description": "How to tell a reputable rescue from a dealer, and a too-good-to-be-true listing to check.",
+      "items": [
+        "l3",
+        "ad"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-3",
+      "n": 3,
+      "title": "Home, health and the vet",
+      "description": "A safe space, a dog-proof home, the vet and insurance, and what a dog can eat.",
+      "items": [
+        "l5",
+        "l11",
+        "wee",
+        "snack"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-4",
+      "n": 4,
+      "title": "Decompression",
+      "description": "The first weeks, the 3-3-3 rule of thumb and the First week plan game.",
+      "items": [
+        "l6",
+        "rescue-week"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-5",
+      "n": 5,
+      "title": "Trust, training and walks",
+      "description": "Consent-based handling, reward-based training and two games.",
+      "items": [
+        "l7",
+        "sit",
+        "walk"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-6",
+      "n": 6,
+      "title": "Behaviour, help and older dogs",
+      "description": "Alone time, guarding, reactivity and fear, getting the right help, and older dogs.",
+      "items": [
+        "l8",
+        "l9",
+        "l10",
+        "l12"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-7",
+      "n": 7,
+      "title": "The law where you live",
+      "description": "Microchip and tag when you adopt, and the rules for where you live.",
+      "items": [
+        "place",
+        "l4"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-8",
+      "n": 8,
+      "title": "The trial",
+      "description": "Three fast days with an adult rescue dog: settling in, space and routine.",
+      "items": [
+        "trial"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-9",
+      "n": 9,
+      "title": "The test",
+      "description": "Three parts: theory questions, spot the hazards, and reading your dog.",
+      "items": [
+        "mc",
+        "hz",
+        "rd"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stop-10",
+      "n": 10,
+      "title": "Your P-plate",
+      "description": "Your prepared adopter record, to show a rescue.",
+      "items": [
+        "cert"
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "roadItems": [
+    {
+      "id": "match",
+      "title": "Matching shortlist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "wee",
+      "title": "First toilet trip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ad",
+      "title": "Spot the too-good-to-be-true listing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "snack",
+      "title": "Game: Safe to eat?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-week",
+      "title": "Game: First week plan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sit",
+      "title": "Game: Catch the sit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "walk",
+      "title": "Game: A short walk",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "place",
+      "title": "Where you live",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "title": "Quick trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mc",
+      "title": "Test part 1: Theory questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hz",
+      "title": "Test part 2: Spot the hazards",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rd",
+      "title": "Test part 3: Reading your dog",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert",
+      "title": "Your prepared adopter record",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

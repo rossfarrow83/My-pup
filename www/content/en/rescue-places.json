@@ -1,0 +1,88 @@
+{
+  "type": "rescue-places",
+  "version": 1,
+  "about": "The adult rescue dog course: adoption handover steps (replacing the buying steps) and extra rules to check, added to each place's rules. Every rule here is to check by the legal reviewer.",
+  "general": [
+    {
+      "id": "meet",
+      "text": "I met the dog at least once before adopting, with everyone who will live with it",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "agreement",
+      "text": "I read the adoption contract before signing it",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "records",
+      "text": "I have the dog’s health records from the rescue",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "chip",
+      "text": "The microchip record now shows my details",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tag",
+      "text": "The dog has a collar and tag with my name and address",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "text": "I have registered with a vet and booked a first check",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "r-chip-keeper",
+      "places": [
+        "eng",
+        "sco",
+        "wal",
+        "ni"
+      ],
+      "text": "When a dog is adopted, the new keeper must make sure the microchip database shows their details.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-ecollar",
+      "places": [
+        "eng",
+        "wal"
+      ],
+      "text": "Electronic shock collars for dogs are banned in England and Wales.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "r-contract",
+      "places": [
+        "*"
+      ],
+      "text": "An adoption contract may say the dog must go back to the rescue if you cannot keep it, and may stop you selling or giving it away.",
+      "checked": 0,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

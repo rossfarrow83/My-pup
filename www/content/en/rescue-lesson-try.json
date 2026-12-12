@@ -1,0 +1,420 @@
+{
+  "type": "rescue-lesson-try",
+  "version": 1,
+  "about": "The adult rescue dog course: one thing to try per lesson.",
+  "items": [
+    {
+      "id": "l1-try",
+      "lesson": 1,
+      "kind": "sort",
+      "q": "Ready for an adult rescue dog now, or better to wait?",
+      "bins": [
+        "Ready",
+        "Better to wait"
+      ],
+      "items": [
+        {
+          "text": "A quiet few weeks ahead, with someone home a lot",
+          "bin": 0
+        },
+        {
+          "text": "A house move planned next month",
+          "bin": 1
+        },
+        {
+          "text": "Money set aside for vet bills and a behaviourist if needed",
+          "bin": 0
+        },
+        {
+          "text": "Everyone at home has met the dog and wants it",
+          "bin": 0
+        },
+        {
+          "text": "A new dog would be alone all day from the first week",
+          "bin": 1
+        }
+      ],
+      "why": "An adult dog needs time, a calm home and a household that wants it. If the timing is wrong, waiting is kind to you and the dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l2-try",
+      "lesson": 2,
+      "kind": "sort",
+      "q": "Good match for a quiet flat with a full-time worker, or not?",
+      "bins": [
+        "Good match",
+        "Not a good match"
+      ],
+      "items": [
+        {
+          "text": "A calm older dog that is fine alone for a few hours",
+          "bin": 0
+        },
+        {
+          "text": "A young working-type dog that needs hours of activity",
+          "bin": 1
+        },
+        {
+          "text": "A dog that barks a lot when left",
+          "bin": 1
+        },
+        {
+          "text": "A small, low-energy dog used to flat life",
+          "bin": 0
+        }
+      ],
+      "why": "Match energy and needs to your life. A good rescue will help you choose.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l3-try",
+      "lesson": 3,
+      "kind": "spot",
+      "q": "You are looking at a “rescue”. Tap every warning sign.",
+      "items": [
+        {
+          "text": "It offers to deliver the dog to you",
+          "problem": 1,
+          "why": "A reputable rescue wants to meet you and usually see your home."
+        },
+        {
+          "text": "It asks about your work hours and other pets",
+          "problem": 0,
+          "why": "A good rescue matches dogs to homes."
+        },
+        {
+          "text": "It has lots of young puppies of fashionable breeds",
+          "problem": 1,
+          "why": "Some dealers pose as rescues to sell puppies."
+        },
+        {
+          "text": "It wants payment before you have met the dog",
+          "problem": 1,
+          "why": "Never pay before you have met the dog."
+        },
+        {
+          "text": "It gives you an adoption contract to read",
+          "problem": 0,
+          "why": "A contract is a good sign. Read it before signing."
+        },
+        {
+          "text": "It offers support after adoption",
+          "problem": 0,
+          "why": "Good rescues offer help after the dog goes home."
+        }
+      ],
+      "why": "Good rescues ask questions, are open and offer support. Delivery, pressure and many fashionable puppies are warning signs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l4-try",
+      "lesson": 4,
+      "kind": "order",
+      "q": "Put the paperwork after adoption in order.",
+      "items": [
+        "Read and sign the adoption contract",
+        "Take home the dog’s health records",
+        "Check the microchip record shows your details",
+        "Put a tag with your name and address on the collar"
+      ],
+      "why": "The contract comes first, then the records, then make sure the chip and tag point to you. Legal detail to check.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l5-try",
+      "lesson": 5,
+      "kind": "spot",
+      "q": "Tap everything in this room that could be a problem for a new dog.",
+      "pic": true,
+      "items": [
+        {
+          "text": "Front door left open",
+          "problem": 1,
+          "why": "New dogs often slip out in the first days.",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "text": "Quiet bed in a corner",
+          "problem": 0,
+          "why": "A safe space to rest.",
+          "x": 35.5,
+          "y": 6
+        },
+        {
+          "text": "Bin with food in it",
+          "problem": 1,
+          "why": "Food bins can be raided.",
+          "x": 68,
+          "y": 6
+        },
+        {
+          "text": "Phone charger cable",
+          "problem": 1,
+          "why": "Tidy cables away.",
+          "x": 3,
+          "y": 38
+        },
+        {
+          "text": "Water bowl",
+          "problem": 0,
+          "why": "Fresh water should always be down.",
+          "x": 35.5,
+          "y": 38
+        },
+        {
+          "text": "Shoes by the door",
+          "problem": 1,
+          "why": "Move chewable things out of reach.",
+          "x": 68,
+          "y": 38
+        },
+        {
+          "text": "Chew toy",
+          "problem": 0,
+          "why": "Something the dog is allowed to chew.",
+          "x": 3,
+          "y": 70
+        },
+        {
+          "text": "Chocolate on the table",
+          "problem": 1,
+          "why": "Chocolate is toxic to dogs.",
+          "x": 35.5,
+          "y": 70
+        }
+      ],
+      "why": "Close doors, tidy cables, bins and shoes, and keep food away. Give the dog a quiet bed and a chew.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l6-try",
+      "lesson": 6,
+      "kind": "order",
+      "q": "Put the dog’s first day in order.",
+      "items": [
+        "Arrive calmly and take it straight to the garden",
+        "Show it the quiet corner with its bed and water",
+        "Let it explore at its own pace",
+        "A small meal, then a quiet evening"
+      ],
+      "why": "A calm arrival, a toilet trip, a safe space and quiet time help a new dog settle.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l7-try",
+      "lesson": 7,
+      "kind": "feel",
+      "q": "What is the dog saying?",
+      "opts": [
+        "Happy to be stroked",
+        "Not now: give it space"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Leans in with a soft face when you stop stroking",
+          "answer": 0
+        },
+        {
+          "mood": "away",
+          "text": "Turns its head away from your hand",
+          "answer": 1
+        },
+        {
+          "mood": "lick",
+          "text": "Licks its lips while you hold its collar",
+          "answer": 1
+        },
+        {
+          "mood": "stiff",
+          "text": "Goes still when you lean over it",
+          "answer": 1
+        }
+      ],
+      "why": "Leaning in means yes. Turning away, lip licking and going still mean give me space.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l8-try",
+      "lesson": 8,
+      "kind": "sort",
+      "q": "Separation-related distress, or probably something else?",
+      "bins": [
+        "Likely distress",
+        "Something else"
+      ],
+      "items": [
+        {
+          "text": "Howls only after you leave",
+          "bin": 0
+        },
+        {
+          "text": "Chews the door frame only when alone",
+          "bin": 0
+        },
+        {
+          "text": "Barks at the postman when you are home",
+          "bin": 1
+        },
+        {
+          "text": "Toilets indoors only when left",
+          "bin": 0
+        },
+        {
+          "text": "Sleeps calmly while you are out, on the camera",
+          "bin": 1
+        }
+      ],
+      "why": "Problems that happen only when the dog is alone point to distress. A vet and a qualified behaviourist can help.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l9-try",
+      "lesson": 9,
+      "kind": "feel",
+      "q": "What is the dog feeling?",
+      "opts": [
+        "Relaxed",
+        "Worried: give it space"
+      ],
+      "items": [
+        {
+          "mood": "happy",
+          "text": "Loose body, chewing a toy in the garden",
+          "answer": 0
+        },
+        {
+          "mood": "whale",
+          "text": "Freezes over its bowl as you walk past, whites of its eyes showing",
+          "answer": 1
+        },
+        {
+          "mood": "growl",
+          "text": "Growls when a child reaches for its bone",
+          "answer": 1
+        },
+        {
+          "mood": "away",
+          "text": "Turns away and walks off when another dog comes near",
+          "answer": 1
+        }
+      ],
+      "why": "Freezing, growling and turning away are all ways of saying back off. Give space and get help with guarding or fear.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l10-try",
+      "lesson": 10,
+      "kind": "sort",
+      "q": "Good help, or help to avoid?",
+      "bins": [
+        "Good help",
+        "Avoid"
+      ],
+      "items": [
+        {
+          "text": "A vet check first to rule out pain",
+          "bin": 0
+        },
+        {
+          "text": "A behaviourist on the ABTC register who uses rewards",
+          "bin": 0
+        },
+        {
+          "text": "A trainer who uses a shock collar for a quick fix",
+          "bin": 1
+        },
+        {
+          "text": "Talking to the rescue early when you are worried",
+          "bin": 0
+        },
+        {
+          "text": "Someone who says to show the dog who is boss",
+          "bin": 1
+        }
+      ],
+      "why": "Start with the vet, then choose reward-based, qualified help. Talk to the rescue early.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l11-try",
+      "lesson": 11,
+      "kind": "order",
+      "q": "Put the vet steps in order.",
+      "items": [
+        "Register with a vet before the dog comes home",
+        "Take the rescue’s records to the first check",
+        "Ask about known conditions and their cost",
+        "Check what your insurance excludes"
+      ],
+      "why": "Register early, share the records, plan for known conditions and know what insurance will not cover.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "l12-try",
+      "lesson": 12,
+      "kind": "spot",
+      "q": "Your older dog: tap every sign worth a vet check.",
+      "items": [
+        {
+          "text": "Stiff when it gets up after a rest",
+          "problem": 1,
+          "why": "A common sign of joint pain."
+        },
+        {
+          "text": "Sleeps more than it did as a young dog",
+          "problem": 0,
+          "why": "Older dogs often sleep more."
+        },
+        {
+          "text": "Bad breath and drooling",
+          "problem": 1,
+          "why": "Possible dental disease."
+        },
+        {
+          "text": "Drinking much more than usual",
+          "problem": 1,
+          "why": "Worth a vet check."
+        },
+        {
+          "text": "Enjoys a slower sniffy walk",
+          "problem": 0,
+          "why": "Perfectly normal."
+        },
+        {
+          "text": "Avoids the stairs it used to climb",
+          "problem": 1,
+          "why": "Possibly pain or stiffness."
+        }
+      ],
+      "why": "Stiffness, dental signs and big changes in drinking are worth a vet check. Slowing down a little is normal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

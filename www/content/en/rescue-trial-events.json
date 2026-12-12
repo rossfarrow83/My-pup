@@ -1,0 +1,327 @@
+{
+  "type": "rescue-trial-events",
+  "version": 1,
+  "about": "The adult rescue dog course: the quick trial's events for an adult dog in its first days. Costs are the puppy trial's, a game assumption.",
+  "night": [
+    {
+      "id": "calm",
+      "label": "Sit with it calmly and take it out once, quietly",
+      "result": "Calm and boring helps. Many new dogs are unsettled at first.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "ignore",
+      "label": "Ignore it completely",
+      "result": "The dog stayed unsettled and had an accident. A new dog may need reassurance and a toilet trip.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "play",
+      "label": "Get up and play",
+      "result": "Play makes the evening exciting. Expect a later night.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "insure",
+      "title": "Insurance",
+      "text": "A policy for this dog is quoted at {cost} a month. The rescue’s notes mention an old ear problem.",
+      "options": [
+        {
+          "id": "cover",
+          "label": "Take the cover, and read what it excludes",
+          "result": "You are covered for new problems. The old ear problem is likely excluded as pre-existing. Vet bills later will cost you the excess only.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Skip insurance for now",
+          "result": "No cover. You will pay any vet bill in full.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "alone",
+      "title": "You have to go out",
+      "text": "On a normal weekday you are out for {hours} hours.",
+      "hours": {
+        "2": "4 to 6",
+        "3": "more than 6"
+      },
+      "options": [
+        {
+          "id": "walker",
+          "label": "Book a dog walker (£15)",
+          "result": "The walker breaks up the day. A new dog should not be alone for long in its first weeks.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Leave the dog alone",
+          "result": "Left that long so soon, a new dog may become distressed, bark, chew or toilet indoors.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choc",
+      "title": "Kitchen worktop",
+      "text": "There is a chocolate bar on the worktop, and your new dog is tall enough to reach it.",
+      "options": [
+        {
+          "id": "move",
+          "label": "Put it away",
+          "result": "Good. Chocolate is toxic to dogs, and an adult dog can reach worktops.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leave",
+          "label": "Leave it there",
+          "result": "The dog ate it. Chocolate is toxic to dogs; you phone the vet.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night1",
+      "title": "First night",
+      "text": "It is the middle of the night. The dog is pacing and will not settle in its new bed.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet",
+      "title": "First vet check",
+      "text": "The first check with your new vet is due. Bring the rescue’s records.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Go to the vet",
+          "result": "The vet checks the dog over and notes the old ear problem. You are registered and the records are on file.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "child",
+      "title": "Visiting child",
+      "text": "A visiting child wants to hug your new dog. The dog is turning its head away.",
+      "options": [
+        {
+          "id": "step-in",
+          "label": "Step in calmly",
+          "result": "Right call. Turning away means the dog is uncomfortable. Hugs can scare a dog, especially one new to you.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "let-them",
+          "label": "Let them carry on",
+          "result": "The dog grumbled and walked off. It was saying it was uncomfortable. Hugging is a common cause of bites.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "night2",
+      "title": "A noise in the night",
+      "text": "A loud noise outside wakes the dog. It whines at the bedroom door.",
+      "options": "night",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "groom",
+      "title": "Grooming",
+      "text": "The dog’s coat is matted and its nails are long. It flinches when you touch its paws.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Book a calm groomer and go slowly",
+          "result": "A patient groomer and small steps help a dog that is worried about being handled.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "skip",
+          "label": "Hold it still and do it yourself",
+          "result": "The dog panicked. Forcing handling can make the fear worse.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cable",
+      "title": "Chewing",
+      "text": "Your dog is chewing a phone charger cable.",
+      "options": [
+        {
+          "id": "swap",
+          "label": "Swap it for a chew",
+          "result": "Swap, then tidy the cable away. Teach what to chew instead.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "tell-off",
+          "label": "Tell it off",
+          "result": "Telling off does not teach what to chew, and can damage trust with a new dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stomach",
+      "title": "Upset stomach",
+      "text": "The dog has been sick twice. The vet wants to see it today.",
+      "options": [
+        {
+          "id": "go",
+          "label": "Go to the vet",
+          "result": "",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "resultInsured": "You paid the £90 excess. Without insurance the bill would have been £220.",
+      "resultUninsured": "You paid the full £220. With insurance it would have been the £90 excess.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "visitors",
+      "title": "Friends want to visit",
+      "text": "Friends want to come round tonight to meet the new dog.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Ask them to wait a couple of weeks",
+          "result": "Good. A new dog needs a quiet start. Visitors can come once it has settled.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "party",
+          "label": "Have them round for drinks",
+          "result": "The dog hid behind the sofa all evening and did not eat. Too much, too soon.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "hide",
+      "title": "Hiding",
+      "text": "The dog has hidden behind the sofa and will not come out.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Sit nearby quietly and let it come out",
+          "result": "After a while the dog came out to sniff you. Letting it choose builds trust.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "pull",
+          "label": "Pull it out by the collar",
+          "result": "The dog froze and showed the whites of its eyes. Forcing contact can damage trust.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lunge",
+      "title": "On the walk",
+      "text": "Another dog appears on your walk. Your dog stiffens and starts to bark.",
+      "options": [
+        {
+          "id": "away",
+          "label": "Turn away calmly and add distance",
+          "result": "Your dog calmed down as the distance grew. Reward calm looking next time.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "past",
+          "label": "Walk straight past",
+          "result": "Your dog lunged and barked. Too close, too soon. Distance helps a worried dog.",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}
