@@ -115,6 +115,10 @@ The charts are plain SVG in the page's own colours (light and dark), with a hove
 and a "Show as a table" view. "Download CSV" gives the same counts (section, measure, group, value) and nothing else;
 each download is recorded in the audit log (`admin_insights_export`).
 
+With the `checkins` flag on, the tab ends with an **Outcomes** section: counts from the outcome check-ins at 1, 6
+and 12 months, which have their own consent, separate from usage statistics, and a minimum group of 10. See
+`docs/outcomes.md`.
+
 ## The events
 
 Types: `int` whole number, `num` number (2 decimal places), `bool` true or false, `id` a short code (see above).

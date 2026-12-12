@@ -26,6 +26,7 @@ outside the marketing rules.
 | reminders | three "carry on" emails at day 2, 5 and 12 of inactivity | People who started, have not passed, and have not turned reminders off. With `REMINDERS_NEED_CONSENT = "on"`, only people with marketing consent | One-click link and header |
 | marketing | "Your puppy misses you" (at most every 90 days, after the reminders) | **Only** people with recorded marketing consent | One-click link and header; Postmark's broadcast stream |
 | invite | household invite (an owner typed the address), partner invite (only when the partner ticked that the person agreed to give their email, 0005) | Someone who is not a user yet, once | One-click "never email me" |
+| checkins | "Your N-month check-in is ready" (`checkin_due`), at most one per outcome check-in at 1, 6 and 12 months (0024, `docs/outcomes.md`; `checkins` flag, off) | **Only** signed-in people who agreed to check-ins and ticked "Email me when a check-in is ready". Answering, skipping, turning the emails off or stopping check-ins cancels what is waiting | One-click "Stop check-in emails" (`c=checkins`, which calls `checkin_emails_off`); "all" and "never" stop them too |
 | auth | Supabase's magic link and sign-up confirmation | Sent by Supabase via custom SMTP, not the Worker | Not applicable |
 
 Stopping: reminders stop when the person passes (a certificate, or a pass recorded in their progress), turns

@@ -71,6 +71,11 @@ exploitable; the change or setting just narrows what could go wrong.
   the admin statistics views are not readable through the API.
 - **Admin functions** all go through `require_admin()` with the right minimum role and a reason, and write the audit
   log; `admin_audit` is append-only (also for the database owner); nobody can add themselves to `admin_users`.
+- **Outcome check-ins (0024)**: people read only their own enrolment, consent records and answers, and can add an
+  answer directly only for themselves, only for an animal they enrolled, and only in the answer columns; changes go
+  through the `checkin_*` functions. Staff never read rows: `admin_checkin_outcomes` (admins only) and
+  `partner_checkin_outcomes` (a partner's own sharing group) return counts, with nothing for a group under 10.
+  `checkin_emails_off` is the email Worker's (service role) alone. Checked by `supabase/tests/checkins_check.sql`.
 - **Households and partners**: members see only their own households, invites are single-use and expire, partner
   staff see only their organisation, partner invite info for the public key shows only verified organisations.
 - **Realtime**: live channels are private (`live:<household id>`), and `realtime.messages` policies call

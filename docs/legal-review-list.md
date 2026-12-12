@@ -87,6 +87,70 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | T15 | Changing the terms and changing or withdrawing paid digital content. |
 | T16 | "Puppy's here" companion: "Records entered by the owner; not medical advice" on the vet summary and in the calendar file, and "the app never suggests dates, schedules or doses". Is that wording enough (with T03)? Reminders are best effort (phone notifications can be late or not come, browser ones only while a tab is open): should the terms or the screen say the owner stays responsible for their vet's dates? |
 
+## Outcome check-ins (`checkins` flag, off; `docs/outcomes.md`)
+
+Consented questions 1, 6 and 12 months after the puppy or kitten comes home (or after the certificate). Built and
+switched off; the flag can only be switched on by a release (`REMOTE_POLICY`), after this review. The wording below is
+the English as the app shows it (`www/content/en/strings-checkins.json`; German and Welsh drafts beside it); the version
+recorded with each consent is `2026-12` (`CONSENT_VERSION` in `features/checkins/model.js`). The exact text shown is
+stored with each yes, change and withdrawal (`checkin_consents.wording`, 0024).
+
+**The consent screen, signed in** (answers are sent):
+
+> **Check-ins after your puppy comes home**
+>
+> **Why we ask** We want to find out whether Trial Run helps people give a dog a good, lasting home: do dogs stay with the people who take them on, are they registered with a vet and insured, and how confident do owners feel? Your answers help us improve the course and show charities, partners and funders what difference it makes.
+>
+> **What we ask** 1, 6 and 12 months after your puppy comes home (or after your certificate, if you do not give a date), we ask whether you still have your dog (and if not, what happened), whether they are registered with a vet, insured and have up-to-date microchip details, whether you have had any behaviour problems, and how confident you feel, from 0 to 10. Every question is optional and each check-in takes under 2 minutes. We remind you with a card in the app, and by email only if you ask for it below. We do not send phone notifications about check-ins.
+>
+> **Who sees your answers** Your answers are kept with your account. Our team sees only totals for groups of at least 10 people, never your answers on their own. We may publish or share these totals in reports, never anything that identifies you. We never sell your answers. If you share your progress with a rescue, breeder or club through Trial Run, they can see the same kind of totals for their own group only (at least 10 people), and only while you share. They never see your answers.
+>
+> **Changing your mind** You can stop at any time in Me. Stopping deletes your answers. You can also download or delete everything we hold about you in Me.
+>
+> This is separate from usage statistics and from marketing emails: saying yes or no here changes neither.
+>
+> When did your puppy come home? (optional) [date] · Leave it empty if they are not home yet: we will count from your certificate date ({date}) instead. You can change it later in Me.
+>
+> [ ] Email me when a check-in is ready (3 emails at most, each with a link to stop them) (only with accounts and the `emails` flag)
+>
+> [Yes, check in with me] [No thanks]
+
+**Without an account** (answers stay on the phone), the "Who sees your answers" and "Changing your mind" paragraphs are:
+
+> You are not signed in, so your answers stay on this phone and are not sent anywhere. Nobody else sees them, and they are not counted in our reports.
+>
+> You can stop at any time in Me. Stopping deletes your answers from this phone.
+
+**The offer** (under the certificate, on the Road when the companion says the puppy is home): "Can we check in with you later?
+Three short, optional check-ins, 1, 6 and 12 months after your puppy comes home, help us find out whether the course makes a difference for dogs and the people who take them on." with "Your answers are counted with everyone else's. Nobody sees your answers on their own." or "Your answers stay on this phone and are not sent anywhere.".
+
+**Stopping** (Me): "Stop check-ins and delete your answers? Your answers are deleted from this phone and from our records, and we will not ask or email you again. We keep a note that you agreed and then stopped, as a record of your choice." (signed in) or "Your answers are deleted from this phone and we will not ask you again.".
+
+**The questions** (every one optional; "Skip this check-in" records only a skip):
+
+1. Do you still have your dog? Yes / No. If no: What happened? (optional) I found them a new home / They went back to the breeder or a rescue / They died / Something else; then "Thank you for telling us. We know this can be hard to talk about, whatever happened, and there is no judgement here. Your answer helps us make the course better for others." and links to Blue Cross pet bereavement support and Dogs Trust (Cats Protection for a cat). Questions 2 to 5 are not asked.
+2. Is your dog registered with a vet? Yes / Not yet / No
+3. Is your dog insured? Yes / No / Not sure
+4. Are your dog's microchip details up to date (your address and phone number)? Yes / No / Not sure
+5. Have you had any of these with your dog? Tick any that apply. Toilet accidents indoors, Chewing or destroying things, Upset when left alone, Pulling on the lead, Jumping up at people, Mouthing or nipping, Barking a lot, Barking or lunging at other dogs or people, Guarding food, toys or places, Fearful or anxious, Not coming back when called, Something else; None of these. (Kitten: Toileting outside the litter tray, Scratching furniture, Biting or scratching people, Fearful or hiding a lot, Very active or noisy at night, Fighting with other pets, Spraying indoors, Upset when left alone, Something else.) Ticking a problem shows "A qualified trainer or behaviourist can help with most of these, and the sooner the better." and "Find help near you".
+6. How confident do you feel looking after your dog right now? 0 to 10 (0: not at all; 10: completely).
+
+**The email** (`www/content/en/emails/checkin_due.json`, category `checkins`), only for people who ticked the box: subject
+"Your {wave}-month check-in is ready", a link to the app, its own one-click "Stop check-in emails" link.
+
+| # | Question for the lawyer |
+|---|---|
+| OC01 | Lawful basis. We propose consent (UK GDPR art. 6(1)(a)) for the answers, separate from usage statistics and marketing, withdrawable in Me. Is consent right, or legitimate interests with an opt-out? Is the consent screen (above) specific, informed and unambiguous enough, and is "Yes, check in with me" a clear affirmative act? |
+| OC02 | Special category data. "Behaviour problems", the animal's death and whether the person gave the animal up are about the animal, not the person, but could reveal something about the person's circumstances (health, housing, money). Is any of this special category data (art. 9) or otherwise high-risk, and is a DPIA needed before launch? |
+| OC03 | "Only aggregated and anonymised in reports": groups of fewer than 10 answers show no numbers, and the species split is hidden when it would let a small group be worked out by subtraction (`checkin_outcomes_for`). Are totals at this threshold anonymous for publication to partners, investors and funders, or still personal data? Is 10 the right minimum? |
+| OC04 | Partners: a rescue, breeder or club sees the same totals for its own group, counting only people who share their progress with it (`cohort_memberships.sharing`), with the same minimum. The person agreed to share *progress* (0004 wording), not check-in answers. Is a mention in the check-in consent ("If you share your progress...") enough, or do partners need a separate tick? |
+| OC05 | Support links shown to someone whose animal died or was given up (Blue Cross pet bereavement, Dogs Trust, Cats Protection): are we allowed to name and link these charities, and are the links right? Should Scotland, Wales and Northern Ireland have their own? |
+| OC06 | Email reminders (PECR). They go only to people who ticked "Email me when a check-in is ready", each with a one-click unsubscribe, and stop when they answer, skip or stop check-ins. Is this a service message or direct marketing? Is the tick box enough consent? |
+| OC07 | Without an account the answers stay on the phone and are never sent (the wording says so). If the person signs in later, nothing is sent until they agree again with the signed-in wording. Is that right, or must device-only answers never be uploaded at all? |
+| OC08 | Retention. Answers are kept while the account exists and the person takes part; a clean-up item `checkin_answers` is built and **off** (D10). Withdrawing deletes the answers but keeps the consent records (yes, changes, stop, with the wording) as proof. What periods should apply to answers and to consent records? |
+| OC09 | The privacy notice (`www/privacy.html`) does not mention check-ins yet. Add a section (what, why, basis, who sees totals, partners, retention, withdrawal) before the flag is switched on. |
+| OC10 | Claims. Reports from these answers describe people who chose to answer (`docs/outcomes.md`): any public or investor statement built on them must not claim the course caused an outcome. Should the wording ("show charities, partners and funders what difference it makes") be softened? |
+
 ## Retention gaps
 
 What the code deletes automatically, and where nothing is set. "Job" says what runs the deletion.
@@ -125,6 +189,7 @@ when it is installed (or a Worker's daily job). Each is **off** until its period
 | Hand-over links (`#take=`) | Never stored: the trial is inside the link | Nothing to delete |
 | Kickstarter reward records, credit names, votes | Reward record kept after account deletion without the account; names until removed in the app or the account is deleted; votes kept without the account | **No period set** for the reward record (P34) |
 | Companion records and entries (`companion_pets`, `companion_entries`, 0023) | Until the owner deletes the record or their account; a shared record passes to a household member (P42); a removed entry keeps an empty row until the record goes | **No period set** (P41). The copy on the phone stays until the record is deleted there |
+| Outcome check-in answers (`checkin_answers`, 0024) | Until the person stops check-ins or deletes the account; consent records (`checkin_consents`) until the account is deleted | Clean-up of answers built, **off until D10** (`checkin_answers`); consent records: **No period set** (OC08) |
 
 ## Things found in the code while writing (not changed here)
 
