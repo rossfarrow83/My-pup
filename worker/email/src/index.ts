@@ -21,6 +21,7 @@
      POST /review/sign-in {email, code}                    the App Review demo account (REVIEW_DEMO = "on")
      POST /forms/waitlist {..., turnstile_token}           join.html, checked with Turnstile, then saved
      POST /forms/concern  {..., turnstile_token}           support.html, checked with Turnstile, then submit_concern()
+     POST /forms/directory {p, turnstile_token}            provider-apply.html, checked with Turnstile, then directory_apply()
    GET /health                                           -> {ok, version, sending, provider} (admin console Service health)
 
    Nothing is sent unless SENDING = "on" and EMAIL_PROVIDER names a provider whose key is set. Logs never hold
@@ -32,7 +33,7 @@ import { planReminders, type Candidate } from "./plan";
 import { render, isTemplate, CATEGORY } from "./render";
 import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
-import { concernForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
+import { concernForm, directoryForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
 
@@ -336,12 +337,13 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
     }
 
     /* Store readiness (src/store.ts): the App Review demo sign-in and the Turnstile-checked forms. */
-    const store: Record<string, typeof reviewSignIn> = { "/review/sign-in": reviewSignIn, "/forms/waitlist": waitlistForm, "/forms/concern": concernForm };
+    const store: Record<string, typeof reviewSignIn> = { "/review/sign-in": reviewSignIn, "/forms/waitlist": waitlistForm, "/forms/concern": concernForm, "/forms/directory": directoryForm };
     if (store[path]) {
       if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
       if (!allowed) return json({ error: "origin" }, 403, h);
       if (req.method !== "POST") return json({ error: "method" }, 405, { ...h, Allow: "POST, OPTIONS" });
-      const b = await readJson(req, MAX_FORM_BODY); if (!b) return json({ error: "bad_json" }, 400, h);
+      /* a directory application carries its consent wording, so it may be a little larger than the other forms */
+      const b = await readJson(req, path === "/forms/directory" ? 12 * 1024 : MAX_FORM_BODY); if (!b) return json({ error: "bad_json" }, 400, h);
       const r = await store[path](b, env, deps.fetch);
       return json(r.body, r.status, h);
     }

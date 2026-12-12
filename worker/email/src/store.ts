@@ -23,6 +23,12 @@
          "Tell me when it launches"). Saved in waitlist.source (0020_waitlist_source.sql); left out when not sent, so
          join.html's sign-ups are saved exactly as before. Anything else is refused with "invalid_input".
 
+     POST /forms/directory {p, turnstile_token}
+         provider-apply.html (the verified provider directory, docs/directory.md), when config.js has directoryApplyUrl
+         and a Turnstile site key. After the Turnstile check (action "directory") the application goes through
+         directory_apply() (0026_directory.sql) with the public key, exactly as the page would, so its checks and rate
+         limits still apply. Nothing is ever approved here: every application waits for staff.
+
    Logs: the route and the outcome only. Never addresses, codes, tokens or IP addresses. */
 import { safeEqual, type Fetch } from "./crypto";
 import { rest, rpc, type Db } from "./supabase";
@@ -146,6 +152,25 @@ export async function concernForm(b: Record<string, any>, env: StoreEnv, fetch: 
   const code = out && typeof (out as { message?: unknown }).message === "string" ? (out as { message: string }).message : "";
   const known = ["invalid_input", "invalid_email", "too_many_reports", "too_many_requests"].includes(code) ? code : "";
   log({ event: "form", form: "concern", outcome: known || "error", status: res.status });
+  if (known) return { status: res.status >= 400 && res.status < 500 ? res.status : 400, body: { message: known } };
+  return { status: 502, body: { message: "server" } };
+}
+
+/** The verified provider directory's application (provider-apply.html), after the Turnstile check: directory_apply() with
+    the public key, as the page would call it. Returns the reference (a JSON string), or the database's error code as
+    {message}, like PostgREST. The application itself is never logged. */
+export async function directoryForm(b: Record<string, any>, env: StoreEnv, fetch: Fetch): Promise<Reply> {
+  if (!formsOn(env) || !env.SUPABASE_ANON_KEY) return { status: 503, body: { message: "not_configured" } };
+  if (!(await turnstileOk(b.turnstile_token, "directory", env, fetch))) { log({ event: "form", form: "directory", outcome: "turnstile_failed" }); return { status: 403, body: { message: "turnstile_failed" } }; }
+  if (!b.p || typeof b.p !== "object" || Array.isArray(b.p)) return { status: 400, body: { message: "invalid_input" } };
+  const res = await fetch(`${env.SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/rpc/directory_apply`, {
+    method: "POST", headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ p: b.p })
+  });
+  const out = (await res.json().catch(() => null)) as unknown;
+  if (res.ok && typeof out === "string") { log({ event: "form", form: "directory", outcome: "saved" }); return { status: 200, body: out }; }
+  const code = out && typeof (out as { message?: unknown }).message === "string" ? (out as { message: string }).message : "";
+  const known = ["invalid_input", "invalid_email", "no_breeders", "already_applied", "too_many_requests"].includes(code) ? code : "";
+  log({ event: "form", form: "directory", outcome: known || "error", status: res.status });
   if (known) return { status: res.status >= 400 && res.status < 500 ? res.status : 400, body: { message: known } };
   return { status: 502, body: { message: "server" } };
 }

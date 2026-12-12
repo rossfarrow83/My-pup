@@ -29,6 +29,7 @@ class Fake {
   turnstile: Record<string, unknown> = { success: true, action: "waitlist", hostname: "rossfarrow83.github.io" };
   link: { status: number; body: unknown } = { status: 200, body: { id: "u1", email: DEMO, hashed_token: "hashed-token-123", verification_type: "magiclink", action_link: "https://demo.supabase.co/auth/v1/verify?token=x" } };
   concern: { status: number; body: unknown } = { status: 200, body: "ABCD2345" };
+  directory: { status: number; body: unknown } = { status: 200, body: "DTEST234" };
   fetch = async (input: string, init: RequestInit = {}): Promise<Response> => {
     const headers = (init.headers || {}) as Record<string, string>;
     const call = { url: input, method: (init.method || "GET").toUpperCase(), headers, body: String(init.body || "") };
@@ -39,6 +40,7 @@ class Fake {
     if (u.pathname === "/auth/v1/admin/generate_link") return ok(this.link.body, this.link.status);
     if (u.pathname === "/rest/v1/rpc/review_demo_reset") return ok("0f000000-0000-0000-0000-000000000003");
     if (u.pathname === "/rest/v1/rpc/submit_concern") return ok(this.concern.body, this.concern.status);
+    if (u.pathname === "/rest/v1/rpc/directory_apply") return ok(this.directory.body, this.directory.status);
     if (u.pathname === "/rest/v1/waitlist") return ok(null, 201);
     if (u.pathname === "/rest/v1/rpc/email_claim_due") { const q = this.queue; this.queue = []; return ok(q); }
     if (u.pathname === "/rest/v1/rpc/email_mark") { this.marks.push(JSON.parse(call.body)); return ok(null); }
@@ -247,5 +249,43 @@ describe("Turnstile-checked forms", () => {
     fake.turnstile = { success: false };
     res = await handle(req("/forms/concern", { p_category: "other", p_details: "Something happened.", turnstile_token: "tok" }), ENV, deps);
     expect(await res.json()).toEqual({ message: "turnstile_failed" });
+  });
+});
+
+describe("the directory application form (provider-apply.html)", () => {
+  const P = { type: "groomer", business_name: "Example Test Grooming", town: "Testtown", nation: "eng", areas: ["ZZ1"], contact_name: "Test Person", contact_email: "applicant@example.org" };
+  it("checks the token with action directory, then calls directory_apply with the public key and returns the reference", async () => {
+    fake.turnstile = { success: true, action: "directory" };
+    const res = await handle(req("/forms/directory", { p: P, turnstile_token: "tok" }), ENV, deps);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toBe("DTEST234");
+    const c = fake.to("/rest/v1/rpc/directory_apply")[0];
+    expect(c.headers.Authorization).toBe("Bearer anon-key");
+    expect(JSON.parse(c.body)).toEqual({ p: P });
+  });
+  it("refuses a failed token, a missing application, and is off without TURNSTILE_SECRET", async () => {
+    fake.turnstile = { success: false };
+    let res = await handle(req("/forms/directory", { p: P, turnstile_token: "tok" }), ENV, deps);
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ message: "turnstile_failed" });
+    fake.turnstile = { success: true, action: "directory" };
+    res = await handle(req("/forms/directory", { p: [1], turnstile_token: "tok" }), ENV, deps);
+    expect(res.status).toBe(400);
+    res = await handle(req("/forms/directory", { p: P, turnstile_token: "tok" }), { ...ENV, TURNSTILE_SECRET: "" }, deps);
+    expect(res.status).toBe(503);
+    expect(fake.to("/rest/v1/rpc/directory_apply").length).toBe(0);
+  });
+  it("passes the database's own codes through; anything else is a server error", async () => {
+    fake.turnstile = { success: true, action: "directory" };
+    for (const code of ["no_breeders", "already_applied", "too_many_requests", "invalid_input"]) {
+      fake.directory = { status: 400, body: { code: "P0001", message: code } };
+      const res = await handle(req("/forms/directory", { p: P, turnstile_token: "tok" }), ENV, deps);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ message: code });
+    }
+    fake.directory = { status: 500, body: { message: "internal details" } };
+    const res = await handle(req("/forms/directory", { p: P, turnstile_token: "tok" }), ENV, deps);
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ message: "server" });
   });
 });
