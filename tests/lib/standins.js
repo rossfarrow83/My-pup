@@ -9,7 +9,8 @@
      constants and pure helpers (VENUE_TYPES, looksLikeAddress, partnerLink...) are the real ones; every call that
      would reach Supabase goes to window.__cloud(name, args) instead, answered by CLOUD below.
    - CLOUD, RPC and HTTP: small answers, the shapes the app expects (taken from each feature's own suite), for a
-     signed-in person with nothing saved yet, who is also an admin and a partner organisation's owner. A call not
+     signed-in person with nothing saved yet, who is also an admin and the owner of a partner organisation (and, for
+     the council portal, of a council and an examiner organisation). A call not
      listed gets a "could not reach the server" error (TRCloud) or a 404 (anything else), and is recorded in
      log.unanswered, so a suite can fail on it. The real rules are tested in each feature's own suite and in
      supabase/tests/.
@@ -79,6 +80,13 @@ function cloudStub() {
 /* The person signed in through the stand-in: an admin too, so the admin console shows every tab. */
 const USER = { id: 'u-all', email: 'ash@example.test' };
 const ORG = { id: '00000000-0000-4000-8000-0000000000a1', name: 'Example Rescue', type: 'rescue', area: 'Leeds', verification: 'verified', plan: 'rescue', my_role: 'owner', logo_url: null, colour: null, welcome: null };
+/* With councilPortal on, the same person also runs a council and an examiner organisation (verified and set up by an
+   admin), so the portal's council and examiner tabs are reached too (shapes from tests/council.js). */
+const COUNCIL = Object.assign({}, ORG, { id: '00000000-0000-4000-8000-0000000000c1', name: 'Example Borough Council', type: 'council', area: 'Example Borough', plan: 'council' });
+const EXAMINER = Object.assign({}, ORG, { id: '00000000-0000-4000-8000-0000000000e1', name: 'Example Examiners', type: 'examiner', area: 'Hanover (example)', plan: 'council' });
+const ORGS = [ORG, COUNCIL, EXAMINER];
+const HANDOFF = { id: '00000000-0000-4000-8000-0000000000f1', org_id: EXAMINER.id, org_name: EXAMINER.name, place: 'de-ni', fields: ['first_name', 'email'], status: 'sent', created_at: '2026-12-01T10:00:00Z', expires_at: '2027-03-01T10:00:00Z' };
+const MONTHS = (() => { const out = []; for (let i = 11; i >= 0; i--) out.push(new Date(Date.UTC(2026, 11 - i, 1)).toISOString().slice(0, 7)); return out; })();
 const CLOUD = {
   init: () => ({ ok: true, user: USER }),
   getProfile: () => ({ ok: true, profile: null }),
@@ -94,7 +102,7 @@ const CLOUD = {
   meetupRules: () => ({ ok: true, rules: {} }),
   organiserStatus: () => ({ ok: true, status: {} }),
   myPartnerCohorts: () => ({ ok: true, cohorts: [] }),
-  partnerOrgs: () => ({ ok: true, orgs: [ORG] }),
+  partnerOrgs: () => ({ ok: true, orgs: ORGS }),
   listPartnerMembers: () => ({ ok: true, members: [{ user_id: USER.id, display_name: 'Ash', role: 'owner', joined_at: '2026-11-01T10:00:00Z', is_me: true }] }),
   partnerDashboard: () => ({ ok: true, counts: { invites: 0, starts: null, completions: null }, people: [] }),
   partnerActivity: () => ({ ok: true, items: [] }),
@@ -113,11 +121,23 @@ const RPC = {
   qa_me: () => ({ adult: false, suspended: false, questions_per_day: 3, pending_max: 3, pending: 0, expert: null }),
   qa_board: () => ({ items: [], more: false }),
   gift_mine: () => [],
+  research_mine: () => ({ enrolment: null, past_exports: 0 }),
+  /* council and examiner portal (0035): linked to one council, one hand-off sent, one examiner listed for de-ni */
+  council_my_links: () => [{ org_id: COUNCIL.id, org_name: COUNCIL.name, area: COUNCIL.area, linked_at: '2026-11-20T10:00:00Z' }],
+  council_progress: () => null,
+  handoff_mine: () => [HANDOFF],
+  examiner_list: (a) => (a.p_place === 'de-ni' ? [{ org_id: EXAMINER.id, name: EXAMINER.name, area: EXAMINER.area, website: null }] : []),
+  handoff_preview: () => ({ first_name: 'Ash', email: 'ash@example.test', completed_on: '2026-12-01', scores: { theory: 23, theory_total: 25, hazards: 6, reading: 2 }, retention_days: 90 }),
   referral_my_link: () => ({ code: 'K7QMZ2DH4P', revoked: false, rule: { reward: 'learner_pass', step: 'stop_3', monthly_cap: 5, total_cap: 20, placeholder: true, store_ok: false }, joined: 0, waiting: 0, rewarded: 0, month_rewards: 0, capped: false }),
   /* the partner portal */
   partners2_overview: () => ({ version: '2026-12-p2', fields: {}, licence_needed: false, licence_checked_at: null, live: true, brand_certificates: false, logo: null, logo_approved: false, packs: [], batches: [], bulk_codes: [], webhook: null }),
   partners2_cohort: () => ({ sharing: 0, started: null, halfway: null, all_stops: null, test_passed: null, certificate: null, weeks: [], named: [] }),
   partners2_code_counts: () => [],
+  council_overview: (a) => { const kind = a.p_org === COUNCIL.id ? 'council' : a.p_org === EXAMINER.id ? 'examiner' : null;
+    return { version: '2026-12-c1', kind, enabled: !!kind, live: !!kind, verification: 'verified', places: kind === 'examiner' ? ['de-ni'] : [], retention_days: 90 }; },
+  council_dashboard: () => ({ totals: { started: 6, finished: 5, passed: null, certificates: null }, months: MONTHS.map((m, i) => ({ month: m, started: i === 11 ? 6 : null, finished: i === 11 ? 5 : null, passed: null, certificates: null })) }),
+  council_codes: () => [{ code: 'CXLINK1234', label: 'Library poster', created_at: '2026-11-10T10:00:00Z', expires_at: '2027-11-10T10:00:00Z', revoked_at: null, linked: null }],
+  examiner_handoffs: () => [{ id: HANDOFF.id, place: 'de-ni', fields: HANDOFF.fields, first_name: 'Ash', email: 'ash@example.test', completed_on: null, scores: null, status: 'sent', status_at: null, created_at: HANDOFF.created_at, expires_at: HANDOFF.expires_at }],
   /* the admin console, for an admin with nothing waiting (shapes from admin, ops, meetups, expert-qa, directory,
      partners2, analytics, checkins, lifecycle, pilot, backers, kickops, referrals and video-hub) */
   my_admin_role: () => 'admin',
@@ -140,6 +160,12 @@ const RPC = {
   admin_referrals_overview: () => ({ rule: { reward_kind: 'badge', qualifying_step: 'stop_3', monthly_cap: 5, total_cap: 20, placeholder: true, store_ok: false }, referrals: {}, blocked: {}, refused: {}, rewards_month: 0, gifts: {}, refund_after_redeem: 0, partner_codes: [], audit: [] }),
   admin_referrals_list: () => [],
   video_list: () => [],
+  /* research data (0038) and councils & examiners (0035), shapes from tests/research.js and tests/council.js */
+  admin_research_summary: () => ({ k: 10, max_suppress_pct: 5, updated_at: '2026-12-01T10:00:00Z', consenting: 0, versions: [], exports: [] }),
+  admin_council_overview: () => ({ places: ['de-ni', 'de-hb', 'de-nw', 'de-be'], retention_days: 90,
+    orgs: [COUNCIL, EXAMINER].map((o) => ({ org_id: o.id, name: o.name, type: o.type, area: o.area, website: null, reg_number: null, verification: 'verified', verification_note: null, created_at: '2026-12-01T10:00:00Z',
+      enabled: true, staff: 1, invites: 0, places: o.type === 'examiner' ? ['de-ni'] : [], links: null, handoffs: null })),
+    audit: [{ at: '2026-12-01T10:00:00Z', who: 'ada@example.test', action: 'council_verified', org_id: COUNCIL.id, reason: 'Checked on the council website', detail: {}, source: 'admin' }] }),
 };
 /* Other requests to the stand-in hosts, by "METHOD host/path" (a trailing * matches the rest of the path). */
 const HTTP = {
@@ -192,4 +218,4 @@ async function installStandIns(ctx, { config = SERVICES, flags = everyFlagOn(), 
   return log;
 }
 
-module.exports = { WWW, SUPA, SERVICES, USER, ORG, CLOUD, RPC, HTTP, LOCALES, flagDefaults, everyFlagOn, configJs, cloudStub, installStandIns };
+module.exports = { WWW, SUPA, SERVICES, USER, ORG, ORGS, CLOUD, RPC, HTTP, LOCALES, flagDefaults, everyFlagOn, configJs, cloudStub, installStandIns };

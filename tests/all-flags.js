@@ -8,7 +8,9 @@
    2. At 390 and 1280 px, light and dark, in English, German and Welsh: the app opened fresh (the course choice and
       the first run), the four tabs (Road, Puppy, Learn, Me), every screen their buttons and links lead to, each
       feature's entry point on them (a lesson, a Road stop, practice, Q&A, the paywall, feedback, check-ins...), then
-      the admin console's tabs and the partner portal's tabs. On every screen: no uncaught error and no console
+      the certificate after passing in Lower Saxony with its examiner hand-off card and screen, the US and Swiss
+      German editions (390 px light), the admin console's tabs and the partner portal's tabs for each of the person's
+      organisations (a rescue, a council, an examiner). On every screen: no uncaught error and no console
       error, no failed request (the stand-ins answer every call the app makes; a call they do not know is a failure,
       so a new feature's calls get a stand-in answer here), no duplicate element id, exactly one h1, no card drawn
       twice (by two features, or by one feature on a second render), nothing wider than the screen, and axe
@@ -238,7 +240,49 @@ async function walkApp(b, o, course = 'puppy') {
       if (await p.locator('[data-act="lclose"]').count()) await p.click('[data-act="lclose"]');
     }
   }
+  if (course === 'puppy') await passed(p, info, combo);
   report.timings.push(combo);
+  await ctx.close();
+}
+
+/* After the course, in Lower Saxony (a place whose rules mention an official knowledge test): the certificate, the
+   examiner hand-off card under it (councilPortal) and the hand-off screen. The test and trial are marked done here,
+   as tests/council.js's save has them, with a learner pass bought on the web (payments is on: without a pass, the
+   certificate opens the paywall). */
+async function passed(p, info, combo) {
+  info.where = 'passed';
+  await p.evaluate(() => {
+    const T = TR.S.test;
+    Object.assign(T.mc, { status: 'done', passed: true, score: 23, total: 25 }); Object.assign(T.hz, { status: 'done', passed: true, found: [1, 2, 3, 4, 5, 6] }); Object.assign(T.rd, { status: 'done', passed: true, score: 2 });
+    TR.addWebPass('learner', 'cs_test_allflags', 'uk');
+    TR.S.trial.status = 'done'; TR.S.nation = 'de-ni'; TR.S.certOnline = { code: 'TRC7Q4K9MZP', link: 'x' };
+    TR.go('pass');
+  });
+  await p.waitForSelector('#view .cert', { timeout: 5000 }).catch(() => {});
+  await at(p, info, 'passed: certificate');
+  check(await p.locator('#cx-pass [data-go="handoff"]').count() === 1, `${combo}: after passing in Lower Saxony, the certificate has the examiner hand-off card`);
+  if (await p.locator('#cx-pass [data-go="handoff"]').count()) {
+    await p.click('#cx-pass [data-go="handoff"]');
+    await p.waitForSelector('#view [name], #view input[type="checkbox"]', { timeout: 5000 }).catch(() => {});
+    await at(p, info, 'passed: examiner hand-off');
+    check(await p.evaluate(() => TR.S.view) === 'handoff', `${combo}: the hand-off card opens the hand-off screen`);
+  }
+  await tab(p, info, 'me');
+  await at(p, info, 'passed: Me');
+}
+
+/* The regional editions (usEdition, regionalGerman): the variant is picked when the content loads, from the place. */
+async function walkRegional(b, o, place) {
+  const combo = `${o.width}px ${o.scheme} ${o.lang} ${place}`;
+  const { ctx, p, info } = await open(b, o, combo);
+  info.app = true;
+  await p.goto(URL);
+  await p.click('[data-course="puppy"]'); await p.click('[data-act="obskip"]'); await settle(p, info);
+  await p.evaluate((pl) => { TR.S.nation = pl; TR.go('road'); }, place);
+  await p.reload(); await settle(p, info);
+  const html = await p.evaluate(() => document.documentElement.lang);
+  check(html === (place === 'us' ? 'en-US' : 'de-CH'), `${combo}: the ${place === 'us' ? 'US' : 'Swiss German'} edition is used there (lang ${html})`);
+  for (const [id, name] of [['road', 'Road'], ['trial', 'Puppy'], ['learn', 'Learn'], ['me', 'Me']]) { await tab(p, info, id); await at(p, info, name); }
   await ctx.close();
 }
 
@@ -257,6 +301,10 @@ async function meScreen(p, info, combo, r) {
       startOverLast: (() => { const last = cards[cards.length - 1]; return !!(last && last.querySelector('[data-act="reset"]')); })(),
     };
   });
+  /* the cards of features that need the stand-ins' answers (research data; the council link and hand-off) */
+  const want = ['rs-me', 'me-council', 'me-handoffs'];
+  const have = await p.evaluate((ids) => ids.filter((id) => document.getElementById(id)), want);
+  check(have.length === want.length, `${combo}: Me has the research, council link and hand-off cards`, want.filter((x) => !have.includes(x)));
   report.me.push(Object.assign({ combo }, m));
   console.log(`${combo}: Me is ${m.height} px tall (${(m.height / m.screen).toFixed(1)} screens of ${m.screen} px), ${m.cards} cards, ${m.headings} headings`);
   /* "Sensible": the budget is 20 screens on a phone (each card has a heading, so screen reader users and keyboard
@@ -274,7 +322,7 @@ async function walkAdmin(b, o) {
   info.where = 'admin: sign-in';
   if (!(await p.waitForSelector('.anav .tab', { timeout: 15000 }).catch(() => null))) { unanswered(info); check(false, `${combo}: the admin console opens for an admin`, (await p.locator('main').innerText().catch(() => '')).slice(0, 300)); return ctx.close(); }
   const tabs = await p.evaluate(() => [...document.querySelectorAll('.anav .tab')].map((t) => t.dataset.tab));
-  check(tabs.length >= 20, `${combo}: the admin console shows ${tabs.length} tabs with everything on (${tabs.join(', ')})`);
+  check(tabs.length >= 20 && ['research', 'council'].every((x) => tabs.includes(x)), `${combo}: the admin console shows ${tabs.length} tabs with everything on, Research data and Councils & examiners among them (${tabs.join(', ')})`);
   for (const t of tabs) { info.where = 'admin: ' + t; await p.click(`.anav .tab[data-tab="${t}"]`); await at(p, info, 'admin: ' + t); }
   await ctx.close();
 }
@@ -284,9 +332,19 @@ async function walkPortal(b, o) {
   await p.goto(URL + 'partners/');
   info.where = 'portal: sign-in';
   if (!(await p.waitForSelector('.ptabs .tab', { timeout: 15000 }).catch(() => null))) { unanswered(info); check(false, `${combo}: the partner portal opens for an organisation's owner`, (await p.locator('main').innerText().catch(() => '')).slice(0, 300)); return ctx.close(); }
-  const tabs = await p.evaluate(() => [...document.querySelectorAll('.ptabs .tab')].map((t) => t.dataset.tab));
-  check(tabs.length >= 6, `${combo}: the partner portal shows ${tabs.length} tabs with everything on (${tabs.join(', ')})`);
-  for (const t of tabs) { info.where = 'portal: ' + t; await p.click(`.ptabs .tab[data-tab="${t}"]`); await at(p, info, 'portal: ' + t); }
+  /* Each of the person's organisations: the rescue (the partner tabs), the council (Area dashboard, Invite links) and
+     the examiners (Hand-offs). */
+  const orgs = await p.evaluate(() => [...document.querySelectorAll('#org-pick option')].map((x) => x.value));
+  check(orgs.length === SI.ORGS.length, `${combo}: the partner portal offers each of the person's ${SI.ORGS.length} organisations`, orgs);
+  const seen = new Set();
+  for (const id of orgs) {
+    await p.selectOption('#org-pick', id); await settle(p, info);
+    const type = await p.evaluate(() => { const o = document.querySelector('#org-pick option:checked'); return o ? o.textContent : ''; });
+    const tabs = await p.evaluate(() => [...document.querySelectorAll('.ptabs .tab')].map((t) => t.dataset.tab));
+    tabs.forEach((t) => seen.add(t));
+    for (const t of tabs) { info.where = `portal: ${type}: ${t}`; await p.click(`.ptabs .tab[data-tab="${t}"]`); await at(p, info, `portal: ${type}: ${t}`); }
+  }
+  check(seen.size >= 6 && ['area', 'links', 'handoffs'].every((x) => seen.has(x)), `${combo}: the partner portal shows ${seen.size} tabs with everything on, the council's and the examiners' among them (${[...seen].join(', ')})`);
   await ctx.close();
 }
 
@@ -328,6 +386,7 @@ async function load(b) {
     /* The rescue dog and kitten courses: in English at both widths and in both schemes, and in German and Welsh at
        390 px light (their tabs and entry points are mostly the puppy course's, already walked in every combination). */
     if (!QUICK && (o.lang === 'en' || (o.width === 390 && o.scheme === 'light'))) for (const c of ['rescue', 'cat']) await walkApp(b, o, c);
+    if (o.width === 390 && o.scheme === 'light' && o.lang !== 'cy') await walkRegional(b, o, o.lang === 'en' ? 'us' : 'ch-zh');
     await walkPortal(b, o);
     if (o.lang === 'en') await walkAdmin(b, o);   /* the admin console is in English only */
     console.log(`${o.width}px ${o.scheme} ${o.lang}: walked in ${((Date.now() - t0) / 1000).toFixed(0)} s (${report.screens} screens so far)`);
