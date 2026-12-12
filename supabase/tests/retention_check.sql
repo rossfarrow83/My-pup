@@ -51,7 +51,8 @@ create function test.counts() returns jsonb language sql as $$
     'pilot_members', (select count(*) from public.pilot_members), 'pilot_feedback', (select count(*) from public.pilot_feedback),
     'ai_answer_reports', (select count(*) from public.ai_answer_reports), 'consents', (select count(*) from public.consents),
     'account_deletions', (select count(*) from public.account_deletions), 'reports', (select count(*) from public.reports),
-    'concern_reports', (select count(*) from public.concern_reports), 'moderation_notes', (select count(*) from public.moderation_notes))
+    'concern_reports', (select count(*) from public.concern_reports), 'moderation_notes', (select count(*) from public.moderation_notes),
+    'checkin_answers', (select count(*) from public.checkin_answers))
 $$;
 grant execute on all functions in schema test to anon, authenticated, service_role;
 
@@ -59,7 +60,7 @@ grant execute on all functions in schema test to anon, authenticated, service_ro
 select test.ok((select array_agg(item order by item) from public.retention_settings)
                = (select array_agg(distinct item order by item) from public.retention_targets()),
   'every item in retention_settings has a clean-up, and every clean-up has a setting');
-select test.ok((select count(*) from public.retention_settings) = 10, 'ten kinds of data are covered');
+select test.ok((select count(*) from public.retention_settings) = 11, 'eleven kinds of data are covered');
 select test.ok(not exists (select 1 from public.retention_settings where period is not null), 'every period starts empty: nothing is deleted until D10 is decided');
 
 -- ---------------------------------------------------------------------------------------------------
@@ -147,10 +148,15 @@ insert into public.moderation_notes (id, report_id, concern_id, kind, note) valu
   ('2e000000-0000-4000-8000-000000000002', '2c000000-0000-4000-8000-000000000003', null, 'escalation', 'Passed to the police'),
   ('2e000000-0000-4000-8000-000000000003', null, '2d000000-0000-4000-8000-000000000003', 'escalation', 'Passed to the council');
 
+-- outcome check-in answers (0024): one given 100 days ago, one this week
+insert into public.checkin_enrolments (user_id, species, anchor_kind, anchor_date, version) values (:'U1', 'dog', 'arrival', current_date - 200, '2026-12');
+insert into public.checkin_answers (user_id, species, wave, still_have, confidence, answered_at) values
+  (:'U1', 'dog', 1, 'yes', 7, now() - interval '100 days'), (:'U1', 'dog', 6, 'yes', 8, now() - interval '5 days');
+
 \echo '--- 1. off by default: nothing is deleted'
 select test.put('before', test.counts()::text);
 create temporary table r1 as select public.run_retention() as j;
-select test.ok((select count(*) from r1, jsonb_each(r1.j) e where e.value = '"off"') = 10, 'every item reports "off"');
+select test.ok((select count(*) from r1, jsonb_each(r1.j) e where e.value = '"off"') = 11, 'every item reports "off"');
 select test.ok(test.counts()::text = test.get('before'), 'and not one row of any table is deleted');
 select test.ok((select count(*) from public.retention_runs) = 1, 'the run is recorded');
 
@@ -159,7 +165,8 @@ update public.retention_settings set period = interval '30 days', note = 'test';
 create temporary table r2 as select public.run_retention(true) as j;
 select test.ok((select j from r2) = jsonb_build_object(
   'waitlist_unconfirmed', 1, 'household_invites', 2, 'partner_staff_invites', 1, 'pilot_codes', 2, 'pilot_feedback', 1,
-  'ai_answer_reports', 1, 'consent_history', 1, 'account_deletions', 1, 'moderation_reports', 2, 'moderation_reports_escalated', 2),
+  'ai_answer_reports', 1, 'consent_history', 1, 'account_deletions', 1, 'moderation_reports', 2, 'moderation_reports_escalated', 2,
+  'checkin_answers', 1),
   'the dry run counts the rows past each 30-day cut-off');
 select test.ok(test.counts()::text = test.get('before'), 'and deletes nothing');
 select test.ok((select count(*) from public.retention_runs) = 1, 'a dry run is not recorded as a run');
@@ -199,6 +206,8 @@ select test.ok((select array_agg(id::text order by id) from public.reports) = ar
 select test.ok((select array_agg(id::text order by id) from public.concern_reports) = array['2d000000-0000-4000-8000-000000000001', '2d000000-0000-4000-8000-000000000004'],
   'concerns: the same');
 select test.ok(not exists (select 1 from public.moderation_notes), 'the moderation notes of deleted reports and concerns go with them');
+select test.ok((select array_agg(wave) from public.checkin_answers) = array[6::smallint] and exists (select 1 from public.checkin_enrolments where user_id = :'U1'),
+  'check-in answers: given more than 30 days ago are deleted; the recent one and the enrolment stay');
 select test.ok((select count(*) from auth.users) = 2 and (select count(*) from public.households) = 1 and (select count(*) from public.partner_orgs) = 1
                and (select count(*) from public.pilot_cohorts) = 1, 'accounts, households, organisations and pilot groups are untouched');
 

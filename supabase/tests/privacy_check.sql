@@ -185,6 +185,10 @@ insert into public.companion_entries (id, pet_id, kind, at, data, entered_by, cl
   ('3f410000-0000-4000-8000-000000000002', '3f400000-0000-4000-8000-000000000001', 'meal', now(), '{"ate": "all"}', :'Y', now()),
   ('3f410000-0000-4000-8000-000000000003', '3f400000-0000-4000-8000-000000000002', 'toilet', now(), '{"what": "wee", "place": "tray", "ok": true}', :'Z', now()),
   ('3f410000-0000-4000-8000-000000000004', '3f400000-0000-4000-8000-000000000003', 'sleep', now(), '{"type": "nap", "end": null}', :'Z', now());
+-- outcome check-ins (0024): her enrolment, the consent record and a 1-month answer
+insert into public.checkin_enrolments (user_id, species, anchor_kind, anchor_date, emails, version) values (:'Z', 'dog', 'arrival', current_date - 40, true, '2026-12');
+insert into public.checkin_consents (user_id, species, granted, emails, wording, version) values (:'Z', 'dog', true, true, 'Yes to check-ins', '2026-12');
+insert into public.checkin_answers (user_id, species, wave, still_have, vet_registered, behaviour, confidence) values (:'Z', 'dog', 1, 'yes', 'yes', array['chewing'], 8);
 
 \echo '--- 1. every link to an account is covered by the export'
 -- table.column (each foreign key to auth.users) and the export section that holds it. "withheld: ..." marks the few
@@ -215,7 +219,8 @@ insert into coverage values
   ('push_subscriptions.user_id', 'live_households'), ('push_prefs.user_id', 'live_households'), ('live_pings.user_id', 'live_households'),
   ('pilot_members.user_id', 'pilot'), ('pilot_code_tries.user_id', 'pilot'), ('pilot_feedback.user_id', 'pilot'),
   ('backers.redeemed_by', 'backers'), ('backer_attempts.user_id', 'backers'), ('backer_votes.user_id', 'backers'),
-  ('companion_pets.owner_id', 'companion'), ('companion_entries.entered_by', 'companion');
+  ('companion_pets.owner_id', 'companion'), ('companion_entries.entered_by', 'companion'),
+  ('checkin_enrolments.user_id', 'checkins'), ('checkin_consents.user_id', 'checkins'), ('checkin_answers.user_id', 'checkins');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
@@ -272,6 +277,8 @@ select test.ok((select jsonb_array_length(j -> 'backers' -> 'rewards') = 1 and j
   'Kickstarter rewards, votes and tries, and staff role (none)');
 select test.ok((select jsonb_array_length(j -> 'companion' -> 'records') = 2 and jsonb_array_length(j -> 'companion' -> 'entries_in_shared_records') = 1 from mine),
   'the companion: her two records (with the entry Yusuf made in the shared one, not saying who) and her entry in Xena''s');
+select test.ok((select jsonb_array_length(j -> 'checkins' -> 'enrolments') = 1 and jsonb_array_length(j -> 'checkins' -> 'consents') = 1
+                       and j -> 'checkins' -> 'answers' -> 0 ->> 'confidence' = '8' from mine), 'outcome check-ins: her enrolment, consent record and answers');
 select test.none('other people''s data, or secrets, in Zelda''s download:', array(
   select x from unnest(array['xena@example.org', 'yusuf@example.org', 'wanda@example.org', 'ada@trialrun.example', 'friend@example.org',
                              :'X', :'Y', :'ADM', 'Yusuf Member', 'Xena note about her', 'harassment', 'zelda-device-token-123', 'ZINVITE222',
