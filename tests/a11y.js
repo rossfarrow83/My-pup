@@ -57,7 +57,14 @@ const want = (n) => !ONLY.length || ONLY.some((o) => n === o || n.startsWith(o))
     await p.goto(URL + hash);
     return p;
   };
-  const freeze = async (p) => p.clock.pauseAt(await p.evaluate(() => Date.now() + 10));
+  /* Pause the page's fake clock just ahead of its own time. On a slow runner the clock can pass that point before the
+     call arrives ("Cannot fast-forward to the past"), so aim further ahead each try. */
+  const freeze = async (p) => {
+    for (let ahead = 50; ; ahead *= 4) {
+      try { return await p.clock.pauseAt(await p.evaluate((a) => Date.now() + a, ahead)); }
+      catch (e) { if (!/past/i.test(String(e && e.message)) || ahead > 20000) throw e; }
+    }
+  };
   /* The allow-list is in tests/lib/a11y-rules.js. A target-size or label-content-name-mismatch result that it does
      not explain is also checked again with the element scrolled into view, on its own: axe can report an element
      that sits half outside #view as obscured even when it is not clipped by #view itself (a list inside it). */
