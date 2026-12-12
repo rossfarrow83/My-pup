@@ -245,6 +245,10 @@ These were English at first and are now German, all `draft` for the native speak
   (`emails/lifecycle_*.json`) and the two lifecycle lines of `emails/layout.json` are drafted in German too, like
   `backer_code` and `campaign_live`; the other emails stay English. du throughout. They must not read as veterinary
   advice. Draft: every item needs the native reviewer.
+- **Store screenshot captions** (`store-captions.json`; `docs/store-polish.md`): one line per screenshot, drawn by
+  `scripts/store-screenshots.mjs --captions`, never shown in the app. „Station für Station“ for the Road, „Theorietest“,
+  „Welpentag“; du throughout. Advertising wording: no rankings, ratings, prices or „kostenlos“. Draft: the native
+  reviewer and the legal (advertising) review.
 
 - **Referrals and gifting** (`strings-referrals.json`, behind the `referrals` flag; `docs/referrals.md`): „Pass
   verschenken“ for "Gift a pass", „Freund einladen“ for "Invite a friend", „Code einlösen“ for "Redeem a code", the

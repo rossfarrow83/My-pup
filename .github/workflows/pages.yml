@@ -61,6 +61,15 @@ jobs:
             SRC=www; LABEL="main $(git rev-parse --short HEAD)"
           fi
           node scripts/stage.mjs --from "$SRC" --out _site/staging --overlay deploy/staging.json --label "$LABEL"
+      # Universal links and App Links (docs/store-polish.md): the two files are templates until deploy/app-links.json
+      # and brand.json hold real values; until then they are left out of the site.
+      - name: App link files only with real values
+        run: |
+          node scripts/app-links.mjs --check
+          if ! node scripts/app-links.mjs --ready; then
+            find _site -path '*/.well-known/apple-app-site-association' -delete
+            find _site -path '*/.well-known/assetlinks.json' -delete
+          fi
       # What actions/upload-pages-artifact v4.0.0 does (the same tar, then the same upload), plus .well-known/:
       # that action leaves out every hidden file and folder, and www/.well-known/security.txt must be published
       # (RFC 9116; docs/security-review.md). Nothing else hidden is added.

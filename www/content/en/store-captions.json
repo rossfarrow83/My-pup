@@ -1,0 +1,42 @@
+{
+  "type": "store-captions",
+  "version": 1,
+  "about": "Draft captions for the store screenshots: one per screen, drawn in a band above the picture by scripts/store-screenshots.mjs --captions (docs/store-polish.md). Not shown in the app. Store listing wording: describe what the app does; no rankings, ratings, awards, numbers of users, prices or health claims. Needs the legal (advertising) review before use.",
+  "items": [
+    {
+      "id": "road",
+      "caption": "See what living with a puppy is really like, one stop at a time",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "learn",
+      "caption": "Short lessons on sleep, feeding, toilet training and more",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "caption": "Try a puppy's day, hour by hour, before you commit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "caption": "Check what you know with a theory test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "me",
+      "caption": "Your progress and your choices in one place",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

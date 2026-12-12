@@ -1,0 +1,30 @@
+{
+  "about": "Settings for scripts/store-screenshots.mjs (docs/store-polish.md). Sizes in pixels, portrait. Checked against the stores' published rules in December 2026 (sources in docs/store-polish.md); the stores change these, so check again before each submission. 'default: true' devices are captured unless --device is given. 'scale' is the device pixel ratio: width/scale and height/scale must be whole numbers (the CSS viewport).",
+  "devices": [
+    { "id": "iphone-6.9", "store": "apple", "label": "iPhone with Dynamic Island, large display (6.9-inch)", "width": 1320, "height": 2868, "scale": 3, "default": true, "note": "Apple also accepts 1290 x 2796 and 1260 x 2736. If given, used (scaled) for the smaller iPhones." },
+    { "id": "iphone-6.3", "store": "apple", "label": "iPhone with Dynamic Island, medium display (6.3-inch)", "width": 1206, "height": 2622, "scale": 3, "default": true, "note": "Apple's page names 'at least one screenshot for iPhone with Dynamic Island (medium display)' as required; it also accepts 1179 x 2556." },
+    { "id": "iphone-6.5", "store": "apple", "label": "iPhone with Face ID, large display (6.5-inch)", "width": 1284, "height": 2778, "scale": 3, "default": false, "note": "Only needed if no 6.9-inch set is given. Also accepted: 1242 x 2688." },
+    { "id": "ipad-13", "store": "apple", "label": "iPad 13-inch", "width": 2064, "height": 2752, "scale": 2, "default": false, "note": "Only if the app supports iPad (version 1 is iPhone only: docs/store-review.md item 5). Also accepted: 2048 x 2732." },
+    { "id": "android-phone", "store": "google", "label": "Android phone (9:16)", "width": 1080, "height": 1920, "scale": 3, "default": true, "note": "Google Play: PNG or JPEG, no alpha, each side 320 to 3840 px, the long side at most twice the short side; at least 2 (4 at 1080 px or more are recommended). Check against current store rules: Google's help page could not be read when this was written." }
+  ],
+  "screens": [
+    { "id": "road", "hash": "road" },
+    { "id": "learn", "hash": "learn" },
+    { "id": "trial", "hash": "trial" },
+    { "id": "test", "hash": "test" },
+    { "id": "me", "hash": "me" }
+  ],
+  "locales": { "en": "en-GB", "de": "de-DE", "cy": "cy-GB" },
+  "captionBand": 0.2,
+  "demoState": {
+    "about": "The App Review demo account's progress, as review_demo_reset() in supabase/migrations/0009_store.sql sets it (tests/store-polish.js checks they agree). Put on the phone before the app starts: no sign-in, no network.",
+    "state": {
+      "v": 1, "ver": 2, "view": "road", "name": "Alex", "nation": "eng", "breed": "lab", "xp": 120,
+      "match": { "step": 0, "a": {}, "done": true },
+      "onboard": { "done": true, "step": "done", "wee": true },
+      "pup": { "name": "Biscuit", "look": 1, "collar": "red" },
+      "learn": { "done": { "1": true, "2": true, "3": true, "4": true } },
+      "road": { "seeded": true }
+    }
+  }
+}

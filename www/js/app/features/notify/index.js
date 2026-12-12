@@ -209,7 +209,7 @@ export function ntRouteOf(data) {
 function listen() {
   const ln = lnPlugin(); if (!ln || typeof ln.addListener !== "function") return;
   try {
-    const r = ln.addListener("localNotificationActionPerformed", (a) => { const n = a && a.notification; ntRouteTo(ntRouteOf(n && n.extra) || "trial"); });
+    const r = ln.addListener("localNotificationActionPerformed", (a) => { const n = a && a.notification; notifyExt.routeTo(notifyExt.routeOf(n && n.extra) || "trial"); });   // ntRouteTo unless deepLinks (features/polish/deeplinks.js)
     if (r && typeof r.catch === "function") r.catch(() => {});
   } catch (e) { /* no listener: the reminder still opens the app */ }
 }

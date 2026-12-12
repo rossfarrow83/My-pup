@@ -1,0 +1,42 @@
+{
+  "type": "store-captions",
+  "version": 1,
+  "about": "Draft captions for the store screenshots: one per screen, drawn in a band above the picture by scripts/store-screenshots.mjs --captions (docs/store-polish.md). Not shown in the app. Store listing wording: describe what the app does; no rankings, ratings, awards, numbers of users, prices or health claims. Needs the legal (advertising) review and a native speaker before use.",
+  "items": [
+    {
+      "id": "road",
+      "caption": "Erlebe Station für Station, wie das Leben mit einem Welpen wirklich ist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "learn",
+      "caption": "Kurze Lektionen zu Schlaf, Fütterung, Stubenreinheit und mehr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "caption": "Probiere einen Welpentag Stunde für Stunde aus, bevor du dich festlegst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "caption": "Prüfe dein Wissen mit einem Theorietest",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "me",
+      "caption": "Dein Fortschritt und deine Einstellungen an einem Ort",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

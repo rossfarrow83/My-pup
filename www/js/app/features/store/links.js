@@ -18,7 +18,7 @@ import { onBoot } from "../../core/registry.js";
 import { HOSTED } from "../../core/site.js";
 import { plugin } from "./native.js";
 
-export const ON = flag("appLinks");
+export const ON = flag("appLinks") && flag("deepLinks") !== true;   // deepLinks: features/polish/deeplinks.js listens instead
 const HASH = /^(partner|invite|take)=[^\s<>"']{1,4000}$/;
 const CODE = /^[A-Za-z0-9_-]{1,64}$/;
 

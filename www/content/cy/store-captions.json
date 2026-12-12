@@ -1,0 +1,42 @@
+{
+  "type": "store-captions",
+  "version": 1,
+  "about": "Draft captions for the store screenshots: one per screen, drawn in a band above the picture by scripts/store-screenshots.mjs --captions (docs/store-polish.md). Not shown in the app. Store listing wording: describe what the app does; no rankings, ratings, awards, numbers of users, prices or health claims. Needs the legal (advertising) review and a native speaker before use.",
+  "items": [
+    {
+      "id": "road",
+      "caption": "Gwelwch sut beth yw byw gyda chi bach, un arhosfan ar y tro",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "learn",
+      "caption": "Gwersi byr am gwsg, bwydo, hyfforddiant toiled a mwy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial",
+      "caption": "Rhowch gynnig ar ddiwrnod ci bach, awr wrth awr, cyn i chi ymrwymo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test",
+      "caption": "Gwiriwch beth rydych chi’n ei wybod gyda phrawf theori",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "me",
+      "caption": "Eich cynnydd a’ch dewisiadau mewn un lle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

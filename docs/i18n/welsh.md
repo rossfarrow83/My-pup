@@ -74,6 +74,11 @@ for "Verified on", "Defnyddiol" for the helpful vote, "Datganiad o fuddiannau" f
 emergency and "not a diagnosis" wording is safety wording (LEGAL P99). Draft: it needs a native speaker like the rest,
 and "Ymddygiadwr" in particular should be checked.
 
+**Store screenshot captions** (`store-captions.json`; `docs/store-polish.md`) are drafted in Welsh: one line per
+screenshot, drawn by `scripts/store-screenshots.mjs --captions` and never shown in the app; "arhosfan" for a stop,
+"prawf theori", *chi* forms, ’ for apostrophes. Advertising wording: no rankings, ratings, prices or "am ddim". Draft:
+the native reviewer and the legal (advertising) review.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

@@ -68,6 +68,8 @@ export const REMOTE_POLICY = {
   partners2:      { off: true,  on: false },                      // partner portal v2: a release decides, after the legal review (docs/partners2.md)
   podcasts:       { off: true,  on: false },                      // Listen: reviewed episodes; a release decides (docs/podcasts.md). Off remotely hides Listen; the feed file goes only with a release
   expertQA:       { off: true,  on: false },                      // the expert Q&A board: needs 0036 and verified experts first, so a release decides (docs/expert-qa.md)
+  ratingPrompt:   { off: true,  on: false },                      // the stores' rating prompt: a release decides (docs/store-polish.md)
+  deepLinks:      { off: true,  on: false },                      // one router for links and notification taps: a release decides (docs/store-polish.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

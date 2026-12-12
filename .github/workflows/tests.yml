@@ -170,6 +170,8 @@ jobs:
         run: node tests/podcasts.js
       - name: Expert Q&A board (expertQA flag off and on; the shared emergency screen, asking, answers, votes, reports, the expert area, the admin tab, German, Welsh)
         run: node tests/expert-qa.js
+      - name: Store polish (ratingPrompt and deepLinks flags off and on; the store's rating prompt after a positive moment only, never on the first run, after an error or during a trial, 120 days, 3 a year; one router for links and notification taps; app link files, icons and splash screens, store screenshots)
+        run: node tests/store-polish.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

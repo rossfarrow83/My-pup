@@ -247,6 +247,13 @@ later(on("partners2"), "partners2", () => import("./features/partners2/index.js"
 /* podcasts and panels: Listen in Learn with chapters, transcripts and the player (podcasts flag; docs/podcasts.md) */
 later(on("podcasts"), "podcasts", () => import("./features/podcasts/index.js"));
 
+/* store polish (docs/store-polish.md): the stores' rating prompt (ratingPrompt) and one router for links and
+   notification taps (deepLinks). */
+later(on("ratingPrompt"), "ratingRules", () => import("./features/polish/rating-rules.js"));
+later(on("ratingPrompt"), "rating", () => import("./features/polish/rating.js"));
+later(on("deepLinks"), "linkMap", () => import("./features/polish/linkmap.js"));
+later(on("deepLinks"), "deepLinks", () => import("./features/polish/deeplinks.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

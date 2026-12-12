@@ -28,3 +28,5 @@ tests/integration/node_modules/
 # Firebase and Apple push files (docs/notifications.md): the owner keeps them; CI writes google-services.json from a secret
 android/app/google-services.json
 ios/App/App/GoogleService-Info.plist
+# Store screenshots (scripts/store-screenshots.mjs; docs/store-polish.md)
+store-screenshots/

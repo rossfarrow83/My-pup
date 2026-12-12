@@ -54,6 +54,8 @@ const DEFAULTS = {
   partners2: false,      // partner portal, second version: cohort counts, branded certificates, bulk invites, hand-over packs, webhooks; needs accounts and partnerPortal (docs/partners2.md)
   podcasts: false,       // Listen: approved podcast episodes and panels with chapters and transcripts in Learn, and the RSS feed with config.js podcastFeed (docs/podcasts.md)
   expertQA: false,       // the expert Q&A board in Learn: pre-moderated questions, answers from verified vets and trainers, an emergency screen; needs 0036 (docs/expert-qa.md)
+  ratingPrompt: false,   // the store's own rating prompt in the iOS and Android apps, after a positive moment only, at most once in 120 days (docs/store-polish.md)
+  deepLinks: false,      // one router for universal links, App Links and notification taps (with appLinks and nativePush; docs/store-polish.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

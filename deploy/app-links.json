@@ -1,0 +1,8 @@
+{
+  "about": "Settings for scripts/app-links.mjs, which writes www/.well-known/apple-app-site-association and assetlinks.json (docs/store-polish.md). Everything here is public (both files are served to anyone): no secrets. Placeholders stay until the owner has the real values; pages.yml publishes the two files only when every value is real (node scripts/app-links.mjs --ready).",
+  "appleTeamId": "TEAMID",
+  "iosBundleId": "",
+  "androidPackage": "",
+  "sha256CertFingerprints": ["REPLACE_WITH_THE_APP_SIGNING_KEY_SHA256_FINGERPRINT"],
+  "pathPrefix": "/"
+}

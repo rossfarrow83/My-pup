@@ -146,13 +146,15 @@ the iPad layout is ready.
 `#invite=CODE` (household invitation), `#take=...` (hand-over) and `verify.html?code=CODE` (certificate check).
 Addresses on other hosts are ignored. Sign-in links are deliberately left out: they keep opening in the browser.
 
-**The files.** `www/.well-known/apple-app-site-association` and `www/.well-known/assetlinks.json` are templates:
+**The files.** `www/.well-known/apple-app-site-association` and `www/.well-known/assetlinks.json` are templates, now
+written by `node scripts/app-links.mjs` from `deploy/app-links.json` and `brand.json`, and published by `pages.yml`
+only once every value is real (`docs/store-polish.md`, section 3). The values it needs:
 
-- replace `TEAMID` with the Apple Developer team ID, and `com.example.trialrun` with the real app ID
-  (`brand.json` `appId`);
-- replace `REPLACE_WITH_THE_APP_SIGNING_KEY_SHA256_FINGERPRINT` with the SHA-256 fingerprint of the **app signing
-  key** from Play Console → Setup → App signing (not the upload key; add both if you also test locally signed builds);
-- the paths assume the site is at the root of its domain. If it is in a folder, prefix every `"/"` path.
+- `appleTeamId`: the Apple Developer team ID; the real app ID in `brand.json` `appId` (or `iosBundleId` /
+  `androidPackage` if they differ);
+- `sha256CertFingerprints`: the SHA-256 fingerprint of the **app signing key** from Play Console → Setup → App
+  signing (not the upload key; add both if you also test locally signed builds);
+- `pathPrefix`: `/` when the site is at the root of its domain, else its folder.
 
 **Hosting limits (GitHub Pages).** The files must be served from the root of the domain
 (`https://example.org/.well-known/...`) over HTTPS with no redirects. The current site is a GitHub Pages project
@@ -282,6 +284,8 @@ Built and **off** (`referrals`; full description in `docs/referrals.md`). What t
       filter, `appLinks` on.
 - [ ] `npx cap sync` after pulling (new plugins: app, filesystem, share).
 - [ ] Turn on `aiConsent`, `nativeShare` and `appLinks` for the store builds once each is checked on a device.
+- [ ] Store polish (`docs/store-polish.md`): screenshots after the rebrand, an in-app review plugin and then
+      `ratingPrompt` (LEGAL P109), `deploy/app-links.json` and `deepLinks`, icons from the chosen logo.
 - [ ] Notifications (`docs/notifications.md`): migration 0027; Push Notifications on the App ID and a new profile; APNs
       key and Worker settings; Firebase project, `GOOGLE_SERVICES_JSON_BASE64`, `FCM_SERVICE_ACCOUNT`; privacy label
       and data safety answers in the business repo; then `nativePush` on for the store builds once tested on devices.

@@ -123,6 +123,8 @@ window.TR_CONFIG = {
     soundEngine: false,
     partners2: false,
     podcasts: false,
-    expertQA: false
+    expertQA: false,
+    ratingPrompt: false,
+    deepLinks: false
   }
 };
