@@ -61,3 +61,5 @@ fresh                                         # admin and operations (0025): the
 check supabase/tests/ops_check.sql
 fresh                                         # the verified provider directory (0026): applications, staff review, public listings, privacy
 check supabase/tests/directory_check.sql
+fresh                                         # experiments (0029): the exposure event through the strict ingest, the admins-only results per variant
+check supabase/tests/experiments_check.sql
