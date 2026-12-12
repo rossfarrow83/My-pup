@@ -118,6 +118,8 @@ jobs:
         run: node tests/puppy-rig.js
       - name: Outcome check-ins (checkins flag off and on; consent, due cards at 1, 6 and 12 months, kitten wording, stopping, signed in, admin Outcomes with the minimum group)
         run: node tests/checkins.js
+      - name: Seasons and weekly challenges (seasons flag off and on; fake dates for each season in and out of its window, weekly rotation, completion rules, streak pauses, cosmetic rewards, kitten, de and cy, remote switch, reduced motion; axe)
+        run: node tests/seasons.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
