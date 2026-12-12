@@ -10,8 +10,10 @@ cannot support. It contains no results: there are none yet.
 ## What is asked, and when
 
 People who agree are asked six optional questions **1, 6 and 12 months** after their puppy or kitten came home. If they
-give no date, the months count from the day their certificate was issued. The companion ("Puppy's here") can supply
-the date with a `tr:puppy-arrived` event (`{ detail: { date: "YYYY-MM-DD" } }`); the person can change it in Me.
+give no date, the months count from the day their certificate was issued. The companion ("Puppy's here") supplies
+the date: the check-ins read the arrival day from its record on the phone (`trialrun.companion.v1`, read only, same
+species), and also accept a `tr:puppy-arrived` event (`{ detail: { date: "YYYY-MM-DD" } }`). The person can change it
+in Me.
 
 | Measure | Question (dog wording; kitten wording in `strings-checkins.json`) | Answers |
 |---|---|---|

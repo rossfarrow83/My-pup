@@ -29,6 +29,15 @@ export const CI_REASONS = ["rehomed", "returned", "died", "other"];
 
 export const ciSpecies = () => (S && S.species === "cat" ? "cat" : "dog");
 export const ciToday = () => ymd(new Date(Date.now()));
+/* The companion's record ("Puppy's here", features/companion/store.js, key trialrun.companion.v1), read only: the day
+   this species came home, or null. Read from storage so this module does not need the companion's code. */
+export function ciCompanionArrival() {
+  try {
+    const d = JSON.parse(localStorage.getItem("trialrun.companion.v1") || "null"), p = d && d.pet;
+    if (!p || (p.species === "cat" ? "cat" : "dog") !== ciSpecies() || !ciValidYmd(p.arrived)) return null;
+    return p.arrived;
+  } catch (e) { return null; }
+}
 
 /* ---------- Dates: calendar months, as PostgreSQL adds them (31 January + 1 month = 28 or 29 February) ---------- */
 export function ciAddMonths(date, n) {

@@ -243,6 +243,23 @@ const STUB = (who) => `(function () {
     await p.context().close();
   }
 
+  {
+    /* The companion ("Puppy's here") keeps its record under its own key: its arrival day is used, for the same species. */
+    const p = await mk({ save: NO_CERT });
+    await p.goto(URL);
+    await settle(p, 400);
+    const pet = (species, arrived) => p.evaluate((x) => localStorage.setItem('trialrun.companion.v1', JSON.stringify({ v: 1, pet: { id: 'p1', species: x.species, name: 'Rex', born: '', ageWeeks: 9, arrived: x.arrived }, entries: [], dates: [] })), { species, arrived });
+    await pet('cat', '2026-02-10');
+    await show(p, 'road');
+    check(await p.locator('#ci-offer').count() === 0, 'a companion record for a kitten does not count for the puppy');
+    await pet('dog', '2026-02-10');
+    await show(p, 'me'); await show(p, 'road');
+    check(await p.locator('#ci-offer').count() === 1, 'the companion\'s record of the puppy coming home puts the offer on the Road');
+    await p.click('#ci-offer [data-act="ciopen"]'); await settle(p);
+    check(await p.inputValue('#ci-date') === '2026-02-10', 'with the companion\'s arrival day filled in');
+    await p.context().close();
+  }
+
   /* ---------- 4. Kitten wording ---------- */
   {
     const p = await mk({ flags: { checkins: true, cats: true }, save: Object.assign({}, CERT, { species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 } }) });

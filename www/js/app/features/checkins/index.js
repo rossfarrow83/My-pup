@@ -2,8 +2,9 @@
    questions 1, 6 and 12 months after their puppy or kitten comes home (or after their certificate if they give no
    date). The consent is separate from usage statistics and marketing.
 
-   - Asked: under the certificate once it is ready, on the Road when the companion says the puppy is home (the
-     "tr:puppy-arrived" event, { detail: { date } }), and always from the Check-ins card in Me.
+   - Asked: under the certificate once it is ready, on the Road when the companion says the puppy is home (its record's
+     arrival date, model.js ciCompanionArrival, or the "tr:puppy-arrived" event, { detail: { date } }), and always
+     from the Check-ins card in Me.
    - Due: a card on the Road and in Me from a wave's day until the next wave's (model.js ciOpenWave). "Not now" brings it
      back a week later; "Skip this check-in" records a skip. No push notifications. With the person's say-so (signed in),
      the email Worker sends one email per wave (template checkin_due), cancelled when they answer, turn emails off or stop.
@@ -19,7 +20,7 @@ import { S } from "../../core/state.js";
 import { $, esc, toast } from "../../core/ui.js";
 import { certReady } from "../certificate.js";
 import { CI_BEHAVIOURS, CONSENT_VERSION, CI_REASONS, CI_SNOOZE_MS, CI_WAVES, ciAddMonths, ciAnchorOk, ciClean, ciEnrolArgs, ciLoad, ciMine, ciNextDue,
-  ciOpenWave, ciPersist, ciRpc, ciServerReady, ciSpecies, ciSync, ciToday, ciValidYmd, ciYmdMs } from "./model.js";
+  ciCompanionArrival, ciOpenWave, ciPersist, ciRpc, ciServerReady, ciSpecies, ciSync, ciToday, ciValidYmd, ciYmdMs } from "./model.js";
 
 addStrings("checkins");
 
@@ -87,6 +88,8 @@ const todayFrom = (ms) => { const d = new Date(ms); return d.getFullYear() + "-"
 
 onAfterRender(() => {
   const view = $("#view"); if (!view) return;
+  /* The companion's "My puppy has arrived" record, once it is saved or changed. */
+  const home = ciCompanionArrival(); if (home && home !== ciLoad().arrival) noteArrival(home);
   const st = ciMine(), open = ciOpenWave(st);
   if (S.view === "road" && !$("#ci-due") && !$("#ci-offer")) {
     const card = open ? dueCard(open) : !st.consent && !st.declined && ciLoad().arrival ? offerCard() : "";
