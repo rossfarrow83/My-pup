@@ -1434,6 +1434,51 @@
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
+    },
+    {
+      "id": "anonymise",
+      "uk": "anonymise",
+      "us": "anonymize",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "anonymised",
+      "uk": "anonymised",
+      "us": "anonymized",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "anonymises",
+      "uk": "anonymises",
+      "us": "anonymizes",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "anonymising",
+      "uk": "anonymising",
+      "us": "anonymizing",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "anonymisation",
+      "uk": "anonymisation",
+      "us": "anonymization",
+      "apply": true,
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
     }
   ],
   "keep": [

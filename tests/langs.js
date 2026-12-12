@@ -42,7 +42,7 @@ const BRIT = [/\w+our(s|ed|ing|ite|ites|able|ful|hood|ist|ists|al|ally)?$/, /\w{
   /^(licence|licences|offence|offences|defence|pretence)$/, /(ae|oe)/,
   /^(cancel|label|model|travel|level|fuel|counsel|signal|channel|tunnel|equal|dial|pedal|total|jewel|duel|rival|shovel|panel|quarrel|marvel)l(ed|ing|er|ers|or|ors|ous)$/,
   /^(grey|mould|mouldy|practis\w*|programme\w*|kerb|tyres?|enrol\w*|fulfil|fulfilment|judgement\w*|ageing|catalogue|cheque|aluminium|pyjamas|sceptic\w*|plough|draught|manoeuvr\w*|mums?|learnt|towards|enquir\w*|storey|jewellery|instalment|skilful)$/];
-const ALLOW = new Set(('our ours your yours hour hours four tour tours pour flour sour detour contour devour exercise exercised exercises exercising advise advised advises advising otherwise ' +
+const ALLOW = new Set(('our ours your yours hour hours four tour tours pour flour sour detour contour devour exercise exercised exercises exercising advise advised advises advising advertise advertised advertises advertising advertisement advertisements otherwise ' +
   'promise promised promises praise praised praises premise premises surprise surprised surprises surprising surprisingly noise noises rise rises raise raised raises raising arise arises ' +
   'wise likewise expertise franchise merchandise revise revised supervise supervised supervising televise devise disguise compromise compromised chastise concise precise paradise poise ' +
   'cruise bruise bruised bruises reprise enterprise despise apprise analysis paralysis does doesn doe shoe shoes toe toes canoe oboe goes heroes potatoes tomatoes echoes vetoes aerial ' +
