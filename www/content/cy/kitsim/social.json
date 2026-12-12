@@ -1,0 +1,106 @@
+{
+ "type": "sim-social",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "categories": [
+  {
+   "id": "calmAdults",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "oedolion tawel"
+  },
+  {
+   "id": "childrenCalm",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "plant tawel"
+  },
+  {
+   "id": "childrenLively",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "plant bywiog"
+  },
+  {
+   "id": "visitingDog",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ci tawel, ar ymweliad"
+  },
+  {
+   "id": "otherCats",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cathod eraill"
+  },
+  {
+   "id": "appliances",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yr hwfer a’r peiriant golchi"
+  },
+  {
+   "id": "doorbell",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cloch y drws a churo"
+  },
+  {
+   "id": "delivery",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "pobl yn danfon at y drws"
+  },
+  {
+   "id": "carrier",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "y cawell cario a’r car"
+  },
+  {
+   "id": "vetHandling",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cael ei thrin yn y milfeddyg"
+  },
+  {
+   "id": "grooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "trin y blew"
+  },
+  {
+   "id": "novelObjects",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "pethau newydd rhyfedd, fel bag siopa"
+  },
+  {
+   "id": "beingAlone",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "bod ar ei phen ei hun"
+  }
+ ],
+ "items": [
+  {
+   "id": "laterFearNote",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": "Mae cathod bach fwyaf agored i bethau newydd cyn tua 7 wythnos oed, felly digwyddodd llawer o hyn cyn i’ch un chi ddod adref. Mae profiadau tyner, cadarnhaol yn dal yn help. Amcangyfrif y gêm yw hwn, nid rhagfynegiad."
+  }
+ ]
+}

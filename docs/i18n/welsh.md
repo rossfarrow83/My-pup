@@ -139,6 +139,14 @@ preferring it for services. If a partner needs a formal statement, the Commissio
     "adegau gofal" in the live trial ("Adeg gynharach", "Adeg ddiweddarach"), and the tips as "Y tro nesaf, …". The
     minutes unsettled are a label ("Anniddig: {m} mun"), so no number mutates. Draft like everything else. **Confirm**
     "adeg" and "Ailchwarae".
+17. **The realistic kitten trial** (`kitSim` flag, off; `strings-kitsim.json` and `content/cy/kitsim/`,
+    `docs/kitten-sim.md`): the puppy simulation's engine with the kitten's data. "Treial cath fach realistig",
+    "diwrnod allweddol" and "gofalwr gofalus" as in `strings-sim.json`, "ystafell ddiogel" for the safe room (as in
+    `cat-*.json`), "hambwrdd", "postyn crafu", "tegan gwialen", "bocs cuddio", "cawell cario" as in
+    `strings-cats.json`, "rasio gwyllt" for the zoomies, "ysbaddu" for neutering. The kitten is feminine throughout
+    ("hi", "ei chynffon", "iddi"). Rooms and counts are labels ("Ystafell: cegin", "pethau i’w gwirio ({n})"), and the
+    ages are "{weeks} wythnos oed", so no number or article has to mutate. Draft like the English, which waits for the
+    vet and behaviourist. **Confirm** "rasio gwyllt" and "tegan gwialen".
 
 ## Wording that needed a structural fix
 

@@ -1,0 +1,226 @@
+{
+ "type": "sim-bodylang",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "ladderRules": {
+  "id": "ladderRules",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "snapCutawayText": "Fe darodd hi’r awyr. Chafodd neb niwed y tro hwn."
+ },
+ "signals": [
+  {
+   "id": "tailTwitch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "blaen ei chynffon yn plycio"
+  },
+  {
+   "id": "earsSwivel",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "ei chlustiau’n troi yn ôl ac i’r ochr"
+  },
+  {
+   "id": "lookAway",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn edrych i ffwrdd"
+  },
+  {
+   "id": "noseLick",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn llyfu ei thrwyn"
+  },
+  {
+   "id": "crouchLow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn cwrcwd yn isel, ei chynffon wedi’i lapio’n dynn"
+  },
+  {
+   "id": "earsFlat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "clustiau’n fflat i’r ochrau"
+  },
+  {
+   "id": "pupilsWide",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "cannwyll y llygad yn llydan ac yn grwn"
+  },
+  {
+   "id": "tailLash",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "y gynffon yn chwipio"
+  },
+  {
+   "id": "flattenedBody",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "ei chorff yn fflat ar y llawr"
+  },
+  {
+   "id": "puffedUp",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "ei blew wedi codi, ei chefn yn fwa"
+  },
+  {
+   "id": "hiss",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn hisian"
+  },
+  {
+   "id": "swat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn taro’r awyr, i ffwrdd oddi wrth bawb"
+  },
+  {
+   "id": "tailUp",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "ei chynffon yn syth i fyny: helô cyfeillgar"
+  },
+  {
+   "id": "slowBlink",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn amrantu’n araf arnoch chi"
+  },
+  {
+   "id": "purring",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn canu grwndi"
+  },
+  {
+   "id": "overGrooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn ymolchi drosodd a throsodd"
+  },
+  {
+   "id": "hidingAway",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "wedi cuddio o’r golwg, yn gwylio"
+  },
+  {
+   "id": "floorScratch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn ffroeni ac yn crafu’r llawr"
+  },
+  {
+   "id": "crying",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn mewian"
+  },
+  {
+   "id": "yawnTired",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "dylyfu gên mawr cysglyd"
+  },
+  {
+   "id": "sleepyEyes",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "llygaid trwm, hanner ar gau"
+  },
+  {
+   "id": "racing",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn rasio o gwmpas, cannwyll y llygad yn llydan"
+  },
+  {
+   "id": "pouncingHands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "llygaid mawr, yn neidio ar ddwylo a thraed"
+  },
+  {
+   "id": "quietOffColour",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "yn dawel a ddim yn hi ei hun"
+  }
+ ],
+ "bubbles": [
+  {
+   "id": "toilet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Hambwrdd!"
+  },
+  {
+   "id": "tired",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Cysglyd"
+  },
+  {
+   "id": "tooMuch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Gormod!"
+  },
+  {
+   "id": "hungry",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Llwglyd"
+  },
+  {
+   "id": "lonely",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Ble rydych chi?"
+  },
+  {
+   "id": "bored",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Wedi diflasu"
+  }
+ ],
+ "items": []
+}

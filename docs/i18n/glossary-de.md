@@ -196,6 +196,17 @@ These were English at first and are now German, all `draft` for the native speak
   bands „Noch zu wenige Antworten“, „Am Anfang“, „Auf gutem Weg“, „Sicher“, „Sehr sicher“, „Warum? Lektion {n}: {title}“
   for the link from a mistake to its card, and the simulation's own difficulty names (Sanft, Realistisch,
   Schlüsseltage) in the suggestion. Draft like everything else.
+- **The realistic kitten trial** (`strings-kitsim.json` and `content/de/kitsim/`, behind the `kitSim` flag, off;
+  `docs/kitten-sim.md`): the puppy simulation's engine with the kitten's data. „Realistischer Kätzchen-Probelauf“
+  (Probelauf as in the kitten course), „Schlüsseltag“ as for the puppy, „umsichtige Betreuungsperson“ for the careful
+  carer, „Rückzugsraum“ for the safe room (as in `cat-*.json`) and „Kätzchenzimmer“ for its room in the scenes,
+  „Katzenklo“/„Klo“, „Kratzbaum“, „Katzenangel“, „Versteckbox“, „Transportbox“, „Zoomies“ kept (common among German
+  cat owners; [confirm] or „wilde fünf Minuten“), „Malheur“ for an accident, „Kätzchensicher machen“ for
+  kitten-proofing, „Grundimmunisierung“ for the first vaccination course, „Kastration“ for neutering. Rooms are
+  labels („Raum: Küche“), as in the puppy simulation, so no article has to agree. The microchip card keeps the
+  English law (England, 10 June 2024) and asks the reader to check where they live; German, Austrian and Swiss cat
+  rules are in the kitten course's law content, not here. Neuter „es“ for the kitten throughout. Draft like the
+  English, which itself waits for the vet and behaviourist. [confirm]
 
 - **Server-side marking** (`strings-marking.json`, behind the `serverMarking` flag): the notes on the Test screen,
   „Muss noch online bestätigt werden“ on the certificate, and the server's error messages (`cloud.error.*`).

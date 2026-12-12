@@ -1,0 +1,1071 @@
+{
+ "type": "sim-events",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "phoneVet": {
+  "id": "phoneVet",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "notNeededText": "Das Praxisteam sagt, dass diesmal kein Grund zur Sorge besteht und dass es richtig war nachzufragen. Anzurufen, wenn du unsicher bist, ist immer richtig.",
+  "neededText": "Das Praxisteam hat zugehört und dir gesagt, was zu tun ist. Frag deine Tierarztpraxis immer, wenn du unsicher bist."
+ },
+ "conditions": [
+  {
+   "id": "tummyUpset",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Heute weicher Kot. Futterwechsel schlagen jungen Mägen oft auf den Bauch."
+  },
+  {
+   "id": "ingested",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Es hat etwas erwischt, das für Katzen giftig ist."
+  },
+  {
+   "id": "swallowedToy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Es hat vielleicht einen Faden oder ein Gummiband verschluckt."
+  },
+  {
+   "id": "cableChew",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Das Ladekabel funktioniert nicht mehr. Das Kätzchen ist zurückgesprungen und wirkt munter, aber ruf die Tierarztpraxis an, damit sie sein Maul ansieht."
+  }
+ ],
+ "cards": [
+  {
+   "id": "cableNearMiss",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Kabel!",
+    "body": "Das Kätzchen schlägt nach dem Handy-Ladekabel und kaut darauf herum.",
+    "options": [
+     {
+      "id": "swap",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Heb es ruhig weg, spiel mit der Katzenangel und deck das Kabel dann ab oder zieh den Stecker",
+      "why": "Deck Kabel ab, die ein Kätzchen erreichen kann, oder zieh den Stecker (K8)."
+     },
+     {
+      "id": "shout",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Schimpf mit ihm",
+      "why": "Schimpfen macht einem Kätzchen Angst, und das Kabel bleibt, wo es ist (K14)."
+     },
+     {
+      "id": "nothing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Lass es; es wird ihm schon langweilig",
+      "effects": [
+       {
+        "label": "Neues Ladekabel"
+       },
+       null
+      ],
+      "why": "An einem Kabel unter Strom zu kauen ist gefährlich (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tummyUpsetMild",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Weicher Kot",
+    "body": "Das Kätzchen hat weichen Kot im Klo. Es ist munter, frisst und trinkt. Sein Futter wurde vor kurzem gewechselt.",
+    "options": [
+     {
+      "id": "adviceToday",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Heute die Tierarztpraxis um Rat fragen",
+      "why": "Kätzchen sind klein und können schnell Flüssigkeit verlieren, also ruf an und frag um Rat. Stell immer frisches Wasser hin."
+     },
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen",
+      "why": "Wenn du unsicher bist, ist das immer in Ordnung. Bei diesen Anzeichen reicht ein Rat heute."
+     },
+     {
+      "id": "waitTwoDays",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Zwei Tage abwarten",
+      "why": "Junge Kätzchen können schnell abbauen; ruf an und frag um Rat."
+     },
+     {
+      "id": "starve",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Einen Tag kein Futter geben",
+      "why": "Lass ein Kätzchen nie hungern. Ruf die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tummyUpsetCheck",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Immer noch weich",
+    "body": "Der weiche Kot hat sich nicht gebessert, und das Kätzchen ist ruhiger als sonst.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen",
+      "why": "Ruhiger und weicher Kot: Zeit anzurufen."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Noch einen Tag abwarten",
+      "why": "Ruf jetzt die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ateSomethingToxic",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Es hat etwas erwischt",
+    "body": "Das Kätzchen war an {hazard}. Im Moment wirkt es munter.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen und sagen, was und wie viel",
+      "why": "Anzeichen können später kommen, also ruf sofort an (K7, K8)."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Abwarten; es wirkt munter",
+      "why": "Anzeichen können später kommen. Ruf jetzt die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ateSomethingToxicLater",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Still und frisst nicht",
+    "body": "Stunden später versteckt sich das Kätzchen, ist still und will sein Futter nicht.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen",
+      "why": "Ruf jetzt an. Bei Giften ist früher immer besser."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Bis morgen früh warten",
+      "why": "Ruf jetzt die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "swallowedSomething",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Hat es das verschluckt?",
+    "body": "Du findest das Ende von {hazard} nicht, mit dem das Kätzchen gespielt hat.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen",
+      "why": "Zieh nie an einem Faden, den du sehen kannst. Ruf die Tierarztpraxis an (K8)."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Abwarten, ob es von selbst abgeht",
+      "why": "Ein verschluckter Faden kann den Darm schwer schädigen. Ruf die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "swallowedSomethingLater",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Frisst nicht",
+    "body": "Das Kätzchen hat sich übergeben und frisst nicht.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt die Tierarztpraxis anrufen",
+      "why": "Ruf jetzt an."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Bis morgen warten",
+      "why": "Ruf jetzt die Tierarztpraxis an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "chewedCable",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Das Kabel",
+    "body": "Das Ladekabel funktioniert nicht mehr. Das Kätzchen ist zurückgesprungen und wirkt munter.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Tierarztpraxis anrufen, damit sie sein Maul ansieht, und die Kabel abdecken",
+      "why": "Ruf nach jedem angekauten Kabel die Tierarztpraxis an, auch wenn das Kätzchen munter wirkt."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Es wirkt munter; einfach weitermachen",
+      "why": "Ruf sicherheitshalber die Tierarztpraxis an und deck die Kabel ab."
+     }
+    ]
+   }
+  }
+ ],
+ "emergent": [
+  {
+   "id": "accident",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}, nicht ins Klo.",
+   "debrief": "Es musste mal, und am Klo hat es nichts gestört. Halt das Klo sauber und in der Nähe."
+  },
+  {
+   "id": "accidentDirty",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}: Das Klo war schmutzig.",
+   "debrief": "Katzen meiden ein schmutziges Klo. Schaufel es mindestens täglich aus, und wenn du kannst, nach jeder Benutzung (K3)."
+  },
+  {
+   "id": "accidentNearFood",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}: Das Klo steht neben seinem Futter.",
+   "debrief": "Katzen machen ihr Geschäft nicht gern dort, wo sie fressen. Stell das Klo weg von Futter und Wasser (K3)."
+  },
+  {
+   "id": "accidentBusy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}: Das Klo steht an einem belebten Ort.",
+   "debrief": "Ein Klo an einem belebten Ort kann sich unsicher anfühlen. Stell es an einen ruhigen Platz (K3)."
+  },
+  {
+   "id": "accidentFar",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}: Das Klo war zu weit weg.",
+   "debrief": "Ein junges Kätzchen kann nicht lange einhalten. Ein Klo pro Katze plus eins, an verschiedenen Stellen, hilft (K3)."
+  },
+  {
+   "id": "accidentNoTray",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pipi auf {spot}: Es kam nicht an ein Klo.",
+   "debrief": "Von seinem Klo ausgesperrt, hat ein Kätzchen keine Wahl. Sorg dafür, dass es immer ein Klo erreichen kann."
+  },
+  {
+   "id": "accidentHabit",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Wieder Pipi auf {spot}.",
+   "debrief": "Der Geruch lockt es zurück. Reinige mit einem Enzymreiniger, nicht mit normalen Mitteln."
+  },
+  {
+   "id": "accidentHidden",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Du findest eine nasse Stelle hinter dem Sofa.",
+   "debrief": "Ein Kätzchen, mit dem geschimpft wurde, lernt, dort zu machen, wo du es nicht siehst, nicht das Klo zu benutzen (K14)."
+  },
+  {
+   "id": "accidentTummy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Ein Malheur, während sein Bauch verstimmt ist. Das ist nicht seine Schuld.",
+   "debrief": "Bei einem verstimmten Bauch kommt es viel plötzlicher. Das geht vorbei."
+  },
+  {
+   "id": "weeOutside",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Hat das Katzenklo benutzt.",
+   "debrief": "Ein sauberes, ruhiges Klo, das es leicht erreicht: Mehr braucht ein Kätzchen nicht."
+  },
+  {
+   "id": "pooOutside",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Häufchen im Klo, ordentlich verscharrt.",
+   "debrief": "Schaufel es bald aus: Kätzchen mögen ein sauberes Klo."
+  },
+  {
+   "id": "scratchedSofa",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Kratzt an der Sofalehne.",
+   "debrief": "Kratzen ist normal. Stell einen hohen, stabilen Kratzbaum direkt ans Sofa und setz es ruhig dorthin um (K4)."
+  },
+  {
+   "id": "cryingBehindGate",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Hat an der Tür miaut, während du weg warst.",
+   "debrief": "Es war länger allein, als es verkraften konnte. Steigere die Zeit allein langsam."
+  },
+  {
+   "id": "zoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Zoomies!",
+   "debrief": "Kätzchen rasen in der Dämmerung und nachts herum. Ein gutes Spiel und eine Mahlzeit vor dem Schlafengehen helfen."
+  },
+  {
+   "id": "hardMouthing",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Beißt und tritt nach deiner Hand.",
+   "debrief": "Hände sind kein Spielzeug. Halt still und biete dann die Katzenangel an (K5)."
+  },
+  {
+   "id": "hazardFound",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Das Kätzchen hat {hazard} gefunden.",
+   "debrief": "Das lag beim Kätzchensicher-Machen noch in Reichweite."
+  },
+  {
+   "id": "hidesFromPerson",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Es hält Abstand zu dir.",
+   "debrief": "Schimpfen, Wasser sprühen oder es hervorziehen lehren Angst, keine Manieren (K14)."
+  },
+  {
+   "id": "ladderSignal",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Hast du das gesehen? {signal}",
+   "debrief": "Frühe Anzeichen von Unbehagen. Gib ihm Raum, wenn du sie siehst, dann muss es nicht fauchen."
+  },
+  {
+   "id": "nightWaking",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Wach und miaut in der Nacht.",
+   "debrief": "Die ersten Nächte in einem neuen Zuhause sind eine große Umstellung. Kurz und ruhig nachsehen hilft; Spielen nicht."
+  },
+  {
+   "id": "nightZoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Zoomies um drei Uhr morgens.",
+   "debrief": "Bleib langweilig: nachts kein Spiel. Spiel lieber vor dem Schlafengehen mit ihm und füttere es dann."
+  },
+  {
+   "id": "huntCycle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Spielen, dann Futter, Putzen und ein langes Nickerchen.",
+   "debrief": "Jagen, fangen, fressen, putzen, schlafen: Futter nach dem Spiel rundet die Jagd ab (K5)."
+  },
+  {
+   "id": "openedTooSoon",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Es ist unters Sofa geschossen und kommt nicht heraus.",
+   "debrief": "Der Rest der Wohnung war zu viel, zu früh. Lass es herauskommen, wenn es so weit ist."
+  },
+  {
+   "id": "cameOut",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Es ist von selbst herausgekommen, Schwanz hoch.",
+   "debrief": "Mit Zeit und Raum kommen Kätzchen heraus, wenn sie so weit sind."
+  }
+ ],
+ "items": [
+  {
+   "id": "comingHome",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ankunft zu Hause",
+    "body": "Dein 9 Wochen altes Kätzchen sitzt in der Transportbox. Wie laufen die ersten Stunden?",
+    "options": [
+     {
+      "id": "safeRoom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ein ruhiger Rückzugsraum ist bereit: Katzenklo, Futter, Wasser, Bett, eine Box zum Verstecken und ein Kratzbaum. Setz dich still hin und lass es zu dir kommen",
+      "effects": [
+       {
+        "label": "Klo, Näpfe, Bett, Transportbox, Kratzbaum und Spielzeug"
+       },
+       null
+      ],
+      "why": "Ein Rückzugsraum mit allem, was es braucht, und Zeit helfen einem Kätzchen beim Eingewöhnen (K2)."
+     },
+     {
+      "id": "wholeHouse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Transportbox im Wohnzimmer öffnen, damit es die ganze Wohnung erkunden kann, und Freunde zum Kennenlernen einladen",
+      "effects": [
+       {
+        "label": "Klo, Näpfe, Bett, Transportbox, Kratzbaum und Spielzeug"
+       },
+       null,
+       null,
+       null
+      ],
+      "why": "Die ganze Wohnung und neue Leute auf einmal sind viel für ein Kätzchen. Fang klein und ruhig an (K2)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "litterSetup",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Wohin kommt das Klo?",
+    "body": "Du stellst das Katzenklo auf. Wohin kommt es?",
+    "options": [
+     {
+      "id": "quietCorner",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "In eine ruhige Ecke seines Zimmers, weg von Futter und Wasser, mit derselben Streu wie bisher",
+      "why": "Weg von Futter und Wasser, an einem ruhigen Ort, mit vertrauter Streu (K3)."
+     },
+     {
+      "id": "byBowls",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Neben Futter und Wasser, damit alles beisammen ist",
+      "why": "Katzen machen ihr Geschäft nicht gern neben dem Platz, an dem sie fressen und trinken (K3, K13)."
+     },
+     {
+      "id": "hall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "In den Flur an die Haustür, aus dem Weg",
+      "why": "Ein belebter Flur ist für ein Kätzchen nicht aus dem Weg, und sein Zimmer ist zu (K3)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "insurance",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Tierkrankenversicherung",
+    "body": "Das Tierheim hat dir ein paar Wochen kostenlosen Schutz mitgegeben. Versicherst du weiter?",
+    "options": [
+     {
+      "id": "insure",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Tarife vergleichen und einen lebenslangen Schutz behalten",
+      "effects": [
+       {
+        "label": "Tierkrankenversicherung (ein Monat)"
+       },
+       null
+      ],
+      "why": "Tierarztrechnungen können hoch sein. Lies vor der Wahl, was ein Tarif abdeckt."
+     },
+     {
+      "id": "noInsure",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Auslaufen lassen und das Geld sparen",
+      "why": "Ohne Versicherung oder Rücklagen kann eine Tierarztrechnung schwer zu bezahlen sein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "firstVet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Erster Tierarztbesuch",
+    "body": "Die Tierarztpraxis kann das Kätzchen heute Nachmittag zum Gesundheitscheck und zur ersten Impfung sehen.",
+    "options": [
+     {
+      "id": "go",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Hingehen, die Transportbox vorher offen in seinem Zimmer stehen lassen und Leckerlis für den Besuch mitnehmen",
+      "effects": [
+       null,
+       {
+        "label": "Tierärztlicher Check und erste Impfung"
+       }
+      ],
+      "why": "Ein erster Check und eine Impfung mit etwa 8 bis 9 Wochen und eine Transportbox, die es kennt (K9, K15)."
+     },
+     {
+      "id": "later",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Impfungen weglassen; es bleibt ja drinnen",
+      "why": "Auch Wohnungskätzchen brauchen Impfungen: Erreger kommen über Schuhe und Kleidung herein. Frag deine Tierarztpraxis (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "firstNight",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Erste Nacht",
+    "body": "Schlafenszeit. Wo schläft das Kätzchen heute Nacht?",
+    "options": [
+     {
+      "id": "safeRoom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "In seinem Rückzugsraum mit Bett, einem warmen Versteck, Wasser und dem Klo. Kurz und ruhig nachsehen, wenn es weint",
+      "why": "Alles, was es braucht, in Reichweite, und ruhig nachsehen, wenn es aufgeregt ist (K2)."
+     },
+     {
+      "id": "kitchenNoTray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "In der Küche eingesperrt mit seinem Bett; das Klo bleibt in seinem Zimmer",
+      "why": "Von seinem Klo ausgesperrt, kann es nachts nirgends hin (K3)."
+     },
+     {
+      "id": "bedroom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Bei dir im Schlafzimmer, Tür zu, das Klo bleibt in seinem Zimmer",
+      "why": "Gesellschaft ist schön, aber es muss ein Klo, Futter und Wasser erreichen können."
+     }
+    ]
+   }
+  },
+  {
+   "id": "handPlayFriend",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Zappelnde Finger",
+    "body": "Eine Freundin ist zu Besuch und lässt ihre Finger unter einer Decke zappeln, damit das Kätzchen sich draufstürzt. Es ist sehr niedlich.",
+    "options": [
+     {
+      "id": "wand",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ihr die Katzenangel geben und sie bitten, die Hände still zu halten",
+      "why": "Mit Spielzeug spielen, nie mit Händen: Ein Kätzchen, das lernt, dass Hände Beute sind, beißt später hinein (K5)."
+     },
+     {
+      "id": "letThem",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Weitermachen lassen; es ist doch nur ein Kätzchen",
+      "why": "Jetzt ist es niedlich, später tut es weh: Spielen mit Händen bringt ihm das Beißen bei (K5)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "foodChange",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Futterwechsel",
+    "body": "Das Futter aus dem Tierheim geht zur Neige. Wie stellst du um?",
+    "options": [
+     {
+      "id": "gradual",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Das neue Kätzchenfutter über etwa eine Woche unter das alte mischen",
+      "effects": [
+       {
+        "label": "Neues Kätzchenfutter"
+       },
+       null,
+       null
+      ],
+      "why": "Futter langsam umstellen (K6)."
+     },
+     {
+      "id": "overnight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ab heute Abend auf das neue Futter umstellen",
+      "effects": [
+       {
+        "label": "Neues Kätzchenfutter"
+       },
+       null,
+       null
+      ],
+      "why": "Ein plötzlicher Wechsel schlägt einem jungen Kätzchen oft auf den Bauch (K6)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sofaScratching",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Das Sofa",
+    "body": "Das Kätzchen hat angefangen, an der Sofalehne zu kratzen.",
+    "options": [
+     {
+      "id": "post",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Einen hohen, stabilen Kratzbaum direkt ans Sofa stellen und es ruhig dorthin umsetzen, wenn es kratzt",
+      "why": "Kratzen ist normal: Biete einen besseren Platz genau dort an, wo es kratzt (K4)."
+     },
+     {
+      "id": "spray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Es mit Wasser besprühen, wenn es kratzt",
+      "why": "Wasser sprühen macht einem Kätzchen Angst und hält es nicht vom Kratzen ab; es kratzt dann dort, wo du es nicht siehst (K14)."
+     },
+     {
+      "id": "cover",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Das Sofa abdecken und es dabei belassen",
+      "effects": [
+       {
+        "label": "Sofaüberwurf"
+       },
+       null
+      ],
+      "why": "Es muss trotzdem irgendwo kratzen. Stell einen Kratzbaum in die Nähe (K4)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "secondVaccine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Zweite Impfung",
+    "body": "Es ist Zeit für die zweite Impfung.",
+    "options": [
+     {
+      "id": "go",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Hingehen, mit Transportbox und Leckerlis",
+      "effects": [
+       null,
+       {
+        "label": "Zweite Impfung"
+       }
+      ],
+      "why": "Die zweite Dosis schließt die Grundimmunisierung ab (K9)."
+     },
+     {
+      "id": "skip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Weglassen; eine reicht",
+      "why": "Ein Kätzchen braucht die volle Grundimmunisierung, um geschützt zu sein. Frag deine Tierarztpraxis (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "microchip",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Mikrochip",
+    "body": "In der Praxis fragt die Tiermedizinische Fachangestellte, ob das Kätzchen gechippt ist. In England muss eine Katze bis zum Alter von 20 Wochen gechippt sein, und ihre Daten müssen aktuell gehalten werden. Prüf, was dort gilt, wo du lebst.",
+    "options": [
+     {
+      "id": "chip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Chippen lassen und deine Daten registrieren",
+      "effects": [
+       {
+        "label": "Mikrochip"
+       },
+       null
+      ],
+      "why": "In England ist das seit dem 10. Juni 2024 Pflicht (K10). Es hilft einer entlaufenen Katze, nach Hause zu finden."
+     },
+     {
+      "id": "indoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Nicht nötig: Es wird eine Wohnungskatze",
+      "why": "Wohnungskatzen kommen versehentlich raus. In England gilt die Pflicht auch für Wohnungskatzen (K10)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "visitingDog",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ein Hund zu Besuch",
+    "body": "Deine Schwester möchte mit ihrem ruhigen, freundlichen Hund vorbeikommen, damit er das Kätzchen kennenlernt.",
+    "options": [
+     {
+      "id": "gradual",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Erst Gerüche austauschen, dann ein kurzes Treffen mit dem Hund an der Leine, mit erhöhten Plätzen und einem Fluchtweg für das Kätzchen",
+      "why": "Zusammenführungen gehen langsam: erst der Geruch, dann kurze, ruhige Treffen mit Fluchtweg (K12)."
+     },
+     {
+      "id": "straight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Sie im Wohnzimmer Nase an Nase aufeinandertreffen lassen; die regeln das schon",
+      "why": "Ein plötzliches Treffen ohne Ausweg kann ein Kätzchen lange verängstigen (K12)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lilyBouquet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Blumen",
+    "body": "Zu deinem Geburtstag kommt ein Strauß. Es sind Lilien darin.",
+    "options": [
+     {
+      "id": "remove",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Lilien sofort aus dem Haus bringen und den Rest behalten",
+      "why": "Lilien sind für Katzen hochgiftig, sogar der Pollen und das Vasenwasser (K7)."
+     },
+     {
+      "id": "high",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Vase hoch auf ein Regal stellen",
+      "why": "Kätzchen klettern, und Pollen rieselt herunter. Lilien müssen weg (K7)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "openWindow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ein warmer Tag",
+    "body": "Es ist warm, und du möchtest die Fenster öffnen. Das Kätzchen liebt die Fensterbank.",
+    "options": [
+     {
+      "id": "mesh",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Sie nur einen Spalt mit sicherem Schutzgitter öffnen oder zu lassen, wenn es im Zimmer ist",
+      "effects": [
+       {
+        "label": "Fensterschutzgitter"
+       }
+      ],
+      "why": "Kätzchen können aus offenen Fenstern fallen (K8)."
+     },
+     {
+      "id": "open",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Weit öffnen; es passt schon auf",
+      "why": "Kätzchen passen nicht auf. Sichere die Fenster (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "washingDay",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Waschtag",
+    "body": "Du findest das Kätzchen zusammengerollt schlafend in der Trommel der Waschmaschine.",
+    "options": [
+     {
+      "id": "checkHabit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Es sanft herausheben, die Tür schließen und vor jeder Wäsche hineinschauen",
+      "why": "Halt die Türen von Waschmaschine und Trockner geschlossen und schau vor jeder Ladung hinein (K8)."
+     },
+     {
+      "id": "leaveOpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Tür offen lassen; es ist ein gemütliches Bett",
+      "why": "Lass eine Maschine nie zu seinem Bett werden. Schließ die Tür und schau jedes Mal nach (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "grooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Fellpflege",
+    "body": "Zeit, das Kätzchen an eine weiche Bürste und an Berührungen an den Pfoten zu gewöhnen.",
+    "options": [
+     {
+      "id": "short",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jeweils ein paar Sekunden mit Leckerlis, und aufhören, solange es noch entspannt ist",
+      "effects": [
+       {
+        "label": "Weiche Bürste"
+       },
+       null,
+       null
+      ],
+      "why": "Kurze, sanfte, positive Übungen (K15)."
+     },
+     {
+      "id": "holdOn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Es fest halten und weitermachen, bis es nicht mehr zappelt",
+      "effects": [
+       {
+        "label": "Weiche Bürste"
+       },
+       null,
+       null
+      ],
+      "why": "Wer es trotz seiner Angst festhält, bringt ihm bei, die Bürste zu fürchten (K15, K14)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "neutering",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Kastration",
+    "body": "Die Tierarztpraxis fragt nach der Kastration. Kätzchen können ab etwa vier Monaten selbst Junge bekommen.",
+    "options": [
+     {
+      "id": "fourMonths",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Kastration für ein Alter von etwa vier Monaten buchen, wie britische Katzenschutzorganisationen empfehlen",
+      "why": "Eine Kastration mit etwa vier Monaten verhindert ungeplanten Nachwuchs (K9)."
+     },
+     {
+      "id": "askVet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Die Tierarztpraxis fragen, was sie für dieses Kätzchen rät",
+      "why": "Deine Tierarztpraxis berät dich. Die meisten britischen Tierschutzorganisationen sagen etwa vier Monate (K9)."
+     },
+     {
+      "id": "litterFirst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Abwarten und es erst einen Wurf haben lassen",
+      "why": "Ein erster Wurf bringt keinen Vorteil, und es gibt schon viele Katzen, die ein Zuhause suchen (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "goingOut",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Nach draußen",
+    "body": "Das Kätzchen sitzt an der Hintertür und beobachtet die Vögel. Wann darf es raus?",
+    "options": [
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Erst wenn es voll geimpft, kastriert, gechippt und eingewöhnt ist; dann zuerst kurze Ausflüge unter Aufsicht",
+      "why": "Warte auf die volle Grundimmunisierung, die Kastration und einen Mikrochip, dann geh es langsam an (K9, K10). Frag deine Tierarztpraxis."
+     },
+     {
+      "id": "now",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Jetzt rauslassen; es will ja",
+      "why": "Zu früh: Es ist noch nicht geschützt, kastriert oder gechippt (K9)."
+     }
+    ]
+   }
+  }
+ ]
+}

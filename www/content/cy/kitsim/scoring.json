@@ -1,0 +1,50 @@
+{
+ "type": "sim-scoring",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "gradeBands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": [
+    {
+     "id": "asGood",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "cystal â gofalwr gofalus"
+    },
+    {
+     "id": "close",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "yn agos at ofalwr gofalus"
+    },
+    {
+     "id": "growing",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "lle i dyfu"
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": {
+    "decisions": "Penderfyniadau: {good} o {n} yn dda neu’r gorau.",
+    "welfareDays": "Lles: cystal â gofalwr gofalus ar {k} o {n} diwrnod.",
+    "welfare": "Lles: {band}.",
+    "responsiveness": "Darllen eich cath fach: {band}.",
+    "learning": "Beth ddysgodd eich cath fach: {band}.",
+    "nights": "Deffro yn y nos wedi’i drin yn dawel: {k} o {n}.",
+    "vetCalls": "Fe wnaethoch chi ffonio’r milfeddyg pan nad oeddech chi’n siŵr. Dyna’r peth iawn bob amser."
+   }
+  }
+ ]
+}

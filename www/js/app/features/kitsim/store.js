@@ -14,12 +14,14 @@ import { catName } from "../cats/species.js";
 import { catState } from "../cats/trial.js";
 import { accidentEvents, decisionEvents, sceneSummary, sessionStart, vetCallEvents } from "../sim/telemetry.js";
 import { keyDays, nextKeyDay } from "../sim/schedule.js";
-import { KITSIM_TEXT_FILES, kittenData, kittenEnglish, useKittenText } from "./data.js";
+import { KITSIM_TEXT_FILES, KITSIM_WORDS, kittenData, kittenEnglish, useKittenText } from "./data.js";
 import { KITTEN_PLAN, carerBaseline, kittenEvidence, loadKitten, scoreTrial, startKittenTrial } from "./index.js";
 
 /* The engine's wording through the app's t(), in the current language: the kitten's own lines ("kitsim.line.*") and its
-   versions of the puppy engine's ("kitsim.w.<key>", strings-kitsim.json), else the bundled English. */
-export const kitWords = (key, vars) => (key.startsWith("kitsim.") && hasT(key) ? t(key, vars) : hasT("kitsim.w." + key) ? t("kitsim.w." + key, vars) : kittenEnglish(key, vars));
+   versions of the puppy engine's ("kitsim.w.<key>", strings-kitsim.json), then the puppy engine's own where its
+   wording is loaded and the kitten has no version (strings-sim.json, with sim2 on), else the bundled English. */
+export const kitWords = (key, vars) =>
+  key.startsWith("kitsim.") && hasT(key) ? t(key, vars) : hasT("kitsim.w." + key) ? t("kitsim.w." + key, vars) : !KITSIM_WORDS[key] && hasT(key) ? t(key, vars) : kittenEnglish(key, vars);
 
 /* The kitten's own wording in the current language (card titles, options, rooms, body language...): content/<locale>/kitsim/
    laid over the bundled English. A file that cannot be fetched stays English. load.js calls this once. */

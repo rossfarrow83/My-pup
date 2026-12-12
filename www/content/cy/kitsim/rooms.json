@@ -1,0 +1,229 @@
+{
+ "type": "sim-rooms",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "doors": [
+  {
+   "id": "kitchenLiving",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws y gegin"
+  },
+  {
+   "id": "livingHall",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws y lolfa"
+  },
+  {
+   "id": "gardenDoor",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws cefn"
+  },
+  {
+   "id": "stairsGate",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws eich ystafell wely"
+  },
+  {
+   "id": "spareDoor",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws ystafell y gath fach"
+  }
+ ],
+ "spots": [
+  {
+   "id": "tray",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yr hambwrdd"
+  },
+  {
+   "id": "outAndAbout",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "y pad amsugnol yn y cawell cario"
+  },
+  {
+   "id": "spare_corner",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cornel o ystafell y gath fach"
+  },
+  {
+   "id": "living_rug",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ryg y lolfa"
+  },
+  {
+   "id": "behind_sofa",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "y tu ôl i’r soffa"
+  },
+  {
+   "id": "plant_pot",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "y pridd mewn pot planhigyn"
+  },
+  {
+   "id": "hall_mat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "mat y cyntedd"
+  },
+  {
+   "id": "kitchen_floor",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "llawr y gegin"
+  },
+  {
+   "id": "bedroom_floor",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "llawr eich ystafell wely"
+  }
+ ],
+ "objects": [
+  {
+   "id": "foodBowl",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "bowlen fwyd"
+  },
+  {
+   "id": "waterBowl",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "bowlen ddŵr"
+  },
+  {
+   "id": "litterTray",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "hambwrdd"
+  },
+  {
+   "id": "scratchPost",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "postyn crafu"
+  },
+  {
+   "id": "hideyBox",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "bocs cuddio"
+  },
+  {
+   "id": "catTree",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "coeden gath (man uchel)"
+  },
+  {
+   "id": "bed",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "gwely to"
+  },
+  {
+   "id": "wandToy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "tegan gwialen"
+  },
+  {
+   "id": "ballToy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "pêl a theganau crensian"
+  },
+  {
+   "id": "sofa",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "soffa"
+  },
+  {
+   "id": "radio",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "radio"
+  }
+ ],
+ "items": [
+  {
+   "id": "kitchen",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cegin"
+  },
+  {
+   "id": "living",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "lolfa"
+  },
+  {
+   "id": "hall",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cyntedd"
+  },
+  {
+   "id": "spare",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ystafell y gath fach"
+  },
+  {
+   "id": "bedroom",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ystafell wely"
+  },
+  {
+   "id": "garden",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "gardd"
+  }
+ ]
+}

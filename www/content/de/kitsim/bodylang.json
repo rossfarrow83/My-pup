@@ -1,0 +1,226 @@
+{
+ "type": "sim-bodylang",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "ladderRules": {
+  "id": "ladderRules",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "snapCutawayText": "Es hat in die Luft geschlagen. Diesmal ist niemandem etwas passiert."
+ },
+ "signals": [
+  {
+   "id": "tailTwitch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "die Schwanzspitze zuckt"
+  },
+  {
+   "id": "earsSwivel",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "die Ohren drehen sich nach hinten und zur Seite"
+  },
+  {
+   "id": "lookAway",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "schaut weg"
+  },
+  {
+   "id": "noseLick",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "leckt sich über die Nase"
+  },
+  {
+   "id": "crouchLow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "duckt sich tief, Schwanz eng um den Körper"
+  },
+  {
+   "id": "earsFlat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Ohren flach zur Seite"
+  },
+  {
+   "id": "pupilsWide",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Pupillen weit und rund"
+  },
+  {
+   "id": "tailLash",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Schwanz peitscht"
+  },
+  {
+   "id": "flattenedBody",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Körper flach an den Boden gedrückt"
+  },
+  {
+   "id": "puffedUp",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Fell gesträubt, Rücken gebogen"
+  },
+  {
+   "id": "hiss",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "faucht"
+  },
+  {
+   "id": "swat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "schlägt in die Luft, von allen weg"
+  },
+  {
+   "id": "tailUp",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "Schwanz gerade nach oben: eine freundliche Begrüßung"
+  },
+  {
+   "id": "slowBlink",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "blinzelt dich langsam an"
+  },
+  {
+   "id": "purring",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "schnurrt"
+  },
+  {
+   "id": "overGrooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "putzt sich immer und immer wieder"
+  },
+  {
+   "id": "hidingAway",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "außer Sicht versteckt, beobachtet"
+  },
+  {
+   "id": "floorScratch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "schnüffelt und scharrt am Boden"
+  },
+  {
+   "id": "crying",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "miaut"
+  },
+  {
+   "id": "yawnTired",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "ein großes, müdes Gähnen"
+  },
+  {
+   "id": "sleepyEyes",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "schwere, halb geschlossene Augen"
+  },
+  {
+   "id": "racing",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "rast herum, Pupillen weit"
+  },
+  {
+   "id": "pouncingHands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "große Augen, stürzt sich auf Hände und Füße"
+  },
+  {
+   "id": "quietOffColour",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "caption": "still und nicht ganz es selbst"
+  }
+ ],
+ "bubbles": [
+  {
+   "id": "toilet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Klo!"
+  },
+  {
+   "id": "tired",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Müde"
+  },
+  {
+   "id": "tooMuch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Zu viel!"
+  },
+  {
+   "id": "hungry",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Hunger"
+  },
+  {
+   "id": "lonely",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Wo bist du?"
+  },
+  {
+   "id": "bored",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Langeweile"
+  }
+ ],
+ "items": []
+}

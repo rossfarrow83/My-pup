@@ -1,0 +1,104 @@
+{
+ "type": "sim-hazards",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "lilies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "fâs o lilïau",
+   "spot": "y bwrdd",
+   "fixLabel": "Mynd â’r lilïau allan o’r tŷ",
+   "why": "Mae pob rhan o lili, hyd yn oed y paill a dŵr y fâs, yn wenwynig iawn i gathod."
+  },
+  {
+   "id": "paracetamol",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "paracetamol a meddyginiaethau eraill",
+   "spot": "bwrdd wrth y gwely neu’r cownter",
+   "fixLabel": "Eu rhoi i gadw mewn cwpwrdd wedi’i gau",
+   "why": "Mae paracetamol a llawer o feddyginiaethau pobl yn wenwynig i gathod."
+  },
+  {
+   "id": "hairBands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "bandiau gwallt a bandiau lastig",
+   "spot": "y llawr",
+   "fixLabel": "Eu tacluso i mewn i focs wedi’i gau",
+   "why": "Gall llinyn, edau a bandiau lastig gael eu llyncu ac achosi problemau difrifol yn y perfedd."
+  },
+  {
+   "id": "wool",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "pelen o wlân ac edau rydd",
+   "spot": "bag gwau",
+   "fixLabel": "Rhoi’r gwau i gadw",
+   "why": "Mae gwlân ac edau’n hwyl i’w hela ond yn beryglus i’w llyncu. Chwaraewch gyda nhw gyda’ch gilydd yn unig, yna rhowch nhw i gadw."
+  },
+  {
+   "id": "cables",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ceblau gwefrydd ffôn a lamp",
+   "spot": "y llawr wrth y soced",
+   "fixLabel": "Eu tacluso, eu gorchuddio neu eu datgysylltu",
+   "why": "Gall cathod bach gnoi ceblau. Gorchuddiwch nhw neu cadwch nhw allan o gyrraedd."
+  },
+  {
+   "id": "openWindow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ffenest wedi’i gadael ar agor led y pen",
+   "spot": "sil y ffenest",
+   "fixLabel": "Ei chau, neu osod sgrin rwyll ddiogel",
+   "why": "Gall cathod bach ddringo allan o ffenestri agored, neu gwympo ohonyn nhw."
+  },
+  {
+   "id": "washingMachine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "drws y peiriant golchi wedi’i adael ar agor",
+   "spot": "y gegin",
+   "fixLabel": "Ei gau, a gwirio y tu mewn bob amser cyn golchi",
+   "why": "Mae cathod bach yn hoffi cyrlio mewn peiriannau golchi a sychwyr dillad. Cadwch y drysau ar gau a gwiriwch cyn pob llwyth."
+  },
+  {
+   "id": "cleaningProducts",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "cynhyrchion glanhau",
+   "spot": "o dan y sinc",
+   "fixLabel": "Gosod clo plant neu eu symud yn uwch",
+   "why": "Mae rhai cynhyrchion glanhau’n wenwynig i gathod, hyd yn oed ar eu pawennau. Cadwch nhw dan glo a rinsiwch arwynebau."
+  }
+ ],
+ "fine": [
+  {
+   "id": "waterBowlFine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "y bowlen ddŵr",
+   "why": "Dylai dŵr fod allan bob amser."
+  },
+  {
+   "id": "scratchPostFine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "postyn crafu tal, cadarn",
+   "why": "Postyn yw’r union beth sydd ei angen ar gath fach."
+  }
+ ]
+}

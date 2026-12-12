@@ -1,0 +1,106 @@
+{
+ "type": "sim-social",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "categories": [
+  {
+   "id": "calmAdults",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ruhige Erwachsene"
+  },
+  {
+   "id": "childrenCalm",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ruhige Kinder"
+  },
+  {
+   "id": "childrenLively",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "lebhafte Kinder"
+  },
+  {
+   "id": "visitingDog",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ein ruhiger Hund zu Besuch"
+  },
+  {
+   "id": "otherCats",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "andere Katzen"
+  },
+  {
+   "id": "appliances",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Staubsauger und Waschmaschine"
+  },
+  {
+   "id": "doorbell",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Türklingel und Klopfen"
+  },
+  {
+   "id": "delivery",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Lieferdienste an der Tür"
+  },
+  {
+   "id": "carrier",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Transportbox und Auto"
+  },
+  {
+   "id": "vetHandling",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Untersuchung in der Tierarztpraxis"
+  },
+  {
+   "id": "grooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Fellpflege"
+  },
+  {
+   "id": "novelObjects",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "seltsame neue Dinge, etwa eine Einkaufstasche"
+  },
+  {
+   "id": "beingAlone",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Alleinsein"
+  }
+ ],
+ "items": [
+  {
+   "id": "laterFearNote",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": "Kätzchen sind vor etwa 7 Wochen am offensten für Neues, also ist vieles davon geschehen, bevor deins zu dir kam. Sanfte, positive Erlebnisse helfen trotzdem. Das ist eine Schätzung des Spiels, keine Vorhersage."
+  }
+ ]
+}

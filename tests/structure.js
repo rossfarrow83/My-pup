@@ -259,6 +259,17 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
       rules(tr, 'sim/' + f);
     }
     check(sprobs.length === 0, `${loc}: the simulation's wording is translated (${texts} texts in content/${loc}/sim/), with matching placeholders and no numbers or rules`, sprobs);
+    // The realistic kitten trial's wording (features/kitsim, kitSim flag): content/<locale>/kitsim/<file>.json, the same rules
+    const kit = await import(require('url').pathToFileURL(path.join(ROOT, 'js/app/features/kitsim/data.js')).href);
+    const kprobs = sprobs.length, ktexts = texts;
+    for (const f of kit.KITSIM_TEXT_FILES) {
+      const file = path.join(dir, 'kitsim', f + '.json');
+      if (!fs.existsSync(file)) { sprobs.push('kitsim/' + f + '.json is not translated'); continue; }
+      const tr = JSON.parse(fs.readFileSync(file, 'utf8'));
+      walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/kitsim', f + '.json'), 'utf8')), tr, '', 'kitsim/' + f);
+      rules(tr, 'kitsim/' + f);
+    }
+    check(sprobs.length === kprobs, `${loc}: the realistic kitten trial's wording is translated (${texts - ktexts} texts in content/${loc}/kitsim/), with matching placeholders and no numbers or rules`, sprobs.slice(kprobs));
   }
 
   /* ---------- 4. Generated files are up to date ---------- */

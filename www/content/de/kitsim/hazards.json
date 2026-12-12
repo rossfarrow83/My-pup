@@ -1,0 +1,104 @@
+{
+ "type": "sim-hazards",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "lilies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "eine Vase mit Lilien",
+   "spot": "der Tisch",
+   "fixLabel": "Die Lilien aus dem Haus bringen",
+   "why": "Jeder Teil einer Lilie, sogar der Pollen und das Vasenwasser, ist für Katzen hochgiftig."
+  },
+  {
+   "id": "paracetamol",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Paracetamol und andere Medikamente",
+   "spot": "ein Nachttisch oder die Arbeitsplatte",
+   "fixLabel": "In einen geschlossenen Schrank räumen",
+   "why": "Paracetamol und viele Medikamente für Menschen sind für Katzen giftig."
+  },
+  {
+   "id": "hairBands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Haargummis und Gummibänder",
+   "spot": "der Boden",
+   "fixLabel": "In eine geschlossene Box räumen",
+   "why": "Schnur, Faden und Gummibänder können verschluckt werden und den Darm schwer schädigen."
+  },
+  {
+   "id": "wool",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ein Wollknäuel und lose Fäden",
+   "spot": "eine Stricktasche",
+   "fixLabel": "Das Strickzeug wegräumen",
+   "why": "Wolle und Faden sind toll zum Jagen, aber gefährlich zum Verschlucken. Spiel nur gemeinsam damit und räum sie dann weg."
+  },
+  {
+   "id": "cables",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Ladekabel und Lampenkabel",
+   "spot": "der Boden an der Steckdose",
+   "fixLabel": "Aufräumen, abdecken oder den Stecker ziehen",
+   "why": "Kätzchen kauen manchmal an Kabeln. Deck sie ab oder halt sie außer Reichweite."
+  },
+  {
+   "id": "openWindow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ein weit offenes Fenster",
+   "spot": "die Fensterbank",
+   "fixLabel": "Schließen oder ein sicheres Schutzgitter anbringen",
+   "why": "Kätzchen können aus offenen Fenstern klettern oder fallen."
+  },
+  {
+   "id": "washingMachine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "die offene Waschmaschinentür",
+   "spot": "die Küche",
+   "fixLabel": "Schließen und vor jeder Wäsche hineinschauen",
+   "why": "Kätzchen rollen sich gern in Waschmaschinen und Trocknern zusammen. Halt die Türen geschlossen und schau vor jeder Ladung nach."
+  },
+  {
+   "id": "cleaningProducts",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "Putzmittel",
+   "spot": "unter der Spüle",
+   "fixLabel": "Eine Kindersicherung anbringen oder sie hoch stellen",
+   "why": "Manche Putzmittel sind für Katzen giftig, sogar an den Pfoten. Schließ sie weg und spül Flächen nach."
+  }
+ ],
+ "fine": [
+  {
+   "id": "waterBowlFine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "der Wassernapf",
+   "why": "Wasser sollte immer bereitstehen."
+  },
+  {
+   "id": "scratchPostFine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ein hoher, stabiler Kratzbaum",
+   "why": "Ein Kratzbaum ist genau das, was ein Kätzchen braucht."
+  }
+ ]
+}

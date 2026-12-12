@@ -1,0 +1,1071 @@
+{
+ "type": "sim-events",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "phoneVet": {
+  "id": "phoneVet",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "notNeededText": "Mae nyrs y milfeddyg yn dweud nad oes dim i boeni amdano y tro hwn, a’ch bod chi’n iawn i holi. Mae ffonio pan nad ydych chi’n siŵr bob amser yn beth iawn i’w wneud.",
+  "neededText": "Gwrandawodd tîm y milfeddyg a dweud wrthych chi beth i’w wneud. Holwch eich milfeddyg bob tro nad ydych chi’n siŵr."
+ },
+ "conditions": [
+  {
+   "id": "tummyUpset",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Baw rhydd heddiw. Mae newid bwyd yn aml yn codi pwys ar fol ifanc."
+  },
+  {
+   "id": "ingested",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Cafodd hi afael ar rywbeth sy’n wenwynig i gathod."
+  },
+  {
+   "id": "swallowedToy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Efallai ei bod wedi llyncu edau neu fand lastig."
+  },
+  {
+   "id": "cableChew",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Mae’r gwefrydd wedi stopio gweithio. Neidiodd y gath fach yn ôl ac mae’n ymddangos yn iawn, ond ffoniwch y milfeddyg i wirio ei cheg."
+  }
+ ],
+ "cards": [
+  {
+   "id": "cableNearMiss",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Cebl!",
+    "body": "Mae’r gath fach yn taro ac yn cnoi cebl gwefru’r ffôn.",
+    "options": [
+     {
+      "id": "swap",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Codwch hi i ffwrdd yn dawel, chwaraewch gyda’r tegan gwialen, yna gorchuddiwch y cebl neu ei ddatgysylltu",
+      "why": "Gorchuddiwch neu ddatgysylltwch geblau y gall cath fach eu cyrraedd (K8)."
+     },
+     {
+      "id": "shout",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gweiddi arni",
+      "why": "Mae gweiddi’n codi ofn ar gath fach ac yn gadael y cebl lle mae (K14)."
+     },
+     {
+      "id": "nothing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadewch hi; bydd hi’n diflasu",
+      "effects": [
+       {
+        "label": "Gwefrydd ffôn newydd"
+       },
+       null
+      ],
+      "why": "Mae cnoi cebl byw yn beryglus (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tummyUpsetMild",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Baw rhydd",
+    "body": "Mae gan y gath fach faw rhydd yn yr hambwrdd. Mae’n fywiog, yn bwyta ac yn yfed. Newidiodd ei bwyd yn ddiweddar.",
+    "options": [
+     {
+      "id": "adviceToday",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg am gyngor heddiw",
+      "why": "Mae cathod bach yn fach ac yn gallu colli hylif yn gyflym, felly ffoniwch am gyngor. Cadwch ddŵr ffres allan."
+     },
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr",
+      "why": "Mae hynny bob amser yn iawn pan nad ydych chi’n siŵr. Gyda’r arwyddion hyn, mae cyngor heddiw yn ddigon."
+     },
+     {
+      "id": "waitTwoDays",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros dau ddiwrnod i weld",
+      "why": "Gall cathod bach ifanc waethygu’n gyflym; ffoniwch am gyngor."
+     },
+     {
+      "id": "starve",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Atal ei bwyd am ddiwrnod",
+      "why": "Peidiwch byth â llwgu cath fach. Ffoniwch y milfeddyg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tummyUpsetCheck",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Yn dal yn rhydd",
+    "body": "Dydy’r baw rhydd ddim wedi setlo ac mae’r gath fach yn dawelach nag arfer.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr",
+      "why": "Yn dawelach yn ogystal â rhydd: amser ffonio."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros diwrnod arall",
+      "why": "Ffoniwch y milfeddyg nawr."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ateSomethingToxic",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Cafodd hi afael ar rywbeth",
+    "body": "Mae’r gath fach wedi bod wrth {hazard}. Mae’n ymddangos yn iawn ar hyn o bryd.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr a dweud beth a faint",
+      "why": "Gall arwyddion ddod yn hwyrach, felly ffoniwch ar unwaith (K7, K8)."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros i weld; mae’n ymddangos yn iawn",
+      "why": "Gall arwyddion ddod yn hwyrach. Ffoniwch y milfeddyg nawr."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ateSomethingToxicLater",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Yn dawel a ddim yn bwyta",
+    "body": "Oriau’n ddiweddarach, mae’r gath fach yn cuddio, yn dawel a heb ddiddordeb yn ei bwyd.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr",
+      "why": "Ffoniwch nawr. Gyda gwenwyn, mae’n well bob amser yn gynt."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros tan y bore",
+      "why": "Ffoniwch y milfeddyg nawr."
+     }
+    ]
+   }
+  },
+  {
+   "id": "swallowedSomething",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Wnaeth hi ei lyncu?",
+    "body": "Allwch chi ddim dod o hyd i ben {hazard} roedd y gath fach yn chwarae ag ef.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr",
+      "why": "Peidiwch byth â thynnu ar edau y gallwch ei gweld. Ffoniwch y milfeddyg (K8)."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros i weld a yw’n pasio",
+      "why": "Gall edau wedi’i llyncu achosi problemau difrifol yn y perfedd. Ffoniwch y milfeddyg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "swallowedSomethingLater",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ddim yn bwyta",
+    "body": "Mae’r gath fach wedi chwydu a dydy hi ddim yn bwyta.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg nawr",
+      "why": "Ffoniwch nawr."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros tan yfory",
+      "why": "Ffoniwch y milfeddyg nawr."
+     }
+    ]
+   }
+  },
+  {
+   "id": "chewedCable",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Y cebl",
+    "body": "Mae’r gwefrydd wedi stopio gweithio. Neidiodd y gath fach yn ôl ac mae’n ymddangos yn iawn.",
+    "options": [
+     {
+      "id": "phoneNow",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ffonio’r milfeddyg i wirio ei cheg, a gorchuddio’r ceblau",
+      "why": "Ffoniwch y milfeddyg ar ôl unrhyw gebl wedi’i gnoi, hyd yn oed os yw’r gath fach yn ymddangos yn iawn."
+     },
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mae’n ymddangos yn iawn; cario ymlaen",
+      "why": "Ffoniwch y milfeddyg i fod yn saff, a gorchuddiwch y ceblau."
+     }
+    ]
+   }
+  }
+ ],
+ "emergent": [
+  {
+   "id": "accident",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}, nid yn yr hambwrdd.",
+   "debrief": "Roedd angen iddi fynd a doedd dim byd am yr hambwrdd yn ei rhwystro. Cadwch yr hambwrdd yn lân ac yn agos."
+  },
+  {
+   "id": "accidentDirty",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}: roedd yr hambwrdd yn fudr.",
+   "debrief": "Mae cathod yn osgoi hambwrdd budr. Sgwpiwch o leiaf bob dydd, ac ar ôl pob tro pan allwch chi (K3)."
+  },
+  {
+   "id": "accidentNearFood",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}: mae’r hambwrdd wrth ymyl ei bwyd.",
+   "debrief": "Dydy cathod ddim yn hoffi mynd i’r tŷ bach lle maen nhw’n bwyta. Cadwch yr hambwrdd i ffwrdd o fwyd a dŵr (K3)."
+  },
+  {
+   "id": "accidentBusy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}: mae’r hambwrdd mewn man prysur.",
+   "debrief": "Gall hambwrdd mewn man prysur deimlo’n anniogel. Rhowch ef mewn man tawel (K3)."
+  },
+  {
+   "id": "accidentFar",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}: roedd yr hambwrdd yn rhy bell i ffwrdd.",
+   "debrief": "Dydy cath fach ifanc ddim yn gallu dal yn hir. Mae un hambwrdd i bob cath ac un arall, mewn mannau gwahanol, yn help (K3)."
+  },
+  {
+   "id": "accidentNoTray",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot}: doedd hi ddim yn gallu cyrraedd hambwrdd.",
+   "debrief": "Wedi’i chau i ffwrdd o’i hambwrdd, does gan gath fach ddim dewis. Gwnewch yn siŵr ei bod bob amser yn gallu cyrraedd un."
+  },
+  {
+   "id": "accidentHabit",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Pi-pi ar {spot} eto.",
+   "debrief": "Mae’r arogl yn ei denu’n ôl. Glanhewch gyda glanhawr ensymau, nid cynhyrchion cyffredin."
+  },
+  {
+   "id": "accidentHidden",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Rydych chi’n dod o hyd i fan gwlyb y tu ôl i’r soffa.",
+   "debrief": "Mae cath fach sydd wedi cael ei dwrdio yn dysgu mynd lle na allwch chi weld, nid defnyddio’r hambwrdd (K14)."
+  },
+  {
+   "id": "accidentTummy",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Damwain, tra bod ei bol wedi cynhyrfu. Nid ei bai hi yw hynny.",
+   "debrief": "Mae bol wedi cynhyrfu’n rhoi llawer llai o rybudd. Bydd yn pasio."
+  },
+  {
+   "id": "weeOutside",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Wedi defnyddio’r hambwrdd.",
+   "debrief": "Hambwrdd glân, tawel y gall ei gyrraedd yn hawdd: dyna’r cyfan sydd ei angen ar gath fach."
+  },
+  {
+   "id": "pooOutside",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Baw yn yr hambwrdd, wedi’i gladdu’n daclus.",
+   "debrief": "Sgwpiwch ef allan yn fuan: mae cathod bach yn hoffi hambwrdd glân."
+  },
+  {
+   "id": "scratchedSofa",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Yn crafu braich y soffa.",
+   "debrief": "Mae crafu’n normal. Rhowch bostyn crafu tal, cadarn wrth ymyl y soffa a’i symud hi yno’n dawel (K4)."
+  },
+  {
+   "id": "cryingBehindGate",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Yn mewian wrth y drws tra oeddech chi allan.",
+   "debrief": "Roedd hi ar ei phen ei hun yn hirach nag y gallai ymdopi. Cynyddwch yr amser ar ei phen ei hun yn araf."
+  },
+  {
+   "id": "zoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Rasio gwyllt!",
+   "debrief": "Mae cathod bach yn rasio o gwmpas gyda’r cyfnos ac yn y nos. Mae chwarae da a phryd o fwyd cyn gwely yn help."
+  },
+  {
+   "id": "hardMouthing",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Yn cnoi ac yn cicio eich llaw.",
+   "debrief": "Nid teganau yw dwylo. Cadwch yn llonydd, yna cynigiwch y tegan gwialen (K5)."
+  },
+  {
+   "id": "hazardFound",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Daeth y gath fach o hyd i {hazard}.",
+   "debrief": "Cafodd ei adael o fewn cyrraedd wrth wneud y tŷ yn ddiogel i gath fach."
+  },
+  {
+   "id": "hidesFromPerson",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Mae hi’n cadw pellter oddi wrthych chi.",
+   "debrief": "Mae dwrdio, chwistrellu neu ei thynnu allan yn dysgu pryder, nid moesau (K14)."
+  },
+  {
+   "id": "ladderSignal",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Welsoch chi hynny? {signal}",
+   "debrief": "Arwyddion cynnar o bryder. Rhowch le iddi pan welwch chi nhw, fel nad oes angen iddi hisian."
+  },
+  {
+   "id": "nightWaking",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Ar ddihun ac yn mewian yn y nos.",
+   "debrief": "Mae’r nosweithiau cyntaf mewn cartref newydd yn newid mawr. Mae golwg fer, dawel yn help; dydy chwarae ddim."
+  },
+  {
+   "id": "nightZoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Rasio gwyllt am dri o’r gloch y bore.",
+   "debrief": "Byddwch yn ddiflas: dim chwarae yn y nos. Chwaraewch gyda hi a’i bwydo cyn gwely yn lle hynny."
+  },
+  {
+   "id": "huntCycle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Chwarae, yna bwyd, ymolchi a chyntun hir.",
+   "debrief": "Hela, dal, bwyta, ymolchi, cysgu: mae bwyd ar ôl chwarae yn cwblhau’r helfa (K5)."
+  },
+  {
+   "id": "openedTooSoon",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Saethodd hi o dan y soffa a dydy hi ddim yn dod allan.",
+   "debrief": "Roedd gweddill y tŷ yn ormod, yn rhy fuan. Gadewch iddi ddod allan yn ei hamser ei hun."
+  },
+  {
+   "id": "cameOut",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "text": "Daeth hi allan ei hun, ei chynffon i fyny.",
+   "debrief": "O gael amser a lle, mae cathod bach yn dod allan pan maen nhw’n barod."
+  }
+ ],
+ "items": [
+  {
+   "id": "comingHome",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Dod adref",
+    "body": "Mae eich cath fach 9 wythnos oed yn y cawell cario. Sut bydd yr oriau cyntaf yn mynd?",
+    "options": [
+     {
+      "id": "safeRoom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ystafell ddiogel dawel yn barod: hambwrdd, bwyd, dŵr, gwely, bocs i guddio ynddo a phostyn crafu. Eisteddwch yn dawel a gadewch iddi ddod atoch chi",
+      "effects": [
+       {
+        "label": "Hambwrdd, bowlenni, gwely, cawell cario, postyn a theganau"
+       },
+       null
+      ],
+      "why": "Mae ystafell ddiogel gyda phopeth sydd ei angen arni, ac amser, yn helpu cath fach i setlo (K2)."
+     },
+     {
+      "id": "wholeHouse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Agor y cawell cario yn y lolfa fel y gall hi grwydro’r tŷ i gyd, a gwahodd ffrindiau draw i’w chyfarfod",
+      "effects": [
+       {
+        "label": "Hambwrdd, bowlenni, gwely, cawell cario, postyn a theganau"
+       },
+       null,
+       null,
+       null
+      ],
+      "why": "Mae’r tŷ i gyd a phobl newydd ar unwaith yn llawer i gath fach. Dechreuwch yn fach ac yn dawel (K2)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "litterSetup",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ble mae’r hambwrdd yn mynd?",
+    "body": "Rydych chi’n gosod yr hambwrdd. Ble bydd yn mynd?",
+    "options": [
+     {
+      "id": "quietCorner",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mewn cornel dawel o’i hystafell, i ffwrdd o’i bwyd a’i dŵr, gyda’r un sbwriel ag o’r blaen",
+      "why": "I ffwrdd o fwyd a dŵr, rhywle tawel, gyda sbwriel cyfarwydd (K3)."
+     },
+     {
+      "id": "byBowls",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Wrth ymyl y bwyd a’r dŵr, fel bod popeth gyda’i gilydd",
+      "why": "Dydy cathod ddim yn hoffi mynd i’r tŷ bach wrth ymyl lle maen nhw’n bwyta ac yn yfed (K3, K13)."
+     },
+     {
+      "id": "hall",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Yn y cyntedd wrth y drws ffrynt, allan o’r ffordd",
+      "why": "Dydy cyntedd prysur ddim allan o’r ffordd i gath fach, ac mae ei hystafell ar gau (K3)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "insurance",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Yswiriant anifail anwes",
+    "body": "Rhoddodd y ganolfan achub ychydig wythnosau o yswiriant am ddim i chi. Wnewch chi gadw’r yswiriant i fynd?",
+    "options": [
+     {
+      "id": "insure",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Cymharu polisïau a chadw yswiriant oes i fynd",
+      "effects": [
+       {
+        "label": "Yswiriant anifail anwes (mis)"
+       },
+       null
+      ],
+      "why": "Gall biliau milfeddyg fod yn fawr. Darllenwch beth mae polisi’n ei gynnwys cyn dewis."
+     },
+     {
+      "id": "noInsure",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael iddo ddod i ben ac arbed yr arian",
+      "why": "Heb yswiriant na chynilion, gall bil milfeddyg fod yn anodd ei dalu."
+     }
+    ]
+   }
+  },
+  {
+   "id": "firstVet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ymweliad cyntaf â’r milfeddyg",
+    "body": "Gall y milfeddyg weld y gath fach y prynhawn yma am archwiliad iechyd a’i brechiad cyntaf.",
+    "options": [
+     {
+      "id": "go",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mynd, gyda’r cawell cario wedi’i adael ar agor yn ei hystafell ymlaen llaw a danteithion ar gyfer yr ymweliad",
+      "effects": [
+       null,
+       {
+        "label": "Archwiliad milfeddyg a brechiad cyntaf"
+       }
+      ],
+      "why": "Archwiliad cyntaf a brechiad tua 8 i 9 wythnos oed, a chawell cario y mae’n ei adnabod (K9, K15)."
+     },
+     {
+      "id": "later",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael y brechiadau; mae hi’n aros dan do",
+      "why": "Mae angen brechu cathod bach dan do hefyd: gall heintiau ddod i mewn ar esgidiau a dillad. Holwch eich milfeddyg (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "firstNight",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Y noson gyntaf",
+    "body": "Amser gwely. Ble bydd y gath fach yn cysgu heno?",
+    "options": [
+     {
+      "id": "safeRoom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Yn ei hystafell ddiogel gyda’i gwely, lle cynnes i guddio, dŵr a’r hambwrdd. Golwg fer, dawel os yw’n crio",
+      "why": "Popeth sydd ei angen arni o fewn cyrraedd, a golwg dawel os yw hi wedi cynhyrfu (K2)."
+     },
+     {
+      "id": "kitchenNoTray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Wedi’i chau yn y gegin gyda’i gwely; mae’r hambwrdd yn aros yn ei hystafell",
+      "why": "Wedi’i chau i ffwrdd o’i hambwrdd, does unman iddi fynd yn y nos (K3)."
+     },
+     {
+      "id": "bedroom",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Yn eich ystafell wely gyda chi, y drws ar gau, a’r hambwrdd wedi’i adael yn ei hystafell",
+      "why": "Mae cwmni’n iawn, ond rhaid iddi allu cyrraedd hambwrdd, bwyd a dŵr."
+     }
+    ]
+   }
+  },
+  {
+   "id": "handPlayFriend",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Bysedd yn gwingo",
+    "body": "Mae ffrind yn ymweld ac yn gwingo’i bysedd o dan flanced i’r gath fach neidio arnyn nhw. Mae’n annwyl iawn.",
+    "options": [
+     {
+      "id": "wand",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Rhoi’r tegan gwialen iddi a gofyn iddi gadw’i dwylo’n llonydd",
+      "why": "Chwarae gyda theganau, byth dwylo: mae cath fach sy’n dysgu mai ysglyfaeth yw dwylo yn eu cnoi’n nes ymlaen (K5)."
+     },
+     {
+      "id": "letThem",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael iddi gario ymlaen; dim ond cath fach yw hi",
+      "why": "Mae’n annwyl nawr, ac yn boenus yn nes ymlaen: mae chwarae â dwylo yn dysgu cnoi (K5)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "foodChange",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Newid bwyd",
+    "body": "Mae bwyd y ganolfan achub yn dod i ben. Sut byddwch chi’n newid drosodd?",
+    "options": [
+     {
+      "id": "gradual",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Cymysgu’r bwyd cath fach newydd i mewn i’r hen fwyd dros tua wythnos",
+      "effects": [
+       {
+        "label": "Bwyd cath fach newydd"
+       },
+       null,
+       null
+      ],
+      "why": "Newidiwch fwyd yn raddol (K6)."
+     },
+     {
+      "id": "overnight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Newid i’r bwyd newydd o heno",
+      "effects": [
+       {
+        "label": "Bwyd cath fach newydd"
+       },
+       null,
+       null
+      ],
+      "why": "Mae newid sydyn yn aml yn codi pwys ar fol cath fach ifanc (K6)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sofaScratching",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Y soffa",
+    "body": "Mae’r gath fach wedi dechrau crafu braich y soffa.",
+    "options": [
+     {
+      "id": "post",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Rhoi postyn crafu tal, cadarn wrth ymyl y soffa, a’i symud hi yno’n dawel pan fydd yn crafu",
+      "why": "Mae crafu’n normal: rhowch le gwell yn union lle mae’n crafu (K4)."
+     },
+     {
+      "id": "spray",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ei chwistrellu â dŵr pan fydd yn crafu",
+      "why": "Mae chwistrellu dŵr yn codi ofn ar gath fach a dydy e ddim yn atal crafu; mae’n crafu lle na allwch chi weld (K14)."
+     },
+     {
+      "id": "cover",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gorchuddio’r soffa a gadael pethau fel yna",
+      "effects": [
+       {
+        "label": "Gorchudd soffa"
+       },
+       null
+      ],
+      "why": "Mae dal angen iddi grafu yn rhywle. Rhowch bostyn gerllaw (K4)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "secondVaccine",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ail frechiad",
+    "body": "Mae’n amser am yr ail frechiad.",
+    "options": [
+     {
+      "id": "go",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mynd, gyda’r cawell cario a danteithion",
+      "effects": [
+       null,
+       {
+        "label": "Ail frechiad"
+       }
+      ],
+      "why": "Mae’r ail ddos yn cwblhau’r cwrs cyntaf (K9)."
+     },
+     {
+      "id": "skip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ei hepgor; mae un yn ddigon",
+      "why": "Mae angen y cwrs llawn ar gath fach i gael ei diogelu. Holwch eich milfeddyg (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "microchip",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Microsglodyn",
+    "body": "Yn y milfeddyg, mae’r nyrs yn gofyn a oes microsglodyn yn y gath fach. Yn Lloegr, rhaid rhoi microsglodyn mewn cath erbyn ei bod yn 20 wythnos oed a chadw ei manylion yn gyfredol. Gwiriwch y gyfraith bresennol lle rydych chi’n byw.",
+    "options": [
+     {
+      "id": "chip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Rhoi microsglodyn ynddi a chofrestru eich manylion",
+      "effects": [
+       {
+        "label": "Microsglodyn"
+       },
+       null
+      ],
+      "why": "Yn Lloegr, dyma’r gyfraith ers 10 Mehefin 2024 (K10). Mae’n helpu cath goll i ddod adref."
+     },
+     {
+      "id": "indoor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Dim angen: cath dan do fydd hi",
+      "why": "Mae cathod dan do yn mynd allan drwy ddamwain. Yn Lloegr, mae’r gyfraith yn berthnasol i gathod dan do hefyd (K10)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "visitingDog",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ci ar ymweliad",
+    "body": "Mae eich chwaer eisiau dod â’i chi tawel, cyfeillgar draw i gyfarfod y gath fach.",
+    "options": [
+     {
+      "id": "gradual",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Cyfnewid arogleuon yn gyntaf, yna cyfarfod byr gyda’r ci ar dennyn a mannau uchel a ffordd allan i’r gath fach",
+      "why": "Mae cyflwyno’n mynd yn araf: arogl yn gyntaf, yna cyfarfodydd byr, tawel gyda ffordd i ddianc (K12)."
+     },
+     {
+      "id": "straight",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael iddyn nhw gyfarfod trwyn wrth drwyn yn y lolfa; fe wnân nhw sortio pethau",
+      "why": "Gall cyfarfod sydyn heb ffordd allan godi ofn ar gath fach am amser hir (K12)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lilyBouquet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Blodau",
+    "body": "Mae tusw’n cyrraedd ar gyfer eich pen-blwydd. Mae lilïau ynddo.",
+    "options": [
+     {
+      "id": "remove",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Mynd â’r lilïau allan o’r tŷ ar unwaith a chadw’r gweddill",
+      "why": "Mae lilïau’n wenwynig iawn i gathod, hyd yn oed y paill a dŵr y fâs (K7)."
+     },
+     {
+      "id": "high",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Rhoi’r fâs yn uchel ar silff",
+      "why": "Mae cathod bach yn dringo, ac mae paill yn disgyn. Rhaid i’r lilïau fynd (K7)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "openWindow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Diwrnod cynnes",
+    "body": "Mae’n gynnes ac rydych chi eisiau agor y ffenestri. Mae’r gath fach wrth ei bodd â sil y ffenest.",
+    "options": [
+     {
+      "id": "mesh",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Eu hagor ychydig bach yn unig gyda sgrin rwyll ddiogel, neu eu cadw ar gau pan fydd hi yn yr ystafell",
+      "effects": [
+       {
+        "label": "Sgrin rwyll ffenest"
+       }
+      ],
+      "why": "Gall cathod bach gwympo o ffenestri agored (K8)."
+     },
+     {
+      "id": "open",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Eu hagor led y pen; bydd hi’n ofalus",
+      "why": "Dydy cathod bach ddim yn ofalus. Cadwch y ffenestri’n ddiogel (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "washingDay",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Diwrnod golchi",
+    "body": "Rydych chi’n dod o hyd i’r gath fach wedi cyrlio’n cysgu yn nrwm y peiriant golchi.",
+    "options": [
+     {
+      "id": "checkHabit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ei chodi allan yn dyner, cau’r drws, a gwirio y tu mewn bob amser cyn golchi",
+      "why": "Cadwch ddrysau’r peiriant golchi a’r sychwr dillad ar gau a gwiriwch y tu mewn cyn pob llwyth (K8)."
+     },
+     {
+      "id": "leaveOpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael y drws ar agor; mae’n wely clyd",
+      "why": "Peidiwch byth â gadael i beiriant ddod yn wely iddi. Caewch y drws a gwiriwch bob tro (K8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "grooming",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Trin y blew",
+    "body": "Amser i gael y gath fach yn gyfarwydd â brwsh meddal a chael cyffwrdd â’i pawennau.",
+    "options": [
+     {
+      "id": "short",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ychydig eiliadau ar y tro gyda danteithion, gan stopio tra’i bod hi’n dal wedi ymlacio",
+      "effects": [
+       {
+        "label": "Brwsh meddal"
+       },
+       null,
+       null
+      ],
+      "why": "Sesiynau byr, tyner, cadarnhaol (K15)."
+     },
+     {
+      "id": "holdOn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ei dal yn dynn a dal ati nes iddi stopio gwingo",
+      "effects": [
+       {
+        "label": "Brwsh meddal"
+       },
+       null,
+       null
+      ],
+      "why": "Mae ei dal drwy ei phryder yn ei dysgu i ofni’r brwsh (K15, K14)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "neutering",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Ysbaddu",
+    "body": "Mae’r milfeddyg yn holi am ysbaddu. Gall cathod bach gael cathod bach eu hunain o tua phedwar mis oed.",
+    "options": [
+     {
+      "id": "fourMonths",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Trefnu ysbaddu ar gyfer tua phedwar mis oed, fel mae grwpiau lles cathod yn y DU yn ei argymell",
+      "why": "Mae ysbaddu tua phedwar mis oed yn atal cathod bach heb eu cynllunio (K9)."
+     },
+     {
+      "id": "askVet",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gofyn i’r milfeddyg beth mae’n ei gynghori ar gyfer y gath fach hon",
+      "why": "Bydd eich milfeddyg yn eich cynghori. Mae’r rhan fwyaf o grwpiau lles yn y DU yn dweud tua phedwar mis (K9)."
+     },
+     {
+      "id": "litterFirst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Aros a gadael iddi gael un torllwyth yn gyntaf",
+      "why": "Does dim budd mewn cael torllwyth yn gyntaf, ac mae llawer o gathod eisoes angen cartrefi (K9)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "goingOut",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "card": {
+    "title": "Mynd allan",
+    "body": "Mae’r gath fach yn eistedd wrth y drws cefn, yn gwylio’r adar. Pryd gall hi fynd allan?",
+    "options": [
+     {
+      "id": "wait",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Ddim nes ei bod wedi cael ei brechiadau i gyd, wedi’i hysbaddu, gyda microsglodyn ac wedi setlo; yna teithiau byr dan oruchwyliaeth yn gyntaf",
+      "why": "Arhoswch am y cwrs llawn o frechiadau, ysbaddu a microsglodyn, yna ewch yn araf (K9, K10). Holwch eich milfeddyg."
+     },
+     {
+      "id": "now",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": "",
+      "label": "Gadael hi allan nawr; mae hi eisiau mynd",
+      "why": "Rhy fuan: dydy hi ddim wedi’i diogelu, ei hysbaddu na chael microsglodyn eto (K9)."
+     }
+    ]
+   }
+  }
+ ]
+}

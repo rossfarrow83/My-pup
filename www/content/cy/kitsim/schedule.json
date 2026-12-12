@@ -1,0 +1,128 @@
+{
+ "type": "sim-schedule",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "planOptions": {
+  "id": "planOptions",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "litter": [
+   {
+    "id": "scoopOften",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Sgwpio ar ôl iddi fynd, o leiaf ddwywaith y dydd; dau hambwrdd"
+   },
+   {
+    "id": "scoopDaily",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Sgwpio unwaith y dydd; un hambwrdd"
+   },
+   {
+    "id": "scoopRarely",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Ei newid pan fydd yn drewi"
+   }
+  ],
+  "play": [
+   {
+    "id": "wandOften",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Tegan gwialen, ychydig ac yn aml, gyda phryd o fwyd ar ôl y chwarae gyda’r nos"
+   },
+   {
+    "id": "handsPlay",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Chwarae garw gyda’ch dwylo"
+   },
+   {
+    "id": "little",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Dim llawer: mae hi’n chwarae ar ei phen ei hun"
+   }
+  ],
+  "safeRoom": [
+   {
+    "id": "gradual",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Agor y tŷ yn raddol, pan fydd hi’n hyderus"
+   },
+   {
+    "id": "allAtOnce",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Y tŷ i gyd o’r dechrau"
+   }
+  ],
+  "newThings": [
+   {
+    "id": "none",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Dim"
+   },
+   {
+    "id": "gentle",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Un neu ddau, yn dyner"
+   },
+   {
+    "id": "lots",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Llawer, i gyd ar unwaith"
+   }
+  ],
+  "handling": [
+   {
+    "id": "dailyGentle",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Ychydig eiliadau bob dydd, gyda danteithion"
+   },
+   {
+    "id": "none",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Dim"
+   }
+  ],
+  "foodChange": [
+   {
+    "id": "gradual",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Yn araf dros wythnos"
+   },
+   {
+    "id": "overnight",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Dros nos"
+   }
+  ]
+ },
+ "items": []
+}

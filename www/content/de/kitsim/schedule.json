@@ -1,0 +1,128 @@
+{
+ "type": "sim-schedule",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "planOptions": {
+  "id": "planOptions",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "litter": [
+   {
+    "id": "scoopOften",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Ausschaufeln, wenn es war, mindestens zweimal am Tag; zwei Klos"
+   },
+   {
+    "id": "scoopDaily",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Einmal am Tag ausschaufeln; ein Klo"
+   },
+   {
+    "id": "scoopRarely",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Wechseln, wenn es riecht"
+   }
+  ],
+  "play": [
+   {
+    "id": "wandOften",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Katzenangel, oft und kurz, mit einer Mahlzeit nach dem Abendspiel"
+   },
+   {
+    "id": "handsPlay",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Raufen mit den Händen"
+   },
+   {
+    "id": "little",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Wenig: Es spielt allein"
+   }
+  ],
+  "safeRoom": [
+   {
+    "id": "gradual",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Die Wohnung nach und nach öffnen, wenn es sich sicher fühlt"
+   },
+   {
+    "id": "allAtOnce",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Von Anfang an die ganze Wohnung"
+   }
+  ],
+  "newThings": [
+   {
+    "id": "none",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Keine"
+   },
+   {
+    "id": "gentle",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Eins oder zwei, behutsam"
+   },
+   {
+    "id": "lots",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Viele, alle auf einmal"
+   }
+  ],
+  "handling": [
+   {
+    "id": "dailyGentle",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Ein paar Sekunden am Tag, mit Leckerlis"
+   },
+   {
+    "id": "none",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Keine"
+   }
+  ],
+  "foodChange": [
+   {
+    "id": "gradual",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Langsam über eine Woche"
+   },
+   {
+    "id": "overnight",
+    "status": "draft",
+    "reviewer": "",
+    "reviewedAt": "",
+    "label": "Über Nacht"
+   }
+  ]
+ },
+ "items": []
+}

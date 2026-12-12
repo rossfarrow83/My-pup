@@ -1,0 +1,50 @@
+{
+ "type": "sim-scoring",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "gradeBands",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": [
+    {
+     "id": "asGood",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "so gut wie eine umsichtige Betreuungsperson"
+    },
+    {
+     "id": "close",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "nah an einer umsichtigen Betreuungsperson"
+    },
+    {
+     "id": "growing",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": "",
+     "text": "noch Luft nach oben"
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "value": {
+    "decisions": "Entscheidungen: {good} von {n} gut oder sehr gut.",
+    "welfareDays": "Wohlbefinden: an {k} von {n} Tagen so gut wie eine umsichtige Betreuungsperson.",
+    "welfare": "Wohlbefinden: {band}.",
+    "responsiveness": "Dein Kätzchen lesen: {band}.",
+    "learning": "Was dein Kätzchen gelernt hat: {band}.",
+    "nights": "Nächtliches Aufwachen ruhig begleitet: {k} von {n}.",
+    "vetCalls": "Du hast die Tierarztpraxis angerufen, als du unsicher warst. Das ist immer richtig."
+   }
+  }
+ ]
+}

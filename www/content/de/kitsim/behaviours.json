@@ -1,0 +1,188 @@
+{
+ "type": "sim-behaviours",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "sleep",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "schläft"
+  },
+  {
+   "id": "settle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "liegt als Brötchen da, die Pfoten untergeschlagen"
+  },
+  {
+   "id": "toilet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "benutzt das Katzenklo"
+  },
+  {
+   "id": "circle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "schnüffelt und scharrt am Boden"
+  },
+  {
+   "id": "eat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "frisst"
+  },
+  {
+   "id": "drink",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "trinkt"
+  },
+  {
+   "id": "seekFood",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "miaut nach Futter"
+  },
+  {
+   "id": "groom",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "putzt sich"
+  },
+  {
+   "id": "scratchPost",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "kratzt am Kratzbaum"
+  },
+  {
+   "id": "scratchFurniture",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "kratzt am Sofa"
+  },
+  {
+   "id": "mouth",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "stürzt sich auf Hände und Füße"
+  },
+  {
+   "id": "explore",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "erkundet"
+  },
+  {
+   "id": "playAlone",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "schlägt ein Spielzeug herum"
+  },
+  {
+   "id": "perch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "schaut von oben zu"
+  },
+  {
+   "id": "follow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "trabt dir mit erhobenem Schwanz hinterher"
+  },
+  {
+   "id": "seekAttention",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "streicht dir um die Beine"
+  },
+  {
+   "id": "cry",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "miaut nach dir"
+  },
+  {
+   "id": "zoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "rast mit den Zoomies herum"
+  },
+  {
+   "id": "hide",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "versteckt sich"
+  },
+  {
+   "id": "freeze",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "erstarrt, tief geduckt"
+  },
+  {
+   "id": "greet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "kommt nachsehen, wer da ist"
+  },
+  {
+   "id": "playWithYou",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "jagt mit dir das Spielzeug"
+  },
+  {
+   "id": "training",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "lernt etwas mit dir"
+  },
+  {
+   "id": "carried",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "wird getragen"
+  },
+  {
+   "id": "onWalk",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ist mit dir unterwegs"
+  },
+  {
+   "id": "away",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "ist in der Transportbox mit dir unterwegs"
+  }
+ ]
+}

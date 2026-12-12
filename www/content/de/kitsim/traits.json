@@ -1,0 +1,12 @@
+{
+ "type": "sim-traits",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "debriefLine": {
+  "id": "individualLine",
+  "status": "draft",
+  "reviewer": "",
+  "reviewedAt": "",
+  "text": "Dein Kätzchen ist ein Individuum. Jedes Kätzchen ist anders."
+ },
+ "items": []
+}

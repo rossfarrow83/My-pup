@@ -1,0 +1,188 @@
+{
+ "type": "sim-behaviours",
+ "about": "Translation of the wording in content/en/kitsim/ (text fields only; numbers and rules come from the English). Draft for review. See features/kitsim/data.js.",
+ "items": [
+  {
+   "id": "sleep",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn cysgu"
+  },
+  {
+   "id": "settle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn gorwedd fel torth, ei pawennau wedi’u plygu oddi tani"
+  },
+  {
+   "id": "toilet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn defnyddio’r hambwrdd"
+  },
+  {
+   "id": "circle",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn ffroeni ac yn crafu’r llawr"
+  },
+  {
+   "id": "eat",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn bwyta"
+  },
+  {
+   "id": "drink",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn yfed"
+  },
+  {
+   "id": "seekFood",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn mewian am fwyd"
+  },
+  {
+   "id": "groom",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn ymolchi"
+  },
+  {
+   "id": "scratchPost",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn crafu’r postyn crafu"
+  },
+  {
+   "id": "scratchFurniture",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn crafu’r soffa"
+  },
+  {
+   "id": "mouth",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn neidio ar ddwylo a thraed"
+  },
+  {
+   "id": "explore",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn crwydro"
+  },
+  {
+   "id": "playAlone",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn taro tegan o gwmpas"
+  },
+  {
+   "id": "perch",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn gwylio o fan uchel"
+  },
+  {
+   "id": "follow",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn trotian ar eich ôl, ei chynffon i fyny"
+  },
+  {
+   "id": "seekAttention",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn rhwbio o gwmpas eich coesau"
+  },
+  {
+   "id": "cry",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn mewian amdanoch chi"
+  },
+  {
+   "id": "zoomies",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn rasio o gwmpas yn wyllt"
+  },
+  {
+   "id": "hide",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn cuddio"
+  },
+  {
+   "id": "freeze",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "wedi rhewi, yn cwrcwd yn isel"
+  },
+  {
+   "id": "greet",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn dod i weld pwy sydd yma"
+  },
+  {
+   "id": "playWithYou",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn hela’r tegan gyda chi"
+  },
+  {
+   "id": "training",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn dysgu rhywbeth gyda chi"
+  },
+  {
+   "id": "carried",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn cael ei chario"
+  },
+  {
+   "id": "onWalk",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "allan gyda chi"
+  },
+  {
+   "id": "away",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": "",
+   "label": "yn y cawell cario, allan gyda chi"
+  }
+ ]
+}
