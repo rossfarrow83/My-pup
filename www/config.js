@@ -45,6 +45,9 @@ window.TR_CONFIG = {
   // Content-Security-Policy violation reports (only used when flags.cspReports is on): the reports Worker's /csp address
   // (worker/reports). The app sends a cleaned summary of each violation, never page addresses' queries or fragments.
   cspReportUrl: "",
+  // The push Worker's address (worker/push). Used only by the admin console's Service health screen (its /health);
+  // the app never calls it. Empty: shown as "Not set up".
+  pushUrl: "",
   // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
   // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.

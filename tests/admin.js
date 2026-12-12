@@ -398,7 +398,7 @@ const signedIn = (uid) => { const u = user(uid); DB.sessions[uid] = { id: uid, e
   await p.click('form[data-form="signin"] button[type="submit"]');
   await p.waitForSelector('.anav');
   const modTabs = await p.locator('.anav [data-tab]').evaluateAll((n) => n.map((x) => x.dataset.tab));
-  check(modTabs.join() === 'dashboard,reports,concerns,filter,guide', 'moderator: dashboard, reports, concerns, word filter and the guide only', modTabs);
+  check(modTabs.join() === 'dashboard,reports,concerns,support,filter,health,guide', 'moderator: dashboard, reports, concerns, the support inbox, word filter, service health and the guide only (operations tabs: tests/ops.js)', modTabs);
   check(/Moderator/.test(await text(p, '#role')), 'moderator: the role is shown');
   await p.waitForSelector('#t-reports');
   check(/3/.test(await text(p, '#t-reports b')) && /Overdue/.test(await text(p, '#t-reports')), 'dashboard: 3 open reports, and the oldest is overdue', await text(p, '#t-reports'));
@@ -558,7 +558,7 @@ const signedIn = (uid) => { const u = user(uid); DB.sessions[uid] = { id: uid, e
   await p.goto(ADMIN + '#concerns');
   await p.waitForSelector('#concern-list');
   const adminTabs = await p.locator('.anav [data-tab]').evaluateAll((n) => n.map((x) => x.dataset.tab));
-  check(adminTabs.join() === 'dashboard,reports,concerns,filter,partners,people,waitlist,insights,audit,guide', 'admin: every section', adminTabs);
+  check(adminTabs.join() === 'dashboard,reports,concerns,support,filter,partners,people,purchases,waitlist,insights,switches,health,content,audit,guide', 'admin: every section', adminTabs);
   check(/teenager came alone/.test(await text(p, '#concern-list')) && /REF00001/.test(await text(p, '#concern-list')), 'concerns: the support form report is in the console');
   check(await p.locator('article.concern.priority').count() === 1, 'concerns: safeguarding is marked priority');
   await act(p, '[data-act="c-actioned"]', { reason: 'Organiser banned, police told' });

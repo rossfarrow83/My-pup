@@ -1,0 +1,7 @@
+/* The operations tabs (js/admin/ops.js): the switches diff, the flag checkboxes and the reply box. */
+.swdiff { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; overflow-x: auto; white-space: pre; }
+.swdiff .dadd { color: var(--ink); font-weight: 700; background: var(--green-soft); }
+.swdiff .ddel { color: var(--ink); text-decoration: line-through; background: var(--red-soft); }
+.swset { border: 0; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.sreply textarea { font-size: 14px; }
+.sreply .row { gap: 8px; align-items: center; margin: 6px 0; }

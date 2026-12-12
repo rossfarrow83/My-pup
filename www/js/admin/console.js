@@ -6,6 +6,8 @@
    data requests, the waitlist, Insights, the Pilot report (with flags.pilot on; js/admin/pilot.js) and the audit log.
    The database checks the role on every call; this page only decides what to draw. With flags.backers on, admins also
    get the Kickstarter backers tab (js/admin/backers.js).
+   Operations (js/admin/ops.js, docs/operations.md): the Support inbox and Service health for both roles; Purchases,
+   Feature switches (read-only) and Content status for admins.
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -17,6 +19,7 @@ import { createBackers } from "./backers.js";
 import { createInsights } from "./insights.js";
 import { createOutcomes } from "./outcomes.js";
 import { createPilot } from "./pilot.js";
+import { createOps } from "./ops.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -32,6 +35,8 @@ const TABS = [
   ["partners", "Partners", "admin"], ["people", "People and data", "admin"], ["waitlist", "Waitlist", "admin"], ["insights", "Insights", "admin"], ["pilot", "Pilot", "admin", "pilot"], ["backers", "Backers", "admin", "backers"], ["audit", "Audit log", "admin"],
   ["guide", "Escalation guide", "moderator"]
 ];
+/* Operations tabs (js/admin/ops.js), each placed before the tab it names. */
+const addTabs = (list) => list.forEach(([id, label, min, f, before]) => { const i = TABS.findIndex(([x]) => x === before); TABS.splice(i < 0 ? TABS.length : i, 0, [id, label, min, f]); });
 
 /* Everything on screen comes from this, and render() draws it. */
 export const ST = {
@@ -49,6 +54,10 @@ const OUT = createOutcomes({ api: API, render: () => render(), flash: (m, k) => 
 const BKS = createBackers({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
 /* The Pilot tab (admins only, flags.pilot): js/admin/pilot.js. */
 const PIL = createPilot({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o) });
+/* Operations: Support inbox, Purchases, Feature switches, Service health, Content status (js/admin/ops.js). */
+const OPS = createOps({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o),
+  role: () => ST.role, openPerson: (email, reason) => openPerson(email, reason) });
+addTabs(OPS.tabs); window.TRAdmin.OPS = OPS;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -301,7 +310,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = { dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide };
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -326,6 +335,7 @@ async function load(tab = ST.tab) {
   if (tab === "insights") { if (flagOn("checkins")) OUT.load(); return INS.load(); }
   if (tab === "backers") return BKS.load();
   if (tab === "pilot") return PIL.load();
+  if (OPS.views[tab]) return OPS.load(tab);
   render();
 }
 function go(tab) {
@@ -333,6 +343,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
+  OPS.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -472,6 +483,7 @@ const ACTIONS = {
   }
 };
 Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions, OUT.actions);
+Object.assign(ACTIONS, OPS.actions, { signout: ((out) => async (b) => { OPS.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -499,9 +511,19 @@ const FORMS = {
   audit: async () => { ST.auditTarget = val("au-target"); ST.audit = null; render(); await load("audit"); }
 };
 Object.assign(FORMS, INS.forms, PIL.forms, BKS.forms);
+Object.assign(FORMS, OPS.forms);
+/* From the Support inbox: the person's record in People, looked up with the reason given there (recorded). */
+async function openPerson(email, reason) {
+  ST.lookup = { email, reason }; ST.person = null;
+  await go("people");
+  const r = await API.findUser(email, reason);
+  if (!r.ok) return flash(r.error.message, "bad");
+  ST.person = r.user || false; render();
+}
 function onChange(e) {
   const el = e.target;
   if (ST.tab === "backers" && BKS.onChange(el)) return;
+  if (OPS.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }
