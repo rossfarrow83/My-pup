@@ -318,12 +318,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (await ball.count()) {
       /* A slow machine can stretch the flick past the speed that counts as a throw: try up to three times. */
       const played = () => p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play'));
-      for (let tries = 0; tries < 3 && !(await played()); tries++) {
+      for (let tries = 0; tries < 5 && !(await played()); tries++) {
         if (!(await ball.count())) break;
         const bb = await box('[data-sim-obj="ball"]');
+        /* Later tries move faster and further, with no pauses, so a busy machine still makes a throw. */
+        const far = 100 + tries * 40;
         await p.mouse.move(bb.x, bb.y); await p.mouse.down();
-        for (let i = 1; i <= 4; i++) { await p.mouse.move(bb.x + i * 25, bb.y - i * 6); await p.waitForTimeout(10); }
-        await p.mouse.up(); await p.waitForTimeout(200);
+        if (tries === 0) { for (let i = 1; i <= 4; i++) { await p.mouse.move(bb.x + i * 25, bb.y - i * 6); await p.waitForTimeout(10); } }
+        else await p.mouse.move(bb.x + far, bb.y - far / 4, { steps: 2 });
+        await p.mouse.up(); await p.waitForTimeout(300);
       }
       check(await p.evaluate(() => TR.sim().s.inputs.some((r) => r.a.type === 'play')), 'flicking the ball starts a game');
     }

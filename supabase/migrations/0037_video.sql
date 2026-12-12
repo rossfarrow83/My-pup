@@ -59,9 +59,21 @@
 -- ---------------------------------------------------------------------------------------------------
 -- The bucket
 -- ---------------------------------------------------------------------------------------------------
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-  values ('lesson-videos', 'lesson-videos', false, 26214400, array['video/mp4', 'video/webm', 'text/vtt', 'image/jpeg'])
-  on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+-- A hosted Supabase project always has the storage schema. The Supabase CLI applies migrations before its Storage
+-- service has made its tables (tests/integration), so there the bucket and the policies below are skipped with a
+-- notice; nothing in the integration journeys uses videos. Run this file's two storage blocks again if that ever
+-- happens on a real project (docs/video.md, owner step 1 checks the bucket exists and is private).
+do $$
+begin
+  if to_regclass('storage.buckets') is null then
+    raise notice '0037: storage.buckets does not exist yet, so the lesson-videos bucket was not made';
+    return;
+  end if;
+  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+    values ('lesson-videos', 'lesson-videos', false, 26214400, array['video/mp4', 'video/webm', 'text/vtt', 'image/jpeg'])
+    on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+end
+$$;
 
 
 -- ---------------------------------------------------------------------------------------------------
@@ -292,22 +304,30 @@ as $$
   select public.video_can_edit() and not public.video_object_public(p_name);
 $$;
 
-drop policy if exists "lesson videos: staff read" on storage.objects;
-drop policy if exists "lesson videos: approved read" on storage.objects;
-drop policy if exists "lesson videos: editors upload" on storage.objects;
-drop policy if exists "lesson videos: editors replace" on storage.objects;
-drop policy if exists "lesson videos: editors delete" on storage.objects;
-create policy "lesson videos: staff read" on storage.objects for select to authenticated
-  using (bucket_id = 'lesson-videos' and public.video_can_see());
-create policy "lesson videos: approved read" on storage.objects for select to anon, authenticated
-  using (bucket_id = 'lesson-videos' and public.video_object_public(name));
-create policy "lesson videos: editors upload" on storage.objects for insert to authenticated
-  with check (bucket_id = 'lesson-videos' and public.video_object_writable(name));
-create policy "lesson videos: editors replace" on storage.objects for update to authenticated
+do $$
+begin
+  if to_regclass('storage.objects') is null then
+    raise notice '0037: storage.objects does not exist yet, so the lesson-videos policies were not made';
+    return;
+  end if;
+  execute $p$drop policy if exists "lesson videos: staff read" on storage.objects$p$;
+  execute $p$drop policy if exists "lesson videos: approved read" on storage.objects$p$;
+  execute $p$drop policy if exists "lesson videos: editors upload" on storage.objects$p$;
+  execute $p$drop policy if exists "lesson videos: editors replace" on storage.objects$p$;
+  execute $p$drop policy if exists "lesson videos: editors delete" on storage.objects$p$;
+  execute $p$create policy "lesson videos: staff read" on storage.objects for select to authenticated
+  using (bucket_id = 'lesson-videos' and public.video_can_see())$p$;
+  execute $p$create policy "lesson videos: approved read" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'lesson-videos' and public.video_object_public(name))$p$;
+  execute $p$create policy "lesson videos: editors upload" on storage.objects for insert to authenticated
+  with check (bucket_id = 'lesson-videos' and public.video_object_writable(name))$p$;
+  execute $p$create policy "lesson videos: editors replace" on storage.objects for update to authenticated
   using (bucket_id = 'lesson-videos' and public.video_object_writable(name))
-  with check (bucket_id = 'lesson-videos' and public.video_object_writable(name));
-create policy "lesson videos: editors delete" on storage.objects for delete to authenticated
-  using (bucket_id = 'lesson-videos' and public.video_object_deletable(name));
+  with check (bucket_id = 'lesson-videos' and public.video_object_writable(name))$p$;
+  execute $p$create policy "lesson videos: editors delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'lesson-videos' and public.video_object_deletable(name))$p$;
+end
+$$;
 
 
 -- ---------------------------------------------------------------------------------------------------

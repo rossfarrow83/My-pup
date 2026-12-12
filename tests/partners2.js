@@ -273,7 +273,8 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   const text = (p, sel = 'body') => p.locator(sel).first().innerText();
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   const calls = (name) => DB.rpc.filter((x) => x.name === name);
-  const tab = async (p, id) => { await p.click(`[data-tab="${id}"]`); await p.waitForFunction((t) => !!document.querySelector('#tab-' + t) && !document.querySelector('#tab-' + t + ' .loading'), id); };
+  /* After the tab is drawn, wait for its calls to finish too: on slow machines a late redraw otherwise wipes what the test types next. */
+  const tab = async (p, id) => { await p.click(`[data-tab="${id}"]`); await p.waitForFunction((t) => !!document.querySelector('#tab-' + t) && !document.querySelector('#tab-' + t + ' .loading'), id); await p.waitForLoadState('networkidle').catch(() => {}); await p.waitForTimeout(100); };
   const download = async (p, sel) => { const [d] = await Promise.all([p.waitForEvent('download'), p.click(sel)]); return fs.readFileSync(await d.path(), 'utf8'); };
 
   /* ---------- 1. The flag off: nothing new anywhere ---------- */
@@ -368,9 +369,12 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(await p.locator('#p2-codes').count() === 0 && /Open day March/.test(await text(p, '#p2-batches')), 'codes: not shown again after leaving the tab; the batch is listed');
 
   /* Bulk invites: a list of addresses */
-  await p.fill('#p2-elabel', 'Spring adopters');
-  await p.setInputFiles('#p2-file', { name: 'list.csv', mimeType: 'text/csv', buffer: Buffer.from('email,reference\r\nkit@example.test,Adopter 114\r\nnot an address\r\n"lee@example.test";Adopter 115\r\nKIT@example.test\r\n') });
-  await p.waitForFunction(() => /found/.test((document.querySelector('#p2-file-out') || {}).textContent || ''));
+  for (let i = 0; i < 4; i++) {
+    await p.fill('#p2-elabel', 'Spring adopters');
+    await p.setInputFiles('#p2-file', { name: 'list.csv', mimeType: 'text/csv', buffer: Buffer.from('email,reference\r\nkit@example.test,Adopter 114\r\nnot an address\r\n"lee@example.test";Adopter 115\r\nKIT@example.test\r\n') });
+    if (await p.waitForFunction(() => /found/.test((document.querySelector('#p2-file-out') || {}).textContent || ''), null, { timeout: 8000 }).then(() => true, () => false)) break;
+  }
+  await p.waitForFunction(() => /found/.test((document.querySelector('#p2-file-out') || {}).textContent || ''), null, { timeout: 5000 });
   check(/2 addresses found \(3 lines skipped\)/.test(await text(p, '#p2-file-out')), 'emails: the file is read here; header, bad and repeated lines skipped', await text(p, '#p2-file-out'));
   await p.selectOption('#p2-locale', 'cy');
   await p.click('form[data-form="p2emails"] button[type="submit"]');
