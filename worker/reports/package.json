@@ -1,0 +1,19 @@
+{
+  "name": "trial-run-reports-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker that receives Content-Security-Policy violation reports from the Trial Run app (cspReports flag, off by default), keeps only a sanitised summary, and logs it. Rate limited, size capped, no personal data.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,29 @@
+# Cloudflare Worker for Content-Security-Policy violation reports (worker/reports). See README.md and
+# docs/security-review.md ("Policy-violation reports"). No secrets: this Worker needs none.
+name = "trial-run-reports"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Logs: one JSON line per report, already reduced to the directive, the blocked origin (or "inline", "eval"...), the
+# page's path and the script's path. Never IP addresses, query strings, #fragments, code samples or user data.
+[observability]
+enabled = true
+
+[vars]
+# The switch. "off" (the default) answers 503 and keeps nothing; "on" accepts reports.
+REPORTS = "off"
+# Browser origins whose reports are accepted (comma-separated, no trailing slash). The iOS and Android apps serve the
+# app from capacitor://localhost and https://localhost: add them to hear about the apps too.
+ALLOWED_ORIGINS = "https://rossfarrow83.github.io"
+
+# At most 30 requests a minute per IP address (each carries up to 10 reports). Over the limit, or if the limiter
+# fails, reports are dropped (429): they are never worth an outage. namespace_id is any number unique to the account.
+[[ratelimits]]
+name = "REPORT_LIMITER"
+namespace_id = "1003"
+simple = { limit = 30, period = 60 }
+
+# Optional, off: also write each report to Workers Analytics Engine, to count them with SQL. Uncomment to turn on.
+# [[analytics_engine_datasets]]
+# binding = "CSP_REPORTS"
+# dataset = "trial_run_csp_reports"
