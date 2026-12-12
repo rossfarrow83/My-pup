@@ -43,6 +43,7 @@
   "adaptive.me_line": "Most room to grow: {skill} ({band}).",
   "adaptive.see_learning": "See your learning",
   "adaptive.why": "Why? Lesson {n}: {title}",
+  "adaptive.see": "Lesson {n}: {title}",
   "adaptive.back": "Back to where you were",
   "adaptive.sim_suggest": "Suggested for you: {mode}",
   "adaptive.sim_why.little": "We know little about your answers yet, so start gently: more time to react and clearer signals.",

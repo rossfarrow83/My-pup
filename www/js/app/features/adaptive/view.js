@@ -44,7 +44,7 @@ registerView("learning", vLearning, { tab: "me" });
 
 /* ---------- Practise my weakest skill: five questions, picked near the person's level ---------- */
 let SES = null;
-export const session = () => SES;
+export const practiseSession = () => SES;
 export function startSession(skill) {
   const ids = practiceSet(skill, 5);
   SES = { skill, ids, i: 0, picked: null, right: 0, o: ids.length ? shuffle(qOf(ids[0]).opts.map((x, k) => k)) : [] };

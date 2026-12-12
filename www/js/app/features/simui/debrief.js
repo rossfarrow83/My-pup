@@ -127,7 +127,7 @@ export function debriefHtml(live) {
   const count = (k) => items.filter((it) => it.kind === k).length, sleptMin = items.filter((it) => it.kind === "sleep").reduce((a, it) => a + it.len, 0);
   const summary = t("sim.ui.tl.summary", { meals: count("meal"), out: count("out"), h: Math.floor(sleptMin / 60), m: sleptMin % 60 });
   const list = items.filter((it) => !ROUTINE[it.kind]).map((it) => `<li><button class="linkish" data-sim-tl="${items.indexOf(it)}" aria-expanded="${open === it}">${esc(clock(m, it.t))} ${esc(it.text)}${it.why ? ` <span class="chip">${t("sim.ui.why_chip")}</span>` : ""}</button></li>`).join("");
-  const line = ([id, lesson], kind) => `<li>${esc(kind === "try" ? t("sim.ui.try." + id) : t("sim.ui.well." + id))}${lesson ? lessonLink(lesson) : ""}</li>`;
+  const line = ([id, lesson], kind) => `<li>${esc(kind === "try" ? t("sim.ui.try." + id) : t("sim.ui.well." + id))}${lesson ? lessonLink(lesson, kind !== "try") : ""}</li>`;
   const now = snapshotLearning(m);
   const ledger = m.s.ledger.filter((l) => l.t >= from && l.t <= to), spent = ledger.reduce((a, l) => a + l.amount, 0);
   const st0 = st.dayCost || { playerMinutes: 0, sleepLost: 0 };

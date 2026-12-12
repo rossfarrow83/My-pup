@@ -12,14 +12,14 @@
    - The simulation's set-up shows a suggested difficulty. It is only a suggestion. */
 import { addStrings, onContent } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBeforeRender, registerAction, registerClick, registerLearning, registerLinkRoute } from "../../core/registry.js";
+import { onAfterRender, onBeforeRender, registerAction, registerClick, registerLearning, registerLinkRoute } from "../../core/registry.js";
 import { render, setHash } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc, focusView } from "../../core/ui.js";
 import { today } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { deck, openLesson } from "../learn/cards.js";
-import { LESSONS, MODULES } from "../learn/lessons.js";
+import { LESSONS } from "../learn/lessons.js";
 import { qOf, skOfQ } from "../learn/review.js";
 import { LSK } from "../skills.js";
 import { simLoaded } from "../simui/load.js";
@@ -99,10 +99,11 @@ export function cardTitle(card) {
   const c = CARDS[card];
   return c && c.title ? c.title : t("learn.cards.through_your_puppys_eyes");
 }
-function why(ref) {
+/* plain: the same link without "Why?", next to something that went well. */
+function why(ref, plain) {
   const ev = resolve(ref); if (!ev) return "";
-  const n = lessonOfCard(ev.card); if (!LESSONS[n]) return "";
-  return ` <button class="btn ghost why-link" data-why="${esc(ev.card)}">${esc(t("adaptive.why", { n, title: cardTitle(ev.card) }))}</button>`;
+  const n = lessonOfCard(ev.card), title = cardTitle(ev.card); if (!LESSONS[n]) return "";
+  return ` <button class="btn ghost why-link" data-why="${esc(ev.card)}">${esc(plain ? t("adaptive.see", { n, title }) : t("adaptive.why", { n, title }))}</button>`;
 }
 /* Where the person was when they asked why, so "Back" can take them there. Only for this visit to that card's lesson. */
 let BACK = null;

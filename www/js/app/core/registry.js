@@ -97,5 +97,5 @@ export function runLinkRoute(hash) {
 const LEARNING = { note: null, why: null, pick: null };
 export function registerLearning(hooks) { Object.assign(LEARNING, hooks); }
 export function noteLearning(ref, right) { if (LEARNING.note) LEARNING.note(ref, right); }
-export function whyLink(ref) { return (LEARNING.why && LEARNING.why(ref)) || ""; }
+export function whyLink(ref, plain) { return (LEARNING.why && LEARNING.why(ref, plain)) || ""; }
 export function pickLearning(kind, options) { return (LEARNING.pick && LEARNING.pick(kind, options)) || null; }

@@ -51,6 +51,7 @@
   "adaptive.me_line": "Mwyaf o le i wella: {skill} ({band}).",
   "adaptive.see_learning": "Gweld eich dysgu",
   "adaptive.why": "Pam? Gwers {n}: {title}",
+  "adaptive.see": "Gwers {n}: {title}",
   "adaptive.back": "Yn ôl i ble roeddech chi",
   "adaptive.sim_suggest": "Awgrym i chi: {mode}",
   "adaptive.sim_why.little": "Ychydig a wyddon ni am eich atebion hyd yma, felly dechreuwch yn ysgafn: mwy o amser i ymateb ac arwyddion cliriach.",

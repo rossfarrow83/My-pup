@@ -22,7 +22,7 @@ import { UI, canRewind, dayEndT, keyHint, liveEndT, liveMoments, liveNowT, persi
 export const P = { raf: 0, last: 0, acc: 0, v: null, rig: null, key: "", x: 50, flip: false, ff: false, moment: null, training: null, walk: null, pick: null, frames: [], work: [], line: null, chips: [], usedMs: 0, wantBreak: false, breakAt: 0, wasAwake: false, menu: false, log: false, what: false, announced: "", cardShown: 0, ready: false, onDayEnd: null, onLiveDay: null };
 
 const lessonNo = (id) => (SIM_DATA.events.lessonMap || {})[id] || null;
-export const lessonLink = (id) => { const n = lessonNo(id); return n ? whyLink("sim:" + id) || ` <button class="btn ghost small-btn" data-lesson="${n}">${t("sim.ui.lesson_link", { n })}</button>` : ""; };
+export const lessonLink = (id, plain) => { const n = lessonNo(id); return n ? whyLink("sim:" + id, plain) || ` <button class="btn ghost small-btn" data-lesson="${n}">${t("sim.ui.lesson_link", { n })}</button>` : ""; };
 
 /* ---------- Clock ---------- */
 const indicatorLevel = () => { const s = simS().settings.indicators; return s === "auto" ? undefined : s; };
@@ -278,7 +278,7 @@ export function doAct(action, opts = {}) {
   P.cardChoice = null;
   let line = r.line || "";
   if (!r.ok) line = t("sim.reason." + (["asleep", "notHome", "night", "busy", "alreadyFed", "notYet", "noVisitor", "notAway", "notAwake", "away", "noRoom", "notPlaying"].includes(r.reason) ? r.reason : "other")) + (r.line ? " " + r.line : "");
-  if (action.type === "decide" && r.ok) { tel("sim_decision", { id: cardId, seconds: Math.round((Date.now() - (P.cardShown || Date.now())) / 1000), grade: (m.s.decisions[m.s.decisions.length - 1] || {}).grade || "" }); P.lastLesson = r.lesson || null; }
+  if (action.type === "decide" && r.ok) { tel("sim_decision", { id: cardId, seconds: Math.round((Date.now() - (P.cardShown || Date.now())) / 1000), grade: (m.s.decisions[m.s.decisions.length - 1] || {}).grade || "" }); P.lastLesson = r.lesson || null; P.lastGood = /^(best|good)$/.test((m.s.decisions[m.s.decisions.length - 1] || {}).grade || ""); }
   if (action.type === "phoneVet") { const vc = m.s.vetCalls[m.s.vetCalls.length - 1]; tel("sim_vet_call", { situation: (vc && vc.card) || "none", needed: !!(vc && vc.needed) }); }
   P.chips = r.ok ? chipsFrom(before, chipBase(m)) : [];
   setLine(line || t("sim.ui.done." + (r.ok ? "ok" : "no")));
@@ -299,7 +299,7 @@ function chipsFrom(a, b) {
 }
 export function setLine(text) {
   P.line = String(text || "").replace(/<[^>]*>/g, "");
-  const n = document.getElementById("sim-line"); if (n) n.innerHTML = lineInner() + (P.lastLesson ? lessonLink(P.lastLesson) : "");
+  const n = document.getElementById("sim-line"); if (n) n.innerHTML = lineInner() + (P.lastLesson ? lessonLink(P.lastLesson, P.lastGood) : "");
   P.lastLesson = null;
   announce(P.line);
 }

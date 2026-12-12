@@ -43,6 +43,7 @@
   "adaptive.me_line": "Am meisten Luft nach oben: {skill} ({band}).",
   "adaptive.see_learning": "Deinen Lernstand ansehen",
   "adaptive.why": "Warum? Lektion {n}: {title}",
+  "adaptive.see": "Lektion {n}: {title}",
   "adaptive.back": "Zurück, wo du warst",
   "adaptive.sim_suggest": "Unser Vorschlag für dich: {mode}",
   "adaptive.sim_why.little": "Wir wissen noch wenig über deine Antworten, also fang sanft an: mehr Zeit zum Reagieren und deutlichere Signale.",

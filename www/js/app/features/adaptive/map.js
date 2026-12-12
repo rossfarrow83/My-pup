@@ -5,7 +5,7 @@
    lines), its coaching steps (features/simui/hints.js) and the Yes! timing game. Draft, for review with the content.
 
    card: the deck card id (features/learn/cards.js: l<n>-c<k> for an idea card, l<n>-eyes for "Through your puppy's
-   eyes"). skill: the skill board skill the evidence counts towards. level: 1 to 3. tests/adaptive.js fails if a tag
+   eyes"). skill: the skill board skill the evidence counts towards. level: 1 to 3. tests/adaptive.test.mjs fails if a tag
    used in the simulation's content, or a coaching step, is missing here. Puppy course only: the simulation is not
    used for kittens. */
 export const SIM_TAGS = Object.freeze({
