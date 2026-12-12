@@ -3,11 +3,12 @@
    the flag-gated modules needed for the first screen are fetched alongside them instead of after them: each module in
    main.js whose when() is a flag alone (on("x"); or that flag on a dog page load), that flag on and the module not
    marked { after: true }, with its
-   imports and the content and wording files it asks for (core/lazy-files.js). Hints only: what runs, and when, is
-   still decided by main.js and core/lazy.js, which read the same flags. It imports only modules main.js loads too. */
+   imports, the content and wording files it asks for (core/lazy-files.js) and its stylesheet (core/lazy.js loadCss,
+   which loadLater() then waits for). Hints only: what runs, and when, is still decided by main.js and core/lazy.js, which read the same flags. It
+   imports only modules main.js loads too. */
 import { prefetchContent } from "./core/content.js";
 import { flag } from "./core/flags.js";
-import { contentFiles, preloadModule } from "./core/lazy.js";
+import { contentFiles, loadCss, preloadModule } from "./core/lazy.js";
 import { LATER_FILES } from "./core/lazy-files.js";
 
 /* A kitten course page load (features/cats/species.js, catMode: the cats flag on and a kitten saved). */
@@ -18,4 +19,5 @@ for (const [path, x] of Object.entries(LATER_FILES)) {
   preloadModule(path);
   (x.deps || []).forEach(preloadModule);
   prefetchContent(contentFiles(x.content || []));
+  if (x.css) loadCss(x.css);
 }

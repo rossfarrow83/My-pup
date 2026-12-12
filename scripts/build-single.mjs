@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Builds dist/single/index.html: the whole web app in one self-contained HTML file, for places that cannot load
    other files (the Claude artifact preview). npm run build:single
-   Inlined: the stylesheets (with the fonts as base64), the classic scripts (config, accounts, QR, telemetry, the
+   Inlined: the stylesheets (with the fonts as base64; the flag-gated features' too, in their places), the classic scripts (config, accounts, QR, telemetry, the
    question box), every app module bundled by esbuild into one script, the English content (window.TR_CONTENT)
    and the brand (window.TR_BRAND). Left out: vendor/supabase.js (accounts need the network anyway) and the
    files the app only fetches when online (data/*.json lists, media). Those parts show their offline states. */
@@ -45,6 +45,9 @@ const appJs = bundle.outputFiles[0].text;
 
 let html = read("index.html");
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => `<style>/* ${href} */\n${css(href)}</style>`);
+/* The flag-gated features' stylesheets, which the app loads only with their feature (core/lazy.js loadCss): inline here
+   too, in their place, as before (data-css tells loadCss they are there, so it fetches nothing). */
+html = html.replace(/<meta name="lazy-css" content="([\w-]+)">/g, (m, name) => `<style data-css="${name}">/* css/${name}.css */\n${css("css/" + name + ".css")}</style>`);
 /* Fetch hints for the scripts (index.html): here the scripts are inline, so there is nothing to fetch. */
 html = html.replace(/<!-- Fetch hints[\s\S]*?-->\n/, "").replace(/<link rel="(?:module)?preload" [^>]*>\n/g, "");
 html = html.replace(/<script>if \(window\.TR_CONFIG && TR_CONFIG\.supabaseUrl\)[^\n]*<\/script>\n/, "");

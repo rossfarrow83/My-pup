@@ -41,7 +41,7 @@ check, rate or recommend breeders.
 - **Off**: nothing changes. The app does not fetch `features/partners2/` or its wording; the portal has its five
   usual tabs and fetches neither `partners2.js` nor `strings-partners2.json`; the certificate check page does not load
   `partners/verify-brand.js` or call anything new; the admin console has no Partner tools tab (`tests/partners2.js`
-  section 1). The four lines added to `www/css/partners.css` style nothing with the flag off.
+  section 1). The four lines added to `www/css/partners.css` style nothing with the flag off (and `partners.css` loads only with the partner portal, the second version or the council portal: `core/lazy.js` `loadCss`).
 - **On**: `main.js` loads `features/partners2/index.js` with `later(on("partners2"), ...)`; the portal's `start()`
   loads `strings-partners2.json` and `partners2.js`, which adds its tabs through `EXT` in `portal.js`; `js/pages.js`
   adds `partners/verify-brand.js` to `verify.html`; `js/admin/console.js` shows the tab.

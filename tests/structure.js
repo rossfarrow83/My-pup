@@ -25,8 +25,10 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
 /* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js);
    those ending { after: true } after the first screen. */
 const LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || '') }));
+  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1] }));
 const LATER = LATER_LINES.map((l) => l.file);
+/* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
+const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
 /* Imported only by flag-gated modules, statically (core/lazy-files.js lists these as their importers' deps) or with
    import() once they run (the kitten trial, replay): every module they reach that main.js's own imports do not, and
    that is not part of the simulation (checked on its own, features/simui/load.js). */
@@ -62,6 +64,7 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m) && !GATED(m)).length} modules; ${LATER.length} more only with their flags on)`, missing);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     check(LATER.length > 20 && modules.filter(GATED).every((m) => !loaded.has(m)), 'with their flags off (as shipped), no flag-gated module is fetched', modules.filter((m) => GATED(m) && loaded.has(m)));
+    check(LAZY_CSS.length >= 14 && LAZY_CSS.every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length} flag-gated features' stylesheets is fetched`, LAZY_CSS.filter((c) => loaded.has(c)));
     /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it
        there), so all of them are fetched as soon as main.js arrives, not a round trip or more later (tests/perf.js). */
     const importsOf = (f) => [...fs.readFileSync(f, 'utf8').matchAll(/^\s*import\s+(?:[^"'();]*?from\s+)?["']([^"']+)["']/gm)].map((m) => rel(path.resolve(path.dirname(f), m[1])));
@@ -128,10 +131,14 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
       const views = await p.evaluate(() => Object.keys(TR.VIEWS));
       for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
       check(logs.length === 0, `every flag on, ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: no console errors or warnings across ${views.length} views`, logs);
+      /* Each feature's stylesheet is in the page once, in its place in the cascade (right after its <meta name="lazy-css">) */
+      const placed = await p.evaluate(() => [...document.querySelectorAll('link[data-css]')].map((l) => [l.dataset.css, l.previousElementSibling && l.previousElementSibling.getAttribute('content'), !!l.sheet, document.querySelectorAll(`link[data-css="${l.dataset.css}"]`).length]));
+      check(placed.length > 0 && placed.every(([n, before, sheet, count]) => n === before && sheet && count === 1), `every flag on, ${course}: the features' stylesheets (${placed.length}) are loaded once each, in their places in the cascade`, placed);
       await ctx.close();
     }
     const gated = walk(APP, /\.js$/).map(rel).filter(GATED);
     check(gated.every((m) => loaded.has(m)), `every flag on: all ${gated.length} flag-gated modules are loaded`, gated.filter((m) => !loaded.has(m)));
+    check(LAZY_CSS.every((c) => loaded.has(c)), `every flag on: all ${LAZY_CSS.length} flag-gated stylesheets are loaded`, LAZY_CSS.filter((c) => !loaded.has(c)));
   }
 
   /* ---------- 1d. Lazy loading, without a browser (core/lazy.js) ---------- */
@@ -145,6 +152,14 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(!early.length, 'no module loaded before the first screen imports one marked { after: true }', early);
     /* A module that always loads must not import a flag-gated one, or it is fetched with its flag off (the prep circles'
        shared state is in features/circles-state.js, the kitten drawings reach cats/species.js through catArt). */
+    /* Every stylesheet is linked from index.html or is a flag-gated feature's (a <meta name="lazy-css"> in its place
+       there, and a later(..., { css }) line that loads it); none is both, and every one is in the offline list. */
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const linked = [...html.matchAll(/<link rel="stylesheet" href="(css\/[\w-]+\.css)">/g)].map((x) => x[1]);
+    const slots = [...html.matchAll(/<meta name="lazy-css" content="([\w-]+)">/g)].map((x) => 'css/' + x[1] + '.css');
+    const sheets = walk(path.join(ROOT, 'css'), /\.css$/).map(rel), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+    check(sheets.every((c) => linked.includes(c) !== LAZY_CSS.includes(c)) && LAZY_CSS.every((c) => sheets.includes(c)) && slots.length === LAZY_CSS.length && slots.every((c) => LAZY_CSS.includes(c)) && sheets.every((c) => sw.includes('"' + c + '"')),
+      `every stylesheet is linked from index.html (${linked.length}) or loaded with its feature from its place there (${LAZY_CSS.length}), and all are in the offline list`, { notPlaced: sheets.filter((c) => linked.includes(c) === LAZY_CSS.includes(c)), slots, LAZY_CSS });
     const upFrontGated = [...UP_FRONT].filter(GATED);
     check(!upFrontGated.length && !UP_FRONT.has('js/app/features/circles.js') && !UP_FRONT.has('js/app/features/cats/drawing.js'), 'no module loaded up front imports a flag-gated one (prep circles and the kitten drawings included)', upFrontGated);
   }

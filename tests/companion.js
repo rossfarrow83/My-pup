@@ -158,7 +158,7 @@ const NATIVE = () => {
     await p.goto(URL + '#me');
     await p.waitForTimeout(300);
     check(await p.locator('#cmp-me').count() === 0, 'flag off: no companion card on Me');
-    check(!p.fetched.some((u) => /features\/companion\/|strings-companion|content\/en\/companion\.json|css\/companion\.css$/.test(u) && !/css\/companion\.css$/.test(u)), 'flag off: no companion module, wording or content is fetched', p.fetched.filter((u) => /companion/.test(u)));
+    check(!p.fetched.some((u) => /features\/companion\/|strings-companion|content\/en\/companion\.json|css\/companion\.css$/.test(u)), 'flag off: no companion module, wording, content or stylesheet is fetched', p.fetched.filter((u) => /companion/.test(u)));
     check(await p.evaluate(() => !('companion' in TR.VIEWS) && !TR.hasT('companion.open') && localStorage.getItem('trialrun.companion.v1') === null), 'flag off: no companion screens, no wording, nothing stored');
     await go(p, 'companion'); await p.waitForTimeout(200);
     check(await p.evaluate(() => TR.S.view !== 'companion' || !document.querySelector('#cmp-setup')), 'flag off: #companion does not open anything');

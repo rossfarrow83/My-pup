@@ -1,7 +1,7 @@
 /* Puppy prep circles (meet-ups). Only with the meetups flag on (www/config.js); finding and joining also need accounts.
    main.js loads it with later(on("meetups"), ..., { after: true }); what the modules that always load share with it
    (the flag, comm, the card's slot in Near you) is in circles-state.js. */
-import { onContent } from "../core/content.js";
+import { addStrings, onContent } from "../core/content.js";
 import { formatDateTime, t } from "../core/i18n.js";
 import { onAfterRender, registerClick } from "../core/registry.js";
 import { render } from "../core/router.js";
@@ -18,6 +18,8 @@ export const CONDUCT_VERSION = "2026-12";
 export const CONDUCT = [];
 export const FORMATS = {};
 export const REASONS = [];
+/* Its wording (circles.*; features/meetups/index.js, which imports this, uses some too), not in strings.json. */
+addStrings("circles");
 onContent("local", (c) => {
   CONDUCT.push(...c.conduct.map((x) => x.text));
   for (const x of c.formats) FORMATS[x.id] = x.label;

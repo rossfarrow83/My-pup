@@ -263,7 +263,7 @@ const ADMIN_STUB = `(function () {
   await p.waitForSelector('#local-choose');
   await p.waitForTimeout(400);
   check(await p.locator('#circles').count() === 0, 'flag off: no prep circles card in Near you');
-  check(!sent.some((u) => /features\/meetups\/|features\/circles\.js|strings-meetups|css\/meetups/.test(u) && !/\.css$/.test(u)), 'flag off: the meet-ups and prep circles modules and wording are not fetched', sent.filter((u) => /meetups/.test(u)));
+  check(!sent.some((u) => /features\/meetups\/|features\/circles\.js|strings-meetups|strings-circles|css\/meetups/.test(u)), 'flag off: the meet-ups and prep circles modules, wording and stylesheet are not fetched', sent.filter((u) => /meetups/.test(u)));
   check(await p.evaluate(() => window.__cloudLog.length === 0), 'flag off: the accounts service is not asked about meet-ups');
   await p.context().close();
 

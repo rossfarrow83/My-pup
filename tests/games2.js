@@ -161,7 +161,7 @@ const SAVE = {
     check(await p.evaluate(() => TR.S.view !== 'g2'), 'flag off: #g2 does not open anything');
     await p.evaluate(() => TR.save());
     check(await p.evaluate(() => !('g2' in JSON.parse(localStorage.getItem('trialrun.v1')))), 'flag off: nothing new is saved');
-    check(!p.asked.some((u) => /games2/.test(u) && !/\/css\/games2\.css$/.test(u)), 'flag off: no games2 module, content or wording is fetched (only its small stylesheet, linked like the others)', p.asked.filter((u) => /games2/.test(u)));
+    check(!p.asked.some((u) => /games2/.test(u)), 'flag off: no games2 module, content, wording or stylesheet is fetched', p.asked.filter((u) => /games2/.test(u)));
     await p.context().close();
   }
 

@@ -3,7 +3,8 @@
    lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md.
    A feature behind a flag that is off by default is a later(...) line instead, so it is only fetched when switched on
    (core/lazy.js, and "Lazy loading" in docs/ARCHITECTURE.md). One that draws nothing on the Road or in the first run,
-   and does not need to hear the start-up, ends with { after: true }: it loads after the first screen. */
+   and does not need to hear the start-up, ends with { after: true }: it loads after the first screen.  Its stylesheet, if any:
+   { css: "name" } on one of its lines (core/lazy.js loadCss). */
 import { loadContent, prefetchContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
@@ -89,7 +90,7 @@ import * as trialView from "./features/trial/view.js"; M.trialView = trialView;
    lines. Keep a blank line either side of each group. See docs/ARCHITECTURE.md, "Parallel work". */
 
 /* payments */
-later(on("payments"), "paymentsAccess", () => import("./features/payments/access.js"));
+later(on("payments"), "paymentsAccess", () => import("./features/payments/access.js"), { css: "payments" });
 later(on("payments"), "paymentsEntitlements", () => import("./features/payments/entitlements.js"));
 later(on("payments"), "paymentsPrices", () => import("./features/payments/prices.js"));
 later(on("payments"), "paymentsStore", () => import("./features/payments/store.js"));
@@ -100,11 +101,11 @@ later(on("payments"), "paymentsPaywall", () => import("./features/payments/paywa
    which only accounts or this browser's saved progress can show */
 const partnerJoined = () => [window.claude && window.claude.hot && window.claude.hot.data, loadSaved()].some((d) => !!(d && d.partner && d.partner.joined));
 const partners = () => flags.flag("partnerPortal") === true || cloudOn() || partnerJoined();
-later(partners, "partnersInvite", () => import("./features/partners/invite.js"));
+later(partners, "partnersInvite", () => import("./features/partners/invite.js"), { css: "partners" });
 later(partners, "partnersProgress", () => import("./features/partners/progress.js"));
 
 /* content review: review mode (flag), or launch mode's placeholders (config.js launchMode) */
-later(() => flags.flag("reviewMode") === true || cfg.launchMode === true, "reviewMode", () => import("./features/review-mode.js"));
+later(() => flags.flag("reviewMode") === true || cfg.launchMode === true, "reviewMode", () => import("./features/review-mode.js"), { css: "review" });
 
 /* locales (German, Welsh), and regional editions: Austrian and Swiss German, US English with the US place's extra rules
    (usEdition and regionalGerman flags; docs/i18n/us-edition.md, docs/i18n/regional-german.md) */
@@ -115,7 +116,7 @@ later(langsOn, "langs", () => import("./features/langs/index.js"));
 /* cats */
 import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;
 /* the kitten's drawings: with the cats flag, before the first screen (the first run's species choice shows a kitten) */
-later(on("cats"), "catsDrawing", () => import("./features/cats/drawing.js"));
+later(on("cats"), "catsDrawing", () => import("./features/cats/drawing.js"), { css: "cats" });
 /* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides) */
 later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"));
 later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"));
@@ -135,7 +136,7 @@ later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"
 later(on("meetups"), "circles", () => import("./features/circles.js"), { after: true });
 /* meet-ups, second version (docs/meetups.md): waitlists, the organiser step, venue safety, check-ins, notices */
 later(on("meetups"), "meetupsRules", () => import("./features/meetups/rules.js"), { after: true });
-later(on("meetups"), "meetups", () => import("./features/meetups/index.js"), { after: true });
+later(on("meetups"), "meetups", () => import("./features/meetups/index.js"), { after: true, css: "meetups" });
 
 /* analytics (usage statistics with consent; docs/analytics.md): the flag, or PostHog's key in config.js */
 const analyticsOn = () => flags.flag("analytics") === true || !!cfg.posthogKey;
@@ -143,14 +144,14 @@ later(analyticsOn, "analyticsCatalogue", () => import("./features/analytics/cata
 later(analyticsOn, "analytics", () => import("./features/analytics/index.js"));
 
 /* insurer hand-off */
-later(on("insurer"), "insurer", () => import("./features/insurer.js"), { after: true });
+later(on("insurer"), "insurer", () => import("./features/insurer.js"), { after: true, css: "engage" });
 
 /* realistic simulation (sim2): loaded only with the flag on for a puppy, and after the first screen (features/simui/load.js,
    then simui/all.js) */
 import * as simuiLoad from "./features/simui/load.js"; M.simuiLoad = simuiLoad;
 
 /* emails */
-later(on("emails"), "emails", () => import("./features/emails.js"), { after: true });
+later(on("emails"), "emails", () => import("./features/emails.js"), { after: true, css: "engage" });
 
 /* accessibility */
 import * as a11y from "./features/a11y.js"; M.a11y = a11y;
@@ -160,16 +161,16 @@ import * as testMarking from "./features/test/marking.js"; M.testMarking = testM
 
 /* store readiness (native.js also in every native app build: Android reminders are always inexact) */
 const nativeApp = () => { try { const C = window.Capacitor; return !!(C && typeof C.isNativePlatform === "function" && C.isNativePlatform()); } catch (e) { return false; } };
-later(on("aiConsent"), "storeAi", () => import("./features/store/ai.js"));
+later(on("aiConsent"), "storeAi", () => import("./features/store/ai.js"), { css: "store" });
 later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.js"));
 later(() => flags.flag("nativeShare") === true || nativeApp(), "storeNative", () => import("./features/store/native.js"));
 later(on("appLinks"), "storeLinks", () => import("./features/store/links.js"));
 
 /* backer rewards (Kickstarter; docs/backers.md). The referrals flag also loads it, for its redeem screen (gift and
    partner codes; docs/referrals.md); the backer rewards themselves still need the backers flag. */
-later(() => flags.flag("backers") === true || flags.flag("referrals") === true, "backers", () => import("./features/backers.js"));
+later(() => flags.flag("backers") === true || flags.flag("referrals") === true, "backers", () => import("./features/backers.js"), { css: "backers" });
 /* pilot kit (feedback, pilot invite codes; docs/pilot.md) */
-later(on("pilot"), "pilotStore", () => import("./features/pilot/store.js"));
+later(on("pilot"), "pilotStore", () => import("./features/pilot/store.js"), { css: "pilot" });
 later(on("pilot"), "pilotFeedback", () => import("./features/pilot/feedback.js"));
 later(on("pilot"), "pilotCohort", () => import("./features/pilot/cohort.js"));
 /* privacy: download my data; names kept out of error reports (docs/security-review.md) */
@@ -178,12 +179,12 @@ import * as privacy from "./features/privacy.js"; M.privacy = privacy;
 later(on("cspReports"), "cspReports", () => import("./features/security/csp-reports.js"));
 
 /* adaptive learning (docs/adaptive-learning.md) */
-later(on("adaptive"), "adaptiveModel", () => import("./features/adaptive/model.js"));
+later(on("adaptive"), "adaptiveModel", () => import("./features/adaptive/model.js"), { css: "adaptive" });
 later(on("adaptive"), "adaptiveMap", () => import("./features/adaptive/map.js"));
 later(on("adaptive"), "adaptive", () => import("./features/adaptive/index.js"));
 later(on("adaptive"), "adaptiveView", () => import("./features/adaptive/view.js"));
 /* "Puppy's here" companion (docs/companion.md): the first 16 weeks' plan, checklist, logs, dates and vet summary */
-later(on("companion"), "companionStore", () => import("./features/companion/store.js"), { after: true });
+later(on("companion"), "companionStore", () => import("./features/companion/store.js"), { after: true, css: "companion" });
 later(on("companion"), "companionWords", () => import("./features/companion/words.js"), { after: true });
 later(on("companion"), "companionSync", () => import("./features/companion/sync.js"), { after: true });
 later(on("companion"), "companionLogs", () => import("./features/companion/logs.js"), { after: true });
@@ -196,17 +197,17 @@ later(() => flags.flag("animatedPuppy") === true && !catsSpecies.catMode, "pupan
 later(on("replay"), "replay", () => import("./features/replay/index.js"), { after: true });
 
 /* outcome check-ins at 1, 6 and 12 months, with consent (docs/outcomes.md) */
-later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"));
+later(on("checkins"), "checkinsModel", () => import("./features/checkins/model.js"), { css: "checkins" });
 later(on("checkins"), "checkins", () => import("./features/checkins/index.js"));
 
 /* seasons and weekly challenges (docs/seasons.md): the "This week" card, seasonal events, challenge stickers */
-later(on("seasons"), "seasonsCalendar", () => import("./features/seasons/calendar.js"));
+later(on("seasons"), "seasonsCalendar", () => import("./features/seasons/calendar.js"), { css: "seasons" });
 later(on("seasons"), "seasons", () => import("./features/seasons/index.js"));
 later(on("seasons"), "seasonsView", () => import("./features/seasons/view.js"));
 
 /* training games, second set (docs/games2-review.md): the puppy course only */
 const games2On = () => flags.flag("games2") === true && !catsSpecies.catMode;
-later(games2On, "games2", () => import("./features/games2/games.js"));
+later(games2On, "games2", () => import("./features/games2/games.js"), { css: "games2" });
 later(games2On, "games2Spot", () => import("./features/games2/spot.js"));
 
 /* verified provider directory in Near you (docs/directory.md): shows only with accounts configured too */
@@ -254,7 +255,7 @@ later(on("soundEngine"), "soundMix", () => import("./features/sound/engine.js"),
 later(on("soundEngine"), "sound", () => import("./features/sound/index.js"), { after: true });
 /* partner portal, second version (partners2 flag; docs/partners2.md): name and certificate choices in Me, "Issued with"
    on the certificate, and the organisation's hand-over pack in the companion; only for people in a partner's group */
-later(on("partners2"), "partners2", () => import("./features/partners2/index.js"), { after: true });
+later(on("partners2"), "partners2", () => import("./features/partners2/index.js"), { after: true, css: "partners" });
 
 /* podcasts and panels: Listen in Learn with chapters, transcripts and the player (podcasts flag; docs/podcasts.md) */
 later(on("podcasts"), "podcasts", () => import("./features/podcasts/index.js"), { after: true });
@@ -274,7 +275,7 @@ later(on("research"), "research", () => import("./features/research/index.js"), 
 later(on("widgets"), "widgets", () => import("./features/widgets/index.js"), { after: true });
 /* council and examiner portal (councilPortal flag; docs/council-portal.md): consented council links (area totals
    only) and, after passing where the rules mention an official test, a consented hand-off to a listed examiner */
-later(on("councilPortal"), "council", () => import("./features/council/index.js"), { after: true });
+later(on("councilPortal"), "council", () => import("./features/council/index.js"), { after: true, css: "partners" });
 later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"), { after: true });
 
 /* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened */

@@ -87,9 +87,9 @@ async function audit(p, label) {
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
   const missingWording = new Set();
-  const mk = async (opts, save) => {
+  const mk = async (opts, save, extra) => {
     const ctx = await b.newContext(Object.assign({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London', locale: 'cy-GB' }, opts || {}));
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG }));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + (extra || '') }));
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     const p = await ctx.newPage();
     require('./lib/ready')(p);
@@ -100,15 +100,16 @@ async function audit(p, label) {
     return p;
   };
 
-  /* Plural rules: Welsh has six categories, and the app's plural keys use them */
-  { const p = await mk();
+  /* Plural rules: Welsh has six categories, and the app's plural keys use them. With the meetups flag on, so the prep
+     circles' wording (strings-circles.json, loaded with them) is checked too. */
+  { const p = await mk(null, null, '\nwindow.TR_CONFIG.flags.meetups = true;');
     await p.goto(URL);
     const cats = await p.evaluate(() => { const r = new Intl.PluralRules('cy'); return Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 20, 100].map((n) => [n, r.select(n)])); });
     check(cats[0] === 'zero' && cats[1] === 'one' && cats[2] === 'two' && cats[3] === 'few' && cats[6] === 'many' && cats[7] === 'other' && cats[4] === 'other' && cats[11] === 'other', 'Intl.PluralRules("cy"): 0 zero, 1 one, 2 two, 3 few, 6 many, 4, 7, 11 other', cats);
-    const keys = Object.entries(read(path.join(CY, 'strings.json'))).filter(([, v]) => v && typeof v === 'object').map(([k]) => k);
+    const cy = Object.assign({}, read(path.join(CY, 'strings.json')), read(path.join(CY, 'strings-circles.json')));
+    const keys = Object.entries(cy).filter(([, v]) => v && typeof v === 'object').map(([k]) => k);
     const out = await p.evaluate((keys) => { const r = new Intl.PluralRules('cy'), o = {}; for (const k of keys) o[k] = [0, 1, 2, 3, 6, 7, 11].map((n) => [n, r.select(n), window.TRI18n.t(k, { count: n, who: 'Sam', length: 4, i: 'Sam', v1: '' })]); return o; }, keys);
     const bad = [];
-    const cy = read(path.join(CY, 'strings.json'));
     for (const k of keys) for (const [n, cat, s] of out[k]) {
       const want = fillIn(cy[k][cat], { count: n, who: 'Sam', length: 4, i: 'Sam', v1: '', brand: BRAND });
       if (s !== want || /\{count\}/.test(s)) bad.push([k, n, cat, s]);

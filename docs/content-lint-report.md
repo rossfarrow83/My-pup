@@ -441,6 +441,8 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-cats.json#cats.types.always | "Always": an absolute statement: check it holds in every case | Always |
 | strings-checkins.json#checkins.who_server | "never": an absolute statement: check it holds in every case | …account. Our team sees only totals for groups of at least 10 people, never your answers on their own. We may publish or share these totals… |
 | strings-checkins.json#checkins.who_partner | "never": an absolute statement: check it holds in every case | …r own group only (at least 10 people), and only while you share. They never see your answers. |
+| strings-circles.json#circles.public_places_only_never_meet | "Never": an absolute statement: check it holds in every case | Public places only. Never meet at someone's home, and never give out your address. |
+| strings-circles.json#circles.never_a_home_address | "Never": an absolute statement: check it holds in every case | Never a home address. |
 | strings-companion.json#companion.setup.records_only | "never": an absolute statement: check it holds in every case | Everything here is a record you keep. The app never gives medical advice or suggests vaccination, worming or treatme… |
 | strings-companion.json#companion.dates.never | "never": an absolute statement: check it holds in every case | Add the dates your vet, breeder or insurer gave you. The app never suggests dates, schedules or doses. |
 | strings-council.json#council.never_title | "never": an absolute statement: check it holds in every case | They never see |
@@ -486,8 +488,6 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-widgets.json#widgets.me.text | "never": an absolute statement: check it holds in every case | …d, during a live trial, the night shift. It is kept on this phone and never sent anywhere. |
 | strings.json#badges.points_skill_levels_and_badges | "Never": an absolute statement: check it holds in every case | …come from understanding: lessons, games, the trial and right answers. Never from time spent in the app. |
 | strings.json#badges.rewards_never_count_towards_passing | "never": an absolute statement: check it holds in every case | Rewards never count towards passing. The trial and the three-part test are the… |
-| strings.json#circles.public_places_only_never_meet | "Never": an absolute statement: check it holds in every case | Public places only. Never meet at someone's home, and never give out your address. |
-| strings.json#circles.never_a_home_address | "Never": an absolute statement: check it holds in every case | Never a home address. |
 | strings.json#match.with_children_under_10_at | "never": an absolute statement: check it holds in every case | With children under 10 at home: never leave a young child alone with any dog, whatever the breed. |
 | strings.json#puppy.accessories.accessories_unlock_as_you_go | "never": an absolute statement: check it holds in every case | …as you go along the road ({n} of 10 stops). They are just for fun and never for sale. |
 | strings.json#skills.bronze_silver_and_gold_come | "Never": an absolute statement: check it holds in every case | …rom what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts. |

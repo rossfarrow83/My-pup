@@ -76,12 +76,16 @@ async function measureLoad(b, url, save, { prepare } = {}) {
   const r = await p.evaluate(() => {
     const fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime;
     const js = performance.getEntriesByType('resource').filter((e) => /\.js(\?|$)/.test(e.name) && e.startTime < window.__readyAt);
+    const css = performance.getEntriesByType('resource').filter((e) => /\.css(\?|$)/.test(e.name) && e.startTime < window.__readyAt);
+    const json = performance.getEntriesByType('resource').filter((e) => /\.json(\?|$)/.test(e.name) && e.startTime < window.__readyAt);
     const all = performance.getEntriesByType('resource').filter((e) => e.startTime < window.__readyAt).concat(performance.getEntriesByType('navigation'));
     return {
       wire: all.reduce((s, e) => s + e.transferSize, 0), requests: all.length,
       fcp: Math.round(fcp), ready: Math.round(window.__idleAt), loaded: Math.round(window.__loadedAt), longest: Math.round(window.__longest), lt: window.__lt, simOk: window.TR.simLoadedOk === true,
       jsBytes: js.reduce((s, e) => s + e.decodedBodySize, 0), jsWire: js.reduce((s, e) => s + e.transferSize, 0), jsFiles: js.length,
       files: js.map((e) => new URL(e.name).pathname.slice(1)),
+      cssBytes: css.reduce((s, e) => s + e.decodedBodySize, 0), cssWire: css.reduce((s, e) => s + e.transferSize, 0), cssFiles: css.map((e) => new URL(e.name).pathname.slice(1)),
+      jsonBytes: json.reduce((s, e) => s + e.decodedBodySize, 0), jsonWire: json.reduce((s, e) => s + e.transferSize, 0), jsonFiles: json.length,
       proto: (performance.getEntriesByType('navigation')[0] || {}).nextHopProtocol,
       waterfall: performance.getEntriesByType('resource').map((e) => [Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize, new URL(e.name).pathname.slice(1)]),
     };
@@ -91,7 +95,7 @@ async function measureLoad(b, url, save, { prepare } = {}) {
 }
 
 /* One line per load, as tests/perf.js prints it. */
-const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
-const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)) });
+const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; CSS ${(r.cssBytes / 1024).toFixed(1)} KB (${r.cssBytes} bytes, ${(r.cssWire / 1024).toFixed(1)} KB gzipped) in ${r.cssFiles.length} files; content and wording ${(r.jsonBytes / 1024).toFixed(0)} KB (${(r.jsonWire / 1024).toFixed(0)} KB gzipped) in ${r.jsonFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
+const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)), cssBytes: median(runs.map((r) => r.cssBytes)), cssFiles: median(runs.map((r) => r.cssFiles.length)), jsonBytes: median(runs.map((r) => r.jsonBytes)), wire: median(runs.map((r) => r.wire)) });
 
 module.exports = { BUDGET, ALL_BUDGET, median, medians, describe, startServer, measureLoad };

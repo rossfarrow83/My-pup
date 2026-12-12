@@ -96,3 +96,6 @@ ul.rules .chip { margin-right: 4px; }
 .stage .puppy { width: 170px; }
 /* Shown in #view until the content has loaded (js/app/main.js). */
 .loading { padding: 40px 18px; text-align: center; color: var(--muted); }
+/* A button drawn as a link (the simulation's debrief, payments, backers, referrals, expert Q&A). It was in payments.css,
+   which loads only with the payments flag now; nothing between here and there in the cascade styles it. */
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 0; }

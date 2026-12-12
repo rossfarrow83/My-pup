@@ -25,7 +25,10 @@
 .dog.trick svg { animation: hop .6s ease-out; }
 .dog.t-come svg { animation: come 1.2s ease-out; }
 .dog.t-settle svg, .dog.t-down svg { animation: settle .8s ease-out; }
-@keyframes zoomies { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-80px); } 60% { transform: translateX(70px); } }
+/* The zoomies as they have always been drawn: css/cats.css, which used to load on every page after this file, had a
+   @keyframes zoomies of its own, and the last one of a name wins, so the puppy ran with it too. It loads only with the
+   kitten course now, so the one in use is here. */
+@keyframes zoomies { 0%, 100% { margin-left: 0; } 30% { margin-left: -28px; } 60% { margin-left: 26px; } }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
 @keyframes come { from { transform: translateX(-150px); } to { transform: translateX(0); } }
 @keyframes settle { from { transform: translateY(-8px); } to { transform: translateY(0); } }

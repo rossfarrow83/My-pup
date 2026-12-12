@@ -7,6 +7,8 @@
               imports: without a hint each would be found only when its importer runs, a round trip later
      content  the content and wording files it and its deps ask for by name as they run (asks(), below), so they
               can be fetched with it instead of once it has run
+     css      the line ends { css: "name" }: the feature's stylesheet, css/<name>.css, loaded with it (core/lazy.js
+              loadCss), so js/app/hints.js can start it with the module
    Only an optimisation: core/content.js still loads exactly what the modules ask for when they run. */
 import fs from "fs";
 import path from "path";
@@ -78,7 +80,7 @@ function whenFlag(when, main) {
 export function lazyFiles() {
   const main = fs.readFileSync(path.join(WWW, "js/app/main.js"), "utf8");
   const lines = [...main.matchAll(/^later\((.*?), "\w+", \(\) => import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-    .map((m) => ({ when: m[1], file: "js/app/" + m[2], after: /\bafter: true\b/.test(m[3] || "") }));
+    .map((m) => ({ when: m[1], file: "js/app/" + m[2], after: /\bafter: true\b/.test(m[3] || ""), css: (/\bcss: "([\w-]+)"/.exec(m[3] || "") || [])[1] }));
   const upFront = tree("js/app/main.js", () => false), later = lines.map((l) => l.file);
   const out = {};
   for (const l of lines) {
@@ -87,6 +89,7 @@ export function lazyFiles() {
     for (const f of own) for (const name of asks(f, l.when)) content.add(name);
     const x = whenFlag(l.when, main);
     if (l.after) x.after = true;
+    if (l.css) x.css = l.css;
     x.deps = own.filter((f) => f !== l.file).sort().map((f) => "./" + f.slice("js/app/".length));
     x.content = [...content].sort();
     out["./" + l.file.slice("js/app/".length)] = x;

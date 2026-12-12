@@ -16,4 +16,4 @@
 .stop-lab .pay-lock { display: inline-flex; margin: 0 0 0 4px; }
 .stop-lab .pay-lock svg { width: 13px; height: 13px; }
 .pay-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 0; }
+/* .linkish: in base.css (the simulation, backers, referrals and expert Q&A use it too). */

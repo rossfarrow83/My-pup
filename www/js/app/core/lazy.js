@@ -8,7 +8,7 @@
      name    its name in window.TR's module list (core/debug.js), as for the modules main.js imports up front.
      load    () => import("./features/...") with the path written out, so the single-file build (esbuild) can bundle it.
      opts    optional: { after: true } when it is not needed to draw the Road or the first run: it loads after the
-             first screen (below).
+             first screen (below). { css: "name" }: its stylesheet, loaded with it and in before it draws (loadCss).
    What each one needs fetched with it, its own imports and the content and wording files it asks for, is in
    core/lazy-files.js (written by npm run sw from these lines and the modules): fetched at once with it, so a module
    costs one round trip, and its content does not wait until it has run. js/app/hints.js (from index.html) starts on
@@ -38,8 +38,28 @@ import { LATER_FILES } from "./lazy-files.js";
 const LATER = [];
 export function later(when, name, load, opts = {}) {
   const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  LATER.push({ when, name, load, after: opts.after === true, files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
+  LATER.push({ when, name, load, after: opts.after === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
+
+/* A feature's stylesheet, css/<name>.css (later(..., { css: "name" }); js/app/hints.js starts it early). The <link> goes
+   right after index.html's <meta name="lazy-css" content="name">, its old place, so the cascade order is unchanged.
+   Resolves once loaded (or failed, logged: unstyled beats not at all); loadLater() and loadAfter() wait for it. The
+   single-file build has it inline (<style data-css>). */
+const sheets = new Map();
+export function loadCss(name) {
+  if (!name) return Promise.resolve();
+  if (!sheets.has(name)) sheets.set(name, new Promise((resolve) => {
+    if (typeof document === "undefined" || document.querySelector(`style[data-css="${name}"], link[data-css="${name}"]`)) return resolve();
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = "css/" + name + ".css"; l.dataset.css = name;
+    l.onload = () => resolve();
+    l.onerror = () => { console.error("Trial Run: css/" + name + ".css could not be loaded"); resolve(); };
+    const slot = document.querySelector(`meta[name="lazy-css"][content="${name}"]`);
+    if (slot) slot.after(l); else document.head.appendChild(l);
+  }));
+  return sheets.get(name);
+}
+const cssOf = (list) => Promise.all(list.map((x) => loadCss(x.css)));
 
 /* Fetch hints only. preloadModule(path) hints a module by its path from js/app/ ("./features/..."); preload(x) hints
    x and what it imports (lazy-files.js). In the single-file build esbuild has replaced the import()s and there is no
@@ -56,6 +76,7 @@ export function preloadModule(path) {
 }
 function preload(x) {
   if (x.path) [x.path].concat(x.files.deps || []).forEach(preloadModule);
+  loadCss(x.css);
 }
 /* The content and wording files these modules ask for (lazy-files.js): "name@flag" only with that flag on. */
 export const contentFiles = (names) => names.filter((n) => !n.includes("@") || flag(n.split("@")[1]) === true).map((n) => n.split("@")[0]);
@@ -81,10 +102,12 @@ export async function loadLater(M, { now, prefetch = () => {} } = {}) {
     first.forEach(preload);
     prefetch(contentOf(first));
     for (const x of first) loaded[x.name] = M[x.name] = await x.load();
+    await cssOf(first);
     if (pending && now && now()) {
       rest.forEach(preload);
       prefetch(contentOf(rest));
       for (const x of rest) loaded[x.name] = M[x.name] = await x.load();
+      await cssOf(rest);
       rest = []; pending = false;
     }
     exposeDebug(loaded);
@@ -104,6 +127,7 @@ export async function loadAfter(M, { prefetch = () => {} } = {}) {
   for (const x of rest) {
     try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { console.error("Trial Run: " + x.name + " could not be loaded", e); }
   }
+  await cssOf(rest);
   exposeDebug(ran);
   return ran;
 }

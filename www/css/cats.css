@@ -16,7 +16,7 @@
 @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
 @keyframes quiver { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 @keyframes lash { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
-@keyframes zoomies { 0%, 100% { margin-left: 0; } 30% { margin-left: -28px; } 60% { margin-left: 26px; } }
+/* @keyframes zoomies: in me.css (the puppy's zoomies use it too). */
 
 /* Body-language signals in the room */
 .signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }

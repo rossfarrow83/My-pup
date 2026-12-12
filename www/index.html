@@ -29,23 +29,26 @@
 <link rel="stylesheet" href="css/me.css">
 <link rel="stylesheet" href="css/listen.css">
 <link rel="stylesheet" href="css/local.css">
-<!-- Workstream stylesheets: add yours on the line under your own heading, so parallel branches do not touch the same lines. -->
+<!-- Workstream stylesheets: add yours on the line under your own heading, so parallel branches do not touch the same lines.
+     A feature behind a flag that ships off has a lazy-css <meta> here instead of its <link>, with its name as content:
+     its stylesheet is loaded only with the feature, when main.js's later(..., { css: "<name>" }) line is wanted, and put
+     in this place, so the cascade order stays as written here (core/lazy.js loadCss). -->
 <!-- payments -->
-<link rel="stylesheet" href="css/payments.css">
+<meta name="lazy-css" content="payments">
 
 <!-- partner portal -->
-<link rel="stylesheet" href="css/partners.css">
+<meta name="lazy-css" content="partners">
 
 <!-- content review -->
-<link rel="stylesheet" href="css/review.css">
+<meta name="lazy-css" content="review">
 
 <!-- cats -->
-<link rel="stylesheet" href="css/cats.css">
+<meta name="lazy-css" content="cats">
 <!-- insurer hand-off and emails -->
-<link rel="stylesheet" href="css/engage.css">
+<meta name="lazy-css" content="engage">
 
 <!-- moderation and admin -->
-<link rel="stylesheet" href="css/meetups.css">
+<meta name="lazy-css" content="meetups">
 
 <!-- realistic simulation (sim2) -->
 <link rel="stylesheet" href="css/sim.css">
@@ -57,21 +60,21 @@
 <link rel="stylesheet" href="css/i18n.css">
 
 <!-- store readiness -->
-<link rel="stylesheet" href="css/store.css">
+<meta name="lazy-css" content="store">
 
 <!-- backer rewards -->
-<link rel="stylesheet" href="css/backers.css">
+<meta name="lazy-css" content="backers">
 <!-- pilot kit -->
-<link rel="stylesheet" href="css/pilot.css">
+<meta name="lazy-css" content="pilot">
 <!-- adaptive learning -->
-<link rel="stylesheet" href="css/adaptive.css">
-<link rel="stylesheet" href="css/companion.css">
+<meta name="lazy-css" content="adaptive">
+<meta name="lazy-css" content="companion">
 <!-- outcome check-ins -->
-<link rel="stylesheet" href="css/checkins.css">
+<meta name="lazy-css" content="checkins">
 <!-- seasons and weekly challenges -->
-<link rel="stylesheet" href="css/seasons.css">
+<meta name="lazy-css" content="seasons">
 <!-- training games, second set -->
-<link rel="stylesheet" href="css/games2.css">
+<meta name="lazy-css" content="games2">
 
 <script src="config.js"></script>
 <script src="js/cloud.js" defer></script>

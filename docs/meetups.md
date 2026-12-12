@@ -13,8 +13,9 @@ told in the app when something changes. Moderators have their own queue in the a
 - Flag: `meetups` (`www/js/app/core/flags.js`, `www/config.js`), **off**. Remotely it can only be switched off
   (`REMOTE_POLICY` in `core/remote-flags.js`). Meet-ups also need accounts (Supabase) and 18+ confirmed, as before.
 - With the flag **off** nothing changes: no prep circles card, the second-version module and its wording are not
-  fetched, and the admin console has no Meet-ups tab (`tests/meetups.js` section 1). `css/meetups.css` is a plain
-  stylesheet link and is fetched, but styles nothing.
+  fetched, and the admin console has no Meet-ups tab (`tests/meetups.js` section 1). `css/meetups.css` and the prep
+  circles' wording (`strings-circles.json`) are not fetched either: they load with the modules (`core/lazy.js` `loadCss`,
+  `addStrings("circles")`).
 - With the flag **on**, `main.js` loads `features/meetups/rules.js` and `features/meetups/index.js` with `later(...)`.
   They add to the prep circles card through hooks in `circles.js` (`circlesExt`). With an older `cloud.js` that has
   no second-version calls, nothing extra shows and meet-ups work as in the first version (`tests/local.js`).
