@@ -301,9 +301,11 @@ const CLOUD = (passes, covered) => `(function () {
     // a refund, found by Restore purchases
     W.sessions.cs_test_paid0000001 = { paid: false, refunded: true, pass: 'learner', market: 'uk' };
     await p.click('#pay-me button[data-act="payrestore"]'); await settle(p);
+    await p.waitForFunction(() => !TR.hasPass(), null, { timeout: 15000 }).catch(() => {});   /* slow runners: the Worker answer can land after settle() */
     check(await p.evaluate(() => !TR.hasPass()), 'a refunded web purchase loses the pass');
     W.sessions.cs_test_paid0000001 = { paid: true, refunded: false, pass: 'learner', market: 'uk' };
     await p.click('#pay-me button[data-act="payrestore"]'); await settle(p);
+    await p.waitForFunction(() => TR.hasPass() && /Found your Learner pass/.test((document.getElementById('pay-me') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {});
     check(await p.evaluate(() => TR.hasPass()) && /Found your Learner pass/.test(await p.locator('#pay-me').innerText()) && (await events(p)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'web'), 'Restore purchases finds it again (purchase_restored)');
     // cancelled at Stripe
     await p.evaluate(() => { localStorage.removeItem('trialrun.pay.v1'); });
