@@ -305,6 +305,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await until(ada, () => window.TR.LH.trial && window.TR.LH.snapSeq >= 1, null, "Ada shares the trial");
     const trial = await db.until(() => db.one("select id, status, cardinality(members) as n, snapshot is not null as snap from public.live_trials where household_id = $1 and status = 'running'", [ids.house]));
     check(trial && trial.n === 2 && trial.snap, "live: the trial is on the server, for both members, with a snapshot for the next phone", trial);
+    /* Ben opens the app now, as in tests/live-households.js: a phone learns of a newly shared trial when it loads the
+       household (live_load, at start or on reconnecting), not from the trial's first log row. */
+    await ben.reload();
     await ben.evaluate(() => go("trial"));
     await until(ben, () => document.querySelector('#lh-panel [data-act="lhjoin"]'), null, "Ben is offered the running trial");
     await ben.click('#lh-panel [data-act="lhjoin"]');
