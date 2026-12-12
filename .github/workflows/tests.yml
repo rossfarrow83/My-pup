@@ -24,7 +24,7 @@ jobs:
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
-          npm i --no-save --no-audit --no-fund playwright
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
           npx playwright install --with-deps chromium
       - name: Generated files are up to date (offline file list, brand copies, word filter, theory answer key and pass rules, version copies)
         run: |
@@ -141,7 +141,7 @@ jobs:
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
-          npm i --no-save --no-audit --no-fund playwright
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
           npx playwright install --with-deps chromium
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
         run: node tests/a11y.js
@@ -214,7 +214,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx vitest run
 
   payments:
@@ -231,7 +231,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
 
@@ -249,7 +249,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: node scripts/build-templates.mjs --check
       - run: npx tsc --noEmit
       - run: npx vitest run
@@ -268,7 +268,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
 
@@ -286,6 +286,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
