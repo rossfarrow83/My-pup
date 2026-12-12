@@ -124,6 +124,8 @@ jobs:
         run: node --test tests/replay.test.mjs
       - name: Replay and coaching in the app (replay flag off and on; fixed seed, lanes, keyboard, moments table, biggest three, lesson links, animated puppy, reduced motion, 320 px)
         run: node tests/replay.js
+      - name: Training games, second set (games2 flag off and on; good and poor runs, keyboard only, Spot the signals timed and with No time limit, reduced motion)
+        run: node tests/games2.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
