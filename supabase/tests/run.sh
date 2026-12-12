@@ -80,3 +80,5 @@ fresh defaults                                # lifecycle messages (0031): opt-i
 check supabase/tests/lifecycle_check.sql
 fresh                                         # partner portal, second version (0034): cohorts, bulk invites, packs, logos, webhooks
 check supabase/tests/partners2_check.sql
+fresh defaults                                # the expert Q&A board (0036): pre-moderation, the emergency screen, verified experts, no messages
+check supabase/tests/expert_qa_check.sql

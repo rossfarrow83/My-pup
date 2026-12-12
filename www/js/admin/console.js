@@ -11,6 +11,8 @@
    With flags.directory on, the Directory tab (js/admin/directory.js, docs/directory.md): moderators review, admins decide.
    With flags.backers on, admins also get the Campaign tab (js/admin/kickops.js, docs/kickstarter-operations.md).
    With flags.referrals on, admins also get the Codes and referrals tab (js/admin/referrals.js, docs/referrals.md).
+   With flags.expertQA on, the Q&A tab (js/admin/qa.js, docs/expert-qa.md): moderators run the question queue and hide
+   answers; admins also manage experts and read the Q&A audit log. Q&A reports arrive in Reports with the rest.
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -30,12 +32,14 @@ import { createKickops } from "./kickops.js";
 import { createMeetups } from "./meetups.js";
 import { createReferrals } from "./referrals.js";
 import { createPartners2 } from "./partners2.js";
+import { createQA } from "./qa.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
 const API = pageApi();
 const REASONS = { unsafe: "Something felt unsafe", home_address: "At a home, or asks for one", contact_details: "Asks for or shares contact details",
-  under_18: "Someone may be under 18", harassment: "Harassment or abuse", dog_welfare: "Worried about a dog's welfare", spam: "Selling, or spam", other: "Something else" };
+  under_18: "Someone may be under 18", harassment: "Harassment or abuse", dog_welfare: "Worried about a dog's welfare", spam: "Selling, or spam", other: "Something else",
+  harmful_advice: "Advice that could harm a puppy (Q&A)" };
 const FORMATS = { before: "Before your puppy (no dogs)", walk: "Puppy walk and play" };
 const CATEGORIES = { meetup: "A meet-up", person: "A person", safeguarding: "Safeguarding (someone at risk)", animal_welfare: "A dog's welfare", account: "My account",
   privacy: "Privacy or my data", content: "Something in the app", other: "Something else" };
@@ -91,6 +95,9 @@ addTabs(RF.tabs); window.TRAdmin.RF = RF;
 /* Partner tools (js/admin/partners2.js, flags.partners2): logo approvals, breeder licence checks, connections. */
 const P2 = createPartners2({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
 addTabs(P2.tabs); window.TRAdmin.P2 = P2;
+/* The expert Q&A board (js/admin/qa.js, flags.expertQA): the question queue, answers, experts and the Q&A audit log. */
+const QA = createQA({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o), role: () => ST.role });
+addTabs(QA.tabs); window.TRAdmin.QA = QA;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -209,22 +216,32 @@ function hits(h) {
   const b = h.block || [], r = h.review || [];
   return b.length || r.length ? `<p class="small">Word filter: ${b.map((x) => chip(x, "warn")).join(" ")} ${r.map((x) => chip(x)).join(" ")}</p>` : "";
 }
+/* A Q&A report (kind "qa", 0036): the question, and the answer when the report is about one. */
+function qaContextHtml(r) {
+  const x = r.qa || {}, q = x.question, a = x.answer;
+  if (!q) return `<section><h4>On the Q&amp;A board</h4><p class="small">The question has been deleted.</p></section>`;
+  return `<section><h4>On the Q&amp;A board</h4><p><b class="mtitle">${esc(q.title)}</b> ${q.hidden ? chip("hidden", "warn") : ""}${q.status !== "published" ? chip(q.status) : ""}</p>
+    ${a ? `<p class="small">Answer by <b>${esc((a.expert || {}).name || "?")}</b> (${esc((a.expert || {}).profession || "")})${a.hidden ? " " + chip("hidden", "warn") : ""}</p><blockquote class="anote">${esc(a.body)}</blockquote>`
+      : `<blockquote class="anote">${esc(q.body)}</blockquote>`}
+    <p class="small">More in the Q&amp;A tab (Reported).</p></section>`;
+}
 function reportHtml(r) {
-  const s = sla(r.created_at), open = r.status === "open", m = r.meetup, pri = PRIORITY_REASONS.includes(r.reason);
+  const s = sla(r.created_at), open = r.status === "open", m = r.meetup, pri = PRIORITY_REASONS.includes(r.reason) || r.reason === "harmful_advice", isQa = r.kind === "qa";
+  const qaShown = isQa && r.qa && (r.qa.answer ? !r.qa.answer.hidden : r.qa.question && r.qa.question.status === "published" && !r.qa.question.hidden);
   return `<article class="acard report ${pri && open ? "priority" : ""}" data-report="${esc(r.id)}" aria-labelledby="rh-${esc(r.id)}">
-    <header class="row wrap"><h3 id="rh-${esc(r.id)}" class="grow">${esc(REASONS[r.reason] || r.reason)}</h3>${chip(r.kind === "person" ? "Person" : "Meet-up")}${pri && open ? chip("Priority", "warn") : ""}
+    <header class="row wrap"><h3 id="rh-${esc(r.id)}" class="grow">${esc(REASONS[r.reason] || r.reason)}</h3>${chip(r.kind === "person" ? "Person" : isQa ? "Q&A" : "Meet-up")}${pri && open ? chip("Priority", "warn") : ""}
       ${open ? chip(s.label, s.overdue ? "late" : "", 'data-sla') : chip(RESOLUTIONS[r.resolution] || r.status, "good")}<span class="small">Reported ${esc(when(r.created_at))}</span></header>
     <div class="agrid three">
-      <section><h4>The meet-up</h4>${m ? `<p><b class="mtitle">${esc(m.title)}</b></p><p class="small">${esc(FORMATS[m.format] || m.format)} · ${esc(when(m.starts_at))} · ${esc(m.duration_minutes)} min</p>
+      ${isQa ? qaContextHtml(r) : `<section><h4>The meet-up</h4>${m ? `<p><b class="mtitle">${esc(m.title)}</b></p><p class="small">${esc(FORMATS[m.format] || m.format)} · ${esc(when(m.starts_at))} · ${esc(m.duration_minutes)} min</p>
         <p class="small">${esc(m.venue)}, ${esc(m.area)} · ${esc(m.going)} of ${esc(m.max_people)} going · organiser ${esc(m.organiser_first_name || "?")}</p>
-        <p>${m.hidden ? chip("hidden", "warn") : ""}${m.status === "cancelled" ? chip("cancelled") : ""}${r.other_open_reports_same_meetup ? chip(r.other_open_reports_same_meetup + " other open report(s)", "warn") : ""}</p>` : `<p class="small">No meet-up (deleted after 90 days, or a person report).</p>`}</section>
+        <p>${m.hidden ? chip("hidden", "warn") : ""}${m.status === "cancelled" ? chip("cancelled") : ""}${r.other_open_reports_same_meetup ? chip(r.other_open_reports_same_meetup + " other open report(s)", "warn") : ""}</p>` : `<p class="small">No meet-up (deleted after 90 days, or a person report).</p>`}</section>`}
       <section><h4>The report</h4><p>${esc(REASONS[r.reason] || r.reason)}</p>${r.note ? `<blockquote class="anote">${esc(r.note)}</blockquote>` : `<p class="small">No note.</p>`}${hits(r.note_filter)}
         <p class="small">From ${esc((r.reporter && r.reporter.first_name) || "someone whose account was deleted")}${r.reporter ? ", who sent " + esc(r.reporter.reports_sent_30_days) + " report(s) in 30 days" : ""}.</p></section>
-      <section><h4>${r.kind === "person" ? "The person reported" : "The organiser"}</h4>${personHtml(r.reported, { reportId: r.id })}</section>
+      <section><h4>${r.kind === "person" ? "The person reported" : isQa ? (r.qa && r.qa.answer ? "The expert" : "Who asked") : "The organiser"}</h4>${personHtml(r.reported, { reportId: r.id })}</section>
     </div>
     ${open ? `<p class="hint">${esc(REASON_HINTS[r.reason] || "")}</p>` : ""}
     ${notesHtml("report", r.id, r.notes)}
-    ${open ? `<div class="acts">${m && !m.hidden ? `<button class="btn" data-act="r-hide" data-id="${esc(r.id)}">Hide meet-up</button>` : ""}
+    ${open ? `<div class="acts">${m && !m.hidden ? `<button class="btn" data-act="r-hide" data-id="${esc(r.id)}">Hide meet-up</button>` : ""}${qaShown ? `<button class="btn" data-act="r-hide-qa" data-id="${esc(r.id)}">Hide on the board</button>` : ""}
       ${r.reported && !r.reported.deleted ? `<button class="btn ghost" data-act="r-warn" data-id="${esc(r.id)}">Warn</button><button class="btn ghost" data-act="r-suspend" data-id="${esc(r.id)}">Suspend…</button><button class="btn ghost danger" data-act="r-ban" data-id="${esc(r.id)}">Ban…</button>` : ""}
       <button class="btn ghost" data-act="r-dismiss" data-id="${esc(r.id)}">Dismiss</button></div>` : ""}
     ${open ? guideHtml(pri) : ""}</article>`;
@@ -343,7 +360,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -374,6 +391,7 @@ async function load(tab = ST.tab) {
   if (MTS.views[tab]) return MTS.load(tab);
   if (RF.views[tab]) return RF.load(tab);
   if (P2.views[tab]) return P2.load(tab);
+  if (QA.views[tab]) return QA.load(tab);
   render();
 }
 function go(tab) {
@@ -381,7 +399,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -422,6 +440,11 @@ const ACTIONS = {
   "r-hide": async (b) => {
     const a = await ask({ title: "Hide this meet-up", intro: "It disappears from every list except the organiser's, and nobody new can join. You can show it again later.", okLabel: "Hide meet-up" });
     if (a) await done(await API.reportAction(b.dataset.id, "hide_meetup", a.reason), "Meet-up hidden. The report is closed.");
+  },
+  "r-hide-qa": async (b) => {
+    const x = (findReport(b.dataset.id) || {}).qa || {};
+    const a = await ask({ title: x.answer ? "Hide this answer" : "Hide this question", intro: x.answer ? "The answer leaves the Q&A board. You can show it again from the Q&A tab." : "The question and its answers leave the Q&A board. You can show it again from the Q&A tab.", okLabel: "Hide" });
+    if (a) await done(await API.reportAction(b.dataset.id, "hide_qa", a.reason), "Hidden on the board. The report is closed.");
   },
   "r-warn": async (b) => {
     const a = await ask({ title: "Warn " + ((findReport(b.dataset.id) || {}).reported || {}).first_name, intro: "Recorded on their account. It does not stop them using meet-ups. Write to them by email to tell them why.", okLabel: "Record warning" });
@@ -528,6 +551,7 @@ Object.assign(ACTIONS, KO.actions, { signout: ((out) => async (b) => { KO.clear(
 Object.assign(ACTIONS, MTS.actions, { signout: ((out) => async (b) => { MTS.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, RF.actions, { signout: ((out) => async (b) => { RF.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, P2.actions, { signout: ((out) => async (b) => { P2.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, QA.actions, { signout: ((out) => async (b) => { QA.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -577,6 +601,7 @@ function onChange(e) {
   if (ST.tab === "campaign" && KO.onChange(el)) return;
   if (MTS.onChange(el)) return;
   if (ST.tab === "referrals" && RF.onChange(el)) return;
+  if (ST.tab === "qa" && QA.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }

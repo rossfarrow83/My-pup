@@ -122,6 +122,7 @@ window.TR_CONFIG = {
     lifecycle: false,
     soundEngine: false,
     partners2: false,
-    podcasts: false
+    podcasts: false,
+    expertQA: false
   }
 };

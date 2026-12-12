@@ -66,6 +66,14 @@ every item needs the native reviewer.
 captions, and the captions in square brackets as verb-nouns ("[cwyno]", "[cyfarth]"). *Chi* forms throughout. Draft,
 needs native review like the rest.
 
+**Expert Q&A board** (`strings-qa.json`, behind the `expertQA` flag; `docs/expert-qa.md`) is drafted in Welsh too:
+"Gofyn i arbenigwr" for "Ask an expert", "Holi'r arbenigwyr" for the board, "Milfeddyg", "Hyfforddwr cŵn" and
+"Ymddygiadwr" for the professions, "Ffoniwch eich milfeddyg nawr" for "Phone your vet now", "Wedi'i wirio ar {date}"
+for "Verified on", "Defnyddiol" for the helpful vote, "Datganiad o fuddiannau" for the declaration of interests,
+"cymedrolwr" for moderator. *Chi* forms throughout; no plural keys (counts are written "Atebion: {count}"). The
+emergency and "not a diagnosis" wording is safety wording (LEGAL P99). Draft: it needs a native speaker like the rest,
+and "Ymddygiadwr" in particular should be checked.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

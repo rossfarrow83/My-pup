@@ -93,7 +93,10 @@ export const ANALYTICS_EVENTS = {
   /* Experiments (experiments flag; docs/experiments.md): the first time a point in a running experiment is shown */
   experiment_exposure: { experiment: D, variant: D },
   /* Lifecycle messages (lifecycle flag; docs/lifecycle.md): a message card shown, opened or dismissed. The step only. */
-  lifecycle_message: { step: D, action: D }
+  lifecycle_message: { step: D, action: D },
+  /* The expert Q&A board (expertQA flag; docs/expert-qa.md). Never the question, the answer or who asked. */
+  qa_question_sent: { topic: D, health: B },
+  qa_screen_shown: { level: D }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

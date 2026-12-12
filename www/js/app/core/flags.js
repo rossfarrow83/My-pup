@@ -53,6 +53,7 @@ const DEFAULTS = {
   soundEngine: false,    // sound and haptics: room sounds, puppy noises, captions for them, gentle vibration; all optional, sound still off by default (docs/sound.md)
   partners2: false,      // partner portal, second version: cohort counts, branded certificates, bulk invites, hand-over packs, webhooks; needs accounts and partnerPortal (docs/partners2.md)
   podcasts: false,       // Listen: approved podcast episodes and panels with chapters and transcripts in Learn, and the RSS feed with config.js podcastFeed (docs/podcasts.md)
+  expertQA: false,       // the expert Q&A board in Learn: pre-moderated questions, answers from verified vets and trainers, an emergency screen; needs 0036 (docs/expert-qa.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

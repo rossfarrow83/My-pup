@@ -229,6 +229,11 @@ later(() => flags.flag("offlineHouseholds") === true && flags.flag("liveHousehol
 /* referrals and gifting: invite a friend, gift a pass (web only), partner codes (referrals flag; docs/referrals.md) */
 later(on("referrals"), "referrals", () => import("./features/referrals/index.js"));
 later(on("referrals"), "referralsGifts", () => import("./features/referrals/gifts.js"));
+/* the expert Q&A board: pre-moderated questions, answers from verified experts, the emergency screen (expertQA flag;
+   docs/expert-qa.md). screen.js holds the health rules the AI helper (worker/ask) uses too. */
+later(on("expertQA"), "qaScreen", () => import("./features/qa/screen.js"));
+later(on("expertQA"), "qaRules", () => import("./features/qa/rules.js"));
+later(on("expertQA"), "qa", () => import("./features/qa/index.js"));
 
 /* sound and haptics (soundEngine flag; docs/sound.md): room sounds, puppy noises with captions, gentle vibration; all optional */
 later(on("soundEngine"), "soundCues", () => import("./features/sound/cues.js"));

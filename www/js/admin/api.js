@@ -37,6 +37,12 @@ export const MESSAGES = {
   checks_incomplete: "Every check on the list must be ticked (or marked not needed) before approving.",
   body_not_accepted: "The membership body they named is not on the accepted list, so this cannot be ticked or approved.",
   licence_expired: "Their licence has expired: ask for the renewed licence before approving.",
+  /* the expert Q&A board (js/admin/qa.js, 0036_expert_qa.sql) */
+  question_not_found: "That question no longer exists (the person who asked may have deleted it).",
+  answer_not_found: "That answer no longer exists (the expert may have deleted it).",
+  already_expert: "That account is already an expert. Use Re-check on their card instead.",
+  expert_not_found: "That expert record no longer exists, or was revoked (grant again with new evidence).",
+  listing_not_found: "No approved, in-date directory listing has that reference.",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));

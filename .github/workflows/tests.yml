@@ -168,6 +168,8 @@ jobs:
         run: node --test tests/podcasts.test.mjs
       - name: Podcasts in the app (podcasts flag off and on; shipped empty; the test fixture's approved episodes only; player, chapters, speed, sleep timer, resume on the phone, keyboard, Media Session, searchable transcript, review mode, feed link, 320 px light and dark, de and cy)
         run: node tests/podcasts.js
+      - name: Expert Q&A board (expertQA flag off and on; the shared emergency screen, asking, answers, votes, reports, the expert area, the admin tab, German, Welsh)
+        run: node tests/expert-qa.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

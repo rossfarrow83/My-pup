@@ -259,6 +259,15 @@ These were English at first and are now German, all `draft` for the native speak
   German space before the percent sign. du throughout. [confirm „Untertitel“ vs „Beschriftung“ with the native
   speaker] Draft, needs native review.
 
+- **Expert Q&A board** (`strings-qa.json`, behind the `expertQA` flag; `docs/expert-qa.md`): „Frag eine Expertin oder
+  einen Experten“ for "Ask an expert", „Fachleute“ / „Fachperson“ for experts (gender-neutral), „Tierärztin/Tierarzt“,
+  „Hundetrainer/in“, „Verhaltensberater/in“ for the professions, „Tierarztpraxis“ for "your vet" in "phone your vet",
+  „Moderation“ for the moderators, „Angabe von Interessen“ for the declaration of interests, „Geprüft am {date}“ for
+  "Verified on", „Hilfreich“ for the helpful vote, „kein Ersatz für deine Tierärztin oder deinen Tierarzt“ for "not a
+  substitute for your vet". du throughout. The emergency and "not a diagnosis" wording is safety wording (LEGAL P99) and
+  needs a vet and the lawyer as well as the native speaker; the out-of-hours line names no number, as in English.
+  [confirm „Verhaltensberater/in“ and the gender forms with the native speaker] Draft.
+
 ## Left in English
 
 - **Email templates** (`content/en/emails/`, behind the `emails` flag): not translated. The in-app email settings

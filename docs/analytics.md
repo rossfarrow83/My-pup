@@ -150,7 +150,7 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `local_link_opened` | `type` id | A local help link is opened. | features/local.js |
 | `meetup_created` | `format` id | A meet-up is listed. | features/circles.js |
 | `meetup_joined` | none | Someone joins a meet-up. | features/circles.js |
-| `report_sent` | `kind` id | A meet-up or person is reported. | features/circles.js |
+| `report_sent` | `kind` id | A meet-up or person is reported, or (`qa`) something on the expert Q&A board. | features/circles.js, features/qa/index.js |
 | `paywall_shown` | `stop` int, `gate` id, `channel` id, `market` id, `price_test` id, `variant` id | The paywall opens. | features/payments/paywall.js |
 | `price_test_assigned` | `test` id, `variant` id | The web price test picks a price for this install. | features/payments/paywall.js |
 | `purchase_started` | `pass` id, `channel` id, `market` id, `variant` id | Checkout or the store purchase starts. | features/payments/paywall.js |
@@ -186,6 +186,9 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `pilot_left` | none | Someone leaves their pilot group. | features/pilot/cohort.js |
 | `experiment_exposure` | `experiment` id, `variant` id | The first time a point in a running experiment is shown to someone taking part (experiments flag; only people who agreed take part). Once per experiment and install, the control included. | features/experiments/index.js |
 | `lifecycle_message` | `step` id, `action` id | A lifecycle message card (lifecycle flag) is `shown` (once per step and install), `opened` (its button) or `dismissed`. The step's id only (`welcome`, `first_stop`, `test_ready`, `certificate`, `countdown`, `arrived`): never a date, a name or anything typed. | features/lifecycle/index.js |
+
+| `qa_question_sent` | `topic` id, `health` bool | A question is sent to the expert Q&A board for moderation (expertQA flag). Only the topic from the fixed list and whether it was marked as a health question. Never the title, the text or the age band. | features/qa/index.js |
+| `qa_screen_shown` | `level` id | The health screen stops or warns before a question is sent: `emergency` ("phone your vet now", nothing is sent) or `vet` (the "not a diagnosis" notice). Never the words that triggered it. | features/qa/index.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
 

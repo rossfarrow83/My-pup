@@ -204,3 +204,21 @@ OK?" after each meet-up (a "No" is a report like any other, and Priority rules a
 - **What is not checked** (Road stops are counted by the app, the venue type and town are not verified, 18+ is
   self-declared): `docs/meetups.md`. Moderators should not treat an approved organiser as vetted.
 - **Before the pilot:** the checklist at the end of `docs/meetups.md`, on top of section 11.
+
+## 13. Expert Q&A board
+
+`docs/expert-qa.md` (0036, behind the `expertQA` flag) adds a question board answered by experts an admin has checked
+by hand. There are no private messages; personal and contact details are refused in questions, answers and
+declarations.
+
+- **Queue:** the admin console's **Q&A** tab. Every question is pre-moderated: nobody else sees it until a moderator
+  approves it. Rejections carry a category the asker sees; the moderator's reason is staff only.
+- **Response times:** questions approved or rejected, and reported items acted on, within **24 hours** (section 3).
+  A report with the reason "The advice could harm a puppy" (`harmful_advice`) is treated as Priority.
+- **Experts' answers** publish at once (post-moderation). Hide an answer that is unsafe, advertises or invites contact;
+  suspend or revoke an expert (admins) when their registration or membership no longer checks out.
+- **Actions:** approve, reject, hide or show again, warn or suspend the asker, hide from Reports; each with a reason in
+  `moderation_actions` and the audit log (section 4).
+- **Alerts:** a waiting question and a Q&A report queue a moderator alert (0010), like a new report.
+- **What is not checked:** 18+ is self-declared; the emergency screen is a keyword list (the AI helper's), not a
+  diagnosis; register and membership checks are manual and only as good as the evidence recorded.
