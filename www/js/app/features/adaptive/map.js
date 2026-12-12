@@ -25,6 +25,7 @@ export const SIM_TAGS = Object.freeze({
   "L9-mouthing": { card: "l9-eyes", skill: "play", level: 2 },
   "L9-reading": { card: "l9-c2", skill: "health", level: 2 },
   "L10-exercise": { card: "l10-c1", skill: "play", level: 2 },
+  "L10-brains": { card: "l10-c2", skill: "play", level: 1 },
   "L10-travel": { card: "l10-c4", skill: "health", level: 2 },
   "L11-alone": { card: "l5-c4", skill: "sleep", level: 2 }
 });
