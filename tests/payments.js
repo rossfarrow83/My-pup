@@ -10,6 +10,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');
+const { until } = require('./lib/until');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -101,9 +102,8 @@ const CLOUD = (passes, covered) => `(function () {
   const events = (p) => p.evaluate(() => window.__ev);
   const view = (p) => p.evaluate(() => TR.S.view);
   const text = (p) => p.locator('#view').innerText();
-  const settle = (p) => p.waitForTimeout(150);
   const set = (p, fn, arg) => p.evaluate(([f, a]) => { new Function('S', 'a', f)(TR.S, a); TR.save(); TR.render(); }, [fn.toString().replace(/^[^{]*{|}$/g, ''), arg]);
-  const openLesson = async (p, n) => { await p.click('#tabs button[data-go="learn"]'); await p.click(`button[data-lesson="${n}"]`); await settle(p); };
+  const openLesson = async (p, n) => { await p.click('#tabs button[data-go="learn"]'); await p.click(`button[data-lesson="${n}"]`); await until(p, (n) => TR.S.view === 'paywall' || (TR.S.view === 'learn' && String(TR.S.learn.open) === String(n)), n); };
 
   /* ---------- 1. Data: every road item is classified once; safety items are never in the paid list ---------- */
   {
@@ -164,10 +164,10 @@ const CLOUD = (passes, covered) => `(function () {
     await p.click('#tabs button[data-go="learn"]'); await p.evaluate(() => { TR.S.learn.open = null; TR.render(); });
     check(await p.locator('button[data-lesson="4"].pay-locked').count() === 1 && await p.locator('button[data-lesson="11"].pay-locked').count() === 0 && await p.locator('button[data-lesson="ad"].pay-locked').count() === 0, 'Learn: locked lessons show a lock; safety lessons and the advert check do not');
     check(/Rules where you live/i.test(await text(p)), 'Learn: the rules card for your place is still there');
-    await p.click('button[data-lesson="ad"]'); await settle(p);
+    await p.click('button[data-lesson="ad"]'); await until(p, () => TR.S.view === 'learn' && TR.S.learn.open === 'ad');
     check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 'ad'), 'Spot the dodgy advert is free');
     await p.click('#tabs button[data-go="learn"]');
-    await p.click('button[data-lesson="4"]'); await settle(p);
+    await p.click('button[data-lesson="4"]'); await until(p, () => TR.S.view === 'paywall');
     check(await view(p) === 'paywall' && /This part needs a pass/.test(await text(p)), 'lesson 4 opens the paywall');
     check(/stop 7: The law where you live/.test(await text(p)), 'the paywall says which stop was reached');
     const ev = await events(p), shown = ev.filter(([n]) => n === 'paywall_shown');
@@ -191,10 +191,10 @@ const CLOUD = (passes, covered) => `(function () {
     check(await p.evaluate(() => TR.S.jsteps['g:see'] === true), 'ticking the checklist works without a pass');
     /* The trial is the realistic simulation (sim2, on by default): its live choice carries data-mode="live" */
     await p.click('#tabs button[data-go="trial"]');
-    await p.click('button[data-mode="live"]'); await settle(p);
+    await p.click('button[data-mode="live"]'); await until(p, () => TR.S.view === 'paywall');
     check(await view(p) === 'paywall' && (await events(p)).some(([n, x]) => n === 'paywall_shown' && x.gate === 'live' && x.stop === 8), 'choosing the live trial opens the paywall');
     await p.click('#tabs button[data-go="trial"]');
-    await p.click('button[data-act="gamesit"]'); await settle(p);
+    await p.click('button[data-act="gamesit"]'); await until(p, () => TR.S.view === 'paywall');
     check(await view(p) === 'paywall', 'the stand-alone games need a pass');
     await p.click('#tabs button[data-go="trial"]');
     if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
@@ -211,13 +211,13 @@ const CLOUD = (passes, covered) => `(function () {
   {
     const p = await mk({ flags: { payments: true, sim2: false }, config: { paymentsUrl: PAY } });
     await p.goto(URL + '#trial');
-    await p.click('button[data-mode="live"]'); await settle(p);
+    await p.click('button[data-mode="live"]'); await until(p, () => TR.S.view === 'paywall');
     check(await view(p) === 'paywall' && (await events(p)).some(([n, x]) => n === 'paywall_shown' && x.gate === 'live' && x.stop === 8), 'sim2 off: choosing the hour-by-hour live trial opens the paywall');
     await p.click('#tabs button[data-go="trial"]');
-    await p.click('button[data-act="tstart"]'); await settle(p);
+    await p.click('button[data-act="tstart"]'); await until(p, () => TR.S.trial.status === 'running');
     check(await p.evaluate(() => TR.S.view === 'trial' && TR.S.trial.status === 'running' && TR.S.trial.mode === 'quick'), 'sim2 off: the hour-by-hour quick trial is free and starts as before');
     await p.evaluate(() => { TR.S.trial = TR.newTrial(); TR.save(); TR.render(); });
-    await p.click('button[data-act="gamesit"]'); await settle(p);
+    await p.click('button[data-act="gamesit"]'); await until(p, () => TR.S.view === 'paywall');
     check(await view(p) === 'paywall', 'sim2 off: the stand-alone games need a pass');
     await p.context().close();
   }
@@ -271,10 +271,10 @@ const CLOUD = (passes, covered) => `(function () {
     check(await p.locator('button[data-act="paycheckout"]').isDisabled(), 'no checkout without the tick');
     await p.click('summary:has-text("pilot or partner code")');
     await p.fill('#pay-code-in', 'nope');
-    await p.click('button[data-act="paycode"]'); await settle(p);
+    await p.click('button[data-act="paycode"]'); await until(p, () => /isn't recognised/.test(document.getElementById('pay-msg')?.innerText || ''));
     check(/isn't recognised/.test(await p.locator('#pay-msg').innerText()), 'an unknown code is refused kindly');
     await p.fill('#pay-code-in', 'pilot50');
-    await p.click('button[data-act="paycode"]'); await settle(p);
+    await p.click('button[data-act="paycode"]'); await until(p, () => /Code applied/.test(document.getElementById('pay-msg')?.innerText || ''));
     check(/Code applied/.test(await p.locator('#pay-msg').innerText()) && /50% off/.test(await text(p)), 'a pilot code (Stripe promotion code) is applied');
     await p.check('#pay-consent');
     check(!(await p.locator('button[data-act="paycheckout"]').isDisabled()), 'the tick enables checkout');
@@ -300,12 +300,12 @@ const CLOUD = (passes, covered) => `(function () {
     check(/Learner pass/.test(await p.locator('#pay-me').innerText()) && /bought on this device/.test(await p.locator('#pay-me').innerText()), 'Me shows the pass');
     // a refund, found by Restore purchases
     W.sessions.cs_test_paid0000001 = { paid: false, refunded: true, pass: 'learner', market: 'uk' };
-    await p.click('#pay-me button[data-act="payrestore"]'); await settle(p);
-    await p.waitForFunction(() => !TR.hasPass(), null, { timeout: 15000 }).catch(() => {});   /* slow runners: the Worker answer can land after settle() */
+    await p.click('#pay-me button[data-act="payrestore"]');
+    await until(p, () => !TR.hasPass(), { timeout: 15000 });   /* the Worker's answer: on a slow runner it can take a while */
     check(await p.evaluate(() => !TR.hasPass()), 'a refunded web purchase loses the pass');
     W.sessions.cs_test_paid0000001 = { paid: true, refunded: false, pass: 'learner', market: 'uk' };
-    await p.click('#pay-me button[data-act="payrestore"]'); await settle(p);
-    await p.waitForFunction(() => TR.hasPass() && /Found your Learner pass/.test((document.getElementById('pay-me') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {});
+    await p.click('#pay-me button[data-act="payrestore"]');
+    await until(p, () => TR.hasPass() && /Found your Learner pass/.test(document.getElementById('pay-me')?.innerText || ''), { timeout: 15000 });
     check(await p.evaluate(() => TR.hasPass()) && /Found your Learner pass/.test(await p.locator('#pay-me').innerText()) && (await events(p)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'web'), 'Restore purchases finds it again (purchase_restored)');
     // cancelled at Stripe
     await p.evaluate(() => { localStorage.removeItem('trialrun.pay.v1'); });
@@ -362,10 +362,10 @@ const CLOUD = (passes, covered) => `(function () {
     check(rc.some((c) => c[0] === 'configure' && c[1] === 'appl_test_public') && rc.some((c) => c[0] === 'getProducts' && c[1] === 'learner_pass,household_pass' && c[2] === 'NON_SUBSCRIPTION'), 'RevenueCat is configured with the iOS key and the two non-consumable products', rc);
     await p.screenshot({ path: DIR + 'payments-paywall-store.png', fullPage: true });
     await p.evaluate(() => { window.__rcCancel = true; });
-    await p.click('button[data-act="paybuy"][data-pass="household"]'); await settle(p);
+    await p.click('button[data-act="paybuy"][data-pass="household"]'); await until(p, () => /No payment was taken/.test(document.getElementById('view').innerText));
     check(/No payment was taken/.test(await text(p)) && await p.evaluate(() => !TR.hasPass()), 'a cancelled store purchase takes nothing and unlocks nothing');
     await p.evaluate(() => { window.__rcCancel = false; });
-    await p.click('button[data-act="paybuy"][data-pass="household"]'); await settle(p);
+    await p.click('button[data-act="paybuy"][data-pass="household"]'); await until(p, () => TR.payAccess().pass === 'household');
     check(await p.evaluate(() => TR.payAccess().pass === 'household'), 'buying the Household pass in the app unlocks everything');
     const ev = await events(p);
     check(ev.some(([n, x]) => n === 'purchase_started' && x.channel === 'app_store') && ev.some(([n, x]) => n === 'purchase_completed' && x.pass === 'household' && x.channel === 'app_store'), 'store purchase events (app_store channel)');
@@ -377,7 +377,7 @@ const CLOUD = (passes, covered) => `(function () {
     await q.waitForFunction(() => TR.IAP.state === 'ready', null, { timeout: 5000 }).catch(() => {});
     check(await q.locator('button[data-act="payoffer"]').count() === 0, 'Android: no App Store offer code button');
     await q.evaluate(() => window.__rcOwn('learner_pass'));
-    await q.click('button[data-act="payrestore"]'); await settle(q);
+    await q.click('button[data-act="payrestore"]'); await until(q, () => TR.payAccess().pass === 'learner');
     check(await q.evaluate(() => TR.payAccess().pass === 'learner') && (await events(q)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'play_store'), 'Android: Restore purchases restores the Learner pass (purchase_restored)');
     await q.context().close();
   }

@@ -323,7 +323,7 @@ const LINK_STUB = { version: 1, checked: '2026-12-10', how_checked: 'Test list.'
   await p.locator('li.meetup[data-meetup="m2"] button[data-mt="reportmeetup"]').click();
   await p.selectOption('#rp-reason', 'home_address'); await p.fill('#rp-note', 'The venue looks like a house');
   await p.click('button[data-mt="sendreport"]');
-  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg').textContent));
+  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg')?.textContent || ''));
   check(await p.evaluate(() => window.__cloudLog.includes('reportMeetup:m2:home_address:The venue looks like a house')), 'a meet-up can be reported with a reason and a note');
   await p.locator('li.meetup[data-meetup="m1"] ul.people button[data-mt="reportuser"]').first().click();
   await p.selectOption('#rp-reason', 'harassment');
@@ -340,7 +340,7 @@ const LINK_STUB = { version: 1, checked: '2026-12-10', how_checked: 'Test list.'
   check(!/Priya/.test(await p.textContent('#meetups')), 'after leaving, names are hidden again');
   await p.locator('li.meetup button[data-mt="cancel"]').click();
   await p.waitForFunction(() => window.__cloudLog.some((x) => /^cancelMeetup/.test(x)));
-  await p.waitForFunction(() => /Cancelled/.test(document.querySelector('#meetups').textContent));
+  await p.waitForFunction(() => /Cancelled/.test(document.querySelector('#meetups')?.textContent || ''));
   check(true, 'the organiser can cancel, and it shows as cancelled');
 
   // Analytics: names, places, notes and titles never leave in events

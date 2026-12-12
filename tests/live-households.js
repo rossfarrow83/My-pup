@@ -10,6 +10,7 @@
    the realistic simulation off (sim2: false; it is on by default); part 4 is the simulation's live trial; part 5 is
    the kitten's live trial (cats flag). */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -183,7 +184,7 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     if (time) await p.clock.install({ time: new Date(time) });
     return p;
   };
-  const until = async (p, fn, arg, label) => { try { await p.waitForFunction(fn, arg, { timeout: 8000 }); return true; } catch (e) { errs.push('TIMEOUT ' + label); return false; } };
+  const until = async (p, fn, arg, label) => { if (await waitUntil(p, fn, arg)) return true; errs.push('TIMEOUT ' + label); return false; };   /* tests/lib/until.js */
   const both = async (ps, ms) => { await Promise.all(ps.map((p) => p.clock.fastForward(ms))); await Promise.all(ps.map((p) => p.clock.runFor(1500))); };
   /* Decisions from the quick trial wait for whoever looks next (features/trial/live.js): answer them to carry on. */
   const decide = async (p) => { for (let i = 0; i < 6 && await p.locator('button[data-ev="0"]').count(); i++) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); } };

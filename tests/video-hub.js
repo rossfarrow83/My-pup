@@ -17,6 +17,7 @@
    All people are made up (example.test addresses). Nothing leaves the test server and the stand-ins.
    Run with: NODE_PATH=$(npm root -g) node tests/video-hub.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www'), REPO = path.join(__dirname, '..');
@@ -214,7 +215,7 @@ const VTT_BAD = 'WEBVTT\n\n' + [cue('00:05.000', '00:06.000', 'This caption line
     return p;
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
-  const until = (p, fn, arg, timeout = 8000) => p.waitForFunction(fn, arg, { timeout });
+  const until = (p, fn, arg, timeout) => waitUntil(p, fn, arg, { must: true, timeout });   /* tests/lib/until.js */
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   const flashed = (p, rx) => until(p, (s) => new RegExp(s).test((document.querySelector('#amsg') || {}).innerText || ''), rx.source);
   async function act(p, sel, { reason = 'Lesson clip work', confirm } = {}) {

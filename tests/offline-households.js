@@ -14,6 +14,7 @@
    4. A trial that ends while a phone is offline: the queued action is not lost silently ("could not be shared").
    5. The notes: "Got it" by keyboard, focus moves on, 320 px wide, reduced motion. */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -200,7 +201,7 @@ const config = (flags) => `window.TR_CONFIG = { supabaseUrl: "https://demo.supab
     if (time) await p.clock.install({ time: new Date(time) });
     return p;
   };
-  const until = async (p, fn, arg, label) => { try { await p.waitForFunction(fn, arg, { timeout: 8000 }); return true; } catch (e) { errs.push('TIMEOUT ' + label); return false; } };
+  const until = async (p, fn, arg, label) => { if (await waitUntil(p, fn, arg)) return true; errs.push('TIMEOUT ' + label); return false; };   /* tests/lib/until.js */
   const both = async (ps, ms) => { await Promise.all(ps.map((p) => p.clock.fastForward(ms))); await Promise.all(ps.map((p) => p.clock.runFor(1500))); };
   const decide = async (p) => { for (let i = 0; i < 6 && await p.locator('button[data-ev="0"]').count(); i++) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); } };
   const mom = (p, k) => p.evaluate((k) => { const x = S.trial.live.moments.find((y) => y.k === k); return x && { id: x.id, st: x.st, who: x.who }; }, k);

@@ -285,7 +285,7 @@ const ADMIN_STUB = `(function () {
   check(/Going/.test(await p.textContent('#mu-mine li[data-mine="m3"]')) && /Finished/.test(await p.textContent('#mu-mine li[data-mine="p1"]')), 'states: going, finished');
   // Check-in: yes
   await p.click('#mu-mine li[data-mine="p2"] button[data-mt="checkinok"]');
-  await p.waitForFunction(() => /Thanks for letting us know/.test(document.querySelector('#mu-mine li[data-mine="p2"]').textContent));
+  await p.waitForFunction(() => /Thanks for letting us know/.test(document.querySelector('#mu-mine li[data-mine="p2"]')?.textContent || ''));
   check(await logged(p, /^meetupCheckin:p2:ok::$/), '"Did everything go OK?" yes is sent with nothing else');
   // Check-in: no, a quick safety report
   await p.click('#mu-mine li[data-mine="p1"] button[data-mt="checkinno"]');
@@ -294,7 +294,7 @@ const ADMIN_STUB = `(function () {
   check(/call 999/.test(await p.textContent('#mu-ck')), 'no: the form says to call 999 if anyone is in danger now');
   await p.selectOption('#mu-ck-reason', 'unsafe'); await p.fill('#mu-ck-note', 'Someone followed us to the bus stop');
   await p.click('button[data-mt="checkinsend"]');
-  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg').textContent));
+  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg')?.textContent || ''));
   check(await logged(p, /^meetupCheckin:p1:not_ok:unsafe:Someone followed us to the bus stop$/), 'no: the reason and note are sent as a report', await cloudLog(p));
   check(!(await p.locator('#mu-mine li[data-mine="p1"] [data-mt^="checkin"]').count()), 'answered: the question goes away');
   // Calendar file with a reminder the day before
@@ -315,7 +315,7 @@ const ADMIN_STUB = `(function () {
 
   // The waiting list
   await item(p, 'm1').locator('button[data-mt="waitlist"]').click();
-  await p.waitForFunction(() => /number 2 on the waiting list/.test(document.querySelector('li.meetup[data-meetup="m1"]').textContent));
+  await p.waitForFunction(() => /number 2 on the waiting list/.test(document.querySelector('li.meetup[data-meetup="m1"]')?.textContent || ''));
   check(await logged(p, /^joinMeetupWaitlist:m1$/) && /You're on the waiting list/.test(await msg(p)), 'full: joining the waiting list, with your place in it');
   check(!/Nell|Cal|Dot/.test(await item(p, 'm1').textContent()), 'on the waiting list: still no names');
   await p.waitForSelector('#mu-mine li[data-mine="m1"]');
@@ -328,7 +328,7 @@ const ADMIN_STUB = `(function () {
   await item(p, 'm2').locator('button[data-mt="reportmeetup"]').click();
   await p.selectOption('#rp-reason', 'home_address'); await p.fill('#rp-note', 'The gate is outside a house');
   await p.click('button[data-mt="sendreport"]');
-  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg').textContent));
+  await p.waitForFunction(() => /moderator will look/.test(document.querySelector('#comm-msg')?.textContent || ''));
   check(await logged(p, /^reportMeetup:m2:home_address:The gate is outside a house$/), 'a meet-up can be reported');
   await item(p, 'm2').locator('button[data-mt="block"]').click();
   await p.waitForFunction(() => !document.querySelector('li.meetup[data-meetup="m2"]'));
@@ -372,7 +372,7 @@ const ADMIN_STUB = `(function () {
   await axe(p, 'meet-ups create form (second version)');
   // A valid first meet-up: held for a moderator
   await tryCreate({ title: 'Kit swap and questions', venue: 'Testville Library', vtype: 'library', town: 'Testville', when: local(6, 11) });
-  await p.waitForFunction(() => /moderator checks first meet-ups/.test(document.querySelector('#comm-msg').textContent));
+  await p.waitForFunction(() => /moderator checks first meet-ups/.test(document.querySelector('#comm-msg')?.textContent || ''));
   const made = JSON.parse((await cloudLog(p)).find((x) => /^createMeetup/.test(x)).slice(13));
   check(made.venue_type === 'library' && made.town === 'Testville' && made.venue === 'Testville Library' && made.area === 'ZZ1' && made.duration_minutes === 60, 'sent with the kind of place and the town', made);
   await p.waitForSelector('li.meetup[data-meetup="new1"] .mu-pending');
@@ -404,7 +404,7 @@ const ADMIN_STUB = `(function () {
   await p.waitForSelector('#mu-verify');
   check(/you've done 1 in a row/.test(await p.textContent('#mu-verify')) && /Not yet/.test(await p.textContent('#mu-verify')), 'one stop done: "Not yet"');
   await p.check('#mu-v-conduct'); await p.click('button[data-mt="verify"]');
-  await p.waitForFunction(() => /Finish the first stops/.test(document.querySelector('#comm-msg').textContent));
+  await p.waitForFunction(() => /Finish the first stops/.test(document.querySelector('#comm-msg')?.textContent || ''));
   check(await p.locator('#mu-title').count() === 0, 'refused by the server: still no form');
   await p.context().close();
 

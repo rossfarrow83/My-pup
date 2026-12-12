@@ -72,7 +72,7 @@ const STUB = `(function () {
   await p.click('button[data-act="asend"]');
   await p.waitForSelector('#acct-code');
   await p.fill('#acct-code', '000000'); await p.click('button[data-act="acode"]');
-  await p.waitForFunction(() => /not right/.test(document.querySelector('#acct-msg').textContent));
+  await p.waitForFunction(() => /not right/.test(document.querySelector('#acct-msg')?.textContent || ''));
   check(true, 'wrong code gets a plain message');
   await p.fill('#acct-code', '123456'); await p.click('button[data-act="acode"]');
   await p.waitForSelector('button[data-act="ahouse"]');

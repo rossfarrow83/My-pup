@@ -1,0 +1,109 @@
+# Testing: running the suites and keeping them steady
+
+The browser suites (`tests/*.js`, Playwright) and the unit tests (`tests/*.test.js`, `tests/*.test.mjs`, `node --test`)
+run in CI from `.github/workflows/tests.yml`. This page is about running them locally and about keeping the browser
+suites steady on slow or busy machines (GitHub's hosted runners are slower than a laptop).
+
+## Running a suite
+
+```sh
+NODE_PATH=$(npm root -g) node tests/smoke.js      # one browser suite
+node --test tests/*.test.js tests/*.test.mjs     # the unit tests
+```
+
+Run browser suites one at a time: each starts its own server and browser, and several at once can run out of memory.
+Some suites listen on a fixed port (smoke on 5179, sim-ui on 5211 or `SIM_UI_PORT`); if another run holds it the suite
+stops with `EADDRINUSE`: wait and run it again.
+
+## Hunting flaky steps: `scripts/flaky-hunt.mjs`
+
+Runs suites several times each, one at a time, optionally with the machine busy, and prints a table.
+
+```sh
+node scripts/flaky-hunt.mjs -n 5 --load 2 smoke payments sim-ui   # 5 runs each, 2 busy CPU loops beside them
+node scripts/flaky-hunt.mjs -n 3 --load 2 app                     # every browser suite of the CI app job, in order
+node scripts/flaky-hunt.mjs -n 10 --stop --throttle 4 partners2    # pages slowed 4 times; stop at the first failure
+```
+
+| Option | What it does |
+|---|---|
+| `-n <runs>` | runs per suite (default 3) |
+| `--load <k>` | `k` busy loops for the whole hunt: `stress-ng --cpu k` when installed, otherwise `k` node processes spinning |
+| `--throttle <r>` | slows every page `r` times with Chrome's CPU throttling (`TR_CPU_THROTTLE=r`, applied by `tests/lib/ready.js` to every page a suite sets up with it) |
+| `--timeout <min>` | a run taking longer is killed and counted as failed (default 30) |
+| `--logs <dir>` | where each run's output is kept (`<suite>.<run>.log`; default a new temporary folder, printed at the start) |
+| `--json <file>` | the results as JSON too |
+| `--stop` | stop a suite at its first failure |
+
+A suite is a name (`smoke`), a path (`tests/smoke.js`) or `app`. A run that fails with `EADDRINUSE` is not counted: the
+hunt waits 30 s and tries again (up to 10 times). For each failed run the table shows the first line that names the
+failure (a `FAIL` line, a non-empty `errors [...]`, a timeout or an error), so the same flake shows as the same text.
+The exit code is 1 if any counted run failed.
+
+## Writing steps that do not flake
+
+A step that passes on a fast machine and fails now and then on a slow one is almost always waiting for a fixed time
+instead of for what it checks. The rules:
+
+1. **Wait for the outcome, not for a time.** Not `click(); waitForTimeout(150); check(...)`, but wait until the thing
+   the check looks at is true, then check it as before. `tests/lib/until.js`:
+
+   ```js
+   const { until } = require('./lib/until');
+   await p.click('button[data-act="paycode"]');
+   await until(p, () => /Code applied/.test(document.getElementById('pay-msg')?.innerText || ''));
+   check(/Code applied/.test(await p.locator('#pay-msg').innerText()), 'a pilot code is applied');
+   ```
+
+   `until(page, fn, arg?, { timeout })` runs `fn` in the page until it returns something truthy (10 s by default, longer
+   with `TR_CPU_THROTTLE`) and returns that value. It does not throw when time runs out: it returns the last value, and
+   the suite's own check then fails with its own message. `until.node(fn)` does the same for a Node function (for
+   example to wait for a stand-in to record a call). Use it rather than a hand-written retry loop.
+   A `waitForTimeout` that is only there to show that something does **not** happen (a module not fetched with its
+   flag off) is fine.
+2. **Predicates must not throw.** `waitForFunction(() => /x/.test(document.querySelector('#a').innerText))` fails at once
+   if `#a` is redrawn away for a moment (a list showing "Loading…" while it reloads). Write
+   `document.querySelector('#a')?.innerText || ''`.
+3. **Click with locators** (`p.click(selector)`, `locator.click()`): Playwright waits for the element to be visible,
+   stable, enabled and not covered. Use `p.mouse` only for gestures (drags, flicks, long presses).
+4. **Gestures timed by the page.** The simulation reads gesture speed and taps from page time (`performance.now()`): a
+   flick is fast over its last 90 ms, a double tap is two taps within 350 ms. Each mouse event of a test is a round trip
+   to the browser, and on a busy machine those can take longer than that. Hold page time still for the gesture
+   (Playwright's clock: `pauseNow(p)` from `tests/lib/until.js`, then `p.clock.resume()`), so it is as quick as a hand.
+   Do not hold it still for a long press or a slow stroke, which need time to pass: wait for their outcome instead.
+5. **Pausing the clock.** `clock.pauseAt(t)` refuses a time already passed ("Cannot fast-forward to the past"). Use
+   `pauseNow(p)`, which reads the page's time and tries again further ahead if the call arrived late.
+6. **Redraws.** When a screen redraws once at once and again when an answer arrives, wait for the answer (or hold it
+   with the stand-in and release it when the test is ready, as `tests/partners2.js` does with `HOLD`) before acting on
+   what is drawn. If the second redraw loses what a person was doing (focus, a half-typed field), that is a bug in the
+   app, not in the test: fix the app and add a check.
+
+## Flakes found and fixed (December 2026)
+
+Found with `node scripts/flaky-hunt.mjs -n 3 --load 2` on a 4-core machine already running other suites (load average
+7 to 9), the same way CI's slower runners show them.
+
+| Suite, step | Cause | Fix |
+|---|---|---|
+| `smoke`, the hour-by-hour trial played to the end (`page.click` timeout on a care button, "element was detached") | The test read the trial's state, then clicked a care button; meanwhile the clock ran on and an event card replaced the room, so the button it waited for was gone until the card was answered, which the blocked loop never did. The room's buttons are not redrawn on each tick (checked: the same elements, in the same place, across 30 ticks, also with the CPU slowed 6 times); only an event card takes them away. | A care click gives up after 4 s and the loop reads the state again (answering the card). |
+| `sim-ui`, "Cannot fast-forward to the past" | `clock.pauseAt(now + 10 ms)` arrived after page time had passed that point. | `pauseNow()` (also used by `a11y`). |
+| `sim-ui`, flicking the ball, double tap | Gesture speed and the double tap are timed with page time; each mouse event of the test was a slow round trip under load. | Page time held still for the gesture; the outcome waited for. |
+| `sim-ui`, long press, tap, menu, carry | Fixed pauses before the check. | `until()` on the outcome. |
+| `sim-ui`, frame rate with the CPU slowed 4 times | Frame times are wall-clock: other processes made the page look slow (95th percentile of script time 8 ms against a budget under 8). | Best of up to three 6-second windows, same budget. |
+| `sim-ui`, the action bar (app) | The whole bar was replaced whenever what it offers might change (often while the day runs), so a tap landing then could be lost. | The bar keeps unchanged buttons (`patchBar` in `simui/play.js`); checked when Undo appears. |
+| `partners2`, keyboard focus on the Cohort tab (app) | Opening a tab draws it at once and again with its data; each redraw dropped focus to the page body. The test had a settle-and-retry loop. | The portal keeps focus on the same control across redraws (`www/partners/portal.js`); the test holds the cohort answer back (`HOLD`) and checks focus stays. |
+| `referrals`, "a referral revoked, and in the log" | The message shows before the tab reloads its lists; the log was read in between. | Wait for the log line. |
+| `kickops`, the funded total, the checklist tick and a flagged bounce | The same: message first, then the reload. | Wait for the figures, the tick and the outstanding line. |
+| `payments`, codes, restore, store purchases and gates | `settle()` (150 ms) then the check. | `until()` on each outcome. |
+| `directory`, the internal note (`.notes` null) | The queue shows "Loading…" while it reloads, so the predicate threw. | Null-safe predicates (`?.innerText || ''`) in every suite's `waitForFunction`, and every suite's own 8-second helper now uses `until()` (a predicate that throws is "not yet"). |
+
+Pass rates, 3 runs each under that load:
+
+| Suite | Before (main, 12 Dec 2026) | After |
+|---|---|---|
+| smoke | 2 of 3 (the care click above) | 3 of 3, and 3 of 3 again in the full sweep |
+| sim-ui | 2 of 3 (frame rate) | 3 of 3, and 3 of 3 |
+| referrals | 2 of 3 (the revoke log) | 3 of 3, and 3 of 3 |
+| kickops | 3 of 3 (failed 2 of 3 in the sweep that followed) | 3 of 3 |
+| partners2, payments, directory | 3 of 3 (their flakes were rarer: once each in CI) | 3 of 3, and 3 of 3 |
+| every other browser suite of the app job | | 3 of 3 (all-flags once: 19 minutes a run; me-groups, demo and the suites now using `until()` again after rebasing onto f3536ce) |

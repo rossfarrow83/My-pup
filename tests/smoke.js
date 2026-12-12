@@ -222,17 +222,21 @@ const playSimQuickTrial = require('./lib/sim');
     console.log('bad link handled', await p3.evaluate(() => S.view)); await p3.close(); }
   await p.click('button[data-act="pause"]');
   console.log('play', JSON.stringify({ petted, stepped, tr, trains: await p.evaluate(() => S.trial.st.trains) }));
+  /* Play on with the clock running. The hour can move on between reading the state and a click (on a slow machine an
+     event card can replace the room first, and the care buttons are gone until it is answered): a care click then
+     gives up after a few seconds and the next turn reads the state again, as a person would look again. */
+  const care = (sel) => p.locator(sel).click({ timeout: 4000 }).then(() => true, () => false);
   let handed = false;
   for (let i = 0; i < 400; i++) {
     const st = await p.evaluate(() => ({ s: S.trial.status, pend: S.trial.pending, res: !!S.trial.result, m: S.trial.m, d: S.trial.day, h: S.trial.hour }));
     if (st.s === 'done') break;
     if (st.pend) { if (st.res) await p.click('button[data-act="evdone"]'); else await p.click('button[data-ev="0"]'); continue; }
     if (i === 6) { await shot('trial'); await overflow('trial'); }
-    if (st.d === 2 && st.h > 12 && !handed) { handed = true; await p.click('button[data-duty="1"]'); }
-    if (st.m.toilet < 45) await p.click('button[data-do="toilet"]');
-    if (st.m.food < 45) await p.click('button[data-do="feed"]');
-    if (st.m.play < 45) await p.click('button[data-do="play"]');
-    if (st.m.rest < 25) await p.click('button[data-do="nap"]');
+    if (st.d === 2 && st.h > 12 && !handed) handed = await care('button[data-duty="1"]');
+    if (st.m.toilet < 45 && !(await care('button[data-do="toilet"]'))) continue;
+    if (st.m.food < 45 && !(await care('button[data-do="feed"]'))) continue;
+    if (st.m.play < 45 && !(await care('button[data-do="play"]'))) continue;
+    if (st.m.rest < 25 && !(await care('button[data-do="nap"]'))) continue;
     await p.waitForTimeout(350);
   }
   console.log('trial', await p.evaluate(() => JSON.stringify({ by: S.trial.by, status: S.trial.status, total: trialTotals(), xp: S.xp })));

@@ -374,7 +374,7 @@ function refreshNow(force) {
   set("sim-status", statusInner(v));
   set("sim-meters", metersInner(v));
   set("sim-noise", esc(noiseCaption(v)));
-  if (force || !P.v0 || P.v0.decision !== !!v.decision || barKey(v) !== P.barKey) { P.barKey = barKey(v); const bar = document.getElementById("sim-bar"); if (bar) bar.innerHTML = barInner(v); }
+  if (force || !P.v0 || P.v0.decision !== !!v.decision || barKey(v) !== P.barKey) { P.barKey = barKey(v); const bar = document.getElementById("sim-bar"); if (bar) patchBar(bar, barInner(v)); }
   P.v0 = { decision: !!v.decision };
   set("sim-help", coachHtml(v) + hintHtml());
   const pup = document.getElementById("sim-pup");
@@ -397,6 +397,26 @@ function refreshNow(force) {
   if (v.decision && !P.cardShown) { P.cardShown = Date.now(); haptic("decision"); announce(v.decision.title, true); }
   if (!v.decision) P.cardShown = 0;
   soundCue("sim", v); /* room and puppy sounds (soundEngine flag) */
+}
+/* The action bar is drawn again whenever what it offers might change, which happens often while the day runs (the puppy
+   falls asleep, wakes, starts something new). Replacing every button each time could swallow a tap that landed just
+   as the bar was drawn again (pressed on the old button, released on the new one). So buttons that come out the same
+   are kept, the very same elements, and only what changed is replaced; rows of buttons are matched the same way. */
+function patchBar(bar, html) {
+  const tpl = document.createElement("template"); tpl.innerHTML = html;
+  morph(bar, tpl.content);
+}
+const sameAttrs = (a, b) => a.attributes.length === b.attributes.length && [...a.attributes].every((x) => b.getAttribute(x.name) === x.value);
+function morph(cur, next) {
+  const pool = [...cur.childNodes], used = new Set(), out = [];
+  for (const n of [...next.childNodes]) {
+    let k = pool.find((o) => !used.has(o) && o.isEqualNode(n));
+    if (!k && n.nodeType === 1 && n.tagName === "DIV") { k = pool.find((o) => !used.has(o) && o.nodeType === 1 && o.tagName === "DIV" && sameAttrs(o, n)); if (k) morph(k, n); }
+    if (k) used.add(k);
+    out.push(k || n);
+  }
+  out.forEach((node, i) => { if (cur.childNodes[i] !== node) cur.insertBefore(node, cur.childNodes[i] || null); });
+  while (cur.childNodes.length > out.length) cur.removeChild(cur.lastChild);
 }
 const barKey = (v) => [shortScreen(), v.actions.join(), v.player.away, v.clock.isNight, v.puppy.awakeAtNight, v.puppy.asleep, v.activity && v.activity.kind, !!v.world.visitor, !!undoInfo(), canRewind(), P.ff, P.menu, !!P.moment, !!P.training, !!P.walk, S.sim.paused].join("|");
 

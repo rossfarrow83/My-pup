@@ -7,6 +7,7 @@
    the 0023 functions (the same rules: owner and household members read, members add, only the owner shares or
    deletes). axe runs on every companion screen. Fixed time: Monday 14 December 2026, 10:00, London. */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const { AxeBuilder } = require('@axe-core/playwright');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -140,7 +141,7 @@ const NATIVE = () => {
   };
   const go = (p, v) => p.evaluate((v) => { TR.go(v); }, v);
   const text = (p, sel = '#view') => p.locator(sel).innerText();
-  const until = async (p, fn, arg, label) => { try { await p.waitForFunction(fn, arg, { timeout: 8000 }); return true; } catch (e) { errs.push('TIMEOUT ' + label); return false; } };
+  const until = async (p, fn, arg, label) => { if (await waitUntil(p, fn, arg)) return true; errs.push('TIMEOUT ' + label); return false; };   /* tests/lib/until.js */
   const axed = new Set();
   const axe = async (p, label) => {
     const r = await new AxeBuilder({ page: p }).withTags(TAGS).setLegacyMode(true).analyze();

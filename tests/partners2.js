@@ -18,6 +18,7 @@ const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const ME = require('./lib/me');
+const { until } = require('./lib/until');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'partners2');
@@ -237,7 +238,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 600) : '')); else console.log('ok', m); };
-  const outside = [];
+  const outside = [], HOLD = {};
   const mk = async ({ uid = 'nobody', config = ON(ACCOUNTS(CONFIG)), save = null, width = 1280, height = 900, init = null } = {}) => {
     const ctx = await b.newContext({ viewport: { width, height }, timezoneId: 'Europe/London', locale: 'en-GB', acceptDownloads: true, serviceWorkers: 'block' });
     await ctx.addInitScript((id) => { window.__uid = id; }, uid);
@@ -248,7 +249,13 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
     await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => {
       const req = r.request(), u = req.url();
-      if (u.startsWith(SUPA + '/rest/v1/rpc/')) { const out = rpc(u.split('/rpc/')[1], req.headers()['authorization'], JSON.parse(req.postData() || '{}')); return r.fulfill({ status: out.status, contentType: 'application/json', body: JSON.stringify(out.body) }); }
+      if (u.startsWith(SUPA + '/rest/v1/rpc/')) {
+        const name = u.split('/rpc/')[1];
+        const answer = () => { const out = rpc(name, req.headers()['authorization'], JSON.parse(req.postData() || '{}')); return r.fulfill({ status: out.status, contentType: 'application/json', body: JSON.stringify(out.body) }); };
+        /* HOLD[name] keeps that call waiting until HOLD[name].go(), so a test can act while an answer is on its way */
+        const h = HOLD[name]; if (h) { h.asked = true; return h.p.then(answer); }
+        return answer();
+      }
       if (u.startsWith(SUPA)) return r.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
       outside.push(u); r.fulfill({ contentType: 'text/plain', body: '' });
     });
@@ -387,7 +394,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(DB.emailCall && DB.emailCall.p_consent === true && DB.emailCall.p_locale === 'cy' && DB.emailCall.p_rows.length === 2 && DB.emailCall.p_rows[0].reference === 'Adopter 114', 'emails: the list, the consent and the language go to the server', DB.emailCall);
   check(/2 invitations made/.test(await text(p, '#p2-email-out')), 'emails: the result says how many were made and skipped');
   await p.click('#p2-batches [data-act="p2cancel"] >> nth=0');
-  await p.waitForFunction(() => /Cancelled/.test(document.querySelector('#p2-batches').innerText));
+  await p.waitForFunction(() => /Cancelled/.test(document.querySelector('#p2-batches')?.innerText || ''));
   check(DB.p2['org-hp'].batches[0].cancelled, 'batches: a batch can be cancelled');
   await axe(p, 'portal Bulk invites');
 
@@ -411,11 +418,11 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   /* Certificates */
   await tab(p, 'certs');
   await p.click('[data-act="p2brand"]');
-  await p.waitForFunction(() => /On:/.test(document.querySelector('#tab-certs').innerText));
+  await p.waitForFunction(() => /On:/.test(document.querySelector('#tab-certs')?.innerText || ''));
   check(DB.p2['org-hp'].brand === true, 'branding: the owner turns it on');
   await p.setInputFiles('#p2-logo-file', { name: 'logo.png', mimeType: 'image/png', buffer: png(600, 300) });
   await p.click('form[data-form="p2logo"] button[type="submit"]');
-  await p.waitForFunction(() => /Waiting for Trial Run to approve/.test(document.querySelector('#p2-logo-state').innerText));
+  await p.waitForFunction(() => /Waiting for Trial Run to approve/.test(document.querySelector('#p2-logo-state')?.innerText || ''));
   const up = calls('partners2_upload_logo').pop().args, upBuf = Buffer.from(up.p_png_base64, 'base64');
   check(upBuf.slice(0, 8).toString('hex') === '89504e470d0a1a0a' && upBuf.readUInt32BE(16) === 512 && upBuf.readUInt32BE(20) === 256 && upBuf.length <= 102400, 'logo: redrawn here as a PNG of at most 512 px and 100 KB', [upBuf.readUInt32BE(16), upBuf.readUInt32BE(20), upBuf.length]);
   check(!(await p.evaluate(() => /Issued with/.test(document.querySelector('#p2-brand-prev').innerHTML) && !!document.querySelector('#p2-brand-prev img'))), 'logo: not used before an admin approves it');
@@ -433,7 +440,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(/https/.test(await text(p, '#pmsg')) && !calls('partners2_set_webhook').length, 'webhook: plain http is refused');
   await p.fill('#p2-url', 'https://localhost/trialrun');
   await p.click('form[data-form="p2hook"] button[type="submit"]');
-  await p.waitForFunction(() => /public domain/.test(document.querySelector('#pmsg').innerText));
+  await p.waitForFunction(() => /public domain/.test(document.querySelector('#pmsg')?.innerText || ''));
   check(true, 'webhook: the server refuses a local address, and the message says why');
   await p.uncheck('input[name="p2-ev"][value="member.test_passed"]');
   await p.fill('#p2-url', 'https://hooks.example.org/trialrun');
@@ -468,14 +475,22 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   await p.focus('[data-tab="cohort"]');
   await p.keyboard.press('Enter');
   await p.waitForSelector('#p2-weeks');
-  /* On slow machines the tab can redraw after focus moves (taking focus with it): settle, then focus and look again. */
-  let ring = false;
-  for (let i = 0; i < 4 && !ring; i++) {
-    await p.waitForLoadState('networkidle').catch(() => {});
-    await p.focus('[data-act="p2csv"]');
-    await p.waitForTimeout(150);
-    ring = await p.evaluate(() => { const a = document.activeElement; if (!a || !a.matches('[data-act="p2csv"]')) return false; const s = getComputedStyle(a); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
-  }
+  /* The tab draws at once (from what it had) and again when its data arrives. That second redraw used to take focus
+     with it, to the page body (and a test that focused a button in between failed now and then on a slow machine). Hold
+     the cohort's answer back, focus the Download button, then let the answer in: focus stays on the button. */
+  const focusOn = () => p.evaluate(() => { const a = document.activeElement; return a && a !== document.body ? (a.dataset.act || a.dataset.tab || a.id || a.tagName) : 'body'; });
+  check(await focusOn() === 'cohort', 'keyboard: Enter on a tab redraws the page and focus stays on that tab', await focusOn());
+  await p.waitForLoadState('networkidle').catch(() => {});
+  const hold = HOLD.partners2_cohort = { asked: false }; hold.p = new Promise((r) => { hold.go = r; });
+  await p.focus('[data-tab="cohort"]'); await p.keyboard.press('Enter');   /* the open tab again: drawn at once, then asked for afresh */
+  await p.waitForSelector('#p2-weeks');
+  await until.node(() => hold.asked);
+  await p.focus('[data-act="p2csv"]');
+  await p.evaluate(() => { document.querySelector('[data-act="p2csv"]').__drawn = 'before'; });
+  delete HOLD.partners2_cohort; hold.go();
+  await until(p, () => { const b = document.querySelector('[data-act="p2csv"]'); return !!b && b.__drawn !== 'before'; });
+  check(await focusOn() === 'p2csv', 'keyboard: focus stays on the Download button when the tab redraws with its data', await focusOn());
+  const ring = await p.evaluate(() => { const a = document.activeElement; if (!a || !a.matches('[data-act="p2csv"]')) return false; const s = getComputedStyle(a); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
   check(ring, 'keyboard: the Cohort tab opens with Enter, and focus is visible');
   await p.context().close();
 

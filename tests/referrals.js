@@ -14,6 +14,7 @@
    All people are made up (example.test addresses). Nothing leaves the test server and the stand-ins.
    Run with: NODE_PATH=$(npm root -g) node tests/referrals.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -191,7 +192,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const text = (p, sel) => p.locator(sel).first().innerText();
-  const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 8000 });
+  const until = (p, fn, arg) => waitUntil(p, fn, arg, { must: true });   /* tests/lib/until.js: a predicate that throws is "not yet" */
   const view = (p) => p.evaluate(() => TR.S.view);
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   const calls = (name) => DB.calls.filter((c) => c.name === name);
@@ -405,6 +406,8 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   check(await p.locator('#dlg-ok').isDisabled(), 'revoking a referral needs REVOKE typed');
   await p.fill('#dlg-confirm', 'REVOKE'); await p.click('#dlg-ok');
   await until(p, () => /Referral revoked/.test((document.querySelector('#amsg') || {}).innerText || ''));
+  /* the message comes first, then the tab reloads its lists: wait for the log too (it failed now and then under load) */
+  await waitUntil(p, () => /referral revoked/.test(document.getElementById('rr-audit')?.innerText || ''));
   check(DB.refs[0].status === 'revoked' && /referral revoked/.test(await text(p, '#rr-audit')), 'a referral revoked, and in the log');
   await p.context().close();
 

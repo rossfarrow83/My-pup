@@ -15,6 +15,7 @@
    All people and amounts are made up (example.test addresses).
    Run with: NODE_PATH=$(npm root -g) node tests/kickops.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), REPO = path.join(__dirname, '..');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'kickops');
@@ -271,7 +272,7 @@ const REPORT2 = csv([HEAD,
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const text = (p, sel) => p.locator(sel).first().innerText();
-  const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 8000 });
+  const until = (p, fn, arg) => waitUntil(p, fn, arg, { must: true });   /* tests/lib/until.js: a predicate that throws is "not yet" */
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   async function dialog(p, sel, { reason = 'Kickstarter fulfilment', confirm, fields = {} } = {}) {
     await p.click(sel);
@@ -401,13 +402,17 @@ const REPORT2 = csv([HEAD,
   // The funded total, typed in and then from the import
   await act(p, '[data-act="ko-funded"]', { fields: { gbp: '12345', backers: '' }, reason: 'Kickstarter dashboard, last day' });
   await flashed(p, /Funded total saved/);
+  /* the message comes first, then the tab reloads: wait for the figures (failed now and then under load) */
+  await waitUntil(p, () => /£12,345/.test((document.getElementById('ko-funded')?.innerText || '')) && document.getElementById('ko-progress')?.getAttribute('value') === '12345');
   check(/£12,345/.test(await text(p, '#ko-funded')) && /41\.2% of the goal · typed in/.test(await text(p, '#ko-funded')) && await p.getAttribute('#ko-progress', 'value') === '12345' && DB.campaign.funded_source === 'manual', 'funded total typed in: shown against the goal with a progress bar', await text(p, '#ko-funded'));
   await act(p, '[data-act="ko-funded-import"]', { reason: 'Use the backer report' });
   await flashed(p, /from the import/);
+  await waitUntil(p, () => /from the import/.test((document.getElementById('ko-funded')?.innerText || '')) && /backers on Kickstarter/.test((document.getElementById('ko-backers')?.innerText || '')));
   check(DB.campaign.funded_gbp === 1329.5 && DB.campaign.funded_backers === 6 && /from the import/.test(await text(p, '#ko-funded')) && /backers on Kickstarter/.test(await text(p, '#ko-backers')), 'funded total from the import (pounds only)');
   // The checklist
   await p.check('[data-check="tiers-final"]');
   await flashed(p, /Ticked/);
+  await waitUntil(p, () => { const c = document.querySelector('[data-check="tiers-final"]'); return !!c && c.checked && /admin@example\.test/.test(c.parentElement.innerText); });
   check(DB.campaign.checklist['tiers-final'] && await p.isChecked('[data-check="tiers-final"]') && /admin@example\.test/.test(await p.locator('[data-check="tiers-final"]').locator('xpath=..').innerText()), 'checklist: ticked, with who and when');
   // A late pledge
   await p.fill('#ko-a-ref', 'late-1'); await p.fill('#ko-a-email', 'not-an-email');
@@ -491,6 +496,7 @@ const REPORT2 = csv([HEAD,
   const row7 = byRef('7');
   await act(p, `[data-act="ko-flag"][data-id="${row7.id}"]`, { reason: 'Bounced in the provider dashboard', fields: { flag: 'bounced' } });
   await flashed(p, /Flagged/);
+  await waitUntil(p, () => /1 backer\(s\) whose email bounced or failed/.test((document.getElementById('ko-outstanding')?.innerText || '')));
   check(row7.flag === 'bounced' && /1 backer\(s\) whose email bounced or failed/.test(await text(p, '#ko-outstanding')), 'a bounce flagged by hand shows as outstanding');
   await act(p, `[data-act="ko-unflag"][data-id="${row7.id}"]`, { reason: 'Reached on Kickstarter' });
   await flashed(p, /Flag cleared/);

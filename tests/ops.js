@@ -12,6 +12,7 @@
    and content status per area and language (the same counts as scripts/content-review.mjs coverage).
    Run with: NODE_PATH=$(npm root -g) node tests/ops.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -252,7 +253,7 @@ const signedIn = (uid) => { DB.sessions[uid] = { id: uid, email: user(uid).email
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const text = (p, sel) => p.locator(sel).first().innerText();
-  const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 8000 });
+  const until = (p, fn, arg) => waitUntil(p, fn, arg, { must: true });   /* tests/lib/until.js: a predicate that throws is "not yet" */
   const audits = (action) => DB.audit.filter((a) => a.action === action);
   async function act(p, sel, { reason, confirm, fields = {} } = {}) {
     await p.click(sel);

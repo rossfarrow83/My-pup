@@ -12,6 +12,7 @@
    vote, percentages after voting), a sponsored licence given by an admin, the paywall link, and 320 px.
    Run with: NODE_PATH=$(npm root -g) node tests/backers.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), REPO = path.join(__dirname, '..');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'backers');
@@ -186,7 +187,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const text = (p, sel) => p.locator(sel).first().innerText();
-  const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 8000 });
+  const until = (p, fn, arg) => waitUntil(p, fn, arg, { must: true });   /* tests/lib/until.js: a predicate that throws is "not yet" */
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   async function act(p, sel, { reason = 'Kickstarter rewards', confirm, fields = {} } = {}) {
     await p.click(sel);
@@ -278,12 +279,12 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   check(guessed.ref === 'Backer Number' && guessed.email === 'Email' && guessed.reward === 'Reward Title' && guessed.pledge === 'Pledge Amount' && guessed.status === 'Pledged Status'
     && guessed.name === 'What name should we show in the credits?' && guessed.rescue === 'Which UK rescue should we sponsor?' && guessed.household === 'Household member emails', 'admin: the columns are guessed (not the Kickstarter account name for the credits)', guessed);
   await p.selectOption('#bk-col-ref', { label: 'Backer UID' });
-  await p.waitForFunction(() => /9001/.test(document.querySelector('#bk-map').innerText));
+  await p.waitForFunction(() => /9001/.test(document.querySelector('#bk-map')?.innerText || ''));
   await p.selectOption('#bk-col-ref', { label: 'Backer Number' });
   const titles = await p.$$eval('#bk-tiers select', (ss) => Object.fromEntries(ss.map((s) => [s.dataset.title, s.value])));
   check(titles['£45 – Founding household'] === 'founding-household' && titles['Learner pass'] === 'learner' && titles['Sponsor a rescue'] === 'sponsor-rescue' && titles['Mystery tier'] === 'household' && titles['Merch only'] === 'early-household', 'admin: reward titles matched to tiers, unknown ones by pledge amount', titles);
   await p.selectOption('#bk-tiers select[data-title="Merch only"]', '');
-  await p.waitForFunction(() => /3 row/.test(document.querySelector('#bk-preview').innerText));
+  await p.waitForFunction(() => /3 row/.test(document.querySelector('#bk-preview')?.innerText || ''));
   const preview = await p.textContent('#bk-preview');
   check(/^\s*6 backer/.test(preview) && /3 row/.test(preview) && /pledge dropped/.test(preview) && /reward set to skip/.test(preview) && /Line 10 9: email not valid/.test(preview), 'admin: preview counts (a dropped pledge, a skipped reward and a bad email left out, each with its line)', preview);
   await shot(p, 'admin-import.png');

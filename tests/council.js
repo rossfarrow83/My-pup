@@ -417,7 +417,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   await axe(p, 'examiner Hand-offs');
   await p.selectOption('select[id^="cx-st-"]', 'booked');
   await p.click('[data-act="cxmark"]');
-  await p.waitForFunction(() => /Booked/.test(document.querySelector('#cx-handoffs .chip').textContent));
+  await p.waitForFunction(() => /Booked/.test(document.querySelector('#cx-handoffs .chip')?.textContent || ''));
   check(calls('examiner_set_status').pop().args.p_status === 'booked' && DB.handoffs[0].status === 'booked', 'examiner: marks it booked');
   await tab(p, 'org');
   check(await p.isDisabled('#o-type') && /Examiner organisation/.test(await text(p, '#o-type')), 'examiner: its type is shown and cannot be changed');
@@ -478,7 +478,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   check(/#council=CXNEW/.test(await text(p, '#cx-links')), 'links: a new link opens the app with #council=');
   await axe(p, 'council Invite links');
   await p.click('[data-act="cxrevoke"]');
-  await p.waitForFunction(() => /Stopped/.test(document.querySelector('#cx-links').textContent));
+  await p.waitForFunction(() => /Stopped/.test(document.querySelector('#cx-links')?.textContent || ''));
   check(calls('council_revoke_code').length === 1, 'links: a link can be stopped');
   await p.setViewportSize({ width: 320, height: 720 });
   await tab(p, 'area');

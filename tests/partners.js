@@ -9,6 +9,7 @@
    migration), and narrow screens.
    Run with: NODE_PATH=$(npm root -g) node tests/partners.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');
 const ROOT = path.join(__dirname, '..', 'www');
@@ -208,7 +209,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   };
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const text = (p, sel) => p.locator(sel).first().innerText();
-  const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 8000 });
+  const until = (p, fn, arg) => waitUntil(p, fn, arg, { must: true });   /* tests/lib/until.js: a predicate that throws is "not yet" */
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
 
   /* ---------- 1. Flag off: nothing changes ---------- */

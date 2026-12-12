@@ -266,11 +266,37 @@ function vMain() {
   return `<div class="phead"><h1>${esc(o.name)}</h1><span class="chip">${t("portal.type." + o.type)} · ${esc(o.area)}</span></div>${banner()}${tabsHtml()}<section class="pbody" id="tab-${ST.tab}">${body}</section>`;
 }
 
+/* Keeping focus (WCAG 2.4.3): render() replaces #main, and a tab redraws again when its data arrives, so a keyboard
+   user's focus fell to the page body after opening a tab or whenever an answer came back. Focus goes back to the same
+   control (the same id or data- key, at the same place among those), with the caret in a text field; when that control
+   is gone, or focus was outside #main, nothing changes. */
+const KEYS = ["id", "data-tab", "data-act", "data-form", "name"];
+function focusKey(m) {
+  const a = document.activeElement;
+  if (!a || a === document.body || a === m || !m.contains(a)) return null;
+  for (const k of KEYS) {
+    const v = a.getAttribute(k); if (!v) continue;
+    const sel = k === "id" ? "#" + CSS.escape(v) : `[${k}="${CSS.escape(v)}"]`;
+    let caret = null; try { if (/^(INPUT|TEXTAREA)$/.test(a.tagName) && a.selectionStart != null) caret = [a.selectionStart, a.selectionEnd]; } catch (e) { /* no caret on this input type */ }
+    return { sel, i: Math.max(0, [...m.querySelectorAll(sel)].indexOf(a)), caret };
+  }
+  return null;
+}
+function restoreFocus(m, k) {
+  if (!k) return;
+  const a = document.activeElement; if (a && a !== document.body && document.contains(a)) return;
+  const all = m.querySelectorAll(k.sel), n = all[Math.min(k.i, all.length - 1)];
+  if (!n || n.disabled) return;
+  try { n.focus({ preventScroll: true }); if (k.caret) n.setSelectionRange(k.caret[0], k.caret[1]); } catch (e) { /* not a text field */ }
+}
+
 export function render() {
   const m = $("#main"); if (!m) return;
   who();
   const views = { closed: vClosed, noaccounts: vNoAccounts, signin: vSignIn, create: vCreate, main: vMain, loading: () => `<p class="loading" role="status">${t("portal.loading")}</p>` };
+  const k = focusKey(m);
   m.innerHTML = views[ST.phase]();
+  restoreFocus(m, k);
 }
 
 /* ---------- Loading data ---------- */

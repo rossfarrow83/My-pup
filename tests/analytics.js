@@ -268,7 +268,7 @@ const STUB = (who) => `(function () {
     check(/On since/.test(await p.locator('#an-me').innerText()), 'Me shows usage statistics as on, with the date');
     await shot(p, 'me-on.png');
     await p.click('#an-me button[data-act="anoff"]');
-    await p.waitForFunction(() => /Turned off/.test(document.querySelector('#an-me-msg').textContent));
+    await p.waitForFunction(() => /Turned off/.test(document.querySelector('#an-me-msg')?.textContent || ''));
     check(net.forget.length === 1 && net.forget[0].p_install === installId, 'turning it off asks the store to forget this install', net.forget);
     check(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('trialrun.analytics.v1')); return r.granted === false && !('id' in r) && !localStorage.getItem('trialrun.analytics.marks.v1') && TRTelemetry.installId() === null; }), 'the install id and the milestone marks are deleted from the device');
     check(await p.evaluate(() => window.posthog.out === true), 'PostHog stops capturing');

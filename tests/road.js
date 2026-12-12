@@ -365,7 +365,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.click('button[data-act="share"]'); await p.waitForSelector('#share-img');
   check(await p.locator('#share-dl[download]').count() === 1 && await p.locator('#share-copy').count() === 1, 'without file sharing: download the picture, or copy the link');
   await p.click('#share-copy');
-  await p.waitForFunction(() => /\S/.test(document.querySelector('#share-st').textContent));
+  await p.waitForFunction(() => /\S/.test(document.querySelector('#share-st')?.textContent || ''));
   check(/Link copied/.test(await p.textContent('#share-st')) && /github\.io/.test(await p.evaluate(() => navigator.clipboard.readText())), 'copying the link puts the site address on the clipboard');
   await p.context().close();
 
@@ -419,7 +419,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.evaluate(() => { const a = document.querySelector('#ep-audio'); a.currentTime = 22; });
   await p.waitForFunction(() => S.media.pos.ep1 === 22);
   await p.click('button[data-act="eptx"]');
-  await p.waitForFunction(() => /Welcome to the panel/.test(document.querySelector('#ep-tx').textContent));
+  await p.waitForFunction(() => /Welcome to the panel/.test(document.querySelector('#ep-tx')?.textContent || ''));
   check(await p.getAttribute('button[data-act="eptx"]', 'aria-expanded') === 'true', 'the transcript can be shown');
   await p.click('button[data-act="eptx"]');
   check(await p.locator('#ep-tx').isHidden(), 'and hidden again');

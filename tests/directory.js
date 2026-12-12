@@ -442,10 +442,10 @@ const ADMIN_STUB = `(function () {
   check(DB.apps[0].checks.rcvs.note === 'Found on the RCVS register on test day' && audits('directory_check').length === 1 && /mod@trialrun\.example/.test(await card(p, 'a-vet').locator('li[data-check="rcvs"]').innerText()), 'ticked: who, when and what, in the audit log too');
   await p.fill('#dnote-a-vet', 'Asked the practice to confirm the contact (test note).');
   await p.click('form[data-form="d-note"][data-id="a-vet"] button');
-  await p.waitForFunction(() => /test note/.test(document.querySelector('article[data-app="a-vet"] .notes').innerText));
+  await p.waitForFunction(() => /test note/.test(document.querySelector('article[data-app="a-vet"] .notes')?.innerText || ''));
   check(audits('directory_note').length === 1, 'an internal note, audited');
   await act(p, 'article[data-app="a-vet"] [data-act="d-status"][data-status="in_review"]', { reason: 'Checking it now' });
-  await p.waitForFunction(() => /In review/.test(document.querySelector('article[data-app="a-vet"] [data-status]').innerText));
+  await p.waitForFunction(() => /In review/.test(document.querySelector('article[data-app="a-vet"] [data-status]')?.innerText || ''));
   check(DB.apps[0].status === 'in_review', 'moderator: start review');
   const modDirect = await p.evaluate(async () => (await window.TRAdmin.API.rpc('admin_directory_decide', { p_id: 'a-vet', p_status: 'approved', p_reason: 'Trying', p_reverify: null })).error.code);
   check(modDirect === 'not_admin', 'moderator: the server refuses an approval', modDirect);
