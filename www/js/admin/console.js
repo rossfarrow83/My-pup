@@ -8,6 +8,7 @@
    get the Kickstarter backers tab (js/admin/backers.js).
    Operations (js/admin/ops.js, docs/operations.md): the Support inbox and Service health for both roles; Purchases,
    Feature switches (read-only) and Content status for admins.
+   With flags.directory on, the Directory tab (js/admin/directory.js, docs/directory.md): moderators review, admins decide.
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -20,6 +21,7 @@ import { createInsights } from "./insights.js";
 import { createOutcomes } from "./outcomes.js";
 import { createPilot } from "./pilot.js";
 import { createOps } from "./ops.js";
+import { createDirectory } from "./directory.js";
 import { PRIORITY_REASONS, SLA_HOURS, day, esc, sla, slug, waitlistCsv, when } from "./util.js";
 
 const $ = (s, el) => (el || document).querySelector(s);
@@ -58,6 +60,9 @@ const PIL = createPilot({ api: API, render: () => render(), flash: (m, k) => fla
 const OPS = createOps({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o),
   role: () => ST.role, openPerson: (email, reason) => openPerson(email, reason) });
 addTabs(OPS.tabs); window.TRAdmin.OPS = OPS;
+/* The verified provider directory (js/admin/directory.js, flags.directory). */
+const DIR = createDirectory({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o), role: () => ST.role });
+addTabs(DIR.tabs); window.TRAdmin.DIR = DIR;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator");
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -310,7 +315,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views);
   return `<div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -336,6 +341,7 @@ async function load(tab = ST.tab) {
   if (tab === "backers") return BKS.load();
   if (tab === "pilot") return PIL.load();
   if (OPS.views[tab]) return OPS.load(tab);
+  if (DIR.views[tab]) return DIR.load(tab);
   render();
 }
 function go(tab) {
@@ -343,7 +349,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab);
+  OPS.reset(tab); DIR.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -484,6 +490,7 @@ const ACTIONS = {
 };
 Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions, OUT.actions);
 Object.assign(ACTIONS, OPS.actions, { signout: ((out) => async (b) => { OPS.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, DIR.actions, { signout: ((out) => async (b) => { DIR.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {
@@ -512,6 +519,7 @@ const FORMS = {
 };
 Object.assign(FORMS, INS.forms, PIL.forms, BKS.forms);
 Object.assign(FORMS, OPS.forms);
+Object.assign(FORMS, DIR.forms);
 /* From the Support inbox: the person's record in People, looked up with the reason given there (recorded). */
 async function openPerson(email, reason) {
   ST.lookup = { email, reason }; ST.person = null;
@@ -524,6 +532,7 @@ function onChange(e) {
   const el = e.target;
   if (ST.tab === "backers" && BKS.onChange(el)) return;
   if (OPS.onChange(el)) return;
+  if (DIR.onChange(el)) return;
   if (el.id === "r-status") { ST.reportStatus = el.value; ST.reports = null; render(); load("reports"); }
   if (el.id === "c-status") { ST.concernStatus = el.value; ST.concerns = null; render(); load("concerns"); }
   if (el.id === "ai-status") { ST.aiStatus = el.value; ST.aiReports = null; render(); load("ai"); }

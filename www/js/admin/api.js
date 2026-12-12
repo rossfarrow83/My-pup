@@ -33,6 +33,10 @@ export const MESSAGES = {
   too_many_requests: "Too many requests. Please wait a minute and try again.",
   org_not_allowed: "That organisation cannot take this licence (a sponsored licence goes on a rescue).",
   contact_details: "Names cannot contain email addresses, phone numbers or links.",
+  /* the verified provider directory (js/admin/directory.js, 0026_directory.sql) */
+  checks_incomplete: "Every check on the list must be ticked (or marked not needed) before approving.",
+  body_not_accepted: "The membership body they named is not on the accepted list, so this cannot be ticked or approved.",
+  licence_expired: "Their licence has expired: ask for the renewed licence before approving.",
   unknown: "Something went wrong. Please try again."
 };
 const KNOWN = new Set(Object.keys(MESSAGES));
