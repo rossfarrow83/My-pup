@@ -255,6 +255,9 @@ test("proposeExperiment: adds or replaces one definition, keeps the rest of the 
   const bad = proposeExperiment({ live, experiment: PAY({ id: "paywall-2", variants: [{ id: "control", weight: 70 }, { id: "b", weight: 70 }] }), points: POINTS, events: ANALYTICS_EVENTS, now });
   assert.equal(bad.ok, false);
   assert.match(bad.errors[0], /add up to 100/);
+  const broken = proposeExperiment({ live: Object.assign({}, live, { experiments: [PAY(), PAY({ id: "old-broken", html: "<b>x</b>" })] }), experiment: EXP({ status: "draft" }), points: POINTS, events: ANALYTICS_EVENTS, now });
+  assert.equal(broken.ok, true, "an entry the app already ignores does not block a new proposal");
+  assert.match(broken.notes.join(), /old-broken .*ignores it already/);
   const clash = proposeExperiment({ live, experiment: PAY({ id: "paywall-2" }), points: POINTS, events: ANALYTICS_EVENTS, now });
   assert.equal(clash.ok, false);
   assert.match(clash.errors.join(), /overlaps another experiment/);

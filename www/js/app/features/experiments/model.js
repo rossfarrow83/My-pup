@@ -181,10 +181,11 @@ export const WHY_TEXT = {
 export const whyText = (why) => { const [k, x] = String(why).split(":"); return (WHY_TEXT[k] || k) + (x ? " (" + x + ")" : ""); };
 
 /* live: the live flags file (an object; its about, flags and expires are kept as they are). experiment: the new or
-   changed definition; one with the same id is replaced, else it is added. Returns { ok, errors: [text], text, list }.
-   Writes nothing. */
+   changed definition; one with the same id is replaced, else it is added. Returns { ok, errors: [text], notes: [text],
+   text, list }: errors are about this experiment (its own rules, or a clash with another on its point); notes are
+   other entries the app already ignores, which do not block it. Writes nothing. */
 export function proposeExperiment({ live, experiment, points, events, now = Date.now() }) {
-  const errors = [];
+  const errors = [], notes = [];
   const base = plain(live) ? live : {};
   const current = Array.isArray(base.experiments) ? base.experiments.slice() : [];
   const r = checkExperiment(experiment, { points, events });
@@ -196,12 +197,15 @@ export function proposeExperiment({ live, experiment, points, events, now = Date
   if (at >= 0) list.splice(at, 0, exp); else list.push(exp);
   if (r.ok) {
     const all = validateExperiments(list, { points, events });
-    for (const x of all.rejected) errors.push((x.id ? "Experiment " + x.id : "The list") + " " + whyText(x.why) + ".");
+    for (const x of all.rejected) {
+      const text = (x.id ? "Experiment " + x.id : "The list") + " " + whyText(x.why) + ".";
+      if (x.id === exp.id || String(x.why).endsWith(":" + exp.id)) errors.push(text); else notes.push(text + " The app ignores it already.");
+    }
     if (exp.status === "running" && stateOf(exp, now) === "ended") errors.push("It is marked running but its end date has passed. Mark it stopped instead.");
   }
   const file = {};
   for (const k of Object.keys(base)) if (k !== "experiments") file[k] = base[k];
   if (!("flags" in file)) file.flags = {};
   file.experiments = list;
-  return { ok: errors.length === 0, errors, list, text: JSON.stringify(file, null, 2) + "\n" };
+  return { ok: errors.length === 0, errors, notes, list, text: JSON.stringify(file, null, 2) + "\n" };
 }
