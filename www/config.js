@@ -97,6 +97,7 @@ window.TR_CONFIG = {
     games2: false,
     directory: false,
     rescue: false,
-    kitSim: false
+    kitSim: false,
+    experiments: false
   }
 };

@@ -45,6 +45,7 @@ const DEFAULTS = {
   directory: false,      // verified provider directory in Near you (vets, trainers, groomers, walkers, boarding, rescues checked by staff); needs accounts; draft, needs legal review (docs/directory.md)
   rescue: false,         // a third course, adopting an adult rescue dog: road, lessons, test, First week plan game, adult-dog quick trial; draft for vet, behaviourist and legal review (docs/rescue-track.md)
   kitSim: false,         // the realistic kitten trial: the simulation engine with the kitten's data, in the kitten course; draft, needs vet and behaviourist review (docs/kitten-sim.md)
+  experiments: false,    // A/B tests of the experiment points in features/experiments/points.js, defined in flags.json, only for people who agreed to usage statistics (docs/experiments.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

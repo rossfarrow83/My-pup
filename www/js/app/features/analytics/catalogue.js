@@ -89,7 +89,9 @@ export const ANALYTICS_EVENTS = {
   pilot_feedback_opened: { from: D },
   pilot_feedback_sent: { rating: I, picture: B, queued: B },
   pilot_joined: { via: D },
-  pilot_left: {}
+  pilot_left: {},
+  /* Experiments (experiments flag; docs/experiments.md): the first time a point in a running experiment is shown */
+  experiment_exposure: { experiment: D, variant: D }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

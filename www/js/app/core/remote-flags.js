@@ -58,6 +58,7 @@ export const REMOTE_POLICY = {
   directory:      { off: true,  on: false },                      // verified provider directory: a release decides, after the legal review (docs/directory.md)
   rescue:         { off: true,  on: false },                      // the adult rescue dog course: draft content, a release decides after the vet, behaviourist and legal review (docs/rescue-track.md)
   kitSim:         { off: true,  on: false },                      // draft kitten content: a release decides, after the vet and behaviourist review (docs/kitten-sim.md)
+  experiments:    { off: true,  on: false },                      // A/B tests: a release decides; the definitions are the file's "experiments" list (docs/experiments.md)
   locales:        { narrow: true },                               // only a subset of config.js's locales; English stays
 };
 

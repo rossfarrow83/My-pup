@@ -205,6 +205,12 @@ const rescueSaved = () => (loadSaved() || {}).track === "rescue";
 later(() => flags.flag("rescue") === true || rescueSaved(), "rescueTrack", () => import("./features/rescue/track.js"));
 later(on("rescue"), "rescueWeek", () => import("./features/rescue/week.js"));
 later(on("rescue"), "rescueTrial", () => import("./features/rescue/trial.js"));
+/* experiments (A/B tests; docs/experiments.md): the points always load (every one shows its control unless the
+   engine is on, a running experiment names it and the person agreed to usage statistics); the engine with the flag */
+import * as experimentCore from "./core/experiment-points.js"; M.experimentCore = experimentCore;
+import * as experimentPoints from "./features/experiments/points.js"; M.experimentPoints = experimentPoints;
+later(on("experiments"), "experimentsModel", () => import("./features/experiments/model.js"));
+later(on("experiments"), "experiments", () => import("./features/experiments/index.js"));
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
