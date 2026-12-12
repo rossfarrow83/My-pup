@@ -199,7 +199,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
 
   /* ---------- 0. Static ---------- */
   const FLAGS = fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8'), REMOTE = fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8'), MAIN = fs.readFileSync(path.join(ROOT, 'js/app/main.js'), 'utf8');
-  check(/\n\s*referrals: false,/.test(FLAGS) && /\n\s*referrals: false\n/.test(CONFIG), 'the referrals flag defaults to false in flags.js and config.js');
+  check(/\n\s*referrals: false,/.test(FLAGS) && /\n\s*referrals: false,?\n/.test(CONFIG), 'the referrals flag defaults to false in flags.js and config.js');
   check(/referrals:\s*\{ off: true,\s*on: false \}/.test(REMOTE), 'remote flags may only switch referrals off');
   const iRef = MAIN.indexOf('import("./features/referrals/index.js")'), iHints = MAIN.indexOf('import "./core/remote-flags.js";');
   check(iRef > 0 && iRef < iHints && /later\(on\("referrals"\), "referralsGifts"/.test(MAIN), 'the referral modules are later(...) lines before the fetch hints');
