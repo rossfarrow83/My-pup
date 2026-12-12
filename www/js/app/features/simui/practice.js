@@ -8,6 +8,7 @@ import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { pupDog } from "../puppy/growth.js";
 import { announce, haptic, reducedMotion, tel } from "./feedback.js";
 import { Rig, rigSvg } from "./rig.js";
+import { scenarioActive, scenarioHtml, scenariosListHtml } from "./scenarios.js";
 import { UI, persist, simData, simS } from "./store.js";
 
 export const PR = { on: false, slow: false, rig: null, raf: 0, pose: "stand", trainer: null, caption: "" };
@@ -15,6 +16,7 @@ const GALLERY = ["lipLick", "yawnNotTired", "blink", "headTurn", "bodyTurn", "cr
 const POSES_SHOWN = ["stand", "sit", "down", "bow", "lieAsleep", "squat", "crouch", "wiggle", "jumpUp"];
 
 export function practiceHtml() {
+  if (scenarioActive()) return scenarioHtml();
   const D = simData(), sig = (id) => D.signals[id] || { caption: id };
   const T = PR.trainer;
   return `<h1 class="h2" tabindex="-1">${t("sim.ui.practice_title")}</h1><p class="lede">${t("sim.ui.practice_lede")}</p>
@@ -26,6 +28,7 @@ export function practiceHtml() {
       ${T ? `<p class="sim-fb" id="pr-fb" aria-live="assertive">${esc(T.fb || "")}</p><p class="small">${t("sim.ui.train_count", { done: T.taps.length, n: 5 })}</p><button class="btn big-yes" data-pr="yes">${t("sim.ui.act.yes")}</button>` : `<button class="btn" data-pr="timing">${t("sim.ui.timing_start")}</button>`}
       <p class="small">${t("sim.ui.latency_now", { ms: simS().settings.latencyMs || 0 })}</p></div>
     <div class="card"><h3>${t("sim.ui.gestures_title")}</h3><table class="sim-gestures">${["carry", "stroke", "pat", "throw", "tug", "lure", "mark", "give", "undo", "pause"].map((g) => `<tr><td>${t("sim.ui.g." + g)}</td><td>${t("sim.ui.gb." + g)}</td></tr>`).join("")}</table></div>
+    ${scenariosListHtml()}
     <button class="btn ghost" data-pr="close">${t("sim.ui.practice_close")}</button>`;
 }
 
