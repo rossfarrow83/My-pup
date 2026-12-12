@@ -108,6 +108,10 @@ jobs:
         run: node tests/perf.js
       - name: Life scenarios in the practice room (sim2 on; ten listed, unlocking, three played through, phone the vet, carry-forward, focus)
         run: node tests/sim-scenarios.js
+      - name: Adaptive learning model and mapping (BKT steps, item choice, every question and simulation moment has a lesson card)
+        run: node --test tests/adaptive.test.mjs
+      - name: Adaptive learning in the app (adaptive flag off and on; old progress, item choice, Why? to the card, Your learning, the theory test unchanged)
+        run: node tests/adaptive.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA
