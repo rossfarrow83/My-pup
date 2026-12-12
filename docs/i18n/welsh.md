@@ -122,6 +122,12 @@ preferring it for services. If a partner needs a formal statement, the Commissio
     gwannaf" (the skill names follow a colon, or "o ran", which does not mutate, for the same reason; "Ci bach yn
     cofio" follows "o'r adran", as elsewhere). Plurals have all six forms. Draft like everything else. **Confirm**
     "Yn dod yn ei flaen" and "Cadarn".
+14. **The "Puppy's here" companion** (`companion` flag, off; `strings-companion.json` and `companion.json`, the plan
+    and socialisation checklist): draft like everything else, and the English is itself waiting for the vet
+    (`docs/companion.md`). "Cydymaith" for the companion, "cofnodion" for logs and records, "rhestr wirio
+    cymdeithasoli" for the socialisation checklist, "pi-pi" and "pw-pw" for the toilet buttons, "trin llyngyr" for
+    worming, "cyntun" for a nap, "hambwrdd ysbwriel" for a litter tray. Counts in the patterns are written as
+    labels ("Damweiniau: 2"), so no number mutates. **Confirm** "cydymaith" and the toilet words.
 
 ## Wording that needed a structural fix
 

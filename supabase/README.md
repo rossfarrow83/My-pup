@@ -55,6 +55,7 @@ Supabase library in `www/vendor/supabase.js`.
 | `pilot_feedback` (0018) | "Send feedback": text, rating, screen and device details, optional picture, the sender's group. 12 months, pictures 90 days | The sender (read and delete) and admins (read). Sent only through `pilot_send_feedback()` |
 | `account_deletions` (0021) | One row per deleted account: the account's random id, when, and whether by the person or an admin. No name or email. Lets you delete an account again after restoring a backup | Nobody through the app |
 | `retention_settings`, `retention_runs` (0021) | The period for each clean-up (empty = off, the default) and what each daily run deleted (counts only) | Nobody through the app. Changed with SQL (section 15) |
+| `companion_pets`, `companion_entries` (0023) | "Puppy's here" companion (`docs/companion.md`): one record per animal (species, name, date of birth or estimated age, arrival date, owner, the household it is shared with) and its entries (toilet, sleep, meals, weight, checklist ticks, dates the owner entered, notes) | The owner, and household members when shared. Written only through `companion_save_pet()`, `companion_push()` and `companion_delete_pet()` (section 16) |
 | `ai_answer_reports` (0009) | "Report this answer" under an AI helper answer: reason, optional note, the question and answer, the answer id, a reference, and who reported it if signed in | Nobody directly. Written through `report_ai_answer()`; moderators and admins read and close them in the console |
 
 Every table has row-level security switched on, so the public key in `config.js` can only do what the
@@ -429,6 +430,15 @@ Set `period = null` to switch an item off again. The migration schedules `run_re
 if the extension is installed (Database, Extensions); without it, call it from a Worker's daily job with the service
 role (`POST /rest/v1/rpc/run_retention`). Each run is logged in `retention_runs` (kept 2 years).
 `supabase/tests/retention_check.sql` checks each item deletes exactly the rows due, and nothing while off.
+
+## 16. The "Puppy's here" companion (0023)
+
+Run `supabase/migrations/0023_companion.sql` after 0022. It adds `companion_pets` and `companion_entries` and the
+functions the app calls (`companion_save_pet`, `companion_push`, `companion_pull`, `companion_delete_pet`), and wraps
+`user_data_export` and `delete_user_data` (0021) so Download my data has a `companion` section and deleting an account
+deletes the person's records, passing a record shared with a household to the member who joined first. Nothing shows
+in the app until the `companion` flag is on (`docs/companion.md`, which also lists what the vet must review first).
+Checks: `supabase/tests/companion_check.sql` and `privacy_check.sql` (both in `supabase/tests/run.sh`).
 
 ## Testing the rules on your own computer
 

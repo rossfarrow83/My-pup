@@ -61,6 +61,7 @@ The review plan is `www/js/app/features/review-plan.js` (shared by the app and t
 | Test questions: theory, hazards, reading your dog | yes; block titles are wording only | vet, behaviourist, legal |
 | Local help and meet-ups: how to choose, partner criteria, the code of conduct | yes; link group names and report reasons are wording only | vet, behaviourist, legal |
 | App wording: road, badges, skills, the puppy, sample ranking | no | native speaker |
+| "Puppy's here" companion: the plan to 16 weeks and the socialisation checklist, puppy and kitten (`companion.json`, `docs/companion.md`) | yes | vet and behaviourist |
 | Not yet sorted (a new content file the plan does not know) | yes | vet and behaviourist, until it is given an area |
 
 Run `npm run review:check` to see the counts per area. A new content file (for example the simulation's data) works straight away: its items block launch and go to a vet and a behaviourist, and `check` warns until you give the file an area in `review-plan.js`. The simulation's files in `content/en/sim/` are read as `sim/<name>` and have their own pack ("The puppy simulation"); `SIM_ROLES` in `review-plan.js` says who checks each file.

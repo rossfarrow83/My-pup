@@ -63,6 +63,8 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | P38 | Deletion (`delete_user_data`, 0021 wrapping 0005): also clears the email typed on support-page concerns and partner invitations sent to the person, and writes a note (`account_deletions`: the random account id, when, and whether by the person or an admin) so a restored backup can be cleaned again. Kept after deletion without the account: the text of AI answer reports and concerns they wrote, and their actions in a shared live trial (shown as "Someone"). Is the note justified (and for how long, P36), and is keeping the report and concern text without the account enough? |
 | P39 | Error reports (Sentry, if switched on): sent without consent under legitimate interests, outside the usage-statistics consent (P10). Each report is rebuilt on the device from an allow-list (error type, message, stack, page address without the query or #fragment, browser) and emails, codes, tokens, names the app knows and anything typed are replaced; no IP address (`infer_ip` "never"), user, cookies or headers. Note: Sentry's SDK 11 ignores `sendDefaultPii` and by default asks Sentry to infer the IP address and sends query strings; that is now switched off. Is a balancing test needed, and should the notice name the Sentry data region? |
 | P40 | Household on deletion: a household the person set up passes to the member who joined first; if its name includes the deleted person's first or display name it is renamed "Our household"; a household with nobody else is deleted. Is this the right balance between the deleted person's erasure and the other members' interest in keeping their shared progress? |
+| P41 | "Puppy's here" companion (`companion` flag, off; `docs/companion.md`, 0023): the owner's records about their puppy or kitten (toilet, sleep, meals, weight, socialisation ticks, and dates such as vaccinations, worming, vet appointments, microchip registration and insurance renewal, with free-text notes up to 300 characters). Kept on the phone by default; with accounts on, also kept with the account and shareable with the household. Not special category data about the person, but notes are free text and may mention other people or health worries. Does the privacy notice need its own section (purpose, basis: contract?, retention: until the owner deletes it, recipients: household members they chose)? It is in Download my data (`companion` section; the device copy via the `trialrun.*` keys) and in delete my data. |
+| P42 | Companion record on deletion: a record the deleted person shared with their household passes to the member who joined first (as P40), with its name and every entry, including the deleted person's own entries, kept without saying who made them; their other records are deleted. When a member deletes their account, entries they added to someone else's shared record stay in it, without their account. Is this the right balance (erasure against the household's interest in a shared record), and should the privacy notice say so? |
 
 ## Terms of use (`www/terms.html`)
 
@@ -83,6 +85,7 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | T13 | Effect of account deletion and suspension on paid passes; notice before suspending. |
 | T14 | Acceptable use and the Online Safety Act's requirements for terms of service. |
 | T15 | Changing the terms and changing or withdrawing paid digital content. |
+| T16 | "Puppy's here" companion: "Records entered by the owner; not medical advice" on the vet summary and in the calendar file, and "the app never suggests dates, schedules or doses". Is that wording enough (with T03)? Reminders are best effort (phone notifications can be late or not come, browser ones only while a tab is open): should the terms or the screen say the owner stays responsible for their vet's dates? |
 
 ## Retention gaps
 
@@ -121,6 +124,7 @@ when it is installed (or a Worker's daily job). Each is **off** until its period
 | Deleted-account notes (`account_deletions`, 0021: account id and when) | None | Clean-up built, **off until D10**; keep at least as long as backups (P38) |
 | Hand-over links (`#take=`) | Never stored: the trial is inside the link | Nothing to delete |
 | Kickstarter reward records, credit names, votes | Reward record kept after account deletion without the account; names until removed in the app or the account is deleted; votes kept without the account | **No period set** for the reward record (P34) |
+| Companion records and entries (`companion_pets`, `companion_entries`, 0023) | Until the owner deletes the record or their account; a shared record passes to a household member (P42); a removed entry keeps an empty row until the record goes | **No period set** (P41). The copy on the phone stays until the record is deleted there |
 
 ## Things found in the code while writing (not changed here)
 

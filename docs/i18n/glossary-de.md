@@ -176,6 +176,11 @@ These were English at first and are now German, all `draft` for the native speak
   descriptive; „Founding household“ is quoted in English once, as backers saw it.
 - **The pilot kit** (`strings-pilot.json`, behind the `pilot` flag): „Feedback senden“, Pilot-Codes and the pilot
   card in „Ich“. „Pilotgruppe“ for a cohort, „Feedback“ (also plural „Feedbacks“, colloquial: check) for feedback.
+- **The "Puppy's here" companion** (`strings-companion.json`, `companion.json`, behind the `companion` flag):
+  „Begleiter“ for the companion, „Protokolle“ for the logs, „Sozialisierungs-Checkliste“, „Geschäft“ and
+  „Missgeschick“ for toilet trips and accidents, „Pipi“ and „Häufchen“ on the toilet buttons, „Übersicht für die
+  Tierarztpraxis“ for the vet summary, „Kratzpfosten“, „Katzenklo“. Counts in the patterns are labels
+  („Missgeschicke: 2“). The English is itself a draft waiting for the vet (`docs/companion.md`). [confirm]
 
 - **Accessibility wording** (`strings-a11y.json`): „Ohne Zeitlimit“ (the No time limit speed), „Nächster Moment“,
   „Noch {count} Sekunden“ (read out in the hazard room), „Hilfe und Meldungen“ for Support and reporting [confirm:
