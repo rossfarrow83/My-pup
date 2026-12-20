@@ -315,6 +315,42 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   await ada.click('button[data-lhswap="night"]');
   await until(ben, () => document.querySelector('#lh-panel [data-lhans][data-yes="1"]'), null, 'swap request on Ben\'s phone');
   check(/Ada asked if you can take this/.test(await ben.locator('#lh-panel').innerText()), 'Ben sees Ada\'s swap request');
+  /* The swap note sits on its own line under the row's label, never on top of it or of its buttons (it overlapped at
+     phone width: www/css/trial.css .mlist .acts). 320, 390 and 1280 px, light and dark, with the English wording and
+     the longer German and Welsh drafts put in place of it. */
+  {
+    const LANGS = ['en', 'de', 'cy'].map((l) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, 'content', l, 'strings-live.json'), 'utf8'))]);
+    /* Puts the row's wording in this language in place (the layout is what is checked here), then measures it. */
+    const layout = (p, w, s, who) => p.evaluate(({ w, s, who }) => {
+      const li = [...document.querySelectorAll('#lh-panel .mlist li')].find((x) => x.querySelector('[data-lhcancel],[data-lhans]'));
+      if (!li) return { missing: true };
+      const lb = li.querySelector('.lb'), bs = li.querySelectorAll('button');
+      lb.lastChild.textContent = ' · ' + (who === 'Ada' ? s['live.you'] : 'Ada');
+      li.querySelector('.small').textContent = who === 'Ada' ? s['live.rota.asked'] : s['live.rota.can_you'].replace('{name}', 'Ada');
+      if (who === 'Ada') bs[0].textContent = s['live.rota.take_back']; else { bs[0].textContent = s['live.rota.yes']; bs[1].textContent = s['live.rota.no']; }
+      const box = (e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; };
+      const parts = [lb, ...li.querySelectorAll('.small, button')].map(box);
+      const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+      const bad = [];
+      parts.forEach((a, i) => parts.slice(i + 1).forEach((b, j) => { if (hit(a, b)) bad.push([i, i + j + 1]); }));
+      const row = box(li);
+      return { bad, under: parts[1].t >= parts[0].b, fits: [lb, ...li.querySelectorAll('.small, button')].every((e) => e.scrollWidth <= e.clientWidth + 1), inside: parts.every((x) => x.l >= row.l && x.r <= row.r) && document.documentElement.scrollWidth <= w, parts };
+    }, { w, s, who });
+    const fails = [];
+    for (const [p, who] of [[ada, 'Ada'], [ben, 'Ben']]) {
+      for (const w of [320, 390, 1280]) for (const scheme of ['light', 'dark']) {
+        await p.setViewportSize({ width: w, height: 860 }); await p.emulateMedia({ colorScheme: scheme });
+        for (const [l, s] of LANGS) {
+          const r = await layout(p, w, s, who);
+          if ((w === 390 && scheme === 'light' && l === 'en') || (w === 320 && scheme === 'dark' && l === 'cy')) await p.locator('#lh-panel .mlist').screenshot({ path: path.join(__dirname, 'shots', `live-households-swap-${who.toLowerCase()}-${w}-${l}.png`) }).catch(() => {});
+          if (r.missing || r.bad.length || !r.under || !r.fits || !r.inside) fails.push({ who, w, scheme, l, r });
+        }
+      }
+      await p.evaluate(() => render());
+      await p.setViewportSize({ width: 400, height: 860 }); await p.emulateMedia({ colorScheme: 'light' });
+    }
+    check(!fails.length, 'the swap note sits on its own line under the row\'s label, overlapping nothing (320, 390, 1280 px; light, dark; en, de, cy wording)', { n: fails.length, first: fails.slice(0, 2) });
+  }
   await ben.click('#lh-panel [data-lhans][data-yes="1"]');
   await until(ada, () => S.trial.live.cover.night === 1, null, 'swap reaches Ada');
   check(await ben.evaluate(() => S.trial.live.cover.night) === 1 && fake.trial.cover.night === BEN, 'Ben now covers nights on both phones and on the server');

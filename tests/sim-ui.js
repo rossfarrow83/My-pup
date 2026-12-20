@@ -511,6 +511,53 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await ctx.close();
   }
 
+  /* ---------- 6b. The message under the rooms: all of it shows, clear of the action bar ----------
+     On a phone the room, the rooms and the sticky action bar left room for one line of message, so the bar covered the
+     rest ("Rewarded straight away, so the garden habit is" and no more). The box grows with its message and is scrolled
+     clear of the bar when it changes (play.js lineInView); the bar stays where it is. Checked with the reported message
+     and the longest message in en, de and cy (put in place on the English screen: the layout is what is checked here),
+     at 390 x 844, 320 x 844, a short 320 x 640 and 1280 x 900. */
+  {
+    const read = (l) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', l, 'strings-sim.json'), 'utf8'));
+    const MSGS = ['en', 'de', 'cy'].flatMap((l) => { const s = read(l), k = Object.keys(s).filter((x) => /^sim\.(line|reason)\./.test(x)).sort((a, b) => s[b].length - s[a].length)[0]; return [[l, 'sim.line.rewardOnTime', s['sim.line.rewardOnTime']], [l, k, s[k]]]; });
+    const { ctx, p } = await mk({ viewport: { width: 390, height: 844 } });
+    await startDay(p, '0');
+    await freeze(p);   /* page time held still: requestAnimationFrame and the screen reader queue run only with wait() */
+    const fails = [];
+    for (const [w, h] of [[390, 844], [320, 844], [320, 640], [1280, 900]]) {
+      await p.setViewportSize({ width: w, height: h }); await wait(p, 100);
+      await p.evaluate(() => { TR.rerender(); const m = document.querySelector('main'); if (m) m.scrollTop = 0; });
+      await wait(p, 50);
+      await p.evaluate((x) => { TR.P.chips = []; TR.setLine(x); }, read('en')['sim.line.backHome']); await wait(p, 50);   /* a one-line message first */
+      for (const [l, k, text] of MSGS) {
+        const barTop = await p.evaluate(() => document.getElementById('sim-bar').getBoundingClientRect().top);
+        await p.evaluate((x) => { TR.P.chips = [{ text: 'Garden ↑', up: true }]; TR.setLine(x); }, text);
+        await wait(p, 50);
+        const r = await p.evaluate((x) => {
+          const n = document.getElementById('sim-line'), bar = document.getElementById('sim-bar'), main = n.closest('main');
+          const a = n.getBoundingClientRect(), b = bar.getBoundingClientRect(), m = main.getBoundingClientRect(), msg = n.firstElementChild, cs = getComputedStyle(msg);
+          const cut = [n, msg].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).map((e) => e.className || e.tagName);
+          return { text: msg.textContent === x, fits: n.scrollHeight <= n.clientHeight + 1, cut, ellipsis: cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap' || /\d/.test(cs.webkitLineClamp || ''),
+            shown: a.top >= m.top - 1 && a.bottom <= Math.min(b.top, m.bottom) + 1, line: [Math.round(a.top), Math.round(a.bottom)], bar: Math.round(b.top), main: [Math.round(m.top), Math.round(m.bottom)] };
+        }, text);
+        r.barMoved = Math.abs(r.bar - barTop) > 1 && l === 'en' && k === 'sim.line.rewardOnTime';   /* two lines, or one and its chip, in the reserved room (longer ones can push a bar that is not stuck) */
+        if (w === 390 && l === 'en' && k === 'sim.line.rewardOnTime') await shot(p, '22-line-390');
+        if (w === 320 && h === 844 && l === 'cy' && k !== 'sim.line.rewardOnTime') await shot(p, '23-line-320-cy');
+        if (!r.text || !r.fits || r.cut.length || r.ellipsis || !r.shown || r.barMoved) fails.push({ w, h, l, k, r });
+      }
+    }
+    check(!fails.length, 'the whole message shows under the rooms, clear of the action bar, which stays put (390, 320, 320 x 640, 1280 px; the reported and the longest message in en, de, cy)', { n: fails.length, first: fails.slice(0, 3), all: fails.map((f) => [f.w, f.h, f.l, f.k.slice(9), f.r.line.join("-"), f.r.bar, f.r.barMoved, f.r.shown]) });
+    /* Read out as before: the box itself is hidden from screen readers and the message goes to the polite live region. */
+    const said = 'Rewarded straight away, so the garden habit is stronger.';
+    await p.click('[data-sim="pause"]'); await wait(p, 100);   /* paused, so no news of the puppy takes the live region first */
+    await p.evaluate((x) => TR.setLine(x), said);
+    for (let i = 0; i < 40 && await p.locator('#sim-live').textContent() !== said; i++) await wait(p, 100);
+    { const sr = { hidden: await p.getAttribute('#sim-line', 'aria-hidden'), live: await p.locator('#sim-live[role="status"][aria-live="polite"]').textContent() };
+      check(sr.hidden === 'true' && sr.live === said, 'the message is announced through the polite live region, as before (the box itself stays hidden from screen readers)', sr); }
+    noErrors(p, 'the message under the rooms');
+    await ctx.close();
+  }
+
   /* ---------- 7. Settings in Me, left-handed and one-handed modes ---------- */
   {
     const { ctx, p } = await mk();

@@ -20,7 +20,7 @@ import { command, objectTap, onKey, roomTap, suppressed, wireGestures } from "./
 import { DB, SIM_DECISIONS, debriefHtml, plannerHtml, resultHtml, runWhatIf, skipHtml } from "./debrief.js";
 import { inputMethod, simTrack, tel, watchInput } from "./feedback.js";
 import { dismissHint } from "./hints.js";
-import { P, doAct, frameStats, liveMomentsHtml, playHtml, rerender, startLoop, stopLoop } from "./play.js";
+import { P, doAct, frameStats, lineInView, liveMomentsHtml, playHtml, rerender, startLoop, stopLoop } from "./play.js";
 import { PR, closePractice, mountPractice, practiceHtml, prPose, prSignal, tap, timingStart } from "./practice.js";
 import { reminderHtml, remindersAtStart } from "./reminders.js";
 import { applySetting, setHold, settingsHtml } from "./settings.js";
@@ -122,7 +122,7 @@ const SIM_CMDS = {
   settings() { const st = simS(); st.showSettings = !st.showSettings; if (st.mode !== "live") st.paused = true; persist(true); render(); const n = document.getElementById("sim-settings-trial"); if (n) n.scrollIntoView({ block: "start" }); },
   closeSettings() { simS().showSettings = false; render(); },
   endDay() { const m = sim(); if (!m) return; finishDayWithPlan(); dayEnded(); },
-  choose() { const v = P.v; if (!v || !v.decision || !P.cardChoice) return; const option = P.cardChoice; P.cardChoice = null; doAct({ type: "decide", option }); rerender(); const h = document.getElementById("sim-line"); if (h) h.scrollIntoView({ block: "nearest" }); },
+  choose() { const v = P.v; if (!v || !v.decision || !P.cardChoice) return; const option = P.cardChoice; P.cardChoice = null; doAct({ type: "decide", option }); rerender(); lineInView(); },
   newSession() { const st = simS(); st.session = null; st.paused = true; persist(true); rerender(); },
   retrySave() { persist(true); rerender(); },
   coachOk(d) { simS().coach[d.id] = true; persist(); rerender(); },

@@ -76,6 +76,12 @@ button.puppy:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px;
 .mlist li, .sched li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .mlist .tm, .sched .tm { font-weight: 700; font-variant-numeric: tabular-nums; flex: none; min-width: 3.2em; }
 .mlist .lb, .sched .lb { flex: 1; min-width: 0; }
+/* The household rota (features/live/panel.js): the label keeps its own width, so a long button wraps under it rather
+   than squeezing it to nothing; a swap's note and its buttons take their own line under the label. */
+.mlist.rota .lb { flex: 1 1 auto; }
+.mlist.rota .acts { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.mlist.rota .acts .small { flex: 1 1 12em; min-width: 0; }
+.mlist.rota .acts .btn { flex: 0 1 auto; }
 .diary { font-size: 13px; color: var(--muted); gap: 4px; margin-top: 4px; }
 .diary li { display: flex; gap: 8px; }
 .diary time { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }

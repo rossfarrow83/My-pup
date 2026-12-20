@@ -318,6 +318,28 @@ export function setLine(text) {
   const n = document.getElementById("sim-line"); if (n) n.innerHTML = lineInner() + (P.lastLesson ? lessonLink(P.lastLesson, P.lastGood) : "");
   P.lastLesson = null;
   announce(P.line);
+  /* after the action's own redraw (doAct redraws the bar after this), before the next paint */
+  if (n && typeof requestAnimationFrame === "function") requestAnimationFrame(lineInView);
+}
+/* The action bar sticks to the bottom of the screen (sim.css .sim-bar). On a phone the room, the rooms and the bar leave
+   room for about one line of message above it, so a longer message went on under the bar and only its first line could
+   be read. When a new message is (partly) under the bar, or above the top of the screen, scroll just enough to show all
+   of it, at once (no smooth scrolling): the bar itself stays where it is. Only when the message changes, never on the
+   minute-by-minute redraw, so it never fights the player's own scrolling. */
+export function lineInView() {
+  const n = document.getElementById("sim-line"), bar = document.getElementById("sim-bar");
+  if (!n || !n.isConnected) return;
+  let box = n.parentElement;
+  while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
+  const sc = box && box !== document.body ? box : document.scrollingElement;
+  if (!sc) return;
+  const top = sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top;
+  const r = n.getBoundingClientRect(), gap = 6;
+  const bottom = bar && getComputedStyle(bar).position === "sticky" ? Math.min(bar.getBoundingClientRect().top, innerHeight) : sc === document.scrollingElement ? innerHeight : sc.getBoundingClientRect().bottom;
+  let by = 0;
+  if (r.top < top) by = r.top - gap - top;
+  else if (r.bottom + gap > bottom) by = Math.min(r.bottom + gap - bottom, r.top - gap - top);   /* taller than the space: its start stays in view */
+  if (by >= 1 || by <= -1) sc.scrollTop += by;
 }
 
 /* A tap on the puppy: what it is doing, over the room for a few seconds (no layout shift, so a second tap

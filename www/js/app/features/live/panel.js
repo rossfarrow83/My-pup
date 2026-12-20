@@ -46,13 +46,14 @@ function sharedHtml() {
     else if (sw && (!sw.to || sw.to === me)) act = `<span class="small">${t("live.rota.can_you", { name: esc(lhName(sw.from)) })}</span> <button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="1">${t("live.rota.yes")}</button><button class="btn ghost" data-lhans="${esc(sw.id)}" data-yes="0">${t("live.rota.no")}</button>`;
     else if (sw) act = `<span class="small">${t("live.rota.asked_other", { name: esc(lhName(sw.from)), to: esc(lhName(sw.to)) })}</span>`;
     else if (mine && running && LH.members.length > 1) act = `<button class="btn ghost" data-lhswap="${g}">${t("live.rota.ask_swap")}</button>`;
-    return `<li><span class="lb"><b>${esc(lhPart(g))}</b> · ${mine ? t("live.you") : esc(lhName(uid))}</span>${act ? `<span>${act}</span>` : ""}</li>`;
+    /* a swap's note and its buttons go on their own line under the label (.rota .acts in trial.css) */
+    return `<li><span class="lb"><b>${esc(lhPart(g))}</b> · ${mine ? t("live.you") : esc(lhName(uid))}</span>${act ? `<span${sw ? ' class="acts"' : ""}>${act}</span>` : ""}</li>`;
   }).join("");
   const lines = LH.timeline.slice(0, 8).map((e) => { const s = lhLineText(e); return s ? `<li><time>${hm(e.at)}</time><span>${esc(s)}</span></li>` : ""; }).join("");
   return `<div class="card" id="lh-panel"><div class="row"><h3 class="grow">${t("live.panel.title")}</h3>${statusChip()}</div>
     <p class="small">${on.length ? t("live.panel.online", { names: on.map(esc).join(", ") }) : t("live.panel.nobody_online")}</p>
     ${running && nowName ? `<p><b>${t("live.panel.on_duty_now", { name: nowName })}</b></p>` : ""}
-    <h3>${t("live.rota.title")}</h3><ul class="mlist">${rota}</ul>
+    <h3>${t("live.rota.title")}</h3><ul class="mlist rota">${rota}</ul>
     ${LH.queue.length ? `<p class="small">${t("live.panel.queued", { n: LH.queue.length })}</p>` : ""}
     <h3>${t("live.panel.who_did_what")}</h3>${lines ? `<ul class="diary">${lines}</ul>` : `<p class="small">${t("live.panel.nothing_yet")}</p>`}
     <p class="small">${t("live.panel.privacy")}</p>

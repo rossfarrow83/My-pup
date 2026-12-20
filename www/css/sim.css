@@ -62,7 +62,9 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-room { font: inherit; font-size: 13px; font-weight: 700; min-height: 48px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; position: relative; padding: 6px 4px; }
 .sim-room.here { border-color: var(--green); background: var(--green-soft); }
 .sim-room .paw { position: absolute; top: -6px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); }
-.sim-line { min-height: 44px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+/* Room for two lines of message, or one and its chips (most messages at phone width), so the bar does not move as they
+   come and go; a longer message wraps and the box grows. play.js lineInView keeps it clear of the sticky bar. */
+.sim-line { min-height: calc(2.9em + 26px); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .sim-coach, .sim-hintline { background: var(--green-soft); border-left: 4px solid var(--green); border-radius: 8px; padding: 8px 10px; }
 .small-btn { min-height: 44px; padding: 6px 10px; font-size: 14px; }
 .sim-glow { box-shadow: 0 0 0 4px var(--sun); border-radius: 12px; }
