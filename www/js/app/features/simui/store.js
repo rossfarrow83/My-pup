@@ -12,8 +12,8 @@ import { S, save } from "../../core/state.js";
 import { ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
-  DEFAULT_PLAN, SIM_DATA, SIM_TEXT_FILES, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, planPolicy, prepareData,
-  carerBaseline, localiseSimData, playedDays, replayFrom, runPolicy, scoreTrial, simDefaultData, simEvidence, snapshotLearning, startQuickTrial, useSimData
+  DEFAULT_PLAN, SIM_DATA, SIM_TEXT_FILES, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, finishDay, prepareData,
+  carerBaseline, localiseSimData, playedDays, replayFrom, scoreTrial, simDefaultData, simEvidence, snapshotLearning, startQuickTrial, useSimData
 } from "../sim/index.js";
 
 /* Engine wording goes through the app's t(), so a translated strings-sim.json is used when there is one. */
@@ -147,7 +147,7 @@ export function finishDayWithPlan() {
   if (!SIM) return 0;
   const left = dayEndT() - SIM.s.t;
   if (left > 0) S.sim.planFromT = SIM.s.t;   /* the replay (features/replay) marks where the plan took over */
-  if (left > 0) runPolicy(SIM, planPolicy(Object.assign({}, DEFAULT_PLAN, S.sim.plan)), left);
+  if (left > 0) finishDay(SIM, Object.assign({}, DEFAULT_PLAN, S.sim.plan), left);
   persist(true);
   return Math.max(0, left);
 }

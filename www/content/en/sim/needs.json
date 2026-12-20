@@ -478,6 +478,26 @@
    "reviewedAt": ""
   },
   {
+   "id": "exhaustedSleepAt",
+   "value": 100,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "The top of the sleep-pressure scale. Awake here, in the day and not busy with you, for exhaustedAwakeMaxMinutes, the puppy falls asleep whatever else it feels (worried, over-excited or crying alone). Until then it can be 'tired but wired' (S17).",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "exhaustedAwakeMaxMinutes",
+   "value": 30,
+   "status": "draft",
+   "tag": "GA",
+   "sourceIds": [],
+   "note": "Minutes a puppy stays awake at the top of the sleep-pressure scale (exhaustedSleepAt) before it falls asleep anyway. Found by the playtest (docs/playtest.md): without a limit a very worried puppy, or one left alone for hours, stayed awake at full sleep pressure for up to 16 hours.",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
    "id": "overtiredAbove",
    "value": 85,
    "status": "draft",

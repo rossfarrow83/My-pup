@@ -297,6 +297,15 @@ export function runPolicy(sim, policy, minutes, hooks = {}) {
   return sim;
 }
 
+/* "End the day now" (simui/store.js finishDayWithPlan): the rest of a key day runs on the player's routine plan. As in
+   a time skip, cards that come up are answered by the plan and are not graded: the player never saw them. */
+export function finishDay(sim, plan, minutes) {
+  const was = sim.autoDeciding;
+  sim.autoDeciding = true;
+  try { return runPolicy(sim, sim.D.rules && sim.D.rules.planPolicy ? sim.D.rules.planPolicy(plan) : planPolicy(plan), minutes); }
+  finally { sim.autoDeciding = was || false; }
+}
+
 /* ---------- Quick trial: key days and time skips (spec 3.11) ---------- */
 export function keyDays(D) { return D.keyDays.slice().sort((a, b) => a.index - b.index); }
 

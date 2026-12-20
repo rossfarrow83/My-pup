@@ -101,6 +101,11 @@ export function behaviourTick(sim) {
 
   /* Emergencies pre-empt: bladder or bowel at 100. */
   if (c.toiletNeed >= N.toiletMax && s.beh.id !== "toilet") { startBehaviour(sim, "toilet"); return runBehaviour(sim); }
+  /* Tired but wired is real (S17), but not for hours: after exhaustedAwakeMaxMinutes awake at the top of the sleep-pressure
+     scale the puppy falls asleep, however worried or over-excited it is (needs.json). */
+  if (N.exhaustedSleepAt != null && s.needs.sleepPressure >= N.exhaustedSleepAt) { if (s.exhaustedSince == null) s.exhaustedSince = s.t; }
+  else s.exhaustedSince = null;
+  if (s.exhaustedSince != null && s.t - s.exhaustedSince >= N.exhaustedAwakeMaxMinutes && s.beh.id !== "sleep" && !s.activity && sim.rt.byId.sleep) { startBehaviour(sim, "sleep"); return runBehaviour(sim); }
 
   const cur = sim.rt.byId[s.beh.id];
   let keep = false;

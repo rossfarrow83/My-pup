@@ -261,7 +261,7 @@ The engine is wired into the app behind the `sim2` flag, **on by default** (`sim
 
 | Module | What it does |
 |---|---|
-| `store.js` | `S.sim`: the engine save, the day-start snapshot (rewind, What if?, failed-save fallback), the plan, settings and counts. Starts quick and live trials, runs skips (`nextKeyDay`), "Finish the day on your plan" (`runPolicy` with `planPolicy`), live catch-up, undo (5 s), rewind (1 hour back, Gentle), What if? (`replayFrom` the day start with one decision swapped) and scoring (`scoreTrial`, then fills the old `S.trial`, `S.best` and `S.road.trialDone` so the Road, badges and certificate keep working). Saves every 2 s and on pause, `visibilitychange` and `pagehide`, and checks the save landed. |
+| `store.js` | `S.sim`: the engine save, the day-start snapshot (rewind, What if?, failed-save fallback), the plan, settings and counts. Starts quick and live trials, runs skips (`nextKeyDay`), "Finish the day on your plan" (`finishDay`: the plan player, its card answers marked `auto`), live catch-up, undo (5 s), rewind (1 hour back, Gentle), What if? (`replayFrom` the day start with one decision swapped) and scoring (`scoreTrial`, then fills the old `S.trial`, `S.best` and `S.road.trialDone` so the Road, badges and certificate keep working). Saves every 2 s and on pause, `visibilitychange` and `pagehide`, and checks the save landed. |
 | `rig.js` | The puppy as an SVG rig: poses blended with transforms only; layered signals (yawn, lip lick, blink, head and body turn, whale eye, tucked tail, paw lift, crouch, freeze, growl, play bow, loose wiggle, nose down, circling); breathing, wag, leg swing and bob. Reduced motion: instant changes, no cycles, signals held twice as long. The root carries `data-pose` and `data-signals` (what is showing now). |
 | `scene.js` | Kitchen, living room, hall, garden and (at night) bedroom: objects as buttons (bed, bowls, bin, doors, gate, radio, mat, chew, ball, chewable items), hazards with their fix, rain, night, visitors, noise captions, the rooms bar. |
 | `play.js` | The play screen and the `requestAnimationFrame` loop: 1 simulated minute a second at Normal pace (0.5 Slow, 2 Fast), 8 a second through naps and time away, 30 through quiet nights; it stops for cards, training, walks, pauses and the session question. After every action, a line says what changed and why, with small habit chips and a lesson link. Lure training with Yes! timing feedback (scaled by timing help and the measured screen delay); walks on the lead (six moments); toilet moments that wait for Yes!/Reward. |
@@ -353,13 +353,15 @@ Changed, with the reason:
 
 - **Welfare share counts awake minutes only.** Asleep minutes are left out, because a sleeping puppy always counts as fine, and that made neglect look almost as good as care. The spec defines it as the "share of minutes with no urgent need and stress under 40".
 - **The careful carer's welfare par** is per difficulty in `difficulty.json`: 0.9 for gentle, 0.85 for realistic and live. The test checks "at least 90% of its own par in every seed" (spec 11.3).
-- **"Phone the vet" scores as best** on every card. Cards answered by the plan during time skips are marked `auto` and not graded.
+- **"Phone the vet" scores as best** on every card. Cards answered by the plan during time skips, and by "Finish the day on your plan" (`finishDay()` in `schedule.js`), are marked `auto` and not graded.
+- **Card answers are shown in a seeded order** (`cardView()`, `optionOrder()` in `events.js`: the same for a card on a given seed, every time it is drawn), so the best answer is not always first; "Phone the vet" keeps its place. Found by the playtest (`docs/playtest.md`).
+- **Cards wait while you are out**: the director shows none while the player is away, and a milestone that comes due then is held until you are back rather than skipped.
 - **Learning is measured over played time only.** In a quick trial that means the key days, because the skips run on the plan. Alone tolerance counts up to 60 minutes (`aloneToleranceCountUpToMinutes`): beyond that, small ups and downs said more about luck than about the player.
 - **Responsiveness has a floor of 5 minutes**, so a median of 0 against 1 minute does not swing the grade.
 - **New engine rules:**
   - alone tolerance is capped at the adult maximum;
   - a toilet trip has its own lower wee threshold (`gardenWeeOnTripFrom`), so trips succeed in the right proportion;
-  - an exhausted puppy (sleep pressure over 95) sleeps even when aroused or worried;
+  - an exhausted puppy (sleep pressure over 95) sleeps even when aroused or worried; and one held at the top of the scale (`exhaustedSleepAt`, 100) for `exhaustedAwakeMaxMinutes` (30) falls asleep whatever else is going on (`needs.json`, game assumptions; the playtest found puppies awake at full sleep pressure for up to 16 hours);
   - a puppy out with you (walk, vet, outing) can wee on grass, which is neither an accident nor a garden habit.
 - **The careful carer and the plan player** see only what an owner can see (`observe()`: signals, the Puppy log, body language), never the hidden needs.
 - **`tuning.json`** is an extra data file for engine constants that are not curves, so no number lives in code.

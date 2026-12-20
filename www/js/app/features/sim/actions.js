@@ -93,11 +93,12 @@ export const ACTIONS = {
     const s = sim.s;
     if (!home(s) && !(s.night && s.nightAwake)) return no("notHome");
     if (a.to === "garden") { const r = takeOut(sim, { together: true }); sim.helpful("carry"); return r; }
+    /* Carried to another room indoors: a comfort for crying or worry, but no answer to "I need the toilet". */
     if (!sim.D.rooms[a.to]) return no("noRoom");
     if (s.activity && s.activity.kind !== "trip") return no("busy");
     if (s.activity) sim.s.activity = null;
     s.room = a.to; s.player.room = a.to;
-    sim.helpful("carry");
+    sim.helpful("carry", ["toilet"]);
     if (s.beh.id !== "sleep") { sim.rt.startle = true; s.beh.minUntil = s.t; }
     return { ok: true, line: L("sim.line.carried", { room: sim.D.rooms[a.to].label }) };
   },
@@ -245,7 +246,7 @@ export const ACTIONS = {
   tellOff(sim) { const r = punish(sim, "tellOff"); return { ok: true, result: r, line: L("sim.line.tellOff") }; },
   pushAway(sim) { const r = punish(sim, "pushAway"); return { ok: true, result: r, line: L("sim.line.pushAway") }; },
 
-  clean(sim, a = {}) { const spot = clean(sim, a.product || "ordinary"); sim.s.playerMinutes += sim.D.T.playerMinutes.clean; return { ok: true, line: a.product === "enzymatic" ? L("sim.line.cleanEnzymatic") : L("sim.line.cleanOrdinary"), spot }; },
+  clean(sim, a = {}) { if (a.product != null && !(a.product in sim.D.L.cleanerScentMul)) return no("noProduct"); const spot = clean(sim, a.product || "ordinary"); sim.s.playerMinutes += sim.D.T.playerMinutes.clean; return { ok: true, line: a.product === "enzymatic" ? L("sim.line.cleanEnzymatic") : L("sim.line.cleanOrdinary"), spot }; },
 
   fixHazard(sim, a) {
     const s = sim.s, id = a.hazard || a.id, h = s.world.hazards.find((x) => x.id === id);

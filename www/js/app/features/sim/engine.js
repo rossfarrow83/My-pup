@@ -280,9 +280,10 @@ export class Sim {
     if (v != null) { lat.push(v); s.day.lat.push(v); }
     if (lat.length > 400) lat.splice(0, lat.length - 400);
   }
-  helpful(actionType) {
+  /* An action that answers the open signals it helps with (scoring.json signals), except those listed in notFor. */
+  helpful(actionType, notFor) {
     const map = this.D.SC.signals;
-    for (const type of Object.keys(map)) if (this.s.signals.open[type] != null && map[type].includes(actionType)) this.closeSignal(type, "helped");
+    for (const type of Object.keys(map)) if (this.s.signals.open[type] != null && map[type].includes(actionType) && !(notFor && notFor.includes(type))) this.closeSignal(type, "helped");
   }
 
   /* ---------- Helpers used by the modules ---------- */

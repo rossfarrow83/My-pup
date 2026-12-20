@@ -2,7 +2,7 @@
    model, decision cards with costs and rubric grades, health conditions with kind resolutions, and the
    always-available "Phone the vet". No condition ever leads to death or visible injury. */
 import { L } from "./words.js";
-import { STREAMS, draw } from "./rng.js";
+import { STREAMS, draw, hash32 } from "./rng.js";
 import { addNeed, ageDays, dayIndex, logEvent, trialDay } from "./state.js";
 import { credit, exposure, learningFactor } from "./learning.js";
 import { visitorArrives } from "./world.js";
@@ -68,6 +68,9 @@ export function directorTick(sim) {
     E.queue.push({ card: p.id, vars: {}, milestone: true, at: p.at });
   }
   if (!E.queue.length) return;
+  /* While the player is out, every card waits until they are back (nobody can answer it); a milestone's time to be
+     skipped (maxDelayMinutes) starts again from the moment they are home. */
+  if (s.player.away) { for (const q of E.queue) if (q.milestone && q.at < s.t) q.at = s.t; return; }
   /* Health cards first, then the next beat of a scenario already under way (it follows the beat before at its own
      time: at the vet, at night, in the middle of something); then the oldest. */
   const rank = (q) => (q.health ? 2 : q.scene ? 1 : 0);
@@ -140,6 +143,24 @@ export function queueCard(sim, card, vars, health) {
 
 const fill = (text, vars) => String(text || "").replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
 
+const isPhoneOpt = (o) => !!(o.isPhoneVet || /^phone/.test(o.id));
+
+/* The order a card's options are shown in. In the data the best answer is nearly always written first, so a player who
+   always took the first one would be graded "as good as a careful carer" without reading a card (found by the playtest,
+   docs/playtest.md). The answers are shuffled, the same way every time for a seed and card (so replays and What if?
+   match); "Phone the vet" keeps its place. */
+export function optionOrder(sim, cardId) {
+  const opts = sim.D.cards[cardId].card.options, free = [], slots = [];
+  opts.forEach((o, i) => { if (!isPhoneOpt(o)) { free.push(o); slots.push(i); } });
+  for (let i = free.length - 1; i > 0; i--) {
+    const j = hash32(sim.s.seed, "cardOrder", cardId, i) % (i + 1);
+    [free[i], free[j]] = [free[j], free[i]];
+  }
+  const out = opts.slice();
+  slots.forEach((slot, k) => { out[slot] = free[k]; });
+  return out;
+}
+
 /* The pending card as plain data for the UI. Grades are not shown to players. */
 export function cardView(sim) {
   const s = sim.s, D = sim.D, p = s.events.pending;
@@ -147,7 +168,7 @@ export function cardView(sim) {
   const def = D.cards[p.card];
   return {
     id: p.card, title: def.card.title, body: fill(def.card.body, p.vars), health: !!def.health, shownAt: p.shownAt,
-    options: def.card.options.map((o) => ({ id: o.id, label: fill(o.label, p.vars), costs: Object.assign({}, o.costs), phoneVet: !!(o.isPhoneVet || /^phone/.test(o.id)) }))
+    options: optionOrder(sim, p.card).map((o) => ({ id: o.id, label: fill(o.label, p.vars), costs: Object.assign({}, o.costs), phoneVet: !!(o.isPhoneVet || /^phone/.test(o.id)) }))
   };
 }
 
@@ -346,7 +367,7 @@ export function hazardFound(sim, h) {
   if (h.fixed || h.found) return;
   h.found = true;
   s.stats.hazardsFound++; s.day.hazardsFound++;
-  sim.emergent("hazardFound", { hazard: def.label, id: h.id });
+  sim.emergent("hazardFound", { hazard: def.label, hazardId: h.id });
   const vars = { hazard: def.label };
   if (def.kind === "ingest" || def.kind === "chemical") { h.fixed = true; startCondition(sim, "ingested", vars); }
   else if (def.kind === "cable") queueCard(sim, "cableNearMiss", vars, true);
