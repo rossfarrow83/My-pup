@@ -33,6 +33,8 @@ scripted checks in `tests/a11y.js`. No screen reader testing on real devices yet
    not run this way (a step waits 200 ms for a note, or counts requests); the pilot's Feedback button and dialog
    are checked in their own section instead, with focus kept in the dialog and returned to the button. `A11Y_QUICK=1` skips
    this part; `A11Y_ONLY=7a,7h` runs only some sections.
+   Target size (2.5.8) across every screen with every flag on, the admin console and the partner portal: `tests/targets.js`
+   (docs/ux-review.md, third pass).
 3. **Checks axe cannot make**, scripted:
    - the main flow by keyboard alone (first run, stop 1, a lesson with its try-it and check cards, the quick trial
      from start to finish, the theory test, the hazard room, the reading clips, the certificate with a typed name),

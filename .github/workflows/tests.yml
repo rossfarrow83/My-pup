@@ -199,6 +199,8 @@ jobs:
         run: node tests/demo.js
       - name: The demo walkthrough video, without recording (captions in en, de and cy matching, one line each, no figure not on screen; the 12 tour stops, 60 to 100 s; the script's options; the recording itself is run by hand, docs/demo.md)
         run: node --test tests/demo-video.test.mjs
+      - name: Touch targets (every flag on, 320 and 390 px - the app's screens, the admin console and the partner portal; nothing interactive under 24 by 24 px outside a sentence, WCAG 2.5.8; 24 to 44 px listed; no overlapping targets, squeezed tables, overflow or missing focus outline on the admin console and partner portal)
+        run: node tests/targets.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

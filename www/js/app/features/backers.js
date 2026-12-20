@@ -241,7 +241,7 @@ export function vCredits() {
     : BK.credits === undefined ? `<p class="small" role="status">${t("backers.loading")}</p>`
     : `<ul class="bk-credits" id="bk-credits">${list.map((x) => `<li><b>${esc(x.name)}</b>${x.rescue ? ` <span class="small">${t("backers.sponsored", { rescue: esc(x.rescue) })}</span>` : ""}</li>`).join("")}</ul>`;
   return `${back}<h1>${t("backers.credits_heading")}</h1><p class="lede">${t("backers.credits_lede")}</p><div class="card">${body}</div>
-    <p class="small"><a href="supporters.html">${t("backers.supporters_page")}</a></p>`;
+    <p class="small"><a class="linkrow" href="supporters.html">${t("backers.supporters_page")}</a></p>`;
 }
 
 /* ---------- The founding backers' vote ---------- */

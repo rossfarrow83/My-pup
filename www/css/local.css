@@ -5,10 +5,13 @@ h4 { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0; 
 #local-area .pair { grid-template-columns: 1fr auto; }
 @media (max-width: 360px) { #local-area .pair { grid-template-columns: 1fr; } }   /* at 320 px the box was too narrow for its own hint ("Postcode district or t...") */
 .lgroup { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
-ul.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.links { list-style: none; margin: -12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }   /* -12px: the first name as close under its heading as before */
 ul.links li, ul.partners li { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 ul.links a, ul.partners a { color: var(--ink); font-weight: 700; padding: 4px 0; }
 ul.links a:focus-visible, ul.partners a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+/* An official link is 44 px tall (it was 31): the box reaches up into the space that was the gap between links (10 px,
+   now 0) and the name sits at its foot, next to who runs it, so the list is 3 px a link taller and looks as before. */
+ul.links a { display: flex; align-items: flex-end; align-self: flex-start; min-height: 44px; padding: 0 0 3px; }
 ul.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 ul.partners .row, .meetup .row { flex-wrap: wrap; gap: 6px; }
 .fmt { border-left: 4px solid var(--green); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }

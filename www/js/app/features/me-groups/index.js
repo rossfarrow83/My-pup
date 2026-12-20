@@ -317,7 +317,7 @@ if (typeof document !== "undefined" && !$id("me-groups-style")) {
   s.id = "me-groups-style";
   s.textContent = [
     ".me-toc{margin:2px 0 0}.me-toc p{margin:0 0 4px}.me-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}",
-    ".me-toc a{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}",
+    ".me-toc a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}",
     ".me-secs{display:flex;flex-direction:column;gap:12px}",
     ".me-sec-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}",
     ".me-sec-btn{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}",

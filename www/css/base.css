@@ -85,7 +85,17 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 .cert dd { margin: 0; font-weight: 700; }
 .certqr { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; } .certqr svg { flex: none; background: #fff; border-radius: 6px; }
 .sitelinks { text-align: center; } .sitelinks a { color: inherit; }
+/* The footer's links (Join the waitlist · Check a certificate · Privacy · Terms) were 16 px tall: each is a 44 px box,
+   the rows of them wrap as before (2.5.8 and the app's 44 px rule; docs/ux-review.md, third pass). */
+.sitelinks a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 input[type="text"] { font: inherit; width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+/* Date and number boxes drawn like the text boxes (they were the browser's own, 21 px tall), and the file picker's
+   button 44 px tall (it was 21). :where() keeps these at no weight, so a screen's own rule (.cmp-input, #ci-date, the
+   admin console's inputs) still wins. Used by the app, the admin console and the partner portal. */
+:where(input[type="date"], input[type="number"]) { font: inherit; width: 100%; max-width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+:where(input[type="date"], input[type="number"], input[type="file"]):focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+:where(input[type="file"]) { font: inherit; max-width: 100%; }
+:where(input[type="file"])::file-selector-button { font: inherit; font-weight: 700; min-height: 44px; margin: 0 10px 0 0; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 label { font-weight: 700; font-size: 14px; }
 .progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--green); }

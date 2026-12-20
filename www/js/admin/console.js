@@ -651,7 +651,22 @@ function onChange(e) {
 }
 
 /* ---------- Start-up ---------- */
+/* Below 760 px a table scrolls sideways on its own (admin.css). One that scrolls can be reached and scrolled by
+   keyboard (2.1.1; axe's scrollable-region-focusable): tabindex 0 while it scrolls, taken away when it fits. Run after
+   every change to the page (each tab draws its own tables) and on resize. */
+function scrollTables() {
+  for (const t of document.querySelectorAll("#main .atable, #main .ascroll")) {
+    const scrolls = t.scrollWidth > t.clientWidth + 1;
+    if (scrolls && !t.hasAttribute("tabindex")) t.setAttribute("tabindex", "0");
+    else if (!scrolls && t.getAttribute("tabindex") === "0") t.removeAttribute("tabindex");
+  }
+}
+let scrollTablesQueued = false;
+const queueScrollTables = () => { if (scrollTablesQueued) return; scrollTablesQueued = true; requestAnimationFrame(() => { scrollTablesQueued = false; scrollTables(); }); };
 async function start() {
+  const main = $("#main");
+  if (main && window.MutationObserver) new MutationObserver(queueScrollTables).observe(main, { childList: true, subtree: true });
+  window.addEventListener("resize", queueScrollTables);
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-act], [data-tab]"); if (!b || b.disabled) return;
     if (b.dataset.tab) { e.preventDefault(); return go(b.dataset.tab); }

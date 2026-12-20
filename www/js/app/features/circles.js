@@ -38,7 +38,7 @@ export function circlesHtml() {
     <div class="fmt" id="fmt-walk"><h4>${FORMATS.walk}</h4><p class="small">${t("circles.only_for_puppies_whose_vet")}</p>
       <ul class="small rules-list"><li>${t("circles.lead_on_unless_you_are")}</li><li>${t("circles.read_the_dogs_lip_licking")}</li><li>${t("circles.ask_before_your_puppy_says")}</li><li>${t("circles.pick_up_after_your_dog")}</li><li>${t("circles.ask_before_giving_treats_to")}</li></ul></div>
     <details><summary>${t("circles.staying_safe")}</summary><ul class="small rules-list"><li>${t("circles.adults_only_18_or_over")}</li><li>${t("circles.public_places_only_never_meet")}</li><li>${t("circles.first_names_only_keep_phone")}</li><li>${t("circles.tell_someone_where_you_are")}</li><li>${t("circles.leave_if_you_feel_uneasy")}</li></ul></details>
-    <p class="small" id="circles-support"><a href="support.html">${t("circles.report_a_concern")}</a></p>
+    <p class="small" id="circles-support"><a class="linkrow" href="support.html">${t("circles.report_a_concern")}</a></p>
     ${cloudOn() ? meetupsHtml() : `<p class="note" id="circles-off">${t("circles.finding_and_joining_meet_ups")}</p>`}</div>`;
 }
 export const commMsg = () => `<p class="small" id="comm-msg" role="status" aria-live="polite">${esc(comm.msg)}</p>`;

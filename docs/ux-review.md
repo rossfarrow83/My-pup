@@ -70,6 +70,59 @@ scripted checks), and in the browser suites named below. Pictures: before on the
 ![13: the end of the Road](ux-review/fixed-road-end.png)
 ![14: the puppy game at 320 by 640 px](ux-review/fixed-sim-bar.png)
 
+### Third pass: touch targets (branch `feat/tapfix`)
+
+The official links on Local measured 31 px tall against the app's own 44 px standard, so a sweep now measures every
+target. `tests/targets.js` runs with every flag on (as `tests/all-flags.js` does), at 320 and 390 px, over the first
+run, the four tabs, every screen they lead to, the features' entry points, a stop, a lesson, the certificate, Local
+with an area saved, every tab of the admin console and every tab of each of the partner portal's organisations (150
+screens). On each it measures every visible `a`, `button`, `[role=button]`, `input`, `select` and `summary`. Anything
+under 24 by 24 px fails (WCAG 2.2 AA 2.5.8). A link or text button inside a sentence is exempt, as 2.5.8 allows, and a
+checkbox is measured with its label. Anything from 24 to 44 px is listed but does not fail. On the admin console and
+the partner portal it also fails on targets that overlap, text broken inside its words (a squeezed table), anything
+wider than the screen, and a link or text button with no focus outline. All of these fixes are layout only: no new
+flag and no change to wording. Pictures are at 320 px: before on the left, after on the right, light above and dark
+below.
+
+| What | Before | After |
+|---|---|---|
+| Local, "Find help near you": the official links | 31 px tall | 44 px. The link's box reaches up into what was the 10 px gap between links, with the name at its foot next to who runs it, so each link is 3 px taller and the list looks as before |
+| The footer links (Join the waitlist · Check a certificate · Privacy · Terms · Support and reporting, on the Road and Me) | 16 px tall | 44 px each. The rows wrap as before but are further apart |
+| A link on its own line ("Everyone who backed us: the supporters page" on Credits, "Worried about someone…" in circles) | 16 px (credits), 35 px | `a.linkrow` in `css/a11y.css`: 44 px |
+| Date and number boxes (lifecycle's arrival date, a gift's send date; the portal's "How many codes") | the browser's own box, 21 px tall | drawn like the text boxes, 48 px (`:where()` in `css/base.css`, so a screen's own style such as `.cmp-input` or `#ci-date` still applies) |
+| File pickers (pilot feedback's picture, the admin console's backer import, the portal's bulk file and logo) | 21 to 24 px | the picker's button is 44 px, drawn as a ghost button |
+| Admin console: checkboxes with their labels (Feature switches' language and season lists, the experiment builder, Waitlist's "Only people who agreed", Campaign's "Reached", Videos' reviewers) | 22 px | 44 px; the switch lists sit side by side |
+| Admin console: disclosures (Insights' "Show as a table", Escalation guidance, Add a clip, the directory's and support's) | 19 to 23 px | 44 px; inside a `.guide` box the summary uses the box's own padding, so the box stays the same size |
+| Admin console at 320 to 390 px: tables (Feature switches, Content status, Councils & examiners, Insights' breakdowns, Pilot, Campaign tiers, Lifecycle emails, Research, Waitlist, Service health) | squeezed into the screen a letter or two a line ("a / d / a / p / t / i / v / e"; "1895" over four lines) | below 760 px each table scrolls sideways on its own, as a data table may (1.4.10). Words wrap only between words, and every column is at least 4.5 em wide. The table keeps its table role (checked with Playwright's `getByRole`, and axe through the hook) and holds its screen-reader-only labels, which made the page 445 px wide until the table was given `position: relative`. A table that scrolls can be reached by keyboard: `console.js` gives it `tabindex="0"` while it scrolls, and a focus outline |
+| Text buttons (`.linkbtn`) on the admin console and partner portal (Save, Stop this link, Leave, Copy, Revoke…, Edit, Remove…) | 32 px (portal), 24 px (admin) | as in the app: 44 px tall on their own, at least 24 px inside a sentence. The focus outline was already there in light and dark, and the sweep now checks it |
+| Tabs, and Sign out, on the admin console and partner portal; the contents list on Me (`meGroups`) | 42, 43 and 40 px | 44 px |
+
+![Local's official links](ux-review/tapfix-local.png)
+![The footer links](ux-review/tapfix-footer.png)
+![Credits: the supporters page link](ux-review/tapfix-credits.png)
+![A date box (lifecycle)](ux-review/tapfix-date.png)
+![Admin: Feature switches at 320 px](ux-review/tapfix-admin-switches.png)
+![Admin: Show as a table](ux-review/tapfix-admin-summary.png)
+![Admin: the backer import's file picker](ux-review/tapfix-admin-file.png)
+![Portal: an examiner's Save](ux-review/tapfix-portal-handoffs.png)
+![Portal: a council's Stop this link](ux-review/tapfix-portal-links.png)
+![Portal: Leave](ux-review/tapfix-portal-leave.png)
+![Portal: How many codes](ux-review/tapfix-portal-number.png)
+
+The sweep still lists these from 24 to 44 px, and they are left as they are:
+
+- the four sound volume sliders on Me (24 px tall: a slider's own height, with a wide track);
+- "Clear it" after the saved area on Local (24 px, in its sentence);
+- "Terms", "Copy" and "Save" (44 px tall, 39 to 41 px wide: short words);
+- the experiment builder's "cy" checkbox (44 px tall, 42 px wide);
+- the email reminders and pilot feedback "details" checkboxes (41 and 44 px, with labels that wrap).
+
+Links inside sentences, which 2.5.8 exempts, are listed separately: privacy notice links, "the certificate check page",
+"Me, Settings" and "Redeem a backer code" (24 px through the `css/a11y.css` rule), and the `docs/…` links on the
+admin console. One overlap in the app is listed but does not fail. On the first run's last step the puppy stands at
+the garden door, so its button and the door's overlap by 35 px at 320 px (9 px at 390 px). This is by design: the
+door's uncovered part stays wider than 44 px.
+
 ## Suggestions (not done)
 
 These are design decisions, left as they are.

@@ -13,7 +13,7 @@
 .ichart .ival { fill: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ichart .inote { fill: var(--muted); font-size: 12px; font-weight: 400; }
 .ichart .iaxis { stroke: var(--line); stroke-width: 1; }
-.itable summary { font-size: 13px; cursor: pointer; color: var(--muted); }
+.itable summary { font-size: 13px; cursor: pointer; color: var(--muted); }   /* 44 px tall: admin.css */
 .itable table { margin-top: 6px; }
 @media (forced-colors: active) {
   .ichart .ibar { fill: CanvasText; }
