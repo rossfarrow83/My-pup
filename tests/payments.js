@@ -390,15 +390,18 @@ const CLOUD = (passes, covered) => `(function () {
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('trialrun.pay.v1') || '{"v":1}'); s.web = [{ pass: 'learner', ref: 'cs_test_earlier00001', market: 'uk', at: 1, revoked: true }]; localStorage.setItem('trialrun.pay.v1', JSON.stringify(s)); });
     await p.reload();
     check(await p.evaluate(() => !TR.hasPass()), 'signed out, with no pass: locked');
-    await p.evaluate(() => window.__signIn()); await p.waitForTimeout(300);
+    await p.evaluate(() => window.__signIn());
+    await until(p, () => TR.payAccess().pass === 'household' && TR.payAccess().viaHousehold);
     check(await p.evaluate(() => TR.payAccess().pass === 'household' && TR.payAccess().viaHousehold), 'signed in: a household pass held by someone in their household covers them');
+    await until.node(() => W.claims.length >= 1);
     check(W.claims.length === 1 && W.claims[0].includes('cs_test_earlier00001') && W.calls.find((c) => c.path === '/claim').auth === 'Bearer jwt-test', 'on sign-in, purchases made on this device are claimed for the account (with the access token)', W.claims);
     await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
     check(/shared by your household/.test(await p.locator('#pay-me').innerText()), 'Me says the pass is shared by the household');
     await p.context().close();
     const q = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY }, cloud: CLOUD([{ pass: 'learner', source: 'app_store' }], false) });
     await q.goto(URL);
-    await q.evaluate(() => window.__signIn()); await q.waitForTimeout(300);
+    await q.evaluate(() => window.__signIn());
+    await until(q, () => TR.payAccess().pass === 'learner' && TR.payAccess().source === 'account');
     check(await q.evaluate(() => TR.payAccess().pass === 'learner' && TR.payAccess().source === 'account'), 'signed in on the web: a pass bought in the app comes from the account');
     await q.context().close();
   }
@@ -415,7 +418,8 @@ const CLOUD = (passes, covered) => `(function () {
     // With no payments website set, the "not switched on" note is neutral
     // information (.alert.info), not an error.
     const q = await mk({ flags: { payments: true }, config: { paymentsUrl: '' }, viewport: { width: 320, height: 640 } });
-    await q.goto(URL + '#paywall'); await q.waitForTimeout(300);
+    await q.goto(URL + '#paywall');
+    await until(q, () => [...document.querySelectorAll('#view .alert')].some((e) => /not switched on in this version yet/.test(e.textContent)));
     const note = await q.evaluate(() => { const a = [...document.querySelectorAll('#view .alert')].find((e) => /not switched on in this version yet/.test(e.textContent)); return a ? { info: a.classList.contains('info'), bg: getComputedStyle(a).backgroundColor } : null; });
     check(note && note.info, 'the "Buying a pass is not switched on" note is styled as information, not an error');
     await q.context().close();

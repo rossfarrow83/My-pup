@@ -169,7 +169,13 @@ export function runSkip(plan) {
 }
 
 /* ---------- Live trial (spec 3.12): the same model on the real clock ---------- */
-export function liveNowT() { const L = S.sim && S.sim.live; return L ? Math.max(0, Math.floor((Date.now() - L.startedAt) / 60000)) : 0; }
+/* The model's minutes follow the local clock on the wall, not the time elapsed: across the change to or from summer
+   time a live trial's day stays in step with the phone's clock (breakfast, bedtime and their reminders at the same
+   local time every day). On the night the clocks go forward the model moves on an hour at once; when they go back it
+   waits an hour. wall(ms) is the local time as if it were UTC. */
+const wall = (ms) => ms - new Date(ms).getTimezoneOffset() * 60000;
+export const liveTOf = (ms) => Math.floor((wall(ms) - wall(S.sim.live.startedAt)) / 60000);
+export function liveNowT() { const L = S.sim && S.sim.live; return L ? Math.max(0, liveTOf(Date.now())) : 0; }
 export function liveEndT() { const L = S.sim.live; return L.days * 1440; }
 /* Plays the model forward to now after the app was closed. Returns what happened, for the "While you were away" card. */
 export function liveResumeSim() {
@@ -190,7 +196,11 @@ export function liveMoments() { return SIM ? momentsForDay(SIM, S.sim.plan.momen
    [{ id ("2026-12-14-breakfast"), k, kind, g (part of the day), t (sim minute), at (ms), win (minutes), command, done }]
    from sim minute fromT to toT (default: the end of the trial). */
 const KIND = { takeOut: "toilet", feed: "meal", train: "train", walk: "walk", nightTrip: "night" };
-export const liveAt = (tt) => S.sim.live.startedAt + tt * 60000;
+export const liveAt = (tt) => {
+  const w = wall(S.sim.live.startedAt) + tt * 60000;   /* the moment whose local time is w (in the hour skipped in spring: an hour later) */
+  const at = w + new Date(w).getTimezoneOffset() * 60000;
+  return w + new Date(at).getTimezoneOffset() * 60000;
+};
 export const liveDayOf = (tt) => Math.floor(tt / 1440);
 export function liveGroup(tt) {
   const N = simData().N, mod = ((SIM.s.startMinute + tt) % 1440 + 1440) % 1440, off = N.lightsOutMinute, on = N.lightsOnMinute;

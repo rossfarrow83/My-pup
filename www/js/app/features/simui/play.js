@@ -401,16 +401,29 @@ function refreshNow(force) {
 /* The action bar is drawn again whenever what it offers might change, which happens often while the day runs (the puppy
    falls asleep, wakes, starts something new). Replacing every button each time could swallow a tap that landed just
    as the bar was drawn again (pressed on the old button, released on the new one). So buttons that come out the same
-   are kept, the very same elements, and only what changed is replaced; rows of buttons are matched the same way. */
+   are kept, the very same elements, and only what changed is replaced; rows of buttons are matched the same way.
+   A button the coaching or a hint is glowing carries sim-glow (added to the live button by hints.js, not drawn here),
+   and one that has glowed keeps a class attribute the browser has written out again ("btn" where "btn " was drawn).
+   Neither makes it a different button, or the very button the person is asked to press would be the one replaced on
+   every redraw: buttons are compared with their class names as a set, without sim-glow. */
 function patchBar(bar, html) {
   const tpl = document.createElement("template"); tpl.innerHTML = html;
   morph(bar, tpl.content);
 }
 const sameAttrs = (a, b) => a.attributes.length === b.attributes.length && [...a.attributes].every((x) => b.getAttribute(x.name) === x.value);
+const LIVE_CLASSES = ["sim-glow"];
+function plain(node) {
+  if (node.nodeType !== 1) return node;
+  const c = node.cloneNode(true);
+  for (const x of [c, ...c.querySelectorAll("[class]")]) if (x.hasAttribute("class")) x.setAttribute("class", [...x.classList].filter((y) => !LIVE_CLASSES.includes(y)).join(" "));
+  return c;
+}
 function morph(cur, next) {
-  const pool = [...cur.childNodes], used = new Set(), out = [];
+  const pool = [...cur.childNodes], used = new Set(), out = [], seen = new Map();
+  const asDrawn = (o) => { if (!seen.has(o)) seen.set(o, plain(o)); return seen.get(o); };
   for (const n of [...next.childNodes]) {
-    let k = pool.find((o) => !used.has(o) && o.isEqualNode(n));
+    const pn = plain(n);
+    let k = pool.find((o) => !used.has(o) && asDrawn(o).isEqualNode(pn));
     if (!k && n.nodeType === 1 && n.tagName === "DIV") { k = pool.find((o) => !used.has(o) && o.nodeType === 1 && o.tagName === "DIV" && sameAttrs(o, n)); if (k) morph(k, n); }
     if (k) used.add(k);
     out.push(k || n);

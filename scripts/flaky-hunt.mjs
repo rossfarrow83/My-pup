@@ -9,6 +9,8 @@
      -n <runs>        runs per suite (default 3)
      --load <k>       k busy loops beside each run (stress-ng --cpu k when installed, else k node processes; default 0)
      --throttle <r>   slow every page's CPU r times (TR_CPU_THROTTLE=r, honoured by tests/lib/ready.js; default off)
+     --shift-days <d> run each suite with its own (Node) clock d days ahead (negative: behind), pages untouched
+                      (tests/lib/shift-date.js): finds steps that pass only until some real date
      --timeout <min>  kill a run after this many minutes and count it as failed (default 30)
      --logs <dir>     keep each run's output here (default: a new folder under the system temp folder)
      --json <file>    also write the results as JSON
@@ -23,13 +25,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const opt = { n: 3, load: 0, throttle: 0, timeout: 30, logs: '', json: '', stop: false };
+const opt = { n: 3, load: 0, throttle: 0, shift: 0, timeout: 30, logs: '', json: '', stop: false };
 const suites = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '-n') opt.n = +args[++i];
   else if (a === '--load') opt.load = +args[++i];
   else if (a === '--throttle') opt.throttle = +args[++i];
+  else if (a === '--shift-days') opt.shift = +args[++i];
   else if (a === '--timeout') opt.timeout = +args[++i];
   else if (a === '--logs') opt.logs = args[++i];
   else if (a === '--json') opt.json = args[++i];
@@ -61,6 +64,8 @@ fs.mkdirSync(logs, { recursive: true });
 const env = Object.assign({}, process.env);
 if (!env.NODE_PATH) { const g = spawnSync('npm', ['root', '-g'], { encoding: 'utf8' }).stdout.trim(); if (g) env.NODE_PATH = g; }
 if (opt.throttle > 1) env.TR_CPU_THROTTLE = String(opt.throttle);
+if (opt.shift) env.TR_SHIFT_DAYS = String(opt.shift);
+const preload = opt.shift ? ['-r', path.join(ROOT, 'tests/lib/shift-date.js')] : [];
 
 /* Background load for the whole hunt. */
 const loaders = [];
@@ -85,7 +90,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function runOnce(f, log) {
   return new Promise((resolve) => {
     const t0 = Date.now();
-    const c = current = spawn(process.execPath, [f], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+    const c = current = spawn(process.execPath, [...preload, f], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let out = '';
     c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; });
     const killer = setTimeout(() => { out += `\nFAIL flaky-hunt: killed after ${opt.timeout} min\n`; try { process.kill(-c.pid, 'SIGKILL'); } catch (e) { c.kill('SIGKILL'); } }, opt.timeout * 60000);
@@ -99,7 +104,7 @@ function runOnce(f, log) {
 }
 
 const load = startLoad();
-console.log(`flaky-hunt: ${suites.length} suite(s) x ${opt.n}, load: ${load}, page CPU throttle: ${opt.throttle > 1 ? opt.throttle + 'x' : 'off'}, logs: ${logs}`);
+console.log(`flaky-hunt: ${suites.length} suite(s) x ${opt.n}, load: ${load}, page CPU throttle: ${opt.throttle > 1 ? opt.throttle + 'x' : 'off'}${opt.shift ? `, Node clock ${opt.shift > 0 ? '+' : ''}${opt.shift} days` : ''}, logs: ${logs}`);
 const results = [];
 for (const s of suites) {
   const f = file(s), name = short(s);
@@ -134,5 +139,5 @@ for (const r of results) {
   const firsts = [...new Set(r.runs.filter((x) => !x.pass).map((x) => x.first))];
   console.log(`| ${pad(r.suite, w)} | ${pad(p, 4)} | ${pad(fl, 4)} | ${pad(Math.max(...r.runs.map((x) => x.secs)), 10)} | ${firsts.join(' / ')}`);
 }
-if (opt.json) fs.writeFileSync(opt.json, JSON.stringify({ load, throttle: opt.throttle, n: opt.n, results }, null, 2));
+if (opt.json) fs.writeFileSync(opt.json, JSON.stringify({ load, throttle: opt.throttle, shiftDays: opt.shift, n: opt.n, results }, null, 2));
 process.exit(failed ? 1 : 0);

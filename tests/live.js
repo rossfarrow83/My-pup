@@ -126,7 +126,10 @@ const NATIVE = () => {
   check(st.sts === before && st.mode === 'live' && st.status === 'running' && st.view === 'trial', 'progress survives a reload');
   await p.waitForFunction((n) => window.__ln().sched.length > n, schedBefore);
   ln = await p.evaluate(() => window.__ln());
-  check(ln.pending.length === ln.sched[ln.sched.length - 1].length && ln.pending.every((n) => n.at > Date.now()), 'after the reload the old reminders are replaced by the ones still to come', { pending: ln.pending.length });
+  /* "Still to come" by the page's clock (set to 14 December 2026), not this machine's: compared with the real time this
+     failed in every run once the real date passed the trial's last reminder. */
+  const pageNow = await p.evaluate(() => Date.now());
+  check(ln.pending.length === ln.sched[ln.sched.length - 1].length && ln.pending.every((n) => n.at > pageNow), 'after the reload the old reminders are replaced by the ones still to come', { pending: ln.pending.length, pageNow, first: ln.pending[0] && ln.pending[0].at });
 
   // Close the app overnight, open it at 09:00 on Tuesday: catch-up
   await p.goto('about:blank');

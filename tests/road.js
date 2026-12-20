@@ -4,6 +4,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');
+const { until } = require('./lib/until');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -130,7 +131,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.evaluate(() => { ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; S.test[k].status = 'done'; }); save(); render(); });
   st = await p.evaluate(() => ({ n: nextStep(), done: stopsDone() }));
   check(st.n.label.replace(/\u2060/g, '') === 'See your P-plate' && st.done === 10, 'with everything passed, Next step shows the P-plate', st);
-  await p.waitForTimeout(1500);
+  await until(p, () => !!document.querySelector('#road .stop.end .flip.on'));   /* it flips 450 ms after the Road draws */
   check(await p.locator('#road .stop.end .flip.on').count() === 1, 'the end stop’s L-plate has flipped to a P-plate');
   await p.evaluate(() => document.querySelector('#road .stop.end').scrollIntoView({ block: 'center' }));
   await p.screenshot({ path: DIR + 'road-plate.png' });

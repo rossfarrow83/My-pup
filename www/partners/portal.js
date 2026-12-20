@@ -290,12 +290,41 @@ function restoreFocus(m, k) {
   try { n.focus({ preventScroll: true }); if (k.caret) n.setSelectionRange(k.caret[0], k.caret[1]); } catch (e) { /* not a text field */ }
 }
 
+/* Keeping what was typed: for the same reason, a field someone had filled in (text, a number, a choice, a ticked box,
+   a chosen file) came back empty when the tab's data arrived after they had started: a slow answer wiped the form.
+   A field the person changed keeps their value across a redraw when it is drawn again with the same id and the same
+   starting value; a form they have sent is drawn as the app says (its handler decides what stays). */
+const FIELDS = "input[id], select[id], textarea[id]";
+function changed(el) {
+  if (el.type === "file") return !!(el.files && el.files.length);
+  if (el.type === "checkbox" || el.type === "radio") return el.checked !== el.defaultChecked;
+  if (el.tagName === "SELECT") return el.multiple ? [...el.options].some((o) => o.selected !== o.defaultSelected) : el.selectedIndex !== Math.max(0, [...el.options].findIndex((o) => o.defaultSelected));
+  return el.value !== el.defaultValue;
+}
+const start0 = (el) => (el.type === "checkbox" || el.type === "radio" ? el.defaultChecked : el.tagName === "SELECT" ? [...el.options].map((o) => o.defaultSelected).join() : el.type === "file" ? "" : el.defaultValue);
+function typedFields(m) {
+  return [...m.querySelectorAll(FIELDS)].filter((el) => !(el.form && el.form.__sent) && changed(el))
+    .map((el) => ({ id: el.id, tag: el.tagName, type: el.type, start: start0(el), value: el.value, checked: el.checked, files: el.type === "file" ? el.files : null }));
+}
+function keepTyped(m, kept) {
+  for (const k of kept) {
+    const n = m.querySelector("#" + CSS.escape(k.id));
+    if (!n || n.tagName !== k.tag || n.type !== k.type || start0(n) !== k.start || changed(n)) continue;
+    if (k.files) { try { n.files = k.files; } catch (e) { /* an old browser: the file is chosen again */ } }
+    else if (k.type === "checkbox" || k.type === "radio") n.checked = k.checked;
+    else n.value = k.value;
+  }
+}
+/* A form counts as sent from its submit until the person changes one of its fields again (start() below). */
+const sent = (f, yes) => { if (f) f.__sent = !!yes; };
+
 export function render() {
   const m = $("#main"); if (!m) return;
   who();
   const views = { closed: vClosed, noaccounts: vNoAccounts, signin: vSignIn, create: vCreate, main: vMain, loading: () => `<p class="loading" role="status">${t("portal.loading")}</p>` };
-  const k = focusKey(m);
+  const k = focusKey(m), typed = typedFields(m);
   m.innerHTML = views[ST.phase]();
+  keepTyped(m, typed);
   restoreFocus(m, k);
 }
 
@@ -474,7 +503,8 @@ async function start() {
     if (b.dataset.tab) { e.preventDefault(); return go(b.dataset.tab); }
     const fn = ACTIONS[b.dataset.act] || EXT.actions[b.dataset.act]; if (fn) { e.preventDefault(); fn(b); }
   });
-  document.addEventListener("submit", (e) => { const f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault(); const fn = FORMS[f.dataset.form] || EXT.forms[f.dataset.form]; if (fn) fn(f); });
+  document.addEventListener("submit", (e) => { const f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault(); sent(f, true); const fn = FORMS[f.dataset.form] || EXT.forms[f.dataset.form]; if (fn) fn(f); });
+  for (const type of ["input", "change"]) document.addEventListener(type, (e) => sent(e.target && e.target.form, false), true);
   document.addEventListener("input", onInput);
   document.addEventListener("change", (e) => { if (["f-status", "org-pick"].includes(e.target.id) || e.target.name === "i-mode" || e.target.dataset.change != null) onInput(e); });
 

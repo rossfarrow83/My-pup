@@ -22,7 +22,7 @@ import { forecastNightWakings } from "../sim/index.js";
 import { SIM_WANTED } from "./load.js";
 import { P, doAct, onAct, setLine } from "./play.js";
 import { MOMENT_KEYS, remDef } from "./reminders.js";
-import { adoptSave, endTrialNow, liveAt, liveDayOf, liveEndT, liveGroup, liveNowT, livePlanned, persist, sim, simData, simS } from "./store.js";
+import { adoptSave, endTrialNow, liveAt, liveDayOf, liveEndT, liveGroup, liveNowT, livePlanned, liveTOf, persist, sim, simData, simS } from "./store.js";
 
 const GROUPS = ["morning", "day", "evening", "night"];
 const KINDS = ["meal", "toilet", "train", "walk", "night"];
@@ -102,7 +102,7 @@ function sharedMoments() {
 }
 /* Steps the simulation on to real time ms (no further than now), so an answer from another phone lands at its minute. */
 function stepToMs(ms) {
-  const m = sim(), target = Math.min(Math.floor((ms - L().startedAt) / 60000), liveNowT(), liveEndT());
+  const m = sim(), target = Math.min(liveTOf(ms), liveNowT(), liveEndT());
   if (target > m.s.t) m.stepTo(target);
 }
 /* A snapshot from another phone, as plain data: finite numbers, true/false, null, strings without the characters that
@@ -154,7 +154,7 @@ export const SIM_HOST = {
   },
   serverMoments: (list) => {
     const l = L();
-    for (const sm of list) if (sm.status === "done" && !l.answered.some((a) => a.id === sm.id)) { const k = keyOf(sm.id), at = Date.parse(sm.done_at) || Date.now(); l.answered.push({ k, t: Math.floor((at - l.startedAt) / 60000), who: Math.max(0, lhIdx(sm.done_by)), id: sm.id }); }
+    for (const sm of list) if (sm.status === "done" && !l.answered.some((a) => a.id === sm.id)) { const k = keyOf(sm.id), at = Date.parse(sm.done_at) || Date.now(); l.answered.push({ k, t: liveTOf(at), who: Math.max(0, lhIdx(sm.done_by)), id: sm.id }); }
   },
   resume: () => { P.liveResumed = false; P.away = null; persist(true); },
   setCover: (g, i) => { S.liveSetup.cover[g] = i; },
@@ -162,7 +162,7 @@ export const SIM_HOST = {
   /* A moment answered on another phone: its care happens here too, at the minute they gave it. */
   applyMoment: (id, i, opt, at) => {
     const m = sim(); if (!m) return;
-    const k = keyOf(id), l = L(), mine = l.answered.find((a) => a.id === id || (a.k === k && k !== "night" && liveDayOf(a.t) === liveDayOf(Math.floor((at - l.startedAt) / 60000))));
+    const k = keyOf(id), l = L(), mine = l.answered.find((a) => a.id === id || (a.k === k && k !== "night" && liveDayOf(a.t) === liveDayOf(liveTOf(at))));
     if (mine) { if (mine.who !== i) { mine.who = i; mine.id = id; } return; }
     stepToMs(at);
     const plan = livePlanned(m.s.t - 120, m.s.t + 120).find((y) => y.id === id);

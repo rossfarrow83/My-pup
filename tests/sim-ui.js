@@ -132,9 +132,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await clearCard(p); await p.click('[data-sim="pause"]'); await wait(p, 50);
     await thaw(p);
     /* The bar is drawn again when Undo appears: the buttons that did not change stay the very same elements, so a tap
-       landing just then is not lost (it used to replace them all). */
+       landing just then is not lost (it used to replace them all). That includes a button the coaching or a hint is
+       glowing (hints.js adds sim-glow to the live button): the button it asks the person to press is the one most
+       likely to be pressed just then. Whether the Feed coaching is showing at this point depends on how the day went,
+       so the glow is put on Feed here as hints.js does (the Feed button used to be redrawn whenever it glowed), and
+       Take outside has had one, taken off again (it used to be redrawn after that too: the browser writes the class
+       attribute out again without the space the bar's markup has). */
     await clearCard(p);
     await p.evaluate(() => document.querySelectorAll('#sim-bar [data-sim-act]').forEach((b) => { b.__drawn = 'before'; }));
+    await p.evaluate(() => {
+      document.querySelector('#sim-bar [data-sim-act="feed"]')?.classList.add('sim-glow');
+      const out = document.querySelector('#sim-bar [data-sim-act="takeOut"]'); if (out) { out.classList.add('sim-glow'); out.classList.remove('sim-glow'); }
+    });
     await act(p, 'feed');
     const barNow = await p.evaluate(() => { const bs = [...document.querySelectorAll('#sim-bar [data-sim-act]')]; return { kept: bs.filter((b) => b.__drawn).map((b) => b.dataset.simAct), fresh: bs.filter((b) => !b.__drawn).map((b) => b.dataset.simAct) }; });
     check(barNow.fresh.includes('undo') && ['takeOut', 'feed', 'more'].every((a) => barNow.kept.includes(a)), 'the action bar keeps its unchanged buttons (the same elements) when Undo is added', barNow);
@@ -551,7 +560,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const list = await p.evaluate(() => TR.simReminderList());
     const keys = new Set(list.map((x) => x.k));
     check(list.length > 10 && ['breakfast', 'walk', 'bed'].every((k) => keys.has(k)) && list.some((x) => x.forecast && x.k === 'night'), 'live reminders: the routine plan\'s moments and the night wakings the model expects', list.slice(0, 4));
-    check(list.every((x, i) => i === 0 || x.at >= list[i - 1].at) && list.every((x) => x.at > Date.now() - 3600000), 'live reminders: in time order, none from the past', null);
+    /* "The past" is the page's time (its clock is set to 14 December 2026), not this machine's: compared with the real
+       time, this failed for every run once the real date passed the trial's last day. */
+    const pageNow = await p.evaluate(() => Date.now());
+    check(list.every((x, i) => i === 0 || x.at >= list[i - 1].at) && list.every((x) => x.at > pageNow - 3600000), 'live reminders: in time order, none from the past', { pageNow, first: list[0] && list[0].at, last: list.length && list[list.length - 1].at });
     check(await p.locator('#rem-card [data-act="remindon"]').count() === 1, 'live play screen: a Reminders card with Turn on reminders');
     await p.click('#rem-card [data-act="remindon"]');
     await p.waitForFunction(() => window.__sched.length > 0);
@@ -574,6 +586,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForTimeout(200);
     check(await p.evaluate(() => window.__cancel.length > 0) && /Turn on reminders/.test(await p.locator('#rem-card').innerText()), 'turning reminders off cancels them');
     noErrors(p, 'live reminders');
+    await ctx.close();
+  }
+  /* The same plan over the year end and over the clock changes (UK summer time from 28 March to 31 October 2027): the
+     page's clock is pinned to each start, and "the past" is the page's time, so the step does not depend on today's date
+     (scripts/flaky-hunt.mjs --shift-days runs the suite with this machine's clock moved, to check that). Bedtime used to
+     move to 23:30 after the spring change: the model counted minutes elapsed, not the clock on the wall (store.js). */
+  for (const start of ['2026-12-30T07:50:00Z', '2027-03-26T07:50:00Z', '2027-10-29T06:50:00Z']) {
+    const { ctx, p } = await mk({ native: true });
+    await p.clock.install({ time: new Date(start) });
+    await p.reload(); await p.waitForSelector('[data-sim="start"]');
+    await p.click('[data-sim-mode="live"]'); await p.click('[data-sim-days="3"]').catch(() => {});
+    await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-bar');
+    const r = await p.evaluate(() => { const l = TR.simReminderList(); return { now: Date.now(), n: l.length, at: l.map((x) => x.at), bed: l.filter((x) => x.k === 'bed').map((x) => new Date(x.at).toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' })) }; });
+    check(r.n > 10 && r.at.every((t, i) => i === 0 || t >= r.at[i - 1]) && r.at.every((t) => t > r.now - 3600000) && r.at[r.at.length - 1] - r.now > 2 * 864e5,
+      `live reminders from ${start.slice(0, 10)}: in time order, none from the past, the plan's days ahead`, { n: r.n, first: new Date(r.at[0]).toISOString(), last: new Date(r.at[r.at.length - 1]).toISOString() });
+    check(r.bed.length >= 2 && r.bed.every((x) => x === r.bed[0]), `live reminders from ${start.slice(0, 10)}: bedtime stays at the same local time every day`, r.bed);
+    noErrors(p, 'live reminders from ' + start.slice(0, 10));
     await ctx.close();
   }
   /* The kitten live trial has phone reminders too (cats flag). */

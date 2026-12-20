@@ -34,6 +34,7 @@ node scripts/flaky-hunt.mjs -n 10 --stop --throttle 4 partners2    # pages slowe
 | `--logs <dir>` | where each run's output is kept (`<suite>.<run>.log`; default a new temporary folder, printed at the start) |
 | `--json <file>` | the results as JSON too |
 | `--stop` | stop a suite at its first failure |
+| `--shift-days <d>` | runs each suite with its own (Node) clock `d` days ahead (negative: behind); the pages are not touched (`tests/lib/shift-date.js`). Finds steps that pass only until some real date (rule 7), in the suites that pin the page's clock: `node scripts/flaky-hunt.mjs -n 1 --shift-days 365 sim-ui live`. In a suite whose stand-ins stamp records with the suite's time while its pages run on the real clock it reports failures that cannot happen (admin and ops, "due in 8754 h"): use it on clock-pinned suites |
 
 A suite is a name (`smoke`), a path (`tests/smoke.js`) or `app`. A run that fails with `EADDRINUSE` is not counted: the
 hunt waits 30 s and tries again (up to 10 times). For each failed run the table shows the first line that names the
@@ -80,6 +81,10 @@ instead of for what it checks. The rules:
    with the stand-in and release it when the test is ready, as `tests/partners2.js` does with `HOLD`) before acting on
    what is drawn. If the second redraw loses what a person was doing (focus, a half-typed field), that is a bug in the
    app, not in the test: fix the app and add a check.
+7. **One clock per comparison.** A suite that pins the page's clock (`page.clock.install({ time })`) must compare what
+   the page shows with the page's time (`await p.evaluate(() => Date.now())`), never with `Date.now()` in the suite:
+   that is this machine's real date, and the step passes on the day it is written and fails in every run once the real
+   date passes the page's (two reminder checks did, December 2026). Check with `--shift-days 365`.
 
 ## Flakes found and fixed (December 2026)
 
@@ -117,3 +122,18 @@ Pass rates, 3 runs each under that load:
 `sim-ui` again, with `-n 12 --load 3` (a few days later): 11 of 12, the one failure being both the lure and the flick
 above; the flick step had run in only 3 of the 12 (the others had the garden in view). After the fixes, `-n 5 --load 3`:
 5 of 5, the flick and the lure checked in every run.
+
+## Second hunt (20 December 2026, after c566cbe)
+
+`-n 3 --load 2` (machine otherwise idle) over smoke, sim-ui, payments, experiments, road, live-households and demo: 21
+of 21 passed. `-n 3 --load 3` with another agent's suites running beside it (load average about 10) and a sweep of the
+app job (`-n 1`) found these:
+
+| Suite, step | Cause | Fix |
+|---|---|---|
+| `sim-ui`, "the action bar keeps its unchanged buttons" (Feed, once on CI; Take outside, 1 run in 3 under load) (app) | The coaching and the hints glow a button by adding `sim-glow` to the live element (`simui/hints.js`); `patchBar` compared buttons as written, so a glowing button never matched the new drawing and was replaced on every redraw: the very button the person was asked to press. Once the glow was taken off, the browser had written the class attribute out again (`"btn"` for the drawn `"btn "`), so it still never matched. Which button glowed depended on how the day went, hence now and then. | Buttons are compared with their class names as a set, without `sim-glow` (`simui/play.js`). The test puts a glow on Feed and takes one off Take outside before the check, so it checks both every run (each fails on the app before). |
+| `partners2`, Bulk invites: codes and address list never come (`waitForSelector('#p2-codes')`, `#p2-email-out`, `#p2-file-out` timeouts; 3 CI runs on 12 Dec) (app) | Opening a tab draws it at once and again when its overview arrives; `render()` replaces the page, so every field filled in between (batch name, number, language, consent, chosen file) came back empty. The test filled the forms in up to four times. | The portal keeps what the person typed, chose or ticked across a redraw when the field is drawn again with the same id and starting value; a form just sent is drawn as its handler says (`www/partners/portal.js`). The test holds the overview back (`HOLD`), fills both forms, lets it in and checks every value stays; the retry loops are gone. |
+| `sim-ui`, "live reminders: in time order, none from the past"; `live`, "after the reload the old reminders are replaced by the ones still to come" (every run from 18 December, CI included) | Not timing: the page's clock is pinned to 14 December 2026 and the checks compared its reminders with the suite's `Date.now()`, the real date (rule 7). | Both compare with the page's time. `--shift-days` added to find the like. |
+| `sim-ui`, live reminders over the clock changes (app, found by the new check) | The live simulated trial counted minutes elapsed since its start, so a trial running over the last Sunday of March or October drifted an hour from the phone's clock: breakfast, walks, bedtime and their reminders an hour late (spring) or early (autumn). | The model's minutes follow local wall-clock time (`liveTOf`, `liveAt` in `simui/store.js`; `simui/share.js` uses them for moments answered on another phone). The suite builds the plan from pinned starts over the year end and both 2027 changes and checks bedtime keeps its local time (failed before: 22:30, 22:30, 23:30). |
+| `payments` (after sign-in, the "not switched on" note), `road` (the end stop's plate) | A fixed 300 ms or 1.5 s pause before the check (the plate flips 450 ms after the Road draws). Not seen failing. | `until()` on each outcome. |
+
