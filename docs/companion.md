@@ -102,7 +102,7 @@ for a vet and a behaviourist (the review list is at the end).
 ## Known limits
 
 - A dog record opened on a kitten page load (cats flag, kitten course) is worded with "kitten" in English, because
-  the kitten course rewrites "puppy" in every string (`cats/species.js`); the species-specific wording
+  the kitten course rewrites "puppy" in every string (`cats/course.js`); the species-specific wording
   (`companion.s.*_dog` and `_cat`) and the lists still follow the record.
 - Browser notifications only come while a tab is open; the .ics file is the dependable reminder on the web.
 - Days are counted by the phone's local calendar; a phone that changes time zone sees reminders at 08:00 local time

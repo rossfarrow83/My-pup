@@ -22,7 +22,7 @@ behaviourist and a lawyer to check. Nothing has been reviewed yet.
 
 ## Design
 
-The course follows the kitten course's model (`cats/species.js`): the course's content files are swapped in for
+The course follows the kitten course's model (`cats/species.js` and `cats/course.js`): the course's content files are swapped in for
 the puppy files through `addContentFilter`, so the Road, Learn, the test, the trial, the certificate, skills and
 badges all work unchanged.
 

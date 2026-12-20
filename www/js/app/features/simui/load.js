@@ -36,6 +36,10 @@ if (SIM_WANTED) addStrings("sim");
    core/state.js, sim/evidence-ids.js for skills.js), from js/app/. tests/structure.js checks the list is complete. */
 export const SIM_FILES = ["all", "store", "feedback", "rig", "scene", "hints", "play", "controls", "debrief", "practice", "scenarios", "settings", "reminders", "share", "view"].map((f) => "./features/simui/" + f + ".js")
   .concat(["index", "engine", "data", "defaults.generated", "words", "telemetry", "scoring", "evidence", "scenarios", "state", "actions", "learning", "schedule", "events", "curves", "rng", "needs", "world", "bodylang", "behaviour"].map((f) => "./features/sim/" + f + ".js"));
+/* The modules it imports from outside features/sim and features/simui that main.js does not load up front, hinted with
+   it: live households' sync (simui/share.js), which loads before the first screen only with liveHouseholds on (main.js).
+   tests/structure.js checks the list is complete. */
+export const SIM_ALSO = ["./features/live/sync.js"];
 
 /* Before the first render (main.js waits for this with the content): the skills evidence and badges. They run after
    the flag-gated modules needed for the first screen, but are fetched now, alongside them. */
@@ -60,7 +64,7 @@ export function loadSim() {
   if (!SIM_WANTED || started) return simLoaded;
   started = true;
   let mark;
-  SIM_FILES.forEach(preloadModule);
+  SIM_FILES.concat(SIM_ALSO).forEach(preloadModule);
   /* Its stylesheet comes with it (index.html has its place, <meta name="lazy-css" content="sim">): nothing drawn before
      the simulation uses it, and its screens are drawn only once it has loaded. */
   const css = loadCss("sim");

@@ -33,7 +33,7 @@ The remote switches (`flags.json`, `docs/release.md`) can turn it on or off for 
 
 - **It never changes the theory test.** Everyone gets 20 questions from the same bank (5 from each block), with the
   same pass mark (17) and the same minimum per block (3), marked the same way, on the device or by the server
-  (`test/theory.js`, `test/marking.js`). `tests/adaptive.js` checks that the draw is identical with the flag on and
+  (`test/theory.js`, `test/marking-online.js`). `tests/adaptive.js` checks that the draw is identical with the flag on and
   off. Adaptivity is for practice and learning only.
 - It never takes a medal away or changes how medals are earned (the skill board reads the same evidence as before),
   never hides or locks a lesson, and never changes the certificate.

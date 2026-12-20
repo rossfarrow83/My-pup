@@ -102,6 +102,10 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     const simAll = walk(path.join(APP, 'features/sim'), /\.js$/).concat(walk(path.join(APP, 'features/simui'), /\.js$/)).map(rel)
       .filter((m) => !['simui/load.js', 'simui/skills.js', 'sim/migrate.js', 'sim/evidence-ids.js'].some((x) => m.endsWith('/features/' + x)));
     check(simAll.length > 30 && simAll.every((m) => simFiles.includes(m)) && simFiles.every((m) => simAll.includes(m)), `simui/load.js SIM_FILES lists every module of the simulation (${simAll.length})`, { missing: simAll.filter((m) => !simFiles.includes(m)), extra: simFiles.filter((m) => !simAll.includes(m)) });
+    /* ... and what it imports from outside them that is not loaded up front (live/sync.js, flag-gated: SIM_ALSO). */
+    const simAlso = (await p.evaluate(() => TR.SIM_ALSO)).map((f) => 'js/app/' + f.slice(2));
+    const simOut = [...reach(simFiles, false)].filter((m) => !UP_FRONT.has(m) && !simFiles.includes(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
+    check(simAlso.length > 0 && simOut.every((m) => simAlso.includes(m)) && simAlso.every((m) => simOut.includes(m) && loaded.has(m)), `simui/load.js SIM_ALSO lists what the simulation imports that is not loaded up front (${simAlso.join(', ')}), and it loads with it`, { simOut, simAlso });
     const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !GATED(m) && !loaded.has(m));
     check(missing.length === 0, `sim2 on: every module in www/js/app but the flag-gated ones is loaded (${modules.length - modules.filter(GATED).length} modules)`, missing);
     /* Its stylesheet comes with it, once, in its place in the cascade (right after its <meta name="lazy-css">). */

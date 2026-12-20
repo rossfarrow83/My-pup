@@ -9,8 +9,8 @@
      loaded     everything else this page load wants loaded too (window.TR.ready): the simulation, which loads after
                 the Road (features/simui/load.js); also the longest main-thread task after the Road, for the report
    and fails if the median of RUNS loads is over BUDGET. It also checks that no flag-gated module (payments, partner
-   portal, review tools, kitten course, live households, insurer, emails, store readiness, backers, pilot, usage
-   statistics, prep circles) is fetched with its flag off, and no simulation module before the Road is interactive.
+   portal, review tools, kitten course, live households (live/sync.js comes with the simulation, after the Road),
+   insurer, emails, store readiness, backers, pilot, usage statistics, prep circles) is fetched with its flag off, and no simulation module before the Road is interactive.
    Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
    marks { after: true } is fetched before the Road is interactive.
@@ -42,6 +42,9 @@ const RUNS = +process.env.PERF_RUNS || 3;
        their flags             strings-circles.json load only with their features (core/lazy.js loadCss, addStrings)
      + sim.css with the      fcp 1.5 s, Road interactive  4.5 s,  637 KB (251 KB gzipped) in  79 files; 10 stylesheets
        simulation              (47 KB, from 58 KB in 11), 372 KB on the wire in all (from 376 KB)
+     + live/sync.js, marking fcp 1.5 s, Road interactive  4.4 s,  599 KB (238 KB gzipped) in  78 files (from 637 KB in 79:
+       online, kitten switch   live/sync.js with liveHouseholds or the simulation, test/marking-online.js with
+       with their flags        serverMarking, cats/course.js with cats); 359 KB on the wire in all (from 372 KB)
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 365 KB on the wire
    (HTML; 10 stylesheets, 6 classic scripts and a font, about 85 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
@@ -76,7 +79,7 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
 /* Modules that must not load with their flag off (www/config.js ships them all off). */
 /* The simulation (sim2, on as shipped) loads after the Road (features/simui/load.js), all but these three. */
 const SIM = /^js\/app\/features\/(sim|simui)\/(?!(load|skills|migrate|evidence-ids)\.js$)/;
-const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers|circles)\.js$|^js\/app\/features\/cats\/(?!species)/;
+const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel|sync)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers|circles)\.js$|^js\/app\/features\/cats\/(?!species)/;
 
 (async () => {
   const server = await startServer({ port: PORT }), URL = server.url;

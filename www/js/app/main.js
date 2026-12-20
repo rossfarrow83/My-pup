@@ -117,6 +117,8 @@ later(langsOn, "langs", () => import("./features/langs/index.js"));
 import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsSpecies;
 /* the kitten's drawings: with the cats flag, before the first screen (the first run's species choice shows a kitten) */
 later(on("cats"), "catsDrawing", () => import("./features/cats/drawing.js"), { css: "cats" });
+/* the kitten's content and wording on a kitten page load, and the choice of species (first run, Me): with the cats flag */
+later(on("cats"), "catsCourse", () => import("./features/cats/course.js"));
 /* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides) */
 later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"));
 later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"));
@@ -126,8 +128,10 @@ later(() => catsSpecies.catMode, "catsReminders", () => import("./features/cats/
 /* the realistic kitten trial (kitSim flag): the simulation engine with the kitten's data, kitten course only (docs/kitten-sim.md) */
 later(() => flags.flag("kitSim") === true && catsSpecies.catMode, "kitsimLoad", () => import("./features/kitsim/load.js"));
 
-/* realtime households (sync.js always loads: the simulation uses it) */
-import * as liveSync from "./features/live/sync.js"; M.liveSync = liveSync;
+/* realtime households: sync.js before the first screen with the flag (it hooks into the live trial that start()
+   resumes). With the flag off it does nothing, but the simulation and the kitten course's live trial import it:
+   it then comes with them (simui/load.js SIM_ALSO; core/lazy-files.js lists it with cats/reminders.js) */
+later(on("liveHouseholds"), "liveSync", () => import("./features/live/sync.js"));
 later(on("liveHouseholds"), "livePush", () => import("./features/live/push.js"), { after: true });
 later(on("liveHouseholds"), "livePanel", () => import("./features/live/panel.js"), { after: true });
 
@@ -156,8 +160,10 @@ later(on("emails"), "emails", () => import("./features/emails.js"), { after: tru
 /* accessibility */
 import * as a11y from "./features/a11y.js"; M.a11y = a11y;
 
-/* server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql) */
+/* server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql): what the
+   Test screen and the certificate draw always loads (empty with the flag off); starting and marking online with the flag */
 import * as testMarking from "./features/test/marking.js"; M.testMarking = testMarking;
+later(on("serverMarking"), "testMarkingOnline", () => import("./features/test/marking-online.js"));
 
 /* store readiness (native.js also in every native app build: Android reminders are always inexact) */
 const nativeApp = () => { try { const C = window.Capacitor; return !!(C && typeof C.isNativePlatform === "function" && C.isNativePlatform()); } catch (e) { return false; } };

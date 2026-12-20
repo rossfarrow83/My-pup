@@ -193,6 +193,7 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   /* 1. Flag off: accounts on and in a household, but nothing changes. */
   {
     const p = await phone(ADA, false, '2026-12-14T10:00:00'); // a fixed time: the rota shown depends on the hour
+    const fetched = []; p.on('request', (r) => fetched.push(r.url()));
     await p.goto(URL + '#trial');
     await p.click('button[data-pick="lab"]');
     await p.click('button[data-act="careradd"]'); await p.fill('input[data-carer="0"]', 'Sam'); await p.fill('input[data-carer="1"]', 'Alex');
@@ -203,7 +204,8 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
     await p.waitForTimeout(400);
     await decide(p); // a quick-trial decision can be waiting, depending on the hour; the rota shows once it is answered
     { const n = await p.locator('#view select[data-cover]').count(); check(await p.locator('#lh-panel').count() === 0 && n === 4, 'flag off: the live trial screen is as before (own rota selectors, no panel)', { n, view: (await p.locator('#view').innerText()).slice(0, 300) }); }
-    check(await p.evaluate(() => TR.liveExt.actor === null && TR.liveExt.told.length === 0 && TR.LH_ON === false), 'flag off: nothing hooks into the live trial');
+    /* live/sync.js loads only with the flag (main.js later(...)), or with the simulation, which is off here (sim2 false) */
+    check(await p.evaluate(() => TR.liveExt.actor === null && TR.liveExt.told.length === 0 && TR.LH_ON === undefined) && !fetched.some((u) => /\/features\/live\/sync\.js$/.test(u)), 'flag off: nothing hooks into the live trial (live/sync.js not even fetched)');
     await p.evaluate(() => go('me'));
     check(await p.locator('#lh-push').count() === 0, 'flag off: no reminders card in Me');
     check(await p.evaluate(() => localStorage.getItem('trialrun.live.v1') === null && !TR.hasT('live.panel.title')), 'flag off: nothing stored and no live wording loaded');
@@ -213,11 +215,13 @@ const config = (live, more) => `window.TR_CONFIG = { supabaseUrl: "https://demo.
   {
     /* The same with the simulation (sim2 on, the default): no panel on its live set-up either. */
     const p = await phone(ADA, false, '2026-12-14T10:00:00', { sim2: true });
+    const fetched = []; p.on('request', (r) => fetched.push(r.url()));
     await p.goto(URL + '#trial');
     await p.click('button[data-pick="lab"]').catch(() => {});
     await p.waitForSelector('[data-sim="start"]');
     await p.click('[data-sim-mode="live"]'); await p.waitForTimeout(400);
-    check(await p.locator('#lh-panel').count() === 0 && await p.evaluate(() => TR.LH_ON === false), 'flag off, with the simulation: no household panel on its live set-up');
+    /* the simulation imports live/sync.js (simui/share.js): it comes with it, after the first screen, and does nothing */
+    check(await p.locator('#lh-panel').count() === 0 && await p.evaluate(() => TR.LH_ON !== true && TR.liveExt.actor === null && TR.liveExt.told.length === 0) && fetched.some((u) => /\/features\/live\/sync\.js$/.test(u)), 'flag off, with the simulation: no household panel on its live set-up (live/sync.js loaded with the simulation, doing nothing)');
     check(fake.conns.size === 0 && !fake.trial, 'flag off, with the simulation: the server is never contacted');
     await p.context().close();
   }

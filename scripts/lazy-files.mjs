@@ -3,8 +3,8 @@
      flag     the flag, when the line's when() is on("flag") alone (js/app/hints.js can then fetch it early); dog
               too when it is that flag on a dog page load, not the kitten course's (whenFlag())
      after    the line ends { after: true }: it loads after the first screen (core/lazy.js)
-     deps     the files it imports, followed through the files, that nothing loaded up front and no later(...) line
-              imports: without a hint each would be found only when its importer runs, a round trip later
+     deps     the files it imports, followed through the files, that are not loaded up front nor by a later(...) line
+              with the same when(): without a hint each would be found only when its importer runs, a round trip later
      content  the content and wording files it and its deps ask for by name as they run (asks(), below), so they
               can be fetched with it instead of once it has run
      css      the line ends { css: "name" }: the feature's stylesheet, css/<name>.css, loaded with it (core/lazy.js
@@ -81,10 +81,15 @@ export function lazyFiles() {
   const main = fs.readFileSync(path.join(WWW, "js/app/main.js"), "utf8");
   const lines = [...main.matchAll(/^later\((.*?), "\w+", \(\) => import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
     .map((m) => ({ when: m[1], file: "js/app/" + m[2], after: /\bafter: true\b/.test(m[3] || ""), css: (/\bcss: "([\w-]+)"/.exec(m[3] || "") || [])[1] }));
-  const upFront = tree("js/app/main.js", () => false), later = lines.map((l) => l.file);
+  const upFront = tree("js/app/main.js", () => false), whenOf = new Map(lines.map((l) => [l.file, l.when]));
   const out = {};
   for (const l of lines) {
-    const own = [...tree(l.file, (f) => upFront.has(f) || later.includes(f))].filter((f) => f === l.file || (!upFront.has(f) && !later.includes(f)));
+    /* Left out: what is loaded up front, and the files of later(...) lines with the same when(), wanted whenever this
+       one is and fetched with their own line. A later(...) line's file it imports with another when() is a dep, with
+       what that imports: it runs with this one whether or not its own line is wanted (live/sync.js, which
+       cats/share.js imports, with liveHouseholds off). */
+    const skip = (f) => f !== l.file && (upFront.has(f) || whenOf.get(f) === l.when);
+    const own = [...tree(l.file, skip)].filter((f) => !skip(f));
     const content = new Set();
     for (const f of own) for (const name of asks(f, l.when)) content.add(name);
     const x = whenFlag(l.when, main);

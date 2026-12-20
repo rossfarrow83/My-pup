@@ -140,7 +140,7 @@ preferring it for services. If a partner needs a formal statement, the Commissio
 7. **Sentences still built from pieces**, listed below (the counts are all plural keys now).
 8. **The kitten course in Welsh** (behind the `cats` flag): all its content and `strings-cats.json` are in Welsh.
    With a kitten, English swaps "puppy" for "kitten" in the rest of the interface wording by pattern
-   (`cats/species.js`, `kittenWords`), which does nothing to Welsh, so the screens shared with the puppy course have
+   (`cats/course.js`, `kittenWords`), which does nothing to Welsh, so the screens shared with the puppy course have
    `cats.over.<key>` entries in Welsh (draft): the tab name, Me, the share card, the daily minute, "Cath fach yn
    cofio", the certificate's steps, household, live households, Ask and the insurer card. Cath fach is feminine: "y
    gath fach", "fy nghath fach", "i gath fach", "yr un gath fach", "amdani". **Confirm** these. `tests/cy.js` fails
