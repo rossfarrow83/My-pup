@@ -133,6 +133,10 @@ a line in the table above; until then it is never switched remotely. Tests: `tes
 
 ## App Store and Google Play uploads
 
+To put a build on your own phone before any store account exists, see `docs/phone-install.md` (`npm run phone:ios`,
+`npm run phone:android`).
+
+
 Ready for when the store accounts exist. On a version tag, `.github/workflows/release.yml`:
 
 1. checks the tag is `package.json`'s version and the copies agree;

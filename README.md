@@ -79,6 +79,14 @@ Xcode opens `ios/App/App.xcodeproj`. Then:
 
 After any change to `www/`, run `npm run sync` to copy it into the iOS project.
 
+### One-command install on your iPhone
+
+```
+npm run phone:ios
+```
+
+Builds Trial Run, signs it with your own Apple ID (a free one works) and installs it on the iPhone plugged into the Mac, as a real app. With a free Apple ID it lasts 7 days; run it again to renew. Android: `npm run phone:android`. The one-time setup and every option are in `docs/phone-install.md`.
+
 ### One-command simulator build
 
 ```

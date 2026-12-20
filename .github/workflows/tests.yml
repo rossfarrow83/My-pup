@@ -77,6 +77,8 @@ jobs:
         run: node --test tests/plain-text.test.mjs
       - name: Release tooling (remote switches allow-list and refresh, version copies, npm run release on a scratch repo, staging copies)
         run: node --test tests/remote-flags.test.js tests/release.test.js tests/stage.test.js
+      - name: Phone install scripts (npm run phone:ios and phone:android against stand-in Mac tools)
+        run: node --test tests/phone-install.test.js
       - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file), the version in Me, the staging copy under /staging/
         run: node tests/release.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)

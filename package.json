@@ -10,6 +10,8 @@
     "ios": "cap sync ios && cap open ios",
     "android": "cap sync android && cap open android",
     "build:ios": "bash scripts/build-ios.sh",
+    "phone:ios": "bash scripts/phone-ios.sh",
+    "phone:android": "bash scripts/phone-android.sh",
     "build:single": "node scripts/build-single.mjs",
     "brand": "node scripts/brand.mjs",
     "brand:check": "node scripts/brand.mjs --check",
