@@ -4,6 +4,7 @@
    keyboard, a switch and a screen reader as well as by touch (spec 7.8). Weather shows through the window and in
    the garden; visitors and noises are drawn and captioned. Everything here is built from getView(). */
 import { t } from "../../core/i18n.js";
+import { screenPart } from "../../core/registry.js";
 import { esc } from "../../core/ui.js";
 
 export const ROOMS = ["kitchen", "living", "hall", "garden"];
@@ -33,15 +34,16 @@ const ICON = {
   radio: (on) => `<svg viewBox="0 0 34 24" aria-hidden="true"><rect x="2" y="6" width="30" height="16" rx="3" fill="#8C6A4A"/><circle cx="11" cy="14" r="5" fill="#3A3A3A"/><path d="M8 6 L22 0" stroke="#3A3A3A" stroke-width="2"/>${on ? `<path d="M26 10 q3 4 0 8" stroke="#F2C230" stroke-width="2" fill="none"/>` : ""}</svg>`
 };
 
-/* Another drawing of the room can take over (the art2 flag's redrawn room, features/art2/room.js): setRoomArt(f), and
-   roomBg then returns f(room, v). The objects, hazards and their places (SPOTS) stay these, so nothing else changes.
-   With nothing set the room is drawn as below. */
-let ROOM_ART = null;
-export function setRoomArt(f) { ROOM_ART = typeof f === "function" ? f : null; }
+/* Another drawing of the room can take over (the art2 flag's redrawn room, features/art2/room.js): it registers the
+   screen part "roomArt" (core/registry.js), and roomBg then returns what that draws for (room, v). Through the registry,
+   not an import of this module, so the redrawn art loads nothing of the simulation when sim2 is off. The objects,
+   hazards and their places (SPOTS) stay these, so nothing else changes. With nothing registered the room is drawn as
+   below. */
 
 /* The room behind everything: wall, floor and a window that shows the weather (spec 4.8). */
 export function roomBg(room, v) {
-  if (ROOM_ART) return ROOM_ART(room, v);
+  const art = screenPart("roomArt", room, v);
+  if (art) return art;
   const w = v.clock.weather || {}, night = v.clock.isNight, rain = /rain|storm|shower/.test(w.kind || ""), sky = night ? "#22304A" : rain ? "#9AA9B5" : "#BFE0F5";
   if (room === "garden") {
     return `<svg class="sim-bg" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="220" fill="${sky}"/>${night ? "" : `<circle cx="340" cy="40" r="18" fill="${rain ? "#C9D2D9" : "#FBE38E"}"/>`}<rect y="96" width="400" height="34" fill="#8C6A4A"/>${Array.from({ length: 20 }, (x, i) => `<rect x="${i * 20 + 2}" y="90" width="14" height="40" fill="#A47E58"/>`).join("")}<rect y="130" width="400" height="90" fill="${night ? "#2C4A33" : "#5E9C4F"}"/><rect x="0" y="130" width="140" height="90" fill="${night ? "#4A4A4A" : "#B8B1A5"}"/></svg>`;

@@ -7,7 +7,7 @@
      style.js      its stylesheet: brows and shape cues that follow the body language, blinking, the wag by mood
      motion.js     the poses on the way between two poses (Art2Rig); morph.js moves drawings that are rebuilt
      face.js       the front-on face (lessons, the reading test, games), through puppy/drawing.js setPuppyArt()
-     room.js       the game room's walls, floor, light and props (simui/scene.js setRoomArt)
+     room.js       the game room's walls, floor, light and props (the "roomArt" screen part, core/registry.js)
    The still drawings elsewhere (the Road, the walk game, the hand-over screen...) are the rig's drawing in the same
    pose, held still; the share card gets the same drawing with its stylesheet inside, so it works as a picture. */
 import "../pupanim/index.js";

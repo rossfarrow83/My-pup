@@ -171,7 +171,8 @@ export function showMeCard(id, opts) { return !!(ME_GROUPS.show && ME_GROUPS.sho
    or "" while that module has not loaded. Each one can only matter once the screens are in (a live trial under way
    loads them before the first screen: main.js):
      liveHome    the live trial's card on the Road and at its eighth stop (features/trial/live-view.js liveHomeHtml)
-     liveCancel  cancels the reminders of a running live trial that is being replaced (features/trial/reminders.js) */
+     liveCancel  cancels the reminders of a running live trial that is being replaced (features/trial/reminders.js)
+     roomArt     the game room's background, redrawn (art2 flag: features/art2/room.js; simui/scene.js roomBg) */
 const PARTS = {};
 export function registerScreenPart(name, fn) { PARTS[name] = fn; }
 export function screenPart(name, ...args) { return PARTS[name] ? PARTS[name](...args) : ""; }

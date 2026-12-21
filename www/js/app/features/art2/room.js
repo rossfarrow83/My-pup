@@ -1,13 +1,14 @@
 /* The redrawn game room (art2 flag): the same rooms, objects and places as features/simui/scene.js, with walls,
-   floors, light and a few props in the brand's flat style. Only the background changes (scene.js setRoomArt): every
-   object, hazard and drop target is still scene.js's own button in its own place, so the game plays exactly the same.
+   floors, light and a few props in the brand's flat style. Only the background changes (the "roomArt" screen part,
+   core/registry.js, that simui/scene.js roomBg draws): every object, hazard and drop target is still scene.js's own
+   button in its own place, so the game plays exactly the same.
 
    Kept calm on purpose: props sit high on the walls or at the edges, in soft colours, so the hazard markers (yellow
    triangles) and the puppy stay the strongest things in the room. Day and night: by day a pale sunbeam from the window;
    at night the window shows the moon, lamps glow warm, and scene.js's own dimming layer stays (the puppy's outline is
    measured against it). Soft shadows: flat, low-opacity ellipses under furniture, and under every object (CSS below).
    No gradients, filters or ids, so it costs nothing per frame and any number of rooms can be on a page. */
-import { setRoomArt } from "../simui/scene.js";
+import { registerScreenPart } from "../../core/registry.js";
 
 const r = (x, y, w, h, fill, rx = 0, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ""} fill="${fill}"${extra}/>`;
 const e = (cx, cy, rx, ry, fill, extra = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${extra}/>`;
@@ -101,4 +102,4 @@ export const ROOM_CSS = `
 .sim-scene:has(.a2-bg) .sim-obj.hazard{background:rgba(242,194,48,.32);box-shadow:0 0 0 2px rgba(23,32,27,.55)}
 `;
 
-export function installRoom() { setRoomArt(art2RoomBg); }
+export function installRoom() { registerScreenPart("roomArt", art2RoomBg); }
