@@ -1,6 +1,7 @@
 /* The redrawn puppy and kitten (features/art2, the art2 flag; docs/art2.md).
-   Checks: with the flag off (the shipped config) nothing of it is fetched, the puppy and the kitten are drawn as
-   before, the room is the old room, and a remote switch cannot turn it on; with it on, the game room uses the new art
+   Checks: on with the shipped config (since December 2026); switched off (config.js art2: false, as a remote switch
+   can) nothing of it is fetched, the puppy and the kitten are drawn as before, the room is the old room, and a remote
+   switch cannot turn it on; with it on, the game room uses the new art
    and room (light, dark, night), every pose and body-language signal the simulation can show draws, the three sizes
    and six coat patterns draw and stay apart, the brows and shape cues follow the body language (not colour alone),
    pose changes go through the poses on the way (sitting between standing and lying), idle life (breathing, blinking,
@@ -73,35 +74,44 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
   /* Whether a part is showing (its own and its ancestors' opacity). */
   const shown = (p, sel) => p.evaluate((sel) => [...document.querySelectorAll(sel)].some((e) => { for (let x = e; x && x.nodeType === 1; x = x.parentNode) { if (+getComputedStyle(x).opacity < 0.5) return false; } return e.getBoundingClientRect().width > 0; }), sel);
 
-  /* ---------- 1. Flag off (the shipped config): nothing new ---------- */
+  /* ---------- 1. On as shipped; switched off (config.js art2: false, or remotely): nothing of it ---------- */
   {
     const { ctx, p } = await mk({ flags: null });
-    check(await p.evaluate(() => TR.flag('art2') === false && !TR.art2 && !TR.art2Kitten), 'flag off by default: TR.flag("art2") is false and the module is not loaded');
+    check(await p.evaluate(() => TR.flag('art2') === true), 'on by default: TR.flag("art2") is true with the shipped config');
+    await p.waitForFunction(() => window.TR && TR.art2, null, { timeout: 15000 });
     await startDay(p);
-    check(!p.reqs.some((u) => ART2_FILES.test(u)), 'flag off: no art2 file or wording is fetched', p.reqs.filter((u) => ART2_FILES.test(u)));
-    check(await p.locator('.a2-bg').count() === 0 && await p.locator('#sim-scene .sim-bg').count() === 1, 'flag off: the room is the old room');
-    check(await p.locator('svg.pr-art2').count() === 0, 'flag off: the puppy is not the new drawing');
-    check(await p.evaluate(() => !document.getElementById('a2-style') && !document.getElementById('k2-style')), 'flag off: no art2 stylesheet');
+    check(await p.locator('#sim-scene .a2-bg').count() === 1 && await p.locator('#sim-pup svg.pr-art2').count() === 1, 'shipped config: the game room and the puppy are the new art');
+    noErrors(p, 'shipped config');
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await mk({ flags: { art2: false } });
+    check(await p.evaluate(() => TR.flag('art2') === false && !TR.art2 && !TR.art2Kitten), 'switched off: TR.flag("art2") is false and the module is not loaded');
+    await startDay(p);
+    check(!p.reqs.some((u) => ART2_FILES.test(u)), 'switched off: no art2 file or wording is fetched', p.reqs.filter((u) => ART2_FILES.test(u)));
+    check(await p.locator('.a2-bg').count() === 0 && await p.locator('#sim-scene .sim-bg').count() === 1, 'switched off: the room is the old room');
+    check(await p.locator('svg.pr-art2').count() === 0, 'switched off: the puppy is not the new drawing');
+    check(await p.evaluate(() => !document.getElementById('a2-style') && !document.getElementById('k2-style')), 'switched off: no art2 stylesheet');
     const pol = await p.evaluate(async () => (await import('/js/app/core/remote-flags.js')).REMOTE_POLICY.art2);
     check(pol && pol.off === true && pol.on === false, 'remote flags may switch art2 off, never on', pol);
-    noErrors(p, 'flag off');
+    noErrors(p, 'switched off');
     await ctx.close();
   }
   {
     /* The animated puppy on its own: still the stand-in art, nothing of art2. */
-    const { ctx, p } = await mk({ flags: { animatedPuppy: true } });
+    const { ctx, p } = await mk({ flags: { animatedPuppy: true, art2: false } });
     await startDay(p);
     const a = await attrs(p);
-    check(a && /\bpr\b/.test(a.class) && !/pr-art2/.test(a.class) && !p.reqs.some((u) => ART2_FILES.test(u)), 'flag off with animatedPuppy on: the animated puppy as before, nothing of art2 fetched', a && a.class);
+    check(a && /\bpr\b/.test(a.class) && !/pr-art2/.test(a.class) && !p.reqs.some((u) => ART2_FILES.test(u)), 'switched off with animatedPuppy on: the animated puppy as before, nothing of art2 fetched', a && a.class);
     noErrors(p, 'animatedPuppy without art2');
     await ctx.close();
   }
   {
-    const { ctx, p } = await mk({ flags: { cats: true }, save: CAT });
+    const { ctx, p } = await mk({ flags: { cats: true, art2: false }, save: CAT });
     await p.waitForFunction(() => window.TR && TR.ready && TR.catMode);
     await p.evaluate(() => TR.go('trial')); await p.waitForSelector('#home-dog svg');
-    check(await p.locator('#home-dog svg .ctail').count() >= 1 && await p.locator('svg.k2').count() === 0 && !p.reqs.some((u) => ART2_FILES.test(u)), 'flag off: the kitten is drawn as before, nothing of art2 fetched');
-    noErrors(p, 'kitten, flag off');
+    check(await p.locator('#home-dog svg .ctail').count() >= 1 && await p.locator('svg.k2').count() === 0 && !p.reqs.some((u) => ART2_FILES.test(u)), 'switched off: the kitten is drawn as before, nothing of art2 fetched');
+    noErrors(p, 'kitten, switched off');
     await ctx.close();
   }
 

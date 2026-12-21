@@ -26,12 +26,13 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
    those ending { after: true } after the first screen. The course's screens are later(...) lines too, ending
    { screen: true }: always wanted, after the first screen unless the page load needs them before it. */
 const ALL_LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\(on\("(\w+)"\)/.exec(m[0]) || [])[1] }));
+  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\((?:on\("(\w+)"\)|\(\) => flags\.flag\("(\w+)"\) === true && !catsSpecies\.catMode,)/.exec(m[0]) || []).slice(1).find(Boolean) }));
 const LATER_LINES = ALL_LATER_LINES.filter((l) => !l.screen), SCREEN_LINES = ALL_LATER_LINES.filter((l) => l.screen);
 const LATER = LATER_LINES.map((l) => l.file), SCREENS = SCREEN_LINES.map((l) => l.file);
-/* Flag-gated modules whose flag ships on (true in config.js, as soundEngine: docs/sound.md): fetched as shipped. */
+/* Flag-gated modules whose flag ships on (true in config.js, as soundEngine: docs/sound.md, and art2: docs/art2.md, on a
+   puppy page, the line's when() being on("flag") or the flag and a puppy): fetched as shipped. */
 const CONFIG_SRC = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
-const SHIPPED_ON = LATER_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,', 'm').test(CONFIG_SRC)).map((l) => l.file);
+const SHIPPED_ON = LATER_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,?\\s*$', 'm').test(CONFIG_SRC)).map((l) => l.file);
 /* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
 const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
 /* The simulation's stylesheet: loaded with the simulation, after the first screen (features/simui/load.js loadSim,
@@ -47,6 +48,9 @@ const UP_FRONT = reach(['js/app/main.js'], false);
 const SCREEN_SET = new Set([...reach(SCREENS, false)].filter((m) => !UP_FRONT.has(m)));
 const LATER_DEPS = [...reach(LATER, true)].filter((m) => fs.existsSync(path.join(ROOT, m)) && !LATER.includes(m) && !UP_FRONT.has(m) && !SCREEN_SET.has(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
+/* What the modules that ship on import, statically (fetched with them) and with import() as well (may be). */
+const SHIPPED_DEPS = [...reach(SHIPPED_ON, false)].filter((m) => GATED(m) && !SHIPPED_ON.includes(m));
+const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filter(GATED)]);
 
 (async () => {
   /* ---------- 1. Modules load and the app starts cleanly ---------- */
@@ -73,8 +77,8 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     const missing = modules.filter((m) => !LAZY(m) && !GATED(m) && !loaded.has(m));
     check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m) && !GATED(m)).length} modules; ${LATER.length} more only with their flags on)`, missing);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
-    check(LATER.length > 20 && modules.filter((m) => GATED(m) && !SHIPPED_ON.includes(m)).every((m) => !loaded.has(m)), `with their flags off (as shipped), no flag-gated module is fetched (${SHIPPED_ON.length} ship on)`, modules.filter((m) => GATED(m) && !SHIPPED_ON.includes(m) && loaded.has(m)));
-    check(SHIPPED_ON.every((m) => loaded.has(m)), 'the flag-gated modules whose flag ships on are fetched', SHIPPED_ON.filter((m) => !loaded.has(m)));
+    check(LATER.length > 20 && modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m)).every((m) => !loaded.has(m)), `with their flags off (as shipped), no flag-gated module is fetched (${SHIPPED_ON.length} ship on, with ${SHIPPED_DEPS.length} modules they import)`, modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m) && loaded.has(m)));
+    check(SHIPPED_ON.length >= 5 && [...SHIPPED_ON, ...SHIPPED_DEPS].every((m) => loaded.has(m)), 'the flag-gated modules whose flag ships on, and what they import, are fetched', [...SHIPPED_ON, ...SHIPPED_DEPS].filter((m) => !loaded.has(m)));
     check(LAZY_CSS.length >= 14 && LAZY_CSS.every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length} flag-gated features' stylesheets is fetched`, LAZY_CSS.filter((c) => loaded.has(c)));
     check(!loaded.has(SIM_CSS), 'with sim2 off, the simulation\'s stylesheet is not fetched');
     /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it

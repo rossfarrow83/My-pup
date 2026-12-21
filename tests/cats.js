@@ -31,7 +31,9 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     const ctx = await b.newContext({ viewport, deviceScaleFactor: scale, timezoneId: 'Europe/London', serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     await ctx.addInitScript(() => window.addEventListener('DOMContentLoaded', () => { try { for (const k in PACE) PACE[k].m = 0.15; } catch (e) { /* not the app */ } }));
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
+    /* The kitten as first drawn (art2, on as shipped, switched off unless a check asks for it: tests/art2.js checks the
+       redrawn kitten, and these checks look for the first drawing's parts) */
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ art2: false }, flags))});` }));
     const p = await ctx.newPage();
     // A fixed start time, so the live trial's schedule (and which moment is due) is the same whenever the test runs.
     await p.clock.install({ time: new Date('2026-12-14T09:00:00') });

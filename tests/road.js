@@ -61,10 +61,11 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   await p.fill('#ob-name', 'Biscuit');
   await p.click('button[data-act="obname"]');                                   // tap 1
   check(await p.locator('button.look').count() === 4, 'four looks to pick from');
-  const coats = await p.locator('button.look svg ellipse').evaluateAll((ns) => [...new Set(ns.map((n) => n.getAttribute('fill')))]);
+  /* the looks' coats: the old drawing's fills, or the new art's coat colour (art2, on as shipped: --pr-coat on the svg) */
+  const coats = await p.locator('button.look svg').evaluateAll((ns) => [...new Set(ns.flatMap((n) => [(/--pr-coat:\s*([^;]+)/.exec(n.getAttribute('style') || '') || [])[1], ...[...n.querySelectorAll('ellipse')].map((e) => e.getAttribute('fill'))]).filter(Boolean))]);
   await p.click('button[data-look="2"]');                                       // tap 2
   check(await p.evaluate(() => S.pup.name === 'Biscuit' && S.pup.look === 2 && S.onboard.step === 'room'), 'name and look are kept, and the puppy appears in its room');
-  check(await p.locator('#ob-dog svg').evaluate((n) => n.innerHTML.includes('#3A3A3A')) && coats.length >= 4, 'the drawing uses the chosen look');
+  check(await p.locator('#ob-dog svg').evaluate((n) => n.outerHTML.toUpperCase().includes('#3A3A3A')) && coats.length >= 4, 'the drawing uses the chosen look', coats);
   await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 });
   const cueAt = (Date.now() - t0) / 1000;
   check(/Drag the puppy to the garden door/.test(await p.textContent('#ob-coach')) && await p.locator('#ob-dog .bubble').count() === 1, 'the puppy needs a wee, with a coach mark (' + cueAt.toFixed(1) + ' s)');

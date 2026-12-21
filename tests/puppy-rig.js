@@ -34,11 +34,13 @@ const POSES = BODY.items.map((x) => x.id), SIGNALS = BODY.signals.map((x) => x.i
   const errs = [], notes = {};
   const check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
 
-  /* One phone, with animatedPuppy on unless flags say otherwise. Console errors and warnings and every request are kept. */
+  /* One phone, with animatedPuppy on unless flags say otherwise, and art2 (on as shipped, and it brings this rig with its
+     own art) off unless a check asks for it: this suite checks the rig with its stand-in art; tests/art2.js the new
+     art. Console errors and warnings and every request are kept. */
   const mk = async ({ flags = { animatedPuppy: true }, save = SAVE, reducedMotion = 'no-preference', colorScheme = 'light', viewport = { width: 390, height: 844 } } = {}) => {
     const ctx = await b.newContext({ viewport, deviceScaleFactor: 2, timezoneId: 'Europe/London', locale: 'en-GB', reducedMotion, colorScheme, serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});` }));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ art2: false }, flags))});` }));
     const p = await ctx.newPage(); require('./lib/ready')(p);
     p.log = []; p.reqs = [];
     p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Service Worker registration blocked/.test(m.text())) p.log.push(m.type() + ': ' + m.text()); });

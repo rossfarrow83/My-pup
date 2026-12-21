@@ -45,7 +45,7 @@ const SHAMING_RE = /\b(fail|failed|wrong|bad|mistake|poor|should have|you didn)/
   const mk = async ({ flags = { replay: true }, viewport = { width: 390, height: 844 }, reducedMotion = 'no-preference', colorScheme = 'light' } = {}) => {
     const ctx = await b.newContext({ viewport, timezoneId: 'Europe/London', locale: 'en-GB', reducedMotion, colorScheme, serviceWorkers: 'block' });
     await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, SAVE);
-    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ sim2: true }, flags))});` }));
+    await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ sim2: true, art2: false }, flags))});` }));
     const p = await ctx.newPage(); require('./lib/ready')(p);
     p.log = []; p.asked = [];
     p.on('request', (r) => p.asked.push(r.url()));
@@ -292,6 +292,15 @@ const SHAMING_RE = /\b(fail|failed|wrong|bad|mistake|poor|should have|you didn)/
     for (let i = 0; i < 20 && (await pose('you')) === p1; i++) { await p.keyboard.press('ArrowRight'); await settle(p, 50); }
     check((await pose('you')) !== p1, 'the animated puppy\'s pose follows the chosen moment', [p1, await pose('you')]);
     noErrors(p, 'animated puppy');
+    await ctx.close();
+  }
+  {
+    /* The new art (art2, on as shipped; switched off elsewhere here unless asked for): both rooms draw it. */
+    const { ctx, p } = await mk({ flags: { replay: true, art2: true } });
+    await playDay(p); await openReplay(p);
+    await p.waitForFunction(() => window.TR && TR.art2, null, { timeout: 15000 }); await settle(p);
+    check(await p.locator('#rp-pup-you svg.pr-art2').count() === 1 && await p.locator('#rp-pup-carer svg.pr-art2').count() === 1, 'art2 on: both rooms draw the new puppy', await p.locator('#rp-pup-you svg').getAttribute('class'));
+    noErrors(p, 'art2');
     await ctx.close();
   }
   {

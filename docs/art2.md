@@ -3,8 +3,10 @@
 New art for the puppy and the kitten, and a lightly polished game room, so the game looks like a finished product.
 It changes only how things look and move. The game, its rooms, objects, places, wording and scoring are unchanged.
 
-**Status: off by default.** `art2: false` is set in `www/js/app/core/flags.js` and `www/config.js`. A remote switch
-may turn it off but never on (`core/remote-flags.js`). The art is drawn in code as a stand-in for an illustrator's
+**Status: on by default since December 2026** (the owner's decision, after a before/after comparison). `art2: true`
+is set in `www/js/app/core/flags.js` and `www/config.js`; `art2: false` in `www/config.js` brings back the earlier
+drawings exactly as they were. A remote switch may turn it off but never on (`core/remote-flags.js`). The offline
+investor demo switches every flag on (`scripts/demo.mjs`), so it already shows the new art. The art is drawn in code as a stand-in for an illustrator's
 work, which can replace it later without touching anything else (see "Replacing the art" below).
 
 ## What it does
@@ -95,10 +97,15 @@ work, which can replace it later without touching anything else (see "Replacing 
 - **Measured.** With the CPU slowed 4x, the room with the new art kept a median of 60 fps, a 5th percentile of
   60 fps and a 95th-percentile script time of 1.6 to 4.6 ms per frame (`tests/art2.js`; budget 55, 30 and 8 ms).
 - **Loading.**
-  - With the flag off nothing of it is fetched.
-  - With it on, `features/art2/puppy.js` (with the rig) loads after the first screen on a puppy page load. On a kitten
+  - Switched off, nothing of it is fetched.
+  - On (as shipped), `features/art2/puppy.js` (with the rig) loads after the first screen on a puppy page load. On a kitten
     page load, `features/art2/kitten.js` loads instead.
   - About 85 KB of source in all. The puppy and the kitten never load each other's art.
+  - Its redrawn room reaches the game through a screen part (`roomArt`, `core/registry.js`), not an import of the
+    simulation, so with `sim2` off it fetches nothing of the simulation.
+  - Switching it on as shipped left `tests/perf.js` passing: it loads after the Road. Shipped flags, median of three
+    on a shared machine: first paint 1,544 ms, Road interactive 4,087 ms, everything loaded 7,040 ms (budgets 2,500,
+    5,300 and 9,000), JavaScript before the Road 435 KB in 53 files (budget 500 KB in 64).
 
 ## Files
 
@@ -106,7 +113,7 @@ work, which can replace it later without touching anything else (see "Replacing 
 
 | File | What |
 |---|---|
-| `puppy.js` | Entry, puppy: sets the art on the rig (`pupanim/art.js useArt`), the still drawings, faces and card (`puppy/drawing.js setPuppyArt`), the rig (`setPuppyRig`), the room (`simui/scene.js setRoomArt`), swaps the Road's puppy, keeps the Puppy tab's puppy alive and moving. `window.TR.art2` for tests. |
+| `puppy.js` | Entry, puppy: sets the art on the rig (`pupanim/art.js useArt`), the still drawings, faces and card (`puppy/drawing.js setPuppyArt`), the rig (`setPuppyRig`), the room (the `roomArt` screen part, `core/registry.js`, which `simui/scene.js` draws), swaps the Road's puppy, keeps the Puppy tab's puppy alive and moving. `window.TR.art2` for tests. |
 | `puppy-art.js` | The puppy's art for the rig, in the format of `docs/puppy-art-spec.md`, with the optional `brows`, `fx` and `fxBody` parts. |
 | `style.js` | The puppy's stylesheet: paint roles, brows and effects by body language, blinking, the wag by mood, pose adjustments, `data-via` steps, reduced motion. |
 | `motion.js` | The state machine (`route`, `playSteps`, `Art2Rig`). |
@@ -122,7 +129,7 @@ before:
 - `pupanim/art.js useArt()`;
 - `pupanim/rig.js` (optional parts and `cls`);
 - `puppy/drawing.js setPuppyArt()` and `cardBody()`;
-- `simui/scene.js setRoomArt()`;
+- the `roomArt` screen part (`core/registry.js registerScreenPart`), which `simui/scene.js roomBg` draws;
 - `cats/drawing.js setKittenArt()` and `kittenCard()`;
 - `cats/course.js` (the kitten's card);
 - `cats/trial.js` and `kitsim/view.js`, which pass the engine's own pose (the litter tray, curled up) as a third
@@ -161,11 +168,9 @@ An illustrator's work can replace the stand-in art file by file. Nothing else ne
 
 ## Owner steps
 
-1. Look at it. In a copy of the app, set `art2: true` in `www/config.js`, then:
-   - open the Puppy tab's realistic simulation (`sim2`), the Road, Me and a lesson;
-   - choose a kitten (`cats`) and open the Kitten tab.
-2. Decide whether to switch it on for a release (`www/config.js` `flags.art2: true`). Remotely it can only be switched
-   off again.
+1. Done (December 2026): switched on for release (`www/config.js` `flags.art2: true`) after looking at the
+   before/after comparison.
+2. To switch it off again: remotely (`flags.json`, off only), or `art2: false` in `www/config.js` for a release.
 3. Optional: brief an illustrator with `docs/puppy-art-spec.md` and the drawing API above.
 
 ## What needs review
@@ -186,7 +191,8 @@ An illustrator's work can replace the stand-in art file by file. Nothing else ne
 
 `node tests/art2.js` checks the following.
 
-- **Flag off:**
+- **On as shipped:** the shipped config has it on, and the room and the puppy are the new art.
+- **Switched off** (`art2: false`, as a deployer or a remote switch can):
   - nothing is fetched;
   - the old room, puppy and kitten are drawn;
   - no stylesheet is added;
@@ -199,7 +205,8 @@ An illustrator's work can replace the stand-in art file by file. Nothing else ne
   - breathing, blinking and the wag by mood run;
   - the room draws in light, dark and night, with hazards on top;
   - every size, coat pattern and ear type draws;
-  - faces, the Road, Me and the share card use the new art.
+  - faces, the Road, Me and the share card use the new art;
+  - in dark mode the puppy's outlines are light on the Road and in Me, and ink in the game room.
 - **Reduced motion** (system and setting): nothing moves on its own and pose changes are instant.
 - **The kitten:**
   - every pose in every pattern and every face draws;
@@ -213,3 +220,8 @@ An illustrator's work can replace the stand-in art file by file. Nothing else ne
   - no console errors.
 
 It also runs under the a11y hook (`tests/a11y.js` SUITES). Screenshots go to `tests/shots/art2/`.
+
+The suites written for the earlier drawings (`tests/cats.js`, `tests/puppy-rig.js`, `tests/replay.js`) switch `art2`
+off unless a check asks for it, so they keep checking those drawings (what a remote switch-off brings back);
+`tests/replay.js` checks both rooms draw the new puppy with it on, and `tests/sim-ui.js` section 10 runs with it on and
+off.

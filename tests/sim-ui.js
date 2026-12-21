@@ -700,12 +700,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
      take-out in four that sent it straight back indoors. Here every take-out is made at a minute where that used to
      happen (the engine's own "explore moves" draw under its chance), through the button, and every frame for 0.9 s
      after it must show the garden with the puppy drawn in it: phone and desktop, motion and reduced motion, the
-     current and the new art (art2), and the CPU slowed down four times. */
+     current art (art2 off) and the new (on as shipped), and the CPU slowed down four times. */
   for (const V of [
-    { name: 'phone', viewport: { width: 390, height: 844 }, flags: { sim2: true }, throttle: 4 },
-    { name: 'phone, reduced motion, art2', viewport: { width: 390, height: 844 }, flags: { sim2: true, art2: true, animatedPuppy: true }, reducedMotion: 'reduce' },
-    { name: 'desktop, art2', viewport: { width: 1280, height: 800 }, flags: { sim2: true, art2: true, animatedPuppy: true } },
-    { name: '320 px, reduced motion', viewport: { width: 320, height: 640 }, flags: { sim2: true }, reducedMotion: 'reduce' }
+    { name: 'phone, art2 off', viewport: { width: 390, height: 844 }, flags: { sim2: true, art2: false }, throttle: 4 },
+    { name: 'phone, reduced motion, art2', viewport: { width: 390, height: 844 }, flags: { sim2: true, art2: true }, reducedMotion: 'reduce' },
+    { name: 'desktop, art2', viewport: { width: 1280, height: 800 }, flags: { sim2: true, art2: true } },
+    { name: '320 px, reduced motion, art2 off', viewport: { width: 320, height: 640 }, flags: { sim2: true, art2: false }, reducedMotion: 'reduce' }
   ]) {
     const { ctx, p } = await mk({ flags: V.flags, viewport: V.viewport, reducedMotion: V.reducedMotion || 'no-preference' });
     await p.waitForSelector('[data-sim="start"]');
