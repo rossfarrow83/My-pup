@@ -118,6 +118,7 @@ export function clipHtml(c) {
     <p class="small lclip-err" id="lc-err-${id}" role="status"></p>
     <button type="button" class="btn ghost lclip-txbtn" data-act="lctx" data-k="${esc(c.key)}" aria-expanded="${tx}" aria-controls="lc-tx-${id}">${esc(tx ? t("lessonclips.hide_transcript") : t("lessonclips.show_transcript"))}</button>
     <div class="tx lclip-tx" id="lc-tx-${id}" role="region" tabindex="0" aria-label="${esc(t("lessonclips.transcript_of", { title: titleOf(c) }))}" lang="${esc(c.lang)}" ${tx ? "" : "hidden"}>${txBody}</div>
+    <figcaption class="small lclip-credit">${esc(t("lessonclips.credit"))}</figcaption>
   </figure>`;
 }
 

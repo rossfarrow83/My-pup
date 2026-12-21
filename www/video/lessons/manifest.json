@@ -1,5 +1,198 @@
 {
   "version": 1,
   "about": "Draft narrated lesson clips (lessonClips flag; docs/lesson-clips.md and README.md here). One entry per clip: course (puppy or kitten), lesson (the lesson's id, lesson-1 to lesson-12), lang (en, de or cy), duration (seconds), needs (vet, behaviourist or both), status (draft; anything else is not shown). Files: <course>/<lesson>/clip.mp4, captions.vtt and poster.jpg (English), or <course>/<lesson>/<lang>/ for another language. Empty until the owner copies the clips in.",
-  "clips": []
+  "clips": [
+    {
+      "course": "puppy",
+      "lesson": "lesson-1",
+      "lang": "en",
+      "duration": 33,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-2",
+      "lang": "en",
+      "duration": 34,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-3",
+      "lang": "en",
+      "duration": 33,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-4",
+      "lang": "en",
+      "duration": 38,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-5",
+      "lang": "en",
+      "duration": 35,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-6",
+      "lang": "en",
+      "duration": 39,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-7",
+      "lang": "en",
+      "duration": 36,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-8",
+      "lang": "en",
+      "duration": 35,
+      "needs": "behaviourist",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-9",
+      "lang": "en",
+      "duration": 34,
+      "needs": "behaviourist",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-10",
+      "lang": "en",
+      "duration": 38,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-11",
+      "lang": "en",
+      "duration": 39,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "puppy",
+      "lesson": "lesson-12",
+      "lang": "en",
+      "duration": 37,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-1",
+      "lang": "en",
+      "duration": 37,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-2",
+      "lang": "en",
+      "duration": 36,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-3",
+      "lang": "en",
+      "duration": 28,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-4",
+      "lang": "en",
+      "duration": 34,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-5",
+      "lang": "en",
+      "duration": 32,
+      "needs": "behaviourist",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-6",
+      "lang": "en",
+      "duration": 34,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-7",
+      "lang": "en",
+      "duration": 32,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-8",
+      "lang": "en",
+      "duration": 31,
+      "needs": "behaviourist",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-9",
+      "lang": "en",
+      "duration": 37,
+      "needs": "behaviourist",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-10",
+      "lang": "en",
+      "duration": 36,
+      "needs": "both",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-11",
+      "lang": "en",
+      "duration": 35,
+      "needs": "vet",
+      "status": "draft"
+    },
+    {
+      "course": "kitten",
+      "lesson": "lesson-12",
+      "lang": "en",
+      "duration": 38,
+      "needs": "vet",
+      "status": "draft"
+    }
+  ]
 }

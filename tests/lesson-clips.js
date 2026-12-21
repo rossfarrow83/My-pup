@@ -34,7 +34,7 @@ let URL = '';
 const SUPA = 'https://proj.supabase.co';
 const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const cfg = (flags = {}, extra = {}) => CONFIG + `\nObject.assign(window.TR_CONFIG, ${JSON.stringify(extra)}); Object.assign(window.TR_CONFIG.flags, ${JSON.stringify(flags)});`;
-const OFF = cfg({}), ON = cfg({ lessonClips: true });
+const OFF = cfg({ lessonClips: false }), ON = cfg({ lessonClips: true });
 const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }, pup: { name: 'Biscuit', look: 0 }, nation: 'eng', road: { seeded: true } };
 const CAT = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 }, road: { seeded: true } };
 const FIX_MANIFEST = JSON.parse(fs.readFileSync(path.join(FIX, 'manifest.json'), 'utf8'));
@@ -112,7 +112,7 @@ const HUB_ID = '0e900000-0000-4000-8000-0000000000a1';
 
   /* ---------- 0. Static: flag, docs, shipped files, service worker ---------- */
   const flagsJs = fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8'), remote = fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8');
-  check(/\n {2}lessonClips: false,/.test(flagsJs) && /\n {4}lessonClips: false\n/.test(CONFIG) && /lessonClips:\s*\{ off: true,\s*on: false \}/.test(remote), 'lessonClips ships off (flags.js and config.js) and can only be switched off remotely');
+  check(/\n {2}lessonClips: true, /.test(flagsJs) && /\n {4}lessonClips: true\n/.test(CONFIG) && /lessonClips:\s*\{ off: true,\s*on: false \}/.test(remote), 'lessonClips ships on (flags.js and config.js) and can only be switched off remotely');
   const main = fs.readFileSync(path.join(ROOT, 'js/app/main.js'), 'utf8');
   check(/later\(on\("lessonClips"\), "lessonClips", \(\) => import\("\.\/features\/lessonclips\/index\.js"\), \{ after: true \}\);/.test(main) && main.indexOf('"lessonClips"') < main.indexOf('import "./core/remote-flags.js";'), 'main.js loads it after the Road, before the fetch hints');
   const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'video/lessons/manifest.json'), 'utf8'));

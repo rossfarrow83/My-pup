@@ -41,7 +41,7 @@ function checkFiles(base, c, where) {
   assert.ok(info.boxes.indexOf("moov") > 0 && info.boxes.indexOf("moov") < info.boxes.indexOf("mdat"), `${where}: clip.mp4 is not fast start (encode with -movflags +faststart)`);
   const vtt = fs.readFileSync(path.join(d, "captions.vtt"), "utf8");
   assert.match(vtt, /^\uFEFF?WEBVTT/, `${where}: captions.vtt does not start with WEBVTT`);
-  assert.match(vtt, /\d\d:\d\d\.\d\d\d --> \d\d:\d\d\.\d\d\d/, `${where}: captions.vtt has no cue`);
+  assert.match(vtt, /(?:\d\d:)?\d\d:\d\d\.\d\d\d --> (?:\d\d:)?\d\d:\d\d\.\d\d\d/, `${where}: captions.vtt has no cue`);
   const jpg = fs.readFileSync(path.join(d, "poster.jpg"));
   assert.ok(jpg[0] === 0xff && jpg[1] === 0xd8, `${where}: poster.jpg is not a JPEG`);
 }

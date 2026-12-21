@@ -12,5 +12,6 @@
   "lessonclips.transcript_loading": "Loading the transcript…",
   "lessonclips.transcript_failed": "The transcript could not load. Check your connection and try again.",
   "lessonclips.could_not_load": "This clip could not load. Check your connection and try again.",
-  "lessonclips.review_note": "Review: clip {course}/{lesson} ({lang})"
+  "lessonclips.review_note": "Review: clip {course}/{lesson} ({lang})",
+  "lessonclips.credit": "Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Trial Run."
 }

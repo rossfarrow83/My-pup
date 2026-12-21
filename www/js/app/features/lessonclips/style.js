@@ -16,6 +16,7 @@ const CSS = `
 .lclip-video { display: block; width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
 .lclip-note, .lclip-err { margin: 0; }
 .lclip-err:empty { display: none; }
+.lclip-credit { margin: 6px 0 0; color: var(--muted); }
 .lclip-txbtn { justify-self: start; margin: 0; }
 .lclip-tx { white-space: normal; }
 .lclip-tx p { margin: 0 0 6px; }

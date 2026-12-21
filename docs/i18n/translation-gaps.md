@@ -161,3 +161,5 @@ Three new keys in `strings.json`, drafts that need a native speaker (German in "
 "Nicht jetzt" and "Nid nawr" are the first run's existing `onboarding.not_now`. "Prüfen" and "Gwirio" are the
 button's own label (`learn.try.check`). The language menu in Me now names the app's languages itself (English,
 Deutsch, Cymraeg) instead of asking the browser, which said "Welsh" where it had no Welsh data.
+
+| `lessonclips.credit` | Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Trial Run. | (draft, needs native review) | (draft, needs native review) |

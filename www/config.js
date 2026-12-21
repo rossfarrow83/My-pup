@@ -138,6 +138,6 @@ window.TR_CONFIG = {
     councilPortal: false,
     meGroups: false,
     art2: true,
-    lessonClips: false
+    lessonClips: true
   }
 };

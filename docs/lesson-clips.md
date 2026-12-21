@@ -3,7 +3,7 @@
 One short narrated clip per lesson (12 puppy lessons, 12 kitten lessons; 20 to 40 seconds each), shown on the
 lesson's **first card** while it is still a **draft**: a visible "Draft – not yet reviewed by a vet" badge sits next
 to it (and the clip carries the same label burnt in), until a vet or behaviourist approves it. The owner decided the
-drafts should be shown now, clearly marked, rather than wait for review. Built and **off** (the `lessonClips` flag).
+drafts should be shown now, clearly marked, rather than wait for review. Built and **on** (the `lessonClips` flag), with the 24 draft clips from the business pack's media/lesson-clips-draft/ (12 puppy, 12 kitten, English).
 The app ships with **no clip**: `www/video/lessons/manifest.json` is empty until the owner copies the files in.
 
 | Part | Where |
@@ -106,3 +106,7 @@ so a clip someone has watched may play offline. The manifest is an ordinary smal
   they are shown to the public before review; the owner should confirm them for each clip before switching the flag
   on. Showing unreviewed health and handling content is the same situation as the draft lesson text the app already
   shows with its "draft lesson content" note, and launch mode keeps both out.
+
+## Voice credit
+
+The narration is a synthetic voice (Piper en_GB-cori-medium, MIT; trained on NVIDIA's Hi-Fi TTS dataset, CC BY 4.0, reader Cori Samuel). CC BY needs attribution, so every clip shows `lessonclips.credit` under it (en, de, cy).
