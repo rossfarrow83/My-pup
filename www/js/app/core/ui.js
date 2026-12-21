@@ -104,6 +104,14 @@ export function placeToast() {
     n.style.bottom = "auto"; n.style.top = ((top && top.height ? top.bottom : 0) + GAP) + "px";
   }
 }
+/* A reload the person asked for (another course or species, another language): the new page starts with focus on the
+   control named (a CSS selector) or else on its heading, instead of at the top of the document, which would lose
+   their place (WCAG 2.4.3). features/a11y.js puts the focus there after the first screen is drawn. */
+export const REFOCUS_KEY = "trialrun.refocus";
+export function reloadFocused(sel) {
+  try { sessionStorage.setItem(REFOCUS_KEY, sel || ""); } catch (e) { /* private mode: a plain reload */ }
+  location.reload();
+}
 export function focusView() {
   const h = document.querySelector("#view h1, #view h2"); if (!h) return;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");

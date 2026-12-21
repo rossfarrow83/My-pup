@@ -13,7 +13,7 @@ import { FLAGS } from "../../core/flags.js";
 import { addRegion, t } from "../../core/i18n.js";
 import { registerAction, registerRegional } from "../../core/registry.js";
 import { S, save } from "../../core/state.js";
-import { esc } from "../../core/ui.js";
+import { esc, reloadFocused } from "../../core/ui.js";
 import { mapText, stringOverrides, textRules, variantFor } from "./text.js";
 
 const us = FLAGS.usEdition === true, de = FLAGS.regionalGerman === true;
@@ -71,7 +71,7 @@ function variantNote(J) {
 }
 
 registerRegional({ placeHtml: (J) => moreRules(J) + variantNote(J) });
-registerAction("langsreload", () => { save(); location.reload(); });
+registerAction("langsreload", () => { save(); reloadFocused(); });
 
 /* For the tests and the console. */
 export const langsState = () => ({ variant: loadedVariant, locale: loadedLocale, place: S && S.nation });

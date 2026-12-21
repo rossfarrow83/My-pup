@@ -56,8 +56,11 @@ export function tryHtml(n) {
     body = `<div class="stack">${T.items.map((x, i) => `<div class="feelrow ${ck ? (tr.a[i] === x[2] ? "right" : "wrong") : ""}"><div class="puppy">${puppy(pupDog(), x[0])}</div><div class="stack" style="gap:6px"><p class="small"><b>${esc(x[1])}</b></p>
       <div class="seg" role="group" aria-label="${esc(x[1])}">${T.opts.map((o, k) => `<button class="btn opt ${tr.a[i] === k ? "sel" : ""}" data-feel="${i}:${k}" aria-pressed="${tr.a[i] === k}" ${ck ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div></div></div>`).join("")}</div>`;
   }
+  /* Check stays off until every row has an answer: say so, and how many are answered, so it does not look broken. */
+  const all = T.kind === "sort" || T.kind === "feel", answered = all ? T.items.filter((x, i) => tr.a[i] != null).length : 0;
+  const left = !ck && all && answered < total ? `<p class="small" id="try-left">${t("learn.try.answer_every_one", { done: answered, total })}</p>` : "";
   const res = ck ? `<div class="${sc === total ? "ok" : "alert"}" role="status"><p><b>${sc === total ? t("learn.try.all_right") : t("learn.try.of_right", { sc, total })}</b> ${esc(T.why || t("learn.try.each_one_is_explained_above"))}</p></div>${sc < total ? `<button class="btn ghost" data-act="tryagain">${t("learn.try.try_again")}</button>` : ""}`
-    : T.kind === "order" ? "" : `<button class="btn" data-act="trycheck" ${tryDone(T, tr) ? "" : "disabled"}>${t("learn.try.check")}</button>`;
+    : T.kind === "order" ? "" : `${left}<button class="btn" data-act="trycheck" ${tryDone(T, tr) ? "" : `disabled aria-describedby="try-left"`}>${t("learn.try.check")}</button>`;
   return `<p class="kicker">${t("learn.try.try_it")}</p><h2>${esc(T.q)}</h2>${body}${res}`;
 }
 export function tryAct(d) {

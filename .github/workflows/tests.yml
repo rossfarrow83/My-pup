@@ -205,6 +205,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/targets.js
       - name: The redrawn puppy and kitten (art2 flag off and on; nothing fetched with it off, no remote switch-on; every pose, signal, size and coat; brows and shape cues for body language; poses on the way between poses; idle breathing, blinking and the wag by mood; reduced motion (system and setting) still and instant; the room in light, dark and night with hazards on top; Road, Me, faces and the share card; the kitten's poses, faces, room and kitSim; a 4x CPU-slowed frame rate; axe; docs/art2.md)
         run: bash scripts/ci-test.sh tests/art2.js
+      - name: First-time user polish (the "Nice." card in view after the first wee at 390x844 and 1280x800, the first-run room clear of its labels at 320 and 390 px in en, de, cy and the rescue and kitten courses, the Try it note on why Check is off, the shortlist note, "Not now" on the practice games and none in a running trial, focus after a course, species or language reload, Cymraeg in the language menu, segmented buttons)
+        run: bash scripts/ci-test.sh tests/firstrun.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

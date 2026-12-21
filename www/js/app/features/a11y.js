@@ -15,7 +15,7 @@
 import { addStrings } from "../core/content.js";
 import { ENGLISH_SHOWN, LOCALE } from "../core/i18n.js";
 import { onAfterRender, onBoot } from "../core/registry.js";
-import { placeToast, toastAt, toastNext } from "../core/ui.js";
+import { REFOCUS_KEY, focusView, placeToast, toastAt, toastNext } from "../core/ui.js";
 
 addStrings("a11y");
 
@@ -55,6 +55,21 @@ onBoot(() => {
   document.addEventListener("scroll", placeSoon, true);
 });
 onAfterRender(placeToast);
+/* After a reload the person asked for (core/ui.js reloadFocused), focus where they were. The control named may come
+   with a screen that loads after the first one (Me), so it is looked for again on the next few draws, as long as the
+   person has not moved focus themselves. */
+let refocus, refocusTries = 0;
+try { refocus = sessionStorage.getItem(REFOCUS_KEY); sessionStorage.removeItem(REFOCUS_KEY); } catch (e) { refocus = null; }
+onAfterRender(() => {
+  if (refocus == null) return;
+  const a = document.activeElement;
+  if (refocusTries++ > 0 && a && a !== document.body && !a.matches("#view h1, #view h2")) { refocus = null; return; }
+  const sel = refocus, el = sel ? document.querySelector(sel) : null;
+  /* a moment later: a screen that has just finished loading moves focus to its heading first (main.js) */
+  if (el) { refocus = null; setTimeout(() => { const n = el.isConnected ? el : document.querySelector(sel); if (n) n.focus(); }, 0); return; }
+  focusView();
+  if (!refocus || refocusTries >= 8) refocus = null;
+}, 950);
 
 /* ---------- English text in a German or Welsh page ---------- */
 const NOT_TEXT = "svg, script, style, textarea, [contenteditable]";

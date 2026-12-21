@@ -20,7 +20,7 @@ import { LOCALE, hasT, midSentence, overlayStrings, setStrings, t } from "../../
 import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, loadSaved, save } from "../../core/state.js";
-import { focusView, meHead } from "../../core/ui.js";
+import { focusView, meHead, reloadFocused } from "../../core/ui.js";
 import { catMode, catsOn, SHARED_KEYS, speciesNow, swapProgress, switchSpecies } from "../cats/species.js";
 import { KLOOKS, kittenBody } from "../cats/drawing.js";
 import { BREEDS } from "../match.js";
@@ -131,7 +131,7 @@ export function switchCourse(to) {
   if (trackNow() !== tr) swapTrack(tr);
   S.species = "dog"; S.speciesSet = true; S.track = tr; S.trackSet = true;
   home(); save();
-  if (catMode || tr !== pageTrack) { try { location.reload(); } catch (e) { /* no reload: carry on */ } return; }
+  if (catMode || tr !== pageTrack) { try { reloadFocused(); } catch (e) { /* no reload: carry on */ } return; }
   render(); focusView();
 }
 /* Whether a course has saved progress waiting: with a kitten on, the dog course last used waits in S.spare.dog. */

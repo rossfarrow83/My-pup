@@ -54,7 +54,7 @@ export function vMatch() {
   let notYet = "";
   if (a.alone >= 2) notYet = `<div class="alert"><h3>${t("match.not_yet_might_be_the")}</h3><p>${t("match.a_dog_should_not_routinely")}</p></div>`;
   const kids = a.kids === 0 ? `<p class="note">${t("match.with_children_under_10_at")}</p>` : "";
-  return `<h1 class="h2">${t("match.your_shortlist")}</h1><p class="lede">${t("match.ranked_by_how_well_you")}</p>${notYet}
+  return `<h1 class="h2">${t("match.your_shortlist")}</h1><p class="lede">${t("match.ranked_by_how_well_you")}</p>${S.breed ? "" : `<p class="small" id="match-pick-hint"><b>${t("match.pick_one_to_try")}</b></p>`}${notYet}
     <p class="note">${t("match.breed_tells_you_about_size")}</p>${kids}
     <div class="stack">${res.map((r) => `<div class="card"><div class="row"><div class="puppy" style="width:64px">${puppy(r.b, "happy")}</div><div class="grow"><h3>${esc(r.b.name)}</h3><span class="chip ${r.tier === 0 ? "good" : r.tier === 2 ? "warn" : ""}">${TIERS[r.tier]}</span> ${r.b.health >= 4 ? `<span class="chip warn">${t("match.higher_health_risk")}</span>` : ""}</div></div>
       <p class="small">${esc(r.b.note)}</p>${r.reasons.length ? `<p class="small"><b>${t("match.watch_out")}</b> ${r.reasons.map(esc).join(". ")}.</p>` : ""}

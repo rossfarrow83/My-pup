@@ -147,3 +147,17 @@ Two new labels for the redrawn kitten's drawings, read out by screen readers, in
 in the terms of `strings-cats.json` (Katzentoilette as „Katzenklo“'s neutral form; "hambwrdd" as in the kitten course);
 they need a native speaker. **Confirm** "hambwrdd baw" or plain "hambwrdd". Every other label the new drawings use is
 the old drawings' (`puppy.drawing.*`, `cats.draw.*`).
+
+## First-time user polish (branch `feat/firstrun`, no flag; docs/ux-ideas.md)
+
+Three new keys in `strings.json`, drafts that need a native speaker (German in "du", Welsh in "chi", as the glossaries):
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `trial.view.not_now` | Not now | Nicht jetzt | Nid nawr |
+| `learn.try.answer_every_one` | Answer every one, then Check. Answered: {done} of {total}. | Beantworte alle, dann tippe auf „Prüfen“. Beantwortet: {done} von {total}. | Atebwch bob un, yna Gwirio. Wedi ateb: {done} o {total}. |
+| `match.pick_one_to_try` | Choose one to try in the trial. That finishes this step on the road. | Wähl eine aus, um sie im Probelauf auszuprobieren. Damit ist dieser Schritt auf deinem Weg geschafft. | Dewiswch un i roi cynnig arno yn y treial. Mae hynny’n cwblhau’r cam hwn ar y ffordd. |
+
+"Nicht jetzt" and "Nid nawr" are the first run's existing `onboarding.not_now`. "Prüfen" and "Gwirio" are the
+button's own label (`learn.try.check`). The language menu in Me now names the app's languages itself (English,
+Deutsch, Cymraeg) instead of asking the browser, which said "Welsh" where it had no Welsh data.

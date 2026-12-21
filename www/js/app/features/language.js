@@ -5,13 +5,16 @@ import { FLAGS } from "../core/flags.js";
 import { LOCALE, setPlace, t } from "../core/i18n.js";
 import { onBeforeRender, onChange } from "../core/registry.js";
 import { S, save } from "../core/state.js";
+import { reloadFocused } from "../core/ui.js";
 
 /* Numbers, dates and money follow where the person lives (de-AT in Austria, de-CH and CHF in Swiss cantons),
    checked on every render because the place can change in Settings. */
 onBeforeRender(() => setPlace(S.nation), 5);
 
 /* Each language is named in itself (Deutsch, Cymraeg), marked with its lang so screen readers say it right (3.1.2). */
-const nameOf = (id) => { try { return new Intl.DisplayNames([id], { type: "language" }).of(id) || id; } catch (e) { return id; } };
+/* The app's own languages by name: a browser without Welsh data in Intl would otherwise list it as "Welsh". */
+const OWN_NAMES = { en: "English", de: "Deutsch", cy: "Cymraeg" };
+const nameOf = (id) => { if (OWN_NAMES[id]) return OWN_NAMES[id]; try { return new Intl.DisplayNames([id], { type: "language" }).of(id) || id; } catch (e) { return id; } };
 
 export function languageHtml() {
   if (FLAGS.locales.length < 2) return "";
@@ -21,5 +24,5 @@ export function languageHtml() {
 
 onChange("#me-locale", (el) => {
   if (!FLAGS.locales.includes(el.value)) return;
-  S.locale = el.value; save(); location.reload();
+  S.locale = el.value; save(); reloadFocused("#me-locale");
 });

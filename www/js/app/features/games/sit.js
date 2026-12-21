@@ -4,7 +4,7 @@ import { pace } from "../../core/pace.js";
 import { RENDER, noteLearning, onAfterRender, registerAction } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
-import { floatFx, fx } from "../../core/ui.js";
+import { $, floatFx, fx } from "../../core/ui.js";
 import { gameDone } from "../progress.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
@@ -60,6 +60,13 @@ registerAction("trgo", (d, b, e) => {
 });
 registerAction("mark", (d, b, e) => {
   return trMark();
+});
+/* "Not now" on a practice game (not during a trial): back to the Puppy tab, focus on that game's Play button. */
+registerAction("gamequit", () => {
+  const tt = S.trial; if (tt.status === "running") return;
+  const was = tt.walk ? "gamewalk" : "gamesit";
+  clearTimeout(trTimer); trTimer = null; tt.tr = null; tt.walk = null; save(); render();
+  const b = $(`[data-act="${was}"]`); if (b) b.focus();
 });
 registerAction("trdone", (d, b, e) => {
   return trFinish();

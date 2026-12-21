@@ -50,7 +50,7 @@ The aim of the layout is that several large features can be built at the same ti
 | `core/brand.js` | `BRAND`, the contents of `brand.json`. |
 | `core/state.js` | `S`, `DEF()`, `save()`, `migrate()`, `KEY`, `addXp`, `setS`. |
 | `core/router.js` | `go()`, `render()`, the top bar and tabs, hash routes. |
-| `core/ui.js` | `$`, `esc`, sound and vibration (`fx`), toasts (`placeToast()` keeps them above the tab bar and sticky action bars and off the focused field), focus, icons. |
+| `core/ui.js` | `$`, `esc`, sound and vibration (`fx`), toasts (`placeToast()` keeps them above the tab bar and sticky action bars and off the focused field), focus (`reloadFocused(sel)`: a reload the person asked for, such as another course or language, puts focus back on the new screen's heading or on `sel`; `features/a11y.js` does it), icons. |
 | `core/untrusted.js` | `cleanTrial()`: a trial from a hand-over link or a live snapshot, cleaned before it becomes `S.trial` (docs/security-review.md). |
 | `core/util.js`, `core/format.js`, `core/site.js` | Dates, shuffling, base64, analytics events; money; the public site address. |
 | `core/pace.js` | Slow, Normal and Fast. |

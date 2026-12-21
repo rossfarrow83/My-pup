@@ -105,6 +105,8 @@ ul.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-directio
 ul.rules .chip { margin-right: 4px; }
 .seg { display: flex; gap: 8px; flex-wrap: wrap; }
 .seg .btn { flex: 1; text-align: center; }
+.sim-session .seg .btn { padding-left: 10px; padding-right: 10px; } /* "2 min", "5 min" on one line at 390 px */
+.seg.pace + .small { margin-top: 6px; }
 .btn.opt:disabled { opacity: 1; cursor: default; }
 .why { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
 .stage { align-items: center; text-align: center; }

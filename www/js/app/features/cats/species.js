@@ -17,7 +17,7 @@ import { t } from "../../core/i18n.js";
 import { onBeforeRender, registerMeCard, screenPart } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, save } from "../../core/state.js";
-import { focusView } from "../../core/ui.js";
+import { focusView, reloadFocused } from "../../core/ui.js";
 import { isLive } from "../screens.js";
 registerMeCard("species-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
@@ -58,7 +58,7 @@ export function switchSpecies(to) {
   S.species = to; S.speciesSet = true;
   if (S.view === "species") S.view = S.onboard.done ? "road" : "intro";
   save();
-  if (to !== catSpecies) { try { location.reload(); } catch (e) { /* no reload: carry on */ } return; }
+  if (to !== catSpecies) { try { reloadFocused(); } catch (e) { /* no reload: carry on */ } return; }
   render(); focusView();
 }
 export const hasSpare = (sp) => !!(S.spare && S.spare[sp]);
