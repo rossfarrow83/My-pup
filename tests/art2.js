@@ -174,6 +174,7 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     await axe(p, 'the room with the new art, light', '#sim-scene');
     await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(200);
     await shot(p, 'room-dark', '#sim-scene');
+    check(await p.evaluate(() => getComputedStyle(document.querySelector('#sim-pup svg')).getPropertyValue('--pr-line').trim().toUpperCase()) === '#17201B', 'the game room, dark mode: the puppy keeps its ink outlines (the room is a mid grey)');
     await axe(p, 'the room with the new art, dark', '#sim-scene');
     await p.emulateMedia({ colorScheme: 'light' });
     await p.evaluate(() => { TR.sim().s.night = true; TR.refresh(true); });
@@ -209,11 +210,23 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     check(r.filter((x) => ['merle', 'brindle', 'spots'].includes(x.pattern)).every((x) => x.pat), 'merle, brindle and spots draw their own pattern');
     /* The Road's puppy, the front-on faces (lessons, the reading test, games) and Me. */
     check(await p.locator('.road-pup svg.pr-art2').count() === 1, 'the Road shows the new puppy');
+    /* On the dark page in dark mode the outlines are light (as the kitten's), or they and a dark coat were lost. */
+    const line = (sel) => p.evaluate((sel) => { const s = document.querySelector(sel); return s ? getComputedStyle(s).getPropertyValue('--pr-line').trim().toUpperCase() : null; }, sel);
+    const roadLight = await line('.road-pup svg.pr-art2');
+    await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(100);
+    const roadDark = await line('.road-pup svg.pr-art2');
+    await shot(p, 'road-dark');
+    await p.emulateMedia({ colorScheme: 'light' });
+    check(roadLight === '#17201B' && roadDark === '#F1E8DA', "the Road's puppy: ink outlines in light mode, light outlines in dark mode", { roadLight, roadDark });
     const faces = await p.evaluate(() => TR.art2.FACE_MOODS.map((m) => { const d = document.createElement('div'); d.innerHTML = TR.art2.face({ coat: '#E3C078', ear: 'drop', name: 'Biscuit' }, m); const s = d.querySelector('svg'); return !!s && s.getAttribute('role') === 'img' && !!s.getAttribute('aria-label'); }));
     check(faces.length >= 10 && faces.every(Boolean), `every front-on face draws with a label (${faces.length})`);
     await p.click('#tabs [data-go="me"], #tabs [data-view="me"]').catch(async () => { await p.evaluate(() => TR.go('me')); });
     await p.waitForTimeout(300);
     check(await p.locator('#view svg.pr-art2').count() >= 1, 'Me shows the new puppy (the coat choice)');
+    await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(100);
+    const meDark = await line('#view .look svg.pr-art2');
+    await p.emulateMedia({ colorScheme: 'light' });
+    check(meDark === '#F1E8DA', 'Me, dark mode: the puppy looks have light outlines', meDark);
     await shot(p, 'me');
     /* The share card: the same drawing with its stylesheet inside, as a picture. */
     const png = await p.evaluate(async () => { const s = await import('/js/app/features/share.js'); const c = await s.shareCanvas(true); return c && c.toDataURL ? c.toDataURL('image/png') : ''; });

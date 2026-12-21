@@ -26,10 +26,16 @@ const browRule = (sel, v) => `${is(sel)} .pr-brows-v,${BROWS.filter((x) => x !==
 const WORRY_FX = ['[data-ears="flat"]', '[data-tail="tucked"]', '[data-eyes="whale"]', '[data-clip="cower"]', '[data-sig~="lipLick"]', '[data-sig~="yawnNotTired"]', '[data-sig~="crouchEarsBack"]', '[data-sig~="whineSoft"]', '[data-sig~="crying"]'];
 const SCENT_FX = ['[data-clip="sniff"]', '[data-sig~="noseDown"]', '[data-sig~="circling"]'];
 
+/* Where the puppy stands on the dark page in dark mode, its outlines are drawn light, as the kitten's are: the Puppy tab's
+   room (.scene), the Road's puppy and the puppy looks in Me. In ink they were lost against the dark page, and a dark
+   coat with them. The game room (.sim-scene) keeps the ink: its dark-mode room is a mid grey, where ink reads best. */
+const ON_DARK = [".scene", ".road-pup", ".look"];
+const onDark = (pre) => ON_DARK.map((c) => `${pre} ${c} ${ART}`).join(",");
+
 export const CSS = `
 ${ART}{--pr-line:#17201B}
-:root[data-theme="dark"] .scene ${ART},.dark .scene ${ART}{--pr-line:#F1E8DA}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene ${ART}{--pr-line:#F1E8DA}}
+${onDark(':root[data-theme="dark"]')},${onDark(".dark")}{--pr-line:#F1E8DA}
+@media (prefers-color-scheme:dark){${onDark(':root:not([data-theme="light"])')}{--pr-line:#F1E8DA}}
 ${ART} .pr-ol{stroke-width:2.6}
 ${ART} .pr-ink{fill:#17201B}${ART} .pr-inkline{stroke:#17201B;stroke-width:1.9}
 ${ART} .pr-ring{fill:var(--pr-light)}${ART} .pr-tint{fill:rgba(0,0,0,.1)}${ART} .pr-shade{fill:rgba(0,0,0,.22)}

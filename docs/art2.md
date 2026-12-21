@@ -66,6 +66,9 @@ work, which can replace it later without touching anything else (see "Replacing 
   moon and stars and the lamps glow. The props are kept high or at the edges so the room never looks cluttered.
   Hazard markers keep their yellow sign and get a dark ring, so they stay the clearest thing in the room. Every
   object, hazard and drop target is still `simui/scene.js`'s own button in its own place.
+- **Dark mode.** Where the puppy stands on the dark page (the Puppy tab's room, the Road, the puppy looks in Me) its
+  outlines are drawn light (`#F1E8DA`), as the kitten's are; in ink they were lost against the page, and a dark coat
+  with them. In the game room the outlines stay ink: its dark-mode room is a mid grey, where ink reads best.
 - **The kitten** (`art2/kitten-art.js`) is redrawn in the same style. Its poses are:
   - relaxed: stand, walk, tail up, sit with the tail wrapped round;
   - content: loaf, lie, curled up asleep, slow blink;
