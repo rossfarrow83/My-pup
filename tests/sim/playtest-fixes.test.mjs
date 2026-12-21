@@ -98,3 +98,31 @@ test("the best answer on a card is not always the first one shown (a first-optio
   }
   assert.ok(firstBest / n < 0.6, `the first option shown is the best one on ${firstBest} of ${n} cards`);
 });
+
+/* The investor walkthrough's recording showed an empty garden just after "take outside" in 2 of 4 takes: takeOut
+   moved the puppy to the garden, then started its "explore" with the reach of the room it had just left, so about one
+   take-out in four sent it straight back indoors (exploreMoveChance) while you stood in the garden for the whole trip,
+   and the trip counted as one without a wee. */
+test("taken outside together, the puppy is in the garden with you for the whole trip", () => {
+  let tries = 0;
+  for (let seed = 1; seed <= 12; seed++) for (let k = 0; k < 12; k++) {
+    const sim = createSim({ seed });
+    for (let n = 0; n < 2000; n++) {
+      const v = sim.getView({});
+      if (v.decision) { sim.act({ type: "decide", option: v.decision.options[0].id }); continue; }
+      if (!v.puppy.asleep && !v.activity && !v.player.away && !v.clock.isNight && n > 60 + k * 7) break;
+      sim.step(1);
+    }
+    const v = sim.getView({});
+    if (v.puppy.asleep || v.activity || v.player.away || v.clock.isNight) continue;
+    if (!sim.act({ type: k % 2 ? "carry" : "takeOut", to: "garden", together: true }).ok) continue;
+    tries++;
+    for (let m = 0; m < 6 && sim.s.activity && sim.s.activity.kind === "trip"; m++) {
+      assert.equal(sim.s.room, "garden", `seed ${seed}, t ${sim.s.t}: the puppy is in the ${sim.s.room}, you in the ${sim.s.player.room}`);
+      assert.equal(sim.s.player.room, "garden");
+      if (sim.getView({}).decision) break;
+      sim.step(1);
+    }
+  }
+  assert.ok(tries > 100, `only ${tries} take-outs tried`);
+});

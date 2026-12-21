@@ -6,7 +6,7 @@ import { addNeed, ageDays, logEvent } from "./state.js";
 import { aloneEnd, aloneStart, attention, clean, exposure, handle, interrupt, punish, reward, trainCue } from "./learning.js";
 import { decide, phoneVet } from "./events.js";
 import { startBehaviour } from "./behaviour.js";
-import { visitorLeaves } from "./world.js";
+import { computeContext, visitorLeaves } from "./world.js";
 import { interp } from "./curves.js";
 
 import { L } from "./words.js";
@@ -79,6 +79,10 @@ function takeOut(sim, a = {}) {
   if (n.bladder >= D.N.toiletUrgentAt) { s.stats.tripsInWindow++; s.day.tripsInWindow++; }
   s.playerMinutes += D.world.trip.playerMinutes;
   sim.helpful(night ? "nightTrip" : "takeOut");
+  /* What is in reach is worked out again for the garden before the puppy starts exploring it: with the reach of the
+     room it was just in, "explore" could send it straight back indoors (to a room it could reach from there), leaving
+     you alone in an empty garden for the whole trip, and the trip counted as one without a wee. */
+  if (typeof sim.refreshContext === "function") sim.refreshContext(); else computeContext(sim);
   startBehaviour(sim, "explore");
   s.beh.minUntil = s.t;
   sim.rt.startle = true;

@@ -694,6 +694,71 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await ctx.close();
   }
 
+  /* ---------- 10. "Take outside": the garden shows the puppy, every frame ---------- */
+  /* The investor walkthrough's recording showed an empty garden just after "Take outside" in 2 of 4 takes: the engine
+     moved the puppy to the garden, then started it exploring with the reach of the room it had left, and at about one
+     take-out in four that sent it straight back indoors. Here every take-out is made at a minute where that used to
+     happen (the engine's own "explore moves" draw under its chance), through the button, and every frame for 0.9 s
+     after it must show the garden with the puppy drawn in it: phone and desktop, motion and reduced motion, the
+     current and the new art (art2), and the CPU slowed down four times. */
+  for (const V of [
+    { name: 'phone', viewport: { width: 390, height: 844 }, flags: { sim2: true }, throttle: 4 },
+    { name: 'phone, reduced motion, art2', viewport: { width: 390, height: 844 }, flags: { sim2: true, art2: true, animatedPuppy: true }, reducedMotion: 'reduce' },
+    { name: 'desktop, art2', viewport: { width: 1280, height: 800 }, flags: { sim2: true, art2: true, animatedPuppy: true } },
+    { name: '320 px, reduced motion', viewport: { width: 320, height: 640 }, flags: { sim2: true }, reducedMotion: 'reduce' }
+  ]) {
+    const { ctx, p } = await mk({ flags: V.flags, viewport: V.viewport, reducedMotion: V.reducedMotion || 'no-preference' });
+    await p.waitForSelector('[data-sim="start"]');
+    await startDay(p, '0', { paused: true });
+    if (V.flags.art2) await p.waitForFunction(() => window.TR && TR.art2, null, { timeout: 15000 });
+    const cdp = V.throttle ? await ctx.newCDPSession(p) : null;
+    if (cdp) await cdp.send('Emulation.setCPUThrottlingRate', { rate: V.throttle });
+    const outs = [];
+    for (let k = 0; k < 3; k++) {
+      /* On (the sim's own pause on, so only this moves it) to a free daytime minute where the old code moved the puppy. */
+      const at = await p.evaluate(async () => {
+        const { draw, STREAMS } = await import('/js/app/features/sim/rng.js');
+        const m = TR.sim(), ch = m.D.selection.exploreMoveChance;
+        for (let n = 0; n < 3000; n++) {
+          const v = m.getView({});
+          if (v.decision) { m.act({ type: 'decide', option: v.decision.options[0].id }); continue; }
+          const free = !v.puppy.asleep && !v.activity && !v.player.away && !v.clock.isNight && m.s.room !== 'garden';
+          if (free && n > 20 && draw(m.s.seed, STREAMS.behaviour, m.s.t, 991) < ch) { m.act({ type: 'goTo', room: m.s.room }); TR.rerender(); return m.s.t; }
+          m.step(1);
+        }
+        return null;
+      });
+      if (at == null) { check(false, `${V.name}: a minute to take the puppy out at`); break; }
+      await p.waitForTimeout(150);
+      await p.evaluate(() => {
+        window.__gf = [];
+        const t0 = performance.now();
+        const f = () => {
+          const sc = document.getElementById('sim-scene'), pup = document.getElementById('sim-pup'), svg = pup && pup.querySelector('svg');
+          const r = sc && sc.getBoundingClientRect(), q = svg && svg.getBoundingClientRect();
+          let op = 1; for (let n = svg; n && n !== sc; n = n.parentElement) op *= +getComputedStyle(n).opacity;
+          window.__gf.push({ room: sc && sc.dataset.room, hidden: !pup || pup.hidden, w: q ? Math.round(q.width) : 0, inside: !!(q && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom), op: Math.round(op * 100) / 100,
+            pup: TR.sim().s.room, you: TR.sim().s.player.room });
+          if (performance.now() - t0 < 900) requestAnimationFrame(f);
+        };
+        document.querySelector('#sim-bar [data-sim-act="takeOut"]').click();
+        requestAnimationFrame(f);
+      });
+      await p.waitForFunction(() => window.__gf.length && performance.now() > 0 && window.__gf.length > 5, null, { timeout: 10000 });
+      await p.waitForTimeout(1100);
+      const fr = await p.evaluate(() => window.__gf);
+      const bad = fr.filter((x) => x.room !== 'garden' || x.hidden || x.w < 20 || !x.inside || x.op < 0.5 || x.pup !== 'garden' || x.you !== 'garden');
+      outs.push({ t: at, frames: fr.length, bad: bad.length, first: bad[0] });
+      if (k === 0) await shot(p, `10-garden-${V.name.replace(/[^a-z0-9]+/g, '-')}`);
+      /* the trip over, back to the kitchen for the next one */
+      await p.evaluate(() => { const m = TR.sim(); for (let i = 0; i < 12 && m.s.activity; i++) { const v = m.getView({}); if (v.decision) m.act({ type: 'decide', option: v.decision.options[0].id }); else m.step(1); } TR.rerender(); });
+    }
+    if (cdp) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    check(outs.length === 3 && outs.every((o) => o.frames >= 5 && o.bad === 0), `Take outside (${V.name}): every frame after it shows the garden with the puppy in it`, outs);
+    noErrors(p, 'take outside, ' + V.name);
+    await ctx.close();
+  }
+
   console.log('notes', JSON.stringify(notes));
   await b.close(); server.close();
   if (errs.length) { console.error('errors', errs); process.exit(1); }
