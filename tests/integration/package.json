@@ -8,10 +8,10 @@
     "test": "bash run.sh"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "1.18.0",
-    "miniflare": "5.20261208.1",
+    "@anthropic-ai/sdk": "1.22.0",
+    "miniflare": "5.20261216.0",
     "pg": "8.23.1",
-    "playwright": "1.63.0",
-    "supabase": "3.6.0"
+    "playwright": "1.66.1",
+    "supabase": "3.7.0"
   }
 }
