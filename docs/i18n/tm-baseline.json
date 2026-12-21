@@ -5263,6 +5263,10 @@
     "analytics.me_unset": "072dc33a:65597bd5",
     "analytics.me_what": "7b2d921c:36708218"
    },
+   "strings-art2.json": {
+    "art2.kit_pose.curl": "6b3cea65:9ecd9923",
+    "art2.kit_pose.litter": "007c1131:d39d7012"
+   },
    "strings-backers.json": {
     "backers.accounts_off": "8cc74de8:6202b37a",
     "backers.accounts_off_heading": "81aa90ba:e92416a6",
@@ -15709,6 +15713,10 @@
     "analytics.me_turned_on": "489b625e:206d4097",
     "analytics.me_unset": "072dc33a:9076dc6e",
     "analytics.me_what": "7b2d921c:7774a5d8"
+   },
+   "strings-art2.json": {
+    "art2.kit_pose.curl": "6b3cea65:799e8cfa",
+    "art2.kit_pose.litter": "007c1131:ab2b209f"
    },
    "strings-backers.json": {
     "backers.accounts_off": "8cc74de8:1b71e4a5",

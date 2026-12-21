@@ -395,10 +395,10 @@ function ledgerHtml(full) {
 /* Where the kitten is in the room, and how it holds itself. Body language follows its needs. */
 export function catPlace() {
   const tt = T(), m = tt.m;
-  if (lastAct && Date.now() < lastAct.until) return { food: [27, "eat"], water: [27, "sit"], litter: [80, "sit"], post: [62, "scratch"], wand: [48, "pounce"], box: [40, "hide"] }[lastAct.kind] || [50, "stand"];
+  if (lastAct && Date.now() < lastAct.until) return { food: [27, "eat"], water: [27, "sit"], litter: [80, "sit", "toilet"], post: [62, "scratch"], wand: [48, "pounce"], box: [40, "hide"] }[lastAct.kind] || [50, "stand"];
   if (catNight(tt) || catNapping(tt)) return [10, "lie"];
   if (catHiding(tt)) return [40, "hide"];
-  if (m.litter < 30) return [80, "sit"];
+  if (m.litter < 30) return [80, "sit", "toilet"];
   if (m.food < 30) return [27, "sit"];
   if (m.play < 30) return [50, "pounce"];
   if (m.calm < 45) return [55, "crouch"];
@@ -422,8 +422,8 @@ export const CAT_TRAY = () => [["food", t("cats.trial.tray_food")], ["water", t(
 export const fixturesHtml = () => `<span class="fix" style="left:2%">${CAT_ICONS.bed}${t("cats.trial.fix_bed")}</span><span class="fix" style="left:19%">${CAT_ICONS.food}${t("cats.trial.fix_bowls")}</span><span class="fix" style="left:57%">${CAT_ICONS.post}${t("cats.trial.fix_post")}</span><span class="fix" style="right:2%">${CAT_ICONS.litter}${t("cats.trial.fix_tray")}</span>`;
 export function catTrayHtml(id) { return `<div class="tray" id="${id || "ktray"}">${CAT_TRAY().map(([k, l]) => `<button class="item" data-kdo="${k}" aria-label="${esc(l)}">${CAT_ICONS[{ food: "food", water: "water", litter: "litter", post: "post", wand: "wand", box: "box" }[k]]}${esc(l)}</button>`).join("")}</div><p class="small">${t("cats.trial.drag_hint")}</p>`; }
 function sceneInner() {
-  const [x, pose] = catPlace(), b = catBubble();
-  return `${fixturesHtml()}<button class="dog cat${x > 55 ? " right" : ""}" id="live-dog" data-kdo="pet" aria-label="${t("cats.trial.stroke", { name: esc(catName()) })}" style="left:${x}%;width:${kW()}px">${b ? `<span class="bubble" aria-hidden="true" data-say="${esc(b)}"></span>` : ""}${kittenBody(pupDog(), pose)}</button>`;
+  const [x, pose, raw] = catPlace(), b = catBubble();
+  return `${fixturesHtml()}<button class="dog cat${x > 55 ? " right" : ""}" id="live-dog" data-kdo="pet" aria-label="${t("cats.trial.stroke", { name: esc(catName()) })}" style="left:${x}%;width:${kW()}px">${b ? `<span class="bubble" aria-hidden="true" data-say="${esc(b)}"></span>` : ""}${kittenBody(pupDog(), pose, raw)}</button>`;
 }
 export const kW = () => Math.round(dogW() * 0.85);
 export function catUpdate() {

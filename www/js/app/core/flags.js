@@ -63,6 +63,7 @@ const DEFAULTS = {
   widgets: false,        // home-screen widgets (iOS and Android) and the night-shift Live Activity (iOS): puppy name, mood, next task; in the apps only, needs the native set-up in docs/widgets.md
   councilPortal: false,  // council and examiner portal: aggregate-only area dashboards for councils people chose to link to, and a consented hand-off to a listed examiner where the rules mention an official test; needs accounts (the portal also partnerPortal) (docs/council-portal.md)
   meGroups: false,       // Me in five sections that open and close, with a contents list at the top; the tallest cards shortened (More options, badges as a compact grid) (docs/me-groups.md)
+  art2: false,           // the redrawn puppy and kitten: new art, expressive faces, body-language poses and smooth pose changes, and a polished game room; brings the animated puppy rig with it (features/art2, docs/art2.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

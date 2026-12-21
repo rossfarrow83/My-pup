@@ -20,8 +20,16 @@ const patternOf = (b) => b.pattern || (KLOOKS.find((l) => l.coat === b.coat) || 
 const eyeOf = (b) => b.eye || (KLOOKS.find((l) => l.coat === b.coat) || {}).eye || "#7FA83A";
 const label = (b, what) => `${esc(b.label || t("cats.draw.kitten"))}, ${what}`;
 
+/* The redrawn kitten (art2 flag, features/art2/kitten.js) registers itself here when it loads: { face(b, mood),
+   body(b, pose, raw), card(b, pose) }. raw: the engine's own pose name when a caller has it (kitsim's "toilet" draws
+   the kitten in its tray), ignored here. card is the body as a self-contained SVG for pictures (the share card). With
+   nothing set, the drawings below stay as they are. */
+let K2 = null;
+export function setKittenArt(a) { K2 = a || null; }
+
 /* ---------- Face ---------- */
 export function kittenFace(b, mood) {
+  if (K2 && K2.face) return K2.face(b, mood);
   const c = b.coat || "#9C7B5B", pat = patternOf(b), iris = eyeOf(b), dk = "rgba(0,0,0,0.28)";
   const flat = ["earsflat", "hiss", "growl"].includes(mood), side = ["stiff", "sideways", "away"].includes(mood);
   /* Ears: up and forward when relaxed, turned out to the side when uneasy, flat back when frightened or angry. */
@@ -63,7 +71,8 @@ const MOOD_WORDS = ["happy", "needy", "asleep", "away", "lick", "yawn", "whale",
 
 /* ---------- Whole body, side on, facing right (like the puppy) ---------- */
 const POSE_OF = { bow: "pounce", happy: "tailup", down: "loaf" };
-export function kittenBody(b, pose) {
+export function kittenBody(b, pose, raw) {
+  if (K2 && K2.body) return K2.body(b, pose, raw);
   const p = POSE_OF[pose] || pose || "stand";
   const c = b.coat || "#9C7B5B", pat = patternOf(b), iris = eyeOf(b), dk = "rgba(0,0,0,0.28)";
   const flatEars = ["crouch", "puffed", "hide"].includes(p), shut = p === "lie" || p === "groom";
@@ -121,4 +130,5 @@ export const CAT_ICONS = {
   bed: `<svg viewBox="0 0 40 32" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8C5E9E"/><ellipse cx="20" cy="19" rx="11" ry="4.5" fill="#E7DAEE"/></svg>`,
   window: `<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="8" y="2" width="24" height="28" rx="2" fill="#8C6A4A"/><rect x="11" y="5" width="18" height="22" fill="#CFE3F2"/><path d="M20 5 V27 M11 16 H29" stroke="#8C6A4A" stroke-width="1.6"/></svg>`
 };
-Object.assign(catArt, { KLOOKS, CAT_ICONS, kittenFace, kittenBody, kittenBed });
+export function kittenCard(b, pose) { return K2 && K2.card ? K2.card(b, pose) : kittenBody(b, pose); }
+Object.assign(catArt, { KLOOKS, CAT_ICONS, kittenFace, kittenBody, kittenBed, kittenCard });

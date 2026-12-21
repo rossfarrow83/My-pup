@@ -298,6 +298,10 @@ later(on("councilPortal"), "councilHandoff", () => import("./features/council/ha
 /* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened */
 later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"));
 
+/* the redrawn puppy and kitten (art2 flag; features/art2/, docs/art2.md): the puppy's brings the animated rig with it */
+later(() => flags.flag("art2") === true && !catsSpecies.catMode, "art2Puppy", () => import("./features/art2/puppy.js"), { after: true });
+later(() => flags.flag("art2") === true && catsSpecies.catMode, "art2Kitten", () => import("./features/art2/kitten.js"), { after: true });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

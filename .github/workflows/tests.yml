@@ -203,6 +203,8 @@ jobs:
         run: node --test tests/demo-video.test.mjs
       - name: Touch targets (every flag on, 320 and 390 px - the app's screens, the admin console and the partner portal; nothing interactive under 24 by 24 px outside a sentence, WCAG 2.5.8; 24 to 44 px listed; no overlapping targets, squeezed tables, overflow or missing focus outline on the admin console and partner portal)
         run: node tests/targets.js
+      - name: The redrawn puppy and kitten (art2 flag off and on; nothing fetched with it off, no remote switch-on; every pose, signal, size and coat; brows and shape cues for body language; poses on the way between poses; idle breathing, blinking and the wag by mood; reduced motion (system and setting) still and instant; the room in light, dark and night with hazards on top; Road, Me, faces and the share card; the kitten's poses, faces, room and kitSim; a 4x CPU-slowed frame rate; axe; docs/art2.md)
+        run: node tests/art2.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

@@ -138,3 +138,12 @@ New wording, drafts like the rest, for the native reviewers:
 wording key now. Two typographic rules are applied by the content loader to every language as it loads, so nothing
 needs changing in the files: a word joiner (U+2060) after the hyphen of "P-plate", "P-Schild", "E-Mail" and the like,
 and a no-break space before "%" ("30 %"). A reviewer can write either; the page keeps them together.
+
+## The redrawn puppy and kitten (branch `feat/art2`, `art2` flag, docs/art2.md)
+
+Two new labels for the redrawn kitten's drawings, read out by screen readers, in `strings-art2.json`:
+`art2.kit_pose.litter` ("using the litter tray": „benutzt die Katzentoilette“, "yn defnyddio'r hambwrdd baw") and
+`art2.kit_pose.curl` ("curled up asleep": „liegt zusammengerollt und schläft“, "wedi cyrlio i fyny'n cysgu"). Drafts,
+in the terms of `strings-cats.json` (Katzentoilette as „Katzenklo“'s neutral form; "hambwrdd" as in the kitten course);
+they need a native speaker. **Confirm** "hambwrdd baw" or plain "hambwrdd". Every other label the new drawings use is
+the old drawings' (`puppy.drawing.*`, `cats.draw.*`).

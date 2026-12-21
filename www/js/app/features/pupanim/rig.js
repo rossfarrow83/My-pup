@@ -59,22 +59,28 @@ export function puppySvg(b, label, opts = {}) {
   const part = (k) => paint(parts[k], patId);
   const ear = (k) => paint((parts[k] || {})[look.ear], patId);
   const variants = (k, names) => names.map((v) => `<g class="pr-v pr-${k}-${v}">${paint(parts[k][v], "")}</g>`).join("");
+  /* Optional parts (docs/puppy-art-spec.md, "Optional parts"): drawn only when the art has them, so art without them
+     (the stand-in) builds exactly the same SVG as before. brows and fx are variants shown by the art's own stylesheet. */
+  const opt = (k) => (parts[k] && typeof parts[k] === "object" && !Array.isArray(parts[k]) ? Object.keys(parts[k]) : null);
+  const brows = opt("brows"), fx = opt("fx"), fxBody = opt("fxBody");
   const head = joint(P, "earFar", ear("earFar")) + part("head")
     + joint(P, "eyes", variants("eyes", ["soft", "wide", "whale", "closed"]) + `<g class="pr-brow">${part("brow")}</g>`)
+    + (brows ? joint(P, "brows", variants("brows", brows)) : "")
     + joint(P, "mouth", variants("mouth", ["closed", "relaxed", "open", "tight", "growl"]))
     + joint(P, "tongue", part("tongue"))
     + (look.bandana ? `<g class="pr-bandana">${part("bandana")}</g>` : "")
     + (look.collar ? `<g class="pr-collar">${part("collar")}</g>` : "")
-    + joint(P, "earNear", ear("earNear")) + joint(P, "zzz", part("zzz")) + joint(P, "snap", part("snap"));
+    + joint(P, "earNear", ear("earNear")) + joint(P, "zzz", part("zzz")) + joint(P, "snap", part("snap"))
+    + (fx ? variants("fx", fx) : "");
   const puppy = joint(P, "tail", part("tail")) + joint(P, "legBackFar", part("legBackFar")) + joint(P, "legFrontFar", part("legFrontFar"))
     + joint(P, "body", part("body")) + joint(P, "legBackNear", part("legBackNear")) + joint(P, "legFrontNear", part("legFrontNear"))
     + joint(P, "head", head);
-  const tree = joint(P, "ground", part("shadow")) + joint(P, "turn", joint(P, "all", joint(P, "wt", joint(P, "sig", joint(P, "lean", puppy)))));
+  const tree = joint(P, "ground", part("shadow")) + joint(P, "turn", joint(P, "all", joint(P, "wt", joint(P, "sig", joint(P, "lean", (fxBody ? variants("fxBody", fxBody) : "") + puppy)))));
   const clip = POSE_CLIP[opts.pose] || (CLIPS.includes(opts.pose) ? opts.pose : "idle");
   const L = layersFor({}, clip, []);
   const vars = `--pr-coat:${c.coat};--pr-light:${c.light};--pr-mark:${c.mark};--pr-pat:${c.pat || c.coat};--pr-collar:${look.collar || "transparent"};--pr-band:${look.bandana || "transparent"};--pr-leg:${Z.metrics.leg};--pr-hip:${Z.metrics.hip};--pr-reach:${Z.metrics.reach}`;
   const reduced = opts.reduced != null ? opts.reduced : reducedNow();
-  const cls = `rig pr pr-size-${look.size} pr-coat-${c.pattern} pr-ear-${look.ear} pr-e-${look.energy}${c.marks ? " pr-marks" : ""}${reduced ? " pr-reduced" : ""}${opts.still ? " pr-still" : ""}`;
+  const cls = `rig pr${A.cls ? " " + A.cls : ""} pr-size-${look.size} pr-coat-${c.pattern} pr-ear-${look.ear} pr-e-${look.energy}${c.marks ? " pr-marks" : ""}${reduced ? " pr-reduced" : ""}${opts.still ? " pr-still" : ""}`;
   const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   return `<svg class="${cls}" viewBox="${A.viewBox}" style="${vars}"${stateAttrs(clip, L, "")} ${aria} focusable="false">${defs}${tree}</svg>`;
 }

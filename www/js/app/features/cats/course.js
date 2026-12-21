@@ -18,7 +18,7 @@ const FROM = {}; for (const [k, v] of Object.entries(CAT_FILES)) FROM[v] = k;
 const ORIGINAL = {};
 /* The kitten drawing stands in for the puppy everywhere, with the coat pattern of its look. */
 const fit = (b) => { const lk = catArt.KLOOKS.find((l) => l.coat === b.coat) || catArt.KLOOKS[0] || {}; return Object.assign({}, b, { coat: lk.coat || b.coat, pattern: b.pattern || lk.pattern, eye: b.eye || lk.eye }); };
-const KITTEN = { face: (b, m) => catArt.kittenFace(fit(b), m), body: (b, p) => catArt.kittenBody(fit(b), p), bed: () => catArt.kittenBed() };
+const KITTEN = { face: (b, m) => catArt.kittenFace(fit(b), m), body: (b, p) => catArt.kittenBody(fit(b), p), bed: () => catArt.kittenBed(), card: (b, p) => catArt.kittenCard(fit(b), p) };
 let worded = false;
 
 /* Wording with a kitten: an explicit kitten version where there is one, else puppy words become kitten words. */

@@ -237,6 +237,22 @@ and jumping up tilt the body from here). Size M's metrics: leg 26, hip 36.5, rea
 Variants (eyes, mouth, ears) are all present in the SVG, one shown at a time (opacity), so they must line up with each
 other. Ears are chosen by the learner's look: `drop` (floppy), `rose` (folded), `bat` (pointed).
 
+### Optional parts
+
+Art may also give these parts; the rig draws them only when the art has them, so art without them (the stand-in)
+builds exactly the same SVG as before. Like the eyes and mouth they are variants, all present, one shown at a time by
+the art's own stylesheet from the attributes the rig already sets (`data-clip`, `data-eyes`, `data-ears`, `data-sig`
+and so on); the rig sets nothing new for them.
+
+| Part | Where it is drawn | Variants (the redrawn puppy, `features/art2/puppy-art.js`) |
+|---|---|---|
+| `brows` | its own joint `brows`, after the eyes, pivot `eyes` | `neutral`, `raised`, `worried`, `tense`, `soft` |
+| `fx` | at the end of the head group (turns with the head) | `worry` (sweat drop and strain lines), `scent` (puffs at the nose) |
+| `fxBody` | at the start of the `lean` group (behind the puppy) | `speed` (speed lines for the zoomies) |
+
+Art may also give `cls`, extra classes for the `<svg>` (the redrawn puppy's is `pr-art2`), so its stylesheet applies
+to its own drawings only. Used by the redrawn puppy (`art2` flag, `docs/art2.md`).
+
 ### Metrics
 
 Each size also gives three numbers, which the poses use so they fit any proportions:

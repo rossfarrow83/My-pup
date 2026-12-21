@@ -14,10 +14,17 @@ let RIG = null;
 export function setPuppyRig(r) { RIG = r || null; }
 export const puppyRig = () => (ALT ? null : RIG);
 export function animatedBody(b, pose) { const r = puppyRig(); return r ? r.body(b, pose) : dogBody(b, pose); }
+/* The redrawn puppy (art2 flag, features/art2/) registers its still drawings here when it loads: { face(b, mood),
+   body(b, pose), card(b, pose) }. card is the body as a self-contained SVG, for pictures made from it (the share card).
+   With nothing set, and always for the kitten (ALT), the drawings below stay as they are. */
+let ART2 = null;
+export function setPuppyArt(a) { ART2 = a || null; }
+export function cardBody(b, pose) { return !ALT && ART2 && ART2.card ? ART2.card(b, pose) : ALT && ALT.card ? ALT.card(b, pose) : dogBody(b, pose); }
 
 /* ---------- Puppy drawing ---------- */
 export function puppy(b, mood) {
   if (ALT && ALT.face) return ALT.face(b, mood);
+  if (ART2 && ART2.face) return ART2.face(b, mood);
   const c = b.coat, ear = "rgba(0,0,0,0.22)";
   const ears = b.ear === "bat"
     ? `<path d="M30 36 L22 4 L52 22 Z" fill="${c}"/><path d="M90 36 L98 4 L68 22 Z" fill="${c}"/><path d="M31 30 L27 12 L44 23 Z" fill="${ear}"/><path d="M89 30 L93 12 L76 23 Z" fill="${ear}"/>`
@@ -50,6 +57,7 @@ export function puppy(b, mood) {
 /* ---------- Whole-body dog, room scene and drag tray ---------- */
 export function dogBody(b, pose) {
   if (ALT && ALT.body) return ALT.body(b, pose);
+  if (ART2 && ART2.body) return ART2.body(b, pose);
   const c = b.coat, dk = "rgba(0,0,0,0.22)", eyeShut = pose === "lie", cream = "#F6EFE6";
   /* Optional extras from the chosen look and accessories: a white blaze and chest, a collar, a bandana. */
   const extras = (b.patch ? `<ellipse cx="113" cy="33" rx="4" ry="9" fill="${cream}"/><ellipse cx="104" cy="62" rx="9" ry="7" fill="${cream}"/>` : "")

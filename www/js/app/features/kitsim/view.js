@@ -50,7 +50,7 @@ function sceneHtml(v) {
   const asleep = v.puppy.asleep;
   return `<div class="ks-room"><p class="ks-roomname"><b>${esc((D.rooms[room] || {}).label || room)}</b>${v.player.away ? " · " + t("kitsim.scene.you_out") : v.player.room === room && !v.player.asleep ? " · " + t("kitsim.scene.you_here") : ""}</p>
     <div class="ks-fix">${fix.join("")}</div>
-    <div class="dog cat ks-kitten ${asleep ? "asleep" : ""}" style="width:${kW()}px" aria-hidden="true">${kittenBody(pupDog(), asleep ? "lie" : pose(v.puppy.pose))}</div></div>`;
+    <div class="dog cat ks-kitten ${asleep ? "asleep" : ""}" style="width:${kW()}px" aria-hidden="true">${kittenBody(pupDog(), asleep ? "lie" : pose(v.puppy.pose), asleep ? "curl" : v.puppy.pose)}</div></div>`;
 }
 function metersHtml(v) {
   const m = v.indicators && v.indicators.meters;

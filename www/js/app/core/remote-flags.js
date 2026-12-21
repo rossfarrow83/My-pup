@@ -50,6 +50,7 @@ export const REMOTE_POLICY = {
   adaptive:       { off: true,  on: {} },                         // practice and learning only; the theory test is the same for everyone
   companion:      { off: true,  on: false },                      // health records: needs the vet review in docs/companion.md
   animatedPuppy:  { off: true,  on: {} },                         // only how the puppy is drawn
+  art2:           { off: true,  on: false },                      // the redrawn puppy and kitten: a release switches it on; remotely only off
   checkins:       { off: true,  on: false },                      // needs the legal review of the consent wording (docs/outcomes.md)
   seasons:        { off: true,  on: false },                      // draft seasonal health tips: needs the vet review in docs/seasons.md
   seasonEvents:   { narrow: true },                               // switch one seasonal event off (never add one)

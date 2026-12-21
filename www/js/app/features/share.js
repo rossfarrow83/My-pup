@@ -9,7 +9,7 @@ import { S, save } from "../core/state.js";
 import { $, esc, meHead } from "../core/ui.js";
 import { track } from "../core/util.js";
 import { certReady } from "./certificate.js";
-import { dogBody } from "./puppy/drawing.js";
+import { cardBody } from "./puppy/drawing.js";
 import { ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { stopsDone } from "./road.js";
 registerMeCard("share", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
@@ -40,7 +40,7 @@ export async function shareCanvas(withName) {
   g.fillStyle = "#F3F5F0"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#E2E9E0"; g.fillRect(0, 0, W, 520);
   /* the puppy */
-  try { const im = await loadImg(svgUrl(dogBody(pupDog(), certReady() ? "sit" : "stand"), 560, 392)); g.drawImage(im, (W - 560) / 2 + 40, 112, 560, 392); } catch (e) { /* the card still works without the drawing */ }
+  try { const im = await loadImg(svgUrl(cardBody(pupDog(), certReady() ? "sit" : "stand"), 560, 392)); g.drawImage(im, (W - 560) / 2 + 40, 112, 560, 392); } catch (e) { /* the card still works without the drawing */ }
   g.fillStyle = "#D9C7A8"; g.fillRect(0, 500, W, 20);
   /* the plate */
   const plate = (x, y, s, k) => { const M = BRAND.mark; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-3, -5); g.fillStyle = M.plate; g.strokeStyle = M.outline; g.lineWidth = 5; const p = new Path2D(M.paths.box); g.fill(p); g.stroke(p); g.fillStyle = k === "P" ? M.passed : M.learner; g.fill(new Path2D(platePath(k))); g.restore(); };
