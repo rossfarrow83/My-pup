@@ -10,7 +10,7 @@ import { onContent } from "../../core/content.js";
 import { money } from "../../core/format.js";
 import { fill, midSentence, plainText, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
-import { RENDER, onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onAfterRender, onChange, registerAction, registerClick, soundCue } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, announceNew, esc, floatFx, fx } from "../../core/ui.js";
@@ -139,10 +139,12 @@ export function catAct(kind) {
   if (kind === "pet") {
     fx("tap");
     if (catHiding(tt)) { m.calm = Math.max(0, m.calm - 10); logLine(t("cats.trial.pet_hiding")); floatFx(t("cats.trial.calm_down"), true); catUpdate(); save(); return; }
+    soundCue("act", "pet"); /* a purr (soundEngine flag) */
     if (tt.petHour === a) { floatFx("♥"); return; }
     tt.petHour = a; m.calm = Math.min(100, m.calm + 5); floatFx(t("cats.trial.calm_up")); catUpdate(); save(); return;
   }
   const before = Object.assign({}, m);
+  soundCue("act", kind); /* eating, lapping, a meow at the wand (soundEngine flag) */
   if (kind === "food") {
     if (m.food > 80 && !liveOpen("meal")) logLine(t("cats.trial.not_hungry"));
     else { if (m.food < 60) addXp(2); m.food = 100; tt.st.meals++; tt.mealAt = a; cost(t("cats.trial.cost_food"), 0.5); logLine(t("cats.trial.fed")); liveTouch("meal"); cycleCheck(tt); }

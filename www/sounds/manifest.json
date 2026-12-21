@@ -1,5 +1,387 @@
 {
   "version": 1,
-  "about": "Recorded sounds that replace the made-in-code placeholders (features/sound/synth.js). Empty: every sound is made in code. Format and file budget: docs/sound.md. Only list files the project has the rights to use.",
-  "sounds": {}
+  "about": "Trial Run's sounds, made in code by scripts/sounds/make-sounds.py (no recorded, downloaded or licensed audio). Mono AAC, 48 kHz, loudness-matched per category. To replace one, keep its name and list it here; format and budget: docs/sound.md.",
+  "totalBytes": 493331,
+  "sounds": {
+    "tap": {
+      "files": [
+        {
+          "file": "tap.m4a",
+          "bytes": 1513
+        }
+      ],
+      "gain": 1,
+      "category": "tap"
+    },
+    "tab": {
+      "files": [
+        {
+          "file": "tab.m4a",
+          "bytes": 2050
+        }
+      ],
+      "gain": 1,
+      "category": "tap"
+    },
+    "swipe": {
+      "files": [
+        {
+          "file": "swipe.m4a",
+          "bytes": 2336
+        }
+      ],
+      "gain": 1,
+      "category": "tap"
+    },
+    "good": {
+      "files": [
+        {
+          "file": "good.m4a",
+          "bytes": 5372
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "bad": {
+      "files": [
+        {
+          "file": "bad.m4a",
+          "bytes": 5323
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "toast": {
+      "files": [
+        {
+          "file": "toast.m4a",
+          "bytes": 6140
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "error": {
+      "files": [
+        {
+          "file": "error.m4a",
+          "bytes": 3948
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "event": {
+      "files": [
+        {
+          "file": "event.m4a",
+          "bytes": 7284
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "mark": {
+      "files": [
+        {
+          "file": "mark.m4a",
+          "bytes": 1515
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "reward": {
+      "files": [
+        {
+          "file": "reward.m4a",
+          "bytes": 4699
+        }
+      ],
+      "gain": 1,
+      "category": "ui"
+    },
+    "pass": {
+      "files": [
+        {
+          "file": "pass.m4a",
+          "bytes": 14269
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "tryagain": {
+      "files": [
+        {
+          "file": "tryagain.m4a",
+          "bytes": 14106
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "badge": {
+      "files": [
+        {
+          "file": "badge.m4a",
+          "bytes": 14245
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "level": {
+      "files": [
+        {
+          "file": "level.m4a",
+          "bytes": 12630
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "stop": {
+      "files": [
+        {
+          "file": "stop.m4a",
+          "bytes": 16902
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "plate": {
+      "files": [
+        {
+          "file": "plate.m4a",
+          "bytes": 15878
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "cert": {
+      "files": [
+        {
+          "file": "cert.m4a",
+          "bytes": 35575
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "checkin": {
+      "files": [
+        {
+          "file": "checkin.m4a",
+          "bytes": 9377
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "streak": {
+      "files": [
+        {
+          "file": "streak.m4a",
+          "bytes": 11052
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "handover": {
+      "files": [
+        {
+          "file": "handover.m4a",
+          "bytes": 10230
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "hello": {
+      "files": [
+        {
+          "file": "hello.m4a",
+          "bytes": 12662
+        }
+      ],
+      "gain": 1,
+      "category": "stinger"
+    },
+    "whine": {
+      "files": [
+        {
+          "file": "whine-1.m4a",
+          "bytes": 8123
+        },
+        {
+          "file": "whine-2.m4a",
+          "bytes": 6841
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "cry": {
+      "files": [
+        {
+          "file": "cry.m4a",
+          "bytes": 18462
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "bark": {
+      "files": [
+        {
+          "file": "bark-1.m4a",
+          "bytes": 4696
+        },
+        {
+          "file": "bark-2.m4a",
+          "bytes": 2438
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "yip": {
+      "files": [
+        {
+          "file": "yip-1.m4a",
+          "bytes": 2674
+        },
+        {
+          "file": "yip-2.m4a",
+          "bytes": 2440
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "growl": {
+      "files": [
+        {
+          "file": "growl.m4a",
+          "bytes": 9682
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "squeak": {
+      "files": [
+        {
+          "file": "squeak.m4a",
+          "bytes": 4533
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "lap": {
+      "files": [
+        {
+          "file": "lap.m4a",
+          "bytes": 8705
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "eat": {
+      "files": [
+        {
+          "file": "eat.m4a",
+          "bytes": 10552
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "door": {
+      "files": [
+        {
+          "file": "door.m4a",
+          "bytes": 7501
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "meow": {
+      "files": [
+        {
+          "file": "meow-1.m4a",
+          "bytes": 5966
+        },
+        {
+          "file": "meow-2.m4a",
+          "bytes": 4841
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "purr": {
+      "files": [
+        {
+          "file": "purr.m4a",
+          "bytes": 15840
+        }
+      ],
+      "gain": 1,
+      "category": "animal"
+    },
+    "room": {
+      "files": [
+        {
+          "file": "room.m4a",
+          "bytes": 40214
+        }
+      ],
+      "gain": 1,
+      "category": "ambience",
+      "loop": 6.0
+    },
+    "rain": {
+      "files": [
+        {
+          "file": "rain.m4a",
+          "bytes": 39808
+        }
+      ],
+      "gain": 1,
+      "category": "ambience",
+      "loop": 6.0
+    },
+    "garden": {
+      "files": [
+        {
+          "file": "garden.m4a",
+          "bytes": 52746
+        }
+      ],
+      "gain": 1,
+      "category": "ambience",
+      "loop": 8.0
+    },
+    "night": {
+      "files": [
+        {
+          "file": "night.m4a",
+          "bytes": 40163
+        }
+      ],
+      "gain": 1,
+      "category": "ambience",
+      "loop": 6.0
+    }
+  }
 }

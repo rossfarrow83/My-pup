@@ -265,7 +265,9 @@ These were English at first and are now German, all `draft` for the native speak
 
 - **Sound and haptics** (`strings-sound.json`, behind the `soundEngine` flag; `docs/sound.md`): „Ton und Vibration“
   as in Me, „Raumklang“ for room sounds, „Welpengeräusche“, „Tastentöne“, „Weniger Töne“ for "Fewer sounds",
-  „Untertitel“ for captions, and the captions in square brackets as nouns („[Winseln]“, „[Bellen]“). „{n} %“ with the
+  „Untertitel“ for captions, and the captions in square brackets as nouns („[Winseln]“, „[Bellen]“, „[Miauen]“,
+  „[Schnurren]“, „[Fressen]“). The first run's one-time question: „Töne einschalten?“ with „Töne einschalten“ and
+  „Nein, danke“; the kitten course says „Kätzchengeräusche“. „{n} %“ with the
   German space before the percent sign. du throughout. [confirm „Untertitel“ vs „Beschriftung“ with the native
   speaker] Draft, needs native review.
 

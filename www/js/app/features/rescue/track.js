@@ -16,7 +16,7 @@
    With the flag off this module is only loaded for a save left in the rescue course, and puts the puppy course back. */
 import { CONTENT, addContentFilter, addStrings, onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
-import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
+import { LOCALE, hasT, midSentence, overlayStrings, setStrings, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, loadSaved, save } from "../../core/state.js";
@@ -61,15 +61,19 @@ export function dogWords(s, loc = LOCALE.id) {
   return s.replace(/\b(P|p)upp(y|ies)('s|’s)?/g, (m, p, end, poss) => (p === "P" ? "D" : "d") + "og" + (end === "ies" ? "s" : "") + (poss || ""));
 }
 const deep = (o, fn) => (Array.isArray(o) ? o.map((x) => deep(x, fn)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).filter(([k]) => k !== "card").map(([k, v]) => [k, deep(v, fn)])) : fn(o));
-function rescueWording() {
-  const map = {};
-  for (const k of Object.keys(CONTENT)) if (/^strings(-[\w-]+)?$/.test(k) && CONTENT[k]) Object.assign(map, CONTENT[k]);
+function rescueMap(map) {
   for (const k of Object.keys(map)) {
     if (k.startsWith("rescue.")) continue;
     if (hasT("rescue.over." + k)) map[k] = t("rescue.over." + k);
     else map[k] = map[k] && typeof map[k] === "object" ? deep(map[k], (s) => dogWords(s)) : dogWords(map[k]);
   }
-  setStrings(map, map, Object.assign({}, LOCALE));
+  return map;
+}
+function rescueWording() {
+  const map = {};
+  for (const k of Object.keys(CONTENT)) if (/^strings(-[\w-]+)?$/.test(k) && CONTENT[k]) Object.assign(map, CONTENT[k]);
+  setStrings(rescueMap(map), map, Object.assign({}, LOCALE));
+  overlayStrings(rescueMap); // wording loaded later (the modules after the Road) is rewritten too
 }
 /* Places: the adoption handover steps replace the buying steps; rules to check are added to each place they name. */
 function withRescuePlaces(places, extra) {

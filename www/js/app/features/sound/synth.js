@@ -1,6 +1,7 @@
-/* Placeholder sounds, made in code with the Web Audio API (soundEngine flag; docs/sound.md). No recorded or downloaded
-   audio: every sound here is built from oscillators and generated noise, so there is nothing to license. A sound
-   designer replaces any of them by listing a file in www/sounds/manifest.json; these stay as the fallback.
+/* Stand-in sounds, made in code with the Web Audio API (soundEngine flag; docs/sound.md): what plays until the sound
+   files (www/sounds/, listed in manifest.json, made by scripts/sounds/make-sounds.py) have loaded, offline before they
+   were ever fetched, and in the single-file build. Every sound here is built from oscillators and generated noise, so
+   there is nothing to license. Simpler than the files, but the same family: soft, short, in D major.
 
    SYNTH[id](ctx, out, t0) schedules one sound into the node out, starting at t0, and returns its length in seconds.
    LOOPS[id](ctx) returns an AudioBuffer to loop for a room sound. Everything is kept soft: short envelopes, low peaks,
@@ -94,7 +95,35 @@ export const SYNTH = {
   good: (ctx, out, t0) => notes(ctx, out, t0, [[587, 0], [784, 0.08]], "sine", 0.07),
   bad: (ctx, out, t0) => notes(ctx, out, t0, [[262, 0], [233, 0.1]], "sine", 0.07),
   event: (ctx, out, t0) => notes(ctx, out, t0, [[523, 0], [523, 0.15]], "triangle", 0.06),
-  tap: (ctx, out, t0) => { burst(ctx, out, t0, 0.02, 2000, 2, 0.05, 3); return 0.03; }
+  tap: (ctx, out, t0) => { burst(ctx, out, t0, 0.02, 2000, 2, 0.05, 3); return 0.03; },
+  tab: (ctx, out, t0) => notes(ctx, out, t0, [[880, 0], [1175, 0.045]], "sine", 0.025),
+  swipe: (ctx, out, t0) => { burst(ctx, out, t0, 0.16, 1200, 0.8, 0.03, 5); return 0.2; },
+  toast: (ctx, out, t0) => notes(ctx, out, t0, [[740, 0]], "sine", 0.05),
+  error: (ctx, out, t0) => notes(ctx, out, t0, [[220, 0], [220, 0.13]], "sine", 0.07),
+  mark: (ctx, out, t0) => { burst(ctx, out, t0, 0.01, 2600, 1.5, 0.12, 9); burst(ctx, out, t0 + 0.028, 0.01, 2200, 1.5, 0.09, 10); return 0.06; },
+  reward: (ctx, out, t0) => notes(ctx, out, t0, [[1175, 0.04], [1480, 0.1]], "triangle", 0.05),
+  /* the musical moments: D major, plucked-sounding (triangle with a short ring) */
+  pass: (ctx, out, t0) => notes(ctx, out, t0, [[587, 0], [740, 0.12], [880, 0.24]], "triangle", 0.07),
+  tryagain: (ctx, out, t0) => notes(ctx, out, t0, [[494, 0], [587, 0.2]], "triangle", 0.06),
+  badge: (ctx, out, t0) => notes(ctx, out, t0, [[587, 0], [740, 0.06], [880, 0.12], [1175, 0.18]], "triangle", 0.06),
+  level: (ctx, out, t0) => notes(ctx, out, t0, [[440, 0], [587, 0.11], [740, 0.22]], "triangle", 0.07),
+  checkin: (ctx, out, t0) => notes(ctx, out, t0, [[740, 0], [880, 0.12]], "triangle", 0.06),
+  streak: (ctx, out, t0) => notes(ctx, out, t0, [[587, 0], [740, 0.075], [880, 0.15], [1175, 0.225]], "triangle", 0.05),
+  handover: (ctx, out, t0) => notes(ctx, out, t0, [[587, 0.15], [880, 0.29]], "sine", 0.07),
+  hello: (ctx, out, t0) => notes(ctx, out, t0, [[294, 0], [370, 0.07], [440, 0.14], [587, 0.21]], "triangle", 0.07),
+  stop: (ctx, out, t0) => notes(ctx, out, t0, [[440, 0], [587, 0.15], [740, 0.3]], "triangle", 0.08),
+  plate: (ctx, out, t0) => { burst(ctx, out, t0, 0.3, 1500, 0.7, 0.03, 21); notes(ctx, out, t0 + 0.3, [[587, 0], [740, 0.01], [880, 0.02]], "triangle", 0.06); return 0.6; },
+  cert: (ctx, out, t0) => notes(ctx, out, t0, [[494, 0], [587, 0.5], [554, 1.0], [659, 1.5], [587, 2.0], [740, 2.0], [880, 2.0]], "triangle", 0.07) + 0.6,
+  /* the puppy and the kitten */
+  eat: (ctx, out, t0) => { for (let i = 0; i < 3; i++) burst(ctx, out, t0 + 0.4 + i * 0.32, 0.12, 1800, 1, 0.07, 41 + i); return 1.2; },
+  door: (ctx, out, t0) => { burst(ctx, out, t0, 0.03, 2000, 1.5, 0.06, 51); burst(ctx, out, t0 + 0.5, 0.08, 400, 1, 0.12, 52); return 0.65; },
+  meow: (ctx, out, t0) => { whine(ctx, out, t0, 0.55, 800, 0.12); return 0.6; },
+  purr: (ctx, out, t0) => {
+    const o = osc(ctx, "sawtooth", 52, t0, t0 + 1.6), am = osc(ctx, "sine", 26, t0, t0 + 1.6), d = ctx.createGain(); d.gain.value = 0.6;
+    const g = env(ctx, t0, 0.12, 0.2, 1.0, 0.4), lp = filter(ctx, "lowpass", 380);
+    am.connect(d).connect(g.gain); o.connect(lp).connect(g).connect(out);
+    return 1.6;
+  }
 };
 function notes(ctx, out, t0, list, type, peak) {
   list.forEach(([f, at]) => { const t = t0 + at, o = osc(ctx, type, f, t, t + 0.16), g = env(ctx, t, peak, 0.015, 0.02, 0.12); o.connect(g).connect(out); });

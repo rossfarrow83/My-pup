@@ -1,5 +1,6 @@
 {
-  "sound.set.intro": "Synau bach pan fyddwch chi’n gofalu am y ci bach (synau’r ystafell, synau’r ci bach, synau botymau) a’ch ffôn yn dirgrynu’n dyner. I ffwrdd nes i chi ei droi ymlaen.",
+  "sound.set.intro": "Synau bach am atebion cywir, canlyniadau, bathodynnau a’r ci bach (synau’r ystafell, synau’r ci bach, synau botymau) a’ch ffôn yn dirgrynu’n dyner. I ffwrdd nes i chi ei droi ymlaen.",
+  "sound.set.intro_kitten": "Synau bach am atebion cywir, canlyniadau, bathodynnau a’r gath fach (synau’r ystafell, synau’r gath fach, synau botymau) a’ch ffôn yn dirgrynu’n dyner. I ffwrdd nes i chi ei droi ymlaen.",
   "sound.set.volumes": "Lefel sain",
   "sound.set.vol.master": "Pob sain",
   "sound.set.vol.ambience": "Synau’r ystafell",
@@ -23,5 +24,19 @@
   "sound.cap.growl": "[chwyrnu’n dawel]",
   "sound.cap.yip": "[cyfarthiad bach hapus]",
   "sound.cap.squeak": "[tegan gwichlyd]",
-  "sound.cap.lap": "[llepian dŵr]"
+  "sound.cap.lap": "[llepian dŵr]",
+  "sound.set.vol.kitten": "Synau’r gath fach",
+  "sound.set.captions_kitten": "Capsiynau ar gyfer synau’r gath fach",
+  "sound.set.captions_kitten_note": "Yn dangos [mewian], [canu grwndi] a synau eraill y gath fach fel geiriau, hyd yn oed heb sain.",
+  "sound.cap.eat": "[bwyta]",
+  "sound.cap.door": "[mae’r drws yn agor]",
+  "sound.cap.meow": "[mewian]",
+  "sound.cap.purr": "[canu grwndi]",
+  "sound.ask.title": "Troi’r synau ymlaen?",
+  "sound.ask.body": "Synau meddal am atebion cywir, bathodynnau a’ch ci bach, a dirgryniad tyner. Gallwch newid hyn unrhyw bryd yn Fi.",
+  "sound.ask.body_kitten": "Synau meddal am atebion cywir, bathodynnau a’ch cath fach, a dirgryniad tyner. Gallwch newid hyn unrhyw bryd yn Fi.",
+  "sound.ask.yes": "Troi’r synau ymlaen",
+  "sound.ask.no": "Dim diolch",
+  "sound.ask.on": "Mae’r synau ymlaen. Gallwch eu newid unrhyw bryd yn Fi.",
+  "sound.ask.off": "Mae’r synau’n aros i ffwrdd. Gallwch eu troi ymlaen unrhyw bryd yn Fi."
 }

@@ -12,7 +12,7 @@ import { PACE } from "./pace.js";
 /* ---------- State ---------- */
 export const KEY = "trialrun.v1";
 /* The choices a saved setting may hold, here because migrate() checks them and their screens load after the Road:
-   the live trial's quiet hours (features/trial/live.js) and the audio player's speeds (features/learn/media.js RATES). */
+   the live trial's quiet hours (features/trial/live.js) and the audio player's speeds (features/learn/media.js PLAY_SPEEDS). */
 export const QUIET_FROM = [21, 22, 23, 0], QUIET_TO = [6, 7, 8];
 export const MEDIA_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {}, mode: "quick", live: null, abs: 0 });

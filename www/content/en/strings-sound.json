@@ -1,5 +1,6 @@
 {
-  "sound.set.intro": "Little sounds when you care for the puppy (room sounds, puppy noises, button sounds) and a gentle buzz on your phone. Off until you switch it on.",
+  "sound.set.intro": "Little sounds for right answers, results, badges and the puppy (room sounds, puppy noises, button sounds) and a gentle buzz on your phone. Off until you switch it on.",
+  "sound.set.intro_kitten": "Little sounds for right answers, results, badges and the kitten (room sounds, kitten noises, button sounds) and a gentle buzz on your phone. Off until you switch it on.",
   "sound.set.volumes": "Volume",
   "sound.set.vol.master": "All sounds",
   "sound.set.vol.ambience": "Room sounds",
@@ -23,5 +24,19 @@
   "sound.cap.growl": "[growling softly]",
   "sound.cap.yip": "[happy yip]",
   "sound.cap.squeak": "[squeaky toy]",
-  "sound.cap.lap": "[lapping water]"
+  "sound.cap.lap": "[lapping water]",
+  "sound.set.vol.kitten": "Kitten sounds",
+  "sound.set.captions_kitten": "Captions for kitten sounds",
+  "sound.set.captions_kitten_note": "Shows [meowing], [purring] and the other kitten sounds as words, even with sound off.",
+  "sound.cap.eat": "[eating]",
+  "sound.cap.door": "[the door opens]",
+  "sound.cap.meow": "[meowing]",
+  "sound.cap.purr": "[purring]",
+  "sound.ask.title": "Turn on sounds?",
+  "sound.ask.body": "Soft sounds for right answers, badges and your puppy, and a gentle buzz. You can change this any time in Me.",
+  "sound.ask.body_kitten": "Soft sounds for right answers, badges and your kitten, and a gentle buzz. You can change this any time in Me.",
+  "sound.ask.yes": "Turn on sounds",
+  "sound.ask.no": "No thanks",
+  "sound.ask.on": "Sounds are on. Change them any time in Me.",
+  "sound.ask.off": "Sounds stay off. Turn them on any time in Me."
 }

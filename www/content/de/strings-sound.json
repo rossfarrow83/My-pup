@@ -1,5 +1,6 @@
 {
-  "sound.set.intro": "Kleine Töne, wenn du dich um den Welpen kümmerst (Raumklang, Welpengeräusche, Tastentöne), und ein sanftes Vibrieren am Handy. Aus, bis du es einschaltest.",
+  "sound.set.intro": "Kleine Töne für richtige Antworten, Ergebnisse, Abzeichen und den Welpen (Raumklang, Welpengeräusche, Tastentöne) und ein sanftes Vibrieren am Handy. Aus, bis du es einschaltest.",
+  "sound.set.intro_kitten": "Kleine Töne für richtige Antworten, Ergebnisse, Abzeichen und das Kätzchen (Raumklang, Kätzchengeräusche, Tastentöne) und ein sanftes Vibrieren am Handy. Aus, bis du es einschaltest.",
   "sound.set.volumes": "Lautstärke",
   "sound.set.vol.master": "Alle Töne",
   "sound.set.vol.ambience": "Raumklang",
@@ -23,5 +24,19 @@
   "sound.cap.growl": "[leises Knurren]",
   "sound.cap.yip": "[fröhliches Kläffen]",
   "sound.cap.squeak": "[Quietschspielzeug]",
-  "sound.cap.lap": "[Wasserschlabbern]"
+  "sound.cap.lap": "[Wasserschlabbern]",
+  "sound.set.vol.kitten": "Kätzchengeräusche",
+  "sound.set.captions_kitten": "Untertitel für Kätzchengeräusche",
+  "sound.set.captions_kitten_note": "Zeigt [Miauen], [Schnurren] und die anderen Kätzchengeräusche als Text, auch ohne Ton.",
+  "sound.cap.eat": "[Fressen]",
+  "sound.cap.door": "[die Tür geht auf]",
+  "sound.cap.meow": "[Miauen]",
+  "sound.cap.purr": "[Schnurren]",
+  "sound.ask.title": "Töne einschalten?",
+  "sound.ask.body": "Sanfte Töne für richtige Antworten, Abzeichen und deinen Welpen, dazu ein leichtes Vibrieren. Du kannst das jederzeit unter „Ich“ ändern.",
+  "sound.ask.body_kitten": "Sanfte Töne für richtige Antworten, Abzeichen und dein Kätzchen, dazu ein leichtes Vibrieren. Du kannst das jederzeit unter „Ich“ ändern.",
+  "sound.ask.yes": "Töne einschalten",
+  "sound.ask.no": "Nein, danke",
+  "sound.ask.on": "Die Töne sind an. Du kannst sie jederzeit unter „Ich“ ändern.",
+  "sound.ask.off": "Die Töne bleiben aus. Du kannst sie jederzeit unter „Ich“ einschalten."
 }

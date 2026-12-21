@@ -38,6 +38,10 @@ const whenSet = [];
 /* For wording kept in module-level constants (tab names, speed labels...): fn runs once the wording has loaded,
    and again if it is ever reloaded. Wording used inside functions needs nothing: just call t(). */
 export function whenStrings(fn) { whenSet.push(fn); }
+const overlays = [];
+/* For a course that rewrites all the wording (features/cats/course.js, features/rescue/track.js): fn(map) returns the
+   map rewritten, and is applied to wording files loaded later too (moreStrings). */
+export function overlayStrings(fn) { overlays.push(fn); }
 
 export function setStrings(current, en, meta) {
   english = en || {};
@@ -54,6 +58,9 @@ let whenRan = 0;
 export function moreStrings(current, en) {
   Object.assign(english, en || {});
   if (strings !== english) Object.assign(strings, current || {});
+  /* A course that rewrote the wording into one map (setStrings(map, map): the kitten course, the rescue track) gets
+     the new wording in the person's language, rewritten the same way (overlayStrings), not the English. */
+  else Object.assign(strings, overlays.reduce((m, fn) => fn(m) || m, Object.assign({}, current || {})));
   for (const fn of whenSet.slice(whenRan)) fn();
   whenRan = whenSet.length;
 }

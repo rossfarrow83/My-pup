@@ -64,8 +64,9 @@ every item needs the native reviewer.
 
 **Sound and haptics** (`strings-sound.json`, behind the `soundEngine` flag; `docs/sound.md`) are drafted in Welsh:
 "Sain a dirgryniad" as in Me, "synau’r ystafell" for room sounds, "Llai o synau" for "Fewer sounds", "capsiynau" for
-captions, and the captions in square brackets as verb-nouns ("[cwyno]", "[cyfarth]"). *Chi* forms throughout. Draft,
-needs native review like the rest.
+captions, and the captions in square brackets as verb-nouns ("[cwyno]", "[cyfarth]", "[mewian]", "[canu grwndi]" for
+purring). The first run's one-time question is "Troi’r synau ymlaen?" with "Troi’r synau ymlaen" and "Dim diolch", and
+the kitten course says "Synau’r gath fach". *Chi* forms throughout. Draft, needs native review like the rest.
 
 **Expert Q&A board** (`strings-qa.json`, behind the `expertQA` flag; `docs/expert-qa.md`) is drafted in Welsh too:
 "Gofyn i arbenigwr" for "Ask an expert", "Holi'r arbenigwyr" for the board, "Milfeddyg", "Hyfforddwr cŵn" and

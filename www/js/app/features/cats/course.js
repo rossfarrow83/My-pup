@@ -3,7 +3,7 @@
    species at the first run and in Me. cats/species.js, which always loads, decides the species (catMode) and keeps
    each species' progress; see there for how it works. */
 import { CONTENT, addContentFilter, addStrings, onContent, plain, prefetchContent } from "../../core/content.js";
-import { LOCALE, hasT, midSentence, setStrings, t } from "../../core/i18n.js";
+import { LOCALE, hasT, midSentence, overlayStrings, setStrings, t } from "../../core/i18n.js";
 import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerView } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { meHead } from "../../core/ui.js";
@@ -25,15 +25,19 @@ let worded = false;
 function kittenWords(s) {
   return s.replace(/\b(P|p)upp(y|ies)(’s|'s)?/g, (m, p, end, poss) => (p === "P" ? "K" : "k") + "itten" + (end === "ies" ? "s" : "") + (poss || ""));
 }
-function catWording() {
-  const map = {};
-  for (const k of Object.keys(CONTENT)) if (/^strings(-[\w-]+)?$/.test(k) && CONTENT[k]) Object.assign(map, CONTENT[k]);
+function kittenMap(map) {
   for (const k of Object.keys(map)) {
     if (k.startsWith("cats.")) continue;
     if (hasT("cats.over." + k)) map[k] = t("cats.over." + k);
     else if (/upp(y|ies)/.test(map[k])) map[k] = kittenWords(map[k]);
   }
-  setStrings(map, map, Object.assign({}, LOCALE));
+  return map;
+}
+function catWording() {
+  const map = {};
+  for (const k of Object.keys(CONTENT)) if (/^strings(-[\w-]+)?$/.test(k) && CONTENT[k]) Object.assign(map, CONTENT[k]);
+  setStrings(kittenMap(map), map, Object.assign({}, LOCALE));
+  overlayStrings(kittenMap); // wording loaded later (the modules after the Road) gets kitten words too
 }
 
 addStrings("cats");

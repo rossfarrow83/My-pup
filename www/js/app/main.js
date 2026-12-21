@@ -265,7 +265,8 @@ later(on("expertQA"), "qaScreen", () => import("./features/qa/screen.js"), { aft
 later(on("expertQA"), "qaRules", () => import("./features/qa/rules.js"), { after: true });
 later(on("expertQA"), "qa", () => import("./features/qa/index.js"), { after: true });
 
-/* sound and haptics (soundEngine flag; docs/sound.md): room sounds, puppy noises with captions, gentle vibration; all optional */
+/* sound and haptics (soundEngine flag, on as shipped; docs/sound.md): interface sounds and musical moments, room sounds, puppy and
+   kitten noises with captions, gentle vibration; all optional, off until the person turns them on; after the Road */
 later(on("soundEngine"), "soundCues", () => import("./features/sound/cues.js"), { after: true });
 later(on("soundEngine"), "soundSynth", () => import("./features/sound/synth.js"), { after: true });
 later(on("soundEngine"), "soundMix", () => import("./features/sound/engine.js"), { after: true });

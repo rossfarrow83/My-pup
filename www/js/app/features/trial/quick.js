@@ -1,7 +1,7 @@
 /* The quick trial: three puppy days in a few minutes. The hour-by-hour simulation lives here. */
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onAfterRender, registerAction, registerClick, soundCue } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
 import { S, addXp, newTrial, save } from "../../core/state.js";
 import { floatFx, fx, wiggle } from "../../core/ui.js";
@@ -63,6 +63,7 @@ export function act(kind) {
   if (kind === "train") { tt.tr = { rep: 0, hits: 0, phase: "ready", fb: null, res: [] }; liveTouch("train"); save(); render(); return; }
   if (kind === "walk") { tt.walk = { phase: "ready", i: 0, cues: walkCues(), res: [], fb: null }; liveTouch("walk"); save(); render(); return; }
   if (["feed", "toilet", "play", "nap"].includes(kind)) setLastAct({ kind, until: Date.now() + 1800 });
+  soundCue("act", kind); /* eating, the garden door, the squeaky toy (soundEngine flag) */
   const before = Object.assign({}, m);
   if (kind === "feed") {
     if (m.food > 80 && !liveOpen("meal")) { logLine(t("trial.quick.not_hungry_yet_extra_meals")); }

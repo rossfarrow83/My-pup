@@ -167,7 +167,7 @@ jobs:
         run: node tests/referrals.js
       - name: Lifecycle messages (lifecycle flag off and on; cards on the Road and in Me, dismiss, the plan's days and caps, settings, puppy day date, opt-in emails and sync with stand-ins, phone reminders through notify, admin counts, German and Welsh, 320 px, reduced motion)
         run: node tests/lifecycle.js
-      - name: Sound and haptics (soundEngine flag off and on; never autoplay, sim moments to sounds, rate limits, Fewer sounds, night, hidden page, captions, haptics with reduced motion, settings in Me and the game panel, 320 px light and dark, German; stand-in AudioContext and vibrate)
+      - name: Sound and haptics (soundEngine flag on as shipped and switched off; never autoplay, the sound files within the budget, unlock and preload on the first tap, one stinger at a time and ducking, every moment where it belongs, sim moments to sounds, rate limits, Fewer sounds, night, hidden page, captions, kitten sounds, native and web haptics, the first run's "Turn on sounds?" in en/de/cy, settings in Me and the game panel, 320 px light and dark; stand-in AudioContext and vibrate)
         run: node tests/sound.js
       - name: Search pages, without a browser (shipped closed; every word from approved-or-draft content items; links and hreflang; the publish gate; translations)
         run: node --test tests/seo.test.mjs

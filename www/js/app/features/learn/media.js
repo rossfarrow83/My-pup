@@ -44,7 +44,7 @@ export function videoWire() {
    Nothing is shown until the manifest lists real files. Videos attach to lesson cards by card id; audio episodes
    appear under Listen in Learn. Media is never pre-cached: the service worker keeps a copy only after you press play. */
 export let MEDIA = { videos: [], episodes: [] };
-export const RATES = MEDIA_RATES;
+export const PLAY_SPEEDS = MEDIA_RATES;
 export const okSrc = (u) => typeof u === "string" && u.length < 400 && !/^\s*(javascript|data):/i.test(u);
 export function mediaClean(m) {
   const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.short_video")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: isVtt(x.captions) ? x.captions : "", transcript: okSrc(x.transcript) ? x.transcript : "" };
@@ -81,7 +81,7 @@ export function listenHtml() {
   const player = cur ? `<div class="player" id="player" data-id="${esc(cur.id)}"><h4>${esc(cur.title)}</h4>${cur.who ? `<p class="small">${esc(cur.who)}</p>` : ""}${cur.summary ? `<p class="small">${esc(cur.summary)}</p>` : ""}
       <audio id="ep-audio" controls preload="metadata" src="${esc(cur.src)}"></audio>
       <div class="pctl"><button class="btn ghost" data-act="epback" aria-label="−15s, ${t("learn.media.back_15_seconds")}">−15s</button><button class="btn ghost" data-act="epfwd" aria-label="+15s, ${t("learn.media.forward_15_seconds")}">+15s</button>
-      <label class="small" for="ep-rate">${t("learn.media.speed")}</label><select id="ep-rate" class="sel">${RATES.map((r) => `<option value="${r}" ${r === M.rate ? "selected" : ""}>${r}×</option>`).join("")}</select></div>
+      <label class="small" for="ep-rate">${t("learn.media.speed")}</label><select id="ep-rate" class="sel">${PLAY_SPEEDS.map((r) => `<option value="${r}" ${r === M.rate ? "selected" : ""}>${r}×</option>`).join("")}</select></div>
       ${cur.transcript || cur.transcriptText ? `<button class="btn ghost" data-act="eptx" aria-expanded="${!!M.tx}" aria-controls="ep-tx">${M.tx ? t("learn.media.hide_the_transcript") : t("learn.media.show_the_transcript")}</button><div class="tx" id="ep-tx" ${M.tx ? "" : "hidden"}>${cur.transcriptText ? esc(cur.transcriptText) : t("learn.media.loading")}</div>` : ""}</div>` : "";
   return `<div class="card" id="listen"><h3>${t("learn.media.listen")}</h3><p class="small">${t("learn.media.short_episodes_and_panel_discussions")}</p><ul class="items">${eps.map(row).join("")}</ul>${player}</div>`;
 }
@@ -127,4 +127,4 @@ registerAction(["epback", "epfwd", "eptx"], (d, b, e) => {
   return epAct(d.act);
 });
 onAfterRender(() => { if (S.view === "learn") playerWire(); }, 53);
-onChange("#ep-rate", (tg) => { const r = +tg.value; if (RATES.includes(r)) { S.media.rate = r; save(); const a = $("#ep-audio"); if (a) { a.playbackRate = r; a.defaultPlaybackRate = r; } } });
+onChange("#ep-rate", (tg) => { const r = +tg.value; if (PLAY_SPEEDS.includes(r)) { S.media.rate = r; save(); const a = $("#ep-audio"); if (a) { a.playbackRate = r; a.defaultPlaybackRate = r; } } });
