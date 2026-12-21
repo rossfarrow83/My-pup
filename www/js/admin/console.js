@@ -665,7 +665,9 @@ let scrollTablesQueued = false;
 const queueScrollTables = () => { if (scrollTablesQueued) return; scrollTablesQueued = true; requestAnimationFrame(() => { scrollTablesQueued = false; scrollTables(); }); };
 async function start() {
   const main = $("#main");
-  if (main && window.MutationObserver) new MutationObserver(queueScrollTables).observe(main, { childList: true, subtree: true });
+  /* Straight after each change (a MutationObserver callback runs before the next frame), so a table is never
+     reachable-by-mouse-only for a frame: an accessibility check or a keyboard user can come in between. */
+  if (main && window.MutationObserver) new MutationObserver(scrollTables).observe(main, { childList: true, subtree: true });
   window.addEventListener("resize", queueScrollTables);
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-act], [data-tab]"); if (!b || b.disabled) return;
