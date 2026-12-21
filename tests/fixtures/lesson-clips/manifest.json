@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "about": "STAND-IN clips for tests/lesson-clips.js only (made by make.sh); the test serves this folder in place of www/video/lessons/.",
+  "clips": [
+    { "course": "puppy", "lesson": "lesson-1", "lang": "en", "duration": 4, "needs": "vet", "status": "draft" },
+    { "course": "kitten", "lesson": "lesson-1", "lang": "en", "duration": 4, "needs": "both", "status": "draft" },
+    { "course": "puppy", "lesson": "lesson-2", "lang": "en", "duration": 30, "needs": "behaviourist", "status": "withdrawn" }
+  ]
+}

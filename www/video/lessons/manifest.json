@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Draft narrated lesson clips (lessonClips flag; docs/lesson-clips.md and README.md here). One entry per clip: course (puppy or kitten), lesson (the lesson's id, lesson-1 to lesson-12), lang (en, de or cy), duration (seconds), needs (vet, behaviourist or both), status (draft; anything else is not shown). Files: <course>/<lesson>/clip.mp4, captions.vtt and poster.jpg (English), or <course>/<lesson>/<lang>/ for another language. Empty until the owner copies the clips in.",
+  "clips": []
+}

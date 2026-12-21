@@ -207,6 +207,10 @@ jobs:
         run: bash scripts/ci-test.sh tests/art2.js
       - name: First-time user polish (the "Nice." card in view after the first wee at 390x844 and 1280x800, the first-run room clear of its labels at 320 and 390 px in en, de, cy and the rescue and kitten courses, the Try it note on why Check is off, the shortlist note, "Not now" on the practice games and none in a running trial, focus after a course, species or language reload, Cymraeg in the language menu, segmented buttons)
         run: bash scripts/ci-test.sh tests/firstrun.js
+      - name: Draft lesson clips, the files (www/video/lessons/manifest.json and every clip it lists - H.264 and AAC MP4 with fast start, WebVTT captions, a JPEG poster, 20 to 40 s; nothing unlisted; never pre-cached)
+        run: node --test tests/lesson-clips-manifest.test.mjs
+      - name: Draft lesson clips (lessonClips flag off and on; nothing fetched with it off or before a lesson opens; stand-in clips from tests/fixtures; poster button and draft badge, the clip only on Watch, captions on, transcript, keyboard, reduced motion, the Listen speed, consented events, 320 px light and dark, de and cy only with their own clip, kitten, launch and review mode, an approved hub clip wins)
+        run: bash scripts/ci-test.sh tests/lesson-clips.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)

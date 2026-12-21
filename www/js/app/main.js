@@ -303,6 +303,10 @@ later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"))
 later(() => flags.flag("art2") === true && !catsSpecies.catMode, "art2Puppy", () => import("./features/art2/puppy.js"), { after: true });
 later(() => flags.flag("art2") === true && catsSpecies.catMode, "art2Kitten", () => import("./features/art2/kitten.js"), { after: true });
 
+/* draft lesson clips: one narrated clip per lesson on its first card, marked as a draft until reviewed, from the static
+   files in www/video/lessons/ (lessonClips flag; docs/lesson-clips.md). After the Road; nothing fetched until a lesson opens. */
+later(on("lessonClips"), "lessonClips", () => import("./features/lessonclips/index.js"), { after: true });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

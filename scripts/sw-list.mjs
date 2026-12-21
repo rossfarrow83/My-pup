@@ -28,6 +28,10 @@ const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png",
 
 /* Content the app never loads: the search pages' wording (scripts/seo-pages.mjs). */
 const NOT_OFFLINE = /^content\/[\w-]+\/seo\.json$/;
+/* Never offline up front: videos, audio and the draft lesson clips (www/media/, www/video/) load only when someone
+   presses play; sw.js keeps a copy after that, in its size-limited media cache. Nothing under video/ goes in, not even
+   its manifest (the app asks for it when a lesson opens). */
+export const NEVER_PRECACHE = /^(video\/|media\/(?!manifest\.json$))/;
 
 /* Folders whose files all go in. */
 const FOLDERS = [["css", /\.css$/], ["js/app", /\.js$/], ["content", /\.json$/]];
@@ -45,7 +49,7 @@ function walk(dir, rx, out = []) {
 export function shellList() {
   const list = FIXED.filter((f) => f === "./" || fs.existsSync(path.join(WWW, f)));
   for (const [d, rx] of FOLDERS) list.push(...walk(path.join(WWW, d), rx).filter((f) => !NOT_OFFLINE.test(f)));
-  return list;
+  return list.filter((f) => !NEVER_PRECACHE.test(f));
 }
 
 /* lazy-files.js first: it is one of the app's files, so it must exist before the list is made. */
@@ -59,6 +63,8 @@ const want = shellList();
 const same = JSON.stringify(current) === JSON.stringify(want);
 
 if (process.argv.includes("--check")) {
+  const media = current.filter((f) => NEVER_PRECACHE.test(f));
+  if (media.length) { console.error("www/sw.js lists media or lesson clips for offline use (never pre-cached): " + media.join(", ") + ". Run: node scripts/sw-list.mjs"); process.exit(1); }
   if (!lazySame) { console.error("www/js/app/core/lazy-files.js is out of date. Run: node scripts/sw-list.mjs"); process.exit(1); }
   if (same) { console.log("sw.js lists all " + want.length + " offline files."); process.exit(0); }
   const missing = want.filter((f) => !current.includes(f)), extra = current.filter((f) => !want.includes(f));

@@ -50,7 +50,8 @@ const SHELL = JSON.parse(/^const SHELL = (\[.*\]);$/m.exec(fs.readFileSync(path.
 /* What sw.js leaves out on purpose (scripts/sw-list.mjs and sw.js): media, the remote switches, the admin console and
    partner portal, the search pages' wording, and the partner insurers list (features/insurer.js fetches it fresh each
    time; offline there is no offer card, as the offer needs the insurer Worker anyway, and the neutral guide is content). */
-const NOT_OFFLINE = (f) => /^media\/(?!manifest\.json$)|^sounds\/(?!manifest\.json$)|^flags\.json$|^(js\/)?admin\/|^partners\/|^content\/[\w-]+\/seo\.json$|^guides\/|^data\/insurers\.json$/.test(f);
+/* video/: the draft lesson clips and their manifest, never pre-cached (docs/lesson-clips.md; scripts/sw-list.mjs NEVER_PRECACHE) */
+const NOT_OFFLINE = (f) => /^video\/|^media\/(?!manifest\.json$)|^sounds\/(?!manifest\.json$)|^flags\.json$|^(js\/)?admin\/|^partners\/|^content\/[\w-]+\/seo\.json$|^guides\/|^data\/insurers\.json$/.test(f);
 
 /* ---------- 1. Without a browser ---------- */
 function staticChecks() {

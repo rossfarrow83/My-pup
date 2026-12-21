@@ -92,3 +92,5 @@ fresh defaults                                # council and examiner portal (003
 check supabase/tests/council_check.sql
 fresh defaults                                # security review of 0030 to 0039 (0040): suppression that cannot be subtracted, and the other fixes
 check supabase/tests/secreview_check.sql
+fresh defaults                                # draft lesson clips (0041): the two usage statistics events through the strict ingest
+check supabase/tests/lesson_clips_check.sql

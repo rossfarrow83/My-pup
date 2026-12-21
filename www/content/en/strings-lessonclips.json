@@ -1,0 +1,16 @@
+{
+  "lessonclips.watch": "Watch: about {n} seconds",
+  "lessonclips.badge_vet": "Draft – not yet reviewed by a vet",
+  "lessonclips.badge_behaviourist": "Draft – not yet reviewed by a behaviourist",
+  "lessonclips.badge_both": "Draft – not yet reviewed by a vet or a behaviourist",
+  "lessonclips.video_label": "Lesson clip: {title}",
+  "lessonclips.press_play": "The clip is ready. Press play when you want to watch it.",
+  "lessonclips.captions_on": "Captions are on. You can switch them off in the player.",
+  "lessonclips.show_transcript": "Show the transcript",
+  "lessonclips.hide_transcript": "Hide the transcript",
+  "lessonclips.transcript_of": "Transcript: {title}",
+  "lessonclips.transcript_loading": "Loading the transcript…",
+  "lessonclips.transcript_failed": "The transcript could not load. Check your connection and try again.",
+  "lessonclips.could_not_load": "This clip could not load. Check your connection and try again.",
+  "lessonclips.review_note": "Review: clip {course}/{lesson} ({lang})"
+}

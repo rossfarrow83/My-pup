@@ -78,6 +78,7 @@ export const REMOTE_POLICY = {
   widgets:        { off: true,  on: false },                      // home-screen widgets and the Live Activity: a release decides, with the native set-up (docs/widgets.md)
   councilPortal:  { off: true,  on: false },                      // council dashboards and examiner hand-offs: a release decides, after the legal review (docs/council-portal.md)
   meGroups:       { off: true,  on: false },                      // Me in sections: a release decides (docs/me-groups.md)
+  lessonClips:    { off: true,  on: false },                      // draft lesson clips: the owner switches them on in config.js once the files are in; remotely only off (docs/lesson-clips.md)
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

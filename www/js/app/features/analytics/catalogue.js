@@ -96,7 +96,10 @@ export const ANALYTICS_EVENTS = {
   lifecycle_message: { step: D, action: D },
   /* The expert Q&A board (expertQA flag; docs/expert-qa.md). Never the question, the answer or who asked. */
   qa_question_sent: { topic: D, health: B },
-  qa_screen_shown: { level: D }
+  qa_screen_shown: { level: D },
+  /* Draft lesson clips (lessonClips flag; docs/lesson-clips.md; 0041): the course and the lesson number only */
+  lesson_clip_play: { course: D, lesson: I },
+  lesson_clip_complete: { course: D, lesson: I }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

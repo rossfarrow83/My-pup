@@ -189,6 +189,8 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 
 | `qa_question_sent` | `topic` id, `health` bool | A question is sent to the expert Q&A board for moderation (expertQA flag). Only the topic from the fixed list and whether it was marked as a health question. Never the title, the text or the age band. | features/qa/index.js |
 | `qa_screen_shown` | `level` id | The health screen stops or warns before a question is sent: `emergency` ("phone your vet now", nothing is sent) or `vet` (the "not a diagnosis" notice). Never the words that triggered it. | features/qa/index.js |
+| `lesson_clip_play` | `course` id, `lesson` int | A draft lesson clip starts playing (lessonClips flag): the first play in a visit, and again after it played to its end; `puppy` or `kitten`, and the lesson number. Never the clip's words. | features/lessonclips/index.js |
+| `lesson_clip_complete` | `course` id, `lesson` int | A draft lesson clip plays to its end (lessonClips flag): the same two. | features/lessonclips/index.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
 

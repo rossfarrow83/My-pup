@@ -1,0 +1,16 @@
+{
+  "lessonclips.watch": "Ansehen: etwa {n} Sekunden",
+  "lessonclips.badge_vet": "Entwurf – noch nicht von einer Tierärztin oder einem Tierarzt geprüft",
+  "lessonclips.badge_behaviourist": "Entwurf – noch nicht von einer Verhaltensberaterin oder einem Verhaltensberater geprüft",
+  "lessonclips.badge_both": "Entwurf – noch nicht tierärztlich oder verhaltensfachlich geprüft",
+  "lessonclips.video_label": "Lektionsvideo: {title}",
+  "lessonclips.press_play": "Das Video ist bereit. Tippe auf Abspielen, wenn du es ansehen möchtest.",
+  "lessonclips.captions_on": "Untertitel sind an. Du kannst sie im Player ausschalten.",
+  "lessonclips.show_transcript": "Abschrift zeigen",
+  "lessonclips.hide_transcript": "Abschrift ausblenden",
+  "lessonclips.transcript_of": "Abschrift: {title}",
+  "lessonclips.transcript_loading": "Die Abschrift lädt …",
+  "lessonclips.transcript_failed": "Die Abschrift konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "lessonclips.could_not_load": "Dieses Video konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "lessonclips.review_note": "Prüfung: Video {course}/{lesson} ({lang})"
+}

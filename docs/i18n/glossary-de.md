@@ -286,6 +286,13 @@ These were English at first and are now German, all `draft` for the native speak
   behaviourist (gender-neutral; the content review may prefer „Verhaltenstherapeutin oder -therapeut“). du throughout.
   [confirm „Abschrift“ vs „Transkript“ with the native speaker] Draft.
 
+- **Draft lesson clips** (`strings-lessonclips.json`, behind the `lessonClips` flag; `docs/lesson-clips.md`):
+  „Ansehen: etwa {n} Sekunden“ for the button, „Entwurf – noch nicht … geprüft“ for the badge, „Lektionsvideo“ for the
+  player, „Abschrift“ as in the micro-video hub; „Tierärztin oder Tierarzt“ and „Verhaltensberaterin oder
+  Verhaltensberater“ in full, as the badge must say who has not checked it yet. du throughout. German pages show no
+  draft clip until a German clip is listed. [confirm the gender forms and the badge length at 320 px with the native
+  speaker] Draft.
+
 ## Left in English
 
 - **Email templates**: none now. Every email in `content/de/emails/` is a German draft (December 2026,

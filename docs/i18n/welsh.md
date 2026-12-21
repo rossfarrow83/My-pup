@@ -87,6 +87,11 @@ card, "milfeddyg" and "ymddygiadwr" for the reviewers. *Chi* forms throughout. D
 the rest. A clip with Welsh speech needs Welsh captions written by a Welsh speaker; until there is one, Welsh pages
 show the English clip with English captions, labelled "English".
 
+**Draft lesson clips** (`strings-lessonclips.json`, behind the `lessonClips` flag; `docs/lesson-clips.md`) are
+drafted in Welsh: "Gwylio: tua {n} eiliad" for the button, "Drafft – heb ei adolygu gan filfeddyg eto" for the badge
+("ymddygiadwr" for a behaviourist, as in the micro-video hub), "trawsgrifiad" and "capsiynau" as above. *Chi* forms.
+Draft: it needs a native speaker. Welsh pages show no draft clip until a clip with Welsh speech and captions is listed.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

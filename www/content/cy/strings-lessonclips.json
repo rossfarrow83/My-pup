@@ -1,0 +1,16 @@
+{
+  "lessonclips.watch": "Gwylio: tua {n} eiliad",
+  "lessonclips.badge_vet": "Drafft – heb ei adolygu gan filfeddyg eto",
+  "lessonclips.badge_behaviourist": "Drafft – heb ei adolygu gan ymddygiadwr eto",
+  "lessonclips.badge_both": "Drafft – heb ei adolygu gan filfeddyg neu ymddygiadwr eto",
+  "lessonclips.video_label": "Clip y wers: {title}",
+  "lessonclips.press_play": "Mae'r clip yn barod. Pwyswch chwarae pan fyddwch chi eisiau ei wylio.",
+  "lessonclips.captions_on": "Mae'r capsiynau ymlaen. Gallwch eu diffodd yn y chwaraewr.",
+  "lessonclips.show_transcript": "Dangos y trawsgrifiad",
+  "lessonclips.hide_transcript": "Cuddio'r trawsgrifiad",
+  "lessonclips.transcript_of": "Trawsgrifiad: {title}",
+  "lessonclips.transcript_loading": "Wrthi'n llwytho'r trawsgrifiad…",
+  "lessonclips.transcript_failed": "Doedd dim modd llwytho'r trawsgrifiad. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+  "lessonclips.could_not_load": "Doedd dim modd llwytho'r clip hwn. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+  "lessonclips.review_note": "Adolygu: clip {course}/{lesson} ({lang})"
+}

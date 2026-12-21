@@ -137,6 +137,7 @@ window.TR_CONFIG = {
     widgets: false,
     councilPortal: false,
     meGroups: false,
-    art2: false
+    art2: false,
+    lessonClips: false
   }
 };
