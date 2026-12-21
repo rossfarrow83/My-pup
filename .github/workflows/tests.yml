@@ -48,31 +48,31 @@ jobs:
       - name: Build the single-file version (dist/single/index.html)
         run: npm run build:single
       - name: Structure (modules, content ids and review status, wording keys and translations, single file offline)
-        run: node tests/structure.js
+        run: bash scripts/ci-test.sh tests/structure.js
       - name: Click-through test of the app (the simulation's quick trial; the hour-by-hour trial with sim2 off)
-        run: node tests/smoke.js
+        run: bash scripts/ci-test.sh tests/smoke.js
       - name: Waitlist, privacy, terms, certificate check, Kickstarter (back.html) and supporters pages
-        run: node tests/pages.js
+        run: bash scripts/ci-test.sh tests/pages.js
       - name: Account features with a stand-in service
-        run: node tests/account.js
+        run: bash scripts/ci-test.sh tests/account.js
       - name: Hour-by-hour live trial on the real clock (sim2 off; fake clock, stand-in notifications)
-        run: node tests/live.js
+        run: bash scripts/ci-test.sh tests/live.js
       - name: The road to your P-plate (first run, road, lesson cards, skills, puppy, share card, media)
-        run: node tests/road.js
+        run: bash scripts/ci-test.sh tests/road.js
       - name: Local help and puppy prep circles (stand-in accounts service)
-        run: node tests/local.js
+        run: bash scripts/ci-test.sh tests/local.js
       - name: Payments and the free tier (flag on; stand-in Worker, Stripe and RevenueCat)
-        run: node tests/payments.js
+        run: bash scripts/ci-test.sh tests/payments.js
       - name: Partner portal and partner invites (stand-in accounts service)
-        run: node tests/partners.js
+        run: bash scripts/ci-test.sh tests/partners.js
       - name: Puppy simulation engine (seeded property tests over 200 seeds, save round trip, 7-day speed)
         run: node --test tests/sim/*.test.mjs
       - name: Headless playtest (nine player personas on puppy and kitten trials, quick and live; careful beats the punisher, no softlocks; thresholds in scripts/playtest.mjs, docs/playtest.md)
         run: node --no-warnings scripts/playtest.mjs --ci
       - name: Puppy simulation in the app (sim2 on; buttons, gestures, debrief, What if?, planner, accessibility, 320px, slowed-CPU frame rate)
-        run: node tests/sim-ui.js
+        run: bash scripts/ci-test.sh tests/sim-ui.js
       - name: The simulation as the default trial (shipped config; the course, payments gates, certificate, old saves, sim2 off)
-        run: node tests/sim-default.js
+        run: bash scripts/ci-test.sh tests/sim-default.js
       - name: Accounts module unit tests
         run: node --test tests/cloud.test.js
       - name: Text that leaves the app has no word joiner (plainText at every exit, on every content file)
@@ -82,129 +82,129 @@ jobs:
       - name: Phone install scripts (npm run phone:ios and phone:android against stand-in Mac tools)
         run: node --test tests/phone-install.test.js
       - name: Remote switches in the app (applied at the next start, refused when unsafe, kill switch, slow or broken file), the version in Me, the staging copy under /staging/
-        run: node tests/release.js
+        run: bash scripts/ci-test.sh tests/release.js
       - name: Content review tools (export and import round trip, validation errors, CI check, sources report)
         run: node --test tests/content-review.test.js
       - name: Review mode and launch mode in the app
-        run: node tests/review.js
+        run: bash scripts/ci-test.sh tests/review.js
       - name: Admin and moderation console, support page, account deletion page, meetups flag (stand-in database)
-        run: node tests/admin.js
+        run: bash scripts/ci-test.sh tests/admin.js
       - name: Admin console data layer, CSV safety and the word filter file
         run: node --test tests/admin-api.test.mjs
       - name: Admin operations tabs (support inbox, purchases, feature switches, service health, content status; stand-in database and Workers)
-        run: node tests/ops.js
+        run: bash scripts/ci-test.sh tests/ops.js
       - name: Admin operations helpers (proposed switches against REMOTE_POLICY, diff, health addresses, due dates, content counts)
         run: node --test tests/ops.test.mjs
       - name: The kitten course (cats flag on; species choice, kitten road, games, trial, test and certificate)
-        run: node tests/cats.js
+        run: bash scripts/ci-test.sh tests/cats.js
       - name: Emails and the insurer hand-off (flags off and on; stand-in Supabase, email and insurer Workers)
-        run: node tests/engage.js
+        run: bash scripts/ci-test.sh tests/engage.js
       - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
-        run: node tests/de.js
+        run: bash scripts/ci-test.sh tests/de.js
       - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
-        run: node tests/cy.js
+        run: bash scripts/ci-test.sh tests/cy.js
       - name: Store readiness (flags off and on; AI consent and reports, share sheet, app links, review demo, waitlist check)
-        run: node tests/store.js
+        run: bash scripts/ci-test.sh tests/store.js
       - name: Live households (liveHouseholds flag; two members on a stand-in realtime service)
-        run: node tests/live-households.js
+        run: bash scripts/ci-test.sh tests/live-households.js
       - name: Live household calls in the accounts module
         run: node --test tests/live-cloud.test.js
       - name: Usage statistics (consent, event catalogue, no personal data in payloads, admin Insights tab; stand-in PostHog and Supabase)
-        run: node tests/analytics.js
+        run: bash scripts/ci-test.sh tests/analytics.js
       - name: Kickstarter backer rewards (flag off and on; backer CSV import and codes in the console, redeem, badge, credits, supporters.html, vote; stand-in Supabase)
-        run: node tests/backers.js
+        run: bash scripts/ci-test.sh tests/backers.js
       - name: Kickstarter operations (flag off and on; messy backer report import, Campaign tab dashboard, codes CSV, emailing codes behind a typed confirmation, launch list and email, campaign updates; stand-in Supabase and email Worker)
-        run: node tests/kickops.js
+        run: bash scripts/ci-test.sh tests/kickops.js
       - name: Pilot kit (pilot flag off and on; feedback with and without accounts, invite codes, admin Pilot tab and CSV; stand-in Supabase)
-        run: node tests/pilot.js
+        run: bash scripts/ci-test.sh tests/pilot.js
       - name: Security (hostile hand-over links and live snapshots, Content-Security-Policy)
-        run: node tests/security.js
+        run: bash scripts/ci-test.sh tests/security.js
       - name: Privacy (error reports carry no personal data, through the real Sentry SDK with a stubbed transport; Download my data)
-        run: node tests/privacy.js
+        run: bash scripts/ci-test.sh tests/privacy.js
       - name: Server-side marking of the theory questions (serverMarking flag off and on; stand-in accounts service)
-        run: node tests/marking.js
+        run: bash scripts/ci-test.sh tests/marking.js
       - name: Speed budget of the first screen (4x slower CPU, Slow 4G, HTTP/2 with gzip; flag-gated modules not fetched)
-        run: node tests/perf.js
+        run: bash scripts/ci-test.sh tests/perf.js
       - name: Life scenarios in the practice room (sim2 on; ten listed, unlocking, three played through, phone the vet, carry-forward, focus)
-        run: node tests/sim-scenarios.js
+        run: bash scripts/ci-test.sh tests/sim-scenarios.js
       - name: Adaptive learning model and mapping (BKT steps, item choice, every question and simulation moment has a lesson card)
         run: node --test tests/adaptive.test.mjs
       - name: Adaptive learning in the app (adaptive flag off and on; old progress, item choice, Why? to the card, Your learning, the theory test unchanged)
-        run: node tests/adaptive.js
+        run: bash scripts/ci-test.sh tests/adaptive.js
       - name: Puppy's here companion (companion flag; set-up, plan, checklist, logs, weight table, dates, reminders, .ics, vet summary, kitten, household sharing; axe)
-        run: node tests/companion.js
+        run: bash scripts/ci-test.sh tests/companion.js
       - name: Animated puppy (animatedPuppy flag off and on; every pose, behaviour and signal, sizes and coats, reduced motion, pausing, outline contrast, slowed-CPU frame rate)
-        run: node tests/puppy-rig.js
+        run: bash scripts/ci-test.sh tests/puppy-rig.js
       - name: Outcome check-ins (checkins flag off and on; consent, due cards at 1, 6 and 12 months, kitten wording, stopping, signed in, admin Outcomes with the minimum group)
-        run: node tests/checkins.js
+        run: bash scripts/ci-test.sh tests/checkins.js
       - name: Seasons and weekly challenges (seasons flag off and on; fake dates for each season in and out of its window, weekly rotation, completion rules, streak pauses, cosmetic rewards, kitten, de and cy, remote switch, reduced motion; axe)
-        run: node tests/seasons.js
+        run: bash scripts/ci-test.sh tests/seasons.js
       - name: Replay and coaching, engine (both lanes of a key day from the day-start snapshot; the careful carer deterministic; size caps)
         run: node --test tests/replay.test.mjs
       - name: Replay and coaching in the app (replay flag off and on; fixed seed, lanes, keyboard, moments table, biggest three, lesson links, animated puppy, reduced motion, 320 px)
-        run: node tests/replay.js
+        run: bash scripts/ci-test.sh tests/replay.js
       - name: Training games, second set (games2 flag off and on; good and poor runs, keyboard only, Spot the signals timed and with No time limit, reduced motion)
-        run: node tests/games2.js
+        run: bash scripts/ci-test.sh tests/games2.js
       - name: Verified provider directory (directory flag off and on; area letters only, filtered on the phone; labels and report link; provider-apply.html; admin Directory tab for both roles; de; 320 px; axe)
-        run: node tests/directory.js
+        run: bash scripts/ci-test.sh tests/directory.js
       - name: Meet-ups, second version (meetups flag off and on; notices, check-ins, calendar file, waiting list, organiser step, venue checks, cancel with a note, block; admin Meet-ups queue; de; 320 px; axe)
-        run: node tests/meetups.js
+        run: bash scripts/ci-test.sh tests/meetups.js
       - name: Adult rescue dog course (rescue flag off and on; course choice, road, a lesson, the rescue listing, First week plan by keyboard, test pass rules, certificate wording, adult-dog quick trial, switching courses, de, reduced motion, 320 px light and dark; axe)
-        run: node tests/rescue.js
+        run: bash scripts/ci-test.sh tests/rescue.js
       - name: Realistic kitten trial (kitSim flag off and on; fallback when it cannot load, a key day by keyboard, planner, result, skills, certificate, analytics, reduced motion, 320 px light and dark, German; axe)
-        run: node tests/kitsim.js
+        run: bash scripts/ci-test.sh tests/kitsim.js
       - name: Experiments, rules (validation, denylist, assignment stability and spread, z-test)
         run: node --test tests/experiments.test.mjs
       - name: Experiments in the app (flag off unchanged; consent first; sticky draw and one exposure; invalid definitions ignored; paywall prices unchanged; admin Experiments section; de; 320 px; axe)
-        run: node tests/experiments.js
+        run: bash scripts/ci-test.sh tests/experiments.js
       - name: Notifications (nativePush flag off and on; explain first, not now for 7 days, categories, quiet hours, the cap, deep links, remote push in the apps, browser, kitten, German; stand-in plugins)
-        run: node tests/notifications.js
+        run: bash scripts/ci-test.sh tests/notifications.js
       - name: Offline-first households, merge rules (the phone's clock, moments counted once, rota conflicts, randomised replay orders give the same household, TRCloud.liveReplay)
         run: node --test tests/offline-households.test.mjs
       - name: Offline-first households in the app (offlineHouseholds flag off and on; two phones offline with setOffline, reconnecting in either order, banner, waiting count, synced, superseded notes, a trial ended while offline, keyboard, 320 px; stand-in Supabase)
-        run: node tests/offline-households.js
+        run: bash scripts/ci-test.sh tests/offline-households.js
       - name: Referrals and gifting (referrals flag off and on; invite links, gift a pass through a stand-in payments Worker, gift and partner codes, store builds, the admin tab, German)
-        run: node tests/referrals.js
+        run: bash scripts/ci-test.sh tests/referrals.js
       - name: Lifecycle messages (lifecycle flag off and on; cards on the Road and in Me, dismiss, the plan's days and caps, settings, puppy day date, opt-in emails and sync with stand-ins, phone reminders through notify, admin counts, German and Welsh, 320 px, reduced motion)
-        run: node tests/lifecycle.js
+        run: bash scripts/ci-test.sh tests/lifecycle.js
       - name: Sound and haptics (soundEngine flag on as shipped and switched off; never autoplay, the sound files within the budget, unlock and preload on the first tap, one stinger at a time and ducking, every moment where it belongs, sim moments to sounds, rate limits, Fewer sounds, night, hidden page, captions, kitten sounds, native and web haptics, the first run's "Turn on sounds?" in en/de/cy, settings in Me and the game panel, 320 px light and dark; stand-in AudioContext and vibrate)
-        run: node tests/sound.js
+        run: bash scripts/ci-test.sh tests/sound.js
       - name: Search pages, without a browser (shipped closed; every word from approved-or-draft content items; links and hreflang; the publish gate; translations)
         run: node --test tests/seo.test.mjs
       - name: Search pages in the browser (publish off - the app unchanged and never linking them; pages at 320 px, keyboard, axe light and dark; published on a stand-in domain)
-        run: node tests/seo.js
+        run: bash scripts/ci-test.sh tests/seo.js
       - name: Partner portal, second version (partners2 flag off and on; cohort counts with fewer than 5, codes shown once, email list with consent, hand-over packs, logo approval, branded certificate and the public check, signed webhook with the secret shown once, owners only, breeder licence gate, admin Partner tools; 320 px; axe)
-        run: node tests/partners2.js
+        run: bash scripts/ci-test.sh tests/partners2.js
       - name: Podcasts, rules and feed (episode readiness, transcripts and search, the review gate, RSS 2.0 with iTunes and Podcasting 2.0 tags from the test fixture, written only when published)
         run: node --test tests/podcasts.test.mjs
       - name: Podcasts in the app (podcasts flag off and on; shipped empty; the test fixture's approved episodes only; player, chapters, speed, sleep timer, resume on the phone, keyboard, Media Session, searchable transcript, review mode, feed link, 320 px light and dark, de and cy)
-        run: node tests/podcasts.js
+        run: bash scripts/ci-test.sh tests/podcasts.js
       - name: Expert Q&A board (expertQA flag off and on; the shared emergency screen, asking, answers, votes, reports, the expert area, the admin tab, German, Welsh)
-        run: node tests/expert-qa.js
+        run: bash scripts/ci-test.sh tests/expert-qa.js
       - name: Store polish (ratingPrompt and deepLinks flags off and on; the store's rating prompt after a positive moment only, never on the first run, after an error or during a trial, 120 days, 3 a year; one router for links and notification taps; app link files, icons and splash screens, store screenshots)
-        run: node tests/store-polish.js
+        run: bash scripts/ci-test.sh tests/store-polish.js
       - name: Micro-video hub (videoHub flag off and on; the checks before upload, captions, the Videos tab for editors and reviewers, upload to a stand-in private bucket, review, approved clips on lesson cards with captions and transcript, save data, withdraw, delete, German and Welsh, 320 px; a real WebM only where ffmpeg is installed)
-        run: node tests/video-hub.js
+        run: bash scripts/ci-test.sh tests/video-hub.js
       - name: Research data (research flag off and on; separate 18+ consent in Me and offered once after a check-in, withdraw with the plain effect, German and Welsh, 320 px dark, reduced motion, keyboard; the admin tab with the export disabled until an agreement reference is entered, downloads and the suppression report; stand-in Supabase)
-        run: node tests/research.js
+        run: bash scripts/ci-test.sh tests/research.js
       - name: More languages and a US edition (usEdition and regionalGerman flags off and on; translation memory check, stale, XLIFF and CSV round trip; no British spelling in en-US, no ß in de-CH; overlays only for the right place and language; US rules to check with sources; USD prices only; reload offer; 320 px; axe light and dark)
-        run: node tests/langs.js
+        run: bash scripts/ci-test.sh tests/langs.js
       - name: Home-screen widgets and the Live Activity (widgets flag off and on; never fetched with it off, nothing in the web app, a stand-in for the app's widget plugin; the published state, its fields and nothing personal, live trial ticks, the night shift and the Live Activity window, cleared when unticked, on sign-out and on reset; keyboard, 320 px, German and Welsh)
-        run: node tests/widgets.js
+        run: bash scripts/ci-test.sh tests/widgets.js
       - name: Council and examiner portal (councilPortal flag off and on; consented council links and stopping, area totals with fewer than 5 and their CSV, invite links, the pending gate, "not the official test", examiner list empty by default, field-by-field hand-off, the examiner's own hand-offs only, booked, expiry, withdrawing, admin Councils & examiners; keyboard, 320 px, de and cy, axe)
-        run: node tests/council.js
+        run: bash scripts/ci-test.sh tests/council.js
       - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported)
-        run: node tests/all-flags.js
+        run: bash scripts/ci-test.sh tests/all-flags.js
       - name: Me in sections (meGroups flag off and on; never fetched with it off and Me unchanged; one h2 per section with a disclosure button, every card in a section under an h3, "Start over" last above the footer, only the first open, statuses, heights closed and open, the contents list, keyboard and focus, kept across renders and reloads, "More" disclosures and See all badges, late cards, links to a card; axe at 320 px light and dark, reduced motion, de and cy)
-        run: node tests/me-groups.js
+        run: bash scripts/ci-test.sh tests/me-groups.js
       - name: The demo build (npm run demo - every flag on, sample data, no real services; www/ unchanged and loading no demo code; strict policy, noindex, the banner in en, de and cy on every page; the presenter's tour at 390 and 1280 px and in German - no request leaves the origin, no console errors, axe; reset; publishing off by default; the zip and its server)
-        run: node tests/demo.js
+        run: bash scripts/ci-test.sh tests/demo.js
       - name: The demo walkthrough video, without recording (captions in en, de and cy matching, one line each, no figure not on screen; the 12 tour stops, 60 to 100 s; the script's options; the recording itself is run by hand, docs/demo.md)
         run: node --test tests/demo-video.test.mjs
       - name: Touch targets (every flag on, 320 and 390 px - the app's screens, the admin console and the partner portal; nothing interactive under 24 by 24 px outside a sentence, WCAG 2.5.8; 24 to 44 px listed; no overlapping targets, squeezed tables, overflow or missing focus outline on the admin console and partner portal)
-        run: node tests/targets.js
+        run: bash scripts/ci-test.sh tests/targets.js
       - name: The redrawn puppy and kitten (art2 flag off and on; nothing fetched with it off, no remote switch-on; every pose, signal, size and coat; brows and shape cues for body language; poses on the way between poses; idle breathing, blinking and the wag by mood; reduced motion (system and setting) still and instant; the room in light, dark and night with hazards on top; Road, Me, faces and the share card; the kitten's poses, faces, room and kitSim; a 4x CPU-slowed frame rate; axe; docs/art2.md)
-        run: node tests/art2.js
+        run: bash scripts/ci-test.sh tests/art2.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)
@@ -227,7 +227,7 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
           npx playwright install --with-deps chromium
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
-        run: node tests/a11y.js
+        run: bash scripts/ci-test.sh tests/a11y.js
         env:
           A11Y_SHARD: ${{ matrix.shard }}/3
 
