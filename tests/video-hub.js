@@ -243,9 +243,9 @@ const VTT_BAD = 'WEBVTT\n\n' + [cue('00:05.000', '00:06.000', 'This caption line
   const doc = fs.readFileSync(path.join(REPO, 'docs/video.md'), 'utf8');
   check(/42 characters/.test(doc) && /17 characters a second/.test(doc) && /25 MB/.test(doc) && /ffmpeg/.test(doc) && /convention/i.test(doc) && /signed/i.test(doc), 'docs/video.md states the thresholds as conventions, the encoding commands and the signed-link choice');
   check(fs.statSync(path.join(REPO, 'scripts/video-encode.sh')).mode & 0o111 && /ffmpeg/.test(fs.readFileSync(path.join(REPO, 'scripts/video-encode.sh'), 'utf8')), 'scripts/video-encode.sh wraps ffmpeg for local use');
-  const shipped = spawnSync('git', ['ls-files', 'www'], { cwd: REPO, encoding: 'utf8' }).stdout.split('\n').filter((f) => /\.(mp4|webm|mov|m4v|vtt)$/i.test(f));
+  const shipped = spawnSync('git', ['ls-files', 'www'], { cwd: REPO, encoding: 'utf8' }).stdout.split('\n').filter((f) => /\.(mp4|webm|mov|m4v|vtt)$/i.test(f) && !f.startsWith('www/video/lessons/'));   /* the draft lesson clips (docs/lesson-clips.md) are separate */
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'media/manifest.json'), 'utf8'));
-  check(shipped.length === 0 && manifest.videos.length === 0, 'no clip ships: no video or captions files in www, the media list is still empty', shipped);
+  check(shipped.length === 0 && manifest.videos.length === 0, 'no hub clip ships: no video or captions files in www outside the draft lesson clips, the media list is still empty', shipped);
   const keys = (loc) => Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', loc, 'strings-video.json'), 'utf8'))).sort().join();
   check(keys('en') === keys('de') && keys('en') === keys('cy'), 'wording in English, German and Welsh with the same keys');
   const appSrc = fs.readFileSync(path.join(ROOT, 'js/app/features/video/index.js'), 'utf8');

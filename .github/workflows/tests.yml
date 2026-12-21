@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   app:
-    name: App, pages and accounts
+    name: App, pages and accounts (part 1 of 3)
     runs-on: ubuntu-latest
-    timeout-minutes: 50   # about 17 minutes on a hosted runner in December 2026 before tests/all-flags.js (about 15 more), and growing with each feature's suite
+    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -101,6 +101,23 @@ jobs:
         run: bash scripts/ci-test.sh tests/engage.js
       - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
         run: bash scripts/ci-test.sh tests/de.js
+
+  app2:
+    name: App, pages and accounts (part 2 of 3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
       - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
         run: bash scripts/ci-test.sh tests/cy.js
       - name: Store readiness (flags off and on; AI consent and reports, share sheet, app links, review demo, waitlist check)
@@ -163,6 +180,23 @@ jobs:
         run: node --test tests/offline-households.test.mjs
       - name: Offline-first households in the app (offlineHouseholds flag off and on; two phones offline with setOffline, reconnecting in either order, banner, waiting count, synced, superseded notes, a trial ended while offline, keyboard, 320 px; stand-in Supabase)
         run: bash scripts/ci-test.sh tests/offline-households.js
+
+  app3:
+    name: App, pages and accounts (part 3 of 3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
       - name: Referrals and gifting (referrals flag off and on; invite links, gift a pass through a stand-in payments Worker, gift and partner codes, store builds, the admin tab, German)
         run: bash scripts/ci-test.sh tests/referrals.js
       - name: Lifecycle messages (lifecycle flag off and on; cards on the Road and in Me, dismiss, the plan's days and caps, settings, puppy day date, opt-in emails and sync with stand-ins, phone reminders through notify, admin counts, German and Welsh, 320 px, reduced motion)
@@ -213,13 +247,13 @@ jobs:
         run: bash scripts/ci-test.sh tests/lesson-clips.js
 
   a11y:
-    name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 3)
+    name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]   # tests/a11y.js A11Y_SHARD: part 1 also runs sections 1 to 7; the other suites are shared out
+        shard: [1, 2, 3, 4, 5, 6]   # tests/a11y.js A11Y_SHARD: part 1 runs sections 1 to 7; parts 2 to 6 share out the other suites
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -235,7 +269,7 @@ jobs:
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
         run: bash scripts/ci-test.sh tests/a11y.js
         env:
-          A11Y_SHARD: ${{ matrix.shard }}/3
+          A11Y_SHARD: ${{ matrix.shard }}/6
 
   integration:
     name: Integration (real local Supabase, Workers in Miniflare, the app in Chromium)

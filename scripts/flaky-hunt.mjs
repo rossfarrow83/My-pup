@@ -45,8 +45,9 @@ if (!suites.length || !(opt.n > 0)) { console.error('usage: node scripts/flaky-h
 
 function appSuites() {
   const yml = fs.readFileSync(path.join(ROOT, '.github/workflows/tests.yml'), 'utf8');
-  const job = yml.split(/^  app:/m)[1].split(/^  [a-z0-9-]+:\s*$/m)[0];
-  return [...job.matchAll(/run: node (tests\/[a-z0-9-]+\.js)\b/g)].map((m) => m[1]);
+  /* The app suites are split over the jobs app, app2 and app3; each step runs `bash scripts/ci-test.sh tests/<suite>.js`. */
+  const jobs = yml.split(/^  (?=[a-z0-9-]+:\s*$)/m).filter((j) => /^app\d*:/.test(j));
+  return jobs.flatMap((job) => [...job.matchAll(/run: (?:node|bash scripts\/ci-test\.sh) (tests\/[a-z0-9-]+\.js)\b/g)].map((m) => m[1]));
 }
 const file = (s) => (s.endsWith('.js') || s.endsWith('.mjs') ? s : `tests/${s}.js`);
 const short = (s) => path.basename(s).replace(/\.m?js$/, '');
