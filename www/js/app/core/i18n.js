@@ -50,7 +50,7 @@ export function setStrings(current, en, meta) {
 }
 let whenRan = 0;
 /* Wording files loaded later (core/content.js, for the modules that load after the first screen): added to the rest,
-   then the whenStrings functions added since run. */
+   then the whenStrings functions added since run (with no new file too). */
 export function moreStrings(current, en) {
   Object.assign(english, en || {});
   if (strings !== english) Object.assign(strings, current || {});

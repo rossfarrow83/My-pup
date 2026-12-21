@@ -2,7 +2,7 @@
 import { money } from "../../core/format.js";
 import { midSentence, t } from "../../core/i18n.js";
 import { pace, paceHtml } from "../../core/pace.js";
-import { onAfterRender, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
+import { onAfterRender, registerClick, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { announceNew, esc } from "../../core/ui.js";
@@ -127,5 +127,4 @@ registerClick((d) => d.dec, (d, b, e) => {
 }, 210);
 onAfterRender(() => { if (S.view === "trial") updateLive(); }, 20);
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("trial", { done: () => !!S.road.trialDone, attrs: 'data-go="trial"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

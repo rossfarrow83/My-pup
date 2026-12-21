@@ -2,20 +2,21 @@
 import { onContent } from "../core/content.js";
 import { t } from "../core/i18n.js";
 import { flipHtml } from "../core/mark.js";
-import { ROAD_ITEMS, ROAD_STOPS, onAfterRender, onBoot, registerClick, registerView } from "../core/registry.js";
+import { ROAD_ITEMS, ROAD_STOPS, onAfterRender, onBoot, registerClick, registerView, screenPart } from "../core/registry.js";
 import { go } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, ICON_TICK, RM, esc } from "../core/ui.js";
-import { certReady } from "./certificate.js";
 import { dailyHtml } from "./daily.js";
 import { reviewCardHtml } from "./learn/review.js";
 import { localRoadCard } from "./local.js";
 import { placeHtml } from "./places.js";
 import { dogBody } from "./puppy/drawing.js";
 import { Pname, ageText, pupDog, pupWeeks } from "./puppy/growth.js";
+import { certReady } from "./screens.js";
 import { skillSumHtml } from "./skills.js";
 import { simExpected, simPaused } from "./simui/load.js";
-import { liveHomeHtml } from "./trial/live-view.js";
+/* The live trial's card (features/trial/live-view.js liveHomeHtml): only while one runs, which loads the screens first. */
+const liveHomeHtml = () => screenPart("liveHome");
 
 /* The ten stops (content/en/road.json), plus any a feature adds with registerRoadStop. Each item on a stop is a
    road item that its feature registers with registerRoadItem(id, { done, attrs }); its title comes from road.json.

@@ -72,3 +72,13 @@ export function dogBody(b, pose) {
   return `<svg viewBox="0 0 160 112" role="img" aria-label="${esc(b.label || t("puppy.drawing.puppy", { name: b.name }))}, ${label}">${body}</svg>`;
 }
 export function bedSvg() { if (ALT && ALT.bed) return ALT.bed(); return `<svg viewBox="0 0 70 34" width="70" height="34" aria-hidden="true"><ellipse cx="35" cy="22" rx="33" ry="11" fill="#2F6B4F"/><ellipse cx="35" cy="19" rx="25" ry="7" fill="#E2E9E0"/></svg>`; }
+/* The room's fixtures and the tray's items (features/puppy/room.js; the first run draws the bed, bowl and garden door
+   too). The kitten course swaps three of them (features/cats/course.js). */
+export const ICONS = {
+  feed: `<svg viewBox="0 0 40 32"><path d="M4 14 H36 L32 28 H8 Z" fill="#C9772B"/><ellipse cx="20" cy="14" rx="16" ry="4" fill="#7A4A1E"/></svg>`,
+  toilet: `<svg viewBox="0 0 40 32"><rect x="10" y="2" width="20" height="29" rx="2" fill="#8C6A4A"/><rect x="13" y="5" width="14" height="10" fill="#CFE3F2"/><circle cx="26" cy="20" r="1.8" fill="#F2C230"/></svg>`,
+  play: `<svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="12" fill="#D7E84B"/><path d="M9 11 Q20 18 31 11 M9 21 Q20 14 31 21" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+  walk: `<svg viewBox="0 0 40 32"><path d="M6 26 Q14 4 26 12 T34 8" stroke="#C8202F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="6" cy="26" r="4" fill="none" stroke="#C8202F" stroke-width="3"/></svg>`,
+  train: `<svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="8" rx="4" fill="#E8D3A8"/><circle cx="9" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="9" cy="20" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="12" r="4.5" fill="#E8D3A8"/><circle cx="31" cy="20" r="4.5" fill="#E8D3A8"/></svg>`,
+  nap: `<svg viewBox="0 0 40 32"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#6E8FB5"/><ellipse cx="20" cy="19" rx="11" ry="4.5" fill="#A9C1DB"/></svg>`
+};

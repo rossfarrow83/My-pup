@@ -1,7 +1,7 @@
 /* Spot the dodgy advert. */
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { RENDER, noteLearning, registerAction, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
+import { RENDER, noteLearning, registerAction, registerClick, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
@@ -31,5 +31,4 @@ registerAction("adretry", (d, b, e) => {
   A.checked = false; A.picked = []; return RENDER;
 });
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("ad", { done: () => !!S.ad.done, attrs: 'data-lesson="ad"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

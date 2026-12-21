@@ -1,20 +1,21 @@
 /* Training game: say "Yes!" the moment the puppy sits. */
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, noteLearning, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { floatFx, fx } from "../../core/ui.js";
 import { gameDone } from "../progress.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
+import { TR_REPS } from "../screens.js";
 import { cost, credit, logLine } from "../trial/quick.js";
 import { walkSchedule, walkShow } from "./walk.js";
 
 export let trTimer = null;
 
 /* Training game: say "Yes!" the moment the puppy sits. Marker timing is the core skill of reward-based training. */
-export const TR_REPS = 3;
+export { TR_REPS };
 export function trSchedule() {
   clearTimeout(trTimer); trTimer = null;
   const t = S.trial, tr = t.tr; if (S.view !== "trial" || !tr) return;
@@ -72,5 +73,4 @@ onAfterRender(() => {
 /* Other modules cannot assign to an imported binding, so they call these. */
 export function setTrTimer(v) { trTimer = v; }
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("sit", { done: () => S.best.sit >= 0, attrs: 'data-act="gamesit"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

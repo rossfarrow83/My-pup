@@ -9,9 +9,8 @@ import { track } from "../core/util.js";
 import { cloudOn } from "./account.js";
 import { INTRO_POINT } from "./experiments/points.js";
 import { BREEDS } from "./match.js";
-import { dogBody } from "./puppy/drawing.js";
+import { ICONS, dogBody } from "./puppy/drawing.js";
 import { LOOKS, Pname, pname, pupDog } from "./puppy/growth.js";
-import { ICONS } from "./puppy/room.js";
 
 export const PUP_NAMES = [];
 onContent("puppy", (c) => { PUP_NAMES.push(...c.names); });

@@ -14,12 +14,11 @@
    course.js, which main.js loads with the flag only. */
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
-import { onBeforeRender, registerMeCard } from "../../core/registry.js";
+import { onBeforeRender, registerMeCard, screenPart } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, save } from "../../core/state.js";
 import { focusView } from "../../core/ui.js";
-import { isLive } from "../trial/quick.js";
-import { liveCancel } from "../trial/reminders.js";
+import { isLive } from "../screens.js";
 registerMeCard("species-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const catsOn = flag("cats");
@@ -42,7 +41,7 @@ export const speciesNow = () => (S.species === "cat" ? "cat" : "dog");
 /* Puts the other species' progress in place (or a fresh start) and keeps this one in S.spare. */
 export function swapProgress(to) {
   const from = speciesNow(), spare = S.spare && typeof S.spare === "object" ? S.spare : {};
-  if (isLive(S.trial) && S.trial.status === "running") liveCancel();
+  if (isLive(S.trial) && S.trial.status === "running") screenPart("liveCancel");
   const mine = {}; for (const k of ownKeys()) if (k in S) mine[k] = S[k];
   spare[from] = JSON.parse(JSON.stringify(mine));
   const next = spare[to], fresh = DEF();

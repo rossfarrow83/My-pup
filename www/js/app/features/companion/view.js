@@ -14,7 +14,7 @@ import { S } from "../../core/state.js";
 import { $, esc, meHead, toast } from "../../core/ui.js";
 import { ymd } from "../../core/util.js";
 import { acct, cloudOn } from "../account.js";
-import { certReady } from "../certificate.js";
+import { certReady } from "../screens.js";
 import { upcomingHtml } from "./dates.js";
 import { LOGUI, quickHtml, recentHtml, worryHtml } from "./logs.js";
 import { D, addEntry, petWeeks, daysHome, entries, msOf, removeEntry, savePet, updateEntry } from "./store.js";

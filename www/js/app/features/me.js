@@ -63,7 +63,7 @@ registerAction("reset", (d, b, e) => {
 registerAction("sound", (d, b, e) => {
   S.sound = !S.sound; fx("good"); return RENDER;
 });
-registerView("me", vMe, { tab: "me" });
+registerView("me", vMe); /* its tab: features/screens.js */
 /* Which part of Me each card belongs to (core/registry.js registerMeCard; used with the meGroups flag). "Start over"
    (#me-start) belongs to none: it stays last, outside the sections. */
 registerMeCard("me-pup-card", "progress");

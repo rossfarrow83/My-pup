@@ -14,10 +14,7 @@ import { go, render } from "./core/router.js";
 import { focusView } from "./core/ui.js";
 import { S, initState, loadSaved, migrate, setS } from "./core/state.js";
 import { cloudOn, cloudStart, joinInvite, loadHouse, setPendingInvite } from "./features/account.js";
-import { setIncoming, unpackHand, validHand } from "./features/handover.js";
-import { loadMedia } from "./features/learn/media.js";
 import { LOCAL, loadLocal } from "./features/local.js";
-import { liveResume } from "./features/trial/live.js";
 
 /* Every module, loaded in this order, and collected in M for the window.TR debug namespace (core/debug.js).
    One line per module: a new feature adds one line in the slots further down. */
@@ -44,46 +41,58 @@ import * as util from "./core/util.js"; M.util = util;
 
 import * as account from "./features/account.js"; M.account = account;
 import * as badges from "./features/badges.js"; M.badges = badges;
-import * as certificate from "./features/certificate.js"; M.certificate = certificate;
 import * as circlesState from "./features/circles-state.js"; M.circlesState = circlesState;
 import * as daily from "./features/daily.js"; M.daily = daily;
-import * as gamesAdvert from "./features/games/advert.js"; M.gamesAdvert = gamesAdvert;
-import * as gamesFood from "./features/games/food.js"; M.gamesFood = gamesFood;
-import * as gamesSit from "./features/games/sit.js"; M.gamesSit = gamesSit;
-import * as gamesWalk from "./features/games/walk.js"; M.gamesWalk = gamesWalk;
-import * as handover from "./features/handover.js"; M.handover = handover;
 import * as language from "./features/language.js"; M.language = language;
-import * as household from "./features/household.js"; M.household = household;
-import * as learnCards from "./features/learn/cards.js"; M.learnCards = learnCards;
 import * as learnLessons from "./features/learn/lessons.js"; M.learnLessons = learnLessons;
-import * as learnMedia from "./features/learn/media.js"; M.learnMedia = learnMedia;
-import * as learnPractice from "./features/learn/practice.js"; M.learnPractice = learnPractice;
 import * as learnReview from "./features/learn/review.js"; M.learnReview = learnReview;
-import * as learnTry from "./features/learn/try.js"; M.learnTry = learnTry;
 import * as local from "./features/local.js"; M.local = local;
 import * as match from "./features/match.js"; M.match = match;
-import * as me from "./features/me.js"; M.me = me;
 import * as onboarding from "./features/onboarding.js"; M.onboarding = onboarding;
 import * as places from "./features/places.js"; M.places = places;
 import * as progress from "./features/progress.js"; M.progress = progress;
 import * as puppyAccessories from "./features/puppy/accessories.js"; M.puppyAccessories = puppyAccessories;
 import * as puppyDrawing from "./features/puppy/drawing.js"; M.puppyDrawing = puppyDrawing;
 import * as puppyGrowth from "./features/puppy/growth.js"; M.puppyGrowth = puppyGrowth;
-import * as puppyRoom from "./features/puppy/room.js"; M.puppyRoom = puppyRoom;
-import * as puppyTricks from "./features/puppy/tricks.js"; M.puppyTricks = puppyTricks;
 import * as road from "./features/road.js"; M.road = road;
-import * as share from "./features/share.js"; M.share = share;
+import * as screens from "./features/screens.js"; M.screens = screens;
 import * as skills from "./features/skills.js"; M.skills = skills;
-import * as testHazards from "./features/test/hazards.js"; M.testHazards = testHazards;
-import * as testReading from "./features/test/reading.js"; M.testReading = testReading;
 import * as testTheory from "./features/test/theory.js"; M.testTheory = testTheory;
-import * as testView from "./features/test/view.js"; M.testView = testView;
-import * as trialEvents from "./features/trial/events.js"; M.trialEvents = trialEvents;
-import * as trialLiveView from "./features/trial/live-view.js"; M.trialLiveView = trialLiveView;
-import * as trialLive from "./features/trial/live.js"; M.trialLive = trialLive;
-import * as trialQuick from "./features/trial/quick.js"; M.trialQuick = trialQuick;
-import * as trialReminders from "./features/trial/reminders.js"; M.trialReminders = trialReminders;
-import * as trialView from "./features/trial/view.js"; M.trialView = trialView;
+
+/* ---------- The course's screens ----------
+   The Puppy tab and the hour-by-hour trial, the Learn tab's lessons and games, the Test, the certificate, Me, the
+   household and the hand-over (docs/ARCHITECTURE.md, "Screens after the Road"). Neither the Road nor the first run draws
+   them, so they load once the Road is on screen (core/lazy.js): until then their screens show the loading state
+   (core/router.js) and a tap on one of their buttons waits for them (core/events.js). They load before the first screen
+   instead when this page load needs them there (screensNow(), below), or when a flag-gated module wanted before it
+   imports one of them (core/lazy-files.js). What the Road and the rest read from them is in features/screens.js.
+   In the order they ran in when main.js imported them, and before every other later(...) line. */
+const course = () => true;
+later(course, "gamesAdvert", () => import("./features/games/advert.js"), { screen: true });
+later(course, "gamesFood", () => import("./features/games/food.js"), { screen: true });
+later(course, "household", () => import("./features/household.js"), { screen: true });
+later(course, "testReading", () => import("./features/test/reading.js"), { screen: true });
+later(course, "learnPractice", () => import("./features/learn/practice.js"), { screen: true });
+later(course, "testHazards", () => import("./features/test/hazards.js"), { screen: true });
+later(course, "testView", () => import("./features/test/view.js"), { screen: true });
+later(course, "certificate", () => import("./features/certificate.js"), { screen: true });
+later(course, "gamesSit", () => import("./features/games/sit.js"), { screen: true });
+later(course, "trialEvents", () => import("./features/trial/events.js"), { screen: true });
+later(course, "trialLive", () => import("./features/trial/live.js"), { screen: true });
+later(course, "trialReminders", () => import("./features/trial/reminders.js"), { screen: true });
+later(course, "trialLiveView", () => import("./features/trial/live-view.js"), { screen: true });
+later(course, "handover", () => import("./features/handover.js"), { screen: true });
+later(course, "trialView", () => import("./features/trial/view.js"), { screen: true });
+later(course, "puppyTricks", () => import("./features/puppy/tricks.js"), { screen: true });
+later(course, "puppyRoom", () => import("./features/puppy/room.js"), { screen: true });
+later(course, "gamesWalk", () => import("./features/games/walk.js"), { screen: true });
+later(course, "trialQuick", () => import("./features/trial/quick.js"), { screen: true });
+later(course, "learnTry", () => import("./features/learn/try.js"), { screen: true });
+later(course, "learnCards", () => import("./features/learn/cards.js"), { screen: true });
+later(course, "learnView", () => import("./features/learn/view.js"), { screen: true });
+later(course, "learnMedia", () => import("./features/learn/media.js"), { screen: true });
+later(course, "share", () => import("./features/share.js"), { screen: true });
+later(course, "me", () => import("./features/me.js"), { screen: true });
 
 /* ---------- Slots for upcoming workstreams ----------
    Each workstream adds its own import lines under its own heading, so parallel branches do not edit the same
@@ -170,6 +179,8 @@ const nativeApp = () => { try { const C = window.Capacitor; return !!(C && typeo
 later(on("aiConsent"), "storeAi", () => import("./features/store/ai.js"), { css: "store" });
 later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.js"));
 later(() => flags.flag("nativeShare") === true || nativeApp(), "storeNative", () => import("./features/store/native.js"));
+/* the share sheet (nativeShare): after the first screen, with the share card it replaces the action of (share.js, one of the course's screens) */
+later(on("nativeShare"), "storeNativeShare", () => import("./features/store/native-share.js"), { after: true });
 later(on("appLinks"), "storeLinks", () => import("./features/store/links.js"));
 
 /* backer rewards (Kickstarter; docs/backers.md). The referrals flag also loads it, for its redeem screen (gift and
@@ -292,9 +303,15 @@ later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"))
    Last, so the order modules run in is unchanged. */
 import "./core/remote-flags.js";
 import "./core/lazy-files.js";
-import "./core/untrusted.js";
-import "./core/version.js";
 import "./features/sim/migrate.js";
+
+/* What start() needs from the course's screens, which may still be loading (above): a live trial resumes only when one
+   is under way, and then they loaded before the first screen (screensNow); the lessons' videos and episodes, and a
+   hand-over link (#take=), wait for them. */
+const screensIn = () => !!M.handover;
+const whenScreens = (fn) => (screensIn() ? fn() : laterLoaded.then(fn, () => { /* reported by main.js loadFailed */ }));
+const liveResume = () => { if (screensIn()) M.trialLive.liveResume(); };
+const loadMedia = () => whenScreens(() => M.learnMedia.loadMedia());
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
@@ -311,6 +328,8 @@ function start(data) {
     render(); return;
   }
   if (v.startsWith("take=")) {
+    if (!screensIn()) return void whenScreens(() => start(S));
+    const { setIncoming, unpackHand, validHand } = M.handover;
     S.view = "take"; setIncoming(undefined); render();
     unpackHand(v.slice(5)).then((d) => { setIncoming(validHand(d) ? d : null); }, () => { setIncoming(null); }).then(() => { if (S.view === "take") render(); });
     return;
@@ -394,5 +413,12 @@ installPwa();
    on a link (#name=value) or on a screen none of the modules so far has, they all run first: the link or screen may be
    one of theirs. */
 const linkFirst = () => { const v = location.hash.slice(1); return /^[a-z][\w-]*=/.test(v) || (!!v && v !== "home" && !VIEWS[v]); };
+/* The course's screens before the first screen: when a live trial is under way (start() resumes it, and the Road shows
+   it), or the page opens on a screen other than the Road and the first run that it last showed (a link to one is
+   linkFirst's). Read from the progress start() will use. */
+const screensNow = () => {
+  const hot = window.claude && window.claude.hot && window.claude.hot.data, d = (hot && hot.v === 1 ? hot : loadSaved()) || {}, t = d.trial || {};
+  return (t.mode === "live" && !!t.live && t.status === "running") || (!location.hash.slice(1) && typeof d.view === "string" && !["road", "home", "intro", "take"].includes(d.view));
+};
 prefetchContent();
-Promise.all([loadLater(M, { now: linkFirst, prefetch: prefetchContent }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);
+Promise.all([loadLater(M, { now: linkFirst, screensNow, prefetch: prefetchContent }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);

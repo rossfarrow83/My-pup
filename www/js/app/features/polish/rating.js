@@ -14,8 +14,7 @@
 import { flag } from "../../core/flags.js";
 import { onAfterRender } from "../../core/registry.js";
 import { S } from "../../core/state.js";
-import { certReady } from "../certificate.js";
-import { allPassed } from "../test/view.js";
+import { allPassed, certReady } from "../screens.js";
 import { nativeCap } from "../store/native.js";
 import { RATING_KEY, ratingAllowed, ratingMomentOf, ratingRecord } from "./rating-rules.js";
 

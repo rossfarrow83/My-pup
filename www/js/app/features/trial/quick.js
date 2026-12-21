@@ -10,6 +10,7 @@ import { walkCues } from "../games/walk.js";
 import { breed } from "../match.js";
 import { bestFromTrial } from "../progress.js";
 import { setLastAct, suppressClick } from "../puppy/room.js";
+import { isLive } from "../screens.js";
 import { EVENTS } from "./events.js";
 import { liveAdvance, liveDay, liveEvents, liveNow, liveOpen, liveTouch, liveWhoNow, liveWrapUp, startLive } from "./live.js";
 import { liveCancel } from "./reminders.js";
@@ -22,7 +23,7 @@ export const RATES = { dayToilet: 14, napToilet: 8, nightToilet: 7 };
 
 /* ---------- Trial simulation ---------- */
 /* In a live trial, day and hour follow the real clock (see liveClock), and absHour counts real hours since the start. */
-export const isLive = (t) => t.mode === "live" && !!t.live;
+export { isLive };
 export const absHour = (t) => (isLive(t) ? t.abs || 0 : (t.day - 1) * 24 + t.hour);
 export const isNight = (t) => { if (isLive(t)) { const q = t.live.quiet; return q.from === 0 ? t.hour < q.to : t.hour >= q.from || t.hour < q.to; } return t.hour >= 23 || t.hour < 7; };
 export const wakeHour = (t) => (isLive(t) ? t.live.quiet.to : 7);

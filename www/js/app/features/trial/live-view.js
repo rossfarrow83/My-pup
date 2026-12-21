@@ -1,7 +1,7 @@
 /* Live trial screens: setup, Today panel, schedule, diary and summaries. */
 import { money } from "../../core/format.js";
 import { midSentence, t } from "../../core/i18n.js";
-import { RENDER, onChange, registerAction, registerClick } from "../../core/registry.js";
+import { RENDER, onChange, registerAction, registerClick, registerScreenPart } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -79,6 +79,8 @@ export function liveHomeHtml() {
   const L = tt.live, open = liveOpen(), next = L.moments.find((x) => x.st === "due" && x.at > Date.now());
   return `<div class="card"><div class="row"><h3 class="grow">${t("trial.live-view.live_trial")}</h3><span class="chip">${t("trial.live-view.day_of_2", { day: tt.day, days: L.days })}</span></div><p>${open ? `<b>${t("trial.live-view.now_3", { label: esc(mdef(open).label) })}</b>${t("trial.live-view.until", { v1: hm(winEnd(open)) })}` : next ? t("trial.live-view.next_at", { label: esc(mdef(next).label), time: hm(next.at) }) : t("trial.live-view.nothing_more_before_the_trial")}</p><button class="btn" data-go="trial">${t("trial.live-view.open_the_trial")}</button></div>`;
 }
+/* the Road draws it (core/registry.js screenPart) */
+registerScreenPart("liveHome", liveHomeHtml);
 registerClick((d) => d.mode, (d, b, e) => {
   if (S.liveSetup.mode !== d.mode && ["quick", "live"].includes(d.mode)) { S.liveSetup.mode = d.mode; save(); render(); } const n = $(`[data-mode="${d.mode}"]`); if (n) n.focus(); return;
 }, 90);

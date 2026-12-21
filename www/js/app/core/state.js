@@ -1,18 +1,20 @@
 /* Saved progress: the state object S, its defaults (DEF), saving, and loading older saves (migrate).
    New fields get a default in DEF(); old shapes are handled in migrate(). Other modules replace S with setS(). */
-import { RATES } from "../features/learn/media.js";
 import { JURIS } from "../features/places.js";
 import { bestFromTrial } from "../features/progress.js";
 import { LOOKS } from "../features/puppy/growth.js";
 import { migrateSimState } from "../features/sim/migrate.js";
 import { MC_TOTAL } from "../features/test/theory.js";
-import { QUIET_FROM, QUIET_TO } from "../features/trial/live.js";
 import { FLAGS } from "./flags.js";
 import { LOCALE } from "./i18n.js";
 import { PACE } from "./pace.js";
 
 /* ---------- State ---------- */
 export const KEY = "trialrun.v1";
+/* The choices a saved setting may hold, here because migrate() checks them and their screens load after the Road:
+   the live trial's quiet hours (features/trial/live.js) and the audio player's speeds (features/learn/media.js RATES). */
+export const QUIET_FROM = [21, 22, 23, 0], QUIET_TO = [6, 7, 8];
+export const MEDIA_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const newTrial = () => ({ status: "idle", day: 1, hour: 7, paused: false, tr: null, walk: null, mess: null, away: null, petHour: -1, m: { food: 70, toilet: 70, play: 60, company: 80, rest: 80 }, ledger: [], log: [], st: { feeds: 0, toilets: 0, plays: 0, trains: 0, accidents: 0, chews: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, lastChew: -99, decision: null, by: {}, mode: "quick", live: null, abs: 0 });
 /* A live trial's own state, kept inside S.trial.live. Moments hold only ids, times and outcomes; their wording comes from MOMENTS. */
 export const LIVE_DEF = () => ({ id: "", days: 3, start: 0, end: 0, h0: 0, last: 0, quiet: { from: 23, to: 7 }, cover: { morning: 0, day: 0, evening: 0, night: 0 }, moments: [], diary: [], queue: [], seen: [], sums: [], seenSum: 0, ds: {}, rem: { native: "off", web: "off", inexact: false }, ended: null });
@@ -74,7 +76,7 @@ export function migrate(d) {
   if (!["red", "green", "blue", ""].includes(o.pup.collar)) o.pup.collar = "red";
   if (!Array.isArray(o.daily.pauses)) o.daily.pauses = [];
   if (!o.badges || typeof o.badges !== "object") o.badges = {};
-  if (!RATES.includes(o.media.rate)) o.media.rate = 1;
+  if (!MEDIA_RATES.includes(o.media.rate)) o.media.rate = 1;
   if (!o.media.pos || typeof o.media.pos !== "object") o.media.pos = {};
   /* Lessons are now cards: an old save that was part-way through a lesson starts it again from the first card. */
   if (!o.learn.tr || o.learn.tr.n !== o.learn.open) { o.learn.tr = null; if (typeof o.learn.open === "number") { o.learn.card = 0; o.learn.picked = null; } }

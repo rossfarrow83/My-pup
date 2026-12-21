@@ -172,8 +172,9 @@ async function loadMore() {
   names.forEach((n, i) => { CONTENT[n] = overlay(en[i], loc[i]); if (vary) CONTENT[n] = vary(n, CONTENT[n]); CONTENT[n] = tieAll(CONTENT[n]); done.names.add(n); });
   const enT = en.map((x) => tieAll(x));
   if (locale !== "en") names.forEach((n, i) => noteFallbacks(enT[i], loc[i]));
+  /* (also with no new wording file: the whenStrings functions of modules loaded since, the course's screens', run) */
   const words = names.filter((n) => STRING_FILES.includes(n));
-  if (words.length) moreStrings(Object.assign({}, ...words.map((n) => CONTENT[n])), Object.assign({}, ...words.map((n) => enT[names.indexOf(n)])));
+  moreStrings(Object.assign({}, ...words.map((n) => CONTENT[n])), Object.assign({}, ...words.map((n) => enT[names.indexOf(n)])));
   for (const n of names) for (const { fn } of FILTERS) { const r = fn(n, CONTENT[n]); if (r !== undefined) CONTENT[n] = r; }
   const fresh = NEEDS.slice(done.needs); done.needs = NEEDS.length;
   for (const { name, fn } of fresh) fn(CONTENT[name]);

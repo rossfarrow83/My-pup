@@ -8,12 +8,13 @@ import { pracNext } from "../learn/practice.js";
 import { jur } from "../places.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
+import { allPassed } from "../screens.js";
 import { OBJECTS } from "./hazards.js";
 import { mcNote } from "./marking.js";
 import { CLIPS, RD_MAX, RD_PASS } from "./reading.js";
 import { BLOCKS, MC_BLOCK_PASS, MC_PASS, MC_TOTAL, PER_BLOCK, bankQ, pool } from "./theory.js";
 
-export const allPassed = () => S.test.mc.passed && S.test.hz.passed && S.test.rd.passed;
+export { allPassed };
 export function vTest() {
   const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, P = S.prac, b = pupDog();
   if (mc.status === "run" && mc.qs) {
@@ -62,4 +63,4 @@ export function vTest() {
     <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>${t("test.view.reading_your_dog")}</h3><p class="small">${t("test.view.three_short_scenes_step_in", { RD_PASS, RD_MAX })}</p></div>${rd.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button><p class="small">${t("test.view.the_full_version_uses_filmed")}</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>${t("test.view.practice_first")}</h3><p class="small">${t("test.view.every_question_is_public_with")}</p></div><span class="chip ${right ? "good" : ""}">${t("test.view.of_4", { right, length: pool().length })}</span></div><button class="btn ghost" data-act="pracstart">${t("test.view.practise")}</button></div>`;
 }
-registerView("test", vTest, { tab: () => (S.prac.on ? "learn" : "road") });
+registerView("test", vTest); /* its tab: features/screens.js */

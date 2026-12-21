@@ -5,10 +5,9 @@ import { BADGE_RULES, onBoot, registerBadge, registerMeCard } from "../core/regi
 import { S } from "../core/state.js";
 import { ICON_LOCK, esc, meHead, toast } from "../core/ui.js";
 import { cloudOn } from "./account.js";
-import { certReady } from "./certificate.js";
 import { meetupsOn } from "./circles-state.js";
-import { TR_REPS } from "./games/sit.js";
 import { stopsDone } from "./road.js";
+import { TR_REPS, certReady } from "./screens.js";
 import { skillLevel } from "./skills.js";
 registerMeCard("badges", "progress");
 registerMeCard("rewards", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */

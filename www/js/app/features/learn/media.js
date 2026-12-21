@@ -2,7 +2,7 @@
 import { LOCALE, t } from "../../core/i18n.js";
 import { onAfterRender, onChange, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
-import { S, save } from "../../core/state.js";
+import { MEDIA_RATES, S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { fmtDur } from "../../core/util.js";
 import { SK_NAMES } from "../skills.js";
@@ -44,7 +44,7 @@ export function videoWire() {
    Nothing is shown until the manifest lists real files. Videos attach to lesson cards by card id; audio episodes
    appear under Listen in Learn. Media is never pre-cached: the service worker keeps a copy only after you press play. */
 export let MEDIA = { videos: [], episodes: [] };
-export const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+export const RATES = MEDIA_RATES;
 export const okSrc = (u) => typeof u === "string" && u.length < 400 && !/^\s*(javascript|data):/i.test(u);
 export function mediaClean(m) {
   const vid = (x) => x && okSrc(x.src) && { id: String(x.id || x.src).slice(0, 60), title: String(x.title || t("learn.media.short_video")).slice(0, 120), duration: +x.duration || 0, skill: SK_NAMES[x.skill] ? x.skill : "", lesson: +x.lesson || 0, card: typeof x.card === "string" ? x.card : "", src: x.src, poster: okSrc(x.poster) ? x.poster : "", captions: isVtt(x.captions) ? x.captions : "", transcript: okSrc(x.transcript) ? x.transcript : "" };

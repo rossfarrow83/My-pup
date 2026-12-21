@@ -1,11 +1,11 @@
 /* Views, tabs and the top bar: go(view), render(), and the view registry (core/registry.js). */
 import { localFrom, setLocalFrom } from "../features/local.js";
 import { breed } from "../features/match.js";
-import { allPassed } from "../features/test/view.js";
+import { allPassed } from "../features/screens.js";
 import { t, whenStrings } from "./i18n.js";
 import { laterPending } from "./lazy.js";
 import { plateSvg } from "./mark.js";
-import { VIEWS, VIEW_TABS, registerClick, runHooks } from "./registry.js";
+import { VIEWS, VIEW_TABS, registerClick, runHooks, waitingView } from "./registry.js";
 import { S, save } from "./state.js";
 import { $, esc, focusKey, focusView, restoreFocus } from "./ui.js";
 
@@ -55,7 +55,7 @@ export function render() {
   runHooks("before");
   updateTop(); tabs();
   $("#app").classList.toggle("intro", S.view === "intro");
-  $("#view").innerHTML = waitsForLater(S.view) ? laterLoadingHtml() : VIEWS[S.view]();
+  $("#view").innerHTML = waitsForLater(S.view) ? waitingView(S.view, laterLoadingHtml) : VIEWS[S.view]();
   runHooks("after");
   afterRender();
   restoreFocus(keep);

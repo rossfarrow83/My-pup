@@ -9,6 +9,7 @@
      load    () => import("./features/...") with the path written out, so the single-file build (esbuild) can bundle it.
      opts    optional: { after: true } when it is not needed to draw the Road or the first run: it loads after the
              first screen (below). { css: "name" }: its stylesheet, loaded with it and in before it draws (loadCss).
+             { screen: true }: one of the course's screens (below).
    What each one needs fetched with it, its own imports and the content and wording files it asks for, is in
    core/lazy-files.js (written by npm run sw from these lines and the modules): fetched at once with it, so a module
    costs one round trip, and its content does not wait until it has run. js/app/hints.js (from index.html) starts on
@@ -26,11 +27,19 @@
    page load that opens on a link they may handle (#name=value, or a screen no module loaded so far has) runs them
    before the first screen instead (loadLater's now()).
 
+   The course's screens (the Puppy tab and the hour-by-hour trial, the lessons, the Test, the certificate, Me...) are
+   later(...) lines too, marked { screen: true }, with a when() that is always true: they used to be imported up front,
+   but neither the Road nor the first run draws them. They come first in main.js, and load after the first screen
+   like the ones marked after, before those (in their order), unless loadLater's screensNow() says this page load needs
+   them before it (a live trial under way, or a page opening on one of their screens) or a flag-gated module wanted
+   before it imports one (core/lazy-files.js "screens"): then they run first of all, before the other modules wanted
+   then, as they did when they were imported up front. Either way they run in the order main.js lists them.
+
    earlyLoaded resolves once the modules before the first screen have run (the simulation's skills evidence waits for
    it). laterLoaded resolves once every wanted module has run, the after ones too: the simulation
    (features/simui/load.js, which loads after the first screen) and the realistic kitten trial wait for it before their
-   own modules run, so they still come after all of these, in the same order as before. With every flag off, nothing is
-   fetched and nothing waits. */
+   own modules run, so they still come after all of these, in the same order as before. With every flag off, only the
+   course's screens are fetched, after the first screen. */
 import { exposeDebug } from "./debug.js";
 import { flag } from "./flags.js";
 import { LATER_FILES } from "./lazy-files.js";
@@ -38,7 +47,7 @@ import { LATER_FILES } from "./lazy-files.js";
 const LATER = [];
 export function later(when, name, load, opts = {}) {
   const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  LATER.push({ when, name, load, after: opts.after === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
+  LATER.push({ when, name, load, after: opts.after === true, screen: opts.screen === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
 
 /* A feature's stylesheet, css/<name>.css (later(..., { css: "name" }); js/app/hints.js starts it early). The <link> goes
@@ -92,12 +101,16 @@ const loaded = {};
 
 /* Before the first screen: loads the modules wanted that are not marked after, adds them to M and to window.TR, and
    resolves with them (earlyLoaded too). prefetch(names) is given the content they will ask for, to start fetching it
-   (core/content.js prefetchContent). now(), asked once they have run, true: the after ones too, straight away. */
-export async function loadLater(M, { now, prefetch = () => {} } = {}) {
+   (core/content.js prefetchContent). now(), asked once they have run, true: the after ones too, straight away.
+   The course's screens ({ screen: true }) count as after, unless screensNow() is true or a module wanted before the
+   first screen imports one of them (core/lazy-files.js screens). */
+export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {} } = {}) {
   try {
     const wanted = LATER.filter((x) => x.when());
-    const first = wanted.filter((x) => !x.after);
-    rest = wanted.filter((x) => x.after);
+    const screensFirst = wanted.some((x) => !x.after && !x.screen && x.files.screens) || !!screensNow();
+    const early = (x) => (x.screen ? screensFirst : !x.after);
+    const first = wanted.filter(early);
+    rest = wanted.filter((x) => !early(x));
     pending = rest.length > 0;
     first.forEach(preload);
     prefetch(contentOf(first));

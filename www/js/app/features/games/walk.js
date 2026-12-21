@@ -2,7 +2,7 @@
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, noteLearning, registerAction, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
+import { RENDER, noteLearning, registerAction, registerClick, whyLink } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc, floatFx, fx } from "../../core/ui.js";
@@ -87,5 +87,4 @@ registerAction("walkdone", (d, b, e) => {
   return walkFinish();
 });
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("walk", { done: () => S.best.walk >= 0, attrs: 'data-act="gamewalk"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

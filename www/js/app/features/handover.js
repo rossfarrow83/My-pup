@@ -103,6 +103,6 @@ registerAction("take", (d, b, e) => {
 registerAction("takeno", (d, b, e) => {
   incoming = null; try { history.replaceState(null, "", "#road"); } catch (err) { /* ignore */ } return go("road");
 });
-registerView("take", vTake, { tab: "trial" });
+registerView("take", vTake); /* its tab: features/screens.js */
 /* Other modules cannot assign to an imported binding, so they call these. */
 export function setIncoming(v) { incoming = v; }

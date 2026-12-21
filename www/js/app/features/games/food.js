@@ -1,7 +1,7 @@
 /* Safe to eat? Sort foods by tapping or swiping. */
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { RENDER, noteLearning, onAfterRender, registerAction, registerClick, registerRoadItem, whyLink } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction, registerClick, whyLink } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { esc, fx } from "../../core/ui.js";
@@ -45,5 +45,4 @@ registerAction("snackagain", (d, b, e) => {
 });
 onAfterRender(() => { if (S.view === "learn" && S.learn.open === "snack") snackDrag(); }, 51);
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("snack", { done: () => !!S.snack.done, attrs: 'data-lesson="snack"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

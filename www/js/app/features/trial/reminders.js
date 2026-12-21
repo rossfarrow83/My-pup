@@ -1,7 +1,7 @@
 /* Live trial reminders: native notifications, browser notifications and a calendar file. */
 import { BRAND } from "../../core/brand.js";
 import { plainText, t } from "../../core/i18n.js";
-import { registerAction } from "../../core/registry.js";
+import { registerAction, registerScreenPart } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
@@ -164,6 +164,8 @@ export function reminderCardHtml(R, { calendar = true } = {}) {
   }
   return `<div class="card" id="rem-card"><h3>${t("trial.live-view.reminders")}</h3>${body}</div>`;
 }
+/* the breed matcher and the kitten course's switch call it (core/registry.js screenPart) */
+registerScreenPart("liveCancel", liveCancel);
 registerAction("remindon", (d, b, e) => {
   remindOn(); return;
 });

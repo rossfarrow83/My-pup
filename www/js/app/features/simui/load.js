@@ -21,7 +21,7 @@ import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
 import { earlyLoaded, laterLoaded, loadCss, preloadModule } from "../../core/lazy.js";
 import { t } from "../../core/i18n.js";
-import { VIEWS, VIEW_TABS, hookMark, onAfterRender, onBoot, registerView, runHooksSince } from "../../core/registry.js";
+import { hookMark, onAfterRender, onBoot, runHooksSince, wrapView } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { $, focusView } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
@@ -106,11 +106,9 @@ export function simLoadingHtml() {
 
 if (SIM_WANTED) onBoot(() => {
   /* Those screens show the loading state until it is there (the simulation's own trial view replaces this one at its
-     boot; this one then stands for the old trial: simui/view.js oldTrial). */
-  for (const name of Object.keys(SIM_VIEWS)) {
-    const show = VIEWS[name]; if (!show) continue;
-    registerView(name, (...a) => (simPending() && SIM_VIEWS[name]() ? simLoadingHtml() : show(...a)), { tab: VIEW_TABS[name] });
-  }
+     boot; this one then stands for the old trial: simui/view.js oldTrial). They are among the course's screens, which
+     usually load after the Road (main.js): each is wrapped as soon as it is registered (core/registry.js wrapView). */
+  for (const name of Object.keys(SIM_VIEWS)) wrapView(name, (show) => (...a) => (simPending() && SIM_VIEWS[name]() ? simLoadingHtml() : show(...a)));
   /* Everyone else: once the first screen is drawn and the browser is idle. */
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 50));
   idle(() => loadSim(), { timeout: 1500 });

@@ -3,7 +3,7 @@ import { money } from "../core/format.js";
 import { flag } from "../core/flags.js";
 import { formatDate, plainText, t } from "../core/i18n.js";
 import { learnerLetter } from "../core/mark.js";
-import { onInput, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
+import { onInput, registerAction, registerClick, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { $, esc } from "../core/ui.js";
@@ -12,12 +12,12 @@ import { shared, who } from "./household.js";
 import { lessonsDone } from "./learn/lessons.js";
 import { QUESTIONS, breed } from "./match.js";
 import { GEN_STEPS, jur } from "./places.js";
+import { allPassed, certReady, isLive } from "./screens.js";
 import { certStamp } from "./test/marking.js";
 import { RD_MAX } from "./test/reading.js";
-import { allPassed } from "./test/view.js";
-import { isLive, trialTotals } from "./trial/quick.js";
+import { trialTotals } from "./trial/quick.js";
 
-export const certReady = () => allPassed() && S.trial.status === "done";
+export { certReady };
 /* What kind of trial was run, after "Needs met ...": the hour-by-hour live trial's days and moments, or the realistic
    simulation's key days (by age) or live days, which features/simui/store.js keeps in S.trial.simTrial. */
 export function trialLine(tt) {
@@ -81,5 +81,4 @@ registerAction("copy", (d, b, e) => {
 registerView("pass", vPass);
 onInput("#owner-name", (el) => { S.name = el.value; const n = $("#cert-name"); if (n) n.textContent = S.name || t("certificate.your_name"); save(); });
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("cert", { done: () => certReady(), attrs: 'data-go="pass"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

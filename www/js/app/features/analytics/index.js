@@ -18,8 +18,7 @@ import { RENDER, onAfterRender, registerAction, registerMeCard } from "../../cor
 import { S } from "../../core/state.js";
 import { $, meHead } from "../../core/ui.js";
 import { track } from "../../core/util.js";
-import { certReady } from "../certificate.js";
-import { allPassed } from "../test/view.js";
+import { allPassed, certReady } from "../screens.js";
 import { cleanContext, cleanEvent } from "./catalogue.js";
 registerMeCard("an-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 

@@ -3,7 +3,7 @@ import { onContent } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
-import { LIVE_DEF, S, addXp, save } from "../../core/state.js";
+import { LIVE_DEF, QUIET_FROM, QUIET_TO, S, addXp, save } from "../../core/state.js";
 import { $, fx } from "../../core/ui.js";
 import { HOUR, MIN, hm, left, longDate, seeded, track, ymd } from "../../core/util.js";
 import { walkCues } from "../games/walk.js";
@@ -14,7 +14,7 @@ import { accident, clockText, cost, credit, finishTrial, isLive, isNight, logLin
 import { liveCancel, liveListen, liveSchedule, lnPlugin, webNote, webShow } from "./reminders.js";
 
 export const NID = 41000;
-export const QUIET_FROM = [21, 22, 23, 0], QUIET_TO = [6, 7, 8];
+export { QUIET_FROM, QUIET_TO };
 export const COVER = [];
 /* The routine: kind, part of the day, time (from the end of quiet hours Q.to or their start Q.from) and window in minutes.
    The wording of each moment is in content/en/live-schedule.json. */

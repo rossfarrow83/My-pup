@@ -16,8 +16,8 @@ import { onAfterRender, onBoot, onChange, registerAction, registerMeCard, regist
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, meHead, toast } from "../../core/ui.js";
-import { certReady } from "../certificate.js";
 import { catMode } from "../cats/species.js";
+import { certReady } from "../screens.js";
 import { COUNCIL_VERSION, cRpc, signedIn } from "./index.js";
 registerMeCard("me-handoffs", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 

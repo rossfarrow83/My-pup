@@ -278,6 +278,9 @@ const NATIVE = () => { window.__sched = []; window.__cancel = [];
       check(/Carry on with the trial/.test(st.next) && !st.paused && !st.onHold, 'with a key day under way it says "Carry on" while the simulation loads, not "on hold"', st);
       check(st.skills === true && st.badge === true, 'the simulation\'s skills evidence and badges are in place before it loads', st);
       await p.click('button[data-go="trial"][data-next]');
+      /* The course's screens load after the Road (docs/ARCHITECTURE.md, "Screens after the Road"): a tap that comes
+         before them is held and replayed, so wait for the loading state rather than reading it at once. */
+      await p.waitForFunction(() => !!document.getElementById('sim-loading'), null, { timeout: 3000 }).catch(() => {});
       const ld = await loadingState(p);
       check(await view(p) === 'trial' && ld.on && ld.busy === 'true' && /Getting your puppy ready/.test(ld.status) && ld.focus && ld.tabs === 4 && /Puppy/.test(ld.current), '"Carry on" before it has loaded: the Puppy tab shows a loading state (aria-busy, a status line, focus on it, tabs in place)', ld);
       p.release(); await loaded(p);

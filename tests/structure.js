@@ -23,10 +23,12 @@ const server = http.createServer((req, res) => {
 });
 const PORT = 5191, URL = `http://localhost:${PORT}/`;
 /* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js);
-   those ending { after: true } after the first screen. */
-const LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1] }));
-const LATER = LATER_LINES.map((l) => l.file);
+   those ending { after: true } after the first screen. The course's screens are later(...) lines too, ending
+   { screen: true }: always wanted, after the first screen unless the page load needs them before it. */
+const ALL_LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
+  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1] }));
+const LATER_LINES = ALL_LATER_LINES.filter((l) => !l.screen), SCREEN_LINES = ALL_LATER_LINES.filter((l) => l.screen);
+const LATER = LATER_LINES.map((l) => l.file), SCREENS = SCREEN_LINES.map((l) => l.file);
 /* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
 const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
 /* The simulation's stylesheet: loaded with the simulation, after the first screen (features/simui/load.js loadSim,
@@ -38,7 +40,9 @@ const SIM_CSS = 'css/sim.css';
 const importsIn = (m, dynamic) => { const f = path.join(ROOT, m); if (!fs.existsSync(f)) return []; const re = dynamic ? /(?:^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?|\bimport\()\s*["'](\.{1,2}\/[^"']+)["']/gm : /^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm; return [...fs.readFileSync(f, 'utf8').matchAll(re)].map((x) => path.relative(ROOT, path.resolve(path.dirname(f), x[1])).split(path.sep).join('/')); };
 const reach = (from, dynamic) => { const seen = new Set(from), todo = [...from]; while (todo.length) for (const d of importsIn(todo.pop(), dynamic)) if (!seen.has(d)) { seen.add(d); todo.push(d); } return seen; };
 const UP_FRONT = reach(['js/app/main.js'], false);
-const LATER_DEPS = [...reach(LATER, true)].filter((m) => fs.existsSync(path.join(ROOT, m)) && !LATER.includes(m) && !UP_FRONT.has(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
+/* The course's screens and what only they bring (core/untrusted.js with the hand-over, core/version.js with Me). */
+const SCREEN_SET = new Set([...reach(SCREENS, false)].filter((m) => !UP_FRONT.has(m)));
+const LATER_DEPS = [...reach(LATER, true)].filter((m) => fs.existsSync(path.join(ROOT, m)) && !LATER.includes(m) && !UP_FRONT.has(m) && !SCREEN_SET.has(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 
 (async () => {
@@ -104,8 +108,9 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
     check(simAll.length > 30 && simAll.every((m) => simFiles.includes(m)) && simFiles.every((m) => simAll.includes(m)), `simui/load.js SIM_FILES lists every module of the simulation (${simAll.length})`, { missing: simAll.filter((m) => !simFiles.includes(m)), extra: simFiles.filter((m) => !simAll.includes(m)) });
     /* ... and what it imports from outside them that is not loaded up front (live/sync.js, flag-gated: SIM_ALSO). */
     const simAlso = (await p.evaluate(() => TR.SIM_ALSO)).map((f) => 'js/app/' + f.slice(2));
-    const simOut = [...reach(simFiles, false)].filter((m) => !UP_FRONT.has(m) && !simFiles.includes(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
-    check(simAlso.length > 0 && simOut.every((m) => simAlso.includes(m)) && simAlso.every((m) => simOut.includes(m) && loaded.has(m)), `simui/load.js SIM_ALSO lists what the simulation imports that is not loaded up front (${simAlso.join(', ')}), and it loads with it`, { simOut, simAlso });
+    /* (the course's screens it imports have run before it: core/lazy.js laterLoaded) */
+    const simOut = [...reach(simFiles, false)].filter((m) => !UP_FRONT.has(m) && !SCREEN_SET.has(m) && !simFiles.includes(m) && !/^js\/app\/features\/(sim|simui)\//.test(m));
+    check(simAlso.length > 0 && simOut.every((m) => simAlso.includes(m)) && simAlso.every((m) => simOut.includes(m) && loaded.has(m)), `simui/load.js SIM_ALSO lists what the simulation imports that is not loaded up front nor with the course's screens (${simAlso.join(', ')}), and it loads with it`, { simOut, simAlso });
     const modules = walk(APP, /\.js$/).map(rel), missing = modules.filter((m) => !GATED(m) && !loaded.has(m));
     check(missing.length === 0, `sim2 on: every module in www/js/app but the flag-gated ones is loaded (${modules.length - modules.filter(GATED).length} modules)`, missing);
     /* Its stylesheet comes with it, once, in its place in the cascade (right after its <meta name="lazy-css">). */
@@ -156,7 +161,16 @@ const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
   {
     const importsOf = (f) => [...fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm)].map((m) => path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1])));
     const tree = (start) => { const seen = new Set(), todo = [start]; while (todo.length) { const f = todo.pop(); if (seen.has(f)) continue; seen.add(f); todo.push(...importsOf(f)); } return seen; };
-    check(LATER_LINES.length > 60 && LATER_LINES.length === (fs.readFileSync(path.join(APP, 'main.js'), 'utf8').match(/^later\(/gm) || []).length, `every later(...) line in main.js is read (${LATER_LINES.length}, ${LATER_LINES.filter((l) => l.after).length} of them after the first screen)`);
+    check(LATER_LINES.length > 60 && ALL_LATER_LINES.length === (fs.readFileSync(path.join(APP, 'main.js'), 'utf8').match(/^later\(/gm) || []).length, `every later(...) line in main.js is read (${ALL_LATER_LINES.length}: ${LATER_LINES.length} flag-gated, ${LATER_LINES.filter((l) => l.after).length} of them after the first screen, and ${SCREEN_LINES.length} of the course's screens)`);
+    /* The course's screens (main.js later(..., { screen: true })): none is imported by a module that always loads, or
+       it would load before the first screen anyway; they come before every other later(...) line (core/lazy.js runs
+       them first when they load before the first screen); each is always wanted; and what only they import is not
+       left out of the offline list. */
+    const main = fs.readFileSync(path.join(APP, 'main.js'), 'utf8');
+    const upFrontScreens = SCREENS.filter((m) => UP_FRONT.has(m));
+    check(SCREENS.length >= 20 && !upFrontScreens.length, `no module loaded up front imports one of the course's ${SCREENS.length} screens`, upFrontScreens);
+    check(ALL_LATER_LINES.findIndex((l) => !l.screen) > ALL_LATER_LINES.findLastIndex((l) => l.screen) && [...main.matchAll(/^later\((\w+), "\w+", \(\) => import\("[^"]+"\), \{ screen: true \}\);$/gm)].length === SCREENS.length && /^const course = \(\) => true;$/m.test(main) && [...main.matchAll(/^later\((\w+),.*\{ screen: true \}/gm)].every((m) => m[1] === 'course'),
+      'the course\'s screens are the first later(...) lines in main.js, each always wanted (course)');
     /* A module needed for the first screen must not import one that loads after it: that would run it early anyway. */
     const afterFiles = LATER_LINES.filter((l) => l.after).map((l) => l.file);
     const early = LATER_LINES.filter((l) => !l.after).flatMap((l) => [...tree(l.file)].filter((f) => afterFiles.includes(f)).map((f) => l.file + ' -> ' + f));

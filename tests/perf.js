@@ -10,7 +10,8 @@
                 the Road (features/simui/load.js); also the longest main-thread task after the Road, for the report
    and fails if the median of RUNS loads is over BUDGET. It also checks that no flag-gated module (payments, partner
    portal, review tools, kitten course, live households (live/sync.js comes with the simulation, after the Road),
-   insurer, emails, store readiness, backers, pilot, usage statistics, prep circles) is fetched with its flag off, and no simulation module before the Road is interactive.
+   insurer, emails, store readiness, backers, pilot, usage statistics, prep circles) is fetched with its flag off, and no simulation module or course screen (main.js's
+   { screen: true } lines) before the Road is interactive.
    Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
    marks { after: true } is fetched before the Road is interactive.
@@ -45,6 +46,10 @@ const RUNS = +process.env.PERF_RUNS || 3;
      + live/sync.js, marking fcp 1.5 s, Road interactive  4.4 s,  599 KB (238 KB gzipped) in  78 files (from 637 KB in 79:
        online, kitten switch   live/sync.js with liveHouseholds or the simulation, test/marking-online.js with
        with their flags        serverMarking, cats/course.js with cats); 359 KB on the wire in all (from 372 KB)
+     + the course's screens  fcp 1.5 s, Road interactive  3.9 s,  422 KB (167 KB gzipped) in  53 files (from 599 KB in 78:
+       after the Road          the hour-by-hour trial, lessons, Test, certificate, games, handover, Me and share, main.js's
+                               { screen: true } lines); 275 KB on the wire in all (from 360 KB); everything in by 6.5 s
+   (three loads: Road interactive 4419, 4397, 4384 ms before; 3867, 3935, 3895 ms after)
    What is left, and why the 2.5 s goal is still out of reach on this profile: the Road needs about 365 KB on the wire
    (HTML; 10 stylesheets, 6 classic scripts and a font, about 85 KB; 70 modules, 190 KB; 26 content and wording files,
    85 KB), which at Slow 4G's 1.44 Mbps is 2.1 s of transfer on its own, and it comes in three waves one after the
@@ -54,7 +59,9 @@ const RUNS = +process.env.PERF_RUNS || 3;
    the first paint to 2.9 s (they share the line with the stylesheets), so it is not done. Getting near 2.5 s needs
    both fewer bytes before the Road (about half: the course features it does not show, such as the lessons, tests,
    games and the hour-by-hour trial, with their content and wording, loaded after it as the simulation now is) and
-   fewer waves (a build that bundles the modules, or a content list known to index.html).
+   fewer waves (a build that bundles the modules, or a content list known to index.html). The first half is now done
+   for the course's screens (December 2026, above); what remains before the Road is mostly the Road itself, its
+   lessons data and daily plan, the first-run onboarding and the boot modules, so fewer waves is the next step.
    Every flag on (a pilot with several features on), the same median of three:
      before                  fcp 2.5 s, Road interactive 12.5 s, 1842 KB of JavaScript in 172 files; everything in by 14.6 s:
                              every flag-gated module wanted ran before the Road, one after another
@@ -79,6 +86,14 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
 /* Modules that must not load with their flag off (www/config.js ships them all off). */
 /* The simulation (sim2, on as shipped) loads after the Road (features/simui/load.js), all but these three. */
 const SIM = /^js\/app\/features\/(sim|simui)\/(?!(load|skills|migrate|evidence-ids)\.js$)/;
+/* The course's screens (main.js later(..., { screen: true }): the Puppy tab and the hour-by-hour trial, the lessons, the
+   Test, the certificate, Me...) and what only they import: after the Road, as shipped. */
+const APP = path.join(__dirname, '..', 'www', 'js', 'app');
+const staticImports = (rel) => { const f = path.join(APP, rel); return fs.existsSync(f) ? [...fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm)].map((m) => path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1]))) : []; };
+const reachFrom = (from) => { const seen = new Set(from), todo = [...from]; while (todo.length) for (const d of staticImports(todo.pop())) if (!seen.has(d)) { seen.add(d); todo.push(d); } return seen; };
+const UP_FRONT = reachFrom(['main.js']);
+const SCREEN_FILES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\), \{ screen: true \}\);$/gm)].map((m) => m[1]);
+const SCREENS = [...reachFrom(SCREEN_FILES)].filter((m) => !UP_FRONT.has(m)).map((m) => 'js/app/' + m);
 const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel|sync)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers|circles)\.js$|^js\/app\/features\/cats\/(?!species)/;
 
 (async () => {
@@ -116,11 +131,60 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   const css = first.cssFiles.filter((f) => LAZY_CSS.includes(f));
   check(LAZY_CSS.length >= 14 && !css.length, `none of the ${LAZY_CSS.length} flag-gated stylesheets is fetched with its flag off (${first.cssFiles.length} stylesheets before the Road)`, css);
   check(runs.every((r) => !r.cssFiles.includes('css/sim.css')), 'the simulation\'s stylesheet is not fetched before the Road (it comes with the simulation)', runs.map((r) => r.cssFiles.filter((f) => /sim/.test(f))));
+  const early = runs.flatMap((r) => r.files.filter((f) => SCREENS.includes(f)));
+  check(SCREENS.length >= 25 && !early.length, `the course's screens (${SCREENS.length} modules: the Puppy tab and the trial, lessons, Test, certificate, Me...) are not fetched before the Road is interactive`, [...new Set(early)]);
   const sim = first.files.filter((f) => SIM.test(f));
   check(!sim.length, 'the Road does not wait for the simulation: none of its modules is fetched before the Road is interactive (but its skills evidence)', sim);
   const m = medians(runs);
   console.log('median', JSON.stringify(m), 'budget', JSON.stringify(BUDGET));
   if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(BUDGET)) check(m[k] <= BUDGET[k], `${k} ${m[k]} within the budget of ${BUDGET[k]}`);
+  /* Taps before the course's screens are in, on the same phone and network: the Learn tab shows the loading state at
+     once (within 100 ms, not an empty screen), then Learn with focus on its heading; a lesson's button, which only the
+     screens handle, is kept (marked busy) and opens the lesson once they are in. */
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
+    await ctx.addInitScript((s) => { localStorage.setItem('trialrun.v1', s); }, save);
+    const p = await ctx.newPage(), pageErrs = [];
+    p.on('pageerror', (e) => pageErrs.push(e.message));
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1.6 * 1024 * 1024 / 8 * 0.9, uploadThroughput: 750 * 1024 / 8 * 0.9 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await p.goto(URL, { waitUntil: 'commit' });
+    await p.waitForFunction(() => window.TR && window.TR.interactive === true, null, { timeout: 30000, polling: 20 });
+    const tab = await p.evaluate(() => {
+      const t0 = performance.now(), pending = !window.TR.learnView;
+      document.querySelector('.tab[data-go="learn"]').click();
+      const w = document.getElementById('later-loading');
+      return { pending, ms: performance.now() - t0, loading: !!w && w.getAttribute('aria-busy') === 'true', heading: !!w && !!w.querySelector('h1'), status: !!document.querySelector('#later-loading [role="status"]') };
+    });
+    check(tab.pending && tab.loading && tab.heading && tab.status && tab.ms < 100, `a tab tapped before the screens are in shows the loading state at once (${Math.round(tab.ms)} ms)`, tab);
+    await p.waitForFunction(() => !document.getElementById('later-loading') && !!document.querySelector('#view [data-lesson="1"]'), null, { timeout: 30000, polling: 50 });
+    check(await p.evaluate(() => window.TR.S.view === 'learn' && document.activeElement && document.activeElement.matches('#view h1, #view h2, #view [tabindex="-1"]')), 'then Learn is drawn in its place, with focus on its heading');
+    await ctx.close();
+    const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
+    await ctx2.addInitScript((s) => { localStorage.setItem('trialrun.v1', s); }, save);
+    const p2 = await ctx2.newPage();
+    p2.on('pageerror', (e) => pageErrs.push(e.message));
+    const cdp2 = await ctx2.newCDPSession(p2);
+    await cdp2.send('Network.enable');
+    await cdp2.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await cdp2.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1.6 * 1024 * 1024 / 8 * 0.9, uploadThroughput: 750 * 1024 / 8 * 0.9 });
+    await p2.goto(URL, { waitUntil: 'commit' });
+    await p2.waitForFunction(() => window.TR && window.TR.interactive === true, null, { timeout: 30000, polling: 20 });
+    const kept = await p2.evaluate(() => {
+      const pending = !window.TR.learnView, road = document.querySelector('#road');
+      road.insertAdjacentHTML('afterend', '<button class="btn" id="perf-lesson" data-lesson="2">2</button>');
+      const btn = document.getElementById('perf-lesson'); btn.click();
+      return { pending, busy: btn.getAttribute('aria-busy') === 'true', view: window.TR.S.view };
+    });
+    check(kept.pending && kept.busy && kept.view === 'road', 'a lesson\'s button tapped on the Road before the screens are in is kept, marked busy', kept);
+    await p2.waitForFunction(() => window.TR.S.view === 'learn' && window.TR.S.learn.open === 2, null, { timeout: 30000, polling: 50 });
+    check(await p2.evaluate(() => !document.querySelector('[aria-busy="true"]#perf-lesson') && !!document.querySelector('#view .deck, #view [data-card], #view h1')), 'and opens that lesson once they are in');
+    check(!pageErrs.length, 'no page errors with taps before the screens are in', pageErrs);
+    await ctx2.close();
+  }
   server.close();
 
   /* Everything on: every flag of core/flags.js (read from its defaults, as tests/all-flags.js does), with accounts and

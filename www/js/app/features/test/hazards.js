@@ -1,7 +1,7 @@
 /* Test part 2: spot the hazards in a room, against the clock. */
 import { onContent, plain } from "../../core/content.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, noteLearning, onAfterRender, registerAction, registerClick, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { t } from "../../core/i18n.js";
@@ -34,5 +34,4 @@ registerAction("hzend", (d, b, e) => {
 });
 onAfterRender(syncHz, 31);
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("hz", { done: () => !!S.test.hz.passed, attrs: 'data-go="test"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

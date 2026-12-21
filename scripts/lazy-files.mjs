@@ -9,6 +9,12 @@
               can be fetched with it instead of once it has run
      css      the line ends { css: "name" }: the feature's stylesheet, css/<name>.css, loaded with it (core/lazy.js
               loadCss), so js/app/hints.js can start it with the module
+     screen   the line ends { screen: true }: one of the course's screens (core/lazy.js), after the first screen unless
+              the page load needs them before it; their deps stop at each other, as lines with the same when() do
+     screens  a line that is not one of them imports one (followed through the files), or registers a view or an action
+              of the same name as one of them (it would replace it, or be replaced by it, in a different order): with
+              that module wanted before the first screen, the screens load before it, first (core/lazy.js loadLater).
+              Its deps stop at the screens, which are fetched with their own lines
    Only an optimisation: core/content.js still loads exactly what the modules ask for when they run. */
 import fs from "fs";
 import path from "path";
@@ -65,6 +71,15 @@ function asks(file, when) {
   return out;
 }
 
+/* The views and actions a module registers by name ("view:name", "act:name"): registerView("name", ...) and
+   registerAction("name" or ["name", ...], ...). */
+function registers(file) {
+  const src = source(file), out = [];
+  for (const m of src.matchAll(/\bregisterView\(\s*"([\w-]+)"/g)) out.push("view:" + m[1]);
+  for (const m of src.matchAll(/\bregisterAction\(\s*(\[[^\]]*\]|"[\w-]+")/g)) for (const n of m[1].matchAll(/"([\w-]+)"/g)) out.push("act:" + n[1]);
+  return out;
+}
+
 /* The flag of a when() that is that flag alone, on("x"), or that flag on a puppy or rescue dog page load
    (flag("x") === true && !catsSpecies.catMode: dog), written out or as a name main.js defines (games2On). */
 function whenFlag(when, main) {
@@ -80,20 +95,24 @@ function whenFlag(when, main) {
 export function lazyFiles() {
   const main = fs.readFileSync(path.join(WWW, "js/app/main.js"), "utf8");
   const lines = [...main.matchAll(/^later\((.*?), "\w+", \(\) => import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-    .map((m) => ({ when: m[1], file: "js/app/" + m[2], after: /\bafter: true\b/.test(m[3] || ""), css: (/\bcss: "([\w-]+)"/.exec(m[3] || "") || [])[1] }));
+    .map((m) => ({ when: m[1], file: "js/app/" + m[2], after: /\bafter: true\b/.test(m[3] || ""), screen: /\bscreen: true\b/.test(m[3] || ""), css: (/\bcss: "([\w-]+)"/.exec(m[3] || "") || [])[1] }));
   const upFront = tree("js/app/main.js", () => false), whenOf = new Map(lines.map((l) => [l.file, l.when]));
+  const screenFiles = new Set(lines.filter((l) => l.screen).map((l) => l.file));
+  const screenNames = new Set([...screenFiles].flatMap(registers));
   const out = {};
   for (const l of lines) {
     /* Left out: what is loaded up front, and the files of later(...) lines with the same when(), wanted whenever this
        one is and fetched with their own line. A later(...) line's file it imports with another when() is a dep, with
        what that imports: it runs with this one whether or not its own line is wanted (live/sync.js, which
        cats/share.js imports, with liveHouseholds off). */
-    const skip = (f) => f !== l.file && (upFront.has(f) || whenOf.get(f) === l.when);
-    const own = [...tree(l.file, skip)].filter((f) => !skip(f));
+    const skip = (f) => f !== l.file && (upFront.has(f) || whenOf.get(f) === l.when || (!l.screen && screenFiles.has(f)));
+    const reached = tree(l.file, skip), own = [...reached].filter((f) => !skip(f));
     const content = new Set();
     for (const f of own) for (const name of asks(f, l.when)) content.add(name);
     const x = whenFlag(l.when, main);
     if (l.after) x.after = true;
+    if (l.screen) x.screen = true;
+    else if ([...reached].some((f) => screenFiles.has(f)) || own.flatMap(registers).some((n) => screenNames.has(n))) x.screens = true;
     if (l.css) x.css = l.css;
     x.deps = own.filter((f) => f !== l.file).sort().map((f) => "./" + f.slice("js/app/".length));
     x.content = [...content].sort();

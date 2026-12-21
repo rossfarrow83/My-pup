@@ -10,10 +10,11 @@ const ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 
 /* Budgets for the median load (tests/perf.js has the history behind them): with the shipped flags (BUDGET), and with
-   every flag on (ALL_BUDGET, tests/perf.js and tests/all-flags.js). JavaScript with the shipped flags: 700 KB, about a
-   sixth over the 599 KB (613,268 bytes) measured in December 2026 once live/sync.js, the online marking and the kitten
-   course's switch loaded only with their flags (it was 750 KB over 637 KB). */
-const BUDGET = { fcp: 2500, ready: 6300, loaded: 9000, jsBytes: 700 * 1024, jsFiles: 90 };
+   every flag on (ALL_BUDGET, tests/perf.js and tests/all-flags.js). JavaScript with the shipped flags: 500 KB in 64
+   files, about a fifth over the 422 KB (431,832 bytes) in 53 files measured in December 2026 once the course's screens
+   loaded after the Road (it was 700 KB in 90 over 599 KB in 78). The Road: 5,300 ms, over a third above the 3.9 s
+   measured (it was 6,300 ms over 4.4 s), as runners are slower than the dev container. */
+const BUDGET = { fcp: 2500, ready: 5300, loaded: 9000, jsBytes: 500 * 1024, jsFiles: 64 };
 /* Road with every flag on: 7,500 ms. Measured (median of 3) 5.9 s in the dev container and 6.7 s on GitHub's runners
    (December 2026); the load is bound by about 650 KB over Slow 4G, so runner speed moves it. The shipped flags keep
    the 6,300 ms target; this one guards against modules sliding back before the first screen. */

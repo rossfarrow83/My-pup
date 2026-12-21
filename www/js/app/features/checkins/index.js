@@ -18,7 +18,7 @@ import { RENDER, onAfterRender, onBoot, onChange, registerAction, registerMeCard
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, meHead, toast } from "../../core/ui.js";
-import { certReady } from "../certificate.js";
+import { certReady } from "../screens.js";
 import { CI_BEHAVIOURS, CONSENT_VERSION, CI_REASONS, CI_SNOOZE_MS, CI_WAVES, ciAddMonths, ciAnchorOk, ciClean, ciEnrolArgs, ciLoad, ciMine, ciNextDue,
   ciCompanionArrival, ciOpenWave, ciPersist, ciRpc, ciServerReady, ciSpecies, ciSync, ciToday, ciValidYmd, ciYmdMs } from "./model.js";
 registerMeCard("ci-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */

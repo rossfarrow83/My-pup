@@ -2,7 +2,7 @@
 import { onContent, plain } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { pace } from "../../core/pace.js";
-import { RENDER, noteLearning, onAfterRender, registerAction, registerRoadItem } from "../../core/registry.js";
+import { RENDER, noteLearning, onAfterRender, registerAction } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
@@ -60,5 +60,4 @@ registerAction("rdnext", (d, b, e) => {
 }, { top: true });
 onAfterRender(syncRd, 32);
 
-/* Its tick-box on the road (title: content/en/road.json roadItems). */
-registerRoadItem("rd", { done: () => !!S.test.rd.passed, attrs: 'data-go="test"' });
+/* Its tick-box on the road is registered in features/screens.js (the Road is built before this module loads). */

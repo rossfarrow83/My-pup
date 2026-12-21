@@ -17,15 +17,29 @@
    Order numbers keep the old single-file order; lower runs first. New code can leave them at the default.
    A module loaded after the first render (the simulation, features/simui/load.js) registers in the same way. It has
    missed boot, so its loader takes hookMark() before importing it and then runs runHooksSince("boot", mark): the boot
-   hooks it added, in order. runHooksSince("after", mark) runs its after-render hooks once on the screen as it is. */
+   hooks it added, in order. runHooksSince("after", mark) runs its after-render hooks once on the screen as it is.
+   The course's screens load after the Road too (main.js, core/lazy.js): see "The course's screens" below. */
 export const RENDER = "__render__";
 
 export const VIEWS = {};
 export const VIEW_TABS = {};
+const WRAPS = {};
+/* registerViewTab(name, tab): the tab a view belongs to (a tab id, or a function returning one), for a view whose module
+   loads after the Road, so the tabs and the loading state are right before it has loaded (features/screens.js). */
+export function registerViewTab(name, tab) { VIEW_TABS[name] = tab; }
 export function registerView(name, fn, opts = {}) {
+  const wrap = WRAPS[name]; if (wrap) { delete WRAPS[name]; fn = wrap(fn); }
   VIEWS[name] = fn;
   if (opts.tab) VIEW_TABS[name] = opts.tab;
 }
+/* wrapView(name, wrap): the view becomes wrap(view), at once if it is registered, else as soon as it is (once). For a
+   module that wraps another's view at boot, when that view may belong to a screen that loads after the Road. */
+export function wrapView(name, wrap) {
+  if (VIEWS[name]) VIEWS[name] = wrap(VIEWS[name]); else WRAPS[name] = wrap;
+}
+/* What a view that is not registered yet shows while it loads: the wrap's own state, if it has one (the simulation's
+   loading state on the Puppy tab), else waiting(). */
+export const waitingView = (name, waiting) => (WRAPS[name] ? WRAPS[name](waiting)() : waiting());
 
 /* Stable sort, so entries with the same order keep the order they were registered in. */
 let seq = 0;
@@ -148,3 +162,16 @@ export function registerMeCard(id, section = "progress") { ME_CARDS[id] = ME_SEC
 const ME_GROUPS = { show: null };
 export function registerMeGroups(hooks) { Object.assign(ME_GROUPS, hooks); }
 export function showMeCard(id, opts) { return !!(ME_GROUPS.show && ME_GROUPS.show(id, opts || {})); }
+
+/* ---------- The course's screens ----------
+   The Puppy tab and the hour-by-hour trial, the lessons, the Test, the certificate, the games, Me and the rest load
+   after the Road (main.js, the later(...) lines marked { screen: true }; core/lazy.js). What the always-loaded modules
+   need from them is in features/screens.js, or, when it is drawn or done by a screen's own code, goes through here:
+   registerScreenPart(name, fn) in the screen's module; screenPart(name, ...args) runs it and returns what it returns,
+   or "" while that module has not loaded. Each one can only matter once the screens are in (a live trial under way
+   loads them before the first screen: main.js):
+     liveHome    the live trial's card on the Road and at its eighth stop (features/trial/live-view.js liveHomeHtml)
+     liveCancel  cancels the reminders of a running live trial that is being replaced (features/trial/reminders.js) */
+const PARTS = {};
+export function registerScreenPart(name, fn) { PARTS[name] = fn; }
+export function screenPart(name, ...args) { return PARTS[name] ? PARTS[name](...args) : ""; }

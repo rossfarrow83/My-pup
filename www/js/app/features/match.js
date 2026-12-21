@@ -2,13 +2,12 @@
 import { onContent, plain } from "../core/content.js";
 import { money, pounds } from "../core/format.js";
 import { t, whenStrings } from "../core/i18n.js";
-import { RENDER, registerAction, registerClick, registerRoadItem, registerView } from "../core/registry.js";
+import { RENDER, registerAction, registerClick, registerRoadItem, registerView, screenPart } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, newTrial, save } from "../core/state.js";
 import { esc } from "../core/ui.js";
 import { puppy } from "./puppy/drawing.js";
-import { isLive } from "./trial/quick.js";
-import { liveCancel } from "./trial/reminders.js";
+import { isLive } from "./screens.js";
 
 /* ---------- Data (prototype content: draft, not yet vet-reviewed; costs illustrative) ---------- */
 export const BREEDS = [];
@@ -67,7 +66,7 @@ registerClick((d) => d.ans != null, (d, b, e) => {
   const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render();
 }, 110);
 registerClick((d) => d.pick, (d, b, e) => {
-  const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) { if (isLive(S.trial) && S.trial.status === "running") liveCancel(); S.trial = newTrial(); } save(); return go("trial");
+  const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) { if (isLive(S.trial) && S.trial.status === "running") screenPart("liveCancel"); S.trial = newTrial(); } save(); return go("trial");
 }, 120);
 registerAction("mback", (d, b, e) => {
   S.match.step = Math.max(0, S.match.step - 1); return RENDER;

@@ -8,8 +8,7 @@ import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, register
 import { S } from "../../core/state.js";
 import { meHead } from "../../core/ui.js";
 import { BREEDS } from "../match.js";
-import { dogBody, setAltDrawing } from "../puppy/drawing.js";
-import { ICONS } from "../puppy/room.js";
+import { ICONS, dogBody, setAltDrawing } from "../puppy/drawing.js";
 import { catArt, catMode, hasSpare, speciesNow, switchSpecies } from "./species.js";
 
 /* ---------- Content and wording ---------- */
