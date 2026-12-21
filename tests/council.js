@@ -247,7 +247,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   const axe = async (p, label) => {
     for (const scheme of ['light', 'dark']) {
       await p.emulateMedia({ colorScheme: scheme });
-      await p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))));
+      await p.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => null))));
       const r = await new AxeBuilder({ page: p }).withTags(TAGS).setLegacyMode(true).analyze();
       const found = [];
       for (const v of r.violations) for (const n of v.nodes) if (!(await falsePositive(p, v.id, n))) found.push(v.id + ' ' + n.target.join(' ') + (process.env.AXE_DEBUG ? ' ' + n.failureSummary + ' ' + n.html : ''));

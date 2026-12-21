@@ -35,7 +35,7 @@ export function celebrate(host) {
 export let obTimer = null, obSuppress = false;
 /* Where the puppy waits in the first-run room (% of the room's width): clear of the Bowl label (16%, long in Welsh)
    on the left and of the garden door on the right, from 320 px wide up. */
-const OB_DOG_AT = 45;
+const OB_DOG_AT = 46;
 export function vIntro() {
   const O = S.onboard, pd = pupDog(), skip = `<button class="btn ghost" data-act="obskip">${t("onboarding.skip_the_intro")}</button>`;
   if (O.step === "look") return `<div class="intro-wrap"><p class="small">${t("onboarding.step_2_of_3")}</p><h1>${t("onboarding.pick_a_look")}</h1><p class="lede">${t("onboarding.tap_the_puppy_you_would", { v1: S.pup.name ? ", " + esc(S.pup.name) : "" })}</p>

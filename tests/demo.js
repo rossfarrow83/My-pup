@@ -315,7 +315,8 @@ async function shipped(b) {
   await p.goto(URL + 'partners/'); await p.waitForTimeout(500);
   await p.goto(URL + 'admin/'); await p.waitForTimeout(500);
   const g = await p.evaluate(() => ({ si: typeof window.TRStandIns, demo: typeof window.TR_DEMO, sample: typeof window.TRDemoSample, banner: !!document.getElementById('demo-banner') }));
-  const demoFiles = seen.filter((u) => /demo-kit|standin|sample-data/.test(u));
+  // pupanim/art/standin.js is the placeholder puppy drawing (the rig's fallback art), not a stand-in service.
+  const demoFiles = seen.filter((u) => /demo-kit|standin|sample-data/.test(u) && !/\/pupanim\/art\/standin\.js$/.test(u));
   check(!demoFiles.length && g.si === 'undefined' && g.demo === 'undefined' && g.sample === 'undefined' && !g.banner, `the shipped app (www/) in normal use loads no stand-in or demo code (${seen.length} requests)`, { demoFiles, g });
   await ctx.close(); srv.close();
 }
