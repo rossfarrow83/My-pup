@@ -67,7 +67,7 @@ export const KITTEN = { yip: "meow", whine: "meow", cry: "meow", squeak: null, b
 export const forSpecies = (id, cat) => (cat && CUES[id] && CUES[id].channel === "puppy" ? KITTEN[id] || null : id);
 
 /* The light vibration that goes with a moment (index.js BUZZ), where one helps. */
-export const BUZZ_FOR = { good: "good", bad: "bad", event: "event", mark: "mark", error: "bad", pass: "good", badge: "celebrate", level: "celebrate", stop: "celebrate", plate: "celebrate", cert: "celebrate", checkin: "good", streak: "good", handover: "event" };
+export const BUZZ_FOR = { good: "good", bad: "bad", "event": "event", mark: "mark", error: "bad", pass: "good", badge: "celebrate", level: "celebrate", stop: "celebrate", plate: "celebrate", cert: "celebrate", checkin: "good", streak: "good", handover: "event" };
 
 /* The puppy channel as a whole: a short gap between any two sounds, and at most this many in a minute. */
 export const PUPPY_GAP = 2.5, PUPPY_PER_MINUTE = 6;
