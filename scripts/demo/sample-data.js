@@ -190,29 +190,37 @@
   var PWEEKS = {}; PWEEKS[PG1] = [[0, 0], [0, 0], [3, 1], [3, 1], [2, 2], [2, 1], [2, 2], [1, 1]]; PWEEKS[PG2] = [[0, 0], [0, 0], [0, 0], [2, 1], [1, 0], [2, 1], [1, 1], [1, 1]];
   var pWeeks = function (id) { return PWEEKS[id].map(function (w, i) { return { week: monday(7 - i), joined: w[0], feedback: w[1], avg_rating: w[1] ? [4, 4.5, 4, 5][i % 4] : null }; }); };
   /* Survey answers (choices only), one row per survey, numbered people (never accounts), as admin_pilot_surveys gives
-     them: the first 3 people of group 1 and 2 of group 2 did both surveys. */
+     them since 0049 (the day finished, no time, no language; the languages as counts per group): the first 3 people of
+     group 1 and 2 of group 2 did both surveys. */
   var PTOPICS = ["toilet", "nights", "alone", "body", "vet", "safe"];
   var grid = function (base, k) { var g = {}; PTOPICS.forEach(function (tp, i) { g[tp] = Math.max(1, Math.min(5, base + ((i + k) % 3) - 1)); }); return g; };
-  var pilotSurveyRows = function () {
-    var rows = [], n = 0, LIK = ["definitely", "probably", "not_sure", "probably", "probably_not"], PICK = ["learner", "household", "learner", "neither", "learner"];
+  var pilotSurveyData = function () {
+    var rows = [], langs = [], n = 0, LIK = ["definitely", "probably", "not_sure", "probably", "probably_not"], PICK = ["learner", "household", "learner", "neither", "learner"];
     [[PG1, 11, 3], [PG2, 6, 2]].forEach(function (g, gi) {
       var label = PILOT_GROUPS[gi].label;
       for (var i = 0; i < g[1]; i++) {
         n++;
         var lang = i % 5 === 4 ? "cy" : "en";
         rows.push({ respondent: n, cohort_id: g[0], cohort: label, survey: "entry", answers: { S1: i % 4 === 3 ? "rescue" : "puppy", S2: "no", S3: i % 3 ? "no" : "yes", S6: grid(2, i) },
-          quote_consent: null, has_free_text: i % 2 === 0, locale: lang, completed_at: at(-(30 - i - gi * 7), 10) });
+          quote_consent: null, has_free_text: i % 2 === 0, completed_on: at(-(30 - i - gi * 7), 10).slice(0, 10) });
+        langs.push([g[0], label, lang]);
         if (i < g[2]) rows.push({ respondent: n, cohort_id: g[0], cohort: label, survey: "exit",
           answers: { E1: "puppy", E2: i ? "most" : "all", E4: { lessons: 4, sim: 5, test: 4, plate: 3, clips: "not_tried" }, E5: "probably", E6: grid(4, i), E8: LIK[(i + gi) % 5], E9: LIK[(i + gi + 2) % 5], E10: PICK[(i + gi) % 5] },
-          quote_consent: i === 0 ? "yes" : "no", has_free_text: i === 0, locale: lang, completed_at: at(-(3 - i), 15) });
+          quote_consent: i === 0 ? "yes" : "no", has_free_text: i === 0, completed_on: at(-(3 - i), 15).slice(0, 10) });
+        if (i < g[2]) langs.push([g[0], label, lang]);
       }
     });
-    return rows;
+    /* The languages only as counts per group (0049): no row carries its own. */
+    var counts = {};
+    langs.forEach(function (x) { var k = x[0] + "|" + x[2]; counts[k] = counts[k] || { cohort_id: x[0], cohort: x[1], locale: x[2], surveys: 0 }; counts[k].surveys++; });
+    return { rows: rows, locales: Object.keys(counts).sort().map(function (k) { return counts[k]; }) };
   };
+  var pilotSurveyRows = function () { return pilotSurveyData().rows; };
+  var pilotSurveyLocales = function () { return pilotSurveyData().locales; };
   var pilotReport = function () {
     var rows = pilotSurveyRows();
     var sv = PILOT_GROUPS.map(function (k) {
-      var mine = rows.filter(function (r) { return r.cohort_id === k.id; }), recent = function (s) { return mine.filter(function (r) { return r.survey === s && Date.parse(r.completed_at) > Date.now() - 7 * day; }).length; };
+      var mine = rows.filter(function (r) { return r.cohort_id === k.id; }), recent = function (s) { return mine.filter(function (r) { return r.survey === s && Date.parse(r.completed_on) > Date.now() - 7 * day; }).length; };
       var e = mine.filter(function (r) { return r.survey === "entry"; }).length, x = mine.filter(function (r) { return r.survey === "exit"; }).length;
       return { id: k.id, label: k.label, entry: e, exit: x, both: x, entry_7_days: recent("entry"), exit_7_days: recent("exit") };
     });
@@ -277,7 +285,7 @@
       /* The Pilot tab: the report, Trends (weekly snapshots) and Surveys, for the two sample groups. */
       admin_pilot_report: pilotReport,
       admin_pilot_snapshots: pilotSnapshots,
-      admin_pilot_surveys: function () { return { generated_at: new Date().toISOString(), rows: pilotSurveyRows() }; },
+      admin_pilot_surveys: function () { return { generated_at: new Date().toISOString(), rows: pilotSurveyRows(), locales: pilotSurveyLocales() }; },
       admin_pilot_survey_quotes: function () { return [{ cohort: PILOT_GROUPS[0].label, survey: "exit", question: "E7", text: "A sample comment for the demo, not a real participant's words.", completed_at: at(-3, 15) }]; },
       /* Two sample listings in Local help's directory (tests/directory.js's shape), with no contact details. */
       directory_listings: function () {

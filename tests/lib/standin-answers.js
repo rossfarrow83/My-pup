@@ -106,7 +106,7 @@ const RPC = {
   admin_pilot_report: () => ({ generated_at: '2026-12-12T10:00:00Z', cohorts: [] }), admin_pilot_codes: () => [], admin_pilot_feedback: () => [],
   admin_pilot_snapshots: () => ({ generated_at: '2026-12-12T10:00:00Z', week: '2026-12-07', pg_cron: false, scheduled: false, cohorts: [], current: [], snapshots: [] }),
   admin_take_pilot_snapshot: () => ({ week: '2026-12-07', rows: 0 }), admin_pilot_snapshot_export: () => null,
-  admin_pilot_surveys: () => ({ generated_at: '2026-12-12T10:00:00Z', rows: [] }), admin_pilot_survey_quotes: () => [], admin_pilot_survey_export: () => null,
+  admin_pilot_surveys: () => ({ generated_at: '2026-12-12T10:00:00Z', rows: [], locales: [] }), admin_pilot_survey_quotes: () => [], admin_pilot_survey_export: () => null,
   admin_ops_backlog: () => ({ checked_at: '2026-12-12T10:00:00Z', open_reports: 0, oldest_open_report: null, open_concerns: 0, open_ai_reports: 0, open_filter_reviews: 0, pending_partners: 0, support_open: 0, support_unassigned: 0,
     data_requests_open: 0, data_requests_overdue: 0, data_requests_due_7_days: 0 }),
   admin_kickops_dashboard: () => ({ campaign: { funded_gbp: null, funded_backers: null, funded_source: null, funded_at: null, checklist: {} }, imported: { backers: 0, pledged_gbp: 0, other_currency: 0, no_pledge: 0, late: 0 }, tiers: [],

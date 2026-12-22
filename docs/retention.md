@@ -40,7 +40,10 @@ only counts what it would delete (a dry run) and records the counts. Nothing is 
 Who may call what: `run_retention` is executable by the service role (a Worker's daily cron) and the database owner,
 not by the public key or signed-in people. `retention_switch` and the functions behind the run are the database
 owner's only. The console's `admin_retention_status`, `admin_retention_dry_run` and `admin_retention_switch` check
-`admin_users` (role admin; moderators are refused). The new tables have RLS on and no policies.
+`admin_users` (role admin; moderators are refused). The new tables have RLS on and no policies. Since 0049 the
+service role may not insert, update, delete or truncate `retention_control`, `retention_settings`, `retention_runs`
+or `retention_inventory` either (it bypasses RLS and holds Supabase's default grants), so the switch and the periods
+change only through these functions or the owner's SQL; `run_retention()` writes its log as the function's owner.
 
 ## Flag behaviour
 

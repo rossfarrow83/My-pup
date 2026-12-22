@@ -108,3 +108,5 @@ fresh defaults                                # pilot trends (0046): weekly snap
 check supabase/tests/pilot_snapshots_check.sql
 fresh defaults                                # the pilot dry run's Insights fixes (0047): "started the course" without the optional chooser quiz, back on any day 1 to 7
 check supabase/tests/insights_funnel_check.sql
+fresh defaults                                # second review's open points (0049): launch_status once and limited, survey dates only and languages as counts, retention tables closed to the service role
+check supabase/tests/secreview3_check.sql

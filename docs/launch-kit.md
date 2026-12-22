@@ -53,7 +53,12 @@ confirmed row). Score = join order − bonus × min(confirmed friends, cap); pla
 friend counts when they joined with the link, confirmed, and used a different address. The person's place is read
 with a **status key** kept on their phone (a secret; only its hash is in the database; up to 3 per sign-up, a new
 one at each confirmation). The invite code is public and opaque: 10 characters, no personal data, and it does not
-reveal anyone's place.
+reveal anyone's place. Since 0049 (`docs/security-review-2.md`), `launch_status()` works the queue out once per call
+(the answers are exactly as before), and a confirmed sign-up's keys together may ask **30 times a minute**: the next
+calls that minute fail with `too_many_requests` and `join.html` shows its "could not check" line until the minute is
+over. The count sits on the sign-up's `waitlist_queue` row (`status_calls`, `status_window`) and goes with it. An
+unknown, malformed or unconfirmed key is never counted and still answers "pending", so the limit says nothing about
+whether a key exists. Add a Cloudflare or Supabase rate limit as well if the list grows large.
 
 **The app** (`features/launch/index.js`, after the first screen): reads the same tags and invite on arrival (kept as
 above), sends `campaign_arrived` once (the tags, and whether an invite came; never the code), and while the waitlist
@@ -146,5 +151,6 @@ grants) filled by a trigger and by `launch_join()`. The `source` column is uncha
 - The rule and its wording (P131, P132), the count and place wording (P133), consent for tags (P134), the share
   picture (P135), launch-day statements (P136): `docs/legal-review-list.md`.
 - German and Welsh wording is a draft (`docs/i18n/translation-gaps.md`); `join.html` itself is English, like before.
-- Performance: `launch_queue()` ranks every confirmed sign-up on each call (status, count, admin). Fine for tens of
-  thousands; past that, cache it (a materialised view refreshed every minute).
+- Performance: `launch_queue()` ranks every confirmed sign-up on each call (once per `launch_status()` call since 0049;
+  several times in the admin overview). Fine for tens of thousands; past that, cache it (a materialised view refreshed
+  every minute).

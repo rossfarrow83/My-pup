@@ -17,7 +17,12 @@
      npm run setup:supabase -- --dry-run          show every step, change and contact nothing
    Options: --through 0042 (stop after that migration), --mark-applied-through 0042 (record migrations you already ran
    by hand in the SQL editor, without running them again), --skip-migrations, --run-checks, --no-health,
-   --custom-domain (allow an address that is not *.supabase.co), --branch NAME, --root DIR, --yes (never ask).
+   --custom-domain (allow an address that is not *.supabase.co), --branch NAME, --root DIR, --yes (never ask),
+   --verify-ca FILE (check the database server's certificate against this CA certificate: sslmode=verify-full).
+   The connection is encrypted (sslmode=require) unless the connection string says otherwise, but without --verify-ca
+   (or sslmode=verify-full&sslrootcert=FILE in the connection string) the server's certificate is not checked, so on an
+   untrusted network a machine in the middle could read the database password: it prints a one-line warning then.
+   Supabase's CA certificate: dashboard, Project Settings, Database, SSL Configuration, Download certificate.
    Environment: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_DB_URL (the connection string, with the database password;
    safer here than on the command line, where it would be kept in your shell history). */
 import fs from "fs";
@@ -36,8 +41,11 @@ function projectRef(url) {
 function normaliseUrl(raw) {
   return String(raw || "").trim().replace(/\/+$/, "").replace(/\/(rest|auth)\/v1$/, "");
 }
-/* What a database connection string tells us: { env (PG* variables for psql), ref, region, shown }. */
-function parseDbUrl(raw) {
+/* What a database connection string tells us: { env (PG* variables for psql), ref, region, shown, verified, local }.
+   TLS: sslmode from the string, else "require" ("prefer" for localhost); sslrootcert from the string is passed on too
+   (psql reads only the PG* variables here, not the string). verifyCa (--verify-ca FILE) sets verify-full with that CA,
+   whatever the string said. verified: the server's certificate and name are checked (verify-full, or verify-ca). */
+function parseDbUrl(raw, verifyCa) {
   let u;
   try { u = new URL(String(raw || "").trim()); } catch (e) { throw new Stop("The database connection string is not in the form postgresql://user:password@host:port/postgres."); }
   if (!/^postgres(ql)?:$/.test(u.protocol)) throw new Stop("The database connection string must start postgresql:// (Supabase: Connect, then Connection string).");
@@ -46,11 +54,17 @@ function parseDbUrl(raw) {
   const pooler = /^aws-\d+-([a-z]+-[a-z]+-\d)\.pooler\.supabase\.com$/.exec(host);
   const ref = direct ? direct[1] : (/^postgres\.([a-z0-9]{20})$/.exec(user) || [])[1] || "";
   const local = /^(localhost|127\.0\.0\.1)$/.test(host);
-  return {
-    env: { PGHOST: host, PGPORT: u.port || "5432", PGUSER: user, PGPASSWORD: decodeURIComponent(u.password), PGDATABASE: (u.pathname || "/postgres").slice(1) || "postgres",
-      PGSSLMODE: u.searchParams.get("sslmode") || (local ? "prefer" : "require"), PGCONNECT_TIMEOUT: "10" },
-    ref, region: pooler ? pooler[1] : "", shown: maskDbUrl(raw)
-  };
+  const env = { PGHOST: host, PGPORT: u.port || "5432", PGUSER: user, PGPASSWORD: decodeURIComponent(u.password), PGDATABASE: (u.pathname || "/postgres").slice(1) || "postgres",
+    PGSSLMODE: u.searchParams.get("sslmode") || (local ? "prefer" : "require"), PGCONNECT_TIMEOUT: "10" };
+  if (u.searchParams.get("sslrootcert")) env.PGSSLROOTCERT = u.searchParams.get("sslrootcert");
+  if (verifyCa) { env.PGSSLMODE = "verify-full"; env.PGSSLROOTCERT = verifyCa; }
+  return { env, ref, region: pooler ? pooler[1] : "", shown: maskDbUrl(raw), local, verified: /^verify-(full|ca)$/.test(env.PGSSLMODE) };
+}
+/* One line on how the database connection is protected; a warning when the server's certificate is not checked. */
+function tlsLine(db) {
+  if (db.verified) return "TLS: " + db.env.PGSSLMODE + (db.env.PGSSLROOTCERT ? " with " + db.env.PGSSLROOTCERT : "") + " (the server's certificate is checked).";
+  if (db.local) return "TLS: " + db.env.PGSSLMODE + " (a database on this computer).";
+  return "WARNING: TLS sslmode=" + db.env.PGSSLMODE + " encrypts but does not check the server's certificate; to check it, download Supabase's CA certificate (Project Settings, Database, SSL) and run again with --verify-ca <file> (or add ?sslmode=verify-full&sslrootcert=<file> to the connection string).";
 }
 /* Migrations in order: [{ version: "0001", name: "init", file }]. */
 function migrations(root) {
@@ -75,12 +89,18 @@ main(async () => {
       url: { type: "string" }, "anon-key": { type: "string" }, "db-url": { type: "string" }, through: { type: "string" },
       "mark-applied-through": { type: "string" }, "skip-migrations": { type: "boolean" }, "run-checks": { type: "boolean" },
       "no-health": { type: "boolean" }, "custom-domain": { type: "boolean" }, "dry-run": { type: "boolean" }, yes: { type: "boolean", short: "y" },
-      branch: { type: "string" }, root: { type: "string" }, help: { type: "boolean", short: "h" } } }).values;
+      branch: { type: "string" }, root: { type: "string" }, "verify-ca": { type: "string" }, help: { type: "boolean", short: "h" } } }).values;
   } catch (e) { console.error(e.message + "\nSee: npm run setup:supabase -- --help"); return 2; }
   if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n\/\* ?/, "")); return 0; }
   const root = path.resolve(a.root || process.env.GOLIVE_ROOT || REPO);
   const dry = !!a["dry-run"], asking = interactive(a);
   const branch = a.branch || "switch-on/supabase";
+  let verifyCa = "";
+  if (a["verify-ca"] !== undefined) {
+    verifyCa = path.resolve(String(a["verify-ca"]));
+    if (!a["verify-ca"] || !fs.existsSync(verifyCa) || !fs.statSync(verifyCa).isFile()) throw new Stop("--verify-ca needs the CA certificate file (Supabase: Project Settings, Database, SSL Configuration, Download certificate). Not found: " + (a["verify-ca"] || "(nothing given)") + ". Nothing was changed.");
+    if (!/-----BEGIN CERTIFICATE-----/.test(fs.readFileSync(verifyCa, "utf8"))) throw new Stop("--verify-ca " + a["verify-ca"] + " is not a PEM certificate (it should start -----BEGIN CERTIFICATE-----). Nothing was changed.");
+  }
   const say = (s = "") => console.log(s);
   say("Trial Run: switch on Supabase (accounts)" + (dry ? " - DRY RUN: nothing will be changed or contacted" : "") + "\n");
 
@@ -130,8 +150,9 @@ main(async () => {
       dbUrl = await ask("Connection string: ", { hidden: true });
     }
     if (dbUrl) {
-      const db = parseDbUrl(dbUrl);
+      const db = parseDbUrl(dbUrl, verifyCa);
       say("Database: " + db.shown + (db.region ? " (region " + db.region + ")" : ""));
+      say(tlsLine(db));
       if (ref && db.ref && db.ref !== ref) throw new Stop("The connection string is for project " + db.ref + ", but the address is project " + ref + ". Nothing was changed.");
       if (db.region && db.region !== REGION) {
         say("WARNING: this project is in " + db.region + ", not " + REGION + " (London). The privacy notice and supabase/README.md assume London.");

@@ -141,7 +141,7 @@ Besides the per-visitor limit, there is an overall cap on answers per UTC day an
 
 `"off"` removes a cap; `"0"` makes the helper rest at once (a kill switch: change it in the Cloudflare dashboard under Workers, trial-run-ask, Settings, Variables, or in `wrangler.toml` and `npm run deploy`). When a cap is reached the Worker answers `503` with `{"error": "...", "resting": true}` and a `Retry-After` until the next day or month, without calling Claude; the app shows "The helper is resting right now..." in the person's language. The counters live in the same KV namespace as the rate limit, split over 8 keys because KV takes about one write a second per key; they are approximate (a burst can go a little past the cap). Keep the Anthropic Console workspace spend limit set as the hard stop.
 
-**Seeing the usage.** `GET /health` (the admin console's Service health screen) shows `helper: "answering"` or `"resting"` and `today_pct` / `month_pct`, the share of each cap used. For the full counters, set a token once and ask with it:
+**Seeing the usage.** `GET /health` (the admin console's Service health screen) shows `helper: "answering"` or `"resting"` and `today_pct` / `month_pct`, the share of each cap used. It is public (CORS `*`), so anyone can see how close the caps are: kept that way by decision for the Service health screen (`docs/security-review-2.md`); the Cloudflare WAF rate-limit rule on `/ask` and `/health` is the real protection. For the full counters, set a token once and ask with it:
 
 ```
 npx wrangler secret put USAGE_TOKEN        # paste a long random string, e.g. from: openssl rand -hex 32

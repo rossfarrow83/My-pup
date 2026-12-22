@@ -60,8 +60,11 @@ Admins only (moderators get nothing). Opening it is recorded in the audit log. S
 people who did both, how many said yes to quotes; completion per pilot group against who joined; confidence before
 and after per topic (S6 against E6, only people who answered that topic in both, paired by a respondent number that
 is the same person within one view, never the account), with how many rose; the E8, E9 and E10 answers with skips
-apart. **Download answers CSV** has the choices only (no free text; a "wrote_text" yes or no), needs a reason and is
-logged. **Show quotes** needs a reason, is logged with the number of rows, and returns free text only from exit
+apart; and the languages answered in, as counts per pilot group. Since 0049 (`docs/security-review-2.md`)
+`admin_pilot_surveys()` gives each answer the **day** it was started and finished (`started_on`, `completed_on`, UTC),
+never the time, and no answer carries its language (`locales` gives counts per group instead): in a group of a handful
+of people a time or a Welsh answer could point at one person. **Download answers CSV** has the choices only (no free
+text, no language; the day finished; a "wrote_text" yes or no), needs a reason and is logged. **Show quotes** needs a reason, is logged with the number of rows, and returns free text only from exit
 surveys whose E14 answer is yes; those can then be downloaded as their own CSV (also logged). An admin's session
 cannot read the table itself (since 0048, `docs/security-review-2.md` #32): everything an admin sees comes through
 these functions, so free text is never read in bulk or without a record.

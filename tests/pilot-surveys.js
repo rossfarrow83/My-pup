@@ -84,13 +84,16 @@ const ADMIN_STUB = `(function () { var u = { id: 'u-admin', email: 'admin@exampl
 const S6 = (t) => ({ toilet: t, nights: 1, alone: 3, body: 2, vet: 4, safe: 3 });
 const E6 = (t) => ({ toilet: t, nights: 3, alone: 4, body: 4, vet: 5, safe: 4 });
 const ROWS = [
-  { respondent: 1, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S1: 'puppy', S6: S6(2) }, quote_consent: null, has_free_text: true, locale: 'en', completed_at: ago(28) },
-  { respondent: 1, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'exit', answers: { E1: 'puppy', E6: E6(4), E8: 'definitely', E9: 'probably', E10: 'learner', E4: { sim: 5, clips: 'not_tried' } }, quote_consent: 'yes', has_free_text: true, locale: 'en', completed_at: ago(1) },
-  { respondent: 2, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S6: Object.assign(S6(3), { nights: 2 }) }, quote_consent: null, has_free_text: false, locale: 'cy', completed_at: ago(27) },
-  { respondent: 2, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'exit', answers: { E6: E6(3), E8: 'probably_not', E9: 'only_one', E10: 'neither' }, quote_consent: 'no', has_free_text: true, locale: 'cy', completed_at: ago(2) },
-  { respondent: 3, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S6: S6(5) }, quote_consent: null, has_free_text: false, locale: 'en', completed_at: ago(20) },
-  { respondent: 4, cohort_id: 'k-2', cohort: 'Cardiff vets', survey: 'exit', answers: { E6: E6(1), E10: 'household' }, quote_consent: null, has_free_text: false, locale: 'en', completed_at: ago(1) }
+  { respondent: 1, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S1: 'puppy', S6: S6(2) }, quote_consent: null, has_free_text: true, completed_on: ago(28).slice(0, 10) },
+  { respondent: 1, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'exit', answers: { E1: 'puppy', E6: E6(4), E8: 'definitely', E9: 'probably', E10: 'learner', E4: { sim: 5, clips: 'not_tried' } }, quote_consent: 'yes', has_free_text: true, completed_on: ago(1).slice(0, 10) },
+  { respondent: 2, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S6: Object.assign(S6(3), { nights: 2 }) }, quote_consent: null, has_free_text: false, completed_on: ago(27).slice(0, 10) },
+  { respondent: 2, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'exit', answers: { E6: E6(3), E8: 'probably_not', E9: 'only_one', E10: 'neither' }, quote_consent: 'no', has_free_text: true, completed_on: ago(2).slice(0, 10) },
+  { respondent: 3, cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', survey: 'entry', answers: { S6: S6(5) }, quote_consent: null, has_free_text: false, completed_on: ago(20).slice(0, 10) },
+  { respondent: 4, cohort_id: 'k-2', cohort: 'Cardiff vets', survey: 'exit', answers: { E6: E6(1), E10: 'household' }, quote_consent: null, has_free_text: false, completed_on: ago(1).slice(0, 10) }
 ];
+/* admin_pilot_surveys().locales since 0049: the languages as counts per pilot group, never on a row. */
+const LOCALES = [{ cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', locale: 'cy', surveys: 2 }, { cohort_id: 'k-1', cohort: 'Edinburgh rescue cohort', locale: 'en', surveys: 3 },
+  { cohort_id: 'k-2', cohort: 'Cardiff vets', locale: 'en', surveys: 1 }];
 const QUOTES = [{ cohort: 'Edinburgh rescue cohort', survey: 'exit', question: 'E7', text: 'Crate before bed', completed_at: ago(1) }];
 const REPORT = { generated_at: T0, cohorts: [
   { id: 'k-1', label: 'Edinburgh rescue cohort', joined: 12, joined_7_days: 0, last_stop: [], weeks: [], codes: 1, codes_open: 0, feedback: 0, rated: 0 },
@@ -133,7 +136,7 @@ const REPORT = { generated_at: T0, cohorts: [
     if (admin) await ctx.route(SUPA + '/rest/v1/rpc/*', (r) => {
       const name = r.request().url().split('/rpc/')[1], a = JSON.parse(r.request().postData() || '{}'); admin.push([name, a]);
       const body = name === 'my_admin_role' ? 'admin' : name === 'admin_dashboard' ? { signups_weekly: [], learning: {}, certificates: {}, passes: [], partners: [], moderation: {} }
-        : name === 'admin_pilot_report' ? REPORT : name === 'admin_pilot_surveys' ? { generated_at: T0, rows: ROWS } : name === 'admin_pilot_survey_quotes' ? QUOTES : name === 'admin_pilot_survey_export' || name === 'admin_pilot_export' ? null : [];
+        : name === 'admin_pilot_report' ? REPORT : name === 'admin_pilot_surveys' ? { generated_at: T0, rows: ROWS, locales: LOCALES } : name === 'admin_pilot_survey_quotes' ? QUOTES : name === 'admin_pilot_survey_export' || name === 'admin_pilot_export' ? null : [];
       r.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
     });
     ctx.on('request', (r) => asked.push(r.url()));
@@ -341,6 +344,12 @@ const REPORT = { generated_at: T0, cohorts: [
     const csv = mod.answersCsv(ROWS);
     check(csv.rows === 6 && !/E7|E11|E12|E13|S4|S5|S3_which|E3_other|Crate/.test(csv.text) && /"E6_toilet"/.test(csv.text) && /"wrote_text"/.test(csv.text), 'the answers CSV has the choices only, never a free-text column');
     check(mod.quotesCsv(QUOTES).rows === 1, 'the quotes CSV holds only what the quotes function returned');
+    const head = csv.text.split(/\r?\n/)[0];
+    check(/"completed_on"/.test(head) && !/locale|completed_at|started/.test(head) && /"2026-\d\d-\d\d"/.test(csv.text) && !/T\d\d:\d\d/.test(csv.text),
+      'the answers CSV has the day each survey was finished, no time and no language column (0049)', head);
+    const lc = mod.localeCounts(LOCALES);
+    check(JSON.stringify(lc.langs) === '["en","cy"]' && lc.groups.length === 2 && lc.groups[0].counts.cy === 2 && lc.groups[0].total === 5 && lc.groups[1].counts.en === 1
+      && mod.localeCounts(undefined).groups.length === 0 && mod.localeCounts([{ cohort_id: 'k', locale: '<b>' }]).groups.length === 0, 'languages: counts per group, odd codes left out', lc);
 
     const calls = [];
     const p = await mk({ admin: calls, width: 1280, seed: {} });
@@ -350,6 +359,8 @@ const REPORT = { generated_at: T0, cohorts: [
     check(/Toilet training\s+2\s+2\.5\s+3\.5\s+\+1\.0\s+1/.test(await text(p, '#pi-sv-confidence')), 'confidence before and after per topic', await text(p, '#pi-sv-confidence'));
     check(/Definitely\s+1\s+50%/.test(await text(p, '#pi-sv-E8')) && /Only one of us would use it\s+1/.test(await text(p, '#pi-sv-E9')) && /Household pass, £25\s+1/.test(await text(p, '#pi-sv-E10')), 'the price questions with the app\'s own wording');
     check(/Edinburgh rescue cohort\s+12\s+3 25%\s+2 17%\s+2/.test(await text(p, '#pi-sv-groups')), 'completion by group', await text(p, '#pi-sv-groups'));
+    check(/Group\s+English\s+Welsh\s+Surveys/.test(await text(p, '#pi-sv-langs')) && /Edinburgh rescue cohort\s+3\s+2\s+5/.test(await text(p, '#pi-sv-langs')) && /Cardiff vets\s+1\s+0\s+1/.test(await text(p, '#pi-sv-langs')),
+      'the languages as counts per group (no answer shows its own)', await text(p, '#pi-sv-langs'));
     check(!(await text(p, '#pi-surveys')).includes('Crate'), 'no free text before quotes are asked for');
     await p.click('#pi-sv-csv'); await p.waitForSelector('#dlg-reason');
     check(await p.locator('#dlg-ok').isDisabled(), 'the CSV needs a reason');

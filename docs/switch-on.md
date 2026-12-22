@@ -39,6 +39,20 @@ switches (flags) depend on each and whether they are on, then "Next step:" lines
 | **8. Cloudflare Pages** (the website) | Follow `docs/hosting-cloudflare.md` steps 1 to 6 (GitHub settings, a domain). | `npm run golive:check` | "Cloudflare Pages: Healthy" once `siteUrl` is the new address and its cache rules are in place. |
 | **9. PostHog, Sentry, Turnstile** (optional) | The PostHog EU project key, the Sentry DSN, the Turnstile site key (its secret goes in the email Worker: `npx wrangler secret put TURNSTILE_SECRET` in `worker/email`). | Put the value in `www/config.js` (`posthogKey`, `sentryDsn`, `turnstileSiteKey`) on a branch, then `npm run golive:check` | Each one Healthy. For analytics the first-party store (step 2) is the recommended choice for the pilot (`docs/analytics.md`). |
 
+**The database connection and its certificate (step 1).** `setup:supabase` gives psql the connection string's
+`sslmode`, or `require` when it has none: the connection is encrypted, but the server's certificate is not checked,
+so on an untrusted network (a café, a hotel) a machine in the middle could read the database password. It prints a
+one-line `WARNING: TLS sslmode=require ...` when that is so. To have the certificate checked, download Supabase's CA
+certificate (dashboard: Project Settings, Database, SSL Configuration, Download certificate) and run
+`npm run setup:supabase -- --verify-ca ~/Downloads/prod-ca-2021.crt` (the file name may differ): psql then uses
+`sslmode=verify-full` with that certificate, and the line says `TLS: verify-full with ...`. Adding
+`?sslmode=verify-full&sslrootcert=<file>` to the connection string does the same. Without it, run the command on a
+network you trust (your home or office).
+
+**`golive:check --config FILE`** runs the file as code to read it (Node's `vm`, which is not a sandbox). Point it only at
+`www/config.js` or a copy of it from this repository, never at a file from somewhere else. (Kept as it is by decision,
+`docs/security-review-2.md`.)
+
 Setting up several in a row: each branch starts from the one you are on, so run them one after another (Supabase first)
 and merge the last branch, or merge each when its tests pass.
 
@@ -71,5 +85,6 @@ it says), an unsaved edit to `www/config.js` (save or undo it first), or a key s
 code in `scripts/golive/lib.mjs` (the list of services and the flags that depend on each, the config.js writer that
 refuses secrets, the branch rules). Migrations applied by psql are recorded in `supabase_migrations.schema_migrations`,
 the table the Supabase CLI uses, so either tool can be used next time; a database set up by hand in the SQL Editor is
-recorded with `--mark-applied-through NNNN`. Tests: `node --test tests/golive.test.mjs` (a stand-in HTTP server,
+recorded with `--mark-applied-through NNNN`. psql gets the connection's TLS settings as `PGSSLMODE` (and
+`PGSSLROOTCERT` from `--verify-ca` or the string's `sslrootcert`), never the string itself. Tests: `node --test tests/golive.test.mjs` (a stand-in HTTP server,
 stand-in `psql` and `wrangler`, scratch git repositories; nothing real is contacted).

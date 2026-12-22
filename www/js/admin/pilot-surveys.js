@@ -8,9 +8,11 @@
    - Confidence before and after, per topic (S6 against E6): only people who answered that topic in both, paired by the
      respondent number admin_pilot_surveys() gives (the same person within one answer; never the account).
    - The price questions: E8 (£15 Learner pass), E9 (£25 Household pass) and E10 (which they would pick), as counts.
-   - CSV of the choices only (no free text), and, separately, quotes: free text only from exit surveys with E14 yes,
-     each read with a reason (audit log). Both downloads are recorded in the audit log.
-   The aggregates are pure functions (surveyStats, answersCsv, quotesCsv), tested with stand-in rows in
+   - Languages: how many surveys were answered in each language, per pilot group (counts only: since 0049 no single
+     answer carries its language, and answers carry the day they were finished, never the time).
+   - CSV of the choices only (no free text, no language), and, separately, quotes: free text only from exit surveys
+     with E14 yes, each read with a reason (audit log). Both downloads are recorded in the audit log.
+   The aggregates are pure functions (surveyStats, localeCounts, answersCsv, quotesCsv), tested with stand-in rows in
    tests/pilot-surveys.js. */
 import { CONFIDENCE, LIKELY, SURVEYS, TOPICS } from "../app/features/pilotsurveys/questions.js";
 import { esc, toCsv, when } from "./util.js";
@@ -57,6 +59,23 @@ export function surveyStats(rows, cohorts) {
   };
 }
 
+/* locales: admin_pilot_surveys().locales ([{ cohort_id, cohort, locale, surveys }]). One row per pilot group:
+   { label, counts: { en: n, de: n, ... }, total }, groups in the order given, languages as LANGS then any other. */
+const LANGS = ["en", "de", "cy"];
+export const LANG_NAMES = { en: "English", de: "German", cy: "Welsh" };
+export function localeCounts(locales) {
+  const groups = new Map(), langs = new Set();
+  for (const x of Array.isArray(locales) ? locales : []) {
+    const k = x.cohort_id == null ? "" : String(x.cohort_id), loc = String(x.locale || "");
+    if (!/^[a-z]{2}$/.test(loc)) continue;
+    if (!groups.has(k)) groups.set(k, { label: x.cohort || "Not in a group", counts: {}, total: 0 });
+    const g = groups.get(k), n = num(x.surveys);
+    g.counts[loc] = (g.counts[loc] || 0) + n; g.total += n; langs.add(loc);
+  }
+  const order = LANGS.filter((l) => langs.has(l)).concat([...langs].filter((l) => !LANGS.includes(l)).sort());
+  return { langs: order, groups: [...groups.values()] };
+}
+
 /* The choices as a CSV: one row per survey, no free text (only whether some was written). */
 export function answerColumns() {
   const cols = [];
@@ -67,7 +86,7 @@ export function answerColumns() {
   }
   return cols;
 }
-export const ANSWER_CSV_COLUMNS = ["respondent", "group", "survey", "completed_at", "locale"].concat(answerColumns(), ["quote_consent", "wrote_text"]);
+export const ANSWER_CSV_COLUMNS = ["respondent", "group", "survey", "completed_on"].concat(answerColumns(), ["quote_consent", "wrote_text"]);
 export function answersCsv(rows) {
   const cols = answerColumns();
   const out = (rows || []).map((r) => {
@@ -77,7 +96,7 @@ export function answersCsv(rows) {
       if (m && a[m[1]] && typeof a[m[1]] === "object") return a[m[1]][m[2]] == null ? "" : a[m[1]][m[2]];
       return a[c] == null || typeof a[c] === "object" ? "" : a[c];
     });
-    return [r.respondent, r.cohort || "", r.survey, String(r.completed_at || "").slice(0, 10), r.locale || ""].concat(cells, [r.quote_consent || "", r.has_free_text ? "yes" : "no"]);
+    return [r.respondent, r.cohort || "", r.survey, String(r.completed_on || "").slice(0, 10)].concat(cells, [r.quote_consent || "", r.has_free_text ? "yes" : "no"]);
   });
   return { text: toCsv(ANSWER_CSV_COLUMNS, out), rows: out.length };
 }
@@ -91,7 +110,7 @@ export function quotesCsv(quotes) {
 /* ---------- The section ---------- */
 /* deps: { api, render, flash, download, ask, cohorts: () => the weekly report's cohorts } */
 export function createPilotSurveys({ api, render, flash, download, ask, cohorts }) {
-  const SV = { rows: null, error: "", quotes: null, words: {} };
+  const SV = { rows: null, locales: [], error: "", quotes: null, words: {} };
   const L = (k, fb) => SV.words["pilotsurveys." + k] || fb || k;
   const label = (q, o) => L("opt." + q + "." + o, o);
   const NOT_RUN = "The surveys could not be read. Has supabase/migrations/0043_pilot_surveys.sql been run?";
@@ -103,7 +122,8 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
       try { const r = await fetch("../content/en/strings-pilotsurveys.json", { cache: "no-store" }); if (r.ok) SV.words = await r.json(); } catch (e) { /* codes shown instead */ }
     }
     const r = await api.rpc("admin_pilot_surveys", { p_cohort: null });
-    if (r.ok && r.data && Array.isArray(r.data.rows)) SV.rows = r.data.rows; else { SV.rows = []; SV.error = errText(r); }
+    if (r.ok && r.data && Array.isArray(r.data.rows)) { SV.rows = r.data.rows; SV.locales = Array.isArray(r.data.locales) ? r.data.locales : []; }
+    else { SV.rows = []; SV.locales = []; SV.error = errText(r); }
     render();
   }
   const table = (id, caption, head, rows, empty) => `<div class="ascroll"><table class="atable" id="${id}"><caption class="sr">${esc(caption)}</caption>
@@ -134,8 +154,12 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
         <td class="num">${esc(g.exit)} <span class="small">${pct(g.exit, g.joined)}</span></td><td class="num">${esc(g.both)}</td></tr>`), "No pilot groups yet");
     const conf = table("pi-sv-confidence", "Confidence before and after, by topic", ["Topic", "People (did both)", "Before (S6)", "After (E6)", "Change", "Rose"],
       s.confidence.map((x) => `<tr><th scope="row">${esc(L("row.topic." + x.topic, x.topic))}</th><td class="num">${esc(x.n)}</td><td class="num">${fix1(x.before)}</td><td class="num">${fix1(x.after)}</td><td class="num">${signed(x.change)}</td><td class="num">${esc(x.rose)}</td></tr>`), "Nobody has done both yet");
+    const lc = localeCounts(SV.locales);
+    const langs = table("pi-sv-langs", "Surveys by language and pilot group", ["Group"].concat(lc.langs.map((l) => LANG_NAMES[l] || l), ["Surveys"]),
+      lc.groups.map((g) => `<tr><th scope="row">${esc(g.label)}</th>${lc.langs.map((l) => `<td class="num">${esc(g.counts[l] || 0)}</td>`).join("")}<td class="num">${esc(g.total)}</td></tr>`), "No surveys yet");
     return head + `<section class="tiles" aria-label="Survey counts">${tile("pi-sv-entry", c.entry, "entry surveys done")}${tile("pi-sv-exit", c.exit, "exit surveys done")}${tile("pi-sv-both", c.both, "people who did both")}${tile("pi-sv-quote", c.quoteYes, "said yes to quotes (E14)")}</section>
       <h4>Completion</h4><p class="small" id="pi-sv-rates">Of ${esc(cp.joined)} people who joined: entry ${cp.entryRate == null ? "–" : pct(c.entry, cp.joined)}, exit ${cp.exitRate == null ? "–" : pct(c.exit, cp.joined)}. People who answered with accounts switched off are not counted (their answers stay on their phones).</p>${groups}
+      <h4>Languages</h4><p class="small">How many surveys were answered in each language, per pilot group. Counts only: no single answer shows its language.</p>${langs}
       <h4>Confidence before and after (1 to 5)</h4><p class="small">Only people who answered that topic in both surveys. "Rose": how many of them gave a higher number at the end.</p>${conf}
       <h4>Willingness to pay</h4><p class="small">Stated intent, from the exit survey. People say they would pay more often than they do.</p>
       ${Object.entries(s.dist).map(([q, d]) => distTable(q, d)).join("")}
@@ -147,7 +171,7 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
   async function act(which) {
     if (which === "csv") {
       const out = answersCsv(SV.rows); if (!out.rows) return flash("No survey answers yet.", "bad");
-      const a = await ask({ title: "Download survey answers", intro: "The choices only: no free text, no names, no accounts. The download is recorded in the audit log.", okLabel: "Download", reasonHint: "Required. It goes in the audit log." });
+      const a = await ask({ title: "Download survey answers", intro: "The choices only, with the day each survey was finished: no free text, no language, no names, no accounts. The download is recorded in the audit log.", okLabel: "Download", reasonHint: "Required. It goes in the audit log." });
       if (!a) return;
       const r = await api.rpc("admin_pilot_survey_export", { p_kind: "answers", p_rows: out.rows, p_reason: a.reason });
       if (!r.ok) return flash(errText(r), "bad");
@@ -167,6 +191,6 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
       flash(`Downloaded ${out.rows} quote(s). The download is recorded in the audit log.`, "good");
     }
   }
-  const reset = () => { SV.rows = null; SV.error = ""; SV.quotes = null; };
+  const reset = () => { SV.rows = null; SV.locales = []; SV.error = ""; SV.quotes = null; };
   return { SV, view, load, act, reset };
 }

@@ -7,7 +7,8 @@
    website's config.js. Keys are shown masked (first and last four characters).
      npm run golive:check                     the table
      npm run golive:check -- --json           the same as JSON
-     npm run golive:check -- --config FILE    another config.js (tests, a staging copy)
+     npm run golive:check -- --config FILE    another config.js (tests, a staging copy). The file is run as code (node:vm,
+                                              not a sandbox): only one from this repository, never one from elsewhere
      npm run golive:check -- --timeout 4000   milliseconds to wait for each service (default 4000)
    Exit code 0 only if everything switched on is healthy; 1 otherwise; 2 for a mistake in the command. */
 import path from "path";

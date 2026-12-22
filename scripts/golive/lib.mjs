@@ -21,7 +21,9 @@ export class Stop extends Error {}
 
 /* ---------- Reading and writing www/config.js ---------- */
 
-/* window.TR_CONFIG from a config.js text (run in an empty sandbox, as the app's other scripts do). */
+/* window.TR_CONFIG from a config.js text, run in a fresh node:vm context with only a `window` object. node:vm is NOT a
+   security sandbox (code in the file can reach Node), so only read config files from this repository: www/config.js or
+   a copy of it (docs/switch-on.md, docs/security-review-2.md). Kept as it is by decision: the file is the owner's own. */
 export function parseConfig(src) {
   const w = {};
   vm.runInNewContext(src, { window: w }, { timeout: 1000 });

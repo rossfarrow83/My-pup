@@ -79,7 +79,7 @@ const LOG = path.join(TMP, "calls.log");
 fs.writeFileSync(path.join(BIN, "psql"), `#!/usr/bin/env node
 const fs = require("fs"); const a = process.argv.slice(2);
 if (a[0] === "--version") { console.log("psql (stand-in) 16"); process.exit(0); }
-fs.appendFileSync(${JSON.stringify(LOG)}, JSON.stringify({ cmd: "psql", args: a, pass: process.env.PGPASSWORD, host: process.env.PGHOST }) + "\\n");
+fs.appendFileSync(${JSON.stringify(LOG)}, JSON.stringify({ cmd: "psql", args: a, pass: process.env.PGPASSWORD, host: process.env.PGHOST, ssl: process.env.PGSSLMODE, root: process.env.PGSSLROOTCERT }) + "\\n");
 const f = a[a.indexOf("-f") + 1] || "";
 if (process.env.FAKE_PSQL_FAIL && f.includes(process.env.FAKE_PSQL_FAIL)) { console.error("ERROR:  relation already exists"); process.exit(3); }
 if (a.join(" ").includes("to_regclass")) console.log("f");
@@ -296,6 +296,9 @@ test("setup:supabase applies migrations in order with psql (password only in the
   const ps = calls().filter((c) => c.cmd === "psql");
   assert.ok(ps.length > 40, "tracking table, list, each migration, the word filter and the answer key");
   for (const c of ps) { assert.equal(c.pass, "s3cret-pass"); assert.ok(!c.args.join(" ").includes("s3cret-pass"), "password never an argument"); assert.equal(c.host, "aws-0-eu-west-2.pooler.supabase.com"); }
+  assert.ok(ps.every((c) => c.ssl === "require" && !c.root), "no sslmode in the string: encrypted (require), as before");
+  const warn = out.split("\n").filter((l) => /^WARNING: TLS/.test(l));
+  assert.equal(warn.length, 1, "one warning line"); assert.match(warn[0], /does not check the server's certificate.*--verify-ca <file>.*sslmode=verify-full&sslrootcert=<file>/);
   const files = ps.filter((c) => c.args.includes("-1")).map((c) => path.basename(c.args[c.args.indexOf("-f") + 1]));
   const want = fs.readdirSync(path.join(ROOT, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(files, want, "every migration, in order, each in one transaction");
@@ -313,6 +316,39 @@ test("setup:supabase applies migrations in order with psql (password only in the
   assert.equal(cfg.supabaseUrl, at("/sb")); assert.equal(cfg.supabaseAnonKey, ANON);
   assert.ok(!spawnSync("git", ["log", "-p", "--all"], { cwd: r, encoding: "utf8" }).stdout.includes(SERVICE), "the service key is in no commit");
   for (const f of gitOut(r, "ls-files").split("\n")) assert.ok(!fs.readFileSync(path.join(r, f), "utf8").includes(SERVICE), f);
+});
+
+test("setup:supabase --verify-ca FILE checks the server's certificate (verify-full with that CA); a missing or wrong file stops before anything", async () => {
+  const r = tmpRepo();
+  const ca = path.join(TMP, "supabase-ca.crt");
+  fs.writeFileSync(ca, "-----BEGIN CERTIFICATE-----\nc3RhbmQtaW4=\n-----END CERTIFICATE-----\n");
+  const args = ["--root", r, "--url", at("/sb"), "--custom-domain", "--anon-key", ANON, "--yes"];
+  let x = await runScript("setup-supabase.mjs", args.concat(["--verify-ca", ca]), { SUPABASE_DB_URL: DB });
+  assert.equal(x.code, 0, x.out);
+  const ps = calls().filter((c) => c.cmd === "psql");
+  assert.ok(ps.length > 40 && ps.every((c) => c.ssl === "verify-full" && c.root === ca), "every psql call checks the certificate against the CA");
+  assert.match(x.out, /^TLS: verify-full with .*supabase-ca\.crt \(the server's certificate is checked\)\.$/m);
+  assert.ok(!/WARNING: TLS/.test(x.out), "no warning");
+  /* the same from the connection string itself (sslrootcert is passed on: psql reads only the PG* variables here) */
+  const r2 = tmpRepo();
+  fs.rmSync(LOG, { force: true });
+  x = await runScript("setup-supabase.mjs", ["--root", r2, "--url", at("/sb"), "--custom-domain", "--anon-key", ANON, "--yes"], { SUPABASE_DB_URL: DB + "?sslmode=verify-full&sslrootcert=" + encodeURIComponent(ca) });
+  assert.equal(x.code, 0, x.out);
+  assert.ok(calls().filter((c) => c.cmd === "psql").every((c) => c.ssl === "verify-full" && c.root === ca), "sslmode and sslrootcert from the string");
+  assert.ok(!/WARNING: TLS/.test(x.out));
+  /* refusals: no such file, not a certificate */
+  const r3 = tmpRepo();
+  fs.rmSync(LOG, { force: true });
+  x = await runScript("setup-supabase.mjs", ["--root", r3, "--url", "https://abcdefghijklmnopqrst.supabase.co", "--anon-key", ANON, "--yes", "--verify-ca", path.join(TMP, "nope.crt")], { SUPABASE_DB_URL: DB });
+  assert.equal(x.code, 1); assert.match(x.out, /--verify-ca needs the CA certificate file.*Not found/);
+  const notCert = path.join(TMP, "not-a-cert.txt"); fs.writeFileSync(notCert, "hello");
+  x = await runScript("setup-supabase.mjs", ["--root", r3, "--url", "https://abcdefghijklmnopqrst.supabase.co", "--anon-key", ANON, "--yes", "--verify-ca", notCert], { SUPABASE_DB_URL: DB });
+  assert.equal(x.code, 1); assert.match(x.out, /is not a PEM certificate/);
+  assert.deepEqual(calls(), [], "no database contacted");
+  assert.equal(gitOut(r3, "branch", "--list", "switch-on/*"), "");
+  /* a dry run says which it would use */
+  x = await runScript("setup-supabase.mjs", ["--root", r3, "--dry-run", "--url", "https://abcdefghijklmnopqrst.supabase.co", "--anon-key", ANON, "--verify-ca", ca], { SUPABASE_DB_URL: DB });
+  assert.equal(x.code, 0, x.out); assert.match(x.out, /TLS: verify-full with/);
 });
 
 test("setup:supabase stops on a failing migration and leaves config.js alone", async () => {
