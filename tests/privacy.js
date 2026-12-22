@@ -13,6 +13,7 @@
      leaves out the sign-in session.
    Run with: NODE_PATH=$(npm root -g) node tests/privacy.js */
 const { chromium } = require('playwright');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a card first */
 const http = require('http'), fs = require('fs'), path = require('path');
 const REPO = path.join(__dirname, '..'), ROOT = path.join(REPO, 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -103,7 +104,7 @@ const SAVED = {
     // A sign-in link (PKCE code and token hash), as Supabase sends it
     await p.goto(URL + `?code=${SECRETS.pkce}&token_hash=${SECRETS.tokenHash}&type=magiclink#me`);
     await p.waitForFunction(() => window.Sentry && window.Sentry.getClient && window.Sentry.getClient(), null, { timeout: 10000 });
-    await p.waitForSelector('#acct');
+    await ME.openMeFor(p, '#acct', { timeout: 15000 }); await p.waitForSelector('#acct');   /* the Account section of Me */
     check(await p.evaluate(() => S.name) === NAME && await p.locator('[data-act="aexport"]').count() === 1, 'the app loaded with a name, household, puppy and area, signed in (stand-in service), with the Sentry SDK running');
     const opts = await p.evaluate(() => { const o = Sentry.getClient().getOptions(); return { sendDefaultPii: o.sendDefaultPii, dc: o.dataCollection, traces: o.tracesSampleRate, integrations: Sentry.getClient().getOptions().integrations.map((i) => i.name) }; });
     check(opts.sendDefaultPii === false && opts.dc && opts.dc.userInfo === false && opts.dc.cookies === false && opts.dc.httpHeaders === false && opts.dc.urlQueryParams === false, 'Sentry is set up with sendDefaultPii false and every dataCollection option off', opts.dc);
@@ -210,7 +211,7 @@ const SAVED = {
   {
     const { ctx, p } = await mk({ config: CONFIG, cloud: STUB(EMAIL).replace("init: function () { return ok({ user: u }); }, user: function () { return u; }", 'init: function () { return ok({ user: null }); }, user: function () { return null; }') });
     await p.goto(URL + '#me');
-    await p.waitForSelector('#acct');
+    await ME.openMeFor(p, '#acct', { timeout: 15000 }); await p.waitForSelector('#acct');   /* the Account section of Me */
     check(await p.locator('[data-act="aexport"]').count() === 0, 'no Download my data button when signed out');
     await ctx.close();
   }

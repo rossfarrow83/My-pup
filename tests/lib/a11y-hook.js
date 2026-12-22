@@ -32,6 +32,19 @@ async function scan(p, why) {
     /* No transitions while the width changes and back: a position in % would otherwise glide from where it was at
        1280px for a second after the check, and the suite's own layout checks would catch it half way. */
     await p.evaluate(() => { const st = document.createElement('style'); st.id = 'a11y-no-transition'; st.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(st); }).catch(() => {});
+    /* Me in sections (meGroups, on as shipped): axe skips hidden content, so Me's closed sections are shown for the
+       check and closed again after it. Only the attributes are changed (not kept on the phone, no event, focus left
+       where it is); the "More ..." disclosures stay as they are, since opening one is kept on the phone. */
+    const meShut = await p.evaluate(() => {
+      const out = [];
+      for (const b of document.querySelectorAll('#view .me-sec-btn[aria-expanded="false"]')) {
+        const body = document.getElementById(b.getAttribute('aria-controls'));
+        if (!body || !body.hasAttribute('hidden')) continue;
+        out.push([b.id, body.id, body.getAttribute('hidden')]);
+        b.setAttribute('aria-expanded', 'true'); body.removeAttribute('hidden');
+      }
+      return out;
+    }).catch(() => []);
     try {
       for (const scheme of ['light', 'dark']) for (const width of [320, 1280]) {
         await p.emulateMedia({ colorScheme: scheme });
@@ -44,6 +57,7 @@ async function scan(p, why) {
         }
       }
     } finally {
+      if (meShut.length) await p.evaluate((shut) => { for (const [b, body, h] of shut) { const x = document.getElementById(b), y = document.getElementById(body); if (x && y) { x.setAttribute('aria-expanded', 'false'); y.setAttribute('hidden', h); } } }, meShut).catch(() => {});
       await p.emulateMedia({ colorScheme: null }).catch(() => {});
       if (vp) await p.setViewportSize(vp).catch(() => {});
       await p.evaluate(() => { void document.body.offsetHeight; const st = document.getElementById('a11y-no-transition'); if (st) st.remove(); }).catch(() => {});

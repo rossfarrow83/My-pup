@@ -19,6 +19,7 @@
       downloads the four files and shows what was suppressed; settings change with a reason.
    Run with: NODE_PATH=$(npm root -g) node tests/research.js */
 const { chromium } = require('playwright');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a card first */
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -86,7 +87,10 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
   const store = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
   const show = async (p, view) => { await p.evaluate((v) => { TR.S.view = v; TR.render(); }, view); await settle(p); };
   const text = (p, sel) => p.locator(sel).innerText().catch(() => '');
-  const meIds = (p) => p.evaluate(() => [...document.querySelectorAll('#view > .card')].map((c) => c.id || c.querySelector('h3, h2') && c.querySelector('h3, h2').textContent).join('|'));
+  /* Me's cards (those not inside another card), in order, wherever they sit: in Me's sections (meGroups) or straight in the page. */
+  const meIds = (p, skip = '') => p.evaluate((skip) => [...document.querySelectorAll('#view .card')].filter((c) => !c.parentElement.closest('.card') && c.id !== skip).map((c) => c.id || c.querySelector('h3, h2') && c.querySelector('h3, h2').textContent).join('|'), skip);
+  /* Opens Me and, Me being in sections (meGroups), the section holding the Research card. */
+  const toMe = async (p, ms) => { await p.goto(URL + '#me'); await settle(p, ms); await ME.openMeFor(p, '#rs-me'); await settle(p, 100); };
   /* The database's answers, per test: research_mine's enrolment and what each call returns. */
   const db = (o = {}) => (name) => {
     if (name === 'research_mine') return { body: { enrolment: o.enrolment || null, past_exports: o.past || 0 } };
@@ -130,11 +134,10 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
   /* ---------- 2. On, without an account ---------- */
   {
     const p = await mk();
-    await p.goto(URL + '#me'); await settle(p, 400);
+    await toMe(p, 400);
     check(await p.locator('#rs-me').count() === 1, 'the Research card is in Me');
     check((await text(p, '#rs-me')).includes(EN['research.needs_account']), 'it says research use needs an account');
-    check(await p.evaluate((before) => [...document.querySelectorAll('#view > .card')].filter((c) => c.id !== 'rs-me').map((c) => c.id || c.querySelector('h3, h2') && c.querySelector('h3, h2').textContent).join('|') === before, meBefore),
-      'the rest of Me is as before');
+    check(meBefore.split('|').length > 3 && await meIds(p, 'rs-me') === meBefore, 'the rest of Me is as before', meBefore);
     await p.click('#rs-me [data-act="rsopen"]'); await settle(p);
     check(await p.evaluate(() => TR.S.view) === 'research' && (await text(p, 'h1')) === EN['research.title'], '"Read more and decide" opens the research screen, with one heading');
     const words = await text(p, '#rs-consent-text');
@@ -151,7 +154,7 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
   /* ---------- 3. Signed in ---------- */
   {
     const p = await mk({ cloud: 'sam', config: WITH_SUPA, rpc: db({ past: 2 }) });
-    await p.goto(URL + '#me'); await settle(p, 500);
+    await toMe(p, 500);
     check(p.calls.some((c) => c.name === 'research_mine' && c.auth === 'Bearer tok-sam'), 'Me asks the database with the person\'s own session');
     check((await text(p, '#rs-me')).includes(EN['research.me_off']) && await p.locator('#rs-me [data-act="rsopen"]').count() === 1, 'off, with "Read more and decide"');
     await p.click('#rs-me [data-act="rsopen"]'); await settle(p);
@@ -196,7 +199,7 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
   }
   {
     const p = await mk({ cloud: 'sam', config: WITH_SUPA, rpc: db({ enrolment: { version: 'research-0', age_band: null, consented_at: '2026-01-01T10:00:00Z' } }) });
-    await p.goto(URL + '#me'); await settle(p, 500);
+    await toMe(p, 500);
     check((await text(p, '#rs-me')).includes(EN['research.me_old_version']) && await p.locator('#rs-me [data-act="rsopen"]').count() === 1, 'agreed to older wording: asked to read the new version');
     check((await text(p, '#rs-me')).includes(fill(EN['research.me_on'], { date: '1 January 2026' })), 'the server\'s date is shown');
     await p.context().close();
@@ -251,7 +254,7 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
     check(reached, 'the 18-or-over box can be reached with the keyboard');
     await p.keyboard.press('Space');
     check(await p.locator('#rs-adult').isChecked(), 'and ticked with it');
-    await p.goto(URL + '#me'); await settle(p, 400);
+    await toMe(p, 400);
     check(await p.evaluate(() => { const c = document.getElementById('rs-me'); return !!c && c.scrollWidth <= c.clientWidth + 1; }), 'the Me card fits too');
     await p.context().close();
     for (const [loc, intl] of [['de', 'de-DE'], ['cy', 'cy-GB']]) {

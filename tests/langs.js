@@ -19,6 +19,7 @@
       its price; the UK price is unchanged; axe, 320 px, light and dark, keyboard.
    Run with: NODE_PATH=$(npm root -g) node tests/langs.js */
 const { chromium } = require('playwright');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a control first */
 const { AxeBuilder } = require('@axe-core/playwright');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
@@ -148,6 +149,8 @@ function britishIn(text) {
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
     p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/fonts|ERR_|net::|Failed to load resource|favicon|Service Worker registration blocked/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text()); });
     await p.goto(URL + '#me');
+    /* Me in sections (meGroups): the Settings section, and the place's rules behind their "More" disclosure (both kept open on this phone) */
+    await ME.openMeFor(p, '#juris', { timeout: 15000 }); await ME.openMeFor(p, '#view ul.rules');
     await p.waitForSelector('#juris');
     return { ctx, p, asked };
   };
@@ -214,7 +217,9 @@ function britishIn(text) {
     check(/neu geladen/.test(await p.locator('#langs-reload').innerText()), 'changing to Bremen offers a reload for the spelling');
     await axe(p, 'Settings with the reload offer');
     await p.keyboard.press('Tab');
-    check(await p.evaluate(() => document.activeElement && document.activeElement.dataset.act === 'langsreload'), 'the reload button is next in the keyboard order');
+    /* With Me in sections (meGroups), the place's rules sit behind a "More ..." disclosure between the menu and the offer. */
+    if (await p.evaluate(() => !!document.activeElement && document.activeElement.matches('details.me-more > summary'))) await p.keyboard.press('Tab');
+    check(await p.evaluate(() => document.activeElement && document.activeElement.dataset.act === 'langsreload'), 'the reload button is next in the keyboard order (after the rules\' "More" disclosure, with Me in sections)');
     await Promise.all([p.waitForEvent('load'), p.keyboard.press('Enter')]);
     await p.waitForFunction(() => window.TR && TR.ready === true);
     check(await p.evaluate(() => TR.langsState().variant) === '' && (await words(p)).join('').includes('ß'), 'after the reload in Bremen: plain German, with ß');

@@ -34,6 +34,7 @@ const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, xp: 120, learn: { done: { 1: true, 2: true } } };
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const { pauseNow } = require('./lib/until');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): open them all, so axe and the checks see every card */
 const { spawnSync } = require('child_process');
 const found = new Map();
 /* A11Y_ONLY=2,7a runs only those sections (while working on them); the default runs everything. */
@@ -106,7 +107,9 @@ const want = (n) => (n === '8' ? SHARD !== 1 || SHARDS === 1 : SHARD === 1 || SH
     await p.clock.resume();
   };
   const ev = (p, fn, arg) => p.evaluate(fn, arg);
-  const go = async (p, v) => { await ev(p, (v) => TR.go(v), v); };
+  /* Me is in sections (meGroups, on as shipped), only the first open: every section, "More" disclosure and the badges
+     are opened on Me, since axe skips hidden content (and the steps below use controls inside them). */
+  const go = async (p, v) => { await ev(p, (v) => TR.go(v), v); if (v === 'me') await ME.openAllMe(p); };
 
   /* Tries to reach a state; a step that cannot be reached is a failure (the audit would otherwise miss it). */
   const step = async (p, label, fn) => { try { await fn(); } catch (e) { errs.push('COULD NOT REACH ' + label + ': ' + e.message.split('\n')[0]); return; } await audit(p, label); };

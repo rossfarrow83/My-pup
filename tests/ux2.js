@@ -10,12 +10,14 @@
       trick" goes to the Skill board, which lists each locked trick with what unlocks it; nothing once all are unlocked;
    5. the theory test has "Leave the test", which asks first and says what is kept; leaving marks nothing (no score, no
       points, nothing for review) and puts an earlier result back as it was; "Keep going" returns to the same question;
-   6. the first toast uses the Road's Next step words, one line in German at 390 px, clear of the stop titles;
+   6. the first toast uses the Road's Next step words, one line in German at 390 px (two at most with other fonts, and
+      a wrapped toast uses its full width, not half the screen), clear of the stop titles;
    7. the Learn tab shows "N of 12 lessons done" (the kitten course counts its own lessons);
    8. the first-run room: lower, with a window on the wall and a bigger puppy on a laptop, the puppy clear of the Bowl
       label and the door (tests/firstrun.js checks 320 and 390 px in more languages and courses);
    9. "Pick a look": every puppy in a row at the same height, whatever its label wraps to;
-   11. "Untimed" (en), "Ohne Uhr" (de), "Heb gloc" (cy): the speed and session buttons each stay on one line.
+   11. "Untimed" (en), "Ohne Uhr" (de), "Heb gloc" (cy): the speed and session buttons each stay on one line, none
+      clipped or outside its card (one row here; two allowed, as fonts differ on other machines).
    And axe (WCAG 2.2 AA) finds nothing on the screens changed, at 320 px, light and dark.
    Nothing here changes scores, game rules, prices or lesson facts.
    Run with: NODE_PATH=$(npm root -g) node tests/ux2.js */
@@ -254,11 +256,15 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
       const t = document.getElementById('toast'), tr = t.getBoundingClientRect(), nb = document.querySelector('.nextbar [data-next]'), nbr = document.querySelector('.nextbar').getBoundingClientRect();
       const lh = parseFloat(getComputedStyle(t).lineHeight) || 20, pad = parseFloat(getComputedStyle(t).paddingTop) + parseFloat(getComputedStyle(t).paddingBottom);
       const titles = [...document.querySelectorAll('.stop-lab b')].map((x) => x.getBoundingClientRect()).filter((x) => x.bottom <= nbr.top && x.top >= 0);
-      return { text: t.textContent, label: TR.nextStep().label, next: nb.textContent, lines: Math.round((tr.height - pad) / lh), covers: titles.filter((x) => x.left < tr.right && tr.left < x.right && x.top < tr.bottom && tr.top < x.bottom).length };
+      return { text: t.textContent, label: TR.nextStep().label, next: nb.textContent, lines: Math.round((tr.height - pad) / lh), width: Math.round(tr.width), room: Math.round(Math.min(420, innerWidth * 0.92)), covers: titles.filter((x) => x.left < tr.right && tr.left < x.right && x.top < tr.bottom && tr.top < x.bottom).length };
     });
     check(r.text === fill(STR[lang]['onboarding.saved_next_step'], { label: r.label }) && r.next === fill(STR[lang]['road.next_step_2'], { label: r.label }), `${tag}: the first toast names the Road's Next step in the same words ("${r.text}" / "${r.next}")`, r);
     if (lang === 'en') check(r.text === 'Saved on this phone. Next step: Breed matcher.', 'English: "Saved on this phone. Next step: Breed matcher."', r.text);
-    check(r.lines <= (viewport.width === 320 ? 2 : 1), `${tag}: the toast is ${r.lines} line(s) (was four in German)`, r);
+    /* Line breaks depend on the fonts installed (GitHub's Linux runners have others than this machine), so up to two
+       lines pass; the bug was four lines in German, the toast held to half the screen's width. A toast that wraps
+       must use (nearly) all the width it may have. */
+    check(r.lines <= 2, `${tag}: the toast is ${r.lines} line(s) (at most two; was four in German)`, r);
+    check(r.lines === 1 || r.width >= r.room * 0.8, `${tag}: a toast that wraps uses the width it may have (${r.width} of ${r.room} px), not half the screen`, r);
     check(r.covers === 0, `${tag}: the toast covers none of the Road's stop titles (those above the Next step bar)`, r);
     if (lang === 'de' && scheme === 'light' && viewport.width === 390) await shot(p, 'toast-de');
     await p.context().close();
@@ -338,17 +344,27 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
     const p = await mk({ save: CHOSEN, viewport, colorScheme: scheme, lang });
     await p.evaluate(() => TR.go('test'));
     const label = await p.locator('[data-pace="untimed"]').innerText();
-    const rowsOf = (sel) => p.evaluate((x) => new Set([...document.querySelectorAll(x)].map((el) => Math.round(el.getBoundingClientRect().top))).size, sel);
+    /* Whether a row of buttons fits, whatever the fonts (GitHub's Linux runners have others than this machine, so one
+       row here can be two there): no button's words clipped, every button inside its card and the screen, two rows at most. */
+    const fits = (sel) => p.evaluate((x) => {
+      const els = [...document.querySelectorAll(x)];
+      const rows = new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))).size;
+      const bad = els.filter((el) => {
+        const r = el.getBoundingClientRect(), c = (el.closest('.card') || el.parentElement).getBoundingClientRect();
+        return el.scrollWidth > el.clientWidth + 1 || r.left < c.left - 1 || r.right > c.right + 1 || r.left < 0 || r.right > innerWidth + 1;
+      }).map((el) => el.textContent.trim());
+      return { rows, bad, ok: !!els.length && rows <= 2 && !bad.length };
+    }, sel);
     const pace = await linesOf(p, '[data-pace]');
     check(label === STR[lang]['pace.untimed'] && pace.length === 4 && pace.every((n) => n === 1), `${tag}: the speed row's "${label}" stays on one line, as do the others`, pace);
-    if (viewport.width >= 390) check(await rowsOf('[data-pace]') === 1, `${tag}: the four speed buttons share one row`);
+    if (viewport.width >= 390) { const f = await fits('[data-pace]'); check(f.ok, `${tag}: the four speed buttons fit: none clipped or outside its card, two rows at most (${f.rows} here)`, f); }
     if (lang === 'en') check(label === 'Untimed', 'English: "Untimed"', label);
     await p.evaluate(() => TR.go('trial'));
     await p.click('[data-sim="start"]');
     await p.waitForSelector('[data-sim-session]', { timeout: 5000 }).catch(() => {});
     const ses = await linesOf(p, '[data-sim-session]'), sl = await p.locator('[data-sim-session="0"]').innerText();
     check(sl === STR[lang]['sim.ui.no_limit'] && ses.length === 4 && ses.every((n) => n === 1), `${tag}: the session row's "${sl}" stays on one line, as do the others`, ses);
-    if (viewport.width >= 390) check(await rowsOf('[data-sim-session]') === 1, `${tag}: the four session buttons share one row`);
+    if (viewport.width >= 390) { const f = await fits('[data-sim-session]'); check(f.ok, `${tag}: the four session buttons fit: none clipped or outside its card, two rows at most (${f.rows} here)`, f); }
     check(await noSideways(p), `${tag}: no sideways scrolling`);
     if (lang === 'en' && viewport.width === 390) await shot(p, 'session');
     if (viewport.width === 320) await axe(p, `session length, ${tag}`);

@@ -39,6 +39,7 @@ import { connect, createUser } from "./lib/db.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const ready = require("../lib/ready.js");
+const ME = require("../lib/me.js");   /* Me in sections (meGroups, on as shipped): opens the section holding a card first */
 const WORK = path.join(HERE, ".stack");
 const SHOTS = path.join(WORK, "shots");
 
@@ -113,6 +114,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* Sign in on the Me screen with the code from the email, as people do in the app. */
   const signIn = async (p, email) => {
     if (!(await p.evaluate(() => S.view === "me"))) await p.evaluate(() => go("me"));
+    await ME.openMeFor(p, "#acct", { timeout: 15000 });
     await p.waitForSelector("#acct-email");
     const before = await mail.seen(email);
     await p.fill("#acct-email", email);
@@ -186,6 +188,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* ---------- Household: invite by email, join from the link, a shared live trial ---------- */
   await journey("household", ["ada"], async () => {
     await ada.evaluate(() => go("me"));
+    await ME.openMeFor(ada, "#acct");
     await ada.click('[data-act="ahouse"]');
     await ada.waitForSelector('[data-act="ainvite"]');
     ids.house = (await db.one("select household_id from public.household_members where user_id = $1 and role = 'owner'", [ids.ada]) || {}).household_id;
@@ -196,6 +199,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const code = (/#invite=([A-Za-z0-9-]+)/.exec(link) || [])[1];
     check(!!code && link.startsWith(APP), "household: an invite link to this site", link);
     /* Email it to Ben: queued in the database, sent by the email Worker's every-minute cron through the provider. */
+    await ME.openMeFor(ada, "#em-invite-to");
     await ada.waitForSelector("#em-invite-to");
     await ada.fill("#em-invite-to", BEN);
     await ada.click('[data-act="eminvite"]');
@@ -211,6 +215,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* Ben opens the link from the email, signs in, and joins. */
     ben = await phone("ben", SAVE("Ben Jones"));
     await ben.goto(emailed || link);
+    await ME.openMeFor(ben, "#acct", { timeout: 15000 });
     await ben.waitForSelector("#acct-email");
     check(/sign in to join/i.test(await text(ben, "#acct")), "household: the invite link asks Ben to sign in to join");
     const s = await signIn(ben, BEN);
@@ -241,6 +246,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       return route.fulfill({ status: 200, contentType: "text/html", body: `<!doctype html><meta http-equiv="refresh" content="0;url=${back}"><title>Paid</title>` });
     });
     await ada.evaluate(() => go("me"));
+    await ME.openMeFor(ada, "#pay-me");
     await ada.click('#pay-me [data-act="paysee"]');
     await ada.click('[data-act="paypick"][data-pass="household"]');
     await ada.check("#pay-consent");
@@ -258,12 +264,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(ent && ent.pass === "household" && ent.sandbox === true && !ent.revoked_at && /^cs_test_/.test(ent.source_ref), "stripe: the webhook grants Ada a Household pass in the database (marked as a test payment)", ent);
     check(/Household pass/.test(await text(ada, "#view")), "stripe: back from Checkout, the app says Ada has the Household pass");
     await ada.evaluate(() => go("me"));
+    await ME.openMeFor(ada, "#pay-me");
     await until(ada, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "the pass in Me");
     check(/Household pass/.test(await text(ada, "#pay-me")), "stripe: Me shows the pass from the account");
     /* Ben, in Ada's household, is covered by it on his own phone. */
     if (!skip("stripe: Ben covered by the household pass", ["ben", "house"])) {
       await ben.reload();
       await ben.evaluate(() => go("me"));
+      await ME.openMeFor(ben, "#pay-me");
       await until(ben, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "Ben covered by the household pass");
       check(/Household pass/.test(await text(ben, "#pay-me")), "stripe: Ben's phone has the Household pass through Ada's household");
     }
@@ -380,6 +388,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* ---------- Pilot: join with a code, send feedback ---------- */
   await journey("pilot", ["ben"], async () => {
     await ben.evaluate(() => go("me"));
+    await ME.openMeFor(ben, "#me-pilot");
     await ben.waitForSelector("#pilot-code");
     await ben.fill("#pilot-code", PILOT_CODE);
     await ben.click('#me-pilot [data-act="pilotjoin"]');
@@ -460,6 +469,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await adm.context().close();
     /* Cat deletes her account in the app. */
     await cat.evaluate(() => go("me"));
+    await ME.openMeFor(cat, "#acct");
     await cat.click('[data-act="adelete"]');
     await until(cat, () => !window.TRCloud.user() && /deleted/i.test((document.querySelector("#acct-msg") || document.body).textContent || ""), null, "account deleted");
     const gone = await db.one("select (select count(*) from auth.users where id = $1)::int as users, (select count(*) from public.progress where user_id = $1)::int as progress", [ids.cat]);

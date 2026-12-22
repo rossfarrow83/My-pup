@@ -3,6 +3,7 @@
    older local progress; household set-up and invite; invite links; checkable certificate with a QR code; delete. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a card first */
 const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
@@ -124,6 +125,7 @@ const STUB = `(function () {
   const focused = () => p.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, id: a.id, inView: !!a.closest('#view'), h1: a.matches('#view h1'), text: (a.textContent || '').trim().slice(0, 40), value: a.value, caret: a.selectionStart }; });
   // Open Me from the tab bar with the keyboard: focus goes to its heading
   await p.focus('#tabs [data-go="me"]'); await p.keyboard.press('Enter');
+  await ME.openMeFor(p, '#acct');   /* the Account section (it stays open across the redraws below); focus is not moved */
   await p.waitForSelector('#acct-email');
   let f = await focused();
   check(f.h1, 'keyboard: opening Me from the tab bar puts focus on its heading');
