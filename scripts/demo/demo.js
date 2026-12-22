@@ -150,6 +150,30 @@
         return show("pass");
       });
     } },
+    /* Me in sections (meGroups, docs/me-groups.md): the contents list and the five sections, the first open. The sample
+       learner is in a sample pilot group (TRDemoSample pilotMe), so the Community section has the pilot and the pilot
+       surveys cards; the group's name shows once the app has asked for it. */
+    { id: "me", page: "app", run: function () {
+      return seeded("me").then(function () { return show("me"); })
+        .then(function () { return wait(function () { return $("#view #me-toc") && $("#view .me-sec"); }, 10000); })
+        .then(function () { return wait(function () { var c = $("#me-pilot"); return c && /\(sample\)/.test(c.textContent); }, 6000).catch(function () { return null; }); })
+        .then(function () { var v = $("#view"); if (v) v.scrollTop = 0; });
+    } },
+    /* The pilot's entry survey (pilotSurveys, docs/pilot-surveys.md), opened from its offer on the Road with the offer's
+       own Start button. Once the tour has finished the course (the certificate stop) the Road offers the exit survey
+       instead, so the entry survey is opened from Me's Pilot surveys card, as a participant would. */
+    { id: "psurvey", page: "app", run: function () {
+      var joined = function () { try { var p = JSON.parse(localStorage.getItem("trialrun.pilot.v1") || "null"); return !!(p && p.joined); } catch (e) { return false; } };
+      return seeded("psurvey")
+        .then(function () { return wait(joined, 10000).catch(function () { return null; }); })
+        .then(function () { return show("road"); })
+        .then(function () { TR().rerender(); return wait(function () { return $('#psv-offer [data-act="psvopen"][data-survey="entry"]'); }, 5000).catch(function () { return null; }); })
+        .then(function (b) {
+          if (b) { into("#psv-offer"); b.click(); return; }
+          return show("me").then(function () { return click('#me-psv [data-act="psvopen"][data-survey="entry"]', 10000); });
+        })
+        .then(function () { return wait(function () { return TR().S.view === "psurvey" && $("#view #psv-form"); }, 10000); });
+    } },
     { id: "household", page: "app", run: function () {
       return seeded("household").then(function () {
         var T = TR(); T.S.house.people = ["Sam", "Alex", "Jo"];
@@ -173,8 +197,29 @@
     } },
     { id: "cohort", page: "partners", run: function () { return portal(window.TRStandIns.ORG.id, "cohort"); } },
     { id: "council", page: "partners", run: function () { return portal(window.TRStandIns.COUNCIL.id, "area"); } },
-    { id: "insights", page: "admin", run: function () { return click('.anav .tab[data-tab="insights"]', 20000); } }
+    { id: "insights", page: "admin", run: function () { return click('.anav .tab[data-tab="insights"]', 20000); } },
+    /* The Pilot tab's Trends (docs/pilot-trends.md): the two sample groups' weekly snapshots, scrolled to. */
+    { id: "pilottrends", page: "admin", run: function () {
+      return click('.anav .tab[data-tab="pilot"]', 20000)
+        .then(function () { return wait(function () { return $("#pi-trends table"); }, 20000); })
+        /* the Surveys section and the feedback load after Trends: scrolled once everything has loaded and the page's
+           height has stayed the same for a moment */
+        .then(function () { return wait(function () { return $("#pi-sv-entry") && !$("#tab-pilot .loading"); }, 15000).catch(function () { return null; }); })
+        .then(function () { var h = -1, same = 0; return wait(function () { var n = document.documentElement.scrollHeight; same = n === h ? same + 1 : 0; h = n; return same >= 6; }, 6000).catch(function () { return null; }); })
+        .then(function () { pageInto("#pi-trends"); });
+    } },
+    /* The Retention tab (docs/retention.md): the deletion schedule, off, with the stand-in's dry run. */
+    { id: "retention", page: "admin", run: function () {
+      return click('.anav .tab[data-tab="retention"]', 20000).then(function () { return wait(function () { return $("#rt-state"); }, 20000); })
+        .then(function () { window.scrollTo(0, 0); });   /* from Trends, the page would stay scrolled down */
+    } }
   ];
+  /* Scrolls a page that scrolls as a whole (the admin console) to an element, just under the banner, which sticks to the
+     top there. */
+  function pageInto(sel) {
+    var el = $(sel); if (!el) return;
+    window.scrollBy(0, el.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8);
+  }
   function portal(org, tab) {
     return wait(function () { return $("#org-pick"); }, 20000).then(function (sel) {
       if (sel.value !== org) { sel.value = org; sel.dispatchEvent(new Event("change", { bubbles: true })); }

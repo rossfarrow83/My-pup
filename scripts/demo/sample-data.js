@@ -1,10 +1,12 @@
 /* The demo's sample data (docs/demo.md): richer answers laid over the stand-ins' (tests/lib/standin-answers.js, whose
    answers are deliberately empty so the tests stay simple), so the presenter's tour has something to show: a household,
-   meet-ups, an answered expert question, a partner cohort and admin insights. Loaded by the demo build only, before
+   meet-ups, an answered expert question, a partner cohort, admin insights and the closed pilot (two sample groups, their
+   weekly trends and survey counts; the sample learner in one of them). Loaded by the demo build only, before
    demo-kit/net.js, which lays it over the stand-ins with TRStandIns.overlay(). Never part of www/.
    Every name, organisation, place and figure here is made up for the demo and says so on screen (the banner). No real
    people, contacts or statistics. The shapes are the ones each feature's own suite uses (tests/live-households.js,
-   tests/meetups.js, tests/expert-qa.js, tests/partners2.js, tests/analytics.js). */
+   tests/meetups.js, tests/expert-qa.js, tests/partners2.js, tests/analytics.js, tests/pilot-trends.js,
+   tests/pilot-surveys.js). */
 (function () {
   "use strict";
   var A = window.TRStandIns;
@@ -151,6 +153,78 @@
     row: function (seq) { var t = liveGet(); return t ? t.log.filter(function (x) { return x.seq === seq; })[0] || null : null; }
   };
 
+  /* The closed pilot, for the admin console's Pilot tab (the report, Trends and Surveys) and the sample learner's pilot
+     group. Two made-up groups; every count is invented for the demo. The shapes are tests/pilot-trends.js's
+     (admin_pilot_report, admin_pilot_snapshots, 0046) and tests/pilot-surveys.js's (admin_pilot_surveys, 0043). */
+  var monday = function (n) { var d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 7 * n); return d.toISOString().slice(0, 10); };
+  var PILOT_GROUPS = [{ id: "00000000-0000-4000-8000-0000000000a1", label: "Sampleton rescue group (sample)" }, { id: "00000000-0000-4000-8000-0000000000a2", label: "Example vets group (sample)" }];
+  var PG1 = PILOT_GROUPS[0].id, PG2 = PILOT_GROUPS[1].id;
+  /* One group's counts (the measures of 0046's snapshots). */
+  var PC = function (joined, started, finished, test, feedback, entry, exit) {
+    return { joined: joined, with_progress: joined, trial_started: started, trial_finished: finished, lesson_any: joined, lessons_all: finished,
+      test_passed: test, certificate: test, feedback: feedback, rated: feedback, survey_entry: entry, survey_exit: exit, survey_both: exit };
+  };
+  var PSUMS = ["joined", "with_progress", "trial_started", "trial_finished", "lesson_any", "lessons_all", "test_passed", "certificate", "feedback", "rated", "survey_entry", "survey_exit", "survey_both"];
+  var pAll = function (rows, extra) { var o = {}; PSUMS.forEach(function (m) { o[m] = rows.reduce(function (a, r) { return a + (r ? r[m] || 0 : 0); }, 0); }); return Object.assign(o, extra); };
+  /* Five saved weeks (oldest first, weeks 5 to 1 before this one) and the counts now; the second group starts a week later. */
+  var PK1 = [PC(3, 1, 0, 0, 1, 3, 0), PC(6, 3, 0, 0, 2, 5, 0), PC(8, 5, 1, 1, 4, 7, 0), PC(10, 7, 3, 2, 5, 9, 1), PC(12, 9, 5, 4, 7, 10, 2)];
+  var PK2 = [null, PC(2, 1, 0, 0, 1, 2, 0), PC(3, 2, 0, 0, 1, 3, 0), PC(5, 3, 1, 0, 2, 4, 0), PC(6, 4, 2, 1, 3, 5, 1)];
+  var PNOW = {}; PNOW[PG1] = PC(13, 10, 6, 5, 8, 11, 3); PNOW[PG2] = PC(7, 5, 3, 2, 4, 6, 2);
+  /* Usage statistics for all groups, each week: installs active in the last 7 days, then [cohort, day-1 eligible, back on
+     day 1, day-7 eligible, back on day 7]. */
+  var PRET = [[5, 4, 3, 2, 0, 0], [9, 7, 6, 4, 3, 2], [12, 9, 8, 6, 6, 4], [15, 12, 11, 8, 9, 5], [18, 15, 14, 11, 12, 7]];
+  var pRet = function (r, noGroup) { return { feedback_no_group: noGroup, installs_7_days: r[0], return_cohort: r[1], return_d1_eligible: r[2], return_d1: r[3], return_d7_eligible: r[4], return_d7: r[5] }; };
+  var pilotSnapshots = function () {
+    var out = [], snap = function (week, cid, counts) { return { week: week, cohort_id: cid, taken_on: new Date(Date.parse(week) + 6 * day).toISOString().slice(0, 10), via: "database", counts: counts }; };
+    for (var i = 0; i < 5; i++) {
+      var wk = monday(5 - i);
+      out.push(snap(wk, PG1, PK1[i]));
+      if (PK2[i]) out.push(snap(wk, PG2, PK2[i]));
+      out.push(snap(wk, null, pAll([PK1[i], PK2[i]], pRet(PRET[i], i < 2 ? 0 : 1))));
+    }
+    return { generated_at: new Date().toISOString(), week: monday(0), pg_cron: true, scheduled: true, cohorts: PILOT_GROUPS,
+      current: [{ cohort_id: PG1, counts: PNOW[PG1] }, { cohort_id: PG2, counts: PNOW[PG2] }, { cohort_id: null, counts: pAll([PNOW[PG1], PNOW[PG2]], pRet([22, 19, 18, 14, 15, 9], 1)) }],
+      snapshots: out };
+  };
+  /* The last 8 weeks for each group (oldest first): new joins, feedback and its average rating. */
+  var PWEEKS = {}; PWEEKS[PG1] = [[0, 0], [0, 0], [3, 1], [3, 1], [2, 2], [2, 1], [2, 2], [1, 1]]; PWEEKS[PG2] = [[0, 0], [0, 0], [0, 0], [2, 1], [1, 0], [2, 1], [1, 1], [1, 1]];
+  var pWeeks = function (id) { return PWEEKS[id].map(function (w, i) { return { week: monday(7 - i), joined: w[0], feedback: w[1], avg_rating: w[1] ? [4, 4.5, 4, 5][i % 4] : null }; }); };
+  /* Survey answers (choices only), one row per survey, numbered people (never accounts), as admin_pilot_surveys gives
+     them: the first 3 people of group 1 and 2 of group 2 did both surveys. */
+  var PTOPICS = ["toilet", "nights", "alone", "body", "vet", "safe"];
+  var grid = function (base, k) { var g = {}; PTOPICS.forEach(function (tp, i) { g[tp] = Math.max(1, Math.min(5, base + ((i + k) % 3) - 1)); }); return g; };
+  var pilotSurveyRows = function () {
+    var rows = [], n = 0, LIK = ["definitely", "probably", "not_sure", "probably", "probably_not"], PICK = ["learner", "household", "learner", "neither", "learner"];
+    [[PG1, 11, 3], [PG2, 6, 2]].forEach(function (g, gi) {
+      var label = PILOT_GROUPS[gi].label;
+      for (var i = 0; i < g[1]; i++) {
+        n++;
+        var lang = i % 5 === 4 ? "cy" : "en";
+        rows.push({ respondent: n, cohort_id: g[0], cohort: label, survey: "entry", answers: { S1: i % 4 === 3 ? "rescue" : "puppy", S2: "no", S3: i % 3 ? "no" : "yes", S6: grid(2, i) },
+          quote_consent: null, has_free_text: i % 2 === 0, locale: lang, completed_at: at(-(30 - i - gi * 7), 10) });
+        if (i < g[2]) rows.push({ respondent: n, cohort_id: g[0], cohort: label, survey: "exit",
+          answers: { E1: "puppy", E2: i ? "most" : "all", E4: { lessons: 4, sim: 5, test: 4, plate: 3, clips: "not_tried" }, E5: "probably", E6: grid(4, i), E8: LIK[(i + gi) % 5], E9: LIK[(i + gi + 2) % 5], E10: PICK[(i + gi) % 5] },
+          quote_consent: i === 0 ? "yes" : "no", has_free_text: i === 0, locale: lang, completed_at: at(-(3 - i), 15) });
+      }
+    });
+    return rows;
+  };
+  var pilotReport = function () {
+    var rows = pilotSurveyRows();
+    var sv = PILOT_GROUPS.map(function (k) {
+      var mine = rows.filter(function (r) { return r.cohort_id === k.id; }), recent = function (s) { return mine.filter(function (r) { return r.survey === s && Date.parse(r.completed_at) > Date.now() - 7 * day; }).length; };
+      var e = mine.filter(function (r) { return r.survey === "entry"; }).length, x = mine.filter(function (r) { return r.survey === "exit"; }).length;
+      return { id: k.id, label: k.label, entry: e, exit: x, both: x, entry_7_days: recent("entry"), exit_7_days: recent("exit") };
+    });
+    return { generated_at: new Date().toISOString(),
+      cohorts: PILOT_GROUPS.map(function (k, i) {
+        return Object.assign({ id: k.id, label: k.label, created_at: monday(6) + "T09:00:00Z", joined_7_days: 1, avg_rating: i ? 4.3 : 4.4, feedback_7_days: 1, codes: 15, codes_open: 15 - PNOW[k.id].joined,
+          last_stop: i ? [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 2] : [1, 0, 1, 2, 1, 1, 0, 2, 1, 1, 3], weeks: pWeeks(k.id) }, PNOW[k.id]);
+      }),
+      no_cohort_feedback: { feedback: 1, avg_rating: 4, feedback_7_days: 0 }, usage_7_days: { installs: 22, joined: 2, feedback_opened: 7, feedback_sent: 3 },
+      surveys: { cohorts: sv, no_cohort: { entry: 0, exit: 0 } } };
+  };
+
   window.TRDemoSample = {
     LIVE: LIVE,
     /* Who the household panel shows online once the demo's live connection is up (demo-kit/net.js): two of the three. */
@@ -189,7 +263,10 @@
         var passed = score >= (T.MC_PASS || 0) && blocks.every(function (n) { return n >= (T.MC_BLOCK_PASS || 0); });
         return ok({ score: score, blocks: blocks, passed: passed, total: total });
       },
-      partnerDashboard: function () { return ok({ counts: { invites: 24, starts: 18, completions: 11 }, people: [] }); }
+      partnerDashboard: function () { return ok({ counts: { invites: 24, starts: 18, completions: 11 }, people: [] }); },
+      /* The sample learner is in a pilot group (made up), so the pilot's entry survey is offered on the Road and the
+         Pilot surveys card is in Me (features/pilotsurveys; docs/pilot-surveys.md). */
+      pilotMe: function () { return ok({ cohort: { label: PILOT_GROUPS[0].label, joined_at: at(-2, 9) } }); }
     },
     RPC: {
       qa_me: function () { return { adult: true, suspended: false, questions_per_day: 3, pending_max: 3, pending: 0, expert: null }; },
@@ -197,6 +274,11 @@
       qa_question: function (a) { return a.p_id === Q2.id ? question(Q2, []) : question(Q1, [A1]); },
       partners2_cohort: function () { return { sharing: 18, started: 18, halfway: 14, all_stops: 11, test_passed: 9, certificate: 8, weeks: weeks(), named: [{ name: "Sam (sample)", stops_done: 10, test_passed: true, certificate: true }, { name: "Alex (sample)", stops_done: 6, test_passed: false, certificate: false }] }; },
       admin_insights: insights,
+      /* The Pilot tab: the report, Trends (weekly snapshots) and Surveys, for the two sample groups. */
+      admin_pilot_report: pilotReport,
+      admin_pilot_snapshots: pilotSnapshots,
+      admin_pilot_surveys: function () { return { generated_at: new Date().toISOString(), rows: pilotSurveyRows() }; },
+      admin_pilot_survey_quotes: function () { return [{ cohort: PILOT_GROUPS[0].label, survey: "exit", question: "E7", text: "A sample comment for the demo, not a real participant's words.", completed_at: at(-3, 15) }]; },
       /* Two sample listings in Local help's directory (tests/directory.js's shape), with no contact details. */
       directory_listings: function () {
         var L = function (o) { return Object.assign({ description: null, website: null, phone: null, email: null, nation: "eng", body: null, checked: ["identity", "not_breeder"], verified_on: ymd(-20), paid: false, referral: false, town: "Sampleton", areas: ["Sampleton"] }, o); };

@@ -6,8 +6,10 @@
       (config.js demo.publish false, and the Pages workflow's step builds nothing then); demo:zip writes the zip with
       its README, serve.mjs and the site, and serve.mjs serves it.
    2. The tour, in English at 390 and 1280 px and in German at 390 px: every stop of the presenter panel (the first run,
-      the realistic puppy game mid-day, a lesson card, a draft lesson clip playing, the theory test, the certificate, shared households (sharing a live trial with them, a rota change), the
-      companion, meet-ups, expert Q&A, a partner's cohort, a council's dashboard, admin insights), opened from the
+      the realistic puppy game mid-day, a lesson card, a draft lesson clip playing, the theory test, the certificate, Me
+      in sections, the pilot's entry survey, shared households (sharing a live trial with them, a rota change), the
+      companion, meet-ups, expert Q&A, a partner's cohort, a council's dashboard, admin insights, the Pilot tab's
+      Trends with the sample groups, the Retention tab), opened from the
       banner. On every screen: the banner is there, in the chosen language, and in the page's flow above the app (it
       covers nothing, also at 320 px); no request leaves the demo's own origin (every request is recorded); no console
       error and no uncaught error; every call the app makes has a sample answer; axe (WCAG 2.2 AA, the allow-list in
@@ -179,7 +181,9 @@ async function banner(p, info, lang) {
     const covered = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((c) => !el.contains(c) && c.offsetParent)
       .filter((c) => { const q = c.getBoundingClientRect(); const x = q.left + q.width / 2, y = q.top + q.height / 2; return q.width && y >= r.top && y < r.bottom && x >= r.left && x <= r.right && !clipped(c, x, y) && el.contains(document.elementFromPoint(x, y)); })
       .map((c) => c.outerHTML.slice(0, 80));
-    return { text: text && text.textContent, lang: el.getAttribute('lang'), first: document.body.firstElementChild === el, bottom: r.bottom, top: r.top, nextTop: next ? next.getBoundingClientRect().top : 0, covered,
+    /* In the page's coordinates (scrollY is 0 on the app page, which scrolls inside its own screen): a stop on a page
+       that scrolls as a whole (Pilot trends) is scrolled down, and the banner, first in the page (checked below), sticks to the top over it. */
+    return { text: text && text.textContent, lang: el.getAttribute('lang'), first: document.body.firstElementChild === el, bottom: (scrollY ? 0 : r.top) + r.height, top: r.top, nextTop: next ? next.getBoundingClientRect().top + scrollY : 0, covered,
       visible: r.height > 0 && getComputedStyle(el).visibility !== 'hidden', fixedish: app ? true : getComputedStyle(el).position === 'sticky' };
   });
   const where = `${info.combo} ${info.where}`;
@@ -222,6 +226,12 @@ const EXPECT = {
   }),
   theory: (s, p) => s.view === 'test' && p.evaluate(() => TR.S.test.mc.status === 'run' && !!document.querySelector('#view [data-tq]')),
   certificate: (s, p) => s.view === 'pass' && p.evaluate(() => !!document.querySelector('#view .cert')),
+  /* Me in sections, the first open; the sample learner is in the sample pilot group (the pilot card names it) */
+  me: (s, p) => s.view === 'me' && p.evaluate(() => !!document.querySelector('#view #me-toc') && document.querySelectorAll('#view .me-sec').length >= 4 &&
+    document.querySelector('#view .me-sec-btn').getAttribute('aria-expanded') === 'true' && /Sampleton rescue group \(sample\)/.test((document.querySelector('#me-pilot') || {}).textContent || '') && !!document.querySelector('#me-psv')),
+  /* the pilot's entry survey open at its first question (after the certificate stop the Road offers the exit survey,
+     so the stop opens the entry survey from Me) */
+  psurvey: (s, p) => s.view === 'psurvey' && p.evaluate(() => { const f = document.getElementById('psv-form'); return !!f && f.dataset.q === 'S1' && !!document.getElementById('q-now'); }),
   /* the demo's live connection is up (demo-kit/net.js TRDemoCloud), not stuck "connecting" until the app gives up */
   household: (s, p) => s.view === 'trial' && p.evaluate(() => !!document.querySelector('#lh-panel') && TR.RT.status === 'live'),
   companion: (s) => s.view === 'companion',
@@ -229,7 +239,17 @@ const EXPECT = {
   qa: (s, p) => s.view === 'qa' && p.evaluate(() => document.querySelectorAll('#view .qa-list > li').length >= 2),
   cohort: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="cohort"][aria-current="page"]') && /18/.test(document.querySelector('main').innerText)),
   council: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="area"][aria-current="page"]')),
-  insights: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="insights"][aria-current="page"]'))
+  insights: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="insights"][aria-current="page"]')),
+  /* the Pilot tab with the two sample groups' counts (not zeros), their weekly snapshots in Trends (five saved weeks
+     and "Now" for each group and all groups) and the survey counts; Trends scrolled to, below the banner */
+  pilottrends: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => {
+    const txt = (id) => ((document.getElementById(id) || {}).innerText || '');
+    const rows = [...document.querySelectorAll('#pi-trends table[id$="-table"] tbody tr')].length, top = document.getElementById('pi-trends').getBoundingClientRect().top;
+    return !!document.querySelector('.anav .tab[data-tab="pilot"][aria-current="page"]') && /Sampleton rescue group \(sample\)/.test(txt('pi-cohorts')) && /Example vets group \(sample\)/.test(txt('pi-cohorts')) &&
+      /\b13\b/.test(txt('pi-cohorts')) && rows >= 6 * 2 + 5 && !!document.getElementById('pi-tr-return') && /^17/.test(txt('pi-sv-entry')) &&
+      top >= document.getElementById('demo-banner').getBoundingClientRect().bottom && top < innerHeight / 2;
+  }),
+  retention: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="retention"][aria-current="page"]') && !!document.getElementById('rt-state') && !!document.getElementById('rt-items'))
 };
 
 async function tour(b, URL, o) {

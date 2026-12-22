@@ -24,8 +24,8 @@ Every page carries a dark banner at the top:
   stand-in accounts client (`cloudStub()`), signed in as a sample person who is also an admin and runs three sample
   organisations (a rescue, a council, examiners). `scripts/demo/sample-data.js` lays a little more over those answers
   so the tour has something to show: a household of three, three meet-ups, an answered expert question, a partner's
-  cohort, two directory listings, admin insights, the payments Worker confirming the sample pass, and server marking
-  using the app's own question bank. Every name, place, organisation and figure is made up and labelled "sample".
+  cohort, two directory listings, admin insights, the payments Worker confirming the sample pass, server marking
+  using the app's own question bank, and the closed pilot (see [The pilot's sample data](#the-pilots-sample-data)). Every name, place, organisation and figure is made up and labelled "sample".
   The household's live connection (`TRDemoCloud` in `scripts/demo/net.js`, applied to the stand-in client by
   `js/cloud.js`) says it is up at once, with two of the three online: the stand-in client copies its answers as data,
   so it cannot call the app back, and without this the app gave up after its 10-second connect timeout and the panel
@@ -49,6 +49,24 @@ Every page carries a dark banner at the top:
   everything, and the demo keeps all it stores under its own `trialrun-demo:` prefix, so on a site that also serves
   the real app it never reads, overwrites or resets real progress. Its service worker caches nothing.
 - **the partner portal and the admin console** are in it too (`partners/`, `admin/`), signed in as the demo admin.
+
+### The pilot's sample data
+
+Every flag is on, so the admin console has a Pilot tab and the app the pilot and its surveys. Without data the tab
+showed zeros and the survey was never offered, so `scripts/demo/sample-data.js` adds, in the shapes of
+`tests/pilot-trends.js` and `tests/pilot-surveys.js`:
+
+- **two made-up pilot groups**, "Sampleton rescue group (sample)" (13 joined) and "Example vets group (sample)" (7):
+  `admin_pilot_report` (counts, last stops, the last 8 weeks, survey counts per group), `admin_pilot_snapshots` (five
+  saved ISO weeks before this one, Monday to Sunday UTC, the second group starting a week later, and the counts now;
+  the all-groups rows carry the return after the first day), `admin_pilot_surveys` (choices only, numbered people:
+  17 entry and 5 exit surveys) and one quote, labelled as a sample.
+- **the sample learner in a group**: the stand-in accounts client's `pilotMe` answers "Sampleton rescue group
+  (sample)", joined two days ago, so the entry survey is offered on the Road and the pilot surveys card is in Me.
+  Answers given in the demo stay in the demo's storage ("Reset demo" clears them).
+
+Weeks are counted back from the day the demo is opened, so the dates always look current. Every figure is invented
+for the demo; none is a result of the pilot.
 
 ## Build it, zip it
 
@@ -81,6 +99,8 @@ account's progress, `scripts/store/screenshots.json` `demoState`, with a learner
 | Watch a lesson clip (draft) | Lesson 1's draft narrated clip playing on its first card, with its captions and the "Draft – not yet reviewed" badge (`lessonClips`, [lesson-clips.md](lesson-clips.md)). English only: German and Welsh have no clips, so there the lesson opens without one |
 | The theory test | The theory part under way, drawn and marked by the stand-in "server" |
 | The certificate | The three test parts and the trial passed: the certificate and its cards |
+| Me, in sections | Me with its contents list and five sections, the first open (`meGroups`, [me-groups.md](me-groups.md)); the sample learner's pilot group ("Sampleton rescue group (sample)") is in the pilot card in Community |
+| The pilot's entry survey | The entry survey's first question ([pilot-surveys.md](pilot-surveys.md)), opened with Start on its offer on the Road; once the tour has finished the course (the certificate stop) the Road offers the exit survey instead, so the stop opens the entry survey from Me's Pilot surveys card |
 | Shared households | The trial's set-up in live mode with the household panel (Sam, Alex and Jo, two online) |
 | The companion | "My puppy has arrived" |
 | Meet-ups | Local help for "Sampleton", scrolled to three sample meet-ups |
@@ -88,6 +108,8 @@ account's progress, `scripts/store/screenshots.json` `demoState`, with a learner
 | A partner's cohort | The partner portal, Example Rescue, Cohort tab |
 | A council's dashboard | The partner portal, Example Borough Council, Area dashboard |
 | Admin insights | The admin console's Insights tab with sample figures |
+| Pilot trends, week by week | The admin console's Pilot tab for the two sample pilot groups (their counts, last stops, weeks and survey counts), scrolled to Trends: five saved weeks and "Now" for each group and for all groups, with the charts and the return after the first day ([pilot-trends.md](pilot-trends.md)) |
+| Data retention | The admin console's Retention tab: the scheduled deletion, off, with the stand-in's dry run ([retention.md](retention.md)) |
 
 **Sound.** A stop that sets up the sample learner also switches the app's sound on, with sound captions
 (`trialrun.sound.v1`, [sound.md](sound.md)), so the new puppy, room and interface sounds play after the presenter's
@@ -124,8 +146,9 @@ It needs Playwright with Chromium (as the browser tests; it finds the global ins
 | `trial-run-demo-en-poster.jpg` | a still of the title card, for a player's poster image |
 | `trial-run-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
 
-How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks the 13
-tour stops (the presenter panel's own `TRDemo.go`) with Playwright in a 390 x 844 window at device scale 2, recorded
+How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks 13 of the
+tour's stops (the presenter panel's own `TRDemo.go`; Me in sections, the pilot survey, Pilot trends and Retention came
+later and are not in it) with Playwright in a 390 x 844 window at device scale 2, recorded
 with Playwright's `recordVideo` at 780 x 1688. Each stop stays on screen 4 to 7 seconds, with real taps: in the puppy
 game the puppy is taken outside when it shows it needs the toilet, then a decision card is answered; the next lesson
 card; a theory answer; gentle scrolls elsewhere.
@@ -215,7 +238,9 @@ has a sample answer; axe (WCAG 2.2 AA) finds nothing, the open panel included; R
   small answer to `tests/lib/standin-answers.js` (as `tests/all-flags.js` already asks); `tests/demo.js` fails on a call
   with no answer on any tour stop.
 - **A new key moment** for the tour: add a stop to `STOPS` in `scripts/demo/demo.js`, its label to
-  `scripts/demo/strings.json` (en, de, cy) and what it must show to `EXPECT` in `tests/demo.js`.
+  `scripts/demo/strings.json` (en, de, cy) and what it must show to `EXPECT` in `tests/demo.js`. The walkthrough video
+  shows its own selection: put the stop in `scripts/demo-video.mjs` (with a caption) or name it in `NOT_IN_VIDEO` in
+  `tests/demo-video.test.mjs`.
 - **Richer sample data** goes in `scripts/demo/sample-data.js`, in the shape of the feature's own suite, labelled as a
   sample, never a real person, contact, organisation or statistic.
 

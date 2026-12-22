@@ -2,8 +2,9 @@
    1. The captions (scripts/demo/video-captions.json): the same keys in en, de and cy, one for every segment and the
       two cards; one line each, short; English title, draft notice and end line exactly as agreed; German and Welsh
       translated; no figure that is not on screen (only 20 questions, 16 weeks and 2026).
-   2. The plan: the 13 tour stops of scripts/demo/demo.js, in the tour's order, between the title card and the end
-      card; 4 to 7 seconds a stop (the puppy game longer, for its taps); 60 to 100 seconds in all.
+   2. The plan: the 13 tour stops of scripts/demo/demo.js it shows (all but the four newer ones in NOT_IN_VIDEO), in
+      the tour's order, between the title card and the end card; 4 to 7 seconds a stop (the puppy game longer, for its
+      taps); 60 to 100 seconds in all.
    3. The arguments: defaults, --lang (en, de, cy, both "--lang de" and "--lang=de"), --out, --no-build, --keep-raw,
       --help; anything else is refused with exit code 2 before anything is built or recorded.
    The recording itself is slow and needs Chromium and ffmpeg, so it is not in CI: run npm run demo:video by hand.
@@ -21,7 +22,12 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = path.join(ROOT, "scripts", "demo-video.mjs");
 const ALL = JSON.parse(fs.readFileSync(CAPTIONS_FILE, "utf8"));
 /* The tour's stops, in order, from the presenter panel's own list. */
-const TOUR = [...fs.readFileSync(path.join(ROOT, "scripts", "demo", "demo.js"), "utf8").matchAll(/\{ id: "([a-z]+)", page: "(app|partners|admin)"/g)].map((m) => m[1]);
+const ALL_STOPS = [...fs.readFileSync(path.join(ROOT, "scripts", "demo", "demo.js"), "utf8").matchAll(/\{ id: "([a-z]+)", page: "(app|partners|admin)"/g)].map((m) => m[1]);
+/* Stops added to the tour after the walkthrough was cut, and left out of it on purpose (the video stays within 60 to
+   100 seconds): Me in sections, the pilot's entry survey, the Pilot tab's Trends and the Retention tab. A stop added
+   later must be put in the video or named here. */
+const NOT_IN_VIDEO = ["me", "psurvey", "pilottrends", "retention"];
+const TOUR = ALL_STOPS.filter((id) => !NOT_IN_VIDEO.includes(id));
 const KEYS = ["title", "draft", "end", ...SEGMENTS.filter((s) => !s.card).map((s) => s.id)];
 
 test("captions: en, de and cy have exactly the same keys, one for every segment and both cards", () => {
@@ -60,6 +66,7 @@ test("captions: no figure that is not on screen (20 theory questions, a plan to 
 
 test("plan: the title card, the 13 tour stops in the tour's order, the end card; 4 to 7 s a stop; 60 to 100 s", () => {
   assert.equal(TOUR.length, 13, TOUR.join());
+  assert.ok(NOT_IN_VIDEO.every((id) => ALL_STOPS.includes(id)), "every stop left out of the video is a tour stop");
   assert.equal(SEGMENTS[0].card, "title");
   assert.equal(SEGMENTS.at(-1).card, "end");
   const stops = SEGMENTS.filter((s) => s.stop).map((s) => s.stop);
