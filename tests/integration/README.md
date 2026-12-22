@@ -28,7 +28,7 @@ in each test. This suite does not. It runs:
 | `ask` | A question goes to the ask Worker, then to Claude (stubbed), and the answer appears in the app. |
 | `pilot` | Ben joins the pilot group with the seeded code and sends feedback. The feedback is stored under the group. |
 | `backers` | Cat redeems the seeded Kickstarter code and gets a Household pass. A used code gives nobody else anything. |
-| `account` | An admin signs in to the admin console with an emailed code, finds Cat and exports her data (JSON, audited). Cat then deletes her account in the app, and it is gone from the database. |
+| `account` | An admin signs in to the admin console with an emailed code; the Pilot tab shows the pilot group with Ben and his feedback, from the real `admin_pilot_report()` (skipped if the `pilot` journey did not finish). The admin finds Cat and exports her data (JSON, audited). Cat then deletes her account in the app, and it is gone from the database. |
 
 ## Run it
 

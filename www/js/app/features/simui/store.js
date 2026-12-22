@@ -9,7 +9,7 @@
 import { varyText } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { S, save } from "../../core/state.js";
-import { ymd } from "../../core/util.js";
+import { track, ymd } from "../../core/util.js";
 import { bestFromTrial } from "../progress.js";
 import {
   DEFAULT_PLAN, SIM_DATA, SIM_TEXT_FILES, createSim, deserialize, liveCatchUp, momentsBetween, momentsForDay, nextKeyDay, finishDay, prepareData,
@@ -113,6 +113,9 @@ export function startSimTrial({ mode = "quick", difficulty = "realistic", breed 
   adopt(s);
   markDayStart();
   persist(true);
+  /* The funnel's trial steps (docs/analytics.md), as the hour-by-hour and kitten trials send them: "sim" for the key
+     days, "live" with its days for the live trial. */
+  track("trial_started", mode === "live" ? { mode: "live", days } : { mode: "sim" });
   return s;
 }
 
@@ -312,6 +315,7 @@ export function finishSimTrial() {
   bestFromTrial(S.best, tt);
   if (st.mode === "live" && all.nightCalm > 0) S.best.nightLive = true;
   S.road.trialDone = true;
+  track("trial_finished", { day: played.length, household: S.house.people.filter(Boolean).length || 1, mode: st.mode === "live" ? "live" : "sim" });
   persist(true);
   return st.result;
 }

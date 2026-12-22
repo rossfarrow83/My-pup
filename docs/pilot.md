@@ -64,12 +64,14 @@ the list is recorded in the audit log. People can read and delete their own rows
 
 ## The weekly report
 
-Pilot tab, per group: joined (and this week), progress saved to the account, started and finished the trial, finished
+Pilot tab, per group: joined (and this week), progress saved to the account, started and finished the trial (any course's: the puppy's, the realistic
+puppy and kitten trials, the kitten's hour-by-hour and live trials; a running kitten trial counts from 0044), finished
 a lesson and all lessons (12 or more), passed all three test parts, has an online certificate, feedback count and
 average rating, open codes; where people stopped (the last Road stop finished, 0 to 10, as a table and a chart); the
 last 8 weeks (joined, feedback, average rating); the latest 50 feedback texts with their details (pictures load on
 request), filterable by group; and pilot-wide usage statistics for the last 7 days (from people who agreed to them;
-not split by group, because usage statistics are never linked to accounts).
+not split by group, because usage statistics are never linked to accounts). `tests/pilot-dryrun.js` plays a stand-in
+cohort through 28 days and checks these numbers; what it found is in `docs/pilot-dryrun.md`.
 
 The numbers come from what members' accounts already hold (`progress.state`, `certificates`, `pilot_feedback`),
 worked out in `admin_pilot_report()`, which only admins can call. Members who never sign in after joining have no

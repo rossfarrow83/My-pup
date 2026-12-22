@@ -140,8 +140,8 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `test_hazard_done` | `passed` bool, `score` int | The hazard part is marked. | features/test/hazards.js |
 | `test_reading_done` | `passed` bool, `score` int | The reading part is marked. | features/test/reading.js |
 | `test_passed` | none | All three test parts are passed (once per install). | features/analytics |
-| `trial_started` | `mode` id, `days` int, `species` id | A quick or live trial starts. | features/trial, features/cats/trial.js |
-| `trial_finished` | `day` int, `household` int, `mode` id, `species` id | A trial ends. | features/trial/quick.js, features/cats/trial.js |
+| `trial_started` | `mode` id, `days` int, `species` id | A quick or live trial starts (`sim`: the realistic puppy trial's key days). | features/trial, features/simui/store.js, features/cats/trial.js |
+| `trial_finished` | `day` int, `household` int, `mode` id, `species` id | A trial ends. | features/trial/quick.js, features/simui/store.js, features/cats/trial.js |
 | `certificate_earned` | none | The P-plate is ready: test passed and trial done (once per install). | features/analytics |
 | `certificate_issued` | none | An online certificate is made (signed in). | features/account.js |
 | `signed_in` | none | Someone signs in. | features/account.js |
@@ -169,7 +169,7 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `insurer_shared` | `insurer` id | Details are shared with an insurer (with its own consent). | features/insurer.js |
 | `insurer_withdrawn` | `insurer` id | That consent is withdrawn. | features/insurer.js |
 | `sim_session_start` | `mode` id, `difficulty` id, `keyDay` int, `ageWeeks` num, `session` int, `indicators` id, `input` id | A simulation session starts. | features/simui/view.js |
-| `sim_session_end` | `simMinutes` int, `realSeconds` int, `reason` id | A simulation session ends. | features/simui/play.js, view.js |
+| `sim_session_end` | `simMinutes` int, `realSeconds` int, `reason` id | A simulation session ends: `timeUp`, `naturalBreak`, `dayEnd` (the key day played to its end or "End the day now"; kitSim too) or `closed` (the page closed mid-session). | features/simui/play.js, view.js |
 | `sim_scene_summary` | `accidents` int, `hiddenAccidents` int, `trips` int, `tripsInWindow` int, `meals` int, `naps` int, `aloneSessions` int, `maxAloneMinutes` int, `nightWakings` int, `nightCalm` int, `minutes` int | A simulated day ends: counts in simulated time. | features/sim/telemetry.js |
 | `sim_scene_extra` | `hints` int, `undos` int | With the scene summary: hints and undos. | features/simui/view.js |
 | `sim_accident` | `ageWeeks` num, `minutesSinceTrip` int, `signalled` bool, `cause` id, `punished` bool, `hidden` bool | Per accident in the simulated day. | features/sim/telemetry.js |

@@ -79,6 +79,9 @@ function go(phase) { const st = simS(); st.phase = phase; persist(true); render(
 function dayEnded() {
   const st = simS(), m = sim(); if (!m) return;
   stopLoop();
+  /* The session ends with the day (played to its end, or "End the day now"): counted like a time-up or a natural break,
+     so the simulation's sessions and their length in usage statistics include whole days played (docs/pilot-dryrun.md). */
+  if (st.session && !st.session.ended) { st.session.ended = true; tel("sim_session_end", { simMinutes: Math.max(0, m.s.t - st.dayStartT), realSeconds: Math.round((st.session.usedMs || 0) / 1000), reason: "dayEnd" }); }
   const last = m.s.days[m.s.days.length - 1];
   simTrack(sceneSummary(m, last && last.endT === m.s.t ? last : null));
   tel("sim_scene_extra", { hints: st.counts.hints || 0, undos: st.counts.undos || 0 });
@@ -177,7 +180,7 @@ if (SIM_ON) {
     document.addEventListener("keydown", (e) => { if (S.view === "trial" && S.sim && S.sim.phase === "play" && !PR.on) onKey(e, togglePause); });
     const hide = () => { const st = S.sim; if (!st || st.phase !== "play" || !sim()) return; if (st.mode !== "live" && st.settings.autoPause !== false) st.paused = true; persist(true); stopLoop(); };
     document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); else if (S.view === "trial") render(); });
-    window.addEventListener("pagehide", () => { const st = S.sim; if (st && st.phase === "play" && st.session) tel("sim_session_end", { simMinutes: sim() ? sim().s.t - st.dayStartT : 0, realSeconds: Math.round((st.session.usedMs || 0) / 1000), reason: "closed" }); hide(); });
+    window.addEventListener("pagehide", () => { const st = S.sim; if (st && st.phase === "play" && st.session && !st.session.ended) tel("sim_session_end", { simMinutes: sim() ? sim().s.t - st.dayStartT : 0, realSeconds: Math.round((st.session.usedMs || 0) / 1000), reason: "closed" }); hide(); });
   }, 900);
   onAfterRender(() => {
     if (S.view !== "trial") { stopLoop(); if (PR.on && S.view !== "trial") closePractice(); return; }

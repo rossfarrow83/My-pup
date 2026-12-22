@@ -23,7 +23,8 @@
      ask         a question to the AI service (the ask Worker, Anthropic stubbed)
      pilot       joining a pilot group with a code and sending feedback
      backers     redeeming a Kickstarter backer code (and a used code refused)
-     account     an admin exports a person's data in the admin console; the person deletes their account */
+     account     the admin console: the Pilot tab counts the pilot group; an admin exports a person's data; the person
+                 deletes their account */
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -135,7 +136,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ada: "Ada signed in (journey signin)",
     ben: "Ben signed in (journey household)",
     house: "Ben in Ada's household (journey household)",
-    cat: "Cat signed in (journey backers)"
+    cat: "Cat signed in (journey backers)",
+    pilot: "Ben in the pilot group with feedback sent (journey pilot)"
   };
   const skipped = [];
   const skip = (what, needs) => {
@@ -407,6 +409,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const fb = await db.one("select f.what, f.rating, f.context, c.label from public.pilot_feedback f left join public.pilot_cohorts c on c.id = f.cohort_id where f.user_id = $1", [ids.ben]);
     check(fb && fb.what === WHAT && fb.rating === 4 && fb.label === "Integration pilot" && fb.context.screen, "pilot: the feedback is in the database, filed under the group, with its details", fb && { rating: fb.rating, label: fb.label, screen: fb.context.screen });
     await ben.click('[data-act="pfbclose"]');
+    have.pilot = true;
   });
 
   /* ---------- Kickstarter backer code ---------- */
@@ -449,6 +452,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await adm.click('form[data-form="signin"] button[type="submit"]');
     await adm.waitForSelector(".anav");
     check(await adm.locator('.anav [data-tab="people"]').count() === 1, "admin: the admin signs in to the console with an emailed code");
+    /* The pilot dry run's check against the real report (docs/pilot-dryrun.md): the Pilot tab counts Ben's group. */
+    if (!skip("pilot: the Pilot tab counts Ben's group", ["pilot"])) {
+      await adm.click('.anav [data-tab="pilot"]');
+      await adm.waitForSelector("#pi-cohorts");
+      const row = await adm.$$eval("#pi-cohorts tbody tr", (trs) => trs.map((tr) => [tr.querySelector("th").textContent.trim()].concat([...tr.querySelectorAll("td")].map((td) => td.textContent.trim()))).find((r) => r[0] === "Integration pilot"));
+      check(row && parseInt(row[1], 10) >= 1 && parseInt(row[9], 10) >= 1, "pilot: the admin's Pilot tab shows Ben's group with its members and feedback, from admin_pilot_report()", row);
+    }
     if (skip("account: Cat's data exported by the admin, then her account deleted", ["cat"])) { await adm.context().close(); return; }
     await adm.click('[data-tab="people"]');
     await adm.fill("#u-email", CAT);

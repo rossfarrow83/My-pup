@@ -184,7 +184,7 @@ jobs:
   app3:
     name: App, pages and accounts (part 3 of 3)
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    timeout-minutes: 45   # the pilot dry run adds about 5 minutes (December 2026); the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -259,6 +259,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/artpolish.js
       - name: Pilot surveys (pilotSurveys flag off and on, with pilot; offered only to pilot participants, once, after the first run; Not now and Me; one question a page with "Question n of total" in the legend, Back, Skip, free text optional up to 1,000 characters with a counter, saved and resumed after a reload; the exit survey from day 26 (configurable) or the finished course; keyboard only; Export my answers as JSON; usage statistics with the survey and question count only; sending to pilot_survey_responses with a stand-in; the admin Surveys section with stand-in rows, CSV without free text and quotes only with consent; de and cy; 320 px light and dark, reduced motion)
         run: bash scripts/ci-test.sh tests/pilot-surveys.js
+      - name: Pilot dry run (the closed pilot played through as seven stand-in households over 28 days with the pilot preset - invite links and typed codes, first run, puppy, kitten and rescue courses, lessons, games, the realistic, live kitten and adult-dog trials, the three test parts, certificates, feedback with and without a picture, reminders, a couple where one drops off on day 5, No thanks to statistics, 320 px with keyboard and reduced motion, German; usage statistics with no personal data, the funnel, day-1 and day-7 returns; the Pilot tab and its CSV against the expected numbers; docs/pilot-dryrun.md)
+        run: bash scripts/ci-test.sh tests/pilot-dryrun.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)
