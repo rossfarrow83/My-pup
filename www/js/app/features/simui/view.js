@@ -188,6 +188,8 @@ if (SIM_ON) {
   }, 900);
   onAfterRender(() => {
     if (S.view !== "trial") { stopLoop(); if (PR.on && S.view !== "trial") closePractice(); return; }
+    /* Coming back to a paused game: the sticky bar can cover the paused card's Carry on, as after pausing (2.4.11). */
+    requestAnimationFrame(() => { const c = document.getElementById("sim-pausedcard"); if (c) unobscure(c); });
     if (PR.on) { mountPractice(); return; }
     const st = S.sim;
     if (!st || st.phase !== "play" || !document.getElementById("sim-play")) { stopLoop(); return; }
