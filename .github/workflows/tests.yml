@@ -9,11 +9,58 @@ on:
 permissions:
   contents: read
 
+# A pull request's earlier run stops when a newer commit arrives; every push to main runs to the end (docs/ci.md).
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  app:
-    name: App, pages and accounts (part 1 of 3)
+  changes:
+    name: Changed files (which jobs run)
+    # docs/ci.md: lists the files this push or pull request changed and decides, with scripts/ci-paths.mjs, which jobs
+    # can be affected. When it cannot tell (a first push, a manual run, a failed diff), everything runs.
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    timeout-minutes: 5
+    outputs:
+      browser: ${{ steps.paths.outputs.browser }}
+      integration: ${{ steps.paths.outputs.integration }}
+      database: ${{ steps.paths.outputs.database }}
+      worker_ask: ${{ steps.paths.outputs.worker_ask }}
+      worker_payments: ${{ steps.paths.outputs.worker_payments }}
+      worker_email: ${{ steps.paths.outputs.worker_email }}
+      worker_insurer: ${{ steps.paths.outputs.worker_insurer }}
+      worker_push: ${{ steps.paths.outputs.worker_push }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+          fetch-depth: 2   # a pull request's merge commit and its base
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: The changed files and the jobs they can affect (scripts/ci-paths.mjs)
+        id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          files="$RUNNER_TEMP/changed.txt"
+          if [ "$EVENT" = "pull_request" ]; then
+            git diff --name-only HEAD^1 HEAD > "$files" || echo '*' > "$files"
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -Eq '^0+$' && git fetch --no-tags --depth=1 origin "$BEFORE"; then
+            git diff --name-only "$BEFORE" HEAD > "$files" || echo '*' > "$files"
+          else
+            echo '*' > "$files"   # a manual run, a new branch or a history GitHub cannot diff: everything runs
+          fi
+          echo "$(grep -c . "$files") changed file(s):"; head -n 40 "$files"
+          node scripts/ci-paths.mjs --files "$files" --github-output
+
+  checks:
+    name: Checks - generated files, wording, content lint, structure and the CI tools
+    # Always runs, whatever changed (a docs-only push too). The browser suites and the unit tests stay in the app
+    # jobs (docs/ci.md says why they did not move); the structure check uses Chromium for the single-file build.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -21,6 +68,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
@@ -49,6 +97,28 @@ jobs:
         run: npm run build:single
       - name: Structure (modules, content ids and review status, wording keys and translations, single file offline)
         run: bash scripts/ci-test.sh tests/structure.js
+      - name: CI tools (which jobs a change runs, the split by measured time, ci-balance's workflow reader, the one retry on infrastructure errors only; docs/ci.md)
+        run: node --test tests/ci-paths.test.mjs tests/ci-tools.test.mjs
+
+  app:
+    name: App, pages and accounts (part 1 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
       - name: Click-through test of the app (the simulation's quick trial; the hour-by-hour trial with sim2 off)
         run: bash scripts/ci-test.sh tests/smoke.js
       - name: Waitlist, privacy, terms, certificate check, Kickstarter (back.html) and supporters pages
@@ -65,8 +135,10 @@ jobs:
         run: bash scripts/ci-test.sh tests/payments.js
       - name: Partner portal and partner invites (stand-in accounts service)
         run: bash scripts/ci-test.sh tests/partners.js
-      - name: Puppy simulation engine (seeded property tests over 200 seeds, save round trip, 7-day speed)
-        run: node --test tests/sim/*.test.mjs
+      - name: Puppy simulation engine (seeded property tests over 200 seeds, save round trip)
+        run: node --test $(ls tests/sim/*.test.mjs | grep -v /performance.test.mjs)
+      - name: Puppy simulation engine speed, run on its own (7-day week; thresholds scale with a measured baseline, docs/ci.md)
+        run: node --test tests/sim/performance.test.mjs
       - name: Headless playtest (nine player personas on puppy and kitten trials, quick and live; careful beats the punisher, no softlocks; thresholds in scripts/playtest.mjs, docs/playtest.md)
         run: node --no-warnings scripts/playtest.mjs --ci
       - name: Puppy simulation in the app (sim2 on; buttons, gestures, debrief, What if?, planner, accessibility, 320px, slowed-CPU frame rate)
@@ -105,9 +177,11 @@ jobs:
         run: node --test tests/rebrand.test.mjs
 
   app2:
-    name: App, pages and accounts (part 2 of 3)
+    name: App, pages and accounts (part 2 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    timeout-minutes: 40   # the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -115,13 +189,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
           npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
           npx playwright install --with-deps chromium
-      - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
-        run: bash scripts/ci-test.sh tests/cy.js
       - name: Store readiness (flags off and on; AI consent and reports, share sheet, app links, review demo, waitlist check)
         run: bash scripts/ci-test.sh tests/store.js
       - name: Live households (liveHouseholds flag; two members on a stand-in realtime service)
@@ -176,17 +249,17 @@ jobs:
         run: node --test tests/experiments.test.mjs
       - name: Experiments in the app (flag off unchanged; consent first; sticky draw and one exposure; invalid definitions ignored; paywall prices unchanged; admin Experiments section; de; 320 px; axe)
         run: bash scripts/ci-test.sh tests/experiments.js
-      - name: Notifications (nativePush flag off and on; explain first, not now for 7 days, categories, quiet hours, the cap, deep links, remote push in the apps, browser, kitten, German; stand-in plugins)
-        run: bash scripts/ci-test.sh tests/notifications.js
       - name: Offline-first households, merge rules (the phone's clock, moments counted once, rota conflicts, randomised replay orders give the same household, TRCloud.liveReplay)
         run: node --test tests/offline-households.test.mjs
       - name: Offline-first households in the app (offlineHouseholds flag off and on; two phones offline with setOffline, reconnecting in either order, banner, waiting count, synced, superseded notes, a trial ended while offline, keyboard, 320 px; stand-in Supabase)
         run: bash scripts/ci-test.sh tests/offline-households.js
 
-  app3:
-    name: App, pages and accounts (part 3 of 3)
+  app4:
+    name: App, pages and accounts (part 4 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # the pilot dry run adds about 5 minutes (December 2026); the app suites split in three parts (December 2026: about 50 minutes in one job once the new art was on)
+    timeout-minutes: 45   # the pilot dry run adds about 5 minutes; the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -194,6 +267,87 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
+      - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported) - part 1 of 3
+        run: bash scripts/ci-test.sh tests/all-flags.js
+        env:
+          ALLFLAGS_SHARD: 1/3   # tests/lib/all-flags-plan.js shares the 12 combinations by measured time
+      - name: Touch targets (every flag on, 320 and 390 px - the app's screens, the admin console and the partner portal; nothing interactive under 24 by 24 px outside a sentence, WCAG 2.5.8; 24 to 44 px listed; no overlapping targets, squeezed tables, overflow or missing focus outline on the admin console and partner portal)
+        run: bash scripts/ci-test.sh tests/targets.js
+      - name: Home-screen widgets and the Live Activity (widgets flag off and on; never fetched with it off, nothing in the web app, a stand-in for the app's widget plugin; the published state, its fields and nothing personal, live trial ticks, the night shift and the Live Activity window, cleared when unticked, on sign-out and on reset; keyboard, 320 px, German and Welsh)
+        run: bash scripts/ci-test.sh tests/widgets.js
+
+  app5:
+    name: App, pages and accounts (part 5 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
+      - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported) - part 2 of 3
+        run: bash scripts/ci-test.sh tests/all-flags.js
+        env:
+          ALLFLAGS_SHARD: 2/3   # tests/lib/all-flags-plan.js shares the 12 combinations by measured time
+      - name: Notifications (nativePush flag off and on; explain first, not now for 7 days, categories, quiet hours, the cap, deep links, remote push in the apps, browser, kitten, German; stand-in plugins)
+        run: bash scripts/ci-test.sh tests/notifications.js
+
+  app6:
+    name: App, pages and accounts (part 6 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+      - name: Install build tools (esbuild) and the test browser
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright@1.63.0   # same version as tests/integration
+          npx playwright install --with-deps chromium
+      - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported) - part 3 of 3
+        run: bash scripts/ci-test.sh tests/all-flags.js
+        env:
+          ALLFLAGS_SHARD: 3/3   # tests/lib/all-flags-plan.js shares the 12 combinations by measured time
+      - name: Welsh (cy) wording and content complete, main flows in Welsh at 320 and 390 px, plural forms, English left on screen
+        run: bash scripts/ci-test.sh tests/cy.js
+
+  app3:
+    name: App, pages and accounts (part 3 of 6)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # the app suites in 6 parts, balanced by measured time (scripts/ci-balance.mjs, docs/ci.md)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
@@ -225,20 +379,14 @@ jobs:
         run: bash scripts/ci-test.sh tests/research.js
       - name: More languages and a US edition (usEdition and regionalGerman flags off and on; translation memory check, stale, XLIFF and CSV round trip; no British spelling in en-US, no ß in de-CH; overlays only for the right place and language; US rules to check with sources; USD prices only; reload offer; 320 px; axe light and dark)
         run: bash scripts/ci-test.sh tests/langs.js
-      - name: Home-screen widgets and the Live Activity (widgets flag off and on; never fetched with it off, nothing in the web app, a stand-in for the app's widget plugin; the published state, its fields and nothing personal, live trial ticks, the night shift and the Live Activity window, cleared when unticked, on sign-out and on reset; keyboard, 320 px, German and Welsh)
-        run: bash scripts/ci-test.sh tests/widgets.js
       - name: Council and examiner portal (councilPortal flag off and on; consented council links and stopping, area totals with fewer than 5 and their CSV, invite links, the pending gate, "not the official test", examiner list empty by default, field-by-field hand-off, the examiner's own hand-offs only, booked, expiry, withdrawing, admin Councils & examiners; keyboard, 320 px, de and cy, axe)
         run: bash scripts/ci-test.sh tests/council.js
-      - name: Everything switched on together (every flag in flags.js on, stand-ins for every service; offline list and notification id ranges; the first run, the four tabs, every screen they lead to, the partner portal and admin console at 390 and 1280 px, light and dark, en, de and cy - errors, failed requests, ids, one h1, cards drawn twice, axe, the Me screen; load with everything on, reported)
-        run: bash scripts/ci-test.sh tests/all-flags.js
       - name: Me in sections (meGroups flag off and on; never fetched with it off and Me unchanged; one h2 per section with a disclosure button, every card in a section under an h3, "Start over" last above the footer, only the first open, statuses, heights closed and open, the contents list, keyboard and focus, kept across renders and reloads, "More" disclosures and See all badges, late cards, links to a card; axe at 320 px light and dark, reduced motion, de and cy)
         run: bash scripts/ci-test.sh tests/me-groups.js
       - name: The demo build (npm run demo - every flag on, sample data, no real services; www/ unchanged and loading no demo code; strict policy, noindex, the banner in en, de and cy on every page; the presenter's tour at 390 and 1280 px and in German - no request leaves the origin, no console errors, axe; reset; publishing off by default; the zip and its server)
         run: bash scripts/ci-test.sh tests/demo.js
       - name: The demo walkthrough video, without recording (captions in en, de and cy matching, one line each, no figure not on screen; the 12 tour stops, 60 to 100 s; the script's options; the recording itself is run by hand, docs/demo.md)
         run: node --test tests/demo-video.test.mjs
-      - name: Touch targets (every flag on, 320 and 390 px - the app's screens, the admin console and the partner portal; nothing interactive under 24 by 24 px outside a sentence, WCAG 2.5.8; 24 to 44 px listed; no overlapping targets, squeezed tables, overflow or missing focus outline on the admin console and partner portal)
-        run: bash scripts/ci-test.sh tests/targets.js
       - name: The redrawn puppy and kitten (art2 flag off and on; nothing fetched with it off, no remote switch-on; every pose, signal, size and coat; brows and shape cues for body language; poses on the way between poses; idle breathing, blinking and the wag by mood; reduced motion (system and setting) still and instant; the room in light, dark and night with hazards on top; Road, Me, faces and the share card; the kitten's poses, faces, room and kitSim; a 4x CPU-slowed frame rate; axe; docs/art2.md)
         run: bash scripts/ci-test.sh tests/art2.js
       - name: First-time user polish (the "Nice." card in view after the first wee at 390x844 and 1280x800, the first-run room clear of its labels at 320 and 390 px in en, de, cy and the rescue and kitten courses, the Try it note on why Check is off, the shortlist note, "Not now" on the practice games and none in a running trial, focus after a course, species or language reload, Cymraeg in the language menu, segmented buttons)
@@ -267,13 +415,15 @@ jobs:
         run: bash scripts/ci-test.sh tests/retention.js
 
   a11y:
-    name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)
+    name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)
+    needs: changes   # docs/ci.md: skipped when no browser suite can read what changed
+    if: needs.changes.outputs.browser == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]   # tests/a11y.js A11Y_SHARD: part 1 runs sections 1 to 7; parts 2 to 6 share out the other suites
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]   # tests/a11y.js A11Y_SHARD: part 1 runs sections 1 to 7; section 8's suites are shared out by measured time (tests/ci-timings.json)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -281,6 +431,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
       - name: Install build tools (esbuild) and the test browser
         run: |
           npm ci --no-audit --no-fund
@@ -289,10 +440,13 @@ jobs:
       - name: Accessibility, WCAG 2.2 AA (axe on every screen in light and dark at 320 and 1280 px, keyboard-only flow, timing, motion, reflow; docs/accessibility.md)
         run: bash scripts/ci-test.sh tests/a11y.js
         env:
-          A11Y_SHARD: ${{ matrix.shard }}/6
+          A11Y_SHARD: ${{ matrix.shard }}/8
+          CI_TEST_RETRY: 0   # tests/a11y.js retries each suite itself
 
   integration:
     name: Integration (real local Supabase, Workers in Miniflare, the app in Chromium)
+    needs: changes
+    if: needs.changes.outputs.integration == 'true'
     # tests/integration/README.md: Supabase CLI in Docker (migrations + test seed), the payments, ask and email Workers
     # with Stripe, Anthropic and the email provider stubbed, and the journeys from sign-in to account deletion.
     runs-on: ubuntu-latest
@@ -304,6 +458,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: |
+            package-lock.json
+            tests/integration/package-lock.json
       - name: Install the app's build tools, the suite (Supabase CLI, Miniflare, pg, Playwright) and Chromium
         run: |
           npm ci --no-audit --no-fund
@@ -322,6 +480,8 @@ jobs:
 
   database:
     name: Database rules (migrations and RLS checks on PostgreSQL 16)
+    needs: changes   # docs/ci.md: only when supabase/ changed
+    if: needs.changes.outputs.database == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -347,6 +507,8 @@ jobs:
 
   ask:
     name: AI question service
+    needs: changes   # docs/ci.md: only when this Worker, worker/shared or a file it imports changed
+    if: needs.changes.outputs.worker_ask == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -359,11 +521,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: worker/ask/package-lock.json
       - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx vitest run
 
   payments:
     name: Payments Worker (Stripe and RevenueCat mocked)
+    needs: changes   # docs/ci.md: only when this Worker, worker/shared or a file it imports changed
+    if: needs.changes.outputs.worker_payments == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -376,12 +542,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: worker/payments/package-lock.json
       - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
 
   email:
     name: Email Worker (Supabase and the email provider mocked)
+    needs: changes   # docs/ci.md: only when this Worker, worker/shared or a file it imports changed
+    if: needs.changes.outputs.worker_email == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -394,6 +564,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: worker/email/package-lock.json
       - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: node scripts/build-templates.mjs --check
       - run: npx tsc --noEmit
@@ -401,6 +573,8 @@ jobs:
 
   insurer:
     name: Insurer hand-off Worker (Supabase and the insurer mocked)
+    needs: changes   # docs/ci.md: only when this Worker, worker/shared or a file it imports changed
+    if: needs.changes.outputs.worker_insurer == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -413,12 +587,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: worker/insurer/package-lock.json
       - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
 
   push:
     name: Push Worker (Supabase and the push services mocked)
+    needs: changes   # docs/ci.md: only when this Worker, worker/shared or a file it imports changed
+    if: needs.changes.outputs.worker_push == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -431,6 +609,26 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+          cache: npm   # ~/.npm from the lockfile (docs/ci.md)
+          cache-dependency-path: worker/push/package-lock.json
       - run: npm ci --no-audit --no-fund   # the lockfile is the source of truth (docs/security-review.md)
       - run: npx tsc --noEmit
       - run: npx vitest run
+
+  summary:
+    name: Tests summary
+    # docs/ci.md: always runs, and fails if any job that ran failed or was cancelled. A job skipped because what
+    # changed cannot affect it counts as passed. The one check to require, if branch protection is ever turned on.
+    if: always()
+    needs: [changes, checks, app, app2, app3, app4, app5, app6, a11y, integration, database, ask, payments, email, insurer, push]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job that ran passed (skipped ones are fine)
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key) - \(.value.result)"' | tee -a "$GITHUB_STEP_SUMMARY"
+          bad=$(echo "$NEEDS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key) (\(.value.result))"] | join(", ")')
+          if [ -n "$bad" ]; then echo "::error title=Tests summary::not passed - $bad"; exit 1; fi
+          echo "every job that ran passed"

@@ -3,6 +3,7 @@
 The browser suites (`tests/*.js`, Playwright) and the unit tests (`tests/*.test.js`, `tests/*.test.mjs`, `node --test`)
 run in CI from `.github/workflows/tests.yml`. This page is about running them locally and about keeping the browser
 suites steady on slow or busy machines (GitHub's hosted runners are slower than a laptop).
+How CI splits, skips, retries and times them: `docs/ci.md`.
 
 ## Running a suite
 
@@ -21,7 +22,7 @@ Runs suites several times each, one at a time, optionally with the machine busy,
 
 ```sh
 node scripts/flaky-hunt.mjs -n 5 --load 2 smoke payments sim-ui   # 5 runs each, 2 busy CPU loops beside them
-node scripts/flaky-hunt.mjs -n 3 --load 2 app                     # every browser suite of the CI app job, in order
+node scripts/flaky-hunt.mjs -n 3 --load 2 app                     # every browser suite of the CI app jobs, in order
 node scripts/flaky-hunt.mjs -n 10 --stop --throttle 4 partners2    # pages slowed 4 times; stop at the first failure
 ```
 

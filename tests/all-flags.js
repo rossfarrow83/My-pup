@@ -22,6 +22,9 @@
       everything-on budget (PL.ALL_BUDGET; not failed on here: tests/perf.js fails on it).
    4. Every file the app fetched during part 2 is in the offline file list.
    ALLFLAGS_QUICK=1 runs part 2 at 390 px light in English only, and part 3 once (under tests/a11y.js: quick, without part 3). SHOTS=/some/folder saves screenshots.
+   ALLFLAGS_SHARD=k/n (CI, docs/ci.md) walks only part k of n of the combinations of part 2, shared by their measured
+   time (tests/lib/all-flags-plan.js); part 1 also runs parts 1 and 3 and the notification ids. Part 4 and axe then
+   cover the files and screens of that part's combinations; the n parts together cover what one full run does.
    Run with: NODE_PATH=$(npm root -g) node tests/all-flags.js */
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -30,6 +33,8 @@ const SI = require('./lib/standins');
 const PL = require('./lib/perf-load');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const ME = require('./lib/me');
+const PLAN = require('./lib/all-flags-plan');
+const [SHARD, SHARDS] = require('./lib/ci-shard').parseShard(process.env.ALLFLAGS_SHARD) || [1, 1];
 const ROOT = SI.WWW, APP = path.join(ROOT, 'js', 'app');
 const SHOTS = process.env.SHOTS || '';
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -384,32 +389,31 @@ async function load(b) {
 }
 
 (async () => {
-  staticChecks();
+  if (SHARD === 1) staticChecks();
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
-  const combos = [];
-  for (const width of [390, 1280]) for (const scheme of ['light', 'dark']) for (const lang of ['en', 'de', 'cy']) combos.push({ width, scheme, lang });
-  const run = QUICK ? combos.slice(0, 1) : combos;
+  const run = QUICK ? PLAN.combos().slice(0, 1) : PLAN.shard(SHARD, SHARDS);
+  if (SHARDS > 1) console.log(`part ${SHARD} of ${SHARDS}: ${run.map(PLAN.key).join('; ')}`);
   for (const o of run) {
     const t0 = Date.now();
     await walkApp(b, o);
     /* The rescue dog and kitten courses: in English at both widths and in both schemes, and in German and Welsh at
        390 px light (their tabs and entry points are mostly the puppy course's, already walked in every combination). */
-    if (!QUICK && (o.lang === 'en' || (o.width === 390 && o.scheme === 'light'))) for (const c of ['rescue', 'cat']) await walkApp(b, o, c);
-    if (o.width === 390 && o.scheme === 'light' && o.lang !== 'cy') await walkRegional(b, o, o.lang === 'en' ? 'us' : 'ch-zh');
+    if (!QUICK && PLAN.otherCourses(o)) for (const c of ['rescue', 'cat']) await walkApp(b, o, c);
+    if (PLAN.regional(o)) await walkRegional(b, o, o.lang === 'en' ? 'us' : 'ch-zh');
     await walkPortal(b, o);
-    if (o.lang === 'en') await walkAdmin(b, o);   /* the admin console is in English only */
+    if (PLAN.admin(o)) await walkAdmin(b, o);   /* the admin console is in English only */
     console.log(`${o.width}px ${o.scheme} ${o.lang}: walked in ${((Date.now() - t0) / 1000).toFixed(0)} s (${report.screens} screens so far)`);
   }
   /* The notification ranges as the app has them, with every module loaded. */
-  {
+  if (SHARD === 1) {
     const { ctx, p } = await open(b, { width: 390, scheme: 'light', lang: 'en' }, 'ids');
     await p.goto(URL); await p.click('[data-course="puppy"]'); await p.click('[data-act="obskip"]');
     const ids = await p.evaluate(() => ({ ranges: TR.NT_RANGES, live: TR.NID, dates: TR.CID, meetups: TR.REMINDER_ID, lifecycle: TR.LC_NOTIFY_ID }));
     check(ids.ranges && ['live', 'dates', 'meetups', 'lifecycle'].every((k) => ids[k] === ids.ranges[k][0]), 'in the running app, each loaded source\'s first notification id is the start of its NT_RANGES range', ids);
     await ctx.close();
   }
-  const perf = HOOKED ? { m: {}, over: [] } : await load(b);
+  const perf = HOOKED || SHARD !== 1 ? { m: {}, over: [] } : await load(b);
   await b.close(); server.close();
 
   /* ---------- 4. Every file fetched is in the offline list ---------- */

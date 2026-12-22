@@ -39,10 +39,21 @@ const { spawnSync } = require('child_process');
 const found = new Map();
 /* A11Y_ONLY=2,7a runs only those sections (while working on them); the default runs everything. */
 const ONLY = (process.env.A11Y_ONLY || '').split(',').filter(Boolean);
-/* A11Y_SHARD=k/n (CI): shard 1 runs sections 1 to 7 only; shards 2 to n share section 8's suites between them (every
-   (n-1)th suite). Without it, everything runs in one go. */
-const [SHARD, SHARDS] = (/^(\d+)\/(\d+)$/.exec(process.env.A11Y_SHARD || '') || [0, 1, 1]).slice(1).map(Number);
-const want = (n) => (n === '8' ? SHARD !== 1 || SHARDS === 1 : SHARD === 1 || SHARD === 0) && (!ONLY.length || ONLY.some((o) => n === o || n.startsWith(o)));
+/* A11Y_SHARD=k/n (CI): part 1 runs sections 1 to 7; section 8's suites are shared out between all n parts by their
+   measured time (tests/ci-timings.json, from scripts/ci-balance.mjs; tests/lib/ci-shard.js), part 1 counting sections
+   1 to 7 as work it already has, so the parts finish together (docs/ci.md). A suite with no measured time counts as
+   the median one; without the timings file, part 1 takes no suites and the others share them evenly. Without
+   A11Y_SHARD, everything runs in one go. */
+const CI_SHARD = require('./lib/ci-shard');
+const [SHARD, SHARDS] = CI_SHARD.parseShard(process.env.A11Y_SHARD) || [0, 1];
+const want = (n) => (n === '8' || SHARD === 1 || SHARD === 0) && (!ONLY.length || ONLY.some((o) => n === o || n.startsWith(o)));
+/* The suites of section 8 that this part runs (all of them without A11Y_SHARD). */
+const mySuites = (suites) => {
+  if (SHARDS === 1) return suites;
+  const t = (CI_SHARD.timings().a11y) || {};
+  const pre = typeof t['sections-1-7'] === 'number' ? t['sections-1-7'] : Infinity;
+  return CI_SHARD.lpt(suites, SHARDS, { weight: t.suites || {}, preload: [pre] }).bins[SHARD - 1];
+};
 
 (async () => {
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
@@ -733,7 +744,9 @@ const want = (n) => (n === '8' ? SHARD !== 1 || SHARDS === 1 : SHARD === 1 || SH
   const fromSuites = [];
   if (!process.env.A11Y_QUICK && want('8')) {
     const out = path.join(require('os').tmpdir(), `a11y-${process.pid}.jsonl`);
-    for (const suite of SUITES.filter((x, i) => SHARDS === 1 || i % (SHARDS - 1) === SHARD - 2)) {
+    const mine = mySuites(SUITES);
+    if (SHARDS > 1) console.log(`part ${SHARD} of ${SHARDS}: section 8 suites ${mine.join(', ') || '(none)'}`);
+    for (const suite of mine) {
       for (let attempt = 0; attempt < 3; attempt++) {
         fs.writeFileSync(out, '');
         const r = spawnSync(process.execPath, ['-r', path.join(__dirname, 'lib', 'a11y-hook.js'), path.join(__dirname, suite + '.js')], { env: Object.assign({}, process.env, { A11Y_OUT: out, A11Y_SUITE: suite }), encoding: 'utf8', timeout: 20 * 60e3, maxBuffer: 64e6 });

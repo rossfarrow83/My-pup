@@ -1,0 +1,198 @@
+# CI: the Tests workflow, where its time goes and how it stays fast
+
+`.github/workflows/tests.yml` ("Tests") runs on every push to `main`, every pull request and by hand. This page
+says what it ran before December 2026's speed-up, where the time went, what changed, and how to keep it balanced.
+Test tooling only: no feature flag, nothing in `www/`.
+
+## Before: measured
+
+The 20 latest green runs (12 to 22 December 2026), from GitHub's public API (`node scripts/ci-balance.mjs`). The
+whole run, first job to last, took a median of **29:29** (28:24 to 36:03) over the 8 runs with the 16-job layout;
+the 12 before that, with an 11-job layout, took about 46 minutes.
+
+| Job | Median | Min | Max |
+| --- | --- | --- | --- |
+| App, pages and accounts (part 3 of 3) | 29:17 | 27:43 | 36:03 |
+| Accessibility (part 3 of 6) | 17:11 | 13:00 | 18:48 |
+| Accessibility (part 5 of 6) | 16:29 | 13:10 | 20:45 |
+| Accessibility (part 4 of 6) | 16:07 | 12:53 | 19:10 |
+| App, pages and accounts (part 2 of 3) | 15:23 | 14:25 | 21:03 |
+| App, pages and accounts (part 1 of 3) | 9:43 | 8:16 | 11:46 |
+| Accessibility (part 6 of 6) | 9:37 | 8:55 | 11:00 |
+| Accessibility (part 2 of 6) | 8:33 | 7:17 | 10:34 |
+| Accessibility (part 1 of 6) | 8:32 | 8:07 | 10:39 |
+| Database rules | 1:51 | 1:23 | 2:42 |
+| Integration | 1:43 | 1:29 | 4:04 |
+| Each of the 5 Worker jobs | 0:16 | 0:10 | 0:23 |
+
+### Where the time went
+
+| Job | Set-up (checkout, Node, install) | Of which the install step (npm ci, Playwright, Chromium and its system packages) | Tests |
+| --- | --- | --- | --- |
+| App part 3 | 32 s | 23 s | 30:46 |
+| App part 2 | 31 s | 24 s | 14:40 |
+| App part 1 | 45 s | 35 s | 8:43 |
+| Accessibility parts 1 to 6 | 30 to 38 s | 21 to 29 s | 7:57 to 16:40 |
+| Database rules | 19 s (the PostgreSQL container) | - | 1:31 |
+| Worker jobs | 8 to 14 s | - | 7 to 10 s |
+
+- **Set-up was not the problem.** Each browser job spent about 30 s getting ready (npm ci about 3 s, the apt
+  packages about 10 s, the Chromium download about 7 s). Over 12 browser jobs that is 6 minutes of runner time but
+  only half a minute of waiting. It can spike (two runs had a 400 s install, a slow apt mirror), which caching would
+  not have saved either.
+- **One suite was the run.** `tests/all-flags.js` alone took a median of 17:38 (every flag on, 12 combinations of
+  width, scheme and language), so app part 3 could never finish before about 18 minutes, and with its other suites
+  took 29.
+- **The parts were uneven.** App part 1 finished in 9:43 and part 3 in 29:17; accessibility parts 1, 2 and 6 in about
+  9 minutes and parts 3 to 5 in about 16 (sections 1 to 7 in part 1; section 8's suites dealt out by turn, so `cy`
+  at 8:49 and `de` and `notifications` at about 4:40 each landed wherever their turn fell).
+- The heaviest suites (median seconds): app - all-flags 1,058, cy 210, notifications 196, smoke 95, targets 89,
+  games2 85, sim-ui 81, demo 66, perf 66; accessibility (with the axe hook) - cy 529, de 282, notifications 281,
+  games2 167, all-flags 149, ux2 127, demo 119. Sections 1 to 7 of the accessibility suite: 7:58.
+- Every push ran all 16 jobs, a docs-only push included.
+- `scripts/ci-test.sh` only runs `node tests/<suite>.js`; each suite starts its own small static server and browser
+  in-process. There was no repeated `npm ci` or server start per suite to remove.
+
+## After: what changed
+
+| Job | What it runs | When |
+| --- | --- | --- |
+| Changed files (`changes`) | lists the files the push or pull request changed; `scripts/ci-paths.mjs` decides which jobs they can affect | always, about 20 s |
+| Checks (`checks`) | generated files, content review, content lint, the single-file build, `tests/structure.js`, the CI tools' own tests | always, in parallel with `changes` (about 1.5 minutes) |
+| App parts 1 to 6 (`app`, `app2`, `app4`, `app5`, `app6`, `app3`) | the app's browser suites and the unit tests, as before, balanced by measured time; all-flags in three parts (`ALLFLAGS_SHARD`); the simulation engine's speed test in its own step | when anything they run can read what changed |
+| Accessibility parts 1 to 8 (`a11y`) | `tests/a11y.js`, section 8's suites shared by measured time | as the app parts |
+| Integration | unchanged | as the app parts, or anything under `supabase/`, `worker/` or `tests/integration/` |
+| Database rules | unchanged | anything under `supabase/` |
+| Each Worker job | unchanged | that Worker's folder, `worker/shared/`, or an app file its code imports or reads |
+| Tests summary (`summary`) | fails if any job that ran failed or was cancelled; skipped jobs count as passed | always, last |
+
+A change to the test set-up itself (`tests.yml`, `scripts/ci-*.mjs`, `scripts/ci-test.sh`, `tests/ci-timings.json`,
+`tests/lib/ci-shard.js`, `tests/lib/all-flags-plan.js`, the root `package.json` or lockfile), a manual run, the first
+push of a branch or a diff GitHub cannot make runs everything.
+
+### 1. Balanced by measured time
+
+- `tests/lib/ci-shard.js` - one rule for every split: longest first, each to the least loaded part, deterministic, so
+  every job works out its own share without talking to the others. A name with no measured time counts as the median.
+- **Accessibility:** `tests/a11y.js` shares section 8's suites between the parts by `tests/ci-timings.json` (written
+  by `node scripts/ci-balance.mjs --write`), part 1 counting sections 1 to 7 (7:58) as work it already has. A suite
+  added to the end of `SUITES` is placed automatically (as a median suite until it has been timed). Eight parts:
+  predicted about 10 minutes each, 9:48 to 10:25 depending on how many runs are averaged (was 8:32 to 17:11 with six). Each part prints the suites it runs.
+- **All-flags:** `ALLFLAGS_SHARD=k/n` walks only part k of the 12 combinations, shared by their measured cost
+  (`tests/lib/all-flags-plan.js`: the puppy course about 43 s, the rescue and kitten courses about 80 s more in
+  English and at 390 px light, the US or Swiss German edition 15 s); part 1 also runs the checks without a browser,
+  the notification ids and the load measurement. Three parts of about 6 minutes, in different app jobs. Together they
+  cover exactly what one full run does (`tests/ci-tools.test.mjs` checks it); `node tests/all-flags.js` with no
+  variable is unchanged.
+- **App jobs:** six, predicted 8:02 to 9:49 each with set-up (`scripts/ci-balance.mjs`). Only four suites moved -
+  cy and notifications out of `app2`, targets and widgets out of `app3` - into the new jobs `app4`, `app5` and
+  `app6`, with one all-flags part each; everything else stayed in its job and order. That is on purpose: other
+  branches append a step at the end of `app` or `app3`, and git (which lines a moved block up with the histogram
+  diff) turns a big reshuffle of a job into a conflict at its end. The new jobs sit between `app2` and `app3`; the
+  lint steps moved only to the `checks` job just above `app`, in the same order. A layout with the steps dealt out
+  freely over five jobs was tried first and did conflict; this one rebases cleanly over a step appended at the end
+  of `app` and of `app3` (checked with a scratch repository).
+
+### 2. Skipping what a change cannot affect (`scripts/ci-paths.mjs`)
+
+The app and accessibility jobs skip only when every changed file is one nothing they run can read: `docs/**` and
+Markdown outside `www/` and `tests/`, workflows other than `tests.yml`, `supabase/tests/**`, `tests/integration/**`,
+`worker/**` - and even then not when a file those jobs run (every `tests/` file their steps name in `tests.yml`,
+globs included, the suites of `tests/a11y.js`, `tests/lib/`, and the scripts these run, directly or through
+`npm run`) names that file in its code. That is read from the files themselves on every run, not kept by hand, so
+today it keeps for example
+`docs/analytics.md`, `docs/legal-review-list.md`, `docs/lesson-clips.md`, `docs/video.md`, `docs/ARCHITECTURE.md`,
+`supabase/migrations/`, `deploy/`, `.github/workflows/pages.yml` and the Android and iOS files the store suites check.
+**All of `worker/`** is kept too: `tests/pages.js` checks that the privacy page names every outside service the
+Workers' code uses, so a Worker change runs the browser jobs as well as its own.
+
+Each Worker job follows its code's relative paths (imports, `path.join(__dirname, "..", ...)`) through to the app
+files it uses: ask - `www/js/app/features/qa/screen.js`; payments - `www/content/en/prices.json`; insurer -
+`www/content/en/strings-insurer.json`; push - `www/brand.json` and the live schedules; email - all of `www/` (its
+templates are built from `www/content/*/emails` and `www/brand.json`); all of them `worker/shared/`.
+
+What runs, by example (from `tests/ci-paths.test.mjs`):
+
+| Changed | Runs |
+| --- | --- |
+| `docs/art2.md`, `README.md`, `docs/content-glossary.md` (read only by the content lint, in checks), a business note in `docs/` | changes, checks, summary (about 2 minutes) |
+| `docs/analytics.md` or `docs/legal-review-list.md` | everything but the database and Worker jobs |
+| `supabase/tests/*_check.sql` only | checks, database, integration, and today the browser jobs too (`tests/golive.test.mjs`, a unit test in an app job, copies all of `supabase/`) |
+| `supabase/migrations/*.sql` | browser jobs, database, integration |
+| `worker/ask/src/*` | browser jobs (tests/pages.js), integration, the ask Worker |
+| `www/brand.json` | browser jobs, integration, the email and push Workers |
+| anything in `www/js/`, `tests/`, `scripts/` | browser jobs and integration (plus any Worker that imports it) |
+
+### 3. Steadier
+
+- **One retry, infrastructure errors only** (`scripts/ci-test.sh`): when a browser suite fails, printed
+  `EADDRINUSE`, "Target page, context or browser has been closed" or "detached", and printed no assertion failure (no
+  `FAIL` line, no `AssertionError`), it runs once more after 5 s. It is posted as a `::warning` annotation and in the
+  job summary, so a suite that keeps needing it stays visible. A second failure fails the step. The accessibility
+  job sets `CI_TEST_RETRY=0`: `tests/a11y.js` already runs each of its suites up to three times (an older rule that
+  also retries timing failures under the axe scans; not changed here).
+- **The simulation speed test** (`tests/sim/performance.test.mjs`) failed under load: `node --test` ran it beside the
+  200-seed property tests, and the median week went from about 57 ms alone to 100 ms (CI) and 170 ms (a busy
+  machine) against a 150 ms limit. Now each timed week runs straight after a fixed baseline workload; the limits
+  scale with how slow the baseline ran (never below the spec numbers, at most 4 times them), and the engine is also
+  checked as a ratio to the baseline (a week costs 2 to 4 baselines idle or loaded; the limit is 8), which load
+  does not move, so a real slowdown still fails. Locally with 8 busy processes on 4 cores: the old test failed
+  (171.8 ms), the new one passed (load factor 4, ratio 3.1). CI also runs it in its own step, after the others.
+- **Pull requests** cancel their previous run when a new commit is pushed (`concurrency`); pushes to `main` never do,
+  so every commit on `main` is tested.
+
+### 4. Caching
+
+Nothing was cached before. `actions/setup-node` (already pinned in the repository) now caches `~/.npm` with
+`cache: npm`, keyed on the lockfile (the root one, `tests/integration`'s and each Worker's). Chromium and its system
+packages are not cached: that needs `actions/cache`, which the repository does not use and which this change does not
+add (no new actions); the download is about 7 s and the packages about 10 s.
+
+## Expected time (an estimate until GitHub runs it)
+
+- **Full run:** about **11 to 13 minutes**, from 29:29. The changes job (about 20 s with its queue) comes first; then
+  the slowest of the 14 browser jobs. Their predicted medians are 8:02 to 9:49 (app) and about 10:00 to 10:25
+  (accessibility), set-up included, but the slowest of 14 jobs is usually above its median: the old jobs varied by 2
+  to 7 minutes between runs, and the predictions for the all-flags parts and the split simulation steps have no
+  history of their own yet. The summary adds a few seconds. Peak concurrency is 22 jobs (checks, 6 app, 8
+  accessibility, integration, database, 5 Workers) against GitHub's 20 for public repositories on the free plan; only
+  a run that touches the Workers and `supabase/` reaches it, and the Worker jobs take 20 s, so the last ones wait
+  about that long.
+- **Docs only:** about **2 minutes** (changes and checks).
+- Runner minutes go up slightly (about 8 more set-ups per full run for the extra jobs), down a lot on every push
+  that skips the browser jobs. The repository is public, so minutes are not billed.
+
+## Keeping it balanced: `scripts/ci-balance.mjs`
+
+```sh
+node scripts/ci-balance.mjs                    # last 20 green runs: job and step tables, the proposal for the app jobs and accessibility parts
+node scripts/ci-balance.mjs --write            # also refresh tests/ci-timings.json (the accessibility weights)
+node scripts/ci-balance.mjs --a11y 9 --app-jobs 6   # what more parts would give
+node scripts/ci-balance.mjs --markdown         # the tables for this page
+node scripts/ci-balance.mjs --cache /tmp/ci    # keep the API answers, re-run offline
+```
+
+It reads job and step times from the public API (no sign-in; set `GITHUB_TOKEN` for more requests an hour) and
+per-suite accessibility times from the logs of the last 5 runs. For the app jobs it moves single steps from the
+slowest job while that helps, or, when that gets stuck well above an even split, shares them out longest first,
+keeping each step in its own job where that costs under 45 s; the last step of each job never moves (`--no-pin` to
+allow it). It prints the steps to move; move them in `tests.yml` by hand, as few as will do, into a job between
+`app2` and `app3` where you can (see "App jobs" above: big reshuffles make other branches' appended steps
+conflict). A new app suite can go at the end of any app
+job; run the script after a few green runs and move it if a job has grown. A new accessibility suite needs only its
+name at the end of `SUITES`; refresh the weights with `--write` now and then.
+
+## Branch protection
+
+There are no required checks today. If that changes, require only **Tests summary**: it always reports, and a job
+skipped because nothing it tests changed counts as passed. Requiring the individual jobs would block docs-only pull
+requests, whose browser jobs report as skipped.
+
+## Left to check or decide
+
+- The times above are predictions from past runs; check the first few runs of the new layout and re-run
+  `scripts/ci-balance.mjs` (the all-flags parts have no history yet: their time is the measured share of the whole).
+- `worker/reports` has tests but no job in `tests.yml` (it had none before either).
+- `tests/a11y.js` still retries any failure of a suite under the axe hook up to three times (it predates this page).
+- `scripts/ci-paths.mjs` reads paths the suites name in code; a suite that builds a path in an unusual way (from a
+  variable holding a whole folder name) could be missed. Run everything by hand (workflow_dispatch) when in doubt.
