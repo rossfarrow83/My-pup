@@ -1,4 +1,6 @@
--- 0044: the pilot dry run's fix to the weekly pilot report (docs/pilot-dryrun.md). Run after 0018_pilot.sql.
+-- 0044: the pilot dry run's fix to the weekly pilot report (docs/pilot-dryrun.md). Run after 0018_pilot.sql and
+-- 0043_pilot_surveys.sql: 0043 renamed 0018's report to admin_pilot_report_before_surveys and wraps it to add the
+-- survey counts, so this replaces that inner function and the survey wrapper keeps working.
 --
 -- admin_pilot_report() counted a member as having started the trial from the puppy's trial (progress.state trial,
 -- road.trialDone) and the realistic puppy simulation (sim.phase). The kitten course keeps its own trial in
@@ -7,7 +9,7 @@
 -- This replaces the function with the same body and those two places added. Nothing else changes: the same
 -- arguments, the same answer, admins only (require_admin), and the same grants (re-stated below).
 
-create or replace function public.admin_pilot_report()
+create or replace function public.admin_pilot_report_before_surveys()
 returns jsonb
 language plpgsql
 stable
@@ -85,5 +87,5 @@ begin
 end;
 $$;
 
-revoke execute on function public.admin_pilot_report() from public, anon, authenticated;
-grant execute on function public.admin_pilot_report() to authenticated;
+-- Called only through admin_pilot_report() (0043), as 0043 left it.
+revoke execute on function public.admin_pilot_report_before_surveys() from public, anon, authenticated;
