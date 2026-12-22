@@ -2,7 +2,7 @@
    1. The captions (scripts/demo/video-captions.json): the same keys in en, de and cy, one for every segment and the
       two cards; one line each, short; English title, draft notice and end line exactly as agreed; German and Welsh
       translated; no figure that is not on screen (only 20 questions, 16 weeks and 2026).
-   2. The plan: the 12 tour stops of scripts/demo/demo.js, in the tour's order, between the title card and the end
+   2. The plan: the 13 tour stops of scripts/demo/demo.js, in the tour's order, between the title card and the end
       card; 4 to 7 seconds a stop (the puppy game longer, for its taps); 60 to 100 seconds in all.
    3. The arguments: defaults, --lang (en, de, cy, both "--lang de" and "--lang=de"), --out, --no-build, --keep-raw,
       --help; anything else is refused with exit code 2 before anything is built or recorded.
@@ -58,8 +58,8 @@ test("captions: no figure that is not on screen (20 theory questions, a plan to 
   }
 });
 
-test("plan: the title card, the 12 tour stops in the tour's order, the end card; 4 to 7 s a stop; 60 to 100 s", () => {
-  assert.equal(TOUR.length, 12, TOUR.join());
+test("plan: the title card, the 13 tour stops in the tour's order, the end card; 4 to 7 s a stop; 60 to 100 s", () => {
+  assert.equal(TOUR.length, 13, TOUR.join());
   assert.equal(SEGMENTS[0].card, "title");
   assert.equal(SEGMENTS.at(-1).card, "end");
   const stops = SEGMENTS.filter((s) => s.stop).map((s) => s.stop);

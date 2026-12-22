@@ -67,8 +67,11 @@
     pass();
     if (T.S.onboard && T.S.onboard.done && T.S.trackSet) return Promise.resolve();
     var s = T.merge(T.DEF(), SEED);
-    Object.assign(s, { speciesSet: true, species: "dog", trackSet: true, locale: T.S.locale });
+    /* Sound on, with sound captions (docs/sound.md), so the new sounds can be heard after the presenter's first tap and
+       read in a room with the sound off; the app's own default stays off. Turned off in Me, Settings, as usual. */
+    Object.assign(s, { speciesSet: true, species: "dog", trackSet: true, locale: T.S.locale, sound: true });
     T.setS(s); T.save();
+    try { localStorage.setItem("trialrun.sound.v1", JSON.stringify({ v: 1, vol: { master: 0.8, ambience: 0.5, puppy: 0.8, ui: 0.6 }, fewer: false, captions: true, vibrate: "auto", asked: true, stored: true })); } catch (e) { /* no storage */ }
     location.replace(BASE + "index.html?tour=" + id);
     return new Promise(function () { /* the page is reloading */ });
   }
@@ -117,6 +120,17 @@
     } },
     { id: "lesson", page: "app", run: function () {
       return seeded("lesson").then(function () { return show("learn"); }).then(function () { return click('#view [data-lesson="1"]'); });
+    } },
+    /* The draft lesson clip (lessonClips, docs/lesson-clips.md) on lesson 1's first card, started as the person's own
+       "Watch" would (the tap on this stop asked for it). Only English has clips: in German and Welsh the card shows none. */
+    { id: "clip", page: "app", run: function () {
+      return seeded("clip").then(function () { TR().S.learn.open = null; return show("learn"); }).then(function () { return click('#view [data-lesson="1"]'); })
+        .then(function () { return wait(function () { return $('#view [data-act="lcplay"]'); }, 6000).catch(function () { return null; }); })
+        .then(function (b) {
+          if (!b) return;
+          into(".lclip"); b.click();
+          return wait(function () { return $("#view .lclip video"); }, 6000).then(function (v) { into(".lclip"); var p = v.play && v.play(); if (p && p.catch) p.catch(function () { /* the player waits for a press */ }); }, function () {});
+        });
     } },
     { id: "theory", page: "app", run: function () {
       return seeded("theory").then(function () { return show("test"); }).then(function () { return click('#view [data-act="mcstart"]'); });

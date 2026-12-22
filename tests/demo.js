@@ -6,7 +6,7 @@
       (config.js demo.publish false, and the Pages workflow's step builds nothing then); demo:zip writes the zip with
       its README, serve.mjs and the site, and serve.mjs serves it.
    2. The tour, in English at 390 and 1280 px and in German at 390 px: every stop of the presenter panel (the first run,
-      the realistic puppy game mid-day, a lesson card, the theory test, the certificate, shared households (sharing a live trial with them, a rota change), the
+      the realistic puppy game mid-day, a lesson card, a draft lesson clip playing, the theory test, the certificate, shared households (sharing a live trial with them, a rota change), the
       companion, meet-ups, expert Q&A, a partner's cohort, a council's dashboard, admin insights), opened from the
       banner. On every screen: the banner is there, in the chosen language, and in the page's flow above the app (it
       covers nothing, also at 320 px); no request leaves the demo's own origin (every request is recorded); no console
@@ -214,6 +214,12 @@ const EXPECT = {
   first: (s) => s.view === 'track',
   sim: (s, p) => s.view === 'trial' && p.evaluate(() => !!document.querySelector('#sim-bar [data-sim-act]') && TR.sim().getView({}).clock.minuteOfDay >= 12 * 60),
   lesson: (s, p) => s.view === 'learn' && p.evaluate(() => TR.S.learn.open === 1 || TR.S.learn.open === '1'),
+  /* the draft lesson clip playing on lesson 1's first card, with its draft badge; German and Welsh have no clips (no
+     English fallback for drafts, docs/lesson-clips.md), so there the lesson is open without one */
+  clip: (s, p) => s.view === 'learn' && p.evaluate(() => {
+    const v = document.querySelector('#view .lclip video'), en = document.documentElement.lang.split('-')[0] === 'en';
+    return en ? !!v && !v.error && !!document.querySelector('#view .lclip-badge') && v.currentSrc.endsWith('/video/lessons/puppy/lesson-1/clip.mp4') : !document.querySelector('#view .lclip');
+  }),
   theory: (s, p) => s.view === 'test' && p.evaluate(() => TR.S.test.mc.status === 'run' && !!document.querySelector('#view [data-tq]')),
   certificate: (s, p) => s.view === 'pass' && p.evaluate(() => !!document.querySelector('#view .cert')),
   /* the demo's live connection is up (demo-kit/net.js TRDemoCloud), not stuck "connecting" until the app gives up */

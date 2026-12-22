@@ -21,11 +21,17 @@ file. Any static server pointed at the site/ folder works too, for example: npx 
 PRESENT IT
 ----------
 Every page has a dark banner at the top. "Demo tour" in it opens the presenter panel:
-- stops for the key moments: the first run, the realistic puppy game mid-day, a lesson card, the theory test,
-  the certificate, shared households, the companion, meet-ups, expert Q&A, a partner's cohort and a council's
-  dashboard in the partner portal, and the admin console's insights;
+- stops for the key moments: the first run, the realistic puppy game mid-day (the redrawn puppy and game room), a
+  lesson card, a draft lesson clip playing (English only), the theory test, the certificate, shared households, the
+  companion, meet-ups, expert Q&A, a partner's cohort and a council's dashboard in the partner portal, and the admin
+  console's insights;
 - a language switch (English, German, Welsh; German and Welsh are drafts);
 - "Reset demo", which clears what the demo saved in this browser and goes back to the first run.
+
+SOUND: the stops (not the first run) switch the app's sound on, with sound captions, so the puppy's noises, the room
+sounds and the interface sounds play after your first tap or click. Turn it off in Me, Settings ("Sound and
+vibration"), or mute the computer. The lesson clips have their own sound (a synthetic voice) and play only when you
+press Watch (the "Watch a lesson clip" stop presses it for you).
 
 You are signed in as a sample person who is also an admin and runs three sample organisations. Names, places,
 organisations and figures are all made up.

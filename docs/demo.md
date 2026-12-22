@@ -34,6 +34,10 @@ Every page carries a dark banner at the top:
   and their replay from the offline queue, catch-up, snapshot; the shapes of `tests/live-households.js`'s fake server), kept under the demo's storage prefix
   (so "Reset demo" clears it), and `TRDemoCloud` hands each new log row to the open connection, as Realtime would, so
   the diary and the rota follow at once. The other two sample people never act.
+- **the new art, sounds and lesson clips are in it** as in the app: the redrawn puppy, kitten and game room (`art2`),
+  the 40 sound files (`www/sounds/`) and the 24 draft lesson clips (`www/video/lessons/`, 12 puppy, 12 kitten, English)
+  are copied with the rest of `www/`; same-origin files, so the policy below needs nothing more. `serve.mjs` answers
+  byte ranges, which Safari needs to play the clips.
 - **nothing leaves the browser.** Every page has a strict Content-Security-Policy: `default-src 'self'`,
   `connect-src 'self'`, no outside address anywhere (the fonts' online fallback copies are dropped). Anything the
   stand-ins miss is blocked and shows as an error, which `tests/demo.js` fails on.
@@ -50,7 +54,7 @@ Every page carries a dark banner at the top:
 
 ```sh
 npm run demo        # dist/demo/
-npm run demo:zip    # dist/demo/ and dist/trial-run-demo.zip (about 3 MB)
+npm run demo:zip    # dist/demo/ and dist/trial-run-demo.zip (about 38 MB, most of it the 24 draft lesson clips)
 ```
 
 Both need only Node (no packages). The zip holds `trial-run-demo/README.txt`, `serve.mjs` (a static server using only
@@ -72,8 +76,9 @@ account's progress, `scripts/store/screenshots.json` `demoState`, with a learner
 | Stop | What it shows |
 |---|---|
 | First run | Everything cleared, the course choice and the first run |
-| The realistic puppy game, mid-day | Key day 1 of the realistic simulation, played on to just after noon (cards on the way answered with their first choice, as `tests/lib/sim.js` does) |
-| A lesson card | Lesson 1 open in Learn |
+| The realistic puppy game, mid-day | The redrawn puppy and game room (`art2`, [art2.md](art2.md)): key day 1 of the realistic simulation, played on to just after noon (cards on the way answered with their first choice, as `tests/lib/sim.js` does) |
+| A lesson card | Lesson 1 open in Learn (its first card has the draft clip's poster and badge) |
+| Watch a lesson clip (draft) | Lesson 1's draft narrated clip playing on its first card, with its captions and the "Draft – not yet reviewed" badge (`lessonClips`, [lesson-clips.md](lesson-clips.md)). English only: German and Welsh have no clips, so there the lesson opens without one |
 | The theory test | The theory part under way, drawn and marked by the stand-in "server" |
 | The certificate | The three test parts and the trial passed: the certificate and its cards |
 | Shared households | The trial's set-up in live mode with the household panel (Sam, Alex and Jo, two online) |
@@ -83,6 +88,11 @@ account's progress, `scripts/store/screenshots.json` `demoState`, with a learner
 | A partner's cohort | The partner portal, Example Rescue, Cohort tab |
 | A council's dashboard | The partner portal, Example Borough Council, Area dashboard |
 | Admin insights | The admin console's Insights tab with sample figures |
+
+**Sound.** A stop that sets up the sample learner also switches the app's sound on, with sound captions
+(`trialrun.sound.v1`, [sound.md](sound.md)), so the new puppy, room and interface sounds play after the presenter's
+first tap and can be read in a room with the sound off. The app's own default (off, with the first run's "Turn on
+sounds?") is unchanged, and the "First run" stop still starts from it. Me, Settings, "Sound and vibration" turns it off.
 
 The panel also has the **language switch** (English, German, Welsh: the app reloads in that language; the partner
 portal and admin console are English only, their banner follows the switch) and **Reset demo**, which clears
@@ -94,7 +104,7 @@ before each session.
 
 ## The walkthrough video
 
-`npm run demo:video` records a short walkthrough of the demo (about 80 seconds) for sending to investors and for a
+`npm run demo:video` records a short walkthrough of the demo (about 85 seconds) for sending to investors and for a
 crowdfunding page. It runs on your own computer (it takes about two minutes) and is **not** in CI.
 
 ```sh
@@ -114,7 +124,7 @@ It needs Playwright with Chromium (as the browser tests; it finds the global ins
 | `trial-run-demo-en-poster.jpg` | a still of the title card, for a player's poster image |
 | `trial-run-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
 
-How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks the 12
+How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks the 13
 tour stops (the presenter panel's own `TRDemo.go`) with Playwright in a 390 x 844 window at device scale 2, recorded
 with Playwright's `recordVideo` at 780 x 1688. Each stop stays on screen 4 to 7 seconds, with real taps: in the puppy
 game the puppy is taken outside when it shows it needs the toilet, then a decision card is answered; the next lesson
@@ -138,6 +148,7 @@ What each part shows (English captions):
 | 7.5 | the realistic puppy game, mid-day: the puppy shows it needs the toilet, is taken outside, "Yes!" | The puppy game: read the puppy's signals and act. |
 | 6.5 | a decision card (the first vet visit, on the sample day) answered, with the reason | Decision cards: choose what to do, then see why. |
 | 6 | lesson 1, card 1, then card 2 | Lessons come as short cards, one idea at a time. |
+| 5.5 | lesson 1's draft clip playing on its first card, with its captions and draft badge (German and Welsh: no clip) | Some lessons open with a short narrated clip (draft). |
 | 5.5 | the theory test, a question answered | The theory test: 20 questions, marked at the end. |
 | 5.5 | the certificate (prepared buyer record) | Pass the tests and the trial for a buyer record. |
 | 5 | the trial set-up's household panel | Share the trial: everyone sees the same puppy. |

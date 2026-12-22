@@ -11,10 +11,10 @@
 
    What it does:
    1. builds the demo (scripts/demo.mjs) and serves dist/demo/ on this computer only (localhost);
-   2. walks the presenter tour's 12 stops (window.TRDemo.go, as the "Demo tour" panel does) with Playwright in a
+   2. walks the presenter tour's 13 stops (window.TRDemo.go, as the "Demo tour" panel does) with Playwright in a
       phone-sized window (390 x 844 at device scale 2), recorded with Playwright's recordVideo. Each stop stays on
       screen 4 to 7 seconds, with a few real taps (the puppy game: play, feed, a decision card; the next lesson card;
-      a theory answer) and gentle scrolls, so it is not a slide show;
+      a theory answer; the draft lesson clip playing) and gentle scrolls, so it is not a slide show;
    3. draws a caption per stop (scripts/demo/video-captions.json; en, with de and cy drafts) and the first and last
       cards into the page with an overlay injected only while recording: the demo build itself is unchanged. The
       first card has the title and "Demo with sample data. Draft content, not yet reviewed by a vet."; the last card
@@ -92,6 +92,8 @@ export const SEGMENTS = [
   { id: "sim", stop: "sim", seconds: 7.5, before: [["awake"]], during: [["wait", 1000], ["maybe", ".sim-room:has(.paw):not(.here)"], ["wait", 1500], ["tap", '[data-sim-act="takeOut"]'], ["wait", 2600], ["tap", '[data-sim-act="mark"]']] },
   { id: "decision", stop: "sim", seconds: 6.5, before: [["decision"]], during: [["wait", 1600], ["tap", "#sim-card [data-sim-opt]"], ["wait", 1000], ["tap", '[data-sim="choose"]'], ["wait", 400], ["scroll", "#view", -3000]] },
   { id: "lesson", stop: "lesson", seconds: 6, during: [["wait", 2600], ["tap", '#view [data-act="lnext"]']] },
+  /* The draft lesson clip: the tour stop presses Watch on lesson 1's first card; it plays, with its captions and badge. */
+  { id: "clip", stop: "clip", seconds: 5.5, during: [["wait", 1200]] },
   { id: "theory", stop: "theory", seconds: 5.5, during: [["wait", 2300], ["tap", "#view [data-tq]"]] },
   { id: "certificate", stop: "certificate", seconds: 5.5, before: [["into", "#view .cert"]] },
   /* The household panel: wait for the sharing choice to be there and stay (the demo's live connection now says it is
@@ -153,7 +155,7 @@ export function probe(file) {
   return { duration, width: v.width, height: v.height, codec: v.codec_name, pix: v.pix_fmt, audio: (j.streams || []).some((s) => s.codec_type === "audio") };
 }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".vtt": "text/vtt", ".txt": "text/plain", ".mp3": "audio/mpeg", ".webp": "image/webp" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".vtt": "text/vtt", ".txt": "text/plain", ".mp3": "audio/mpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".m4a": "audio/mp4" };
 const serve = (root) => http.createServer((req, res) => {
   const f = path.join(root, decodeURIComponent(req.url.split("?")[0].replace(/\/$/, "/index.html")));
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
