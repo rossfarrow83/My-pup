@@ -86,6 +86,11 @@ so a clip someone has watched may play offline. The manifest is an ordinary smal
    `id` in `lessons.json` and `cat-lessons.json`). A German or Welsh clip goes in `<lesson-id>/de/` or `<lesson-id>/cy/`.
 2. List each in `www/video/lessons/manifest.json` (see the README there):
    `{ "course": "puppy", "lesson": "lesson-1", "lang": "en", "duration": 31, "needs": "vet", "status": "draft" }`.
+   The posters can be made from the clips: `NODE_PATH=$(npm root -g) node scripts/lesson-posters.mjs` (ffmpeg and
+   Playwright's Chromium) takes a still frame from each English clip, a different scene for each (not the clip's title
+   card, which all look alike), and burns in the lesson's number, its title and the "Draft – not yet reviewed by ..."
+   marking, large enough to read on a phone; 1280 x 720 JPEG under 60 KB. `--dry-run` writes them to a temp folder.
+   The shipped draft posters were made this way.
 3. Run `node --test tests/lesson-clips-manifest.test.mjs` (checks the manifest and that every file is there, is an
    H.264 MP4 with fast start, WebVTT captions and a JPEG poster, 20 to 40 seconds), then `npm run sw` and
    `npm run -s sw:check` (nothing changes in the offline list; it confirms video/ stays out).

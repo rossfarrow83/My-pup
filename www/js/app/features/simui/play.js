@@ -392,7 +392,10 @@ function refreshNow(force) {
   const v = (P.v = view()), st = S.sim;
   const room = v.player.room, key = sceneKey(room, v);
   const set = (id, html) => { const n = document.getElementById(id); if (n && n.__h !== html) { n.innerHTML = html; n.__h = html; } };
-  if (key !== P.key) { P.key = key; set("sim-room", roomInner(v)); set("sim-rooms", roomsBarHtml(v)); const sc = document.getElementById("sim-scene"); if (sc) { sc.dataset.room = room; sc.dataset.night = v.clock.isNight ? "1" : "0"; } }
+  if (key !== P.key) { P.key = key; set("sim-room", roomInner(v)); const sc = document.getElementById("sim-scene"); if (sc) { sc.dataset.room = room; sc.dataset.night = v.clock.isNight ? "1" : "0"; } }
+  /* The rooms bar after every minute, not only when the room is redrawn: its paw follows the puppy when it walks to
+     another room while you stay put (set() changes nothing while the bar is the same). */
+  set("sim-rooms", roomsBarHtml(v));
   set("sim-status", statusInner(v));
   set("sim-meters", metersInner(v));
   set("sim-noise", esc(noiseCaption(v)));

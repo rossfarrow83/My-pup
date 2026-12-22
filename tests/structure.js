@@ -160,8 +160,12 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
       check(placed.length > 0 && placed.every(([n, before, sheet, count]) => n === before && sheet && count === 1), `every flag on, ${course}: the features' stylesheets (${placed.length}) are loaded once each, in their places in the cascade`, placed);
       await ctx.close();
     }
-    const gated = walk(APP, /\.js$/).map(rel).filter(GATED);
+    /* Fallbacks: fetched only when what they stand in for is off or fails, so never with every flag on (the stand-in
+       puppy drawing, pupanim/art.js loadStandin, with art2 off or its art failing: tests/artpolish.js). */
+    const FALLBACK = ['js/app/features/pupanim/art/standin.js'];
+    const gated = walk(APP, /\.js$/).map(rel).filter(GATED).filter((m) => !FALLBACK.includes(m));
     check(gated.every((m) => loaded.has(m)), `every flag on: all ${gated.length} flag-gated modules are loaded`, gated.filter((m) => !loaded.has(m)));
+    check(FALLBACK.every((m) => !loaded.has(m)), `every flag on: the fallbacks (${FALLBACK.length}) are not fetched`, FALLBACK.filter((m) => loaded.has(m)));
     check(LAZY_CSS.every((c) => loaded.has(c)), `every flag on: all ${LAZY_CSS.length} flag-gated stylesheets are loaded`, LAZY_CSS.filter((c) => !loaded.has(c)));
   }
 

@@ -107,6 +107,20 @@ work, which can replace it later without touching anything else (see "Replacing 
     on a shared machine: first paint 1,544 ms, Road interactive 4,087 ms, everything loaded 7,040 ms (budgets 2,500,
     5,300 and 9,000), JavaScript before the Road 435 KB in 53 files (budget 500 KB in 64).
 
+- **Polish (December 2026, `tests/artpolish.js`).**
+  - The kitten keeps to the back of its room's floor, above the labels, so its zoomies run and every pose stay clear
+    of "Bowls" and the other labels at 320, 390 and 1280 px (with either drawing; the label icons are one size).
+  - Circling and turning around: the flip is instant and the body narrows to at most 58% of its width on the way,
+    never a sliver; with reduced motion it is shown already turned.
+  - A very dark coat (the black puppy, the black, tuxedo and tortoiseshell kitten) has outlines a lighter shade of the
+    coat in light rooms, so its legs, ears and tail stay distinct. The kitten hiding in its box shows no paws under it.
+  - The stand-in drawing (`pupanim/art/standin.js`) is fetched only when it is needed: with `art2` off, or as the
+    fallback once everything has loaded if the new art failed.
+  - The game room: the puppy is drawn whenever it is in the room you are in (when it is not, it is in another room,
+    marked with a paw on the rooms bar), and above the hazard markers where they overlap. The rooms bar's paw now
+    follows the puppy when it walks to another room while you stay put (it used to wait for the room to be redrawn,
+    so it could point at a room the puppy had left: `simui/play.js`).
+
 ## Files
 
 `www/js/app/features/art2/`:

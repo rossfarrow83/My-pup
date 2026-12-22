@@ -7,6 +7,8 @@ const show = (attr, vals, part) => vals.map((v) => `${K}[data-${attr}="${v}"] .k
 
 export const KIT_CSS = `
 ${K}{overflow:visible;--k2-line:#17201B;--k2-slow:1}
+/* a dark coat (black, tuxedo, tortoiseshell): outlines a lighter shade of the coat, or the legs and tail ran into the body */
+${K}.k2-dark{--k2-line:var(--k2-dline)}
 :root[data-theme="dark"] .scene ${K},.dark .scene ${K}{--k2-line:#F1E8DA}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene ${K}{--k2-line:#F1E8DA}}
 ${K} .k2-j,${K} .k2-c{transform-box:view-box;transform-origin:0 0}
@@ -60,7 +62,7 @@ ${pose(["scratch"], [["all", "translateX(30px)"], ["lean", "rotate(-48deg)"], ["
 ${pose(["eat"], [["lean", "rotate(6deg)"], ["legFrontNear", "rotate(-6deg) scale(1,.92)"], ["legFrontFar", "rotate(-6deg) scale(1,.92)"], ["head", "translate(2px,2px) rotate(36deg)"]])}
 ${pose(["sniff"], [["lean", "rotate(4deg)"], ["legFrontNear", "rotate(-4deg)"], ["legFrontFar", "rotate(-4deg)"], ["head", "translate(2px,4px) rotate(38deg)"]])}
 ${pose(["litter"], [["all", "translateY(6px)"], ["lean", "rotate(-16deg)"], ["legBackNear", "rotate(-34deg) scale(1,.6)"], ["legBackFar", "rotate(-34deg) scale(1,.6)"], ["legFrontNear", "rotate(12deg) scale(1,1.08)"], ["legFrontFar", "rotate(12deg) scale(1,1.08)"], ["head", "rotate(10deg)"], ["tail", "rotate(60deg)"]])}
-${K}[data-pose="hide"] .k2-tail{opacity:0}
+${K}[data-pose="hide"] :is(.k2-tail,.k2-legFrontNear,.k2-legFrontFar,.k2-legBackNear,.k2-legBackFar){opacity:0}
 ${pose(["lash"], [["head", "translate(1px,-1px) rotate(-6deg)"]])}
 
 /* cycles */

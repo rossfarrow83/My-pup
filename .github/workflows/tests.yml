@@ -253,6 +253,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/launch-kit.js
       - name: First-time user ideas, built (docs/ux-ideas.md 1-9 and 11; focus on the next question in the breed matcher, the theory test and practice; Me in sections as shipped, no volume sliders while sound is off; "Lesson complete" offers the Road's next step first; "Tricks unlock as you learn" with the detail on the Skill board, kitten too; "Leave the test" asks first and marks nothing, an earlier result put back; the first toast in the Road's words, one line in German; "N of 12 lessons done"; the first-run room on a laptop; "Pick a look" puppies level; "Untimed" on one line; en, de, cy, 320, 390 and 1280 px, light and dark, axe)
         run: bash scripts/ci-test.sh tests/ux2.js
+      - name: Art polish (the kitten room's zoomies run and every pose clear of the labels at 320, 390 and 1280 px in en, de and cy with either drawing; the puppy's turn never a sliver in every size and coat, still with reduced motion; the stand-in puppy drawing fetched only when needed, art2's fallback; the lesson clip posters; dark coats keep their outlines; the game room's puppy drawn whenever it shares your room and above the hazard markers; axe)
+        run: bash scripts/ci-test.sh tests/artpolish.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)

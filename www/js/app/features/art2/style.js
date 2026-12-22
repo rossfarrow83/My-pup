@@ -34,6 +34,8 @@ const onDark = (pre) => ON_DARK.map((c) => `${pre} ${c} ${ART}`).join(",");
 
 export const CSS = `
 ${ART}{--pr-line:#17201B}
+/* a dark coat (black, charcoal): outlines a lighter shade of the coat, or the legs, ears and tail ran into the body */
+${ART}.pr-coat-dark{--pr-line:var(--pr-dline)}
 ${onDark(':root[data-theme="dark"]')},${onDark(".dark")}{--pr-line:#F1E8DA}
 @media (prefers-color-scheme:dark){${onDark(':root:not([data-theme="light"])')}{--pr-line:#F1E8DA}}
 ${ART} .pr-ol{stroke-width:2.6}

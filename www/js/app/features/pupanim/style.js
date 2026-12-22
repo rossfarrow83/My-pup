@@ -134,6 +134,9 @@ export const CSS = `
 .pr[data-sig~="headTurn"] .pr-head{transform:translate(-5px,-2px) rotate(-14deg)}
 .pr[data-sig~="whaleEye"] .pr-head{transform:translate(-3px,0) rotate(-8deg)}
 .pr[data-sig~="bodyTurn"] .pr-turn{transform:scale(-1,1)}
+/* the flip itself is instant (a transition would pass through a sliver); the turn-away keyframes widen it from 58% */
+.pr .pr-j.pr-turn{transition:none}
+.pr[data-sig~="bodyTurn"]:not([data-sig~="circling"]) .pr-turn-c{animation:pr-turnaway calc(.3s * var(--pr-slow)) ease-out 1}
 .pr[data-sig~="crouchEarsBack"] .pr-sig{transform:translateY(calc(var(--pr-hip) * .22px))}
 .pr[data-sig~="crouchEarsBack"] .pr-legBackNear,.pr[data-sig~="crouchEarsBack"] .pr-legBackFar,.pr[data-sig~="crouchEarsBack"] .pr-legFrontNear,.pr[data-sig~="crouchEarsBack"] .pr-legFrontFar{transform:scale(1,.76)}
 .pr[data-sig~="pawLift"] .pr-legFrontNear{transform:rotate(-52deg) scale(1,.8)}
@@ -191,7 +194,11 @@ export const CSS = `
 @keyframes pr-blink{0%,100%{transform:scale(1,1)}45%,55%{transform:scale(1,.1)}}
 @keyframes pr-snap{0%,100%{transform:translate(0,0)}40%{transform:translate(6px,-1px)}}
 @keyframes pr-fidget{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
-@keyframes pr-circle{0%,100%{transform:scale(1,1)}40%,60%{transform:scale(-1,1)}}
+/* circling: the puppy turns away and back. A side-on drawing flipped with scale(-1,1) passes through a sliver on the
+   way (scale 0), so the turn narrows only to 58% (body end on, a little taller), flips in one step there, and widens
+   again: it reads as a turn at every moment, never as a line. bodyTurn's turn away is the same, once. */
+@keyframes pr-circle{0%,100%{transform:scale(1,1);animation-timing-function:ease-in}20%{transform:scale(.58,1.03);animation-timing-function:steps(1,end)}21%{transform:scale(-.58,1.03);animation-timing-function:ease-out}40%,60%{transform:scale(-1,1);animation-timing-function:ease-in}79%{transform:scale(-.58,1.03);animation-timing-function:steps(1,end)}80%{transform:scale(.58,1.03);animation-timing-function:ease-out}}
+@keyframes pr-turnaway{from{transform:scale(.58,1.03)}to{transform:scale(1,1)}}
 `;
 
 /* Adds the stylesheet once. A <style> element (style-src allows inline styles), so it also works in the single file. */

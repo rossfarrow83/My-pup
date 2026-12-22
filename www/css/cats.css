@@ -40,6 +40,15 @@
 @media (prefers-reduced-motion: reduce) {
   .dog.cat .ctail, .dog.cat .ctail.up, .dog.cat .ctail.lash, .puppy .ctail.lash, .dog.cat.zoomies { animation: none; }
 }
+/* The room's labels (Bed, Bowls, Post, Tray): the picture one size, however long the word under it (it used to be as wide
+   as the word, so "Kratzbaum" or "Hambwrdd" made a tall post or tray). */
+.fix.kfix svg { width: 26px; height: auto; }
+/* The kitten room (the Kitten tab): the kitten keeps to the back of the floor, above the labels, so neither it nor its
+   zoomies run ever covers one, at any width and in every language, with either drawing (features/art2 or the old one).
+   The floor is deeper to give it room, and on a phone the room is as tall as the kitten there needs (--k-w: its width). */
+#home-scene.k-room { --floor-at: calc(100% - 78px); --k-lane: 52px; }
+#home-scene.k-room .dog.cat { bottom: var(--k-lane); }
+@media (max-width: 480px) { #home-scene.k-room { --floor-at: calc(100% - 78px); height: max(132px, calc(var(--k-w, 72px) * 0.7 + var(--k-lane) + 12px)); } }
 /* Near the right wall, the kitten's speech bubble opens to the left so it stays in the room. */
 .dog.cat.right .bubble { left: auto; right: 40%; transform: none; }
 

@@ -16,7 +16,7 @@ import { t } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
 import { esc } from "../../core/ui.js";
 import { ART } from "./art.js";
-import { rigLook } from "./looks.js";
+import { lum, mix, rigLook } from "./looks.js";
 import { CLIPS, POSE_CLIP, SIGNAL_FX, clipFor, layersFor } from "./states.js";
 
 let uid = 0;
@@ -78,9 +78,12 @@ export function puppySvg(b, label, opts = {}) {
   const tree = joint(P, "ground", part("shadow")) + joint(P, "turn", joint(P, "all", joint(P, "wt", joint(P, "sig", joint(P, "lean", (fxBody ? variants("fxBody", fxBody) : "") + puppy)))));
   const clip = POSE_CLIP[opts.pose] || (CLIPS.includes(opts.pose) ? opts.pose : "idle");
   const L = layersFor({}, clip, []);
-  const vars = `--pr-coat:${c.coat};--pr-light:${c.light};--pr-mark:${c.mark};--pr-pat:${c.pat || c.coat};--pr-collar:${look.collar || "transparent"};--pr-band:${look.bandana || "transparent"};--pr-leg:${Z.metrics.leg};--pr-hip:${Z.metrics.hip};--pr-reach:${Z.metrics.reach}`;
+  /* A very dark coat (black, charcoal): its own outlines would vanish into it in ink, so the art can draw them lighter
+     (--pr-dline, with the pr-coat-dark class: features/art2/style.js). */
+  const darkCoat = lum(c.coat) < 0.05;
+  const vars = `${darkCoat ? `--pr-dline:${mix(c.coat, "#FFFFFF", 0.34)};` : ""}--pr-coat:${c.coat};--pr-light:${c.light};--pr-mark:${c.mark};--pr-pat:${c.pat || c.coat};--pr-collar:${look.collar || "transparent"};--pr-band:${look.bandana || "transparent"};--pr-leg:${Z.metrics.leg};--pr-hip:${Z.metrics.hip};--pr-reach:${Z.metrics.reach}`;
   const reduced = opts.reduced != null ? opts.reduced : reducedNow();
-  const cls = `rig pr${A.cls ? " " + A.cls : ""} pr-size-${look.size} pr-coat-${c.pattern} pr-ear-${look.ear} pr-e-${look.energy}${c.marks ? " pr-marks" : ""}${reduced ? " pr-reduced" : ""}${opts.still ? " pr-still" : ""}`;
+  const cls = `rig pr${A.cls ? " " + A.cls : ""} pr-size-${look.size} pr-coat-${c.pattern} pr-ear-${look.ear} pr-e-${look.energy}${c.marks ? " pr-marks" : ""}${darkCoat ? " pr-coat-dark" : ""}${reduced ? " pr-reduced" : ""}${opts.still ? " pr-still" : ""}`;
   const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   return `<svg class="${cls}" viewBox="${A.viewBox}" style="${vars}"${stateAttrs(clip, L, "")} ${aria} focusable="false">${defs}${tree}</svg>`;
 }

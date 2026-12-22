@@ -114,7 +114,8 @@ export const kitPose = (p) => (POSES[ALIAS[p] || p] ? ALIAS[p] || p : "stand");
 /* Colours for a kitten look: its coat, pattern (tabby, solid, tux, tortie) and eye colour. */
 export function kitColours(b) {
   const coat = b.coat || "#9C7B5B", dark = lum(coat) < 0.12;
-  return { coat, light: mix(coat, "#FFFFFF", dark ? 0.3 : 0.5), eye: b.eye || "#7FA83A", stripe: mix(coat, "#000000", dark ? 0 : 0.34) };
+  /* dim: a very dark coat (black, tuxedo, tortoiseshell) draws its outlines a lighter shade of itself, dline (kitten-style.js) */
+  return { coat, dim: lum(coat) < 0.05, light: mix(coat, "#FFFFFF", dark ? 0.3 : 0.5), eye: b.eye || "#7FA83A", stripe: mix(coat, "#000000", dark ? 0 : 0.34), dline: mix(coat, "#FFFFFF", 0.34) };
 }
 
 /* The kitten as an SVG string. b: the kitten (coat, pattern, eye); pose: one of POSES (or an alias); label: its
@@ -122,9 +123,9 @@ export function kitColours(b) {
 export function kittenSvg(b, pose, label, opts = {}) {
   if (!BODY) BODY = body();
   const p = kitPose(pose), Lr = POSES[p], c = kitColours(b), pat = ["tabby", "solid", "tux", "tortie"].includes(b.pattern) ? b.pattern : "tabby";
-  const vars = `--k2-coat:${c.coat};--k2-light:${c.light};--k2-eye:${c.eye};--k2-stripe:${c.stripe}`;
+  const vars = `--k2-coat:${c.coat};--k2-light:${c.light};--k2-eye:${c.eye};--k2-stripe:${c.stripe}${c.dim ? ";--k2-dline:" + c.dline : ""}`;
   const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  return `<svg class="k2 k2-pat-${pat}${opts.still ? " k2-still" : ""}${opts.reduced ? " k2-reduced" : ""}" viewBox="0 0 160 112" style="${vars}" data-k2="${++uid}" data-pose="${p}" data-ears="${Lr.ears}" data-eyes="${Lr.eyes}" data-mouth="${Lr.mouth}" data-tail="${Lr.tail}" ${aria} focusable="false">${BODY}</svg>`;
+  return `<svg class="k2 k2-pat-${pat}${c.dim ? " k2-dark" : ""}${opts.still ? " k2-still" : ""}${opts.reduced ? " k2-reduced" : ""}" viewBox="0 0 160 112" style="${vars}" data-k2="${++uid}" data-pose="${p}" data-ears="${Lr.ears}" data-eyes="${Lr.eyes}" data-mouth="${Lr.mouth}" data-tail="${Lr.tail}" ${aria} focusable="false">${BODY}</svg>`;
 }
 
 /* ---------- The face, front on (kittenFace) ---------- */

@@ -6,24 +6,36 @@
      states.js  every engine pose, behaviour and body-language signal mapped to a clip, layers and signal movements
      style.js   the poses and animations (CSS: transforms and opacity only)
      looks.js   the learner's choices (breed size, look, coat pattern, collar) as the rig's look
-     art.js     which art to draw (art/standin.js until the illustrator's art arrives: docs/puppy-art-spec.md) */
+     art.js     which art to draw: the redrawn puppy's when the art2 flag is on (features/art2 sets it as it loads), else
+                art/standin.js, fetched only then (docs/puppy-art-spec.md)
+   The stylesheet and the rig go in once there is art: at once when art2 has set it; with art2 on but not loaded yet,
+   as it loads (it imports this file first); with art2 off, once the stand-in has arrived, and the screen is drawn
+   again. If art2 is on but its art never arrives (it could not be loaded), the stand-in is fetched after all. */
 import { addStrings } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
+import { flag } from "../../core/flags.js";
+import { laterLoaded } from "../../core/lazy.js";
 import { onAfterRender, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { setPuppyRig } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
-import { ART } from "./art.js";
+import { ART, loadStandin, whenArt } from "./art.js";
 import { PATTERN_IDS, rigLook } from "./looks.js";
 import { PuppyRig, puppyBody, puppySvg, reducedNow, watchVisible } from "./rig.js";
 import { BEHAVIOUR_CLIP, CLIPS, CLIP_LAYERS, POSE_CLIP, SIGNAL_FX, SIGNAL_SHOWS, clipFor, layersFor } from "./states.js";
 import { addStyle } from "./style.js";
 
 addStrings("pupanim");
-addStyle();
-setPuppyRig({ svg: puppySvg, body: puppyBody, create: (root, opts) => new PuppyRig(root, opts) });
+whenArt(() => {
+  addStyle();
+  setPuppyRig({ svg: puppySvg, body: puppyBody, create: (root, opts) => new PuppyRig(root, opts) });
+});
+if (!ART) {
+  const standIn = () => { if (!ART) loadStandin().then(() => render(), (e) => console.error("Trial Run: the puppy's art could not be loaded", e)); };
+  if (flag("art2") === true) laterLoaded.then(standIn, standIn); else standIn();
+}
 
 /* The Puppy tab's home room: its animations pause while the puppy is scrolled out of view. */
 onAfterRender(() => { if (S.view === "trial") watchVisible($("#home-dog")); });
@@ -35,7 +47,7 @@ export function coatsHtml() {
   return `<div id="pr-coats"><p class="small" style="margin-top:6px"><b>${t("pupanim.coat_heading")}</b></p><div class="looks pr-coats" role="group" aria-label="${t("pupanim.coat_group")}">${PATTERN_IDS.map((id) => `<button class="look" data-coat="${id}" aria-pressed="${now === id}">${puppySvg(b, "", { pose: "sit", pattern: id, still: true })}<span>${esc(t("pupanim.coat." + id))}</span></button>`).join("")}</div><p class="small">${t("pupanim.coat_note")}</p></div>`;
 }
 onAfterRender(() => {
-  if (S.view !== "me" || $("#pr-coats")) return;
+  if (!ART || S.view !== "me" || $("#pr-coats")) return;
   const looks = $('#view .looks:not(.pr-coats)'); if (!looks) return;
   const after = looks.nextElementSibling && looks.nextElementSibling.matches('[data-look="-1"]') ? looks.nextElementSibling : looks;
   after.insertAdjacentHTML("afterend", coatsHtml());
@@ -47,4 +59,4 @@ registerClick((d) => d.coat != null, (d) => {
 }, 71);
 
 /* For the tests and the console: window.TR.pupanim (one name, so nothing here shadows another module's export). */
-export const pupanim = { ART, PATTERN_IDS, rigLook, PuppyRig, puppySvg, puppyBody, reducedNow, BEHAVIOUR_CLIP, CLIPS, CLIP_LAYERS, POSE_CLIP, SIGNAL_FX, SIGNAL_SHOWS, clipFor, layersFor };
+export const pupanim = { get ART() { return ART; }, PATTERN_IDS, rigLook, PuppyRig, puppySvg, puppyBody, reducedNow, BEHAVIOUR_CLIP, CLIPS, CLIP_LAYERS, POSE_CLIP, SIGNAL_FX, SIGNAL_SHOWS, clipFor, layersFor };
