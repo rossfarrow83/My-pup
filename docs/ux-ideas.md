@@ -28,6 +28,10 @@ built, now ships on and can still be switched off remotely). Each is pinned by `
 Welsh where the wording changed, at 320, 390 and 1280 px, light and dark, with axe (screens in `tests/shots/ux2-*.png`).
 Each item below ends with **After:** what it does now. Idea 10 is for the content reviewers and is unchanged.
 
+**Rechecked on `feat/ux3` (22 December 2026):** ideas 1 to 9 and 11 are all still in place in the app as described
+below (the strings are in en/de/cy, and `tests/ux2.js` passes with no axe findings), so nothing was left to build. Idea
+10 stays as it is: lesson 1's skill is content for the owner and editor, not a UI change.
+
 1. **Announce the next question.** In the breed matcher and the theory test, answering keeps focus on the option in
    the same place of the next question, so a screen reader user hears an answer, not the new question. Move focus to
    the question, or announce it. (`j1e-ph-light-18-theory-answered.png`, `j6-01-match-result.png`)
