@@ -68,9 +68,10 @@ export function mask(value) {
   if (s.length <= 12) return "****";
   return s.slice(0, 4) + "..." + s.slice(-4);
 }
-/* A database address with its password replaced. */
+/* A database address with its password replaced: everything from after "user:" to the LAST "@" (a password typed with a
+   raw "@", "/" or ":" in it is still a password), so it can only hide too much, never show part of a password. */
 export function maskDbUrl(url) {
-  return String(url || "").replace(/^(postgres(?:ql)?:\/\/[^:/@\s]+:)([^@\s]+)(@)/i, "$1****$3");
+  return String(url || "").replace(/^(postgres(?:ql)?:\/\/[^:/@\s]+:)(\S*)(@)/i, (m, a) => a + "****@");
 }
 
 const STRING_KEY = (k) => new RegExp("^(  " + k + ":\\s*)\"(?:[^\"\\\\]|\\\\.)*\"", "m");

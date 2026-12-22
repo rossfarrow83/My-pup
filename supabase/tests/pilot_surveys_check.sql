@@ -1,10 +1,11 @@
 -- Checks 0043_pilot_surveys.sql on a local PostgreSQL: row-level security and grants (the public key has no access;
 -- signed-in people insert only the answer columns, only while in a pilot group, and read and delete only their own rows;
--- nobody updates; admins, not moderators, read every row), the answers each question may take, free text kept apart and
--- at most 1,000 characters, E14 as its own column on the exit survey only, one row per person per survey, the admin
--- Surveys section (no free text, respondents paired only within one answer, the audit log), quotes only with consent and
--- a reason, the weekly report's survey counts, Download my data, deleting the account, the 12-month purge and the three
--- usage statistics events. Run with supabase/tests/run.sh. Every check raises an error when it fails.
+-- nobody updates; admins, not moderators, read every row only through the functions, never directly: 0048), the
+-- answers each question may take, free text kept apart and at most 1,000 characters, E14 as its own column on the exit
+-- survey only, one row per person per survey, the admin Surveys section (no free text, respondents paired only within
+-- one answer, the audit log), quotes only with consent and a reason, the weekly report's survey counts, Download my
+-- data, deleting the account, the 12-month purge and the three usage statistics events. Run with
+-- supabase/tests/run.sh. Every check raises an error when it fails.
 
 \set ON_ERROR_STOP 1
 \set QUIET 1
@@ -137,7 +138,7 @@ select test.expect_error($$ select public.admin_pilot_survey_quotes('Weekly repo
 
 \echo '--- the admin Surveys section'
 select test.as_user(:'ADM');
-select test.ok((select count(*) from public.pilot_survey_responses) = 4, 'an admin reads every row (the existing admin role pattern)');
+select test.ok((select count(*) from public.pilot_survey_responses) = 0, 'an admin''s session reads no one''s rows directly, free text included (0048, finding 32): only through the functions below');
 select test.put('s', public.admin_pilot_surveys(null));
 select test.ok(jsonb_array_length(test.get('s') -> 'rows') = 4, 'the section has every row');
 select test.ok(not exists (select 1 from jsonb_array_elements(test.get('s') -> 'rows') r where r ? 'free_text' or r ? 'user_id' or r::text ilike '%private worry%' or r::text ilike '%crate before bed%'),

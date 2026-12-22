@@ -118,6 +118,14 @@ test("keys are masked; database passwords are hidden", () => {
   assert.ok(!mask(ANON).includes(ANON.slice(4, -4)));
   assert.equal(maskDbUrl("postgresql://postgres.abcdefghijklmnopqrst:p%40ss-w0rd@aws-0-eu-west-2.pooler.supabase.com:5432/postgres"),
     "postgresql://postgres.abcdefghijklmnopqrst:****@aws-0-eu-west-2.pooler.supabase.com:5432/postgres");
+  /* docs/security-review-2.md #33: a password typed with a raw "@" (or "/" or ":") must not show its tail. The URL
+     parser, and so setup:supabase, reads the password up to the last "@". */
+  for (const [raw, pw] of [["postgresql://postgres.abcdefghijklmnopqrst:Kx7@Qz9:Wv4@db.abcdefghijklmnopqrst.supabase.co:5432/postgres", "Kx7@Qz9:Wv4"],
+    ["postgresql://u:Pq4/Rt8@db.example.test:5432/postgres", "Pq4/Rt8"], ["postgres://u:Jh2@Lm5@Nb6@db.example.test/postgres?sslmode=require", "Jh2@Lm5@Nb6"]]) {
+    const shown = maskDbUrl(raw);
+    assert.ok(shown.includes(":****@"), shown);
+    for (const part of pw.split(/[@/:]/).filter((x) => x.length > 1)) assert.ok(!shown.includes(part), `"${part}" of the password shows in ${shown}`);
+  }
 });
 
 test("secrets are recognised: Supabase service role and sb_secret_, Stripe, Anthropic, webhook, private key, database URL", () => {

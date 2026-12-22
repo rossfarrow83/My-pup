@@ -1,5 +1,8 @@
 # Security review (December 2026)
 
+> The second review, of what merged after this one (0041 to 0045, the go-live and rebrand tools, the launch kit,
+> launch capacity and CI; findings 31 to 36), is in `docs/security-review-2.md`.
+
 A review of the database (migrations 0001 to 0011), the five Cloudflare Workers (ask, payments, email, insurer,
 push), the web app and its admin and partner pages, the dependencies and the GitHub Actions workflows. Fixes are on
 branch `feat/security`: migration `0012_security.sql`, Worker changes with vitest tests, a cleaner for untrusted

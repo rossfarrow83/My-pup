@@ -24,11 +24,16 @@ const KEEP_DAYS = 30, DAY = 864e5;
 export const cleanTag = (v) => (typeof v === "string" ? v.trim().toLowerCase().replace(/[^a-z0-9_.:-]+/g, "_").replace(/^[^a-z0-9]+/, "").slice(0, 40) : "");
 export const cleanInvite = (v) => { const c = typeof v === "string" ? v.trim().toUpperCase() : ""; return INVITE_RX.test(c) ? c : ""; };
 
+/* A tag that carries an email address (some mailing tools put the subscriber's address in utm_content or utm_term):
+   cleaning would only turn the "@" into "_", so it is dropped instead. Never kept, sent or counted
+   (docs/security-review-2.md #34). */
+export const personalTag = (v) => typeof v === "string" && /@|%40|\uFF20/i.test(v);
+
 /* What an address brings: { invite, tags } (tags null when there are none). */
 export function readArrival(search) {
   let q; try { q = new URLSearchParams(search || ""); } catch (e) { return { invite: "", tags: null }; }
   const tags = {};
-  for (const k of TAG_KEYS) { const v = cleanTag(q.get("utm_" + k) || ""); if (v) tags[k] = v; }
+  for (const k of TAG_KEYS) { const raw = q.get("utm_" + k) || "", v = personalTag(raw) ? "" : cleanTag(raw); if (v) tags[k] = v; }
   return { invite: cleanInvite(q.get("invite") || ""), tags: Object.keys(tags).length ? tags : null };
 }
 /* The address without the invite code and campaign tags, for the address bar (they are read once, on arrival). */

@@ -87,8 +87,33 @@ export interface Usage {
 
 /** Reads the counters. Throws if KV cannot be read; the caller decides what to do then. */
 export async function readUsage(kv: KVNamespace, env: BudgetEnv, nowMs: number = Date.now()): Promise<Usage> {
-  const caps = capsFrom(env), p = periods(nowMs);
+  const p = periods(nowMs);
   const [day, month] = await Promise.all([total(kv, `spend:d:${p.day}`), total(kv, `spend:m:${p.month}`)]);
+  return usageFrom(day, month, env, nowMs);
+}
+
+/* A short memory of the last read, per KV namespace, in this Worker instance (docs/security-review-2.md #36). Each read
+   is SHARDS x 2 = 16 KV reads, and GET /health is public: without this, anyone could turn one cheap request into 16 KV
+   reads, and on Workers Free (100,000 KV reads a day) about 6,000 requests would use up the day's reads, after which
+   every question fails (the per-visitor limit reads KV too) until midnight UTC. Within CACHE_MS the counters are not
+   read again; an answer given by this instance is added to the memory at once. KV itself can be up to a minute
+   behind, so this adds little to how far a burst can run past a cap. */
+export const CACHE_MS = 10_000;
+const remembered = new WeakMap<object, { at: number; day: string; month: string; dayAnswers: number; monthAnswers: number }>();
+
+/** readUsage, from memory when the counters were read less than CACHE_MS ago in this instance. Throws as readUsage does. */
+export async function readUsageCached(kv: KVNamespace, env: BudgetEnv, nowMs: number = Date.now()): Promise<Usage> {
+  const p = periods(nowMs), m = remembered.get(kv);
+  if (m && nowMs - m.at >= 0 && nowMs - m.at < CACHE_MS && m.day === p.day && m.month === p.month) return usageFrom(m.dayAnswers, m.monthAnswers, env, nowMs);
+  const u = await readUsage(kv, env, nowMs);
+  remembered.set(kv, { at: nowMs, day: u.day.period, month: u.month.period, dayAnswers: u.day.answers, monthAnswers: u.month.answers });
+  return u;
+}
+/** Forget what was read (tests, or after the counters were changed by hand). */
+export function forgetUsage(kv: KVNamespace): void { remembered.delete(kv); }
+
+function usageFrom(day: number, month: number, env: BudgetEnv, nowMs: number): Usage {
+  const caps = capsFrom(env), p = periods(nowMs);
   const dayFull = day >= caps.day, monthFull = month >= caps.month;
   const until = monthFull ? p.monthEnds : dayFull ? p.dayEnds : nowMs;
   return {
@@ -103,6 +128,8 @@ export async function readUsage(kv: KVNamespace, env: BudgetEnv, nowMs: number =
 /** Counts one answer (one random shard of the day's counter and of the month's). Never throws. */
 export async function recordAnswer(kv: KVNamespace, nowMs: number = Date.now(), shard: number = Math.floor(Math.random() * SHARDS)): Promise<void> {
   const p = periods(nowMs), s = Math.min(SHARDS - 1, Math.max(0, shard | 0));
+  const m = remembered.get(kv);
+  if (m && m.day === p.day && m.month === p.month) { m.dayAnswers++; m.monthAnswers++; }
   const bump = async (key: string, ttl: number) => {
     try {
       const n = parseInt((await kv.get(key)) ?? "0", 10) || 0;

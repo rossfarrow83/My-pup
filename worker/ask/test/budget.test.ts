@@ -15,7 +15,7 @@ vi.mock("@anthropic-ai/sdk", async (importOriginal) => {
 });
 
 import worker, { RESTING_MESSAGE, type Env } from "../src/index";
-import { SHARDS, capsFrom, periods, pct, readUsage, recordAnswer } from "../src/budget";
+import { CACHE_MS, SHARDS, capsFrom, forgetUsage, periods, pct, readUsage, readUsageCached, recordAnswer } from "../src/budget";
 
 const ORIGIN = "https://rossfarrow83.github.io";
 
@@ -24,7 +24,8 @@ class MemoryKV {
   puts: { key: string; ttl?: number }[] = [];
   failReads = false;
   failWrites = false;
-  async get(k: string) { if (this.failReads && k.startsWith("spend:")) throw new Error("kv down"); return this.store.get(k) ?? null; }
+  reads = 0;
+  async get(k: string) { this.reads++; if (this.failReads && k.startsWith("spend:")) throw new Error("kv down"); return this.store.get(k) ?? null; }
   async put(k: string, v: string, o?: { expirationTtl?: number }) { if (this.failWrites) throw new Error("kv 429"); this.puts.push({ key: k, ttl: o?.expirationTtl }); this.store.set(k, v); }
 }
 let kv: MemoryKV;
@@ -46,6 +47,7 @@ function seed(n: number, which: "d" | "m" | "both" = "both", now = Date.now()) {
     if (which !== "m") kv.store.set(`spend:d:${p.day}:${i}`, String(share));
     if (which !== "d") kv.store.set(`spend:m:${p.month}:${i}`, String(share));
   }
+  forgetUsage(kv as unknown as KVNamespace);   // changed by hand: the Worker's short memory of the counters is out of date
 }
 
 let logs: string[];
@@ -170,6 +172,27 @@ describe("admin visibility", () => {
     expect(j).toMatchObject({ helper: "resting", today_pct: 100 });
     j = await (await worker.fetch(new Request("https://ask.example.workers.dev/health"), env({ DAILY_SPEND_CAP_USD: "off", MONTHLY_SPEND_CAP_USD: "off" }))).json();
     expect(j).toMatchObject({ helper: "answering", today_pct: null, month_pct: null });
+  });
+  it("/health does not turn each request into 16 KV reads: the counters are read at most once in CACHE_MS (security review 2, #36)", async () => {
+    seed(125);
+    for (let i = 0; i < 50; i++) expect((await worker.fetch(new Request("https://ask.example.workers.dev/health"), env())).status).toBe(200);
+    expect(kv.reads).toBe(2 * SHARDS);
+    /* questions share the same memory, and an answer given here is added to it at once (no stale "answering") */
+    seed(499);
+    expect((await worker.fetch(post(), env())).status).toBe(200);
+    const before = kv.reads;
+    expect((await worker.fetch(post(), env())).status).toBe(503);
+    expect(kv.reads - before).toBe(0);
+    expect(create).toHaveBeenCalledTimes(1);
+    /* after CACHE_MS the counters are read again */
+    const k = kv as unknown as KVNamespace, t0 = Date.now();
+    forgetUsage(k);
+    await readUsageCached(k, {}, t0);
+    const r0 = kv.reads;
+    await readUsageCached(k, {}, t0 + CACHE_MS - 1);
+    expect(kv.reads).toBe(r0);
+    await readUsageCached(k, {}, t0 + CACHE_MS);
+    expect(kv.reads).toBe(r0 + 2 * SHARDS);
   });
   it("/usage: 404 without USAGE_TOKEN set, 401 with a wrong or missing token, the full counters with the right one", async () => {
     seed(30);

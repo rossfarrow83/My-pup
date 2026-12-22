@@ -102,3 +102,5 @@ fresh defaults                                # the pilot dry run's fix (0044): 
 check supabase/tests/pilot_report_check.sql
 fresh defaults                                # retention on a schedule (0045): the inventory, one switch (off), dry runs counted and recorded, pg_cron, the admin console's functions
 check supabase/tests/retention_schedule_check.sql
+fresh defaults                                # second security review (0048): launch_join follows the waitlist's public insert; survey answers not readable in bulk by admins
+check supabase/tests/secreview2_check.sql

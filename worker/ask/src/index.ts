@@ -8,7 +8,7 @@
    supabase/migrations/0009_store.sql) can be matched to the logged exchange. It identifies the answer, not the person. */
 import Anthropic from "@anthropic-ai/sdk";
 import { AskTimeout, askClaude, effortFrom, MODEL, type AskResult } from "./claude";
-import { capJson, pct, readUsage, recordAnswer, type BudgetEnv, type Usage } from "./budget";
+import { capJson, pct, readUsage, readUsageCached, recordAnswer, type BudgetEnv, type Usage } from "./budget";
 import { checkRateLimit } from "./ratelimit";
 import { checkInput, MAX_BODY_BYTES, type AskInput } from "./validate";
 import { withSecurityHeaders } from "../../shared/security-headers";
@@ -64,10 +64,12 @@ function sameSecret(a: string, b: string): boolean {
   return diff === 0;
 }
 
-async function usageOrNull(env: Env): Promise<Usage | null> {
+/** The spend counters, or null when they cannot be read. fresh: read KV now (the owner's /usage); otherwise a read from
+    the last few seconds in this instance will do (/health and /ask: budget.ts readUsageCached says why). */
+async function usageOrNull(env: Env, fresh = false): Promise<Usage | null> {
   if (!env.RATE_LIMIT) return null;
   try {
-    return await readUsage(env.RATE_LIMIT, env);
+    return await (fresh ? readUsage : readUsageCached)(env.RATE_LIMIT, env);
   } catch {
     console.error(JSON.stringify({ event: "budget_read_failed" }));
     return null;
@@ -132,7 +134,7 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
     if (!env.USAGE_TOKEN) return json({ error: "Not found." }, 404);
     const h = request.headers.get("Authorization") || "";
     if (!h.startsWith("Bearer ") || !sameSecret(h.slice(7).trim(), env.USAGE_TOKEN)) return json({ error: "Not allowed." }, 401, { "WWW-Authenticate": "Bearer" });
-    const u = await usageOrNull(env);
+    const u = await usageOrNull(env, true);
     if (!u) return json({ error: "The counters could not be read." }, 503);
     const usd = (n: number) => Math.round(n * u.costPerAnswer * 100) / 100;
     return json({

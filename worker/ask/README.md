@@ -174,7 +174,7 @@ These are **estimates** from Claude Opus 5.5 list prices (December 2026: $4 per 
 | Thinking and answer | 500 to 1,500 output | $0.01 to $0.03 |
 | Web searches | 0 to 3 | $0 to $0.03 |
 
-**Estimate per answer: about $0.03 to $0.12 (roughly 2p to 10p), typically around $0.06.** For example, 1,000 questions a month would be roughly $60. Cloudflare: the free plan allows 1,000 KV writes a day (one per question); above that, Workers Paid is $5 a month. Set a monthly spend limit on the Anthropic workspace either way.
+**Estimate per answer: about $0.03 to $0.12 (roughly 2p to 10p), typically around $0.06.** For example, 1,000 questions a month would be roughly $60. Cloudflare: the free plan allows about 1,000 KV writes a day (three per answered question: the visitor's hour, the day's and the month's counter; about 330 questions a day) and 100,000 KV reads; above that, Workers Paid is $5 a month. Set a monthly spend limit on the Anthropic workspace either way.
 
 ---
 

@@ -62,7 +62,9 @@ and after per topic (S6 against E6, only people who answered that topic in both,
 is the same person within one view, never the account), with how many rose; the E8, E9 and E10 answers with skips
 apart. **Download answers CSV** has the choices only (no free text; a "wrote_text" yes or no), needs a reason and is
 logged. **Show quotes** needs a reason, is logged with the number of rows, and returns free text only from exit
-surveys whose E14 answer is yes; those can then be downloaded as their own CSV (also logged).
+surveys whose E14 answer is yes; those can then be downloaded as their own CSV (also logged). An admin's session
+cannot read the table itself (since 0048, `docs/security-review-2.md` #32): everything an admin sees comes through
+these functions, so free text is never read in bulk or without a record.
 
 The weekly report (`admin_pilot_report()`, the Pilot tab and its CSV) gains each group's entry, exit and both counts
 and those of the last 7 days, under `surveys` (the CSV rows appear only with the flag on).

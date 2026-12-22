@@ -75,7 +75,9 @@ hourly limit, "Assumption" until saved. Changing them takes a reason and goes in
    `waitlistUrl` (`https://<your-email-worker>/forms/waitlist`), the Worker's `TURNSTILE_SECRET` and
    `SUPABASE_SERVICE_ROLE_KEY` (worker/email/README.md), and `LAUNCH_KIT = "on"` in `worker/email/wrangler.toml`
    (then `wrangler deploy`). Sign-ups then go Worker → `launch_join()` with the service key after the Turnstile
-   check.
+   check. Once that works, close the public key's way in (owner action 4 in `docs/security-review.md`: drop the
+   `"waitlist: anyone can join"` policy and the anon insert grant); from 0048 `launch_join()` then refuses the public
+   key too (`not_allowed`), so every sign-up has passed Turnstile (`docs/security-review-2.md` #31).
 3. **The public-key limit**: without `waitlistUrl`, sign-ups go straight to `launch_join()` with the public key and
    0012's limit applies: **300 sign-ups an hour across everyone** (then "Too many sign-ups... try again in a few
    minutes"). A 48-hour push will pass that. Either use the Worker route (step 2; not limited by that number) or

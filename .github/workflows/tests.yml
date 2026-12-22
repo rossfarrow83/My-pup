@@ -52,7 +52,12 @@ jobs:
           else
             echo '*' > "$files"   # a manual run, a new branch or a history GitHub cannot diff: everything runs
           fi
+          # The file names come from the push or pull request: a name like "::error::..." would be read as a workflow
+          # command if printed as it is, so workflow commands are paused while they are (docs/security-review-2.md #35).
+          pause="$(openssl rand -hex 16)"
+          echo "::stop-commands::$pause"
           echo "$(grep -c . "$files") changed file(s):"; head -n 40 "$files"
+          echo "::$pause::"
           node scripts/ci-paths.mjs --files "$files" --github-output
 
   checks:
@@ -101,6 +106,8 @@ jobs:
         run: node --test tests/ci-paths.test.mjs tests/ci-tools.test.mjs
       - name: Rebrand tool (npm run rebrand on a throwaway copy with a made-up name; every user-facing place changes, storage keys and caches do not, dry run, main refused, second run changes nothing, structure suite on the renamed copy)
         run: node --test tests/rebrand.test.mjs
+      - name: Security review 2 regression checks (campaign tags with an email address dropped; changed file names printed with workflow commands paused; no pull_request_target; docs/security-review-2.md)
+        run: node --test tests/secreview2.test.mjs
 
   app:
     name: App, pages and accounts (part 1 of 6)
