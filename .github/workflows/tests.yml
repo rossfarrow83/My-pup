@@ -247,7 +247,7 @@ jobs:
         run: bash scripts/ci-test.sh tests/lesson-clips.js
       - name: Launch hosting, without a browser (the Cloudflare Pages _headers - cache rules for the shell, the service worker, config.js and the lesson clips, security headers beside the pages' own CSP; _redirects; the deploy workflow inert without its variable; the load check's arithmetic)
         run: node --test tests/hosting.test.mjs
-      - name: Go-live tools, without a browser or any real service (golive:check states, flags and exit codes against a stand-in server; setup:supabase, setup:worker and switch-on with stand-in psql and wrangler in scratch git repositories: keys masked, secrets refused, never on main, dry runs change nothing; docs/switch-on.md)
+      - name: Go-live tools, without a browser or any real service (golive:check states, flags and exit codes against a stand-in server; setup:supabase, setup:worker and switch-on with stand-in psql and wrangler in scratch git repositories - keys masked, secrets refused, never on main, dry runs change nothing; docs/switch-on.md)
         run: node --test tests/golive.test.mjs
       - name: Service status (statusBanner flag off and on; never fetched with it off or without a notice, remotely only off; the banner as plain text, link, Dismiss by keyboard kept per notice, de and cy with per-language notices and English marked; status.html with and without a notice in en, de and cy; the AI helper resting in the page's language; 320 px light and dark; axe)
         run: bash scripts/ci-test.sh tests/status.js
