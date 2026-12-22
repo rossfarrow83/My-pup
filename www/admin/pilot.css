@@ -6,3 +6,28 @@ ol.pifb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .pifb-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .pifb-pic { max-width: min(100%, 420px); max-height: 420px; border-radius: 8px; border: 1px solid var(--line); object-fit: contain; background: #fff; }
 #pi-made textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; width: 100%; }
+/* The Trends section (js/admin/pilot-trends.js): line charts with up to four lines. Each line has its own colour,
+   marker shape and dash pattern, and a label at its end, so colour is never the only cue. Every colour has at least
+   3:1 contrast with the card in light and dark. */
+.pitr-group { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pitr-group h4, .pitr-group h5 { margin: 0; }
+.pitr-now th, .pitr-now td { font-weight: 700; }
+.pitr-chart { --s0: var(--ink); --s1: var(--green); --s2: #9A5B00; --s3: #2D5DA8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; } }
+:root[data-theme="dark"] .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; }
+.pitr-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.pitr-pt { stroke: var(--surface); stroke-width: 1.5; }
+.pitr-line.pitr-s0 { stroke: var(--s0); } .pitr-pt.pitr-s0 { fill: var(--s0); }
+.pitr-line.pitr-s1 { stroke: var(--s1); } .pitr-pt.pitr-s1 { fill: var(--s1); }
+.pitr-line.pitr-s2 { stroke: var(--s2); } .pitr-pt.pitr-s2 { fill: var(--s2); }
+.pitr-line.pitr-s3 { stroke: var(--s3); } .pitr-pt.pitr-s3 { fill: var(--s3); }
+.pitr-chart .pitr-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.pitr-chart .pitr-end { font-size: 13px; }
+.pitr-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.pitr-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ichart .pitr-legend svg.pitr-sw { flex: none; width: 34px; height: 14px; display: inline-block; }
+@media (forced-colors: active) {
+  .pitr-line { stroke: CanvasText !important; }
+  .pitr-pt { fill: CanvasText !important; stroke: Canvas; }
+  .pitr-chart .pitr-grid { stroke: GrayText; }
+}

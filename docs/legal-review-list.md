@@ -512,3 +512,15 @@ commit; it checks nothing about whether the new name may be used.
 | No. | Question for the lawyer |
 |---|---|
 | P160 | **Evidence of the campaign-tag consent.** When someone ticks the optional box on `join.html` ("Also record which link brought me here (only its campaign tag, “{tag}”), so {brand} knows which posts work. Optional."), the waitlist queue stores the tags with `campaign_consent = 'form'` and the time, but not the wording they saw or its version (marketing consent stores its wording; usage statistics consent stores a version, `analytics-1`). Is the code, the time and the wording kept in the repository's history enough to show the consent was given (UK GDPR Art. 7(1)), or should the wording (or a version id) be stored with each sign-up, as for marketing? The same question for `'analytics'`, which points at the usage statistics consent held only on the person's device. Separately: tags that hold an email address are now dropped before anything is kept or sent (#34); is anything more needed for tags that may identify someone in other ways (a subscriber number put in `utm_content` by a mailing tool)? |
+
+## Pilot trends (the `pilot` flag, admin console only; `docs/pilot-trends.md`, 0046)
+
+Sources: `supabase/migrations/0046_pilot_trends.sql`, `supabase/tests/pilot_snapshots_check.sql`,
+`www/js/admin/pilot-trends.js`. Each week the database saves the weekly pilot report's counts per pilot group
+(`pilot_report_snapshots`): whole numbers only (joined, started and finished the trial, passed the test, feedback,
+survey counts, and pilot-wide usage statistics returns), no accounts, names, group names or free text. Admins only.
+
+| No. | Question for the lawyer |
+|---|---|
+| P158 | **How long the weekly counts are kept.** Snapshots are kept for 24 months from when each was taken (**an assumption**, chosen to match the retention log's 2 years), then deleted by the nightly retention job once deleting is switched on (D10). They hold counts only, but a pilot group can be very small (one household, or one code shared by a couple). Is 24 months right, or should they go when the pilot's report has been written (for example 6 months after the pilot ends)? Should they be deleted with the pilot group (as built: deleting a group deletes its snapshots)? |
+| P159 | **Small groups and the privacy notice.** In a group of one or two, a weekly count (for example "passed the test: 1") says something about identifiable people over time, even without names, and the snapshots are not deleted when someone deletes their account or leaves the group (only the live counts change). Is this personal data in practice, and if so: is the pilot's existing lawful basis and the privacy notice's pilot paragraph enough, should the notice mention weekly progress counts, should the console hide or merge counts for groups below a minimum size (Insights merges groups under 3), and does Download my data or account deletion need to cover them? |

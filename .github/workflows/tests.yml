@@ -420,6 +420,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/pilot-dryrun.js
       - name: Retention tab in the admin console (admins only, moderators refused; scheduled deletion off - counting only - until decision D10; the schedule, the last run, each item's period, to be confirmed or an assumption, the last dry run per item and per table; a dry run with a reason; turning on only with ENABLE and a reason, turning off with a reason, all in the audit log; the app never loads it; keyboard, 320 px dark; stand-in database)
         run: bash scripts/ci-test.sh tests/retention.js
+      - name: Pilot trends (pilot flag; the Trends section of the admin Pilot tab with stand-in weekly snapshots - each group's week-by-week table with changes and Now against last week, line charts with a marker shape and dash per line and end labels, day-1 and day-7 return, feedback per week; Take snapshot now with a reason, once per week and group; the trends CSV and the weekly report CSV's change against last week, counts only and logged; no snapshots, no pg_cron, 0046 not run; moderators refused; flag off never fetched; keyboard, 320 px dark)
+        run: bash scripts/ci-test.sh tests/pilot-trends.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)

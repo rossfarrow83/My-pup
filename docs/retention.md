@@ -94,6 +94,7 @@ calls it a placeholder or a proposal. Empty periods are "to be confirmed": nothi
 | `pilot_code_tries` | 2 days |  | privacy.html 7 "Wrong pilot codes typed: 2 days"; 0018 pilot_purge() | `public.pilot_code_tries` |
 | `pilot_feedback` | 12 months |  | privacy.html 7 "Pilot feedback: 12 months"; 0018 pilot_purge() | `public.pilot_feedback` |
 | `pilot_feedback_images` | 90 days |  | privacy.html 7 "a picture 90 days"; 0018 pilot_purge() | `public.pilot_feedback` |
+| `pilot_snapshots` | 24 months | **yes** | docs/pilot-trends.md; legal-review list P158 (an ASSUMPTION: the pilot and 24 months after, as for retention_runs); added by 0046 | `public.pilot_report_snapshots` |
 | `pilot_surveys` | 12 months | **yes** | privacy.html 4 "We keep survey answers for 12 months"; 0043 pilot_survey_purge(); legal-review list P140 (an ASSUMPTION) | `public.pilot_survey_responses` |
 | `push_subscriptions` | 6 months |  | privacy.html 7 "10 failed attempts in a row, 6 months with nothing delivered"; 0011 purge_old_live_data() | `public.push_subscriptions` |
 | `referral_attempts` | 30 days |  | privacy.html 3 "Attempts to link invites are kept for 30 days"; 0033 purge_referral_data() | `public.referral_attempts` |
@@ -156,6 +157,7 @@ Generated from `retention_inventory`.
 | `public.pilot_code_tries` | `pilot_code_tries` | Wrong pilot codes typed. 2 days. |
 | `public.pilot_codes` | `pilot_codes` | Pilot invite codes. Old codes after a period to be confirmed. |
 | `public.pilot_feedback` | `pilot_feedback`, `pilot_feedback_images` | Pilot feedback. 12 months, the picture 90 days. |
+| `public.pilot_report_snapshots` | `pilot_snapshots` | Weekly counts of the pilot report per pilot group: numbers only, no accounts or free text. 24 months (an assumption: P158). Added by 0046. |
 | `public.pilot_survey_responses` | `pilot_surveys` | Pilot survey answers. 12 months (an assumption: P140). |
 | `public.push_subscriptions` | `push_subscriptions` | Devices for reminders. 6 months unused or 10 failures. |
 | `public.qa_answers` | goes with `public.qa_questions` | Expert answers. Go with the question. |

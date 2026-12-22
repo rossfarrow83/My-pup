@@ -104,3 +104,5 @@ fresh defaults                                # retention on a schedule (0045): 
 check supabase/tests/retention_schedule_check.sql
 fresh defaults                                # second security review (0048): launch_join follows the waitlist's public insert; survey answers not readable in bulk by admins
 check supabase/tests/secreview2_check.sql
+fresh defaults                                # pilot trends (0046): weekly snapshots of the Pilot report, counts only, one per ISO week and group, admins only, retention
+check supabase/tests/pilot_snapshots_check.sql

@@ -80,6 +80,13 @@ saved progress yet, which "Progress saved" shows. **Download CSV (counts only)**
 measure, group, value): no feedback text, codes or emails; cells are spreadsheet-safe; each download is recorded in
 the audit log.
 
+**Trends, week by week** (0046; `docs/pilot-trends.md`): the database keeps one row of these counts per group per ISO
+week (taken on Sunday nights by pg_cron where it is installed, or with **Take snapshot now**, which needs a reason and
+is in the audit log). The tab shows each group's weeks with the change from the week before and "Now" against last
+week, line charts, the pilot-wide day-1 and day-7 return, and its own **Download trends CSV**. The report's CSV then
+also has last week's counts and this week's change (`last_week`, `change_vs_last_week`), so nobody has to download it
+on the same day each week.
+
 With the `pilotSurveys` flag on, the tab also has a **Surveys** section (counts, completion, confidence before and
 after, the price questions, its own CSV and quotes with consent), and the report and its CSV add each group's survey
 counts (`surveys`). See `docs/pilot-surveys.md`.
