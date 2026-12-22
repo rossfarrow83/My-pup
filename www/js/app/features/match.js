@@ -5,7 +5,7 @@ import { t, whenStrings } from "../core/i18n.js";
 import { RENDER, registerAction, registerClick, registerRoadItem, registerView, screenPart } from "../core/registry.js";
 import { go, render } from "../core/router.js";
 import { S, addXp, newTrial, save } from "../core/state.js";
-import { esc } from "../core/ui.js";
+import { esc, focusQuestion } from "../core/ui.js";
 import { puppy } from "./puppy/drawing.js";
 import { isLive } from "./screens.js";
 
@@ -47,7 +47,7 @@ export function vMatch() {
   if (!M.done) {
     const q = QUESTIONS[M.step];
     return `<h1 class="h2">${t("match.choose_a_breed")}</h1><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * M.step / QUESTIONS.length)}%"></i></div>
-      <p class="small">${t("match.question_of", { v1: M.step + 1, length: QUESTIONS.length })}</p><div class="card"><h3>${q.q}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt" data-ans="${i}">${o}</button>`).join("")}</div></div>
+      <p class="small" id="q-count">${t("match.question_of", { v1: M.step + 1, length: QUESTIONS.length })}</p><div class="card"><h3 id="q-now" aria-describedby="q-count">${q.q}</h3><div class="stack">${q.opts.map((o, i) => `<button class="btn opt" data-ans="${i}">${o}</button>`).join("")}</div></div>
       ${M.step ? `<button class="btn ghost" data-act="mback">${t("match.back")}</button>` : ""}`;
   }
   const a = M.a, res = BREEDS.map((b) => matchBreed(b, a)).sort((x, y) => x.p - y.p);
@@ -63,7 +63,8 @@ export function vMatch() {
     <button class="btn ghost" data-act="mredo">${t("match.answer_the_questions_again")}</button>`;
 }
 registerClick((d) => d.ans != null, (d, b, e) => {
-  const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); return render();
+  const M = S.match; M.a[QUESTIONS[M.step].id] = +d.ans; M.step++; if (M.step >= QUESTIONS.length) { if (!M.done) addXp(20); M.done = true; M.step = 0; } save(); render();
+  if (!M.done) focusQuestion();   /* the next question, read out (the shortlist: its heading, router.js) */
 }, 110);
 registerClick((d) => d.pick, (d, b, e) => {
   const changed = S.breed !== d.pick; S.breed = d.pick; if (changed) { if (isLive(S.trial) && S.trial.status === "running") screenPart("liveCancel"); S.trial = newTrial(); } save(); return go("trial");

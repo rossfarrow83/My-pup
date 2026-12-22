@@ -18,6 +18,9 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 /* First run */
 .intro-wrap { display: flex; flex-direction: column; gap: 14px; }
 .looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Each puppy at the top of its button, its name under it: a name that wraps onto two lines ("Black and white, folded
+   ears") no longer pushes its puppy higher than the others in the row (docs/ux-ideas.md idea 9). */
+.looks:not(.track-pick) > .look { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .look { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 8px 6px 10px; cursor: pointer; min-height: 120px; }
 .look svg { display: block; width: 100%; max-width: 130px; height: auto; margin: 0 auto 4px; }
 .look:focus-visible, .stop-btn:focus-visible, .door:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
@@ -25,7 +28,15 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 /* Dark mode: the black-and-white coat was black on the dark card and could hardly be seen; a faint light outline shows every coat. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .look svg { filter: drop-shadow(0 0 1px rgba(233, 238, 232, 0.6)); } }
 :root[data-theme="dark"] .look svg { filter: drop-shadow(0 0 1px rgba(233, 238, 232, 0.6)); }
-.scene.ob { height: 230px; }
+/* The first-run room: lower, with a window on the wall, so it is not mostly empty wall (on a laptop the room is as wide
+   as on a phone, so there the puppy is drawn a little bigger). The puppy's place is kept (OB_DOG_AT, onboarding.js):
+   clear of the Bowl label and the garden door from 320 px up (docs/ux-ideas.md idea 8). The window is decoration. */
+.scene.ob { height: 180px; --floor-at: 54%; }
+.scene.ob .dog { width: 110px; }
+.scene.ob::before { content: ""; position: absolute; left: 31%; top: 12px; width: 24%; max-width: 100px; aspect-ratio: 3 / 2; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 3px 0 rgba(23, 32, 27, 0.12); background: linear-gradient(#FFFFFF, #FFFFFF) 50% 0 / 4px 100% no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 0 50% / 100% 4px no-repeat, #BFE0F5; pointer-events: none; }
+:root[data-theme="dark"] .scene.ob::before { border-color: #C9D3CC; background: linear-gradient(#C9D3CC, #C9D3CC) 50% 0 / 4px 100% no-repeat, linear-gradient(#C9D3CC, #C9D3CC) 0 50% / 100% 4px no-repeat, #22304A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene.ob::before { border-color: #C9D3CC; background: linear-gradient(#C9D3CC, #C9D3CC) 50% 0 / 4px 100% no-repeat, linear-gradient(#C9D3CC, #C9D3CC) 0 50% / 100% 4px no-repeat, #22304A; } }
+@media (min-width: 700px) { .scene.ob { height: 192px; } .scene.ob .dog { width: 130px; } }
 .door { position: absolute; right: 3%; bottom: 10px; font: inherit; font-size: 12px; font-weight: 800; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px 6px; cursor: pointer; z-index: 2; }
 .door svg { display: block; width: 44px; height: 35px; margin: 0 auto 2px; }
 .door.hot { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
@@ -39,7 +50,9 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .burst i.paw { width: 18px; height: 16px; border-radius: 50% 50% 45% 45%; }
 /* At the foot of the screen, above the tab bar and any bar stuck to the bottom: core/ui.js placeToast() sets top or
    bottom as the screen changes (never over the page title, or over the field that has focus). */
-.toast { pointer-events: none; position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+/* Centred as wide as its words (up to 420 px): with left: 50% alone it could only use half the screen, so a short
+   message took three or four lines (docs/ux-ideas.md idea 6). */
+.toast { pointer-events: none; position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 .toast[hidden] { display: none; }
 .xpchip { display: inline-block; background: var(--sun); color: #17201B; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
 /* Road */

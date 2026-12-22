@@ -2,6 +2,7 @@
   "sound.set.intro": "Synau bach am atebion cywir, canlyniadau, bathodynnau a’r ci bach (synau’r ystafell, synau’r ci bach, synau botymau) a’ch ffôn yn dirgrynu’n dyner. I ffwrdd nes i chi ei droi ymlaen.",
   "sound.set.intro_kitten": "Synau bach am atebion cywir, canlyniadau, bathodynnau a’r gath fach (synau’r ystafell, synau’r gath fach, synau botymau) a’ch ffôn yn dirgrynu’n dyner. I ffwrdd nes i chi ei droi ymlaen.",
   "sound.set.volumes": "Lefel sain",
+  "sound.set.volumes_off": "Trowch sain ymlaen i osod lefel y synau.",
   "sound.set.vol.master": "Pob sain",
   "sound.set.vol.ambience": "Synau’r ystafell",
   "sound.set.vol.puppy": "Synau’r ci bach",

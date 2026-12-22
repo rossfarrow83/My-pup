@@ -12,14 +12,16 @@ import { allPassed } from "../screens.js";
 import { OBJECTS } from "./hazards.js";
 import { mcNote } from "./marking.js";
 import { CLIPS, RD_MAX, RD_PASS } from "./reading.js";
-import { BLOCKS, MC_BLOCK_PASS, MC_PASS, MC_TOTAL, PER_BLOCK, bankQ, pool } from "./theory.js";
+import { BLOCKS, LEAVE, MC_BLOCK_PASS, MC_PASS, MC_TOTAL, PER_BLOCK, bankQ, pool } from "./theory.js";
 
 export { allPassed };
 export function vTest() {
   const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd, P = S.prac, b = pupDog();
   if (mc.status === "run" && mc.qs) {
     const it = mc.qs[mc.i], q = bankQ(it.id);
-    return `<h1 class="sr-only">${t("test.view.theory_questions")}</h1><p class="small">${t("test.view.question_of", { v1: BLOCKS[q.b], v2: mc.i + 1, length: mc.qs.length })}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * mc.i / mc.qs.length)}%"></i></div><div class="card"><h3>${esc(q.q)}</h3><div class="stack">${it.o.map((oi) => `<button class="btn opt" data-tq="${oi}">${esc(q.opts[oi])}</button>`).join("")}</div></div><p class="small">${t("test.view.no_feedback_until_the_end")}</p>`;
+    return `<h1 class="sr-only">${t("test.view.theory_questions")}</h1><p class="small" id="q-count">${t("test.view.question_of", { v1: BLOCKS[q.b], v2: mc.i + 1, length: mc.qs.length })}</p><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * mc.i / mc.qs.length)}%"></i></div>${LEAVE.asking
+      ? `<div class="card" id="mc-leave"><h2 class="h3" id="mc-leave-h">${t("test.view.leave_title")}</h2><p>${t("test.view.leave_body")}</p><button class="btn" data-act="mcleaveyes">${t("test.view.leave_yes")}</button><button class="btn ghost" data-act="mcleaveno">${t("test.view.leave_no")}</button></div>`
+      : `<div class="card"><h3 id="q-now" aria-describedby="q-count">${esc(q.q)}</h3><div class="stack">${it.o.map((oi) => `<button class="btn opt" data-tq="${oi}">${esc(q.opts[oi])}</button>`).join("")}</div></div><p class="small">${t("test.view.no_feedback_until_the_end")}</p><button class="btn ghost" data-act="mcleave" id="mc-leave-btn">${t("test.view.leave")}</button>`}`;
   }
   if (hz.status === "run") {
     return `<div class="row"><h1 class="h2 grow">${t("test.view.spot_the_hazards")}</h1><span class="clock" id="hz-time">${hz.untimed ? PACE.untimed.label : hz.left + "s"}</span></div><p class="small">${t("test.view.tap_everything_that_is_dangerous")}</p>
@@ -45,7 +47,7 @@ export function vTest() {
     let q = bankQ(P.cur); if (!q) { pracNext(); q = bankQ(P.cur); }
     const n = pool().filter((x) => P.right[x.id]).length;
     return `<div class="row"><h1 class="h2 grow">${t("test.view.practice")}</h1><span class="chip ${n ? "good" : ""}">${t("test.view.of_right", { n, length: pool().length })}</span></div><p class="small">${BLOCKS[q.b]}</p>
-      <div class="card"><h3>${esc(q.q)}</h3><div class="stack">${P.o.map((oi) => `<button class="btn opt ${P.picked == null ? "" : oi === q.a ? "right" : oi === P.picked ? "wrong" : ""}" data-pq="${oi}" ${P.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${P.picked != null && oi === q.a ? t("test.view.correct") : ""}</button>`).join("")}</div>
+      <div class="card"><h3 id="q-now">${esc(q.q)}</h3><div class="stack">${P.o.map((oi) => `<button class="btn opt ${P.picked == null ? "" : oi === q.a ? "right" : oi === P.picked ? "wrong" : ""}" data-pq="${oi}" ${P.picked == null ? "" : "disabled"}>${esc(q.opts[oi])}${P.picked != null && oi === q.a ? t("test.view.correct") : ""}</button>`).join("")}</div>
       ${P.picked == null ? "" : `<div class="${P.picked === q.a ? "ok" : "alert"}"><p><b>${P.picked === q.a ? t("test.view.correct_2") : t("test.view.not_quite")}</b> ${esc(q.why)}</p>${P.picked === q.a ? "" : whyLink("q:" + q.id)}</div><button class="btn" data-act="pracnext">${t("test.view.next_question")}</button>`}</div>
       <button class="btn ghost" data-act="pracend">${t("test.view.finish_practice")}</button>`;
   }
@@ -58,7 +60,7 @@ export function vTest() {
   const right = pool().filter((x) => P.right[x.id]).length;
   return `<h1 class="h2">${t("test.view.the_test")}</h1><p class="lede">${t("test.view.three_parts_modelled_on_the")}</p>
     <div class="card"><h3>${t("test.view.speed_for_the_timed_parts")}</h3>${paceHtml(t("test.view.slow_gives_more_time_in"))}</div>
-    <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>${t("test.view.theory_questions")}</h3><p class="small">${t("test.view.questions_drawn_from_a_bank", { v1: jur().uk ? "" : t("test.view.law_questions_use_uk_law"), MC_TOTAL, length: pool().length, MC_PASS, MC_BLOCK_PASS, PER_BLOCK })}</p></div>${mc.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${mcRes}${mcNote()}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
+    <div class="card"><div class="row"><div class="step-n">1</div><div class="grow"><h3>${t("test.view.theory_questions")}</h3><p class="small">${t("test.view.questions_drawn_from_a_bank", { v1: jur().uk ? "" : t("test.view.law_questions_use_uk_law"), MC_TOTAL, length: pool().length, MC_PASS, MC_BLOCK_PASS, PER_BLOCK })}</p></div>${mc.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${LEAVE.left ? `<p class="small" id="mc-left" role="status">${t("test.view.left")}</p>` : ""}${mcRes}${mcNote()}<button class="btn ${mc.passed ? "ghost" : ""}" data-act="mcstart">${mc.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
     <div class="card"><div class="row"><div class="step-n">2</div><div class="grow"><h3>${t("test.view.spot_the_hazards")}</h3><p class="small">${(pace().untimed ? t("a11y.hz_untimed") : t("test.view.seconds_in_a_living_room", { hz: pace().hz, v1: midSentence(pace().label) }))}</p></div>${hz.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${hzRes}<button class="btn ${hz.passed ? "ghost" : ""}" data-act="hzstart">${hz.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button></div>
     <div class="card"><div class="row"><div class="step-n">3</div><div class="grow"><h3>${t("test.view.reading_your_dog")}</h3><p class="small">${t("test.view.three_short_scenes_step_in", { RD_PASS, RD_MAX })}</p></div>${rd.passed ? `<span class="chip good">${t("test.view.passed")}</span>` : ""}</div>${rdRes}<button class="btn ${rd.passed ? "ghost" : ""}" data-act="rdstart">${rd.status === "done" ? t("test.view.take_it_again") : t("test.view.start")}</button><p class="small">${t("test.view.the_full_version_uses_filmed")}</p></div>
     <div class="card"><div class="row"><div class="grow"><h3>${t("test.view.practice_first")}</h3><p class="small">${t("test.view.every_question_is_public_with")}</p></div><span class="chip ${right ? "good" : ""}">${t("test.view.of_4", { right, length: pool().length })}</span></div><button class="btn ghost" data-act="pracstart">${t("test.view.practise")}</button></div>`;

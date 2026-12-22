@@ -3,7 +3,7 @@ import { onContent } from "../../core/content.js";
 import { midSentence, t } from "../../core/i18n.js";
 import { registerAction, registerClick } from "../../core/registry.js";
 import { $, fx } from "../../core/ui.js";
-import { LEVELS, SK_NAMES, skillLevel } from "../skills.js";
+import { LEVELS, SK_NAMES, TRICKS_LOCKED, skillLevel } from "../skills.js";
 import { animatedBody } from "./drawing.js";
 import { Pname, pupDog } from "./growth.js";
 import { homeDogCls, homePose } from "./room.js";
@@ -14,6 +14,8 @@ export const TRICKS = [];
 onContent("puppy", (c) => { for (const x of c.tricks) if (TRICK_RULES[x.id]) TRICKS.push(Object.assign({ id: x.id, t: x.name }, TRICK_RULES[x.id], { say: x.say })); });
 export const trickOn = (tk) => skillLevel(tk.sk) >= tk.lv;
 export const trickNeed = (tk) => t("puppy.tricks.in", { v1: midSentence(LEVELS[tk.lv]), v2: SK_NAMES[tk.sk] });
+/* The tricks still locked and what unlocks each, for the Skill board (a kitten's: cats/room.js). */
+TRICKS_LOCKED.list = () => TRICKS.filter((tk) => !trickOn(tk)).map((tk) => tk.t + ": " + trickNeed(tk));
 export let trickT = null, trickI = 0;
 export function doTrick(id) {
   const tk = TRICKS.find((x) => x.id === id), n = $("#home-dog"); if (!n || !tk || !trickOn(tk)) return;

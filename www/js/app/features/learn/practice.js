@@ -2,7 +2,7 @@
 import { RENDER, pickLearning, registerAction, registerClick } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
-import { focusView } from "../../core/ui.js";
+import { $, focusQuestion, focusView } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
 import { bankQ, pool } from "../test/theory.js";
 import { noteAnswer } from "./review.js";
@@ -22,8 +22,8 @@ registerAction("pracstart", (d, b, e) => {
   S.prac.on = true; pracNext(); return RENDER;
 });
 registerAction("pracnext", (d, b, e) => {
-  pracNext(); return RENDER;
-}, { top: true });
+  pracNext(); save(); render(); $("#view").scrollTop = 0; focusQuestion();   /* the next question, read out */
+});
 registerAction("pracend", (d, b, e) => {
   S.prac.on = false; return RENDER;
 });

@@ -331,7 +331,7 @@
   "sim.ui.new_session": "Sesiwn arall",
   "sim.ui.night_asleep": "Yn cysgu. Mae’r nos yn mynd yn gyflym tra bo popeth yn dawel.",
   "sim.ui.night_waking": "Mae eich ci bach wedi deffro yn y nos.",
-  "sim.ui.no_limit": "Dim terfyn",
+  "sim.ui.no_limit": "Heb gloc",
   "sim.ui.noise": "Sŵn: {what}",
   "sim.ui.noise.doorbell": "cloch y drws",
   "sim.ui.noise.fireworks": "tân gwyllt",

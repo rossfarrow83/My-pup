@@ -331,7 +331,7 @@
   "sim.ui.new_session": "Noch eine Runde",
   "sim.ui.night_asleep": "Er schläft. Die Nacht vergeht schnell, solange alles ruhig ist.",
   "sim.ui.night_waking": "Dein Welpe ist in der Nacht aufgewacht.",
-  "sim.ui.no_limit": "Kein Limit",
+  "sim.ui.no_limit": "Ohne Uhr",
   "sim.ui.noise": "Geräusch: {what}",
   "sim.ui.noise.doorbell": "die Türklingel",
   "sim.ui.noise.fireworks": "Feuerwerk",

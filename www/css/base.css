@@ -106,6 +106,11 @@ ul.rules .chip { margin-right: 4px; }
 .seg { display: flex; gap: 8px; flex-wrap: wrap; }
 .seg .btn { flex: 1; text-align: center; }
 .sim-session .seg .btn { padding-left: 10px; padding-right: 10px; } /* "2 min", "5 min" on one line at 390 px */
+/* The speed and session rows: each label on one line ("Untimed", "Ohne Uhr", "Heb gloc"), a longer label taking a little
+   more of the row; on a very narrow screen a whole button moves to a second row rather than its word breaking
+   (docs/ux-ideas.md idea 11). */
+.seg.pace .btn, .sim-session .seg .btn { flex: 1 1 auto; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+:lang(de) .seg.pace .btn { font-size: 15px; padding-left: 7px; padding-right: 7px; }   /* "Langsam" and "Ohne Uhr" in one row at 390 px */
 .seg.pace + .small { margin-top: 6px; }
 .btn.opt:disabled { opacity: 1; cursor: default; }
 .why { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }

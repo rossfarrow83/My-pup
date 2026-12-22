@@ -183,3 +183,30 @@ German and all six Welsh forms (`zero`, `one`, `two`, `few`, `many`, `other`); c
 numbers. `join.html` itself is English only (as before), so today the German and Welsh files are read only when the
 page's `lang` is `de` or `cy`; the app's share-card note (`launch.share_note`) follows the app's language. The admin
 Launch tab is English only, like the rest of the console.
+## First-time user ideas, built (branch `feat/ux2`, no flag; docs/ux-ideas.md 1-9 and 11)
+
+New and changed keys, drafts that need a native speaker (German in "du", Welsh in "chi"):
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `onboarding.saved_next_step` (was `saved_on_this_phone_next`, and its kitten version) | Saved on this phone. Next step: {label}. | Gespeichert. Nächster Schritt: {label}. | Wedi’i gadw ar y ffôn. Y cam nesaf: {label}. |
+| `test.view.leave`, `leave_yes` | Leave the test | Test verlassen | Gadael y prawf |
+| `test.view.leave_title` | Leave the test? | Test verlassen? | Gadael y prawf? |
+| `test.view.leave_body` | This attempt is not marked and its answers are not kept. Your earlier results, your lessons and your practice stay as they are. You can start again whenever you like. | Dieser Durchgang wird nicht bewertet, … | Fydd yr ymgais hon ddim yn cael ei marcio, … |
+| `test.view.leave_no` | Keep going | Weitermachen | Dal ati |
+| `test.view.left` | You left the test. Nothing was marked, and your earlier results are as they were. | Du hast den Test verlassen. … | Rydych chi wedi gadael y prawf. … |
+| `puppy.room.tricks_unlock_as_you_learn`, `cats.room.tricks_unlock` | Tricks unlock as you learn. | Tricks werden frei, während du lernst. | Mae triciau’n datgloi wrth i chi ddysgu. |
+| `puppy.room.what_unlocks_tricks` | What unlocks each trick | Was welchen Trick freischaltet | Beth sy’n datgloi pob tric |
+| `skills.tricks_to_unlock` | Tricks still to unlock: {list}. | Noch nicht freigeschaltete Tricks: {list}. | Triciau sydd heb eu datgloi eto: {list}. |
+| `learn.lessons.of_lessons_done` (was `of_12_lessons_done`) | {done} of {total} lessons done | {done} von {total} Lektionen erledigt | {done} o {total} gwers wedi’u gorffen |
+| `learn.cards.is_done_of_lessons` (was `is_done_of_12_lessons`) | {v1} is done. {v2} of {total} lessons finished. | (as before, with {total}) | (as before, with {total}) |
+| `sound.set.volumes_off` | Turn sound on to set the volumes. | Schalte den Ton ein, um die Lautstärke einzustellen. | Trowch sain ymlaen i osod lefel y synau. |
+| `pace.untimed` | Untimed (was No time limit) | Ohne Uhr (was Ohne Zeitlimit) | Heb gloc (was Dim terfyn amser) |
+| `sim.ui.no_limit` | Untimed (was No limit) | Ohne Uhr (was Kein Limit) | Heb gloc (was Dim terfyn) |
+| `games2.spot.pace_note` | Choose Untimed to … | Wähle „Ohne Uhr“, um … | Dewiswch Heb gloc i … |
+
+**Confirm**: "Ohne Uhr" and "Heb gloc" (literally "without a clock") were chosen to fit a four-button row at 390 px;
+"Ohne Zeitlimit" and "Dim terfyn amser" broke onto two lines. A one-word alternative is welcome. The German first
+toast leaves out "auf diesem Handy" so it fits one line at 390 px; the rescue course's own "start with bronze in Trust
+and training" line (`rescue.over.puppy.room.tricks_unlock_as_your_skills`) is gone, as that detail is now on the Skill
+board for every course.

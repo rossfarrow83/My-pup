@@ -1,7 +1,8 @@
-/* Me in sections (meGroups flag, off by default; docs/me-groups.md).
+/* Me in sections (meGroups flag, on as shipped since December 2026, remotely only off; docs/me-groups.md).
    Checks, with a dozen features that add cards to Me switched on (notifications, lifecycle messages, check-ins, weekly
    challenges, adaptive learning, the companion, usage statistics, sound, the rescue course, the animated puppy,
    payments, the simulation's Play settings, three languages):
+   0. As shipped: the flag is on in www/config.js and core/flags.js, and the remote switches may only turn it off.
    1. Flag off: nothing new is fetched (the module, its wording), Me is exactly as before (no sections or contents list,
       the cards straight in the page, the features' own h2 headings, "Start over" last above the footer), and a button
       that names a Me card (data-me) is a plain link to Me.
@@ -98,9 +99,20 @@ const CLOUD = `(function () {
     check(JSON.stringify(s.toc) === JSON.stringify(s.sections) && s.tocHrefs, `${label}: the contents list has a link to each section shown, in order`, s.toc);
   };
 
+  /* ---------- 0. As shipped: on (docs/ux-ideas.md idea 2) ---------- */
+  {
+    check(/^\s+meGroups: true,?\s*$/m.test(CONFIG), 'as shipped: meGroups is on in www/config.js');
+    const FL = fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8'), RF = fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8');
+    check(/^\s+meGroups: true,/m.test(FL), 'as shipped: meGroups is on in core/flags.js DEFAULTS');
+    check(/^\s+meGroups:\s+\{ off: true,\s+on: false \}/m.test(RF), 'the remote switches may turn meGroups off, never on');
+    const { ctx, p } = await mk({});
+    check(await p.evaluate(() => !!document.querySelector('#view .me-secs') && !!document.getElementById('me-toc')), 'as shipped (no flags set by the test): Me is in sections, with the contents list');
+    await ctx.close();
+  }
+
   /* ---------- 1. Flag off ---------- */
   {
-    const { ctx, p } = await mk({ flags: MANY });
+    const { ctx, p } = await mk({ flags: Object.assign({}, MANY, { meGroups: false }) });
     const r = await p.evaluate(() => {
       const v = document.getElementById('view'), top = [...v.children], cards = top.filter((e) => e.matches('.card, section'));
       const note = top.findIndex((e) => e.matches('p.note'));

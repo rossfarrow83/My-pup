@@ -8,6 +8,7 @@ import { $, RM, esc, fx } from "../../core/ui.js";
 import { shuffle, track } from "../../core/util.js";
 import { puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
+import { nextBtn, nextStep } from "../road.js";
 import { LESSONS, MODULES, lessonsDone } from "./lessons.js";
 import { clipExt, videoExt, videoHtml, videoWire } from "./media.js";
 import { noteAnswer } from "./review.js";
@@ -41,8 +42,11 @@ export function vDeck(n) {
   const L = S.learn, D = deck(n);
   if (L.card >= D.length) {
     const next = MODULES.findIndex((m, i) => !L.done[i + 1]) + 1;
-    return `<p class="small">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</p><h1 class="h2">${t("learn.cards.lesson_complete")}</h1><div class="ok"><p>${t("learn.cards.is_done_of_12_lessons", { v1: esc(MODULES[n - 1]), v2: lessonsDone() })}</p></div>
-      ${next ? `<button class="btn" data-lesson="${next}">${t("learn.cards.next_lesson", { v1: esc(MODULES[next - 1]) })}</button>` : `<button class="btn" data-go="test">${t("learn.cards.go_to_the_test")}</button>`}
+    /* The Road's next step first (it may be an exercise or a game, not the next lesson); the next lesson (or the test)
+       second, unless that is the same place. */
+    const more = next ? `data-lesson="${next}"` : 'data-go="test"';
+    return `<p class="small">${t("learn.cards.lesson", { n, v1: esc(MODULES[n - 1]) })}</p><h1 class="h2">${t("learn.cards.lesson_complete")}</h1><div class="ok"><p>${t("learn.cards.is_done_of_lessons", { v1: esc(MODULES[n - 1]), v2: lessonsDone(), total: MODULES.length })}</p></div>
+      ${nextBtn()}${nextStep().attrs === more ? "" : `<button class="btn ghost" ${more} id="lesson-more">${next ? t("learn.cards.next_lesson", { v1: esc(MODULES[next - 1]) }) : t("learn.cards.go_to_the_test")}</button>`}
       <button class="btn ghost" data-go="road">${t("learn.cards.back_to_the_road")}</button><button class="btn ghost" data-act="lclose">${t("learn.cards.all_lessons")}</button>`;
   }
   const i = Math.max(0, L.card), c = D[i], q = checkQ(n);

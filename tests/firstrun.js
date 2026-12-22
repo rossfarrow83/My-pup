@@ -13,6 +13,7 @@
    Run with: NODE_PATH=$(npm root -g) node tests/firstrun.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a control first */
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -173,6 +174,7 @@ const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done', wee: tru
   }
   {
     const p = await mk({ flags: LOCALES, save: Object.assign({}, SAVE, { view: 'me' }) });
+    await ME.openMeFor(p, '#me-locale');
     check(await p.locator('#me-locale option[value="cy"]').innerText() === 'Cymraeg' && await p.locator('#me-locale option[value="de"]').innerText() === 'Deutsch', 'the language menu names Cymraeg and Deutsch in their own words');
     await p.selectOption('#me-locale', 'cy');
     await p.waitForFunction(() => window.TR && TR.ready && document.documentElement.lang === 'cy', null, { timeout: 15000 }); await p.waitForTimeout(150);

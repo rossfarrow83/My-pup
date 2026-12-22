@@ -354,7 +354,11 @@ const VIEW = (o = {}) => ({
   for (const [scheme, width] of [['light', 390], ['dark', 320]]) {
     const { ctx, p } = await mk({ colorScheme: scheme, width });
     await p.click('#tabs [data-go="me"]'); await ME.openMeFor(p, '#snd-set-me', { inner: true }); await p.waitForSelector('#snd-set-me');
-    check(await p.locator('#view [data-act="sound"]').count() === 1 && await p.locator('#snd-set-me input[type="range"]').count() === 4, `${scheme} ${width}px: Me has the switch and four volumes (all, room, puppy, buttons), once`);
+    /* Volumes only while sound is on (docs/ux-ideas.md idea 2): with it off, a line saying so instead. */
+    check(await p.locator('#view [data-act="sound"]').count() === 1 && await p.locator('#snd-set-me input[type="range"]').count() === 0 && (await p.locator('#snd-set-me .snd-vols-off').innerText()) === 'Turn sound on to set the volumes.', `${scheme} ${width}px: with sound off, Me has the switch and no volume sliders, only a line saying how to get them`);
+    await p.focus('#snd-set-me [data-act="sound"]'); await p.keyboard.press('Enter');
+    check(await p.getAttribute('#snd-set-me [data-act="sound"]', 'aria-pressed') === 'true' && await p.evaluate(() => TR.S.sound === true && document.activeElement && document.activeElement.matches('[data-act="sound"]')), 'the switch turns Sound and vibration on by keyboard; focus stays on it');
+    check(await p.locator('#view [data-act="sound"]').count() === 1 && await p.locator('#snd-set-me input[type="range"]').count() === 4 && await p.locator('#snd-set-me .snd-vols-off').count() === 0, `${scheme} ${width}px: with sound on, Me has the switch and four volumes (all, room, puppy, buttons), once`);
     check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${scheme} ${width}px: Me does not scroll sideways`);
     check(await p.evaluate(() => [...document.querySelectorAll('#snd-set-me input[type="range"]')].every((i) => i.labels.length === 1 && i.labels[0].textContent.trim() && i.getAttribute('aria-valuetext'))), 'every volume has a label and a spoken value');
     if (scheme === 'light') {
@@ -368,8 +372,6 @@ const VIEW = (o = {}) => ({
       const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('trialrun.sound.v1')));
       check(kept.fewer === true && kept.captions === true && kept.vibrate === 'off' && !('sound' in kept), 'Fewer sounds, captions and vibration are kept on this phone (the on/off switch stays in the progress)', kept);
       check(!(await p.evaluate(() => JSON.stringify(TR.S))).includes('trialrun.sound'), 'nothing of it goes in the synced progress');
-      await p.click('#snd-set-me [data-act="sound"]');
-      check(await p.getAttribute('#snd-set-me [data-act="sound"]', 'aria-pressed') === 'true' && await p.evaluate(() => TR.S.sound === true), 'the switch turns Sound and vibration on');
       await p.click('#snd-set-me [data-snd-set="captions:off"]');
       await toSim(p);
       await p.click('[data-sim="settings"]'); await p.waitForSelector('#sim-settings-trial .snd-set');

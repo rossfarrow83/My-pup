@@ -51,13 +51,17 @@ export function skillLevel(sk) {
   return SKILLS.find((x) => x.id === sk).replaced ? Math.max(lv, (S.skillLv && S.skillLv[sk]) || 0) : lv;
 }
 export function skillNeed(sk, lv) { const n = skillEv(sk).length; return [0, Math.ceil(n / 3), Math.ceil((2 * n) / 3), n][lv]; }
+/* Tricks still locked, each with what unlocks it ("Sit: bronze in Play and training"), set by puppy/tricks.js (or the
+   kitten's, cats/room.js). The Puppy tab only says that tricks unlock as you learn; the detail is here. */
+export const TRICKS_LOCKED = { list: () => [] };
+const tricksLockedHtml = () => { const l = TRICKS_LOCKED.list(); return l.length ? `<p class="small" id="skills-tricks">${t("skills.tricks_to_unlock", { list: l.map(esc).join(" · ") })}</p>` : ""; };
 export const medal = (lv, big) => `<span class="medal l${lv} ${big ? "big" : ""}" aria-hidden="true">${["–", "B", "S", "G"][lv]}</span>`;
 export function skillBoardHtml() {
   return `<div class="card" id="skills">${meHead(t("skills.skill_board"))}<p class="small">${t("skills.bronze_silver_and_gold_come")}</p>
     <ul class="skills">${SKILLS.map((x) => { const ev = x.ev(), lv = skillLevel(x.id), k = ev.filter((e) => e[1]).length;
       return `<li><details><summary>${medal(lv)}<span class="grow"><b>${SK_NAMES[x.id]}</b><span class="small" style="display:block">${t("skills.of", { v1: LEVELS[lv], k, length: ev.length })}</span></span></summary>
         <ul class="ev">${ev.map((e) => `<li class="${e[1] ? "got" : ""}"><span class="sr">${e[1] ? t("skills.done") : t("skills.not_yet")}</span>${esc(e[0])}</li>`).join("")}</ul>
-        <p class="small">${lv < 3 ? t("skills.at_of", { v1: LEVELS[lv + 1], v2: skillNeed(x.id, lv + 1), length: ev.length }) : t("skills.gold_well_done")}</p></details></li>`; }).join("")}</ul></div>`;
+        <p class="small">${lv < 3 ? t("skills.at_of", { v1: LEVELS[lv + 1], v2: skillNeed(x.id, lv + 1), length: ev.length }) : t("skills.gold_well_done")}</p></details></li>`; }).join("")}</ul>${tricksLockedHtml()}</div>`;
 }
 export function skillSumHtml() {
   return `<div class="card"><div class="row"><h3 class="grow">${t("skills.skills")}</h3><button class="btn ghost" data-go="me" data-me="skills" style="min-height:44px;padding:6px 12px">${t("skills.skill_board")}</button></div>

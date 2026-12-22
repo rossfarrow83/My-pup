@@ -2,6 +2,7 @@
   "sound.set.intro": "Little sounds for right answers, results, badges and the puppy (room sounds, puppy noises, button sounds) and a gentle buzz on your phone. Off until you switch it on.",
   "sound.set.intro_kitten": "Little sounds for right answers, results, badges and the kitten (room sounds, kitten noises, button sounds) and a gentle buzz on your phone. Off until you switch it on.",
   "sound.set.volumes": "Volume",
+  "sound.set.volumes_off": "Turn sound on to set the volumes.",
   "sound.set.vol.master": "All sounds",
   "sound.set.vol.ambience": "Room sounds",
   "sound.set.vol.puppy": "Puppy sounds",

@@ -8,8 +8,9 @@ import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $, ICON_LOCK, esc, fx } from "../../core/ui.js";
 import { pupAgeChip, pupDog, pupWeeks } from "../puppy/growth.js";
+import { lockedTricksLink } from "../puppy/room.js";
 import { trickNeed } from "../puppy/tricks.js";
-import { skillLevel } from "../skills.js";
+import { TRICKS_LOCKED, skillLevel } from "../skills.js";
 import { kittenBody, kittenFace } from "./drawing.js";
 import { catMode, catName } from "./species.js";
 import { catDragging, catLive, catLiveAdvance, catState, catTrayHtml, catTrayDrag, fixturesHtml, kW, vCatTrial } from "./trial.js";
@@ -21,6 +22,7 @@ export const CAT_TRICKS = [];
 export const SIGNALS = [["slowblink", "loaf", "slowblink"], ["tailup", "tailup", "happy"], ["earsflat", "crouch", "earsflat"], ["puffed", "puffed", "hiss"], ["crouch", "crouch", "dilated"], ["lash", "lash", "stiff"]];
 if (catMode) onContent("cat-kitten", (c) => { for (const x of c.tricks) if (TRICK_RULES[x.id]) CAT_TRICKS.push(Object.assign({ id: x.id, t: x.name, say: x.say }, TRICK_RULES[x.id])); });
 const trickOn = (tk) => skillLevel(tk.sk) >= tk.lv;
+if (catMode) TRICKS_LOCKED.list = () => CAT_TRICKS.filter((tk) => !trickOn(tk)).map((tk) => tk.t + ": " + trickNeed(tk));   /* on the Skill board */
 
 /* Younger kittens race about and pounce; older ones sit and loaf. */
 export const homePose = () => { const w = pupWeeks(); return w < 11 ? "pounce" : w < 14 ? "tailup" : "loaf"; };
@@ -33,7 +35,7 @@ function homeHtml() {
     <div class="scene" id="home-scene">${fixturesHtml()}<button class="dog cat ${show ? "" : homeCls()}" id="home-dog" data-act="kpet" style="left:46%;width:${kW()}px" aria-label="${t("cats.room.tap", { name: esc(catName()) })}">${kittenBody(pupDog(), pose)}</button></div>
     <p class="small" id="k-home-status" role="status" aria-live="polite">${show ? esc(show.text) : on.length ? t("cats.room.tap_for_trick", { name: esc(catName()) }) : t("cats.room.tricks_unlock")}</p>
     <div class="tricks" role="group" aria-label="${t("cats.room.tricks")}">${CAT_TRICKS.map((tk) => (trickOn(tk) ? `<button class="btn ghost" data-ktrick="${tk.id}">${esc(tk.t)}</button>` : `<button class="btn ghost" disabled aria-label="${t("cats.room.locked", { t: esc(tk.t), need: esc(trickNeed(tk)) })}">${ICON_LOCK}${esc(tk.t)}</button>`)).join("")}</div>
-    <p class="small">${CAT_TRICKS.filter((tk) => !trickOn(tk)).map((tk) => esc(tk.t) + ": " + esc(trickNeed(tk))).join(" · ")}</p>
+    ${lockedTricksLink(on.length < CAT_TRICKS.length)}
     <h3>${t("cats.room.care_title")}</h3>${catTrayHtml("khome-tray")}
     <h3>${t("cats.room.body_title")}</h3><p class="small">${t("cats.room.body_intro")}</p>
     <div class="signals" role="group" aria-label="${t("cats.room.body_title")}">${SIGNALS.map(([id, p, mood]) => `<button class="look sig ${sig && sig[0] === id ? "on" : ""}" data-ksig="${id}" aria-pressed="${!!(sig && sig[0] === id)}"><span class="sigpic">${kittenFace(pupDog(), mood)}</span><span>${t("cats.room.sig." + id)}</span></button>`).join("")}</div>

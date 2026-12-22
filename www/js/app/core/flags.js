@@ -62,7 +62,8 @@ const DEFAULTS = {
   regionalGerman: false, // Austrian and Swiss German wording overlays on de, picked by the place (Swiss ss for ß, Swiss quotes, Jänner); draft for native speakers (docs/i18n/regional-german.md)
   widgets: false,        // home-screen widgets (iOS and Android) and the night-shift Live Activity (iOS): puppy name, mood, next task; in the apps only, needs the native set-up in docs/widgets.md
   councilPortal: false,  // council and examiner portal: aggregate-only area dashboards for councils people chose to link to, and a consented hand-off to a listed examiner where the rules mention an official test; needs accounts (the portal also partnerPortal) (docs/council-portal.md)
-  meGroups: false,       // Me in five sections that open and close, with a contents list at the top; the tallest cards shortened (More options, badges as a compact grid) (docs/me-groups.md)
+  meGroups: true,        // Me in five sections that open and close, with a contents list at the top; the tallest cards shortened (More options, badges as a compact grid) (docs/me-groups.md); on
+                         // as shipped since December 2026 (docs/ux-ideas.md idea 2); remotely only off
   art2: true,            // the redrawn puppy and kitten: new art, expressive faces, body-language poses and smooth pose changes, and a polished game room; brings the animated puppy rig with it (features/art2, docs/art2.md); on by
                          // default since December 2026 (the owner's decision): set art2: false in config.js to bring back the old drawings; remotely only off
   lessonClips: true,    // draft narrated lesson clips (static files in www/video/lessons/, clearly marked as drafts) on each lesson's first card, until a vet or behaviourist approves them (docs/lesson-clips.md)

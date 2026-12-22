@@ -2,7 +2,7 @@
 
 With many features switched on, the Me tab holds 25 or more cards from different features. Measured with every flag on (`tests/all-flags.js`, the puppy course, 390 px), it was about 18 phone screens tall in English and almost 20 in German, with headings at two different levels. `meGroups` puts the cards into five sections that open and close, with a short contents list at the top, and shortens the tallest cards without taking anything away.
 
-The flag is **off** by default (`core/flags.js`, `config.js`). Remote switches may only turn it off (`core/remote-flags.js`).
+The flag is **on** as shipped since December 2026 (`core/flags.js`, `config.js`; `docs/ux-ideas.md` idea 2: for a brand-new user Me went from about 7,200 px to about 2,500 px at 390 px). Remote switches may only turn it off (`core/remote-flags.js`); `meGroups: false` in `config.js` brings back the old single page.
 
 ## What it does
 
@@ -71,7 +71,7 @@ The budget, checked by `tests/me-groups.js` and `tests/all-flags.js`: with every
 
 ## Owner steps
 
-None to switch it on beyond `meGroups: true` in `config.js` (or the remote switches' file, off only). Decide whether the first section should stay open at first (as it opens, Me is about 5.5 screens with every flag on, most of it the first section; with every section closed it is under 2).
+None: it ships on. To switch it off, `meGroups: false` in `config.js` or the remote switches' file (off only). Decide whether the first section should stay open at first (as it opens, Me is about 5.5 screens with every flag on, most of it the first section; with every section closed it is under 2).
 
 ## Needs review
 

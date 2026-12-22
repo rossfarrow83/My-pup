@@ -1,5 +1,5 @@
 {
-  "pace.untimed": "Ohne Zeitlimit",
+  "pace.untimed": "Ohne Uhr",
   "a11y.hz_untimed": "Ein Wohnzimmer, ohne Zeitlimit. Bestanden ab 5 Punkten.",
   "a11y.next_moment": "Nächster Moment",
   "a11y.seconds_left": { "one": "Noch {count} Sekunde", "other": "Noch {count} Sekunden" },

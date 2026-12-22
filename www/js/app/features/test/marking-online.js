@@ -8,10 +8,10 @@ import { t } from "../../core/i18n.js";
 import { ACTIONS, onBoot, registerAction, registerClick } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
-import { $ } from "../../core/ui.js";
+import { $, focusQuestion } from "../../core/ui.js";
 import { shuffle } from "../../core/util.js";
 import { markingOn, mk } from "./marking.js";
-import { bankQ, drawTest, gradeMc } from "./theory.js";
+import { bankQ, drawTest, gradeMc, keepBefore } from "./theory.js";
 
 addStrings("marking");
 const signedIn = () => !!(window.TRCloud && TRCloud.user());
@@ -32,6 +32,7 @@ function answersOf(mc) {
 async function startOnline() {
   if (mk.busy) return;
   const mc = S.test.mc;
+  keepBefore(mc);   /* what "Leave the test" puts back (theory.js) */
   if (!signedIn()) { practise(mc); save(); render(); $("#view").scrollTop = 0; return; }
   mk.busy = "start"; mk.msg = ""; render();
   let r;
@@ -72,7 +73,7 @@ registerAction("mcstart", (d, b, e) => {
 registerClick((d) => d.tq != null && markingOn() && !!S.test.mc.att, (d) => {
   const mc = S.test.mc; if (mk.busy || mc.status !== "run") return;
   mc.ans[mc.i] = +d.tq; mc.i++;
-  if (mc.i < mc.qs.length) { save(); return render(); }
+  if (mc.i < mc.qs.length) { save(); render(); focusQuestion(); return; }
   const pend = { att: mc.att, exp: mc.exp, answers: answersOf(mc) };
   mc.pend = pend; mc.status = "marking"; save();
   return submit(pend);

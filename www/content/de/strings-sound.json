@@ -2,6 +2,7 @@
   "sound.set.intro": "Kleine Töne für richtige Antworten, Ergebnisse, Abzeichen und den Welpen (Raumklang, Welpengeräusche, Tastentöne) und ein sanftes Vibrieren am Handy. Aus, bis du es einschaltest.",
   "sound.set.intro_kitten": "Kleine Töne für richtige Antworten, Ergebnisse, Abzeichen und das Kätzchen (Raumklang, Kätzchengeräusche, Tastentöne) und ein sanftes Vibrieren am Handy. Aus, bis du es einschaltest.",
   "sound.set.volumes": "Lautstärke",
+  "sound.set.volumes_off": "Schalte den Ton ein, um die Lautstärke einzustellen.",
   "sound.set.vol.master": "Alle Töne",
   "sound.set.vol.ambience": "Raumklang",
   "sound.set.vol.puppy": "Welpengeräusche",

@@ -146,7 +146,7 @@ window.TR_CONFIG = {
     regionalGerman: false,
     widgets: false,
     councilPortal: false,
-    meGroups: false,
+    meGroups: true,
     art2: true,
     statusBanner: false,
     launchKit: false,

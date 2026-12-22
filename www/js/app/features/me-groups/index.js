@@ -1,4 +1,4 @@
-/* Me in sections (meGroups flag, off; docs/me-groups.md). With many features on, Me holds 25 or more cards. This puts
+/* Me in sections (meGroups flag, on as shipped; docs/me-groups.md). With many features on, Me holds 25 or more cards. This puts
    them into five sections, each a heading (h2) with a disclosure button that opens and closes it, with a short contents
    list at the top that jumps to a section and opens it. Only the first section is open at first; which are open is
    kept on this phone (trialrun.me.v1, nothing else is kept). "Start over" stays the last card, with the page's footer

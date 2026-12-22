@@ -112,6 +112,15 @@ export function reloadFocused(sel) {
   try { sessionStorage.setItem(REFOCUS_KEY, sel || ""); } catch (e) { /* private mode: a plain reload */ }
   location.reload();
 }
+/* After an answer moves on to the next question (the breed matcher, the theory test, practice questions), focus goes to
+   the new question's heading (id "q-now"), so a screen reader reads the new question, and not only the option that
+   now sits where the answered one was (WCAG 2.4.3, 4.1.3). Returns false when there is no question on screen. */
+export function focusQuestion() {
+  const h = document.getElementById("q-now"); if (!h) return false;
+  h.setAttribute("tabindex", "-1");
+  try { h.focus(); } catch (e) { /* old browser */ }
+  return true;
+}
 export function focusView() {
   const h = document.querySelector("#view h1, #view h2"); if (!h) return;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");

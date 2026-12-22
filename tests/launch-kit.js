@@ -44,6 +44,12 @@ const PUP = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation:
 
 /* ---------- The stand-in database: 0042's queue in memory ---------- */
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+// Me is in sections (meGroups, on as shipped): open the section that holds the share card before using it.
+async function openShare(p) {
+  await p.evaluate(() => { for (const b of document.querySelectorAll('[aria-expanded="false"]')) { const id = b.getAttribute('aria-controls'); const body = id && document.getElementById(id); if (body && body.querySelector('#share')) b.click(); } });
+  await p.waitForTimeout(300);
+}
+
 function makeDb() {
   const D = { rows: [], bonus: 5, cap: 10, placeholder: true, calls: [], n: 0 };
   const code = () => { let s = ''; D.n++; for (let i = 0; i < 10; i++) s += ALPHA[(D.n * 7 + i * 13 + i * D.n) % ALPHA.length]; return s; };
@@ -345,6 +351,7 @@ function makeDb() {
   {
     const p = await mk({ save: PUP, seed: Object.assign({ [KEY]: { own: { code: 'QWERTYUP23', key: 'w'.repeat(43), at: 1 } } }, CONSENTED), set: { launchAt: LAUNCH }, perms: ['clipboard-read', 'clipboard-write'] });
     await p.goto(URL + '#me'); await settle(p, 1200);
+    await openShare(p);
     check((await text(p, '#lk-share-note')) === EN['launch.share_note'], 'having joined: the share card says it carries the invite link');
     await p.click('#share [data-act="share"]'); await p.waitForSelector('#share-copy');
     await p.click('#share-copy'); await settle(p);
@@ -356,6 +363,7 @@ function makeDb() {
   {
     const p = await mk({ save: PUP, seed: { [KEY]: { own: { code: 'QWERTYUP23', key: 'w'.repeat(43), at: 1 } } }, set: { launchAt: '2026-02-01T09:00:00Z' }, perms: ['clipboard-read', 'clipboard-write'] });
     await p.goto(URL + '#me'); await settle(p, 1200);
+    await openShare(p);
     await p.click('#share [data-act="share"]'); await p.waitForSelector('#share-copy');
     await p.click('#share-copy'); await settle(p);
     check(await p.locator('#lk-share-note').count() === 0 && await p.evaluate(() => navigator.clipboard.readText()) === HOSTED, 'from launchAt on, the share card carries the site\'s address again');

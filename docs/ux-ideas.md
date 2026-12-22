@@ -23,34 +23,49 @@ The small, clear problems were fixed on `feat/firstrun` and are pinned by `tests
 
 Screenshot names are from the sweep's folder (not kept in git); rerun the steps above to see them.
 
+Ideas 1 to 9 and 11 were built on `feat/ux2` (no flag: wording and layout of shipped screens; `meGroups`, already
+built, now ships on and can still be switched off remotely). Each is pinned by `tests/ux2.js` in English, German and
+Welsh where the wording changed, at 320, 390 and 1280 px, light and dark, with axe (screens in `tests/shots/ux2-*.png`).
+Each item below ends with **After:** what it does now. Idea 10 is for the content reviewers and is unchanged.
+
 1. **Announce the next question.** In the breed matcher and the theory test, answering keeps focus on the option in
    the same place of the next question, so a screen reader user hears an answer, not the new question. Move focus to
    the question, or announce it. (`j1e-ph-light-18-theory-answered.png`, `j6-01-match-result.png`)
+   **After:** focus moves to the next question's heading (described by "Question 2 of 7") in the breed matcher, the theory test and practice; after the matcher's last answer, to the shortlist's heading.
 2. **Me is 7,200 px tall for a brand-new user** (about 20 cards at 390 px), with volume sliders shown while sound is
    off. The `meGroups` sections are built; switching them on would shorten it most.
    (`j1e-ph-light-20-me-full.png`, `me-cols.png`)
+   **After:** `meGroups` ships on (remote switch off only): Me for a new user is about 2,500 px at 390 px as it opens; with sound off the volume sliders are hidden, with a line saying to turn sound on.
 3. **"Lesson complete" points to the next unfinished lesson, not the Road's next step.** After lesson 3 it offers
    lesson 4 while the Road's Next step is the dodgy advert exercise. Make "Next step: ..." the first button.
    (`j1c-ph-light-13-lesson-done.png`)
+   **After:** "Next step: <the Road's next step>" is the first button (after lesson 3: "Spot the dodgy advert"), the next lesson second, once only when they are the same; "3 of 12 lessons finished" counts the course's own lessons.
 4. **The Puppy tab explains locked tricks in skill-medal jargon** ("Sit: bronze in Play and training · Down: silver
    in ...") before a new user has met skills or medals. Say "Tricks unlock as you learn" and put the detail on the
    Skill board. (`j1b-ph-light-08-puppy-tab.png`, `rescue-montage.png`)
+   **After:** the Puppy (and Kitten) tab says "Tricks unlock as you learn" with a "What unlocks each trick" button; the Skill board on Me lists "Tricks still to unlock: Sit: bronze in Play and training · ...".
 5. **The theory test has no on-screen way out** except the tab bar. A "Leave the test" that says what is kept would
    help nervous users. (`j1e-ph-light-17-theory-q1.png`)
+   **After:** "Leave the test" under the theory questions asks first ("This attempt is not marked and its answers are not kept. Your earlier results, your lessons and your practice stay as they are."); leaving puts the theory part back as it was before the attempt, with no score or points; "Keep going" returns to the same question.
 6. **First toast and Next step use different words**: "Next: choose your dog." against "Next step: Breed matcher";
    in German the toast takes four lines over the Road's stop labels. (`j1-ph-light-06b-road-full.png`,
    `de-montage.png`)
+   **After:** "Saved on this phone. Next step: Breed matcher." (the Road's own label); German "Gespeichert. Nächster Schritt: Rassen-Check.", one line at 390 px, clear of the stop titles; toasts now use the screen's width (they were held to half of it).
 7. **The Learn tab's progress bar has no visible count** (only screen readers get "0 of 12 lessons done").
    (`j1b-ph-light-09-learn.png`)
+   **After:** "0 of 12 lessons done" shown above the bar (the bar itself hidden from screen readers); the total is the course's own (the kitten course counts its lessons).
 8. **The first-run room on a laptop is mostly empty wall** (230 px tall, the puppy in the bottom third).
    (`j1-desk-light-05-yay.png`)
+   **After:** the room is 180 px tall (192 on a laptop, was 230) with a window on the wall and the puppy 130 px wide on a laptop (wall above the puppy 43 % of the room on a laptop, 47 % on a phone, was 59 %); the puppy still waits at 46 %, clear of the Bowl label and the door at 320, 390 and 1280 px.
 9. **"Pick a look": a two-line label** ("Black and white, folded ears") pushes its puppy higher than the others.
    (`j1-ph-light-02-look.png`)
+   **After:** each puppy sits at the top of its button, so all puppies in a row line up whatever their labels wrap to.
 10. **Content to check with the reviewers, not changed here:** lesson 1 "Is now the right time?" is listed under the
     "Play and training" skill on the Learn tab; the rescue Road's first stop "Is a rescue dog right for you" has no
     question mark; the simulation's room buttons are lower case ("kitchen", "living room") where the first-run room
     says "Garden door". (`j1b-ph-light-09-learn.png`, `rescue-road-cols.png`, `j7-ph-02.png`)
 11. **"No time limit" and "No limit" still wrap** at 390 px in four-way speed and session choices; a shorter label
     ("Untimed") would keep the row even. (`fix-montage.png`)
+    **After:** "Untimed" (German "Ohne Uhr", Welsh "Heb gloc") in the speed and session rows; each label stays on one line and the four buttons share one row at 390 px (German speed buttons a little smaller).
 
 Nothing here changes scores, game rules, prices or lesson facts.

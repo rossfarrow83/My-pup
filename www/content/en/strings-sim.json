@@ -331,7 +331,7 @@
   "sim.ui.new_session": "Another session",
   "sim.ui.night_asleep": "Asleep. The night goes quickly while all is quiet.",
   "sim.ui.night_waking": "Your puppy has woken in the night.",
-  "sim.ui.no_limit": "No limit",
+  "sim.ui.no_limit": "Untimed",
   "sim.ui.noise": "Sound: {what}",
   "sim.ui.noise.doorbell": "the doorbell",
   "sim.ui.noise.fireworks": "fireworks",

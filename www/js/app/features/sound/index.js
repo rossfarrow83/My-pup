@@ -231,7 +231,7 @@ export function sndSettingsHtml(where) {
   const vib = VIBRATE.map((v) => `<button class="btn opt ${p.vibrate === v ? "sel" : ""}" data-snd-set="vibrate:${v}" aria-pressed="${p.vibrate === v}">${t("sound.set.vibrate." + v)}</button>`).join("");
   return `<div class="snd-set" id="snd-set-${w}">
     <div class="row"><div class="grow"><${H}>${t("me.sound_and_vibration")}</${H}><p class="small">${catMode ? t("sound.set.intro_kitten") : t("sound.set.intro")}</p></div><button class="btn ghost" data-act="sound" aria-pressed="${S.sound}">${S.sound ? t("me.on") : t("me.off")}</button></div>
-    <fieldset class="snd-vols"><legend>${t("sound.set.volumes")}</legend>${CHANNELS.map(vol).join("")}<p class="small">${t("sound.set.night_note")}</p></fieldset>
+    ${S.sound ? `<fieldset class="snd-vols"><legend>${t("sound.set.volumes")}</legend>${CHANNELS.map(vol).join("")}<p class="small">${t("sound.set.night_note")}</p></fieldset>` : `<p class="small snd-vols-off">${t("sound.set.volumes_off")}</p>` /* volumes only while sound is on (docs/ux-ideas.md idea 2) */}
     <div class="stack">${tog("fewer")}${tog("captions")}</div>
     <${H} id="snd-vib-${w}">${t("sound.set.vibration")}</${H}><div class="seg" role="group" aria-labelledby="snd-vib-${w}">${vib}</div>
     <p class="small">${canVibrate() ? t("sound.set.vibrate_note") : t("sound.set.vibrate_none")}</p></div>`;

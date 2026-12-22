@@ -71,11 +71,14 @@ export function homeDogCls() { const w = pupWeeks(); return w < 11 ? "wag zoomie
 export function homePose() { const w = pupWeeks(); return w < 11 ? "bow" : w < 14 ? "stand" : "sit"; }
 /* The label for tapping the puppy at home: its name, then what a tap does. */
 export function homeTapLabel(name) { return TRICKS.some(trickOn) ? t("puppy.room.tap_to_show_a_trick", { v1: name }) : t("puppy.room.tap_to_say_hello", { v1: name }); }
+/* Which skill level unlocks each trick is on the Skill board (skills.js), not here: a new owner has not met skills or
+   medals yet (docs/ux-ideas.md idea 4). While a trick is locked, a link to it. */
+export const lockedTricksLink = (any) => (any ? `<button class="btn ghost" data-go="me" data-me="skills" id="tricks-how">${t("puppy.room.what_unlocks_tricks")}</button>` : "");
 export function homeRoomBelow() {
   const on = TRICKS.filter(trickOn);
-  return `<p class="small" id="trick-status" role="status" aria-live="polite">${on.length ? t("puppy.room.tap_to_see_a_trick", { v1: esc(Pname()) }) : t("puppy.room.tricks_unlock_as_your_skills")}</p>
+  return `<p class="small" id="trick-status" role="status" aria-live="polite">${on.length ? t("puppy.room.tap_to_see_a_trick", { v1: esc(Pname()) }) : t("puppy.room.tricks_unlock_as_you_learn")}</p>
     <div class="tricks" role="group" aria-label="${t("puppy.room.tricks")}">${TRICKS.map((tk) => trickOn(tk) ? `<button class="btn ghost" data-trick="${tk.id}">${esc(tk.t)}</button>` : `<button class="btn ghost" disabled aria-label="${t("puppy.room.locked_until", { t: esc(tk.t), v1: esc(trickNeed(tk)) })}">${ICON_LOCK}${esc(tk.t)}</button>`).join("")}</div>
-    <p class="small">${TRICKS.filter((tk) => !trickOn(tk)).map((tk) => esc(tk.t) + ": " + esc(trickNeed(tk))).join(" · ")}</p>`;
+    ${lockedTricksLink(on.length < TRICKS.length)}`;
 }
 
 /* ---------- Puppy tab: the home room and games around the trial ---------- */
