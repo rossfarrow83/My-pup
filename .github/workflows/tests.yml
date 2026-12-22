@@ -99,6 +99,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/structure.js
       - name: CI tools (which jobs a change runs, the split by measured time, ci-balance's workflow reader, the one retry on infrastructure errors only; docs/ci.md)
         run: node --test tests/ci-paths.test.mjs tests/ci-tools.test.mjs
+      - name: Rebrand tool (npm run rebrand on a throwaway copy with a made-up name; every user-facing place changes, storage keys and caches do not, dry run, main refused, second run changes nothing, structure suite on the renamed copy)
+        run: node --test tests/rebrand.test.mjs
 
   app:
     name: App, pages and accounts (part 1 of 6)
@@ -173,8 +175,6 @@ jobs:
         run: bash scripts/ci-test.sh tests/engage.js
       - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
         run: bash scripts/ci-test.sh tests/de.js
-      - name: Rebrand tool (npm run rebrand on a throwaway copy with a made-up name; every user-facing place changes, storage keys and caches do not, dry run, main refused, second run changes nothing, structure suite on the renamed copy)
-        run: node --test tests/rebrand.test.mjs
 
   app2:
     name: App, pages and accounts (part 2 of 6)
