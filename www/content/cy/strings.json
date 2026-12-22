@@ -863,6 +863,7 @@
   "trial.events.in_the_crate_overnight": "yn y crât dros nos",
   "trial.live-view.sleep_up_at_to_play": "Cwsg: wedi codi am {night} i chwarae, felly disgwyliwch fwy o ddeffro.",
   "trial.live-view.sleep_up_at_for_the": "Cwsg: wedi codi am {night} ar gyfer y daith yn y nos.",
+  "trial.live-view.sleep_unbroken_but_cried": "Cwsg: heb dorri, ond roedd y ci bach yn crio a ddaeth neb.",
   "trial.live-view.missed": "Wedi’u methu: {v1}.",
   "trial.live-view.of_on_time": "{v1}: {v2} o {v3} ar amser",
   "trial.live-view.of_moments_on_time": "{met} o {total} adeg gofal ar amser.",

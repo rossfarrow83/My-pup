@@ -775,6 +775,7 @@
   "trial.events.in_the_crate_overnight": "nachts in der Box",
   "trial.live-view.sleep_up_at_to_play": "Schlaf: um {night} zum Spielen aufgestanden, also ist mit mehr Aufwachen zu rechnen.",
   "trial.live-view.sleep_up_at_for_the": "Schlaf: um {night} für die Pipi-Runde in der Nacht aufgestanden.",
+  "trial.live-view.sleep_unbroken_but_cried": "Schlaf: ohne Unterbrechung, aber der Welpe hat geweint und niemand kam.",
   "trial.live-view.missed": "Verpasst: {v1}.",
   "trial.live-view.of_on_time": "{v1}: {v2} von {v3} pünktlich",
   "trial.live-view.of_moments_on_time": "{met} von {total} Momenten pünktlich.",

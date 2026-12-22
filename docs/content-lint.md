@@ -42,6 +42,7 @@ keys used in code (`tests/structure.js`).
 | Banned phrase | Wording that contradicted the agreed version of a claim, in any English text (content, emails, the simulations, and the site's pages `www/*.html` and `www/guides/`): "never punished" (the trials let you tell the puppy off; say "the puppy is never hurt, and telling it off never helps"), a wag that "means" a happy or friendly dog (unless the sentence calls it a myth), and "you don't need a (dog) licence" unless the same text names Northern Ireland. Goes to the vet and behaviourist, or the lawyer for the licence. `docs/content-consistency.md` |
 | Label case | A room or place label shown on its own (`sim.ui.room.*`, `sim.ui.obj.*`, the first run's garden door, bed and bowl) that does not start with a capital, or in English is in Title Case ("Living Room"); a room name in `sim/rooms.json` or `kitsim/rooms.json`, which is used inside sentences, that starts with a capital (not checked in German). Every language |
 | Question mark | A Road stop, Road item or lesson title in English that starts like a question ("Is ...", "Can ...", "What is ...") without a "?", and a translation of a title that ends in "?" without one |
+| Hard-coded English | Text a person sees or hears written into the app's code (`www/js/app`) in English instead of a wording key: a status word, a button label, an `aria-label`, a toast, an error message. German and Welsh would show it in English. Read by `scripts/js-english.mjs` (see "Hard-coded English in the code" below); what is not shown on purpose is in its allowlist, each with a reason, and an allowlist entry that matches nothing any more is an error too. |
 
 ## Warnings (report only, never a failure)
 
@@ -127,3 +128,36 @@ each stands for a problem that shipped once and was fixed then. Their fixture is
 `tests/fixtures/content-lint/consistency/`, a small copy of the content with each old problem next to the agreed
 wording. To change an agreed wording, follow `docs/content-consistency.md` (the reviewer first, then every place,
 then the rule's message in `BANNED`).
+
+## Hard-coded English in the code (December 2026)
+
+`scripts/js-english.mjs` reads every `.js` file in `www/js/app` (the features, core and `main.js`) and finds text a
+person would see that is written in English in the code rather than in `content/<locale>/strings*.json`. The content
+lint runs it, so it fails the checks job in CI like the other errors; on its own:
+
+```
+node scripts/js-english.mjs              what it finds (exit 1 if anything is not allowed)
+node scripts/js-english.mjs --all        also what the allowlist lets through, with each reason
+```
+
+It keeps the text between tags and the shown attributes (`aria-label`, `title`, `placeholder`, `alt` and the like) of
+HTML in a string or template; a string that a `${...}` of HTML gives as its value (`${on ? "On" : "Off"}`); a string
+handed to something that shows or reads it out (`say`, `toast`, `confirm`, `.textContent =`, `setAttribute("aria-label",
+...)`, a `msg` or `label` field), also as a branch of `?:` or the fallback of `||`; and anything else that reads as an
+English sentence. It leaves out console messages, thrown errors, analytics events, comparisons, CSS, selectors, class
+lists, keys and comments, and the generated copies of the English content (`*.generated.js`, shown through the
+translated content files).
+
+To fix a finding, add a key to the feature's wording file in English, German and Welsh (`addStrings("<name>")` loads
+`strings-<name>.json`; the main file is `strings.json`), call `t("<key>")`, and list the German and Welsh drafts in
+`docs/i18n/translation-gaps.md` for the native reviewers. Use `{ one, other }` with `vars.count` for anything counted
+(Welsh needs all six forms, `zero`, `one`, `two`, `few`, `many` and `other`; key parity checks that). If the text is
+really not for the people using the app (the admin console's builder, a file comment, a brand name), add it to
+`ALLOW` in the script with the reason. `tests/content-lint.test.mjs` checks the reader on
+`tests/fixtures/content-lint/js/app/features/sample.js` and that the app itself has nothing outside the allowlist.
+
+What is allowed today: the screen shown when the content files cannot load (`main.js` `loadFailed`: the wording file
+may be what failed, so it stays English; see `docs/i18n/translation-gaps.md`), the backer code's format placeholder,
+the admin console's experiment builder (`experiments/model.js`), the brand name as a fallback (meet-ups), a browser's
+name in pilot feedback details, the comments in the app-links file (`polish/linkmap.js`) and the content review plan's
+role and area names (`review-plan.js`, shown only in review mode, the team's tool).

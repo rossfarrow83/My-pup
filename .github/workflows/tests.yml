@@ -94,9 +94,9 @@ jobs:
           node scripts/content-review.mjs check --locale de
           node scripts/content-sources.mjs --summary
           node scripts/tm.mjs check   # translation memory: fails only on structural problems, never on drafts (docs/langs.md)
-      - name: Content lint (key parity, placeholders, numbers, empty text, broken references, duplicate ids, markup, and the consistency rules of docs/content-consistency.md; warnings for the reviewers are counted, never failures)
+      - name: Content lint (key parity, placeholders, numbers, empty text, broken references, duplicate ids, markup, the consistency rules of docs/content-consistency.md, and hard-coded English in www/js/app; warnings for the reviewers are counted, never failures)
         run: |
-          npm run -s content:lint   # docs/content-lint.md; the full list: npm run content:lint -- --report
+          npm run -s content:lint   # docs/content-lint.md; the full list: npm run content:lint -- --report; hard-coded English: node scripts/js-english.mjs --all
           node --test tests/content-lint.test.mjs
       - name: Build the single-file version (dist/single/index.html)
         run: npm run build:single

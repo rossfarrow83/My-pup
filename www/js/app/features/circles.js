@@ -128,7 +128,7 @@ export async function commDo(kind, id, att) {
         if (!adult) { say(t("circles.puppy_prep_circles_are_for")); return; }
         if (!/^[\p{L}'-]{1,30}$/u.test(first)) { say(t("circles.add_your_first_name_using")); return; }
         const P = comm.profile || {};
-        say("Saving...");
+        say(t("circles.saving"));
         r = await TRCloud.saveProfile({ first_name: first, nation: P.nation || S.nation, plans_when: P.plans_when || null, adult_confirmed: true });
         if (r.ok) { comm.profile = Object.assign({}, P, { first_name: first, adult_confirmed: true }); comm.msg = ""; comm.listArea = ""; }
         break;
@@ -141,21 +141,21 @@ export async function commDo(kind, id, att) {
         if (hasContact(m.title) || hasContact(m.venue) || hasContact(m.area)) { say(CONTACT_MSG); return; }
         if (isNaN(m.starts_at) || m.starts_at < Date.now() + 3600e3) { say(t("circles.pick_a_time_at_least")); return; }
         const no = ext("createCheck", m); if (no) { say(no); return; }
-        say("Creating...");
+        say(t("circles.creating"));
         r = await TRCloud.createMeetup(Object.assign(m, { conduct_version: CONDUCT_VERSION }));
         if (r.ok) { comm.create = false; comm.msg = ext("created", r) || t("circles.your_meet_up_is_listed"); S.local.conduct = CONDUCT_VERSION; reload = true; track("meetup_created", { format: m.format }); }
         break;
       }
-      case "join": say("Joining..."); r = await TRCloud.joinMeetup(id); if (r.ok) { comm.msg = t("circles.youve_joined_you_can_now"); S.local.circle = true; reload = true; track("meetup_joined"); } break;
-      case "leave": say("Leaving..."); r = await TRCloud.leaveMeetup(id); if (r.ok) { comm.msg = t("circles.youve_left_the_meet_up"); reload = true; } break;
+      case "join": say(t("circles.joining")); r = await TRCloud.joinMeetup(id); if (r.ok) { comm.msg = t("circles.youve_joined_you_can_now"); S.local.circle = true; reload = true; track("meetup_joined"); } break;
+      case "leave": say(t("circles.leaving")); r = await TRCloud.leaveMeetup(id); if (r.ok) { comm.msg = t("circles.youve_left_the_meet_up"); reload = true; } break;
       case "cancel": if (!window.confirm(t("circles.cancel_this_meet_up_people"))) return;
-        say("Cancelling..."); r = await TRCloud.cancelMeetup(id); if (r.ok) { comm.msg = t("circles.meet_up_cancelled"); reload = true; } break;
+        say(t("circles.cancelling")); r = await TRCloud.cancelMeetup(id); if (r.ok) { comm.msg = t("circles.meet_up_cancelled"); reload = true; } break;
       case "block": if (!window.confirm(t("circles.block_this_person_you_will"))) return;
-        say("Blocking..."); r = await TRCloud.blockUser(id, att || null); if (r.ok) { comm.msg = t("circles.blocked_you_wont_see_each"); reload = true; } break;
+        say(t("circles.blocking")); r = await TRCloud.blockUser(id, att || null); if (r.ok) { comm.msg = t("circles.blocked_you_wont_see_each"); reload = true; } break;
       case "sendreport": {
         const R = comm.report; if (!R) return;
         const reason = val("rp-reason"), note = val("rp-note");
-        say("Sending...");
+        say(t("circles.sending"));
         r = R.att ? await TRCloud.reportUser(R.id, R.att, reason, note) : await TRCloud.reportMeetup(R.id, reason, note);
         if (r.ok) { comm.report = null; comm.msg = t("circles.thank_you_a_moderator_will"); track("report_sent", { kind: R.att ? "person" : "meetup" }); }
         break;

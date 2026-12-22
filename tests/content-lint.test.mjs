@@ -9,6 +9,7 @@ import path from "path";
 import { spawnSync } from "child_process";
 import { fileURLToPath } from "url";
 import * as CL from "../scripts/content-lint.mjs";
+import * as JS from "../scripts/js-english.mjs";
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIX = path.join(REPO, "tests/fixtures/content-lint");
@@ -156,6 +157,40 @@ test("command line: exit 1 on errors, 0 without, --report writes the file", () =
   const ok = spawnSync(process.execPath, [SCRIPT, "--content", clean, "--glossary", path.join(FIX, "glossary.md")], { encoding: "utf8" });
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   assert.match(ok.stdout, /0 errors/);
+});
+
+/* Hard-coded English in the app's code (scripts/js-english.mjs): tests/fixtures/content-lint/js/app/features/sample.js
+   has English a person would see (marked FOUND) next to strings that are not shown. */
+test("hard-coded English: shown text in the code is an error; logs, errors, keys, classes and comments are not", () => {
+  const got = find("hardcoded").filter((f) => f.file === "js/app/features/sample.js");
+  for (const f of got) { assert.equal(f.level, "error"); assert.equal(f.reviewer, "editor"); assert.match(f.key, /^line \d+$/); }
+  const texts = got.map((f) => f.text).sort();
+  assert.deepEqual(texts, ["Close", "Delete this meet-up?", "Done", "Left the meet-up", "Nothing here yet.", "Off", "On", "Open menu",
+    "Saved", "Saving...", "Something went wrong, try again.", "Trial Run", "Your name"].sort(), texts.join(" | "));
+});
+
+test("hard-coded English: the allowlist lets an entry through, and an entry that matches nothing is an error", async () => {
+  const allow = { "features/sample.js": { "Trial Run": "the brand name", "Not in the file": "stale" } };
+  const r = await CL.lint({ content: path.join(FIX, "content"), glossary: path.join(FIX, "glossary.md"), www: FIX, views: new Set(["road", "learn", "stop"]), jsAllow: allow });
+  const hc = r.findings.filter((f) => f.check === "hardcoded");
+  assert.ok(!hc.some((f) => f.text === "Trial Run"), "allowed");
+  assert.ok(hc.some((f) => f.text === "Not in the file" && /matches nothing/.test(f.message)), "a stale entry");
+  assert.equal(hc.filter((f) => /move it to a wording key/.test(f.message)).length, 12);
+});
+
+test("hard-coded English: the reader of the code (strings, templates, regular expressions, comments)", () => {
+  const src = 'const re = /it\'s "x"/g, half = w / 2; say(t("k"));\n// toast("No")\nconst a = `<p>${ok ? `<b>${n}</b>` : "None yet"}</p>`;\nel.title = flag ? "Pinned" : "";';
+  assert.deepEqual(JS.scanSource(src).map((f) => [f.line, f.text]), [[3, "None yet"], [4, "Pinned"]]);
+  assert.deepEqual(JS.htmlTexts('<label for="a">Name</label><input placeholder="Type here" class="x">'), ["Name", "Type here"]);
+  assert.ok(JS.scanSource('const x = "unclosed;\nconst y = 1;').some((f) => f.why === "unreadable"), "a quote that runs past its line is reported");
+  assert.deepEqual(JS.scanSource('const k = "circles.saving", c = "btn ghost", s = ".a{color:red}"; console.log("Loaded the list ok.");'), []);
+});
+
+test("hard-coded English: none in the app (www/js/app) outside the allowlist, and every allowlist entry is used", () => {
+  const found = JS.scan();
+  assert.deepEqual(found.filter((f) => !f.allowed).map((f) => `${f.file}:${f.line} ${f.text}`), []);
+  assert.deepEqual(JS.unusedAllows(found), []);
+  for (const [file, texts] of Object.entries(JS.ALLOW)) for (const [text, why] of Object.entries(texts)) assert.ok(why && why.length > 10, `${file} «${text}» needs a reason`);
 });
 
 test("the repository's own content has no errors", async () => {

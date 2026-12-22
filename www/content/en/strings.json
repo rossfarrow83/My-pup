@@ -775,6 +775,7 @@
   "trial.events.in_the_crate_overnight": "in the crate overnight",
   "trial.live-view.sleep_up_at_to_play": "Sleep: up at {night} to play, so expect more wakings.",
   "trial.live-view.sleep_up_at_for_the": "Sleep: up at {night} for the night trip.",
+  "trial.live-view.sleep_unbroken_but_cried": "Sleep: unbroken, but the puppy cried and nobody came.",
   "trial.live-view.missed": "Missed: {v1}.",
   "trial.live-view.of_on_time": "{v1}: {v2} of {v3} on time",
   "trial.live-view.of_moments_on_time": "{met} of {total} moments on time.",

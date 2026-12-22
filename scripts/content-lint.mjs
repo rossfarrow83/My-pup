@@ -10,7 +10,7 @@
    Errors (fail): key parity between en, de and cy; placeholders, markup and numbers that differ from English; empty
    text; card, lesson, screen and page references that point nowhere; duplicate ids in a list; markup the app would not
    show as written; the consistency rules (docs/content-consistency.md): banned phrases, the case of room and place
-   labels, and question marks on titles that ask. Warnings (report only): long English sentences, a reading level harder than about age 12, US
+   labels, and question marks on titles that ask; hard-coded English in the app's code (scripts/js-english.mjs). Warnings (report only): long English sentences, a reading level harder than about age 12, US
    spellings, terms that differ from docs/content-glossary.md, health and legal claim words, and external links by
    domain.
 
@@ -24,6 +24,7 @@ import fs from "fs";
 import path from "path";
 import * as L from "./review/lib.mjs";
 import * as TM from "./tm.mjs";
+import * as JS from "./js-english.mjs";
 
 export const REPO = L.REPO;
 const WWW = path.join(REPO, "www");
@@ -50,6 +51,7 @@ export const CHECKS = {
   "banned-phrase": "Banned phrase",
   "label-case": "Label case",
   "question-mark": "Question mark",
+  hardcoded: "Hard-coded English",
   "long-sentence": "Long sentence",
   "reading-level": "Reading level",
   "us-spelling": "US spelling",
@@ -592,6 +594,13 @@ export async function lint(opts = {}) {
       add({ check: "external-link", reviewer: "editor", locale: loc, file: f, key: p, message: host, text: m[0].replace(/[.,;:]+$/, "") });
     }
   }
+
+  /* 9. Hard-coded English in the app's code (www/js/app): text a person sees written into a .js file instead of a
+     wording key, so German and Welsh show it in English (scripts/js-english.mjs, with its allowlist). */
+  const appDir = path.join(www, "js/app"), allow = opts.jsAllow || (path.resolve(www) === path.resolve(WWW) ? JS.ALLOW : {});
+  const js = JS.scan(appDir, allow);
+  for (const f of js) if (!f.allowed) add({ level: "error", check: "hardcoded", reviewer: "editor", file: "js/app/" + f.file, key: "line " + f.line, message: f.why === "unreadable" ? "this file could not be read (scripts/js-english.mjs)" : "English written into the code: move it to a wording key (t(...)) in content/{en,de,cy}/strings*.json, or add it to the allowlist in scripts/js-english.mjs with the reason it is not shown", text: f.text });
+  for (const u of JS.unusedAllows(js, allow)) add({ level: "error", check: "hardcoded", reviewer: "editor", file: "js/app/" + u.file, message: "an allowlist entry in scripts/js-english.mjs that matches nothing any more: remove it", text: u.text });
 
   return { findings, counts: countsOf(findings), meta: { minEase, longSentence, minWords, glossary: glossary.length, usSpellings: spell.map.size } };
 }

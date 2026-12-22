@@ -255,6 +255,49 @@ native reviewers like the rest:
 | `pilot.joined_start_course` | You are in the pilot group {name}. Now start the course. | Du bist in der Pilotgruppe {name}. Jetzt geht es mit dem Kurs los. | Rydych chi yn y grŵp peilot {name}. Nawr dechreuwch y cwrs. |
 
 The first three were shown in English to everyone while signing in, checking the emailed code and deleting an
-account (`features/account.js`). Other status words still in English in the app's code: the meet-up card's
-"Saving...", "Creating...", "Joining...", "Leaving...", "Cancelling...", "Blocking..." and "Sending..."
-(`features/circles.js`, meet-ups; not part of the pilot).
+account (`features/account.js`). The meet-up card's status words, which were still in English then, are wording keys
+now (next section).
+
+## Hard-coded English moved into the wording (branch `feat/i18n-meetups`, December 2026)
+
+The last English written into the app's code that people see, found by a search of `www/js/app` and now by the
+content lint's new check (`scripts/js-english.mjs`, `docs/content-lint.md` "Hard-coded English in the code"), which
+fails CI if new English is written into the code. The English is unchanged; German and Welsh are **drafts that need
+native review**, like the rest (German in "du", Welsh in "chi", as the glossaries). None has a number in it, so none
+needs plural forms.
+
+The meet-up card's status line, shown (and read out, `role="status"`) while a meet-up action waits for the server
+(`features/circles.js`, `meetups` flag), in `strings-circles.json`:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `circles.saving` | Saving... | Wird gespeichert … | Wrthi’n cadw... |
+| `circles.creating` | Creating... | Wird angelegt … | Wrthi’n creu... |
+| `circles.joining` | Joining... | Anmeldung läuft … | Wrthi’n ymuno... |
+| `circles.leaving` | Leaving... | Abmeldung läuft … | Wrthi’n gadael... |
+| `circles.cancelling` | Cancelling... | Wird abgesagt … | Wrthi’n canslo... |
+| `circles.blocking` | Blocking... | Wird blockiert … | Wrthi’n rhwystro... |
+| `circles.sending` | Sending... | Wird gesendet … | Wrthi’n anfon... |
+
+The terms follow the card's buttons („Treffen anlegen“ / "Creu cyfarfod", „Mitmachen“ and „Austreten“ / "Ymuno" and
+"Gadael", „Treffen absagen“ / "Canslo’r cyfarfod", „Blockieren“ / "Rhwystro") and the account's „Wird gesendet …“ /
+"Wrthi’n anfon...". **Confirm** „Anmeldung läuft …“ and „Abmeldung läuft …“ for joining and leaving a meet-up („Wird
+beigetreten …“ is not idiomatic).
+
+The live trial's day summary when the puppy cried in the night and nobody got up (`features/trial/live-view.js`), in
+`strings.json`. The kitten course turns "puppy" into "kitten" in wording itself (`cats/species.js`), which it could not
+do while the English was in the code:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `trial.live-view.sleep_unbroken_but_cried` | Sleep: unbroken, but the puppy cried and nobody came. | Schlaf: ohne Unterbrechung, aber der Welpe hat geweint und niemand kam. | Cwsg: heb dorri, ond roedd y ci bach yn crio a ddaeth neb. |
+
+Worded like the summary's other sleep lines („Schlaf: …“, "Cwsg: …") and the night's log („Aufgewacht und geweint.
+Niemand kam.“, "Deffrodd a chrio. Ddaeth neb.").
+
+Still English on purpose, each with its reason in the check's allowlist: the screen shown when the content files
+cannot load at all (`main.js`: "Could not load the course", "Check your connection and try again.", "Try again"; the
+wording file may be what failed to load, so there is nothing to take a translation from), the admin console's
+experiment builder, the content review plan's role and area names (review mode, the team's tool), the brand name as a
+fallback, and text that is never shown (file comments, a browser's name in pilot feedback details, a code format
+placeholder). The admin console (`www/js/admin`) and the partner portal stay English only, as before.
