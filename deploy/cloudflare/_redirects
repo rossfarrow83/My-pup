@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (docs/hosting-cloudflare.md). On GitHub Pages the site lived under /My-pup/; on its own
+# domain it is at the root. A link that kept the old folder (typed or forwarded by deploy/cloudflare/github-forward.html)
+# lands on the same page. :splat keeps the rest of the path; the query string is kept by Cloudflare.
+/My-pup/* /:splat 301
+/My-pup /  301

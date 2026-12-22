@@ -1,0 +1,14 @@
+{
+  "status.banner.title": "Service notice",
+  "status.banner.more": "More on the status page",
+  "status.banner.dismiss": "Dismiss",
+  "status.page.title": "Service status",
+  "status.page.lede": "Whether Trial Run is working normally, and any notice from the team.",
+  "status.page.ok_title": "Everything is running normally",
+  "status.page.ok_text": "There is no notice at the moment. If something is not working for you, try reloading the page, or tell us through the support page.",
+  "status.page.notice_title": "Notice from the team",
+  "status.page.offline": "Most of Trial Run works without a connection: the course, the puppy game and your progress are kept on this device.",
+  "status.page.support": "Support and reporting",
+  "status.page.back": "Back to Trial Run",
+  "status.page.lang": "Language"
+}

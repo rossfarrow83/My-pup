@@ -1090,6 +1090,7 @@
   "ask.your_question": "Your question",
   "ask.for_example_how_do_i": "For example: how do I get my puppy used to a crate?",
   "ask.youve_asked_a_lot_of": "You've asked a lot of questions this hour. Please try again later.",
+  "ask.helper_resting": "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet.",
   "ask.sorry_something_went_wrong_please": "Sorry, something went wrong. Please try again in a minute.",
   "ask.sorry_that_didnt_work_please": "Sorry, that didn't work. Please try again.",
   "ask.youre_offline_connect_to_the": "You're offline. Connect to the internet to ask a question.",

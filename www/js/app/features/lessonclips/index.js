@@ -17,7 +17,8 @@
      draft is then not drawn at all (features/learn/cards.js deck(): the draft is only offered for an empty first card).
 
    The player: never plays by itself. "Watch" puts a native player in place of the poster button and starts it, as the
-   person asked; with reduced motion it loads the clip and waits for them to press play. Captions are on unless the
+   person asked; with reduced motion it shows the player and waits for them to press play. The player has preload="none",
+   so no byte of the clip is fetched before a play (bandwidth: docs/launch-capacity.md). Captions are on unless the
    person switched that off for lesson videos (the micro-video hub's Me setting, trialrun.video.v1 on this device).
    The speed is the one chosen for Listen (S.media.rate). A transcript button shows the caption text. Arrow keys on the
    player stay with the player (they do not move to the next card).
@@ -99,7 +100,7 @@ const titleOf = (c) => MODULES[c.n - 1] || "";
 const PLAY_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M9.5 7.5 L17 12 L9.5 16.5 Z" fill="currentColor"/></svg>`;
 function playerHtml(c, id) {
   const on = captionsWanted();
-  return `<video class="lclip-video" controls playsinline preload="metadata" poster="${esc(c.poster)}" aria-label="${esc(t("lessonclips.video_label", { title: titleOf(c) }))}" aria-describedby="lc-badge-${id}">
+  return `<video class="lclip-video" controls playsinline preload="none" poster="${esc(c.poster)}" aria-label="${esc(t("lessonclips.video_label", { title: titleOf(c) }))}" aria-describedby="lc-badge-${id}">
       <source src="${esc(c.src)}" type="video/mp4">
       <track kind="captions" srclang="${esc(c.lang)}" label="${esc(LANG_NAMES[c.lang])}" src="${esc(c.captions)}" ${on ? "default" : ""}></video>
     <p class="small lclip-note" id="lc-note-${id}">${RM() ? esc(t("lessonclips.press_play")) + " " : ""}${on ? esc(t("lessonclips.captions_on")) : ""}</p>`;

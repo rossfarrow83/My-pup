@@ -307,6 +307,10 @@ later(() => flags.flag("art2") === true && catsSpecies.catMode, "art2Kitten", ()
    files in www/video/lessons/ (lessonClips flag; docs/lesson-clips.md). After the Road; nothing fetched until a lesson opens. */
 later(on("lessonClips"), "lessonClips", () => import("./features/lessonclips/index.js"), { after: true });
 
+/* service status: a dismissible notice at the top of the app, the same message as status.html (statusBanner flag, and only
+   when config.js statusText holds a message; docs/status.md). After the Road; nothing fetched otherwise. */
+later(() => flags.flag("statusBanner") === true && !!window.TR_CONFIG && !!window.TR_CONFIG.statusText, "statusBanner", () => import("./features/status/index.js"), { after: true });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

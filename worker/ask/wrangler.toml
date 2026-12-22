@@ -19,6 +19,13 @@ ALLOWED_ORIGINS = "https://rossfarrow83.github.io,http://localhost:5173"
 RATE_LIMIT_PER_HOUR = "20"
 # Claude effort: "medium" (default) or "low". See README.
 EFFORT = "medium"
+# Overall spend cap (src/budget.ts, docs/launch-capacity.md). ASSUMPTIONS to check, not measured prices:
+# COST_PER_ANSWER_USD is an estimate of one answer's cost; replace it with the Anthropic Console's figure after a week.
+# Past a cap the helper "rests" (503, resting: true) until the next UTC day or month. "off" removes a cap; "0" rests now.
+# Optional DAILY_ANSWER_CAP / MONTHLY_ANSWER_CAP cap answers directly (the smaller limit applies).
+COST_PER_ANSWER_USD = "0.06"
+DAILY_SPEND_CAP_USD = "30"
+MONTHLY_SPEND_CAP_USD = "300"
 
 # Per-visitor hourly counter. Create it with:
 #   npx wrangler kv namespace create RATE_LIMIT

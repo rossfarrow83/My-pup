@@ -53,7 +53,9 @@ to the clipboard. Nothing is ever sent from the console: paste the text into an 
 **Service health needs every Worker's address.** The console reads `askUrl`, `paymentsUrl`, `emailUrl`, `insurerUrl`
 and `pushUrl` from `config.js`. `pushUrl` is only used by this tab; fill it in with the push Worker's address when
 live households are on. The Workers answer `/health` to any site (it holds no data: `ok`, the version, and whether
-its keys are set), so no `ALLOWED_ORIGINS` change is needed.
+its keys are set), so no `ALLOWED_ORIGINS` change is needed. The AI helper's line also shows `helper: answering` or
+`resting` and `today_pct` / `month_pct`, the share of its daily and monthly spend caps used; past a cap the helper
+rests until the next day or month (`docs/launch-capacity.md`). To tell people, post a notice (`docs/status.md`).
 
 ## 3. Every day (10 minutes)
 
@@ -288,7 +290,7 @@ access leaves; otherwise [how often: for example once a year]. Never paste a sec
 | Secret | Where it lives | Notes |
 |---|---|---|
 | Supabase service role key | Every Worker that writes to the database (`SUPABASE_SERVICE_ROLE_KEY`) | Bypasses every rule: the most important one. Rotating the project's JWT secret also changes the public (anon) key and signs everyone out; the app needs a release with the new public key. |
-| `ANTHROPIC_API_KEY`, `RATE_LIMIT_SECRET` | worker/ask | |
+| `ANTHROPIC_API_KEY`, `RATE_LIMIT_SECRET`, `USAGE_TOKEN` | worker/ask | `USAGE_TOKEN` is optional: it unlocks `GET /usage` (the spend counters). |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `REVENUECAT_WEBHOOK_AUTH` | worker/payments | Roll the Stripe key in the Stripe dashboard; make a new webhook signing secret and update the Worker before deleting the old endpoint secret. |
 | `RESEND_API_KEY` or `POSTMARK_SERVER_TOKEN`, their webhook secrets, `UNSUBSCRIBE_SECRET`, `TURNSTILE_SECRET` | worker/email | A new `UNSUBSCRIBE_SECRET` breaks unsubscribe links in emails already sent: keep the old one until those expire, if the Worker supports two. |
 | `INSURER_KEYS`, `ADMIN_TOKEN` | worker/insurer | Tell the insurer partner their new key through [secure channel]. |

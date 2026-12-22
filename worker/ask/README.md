@@ -128,6 +128,28 @@ You need Node.js 22 or later. All commands run in this folder (`worker/ask`).
 
 The visitor is identified by a keyed hash (HMAC) of their IP address and the current hour. The IP address itself is never stored or logged, and the hash changes every hour. Counters expire on their own.
 
+### Spend cap (the helper "rests")
+
+Besides the per-visitor limit, there is an overall cap on answers per UTC day and per UTC month (`src/budget.ts`), so a launch spike cannot run up an open-ended bill. The settings are in `wrangler.toml` `[vars]`; the defaults are **assumptions** to change:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `COST_PER_ANSWER_USD` | `0.06` | Estimated cost of one answer (an estimate, not a price list; replace it with what the Anthropic Console shows after a real week) |
+| `DAILY_SPEND_CAP_USD` | `30` | About 500 answers a day at $0.06 |
+| `MONTHLY_SPEND_CAP_USD` | `300` | About 5,000 answers a month at $0.06 |
+| `DAILY_ANSWER_CAP`, `MONTHLY_ANSWER_CAP` | not set | Optional caps in answers; the smaller limit applies |
+
+`"off"` removes a cap; `"0"` makes the helper rest at once (a kill switch: change it in the Cloudflare dashboard under Workers, trial-run-ask, Settings, Variables, or in `wrangler.toml` and `npm run deploy`). When a cap is reached the Worker answers `503` with `{"error": "...", "resting": true}` and a `Retry-After` until the next day or month, without calling Claude; the app shows "The helper is resting right now..." in the person's language. The counters live in the same KV namespace as the rate limit, split over 8 keys because KV takes about one write a second per key; they are approximate (a burst can go a little past the cap). Keep the Anthropic Console workspace spend limit set as the hard stop.
+
+**Seeing the usage.** `GET /health` (the admin console's Service health screen) shows `helper: "answering"` or `"resting"` and `today_pct` / `month_pct`, the share of each cap used. For the full counters, set a token once and ask with it:
+
+```
+npx wrangler secret put USAGE_TOKEN        # paste a long random string, e.g. from: openssl rand -hex 32
+curl -s https://trial-run-ask.<your-subdomain>.workers.dev/usage -H "Authorization: Bearer <that string>"
+```
+
+It answers the answers counted today and this month, the caps, and estimated dollars. Without `USAGE_TOKEN`, `/usage` is a 404.
+
 ### Logs
 
 One JSON line per question goes to the Worker's console: the question text, place, safety flag, model that answered (shows if a fallback was used), stop reason, refusal category, search errors, token usage (input, output, cache read, cache write, web searches) and latency. **No IP address, no origin, no user agent, no names.** Errors log only what kind of failure it was, not the question.

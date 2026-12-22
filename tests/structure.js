@@ -142,7 +142,7 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     for (const course of ['dog', 'cat', 'rescue']) {
       const species = course === 'cat' ? 'cat' : 'dog';
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});` }));
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});\nwindow.TR_CONFIG.statusText = "A test notice.";` }));   /* the status banner loads only with a notice */
       if (species === 'cat') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, species: 'cat', speciesSet: true })); });
       if (course === 'rescue') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, track: 'rescue' })); });
       const p = await ctx.newPage(); require('./lib/ready')(p);
@@ -234,6 +234,8 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     for (const m of src.matchAll(/\b(?:t|L)\("([a-z][\w-]*(?:\.[\w-]+)+)"/g)) used.add(m[1]);
     for (const m of src.matchAll(/\bt\("([a-z][\w.-]*\.)"\s*\+/g)) prefixes.add(m[1]);
   }
+  /* status.html's wording, which js/status.js swaps in by its data-s attributes (docs/status.md) */
+  for (const m of fs.readFileSync(path.join(ROOT, 'status.html'), 'utf8').matchAll(/data-s="([a-z][\w.-]+)"/g)) used.add(m[1]);
   const cloudSrc = fs.readFileSync(path.join(ROOT, 'js/cloud.js'), 'utf8');
   const codes = [...cloudSrc.slice(cloudSrc.indexOf('var MESSAGES = {')).split('\n  };')[0].matchAll(/\n\s+(\w+): "/g)].map((m) => 'cloud.error.' + m[1]);
   codes.forEach((k) => used.add(k));

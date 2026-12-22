@@ -1,0 +1,59 @@
+# Cloudflare Pages response headers for Trial Run (docs/hosting-cloudflare.md). Copied into the site's root by
+# .github/workflows/cloudflare-pages.yml; not used by GitHub Pages, which cannot set headers. Checked by
+# tests/hosting.test.mjs. Rules for one path combine, so each path gets its Cache-Control from one rule only:
+# "/*" below sets security headers and no Cache-Control.
+#
+# Caching, in short: the app shell (index.html), the service worker, config.js (deploy settings and the status
+# notice) and the remote switches are always checked with the server, so a deploy or an incident notice reaches
+# people on their next load. The app's own JavaScript, styles and content keep Cloudflare Pages' default (stored, but
+# checked each time with an ETag: a 304 with no body when unchanged), because their file names do not change between
+# deploys. Fonts never change (rename the file if one ever does): a year. Icons and the lesson clips: a week (give a
+# replaced clip a new file name, or wait a week).
+
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/config.js
+  Cache-Control: no-cache
+
+/status.html
+  Cache-Control: no-cache
+
+# The iOS and Android apps read the live site's flags.json from their own origin (config.js remoteFlagsUrl), which
+# GitHub Pages allowed for every file; Cloudflare Pages needs it said.
+/flags.json
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/admin/*
+  Cache-Control: no-store
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+# Draft lesson clips (www/video/lessons/): never pre-cached by the service worker, loaded only on Watch. A week in
+# the browser and at Cloudflare's edge; the app asks for manifest.json with cache: "no-cache" anyway, so a clip
+# taken out of the manifest goes at once.
+/video/lessons/*
+  Cache-Control: public, max-age=604800
+  Accept-Ranges: bytes
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json

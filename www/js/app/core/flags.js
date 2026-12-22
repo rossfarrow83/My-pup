@@ -66,6 +66,7 @@ const DEFAULTS = {
   art2: true,            // the redrawn puppy and kitten: new art, expressive faces, body-language poses and smooth pose changes, and a polished game room; brings the animated puppy rig with it (features/art2, docs/art2.md); on by
                          // default since December 2026 (the owner's decision): set art2: false in config.js to bring back the old drawings; remotely only off
   lessonClips: true,    // draft narrated lesson clips (static files in www/video/lessons/, clearly marked as drafts) on each lesson's first card, until a vet or behaviourist approves them (docs/lesson-clips.md)
+  statusBanner: false,  // a dismissible service notice at the top of the app with config.js statusText, the same message as status.html; remotely only off (docs/status.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

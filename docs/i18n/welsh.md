@@ -92,6 +92,12 @@ drafted in Welsh: "Gwylio: tua {n} eiliad" for the button, "Drafft – heb ei ad
 ("ymddygiadwr" for a behaviourist, as in the micro-video hub), "trawsgrifiad" and "capsiynau" as above. *Chi* forms.
 Draft: it needs a native speaker. Welsh pages show no draft clip until a clip with Welsh speech and captions is listed.
 
+**Service status** (`strings-status.json`, the `statusBanner` flag and `www/status.html`; `docs/status.md`) is
+drafted in Welsh: "Hysbysiad am y gwasanaeth" for the banner's title, "Cau" for Dismiss, "Statws y gwasanaeth" for the
+page; and `ask.helper_resting` in `strings.json` ("Mae’r cynorthwyydd yn gorffwys ar hyn o bryd…"). *Chi* forms.
+Draft: it needs a native speaker. A notice the owner writes only in English shows in English on Welsh pages, marked
+as English.
+
 ## Review
 
 - **Packs:** `trial-run-business/review-packs/cy/` (Welsh text, 36 packs and sheets per area and place, including the

@@ -1,0 +1,70 @@
+name: Deploy to Cloudflare Pages
+# Prepared for the move off GitHub Pages (docs/hosting-cloudflare.md). INERT until the repository variable
+# CLOUDFLARE_PAGES_PROJECT is set (Settings > Secrets and variables > Actions > Variables): every job is skipped
+# without it, so this workflow passes and deploys nothing. Once it is set, a push to main deploys the live site to
+# that Pages project, and a push to the staging branch deploys a staging copy (scripts/stage.mjs) as the project's
+# "staging" preview, on its own address. Secrets it needs then: CLOUDFLARE_API_TOKEN (Cloudflare API token with
+# "Cloudflare Pages: Edit" only) and CLOUDFLARE_ACCOUNT_ID. GitHub Pages (pages.yml) keeps running until the owner
+# switches it off (step 7 of the doc).
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: ${{ vars.CLOUDFLARE_PAGES_PROJECT != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # no step pushes; keep the token out of .git/config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      # The same gates as pages.yml: launch-blocking content must be approved (launchMode), the podcast feed valid.
+      - name: Content review gate
+        run: node scripts/content-review.mjs check
+      - name: Podcast feed gate
+        run: node scripts/podcast-feed.mjs --check
+      - name: The headers and redirects files are valid
+        run: node --test tests/hosting.test.mjs
+      - name: Build the site (live from main; a staging copy from the staging branch)
+        env:
+          STAGING_SITE_URL: ${{ vars.CLOUDFLARE_STAGING_SITE_URL }}
+          STAGING_SUPABASE_URL: ${{ vars.STAGING_SUPABASE_URL }}
+          STAGING_SUPABASE_ANON_KEY: ${{ vars.STAGING_SUPABASE_ANON_KEY }}
+          STAGING_ASK_URL: ${{ vars.STAGING_ASK_URL }}
+          STAGING_PAYMENTS_URL: ${{ vars.STAGING_PAYMENTS_URL }}
+          STAGING_EMAIL_URL: ${{ vars.STAGING_EMAIL_URL }}
+        run: |
+          if [ "$GITHUB_REF_NAME" = "staging" ]; then
+            node scripts/stage.mjs --from www --out _site --overlay deploy/staging.json --label "staging $(git rev-parse --short HEAD)"
+          else
+            mkdir _site
+            cp -R www/. _site/
+            node scripts/demo.mjs --out _site/demo --if-published
+            node scripts/app-links.mjs --check
+            if ! node scripts/app-links.mjs --ready; then
+              find _site -path '*/.well-known/apple-app-site-association' -delete
+              find _site -path '*/.well-known/assetlinks.json' -delete
+            fi
+          fi
+          cp deploy/cloudflare/_headers deploy/cloudflare/_redirects _site/
+      - name: Deploy with Wrangler (pinned)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_PAGES_PROJECT is set but the CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is missing (docs/hosting-cloudflare.md)."
+            exit 1
+          fi
+          BRANCH=main; [ "$GITHUB_REF_NAME" = "staging" ] && BRANCH=staging
+          npx --yes wrangler@4.172.1 pages deploy _site --project-name "$PROJECT" --branch "$BRANCH" --commit-hash "$GITHUB_SHA" --commit-dirty=true

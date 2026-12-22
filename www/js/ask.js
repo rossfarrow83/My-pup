@@ -209,6 +209,8 @@
   }
 
   function errorText(status, body) {
+    // The Worker's overall spend cap (worker/ask/src/budget.ts): said in the person's language, not the Worker's English.
+    if (body && body.resting === true) return L("ask.helper_resting", "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet.");
     if (body && typeof body.error === "string" && body.error) return body.error;
     if (status === 429) return L("ask.youve_asked_a_lot_of", "You've asked a lot of questions this hour. Please try again later.");
     if (status >= 500) return L("ask.sorry_something_went_wrong_please", "Sorry, something went wrong. Please try again in a minute.");

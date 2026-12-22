@@ -293,6 +293,11 @@ These were English at first and are now German, all `draft` for the native speak
   draft clip until a German clip is listed. [confirm the gender forms and the badge length at 320 px with the native
   speaker] Draft.
 
+- **Service status** (`strings-status.json`, the `statusBanner` flag and `www/status.html`; `docs/status.md`):
+  „Hinweis zum Dienst" for the banner's title, „Statusseite", „Schließen" for Dismiss, „Status des Dienstes" for the
+  page; and `ask.helper_resting` in `strings.json` („Der Helfer macht gerade eine Pause …", „Tierarztpraxis" as
+  elsewhere). du throughout. [confirm „Hinweis zum Dienst" vs „Störungsmeldung" with the native speaker] Draft.
+
 ## Left in English
 
 - **Email templates**: none now. Every email in `content/de/emails/` is a German draft (December 2026,

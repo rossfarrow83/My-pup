@@ -85,6 +85,10 @@ window.TR_CONFIG = {
   // services, for showing to investors, partners and reviewers. Not read by the app. publish: true also publishes it at
   // /demo/ on GitHub Pages (.github/workflows/pages.yml); false (the default) keeps it off the site.
   demo: { publish: false },
+  // Service status (docs/status.md): a notice about an incident or planned work, shown on status.html and, with
+  // flags.statusBanner on, as a dismissible banner in the app. Plain text, one string ("The AI helper is down; we're on
+  // it.") or one per language ({ en: "...", de: "...", cy: "..." }; missing languages show the English). Empty: no notice.
+  statusText: "",
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,
@@ -138,6 +142,7 @@ window.TR_CONFIG = {
     councilPortal: false,
     meGroups: false,
     art2: true,
+    statusBanner: false,
     lessonClips: true
   }
 };

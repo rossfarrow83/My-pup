@@ -245,6 +245,10 @@ jobs:
         run: node --test tests/lesson-clips-manifest.test.mjs
       - name: Draft lesson clips (lessonClips flag off and on; nothing fetched with it off or before a lesson opens; stand-in clips from tests/fixtures; poster button and draft badge, the clip only on Watch, captions on, transcript, keyboard, reduced motion, the Listen speed, consented events, 320 px light and dark, de and cy only with their own clip, kitten, launch and review mode, an approved hub clip wins)
         run: bash scripts/ci-test.sh tests/lesson-clips.js
+      - name: Launch hosting, without a browser (the Cloudflare Pages _headers - cache rules for the shell, the service worker, config.js and the lesson clips, security headers beside the pages' own CSP; _redirects; the deploy workflow inert without its variable; the load check's arithmetic)
+        run: node --test tests/hosting.test.mjs
+      - name: Service status (statusBanner flag off and on; never fetched with it off or without a notice, remotely only off; the banner as plain text, link, Dismiss by keyboard kept per notice, de and cy with per-language notices and English marked; status.html with and without a notice in en, de and cy; the AI helper resting in the page's language; 320 px light and dark; axe)
+        run: bash scripts/ci-test.sh tests/status.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)

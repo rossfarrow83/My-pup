@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Whether Trial Run is working normally, and any notice from the team.">
+<title>Service status – Trial Run</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="pages.css">
+<style>
+.st-langs { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; margin: 4px 0 16px; }
+.st-langs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.st-langs a[aria-current] { font-weight: 700; text-decoration-thickness: 3px; }
+#st-text { white-space: pre-line; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<!-- The public status page (docs/status.md). The notice is config.js statusText: edit it there and deploy. The English
+     below is the page as it loads; js/status.js swaps in German or Welsh (content/<lang>/strings-status.json) and shows
+     the notice, if any. Without JavaScript the page still says where to get help. -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><span class="plate" aria-hidden="true">L</span><span class="brand"><b>Trial Run</b><span data-s="status.page.title">Service status</span></span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1 data-s="status.page.title">Service status</h1>
+    <p class="lede" data-s="status.page.lede">Whether Trial Run is working normally, and any notice from the team.</p>
+
+    <nav class="st-langs" aria-labelledby="st-lang-h">
+      <span id="st-lang-h" data-s="status.page.lang">Language</span>:
+      <a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a>
+      <a href="?lang=de" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+      <a href="?lang=cy" lang="cy" hreflang="cy" data-lang="cy">Cymraeg</a>
+    </nav>
+
+    <section id="st-ok" class="ok" aria-labelledby="st-ok-h">
+      <h2 id="st-ok-h" data-s="status.page.ok_title">Everything is running normally</h2>
+      <p data-s="status.page.ok_text">There is no notice at the moment. If something is not working for you, try reloading the page, or tell us through the support page.</p>
+    </section>
+
+    <section id="st-notice" class="alert" hidden aria-labelledby="st-notice-h">
+      <h2 id="st-notice-h" data-s="status.page.notice_title">Notice from the team</h2>
+      <p id="st-text"></p>
+    </section>
+
+    <p data-s="status.page.offline">Most of Trial Run works without a connection: the course, the puppy game and your progress are kept on this device.</p>
+
+    <footer class="foot">
+      <a href="./" data-s="status.page.back">Back to Trial Run</a>
+      <a href="support.html" data-s="status.page.support">Support and reporting</a>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/status.js"></script>
+</body>
+</html>

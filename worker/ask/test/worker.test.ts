@@ -97,9 +97,11 @@ describe("GET /health", () => {
     const res = await worker.fetch(new Request("https://ask.example.workers.dev/health"), env());
     expect(res.status).toBe(200);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
-    expect(await res.json()).toEqual({ ok: true, version: pkg.version, configured: true });
+    expect(await res.json()).toEqual({ ok: true, version: pkg.version, configured: true, helper: "answering", today_pct: 0, month_pct: 0 });
     const off = await worker.fetch(new Request("https://ask.example.workers.dev/health"), env({ ANTHROPIC_API_KEY: "" }));
-    expect(await off.json()).toEqual({ ok: true, version: pkg.version, configured: false });
+    expect(await off.json()).toEqual({ ok: true, version: pkg.version, configured: false, helper: "answering", today_pct: 0, month_pct: 0 });
+    const noKv = await worker.fetch(new Request("https://ask.example.workers.dev/health"), env({ RATE_LIMIT: undefined as unknown as KVNamespace }));
+    expect(await noKv.json()).toEqual({ ok: true, version: pkg.version, configured: false });
     expect(create).not.toHaveBeenCalled();
     expect((await worker.fetch(new Request("https://ask.example.workers.dev/health", { method: "POST" }), env())).status).toBe(404);
   });

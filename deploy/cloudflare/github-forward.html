@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Forwarding page for the old GitHub Pages address (docs/hosting-cloudflare.md, step 7). Once the site runs on
+     Cloudflare Pages, publish THIS file on GitHub Pages as both index.html and 404.html (and nothing else), so links
+     already out there (certificate QR codes, emails, invites: https://rossfarrow83.github.io/My-pup/...) carry on to
+     the new address with their page, query and #fragment. Replace NEW_SITE below with the live address first.
+     Note: progress saved in a browser stays with the old address (browsers keep it per address); people who are
+     signed in get theirs back by signing in on the new one. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial Run has moved</title>
+<script>
+  var NEW_SITE = "https://NEW-DOMAIN.example/";   /* the new live address, ending in / */
+  var rest = location.pathname.replace(/^\/My-pup\/?/, "");
+  if (!/NEW-DOMAIN/.test(NEW_SITE)) location.replace(NEW_SITE + rest + location.search + location.hash);
+</script>
+</head>
+<body>
+<h1>Trial Run has moved</h1>
+<p>Trial Run has a new address. If you are not taken there, <a id="go" href="https://NEW-DOMAIN.example/">open Trial Run</a>.</p>
+</body>
+</html>

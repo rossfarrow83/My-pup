@@ -1,16 +1,20 @@
 /* Trial Run "Ask about your puppy" Worker.
    POST /ask  {question, nation?, history?}  ->  {id, answer, sources:[{title,url}], safety: "ok"|"vet"|"emergency"}
-   GET  /health -> {ok, version, configured} (the admin console's Service health screen; no secrets)
+   GET  /health -> {ok, version, configured, helper, today_pct, month_pct} (the admin console's Service health screen; no
+        secrets: helper is "answering" or "resting", the two figures are the share of the daily and monthly caps used)
+   GET  /usage  -> the spend counters in full (answers, caps, estimated dollars), only with Authorization: Bearer
+        <USAGE_TOKEN>; 404 while that secret is not set (src/budget.ts, docs/launch-capacity.md)
    id is a random id for this answer, also in the log line, so a "Report this answer" report (ai_answer_reports in
    supabase/migrations/0009_store.sql) can be matched to the logged exchange. It identifies the answer, not the person. */
 import Anthropic from "@anthropic-ai/sdk";
 import { AskTimeout, askClaude, effortFrom, MODEL, type AskResult } from "./claude";
+import { capJson, pct, readUsage, recordAnswer, type BudgetEnv, type Usage } from "./budget";
 import { checkRateLimit } from "./ratelimit";
 import { checkInput, MAX_BODY_BYTES, type AskInput } from "./validate";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
 
-export interface Env {
+export interface Env extends BudgetEnv {
   /** Secret: `wrangler secret put ANTHROPIC_API_KEY`. */
   ANTHROPIC_API_KEY: string;
   /** Comma-separated list of origins allowed to call the Worker from a browser. */
@@ -23,6 +27,8 @@ export interface Env {
   RATE_LIMIT_SECRET?: string;
   /** "low" or "medium" (default). */
   EFFORT?: string;
+  /** Optional secret: `wrangler secret put USAGE_TOKEN`. With it, GET /usage shows the spend counters to whoever sends it. */
+  USAGE_TOKEN?: string;
   /** Optional Workers Analytics Engine dataset. Off unless the binding is added in wrangler.toml. */
   ASK_ANALYTICS?: AnalyticsEngineDataset;
 }
@@ -45,6 +51,27 @@ function json(body: unknown, status: number, extra: Record<string, string> = {})
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra }
   });
+}
+
+/** The answer when a spend cap is reached (src/budget.ts). The app shows its own wording for resting: true (js/ask.js). */
+export const RESTING_MESSAGE = "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet.";
+
+/** Compares two strings in time that does not depend on where they differ. */
+function sameSecret(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return diff === 0;
+}
+
+async function usageOrNull(env: Env): Promise<Usage | null> {
+  if (!env.RATE_LIMIT) return null;
+  try {
+    return await readUsage(env.RATE_LIMIT, env);
+  } catch {
+    console.error(JSON.stringify({ event: "budget_read_failed" }));
+    return null;
+  }
 }
 
 /** One log line per answered question. No IP address, no names, no origin, no user agent. */
@@ -96,7 +123,26 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
 
   /* GET /health: {ok, version, configured} for the admin console's Service health screen (docs/operations.md). Public, no secrets. */
   if (url.pathname === "/health" && request.method === "GET") {
-    return json({ ok: true, version: VERSION, configured: !!(env.ANTHROPIC_API_KEY && env.RATE_LIMIT) }, 200, { "Access-Control-Allow-Origin": "*" });
+    const u = await usageOrNull(env);
+    const helper = u ? { helper: u.allowed ? "answering" : "resting", today_pct: pct(u.day.answers, u.day.cap), month_pct: pct(u.month.answers, u.month.cap) } : {};
+    return json({ ok: true, version: VERSION, configured: !!(env.ANTHROPIC_API_KEY && env.RATE_LIMIT), ...helper }, 200, { "Access-Control-Allow-Origin": "*" });
+  }
+  /* GET /usage: the counters in full, for the owner (curl with the token; docs/launch-capacity.md). No CORS: not for browsers. */
+  if (url.pathname === "/usage" && request.method === "GET") {
+    if (!env.USAGE_TOKEN) return json({ error: "Not found." }, 404);
+    const h = request.headers.get("Authorization") || "";
+    if (!h.startsWith("Bearer ") || !sameSecret(h.slice(7).trim(), env.USAGE_TOKEN)) return json({ error: "Not allowed." }, 401, { "WWW-Authenticate": "Bearer" });
+    const u = await usageOrNull(env);
+    if (!u) return json({ error: "The counters could not be read." }, 503);
+    const usd = (n: number) => Math.round(n * u.costPerAnswer * 100) / 100;
+    return json({
+      helper: u.allowed ? "answering" : "resting",
+      cost_per_answer_usd: u.costPerAnswer,
+      today: { period: u.day.period, answers: u.day.answers, cap_answers: capJson(u.day.cap), estimated_usd: usd(u.day.answers), cap_usd: u.day.cap === Infinity ? null : usd(u.day.cap) },
+      month: { period: u.month.period, answers: u.month.answers, cap_answers: capJson(u.month.cap), estimated_usd: usd(u.month.answers), cap_usd: u.month.cap === Infinity ? null : usd(u.month.cap) },
+      retry_after_s: u.retryAfter,
+      note: "Approximate counts (Workers KV); estimated dollars are answers x COST_PER_ANSWER_USD. The Anthropic Console has the real figures."
+    }, 200);
   }
   if (url.pathname !== "/ask") return json({ error: "Not found." }, 404, cors);
 
@@ -125,6 +171,14 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
     return json({ error: "The question service is not set up yet." }, 503, cors);
   }
 
+  /* The overall spend cap first, so a resting helper does not use up anyone's hourly questions. If the counters cannot
+     be read the question goes ahead (the Anthropic Console workspace limit is the hard stop) and the failure is logged. */
+  const budget = await usageOrNull(env);
+  if (budget && !budget.allowed) {
+    console.log(JSON.stringify({ event: "resting", period: budget.month.answers >= budget.month.cap ? "month" : "day" }));
+    return json({ error: RESTING_MESSAGE, resting: true }, 503, { ...cors, "Retry-After": String(budget.retryAfter) });
+  }
+
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const limit = Math.max(1, parseInt(env.RATE_LIMIT_PER_HOUR || "20", 10) || 20);
   const rl = await checkRateLimit(env.RATE_LIMIT, ip, limit, env.RATE_LIMIT_SECRET || env.ANTHROPIC_API_KEY);
@@ -141,6 +195,7 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   const started = Date.now();
   try {
     const result = await askClaude(makeClient(env), input, effort);
+    await recordAnswer(env.RATE_LIMIT);
     const id = crypto.randomUUID();
     logAnswer(env, input, result, Date.now() - started, effort, id);
     return json({ id, answer: result.answer, sources: result.sources, safety: result.safety }, 200, cors);
@@ -148,7 +203,7 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
     const latency = Date.now() - started;
     // Most specific first. Never log the question body with the error, only what kind of failure it was.
     let status = 502, kind = "api_error", message = "Sorry, something went wrong. Please try again in a minute.";
-    if (err instanceof AskTimeout) { status = 504; kind = "timeout"; message = "That took too long. Please try again."; }
+    if (err instanceof AskTimeout) { status = 504; kind = "timeout"; message = "That took too long. Please try again."; await recordAnswer(env.RATE_LIMIT); /* tokens were spent */ }
     else if (err instanceof Anthropic.RateLimitError) { status = 503; kind = "anthropic_rate_limited"; message = "Lots of people are asking right now. Please try again in a minute."; }
     else if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) { status = 503; kind = "anthropic_auth"; message = "The question service is not set up correctly."; }
     else if (err instanceof Anthropic.BadRequestError) { kind = "anthropic_bad_request"; }
