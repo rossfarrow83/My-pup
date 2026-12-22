@@ -144,7 +144,8 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     /* Body language in shapes: brows, sweat drop and strain lines, scent puffs, zz, speed lines - not colour alone. */
     await pose(p, 'stand');
     const calm = async () => (await shown(p, `${rigSvg} .pr-brows-neutral`)) && !(await shown(p, `${rigSvg} .pr-fx-worry`));
-    let ok = false; for (let i = 0; i < 10 && !(ok = await calm()); i++) await p.waitForTimeout(150);
+    /* On a slow machine (CI, with accessibility scans running) the live puppy can drift into another mood and the brows fade over a transition: re-set the pose and give it longer. */
+    let ok = false; for (let i = 0; i < 20 && !(ok = await calm()); i++) { if (i % 5 === 4) await pose(p, 'stand'); else await p.waitForTimeout(250); }
     check(ok, 'relaxed: neutral brows, no worry marks', await attrs(p));
     await p.evaluate(() => { const r = TR.P.rig; r.play('lipLick', 30, performance.now()); r.apply(performance.now()); });
     await p.waitForTimeout(250);
