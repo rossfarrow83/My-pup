@@ -62,6 +62,12 @@ GitHub Pages on a free account needs a public repo. To keep the repo private, co
 
 Once it is online, anyone can install it on a phone without an app store: open the link, then **Share → Add to Home Screen** on iPhone, or **Install app** in Chrome on Android.
 
+## Switch on accounts and services
+
+When you create an outside account (Supabase, Cloudflare, Anthropic, Stripe...), one command connects it and says in
+plain English whether it works: `docs/switch-on.md`. `npm run golive:check` shows what is set up and healthy at any time.
+Each command saves its change on its own `switch-on/...` branch; nothing goes live until you merge it.
+
 ## Open it in Xcode (iPhone and iPad)
 
 You need a Mac with Xcode and Node.js 22 or later.

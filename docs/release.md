@@ -2,7 +2,8 @@
 
 How a version of Trial Run gets from `main` to people: the version number, the changelog, the staging site, switching
 features on or off without a release, and the App Store and Google Play uploads. Everything here works today except
-the store uploads, which wait for the owner's accounts and keys (the list is at the end).
+the store uploads, which wait for the owner's accounts and keys (the list is at the end). Connecting each outside
+account as it is created, one command each: `docs/switch-on.md`.
 
 ## The version number
 
@@ -200,8 +201,10 @@ it to `completed` so testers get each build straight away.
 - **Create the apps** in App Store Connect and Play Console with that id. Google Play needs the very first bundle
   uploaded by hand in Play Console (download it from the release run); after that the workflow uploads.
 - **Store listings and review notes**: `docs/store-review.md`.
-- **Stripe, RevenueCat, Supabase and the Workers** are set up separately (`docs/payments.md`, `supabase/README.md`,
-  the `worker/*/README.md` files); none of their keys belong in this workflow.
+- **Stripe, RevenueCat, Supabase and the Workers** are set up separately, one command each (`docs/switch-on.md`:
+  `npm run setup:supabase`, `npm run setup:worker -- <name>`, `npm run switch-on -- <preset>`, `npm run golive:check`;
+  the details are in `docs/payments.md`, `supabase/README.md` and the `worker/*/README.md` files); none of their keys
+  belong in this workflow.
 
 ## Tests
 
@@ -212,3 +215,4 @@ it to `completed` so testers get each build straight away.
 | `scripts/stage.mjs` (overlay, variables, label, caches) | `node --test tests/stage.test.js` |
 | Remote switches in the app, the version in Me, staging under `/staging/` | `node tests/release.js` |
 | The whole app against a real local Supabase and the Workers | `tests/integration/` (its README) |
+| The go-live tools (`golive:check`, `setup:supabase`, `setup:worker`, `switch-on`; `docs/switch-on.md`) | `node --test tests/golive.test.mjs` |

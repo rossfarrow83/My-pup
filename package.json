@@ -35,7 +35,11 @@
     "podcast:check": "node scripts/podcast-feed.mjs --check",
     "demo": "node scripts/demo.mjs",
     "demo:zip": "node scripts/demo.mjs --zip",
-    "demo:video": "node scripts/demo-video.mjs"
+    "demo:video": "node scripts/demo-video.mjs",
+    "golive:check": "node scripts/golive-check.mjs",
+    "setup:supabase": "node scripts/setup-supabase.mjs",
+    "setup:worker": "node scripts/setup-worker.mjs",
+    "switch-on": "node scripts/switch-on.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

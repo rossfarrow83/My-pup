@@ -30,3 +30,5 @@ android/app/google-services.json
 ios/App/App/GoogleService-Info.plist
 # Store screenshots (scripts/store-screenshots.mjs; docs/store-polish.md)
 store-screenshots/
+# Supabase CLI link state (npm run setup:supabase with the CLI; docs/switch-on.md)
+supabase/.temp/
