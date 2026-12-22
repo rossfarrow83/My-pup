@@ -12,6 +12,9 @@ ol.pifb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .pitr-group { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
 .pitr-group h4, .pitr-group h5 { margin: 0; }
 .pitr-now th, .pitr-now td { font-weight: 700; }
+/* End labels sit past the plot (svg overflow: visible), so with wider fonts a chart can be wider than a 320 px screen: it scrolls in its own area, never the page. */
+.pitr-group { min-width: 0; }
+.pitr-chart { max-width: 100%; overflow-x: auto; }
 .pitr-chart { --s0: var(--ink); --s1: var(--green); --s2: #9A5B00; --s3: #2D5DA8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; } }
 :root[data-theme="dark"] .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; }
