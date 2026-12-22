@@ -81,7 +81,7 @@ Turning `SENDING` back to `"off"` stops all sending at once; anything waiting ex
 | `GET/POST /me/prefs` | the app's Me screen | The same, signed in (Supabase access token) |
 | `POST /webhooks/resend`, `/webhooks/postmark` | provider | Bounces, complaints, deliveries |
 | `POST /review/sign-in` | the app (`reviewerDemo` flag) | The App Review demo account: fixed code, then a one-time Supabase token hash (`src/store.ts`) |
-| `POST /forms/waitlist` | join.html and back.html (`waitlistUrl` + Turnstile) | Checks the Turnstile token, then saves the waitlist row. Optional `source` ("join" or "kickstarter", 0020_waitlist_source.sql) |
+| `POST /forms/waitlist` | join.html and back.html (`waitlistUrl` + Turnstile) | Checks the Turnstile token, then saves the waitlist row. Optional `source` ("join" or "kickstarter", 0020_waitlist_source.sql). With `LAUNCH_KIT = "on"` and `launch: true` (join.html with the launch kit): `launch_join()` (0042) with the invite code and consented campaign tags, answering `{ok, code, key}` (docs/launch-kit.md) |
 | `POST /forms/concern` | support.html (`concernUrl` + Turnstile) | Checks the Turnstile token, then calls `submit_concern()` |
 | `POST /forms/directory` | provider-apply.html (`directoryApplyUrl` + Turnstile, `directory` flag) | Checks the Turnstile token (action "directory"), then calls `directory_apply()` (0026); never approves anything |
 | `GET /health` | anyone | `{ok, sending, provider}` |

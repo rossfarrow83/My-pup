@@ -110,3 +110,6 @@ summary { min-height: 44px; padding: 10px 0; box-sizing: border-box; cursor: poi
 /* Partner tools (js/admin/partners2.js): an uploaded logo, on white as on a certificate */
 .p2logo-big { width: 96px; height: 96px; object-fit: contain; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; flex: none; }
 .p2-block, #p2-breeders .block { display: block; font-weight: 400; }
+/* The Launch tab (js/admin/launch.js, launchKit flag): the totals' long labels wrap, the numbers keep their column. */
+.adl.lk-adl { grid-template-columns: minmax(0, 1fr) max-content; }
+.adl.lk-adl dd { text-align: right; font-variant-numeric: tabular-nums; }

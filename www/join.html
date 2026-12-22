@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZffQ/ipl7YUsZ/mfPq7zEf6PnYpSX8PyoilsxYwNZwo=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qC6Wr8tg4sQ10BqpNwwwxgyIfODMIVrAqoajRpkFo6U=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
@@ -152,9 +152,12 @@
     cBox.hidden = false; cBox.focus();
     cBtn.addEventListener("click", function () {
       cBtn.disabled = true; cBtn.textContent = "Confirming…";
-      TRPages.supabasePost(cfg, "/rest/v1/rpc/confirm_waitlist", { p_token: confirmToken.slice(0, 100) }).then(function (res) {
+      // With the launch kit (flags.launchKit, js/launch/join.js) the confirmation also gives this phone its place in the queue.
+      var LK = window.TRLaunchJoin;
+      (LK ? LK.confirm(cfg, confirmToken.slice(0, 100)) : TRPages.supabasePost(cfg, "/rest/v1/rpc/confirm_waitlist", { p_token: confirmToken.slice(0, 100) })).then(function (res) {
         return res.ok ? res.json() : Promise.reject(res.status);
       }).then(function (ok) {
+        if (LK) ok = LK.confirmed(ok);
         if (ok === true) {
           $("confirm-h").textContent = "Thank you, you are confirmed";
           cMsg.textContent = "Your place on the waitlist is confirmed. We will email you when Trial Run opens.";
@@ -263,7 +266,8 @@
     };
     busy = true; btn.disabled = true; btn.textContent = "Sending…"; form.setAttribute("aria-busy", "true");
     // With a Turnstile site key and config.js waitlistUrl, the email Worker checks the token before it saves the row.
-    var send = cfg.waitlistUrl
+    // With the launch kit (flags.launchKit, js/launch/join.js) the sign-up also carries the invite and consented campaign tags.
+    var send = window.TRLaunchJoin ? window.TRLaunchJoin.send(cfg, body, tsToken) : cfg.waitlistUrl
       ? TRPages.workerPost(cfg.waitlistUrl, Object.assign({ turnstile_token: tsToken }, body))
       : TRPages.supabasePost(cfg, "/rest/v1/waitlist", body, { "Prefer": "return=minimal" });
     send.then(function (res) {
@@ -274,6 +278,7 @@
           ? "Thanks, " + v.first_name + ". We have sent an email to " + v.email + ". Press the button in it to confirm your place: we will not email you again until you do."
           : "Thanks, " + v.first_name + ". We will email " + v.email + " when Trial Run opens" + (v.marketing ? ", and now and then with news and tips." : ".");
         $("done").hidden = false; $("done").focus();
+        if (window.TRLaunchJoin) window.TRLaunchJoin.joined();
         return;
       }
       if (res.status === 403 && cfg.waitlistUrl) fail("The spam check did not work. Please wait for it to finish again, then press the button. Your details were not saved.");

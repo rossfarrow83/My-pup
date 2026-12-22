@@ -191,6 +191,8 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `qa_screen_shown` | `level` id | The health screen stops or warns before a question is sent: `emergency` ("phone your vet now", nothing is sent) or `vet` (the "not a diagnosis" notice). Never the words that triggered it. | features/qa/index.js |
 | `lesson_clip_play` | `course` id, `lesson` int | A draft lesson clip starts playing (lessonClips flag): the first play in a visit, and again after it played to its end; `puppy` or `kitten`, and the lesson number. Never the clip's words. | features/lessonclips/index.js |
 | `lesson_clip_complete` | `course` id, `lesson` int | A draft lesson clip plays to its end (lessonClips flag): the same two. | features/lessonclips/index.js |
+| `campaign_arrived` | `source` id, `medium` id, `campaign` id, `content` id, `invite` bool | The app is opened from a link with campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, cleaned to short codes) or a waitlist invite (launchKit flag), once per page load. Only whether an invite came, never its code; never the page address. | features/launch/index.js |
+| `launch_invite_shared` | `method` id | The share card is shared, downloaded or its link copied while it carries the person's waitlist invite link (launchKit flag): `share`, `download` or `link`. Never the link or the code. | features/launch/index.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
 

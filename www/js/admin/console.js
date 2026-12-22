@@ -16,6 +16,7 @@
    With flags.videoHub on, admins and video staff (content editors, vets and behaviourists in video_staff, who may have no
    moderator role at all: they then see only this tab) get the Videos tab (js/admin/videos.js, docs/video.md).
    With flags.research on, admins also get the Research data tab (js/admin/research.js, docs/research-data.md).
+   With flags.launchKit on, admins also get the Launch tab (js/admin/launch.js, docs/launch-kit.md), before Waitlist.
 
    Every action asks for a reason, which goes in the audit log with who did it and when. Destructive actions also need a
    typed confirmation: the person's email (delete), the certificate code (revoke), BAN or REVOKE.
@@ -126,6 +127,23 @@ const CX = {
   clear: () => { if (CX.M) CX.M.clear(); }
 };
 addTabs(CX.tabs); window.TRAdmin.CX = CX;
+/* The launch kit (js/admin/launch.js, flags.launchKit): the Launch tab, admins only. Fetched only when the tab is opened
+   with the flag on, like Councils & examiners. */
+const LKA = {
+  M: null, tabs: [["launch", "Launch", "admin", "launchKit", "waitlist"]],
+  views: { launch: () => (LKA.M ? LKA.M.view() : `<h2>Launch</h2><p class="loading" role="status">Loading…</p>`) },
+  async load(tab) {
+    if (!flagOn("launchKit")) return;
+    if (!LKA.M) {
+      LKA.M = (await import("./launch.js")).createLaunch({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
+      Object.assign(ACTIONS, LKA.M.actions); window.TRAdmin.LKM = LKA.M;
+    }
+    return LKA.M.load(tab);
+  },
+  reset: (tab) => { if (LKA.M) LKA.M.reset(tab); },
+  clear: () => { if (LKA.M) LKA.M.clear(); }
+};
+addTabs(LKA.tabs); window.TRAdmin.LKA = LKA;
 
 const allowed = (min) => ST.role === "admin" || (min === "moderator" && ST.role === "moderator") || (min === "video" && VID.staff());
 /* A tab with a flag (the fourth item) shows only when that flag is on in config.js. */
@@ -389,7 +407,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views, RS.views, CX.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views, RS.views, CX.views, LKA.views);
   return `<h1 class="sr">Admin and moderation</h1><div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -424,6 +442,7 @@ async function load(tab = ST.tab) {
   if (VID.views[tab]) return VID.load(tab);
   if (RS.views[tab]) return RS.load(tab);
   if (CX.views[tab]) return CX.load(tab);
+  if (LKA.views[tab]) return LKA.load(tab);
   render();
 }
 function go(tab) {
@@ -431,7 +450,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab); RS.reset(tab); CX.reset(tab);
+  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab); RS.reset(tab); CX.reset(tab); LKA.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -589,6 +608,7 @@ Object.assign(ACTIONS, QA.actions, { signout: ((out) => async (b) => { QA.clear(
 Object.assign(ACTIONS, VID.actions, { signout: ((out) => async (b) => { VID.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, RS.actions, { signout: ((out) => async (b) => { RS.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, { signout: ((out) => async (b) => { CX.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, { signout: ((out) => async (b) => { LKA.clear(); return out(b); })(ACTIONS.signout) });
 const FORMS = {
   signin: async () => {
     if (!ST.sent) {

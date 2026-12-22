@@ -80,6 +80,7 @@ export const REMOTE_POLICY = {
   meGroups:       { off: true,  on: false },                      // Me in sections: a release decides (docs/me-groups.md)
   lessonClips:    { off: true,  on: false },                      // draft lesson clips: the owner switches them on in config.js once the files are in; remotely only off (docs/lesson-clips.md)
   statusBanner:   { off: true,  on: false },                      // the service notice banner: a release switches it on with config.js statusText; remotely only off (docs/status.md)
+  launchKit:      { off: true,  on: false },                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 
 const filled = (cfg, k) => { const v = cfg && cfg[k]; return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : !!v; };

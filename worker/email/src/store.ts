@@ -22,6 +22,12 @@
          source (optional): which page the sign-up came from, one of WAITLIST_SOURCES ("kickstarter" from back.html's
          "Tell me when it launches"). Saved in waitlist.source (0020_waitlist_source.sql); left out when not sent, so
          join.html's sign-ups are saved exactly as before. Anything else is refused with "invalid_input".
+         The launch kit (docs/launch-kit.md): with LAUNCH_KIT = "on" and launch: true in the body (join.html sends it
+         only with flags.launchKit on), the row goes through launch_join() (0042_launch_kit.sql) instead, with the
+         friend's invite code (invite, optional) and the campaign tags (campaign {source, medium, campaign, content})
+         only when campaign_consent is "analytics" or "form"; the answer is {ok, code, key}: the person's own invite code
+         and the status key for their place in the queue. Without the switch, or without launch: true, those fields
+         are ignored and the row is saved exactly as before.
 
      POST /forms/directory {p, turnstile_token}
          provider-apply.html (the verified provider directory, docs/directory.md), when config.js has directoryApplyUrl
@@ -50,6 +56,8 @@ export interface StoreEnv {
   TURNSTILE_SECRET?: string;
   /** Optional: comma-separated hostnames the Turnstile token must come from (for example "trialrun.example"). */
   TURNSTILE_HOSTNAMES?: string;
+  /** "on": waitlist sign-ups with launch: true go through launch_join() (0042) and answer with an invite code and status key. */
+  LAUNCH_KIT?: string;
 }
 
 export const TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -133,9 +141,48 @@ export async function waitlistForm(b: Record<string, any>, env: StoreEnv, fetch:
   if ((row.first_name && row.first_name.length > 40) || (row.nation && row.nation.length > 20) || (row.plans_when && row.plans_when.length > 40)
       || !row.consent_wording || row.consent_wording.length > 2000) return { status: 400, body: { error: "invalid_input" } };
   const d: Db = { url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY, fetch };
+  if (env.LAUNCH_KIT === "on" && b.launch === true) return launchJoin(b, row, d);
   await rest(d, "POST", "waitlist", row, "return=minimal");
   log({ event: "form", form: "waitlist", outcome: "saved", marketing: row.marketing_consent, source: (row as Record<string, unknown>).source || "join" });
   return { status: 201, body: { ok: true } };
+}
+
+/* ---------- The launch kit (0042_launch_kit.sql) ---------- */
+
+/** An invite code: 10 of the 32 easy-to-read characters (no I, O, 0 or 1). */
+export const INVITE_RX = /^[A-HJ-NP-Z2-9]{10}$/;
+export const CAMPAIGN_KEYS = ["source", "medium", "campaign", "content"] as const;
+/** A campaign tag as the app cleans it: lower case, letters, digits and _ . : - only, at most 40 characters. */
+export const campaignTag = (v: unknown): string => typeof v === "string"
+  ? v.trim().toLowerCase().replace(/[^a-z0-9_.:-]+/g, "_").replace(/^[^a-z0-9]+/, "").slice(0, 40) : "";
+/** The campaign tags to save: only with a consent ("analytics": the app's usage statistics; "form": the box on
+    join.html), only the four known keys, cleaned. Anything else gives no tags at all. */
+export function campaignFrom(b: Record<string, any>): { campaign: Record<string, string>; campaign_consent: string | null } {
+  const consent = b.campaign_consent === "analytics" || b.campaign_consent === "form" ? b.campaign_consent : null;
+  const c = b.campaign && typeof b.campaign === "object" && !Array.isArray(b.campaign) ? b.campaign : null;
+  const out: Record<string, string> = {};
+  if (consent && c) for (const k of CAMPAIGN_KEYS) { const v = campaignTag(c[k]); if (v) out[k] = v; }
+  return Object.keys(out).length ? { campaign: out, campaign_consent: consent } : { campaign: {}, campaign_consent: null };
+}
+
+async function launchJoin(b: Record<string, any>, row: Record<string, unknown>, d: Db): Promise<Reply> {
+  const invite = typeof b.invite === "string" ? b.invite.trim().toUpperCase() : "";
+  const p: Record<string, unknown> = { ...row, ...campaignFrom(b) };
+  if (INVITE_RX.test(invite)) p.invite = invite;
+  const res = await d.fetch(`${d.url.replace(/\/+$/, "")}/rest/v1/rpc/launch_join`, {
+    method: "POST", headers: { apikey: d.key, Authorization: `Bearer ${d.key}`, "Content-Type": "application/json" }, body: JSON.stringify({ p })
+  });
+  const out = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+  if (res.ok && out && typeof out.code === "string" && INVITE_RX.test(out.code) && typeof out.key === "string" && /^[A-Za-z0-9_-]{40,64}$/.test(out.key)) {
+    log({ event: "form", form: "waitlist", outcome: "saved", launch: true, invite: !!p.invite, campaign: !!p.campaign_consent, marketing: row.marketing_consent });
+    return { status: 201, body: { ok: true, code: out.code, key: out.key } };
+  }
+  /* The database's own answers (0012's hourly limit, its checks); anything else is a server error. */
+  const code = out && typeof out.message === "string" ? out.message : "";
+  log({ event: "form", form: "waitlist", outcome: code || "error", launch: true, status: res.status });
+  if (code === "too_many_requests") return { status: 429, body: { error: "too_many_requests" } };
+  if (code === "invalid_email" || code === "invalid_input") return { status: 400, body: { error: code } };
+  return { status: 502, body: { error: "server" } };
 }
 
 /** "Report a concern", after the Turnstile check: submit_concern() with the public key, as support.html would call it.

@@ -57,6 +57,12 @@ window.TR_CONFIG = {
   // Android when the Firebase file is there, iOS when App.entitlements has aps-environment (fastlane turns it off again if
   // the profile lacks Push). With nativePush, the app's Me card can also ask pushUrl's /native/test for a test push.
   nativePushReady: false,
+  // Launch kit (only used when flags.launchKit is on; docs/launch-kit.md). launchAt: the public launch as an ISO date and
+  // time with its offset, such as "2027-03-01T09:00:00+00:00"; before it join.html shows a countdown, from it join.html
+  // says "Start now" instead of "Join the waitlist". Empty: no countdown, join.html stays a waitlist. launchStatus: one
+  // short line shown at the top of join.html (for example during an incident); empty shows nothing.
+  launchAt: "",
+  launchStatus: "",
   // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
   // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
@@ -143,6 +149,7 @@ window.TR_CONFIG = {
     meGroups: false,
     art2: true,
     statusBanner: false,
+    launchKit: false,
     lessonClips: true
   }
 };

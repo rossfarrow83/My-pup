@@ -78,7 +78,9 @@ select test.none('functions the public key can run that are not on the list:', a
                           'partners2_certificate_brand',           -- 0034: "issued with <partner>" on the public certificate check
                           'qa_board', 'qa_question',               -- 0036: the expert Q&A board (published questions and visible answers)
                           'video_published', 'video_object_public', -- 0037: approved lesson clips; the storage read policy's check
-                          'council_code_info')                      -- 0035: a council's invite link (name, area, colour, approved logo)
+                          'council_code_info',                      -- 0035: a council's invite link (name, area, colour, approved logo)
+                          'launch_join', 'launch_confirm',          -- 0042: the launch kit's waitlist queue (join, confirm,
+                          'launch_status', 'launch_public_count')   --       own place by a secret key, a public count rounded to 5)
   order by 1),
   'the public key can run only the functions the signed-out pages need');
 

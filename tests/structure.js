@@ -227,8 +227,9 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
   // strings.json plus any strings-<name>.json a workstream added with addStrings(name)
   const strings = Object.assign({}, ...fs.readdirSync(path.join(ROOT, 'content/en')).filter((f) => /^strings(-[\w-]+)?\.json$/.test(f)).sort().map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en', f), 'utf8'))));
   const used = new Set(), prefixes = new Set();
-  // the app, ask.js and the partner portal page (www/partners/), which uses the same wording files
-  const sources = walk(APP, /\.js$/).concat([path.join(ROOT, 'js/ask.js')], fs.existsSync(path.join(ROOT, 'partners')) ? walk(path.join(ROOT, 'partners'), /\.js$/) : []);
+  // the app, ask.js, the partner portal page (www/partners/) and the launch kit's part of join.html (www/js/launch/), which use the same wording files
+  const sources = walk(APP, /\.js$/).concat([path.join(ROOT, 'js/ask.js')], fs.existsSync(path.join(ROOT, 'partners')) ? walk(path.join(ROOT, 'partners'), /\.js$/) : [],
+    fs.existsSync(path.join(ROOT, 'js/launch')) ? walk(path.join(ROOT, 'js/launch'), /\.js$/) : []);
   for (const f of sources) {
     const src = fs.readFileSync(f, 'utf8');
     for (const m of src.matchAll(/\b(?:t|L)\("([a-z][\w-]*(?:\.[\w-]+)+)"/g)) used.add(m[1]);

@@ -113,6 +113,9 @@ const RPC = {
   admin_referrals_list: () => [],
   video_list: () => [],
   /* research data (0038) and councils & examiners (0035), shapes from tests/research.js and tests/council.js */
+  /* the launch kit (0042), shape from tests/launch-kit.js */
+  admin_launch_overview: () => ({ settings: { referral_bonus: 5, referral_cap: 10, anon_hourly_limit: 300, placeholder: true, updated_at: '2026-12-01T10:00:00Z' },
+    rows: 0, people: 0, confirmed: 0, referred: 0, tagged: 0, sources: [], campaigns: [], leaderboard: [], daily: [] }),
   admin_research_summary: () => ({ k: 10, max_suppress_pct: 5, updated_at: '2026-12-01T10:00:00Z', consenting: 0, versions: [], exports: [] }),
   admin_council_overview: () => ({ places: ['de-ni', 'de-hb', 'de-nw', 'de-be'], retention_days: 90,
     orgs: [COUNCIL, EXAMINER].map((o) => ({ org_id: o.id, name: o.name, type: o.type, area: o.area, website: null, reg_number: null, verification: 'verified', verification_note: null, created_at: '2026-12-01T10:00:00Z',

@@ -94,3 +94,5 @@ fresh defaults                                # security review of 0030 to 0039 
 check supabase/tests/secreview_check.sql
 fresh defaults                                # draft lesson clips (0041): the two usage statistics events through the strict ingest
 check supabase/tests/lesson_clips_check.sql
+fresh defaults                                # the launch kit (0042): the waitlist queue, invite codes, consented campaign tags, the Launch tab
+check supabase/tests/launch_kit_check.sql

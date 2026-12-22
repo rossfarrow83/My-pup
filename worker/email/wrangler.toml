@@ -55,6 +55,9 @@ REMINDERS_NEED_CONSENT = "off"
 # lifecycle_queue_due; docs/lifecycle.md). Leave "off" if the owner schedules that function with pg_cron instead, or
 # until the legal review of the lifecycle emails is done. Nothing is sent either way while SENDING is "off".
 LIFECYCLE_EMAILS = "off"
+# "on": waitlist sign-ups from join.html with the launch kit (flags.launchKit) go through launch_join() (0042_launch_kit.sql)
+# and get an invite code and a status key back (docs/launch-kit.md). Run 0042 first. "off": saved exactly as before.
+LAUNCH_KIT = "off"
 # Stripe sends its own receipts, so ours stays off unless Stripe receipts are turned off.
 PASS_RECEIPTS = "off"
 # Postmark message streams: transactional, and the broadcast stream for marketing.

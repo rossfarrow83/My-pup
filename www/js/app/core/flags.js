@@ -67,6 +67,7 @@ const DEFAULTS = {
                          // default since December 2026 (the owner's decision): set art2: false in config.js to bring back the old drawings; remotely only off
   lessonClips: true,    // draft narrated lesson clips (static files in www/video/lessons/, clearly marked as drafts) on each lesson's first card, until a vet or behaviourist approves them (docs/lesson-clips.md)
   statusBanner: false,  // a dismissible service notice at the top of the app with config.js statusText, the same message as status.html; remotely only off (docs/status.md)
+  launchKit: false,      // launch kit: the waitlist queue with invite links ("move up the queue"), share cards, campaign tags only with consent, launchAt countdown and "Start now" on join.html, the admin Launch tab (docs/launch-kit.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

@@ -104,6 +104,17 @@
     document.head.appendChild(s);
   })();
 
+  // The launch kit on join.html (docs/launch-kit.md), only with the launchKit flag on in config.js: its styles and
+  // js/launch/join.js, which the page's own script then calls (window.TRLaunchJoin). With it off, nothing more loads.
+  // The address is noted now, before the page's script tidies it, for the invite code and campaign tags.
+  (function launchKitJoin() {
+    var raw = window.TR_CONFIG || {};
+    if (!(raw.flags && raw.flags.launchKit === true) || !document.querySelector("form#join") || !document.getElementById("confirm")) return;
+    window.TRLaunchArrival = location.search;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "launch.css"; document.head.appendChild(l);
+    var s = document.createElement("script"); s.type = "module"; s.src = "js/launch/join.js"; document.head.appendChild(s);
+  })();
+
   window.TRPages = { PLACES: PLACES, placeName: function (id) { return NAMES[id] || ""; }, config: config, supabasePost: supabasePost, workerPost: workerPost, ukDate: ukDate,
     campaignUpdates: campaignUpdates };
 })();

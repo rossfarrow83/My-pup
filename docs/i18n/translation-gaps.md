@@ -163,3 +163,23 @@ button's own label (`learn.try.check`). The language menu in Me now names the ap
 Deutsch, Cymraeg) instead of asking the browser, which said "Welsh" where it had no Welsh data.
 
 | `lessonclips.credit` | Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Trial Run. | (draft, needs native review) | (draft, needs native review) |
+
+## Launch kit (branch `feat/launchkit`, `launchKit` flag, docs/launch-kit.md)
+
+`content/{en,de,cy}/strings-launch.json` (50 keys): the status line, countdown, "Start now", the public count, the
+queue card, the invite link and Share my place. The German and Welsh files are **drafts that need native review**
+(German in "du", Welsh in "chi", as the glossaries). Terms chosen, to confirm:
+
+| English | German | Welsh |
+|---|---|---|
+| Your place in the queue | Dein Platz in der Warteschlange | Eich lle yn y ciw |
+| Share my place | Meinen Platz teilen | Rhannu fy lle |
+| Start now | Jetzt starten | Dechrau nawr |
+| Not final: this rule may still change before launch. | Nicht endgültig: Diese Regel kann sich vor dem Start noch ändern. | Nid yn derfynol: gall y rheol hon newid cyn y lansiad. |
+| Service status | Dienststatus | Statws y gwasanaeth |
+
+Plurals: `launch.days`, `launch.hours`, `launch.minutes` and `launch.queue_friends` have `one`/`other` in English and
+German and all six Welsh forms (`zero`, `one`, `two`, `few`, `many`, `other`); check the Welsh mutations after the
+numbers. `join.html` itself is English only (as before), so today the German and Welsh files are read only when the
+page's `lang` is `de` or `cy`; the app's share-card note (`launch.share_note`) follows the app's language. The admin
+Launch tab is English only, like the rest of the console.

@@ -99,7 +99,11 @@ export const ANALYTICS_EVENTS = {
   qa_screen_shown: { level: D },
   /* Draft lesson clips (lessonClips flag; docs/lesson-clips.md; 0041): the course and the lesson number only */
   lesson_clip_play: { course: D, lesson: I },
-  lesson_clip_complete: { course: D, lesson: I }
+  lesson_clip_complete: { course: D, lesson: I },
+  /* The launch kit (launchKit flag; docs/launch-kit.md; 0042): campaign tags on arrival (short codes, never the address)
+     and a share of the waitlist invite link (how, never the link or the code) */
+  campaign_arrived: { source: D, medium: D, campaign: D, content: D, invite: B },
+  launch_invite_shared: { method: D }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

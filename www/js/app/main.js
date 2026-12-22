@@ -306,6 +306,9 @@ later(() => flags.flag("art2") === true && catsSpecies.catMode, "art2Kitten", ()
 /* draft lesson clips: one narrated clip per lesson on its first card, marked as a draft until reviewed, from the static
    files in www/video/lessons/ (lessonClips flag; docs/lesson-clips.md). After the Road; nothing fetched until a lesson opens. */
 later(on("lessonClips"), "lessonClips", () => import("./features/lessonclips/index.js"), { after: true });
+/* The launch kit (launchKit flag; docs/launch-kit.md): campaign tags and waitlist invites on arrival, the invite link on
+   the share card. join.html has its own part (js/launch/join.js, added by js/pages.js). */
+later(on("launchKit"), "launchKit", () => import("./features/launch/index.js"), { after: true });
 
 /* service status: a dismissible notice at the top of the app, the same message as status.html (statusBanner flag, and only
    when config.js statusText holds a message; docs/status.md). After the Road; nothing fetched otherwise. */

@@ -31,6 +31,10 @@ export function shareHtml() {
 }
 /* Other features draw on the card last: SHARE_DRAW.push((g, W, H) => ...) (features/backers.js adds a rosette). */
 export const SHARE_DRAW = [];
+/* The link the card carries: the site's address, unless a feature sets SHARE_LINK.url (features/launch: the person's
+   waitlist invite link while the waitlist is open, launchKit flag). */
+export const SHARE_LINK = { url: "" };
+export const shareLink = () => SHARE_LINK.url || HOSTED;
 export const svgUrl = (svg, w, h) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `));
 export function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
 export async function shareCanvas(withName) {
@@ -57,7 +61,7 @@ export async function shareCanvas(withName) {
   plate(W - 210, y0 - 75, 2.3, certReady() ? "P" : "L");
   g.font = `400 34px ${body}`; g.fillStyle = "#4A564F"; g.fillText(t("share.of_10_stops_on_the", { done, v1: ageText(pupWeeks()) }), 80, y0 + 110);
   g.font = `700 34px ${body}`; g.fillStyle = "#17201B"; g.fillText(t("share.learn_to_own_a_dog"), 80, H - 120);
-  g.font = `400 30px ${body}`; g.fillStyle = "#4A564F"; g.fillText(HOSTED.replace(/^https:\/\//, "").replace(/\/$/, ""), 80, H - 70);
+  g.font = `400 30px ${body}`; g.fillStyle = "#4A564F"; g.fillText(shareLink().replace(/^https:\/\//, "").replace(/\/$/, ""), 80, H - 70);
   for (const f of SHARE_DRAW) { try { f(g, W, H); } catch (e) { /* the card still works without it */ } }
   return c;
 }
@@ -74,12 +78,13 @@ export async function makeShare() {
   const st = (m) => { const n = $("#share-st"); if (n) n.textContent = m; };
   const go = $("#share-go");
   if (go) go.addEventListener("click", async () => {
-    try { await navigator.share({ files: [file], text: plainText(shareText(withName)), url: HOSTED }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
+    try { await navigator.share({ files: [file], text: plainText(shareText(withName)), url: shareLink() }); st(t("share.shared")); track("share_card", { method: "share", stops: stopsDone(), name: withName }); }
     catch (e) { st(e && e.name === "AbortError" ? t("share.not_shared") : t("share.sharing_did_not_work_here")); }
   });
   const dl = $("#share-dl"); if (dl) dl.addEventListener("click", () => track("share_card", { method: "download", stops: stopsDone(), name: withName }));
   const cp = $("#share-copy"); if (cp) cp.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(plainText(HOSTED)); st(t("share.link_copied", { HOSTED })); } catch (e) { st(t("share.copy_this_link", { HOSTED })); }
+    const link = shareLink();
+    try { await navigator.clipboard.writeText(plainText(link)); st(t("share.link_copied", { HOSTED: link })); } catch (e) { st(t("share.copy_this_link", { HOSTED: link })); }
     track("share_card", { method: "link", stops: stopsDone(), name: withName });
   });
 }

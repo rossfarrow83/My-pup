@@ -8,12 +8,11 @@
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { registerAction } from "../../core/registry.js";
-import { HOSTED } from "../../core/site.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { stopsDone } from "../road.js";
-import { makeShare, shareCanvas, shareText } from "../share.js";
+import { makeShare, shareCanvas, shareLink, shareText } from "../share.js";
 import { plugin } from "./native.js";
 
 export const ON = flag("nativeShare");
@@ -39,7 +38,7 @@ export async function nativeShareCard() {
   const go = $("#share-native");
   if (go) go.addEventListener("click", async () => {
     try {
-      const opts = { text: line, url: HOSTED, dialogTitle: t("share.share") };
+      const opts = { text: line, url: shareLink(), dialogTitle: t("share.share") };
       if (uri) opts.files = [uri];
       await sh.share(opts);
       st(t("share.shared")); track("share_card", { method: "native", stops: stopsDone(), name: withName, picture: !!uri });
