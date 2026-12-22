@@ -134,4 +134,5 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-tapwhat { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 4; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 14px; pointer-events: none; }
 .sim-pup.flipped .sim-bubble { transform: scaleX(-1); right: auto; left: -4px; }
 /* With a card open the bar holds only "Phone the vet": let it scroll with the page so it never covers the options. */
-.sim-play:has(#sim-card) .sim-bar { position: static; }
+/* The same while paused: on a short phone the stuck bar covered the pause card's "Carry on" (the bar's actions wait until the game carries on). */
+.sim-play:has(#sim-card) .sim-bar, .sim-play:has(#sim-pausedcard) .sim-bar { position: static; }
