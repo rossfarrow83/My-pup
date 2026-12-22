@@ -35,7 +35,7 @@ const SUPA = 'https://proj.supabase.co';
 const WITH_SUPA = CONFIG.replace('supabaseUrl: ""', `supabaseUrl: "${SUPA}"`).replace('supabaseAnonKey: ""', 'supabaseAnonKey: "anon"');
 const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-launch.json'), 'utf8'));
 const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8')).name;
-const HOSTED = 'https://rossfarrow83.github.io/My-pup/';
+const HOSTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8')).siteUrl;   /* the hosted site address (npm run rebrand may change it) */
 const KEY = 'trialrun.launch.v1';
 const T0 = '2026-03-01T10:00:00Z';
 const LAUNCH = '2026-03-03T09:00:00Z';   // two days (less an hour) after T0
@@ -212,7 +212,7 @@ function makeDb() {
     check(st && st.own && st.own.code === amyCode && /^[A-Za-z0-9_-]{40,64}$/.test(st.own.key) && !st.tags, 'the device keeps the person\'s own code and status key, and no tags', st);
     check((await text(p, '#lk-place')) === EN['launch.queue_pending'], 'before confirming: the place counts once confirmed', await text(p, '#lk-place'));
     check(await p.inputValue('#lk-link') === `${HOSTED}join.html?invite=${amyCode}`, 'the invite link carries the opaque code only', await p.inputValue('#lk-link'));
-    check(!/amy|example/i.test(await p.inputValue('#lk-link')), 'no personal data in the link');
+    check(!/amy|example/i.test((await p.inputValue('#lk-link')).replace(HOSTED, '')), 'no personal data in the link');   /* the site address may itself say "example" (tests/rebrand.test.mjs) */
     check((await text(p, '#lk-rule')).includes(fill(EN['launch.queue_rule'], { bonus: 5, cap: 10 })) && (await text(p, '#lk-draft')) === EN['launch.queue_rule_draft'], 'the rule is shown, marked not final while the settings are placeholders');
     await p.context().close();
   }
@@ -250,7 +250,7 @@ function makeDb() {
     const line = fill(EN['launch.card_place_named'], { name: 'Amy', position: 3 });
     check(img.w === 1080 && img.h === 1080 && img.png, 'the picture is a 1080 px PNG made in the browser', img);
     check(img.alt === fill(EN['launch.card_alt'], { text: line, cta: EN['launch.card_cta'], link: `${HOSTED}join.html?invite=${amyCode}` }), 'its alt text says what it shows, with the first name only', img.alt);
-    check(!/Example|Smith|07700|amy@/.test(img.alt), 'nothing but the first name the person typed');
+    check(!/Example|Smith|07700|amy@/.test(img.alt.split(BRAND).join('').split(HOSTED).join('')), 'nothing but the first name the person typed');
     check(await p.locator('a#lk-card-dl[download]').count() === 1, 'without a share sheet: a download');
     await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await p.click('#lk-copy'); await settle(p);

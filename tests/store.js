@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
 const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const STR = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-store.json'), 'utf8'));
 const SB = 'https://fake-project.supabase.co', ASK = 'https://ask.test', EMAIL = 'https://email.test';
-const SITE = 'https://rossfarrow83.github.io/My-pup/';
+const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8')).siteUrl;   /* the site address (npm run rebrand may change it) */
 const ANSWER_ID = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
 const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'sco', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, name: 'Rosie Smith' };
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'apikey, authorization, content-type, prefer', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Content-Type': 'application/json' };
@@ -260,7 +260,7 @@ const capacitor = (o) => {
     if (await w.locator('#share-copy').count()) {
       await w.click('#share-copy');
       await w.waitForFunction(() => document.getElementById('share-st').textContent.length > 0);
-      check(/rossfarrow83\.github\.io\/My-pup/.test(await w.locator('#share-st').innerText()), 'web: copy link gives the site address');
+      check((await w.locator('#share-st').innerText()).includes(SITE.replace(/^https:\/\//, '').replace(/\/$/, '')), 'web: copy link gives the site address');
     }
     await w.context().close();
 

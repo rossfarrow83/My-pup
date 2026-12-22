@@ -19,7 +19,7 @@
    --check and --list only read PNG headers and need nothing.
 
    Not covered: the Android notification icon (res/drawable/ic_stat_trialrun.xml, a one-colour vector: redraw it from
-   the logo by hand), and iOS dark and tinted icon variants (optional; add them in Xcode if wanted). */
+   the logo by hand; npm run rebrand renames the file, not the drawing), and iOS dark and tinted icon variants (optional; add them in Xcode if wanted). */
 import fs from "fs";
 import path from "path";
 import { createRequire } from "module";

@@ -142,7 +142,7 @@ test("feed: valid podcast RSS 2.0, approved and ready episodes only, Podcasting 
   const feed = F.buildFeed(args);
   assert.deepEqual(F.validateFeed(feed.xml), []);
   assert.equal(F.buildFeed(args).xml, feed.xml, "the same content gives the same feed");
-  const x = feed.xml;
+  const x = feed.xml, SITE = args.brand.siteUrl.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");   /* brand.json's site address */
   assert.match(x, /<rss version="2.0" xmlns:itunes="http:\/\/www.itunes.com\/dtds\/podcast-1.0.dtd" xmlns:podcast="https:\/\/podcastindex.org\/namespace\/1.0"/);
   assert.match(x, /<title>Trial Run: the podcast<\/title>/);
   assert.match(x, /<language>en-gb<\/language>/);
@@ -150,10 +150,10 @@ test("feed: valid podcast RSS 2.0, approved and ready episodes only, Podcasting 
   assert.match(x, /<itunes:owner><itunes:name>Trial Run<\/itunes:name><itunes:email>owner@example.test<\/itunes:email><\/itunes:owner>/);
   assert.equal((x.match(/<item>/g) || []).length, 2);
   assert.ok(!/example-draft|example-no-transcript/.test(x), "no draft or unready episode");
-  assert.match(x, /<enclosure url="https:\/\/rossfarrow83.github.io\/My-pup\/media\/podcasts\/example-test-only.wav" length="8044" type="audio\/wav"\/>/);
+  assert.match(x, new RegExp(`<enclosure url="${SITE}media\\/podcasts\\/example-test-only.wav" length="8044" type="audio\\/wav"\\/>`));
   assert.match(x, /<podcast:transcript url="[^"]+example-test-only.vtt" type="text\/vtt" language="en" rel="captions"\/>/);
   assert.match(x, /<podcast:transcript url="[^"]+example-plain-test-only.txt" type="text\/plain" language="en"\/>/);
-  assert.match(x, /<podcast:chapters url="https:\/\/rossfarrow83.github.io\/My-pup\/podcast\/chapters\/example-panel.json" type="application\/json\+chapters"\/>/);
+  assert.match(x, new RegExp(`<podcast:chapters url="${SITE}podcast\\/chapters\\/example-panel.json" type="application\\/json\\+chapters"\\/>`));
   assert.match(x, /<podcast:person role="host">Example Host<\/podcast:person>/);
   assert.match(x, /<podcast:person role="guest">Example Behaviourist<\/podcast:person>/);
   assert.match(x, /Declared interests: Example declared interest: paid talks/);

@@ -5,11 +5,12 @@
    Written from brand.json:
      www/css/brand.css            the colour and font variables (light, dark, and the forced themes)
      www/index.html               <title>, the home-screen title and the theme-color meta tags
-     www/manifest.webmanifest     name, short_name, description, background and theme colours
+     www/manifest.webmanifest     name, short_name (shortName, else name), description, background and theme colours
      capacitor.config.json        appId, appName, backgroundColor, the notification icon colour
    The app itself reads brand.json at start-up (name in wording via {brand}, the plate mark, the site address).
    Not covered (see docs/ARCHITECTURE.md, Rebrand): icons, the native projects in ios/ and android/ (bundle ids,
-   display names, splash screens), the static pages (join, verify, privacy, terms) and store listings. */
+   display names, splash screens), the static pages (join, verify, privacy, terms) and store listings: a change of name
+   does all of those with npm run rebrand (scripts/rebrand.mjs, docs/rebrand.md), which then runs this. */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -17,6 +18,8 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, "www/brand.json"), "utf8"));
+/* The name under the home-screen icon: shortName when the full name is too long for it (iOS cuts at about 12). */
+const SHORT = B.shortName || B.name;
 const stale = [];
 
 function put(rel, text) {
@@ -56,13 +59,13 @@ ${vars(B.colours.light, "  ")}
 edit("www/index.html", (s) => s
   .replace(/<meta name="theme-color" content="[^"]*" media="\(prefers-color-scheme: light\)">/, `<meta name="theme-color" content="${B.colours.light.paper}" media="(prefers-color-scheme: light)">`)
   .replace(/<meta name="theme-color" content="[^"]*" media="\(prefers-color-scheme: dark\)">/, `<meta name="theme-color" content="${B.colours.dark.paper}" media="(prefers-color-scheme: dark)">`)
-  .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*">/, `<meta name="apple-mobile-web-app-title" content="${attr(B.name)}">`)
+  .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*">/, `<meta name="apple-mobile-web-app-title" content="${attr(SHORT)}">`)
   .replace(/<title>[^<]*<\/title>/, `<title>${attr(B.title)}</title>`));
 
 /* manifest.webmanifest */
 edit("www/manifest.webmanifest", (s) => {
   const m = JSON.parse(s);
-  Object.assign(m, { name: B.name, short_name: B.name, description: B.description, background_color: B.colours.light.paper, theme_color: B.colours.light.paper });
+  Object.assign(m, { name: B.name, short_name: SHORT, description: B.description, background_color: B.colours.light.paper, theme_color: B.colours.light.paper });
   return JSON.stringify(m, null, 2).replace(/\{\n\s+"src": ("[^"]+"),\n\s+"sizes": ("[^"]+"),\n\s+"type": ("[^"]+")(,\n\s+"purpose": ("[^"]+"))?\n\s+\}/g,
     (x, src, sizes, type, p, purpose) => `{ "src": ${src}, "sizes": ${sizes}, "type": ${type}${purpose ? `, "purpose": ${purpose}` : ""} }`) + "\n";
 });

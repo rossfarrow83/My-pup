@@ -60,7 +60,8 @@ const GIT_ENV = { GIT_AUTHOR_NAME: "Owner", GIT_AUTHOR_EMAIL: "owner@example.tes
 function tmpRepo(values = {}) {
   const r = path.join(TMP, "repo-" + (++n));
   for (const d of ["www", "supabase/migrations", "worker/payments", "worker/ask", "worker/email"]) fs.mkdirSync(path.join(r, d), { recursive: true });
-  fs.writeFileSync(path.join(r, "www/config.js"), Object.keys(values).length ? setConfig(CONFIG, { values }) : CONFIG);
+  /* On the GitHub Pages address, as shipped before a domain is chosen (npm run rebrand --domain changes config.js). */
+  fs.writeFileSync(path.join(r, "www/config.js"), setConfig(CONFIG, { values: Object.assign({ siteUrl: "https://rossfarrow83.github.io/My-pup/" }, values) }));
   for (const f of fs.readdirSync(path.join(ROOT, "supabase/migrations"))) fs.copyFileSync(path.join(ROOT, "supabase/migrations", f), path.join(r, "supabase/migrations", f));
   for (const f of ["word-filter.sql", "answer-key.sql"]) fs.copyFileSync(path.join(ROOT, "supabase", f), path.join(r, "supabase", f));
   for (const w of ["payments", "ask", "email"]) fs.copyFileSync(path.join(ROOT, "worker", w, "wrangler.toml"), path.join(r, "worker", w, "wrangler.toml"));
@@ -69,6 +70,7 @@ function tmpRepo(values = {}) {
   return r;
 }
 const gitOut = (r, ...a) => spawnSync("git", a, { cwd: r, encoding: "utf8" }).stdout.trim();
+const mainConfig = (r) => spawnSync("git", ["show", "main:www/config.js"], { cwd: r, encoding: "utf8" }).stdout;
 
 /* Stand-in commands: psql and wrangler that log what they were asked, with the environment they could see. */
 const BIN = path.join(TMP, "bin");
@@ -275,7 +277,7 @@ test("setup:supabase refuses a service key, another project's key, a wrong addre
   assert.equal(x.code, 1); assert.match(x.out, /connection string is for project zzzzzzzzzzzzzzzzzzzz/); assert.deepEqual(calls(), [], "no database contacted");
   assert.equal(gitOut(r, "status", "--porcelain"), "");
   assert.equal(gitOut(r, "branch", "--list", "switch-on/*"), "", "nothing created by any refusal");
-  assert.equal(fs.readFileSync(path.join(r, "www/config.js"), "utf8"), CONFIG);
+  assert.equal(fs.readFileSync(path.join(r, "www/config.js"), "utf8"), mainConfig(r));
 });
 
 test("setup:supabase applies migrations in order with psql (password only in the environment), then commits config.js on switch-on/supabase", async () => {
@@ -313,7 +315,7 @@ test("setup:supabase stops on a failing migration and leaves config.js alone", a
   assert.match(out, /0003_entitlements\.sql failed and was rolled back/);
   assert.match(out, /These ran before it and are kept: 0001, 0002/);
   assert.equal(gitOut(r, "branch", "--show-current"), "main");
-  assert.equal(fs.readFileSync(path.join(r, "www/config.js"), "utf8"), CONFIG);
+  assert.equal(fs.readFileSync(path.join(r, "www/config.js"), "utf8"), mainConfig(r));
 });
 
 /* ---------- setup:worker ---------- */

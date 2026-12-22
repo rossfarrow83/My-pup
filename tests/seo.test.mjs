@@ -25,6 +25,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WWW = path.join(ROOT, "www");
 const BRAND = JSON.parse(fs.readFileSync(path.join(WWW, "brand.json"), "utf8"));
 const REAL = Object.assign({}, BRAND, { siteUrl: "https://puppy.example.test/" });
+const GH = Object.assign({}, BRAND, { siteUrl: "https://rossfarrow83.github.io/My-pup/" });   /* the GitHub Pages address (brand.json's until a domain is chosen) */
 const CONFIG = L.readConfig(path.join(WWW, "config.js"));
 const ON = (seo) => Object.assign({}, CONFIG, { seo: Object.assign({}, CONFIG.seo, { publish: true }, seo || {}) });
 const robotsOf = (html) => /<meta name="robots" content="([^"]*)">/.exec(html)[1];
@@ -157,10 +158,10 @@ test("pages: one h1, lang, canonical, valid links between pages, to the app, sty
 });
 
 test("the gate: publish is refused on a GitHub Pages address, a sub-path or http", async () => {
-  await assert.rejects(build({ config: ON(), brand: BRAND }), /GitHub Pages/);
+  await assert.rejects(build({ config: ON(), brand: GH }), /GitHub Pages/);
   await assert.rejects(build({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "https://puppy.example.test/app/" }) }), /root of its host/);
   await assert.rejects(build({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "http://puppy.example.test/" }) }), /https/);
-  const off = await build({ brand: BRAND });
+  const off = await build({ brand: GH });
   assert.equal(off.seo.publish, false, "unpublished on the GitHub Pages address is fine");
 });
 

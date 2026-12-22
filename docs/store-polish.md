@@ -145,7 +145,9 @@ This build ran it once for Android and iOS: the Android launcher icons and both 
 Capacitor's default pictures, and now show the placeholder L-plate. The web icons were left as they were.
 
 Not covered: the Android notification icon (`res/drawable/ic_stat_trialrun.xml`, a one-colour vector, to redraw by
-hand from the logo) and iOS dark and tinted icon variants (optional, in Xcode).
+hand from the logo; `npm run rebrand` renames the file and its uses, not the drawing) and iOS dark and tinted icon
+variants (optional, in Xcode). For a change of name, `npm run rebrand -- --name ... --logo logo.svg` runs this script
+with the logo along with everything else (`docs/rebrand.md`).
 
 ## Owner steps
 

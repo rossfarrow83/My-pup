@@ -129,7 +129,7 @@ The other browser tests run the same way (`node tests/pages.js`, `account.js`, `
 
 - **Hosted site and the native apps** use `www/` as it is: the browser (or Capacitor's web view) loads the modules and content files directly.
 - **Single file**: `npm run build:single` writes `dist/single/index.html`, with every style, font, script and the English content inlined. This is the version to publish where other files cannot be loaded.
-- After adding, moving or removing a file in `www/`, run `npm run sw` to update the offline list in `www/sw.js`. After editing `www/brand.json`, run `npm run brand`.
+- After adding, moving or removing a file in `www/`, run `npm run sw` to update the offline list in `www/sw.js`. After editing `www/brand.json`, run `npm run brand`. To change the product's name everywhere (the app, pages, emails, native apps, docs) once it is chosen: `npm run rebrand -- --name "<Name>" --dry-run`, then without `--dry-run` (`docs/rebrand.md`).
 
 ## The road to your P-plate
 

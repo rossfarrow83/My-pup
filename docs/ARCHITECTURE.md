@@ -287,26 +287,35 @@ With every flag off only the course's screens are fetched, after the first scree
 
 ## Rebrand
 
-For the web app, a rebrand is one file:
-1. Edit `www/brand.json`: name, title, tagline, description, site address, app id, colours (light and dark), fonts, and the mark's paths and colours.
-2. Run `npm run brand`. It writes `css/brand.css`, the `index.html` title and theme colours, `manifest.webmanifest` and `capacitor.config.json` (`appId`, `appName`, background colour, notification icon colour). CI checks they match.
-3. Wording uses `{brand}`, so the name changes everywhere in the app.
-4. Run `npm run seo`: the search pages (`www/guides/`, `docs/seo.md`) carry the name and use `siteUrl` for their canonical addresses. CI fails until they match.
+The product's name is a working name until the owner chooses the real one. Changing it is one command and a review
+(`docs/rebrand.md`):
 
-Not covered by `brand.json`, to do by hand:
+```
+npm run rebrand -- --name "<Name>" [--short "<Home-screen name>"] [--domain example.com] [--app-id com.example.app] [--logo logo.svg] [--dry-run]
+```
 
-- **Icons and images:** `www/icons/`, the iOS app icon and splash (`ios/App/App/Assets.xcassets`) and the Android launcher icons and splash (`android/app/src/main/res/`) come from one master with `scripts/app-icons.mjs --master <logo>` (`docs/store-polish.md`); the notification small icon (`ic_stat_trialrun`) is still by hand. Store screenshots: `scripts/store-screenshots.mjs`.
-- **Native projects:**
-  - **iOS:** the bundle identifier and display name in the Xcode project (`ios/App/App.xcodeproj`, `Info.plist`).
-  - **Android:** `applicationId` and the app name in `android/app/build.gradle` and `res/values/strings.xml`, and the Java package folder if you change it.
-  - Run `npx cap sync` afterwards.
-- **Static pages and their styles:** `join.html`, `verify.html`, `privacy.html`, `terms.html` and `pages.css`.
-- **Outside the repo:** store listings, screenshots, the GitHub Pages address, the Supabase project and email templates, and the Worker name (`worker/ask/wrangler.toml`).
-- **Leave these alone:**
-  - the storage key `trialrun.v1`, or existing users lose their progress;
-  - calendar UIDs (`@trialrun`);
-  - cache names in `sw.js`;
-  - analytics event names.
+`scripts/rebrand.mjs` checks the input, refuses `main`/`master` and unsaved edits, makes the branch `rebrand/<slug>`, and
+commits there (never pushes). It rewrites the name in every text file a person reads (the app's wording in every
+locale, the static pages, the email templates, the Workers' messages, notifications, the native apps, the docs and
+the tests that check them), writes `www/brand.json`, sets the home-screen names (`Info.plist` `CFBundleDisplayName`,
+Android `app_name`, the manifest's `short_name`), and with `--app-id` the bundle id and application id, the Java package
+folder, the widgets' App Group and the app link files; with `--domain` the site address, the Workers' `SITE_URL` and
+allowed origins, `config.js` `appLinkHosts` and the support and security addresses; with `--logo` every icon and splash
+screen (`scripts/app-icons.mjs`). The notification icon's resource is renamed (`ic_stat_<slug>`), and the hashes of
+inline scripts in the pages' Content-Security-Policy follow their wording. It then runs `npm run brand`, `npm run seo`,
+`scripts/app-links.mjs`, the email Worker's templates and `npm run sw`, checks the native ids agree, and scans for every
+remaining old name: each must fit a rule in `SCAN_RULES` (with its reason), or the run fails and nothing is committed.
+`npm run rebrand -- --scan` lists them at any time.
+
+Never changed, on purpose (the reasons are in `SCAN_RULES` and `docs/rebrand.md`): the storage keys (`trialrun.v1` and
+every `trialrun.*` key, or people lose their progress), service worker cache names, saved-file and export formats,
+calendar UIDs (`@trialrun`), notification tags and in-page event names, analytics event names and flag names, the
+database (migrations, cron jobs, test databases), Worker and Pages project names, the partner webhook headers
+(`X-TrialRun-*`) and the native class, plugin and target names. `tests/rebrand.test.mjs` runs the command on a copy of
+the repository with a made-up name and proves both lists.
+
+Still outside the repository: the store listings and console names, DNS, Supabase redirect URLs and auth templates,
+the email sending domain, the Kickstarter page and the business pack (`docs/rebrand.md`, "Outside this repository").
 
 ## Parallel work: who owns which files
 
@@ -351,6 +360,7 @@ Each workstream works mostly in files it creates. Shared files have fixed places
 | Referrals and gifting | `features/referrals/`, `strings-referrals.json`, `www/js/admin/referrals.js`, `supabase/migrations/0033_referrals.sql`, `supabase/tests/referrals_check.sql`, `tests/referrals.js`, `docs/referrals.md` | `referrals` flag (off; off-only remotely); two `later(...)` lines in `main.js` and the `backers` line's condition (backers or referrals); one `createReferrals` block in `www/js/admin/console.js`; the redeem screen in `features/backers.js` (gift and partner codes, `strings-backers.json`); `POST /gift`, the gift webhook branch, `gift_refunded` and `databasePartnerCodes` in `worker/payments` (behind `GIFTS` and `PARTNER_CODES`, both off); `backer_redeem` and `user_data_export` wrapped in 0033; coverage rows in `supabase/tests/privacy_check.sql`; a section in `www/privacy.html` |
 | Lifecycle messages | `features/lifecycle/`, `content/*/lifecycle.json`, `strings-lifecycle.json`, `content/*/emails/lifecycle_*.json`, `www/js/admin/lifecycle.js`, `supabase/migrations/0031_lifecycle.sql`, `supabase/tests/lifecycle_check.sql`, `worker/email/test/lifecycle.test.ts`, `tests/lifecycle.js`, `docs/lifecycle.md` | `lifecycle` flag (off; off-only remotely); the `lifecycle` category in `notify/policy.js` and `notify/index.js` (`NT_RANGES`, ids 45000-45009) and `strings-notify.json`; `lifecycle_message` in the analytics catalogue; one `createLifecycle` block in `www/js/admin/console.js`; `footer_lifecycle` / `unsubscribe_lifecycle` in `emails/layout.json`; the `lifecycle` category in `worker/email/src/render.ts`, `index.ts`, `policy.ts` and `LIFECYCLE_EMAILS` in `wrangler.toml`; the `lifecycle` choice in `email-preferences.html`; `email_category`, `email_claim_due` and `user_data_export` wrapped in 0031; `review-plan.js` |
 | Sound and haptics | `features/sound/`, `www/sounds/` (files and `manifest.json`), `scripts/sounds/make-sounds.py`, `strings-sound.json`, `tests/sound.js`, `docs/sound.md` | `soundEngine` flag (on as shipped; off-only remotely); `soundCue` and `soundHtml` in `core/registry.js`, called one line each from `core/ui.js` (`fx`), `onboarding.js` (the celebration buzz, and `soundHtml("onboard")` on the "Nice!" card), `simui/feedback.js` (`haptic`), `simui/play.js` (the view after each minute), `simui/settings.js` (the panel), `me.js` (the Settings card), `trial/quick.js` and `cats/trial.js` (`soundCue("act")`); everything else (badges, levels, stops, the P-plate, results, the certificate, the streak, tabs, buttons, lesson cards, toasts, errors) is read by the sound module itself from the progress and the page; `sounds/manifest.json` in `scripts/sw-list.mjs` (the sound files are cached when first fetched, not up front) |
+| Rebrand tool | `scripts/rebrand.mjs`, `tests/rebrand.test.mjs`, `docs/rebrand.md` | `package.json` `rebrand`; `scripts/brand.mjs` (`shortName`); one step at the end of the app job in `tests.yml`. No flag: a tool, run once by the owner |
 | Search pages | `scripts/seo-pages.mjs`, `www/guides/` (generated), `www/robots.txt` (generated), `content/<locale>/seo.json`, `tests/seo.js`, `tests/seo.test.mjs`, `docs/seo.md` | `config.js` `seo` (not a feature flag: `publish` off keeps every page noindex, out of the sitemap and robots.txt, and unlinked from the app); the `seo` area in `features/review-plan.js`; `scripts/sw-list.mjs` (leaves `seo.json` out of the offline list); `scripts/stage.mjs` (staging pages noindex); the check in `tests.yml` |
 
 | Partner portal, second version | `features/partners2/`, `strings-partners2.json`, `www/partners/partners2.js`, `www/partners/verify-brand.js`, `www/js/admin/partners2.js`, `content/*/emails/partner_bulk_invite.json`, `supabase/migrations/0034_partners2.sql`, `supabase/tests/partners2_check.sql`, `tests/partners2.js`, `worker/email/test/partners2.test.ts`, `docs/partners2.md` | `partners2` flag (off); `main.js` `later` line; `portal.js` (`EXT` and `PORTAL`, one call at each place); `js/pages.js` (adds `verify-brand.js` to the check page); `console.js` (wiring, as for meet-ups); `css/partners.css`, `partners.css`, `pages.css`, `admin.css` (a few lines each); `worker/email` (`render.ts`, `index.ts`, `policy.ts`: the `partner_bulk_invite` service email); the wraps in 0034 (`accept_partner_invite`, `partner_invite_info`, `email_category`, `email_claim_due`, `user_data_export`); `supabase/tests/run.sh`, `security_check.sql`, `privacy_check.sql` (one line each) |
