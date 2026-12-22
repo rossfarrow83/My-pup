@@ -1,0 +1,15 @@
+{
+  "g.mode": "Your puppy is never punished in this game.",
+  "g.mode-ok": "The puppy is never hurt, and telling it off never helps.",
+  "g.wag": "A wagging tail means a happy dog.",
+  "g.wag-friendly": "Look for a happy wag before you stroke it.",
+  "g.wag-ok": "A wagging tail does not always mean a friendly dog. Read the whole body.",
+  "g.wag-myth": "Myth: a wagging tail means a happy dog. Fact: read the whole dog.",
+  "g.licence": "You don’t need a licence to own a dog in the UK.",
+  "g.licence-ok": "In England, Scotland and Wales you do not need a licence to own a dog; in Northern Ireland every dog needs a licence from the local council.",
+  "sim.ui.room.kitchen": "kitchen",
+  "sim.ui.room.living": "Living Room",
+  "sim.ui.room.garden": "Garden",
+  "onboarding.garden_door": "{toilet}Garden door",
+  "sim.ui.act.carry_to": "Carry to the {room}"
+}

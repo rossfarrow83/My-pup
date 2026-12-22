@@ -1,0 +1,49 @@
+{
+ "type": "rescue-road",
+ "version": 1,
+ "about": "Test road: stop titles phrased as questions.",
+ "items": [
+  {
+   "id": "stop-1",
+   "n": 1,
+   "title": "Is a rescue dog right for you",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-2",
+   "n": 2,
+   "title": "Choosing a rescue",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-3",
+   "n": 3,
+   "title": "Is now the right time?",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "roadItems": [
+  {
+   "id": "place",
+   "title": "Where you live",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

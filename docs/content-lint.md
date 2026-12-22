@@ -39,6 +39,9 @@ keys used in code (`tests/structure.js`).
 | Broken reference | A lesson card (`card`: `l<n>-c<k>` or `l<n>-eyes`) that is not in the matching lessons file (`lessons.json`, `cat-lessons.json`, `rescue-lessons.json`); a `skill` not in the matching skills file; a Road stop item that is neither a lesson that exists (`l<n>`) nor in the same file's `roadItems`; a `lifecycle.json` step whose `go` is not a registered screen (`registerView` in `www/js/app`) or a Road stop that exists (`stop:<n>`), or whose email `template` is not in `content/en/emails/`; a simulation lesson tag not in its `events.json` `lessonMap`, a `lessonMap` lesson that does not exist, a scenario beat `ref` that is not a card, a `sourceIds` entry not in `sim/sources.json` or `kitsim/sources.json`; "lesson 13" in English text when there is no lesson 13; a link in wording (`<a href="...">`) to a page that is not in `www/`. |
 | Duplicate id | The same `id` twice in one list, in any file of any locale. |
 | Markup | Wording is inserted as HTML (`core/i18n.js`), so it may use `<b>`, `<i>`, `<strong>`, `<em>`, `<br>` and `<a href="...">`, balanced. Any other tag, or a lone `<` or `>`, is an error: the browser swallows `<time>` or `<name>` and the words vanish. Write `&lt;time&gt;` to show angle brackets. Content files are escaped when shown, so any tag in content text is an error (it would show as typed). A file that is not valid JSON is reported here too. |
+| Banned phrase | Wording that contradicted the agreed version of a claim, in any English text (content, emails, the simulations, and the site's pages `www/*.html` and `www/guides/`): "never punished" (the trials let you tell the puppy off; say "the puppy is never hurt, and telling it off never helps"), a wag that "means" a happy or friendly dog (unless the sentence calls it a myth), and "you don't need a (dog) licence" unless the same text names Northern Ireland. Goes to the vet and behaviourist, or the lawyer for the licence. `docs/content-consistency.md` |
+| Label case | A room or place label shown on its own (`sim.ui.room.*`, `sim.ui.obj.*`, the first run's garden door, bed and bowl) that does not start with a capital, or in English is in Title Case ("Living Room"); a room name in `sim/rooms.json` or `kitsim/rooms.json`, which is used inside sentences, that starts with a capital (not checked in German). Every language |
+| Question mark | A Road stop, Road item or lesson title in English that starts like a question ("Is ...", "Can ...", "What is ...") without a "?", and a translation of a title that ends in "?" without one |
 
 ## Warnings (report only, never a failure)
 
@@ -116,3 +119,11 @@ The German and Welsh translations of those texts already used their own terms, s
 were accepted as they are (no text in German or Welsh changed except the Welsh copy of the portal line). Nothing that
 was found about health, behaviour or the law was changed: those are for the reviewers. No US spellings were found in
 the English apart from the name of the American Veterinary Society of Animal Behavior, which keeps its own spelling.
+
+## Consistency rules (December 2026)
+
+The banned phrase, label case and question mark checks came from the consistency pass (`docs/content-consistency.md`):
+each stands for a problem that shipped once and was fixed then. Their fixture is
+`tests/fixtures/content-lint/consistency/`, a small copy of the content with each old problem next to the agreed
+wording. To change an agreed wording, follow `docs/content-consistency.md` (the reviewer first, then every place,
+then the rule's message in `BANNED`).

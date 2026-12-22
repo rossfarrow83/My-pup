@@ -1,0 +1,15 @@
+{
+  "g.mode": "Fydd eich ci bach byth yn cael niwed.",
+  "g.mode-ok": "Fydd eich ci bach byth yn cael niwed, a dydy dweud y drefn byth yn helpu.",
+  "g.wag": "Dydy cynffon sy’n ysgwyd ddim bob amser yn golygu ci cyfeillgar.",
+  "g.wag-friendly": "Edrychwch ar y corff cyfan.",
+  "g.wag-ok": "Dydy cynffon sy’n ysgwyd ddim bob amser yn golygu ci cyfeillgar.",
+  "g.wag-myth": "Myth: cynffon sy’n ysgwyd yw ci hapus. Ffaith: darllenwch y ci cyfan.",
+  "g.licence": "Yng Ngogledd Iwerddon mae angen trwydded ar bob ci.",
+  "g.licence-ok": "Yng Ngogledd Iwerddon mae angen trwydded ar bob ci.",
+  "sim.ui.room.kitchen": "cegin",
+  "sim.ui.room.living": "Lolfa",
+  "sim.ui.room.garden": "Gardd",
+  "onboarding.garden_door": "{toilet}Drws yr ardd",
+  "sim.ui.act.carry_to": "Ei gario. Ystafell: {room}"
+}

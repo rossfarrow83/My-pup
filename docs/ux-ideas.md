@@ -64,6 +64,9 @@ Each item below ends with **After:** what it does now. Idea 10 is for the conten
     "Play and training" skill on the Learn tab; the rescue Road's first stop "Is a rescue dog right for you" has no
     question mark; the simulation's room buttons are lower case ("kitchen", "living room") where the first-run room
     says "Garden door". (`j1b-ph-light-09-learn.png`, `rescue-road-cols.png`, `j7-ph-02.png`)
+    **After (consistency pass, `docs/content-consistency.md`):** the rescue stop ends with "?" (German and Welsh too);
+    the room buttons say "Kitchen", "Living room" (sentence case, lowered inside a sentence); lesson 1's skill is left
+    for the owner and editor (R1 there). The content lint now fails on both old problems.
 11. **"No time limit" and "No limit" still wrap** at 390 px in four-way speed and session choices; a shorter label
     ("Untimed") would keep the row even. (`fix-montage.png`)
     **After:** "Untimed" (German "Ohne Uhr", Welsh "Heb gloc") in the speed and session rows; each label stays on one line and the four buttons share one row at 390 px (German speed buttons a little smaller).

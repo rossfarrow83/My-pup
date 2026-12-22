@@ -30,7 +30,8 @@ export function progressCheck() {
   progressMore(quiet) && (changed = true);
   if (changed) save();
 }
-export function stopToast(st) { return t("progress.stop_done_is_now", { id: st.id, t: st.t, v1: Pname(), v2: ageText(pupWeeks()) }); }
+/* A stop title that is a question keeps its own mark: "…right for you?" then the next sentence, not "you?." */
+export function stopToast(st) { return t("progress.stop_done_is_now", { id: st.id, t: st.t, v1: Pname(), v2: ageText(pupWeeks()) }).replace(/([?!])\./g, "$1"); }
 export function progressMore(quiet) {
   const q = quiet || !S.skillSeeded; let changed = !S.skillSeeded || !S.badgesSeeded; S.skillSeeded = true;
   /* no badge messages during the first run: its own celebration is enough */

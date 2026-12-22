@@ -162,3 +162,49 @@ test("the repository's own content has no errors", async () => {
   const r = await CL.lint();
   assert.equal(r.counts.errors, 0, r.findings.filter((f) => f.level === "error").slice(0, 10).map((f) => `${f.locale}/${f.file}#${f.key}: ${f.message}`).join("\n"));
 });
+
+/* Consistency rules (docs/content-consistency.md): each fixture text is one of the problems that shipped once, next to
+   the agreed wording, which passes. */
+const CFIX = path.join(FIX, "consistency");
+const cres = await CL.lint({ content: path.join(CFIX, "content"), glossary: path.join(FIX, "glossary.md"), www: CFIX, views: new Set() });
+const cfind = (check, pred = () => true) => cres.findings.filter((f) => f.check === check && pred(f));
+const chas = (check, pred) => cfind(check, pred).length > 0;
+
+test("consistency: banned phrases (never punished, a wag that means happy or friendly, no licence without Northern Ireland)", () => {
+  for (const f of cfind("banned-phrase")) assert.equal(f.level, "error");
+  assert.ok(chas("banned-phrase", (f) => f.key === "g.mode" && /never punished/.test(f.message) && f.reviewer === "vet"));
+  assert.ok(chas("banned-phrase", (f) => f.key === "g.wag" && f.reviewer === "vet"));
+  assert.ok(chas("banned-phrase", (f) => f.key === "g.wag-friendly"), "a happy wag");
+  assert.ok(chas("banned-phrase", (f) => f.key === "g.licence" && f.reviewer === "legal"));
+  assert.ok(chas("banned-phrase", (f) => f.file === "../page.html" && /licence/.test(f.message)), "a page of the site");
+  for (const k of ["g.mode-ok", "g.wag-ok", "g.wag-myth", "g.licence-ok"]) assert.ok(!chas("banned-phrase", (f) => f.key === k), k + " is the agreed wording");
+  assert.ok(!chas("banned-phrase", (f) => f.file === "../page-ok.html"), "a page that names Northern Ireland");
+  assert.ok(!chas("banned-phrase", (f) => f.locale !== "en"), "English only");
+  assert.equal(cfind("banned-phrase").length, 5, cfind("banned-phrase").map((f) => f.key || f.file).join());
+  assert.deepEqual(CL.bannedIn("Never punish an accident: clean up and go out more often."), [], "the advice itself is fine");
+  assert.deepEqual(CL.bannedIn("Simulation: a whole trial with no accident punished"), []);
+  assert.equal(CL.bannedIn("The puppy is never punished.").length, 1);
+  assert.equal(CL.bannedIn("Dogs wag when they are happy, and a wagging tail shows a friendly dog.").length, 1);
+});
+
+test("consistency: room and place labels in sentence case; room names used inside sentences in small letters", () => {
+  for (const f of cfind("label-case")) assert.equal(f.level, "error");
+  assert.ok(chas("label-case", (f) => f.locale === "en" && f.key === "sim.ui.room.kitchen" && /capital/.test(f.message)));
+  assert.ok(chas("label-case", (f) => f.locale === "en" && f.key === "sim.ui.room.living" && /Title Case/.test(f.message)));
+  assert.ok(chas("label-case", (f) => f.locale === "cy" && f.key === "sim.ui.room.kitchen" && f.reviewer === "cy"));
+  assert.ok(chas("label-case", (f) => f.locale === "en" && f.file === "sim/rooms.json" && /kitchen/.test(f.key)));
+  assert.ok(!chas("label-case", (f) => f.locale === "de"), "German capitalises nouns, inside a sentence too");
+  assert.ok(!chas("label-case", (f) => /garden|garden_door|carry_to/.test(f.key) || /\[living\]/.test(f.key)));
+  assert.deepEqual(CL.labelCase("{toilet}Garden door"), []);
+  assert.deepEqual(CL.labelCase("{what}, chewed"), [], "a placeholder first is not checked");
+  assert.equal(CL.labelCase("Stair Gate").length, 1);
+});
+
+test("consistency: titles phrased as questions end with a question mark, in English and in translation", () => {
+  for (const f of cfind("question-mark")) assert.equal(f.level, "error");
+  assert.ok(chas("question-mark", (f) => f.locale === "en" && f.key === "items[stop-1].title"));
+  assert.ok(chas("question-mark", (f) => f.locale === "de" && f.key === "items[stop-3].title" && f.reviewer === "de"), "the English asks, the German does not");
+  assert.ok(!chas("question-mark", (f) => f.locale === "cy"));
+  assert.ok(!chas("question-mark", (f) => /stop-2|place|lesson-1/.test(f.key)), "\"Where you live\" and \"When something is wrong\" are not questions");
+  assert.equal(cfind("question-mark").length, 2);
+});

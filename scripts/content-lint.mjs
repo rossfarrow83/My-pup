@@ -9,7 +9,8 @@
 
    Errors (fail): key parity between en, de and cy; placeholders, markup and numbers that differ from English; empty
    text; card, lesson, screen and page references that point nowhere; duplicate ids in a list; markup the app would not
-   show as written. Warnings (report only): long English sentences, a reading level harder than about age 12, US
+   show as written; the consistency rules (docs/content-consistency.md): banned phrases, the case of room and place
+   labels, and question marks on titles that ask. Warnings (report only): long English sentences, a reading level harder than about age 12, US
    spellings, terms that differ from docs/content-glossary.md, health and legal claim words, and external links by
    domain.
 
@@ -46,6 +47,9 @@ export const CHECKS = {
   link: "Broken reference",
   "duplicate-id": "Duplicate id",
   markup: "Markup",
+  "banned-phrase": "Banned phrase",
+  "label-case": "Label case",
+  "question-mark": "Question mark",
   "long-sentence": "Long sentence",
   "reading-level": "Reading level",
   "us-spelling": "US spelling",
@@ -219,6 +223,84 @@ export const CLAIMS = [
   { word: "illegal", rx: /\billegal(?:ly)?\b/i, kind: "legal" },
   { word: "law requires", rx: /\b(?:the )?law requires\b|\brequired by law\b|\bby law\b|\blegally required\b|\bagainst the law\b/i, kind: "legal" },
 ];
+
+/* ---------- Consistency rules (docs/content-consistency.md) ----------
+   Banned phrases: wording that contradicted the reviewed version of a claim somewhere in the app or the marketing.
+   Each is an error in any English text. Change the text to the wording given, never the rule, unless the reviewer
+   named in docs/content-consistency.md has agreed a new wording. */
+export const BANNED = [
+  {
+    id: "never-punished", reviewer: "vet",
+    rx: /\bnever (?:been |be |gets? |got )?punished\b/gi,
+    why: "the trials let you tell the puppy or kitten off, so it is not true that it is never punished. Describe the game as \"the puppy is never hurt, and telling it off never helps\" (marketing claim MC05), or say what the player did (\"no accident punished\")",
+  },
+  {
+    id: "wag-means-happy", reviewer: "vet",
+    rx: /\bwag(?:s|ging|gy)?(?: tail)?(?: (?:always|usually|just|only))? (?:means?|shows?|signals?|is a sign of|says|=) (?:(?:a|that (?:the|your) (?:dog|puppy) is|the (?:dog|puppy) is|it is|it's|it’s) )?(?:happy|friendly|pleased|content|glad)\b|\bhappy wag|\bwag(?:s|ging)? (?:happily|in a friendly way)\b/gi,
+    why: "a wag on its own does not mean a dog is happy or friendly. Use the lesson card's wording: \"A wagging tail does not always mean a friendly dog. Read the whole body\" (lessons.json l9-c1). Allowed when the sentence says it is a myth",
+    unless: (sentence) => /\bmyths?\b/i.test(sentence),
+  },
+  {
+    id: "no-licence", reviewer: "legal",
+    rx: /\b(?:do not|don't|don’t|does not|doesn't|doesn’t|no longer|never) (?:need|have to (?:have|get)) (?:a |any )?(?:dog )?licen[cs]e\b|\bno (?:dog )?licen[cs]e (?:is )?(?:needed|required)\b|\bnot (?:legally )?required to (?:have|get|hold) a (?:dog )?licen[cs]e\b/gi,
+    why: "true only in England, Scotland and Wales: in Northern Ireland every dog needs a licence from the local council (places.json ni-r1). Say so in the same text, or leave the licence out",
+    unlessText: (text) => /\bNorthern Ireland\b/i.test(text),
+  },
+];
+export function bannedIn(text) {
+  const out = [], s = String(text);
+  for (const b of BANNED) {
+    if (b.unlessText && b.unlessText(s)) continue;
+    for (const m of s.matchAll(b.rx)) {
+      const start = Math.max(s.lastIndexOf(".", m.index), s.lastIndexOf("!", m.index), s.lastIndexOf("?", m.index), s.lastIndexOf("\n", m.index)) + 1;
+      if (b.unless && b.unless(s.slice(start, m.index + m[0].length))) continue;
+      out.push({ id: b.id, reviewer: b.reviewer, match: m[0], at: m.index, why: b.why });
+    }
+  }
+  return out;
+}
+/* Labels for rooms and places, shown on their own (a button, a heading): sentence case in every language, as every
+   other label in the app ("Garden door", "Living room"). Code lowers them with midSentence() inside a sentence. */
+export const LABEL_KEYS = /^(?:sim\.ui\.room\.[a-z]+|sim\.ui\.obj\.[a-z_]+|onboarding\.(?:garden_door|bed|bowl)|cats\.over\.onboarding\.garden_door)$/;
+export function labelCase(v, loc = "en") {
+  const s = String(v).replace(/^(?:\{\w+\}\s*)+/, "");
+  if (!/^\p{L}/u.test(s)) return [];
+  const probs = [];
+  if (!/^\p{Lu}/u.test(s)) probs.push("a room or place label starts with a capital letter (sentence case, like \"Garden door\")");
+  const ws = s.split(/[\s,]+/).filter((w) => /^\p{L}{3,}/u.test(w));
+  if (loc === "en" && ws.length > 1 && ws.every((w) => /^\p{Lu}/u.test(w))) probs.push("sentence case, not Title Case: only the first word has a capital (\"Living room\")");
+  return probs;
+}
+/* Titles checked for a question mark: the Roads' stops and items, and the lessons. */
+const TITLED = /^(?:(?:cat-|rescue-)?road|(?:cat-|rescue-)?lessons)\.json$/;
+/* A title that asks: it starts with a verb ("Is now the right time", "Can you ...") or a question word and then a verb
+   ("What is ...", "How do ..."). "Where you live" and "When something is wrong" are not questions. */
+const AUX = "is|are|am|can|could|do|does|did|should|shall|will|would|have|has|was|were|must";
+const QUESTION_START = new RegExp(`^(?:(?:${AUX})|(?:what|which|who|why|how|when|where)(?:'s| (?:${AUX})))\\s`, "i");
+function titlesOf(d, e) {
+  const out = [];
+  const enOf = (list, id) => (Array.isArray(list) ? list.find((x) => isObj(x) && x.id === id) : null);
+  for (const key of ["items", "roadItems"]) for (const x of Array.isArray(d && d[key]) ? d[key] : []) {
+    if (!isObj(x) || typeof x.title !== "string") continue;
+    const ex = enOf(e && e[key], x.id);
+    out.push([key + "[" + x.id + "].title", x.title, ex ? ex.title : undefined]);
+  }
+  return out;
+}
+/* The site's own pages (www/*.html and the search pages in www/guides/), as text, for the banned phrases. */
+export function sitePages(www = WWW) {
+  const out = [];
+  for (const dir of ["", "guides"]) {
+    const d = path.join(www, dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).sort()) if (f.endsWith(".html")) {
+      const html = fs.readFileSync(path.join(d, f), "utf8");
+      const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/[ \t]+/g, " ");
+      out.push({ file: "../" + (dir ? dir + "/" : "") + f, text });
+    }
+  }
+  return out;
+}
 
 /* ---------- References: what the app can open ---------- */
 /* Screens: every registerView("name") in the app. */
@@ -469,7 +551,40 @@ export async function lint(opts = {}) {
     for (const m of clean.matchAll(/\blesson (\d+)\b/gi)) { const ls = lessonCount(familyOf(x.file)); if (ls.size && !ls.has(+m[1])) add(Object.assign({ level: "error", check: "link", reviewer: "editor", message: `"${m[0]}": there is no lesson ${m[1]}`, text: short(context(joined, m.index)) }, where)); }
   }
 
-  /* 7. External links, by domain (never fetched) */
+  /* 7. Consistency (docs/content-consistency.md): the same claim in the same words everywhere. Errors, because each
+     rule stands for a mistake that shipped once: a banned phrase in any English text (content, emails, the
+     simulations and the site's pages), a room or place label in the wrong case, a Road stop or lesson title that asks
+     a question without a question mark. */
+  const pageTexts = opts.pages !== undefined ? opts.pages : sitePages(www);
+  const enTexts = [];
+  for (const [f, d] of Object.entries(en)) {
+    if (DATA_FILES.has(f)) continue;
+    for (const [p, v, k] of strings(d)) if (!REVIEW_FIELDS.has(k) && k !== "about" && !(DATA_KEYS[f] && DATA_KEYS[f].has(p.split(/[.[]/)[0]))) enTexts.push({ file: f, key: p, text: v });
+  }
+  for (const pg of pageTexts) enTexts.push({ file: pg.file, key: "", text: pg.text });
+  for (const x of enTexts) for (const b of bannedIn(x.text)) add({ level: "error", check: "banned-phrase", reviewer: b.reviewer, file: x.file, key: x.key, message: `"${b.match}": ${b.why}`, text: short(context(x.text, b.at)) });
+  for (const loc of ["en", ...LOCALES]) {
+    const who = loc === "en" ? "editor" : loc;
+    for (const [f, d] of Object.entries(files[loc])) {
+      if (isWording(f)) {
+        for (const [k, v] of Object.entries(d)) if (typeof v === "string" && LABEL_KEYS.test(k)) for (const why of labelCase(v, loc)) add({ level: "error", check: "label-case", reviewer: who, locale: loc, file: f, key: k, message: why, text: short(v) });
+        continue;
+      }
+      /* the simulations' room names are used inside sentences ("Carried to the {room}"): lower case where the language
+         does not capitalise nouns (German does) */
+      if (/^(sim|kitsim)\/rooms\.json$/.test(f) && loc !== "de" && Array.isArray(d.items)) for (const r of d.items) {
+        if (r && typeof r.label === "string" && /^\p{Lu}/u.test(r.label)) add({ level: "error", check: "label-case", reviewer: who, locale: loc, file: f, key: "items[" + r.id + "].label", message: "a room name used inside a sentence starts with a small letter (the room buttons show it in sentence case)", text: short(r.label) });
+      }
+      /* titles phrased as questions end with a question mark, in English and in every translation of one */
+      if (TITLED.test(f)) for (const [p, title, enTitle] of titlesOf(d, en[f])) {
+        const asks = (s) => /\?\s*$/.test(s);
+        if (loc === "en" ? QUESTION_START.test(title) && !asks(title) : typeof enTitle === "string" && asks(enTitle) && !asks(title))
+          add({ level: "error", check: "question-mark", reviewer: who, locale: loc, file: f, key: p, message: loc === "en" ? "a title phrased as a question ends with a question mark" : "the English title is a question: end the translation with a question mark too", text: short(title) });
+      }
+    }
+  }
+
+  /* 8. External links, by domain (never fetched) */
   for (const loc of ["en", ...LOCALES]) for (const [f, d] of Object.entries(files[loc])) for (const [p, v] of strings(d)) {
     for (const m of String(v).matchAll(/https?:\/\/[^\s"'<>)\]]+/g)) {
       let host = "";

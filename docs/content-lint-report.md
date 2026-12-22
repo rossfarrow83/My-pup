@@ -2,7 +2,7 @@
 
 Written by `npm run content:lint -- --report` (scripts/content-lint.mjs; how to use it: docs/content-lint.md). Do not edit by hand: fix the content and run it again.
 
-**0 errors, 959 warnings.** Errors fail CI; warnings are for the reviewers below.
+**0 errors, 962 warnings.** Errors fail CI; warnings are for the reviewers below.
 
 | Reviewer | Errors | Warnings |
 |---|---:|---:|
@@ -10,13 +10,13 @@ Written by `npm run content:lint -- --report` (scripts/content-lint.mjs; how to 
 | [Lawyer](#lawyer) | 0 | 32 |
 | [German reviewer](#german-reviewer) | 0 | 104 |
 | [Welsh reviewer](#welsh-reviewer) | 0 | 60 |
-| [Editor](#editor) | 0 | 646 |
+| [Editor](#editor) | 0 | 649 |
 
 | Check | Errors | Warnings |
 |---|---:|---:|
-| Long sentence | 0 | 43 |
-| Reading level | 0 | 67 |
-| Claim word | 0 | 213 |
+| Long sentence | 0 | 44 |
+| Reading level | 0 | 70 |
+| Claim word | 0 | 212 |
 | External link | 0 | 472 |
 | Same as English | 0 | 164 |
 
@@ -375,7 +375,7 @@ Structural problems in the Welsh copy (missing keys, placeholders, numbers), the
 
 Errors in the English, then long sentences, reading level, US spellings, glossary terms, claim words in the app's own wording, and every external link by domain. Long sentences and reading level are a guide: shorten where it helps, never at the cost of what a specialist approved.
 
-### Long sentence (43)
+### Long sentence (44)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -392,6 +392,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | rescue-lessons.json rescue-lessons/lesson-6/cards/l6-c1 | 31 words in one sentence | Rescues often describe settling in as three days, three weeks, three months: about three days to stop feeling overwhelmed, three weeks to learn the routine, three months to feel at home. |
 | sim/ages.json sim/ages/bladderAwakeMinutes | 35 words in one sentence | Chosen to sit inside RSPCA 45-60 min (S1), Battersea hourly at first (S4), Dogs Trust every 2 h (S2), PDSA 2-3 h (S3), and under the US 'months plus one' ceiling (S8, RT, never shown). |
 | sim/events.json sim/events/firstWalk/options/short | 31 words in one sentence | Kennel Club suggests five minutes per month of age, up to twice a day, as a rough guide only (S33); PDSA says there is no scientific evidence for that rule (S34). |
+| sim/needs.json sim/needs/exhaustedAwakeMaxMinutes | 31 words in one sentence | Found by the playtest (docs/playtest.md): without a limit a very worried puppy, or one left alone for hours, stayed awake at full sleep pressure for up to 16 hours. |
 | sim/scenarios.json sim/scenarios/visitorsChildren | 33 words in one sentence | Brief visitors before they arrive, give children a job, keep the puppy's bed a no-go zone and its escape route open, and step in at the first yawn, lip lick or turn away. |
 | sim/scenarios.json sim/scenarios/parkRecall | 31 words in one sentence | Use a long line in a quiet place, call its name once in a happy voice, make coming back worth it every time, and let it go back to having fun. |
 | sim/scenarios.json sim/scenarios/parkRecall/assumptions/pr-habit | 34 words in one sentence | A rewarded recall adds 0.15 (then 0.1) to the recall habit through the usual learning rules; repeating the cue or chasing takes 0.05, reeling in 0.03, telling off 0.1. |
@@ -423,7 +424,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-research.json#research.what | 61 words in one sentence | Coarse facts only: which course you did, your country or nation (such as Wales), your age band if you give one, the month you started, whether you passed the test and got a certificate and roughly how many weeks it took, test and game resu… |
 | strings-store.json#store.ai_wording | 46 words in one sentence | I agree that the questions I type in the AI helper, the place I chose in the app and up to four earlier questions and answers from the same visit are sent to Anthropic, which makes the Claude AI model, so it can write the answers. |
 
-### Claim word (64)
+### Claim word (63)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -452,7 +453,6 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-directory.json#directory.intro | "never": an absolute statement: check it holds in every case | …d and that we checked by hand. They are in alphabetical order: paying never changes the order or who is listed. |
 | strings-directory.json#directory.how_4 | "never": an absolute statement: check it holds in every case | We never list breeders or anyone who sells puppies or kittens. Businesses… |
 | strings-emails.json#emails.me_lede | "always": an absolute statement: check it holds in every case | Emails about things you do, like your certificate, always come. Choose the rest: |
-| strings-kitsim.json#kitsim.ev.ks-tray-kind | "never": an absolute statement: check it holds in every case | Kitten trial: never punished an accident or a scared kitten |
 | strings-kitsim.json#kitsim.ev.ks-wand-not-hands | "never": an absolute statement: check it holds in every case | Kitten trial: played with toys, never hands |
 | strings-kitsim.json#kitsim.result.carer_note | "never": an absolute statement: check it holds in every case | …he same kitten, the same weather and the same events. Phoning the vet never counts against you. |
 | strings-kitsim.json#kitsim.setup.point_vet | "always": an absolute statement: check it holds in every case | Phoning the vet is always free and never counts against you. Your kitten is never hurt. |
@@ -483,7 +483,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-sim.json#sim.ui.how_long_note | "always": an absolute statement: check it holds in every case | We'll find a natural place to stop. You can always carry on. |
 | strings-sim.json#sim.ui.set.indicators.full | "Always": an absolute statement: check it holds in every case | Always |
 | strings-sim.json#sim.ui.set.never_scored | "never": an absolute statement: check it holds in every case | Settings never change your grade. |
-| strings-sim.json#sim.ui.setup_note | "never": an absolute statement: check it holds in every case | Your puppy never gets hurt. Things that go wrong become lessons. |
+| strings-sim.json#sim.ui.setup_note | "never": an absolute statement: check it holds in every case | Your puppy is never hurt. Things that go wrong become lessons. |
 | strings-video.json#video.me_intro | "never": an absolute statement: check it holds in every case | …video, checked by a vet or a behaviourist before it is shown. Videos never play by themselves. |
 | strings-widgets.json#widgets.me.text | "never": an absolute statement: check it holds in every case | …d, during a live trial, the night shift. It is kept on this phone and never sent anywhere. |
 | strings.json#badges.points_skill_levels_and_badges | "Never": an absolute statement: check it holds in every case | …come from understanding: lessons, games, the trial and right answers. Never from time spent in the app. |
@@ -492,7 +492,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings.json#puppy.accessories.accessories_unlock_as_you_go | "never": an absolute statement: check it holds in every case | …as you go along the road ({n} of 10 stops). They are just for fun and never for sale. |
 | strings.json#skills.bronze_silver_and_gold_come | "Never": an absolute statement: check it holds in every case | …rom what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts. |
 
-### Reading level (67)
+### Reading level (70)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -534,6 +534,8 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | seasons.json seasons/challenges/fireworks-calm | reading ease 58.4 (below 60: harder than about age 12; 36 words, 3 sentences) | Get all three fireworks quick-check questions right. Handle the fireworks scenario in the practice room with every choice a careful one, or get all three fireworks quick-check questions right. Get all three fireworks quick-check questions … |
 | seo.json seo/disclaimer | reading ease 52 (below 60: harder than about age 12; 25 words, 2 sentences) | General information to help you prepare. It is not veterinary or legal advice: for your own situation, ask a vet, and your council or government. |
 | sim/events.json sim/events/cards/parvoOwn/options/phoneNow | reading ease 57.1 (below 60: harder than about age 12; 22 words, 3 sentences) | Puppies decline fast and dehydrate quickly. Phone the vet immediately (S43, S44). After a hospital stay, the puppy comes home to recover. |
+| sim/needs.json sim/needs/exhaustedSleepAt | reading ease 57.9 (below 60: harder than about age 12; 40 words, 3 sentences) | The top of the sleep-pressure scale. Awake here, in the day and not busy with you, for exhaustedAwakeMaxMinutes, the puppy falls asleep whatever else it feels (worried, over-excited or crying alone). Until then it can be 'tired but wired' … |
+| sim/needs.json sim/needs/exhaustedAwakeMaxMinutes | reading ease 54.2 (below 60: harder than about age 12; 49 words, 2 sentences) | Minutes a puppy stays awake at the top of the sleep-pressure scale (exhaustedSleepAt) before it falls asleep anyway. Found by the playtest (docs/playtest.md): without a limit a very worried puppy, or one left alone for hours, stayed awake … |
 | sim/scenarios.json sim/scenarios/leftAlone/beats/aloneBack/options/tellOff | reading ease 55.4 (below 60: harder than about age 12; 20 words, 1 sentences) | Telling off after the event teaches nothing about being alone, and harsh responses are linked to more separation problems (S27). |
 | sim/scenarios.json sim/scenarios/carry/separationDistress | reading ease 58.2 (below 60: harder than about age 12; 56 words, 4 sentences) | Being left may be harder for a while. Go back to the last length it coped with calmly and build up again in small steps (S21, S22). The rise in separation sensitivity (0.3 per unit) and the extra worry when alone (peakAdd 15) are game numb… |
 | us-edition.json us-edition/us-x3 | reading ease 45.3 (below 60: harder than about age 12; 43 words, 2 sentences) | Under the federal Animal Welfare Act, breeders who sell puppies without the buyer seeing them first (online, by phone or by mail) generally need a USDA licence. Someone who keeps four or fewer breeding females and sells only their puppies … |
@@ -550,6 +552,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-insurer.json#insurer.required_uk | reading ease 49.9 (below 60: harder than about age 12; 36 words, 2 sentences) | Pet insurance is not a legal requirement in the UK. Many owners choose it to help with vet bills, and some policies also include third-party liability cover in case your dog injures someone or damages property. |
 | strings-insurer.json#insurer.required_other | reading ease 50.5 (below 60: harder than about age 12; 32 words, 2 sentences) | The rules depend on where you live. Some places require dog owners to hold third-party liability insurance (for example Lower Saxony and Berlin in Germany), so check the rules for your area. |
 | strings-kitsim.json#kitsim.setup.draft | reading ease 52.9 (below 60: harder than about age 12; 20 words, 2 sentences) | Draft: the kitten's behaviour and the advice are waiting for review by a vet and a behaviourist. Costs are illustrative. |
+| strings-lessonclips.json#lessonclips.credit | reading ease 55 (below 60: harder than about age 12; 29 words, 2 sentences) | Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Trial Run. |
 | strings-partners.json#partners.share_totals | reading ease 53.5 (below 60: harder than about age 12; 26 words, 1 sentences) | Whatever you choose, {name} sees only totals that include you (such as how many people they invited), never shown when fewer than 5 people are counted. |
 | strings-partners.json#portal.intro | reading ease 56.3 (below 60: harder than about age 12; 25 words, 1 sentences) | For rescues, rehoming centres, breeders and breed clubs: invite people who are about to get a puppy, see who finishes the course, and check certificates. |
 | strings-partners2.json#portal.p2.emails_result | reading ease 59.2 (below 60: harder than about age 12; 21 words, 2 sentences) | {created} invitations made and queued. Skipped: {invalid} not valid, {duplicate} repeated or already invited, {suppressed} who asked not to be emailed. |

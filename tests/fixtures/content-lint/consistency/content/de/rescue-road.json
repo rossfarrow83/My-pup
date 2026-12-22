@@ -1,0 +1,49 @@
+{
+ "type": "rescue-road",
+ "version": 1,
+ "about": "Test road: stop titles phrased as questions.",
+ "items": [
+  {
+   "id": "stop-1",
+   "n": 1,
+   "title": "Passt ein Tierschutzhund zu dir",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-2",
+   "n": 2,
+   "title": "Eine Organisation wählen",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-3",
+   "n": 3,
+   "title": "Ist jetzt die richtige Zeit",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "roadItems": [
+  {
+   "id": "place",
+   "title": "Wo du wohnst",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

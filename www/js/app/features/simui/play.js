@@ -5,7 +5,7 @@
 
    Every input method ends in doAct(), which calls sim.act() with the same commands, so the score never depends
    on how the player played (spec 7.2). */
-import { t } from "../../core/i18n.js";
+import { midSentence, t } from "../../core/i18n.js";
 import { soundCue, whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
@@ -157,7 +157,7 @@ function moreMenu(v, main = []) {
   const handle = ["ears", "paws", "mouth"].map((x) => B("handle:" + x, t("sim.ui.act.handle." + x), "", "ghost"));
   const alone = [5, 15, 30].map((n) => B("leave:" + n, t("sim.ui.act.leave", { n }), "", "ghost"));
   const night = ["bedroom", "landing", "hall", "kitchen"].map((p) => B("bed:" + p, t("sim.ui.act.bed." + p), "", m.s.bed.place === p ? "sel ghost" : "ghost", `aria-pressed="${m.s.bed.place === p}"`));
-  const carry = (v.clock.isNight ? [] : ["kitchen", "living", "hall"]).filter((r) => r !== v.puppy.room).map((r) => B("carry:" + r, t("sim.ui.act.carry_to", { room: roomName(r) }), "", "ghost"));
+  const carry = (v.clock.isNight ? [] : ["kitchen", "living", "hall"]).filter((r) => r !== v.puppy.room).map((r) => B("carry:" + r, t("sim.ui.act.carry_to", { room: midSentence(roomName(r)) }), "", "ghost"));
   return `<div class="sim-menu" id="sim-menu">${g(t("sim.ui.menu.main"), main)}${g(t("sim.ui.menu.respond"), respond)}${g(t("sim.ui.menu.care"), care.concat(hz))}${g(t("sim.ui.menu.carry"), carry)}${g(t("sim.ui.menu.out"), out)}${g(t("sim.ui.menu.handling"), handle)}${g(t("sim.ui.menu.alone"), alone)}${g(t("sim.ui.menu.night"), night)}</div>`;
 }
 

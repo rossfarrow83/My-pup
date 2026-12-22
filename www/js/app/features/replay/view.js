@@ -8,7 +8,7 @@
      moment); the chosen moment in words; the room at that moment, your puppy beside the careful carer's (the
      simulation's rig, or the animated puppy when its flag is on; stills with reduced motion); and every moment as a
      table, the screen-reader friendly way through the same thing. */
-import { t } from "../../core/i18n.js";
+import { midSentence, t } from "../../core/i18n.js";
 import { go } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc } from "../../core/ui.js";
@@ -230,7 +230,7 @@ function scenePose(lane) {
 }
 function isNight(min) { const N = D().N, off = N.lightsOutMinute, on = N.lightsOnMinute; return off > on ? min >= off || min < on : min >= off && min < on; }
 const laneName = (lane) => (lane === "you" ? t("replay.room_you") : t("replay.room_carer"));
-function sceneLabel(lane, b) { return t("replay.room_pup", { who: laneName(lane), pose: poseText(b.pose), room: roomText(b.room) }); }
+function sceneLabel(lane, b) { return t("replay.room_pup", { who: laneName(lane), pose: poseText(b.pose), room: midSentence(roomText(b.room)) }); }
 function sceneHtml(lane) {
   const b = scenePose(lane) || { room: "kitchen", pose: "stand" }, m = RP.ms[RP.sel], night = m ? isNight((RP.dd.sm + m.t) % 1440) : false;
   const rig = (puppyRig() || { svg: rigSvg }).svg(pupDog(), "");

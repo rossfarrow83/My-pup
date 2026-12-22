@@ -37,6 +37,9 @@ function setupHtml() {
 const quickBackHtml = () => `<div class="card" id="ks-back"><p class="small">${t("kitsim.setup.back_text")}</p><button class="btn ghost" data-act="ksreal">${t("kitsim.setup.back")}</button></div>`;
 
 /* ---------- A key day ---------- */
+/* A room's name shown on its own is a label: sentence case ("Kitchen"), like the puppy trial's room buttons. The rooms
+   are written for use inside a sentence ("a post in the kitchen"), so only the first letter changes. */
+const asLabel = (s) => String(s).charAt(0).toLocaleUpperCase() + String(s).slice(1);
 function sceneHtml(v) {
   const sp = v.species || {}, room = v.puppy.room, D = kitD();
   const here = (list) => (list || []).filter((r) => r === room).length;
@@ -48,7 +51,7 @@ function sceneHtml(v) {
   if (here(sp.hideys)) fix.push(`<span class="ks-fx">${CAT_ICONS.box}${t("kitsim.scene.hidey")}</span>`);
   if (here(sp.perches)) fix.push(`<span class="ks-fx">${t("kitsim.scene.perch")}</span>`);
   const asleep = v.puppy.asleep;
-  return `<div class="ks-room"><p class="ks-roomname"><b>${esc((D.rooms[room] || {}).label || room)}</b>${v.player.away ? " · " + t("kitsim.scene.you_out") : v.player.room === room && !v.player.asleep ? " · " + t("kitsim.scene.you_here") : ""}</p>
+  return `<div class="ks-room"><p class="ks-roomname"><b>${esc(asLabel((D.rooms[room] || {}).label || room))}</b>${v.player.away ? " · " + t("kitsim.scene.you_out") : v.player.room === room && !v.player.asleep ? " · " + t("kitsim.scene.you_here") : ""}</p>
     <div class="ks-fix">${fix.join("")}</div>
     <div class="dog cat ks-kitten ${asleep ? "asleep" : ""}" style="width:${kW()}px" aria-hidden="true">${kittenBody(pupDog(), asleep ? "lie" : pose(v.puppy.pose), asleep ? "curl" : v.puppy.pose)}</div></div>`;
 }

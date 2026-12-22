@@ -1,0 +1,25 @@
+{
+ "type": "rescue-lessons",
+ "version": 1,
+ "about": "Test lessons.",
+ "items": [
+  {
+   "id": "lesson-1",
+   "n": 1,
+   "title": "When something is wrong",
+   "cards": [
+    {
+     "id": "l1-c1",
+     "title": "Time",
+     "text": "Every day.",
+     "status": "draft",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

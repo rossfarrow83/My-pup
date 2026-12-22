@@ -1,0 +1,17 @@
+{
+ "type": "sim-rooms",
+ "version": 1,
+ "about": "Test rooms.",
+ "items": [
+  {
+   "id": "kitchen",
+   "label": "Küche",
+   "status": "draft"
+  },
+  {
+   "id": "living",
+   "label": "Wohnzimmer",
+   "status": "draft"
+  }
+ ]
+}

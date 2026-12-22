@@ -1,0 +1,15 @@
+{
+  "g.mode": "Deinem Welpen passiert nie etwas.",
+  "g.mode-ok": "Deinem Welpen passiert nie etwas, und Schimpfen hilft nie.",
+  "g.wag": "Ein wedelnder Schwanz heißt nicht immer, dass ein Hund freundlich ist.",
+  "g.wag-friendly": "Achte auf den ganzen Körper.",
+  "g.wag-ok": "Ein wedelnder Schwanz heißt nicht immer, dass ein Hund freundlich ist.",
+  "g.wag-myth": "Mythos: Wedeln heißt Freude. Fakt: Lies den ganzen Hund.",
+  "g.licence": "In Nordirland braucht jeder Hund eine Hundelizenz.",
+  "g.licence-ok": "In Nordirland braucht jeder Hund eine Hundelizenz.",
+  "sim.ui.room.kitchen": "Küche",
+  "sim.ui.room.living": "Wohnzimmer",
+  "sim.ui.room.garden": "Garten",
+  "onboarding.garden_door": "{toilet}Gartentür",
+  "sim.ui.act.carry_to": "Tragen, Raum: {room}"
+}

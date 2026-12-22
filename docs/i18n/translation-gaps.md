@@ -210,3 +210,12 @@ New and changed keys, drafts that need a native speaker (German in "du", Welsh i
 toast leaves out "auf diesem Handy" so it fits one line at 390 px; the rescue course's own "start with bronze in Trust
 and training" line (`rescue.over.puppy.room.tricks_unlock_as_your_skills`) is gone, as that detail is now on the Skill
 board for every course.
+
+## Consistency pass (December 2026)
+
+`docs/content-consistency.md` changed 8 English texts, none in meaning. German and Welsh followed only where the
+English change shows: the rescue Road's first stop now ends with a question mark (German „Passt ein Tierschutzhund zu
+dir?“, Welsh "Ai ci achub yw’r dewis iawn i chi?"), and the Welsh room buttons in the puppy trial start with a capital
+(Cegin, Lolfa, Cyntedd, Gardd, Ystafell wely; the code lowers them inside a sentence, German keeps its capitals). The
+eight keys were recorded in `tm-baseline.json` against the new English, so none is stale and none needs
+re-translating. Native reviewers: please confirm the capitals and the question marks.

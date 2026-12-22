@@ -1,0 +1,49 @@
+{
+ "type": "rescue-road",
+ "version": 1,
+ "about": "Test road: stop titles phrased as questions.",
+ "items": [
+  {
+   "id": "stop-1",
+   "n": 1,
+   "title": "Ai ci achub yw’r dewis iawn i chi",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-2",
+   "n": 2,
+   "title": "Dewis canolfan achub",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "stop-3",
+   "n": 3,
+   "title": "Ai nawr yw’r amser iawn?",
+   "items": [
+    "l1"
+   ],
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ],
+ "roadItems": [
+  {
+   "id": "place",
+   "title": "Lle rydych chi’n byw",
+   "status": "draft",
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

@@ -3,7 +3,7 @@
    Objects, items left about and hazards are real buttons (a tap or Enter acts on them), so the scene works with a
    keyboard, a switch and a screen reader as well as by touch (spec 7.8). Weather shows through the window and in
    the garden; visitors and noises are drawn and captioned. Everything here is built from getView(). */
-import { t } from "../../core/i18n.js";
+import { midSentence, t } from "../../core/i18n.js";
 import { screenPart } from "../../core/registry.js";
 import { esc } from "../../core/ui.js";
 
@@ -129,6 +129,7 @@ export function pupWidth(p) { return Math.round((86 + Math.max(0, (p.ageWeeks ||
 export function roomsBarHtml(v) {
   const here = v.player.room, pup = v.puppy.room, night = v.clock.isNight;
   const rooms = night ? ["bedroom"] : ROOMS;
-  return `<div class="sim-rooms" role="group" aria-label="${t("sim.ui.rooms")}">${rooms.map((r) => `<button class="sim-room ${r === here ? "here" : ""}" data-sim-room="${r}" aria-pressed="${r === here}" aria-label="${esc(t("sim.ui.room_button", { room: roomName(r) }) + (r === pup ? " " + t("sim.ui.puppy_here") : ""))}"><span>${esc(roomName(r))}</span>${r === pup ? `<i class="paw" aria-hidden="true"></i>` : ""}</button>`).join("")}</div>`;
+  return `<div class="sim-rooms" role="group" aria-label="${t("sim.ui.rooms")}">${rooms.map((r) => `<button class="sim-room ${r === here ? "here" : ""}" data-sim-room="${r}" aria-pressed="${r === here}" aria-label="${esc(t("sim.ui.room_button", { room: midSentence(roomName(r)) }) + (r === pup ? " " + t("sim.ui.puppy_here") : ""))}"><span>${esc(roomName(r))}</span>${r === pup ? `<i class="paw" aria-hidden="true"></i>` : ""}</button>`).join("")}</div>`;
 }
+/* A room's label, in sentence case ("Living room", docs/content-consistency.md); midSentence() lowers it inside a sentence. */
 export const roomName = (r) => t("sim.ui.room." + r);
