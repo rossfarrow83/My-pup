@@ -174,7 +174,7 @@ and the person also chooses which kinds the server sends (training moments, nigh
 | The offline queue, and the household's names and log on the phone | On the phone only. The queue is cleared when the trial ends or is left; the rest is replaced by the next shared trial |
 
 `purge_old_live_data()` does this. It runs daily from the push Worker (03:41 UTC) whenever the Worker has the
-Supabase settings, or with pg_cron (the commented line at the end of the migration). Update `privacy.html` before
+Supabase settings; the same periods are items of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10) (not the commented line at the end of the migration). Update `privacy.html` before
 switching the flag on: it should say that household members see each other's first names and actions during a
 shared trial, and list these retention periods.
 
@@ -193,8 +193,8 @@ the Supabase anon key are public by design; everything else is a Worker secret.
    channel rules to `realtime.messages`, and returns what it did. The migration already ran it once; run it again
    if Realtime was switched on later. Check under Database, Publications that `supabase_realtime` includes
    `live_actions`.
-3. Optional, if the push Worker will not run: schedule `purge_old_live_data()` with pg_cron (the commented line at
-   the end of the migration).
+3. If the push Worker will not run: the same periods are items of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10); do not
+   paste the commented line at the end of the migration.
 
 ### 2. Web Push (browsers and the installed web app)
 

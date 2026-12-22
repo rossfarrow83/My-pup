@@ -559,7 +559,7 @@ const signedIn = (uid) => { const u = user(uid); DB.sessions[uid] = { id: uid, e
   await p.goto(ADMIN + '#concerns');
   await p.waitForSelector('#concern-list');
   const adminTabs = await p.locator('.anav [data-tab]').evaluateAll((n) => n.map((x) => x.dataset.tab));
-  check(adminTabs.join() === 'dashboard,reports,concerns,support,filter,partners,people,purchases,waitlist,insights,switches,health,content,audit,guide', 'admin: every section', adminTabs);
+  check(adminTabs.join() === 'dashboard,reports,concerns,support,filter,partners,people,purchases,waitlist,insights,switches,health,content,retention,audit,guide', 'admin: every section', adminTabs);
   check(/teenager came alone/.test(await text(p, '#concern-list')) && /REF00001/.test(await text(p, '#concern-list')), 'concerns: the support form report is in the console');
   check(await p.locator('article.concern.priority').count() === 1, 'concerns: safeguarding is marked priority');
   await act(p, '[data-act="c-actioned"]', { reason: 'Organiser banned, police told' });

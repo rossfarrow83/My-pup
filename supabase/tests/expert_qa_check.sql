@@ -386,7 +386,7 @@ select test.ok(not exists (select 1 from pg_class c join pg_namespace n on n.oid
 
 \echo '--- 12. retention'
 select test.ok(exists (select 1 from public.retention_settings where item = 'expert_qa' and period is null), 'expert_qa is off until the owner sets a period');
-select test.ok((public.run_retention(true) ->> 'expert_qa') = 'off', 'so nothing is deleted');
+select test.ok((public.run_retention(true) -> 'items' ->> 'expert_qa') = 'off', 'so nothing is deleted');
 set role authenticated;
 select test.as_user(:'C');
 insert into test.ids values ('q3', test.ask('Old question about sleep', 'This one is long ago and has no answers at all.'));
@@ -398,12 +398,14 @@ update public.qa_questions set created_at = now() - interval '200 days', reviewe
   where id = test.id('q3');
 update public.qa_questions set created_at = now() - interval '200 days' where id = test.id('q4');
 update public.retention_settings set period = interval '90 days', note = 'test' where item = 'expert_qa';
-select test.ok((public.run_retention(true) ->> 'expert_qa')::int = 1, 'the dry run counts the old published question, not the old one still waiting');
+select test.ok((public.run_retention(true) -> 'items' ->> 'expert_qa')::int = 1, 'the dry run counts the old published question, not the old one still waiting');
 update public.qa_questions set created_at = now() - interval '200 days', reviewed_at = now() - interval '200 days', published_at = now() - interval '200 days'
   where id = test.id('q1');
 update public.qa_answers set created_at = now() - interval '200 days' where question_id = test.id('q1');
 insert into public.reports (reporter_id, reported_user_id, reason, kind, qa_question_id) values (:'B', :'A', 'other', 'qa', test.id('q1'));
-select test.ok((public.run_retention() ->> 'expert_qa')::int = 1, 'the run deletes it; q1 has an open report and stays');
+update public.retention_control set retention_enabled = true;   -- the switch (0045)
+select test.ok((public.run_retention(false) -> 'items' ->> 'expert_qa')::int = 1, 'the run deletes it; q1 has an open report and stays');
+update public.retention_control set retention_enabled = false;
 select test.ok(not exists (select 1 from public.qa_questions where id = test.id('q3')) and exists (select 1 from public.qa_questions where id = test.id('q1'))
                and exists (select 1 from public.qa_questions where id = test.id('q4')) and exists (select 1 from public.qa_questions where id = test.id('q2')), 'exactly that one');
 update public.retention_settings set period = null, note = null where item = 'expert_qa';

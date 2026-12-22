@@ -151,8 +151,9 @@ Be honest with organisers, attendees and the lawyer about these:
 
 - **Retention:** retention item `meetups_past` (meet-ups with their attendee lists, waiting lists, check-ins and
   notices), counted from when the meet-up ended, skipping any with an open report. **Off until the owner sets a
-  period** (suggested 90 days, an owner and lawyer decision, P64). `purge_old_meetups()` (0002's clean-up, which only
-  runs if pg_cron is switched on) uses the same period, or 90 days while none is set.
+  period** (suggested 90 days, an owner and lawyer decision, P64). 0045 set the period to 90 days (the privacy notice's period; it
+  counts from the start there: `docs/retention.md`, P153); the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10) runs it. `purge_old_meetups()` (0002's clean-up) is
+  no longer scheduled.
 - **Download my data** (`export_my_data`) and the admin export (`admin_export_user`) include a section
   `meetup_activity`: waiting lists, the organiser step, check-ins and notices.
 - **Deleting an account** removes those rows (and, as before, the person's meet-ups and attendances).
@@ -174,7 +175,7 @@ update public.meetup_settings set summer_from = null, summer_to = null, note = '
 -- Longest meet-up, rate limits, waiting list, check-in window:
 update public.meetup_settings set max_duration_minutes = 90, max_upcoming_organised = 2,
   max_cancellations_30_days = 2, waitlist_max = 8, checkin_days = 5, note = '...';
--- Retention, once decided (see docs/operations.md for the nightly job):
+-- Retention: 90 days since 0045; the nightly job deletes once the retention switch is on (docs/retention.md):
 update public.retention_settings set period = interval '90 days' where item = 'meetups_past';
 ```
 

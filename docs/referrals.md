@@ -63,7 +63,7 @@ signed-in people.
   revoke a partner code. Every admin action needs a reason and goes in the admin audit log.
 - `referral_audit` is append-only (a trigger refuses updates and deletes, except the 24-month purge).
 
-**Retention** (`purge_referral_data()`, daily if pg_cron is set up; the line is commented out in 0033): gift messages
+**Retention** (`purge_referral_data()`; nightly, the same periods are items of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10)): gift messages
 30 days after redemption, at cancel or revoke, if the buyer deletes their account first, and after 13 months; invite
 attempts after 30 days; device hashes after 12 months; unpaid gifts after 7 days; log lines after 24 months. "Download
 my data" includes a `referrals` section. LEGAL P83.
@@ -85,8 +85,8 @@ my data" includes a `referrals` section. LEGAL P83.
 ## Owner steps
 
 1. Decide the reward rule (LEGAL P80). Until then the placeholder stays, and the app says so.
-2. Run `supabase/migrations/0033_referrals.sql` (after 0001 to 0029); optionally schedule `purge_referral_data()` with
-   pg_cron (the line is at the end of the file).
+2. Run `supabase/migrations/0033_referrals.sql` (after 0001 to 0029); its periods run in the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10), not the
+   commented line at the end of the file.
 3. Payments Worker, in Stripe **test mode** first: `GIFTS = "on"` and, for partner codes in the paywall's code box,
    `PARTNER_CODES = "on"` in `worker/payments/wrangler.toml`; redeploy. The Stripe webhook needs no new events.
 4. Have the lawyer go through P80 to P84 (`docs/legal-review-list.md`), including the gift consent sentence and the

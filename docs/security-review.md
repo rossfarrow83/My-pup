@@ -386,8 +386,9 @@ stack with test accounts and seed data, a rules-of-engagement template and the o
     true;` (`supabase/README.md` section 13). Re-run `answer-key.sql` whenever the questions change (CI checks it is up to
     date). Decide whether the hazards, reading and trial parts need server checks before partners rely on certificates.
 13. **Retention** (#20, decision D10): run `0021_privacy.sql`; for each item in `retention_settings`, preview with
-    `retention_preview()`, then set its period (`supabase/README.md` section 15). Check pg_cron is installed (or call
-    `run_retention()` from a Worker's daily job), and keep `account_deletions` at least as long as backups. After
+    `retention_preview()`, then set its period (`supabase/README.md` section 15, `docs/retention.md`). Check pg_cron runs the
+    `trialrun-retention` job (or call `run_retention(null)` from a Worker's daily job), turn deleting on with
+    `retention_switch` once D10 is agreed (0045), and keep `account_deletions` at least as long as backups. After
     restoring a backup, delete again every account listed in `account_deletions` since the backup was taken.
 14. **Sentry** (#18): when setting `sentryDsn`, keep the SDK version in `telemetry.js` and the `@sentry/browser` dev
     dependency the same (`tests/privacy.js` checks), and in Sentry's project settings also turn on "Prevent storing of

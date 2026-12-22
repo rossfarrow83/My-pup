@@ -83,7 +83,8 @@ the wrong type, is left out. `tests/analytics.js` checks every payload in a busy
 - **Rate limits:** 500 events a day per install and 20,000 an hour in all (`too_many_requests`).
 - **`analytics_forget(p_install)`:** deletes an install's rows (only the phone knows the id).
 - **Retention:** rows older than 13 months are deleted by `analytics_purge()`, which the first batch of each hour runs.
-  An optional pg_cron line is in the migration.
+  Nightly, the same 13 months is the item `analytics_events` of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10); leave the
+  migration's commented pg_cron line alone.
 - **Who can read:** row-level security is on. Only admins (the admin role in `admin_users`, not moderators) can read
   the rows; aggregates come from `admin_insights(p_from, p_to)`, admins only, and no install id leaves it. Nobody can
   write except through the two functions.

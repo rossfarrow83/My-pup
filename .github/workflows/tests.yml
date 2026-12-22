@@ -261,6 +261,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/pilot-surveys.js
       - name: Pilot dry run (the closed pilot played through as seven stand-in households over 28 days with the pilot preset - invite links and typed codes, first run, puppy, kitten and rescue courses, lessons, games, the realistic, live kitten and adult-dog trials, the three test parts, certificates, feedback with and without a picture, reminders, a couple where one drops off on day 5, No thanks to statistics, 320 px with keyboard and reduced motion, German; usage statistics with no personal data, the funnel, day-1 and day-7 returns; the Pilot tab and its CSV against the expected numbers; docs/pilot-dryrun.md)
         run: bash scripts/ci-test.sh tests/pilot-dryrun.js
+      - name: Retention tab in the admin console (admins only, moderators refused; scheduled deletion off - counting only - until decision D10; the schedule, the last run, each item's period, to be confirmed or an assumption, the last dry run per item and per table; a dry run with a reason; turning on only with ENABLE and a reason, turning off with a reason, all in the audit log; the app never loads it; keyboard, 320 px dark; stand-in database)
+        run: bash scripts/ci-test.sh tests/retention.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)

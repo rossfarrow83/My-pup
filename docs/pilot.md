@@ -14,8 +14,9 @@ service) and `supabase/tests/pilot_check.sql` (database rules, run by `supabase/
 
 ## Switching it on
 
-1. Run `supabase/migrations/0018_pilot.sql` on the Supabase project (after 0014; it does not need 0017). Optionally
-   switch on its nightly purge: the `cron.schedule` line at the end (sending feedback runs the purge anyway).
+1. Run `supabase/migrations/0018_pilot.sql` on the Supabase project (after 0014; it does not need 0017). Its
+   nightly purge is the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10) (sending feedback runs the purge anyway); leave the
+   commented `cron.schedule` line alone.
 2. Accounts must be on (`supabaseUrl` and `supabaseAnonKey` in `config.js`) for codes and for feedback to reach
    the database. Without accounts, feedback can still be copied or emailed to `supportEmail`, and waits on the phone.
 3. Set `pilot: true` under `flags` in `www/config.js` and deploy. Set `supportEmail` to the real inbox.

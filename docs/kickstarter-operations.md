@@ -45,9 +45,9 @@ usually arrive about two weeks after the end. Check Kickstarter's current rules 
 2. **Tiers.** Make sure the 8 tiers in `www/data/backers.json` (ids, names, prices) match the Kickstarter page
    exactly, and the `backer_tiers` rows in the database (`tests/backers.js` checks the file against 0019). The import
    matches reward titles to these names.
-3. **Database.** Run `0019_backers.sql`, `0020` and `0028_kickops.sql` on the Supabase project. Schedule
-   `purge_backer_data()` (the pg_cron line is commented out at the end of 0019); `purge_old_email_data()` runs from
-   the email Worker's daily cron or its own commented pg_cron job (`docs/emails.md`).
+3. **Database.** Run `0019_backers.sql`, `0020` and `0028_kickops.sql` on the Supabase project. The backer
+   periods are items of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10), not the commented pg_cron line at the end
+   of 0019; `purge_old_email_data()` runs from the email Worker's daily cron (`docs/emails.md`).
 4. **Emails.** Set up the email Worker (`docs/emails.md`, "What Ross needs to set up"): first with the log provider,
    then the real one. Have the `backer_code` and `campaign_live` wording reviewed (en; cy and de are drafts) and set
    `status` to `reviewed` in the JSON files. Without the Worker, plan to send codes with your own mail-merge tool.

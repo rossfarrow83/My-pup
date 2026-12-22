@@ -9,6 +9,9 @@
 --   4. a second run finds nothing more; retention_preview() counts without deleting;
 --   5. the settings refuse silly periods, and only the database owner (and the service role, for a Worker's cron) can
 --      run the clean-up or read and change the settings.
+-- Since 0045 there is also one switch (retention_control, off by default), more items, and periods set where the privacy
+-- notice states one. This file checks the items of 0021 to 0036 on their own, with the switch on and every period
+-- emptied first; 0045 itself is checked in retention_schedule_check.sql.
 
 \set ON_ERROR_STOP 1
 \set QUIET 1
@@ -57,11 +60,20 @@ $$;
 grant execute on all functions in schema test to anon, authenticated, service_role;
 
 \echo '--- the settings: one row per item, every period empty (off)'
+create temporary table old_items (item text primary key);
+insert into old_items values ('waitlist_unconfirmed'), ('household_invites'), ('partner_staff_invites'), ('pilot_codes'), ('pilot_feedback'),
+  ('ai_answer_reports'), ('consent_history'), ('account_deletions'), ('moderation_reports'), ('moderation_reports_escalated'),
+  ('checkin_answers'), ('meetups_past'), ('expert_qa');
 select test.ok((select array_agg(item order by item) from public.retention_settings)
-               = (select array_agg(distinct item order by item) from public.retention_targets()),
+               = (select array_agg(distinct item order by item) from (select item from public.retention_targets() union all select item from public.retention_clears()) x),
   'every item in retention_settings has a clean-up, and every clean-up has a setting');
-select test.ok((select count(*) from public.retention_settings) = 13, 'thirteen kinds of data are covered');
-select test.ok(not exists (select 1 from public.retention_settings where period is not null), 'every period starts empty: nothing is deleted until D10 is decided');
+select test.ok((select count(*) from public.retention_settings where item in (select item from old_items)) = 13, 'the thirteen kinds of data of 0021 to 0036 are covered');
+select test.ok(not (select retention_enabled from public.retention_control), 'the switch starts off: nothing is deleted until D10 is decided');
+select test.ok(not exists (select 1 from public.retention_settings where period is not null and item in (select item from old_items) and item not in ('pilot_feedback', 'meetups_past')),
+  'the periods the privacy notice leaves "to be confirmed" start empty');
+-- The items of 0021 to 0036 on their own: every period empty, the switch on.
+update public.retention_settings set period = null;
+update public.retention_control set retention_enabled = true;
 
 -- ---------------------------------------------------------------------------------------------------
 -- Rows on both sides of a 30-day cut-off for every item
@@ -156,20 +168,21 @@ insert into public.checkin_answers (user_id, species, wave, still_have, confiden
 \echo '--- 1. off by default: nothing is deleted'
 select test.put('before', test.counts()::text);
 create temporary table r1 as select public.run_retention() as j;
-select test.ok((select count(*) from r1, jsonb_each(r1.j) e where e.value = '"off"') = 13, 'every item reports "off"');
+select test.ok((select count(*) from r1, jsonb_each(r1.j -> 'items') e where e.value = '"off"') = (select count(*) from public.retention_settings), 'every item reports "off"');
 select test.ok(test.counts()::text = test.get('before'), 'and not one row of any table is deleted');
 select test.ok((select count(*) from public.retention_runs) = 1, 'the run is recorded');
 
 \echo '--- 2. a dry run counts exactly what is due, and deletes nothing'
-update public.retention_settings set period = interval '30 days', note = 'test';
+update public.retention_settings set period = interval '30 days', note = 'test' where item in (select item from old_items);
 create temporary table r2 as select public.run_retention(true) as j;
-select test.ok((select j from r2) = jsonb_build_object(
+select test.ok((select j -> 'items' from r2) - array(select item from public.retention_settings where item not in (select item from old_items)) = jsonb_build_object(
   'waitlist_unconfirmed', 1, 'household_invites', 2, 'partner_staff_invites', 1, 'pilot_codes', 2, 'pilot_feedback', 1,
   'ai_answer_reports', 1, 'consent_history', 1, 'account_deletions', 1, 'moderation_reports', 2, 'moderation_reports_escalated', 2,
   'checkin_answers', 1, 'meetups_past', 0, 'expert_qa', 0),
   'the dry run counts the rows past each 30-day cut-off');
 select test.ok(test.counts()::text = test.get('before'), 'and deletes nothing');
-select test.ok((select count(*) from public.retention_runs) = 1, 'a dry run is not recorded as a run');
+select test.ok((select count(*) from public.retention_runs) = 2 and (select dry_run from public.retention_runs order by id desc limit 1),
+  'a dry run is recorded, marked as a dry run (0045)');
 select test.ok(public.retention_preview('household_invites', interval '90 days') = 0
                and public.retention_preview('household_invites', interval '50 days') = 2
                and public.retention_preview('household_invites', interval '1 day') = 4,
@@ -179,8 +192,8 @@ select test.expect_error($$ select public.retention_preview('everything', interv
 
 \echo '--- 3. switched on: exactly the right rows go'
 create temporary table r3 as select public.run_retention() as j;
-select test.ok((select j from r3) = (select j from r2), 'the real run deletes as many rows as the dry run counted');
-select test.ok((select count(*) from public.retention_runs) = 2 and (select deleted from public.retention_runs order by id desc limit 1) = (select j from r3),
+select test.ok((select j -> 'items' from r3) = (select j -> 'items' from r2), 'the real run deletes as many rows as the dry run counted');
+select test.ok((select count(*) from public.retention_runs) = 3 and (select deleted from public.retention_runs order by id desc limit 1) = (select j -> 'items' from r3),
   'and is recorded with its counts');
 
 select test.ok(not test.has('public.waitlist', 'id', 'w_old_unconf'), 'waitlist: an address never confirmed after 40 days is deleted');
@@ -212,14 +225,14 @@ select test.ok((select count(*) from auth.users) = 2 and (select count(*) from p
                and (select count(*) from public.pilot_cohorts) = 1, 'accounts, households, organisations and pilot groups are untouched');
 
 \echo '--- 4. nothing more on the next run; escalated reports keep their own period'
-select test.ok((select bool_and(value = '0') from jsonb_each(public.run_retention())), 'a second run deletes nothing');
+select test.ok((select bool_and(value in ('0', '"off"')) from jsonb_each(public.run_retention() -> 'items')), 'a second run deletes nothing');
 -- Escalated records can be kept longer than the rest: put two back and give them a longer period.
 insert into public.reports (id, reporter_id, reason, kind) values
   ('2c000000-0000-4000-8000-000000000005', :'U1', 'unsafe', 'person'), ('2c000000-0000-4000-8000-000000000006', :'U1', 'spam', 'person');
 update public.reports set status = 'actioned', resolved_at = now() - interval '60 days' where id in ('2c000000-0000-4000-8000-000000000005', '2c000000-0000-4000-8000-000000000006');
 insert into public.moderation_notes (report_id, kind, note) values ('2c000000-0000-4000-8000-000000000005', 'escalation', 'Passed to the council');
 update public.retention_settings set period = interval '6 years' where item = 'moderation_reports_escalated';
-select test.ok((public.run_retention() ->> 'moderation_reports')::int = 1, 'with a longer period for escalated ones, only the ordinary closed report goes');
+select test.ok((public.run_retention() -> 'items' ->> 'moderation_reports')::int = 1, 'with a longer period for escalated ones, only the ordinary closed report goes');
 select test.ok(exists (select 1 from public.reports where id = '2c000000-0000-4000-8000-000000000005'), 'the escalated one stays');
 
 \echo '--- 5. the settings refuse silly periods'
@@ -229,7 +242,7 @@ select test.expect_error($$ update public.retention_settings set period = interv
   'no period is shorter than a day');
 select test.expect_error($$ select public.retention_preview('pilot_feedback', interval '1 hour') $$, 'invalid_input', 'and preview refuses one too');
 update public.retention_settings set period = null where item = 'pilot_feedback';
-select test.ok((public.run_retention() ->> 'pilot_feedback') = 'off', 'emptying a period switches that item off again');
+select test.ok((public.run_retention() -> 'items' ->> 'pilot_feedback') = 'off', 'emptying a period switches that item off again');
 
 \echo '--- 6. only the database owner and the service role'
 set role anon;
@@ -247,7 +260,7 @@ select test.expect_error($$ select public.retention_preview('pilot_feedback', in
 select test.expect_error($$ select public.retention_apply('pilot_feedback', interval '1 day', false) $$, '42501', 'or call the worker function directly');
 reset role;
 set role service_role;
-select test.ok(public.run_retention(true) ? 'pilot_codes', 'the service role can run it (a Worker''s daily cron instead of pg_cron)');
+select test.ok(public.run_retention(true) -> 'items' ? 'pilot_codes', 'the service role can run it (a Worker''s daily cron instead of pg_cron)');
 reset role;
 
 \echo 'All retention checks passed.'

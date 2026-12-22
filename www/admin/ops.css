@@ -5,3 +5,6 @@
 .swset { border: 0; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
 .sreply textarea { font-size: 14px; }
 .sreply .row { gap: 8px; align-items: center; margin: 6px 0; }
+/* The Retention tab (js/admin/retention.js): each item's description under its name. */
+#rt-items .rt-what { display: block; font-weight: 400; margin-top: 2px; }
+#tab-retention p, #tab-retention dd { overflow-wrap: anywhere; }   /* file names and SQL in the text break at 320 px */

@@ -40,7 +40,7 @@ Sources the pages were written from: `supabase/migrations/0001` to `0011` `0018`
 | P15 | Partner portal: separate controllers vs joint controllers vs processor; freely given consent when a rescue or breeder decides whether to rehome or sell; whether partner consent records should outlive account deletion as evidence; the "fewer than 5" rule for totals. See `docs/partner-data-sharing-outline.md`. |
 | P16 | Insurer hand-off: consent wording, controller-to-controller agreement, DPIA before any lead, FCA question (see T09), retention of `insurer_consents` (kept without the account id after deletion). See `docs/insurer-handoff.md`. |
 | P17 | International transfers: mechanism per provider (UK, EU and Swiss), the Supabase region (planned London), transfer risk assessments. |
-| P18 | Retention: see "Retention gaps" below. Several purge jobs only run if pg_cron is switched on. |
+| P18 | Retention: see "Retention gaps" below. Several purge jobs only ran if pg_cron was switched on; since 0045 one nightly job runs every period, deleting only once switched on (P151 to P153). |
 | P19 | Rights: self-service export now exists (Me, "Download my data", `export_my_data` in 0021) and the admin export (`admin_export_user`) now covers every table, including shared live trial data and AI answer reports (see P37). Identity checks and response times. |
 | P20 | Minimum age for using the course without an account; whether the ICO Children's code applies (a cartoon puppy may appeal to children); the store listing's 18+ target audience; Online Safety Act children's access assessment. |
 | P21 | Automated steps (test marking, word filter refusals, suspension enforcement, partner totals): confirm none is an Art. 22 decision. |
@@ -223,6 +223,14 @@ in 10, updates every 2 weeks, serious fixes in 30 days, others in 90.
 
 What the code deletes automatically, and where nothing is set. "Job" says what runs the deletion.
 
+**Since 0045 (`docs/retention.md`):** every clean-up below, including the older fixed-period purges, is an item of one
+nightly job, `run_retention(null)` (pg_cron job `trialrun-retention`, or a Worker's daily job), and every table is in
+`retention_inventory`. The job **only counts (a dry run) until deleting is switched on** with `retention_switch` or the
+admin console (decision D10, P152). Where the table below says "pg_cron only, commented out", the period is now an
+item of that job. The Workers' own crons and the purges run on insert still delete as before, whatever the switch
+says. The full list of periods, sources and assumptions, and where the database and the privacy notice differ
+(P153), is in `docs/retention.md`.
+
 The clean-ups added in `0021_privacy.sql` all run from one function, `run_retention()`, scheduled daily by pg_cron
 when it is installed (or a Worker's daily job). Each is **off** until its period is set in `retention_settings`
 (decision D10, P36); `supabase/README.md` section 15 shows how to preview and switch one on.
@@ -273,7 +281,7 @@ when it is installed (or a Worker's daily job). Each is **off** until its period
   address and sent query strings (invite and sign-in codes). Fixed in `www/js/telemetry.js` (P39).
 - Deleting an account left the email typed on support-page concerns and on partner invitations sent to that person,
   and a household named after the person kept the name: fixed in 0021 (P38, P40).
-- `purge_old_meetups()` and `purge_old_partner_invites()` have no scheduler unless pg_cron is switched on (P18).
+- `purge_old_meetups()` and `purge_old_partner_invites()` have no scheduler unless pg_cron is switched on (P18). Since 0045 their periods are items of the nightly `trialrun-retention` job (P151).
 - The admin Pilot report (`admin_pilot_report`, 0018) shows exact counts per pilot group, however small; partner
   totals hide anything under 5 (P31).
 - `www/config.js` `supportEmail` and `support.html` / `delete-account.html` use `support@trialrun.example` as a
@@ -286,7 +294,8 @@ when it is installed (or a Worker's daily job). Each is **off** until its period
 Built behind the `meetups` flag (off). Sources: `supabase/migrations/0030_meetups2.sql`, `www/js/app/features/meetups/`,
 `www/js/admin/meetups.js`, `www/content/*/strings-meetups.json`. The retention row "Meet-ups and attendees" above now
 reads: retention item `meetups_past`, **off until the owner sets a period** (P64); `purge_old_meetups()` uses that
-period, or 90 days while none is set, and still runs only if pg_cron is switched on (P18).
+period, or 90 days while none is set, and still runs only if pg_cron is switched on (P18). Since 0045: `meetups_past`
+is 90 days, run by the nightly `trialrun-retention` job once deleting is switched on (P151, P153).
 
 | No. | Question for the lawyer |
 |---|---|
@@ -473,3 +482,18 @@ questions are the research plan's (S1 to S6, E1 to E14). Draft privacy paragraph
 | P140 | **Retention.** Survey rows are kept for 12 months (**an assumption**, not a decision) and deleted by `pilot_survey_purge()` when the next answers are sent (no scheduled job). They are deleted with the account, can be deleted by the person in Me at any time, and are in Download my data. Rows stay if the person leaves their pilot group. Is 12 months right for pilot research, should rows go when the pilot ends or when someone leaves the group, and should a scheduled job run the purge? |
 | P141 | **Quoting.** E14 asks, in the research plan's words: "Optional: May we quote what you wrote, without your name, in reports to our team and investors?" It is stored as its own field (`quote_consent`), on the exit survey only, and the admin console releases free text (from the exit survey only) solely where it is "yes", each read with a reason in the audit log. Is the wording enough consent for investor reports (identifiable by context in a small pilot group?), can the E14 answer cover the entry survey's free text too (as built, it does not), and how should withdrawal work once a quote has been used (deleting answers removes the row, not copies already in reports)? |
 | P142 | **Price questions not an offer.** E8 ("If Trial Run cost £15 for one person, as a one-off payment with no subscription, would you have bought it?"), E9 (£25 Household pass, up to 4 people) and E10 (which they would pick) are shown with "This is a question, not an offer: nothing is for sale during the pilot." Is that enough to avoid these being read as a price indication or invitation to purchase (CPRs 2008 / DMCC Act 2024, Price Marking Order), and can answers be cited to investors as "willingness to pay" with the caveat that stated intent overstates buying? |
+
+## Retention on a schedule (`docs/retention.md`, 0045)
+
+No app flag; deleting is **off** (`retention_control.retention_enabled = false`) until decision D10. Sources:
+`supabase/migrations/0045_retention_schedule.sql`, `supabase/tests/retention_schedule_check.sql`,
+`www/js/admin/retention.js`. Every table is classified in `retention_inventory`; every period is a row of
+`retention_settings` with its source and an assumption flag; one nightly job (`run_retention(null)`, pg_cron
+`trialrun-retention` at 03:23 UTC) counts what it would delete and records it, and deletes only once switched on.
+
+| No. | Question for the lawyer |
+|---|---|
+| P151 | **The periods.** Are the periods in `docs/retention.md` ("The periods") right? Those the privacy notice states were copied as they are (usage statistics 13 months, email history 24 months, email queue 90 days, theory tries 24 months, meet-ups 90 days, shared live trials 30 days, reminder devices 6 months or 10 failures, insurer details 30 / 7 days, unused partner invitations 12 months, backer emails 30 days / 18 months, backer code attempts 30 days, gift messages 30 days / 13 months, invite attempts 30 days, invite device hashes 12 months, the referral log 24 months, pilot feedback 12 months and pictures 90 days, wrong pilot codes 2 days, waitlist confirmation codes a day after they run out). **Assumptions** (flagged in the database): pilot survey answers 12 months (P140), examiner hand-offs deleted at expiry, 90 days (a placeholder, P126), council invite links 12 months, partner webhook deliveries 30 days and logos 90 days (P89 proposals), unpaid gifts 7 days. **Still to be confirmed** (nothing deleted): unconfirmed waitlist sign-ups, household, partner staff and pilot invite codes, replaced consent answers, account deletion notes (at least as long as backups, P38), AI answer reports, moderation reports and concerns (and escalated ones), check-in answers (OC08), expert Q&A (P101). **No period at all** (`unset` in the inventory, 24 tables): the audit log (6 years proposed), sanctions, moderation actions, the suppression list, pass records (up to 6 years?), insurer consents, referrals, partner organisations and their logs, directory applications, support items, video clips and reviews, research export manifests, Kickstarter reward records and votes. Should accounts nobody uses be deleted after a period (not built)? |
+| P152 | **The decision to switch deleting on.** Who decides D10, and what must be done first (the periods agreed, the privacy notice aligned, backups' own retention known)? The switch records the reason, who and the periods in force in the audit log: is that a sufficient record of the decision (accountability, UK GDPR Article 5(2))? While it is off, the older purges still run where they ran before (the email, insurer and push Workers' crons; usage statistics, pilot feedback and pilot surveys on each upload): should they follow the same switch, or is it right that periods already promised keep being applied? Is a nightly run (rows can stay up to a day past their period) acceptable? |
+| P153 | **The privacy notice against the database.** `docs/retention.md` lists where they differ. Which should change: (1) the email queue: the notice says 90 days "after the email is sent or dropped", the code counts from when it was queued; (2) meet-ups: the notice says 90 days after the meet-up started, the code counts from when it ended and keeps a meet-up while a report is open; (3) backer emails are also cleared at once when a reward is revoked (not in the notice); (4) periods in the database but not in the notice (unpaid gifts, partner deliveries and logos, council links, examiner hand-offs); (5) "(A shorter period may be set once it is confirmed.)" for pilot feedback; (6) "Not set yet" rows that need a period before launch. Should the notice also say that deletion runs nightly and that some periods are not yet applied (the switch is off)? |
+

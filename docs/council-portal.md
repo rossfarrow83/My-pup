@@ -136,9 +136,9 @@ for the consent sentence's date.
 
 1. **Database**: run `supabase/migrations/0035_council.sql` on the project (after 0034). Run
    `bash supabase/tests/run.sh` against a scratch database first (it ends with "council: all checks passed").
-2. **Retention job** (needs pg_cron, as for 0004 and 0034): `select cron.schedule('trialrun-council', '59 3 * * *', $$
-   select public.purge_council(); $$);` Until it runs, expired hand-offs are hidden from examiners but stay in the
-   table.
+2. **Retention**: the council periods are the items `council_handoffs` and `council_codes` of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10); no
+   separate `trialrun-council` job. Until deleting is switched on, expired hand-offs are hidden from examiners but
+   stay in the table.
 3. **Legal review first**: P123 to P128 below, including the retention period (change it in 0035 if needed) and the
    agreements in step 6. The German and Welsh wording are drafts for native speakers (`docs/i18n/`).
 4. **Examiners**: in the admin console, Councils & examiners, set up each examiner organisation (kind "Examiner

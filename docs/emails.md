@@ -55,8 +55,8 @@ reminders off, unsubscribes, bounces or complains. Each reminder goes at most on
   Nothing is sent to a suppressed address, service emails included. A bounce or complaint is never lifted by the
   person's own preferences; only an admin can remove it.
 - **Retention:** outbox rows 90 days after they are handled, events 24 months, waitlist confirmation tokens a day
-  after they expire (`purge_old_email_data()`; enable the commented pg_cron job, or the Worker's daily cron does
-  it). Deleting an account deletes its preferences and events (trigger on `auth.users`).
+  after they expire (`purge_old_email_data()`, from the Worker's daily cron; the same periods are items of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10),
+  so leave the commented pg_cron job alone). Deleting an account deletes its preferences and events (trigger on `auth.users`).
 
 ## PECR and GDPR notes (for the lawyer; not legal advice)
 

@@ -100,3 +100,5 @@ fresh defaults                                # the pilot surveys (0043): own ro
 check supabase/tests/pilot_surveys_check.sql
 fresh defaults                                # the pilot dry run's fix (0044): a kitten trial still running counts as started in the Pilot report
 check supabase/tests/pilot_report_check.sql
+fresh defaults                                # retention on a schedule (0045): the inventory, one switch (off), dry runs counted and recorded, pg_cron, the admin console's functions
+check supabase/tests/retention_schedule_check.sql

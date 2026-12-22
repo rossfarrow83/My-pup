@@ -94,9 +94,8 @@ still applies to single invites, and batches keep their own daily limits above.
 
 1. **Database**: run `supabase/migrations/0034_partners2.sql` on the project (after 0033). Run
    `bash supabase/tests/run.sh` against a scratch database first (it ends with "partners2: all checks passed").
-2. **Retention job** (needs pg_cron, as for 0004): `select cron.schedule('trialrun-partners2', '57 3 * * *', $$ select
-   public.purge_partners2(); $$);` Deletes delivery log entries after 30 days and rejected, replaced or withdrawn logos
-   after 90 days (P89).
+2. **Retention**: delivery log entries after 30 days and rejected, replaced or withdrawn logos after 90 days (P89)
+   are the items `partner2_deliveries` and `partner2_logos` of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10); no separate `trialrun-partners2` job.
 3. **Email Worker**: deploy `worker/email` with the regenerated `templates.gen.json` (`npm run templates` in
    `worker/email`). The bulk invitation is sent only through the existing outbox, as a service email; it is skipped for
    a suppressed address, an invite that was cancelled or accepted, and an organisation that is no longer verified (or

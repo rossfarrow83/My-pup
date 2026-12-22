@@ -409,20 +409,22 @@ select test.expect_error($$ select public.organiser_verify('2026-12', 3) $$, 'me
 reset role;
 
 \echo '--- 12. retention'
-select test.ok(exists (select 1 from public.retention_settings where item = 'meetups_past' and period is null), 'meetups_past is off until the owner sets a period');
+select test.ok(exists (select 1 from public.retention_settings where item = 'meetups_past' and period = interval '90 days'), 'meetups_past has the 90 days the privacy notice states (0045; deleting waits for the switch)');
 update public.meetups set starts_at = now() - interval '100 days' where id in (test.id('m1'), test.id('n1'));
-select test.ok(public.purge_old_meetups() = 1, 'the old purge keeps its 90 days while it is off, and keeps the meet-up with open reports');
+select test.ok(public.purge_old_meetups() = 1, 'the old purge keeps its 90 days, and keeps the meet-up with open reports');
 select test.ok(exists (select 1 from public.meetups where id = test.id('m1')) and not exists (select 1 from public.meetups where id = test.id('n1')), 'm1 (reports open) stays, n1 goes');
 update public.reports set status = 'reviewed', resolved_at = now() where meetup_id = test.id('m1');
 update public.retention_settings set period = interval '30 days', note = 'test' where item = 'meetups_past';
-select test.ok((public.run_retention(true) ->> 'meetups_past')::int = 1, 'once the reports are closed, the dry run counts it');
-select test.ok((public.run_retention() ->> 'meetups_past')::int = 1, 'and the run deletes it');
+select test.ok((public.run_retention(true) -> 'items' ->> 'meetups_past')::int = 1, 'once the reports are closed, the dry run counts it');
+update public.retention_control set retention_enabled = true;   -- the switch (0045)
+select test.ok((public.run_retention() -> 'items' ->> 'meetups_past')::int = 1, 'and the run deletes it');
+update public.retention_control set retention_enabled = false;
 select test.ok(not exists (select 1 from public.meetups where id = test.id('m1')), 'it is gone');
 select test.ok(not exists (select 1 from public.meetup_checkins where meetup_id = test.id('m1')) and not exists (select 1 from public.meetup_notices where meetup_id = test.id('m1'))
                and (select count(*) from public.reports where reporter_id = :'C' and meetup_id is null) = 1,
   'its check-ins and notices go with it; the reports stay, without the link');
 select test.ok(exists (select 1 from public.meetups where id = test.id('m2')), 'a recent meet-up is kept');
-update public.retention_settings set period = null, note = null where item = 'meetups_past';
+update public.retention_settings set period = interval '90 days', note = null where item = 'meetups_past';
 
 \echo '--- 13. download and delete my data'
 set role authenticated;

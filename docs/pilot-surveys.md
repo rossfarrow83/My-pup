@@ -52,7 +52,7 @@ Surveys section of the admin Pilot tab), `www/content/{en,de,cy}/strings-pilotsu
 - **Usage statistics** (only with consent, through the usual module): `survey_shown`, `survey_started`,
   `survey_completed`, each with the survey id and its question count only. Never an answer or anything typed.
 - **Retention**: rows older than 12 months are deleted when the next answers are sent (`pilot_survey_purge()`; an
-  assumption, legal item P140). Deleting the account deletes them; Download my data includes them.
+  assumption, legal item P140), and by the item `pilot_surveys` of the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10). Deleting the account deletes them; Download my data includes them.
 
 ## The admin console (Pilot tab, Surveys)
 

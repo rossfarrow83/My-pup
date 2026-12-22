@@ -159,50 +159,20 @@ anywhere in `www/`: it bypasses all the security rules.
   the function runs as the `postgres` role. If Supabase ever blocks that, the developer should move
   account deletion to an Edge Function that uses the admin API.
 
-## 6. Later: delete inactive accounts after 24 months
+## 6. Later: delete inactive accounts
 
-The privacy notice should say that accounts unused for 24 months are deleted. Set this up as a nightly
-job once the app has real users. It needs the `pg_cron` extension (**Database → Extensions → pg_cron**).
-It is left commented out so nothing is deleted by accident. A developer should test it on a copy first,
-and ideally email people a warning a month before.
+The privacy notice says this is "Not set yet": no deletion of accounts nobody uses is built. The commented-out
+pg_cron job at the end of `0001_init.sql` (`trialrun-retention-24-months`) is an old sketch: **do not paste it**.
+Every clean-up now runs through one nightly job, `trialrun-retention`, set up by `0045_retention_schedule.sql`
+(section 15 and `docs/retention.md`). If deleting unused accounts is decided (decision D10, legal-review list
+P151), add it there as a retention item in a new migration, with an email warning first, and test it on a copy.
 
-```sql
--- create extension if not exists pg_cron;
---
--- select cron.schedule(
---   'trialrun-retention-24-months',
---   '17 3 * * *',                      -- every night at 03:17 UTC
---   $$
---     -- Delete people who have not signed in or synced progress for 24 months.
---     -- Everything else about them goes too, through "on delete cascade".
---     delete from auth.users u
---     where coalesce(u.last_sign_in_at, u.created_at) < now() - interval '24 months'
---       and not exists (select 1 from public.progress p
---                       where p.user_id = u.id and p.updated_at >= now() - interval '24 months');
---
---     -- A household whose owner was deleted passes to its longest-standing member.
---     update public.household_members m set role = 'owner'
---     where (m.household_id, m.joined_at) in (select household_id, min(joined_at)
---                                             from public.household_members group by household_id)
---       and not exists (select 1 from public.household_members o
---                       where o.household_id = m.household_id and o.role = 'owner');
---
---     -- Remove households nobody is left in, and old waitlist sign-ups.
---     delete from public.households h
---     where not exists (select 1 from public.household_members m where m.household_id = h.id);
---     delete from public.waitlist w where w.created_at < now() - interval '24 months';
---   $$
--- );
---
--- To stop it later: select cron.unschedule('trialrun-retention-24-months');
-```
+## 7. Old meet-ups after 90 days
 
-## 7. Later: remove old meet-ups after 90 days
-
-`0002_community.sql` ends with a second optional nightly job, commented out in the same way. It runs
-`purge_old_meetups()`, which deletes meet-ups that started more than 90 days ago, with their attendee lists.
-Reports keep their text but lose the link to the meet-up. Agree how long to keep reports with whoever does
-safeguarding before adding a line for them; the migration has a suggested line, commented out.
+`0002_community.sql` ends with a commented-out nightly job for `purge_old_meetups()`. Do not paste it: old meet-ups
+are the retention item `meetups_past` (90 days after they ended, not while a report is open), run by the nightly
+`trialrun-retention` job from 0045 once deleting is switched on (`docs/retention.md`). How long to keep reports is
+still to be agreed with whoever does safeguarding (items `moderation_reports`, empty until then).
 
 ## 8. Payments: passes (0003)
 
@@ -215,11 +185,12 @@ The browser can only **read its own** passes. Inserts, updates and deletes are r
 `service_role`, which only the payments Worker holds, as a Cloudflare secret. Never put the service role key in
 `www/config.js` or anywhere in the app.
 
-## 9. Later: remove unused partner invites
+## 9. Unused partner invites
 
-`0004_partners.sql` ends with a third optional nightly job, commented out in the same way. It runs
-`purge_old_partner_invites()`, which deletes invites nobody used, 12 months after they expired or were
-cancelled. Invites someone accepted stay while the organisation and the person's group membership exist.
+`0004_partners.sql` ends with a commented-out nightly job for `purge_old_partner_invites()`. Do not paste it: unused
+invites are the retention item `partner_invites_unused` (12 months after they expired or were cancelled), run by the
+nightly `trialrun-retention` job from 0045 once deleting is switched on (`docs/retention.md`). Invites someone
+accepted stay while the organisation and the person's group membership exist.
 
 ## 10. Admins and the admin console (0005)
 
@@ -314,7 +285,8 @@ shared live trial (`live_trials`, `live_moments`, the append-only `live_actions`
 and choices (`push_subscriptions`, `push_prefs`) and `live_pings`. Members read their household's rows; each person
 reads only their own devices and choices; nobody writes directly (every change goes through `live_act()` and the
 other functions). After running it, enable Realtime and run `select public.live_enable_realtime();`. Retention:
-`purge_old_live_data()`, run daily by the push Worker or the commented pg_cron line. Subject access:
+`purge_old_live_data()`, run daily by the push Worker (the commented pg_cron line is superseded: the same periods are
+items of the nightly `trialrun-retention` job from 0045, `docs/retention.md`). Subject access:
 `live_export_for(user_id)`. Set-up: `docs/live-households.md` and `worker/push/README.md`.
 
 ## 13. Server-side marking of the theory questions (0017)
@@ -352,7 +324,8 @@ only reported; the certificate's `parts` records them as the app sent them. The 
 design (people practise with it), so server marking stops forged passes, not someone looking answers up.
 
 Retention: `purge_old_test_attempts()` deletes attempts older than 24 months, except those a certificate was issued on
-(commented pg_cron line at the end of the migration). Subject access: `marking_export_for(user_id)`, closed to the app;
+(the commented pg_cron line at the end of the migration is superseded: it is the item `test_attempts` of the nightly
+`trialrun-retention` job from 0045, `docs/retention.md`). Subject access: `marking_export_for(user_id)`, closed to the app;
 `admin_export_user()` does not include it yet (one line to add). Deleting an account deletes its attempts.
 
 ## 14. The pilot kit (0018)
@@ -360,8 +333,8 @@ Retention: `purge_old_test_attempts()` deletes attempts older than 24 months, ex
 **Off** until the `pilot` flag is on. Run `supabase/migrations/0018_pilot.sql` (after 0014; it does not need 0017), then
 set `pilot: true` in `www/config.js`. Admins make invite codes, see the weekly report and read feedback in the admin
 console's Pilot tab; everything else (what people see, what is kept and for how long) is in `docs/pilot.md`. The
-purge (`pilot_purge()`) runs whenever someone sends feedback; to run it nightly as well, switch on the commented
-`cron.schedule` line at the end of the migration. The admin data export (`admin_export_user`) includes the pilot.
+purge (`pilot_purge()`) runs whenever someone sends feedback; nightly, the same periods are items of the
+`trialrun-retention` job from 0045 (`docs/retention.md`), so leave the commented `cron.schedule` line alone. The admin data export (`admin_export_user`) includes the pilot.
 
 ## 15. Privacy: download my data, delete my data, retention clean-ups (0021)
 
@@ -400,9 +373,12 @@ household's name contains the person's first or display name, it is renamed "Our
 household and everything shared in it is deleted. Kept without the account: AI answer report and concern text,
 their actions in a shared live trial (shown as "Someone"), sales and reward records, sanctions, the audit log.
 
-**Retention clean-ups (decision D10: periods not set yet).** `run_retention()` (service role, or pg_cron) deletes, for
-each item in `retention_settings` with a period, the rows older than that period; items with no period are skipped and
-reported as `"off"`. All items start with no period:
+**Retention clean-ups (decision D10: periods not set yet).** Since 0045 (`docs/retention.md`, the full list of items,
+periods and tables): `run_retention(null)` (service role, or the pg_cron job) deletes, for each item in
+`retention_settings` with a period, the rows older than that period, **only once the switch
+`retention_control.retention_enabled` is on**; while it is off (the default) it is a dry run that only counts, and
+`run_retention(false)` is refused. Items with no period are skipped and reported as `"off"`. The counts are under
+`items` in its answer. 0021's items start with no period:
 
 | Item | Deletes |
 |---|---|
@@ -424,12 +400,17 @@ To switch one on, preview it first, then set the period and a note of the decisi
 select public.retention_preview('household_invites', interval '90 days');   -- how many rows would go now
 update public.retention_settings set period = interval '90 days', note = 'D10, agreed <date>' where item = 'household_invites';
 select public.run_retention(true);    -- dry run: counts per item, deletes nothing
+select public.retention_switch(true, 'D10 agreed on <date> by <who>');   -- then deleting starts at the next nightly run
 ```
 
-Set `period = null` to switch an item off again. The migration schedules `run_retention()` daily at 03:23 with pg_cron
-if the extension is installed (Database, Extensions); without it, call it from a Worker's daily job with the service
-role (`POST /rest/v1/rpc/run_retention`). Each run is logged in `retention_runs` (kept 2 years).
-`supabase/tests/retention_check.sql` checks each item deletes exactly the rows due, and nothing while off.
+Set `period = null` to switch an item off again; `select public.retention_switch(false, '<why>');` stops all deleting
+by the nightly job. 0045 schedules `run_retention(null)` daily at 03:23 UTC (job `trialrun-retention`) with pg_cron
+if the extension is installed (Database, Extensions; after enabling it later, run `select public.retention_schedule();`);
+without it, call it from a Worker's daily job with the service role (`POST /rest/v1/rpc/run_retention` with
+`{"p_dry_run": null}`). Each run is logged in `retention_runs` (kept 2 years). The admin console's Retention tab shows
+the switch, the last run and the dry-run counts, and turns it on (ENABLE and a reason) or off.
+`supabase/tests/retention_check.sql` checks each item deletes exactly the rows due, and nothing while off;
+`retention_schedule_check.sql` checks the switch, the schedule, the inventory and who may call what.
 
 ## 16. The "Puppy's here" companion (0023)
 

@@ -7,7 +7,8 @@
    The database checks the role on every call; this page only decides what to draw. With flags.backers on, admins also
    get the Kickstarter backers tab (js/admin/backers.js).
    Operations (js/admin/ops.js, docs/operations.md): the Support inbox and Service health for both roles; Purchases,
-   Feature switches (read-only) and Content status for admins.
+   Feature switches (read-only) and Content status for admins. Retention (js/admin/retention.js, docs/retention.md), for
+   admins: the nightly clean-up's switch (off until decision D10), what the last dry run would delete, dry runs.
    With flags.directory on, the Directory tab (js/admin/directory.js, docs/directory.md): moderators review, admins decide.
    With flags.backers on, admins also get the Campaign tab (js/admin/kickops.js, docs/kickstarter-operations.md).
    With flags.referrals on, admins also get the Codes and referrals tab (js/admin/referrals.js, docs/referrals.md).
@@ -29,6 +30,7 @@ import { createInsights } from "./insights.js";
 import { createOutcomes } from "./outcomes.js";
 import { createPilot } from "./pilot.js";
 import { createOps } from "./ops.js";
+import { createRetention } from "./retention.js";
 import { createDirectory } from "./directory.js";
 import { createExperiments } from "./experiments.js";
 import { createLifecycle } from "./lifecycle.js";
@@ -78,6 +80,9 @@ const PIL = createPilot({ api: API, render: () => render(), flash: (m, k) => fla
 const OPS = createOps({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o),
   role: () => ST.role, openPerson: (email, reason) => openPerson(email, reason) });
 addTabs(OPS.tabs); window.TRAdmin.OPS = OPS;
+/* Retention, with the operations tabs (admins only): js/admin/retention.js. */
+const RT = createRetention({ api: API, render: () => render(), flash: (m, k) => flash(m, k), msg: () => msgHtml(), ask: (o) => ask(o) });
+addTabs(RT.tabs); window.TRAdmin.RT = RT;
 /* The verified provider directory (js/admin/directory.js, flags.directory). */
 const DIR = createDirectory({ api: API, render: () => render(), flash: (m, k) => flash(m, k), download: (n, t, ty) => download(n, t, ty), msg: () => msgHtml(), ask: (o) => ask(o), role: () => ST.role });
 addTabs(DIR.tabs); window.TRAdmin.DIR = DIR;
@@ -407,7 +412,7 @@ function vAudit() {
 const vGuide = () => `<h2>Escalation guide</h2><p class="small">A draft for safeguarding and legal review (docs/moderation-policy.md). When in doubt, act to keep people safe first: hide and suspend, then look into it.</p>${guideHtml(true)}`;
 
 function vMain() {
-  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views, RS.views, CX.views, LKA.views);
+  const views = Object.assign({ dashboard: vDashboard, reports: vReports, concerns: vConcerns, ai: vAi, filter: vFilter, partners: vPartners, people: vPeople, waitlist: vWaitlist, insights: () => INS.view() + (flagOn("checkins") ? OUT.view() : ""), pilot: PIL.view, backers: BKS.view, audit: vAudit, guide: vGuide }, OPS.views, RT.views, DIR.views, KO.views, MTS.views, RF.views, P2.views, QA.views, VID.views, RS.views, CX.views, LKA.views);
   return `<h1 class="sr">Admin and moderation</h1><div class="alayout">${tabsHtml()}<section class="abody" id="tab-${ST.tab}" aria-live="polite">${views[ST.tab]()}</section></div>`;
 }
 export function render() {
@@ -433,6 +438,7 @@ async function load(tab = ST.tab) {
   if (tab === "backers") return BKS.load();
   if (tab === "pilot") return PIL.load();
   if (OPS.views[tab]) return OPS.load(tab);
+  if (RT.views[tab]) return RT.load(tab);
   if (DIR.views[tab]) return DIR.load(tab);
   if (KO.views[tab]) return KO.load(tab);
   if (MTS.views[tab]) return MTS.load(tab);
@@ -450,7 +456,7 @@ function go(tab) {
   ST.tab = tab; say("");
   if (tab === "reports") ST.reports = null; if (tab === "concerns") ST.concerns = null; if (tab === "ai") ST.aiReports = null; if (tab === "filter") ST.filterItems = null;
   if (tab === "partners") ST.orgs = null; if (tab === "waitlist") ST.waitlist = null; if (tab === "audit") ST.audit = null; if (tab === "backers") BKS.reset();
-  OPS.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab); RS.reset(tab); CX.reset(tab); LKA.reset(tab);
+  OPS.reset(tab); RT.reset(tab); DIR.reset(tab); KO.reset(tab); MTS.reset(tab); RF.reset(tab); P2.reset(tab); QA.reset(tab); VID.reset(tab); RS.reset(tab); CX.reset(tab); LKA.reset(tab);
   try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file: */ }
   render(); return load(tab);
 }
@@ -598,6 +604,7 @@ const ACTIONS = {
 };
 Object.assign(ACTIONS, INS.actions, PIL.actions, BKS.actions, OUT.actions);
 Object.assign(ACTIONS, OPS.actions, { signout: ((out) => async (b) => { OPS.clear(); return out(b); })(ACTIONS.signout) });
+Object.assign(ACTIONS, RT.actions, { signout: ((out) => async (b) => { RT.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, DIR.actions, { signout: ((out) => async (b) => { DIR.clear(); return out(b); })(ACTIONS.signout) });
 Object.assign(ACTIONS, EXP.actions);
 Object.assign(ACTIONS, KO.actions, { signout: ((out) => async (b) => { KO.clear(); return out(b); })(ACTIONS.signout) });

@@ -257,8 +257,9 @@ Then, **before anyone uses it**:
    as the database owner: `select public.delete_user_data('<id>');` (it deletes the account and writes a new note).
    The drill script below lists them.
 2. Check `admin_users` is still the right people.
-3. Check the retention settings (`retention_settings`) and the scheduled jobs (pg_cron, Workers' crons) are as
-   before.
+3. Check the retention settings (`retention_settings`), the switch (`retention_control`) and the scheduled jobs
+   (the pg_cron job `trialrun-retention`, Workers' crons) are as before: admin console, Retention tab
+   (`docs/retention.md`).
 4. Run **Service health** and sign in once as a test person.
 5. Record what was lost (the time between the backup and the incident) in the incident note: if personal data was
    lost or changed, that is a breach (section 9).

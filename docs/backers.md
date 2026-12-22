@@ -75,8 +75,8 @@ See `www/privacy.html` (sections 3, 4 and 7; LEGAL P33 to P35) and `docs/legal-r
 - Imported: backer number, tier, email, and the survey's credit name and rescue. Nothing else in the CSV leaves the
   admin's browser; household emails are used only in the codes CSV and are never stored.
 - Emails: deleted 30 days after the code is redeemed, 18 months after import if never redeemed, or all at once by an
-  admin. Redemption attempts: 30 days. `purge_backer_data()` does this: schedule it daily (the pg_cron line is
-  commented out at the end of 0019).
+  admin. Redemption attempts: 30 days. `purge_backer_data()` does this; nightly, the same periods are items of
+  the nightly `trialrun-retention` job from 0045 (`docs/retention.md`; deleting waits for decision D10) (not the commented pg_cron line at the end of 0019).
 - If a backer deletes their account, the reward record stays (tier, that it was used) without the account, name or
   email; their vote stays counted without the account.
 - Analytics (with consent only): `backer_code_redeemed` (the tier) and `backer_vote_cast`, never the code or option.
