@@ -143,7 +143,7 @@ export function lineSvg(id, title, weeks, lines, opts = {}) {
   }).join("");
   const desc = lines.map((l) => `${l.label}: ${l.values.map(fmt).join(", ")}`).join("; ") + (n ? ` (weeks of ${shortWeek(weeks[0])} to ${shortWeek(weeks[n - 1])})` : "");
   const legend = `<ul class="pitr-legend" aria-hidden="true">${lines.map((l, i) => `<li>${swatch(i)}<span>${esc(l.label)}</span></li>`).join("")}</ul>`;
-  return `<figure class="ichart pitr-chart" id="${id}"><figcaption id="${id}-t">${esc(title)}</figcaption>${legend}
+  return `<figure class="ichart pitr-chart" id="${id}" tabindex="0" aria-labelledby="${id}-t"><figcaption id="${id}-t">${esc(title)}</figcaption>${legend}
     <svg viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W * 1.15)}px" role="img" aria-labelledby="${id}-t ${id}-d" preserveAspectRatio="xMinYMin meet"><desc id="${id}-d">${esc(desc)}</desc>${grid}${xl}${body}</svg>
     ${opts.note ? `<p class="small">${esc(opts.note)}</p>` : ""}</figure>`;
 }

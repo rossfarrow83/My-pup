@@ -34,7 +34,7 @@ p { margin: 0; }
 input[type="email"], input[type="text"], input[type="search"], input[type="number"], input[type="date"], textarea {
   font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
 textarea { resize: vertical; }
-input:focus-visible, textarea:focus-visible, .linkbtn:focus-visible, a:focus-visible, summary:focus-visible, .atable:focus-visible, .ascroll:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, .linkbtn:focus-visible, a:focus-visible, summary:focus-visible, .atable:focus-visible, .ascroll:focus-visible, .pitr-chart:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 select.sel.short { width: auto; min-width: 150px; }
 .row.wrap { flex-wrap: wrap; }
 /* A tab's title row (title, then Show and its list, Reload...): the title keeps its own width and the controls wrap
