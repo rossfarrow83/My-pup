@@ -11,13 +11,15 @@
    (page.clock) to a Monday in January 2027; a visit on day N sets the phone's clock to that day and reloads.
 
    Households (all @example.test):
-   a  solo puppy owner who finishes everything: invite link on a fresh phone, first run, lessons, the games, the
-      realistic puppy trial over its key days, the three test parts, the certificate, feedback with and without a
-      picture, visits on days 0 to 28 (days 1 and 7 included);
+   a  solo puppy owner who finishes everything: invite link on a fresh phone, straight into the first run, lessons (the
+      first with its draft clip, a stand-in), the games, the realistic puppy trial over its key days, the three test
+      parts, the certificate and the share card, feedback with and without a picture, visits on days 0 to 28;
    b  a couple on one code that adds 2 accounts: b1 carries on all month (lessons, trial, no test); b2 drops off
       after day 5;
-   c  kitten course (cats), with the live kitten trial's reminders (notification stand-in);
-   d  rescue course (rescue), with the First week plan and the adult-dog trial;
+   c  kitten course (cats), with the live kitten trial's reminders (notification stand-in); the "What kind of cat?"
+      quiz left until day 7 (the funnel still counts the start of the course);
+   d  rescue course (rescue), chosen after joining from the link (the page reloads: what waits for the usage answer
+      must survive it), with the First week plan, the adult-dog trial and a "Puppy remembers" round;
    e  says "No thanks" to usage statistics: the report still counts them, usage statistics never see them;
    f  a phone at 320 px with reduced motion, driven by the keyboard, with "describe the puppy" on;
    g  German-language participant (browser in German, German in locales).
@@ -31,6 +33,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const ME = require('./lib/me');
 const playSimQuickTrial = require('./lib/sim');
 const ROOT = path.join(__dirname, '..', 'www');
+const CLIPS = path.join(__dirname, 'fixtures', 'lesson-clips');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'pilot-dryrun');
 fs.mkdirSync(SHOTS, { recursive: true });
 const ONLY = (process.env.DRYRUN_ONLY || '').split(',').filter(Boolean);
@@ -185,7 +188,11 @@ function adminReport() {
       feedback_opened: ev7.filter((e) => e.name === 'pilot_feedback_opened').length, feedback_sent: ev7.filter((e) => e.name === 'pilot_feedback_sent').length }
   };
 }
-/* The usage statistics measures of admin_insights() (0014_analytics.sql) the research plan uses. */
+/* The Insights funnel's "started the course" step for one install's events (0047_insights_first_stop.sql): finished
+   stop 1, or both of its lessons (1 and 2), so the chooser quiz on stop 1 may be left for later. */
+const startedCourse = (evs) => evs.some((e) => e.name === 'stop_completed' && e.props.stop === 1)
+  || [1, 2].every((n) => evs.some((e) => e.name === 'lesson_completed' && e.props.lesson === n));
+/* The usage statistics measures of admin_insights() (0014_analytics.sql, 0047) the research plan uses. */
 function insights(from, to) {
   const today = isoDay(BE.now), inR = BE.events.filter((e) => e.day >= from && e.day <= to);
   const installs = (name, k, v) => new Set(inR.filter((e) => e.name === name && (k == null || String(e.props[k]) === v)).map((e) => e.install)).size;
@@ -197,10 +204,11 @@ function insights(from, to) {
   const secs = inR.filter((e) => e.name === 'onboarding_first_action').map((e) => e.props.seconds);
   return {
     installs: new Set(inR.map((e) => e.install)).size,
-    funnel: { onboarding: installs('onboarding_start'), first_stop: installs('stop_completed', 'stop', '1'), lesson: installs('lesson_completed'), test: installs('test_passed'), trial: installs('trial_finished'), certificate: installs('certificate_earned') },
+    funnel: { onboarding: installs('onboarding_start'), first_stop: [...new Set(inR.map((e) => e.install))].filter((i) => startedCourse(inR.filter((e) => e.install === i))).length, lesson: installs('lesson_completed'), test: installs('test_passed'), trial: installs('trial_finished'), certificate: installs('certificate_earned') },
     first_action: { installs: new Set(inR.filter((e) => e.name === 'onboarding_first_action').map((e) => e.install)).size, median: pct(secs, 0.5), p75: pct(secs, 0.75) },
     retention: { cohort: c.length, d1_eligible: c.filter(([, d]) => d <= minus(today, 1)).length, d1: c.filter(([i, d]) => d <= minus(today, 1) && back(i, 1)).length,
-      d7_eligible: c.filter(([, d]) => d <= minus(today, 7)).length, d7: c.filter(([i, d]) => d <= minus(today, 7) && back(i, 7)).length },
+      d7_eligible: c.filter(([, d]) => d <= minus(today, 7)).length, d7: c.filter(([i, d]) => d <= minus(today, 7) && back(i, 7)).length,
+      d1_7: c.filter(([i, d]) => d <= minus(today, 7) && [1, 2, 3, 4, 5, 6, 7].some((n) => back(i, n))).length },
     tests: ['test_theory_done', 'test_hazard_done', 'test_reading_done'].map((n) => ({ ev: n, done: inR.filter((e) => e.name === n).length, passed: inR.filter((e) => e.name === n && e.props.passed === true).length }))
   };
 }
@@ -229,13 +237,16 @@ const PIC_PNG = (p) => p.evaluate(() => { const c = document.createElement('canv
 const tap = (ph, sel, o) => ph.p.locator(sel).first().click(o);
 const J = {
   /* Opens an invite link on a phone that has never had the app, presses "Sign in to join", signs in with the emailed
-     code and lands in the group. */
-  async joinByLink(T, ph, code, email, day = 0, hour = 9) {
+     code and lands in the group, then straight on to the first run's course choice (docs/pilot-dryrun.md, issue 2). */
+  async joinByLink(T, ph, code, email, day = 0, hour = 9, { keyboard = false } = {}) {
     await T.visit(ph, day, hour, '#pilot=' + code.code.slice(0, 5) + '-' + code.code.slice(5));
     check(await T.view(ph) === 'pilot', `[${ph.id}] the invite link opens "Join the Trial Run pilot"`);
-    await ph.p.click('[data-act="pilotwant"]');
+    if (keyboard) { await ph.p.focus('[data-act="pilotwant"]'); await ph.p.keyboard.press('Enter'); } else await ph.p.click('[data-act="pilotwant"]');
     await J.signIn(T, ph, email);
-    await T.until(ph, () => !!document.querySelector('#me-pilot [data-act="pilotleave"]'));
+    await T.until(ph, (u) => TR.S.view === 'track' && !!document.querySelector('button[data-course]'), ph.id);
+    const st = await ph.p.evaluate(() => ({ view: TR.S.view, done: TR.S.onboard.done, joined: JSON.parse(localStorage.getItem('trialrun.pilot.v1') || '{}').joined }));
+    check(BE.members.some((m) => m.uid === ph.id) && st.view === 'track' && !st.done && st.joined,
+      `[${ph.id}] after joining from the link on a new phone, the first run starts at "Which course?" (the group kept)`, st);
   },
   async signIn(T, ph, email) {
     if (await T.view(ph) !== 'me') await T.go(ph, 'me');
@@ -272,10 +283,16 @@ const J = {
     await tap(ph, '#view button[data-pick] >> nth=0');
   },
   /* Lessons n..m as card decks: each card read, the thing to try done right, the check question answered. */
-  async lessons(T, ph, ns) {
+  async lessons(T, ph, ns, { clip = false } = {}) {
     for (const n of ns) {
       await T.go(ph, 'learn');
       await tap(ph, `button[data-lesson="${n}"]`);
+      if (clip) {
+        /* the draft lesson clip on the first card (lessonClips, the stand-in clip served for this phone): watched to its end */
+        await tap(ph, '#dcard .lclip-play');
+        await ph.p.waitForSelector('#dcard .lclip video');
+        await T.until(ph, () => { const v = document.querySelector('#dcard .lclip video'); if (v && v.paused && !v.ended) v.play().catch(() => {}); return v && v.ended; });
+      }
       const info = await ph.p.evaluate((n) => ({ d: TR.deck(n).map((c) => c.k), T: TR.TRY[n], a: TR.checkQ(n).a }), n);
       for (const k of info.d) {
         if (k === 'try') {
@@ -381,6 +398,31 @@ const J = {
     }
     await T.until(ph, () => !!(TR.S.rweek && TR.S.rweek.done));
   },
+  /* Me's share card with the person's first name on it, then "Download the picture" and "Copy the link". */
+  async share(T, ph, first) {
+    await T.go(ph, 'me');
+    await ME.openMeFor(ph.p, '#share');
+    if (await ph.p.isChecked('#share-only')) await ph.p.locator('#share-only').click();
+    await ph.p.fill('#share-me', first);
+    await tap(ph, '#share [data-act="share"]');
+    await ph.p.waitForSelector('#share-dl, #share-go');
+    if (await ph.p.locator('#share-dl').count()) {
+      await Promise.all([ph.p.waitForEvent('download').catch(() => null), ph.p.locator('#share-dl').click()]);
+      await ph.p.locator('#share-copy').click();
+    } else await ph.p.locator('#share-go').click();
+    await T.until(ph, () => !!document.querySelector('#share-st') && document.querySelector('#share-st').textContent.length > 0 || !document.querySelector('#share-copy'));
+  },
+  /* "Puppy remembers" from Learn: every question that comes back answered right, to the end of the round. */
+  async review(T, ph) {
+    await T.go(ph, 'learn');
+    await tap(ph, '[data-act="revgo"]');
+    const n = await ph.p.evaluate(() => TR.S.rev.ids.length);
+    for (let i = 0; i < n; i++) {
+      const a = await ph.p.evaluate(() => { const id = TR.S.rev.ids[TR.S.rev.i], q = TR.bankQ(id); return q ? q.a : 0; });
+      await tap(ph, `button[data-rq="${a}"]`); await tap(ph, '[data-act="revnext"]');
+    }
+    return ph.p.evaluate(() => ({ count: TR.S.rev.ids.length, right: TR.S.rev.right }));
+  },
   async certificate(T, ph, name) {
     await T.go(ph, 'pass');
     await ph.p.fill('#owner-name', name);
@@ -392,16 +434,16 @@ const HOUSEHOLDS = [];
 
 /* ---------- a: solo puppy owner who finishes everything ---------- */
 HOUSEHOLDS.push({ id: 'a', run: async (T) => {
-  const a = await T.phone('a');
+  const a = await T.phone('a', { clips: true });
   /* Day 0: the welcome email's link, on a phone that has never had the app. */
   await J.joinByLink(T, a, CODE.a, 'a@example.test', 0, 19);
   check(BE.members.some((m) => m.uid === 'a' && m.cohort === PUPPY.id), '[a] the account joins the puppy group from the link');
-  await T.go(a, 'road');
   await J.firstRun(T, a, { course: 'puppy', name: 'Biscuit' });
   await J.consent(T, a, true);
   await J.chooseDog(T, a);
-  await J.lessons(T, a, [1, 2]);
-  await J.feedback(T, a, { what: 'Joining from the email link worked, but I had to find the first run myself.', rating: 4, picture: true });
+  await J.lessons(T, a, [1], { clip: true });
+  await J.lessons(T, a, [2]);
+  await J.feedback(T, a, { what: 'Joining from the email link worked, and the course started straight away.', rating: 4, picture: true });
   await T.flush(a);
   for (const d of [1, 2, 3, 5, 6, 7, 9, 12, 14, 21, 28]) {
     await T.visit(a, d, 8 + (d % 10));
@@ -419,7 +461,7 @@ HOUSEHOLDS.push({ id: 'a', run: async (T) => {
     }
     if (d === 5) await J.lessons(T, a, [9, 10, 11, 12]);
     if (d === 7) { await J.theory(T, a); await J.hazards(T, a); await J.reading(T, a); }
-    if (d === 9) await J.certificate(T, a, 'Alex Example');
+    if (d === 9) { await J.certificate(T, a, 'Alex Example'); await J.share(T, a, 'Alex'); }
     if (d === 12) await J.feedback(T, a, { what: 'The certificate page was clear.', rating: 5 });
     await T.flush(a);
   }
@@ -453,7 +495,6 @@ HOUSEHOLDS.push({ id: 'b', run: async (T) => {
   const b2 = await T.phone('b2', { day: 0, hour: 20 });
   await J.joinByLink(T, b2, CODE.b, 'b2@example.test', 0, 20);
   check(BE.members.filter((m) => ['b1', 'b2'].includes(m.uid)).length === 2 && CODE.b.uses === 2, '[b2] the second account joins on the same code (it adds 2)');
-  await T.go(b2, 'road');
   await J.firstRun(T, b2, { course: 'puppy', name: 'Pepper' });
   await J.consent(T, b2, true);
   await J.chooseDog(T, b2);
@@ -486,9 +527,12 @@ HOUSEHOLDS.push({ id: 'c', run: async (T) => {
   await T.until(c, () => !!document.querySelector('#me-pilot [data-act="pilotleave"]'));
   check(BE.members.some((m) => m.uid === 'c' && m.cohort === KITTEN.id), '[c] joins the kitten group');
   await J.lessons(T, c, [1, 2, 3]);
-  await T.go(c, 'ctype');
-  for (const q of await c.p.evaluate(() => TR.CAT_TYPES.map((x) => x.id))) await c.p.click(`[data-ktype="${q}:0"]`);
   await T.flush(c);
+  /* The "What kind of cat?" quiz is left for later (it is part of stop 1, and the P-plate needs it): the Insights
+     funnel still counts c as having started the course, from stop 1's two lessons (0047; docs/pilot-dryrun.md, issue 7). */
+  const cI = c.ingested;
+  check(!cI.some((e) => e.name === 'stop_completed' && e.props.stop === 1) && startedCourse(cI),
+    '[c] lessons 1 and 2 done, the cat quiz not yet: not stop 1, but counted as having started the course', cI.filter((e) => /stop_|lesson_completed/.test(e.name)).map((e) => e.name + ':' + JSON.stringify(e.props)));
   for (const d of [1, 2]) { await T.visit(c, d, 12); await J.lessons(T, c, d === 1 ? [4, 5, 6] : [7, 8]); await J.catGame(T, c, d === 1 ? 'litter' : 'wand'); await T.flush(c); }
   /* Day 3: the 3-day live kitten trial, with browser notifications while the page is open. */
   await T.visit(c, 3, 7, '#trial');
@@ -518,7 +562,10 @@ HOUSEHOLDS.push({ id: 'c', run: async (T) => {
   if (await c.p.evaluate(() => TR.S.cat.trial.status === 'running')) await c.p.click('button[data-act="tend"]');
   await T.until(c, () => TR.S.cat.trial.status === 'done');
   await J.lessons(T, c, [9, 10, 11, 12]);
+  await T.go(c, 'ctype');
+  for (const q of await c.p.evaluate(() => TR.CAT_TYPES.map((x) => x.id))) await c.p.click(`[data-ktype="${q}:0"]`);
   await T.flush(c);
+  check(c.ingested.some((e) => e.name === 'stop_completed' && e.props.stop === 1), '[c] the cat quiz on day 7 finishes stop 1');
   await T.visit(c, 8, 10);
   await J.theory(T, c); await J.hazards(T, c); await J.reading(T, c);
   await J.feedback(T, c, { what: 'The kitten test reading part was hard to see on my phone.', rating: 4, picture: true });
@@ -531,10 +578,17 @@ HOUSEHOLDS.push({ id: 'c', run: async (T) => {
 HOUSEHOLDS.push({ id: 'd', run: async (T) => {
   const d = await T.phone('d');
   await J.joinByLink(T, d, CODE.d, 'd@example.test', 0, 10);
-  await T.go(d, 'road');
   await J.firstRun(T, d, { course: 'rescue', name: 'Rex' });
   check(await d.p.evaluate(() => !!TR.rescueMode), '[d] the course choice after joining puts them on the rescue course');
+  /* Choosing the rescue course reloaded the page: what waited for the answer (pilot_joined among it) is still waiting,
+     on this tab only, and nothing has been sent (docs/pilot-dryrun.md, issue 2). */
+  const heldD = await d.p.evaluate(() => { const v = JSON.parse(sessionStorage.getItem('trialrun.analytics.held.v1') || 'null'); return v && v.events.map((e) => e.name); });
+  check(heldD && heldD.includes('pilot_joined') && heldD.includes('signed_in') && d.ingested.length === 0 && !(await d.p.evaluate(() => localStorage.getItem('trialrun.analytics.v1'))),
+    '[d] after the course choice\'s reload, the events waiting for an answer are kept (this tab only) and none is sent', heldD);
   await J.consent(T, d, true);
+  await T.flush(d);
+  check(d.ingested.some((e) => e.name === 'pilot_joined' && e.props.via === 'link') && !(await d.p.evaluate(() => sessionStorage.getItem('trialrun.analytics.held.v1'))),
+    '[d] "Yes" sends them, pilot_joined included, and nothing is left waiting', d.ingested.map((e) => e.name).slice(0, 12));
   await J.chooseDog(T, d);
   await J.lessons(T, d, [1, 2, 3, 4]);
   await T.flush(d);
@@ -547,6 +601,7 @@ HOUSEHOLDS.push({ id: 'd', run: async (T) => {
     if (day === 6) await J.lessons(T, d, [9, 10, 11, 12]);
     if (day === 7) { await J.theory(T, d, { wrong: 6 }); check(!(await d.p.evaluate(() => TR.S.test.mc.passed)), '[d] the first theory try fails (6 wrong)'); }
     if (day === 8) { await d.p.evaluate(() => { TR.S.test.mc.status = 'idle'; TR.render(); }); await J.theory(T, d); await J.hazards(T, d); await J.reading(T, d); await J.certificate(T, d, 'Dana Example'); }
+    if (day === 13) { const r = await J.review(T, d); check(r.count > 0 && r.right === r.count, '[d] "Puppy remembers" brings back the questions missed on day 7, and a round is played', r); }
     await T.flush(d);
   }
   await d.ctx.close();
@@ -556,9 +611,10 @@ HOUSEHOLDS.push({ id: 'd', run: async (T) => {
 HOUSEHOLDS.push({ id: 'e', run: async (T) => {
   const e = await T.phone('e');
   await J.joinByLink(T, e, CODE.e, 'e@example.test', 0, 11);
-  await T.go(e, 'road');
   await J.firstRun(T, e, { course: 'puppy', name: 'Bramble' });
+  check(await e.p.evaluate(() => !!sessionStorage.getItem('trialrun.analytics.held.v1')), '[e] before the answer, events wait on this tab');
   await J.consent(T, e, false);
+  check(await e.p.evaluate(() => !sessionStorage.getItem('trialrun.analytics.held.v1')), '[e] "No thanks" throws away what was waiting');
   await J.chooseDog(T, e);
   await J.lessons(T, e, [1, 2, 3]);
   await J.feedback(T, e, { what: 'I said no to statistics; is my feedback still sent?', rating: 5, picture: true });
@@ -574,12 +630,8 @@ HOUSEHOLDS.push({ id: 'e', run: async (T) => {
 HOUSEHOLDS.push({ id: 'f', run: async (T) => {
   const f = await T.phone('f', { width: 320, height: 640, reducedMotion: 'reduce', colorScheme: 'dark', scan: true });
   const key = async (sel) => { await f.p.focus(sel); await f.p.keyboard.press('Enter'); };
-  await T.visit(f, 0, 13, '#pilot=' + CODE.f.code);
-  await key('[data-act="pilotwant"]');
-  await J.signIn(T, f, 'f@example.test');
-  await T.until(f, () => !!document.querySelector('#me-pilot [data-act="pilotleave"]'));
-  check(!(await T.overflow(f)), '[f] Me fits at 320 px with the pilot card');
-  await key('.tab[data-go="road"]');
+  await J.joinByLink(T, f, CODE.f, 'f@example.test', 0, 13, { keyboard: true });
+  check(!(await T.overflow(f)), '[f] "Which course?" after joining fits at 320 px');
   await J.firstRun(T, f, { course: 'puppy', name: 'Juno', keyboard: true });
   await f.p.waitForSelector('#an-ask'); await key('#an-ask [data-act="anyes"]');
   check(!(await T.overflow(f)), '[f] the Road fits at 320 px');
@@ -599,6 +651,8 @@ HOUSEHOLDS.push({ id: 'f', run: async (T) => {
      timed moments, by keyboard (captions sit with the sound settings when the sound engine is on); switches that say
      whether they are on. */
   await T.go(f, 'me');
+  await ME.openMeFor(f.p, '#me-pilot');
+  check(!(await T.overflow(f)) && await f.p.locator('#me-pilot [data-act="pilotleave"]').count() === 1, '[f] Me fits at 320 px with the pilot card (in the group)');
   await ME.openMeFor(f.p, '#sim-settings-me');
   /* They sit behind the card's "More" disclosure: opened by keyboard too. */
   await f.p.waitForTimeout(300);
@@ -625,8 +679,8 @@ HOUSEHOLDS.push({ id: 'g', run: async (T) => {
   check(/Pilot/.test(t0) && !/What joining means/.test(t0), '[g] the invite page is in German', t0.slice(0, 200));
   await g.p.click('[data-act="pilotwant"]');
   await J.signIn(T, g, 'g@example.test');
-  await T.until(g, () => !!document.querySelector('#me-pilot [data-act="pilotleave"]'));
-  await T.go(g, 'road');
+  await T.until(g, () => TR.S.view === 'track' && !!document.querySelector('button[data-course]'));
+  check(/Pilotgruppe/.test(await T.text(g, '#toast')), '[g] the "you are in the group, now start the course" message is in German', await T.text(g, '#toast').catch(() => ''));
   await J.firstRun(T, g, { course: 'puppy', name: 'Fritzi' });
   await J.consent(T, g, true);
   await J.chooseDog(T, g);
@@ -695,8 +749,12 @@ async function totals(T) {
 
   /* Usage statistics: the research plan's measures (from people who said yes; e said No thanks). */
   check(I.installs === 7 && !BE.events.some((e) => e.phone === 'e'), 'usage statistics: 7 installs, none from e (No thanks)', I.installs);
-  check(JSON.stringify(I.retention) === JSON.stringify({ cohort: 7, d1_eligible: 7, d1: 7, d7_eligible: 7, d7: 6 }), 'day-1 return 7 of 7, day-7 return 6 of 7 (b2 dropped off after day 5)', I.retention);
-  check(JSON.stringify(I.funnel) === JSON.stringify({ onboarding: 7, first_stop: 7, lesson: 7, test: 3, trial: 4, certificate: 3 }), 'the funnel: first run 7, stop 1 7, lesson 7, test 3 (a, c, d), trial 4 (a, b1, c, d), P-plate 3', I.funnel);
+  check(JSON.stringify(I.retention) === JSON.stringify({ cohort: 7, d1_eligible: 7, d1: 7, d7_eligible: 7, d7: 6, d1_7: 7 }),
+    'day-1 return 7 of 7, day-7 return 6 of 7 (b2 dropped off after day 5); back on any day 1 to 7: 7 of 7 (0047)', I.retention);
+  check(JSON.stringify(I.funnel) === JSON.stringify({ onboarding: 7, first_stop: 7, lesson: 7, test: 3, trial: 4, certificate: 3 }), 'the funnel: first run 7, started the course 7, lesson 7, test 3 (a, c, d), trial 4 (a, b1, c, d), P-plate 3', I.funnel);
+  const midI = insights(isoDay(at(0)), isoDay(at(3)));
+  check(midI.funnel.first_stop === 7 && new Set(BE.events.filter((e) => e.day <= isoDay(at(3)) && e.name === 'stop_completed' && e.props.stop === 1).map((e) => e.install)).size === 6,
+    'the funnel on day 3: the kitten household that left "What kind of cat?" for later counts as having started the course (7), though only 6 had finished stop 1', midI.funnel);
   check(JSON.stringify(I.tests) === JSON.stringify([{ ev: 'test_theory_done', done: 4, passed: 3 }, { ev: 'test_hazard_done', done: 3, passed: 3 }, { ev: 'test_reading_done', done: 3, passed: 3 }]), 'test pass rates by part: theory 3 of 4 tries (d failed once), hazards and reading 3 of 3', I.tests);
   check(I.first_action.installs === 7 && Number.isInteger(I.first_action.median), 'time to first action: one per install that did the first run', I.first_action);
   const ev = (n) => BE.events.filter((e) => e.name === n);
@@ -707,14 +765,32 @@ async function totals(T) {
     'every piece of feedback from people who said yes is counted (rating, picture, queued only)', ev('pilot_feedback_sent').map((e) => e.props));
   check(ev('pilot_feedback_sent').filter((e) => e.props.picture).length === 2 && ev('pilot_feedback_opened').length === ev('pilot_feedback_sent').length, 'with a picture: a and c (e\'s is not counted); every opening ended in a send');
   check(ev('lesson_completed').length === 12 + 12 + 2 + 12 + 12 + 3 + 3 && ev('lesson_completed').every((e) => e.props.lesson >= 1 && e.props.lesson <= 12), 'every lesson finished is counted once, with its number', ev('lesson_completed').length);
-  check(ev('pilot_joined').length === 6 && !BE.events.some((e) => e.phone === 'd' && e.name === 'pilot_joined'), 'pilot_joined: 6 (d joined, then chose the rescue course, and the page reload dropped events still waiting for an answer: see docs/pilot-dryrun.md)', ev('pilot_joined').map((e) => e.phone));
+  check(ev('pilot_joined').length === 7 && ['a', 'b1', 'b2', 'c', 'd', 'f', 'g'].every((h) => BE.events.some((e) => e.phone === h && e.name === 'pilot_joined')),
+    'pilot_joined: 7, one per person who said yes (d\'s survives the course choice\'s reload; e said No thanks)', ev('pilot_joined').map((e) => e.phone + ':' + e.props.via));
+  const si = {}; for (const e of ev('signed_in')) si[e.phone] = (si[e.phone] || 0) + 1;
+  check(ev('signed_in').length === 7 && Object.values(si).every((n) => n === 1) && ev('signed_in').every((e) => Object.keys(e.props).length === 0),
+    'signed_in: once per sign-in (7), not on every start while signed in', si);
+  /* The events the dry run did not use to reach (docs/pilot-dryrun.md): the debrief, sharing, "Puppy remembers" and the
+     draft lesson clips, with exactly their catalogue fields. */
+  const keys = (n) => [...new Set(ev(n).map((e) => Object.keys(e.props).sort().join()))];
+  const dbs = BE.events.filter((e) => e.phone === 'a' && e.name === 'sim_debrief');
+  check(dbs.length === 3 && dbs.every((e) => e.props.opened === false && e.props.whatIf === false && Number.isInteger(e.props.whyTaps)),
+    'sim_debrief: sent when each key day\'s debrief is shown (a: 3), opened false until a What if? is tried', dbs.map((e) => e.props));
+  check(ev('share_card').length === 2 && ev('share_card').every((e) => e.phone === 'a' && e.props.name === true && e.props.stops === 10) && JSON.stringify(ev('share_card').map((e) => e.props.method).sort()) === '["download","link"]'
+    && keys('share_card').join('|') === 'method,name,stops', 'share_card: the download and the copied link, whether a first name was on the card (never the name), and the stops', ev('share_card').map((e) => e.props));
+  check(ev('review_done').length === 1 && ev('review_done')[0].phone === 'd' && keys('review_done').join() === 'count,right' && ev('review_done')[0].props.count === ev('review_done')[0].props.right,
+    'review_done: d\'s "Puppy remembers" round, as counts only', ev('review_done').map((e) => e.props));
+  check(JSON.stringify(ev('lesson_clip_play').map((e) => e.props)) === '[{"course":"puppy","lesson":1}]' && JSON.stringify(ev('lesson_clip_complete').map((e) => e.props)) === '[{"course":"puppy","lesson":1}]',
+    'lesson_clip_play and lesson_clip_complete: the course and the lesson number, nothing else', [ev('lesson_clip_play').map((e) => e.props), ev('lesson_clip_complete').map((e) => e.props)]);
   /* Every event the research plan reads (research-plan.md, questions 1 to 3) fired at least once, with its fields;
-     paywall, share and clip events are not expected (payments off, nobody shared, lessonClips has no clips here). */
+     paywall events are not expected (payments off). */
   const counts = {}; for (const e of BE.events) counts[e.name] = (counts[e.name] || 0) + 1;
   console.log('EVENTS', JSON.stringify(Object.fromEntries(Object.entries(counts).sort())));
   const PLAN = { app_opened: ['days'], onboarding_start: [], onboarding_first_action: ['seconds'], stop_completed: ['stop'], lesson_completed: ['lesson'], test_theory_done: ['passed', 'score'],
     test_hazard_done: ['passed', 'score'], test_reading_done: ['passed', 'score'], test_passed: [], trial_finished: ['mode'], certificate_earned: [], pilot_feedback_opened: [], pilot_feedback_sent: ['picture'],
-    sim_session_start: ['session'], sim_session_end: ['realSeconds', 'reason'], sim_decision: ['grade'], game_finished: [] };
+    sim_session_start: ['session'], sim_session_end: ['realSeconds', 'reason'], sim_decision: ['grade'], game_finished: [],
+    sim_debrief: ['opened', 'whyTaps', 'whatIf'], share_card: ['method', 'stops', 'name'], review_done: ['count', 'right'], lesson_clip_play: ['course', 'lesson'], lesson_clip_complete: ['course', 'lesson'],
+    pilot_joined: ['via'], signed_in: [] };
   const missing = Object.entries(PLAN).filter(([n, keys]) => !BE.events.some((e) => e.name === n && keys.every((k) => k in e.props))).map(([n]) => n);
   check(missing.length === 0, 'every event the research plan\'s measures read was sent, with the fields it reads', missing);
   const pii = BE.events.flatMap(piiProblems);
@@ -762,7 +838,7 @@ async function totals(T) {
   const b = await chromium.launch();
 
   /* One phone: its own context, account id, screen and settings. The clock is pinned to day 0 of the pilot. */
-  async function phone(id, { width = 390, height = 844, locale = 'en-GB', reducedMotion = 'no-preference', colorScheme = 'light', locales, day = 0, hour = 9, scan = false } = {}) {
+  async function phone(id, { width = 390, height = 844, locale = 'en-GB', reducedMotion = 'no-preference', colorScheme = 'light', locales, day = 0, hour = 9, scan = false, clips = false } = {}) {
     const ctx = await b.newContext({ viewport: { width, height }, timezoneId: 'Europe/London', locale, reducedMotion, colorScheme, acceptDownloads: true });
     const ph = { id, ctx, ingested: [], tracked: [], notes: [], forget: [] };
     await ctx.addInitScript((u) => { window.__uid = u; }, id);
@@ -785,6 +861,16 @@ async function totals(T) {
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => { const u = r.request().url(); if (!u.startsWith(SUPA)) outside.push(u); r.fulfill({ contentType: 'text/plain', body: '' }); });
     await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: PRESET(CONFIG, { locales }) }));
     await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
+    /* clips: the stand-in draft lesson clips of tests/lesson-clips.js (a 4-second test pattern, never real footage) in
+       place of the shipped, empty www/video/lessons/ */
+    if (clips) await ctx.route(/\/video\/lessons\//, (r) => {
+      const rel = decodeURIComponent(new global.URL(r.request().url()).pathname.replace(/^.*\/video\/lessons\//, '')), f = path.join(CLIPS, rel);
+      if (!f.startsWith(CLIPS) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
+      const body = fs.readFileSync(f), range = r.request().headers()['range'], type = TYPES[path.extname(f)] || 'application/octet-stream';
+      if (range) { const [, x, z] = /bytes=(\d*)-(\d*)/.exec(range) || []; const a0 = x ? +x : 0, e0 = z ? Math.min(+z, body.length - 1) : body.length - 1;
+        return r.fulfill({ status: 206, headers: { 'content-type': type, 'content-range': `bytes ${a0}-${e0}/${body.length}`, 'accept-ranges': 'bytes' }, body: body.subarray(a0, e0 + 1) }); }
+      return r.fulfill({ status: 200, headers: { 'content-type': type, 'accept-ranges': 'bytes' }, body });
+    });
     await ctx.route(SUPA + '/rest/v1/rpc/*', (r) => {
       const req = r.request(), name = req.url().split('/rpc/')[1], body = JSON.parse(req.postData() || '{}'), h = req.headers();
       if (name === 'analytics_ingest') {

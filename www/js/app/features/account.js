@@ -50,13 +50,18 @@ export async function joinInvite() {
   const a = await TRCloud.acceptInvite(pendingInvite, S.name || ""); pendingInvite = "";
   acct.msg = a.ok ? (a.name ? t("account.youve_joined", { v1: a.name }) : t("account.youve_joined_the_household")) : a.error.message;
 }
-export async function afterSignIn() {
+/* After a sign-in, and at start-up when the phone is already signed in. fresh: someone has just signed in (the
+   emailed code, or the page opened from the sign-in link), the only time signed_in is sent (docs/analytics.md);
+   a sign-in kept from an earlier visit sends nothing. */
+export async function afterSignIn(fresh = false) {
   const r = await TRCloud.mergeOnFirstSignIn(S);
-  if (r.ok && r.source === "server" && r.state) { const v = S.view, area = S.local && S.local.area; setS(migrate(r.state)); S.view = v; if (area && S.local) S.local.area = area; /* the area never leaves this phone */ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
+  if (r.ok && r.source === "server" && r.state) { const v = S.view, area = S.local && S.local.area; setS(migrate(r.state));
+    /* a first run started on this phone (the pilot sends a new phone there after joining) gives way to the course saved online */
+    S.view = ["intro", "track", "species"].includes(v) && S.onboard && S.onboard.done ? "road" : v; if (area && S.local) S.local.area = area; /* the area never leaves this phone */ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* in memory only */ } }
   if (r.ok && r.backup) acct.msg = t("account.your_progress_is_synced_we");
   if (!r.ok) acct.msg = r.error.message;
   await joinInvite(); await loadHouse();
-  track("signed_in");
+  if (fresh) track("signed_in");
 }
 export function cloudStart() {
   if (cloudStarted || !cloudOn()) return; cloudStarted = true;
@@ -64,7 +69,7 @@ export function cloudStart() {
   if (S.certOnline && S.certOnline.link) loadQr();
   TRCloud.init().then(async (r) => {
     if (r.linkError) acct.msg = r.linkError.message;
-    if (r.ok && r.user) await afterSignIn();
+    if (r.ok && r.user) await afterSignIn(!!r.signedInFromLink);
     if (["road", "me", "pass", "local"].includes(S.view)) render();
   });
 }
@@ -75,14 +80,14 @@ export async function acctDo(kind) {
   acct.busy = true;
   try {
     switch (kind) {
-      case "asend": acct.email = (($("#acct-email") || {}).value || "").trim(); say("Sending..."); r = await TRCloud.signIn(acct.email); if (r.ok) { acct.sent = true; acct.msg = ""; } break;
-      case "acode": say("Checking..."); r = await TRCloud.verifyCode(acct.email, ($("#acct-code") || {}).value || ""); if (r.ok) { acct.sent = false; acct.msg = ""; await afterSignIn(); } break;
+      case "asend": acct.email = (($("#acct-email") || {}).value || "").trim(); say(t("account.sending")); r = await TRCloud.signIn(acct.email); if (r.ok) { acct.sent = true; acct.msg = ""; } break;
+      case "acode": say(t("account.checking")); r = await TRCloud.verifyCode(acct.email, ($("#acct-code") || {}).value || ""); if (r.ok) { acct.sent = false; acct.msg = ""; await afterSignIn(true); } break;
       case "aagain": acct.sent = false; acct.msg = ""; break;
       case "ahouse": say(t("account.setting_up")); r = await TRCloud.createHousehold(t("account.our_household"), S.name || S.house.people[0] || ""); if (r.ok) { acct.msg = ""; await loadHouse(); } break;
       case "ainvite": say(t("account.making_a_link")); r = await TRCloud.createInvite(); if (r.ok) { acct.invite = r.link; acct.msg = ""; } break;
       case "aout": r = await TRCloud.signOut(); if (r.ok) { acct.house = null; acct.invite = ""; acct.msg = t("account.signed_out_your_progress_is"); } break;
       case "adelete": if (!window.confirm(t("account.delete_your_account_and_everything"))) break;
-        say("Deleting..."); r = await TRCloud.deleteAccount(); if (r.ok) { acct.house = null; acct.invite = ""; S.certOnline = null; save(); acct.msg = t("account.account_deleted_everything_saved_online"); } break;
+        say(t("account.deleting")); r = await TRCloud.deleteAccount(); if (r.ok) { acct.house = null; acct.invite = ""; S.certOnline = null; save(); acct.msg = t("account.account_deleted_everything_saved_online"); } break;
       case "acert": { const mc = S.test.mc, hz = S.test.hz, rd = S.test.rd; say(t("account.making_your_code"));
         r = await TRCloud.issueCertificate({ first_name: (S.name || "").trim().split(/\s+/)[0], nation: S.nation, parts: { mc: mc.score, hz: hz.found.length, rd: rd.score } });
         if (r.ok) { S.certOnline = { code: r.code, link: r.link }; acct.msg = ""; save(); track("certificate_issued"); } break; }

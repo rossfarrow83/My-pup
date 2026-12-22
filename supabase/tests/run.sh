@@ -106,3 +106,5 @@ fresh defaults                                # second security review (0048): l
 check supabase/tests/secreview2_check.sql
 fresh defaults                                # pilot trends (0046): weekly snapshots of the Pilot report, counts only, one per ISO week and group, admins only, retention
 check supabase/tests/pilot_snapshots_check.sql
+fresh defaults                                # the pilot dry run's Insights fixes (0047): "started the course" without the optional chooser quiz, back on any day 1 to 7
+check supabase/tests/insights_funnel_check.sql

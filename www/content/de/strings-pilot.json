@@ -73,6 +73,7 @@
   "pilot.not_now": "Jetzt nicht",
   "pilot.type_a_code": "Gib zuerst den Code ein.",
   "pilot.in_group": "Du bist in der Pilotgruppe {name}.",
+  "pilot.joined_start_course": "Du bist in der Pilotgruppe {name}. Jetzt geht es mit dem Kurs los.",
   "pilot.joined_on": "Dabei seit {date}",
   "pilot.feedback_anywhere": "Danke für deine Hilfe. Mit dem Feedback-Knopf oben kannst du auf jedem Bildschirm Feedback senden.",
   "pilot.leave": "Pilotgruppe verlassen",

@@ -200,6 +200,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check(await p.locator('#sim-why h4').count() === 1 && await p.evaluate(() => document.activeElement && document.activeElement.id === 'sim-why'), '"Why?" opens the chain of causes and takes focus');
       await shot(p, '07-why');
     } else check(true, 'no event needed a "Why?" today');
+    const dbShown = await p.evaluate(() => window.__ev.filter(([n]) => n === 'sim_debrief').map(([, x]) => x));
+    check(dbShown.length === 1 && dbShown[0].opened === false && dbShown[0].whatIf === false, 'showing the debrief is counted once (sim_debrief, opened false), before any What if?', dbShown);
     const wiBtn = p.locator('[data-sim-whatif]').first();
     check(await wiBtn.count() > 0, 'What if? offers the other options of the day\'s decisions');
     const tWi = Date.now(); await wiBtn.click(); await p.waitForSelector('#sim-wires');
@@ -207,7 +209,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const wires = await p.locator('#sim-wires').innerText();
     check(/What happened/.test(wires) && /Same puppy and same luck/.test(wires), 'What if? compares the real day with the replay from the day-start snapshot', notes.whatIfMs + ' ms');
     await p.locator('#sim-wires').scrollIntoViewIfNeeded(); await shot(p, '08-what-if');
-    check(await p.evaluate(() => window.__ev.some(([n]) => n === 'sim_debrief')), 'What if? is counted (sim_debrief)');
+    const dbAll = await p.evaluate(() => window.__ev.filter(([n]) => n === 'sim_debrief').map(([, x]) => x));
+    check(dbAll.length === 2 && dbAll[1].opened === true && dbAll[1].whatIf === true, 'What if? is counted (sim_debrief, opened true)', dbAll);
     /* The planner. */
     await p.click('[data-sim="toPlanner"]'); await p.waitForSelector('[data-sim-plan]');
     check(await p.locator('[role="radiogroup"]').count() === 6, 'the planner has six choices, each a radio group');

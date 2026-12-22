@@ -12,7 +12,7 @@
 import { esc, toCsv } from "./util.js";
 
 export const STEPS = [
-  ["onboarding", "Started the first run"], ["first_stop", "Finished the first stop"], ["lesson", "Finished a lesson"],
+  ["onboarding", "Started the first run"], ["first_stop", "Started the course (stop 1, or its two lessons)"], ["lesson", "Finished a lesson"],
   ["test", "Passed the test (all three parts)"], ["trial", "Finished a trial"], ["certificate", "P-plate ready (certificate)"], ["purchase", "Bought a pass"]
 ];
 const PARTS = { theory: "Theory", hazards: "Hazard spotting", reading: "Reading the puppy" };
@@ -132,8 +132,10 @@ export function createInsights({ api, render, flash, download, msg }) {
         <div class="card">${barsSvg("in-retention", "Return after the first day", [
           { label: "Started in period", value: num(ret.cohort), note: "" },
           { label: "Back on day 1", value: num(ret.d1), note: pct(num(ret.d1), num(ret.d1_eligible)) + " of " + num(ret.d1_eligible) },
-          { label: "Back on day 7", value: num(ret.d7), note: pct(num(ret.d7), num(ret.d7_eligible)) + " of " + num(ret.d7_eligible) }], { width: 380 })}
-          <p class="small">Only people whose day 1 or day 7 has already come are counted for each.</p></div>
+          { label: "Back on day 7", value: num(ret.d7), note: pct(num(ret.d7), num(ret.d7_eligible)) + " of " + num(ret.d7_eligible) }]
+          /* 0047: back on any day from 1 to 7 (the research plan says which of the two it reads; docs/analytics.md) */
+          .concat(ret.d1_7 == null ? [] : [{ label: "Back on any day 1 to 7", value: num(ret.d1_7), note: pct(num(ret.d1_7), num(ret.d7_eligible)) + " of " + num(ret.d7_eligible) }]), { width: 380 })}
+          <p class="small">Only people whose day 1 or day 7 has already come are counted for each. "Day 7" is exactly the seventh day after the first; "any day 1 to 7" is coming back at least once in that week.</p></div>
         <div class="card"><h3>Test pass rate</h3><table class="atable" id="in-tests"><thead><tr><th scope="col">Part</th><th scope="col">Attempts</th><th scope="col">Passed</th><th scope="col">Pass rate</th></tr></thead>
           <tbody>${(d.tests || []).map((p) => `<tr><th scope="row">${esc(PARTS[p.part] || p.part)}</th><td class="num">${esc(num(p.done))}</td><td class="num">${esc(num(p.passed))}</td><td class="num">${pct(num(p.passed), num(p.done))}</td></tr>`).join("")}</tbody></table>
           <p class="small">${esc(num((d.funnel || []).find((s) => s.step === "test")?.installs))} install(s) passed all three parts.</p></div></div>

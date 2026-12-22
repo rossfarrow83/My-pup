@@ -32,7 +32,10 @@ number of codes, never the codes. The new codes are shown once with their links 
 they stay listed under **Invite codes**, where a code can be cancelled (people who joined stay in the group).
 
 What the person sees: the link opens "Join the Trial Run pilot" with what joining means. Signed in, they press
-Join. Not signed in, they press "Sign in to join": the code is kept on the phone and used as soon as they sign in.
+Join. Not signed in, they press "Sign in to join": the code is kept on the phone and used as soon as they sign in. On a phone
+that has not done the first run yet (the usual case: the invite email opened on a new phone), joining goes straight on
+to the first run, starting with "Which course?" when the kitten or rescue course is on, with a short "You are in the
+pilot group ..." message; otherwise they land on the pilot card in Me.
 They can also type the code in Me (any case, with or without the dash). One group per account; they can leave in Me.
 
 Codes are 10 characters (50 bits), readable only by admins through the console functions. Every wrong, used-up,

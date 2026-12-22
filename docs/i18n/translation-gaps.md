@@ -241,3 +241,20 @@ the same meaning and order. Prices stay in pounds in every language. Terms chose
 | `pilotsurveys.price_note` | This is a question, not an offer: nothing is for sale during the pilot. | Das ist eine Frage, kein Angebot: … | Cwestiwn yw hwn, nid cynnig: … |
 
 The admin console's Surveys section is English only, like the rest of the console (it reads the English labels).
+
+## Added with the pilot dry run's fixes (drafts)
+
+Four short texts, drafted in German and Welsh at the same time as the English (`docs/pilot-dryrun.md`). Drafts for the
+native reviewers like the rest:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `account.sending` | Sending... | Wird gesendet … | Wrthi’n anfon... |
+| `account.checking` | Checking... | Wird geprüft … | Wrthi’n gwirio... |
+| `account.deleting` | Deleting... | Wird gelöscht … | Wrthi’n dileu... |
+| `pilot.joined_start_course` | You are in the pilot group {name}. Now start the course. | Du bist in der Pilotgruppe {name}. Jetzt geht es mit dem Kurs los. | Rydych chi yn y grŵp peilot {name}. Nawr dechreuwch y cwrs. |
+
+The first three were shown in English to everyone while signing in, checking the emailed code and deleting an
+account (`features/account.js`). Other status words still in English in the app's code: the meet-up card's
+"Saving...", "Creating...", "Joining...", "Leaving...", "Cancelling...", "Blocking..." and "Sending..."
+(`features/circles.js`, meet-ups; not part of the pilot).

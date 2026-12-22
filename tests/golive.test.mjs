@@ -407,6 +407,35 @@ test("switch-on pilot: refuses without Supabase; --dry-run changes nothing; a re
   assert.deepEqual(calls(), [], "never pushes (no stand-in command run at all)");
 });
 
+test("switch-on pilot --langs de,cy: adds the languages to flags.locales (English kept first), notes the drafts; default stays English only", async () => {
+  const r = tmpRepo({ supabaseUrl: at("/sb"), supabaseAnonKey: ANON });
+  for (const l of ["en", "de", "cy"]) fs.mkdirSync(path.join(r, "www/content", l), { recursive: true });
+  let x = await runScript("switch-on.mjs", ["pilot", "--root", r, "--langs", "de,cy", "--dry-run"]);
+  assert.equal(x.code, 0, x.out);
+  assert.match(x.out, /\+ locales: \["en", "de", "cy"\]/);
+  assert.match(x.out, /German and Welsh wording is a draft that needs native-speaker review/);
+  assert.match(x.out, /node tests\/de\.js/); assert.match(x.out, /node tests\/cy\.js/);
+  assert.equal(gitOut(r, "status", "--porcelain"), "");
+  x = await runScript("switch-on.mjs", ["pilot", "--root", r, "--langs", "fr"]);
+  assert.equal(x.code, 1); assert.match(x.out, /"fr" is not a language the app has/);
+  x = await runScript("switch-on.mjs", ["accounts", "--root", r, "--langs", "de"]);
+  assert.equal(x.code, 1); assert.match(x.out, /--langs goes with the pilot preset/);
+  x = await runScript("switch-on.mjs", ["pilot", "--root", r, "--langs", "cy", "--timeout", "2000"]);
+  assert.equal(x.code, 0, x.out);
+  const before = parseConfig(gitOut(r, "show", "main:www/config.js")), after = parseConfig(fs.readFileSync(path.join(r, "www/config.js"), "utf8"));
+  assert.equal(JSON.stringify(before.flags.locales), '["en"]');
+  assert.equal(JSON.stringify(after.flags.locales), '["en","cy"]');
+  assert.equal(after.flags.pilot, true);
+  for (const k of Object.keys(before.flags)) if (!["pilot", "analytics", "locales"].includes(k)) assert.equal(JSON.stringify(after.flags[k]), JSON.stringify(before.flags[k]), k);
+  assert.match(x.out, /locales back to \["en"\]/);
+  /* without --langs, the pilot preset leaves English only (the default is unchanged) */
+  const r2 = tmpRepo({ supabaseUrl: at("/sb"), supabaseAnonKey: ANON });
+  x = await runScript("switch-on.mjs", ["pilot", "--root", r2, "--timeout", "2000"]);
+  assert.equal(x.code, 0, x.out);
+  assert.equal(JSON.stringify(parseConfig(fs.readFileSync(path.join(r2, "www/config.js"), "utf8")).flags.locales), '["en"]');
+  assert.doesNotMatch(x.out, /locales/);
+});
+
 test("switch-on payments and ai: need their Workers; refuses a RevenueCat secret key; unknown preset exits 2", async () => {
   const r = tmpRepo({ supabaseUrl: at("/sb"), supabaseAnonKey: ANON });
   let x = await runScript("switch-on.mjs", ["payments", "--root", r]);

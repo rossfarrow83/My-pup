@@ -4,7 +4,8 @@
      (#pilot=CODE) or types the code in Me, presses Join, and their account joins that group. Codes need an account:
      before signing in, the code is kept on this phone and used once they sign in (only if they pressed Join). With
      accounts off, nothing is sent and the code just waits. The server answers a wrong, expired or used-up code the
-     same way, and stops answering after 10 wrong codes an hour (0018_pilot.sql).
+     same way, and stops answering after 10 wrong codes an hour (0018_pilot.sql). Joining on a phone that has not done
+     the first run (an invite email opened on a new phone) goes straight on to the first run and its course choice.
    - Feedback: the button in the top bar on every screen (not on the first run), and in the Me card
      (features/pilot/feedback.js).
    With the flag off, none of this is loaded: no button, no card, #pilot= links are ignored and nothing is sent. */
@@ -13,7 +14,7 @@ import { formatDate, t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerAction, registerLinkRoute, registerMeCard, registerView, showMeCard } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { $, esc, meHead } from "../../core/ui.js";
+import { $, esc, meHead, toast } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { flushOutbox, outbox } from "./feedback.js";
@@ -54,6 +55,16 @@ export async function refresh() {
   if (r.ok) remember(r.cohort ? r.cohort.label : "", r.cohort ? r.cohort.joined_at : null);
 }
 
+/* Joined on a phone that has not done the first run yet (an invite link on a new phone): straight on to the first
+   run, which starts with the course choice when there is one (cats or rescue flag), instead of Me. The group is kept
+   on the account, and the code is no longer needed. */
+export function startCourseAfterJoin(label) {
+  if (S.onboard.done) return false;
+  go("intro");
+  toast(t("pilot.joined_start_course", { name: label || "" }));
+  return true;
+}
+
 /* ---------- The link: #pilot=CODE ---------- */
 export function openLink(code) {
   const st = pilotStore(), c = normCode(code);
@@ -90,7 +101,7 @@ registerAction("pilotjoin", async (d) => {
   if (!normCode(code)) { PL.msg = t("pilot.type_a_code"); return render(); }
   if (!signedIn()) { st.code = normCode(code); st.want = true; savePilot(); return render(); }
   const r = await join(code, d.via === "link" ? "link" : "code");
-  if (r && r.ok && S.view === "pilot") { go("me"); showMeCard("me-pilot"); return; }
+  if (r && r.ok && S.view === "pilot") { if (startCourseAfterJoin(r.cohort)) return; go("me"); showMeCard("me-pilot"); return; }
   render();
 });
 /* Not signed in yet: keep the code, join once they sign in, and take them to the sign-in card in Me. */
@@ -156,7 +167,11 @@ function afterRender() {
 /* ---------- Start-up ---------- */
 async function afterSignIn() {
   const st = pilotStore();
-  if (st.code && st.want && !st.joined) await join(st.code, "link");
+  if (st.code && st.want && !st.joined) {
+    const r = await join(st.code, "link");
+    /* "Sign in to join" from the invite page, on a new phone: on to the first run once in the group */
+    if (r && r.ok && ["me", "pilot"].includes(S.view)) startCourseAfterJoin(r.cohort);
+  }
   await refresh();
   await flushOutbox();
   if (["me", "pilot"].includes(S.view)) render();

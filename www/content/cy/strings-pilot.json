@@ -73,6 +73,7 @@
   "pilot.not_now": "Ddim nawr",
   "pilot.type_a_code": "Teipiwch y cod yn gyntaf.",
   "pilot.in_group": "Rydych chi yn y grŵp peilot {name}.",
+  "pilot.joined_start_course": "Rydych chi yn y grŵp peilot {name}. Nawr dechreuwch y cwrs.",
   "pilot.joined_on": "Wedi ymuno ar {date}",
   "pilot.feedback_anywhere": "Diolch am helpu. Anfonwch adborth o unrhyw sgrin gyda’r botwm Adborth ar y brig.",
   "pilot.leave": "Gadael y grŵp peilot",

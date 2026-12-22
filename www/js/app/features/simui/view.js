@@ -88,8 +88,12 @@ function dayEnded() {
   for (const ev of accidentEvents(m, st.dayStartT)) simTrack(ev);
   perfReport();
   DB.open = null; DB.whatIf = null;
+  debriefShown();
   go("debrief");
 }
+/* sim_debrief (docs/analytics.md): once when a debrief is shown (opened false), and again each time "What if?" is
+   tried in it (opened true), so the debriefs nobody tried a What if on are counted too. */
+function debriefShown() { tel("sim_debrief", { opened: false, whyTaps: simS().counts.whyTaps || 0, whatIf: false }); }
 function perfReport() {
   const f = frameStats(); if (!f || f.frames < 60) return;
   const cores = navigator.hardwareConcurrency || 4;
@@ -97,7 +101,7 @@ function perfReport() {
 }
 P.onDayEnd = dayEnded;
 P.onRerender = wireGestures;
-P.onLiveDay = () => { const st = simS(); st.liveDebrief = true; persist(true); stopLoop(); render(); };
+P.onLiveDay = () => { const st = simS(); st.liveDebrief = true; persist(true); stopLoop(); debriefShown(); render(); };
 P.onLiveEnd = () => { stopLoop(); endTrialNow(); render(); };
 function togglePause() {
   const st = simS(); if (st.mode === "live" || st.phase !== "play") return;

@@ -2,11 +2,13 @@
 /* npm run switch-on -- <pilot|accounts|ai|payments>: prepare the www/config.js flag changes for one step of going live,
    on a new branch (switch-on/<preset>), check the services they need with golive:check, and print the exact tests to
    run (docs/switch-on.md). It never pushes, never merges and never deploys: nothing is live until you merge the branch.
-     npm run switch-on -- pilot [--with cats,rescue] [--support-email support@your-domain]
+     npm run switch-on -- pilot [--with cats,rescue] [--support-email support@your-domain] [--langs de,cy]
      npm run switch-on -- accounts [--with serverMarking,emails]
      npm run switch-on -- ai
      npm run switch-on -- payments [--with priceTest,referrals] [--revenuecat-ios appl_...] [--revenuecat-android goog_...]
      npm run switch-on -- pilot --dry-run      show the changes and the tests, change and contact nothing
+   --langs (pilot only) lets participants choose those languages as well as English (flags.locales); the German and
+   Welsh wording are drafts that need native review before real participants see them. Without it, English only.
    Options: --no-check (skip golive:check), --branch NAME, --root DIR, --timeout MS.
    Exit code 0 when the branch is ready and everything switched on is healthy. */
 import fs from "fs";
@@ -31,6 +33,7 @@ const PRESETS = {
     flags: { payments: true }, extras: ["priceTest", "referrals"], needs: ["supabase", "payments"], keep: [],
     tests: ["tests/payments.js"], extraTests: { referrals: "tests/referrals.js" }, db: true, workers: ["payments"] }
 };
+const LANG_NAMES = { de: "German", cy: "Welsh" };
 const SETUP = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
 const configured = (id, cfg) => id === "supabase" ? !!(cfg.supabaseUrl && cfg.supabaseAnonKey) : !!String(cfg[SETUP[id].key] || "").trim();
 
@@ -38,7 +41,7 @@ main(async () => {
   let a, pos;
   try {
     const p = parseArgs({ allowPositionals: true, options: {
-      with: { type: "string" }, "support-email": { type: "string" }, "revenuecat-ios": { type: "string" }, "revenuecat-android": { type: "string" },
+      with: { type: "string" }, langs: { type: "string" }, "support-email": { type: "string" }, "revenuecat-ios": { type: "string" }, "revenuecat-android": { type: "string" },
       "no-check": { type: "boolean" }, "dry-run": { type: "boolean" }, branch: { type: "string" }, root: { type: "string" }, timeout: { type: "string" },
       yes: { type: "boolean", short: "y" }, help: { type: "boolean", short: "h" } } });
     a = p.values; pos = p.positionals;
@@ -57,7 +60,16 @@ main(async () => {
   const cfgFile = path.join(root, CONFIG_REL);
   const { src, cfg } = readConfig(cfgFile);
   const want = Object.assign({}, P.flags, Object.fromEntries(extras.map((x) => [x, true])));
-  const flags = Object.fromEntries(Object.entries(want).filter(([k, v]) => (cfg.flags || {})[k] !== v));
+  /* --langs de,cy: the languages people may choose besides English (flags.locales), each with its www/content folder */
+  let langs = null;
+  if (a.langs !== undefined) {
+    if (name !== "pilot") throw new Stop("--langs goes with the pilot preset.");
+    const have = fs.existsSync(path.join(root, "www/content")) ? fs.readdirSync(path.join(root, "www/content")).filter((d) => d !== "en" && /^[a-z]{2}$/.test(d) && fs.statSync(path.join(root, "www/content", d)).isDirectory()) : [];
+    langs = [...new Set(String(a.langs).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean))].filter((x) => x !== "en");
+    for (const x of langs) if (!have.includes(x)) throw new Stop("\"" + x + "\" is not a language the app has (www/content/" + x + "/ is missing; it has: " + (have.join(", ") || "none") + ").");
+    want.locales = ["en"].concat(langs);
+  }
+  const flags = Object.fromEntries(Object.entries(want).filter(([k, v]) => JSON.stringify((cfg.flags || {})[k]) !== JSON.stringify(v)));
   const values = {};
   if (a["support-email"] !== undefined) {
     if (name !== "pilot") throw new Stop("--support-email goes with the pilot preset.");
@@ -86,6 +98,7 @@ main(async () => {
   else { say("www/config.js changes:"); for (const l of changedLines(src, next)) say("  " + l); }
   if (name === "pilot" && /\.example$/i.test(after.supportEmail || "")) say("\nNote: supportEmail is still the placeholder (" + after.supportEmail + "). Add --support-email <the real support inbox> before the pilot.");
   if (extras.includes("rescue") || extras.includes("cats")) say("Note: " + extras.filter((x) => x === "rescue" || x === "cats").join(" and ") + " content is still a draft for vet and behaviourist review (docs/content-review.md).");
+  if (langs && langs.length) say("Note: the " + langs.map((x) => LANG_NAMES[x] || x).join(" and ") + " wording is a draft that needs native-speaker review before real participants see it (docs/i18n/).");
   if (extras.includes("priceTest")) say("Note: priceTest also needs PRICE_TEST = \"on\" in worker/payments/wrangler.toml (docs/payments.md).");
 
   if (dry) say("\nDRY RUN: would create the branch " + branch + " and commit www/config.js there, then run golive:check. Nothing was changed.");
@@ -105,7 +118,8 @@ main(async () => {
   }
 
   const node = "NODE_PATH=$(npm root -g) node ";
-  const tests = ["tests/structure.js", "tests/smoke.js"].concat(P.tests, extras.map((x) => P.extraTests[x]).filter(Boolean));
+  const tests = ["tests/structure.js", "tests/smoke.js"].concat(P.tests, extras.map((x) => P.extraTests[x]).filter(Boolean),
+    (langs || []).map((x) => "tests/" + x + ".js").filter((f) => fs.existsSync(path.join(root, f)) || fs.existsSync(path.join(REPO, f))));
   say("\nTests to run, one at a time (browser tests use a lot of memory):");
   for (const t of [...new Set(tests)]) say("  " + node + t);
   for (const u of ["node --test tests/remote-flags.test.js"].concat(P.unit || [])) say("  " + u);
@@ -113,6 +127,7 @@ main(async () => {
   for (const w of P.workers) say("  (cd worker/" + w + " && npx tsc --noEmit && npx vitest run)");
   say("  npm run golive:check");
   say("\nWhen they pass: push the branch and open a pull request, or merge it into main; the site updates on the next deploy.");
-  say("Undo: git switch main && git branch -D " + branch + "   (after merging: set the flag" + (Object.keys(want).length > 1 ? "s" : "") + " " + (Object.keys(want).join(", ") || "-") + " back to false in www/config.js; flags.json can also switch " + (Object.keys(want).length > 1 ? "them" : "it") + " off without a release, docs/release.md)");
+  const onOff = Object.keys(want).filter((k) => k !== "locales");
+  say("Undo: git switch main && git branch -D " + branch + "   (after merging: set the flag" + (onOff.length > 1 ? "s" : "") + " " + (onOff.join(", ") || "-") + " back to false" + (want.locales ? " and locales back to [\"en\"]" : "") + " in www/config.js; flags.json can also switch " + (Object.keys(want).length > 1 ? "them" : "it") + " off without a release, docs/release.md)");
   return ok ? 0 : 1;
 });

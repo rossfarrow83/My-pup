@@ -6,7 +6,7 @@ Insights tab. The decisions that need legal review are collected at the end.
 
 Code: `www/js/telemetry.js` (consent and sending), `www/js/app/features/analytics/` (the catalogue, the consent
 question and Me card, milestone events, the first-party sender), `supabase/migrations/0014_analytics.sql` (the store
-and the Insights counts), `www/js/admin/insights.js` (the tab). Tests: `tests/analytics.js` and
+and the Insights counts; 0047 the "started the course" step and "back on any day 1 to 7"), `www/js/admin/insights.js` (the tab). Tests: `tests/analytics.js` and
 `supabase/tests/analytics_check.sql`.
 
 ## Switching it on
@@ -65,9 +65,12 @@ the wrong type, is left out. `tests/analytics.js` checks every payload in a busy
   time, and, only while it is on, the install id. `trialrun.analytics.marks.v1` (only while it is on) remembers which
   once-only milestones were sent and the last day `app_opened` was sent. Neither leaves the phone. "Start again from
   scratch" in Me keeps the choice.
-- **Before an answer:** events from the current page load wait in memory (at most 50) and are sent only if the person
-  agrees on that page load; "No thanks", or leaving the page, throws them away. This is how the first run's events
-  (time to first action) can be measured at all, since the question comes after it. See decision 3.
+- **Before an answer:** events wait (at most 50, for at most an hour) in memory and in the browser tab's session
+  storage (`trialrun.analytics.held.v1`), so the reload that choosing the kitten or rescue course makes does not lose
+  them, and are sent only if the person agrees; "No thanks", closing the tab or an hour without an answer throws them
+  away, and they are never sent without a Yes. A once-only milestone (`app_opened`, `test_passed`,
+  `certificate_earned`) already waiting is not counted again after the reload. This is how the first run's events
+  (time to first action) can be measured at all, since the question comes after it. See decision 3 (legal review P156).
 - **Withdrawing:** sending stops at once, anything waiting is thrown away, PostHog stops capturing, the install id and
   the milestone marks are deleted from the phone, and the first-party store deletes every row for that install
   (`analytics_forget`).
@@ -98,9 +101,10 @@ A date range (UTC days; last 7, 30 or 90 days, or any range up to 400 days) and 
 | Measure | How it is counted |
 |---|---|
 | Installs | Installs that sent anything in the range (people who agreed, not all users). |
-| Funnel | Installs that reached each step in the range: started the first run (`onboarding_start`), finished stop 1 (`stop_completed`), finished a lesson (`lesson_completed`), passed the test (`test_passed`), finished a trial (`trial_finished`), P-plate ready (`certificate_earned`), bought a pass (`purchase_completed`). Shares are of the first step. The steps are not strictly nested: someone who agrees after the first run is counted from then on. |
+| Funnel | Installs that reached each step in the range: started the first run (`onboarding_start`), started the course (finished stop 1, `stop_completed` 1, or both of its lessons, `lesson_completed` 1 and 2: stop 1's chooser, the breed matcher or the kitten course's "What kind of cat?" quiz, can be left for later; 0047; the step's key stays `first_stop`), finished a lesson (`lesson_completed`), passed the test (`test_passed`), finished a trial (`trial_finished`), P-plate ready (`certificate_earned`), bought a pass (`purchase_completed`). Shares are of the first step. The steps are not strictly nested: someone who agrees after the first run is counted from then on. |
 | Time to first action | Median and 75th percentile of `onboarding_first_action` seconds. |
-| Day-1 and day-7 return | Of installs whose day 0 (`app_opened` with `days` 0) is in the range, the share with `app_opened` `days` 1 (or 7). Only those whose day 1 (or day 7) has already come are counted. Days are the phone's calendar days. |
+| Day-1 and day-7 return | Of installs whose day 0 (`app_opened` with `days` 0) is in the range, the share with `app_opened` `days` 1 (or 7). Only those whose day 1 (or day 7) has already come are counted. Days are the phone's calendar days. Day 7 is **exactly** the seventh day after the first: someone back on days 6 and 8 counts as not returned. |
+| Back on any day 1 to 7 | `retention.d1_7` (0047): of the same installs whose day 7 has come, those with `app_opened` `days` 1 to 7 (at least once in the first week). From the same events: no new data. The research plan says which of the two (exactly day 7, or any day 1 to 7) its question reads; both are shown. |
 | Lessons | Lessons finished. |
 | Test pass rate | Per part: attempts and passes, from the `test_*_done` events. |
 | Trial and certificate | From the funnel; online certificates from `certificate_issued`. |
@@ -145,7 +149,7 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `trial_finished` | `day` int, `household` int, `mode` id, `species` id | A trial ends. | features/trial/quick.js, features/simui/store.js, features/cats/trial.js |
 | `certificate_earned` | none | The P-plate is ready: test passed and trial done (once per install). | features/analytics |
 | `certificate_issued` | none | An online certificate is made (signed in). | features/account.js |
-| `signed_in` | none | Someone signs in. | features/account.js |
+| `signed_in` | none | Someone signs in: the emailed code, or the page opened from the sign-in link. Not when the app starts on a phone that is already signed in. | features/account.js |
 | `share_card` | `method` id, `stops` int, `name` bool, `picture` bool | The share card is shared, downloaded or its link copied. name is only whether a first name was on the card. | features/share.js, features/store/native.js |
 | `local_area_set` | none | The local help area is set (the area itself is not sent). | features/local.js |
 | `local_link_opened` | `type` id | A local help link is opened. | features/local.js |
@@ -179,7 +183,7 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `sim_mark` | `result` id, `timingAssist` bool | A reward mark, on time or late. | features/simui/play.js |
 | `sim_hint` | `trigger` id, `level` int, `resolved` bool | A hint is closed. | features/simui/hints.js |
 | `sim_setting` | `name` id, `value` id or num | A simulation setting changes. | features/simui/settings.js, practice.js |
-| `sim_debrief` | `opened` bool, `whyTaps` int, `whatIf` bool | "What if?" is opened in the debrief. | features/simui/view.js |
+| `sim_debrief` | `opened` bool, `whyTaps` int, `whatIf` bool | Once when an end-of-day debrief is shown (`opened` false, `whatIf` false), and again each time "What if?" is tried in it (`opened` true, `whatIf` true). `whyTaps`: the "Why?" chains opened so far in this trial. So debriefs shown, and those where a What if? was tried, can both be counted. | features/simui/view.js |
 | `sim_perf` | `device` id, `fpsMedian` num, `fpsP5` num, `catchUpMs` int | Frame rate at the end of a scene. | features/simui/view.js |
 | `pilot_feedback_opened` | `from` id | "Send feedback" opens (pilot flag): `top` (the top bar) or `me`. | features/pilot/feedback.js |
 | `pilot_feedback_sent` | `rating` int, `picture` bool, `queued` bool | Send is pressed on the check screen. Only the 1 to 5 rating (when chosen), whether a picture was attached and whether it waits on the phone. Never the text, the picture or the details. | features/pilot/feedback.js |
@@ -231,10 +235,12 @@ These are the choices made, and the reasons, for the lawyer to confirm or change
    a service, with clear information and an easy way to object; it is not relied on here (commencement and conditions
    to be checked, and it would not cover EU users). Things the service must keep to work (certificates, passes,
    partner memberships) are not usage statistics; the Insights tab shows counts of them separately.
-3. **Holding events before the answer.** Events from the first run wait in the page's memory (never written to the
-   phone, at most 50, this page load only) and are sent only if the person agrees on that page load. Please confirm
-   this is acceptable. If not, set `HOLD_MAX` to 0 in `js/telemetry.js`: nothing is held, and time to first action
-   and the first run's events will no longer be measured.
+3. **Holding events before the answer.** Events from the first run wait in the page's memory and, so that a reload
+   (choosing the kitten or rescue course reloads the page) does not lose them, in the browser tab's session storage:
+   at most 50, at most an hour, deleted when the tab closes, on "No thanks" and once any answer is given, and sent
+   only if the person agrees. Until the pilot dry run they were in memory only, for one page load (see P156). Please
+   confirm this is acceptable. If not, set `HOLD_MAX` to 0 in `js/telemetry.js`: nothing is held, and time to first
+   action and the first run's events will no longer be measured.
 4. **Proof of consent.** The answer, the wording version and the time are kept on the phone only, not on the server,
    so that usage statistics are never linked to an account. The server has rows only for installs that agreed (the
    app sends nothing otherwise). Please confirm this is enough to show consent was given (GDPR article 7(1)).

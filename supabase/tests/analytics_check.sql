@@ -177,8 +177,8 @@ select test.ok((select j -> 'funnel' -> 0 ->> 'installs' from ins) = '7' and (se
 select test.ok((select string_agg(x ->> 'step' || '=' || (x ->> 'installs'), ',') from ins, jsonb_array_elements(j -> 'funnel') x)
   = 'onboarding=7,first_stop=7,lesson=4,test=1,trial=1,certificate=1,purchase=1', 'funnel steps in order with their counts (I1 also finished lesson 2)');
 select test.ok((select j -> 'first_action' from ins) = '{"installs": 7, "median_seconds": 30, "p75_seconds": 45}'::jsonb, 'time to first action: median and 75th percentile in seconds');
-select test.ok((select j -> 'retention' from ins) = '{"cohort": 7, "d1_eligible": 6, "d1": 3, "d7_eligible": 6, "d7": 1}'::jsonb,
-  'day-1 and day-7 return, counting only people whose day 1 or day 7 has come (I1 started today)');
+select test.ok((select j -> 'retention' from ins) = '{"cohort": 7, "d1_eligible": 6, "d1": 3, "d7_eligible": 6, "d7": 1, "d1_7": 3}'::jsonb,
+  'day-1 and day-7 return, counting only people whose day 1 or day 7 has come (I1 started today); and (0047) back on any day 1 to 7');
 select test.ok((select j -> 'tests' -> 0 from ins) = '{"part": "theory", "done": 2, "passed": 1, "installs": 2}'::jsonb, 'test pass rate per part');
 select test.ok((select j -> 'paywall' ->> 'shown_installs' from ins) = '2' and (select j -> 'paywall' ->> 'completed_installs' from ins) = '1', 'paywall views to purchases');
 select test.ok((select j -> 'partners' from ins) = '{"opened": 1, "joined": 1, "sharing": 0}'::jsonb, 'partner invite conversions');

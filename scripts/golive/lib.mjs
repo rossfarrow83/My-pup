@@ -76,6 +76,8 @@ export function maskDbUrl(url) {
 
 const STRING_KEY = (k) => new RegExp("^(  " + k + ":\\s*)\"(?:[^\"\\\\]|\\\\.)*\"", "m");
 const FLAG_KEY = (k) => new RegExp("^(    " + k + ":\\s*)(true|false)\\b", "m");
+/* A list setting under flags, such as locales: ["en"] (on one line). */
+const LIST_FLAG_KEY = (k) => new RegExp("^(    " + k + ":\\s*)\\[[^\\]\\n]*\\]", "m");
 
 /* config.js text with string settings and boolean flags changed, keeping every comment and every other line. Refuses
    a secret, a setting or flag that is not in the file, and anything that does not read back exactly. */
@@ -91,14 +93,21 @@ export function setConfig(src, { values = {}, flags = {} } = {}) {
   const at = out.indexOf("\n  flags: {");
   if (Object.keys(flags).length && at < 0) throw new Stop("Could not find the flags list in www/config.js.");
   for (const [k, v] of Object.entries(flags)) {
-    if (typeof v !== "boolean") throw new Stop("Flag " + k + " must be true or false.");
     const head = out.slice(0, at), tail = out.slice(at);
+    if (Array.isArray(v)) {
+      /* only a list of short codes (letters, digits, - and _), such as languages: never free text */
+      if (!v.every((x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,20}$/.test(x))) throw new Stop("Flag " + k + " must be a list of short codes.");
+      if (!LIST_FLAG_KEY(k).test(tail)) throw new Stop("Could not find the list " + k + " in the flags of www/config.js.");
+      out = head + tail.replace(LIST_FLAG_KEY(k), (m, a) => a + JSON.stringify(v).replace(/,/g, ", "));
+      continue;
+    }
+    if (typeof v !== "boolean") throw new Stop("Flag " + k + " must be true or false.");
     if (!FLAG_KEY(k).test(tail)) throw new Stop("Could not find the flag " + k + " in www/config.js.");
     out = head + tail.replace(FLAG_KEY(k), (m, a) => a + v);
   }
   const before = parseConfig(src), after = parseConfig(out);
   for (const [k, v] of Object.entries(values)) if (after[k] !== v) throw new Stop("www/config.js did not read back " + k + " as expected; nothing was changed.");
-  for (const [k, v] of Object.entries(flags)) if ((after.flags || {})[k] !== v) throw new Stop("www/config.js did not read back flag " + k + "; nothing was changed.");
+  for (const [k, v] of Object.entries(flags)) if (JSON.stringify((after.flags || {})[k]) !== JSON.stringify(v)) throw new Stop("www/config.js did not read back flag " + k + "; nothing was changed.");
   for (const k of Object.keys(before)) if (k !== "flags" && !(k in values) && JSON.stringify(before[k]) !== JSON.stringify(after[k])) throw new Stop("Changing www/config.js would also change " + k + "; nothing was changed.");
   for (const k of Object.keys(before.flags || {})) if (!(k in flags) && JSON.stringify(before.flags[k]) !== JSON.stringify(after.flags[k])) throw new Stop("Changing www/config.js would also change flag " + k + "; nothing was changed.");
   return out;

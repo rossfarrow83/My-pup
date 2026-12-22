@@ -350,7 +350,7 @@
   /* ---------- Start-up ---------- */
 
   // Creates the Supabase client, restores a saved sign-in, and finishes a magic-link sign-in if the page
-  // was opened from one. Safe to call more than once. Resolves to { ok, user, linkError? }.
+  // was opened from one. Safe to call more than once. Resolves to { ok, user, linkError?, signedInFromLink? }.
   function init() {
     if (!enabled) return Promise.resolve(fail("disabled"));
     if (initPromise) return initPromise;
@@ -388,6 +388,7 @@
       linkError = linkError || leftover;
       var result = { ok: true, user: summary(currentUser) };
       if (linkError) result.linkError = fail(linkError).error;
+      if (fromLink && currentUser && !linkError) result.signedInFromLink = true;   // a new sign-in, not one kept from before
       if (currentUser && pending && !pushTimer) schedulePush();
       return result;
     })().catch(function (e) {

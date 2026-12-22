@@ -62,7 +62,7 @@ const SAMPLE = (from, to) => {
     from, to, min_group: 3, installs: n(60), events: n(2400),
     funnel: [['onboarding', 60], ['first_stop', 48], ['lesson', 41], ['test', 22], ['trial', 18], ['certificate', 15], ['purchase', 6]].map(([step, v]) => ({ step, installs: n(v) })),
     first_action: { installs: n(58), median_seconds: 21, p75_seconds: 38 }, onboarding_done: n(55), lessons_completed: n(160), certificate_issued: n(9),
-    retention: { cohort: n(60), d1_eligible: n(55), d1: n(30), d7_eligible: n(40), d7: n(14) },
+    retention: { cohort: n(60), d1_eligible: n(55), d1: n(30), d7_eligible: n(40), d7: n(14), d1_7: n(26) },
     tests: [{ part: 'theory', done: n(40), passed: n(28), installs: n(30) }, { part: 'hazards', done: n(35), passed: n(26), installs: n(29) }, { part: 'reading', done: n(30), passed: n(24), installs: n(27) }],
     paywall: { shown_installs: n(30), shown: n(52), started_installs: n(10), started: n(11), completed_installs: n(6), completed: n(6), restored: 0 },
     partners: { opened: n(12), joined: n(9), sharing: n(7) },
@@ -215,7 +215,14 @@ const STUB = (who) => `(function () {
     await p.evaluate(() => { const S = TR.S; S.breed = TR.BREEDS[0].id; S.match.done = true; S.learn.done[1] = S.learn.done[2] = true; TR.render(); });
     await p.waitForTimeout(300);
     check(net.phScript === 0 && net.ingest.length === 0 && net.ph.length === 0, 'before an answer: no PostHog script and nothing sent, though events happened (first run, first stop)');
-    check(await p.evaluate(() => TRTelemetry.consent() === 'unset' && !localStorage.getItem('trialrun.analytics.v1') && !localStorage.getItem('trialrun.analytics.marks.v1')), 'before an answer: nothing about usage is stored on the device');
+    check(await p.evaluate(() => TRTelemetry.consent() === 'unset' && !localStorage.getItem('trialrun.analytics.v1') && !localStorage.getItem('trialrun.analytics.marks.v1')), 'before an answer: nothing about usage is stored on the device beyond this tab');
+    /* A reload before the answer (choosing the kitten or rescue course makes one): what waits is kept in this tab's
+       session storage, still not sent, and a milestone already waiting is not counted again (docs/pilot-dryrun.md). */
+    const heldBefore = await p.evaluate(() => JSON.parse(sessionStorage.getItem('trialrun.analytics.held.v1')).events.map((e) => e.name));
+    await p.reload(); await p.waitForSelector('#an-ask'); await p.waitForTimeout(300);
+    const heldAfter = await p.evaluate(() => JSON.parse(sessionStorage.getItem('trialrun.analytics.held.v1')).events.map((e) => e.name));
+    check(heldBefore.includes('onboarding_start') && heldBefore.includes('app_opened') && heldAfter.filter((n) => n === 'app_opened').length === 1 && heldAfter.filter((n) => n === 'onboarding_start').length === 1
+      && net.ingest.length === 0 && net.phScript === 0, 'a reload before the answer keeps what waits (this tab only), sends nothing and counts day 0 once', heldAfter);
     await p.click('#an-ask button[data-act="anyes"]');
     await p.waitForFunction(() => window.posthog && window.posthog.opts);
     check(await p.locator('#an-ask').count() === 0, '"Yes" closes the question');
@@ -226,7 +233,8 @@ const STUB = (who) => `(function () {
     check(phOpts.persistence === 'memory' && phOpts.autocapture === false && phOpts.pageview === false && phOpts.rec === true && phOpts.id === installId, 'PostHog loads only now: memory only, no autocapture, page views or recording, the install id as its id', phOpts);
     await p.evaluate(() => TR.flushAnalytics());
     const held = ingested().map((e) => e.name);
-    check(['onboarding_start', 'onboarding_first_action', 'onboarding_done', 'app_opened', 'stop_completed'].every((n) => held.includes(n)), 'what waited in memory is sent after "Yes" (first run, time to first action, day 0, first stop)', held);
+    check(['onboarding_start', 'onboarding_first_action', 'onboarding_done', 'app_opened', 'stop_completed'].every((n) => held.includes(n)) && held.filter((n) => n === 'app_opened').length === 1
+      && await p.evaluate(() => !sessionStorage.getItem('trialrun.analytics.held.v1')), 'what waited (across the reload) is sent after "Yes", day 0 once, and nothing is left waiting (first run, time to first action, day 0, first stop)', held);
     check(net.ingest.every((x) => x.body.p_install === installId && x.apikey === 'anon' && x.auth === 'Bearer anon'), 'the store gets the install id and the public key only, never a session');
     const opened = ingested().find((e) => e.name === 'app_opened');
     check(opened && opened.props.days === 0 && opened.species === 'dog' && opened.place === 'eng' && opened.locale === 'en', 'app_opened: day 0, with species, place and language', opened);
@@ -292,8 +300,10 @@ const STUB = (who) => `(function () {
     const { ctx, p } = await mk(CONFIG_ON);
     await firstRun(p);
     await p.waitForSelector('#an-ask');
+    check(await p.evaluate(() => !!sessionStorage.getItem('trialrun.analytics.held.v1')), 'before the answer, events wait on this tab');
     await p.click('#an-ask button[data-act="anno"]');
     check(await p.locator('#an-ask').count() === 0, '"No thanks" closes the question');
+    check(await p.evaluate(() => !sessionStorage.getItem('trialrun.analytics.held.v1')), '"No thanks" throws away what was waiting, from the tab too');
     await p.evaluate(() => { TR.finishLesson(1); const S = TR.S; S.test.mc.passed = S.test.hz.passed = S.test.rd.passed = true; TR.render(); return TR.flushAnalytics(); });
     await p.reload();
     await p.evaluate(() => TR.flushAnalytics());
@@ -369,6 +379,8 @@ const STUB = (who) => `(function () {
     await p.click('#in-funnel summary');
     check(await p.locator('#in-funnel-table tbody tr').count() === 7, '"Show as a table" gives the same numbers as a table');
     check(await p.locator('#in-d1 b').innerText() === '55%' && await p.locator('#in-d7 b').innerText() === '35%', 'day-1 and day-7 return as shares of those whose day has come');
+    check(await p.locator('#in-retention .ibar-row').count() === 4 && /Back on any day 1 to 7/.test(await p.locator('#in-retention').innerText()) && /65%/.test(await p.locator('#in-retention').innerText()),
+      'next to exactly day 7, back on any day 1 to 7 (0047), as a share of those whose day 7 has come', await p.locator('#in-retention').innerText());
     check(await p.locator('#in-first b').innerText() === '21 s', 'median time to first action');
     check((await p.locator('#in-tests').innerText()).includes('70%'), 'test pass rate per part');
     check(await p.locator('#in-paywall .ibar-row').count() === 3 && await p.locator('#in-partners .ibar-row').count() === 3, 'paywall views to purchases, and partner invite conversions');

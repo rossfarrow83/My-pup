@@ -95,9 +95,12 @@ function milestones() {
   if (st === "declined" || !asking()) return;
   const marks = Object.assign(loadMarks(), memMarks), today = localDay(Date.now()), before = JSON.stringify(marks);
   const mark = (key, v) => { marks[key] = memMarks[key] = v; };
-  if (marks.opened !== today) { track("app_opened", { days: daysSinceFirst() }); mark("opened", today); }
-  if (allPassed() && !marks.test) { track("test_passed"); mark("test", true); }
-  if (certReady() && !marks.cert) { track("certificate_earned"); mark("cert", true); }
+  /* Before an answer the marks are in memory only, but what waits for the answer survives a reload on this tab
+     (js/telemetry.js): a milestone already waiting is not sent twice. */
+  const tel = T(), waiting = (n) => st === "unset" && !!(tel && typeof tel.waiting === "function" && tel.waiting(n));
+  if (marks.opened !== today) { if (!waiting("app_opened")) track("app_opened", { days: daysSinceFirst() }); mark("opened", today); }
+  if (allPassed() && !marks.test) { if (!waiting("test_passed")) track("test_passed"); mark("test", true); }
+  if (certReady() && !marks.cert) { if (!waiting("certificate_earned")) track("certificate_earned"); mark("cert", true); }
   if (st === "granted" && JSON.stringify(marks) !== before) saveMarks(marks);
 }
 

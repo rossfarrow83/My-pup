@@ -4,9 +4,10 @@
 
    Consent (PECR and GDPR): nothing about how someone uses the app is sent until they agree. The choice is asked on
    the Road and can be changed in Me (features/analytics); it is kept on this device (trialrun.analytics.v1, with the
-   version of the wording and the time). Until they answer, events from the current page load wait in memory only
-   (at most 50; never written to the device) and are sent only if they agree on that page load; "No thanks" or
-   closing the page throws them away. After "No thanks" nothing is kept or sent.
+   version of the wording and the time). Until they answer, events wait (at most 50, for at most an hour) in memory
+   and in this tab's session storage (trialrun.analytics.held.v1), so a page reload such as the course choice's does
+   not lose them, and are sent only if they agree; "No thanks", closing the tab or an hour without an answer throws
+   them away. They are never sent without consent. After "No thanks" nothing is kept or sent.
    - Only events in the catalogue (features/analytics/catalogue.js) leave the device, with only their listed
      properties. Until the app has loaded the catalogue, a strict fallback lets through numbers, true/false and short
      codes with no spaces.
@@ -24,7 +25,9 @@
   var KEY = "trialrun.analytics.v1";
   var VERSION = "analytics-1";   // change to ask everyone again (new wording, new purposes)
   var HOLD_MAX = 50;
-  var held = [];      // events while the person has not answered yet: this page load, memory only
+  var HOLD_KEY = "trialrun.analytics.held.v1", HOLD_FOR = 60 * 60 * 1000;
+  var held = [];      // events while the person has not answered yet (also in this tab's session storage)
+  var heldSince = 0;  // when the first of them was held
   var sinks = [];     // other destinations: { send(name, props, context, installId), forget(installId) }
   var clean = null;   // the catalogue filter, set by the app: (name, props) -> { name, props } or null
   var context = null; // () -> { species, place, locale }, set by the app
@@ -51,6 +54,34 @@
     b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
     var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
     return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  /* ---------- Events waiting for an answer: this tab only ----------
+     Kept in sessionStorage (gone when the tab closes) so that a reload, such as the one the course choice makes,
+     does not lose them; dropped after an hour, on "No thanks", and as soon as an answer is recorded. Never sent
+     without consent: restored only while the answer is still unset. */
+  function saveHeld() {
+    try {
+      if (held.length) sessionStorage.setItem(HOLD_KEY, JSON.stringify({ since: heldSince, events: held }));
+      else sessionStorage.removeItem(HOLD_KEY);
+    } catch (e) { /* memory only */ }
+  }
+  function dropHeld() { held = []; heldSince = 0; saveHeld(); }
+  function shortCode(v) { return typeof v === "string" && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}$/.test(v); }
+  function restoreHeld() {
+    var v = null;
+    try { v = JSON.parse(sessionStorage.getItem(HOLD_KEY) || "null"); } catch (e) { v = null; }
+    var now = Date.now();
+    if (!v || !Array.isArray(v.events) || typeof v.since !== "number" || consent() !== "unset" || !(now - v.since < HOLD_FOR) || v.since > now + 60000) return dropHeld();
+    heldSince = v.since;
+    v.events.slice(0, HOLD_MAX).forEach(function (e) {
+      var ev = e && fallbackClean(e.name, e.props && typeof e.props === "object" ? e.props : {});
+      if (!ev) return;
+      var ctx = {}, c = (e.context && typeof e.context === "object") ? e.context : {};
+      ["species", "place", "locale"].forEach(function (k) { if (shortCode(c[k])) ctx[k] = c[k]; });
+      held.push({ name: ev.name, props: ev.props, context: ctx });
+    });
+    saveHeld();
   }
 
   /* ---------- PostHog: only after consent ---------- */
@@ -112,6 +143,7 @@
   }
 
   if (consent() === "granted") startPosthog(record().id);
+  restoreHeld();
 
   /* ---------- Error reports (Sentry): nothing personal leaves the device ----------
      An allow-list, not a deny-list: a report is rebuilt from the few parts listed here (the error's type, message and
@@ -284,11 +316,18 @@
       if (!ev) return;
       var ctx = {}; try { ctx = context ? context() || {} : {}; } catch (e) { ctx = {}; }
       ev = { name: ev.name, props: ev.props, context: ctx };
-      if (st === "unset") { if (held.length < HOLD_MAX) held.push(ev); return; }
+      if (st === "unset") {
+        if (heldSince && !(Date.now() - heldSince < HOLD_FOR)) dropHeld();
+        if (held.length < HOLD_MAX) { if (!held.length) heldSince = Date.now(); held.push(ev); saveHeld(); }
+        return;
+      }
       dispatch(ev);
     },
     // Whether anything is set up to receive events (PostHog's key, or a first-party store): only then is consent asked.
     available: available,
+    // Whether an event of that name is waiting for the answer (features/analytics: a milestone already waiting is not
+    // counted again after a reload, since its once-only marks are kept on the device only after a Yes).
+    waiting: function (name) { return held.some(function (e) { return e.name === name; }); },
     // "granted", "declined" or "unset" (never asked, or asked with older wording).
     consent: consent,
     record: function () { var r = record(); return r ? { granted: r.granted === true, version: r.version, at: r.at || 0 } : null; },
@@ -299,9 +338,10 @@
       var before = record(), oldId = before && before.id;
       var rec = granted ? { granted: true, version: VERSION, at: Date.now(), id: oldId && before.granted ? oldId : randomId() } : { granted: false, version: VERSION, at: Date.now() };
       memRecord = rec; writeRecord(rec);
-      if (granted) { startPosthog(rec.id); held.splice(0).forEach(dispatch); }
+      var waiting = held.splice(0); dropHeld();
+      if (granted) { startPosthog(rec.id); waiting.forEach(dispatch); }
       else {
-        held = []; stopPosthog();
+        stopPosthog();
         if (oldId) sinks.forEach(function (s) { try { if (s.forget) s.forget(oldId); } catch (e) { /* best effort */ } });
       }
       return consent();

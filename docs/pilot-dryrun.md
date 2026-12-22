@@ -29,10 +29,10 @@ spare), "Pilot kitten" and "Pilot rescue" (one code each).
 
 | Household | Course and device | What they did |
 |---|---|---|
-| a | Puppy, phone | Joined from the invite link on the evening of day 0; first run; Yes to usage statistics; breed matcher; lessons 1 to 12 over days 0 to 5; the four puppy games (advert, Safe to eat?, the walk, Catch the sit) and "This is where I live" on day 2; the realistic puppy trial on day 3 (one decision made in real time); the three test parts on day 7; the online certificate on day 9; feedback with a screenshot (rating 4) on day 0 and without (rating 5) on day 12; came back on days 1, 2, 3, 5, 6, 7, 9, 12, 14, 21 and 28. |
+| a | Puppy, phone | Joined from the invite link on the evening of day 0, straight into the first run; Yes to usage statistics; breed matcher; lesson 1 with its draft clip watched to the end (a stand-in clip); lessons 1 to 12 over days 0 to 5; the four puppy games (advert, Safe to eat?, the walk, Catch the sit) and "This is where I live" on day 2; the realistic puppy trial on day 3 (one decision made in real time); the three test parts on day 7; the online certificate and the share card (downloaded, link copied, first name on it) on day 9; feedback with a screenshot (rating 4) on day 0 and without (rating 5) on day 12; came back on days 1, 2, 3, 5, 6, 7, 9, 12, 14, 21 and 28. |
 | b1, b2 | Puppy, a couple on two phones | b1 found the site first, signed in, then typed the shared code in lower case with a space. b2 joined from the link the same evening. Both did the first run and lessons. b2 came back on days 1, 3 and 5, then stopped. b1 played the trial on day 4, finished all lessons on day 10, sent feedback on days 10 and 27, and never took the test. |
-| c | Kitten, phone | New visitor: chose the kitten course, Yes, signed in and typed the code; kitten lessons, the "What kind of cat?" quiz, two kitten games; the live three-day kitten trial from day 3 with web reminders shown as browser notifications and moments answered on days 3 to 5; all lessons on day 7; the three test parts and feedback with a screenshot on day 8; came back on day 15. No online certificate. |
-| d | Rescue (adult dog), phone | Joined from the link, then chose the rescue course; Yes; lessons; the first-week guide; the adult-dog trial; failed the theory test on day 7 (6 wrong), passed all three parts on day 8; online certificate; came back on days 13 and 20. |
+| c | Kitten, phone | New visitor: chose the kitten course, Yes, signed in and typed the code; kitten lessons, two kitten games; the live three-day kitten trial from day 3 with web reminders shown as browser notifications and moments answered on days 3 to 5; all lessons and the "What kind of cat?" quiz (left until then) on day 7; the three test parts and feedback with a screenshot on day 8; came back on day 15. No online certificate. |
+| d | Rescue (adult dog), phone | Joined from the link, then chose the rescue course; Yes; lessons; the first-week guide; the adult-dog trial; failed the theory test on day 7 (6 wrong), passed all three parts on day 8; online certificate; a "Puppy remembers" round of the missed questions on day 13; came back on days 13 and 20. |
 | e | Puppy, phone | Joined from the link, answered **No thanks** to usage statistics; lessons 1 to 3; feedback with a screenshot (rating 5); the realistic trial on day 1; came back on days 7 and 8. |
 | f | Puppy, phone at 320 x 640 px | Reduced motion, dark mode, keyboard only (focus and Enter); turned on the play settings a screen reader user needs (the puppy described in words, more time) in Me; first run, Yes, the feedback dialog by keyboard (rating 3), lessons 1 to 3; came back on days 1, 2 and 7. Every screen checked for sideways scrolling; nothing animating for ever. |
 | g | Puppy, German (`de-DE`) | Locales `en` and `de` in the config; the invite page, the app and the feedback in German; came back on days 1 and 7. |
@@ -69,9 +69,9 @@ Mid-pilot, on day 3, the kitten household's live trial was running: the report n
 | Measure | Result |
 |---|---|
 | Installs | 7 (e sent nothing at all: no event, no "forget me", only the choice kept on the phone) |
-| Funnel | first run 7, stop 1 7, a lesson 7, test passed 3 (a, c, d), trial finished 4 (a, b1, c, d), P-plate 3 |
+| Funnel | first run 7, started the course 7 (on day 3 also 7, though c had not finished stop 1), a lesson 7, test passed 3 (a, c, d), trial finished 4 (a, b1, c, d), P-plate 3 |
 | Day-1 return | 7 of 7 |
-| Day-7 return | 6 of 7 (b2 stopped after day 5) |
+| Day-7 return | 6 of 7 (b2 stopped after day 5); back on any day 1 to 7: 7 of 7 |
 | Test pass rates by part | theory 3 of 4 tries (d failed once), hazards 3 of 3, reading 3 of 3 |
 | Time to first action | one per install that did the first run (seconds are 0 here: the script clicks at once) |
 | Feedback | 7 opened, 7 sent, 2 with a picture (a and c; e's is not counted) |
@@ -83,7 +83,7 @@ three test parts with `passed` and `score`, `test_passed`, `trial_finished`, `ce
 events, `sim_session_start` session, `sim_session_end` realSeconds and reason, `sim_decision` grade, `game_finished`).
 `app_opened` was sent once a day per install, with whole days since first use.
 
-**Personal data.** None of the 716 events carried an `@`, an address, a date or clock time, a name (the
+**Personal data.** None of the 684 events carried an `@`, an address, a date or clock time, a name (the
 households' or their pets'), typed feedback text, an invite code, a timestamp, a nested value or a session token:
 every value was a short code or a small number, and every request used the public key. The feedback text and
 pictures reached the pilot team only through `pilot_send_feedback`, and the Pilot tab never showed who sent them.
@@ -108,39 +108,59 @@ for the live kitten trial showed as browser notifications when a moment opened.
    `0044_pilot_report_kitten.sql` (the same function with those two places added, same grants), with
    `supabase/tests/pilot_report_check.sql`. Check: the report on day 3 of the kitten trial.
 
-## Open issues, most important first
+## Open issues, and what was done about them
 
-Not fixed here: each is bigger than a small fix, a judgement call, or in files other builds own.
+Found in the dry run, fixed afterwards (each with a check in `tests/pilot-dryrun.js` or the feature's own suite):
 
-1. **A German participant sees English unless the config has German.** The pilot preset keeps `locales: ["en"]`.
-   If any participant wants German (or Welsh), set `locales` to include it at switch-on (owner: the switch-on build).
-2. **Joining from the invite link on a new phone skips the first run.** The person lands on the Road with a "Meet your
-   puppy" card; a kitten or rescue participant has to press Start to reach "Which course?". Choosing kitten or rescue
-   then reloads the page, and events held while the analytics question was unanswered are lost, so `pilot_joined` was
-   missing for d and usage statistics' "joined" undercounts (the Pilot tab's own count, from accounts, is right).
-   Suggest: start the first run after joining on a fresh phone, and keep held events across the course reload.
-3. **`signed_in` is sent on every app start while signed in** (48 events from 7 people), not only when someone signs
-   in, as `docs/analytics.md` says. Anything reading it as sign-ins overcounts. Changing it changes what the event
-   means, so it is left for a decision.
-4. **Day-7 return means exactly day 7.** `app_opened` with `days` 7; someone who comes back on days 6 and 8 counts as
-   not returned, and the day-0 group is only installs that said Yes on day 0. Agree the definition in the research
-   plan (or ask for a "days 7 to 9" measure) before reading the result.
-5. **Sign-in shows "Sending...", "Checking..." and "Deleting..." in English** to German and Welsh users
-   (`features/account.js`). Needs strings in `www/content` (owned by the wording build).
-6. **`sim_debrief` is sent only when "What if?" is tapped**, so its `opened` is always true and the research plan's
-   "choices in the simulation" cannot tell who read the debrief without trying a What if.
-7. **The kitten course's stop 1 is the "What kind of cat?" quiz**, so a kitten household that skips it shows in the
-   funnel as stopping before stop 1 even if they did lessons.
+1. **A German participant saw English unless the config had German.** `npm run switch-on -- pilot --langs de,cy`
+   now sets `locales` (`["en", "de", "cy"]`, English first); without `--langs` the pilot stays English only, as before.
+   German and Welsh are drafts that need native-speaker review before real participants see them
+   (`docs/switch-on.md`; check: `tests/golive.test.mjs`).
+2. **Joining from the invite link on a new phone skipped the first run, and the course choice's reload lost events.**
+   Joining on a phone that has not done the first run now goes straight to it ("Which course?" first, with "You are
+   in the pilot group ..."), and the group is kept (`features/pilot/cohort.js`). Events waiting for the usage
+   statistics answer now also wait in the tab's session storage (at most 50, at most an hour, gone when the tab closes,
+   on "No thanks" or once answered, never sent without a Yes: `js/telemetry.js`, legal review P156), so the kitten or
+   rescue course's reload keeps them; once-only milestones already waiting are not counted twice. `pilot_joined` is
+   now 7 (d included). Checks: a, d (what waits survives the reload, nothing is sent until Yes), e (No thanks throws it
+   away), f and g.
+3. **`signed_in` was sent on every app start while signed in** (48 from 7 people). It is now sent only when someone
+   signs in (the emailed code, or the page opened from the sign-in link), as this page and `docs/analytics.md` say:
+   7, once each. No new event was added (`docs/analytics.md` has no `session_resumed`).
+4. **Day-7 return means exactly day 7.** Unchanged. Next to it, Insights now shows **back on any day 1 to 7**
+   (`retention.d1_7`, migration 0047, from the same `app_opened` events: no new data): here 7 of 7, against 6 of 7 on
+   exactly day 7. **Decision for the research plan:** which of the two the retention question reads.
+5. **Sign-in showed "Sending...", "Checking..." and "Deleting..." in English.** Now `account.sending`,
+   `account.checking` and `account.deleting` in `www/content/*/strings.json`, with German and Welsh drafts
+   (`docs/i18n/translation-gaps.md`).
+6. **`sim_debrief` was sent only when "What if?" was tapped.** It is now sent once when each debrief is shown
+   (`opened` false) and again each time a What if? is tried (`opened` true), so the debriefs nobody tried a What if on
+   are counted (a: 3 shown; `tests/sim-ui.js` checks both).
+7. **The kitten course's stop 1 is the "What kind of cat?" quiz.** Every course's stop 1 is a chooser (the breed
+   matcher, or that quiz) plus lessons 1 and 2. The Insights funnel's second step is now **started the course**:
+   finished stop 1, or both of its lessons (0047, with `supabase/tests/insights_funnel_check.sql`; the key stays
+   `first_stop`). Household c now leaves the quiz until day 7: on day 3 the funnel counts 7 started though only 6 had
+   finished stop 1. The Pilot tab's "where people stopped" (the last stop finished) was already unaffected.
+
+Still open:
+
+- The meet-up card's status words ("Saving...", "Joining..." and others, `features/circles.js`) are English in every
+  language (meet-ups are not part of the pilot).
+- A participant who joins on a new phone with an account that already has progress elsewhere goes to the Road
+  (their saved course), not the first run.
 
 ## Gaps between the research plan and what the app measures
 
 - **Willingness to pay, partner value, confidence before and after, would recommend, enjoyed the simulation and
   doing something differently** come only from surveys and calls (as the plan says): payments and the partner portal
   are off, so no paywall or partner events fire.
-- **Day-7 return** is an exact day (issue 4); **usage "joined"** undercounts (issue 2); **`sim_debrief`** (issue 6).
+- **Day-7 return** is an exact day; "back on any day 1 to 7" sits beside it (issue 4, a decision for the research plan).
 - **Report counts are "right now"**: the weeks table has only joins and feedback, so completion by week needs the CSV
   downloaded on the same day each week, as the plan says.
-- **Not exercised in the dry run**: `share_card`, `review_done`, `lesson_clip_play` and `lesson_clip_complete` (no
-  clips here), and the pilot surveys (`pilotSurveys`, another build). They are covered by their own suites.
+- **Now exercised in the dry run**: `share_card` (a: the download and the copied link, with a first name on the card),
+  `review_done` (d: "Puppy remembers" brings back the theory questions missed on day 7), `lesson_clip_play` and
+  `lesson_clip_complete` (a: the stand-in clip of `tests/lesson-clips.js`), `sim_debrief`, `signed_in` and
+  `pilot_joined`, each with exactly its catalogue fields and no personal data. **Not exercised**: the pilot surveys
+  (`pilotSurveys`, covered by `tests/pilot-surveys.js`) and the paywall (payments off).
 - **Usage statistics cannot be split by pilot group** (never linked to accounts), and include anyone on the live site
   who says Yes, so the team's own devices should answer No thanks (the plan's caution).
