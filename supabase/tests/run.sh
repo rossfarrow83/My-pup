@@ -96,3 +96,5 @@ fresh defaults                                # draft lesson clips (0041): the t
 check supabase/tests/lesson_clips_check.sql
 fresh defaults                                # the launch kit (0042): the waitlist queue, invite codes, consented campaign tags, the Launch tab
 check supabase/tests/launch_kit_check.sql
+fresh defaults                                # the pilot surveys (0043): own rows only, answers checked, free text apart, quotes only with consent
+check supabase/tests/pilot_surveys_check.sql

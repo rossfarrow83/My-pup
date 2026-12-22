@@ -10,10 +10,14 @@
      with an optional limit on uses and a last day. Each is a link (#pilot=CODE) to send.
    - Feedback (admin_pilot_feedback, admin_pilot_feedback_picture): the latest texts, ratings and screen details,
      never who sent them. Opening the list is recorded in the audit log.
-   - CSV: counts only (no feedback text, no codes), recorded in the audit log (admin_pilot_export). */
+   - CSV: counts only (no feedback text, no codes), recorded in the audit log (admin_pilot_export).
+   - Surveys (only with flags.pilotSurveys; js/admin/pilot-surveys.js, fetched only then): the entry and exit surveys'
+     counts, confidence before and after, the price questions, and their own CSV and quotes. The report's CSV then also
+     has each group's survey counts (admin_pilot_report's "surveys", 0043). */
 import { barsSvg } from "./insights.js";
 import { day, esc, html, toCsv, when } from "./util.js";
 
+const surveysOn = () => !!(window.TR_CONFIG && TR_CONFIG.flags && TR_CONFIG.flags.pilotSurveys === true);
 const num = (v) => (typeof v === "number" && isFinite(v) ? v : Number(v) || 0);
 const pct = (n, d) => (d > 0 ? Math.round((100 * n) / d) + "%" : "–");
 const rating = (v) => (v == null || v === "" ? "–" : Number(v).toFixed(1));
@@ -51,6 +55,11 @@ export function pilotRows(d) {
   const nc = d.no_cohort_feedback || {};
   add("no_cohort", "feedback", "", num(nc.feedback)); add("no_cohort", "avg_rating", "", nc.avg_rating == null ? "" : nc.avg_rating);
   for (const [k, v] of Object.entries(d.usage_7_days || {})) add("usage_7_days", k, "", num(v));
+  /* the surveys' counts (0043), only with the pilotSurveys flag on: entry, exit and both per group */
+  if (surveysOn() && d.surveys) {
+    for (const c of d.surveys.cohorts || []) for (const k of ["entry", "exit", "both", "entry_7_days", "exit_7_days"]) add("surveys", k, c.label, num(c[k]));
+    const nc = d.surveys.no_cohort || {}; add("surveys_no_cohort", "entry", "", num(nc.entry)); add("surveys_no_cohort", "exit", "", num(nc.exit));
+  }
   return out;
 }
 export const pilotCsv = (d) => { const rows = pilotRows(d); return { text: toCsv(PILOT_CSV_COLUMNS, rows), rows: rows.length }; };
@@ -59,6 +68,8 @@ export const pilotCsv = (d) => { const rows = pilotRows(d); return { text: toCsv
    ask (the console's reason dialog) }. */
 export function createPilot({ api, render, flash, download, msg, ask }) {
   const PI = { data: null, feedback: null, codes: null, made: null, loading: false, error: "", cohort: "", pics: {} };
+  /* The Surveys section (js/admin/pilot-surveys.js), loaded only with flags.pilotSurveys on. */
+  let SVY = null;
   const tile = (id, n, label, extra) => `<div class="tile" id="${id}"><b>${n == null || n === "" ? "–" : esc(n)}</b><span>${esc(label)}</span>${extra ? `<span class="small">${extra}</span>` : ""}</div>`;
   const cohorts = () => (PI.data && PI.data.cohorts) || [];
 
@@ -134,7 +145,7 @@ export function createPilot({ api, render, flash, download, msg, ask }) {
         ${tile("pi-groups", all.length, "pilot groups")}${tile("pi-joined", joined, "people joined")}
         ${tile("pi-fb", fb, "pieces of feedback", num((d.no_cohort_feedback || {}).feedback) ? `${esc(num(d.no_cohort_feedback.feedback))} from people not in a group` : "")}
         ${tile("pi-avg", avg == null ? "–" : avg.toFixed(1), "average rating (1 to 5)", rated ? `${esc(rated)} rated, in groups` : "")}</section>
-      ${cohortTable()}${stopsTable()}${weeksTable()}
+      ${cohortTable()}${stopsTable()}${weeksTable()}${SVY ? SVY.view() : ""}
       <div class="card" id="pi-usage"><h3>Usage statistics, last 7 days (all groups)</h3><p class="small">From people who agreed to usage statistics; not linked to accounts, so not split by group.</p>
         <dl class="adl"><dt>Installs active</dt><dd>${esc(num(u.installs))}</dd><dt>Joined a pilot group</dt><dd>${esc(num(u.joined))}</dd><dt>Opened "Send feedback"</dt><dd>${esc(num(u.feedback_opened))}</dd><dt>Sent feedback</dt><dd>${esc(num(u.feedback_sent))}</dd></dl></div>
       ${feedbackList()}${codesTable()}`;
@@ -154,6 +165,10 @@ export function createPilot({ api, render, flash, download, msg, ask }) {
     if (rep.ok) PI.data = rep.data || null; else { PI.data = null; PI.error = rep.error.message; }
     PI.codes = codes.ok && Array.isArray(codes.data) ? codes.data : [];
     if (!rep.ok) return render();
+    if (surveysOn()) {
+      if (!SVY) SVY = (await import("./pilot-surveys.js")).createPilotSurveys({ api, render, flash, download, ask, cohorts });
+      await SVY.load();
+    }
     await loadFeedback();
   }
 
@@ -179,6 +194,7 @@ export function createPilot({ api, render, flash, download, msg, ask }) {
       await load();
     },
     "pi-made-close": () => { PI.made = null; render(); },
+    "pi-sv": (b) => (SVY ? SVY.act(b.dataset.sv) : undefined),
     "pi-revoke": async (b) => {
       const code = b.dataset.code;
       const a = await ask({ title: "Cancel this code?", intro: html`Nobody new can join with <code>${showCode(code)}</code>. People who already joined stay in the group.`, okLabel: "Cancel the code", danger: true });
@@ -204,6 +220,6 @@ export function createPilot({ api, render, flash, download, msg, ask }) {
   const forms = {
     "pi-filter": (f) => { PI.cohort = (f.querySelector("#pi-cohort") || {}).value || ""; loadFeedback(); }
   };
-  const reset = () => { PI.data = null; PI.feedback = null; PI.codes = null; PI.error = ""; PI.pics = {}; };
+  const reset = () => { PI.data = null; PI.feedback = null; PI.codes = null; PI.error = ""; PI.pics = {}; if (SVY) SVY.reset(); };
   return { PI, view, load, actions, forms, reset };
 }

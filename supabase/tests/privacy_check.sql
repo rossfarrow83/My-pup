@@ -163,6 +163,7 @@ insert into public.pilot_codes (code, cohort_id) values ('PILOTCODE1', '3f100000
 insert into public.pilot_members (user_id, cohort_id, code) values (:'Z', '3f100000-0000-4000-8000-000000000001', 'PILOTCODE1');
 insert into public.pilot_code_tries (user_id) values (:'Z');
 insert into public.pilot_feedback (user_id, client_id, cohort_id, what, rating) values (:'Z', gen_random_uuid(), '3f100000-0000-4000-8000-000000000001', 'Quartermaine likes the puppy', 5);
+insert into public.pilot_survey_responses (user_id, survey, answers, free_text) values (:'Z', 'entry', '{"S1":"puppy"}', '{"S5":"Quartermaine worries about nights"}');   -- 0043
 
 -- Kickstarter: a reward she redeemed, a try, and a vote
 insert into public.backers (id, batch, backer_ref, tier, email, code_hash, code_hint, credit_name, credit_status, redeemed_by, redeemed_at) values
@@ -298,7 +299,8 @@ insert into coverage values
   ('qa_questions.user_id', 'expert_qa'), ('qa_answers.expert_id', 'expert_qa'), ('qa_votes.user_id', 'expert_qa'), ('qa_experts.user_id', 'expert_qa'),
   ('video_staff.user_id', 'staff'),
   ('research_enrolments.user_id', 'research'), ('research_consents.user_id', 'research'), ('research_inclusions.user_id', 'research'),
-  ('council_links.user_id', 'council_links'), ('council_consents.user_id', 'council_consents'), ('examiner_handoffs.user_id', 'examiner_handoffs');
+  ('council_links.user_id', 'council_links'), ('council_consents.user_id', 'council_consents'), ('examiner_handoffs.user_id', 'examiner_handoffs'),
+  ('pilot_survey_responses.user_id', 'pilot_surveys');
 create temporary table fks as
   select c.conrelid::regclass::text || '.' || a.attname as link from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)

@@ -103,7 +103,12 @@ export const ANALYTICS_EVENTS = {
   /* The launch kit (launchKit flag; docs/launch-kit.md; 0042): campaign tags on arrival (short codes, never the address)
      and a share of the waitlist invite link (how, never the link or the code) */
   campaign_arrived: { source: D, medium: D, campaign: D, content: D, invite: B },
-  launch_invite_shared: { method: D }
+  launch_invite_shared: { method: D },
+  /* The pilot surveys (pilotSurveys flag; docs/pilot-surveys.md; 0043): which survey and how many questions it has.
+     Never an answer, a choice or any free text. */
+  survey_shown: { survey: D, questions: I },
+  survey_started: { survey: D, questions: I },
+  survey_completed: { survey: D, questions: I }
 };
 
 const ID_RX = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,39})?$/;

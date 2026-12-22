@@ -219,3 +219,25 @@ dir?“, Welsh "Ai ci achub yw’r dewis iawn i chi?"), and the Welsh room butto
 (Cegin, Lolfa, Cyntedd, Gardd, Ystafell wely; the code lowers them inside a sentence, German keeps its capitals). The
 eight keys were recorded in `tm-baseline.json` against the new English, so none is stale and none needs
 re-translating. Native reviewers: please confirm the capitals and the question marks.
+## Pilot surveys (branch `feat/pilot-surveys`, `pilotSurveys` flag, docs/pilot-surveys.md)
+
+`content/{en,de,cy}/strings-pilotsurveys.json` (122 keys): the research plan's entry (S1 to S6) and exit (E1 to E14)
+survey questions and answers, the offer on the Road, the form's buttons and progress, the Me card and the thank-you
+page. The English is the research plan's wording. The German and Welsh files are **drafts that need native review**
+(German in "du", Welsh in "chi", as the glossaries), and the **questions themselves** need care: answers in different
+languages are compared side by side, so the scales (Definitely to Definitely not; 1 Not at all to 5 Very) must keep
+the same meaning and order. Prices stay in pounds in every language. Terms chosen, to confirm:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `pilotsurveys.title.entry` | Entry survey | Eingangsbefragung | Arolwg dechrau |
+| `pilotsurveys.title.exit` | Exit survey | Abschlussbefragung | Arolwg gorffen |
+| `pilotsurveys.progress` | Question {n} of {total} | Frage {n} von {total} | Cwestiwn {n} o {total} |
+| `pilotsurveys.skip` | Skip this question | Frage überspringen | Hepgor y cwestiwn hwn |
+| `pilotsurveys.export` | Export my answers | Meine Antworten exportieren | Allforio fy atebion |
+| `pilotsurveys.opt.pick.learner` | Learner pass, £15 | Lernpass, £15 | Tocyn Dysgwr, £15 |
+| `pilotsurveys.opt.pick.household` | Household pass, £25 | Haushaltspass, £25 | Tocyn Aelwyd, £25 |
+| `pilotsurveys.opt.likely.only_one` | Only one of us would use it | Nur eine Person von uns würde es nutzen | Dim ond un ohonon ni fyddai’n ei ddefnyddio |
+| `pilotsurveys.price_note` | This is a question, not an offer: nothing is for sale during the pilot. | Das ist eine Frage, kein Angebot: … | Cwestiwn yw hwn, nid cynnig: … |
+
+The admin console's Surveys section is English only, like the rest of the console (it reads the English labels).

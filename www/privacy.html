@@ -229,6 +229,12 @@
       </ul>
       <!-- LEGAL P31: Pilot groups (supabase/migrations/0018_pilot.sql, docs/pilot.md): lawful basis for using synced progress to make per-group weekly totals (legitimate interests, or consent at the point of joining), whether small groups need a minimum size before totals are shown (the admin report has none, unlike partner totals' fewer-than-5 rule), whether pilot participants need a separate information sheet or agreement, and the 2-day record of wrong codes for the rate limit. -->
       <!-- LEGAL P32: Pilot feedback: free text and pictures may contain special category or third parties' data; the device details are read from the browser only when the person sends (PECR reg. 6: is the Send press enough, or are they strictly necessary?); retention (12 months, pictures 90 days, run when feedback is sent or by the commented pg_cron job); feedback stays linked to the account so it can be exported and deleted with it. -->
+      <!-- DRAFT for the lawyer (P139 to P142): the pilot surveys paragraph below is a draft and not yet reviewed. -->
+      <p id="c-pilot-surveys"><b>Pilot surveys (draft):</b> if you are in the pilot, the app offers a short survey at the start and another near the end, about the course, how confident you feel and what you think of the prices. Every question can be skipped, and you can say “Not now”. Your answers are saved on your phone as you go. If you are signed in, they are sent with your account when you finish, and only Trial Run admins can read them (the admin console shows them without your name), to see how the pilot went; what you write is never part of usage statistics. We quote what you wrote, without your name, only if you say yes to that last question. We keep survey answers for 12 months. You can download or delete your answers in Me at any time, and they are deleted with your account. The price questions are questions only: nothing is for sale during the pilot.</p>
+      <!-- LEGAL P139: Pilot survey consent wording and lawful basis (supabase/migrations/0043_pilot_surveys.sql, docs/pilot-surveys.md). -->
+      <!-- LEGAL P140: Retention of pilot survey answers (12 months is an assumption, deleted by pilot_survey_purge()). -->
+      <!-- LEGAL P141: Quoting free text from the exit survey only with the E14 yes. -->
+      <!-- LEGAL P142: The price questions (E8 to E10) are not an offer. -->
 
       <h3 id="c-auto">Collected automatically</h3>
       <ul>

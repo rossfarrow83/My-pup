@@ -309,6 +309,9 @@ later(on("lessonClips"), "lessonClips", () => import("./features/lessonclips/ind
 /* The launch kit (launchKit flag; docs/launch-kit.md): campaign tags and waitlist invites on arrival, the invite link on
    the share card. join.html has its own part (js/launch/join.js, added by js/pages.js). */
 later(on("launchKit"), "launchKit", () => import("./features/launch/index.js"), { after: true });
+/* The pilot surveys (pilotSurveys flag, with the pilot flag; docs/pilot-surveys.md): the entry and exit surveys for pilot
+   participants, offered on the Road and kept in Me. After the Road; nothing fetched unless both flags are on. */
+later(() => flags.flag("pilotSurveys") === true && flags.flag("pilot") === true, "pilotSurveys", () => import("./features/pilotsurveys/index.js"), { after: true });
 
 /* service status: a dismissible notice at the top of the app, the same message as status.html (statusBanner flag, and only
    when config.js statusText holds a message; docs/status.md). After the Road; nothing fetched otherwise. */

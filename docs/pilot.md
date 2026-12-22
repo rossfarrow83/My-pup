@@ -6,6 +6,7 @@ For the closed pilot (30 to 50 households, 6 to 8 weeks). Three parts, all behin
 1. **Send feedback** in the app, from any screen.
 2. **Pilot invite codes**: admins make codes for a pilot group; a person's account joins the group with one.
 3. **The weekly pilot report**: the admin console's Pilot tab.
+4. **Entry and exit surveys** in the app, behind their own `pilotSurveys` flag (also off): see `docs/pilot-surveys.md`.
 
 Code: `www/js/app/features/pilot/` (app), `www/js/admin/pilot.js` (console), the pilot section of `www/js/cloud.js`,
 `supabase/migrations/0018_pilot.sql` (tables, rules and functions). Tests: `tests/pilot.js` (browser, stand-in
@@ -75,6 +76,10 @@ worked out in `admin_pilot_report()`, which only admins can call. Members who ne
 saved progress yet, which "Progress saved" shows. **Download CSV (counts only)** gives the same counts (section,
 measure, group, value): no feedback text, codes or emails; cells are spreadsheet-safe; each download is recorded in
 the audit log.
+
+With the `pilotSurveys` flag on, the tab also has a **Surveys** section (counts, completion, confidence before and
+after, the price questions, its own CSV and quotes with consent), and the report and its CSV add each group's survey
+counts (`surveys`). See `docs/pilot-surveys.md`.
 
 ## Without accounts
 

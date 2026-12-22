@@ -63,6 +63,10 @@ window.TR_CONFIG = {
   // short line shown at the top of join.html (for example during an incident); empty shows nothing.
   launchAt: "",
   launchStatus: "",
+  // Pilot surveys (only used when flags.pilot and flags.pilotSurveys are on; docs/pilot-surveys.md): the pilot day the
+  // exit survey is offered from (day 1 is the day the person's pilot code was used). It is also offered as soon as they
+  // finish the course. A whole number from 1 to 365; anything else means 26.
+  pilotExitDay: 26,
   // Kickstarter page (back.html, not linked from the app yet). kickstarterUrl: the campaign's address; set, the page
   // shows a plain "Back us on Kickstarter" link instead of the "Tell me when it launches" sign-up. kickstarterLaunch:
   // the launch date as an ISO date such as "2027-03-01"; shown when set. The goal and reward tiers: www/data/backers.json.
@@ -150,6 +154,7 @@ window.TR_CONFIG = {
     art2: true,
     statusBanner: false,
     launchKit: false,
+    pilotSurveys: false,
     lessonClips: true
   }
 };

@@ -193,6 +193,9 @@ Types: `int` whole number, `num` number (2 decimal places), `bool` true or false
 | `lesson_clip_complete` | `course` id, `lesson` int | A draft lesson clip plays to its end (lessonClips flag): the same two. | features/lessonclips/index.js |
 | `campaign_arrived` | `source` id, `medium` id, `campaign` id, `content` id, `invite` bool | The app is opened from a link with campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, cleaned to short codes) or a waitlist invite (launchKit flag), once per page load. Only whether an invite came, never its code; never the page address. | features/launch/index.js |
 | `launch_invite_shared` | `method` id | The share card is shared, downloaded or its link copied while it carries the person's waitlist invite link (launchKit flag): `share`, `download` or `link`. Never the link or the code. | features/launch/index.js |
+| `survey_shown` | `survey` id, `questions` int | A pilot survey's offer card is shown on the Road (pilotSurveys flag), once per survey and install: `entry` or `exit`, and its number of questions (6 or 14). | features/pilotsurveys/index.js |
+| `survey_started` | `survey` id, `questions` int | A pilot survey is opened for the first time (from the Road or Me). The same two. | features/pilotsurveys/index.js |
+| `survey_completed` | `survey` id, `questions` int | Finish is pressed on a pilot survey's last question. The same two: never an answer, a choice or anything typed (the answers go only to `pilot_survey_responses`, 0043, or stay on the phone). | features/pilotsurveys/index.js |
 
 The simulation events follow `docs/SIMULATION-ENGINE.md` (section 10): simulated time only, grades never free text.
 

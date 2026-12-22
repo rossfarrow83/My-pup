@@ -257,6 +257,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/ux2.js
       - name: Art polish (the kitten room's zoomies run and every pose clear of the labels at 320, 390 and 1280 px in en, de and cy with either drawing; the puppy's turn never a sliver in every size and coat, still with reduced motion; the stand-in puppy drawing fetched only when needed, art2's fallback; the lesson clip posters; dark coats keep their outlines; the game room's puppy drawn whenever it shares your room and above the hazard markers; axe)
         run: bash scripts/ci-test.sh tests/artpolish.js
+      - name: Pilot surveys (pilotSurveys flag off and on, with pilot; offered only to pilot participants, once, after the first run; Not now and Me; one question a page with "Question n of total" in the legend, Back, Skip, free text optional up to 1,000 characters with a counter, saved and resumed after a reload; the exit survey from day 26 (configurable) or the finished course; keyboard only; Export my answers as JSON; usage statistics with the survey and question count only; sending to pilot_survey_responses with a stand-in; the admin Surveys section with stand-in rows, CSV without free text and quotes only with consent; de and cy; 320 px light and dark, reduced motion)
+        run: bash scripts/ci-test.sh tests/pilot-surveys.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 6)
