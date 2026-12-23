@@ -1,3 +1,4 @@
+-- run.sh: own transactions (the batches-at-the-same-time part uses other connections, which must see committed rows)
 -- Checks 0051_launch_queue.sql (docs/loadtest.md) on a local PostgreSQL with Supabase's default privileges:
 --   1. The queue kept in launch_queue_places gives exactly 0042's queue (copied below word for word, worked out from
 --      every sign-up as before): launch_queue(), the place of every entry counted one at a time

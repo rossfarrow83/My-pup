@@ -128,6 +128,8 @@ select test.expect_error($$ select public.qa_ask('Crate', 'He cries all night in
 insert into test.ids values ('q1', test.ask('Crate training at night', 'He cries all night in the crate in my house. How do we help him settle in our home?'));
 reset role;
 select test.ok(test.id('q1') is not null, '"my house" and "our home" are fine in a question (unlike a meet-up venue)');
+-- the vet question was asked first (each check runs as one transaction, so both would share one now())
+update public.qa_questions set created_at = created_at - interval '1 millisecond' where id = test.id('qvet');
 select test.ok(public.qa_contact_details('Visit www.example.test') and public.qa_contact_details('Flat 3 above the shop')
                and public.qa_contact_details('postcode ZZ1 1AA') and not public.qa_contact_details('He is 9 weeks old and weighs 4 kg'),
   'links, flats and full postcodes are caught; ages and weights are not');
@@ -215,7 +217,7 @@ select test.as_user(:'ADM');
 select test.expect_error($$ select public.admin_qa_expert_grant('nobody@example.org', 'vet', 'Dr No', '1234567', null, 'RCVS register checked by hand', null, null, null, 'New vet') $$, 'user_not_found', 'only an existing account');
 select test.expect_error($$ select public.admin_qa_expert_grant('vera.vet@example.org', 'vet', 'Dr Vera Example', '1234567', null, 'short', null, null, null, 'New vet') $$, 'invalid_input', 'evidence must say what was checked');
 select test.expect_error($$ select public.admin_qa_expert_grant('vera.vet@example.org', 'vet', 'Dr Vera Example', '1234567', null, 'RCVS register checked by hand', null, current_date + 800, null, 'New vet') $$, 'invalid_input', 'the re-check is at most 24 months away');
-select test.expect_error($$ select public.admin_qa_expert_grant('vera.vet@example.org', 'vet', 'Dr Vera Example', '1234567', null, 'RCVS register checked by hand', current_date + 1, null, null, 'New vet') $$, 'invalid_input', 'and "verified on" is not in the future');
+select test.expect_error($$ select public.admin_qa_expert_grant('vera.vet@example.org', 'vet', 'Dr Vera Example', '1234567', null, 'RCVS register checked by hand', (now() at time zone 'Europe/London')::date + 1, null, null, 'New vet') $$, 'invalid_input', 'and "verified on" is not in the future');
 select test.expect_error(format('select public.admin_qa_expert_grant(%L, %L, %L, %L, %L, %L, null, null, null, %L)', 'tom.trainer@example.org', 'trainer', 'Tom Example', 'M-555',
   :'OLD', 'Membership confirmed with the body by phone', 'New trainer'), 'body_not_accepted', 'a trainer needs a body on the directory''s accepted list (an inactive one is refused)');
 select test.expect_error($$ select public.admin_qa_expert_grant('tom.trainer@example.org', 'trainer', 'Tom Example', 'M-555', null, 'Membership confirmed with the body', null, null, null, 'New trainer') $$, 'invalid_input', 'and cannot do without one');
@@ -228,7 +230,8 @@ select test.expect_error($$ select public.admin_qa_expert_grant('vera.vet@exampl
 select test.ok((select jsonb_array_length(e) = 3 and (select count(*) from jsonb_array_elements(e) x where x ->> 'state' = 'active') = 3
                        and position('1234567' in e::text) > 0 from (select public.admin_qa_experts() e) y), 'admins see the experts with their evidence and register numbers');
 reset role;
-select test.ok((select recheck_by = current_date + interval '12 months' and verified_at = current_date and directory_ref = 'DVET0001' and granted_by = :'ADM'
+-- "today" is London's date, as the functions count (from 23:00 UTC in summer London is already on the next day)
+select test.ok((select recheck_by = (now() at time zone 'Europe/London')::date + interval '12 months' and verified_at = (now() at time zone 'Europe/London')::date and directory_ref = 'DVET0001' and granted_by = :'ADM'
                 from public.qa_experts where user_id = :'V'), 'verified today, re-check in 12 months, the listing reference tidied');
 select test.ok((select count(*) from public.admin_audit where action = 'qa_expert_granted') = 3
                and (select detail ->> 'evidence' from public.admin_audit where action = 'qa_expert_granted' and target_id = :'V'::text) like 'RCVS register%',
@@ -267,7 +270,7 @@ select test.ok((select position(:'A' in (b::text || q::text)) = 0 and position('
                 from board), 'never who asked: no account id, name or email');
 select test.ok((select position('1234567' in q::text) = 0 and position('RCVS register' in q::text) = 0 and position(:'V' in q::text) = 0
                        and position('vera.vet@' in q::text) = 0 from board), 'never the experts'' register numbers, evidence, ids or emails');
-select test.ok((select a -> 'expert' ->> 'name' = 'Dr Vera Example' and a -> 'expert' ->> 'profession' = 'vet' and (a -> 'expert' ->> 'verified_on')::date = current_date
+select test.ok((select a -> 'expert' ->> 'name' = 'Dr Vera Example' and a -> 'expert' ->> 'profession' = 'vet' and (a -> 'expert' ->> 'verified_on')::date = (now() at time zone 'Europe/London')::date
                        and (a -> 'expert' ->> 'current')::boolean and a -> 'expert' ->> 'conflicts' = 'Paid talks for a pet food company'
                        and a -> 'expert' -> 'listing' ->> 'url' = 'https://vets.example.test'
                 from board, jsonb_array_elements(q -> 'answers') a where a ->> 'id' = test.id('av')::text), 'an answer shows the badge: profession, verified on, the declaration, the one link');

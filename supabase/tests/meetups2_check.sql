@@ -213,6 +213,10 @@ select test.ok(public.join_meetup_waitlist(test.id('m1')) = 'waitlist', 'but Dot
 select test.ok(public.join_meetup_waitlist(test.id('m1')) = 'waitlist', 'asking again changes nothing');
 select test.ok((select on_waitlist and waitlist_position = 1 and waitlist = 1 and not joined and attendees is null and going = 3
                 from public.list_meetups('ZZ1') where id = test.id('m1')), 'Dot sees she is first on the waitlist, and no names');
+-- Dot joined the waitlist just before Ezra (each check runs as one transaction, so both would share one now())
+reset role;
+update public.meetup_waitlist set created_at = created_at - interval '1 millisecond' where user_id = :'D';
+set role authenticated;
 select test.as_user(:'E');
 select test.ok(public.join_meetup_waitlist(test.id('m1')) = 'waitlist', 'Ezra waits too');
 select test.ok((select waitlist_position = 2 from public.list_meetups('ZZ1') where id = test.id('m1')), 'second');

@@ -185,7 +185,8 @@ select test.as_user(:'ADM');
 select test.expect_error(format('select public.admin_directory_decide(%L, %L, %L)', test.id_of(test.get('vet')), 'approved', 'All checked'), 'checks_incomplete', 'an admin cannot approve with a check missing');
 select public.admin_directory_check(test.id_of(test.get('vet')), 'not_breeder', 'done', 'Website and adverts checked');
 select test.expect_error(format('select public.admin_directory_decide(%L, %L, %L, %L::date)', test.id_of(test.get('vet')), 'approved', 'All checked', current_date + 800), 'invalid_input', 'the re-verification date is at most 24 months away');
-select test.ok((select (j ->> 'status') = 'approved' and (j ->> 'reverify_by')::date = (current_date + interval '12 months')::date
+-- 12 months from today in London, as the function counts (from 23:00 UTC in summer London is already on the next day)
+select test.ok((select (j ->> 'status') = 'approved' and (j ->> 'reverify_by')::date = ((now() at time zone 'Europe/London')::date + interval '12 months')::date
   from (select public.admin_directory_decide(test.id_of(test.get('vet')), 'approved', 'All three checks done') j) x), 'with every check done it is approved, due again in 12 months');
 -- Trainers: the body must be on the accepted list, which starts empty
 select public.admin_directory_check(test.id_of(test.get('trainer')), c, 'done', 'Checked') from unnest(array['membership', 'insurance', 'identity', 'not_breeder', 'methods']) c;

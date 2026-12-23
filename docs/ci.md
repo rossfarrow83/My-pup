@@ -190,14 +190,44 @@ requests, whose browser jobs report as skipped.
 
 ## Known timing flakes
 
-- **Database checks across midnight UTC.** On 22 December the database job ran from 23:59:02 to 00:00:00 UTC and
-  failed (psql exit 3); the same commit's checks pass when run at any other time. Several checks seed data "today"
-  and then ask a function about "today" (day counts, dates, ISO weeks), so a run that crosses midnight UTC can see two
-  different days. If the database job fails and its step started within a minute or two of 00:00 UTC, re-run it
-  before looking further. A lasting fix would pin each check's "today" (one `now()` captured at the start of the check
-  and passed to the functions), which the functions' signatures don't allow yet.
-- **Puppy art, relaxed face** (`tests/art2.js`). The live puppy could get overexcited mid-check (wide eyes, raised
-  brows). The check now settles the simulation's arousal, stress and sleep pressure before re-setting the pose.
+- **Database checks across midnight UTC (fixed 23 December 2026).** On 22 December the database job ran from
+  23:59:02 to 00:00:00 UTC and failed (psql exit 3). Several checks seed data "today" and then ask a function about
+  "today" (day counts, dates, ISO weeks; the analytics hourly cap the same across any hour), and a check that ran
+  across midnight saw two different days. Reproduced with the awkward-moment run below on the old checks (`--root`
+  on a copy of d11fb30, `--only midnight --lead 0.15`: `directory_check.sql`, "each listing says what was checked
+  and when"). Fixed in `supabase/tests/run.sh`: each check file now runs as **one transaction** (`psql -1`), so
+  `now()`, `current_date` and the like are the same from a check's first statement to its last, as they are within
+  one call of a function; blocks inside a check use savepoints, not begin/commit. Checks that had relied on time
+  passing between statements (newest or oldest first, a waitlist's order, "a certificate issued before accepting")
+  now set the earlier row's time a millisecond back. Three more problems in the checks turned up at the awkward
+  moments: the directory's re-verification date and the expert Q&A dates are counted on London's date and the checks
+  compared them with UTC's `current_date` (wrong from 23:00 to 00:00 UTC all summer); and the Launch tab check
+  searched the overview for "amy", which a random invite code can contain. All fixed in the checks; no app or
+  migration changes. Details in docs/testing.md, "Awkward moments".
+- **Awkward-moment runs** (manual, Linux, not in CI): `npm run test:clock` (`scripts/test-clock.mjs`) runs the
+  database checks and the main browser suites (smoke, structure, sim-ui, cy, de, pilot, pilot-trends, pilot-surveys,
+  retention, launch-kit, admin, art2) with the wall clock moved to moments that break date logic: midnight UTC,
+  Sunday into Monday (the end of an ISO week), 31 March into 1 April (a month end, with London already in April),
+  midnight in London in summer (23:00 UTC), both Europe/London clock changes (01:00 UTC on the last Sundays of March
+  and October) and the year end. A small preloaded clock (`tests/lib/fake-clock.c`, built with the C compiler on each
+  run) moves the clock of a throwaway PostgreSQL server (every check starts 2 s before the boundary, and the week,
+  month and year ends also 1 s after it) and of each browser suite's Node, static server and Chromium (each suite
+  starts so that the boundary falls in its middle: half its last run before it, 30 s the first time).
+
+      npm run test:clock                    # both, about 17 minutes for the database and 11 a moment for the browser
+      npm run test:clock -- db              # the database checks only
+      npm run test:clock -- app sim-ui cy   # some browser suites only
+      npm run test:clock -- db --only week-end,year-end --lead 0.15,0.6
+
+  `--at <iso time>` runs at a moment of your own and `--root <folder>` runs another copy's database checks (to see a
+  fixed flake come back); `node scripts/test-clock.mjs --help` lists the rest. Run as root, it starts the database
+  server as the postgres user. On 23 December 2026: database 10 of 10 runs, browser 84 of 84.
+- **Puppy art, relaxed face** (`tests/art2.js`, fixed). The live puppy could get overexcited mid-check (wide eyes,
+  raised brows). The check now settles the simulation's arousal, stress and sleep pressure before re-setting the pose;
+  the stressed and asleep faces are settled first too.
+- **Welsh test, generated codes** (`tests/cy.js`, fixed). A household code such as TR-YSDI-47IT was counted as
+  untranslated English; generated codes are now left out. The same kind of chance match was found in the Launch tab
+  database check (above) and the pilot test's "07700" search (now the number as typed).
 
 ## Manual step: the database load test (not in CI)
 

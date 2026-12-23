@@ -151,13 +151,15 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     await settle(); await pose(p, 'stand');
     let ok = false; for (let i = 0; i < 20 && !(ok = await calm()); i++) { if (i % 5 === 4) { await settle(); await pose(p, 'stand'); } else await p.waitForTimeout(250); }
     check(ok, 'relaxed: neutral brows, no worry marks', await attrs(p));
+    /* The same for the next shapes: the live puppy's mood stays out of the way (settled), the pose or signal decides. */
+    await settle();
     await p.evaluate(() => { const r = TR.P.rig; r.play('lipLick', 30, performance.now()); r.apply(performance.now()); });
     await p.waitForTimeout(250);
     check(await shown(p, `${rigSvg} .pr-brows-worried`) && await shown(p, `${rigSvg} .pr-fx-worry`), 'stressed (lip lick): worried brows and the sweat drop and strain lines show');
     await shot(p, 'room-stressed', '#sim-scene');
     await pose(p, 'sniff'); await p.waitForTimeout(250);
     check(await shown(p, `${rigSvg} .pr-fx-scent`), 'sniffing: scent puffs at the nose');
-    await pose(p, 'lieAsleep'); await p.waitForTimeout(400);
+    await settle(); await pose(p, 'lieAsleep'); await p.waitForTimeout(400);
     check(await shown(p, `${rigSvg} .pr-eyes-closed`) && await shown(p, `${rigSvg} .pr-brows-soft`), 'asleep: eyes closed and soft brows');
     await shot(p, 'room-asleep', '#sim-scene');
     await pose(p, 'run'); await p.waitForTimeout(250);

@@ -86,6 +86,15 @@ instead of for what it checks. The rules:
    the page shows with the page's time (`await p.evaluate(() => Date.now())`), never with `Date.now()` in the suite:
    that is this machine's real date, and the step passes on the day it is written and fails in every run once the real
    date passes the page's (two reminder checks did, December 2026). Check with `--shift-days 365`.
+8. **Awkward moments.** A step that depends on the date must pass at any moment: just before and after midnight UTC,
+   on a Sunday night (the ISO week's end), on a month's and the year's last day, in London's summer hour after 23:00
+   UTC (London is already on the next day) and over the clock changes. `npm run test:clock` runs the database checks
+   and the main browser suites at those moments (docs/ci.md, "Known timing flakes"). In the database checks, each
+   file runs as one transaction, so `now()` does not move within a check: give rows that must be in order their own
+   times (`update ... set created_at = created_at - interval '1 millisecond'`: enough to order them, too little to
+   move one to another day), and compare a function's "today" in the
+   time zone it counts in (`(now() at time zone 'Europe/London')::date` where it uses London's date, not
+   `current_date`, which is UTC's).
 
 ## Flakes found and fixed (December 2026)
 
@@ -138,3 +147,26 @@ app job (`-n 1`) found these:
 | `sim-ui`, live reminders over the clock changes (app, found by the new check) | The live simulated trial counted minutes elapsed since its start, so a trial running over the last Sunday of March or October drifted an hour from the phone's clock: breakfast, walks, bedtime and their reminders an hour late (spring) or early (autumn). | The model's minutes follow local wall-clock time (`liveTOf`, `liveAt` in `simui/store.js`; `simui/share.js` uses them for moments answered on another phone). The suite builds the plan from pinned starts over the year end and both 2027 changes and checks bedtime keeps its local time (failed before: 22:30, 22:30, 23:30). |
 | `payments` (after sign-in, the "not switched on" note), `road` (the end stop's plate) | A fixed 300 ms or 1.5 s pause before the check (the plate flips 450 ms after the Road draws). Not seen failing. | `until()` on each outcome. |
 
+
+## Awkward moments (23 December 2026)
+
+`npm run test:clock` (docs/ci.md, "Known timing flakes"; rule 8 above) at seven moments: midnight UTC on a Wednesday,
+Sunday into Monday, 31 March into 1 April, midnight in London in summer (23:00 UTC on 30 June), both London clock
+changes (28 March and 31 October 2027, 01:00 UTC) and the year end (2027 into 2028).
+
+| What | Before | After |
+|---|---|---|
+| Database checks, each starting 2 s before each boundary (and 1 s after the week, month and year ends) | The old checks failed across midnight (`--root` on a copy of d11fb30, `--lead 0.15`: `directory_check.sql`, "each listing says what was checked and when"); at 31 March 23:59:58 UTC, `directory_check.sql` "due again in 12 months" (London's date against UTC's) | 10 of 10 runs, twice; at midnight with each check starting 0.15, 0.3 and 0.6 s before it: 3 of 3 once the launch check below was fixed |
+| Database checks, every file in parallel, around ten boundaries (those above, and 23:00 UTC on 31 March, midnight on 28 February 2027 and 2 January 2028), with `ON_ERROR_ROLLBACK` so that a run lists every failure | | none failed |
+| Browser suites smoke, structure, sim-ui, cy, de, pilot, pilot-trends, pilot-surveys, retention, launch-kit, admin, art2, each with the boundary in its middle | | 84 of 84 (12 suites at 7 moments); no suite depended on the wall clock |
+
+Found and fixed (all in the checks, none in the app):
+
+| Check | Cause | Fix |
+|---|---|---|
+| Database checks across midnight UTC (CI, 22 December) | A check seeded rows "today" and asked a function about "today" in another statement; across midnight they saw two days. The analytics hourly cap check could do the same across any hour (it fills the current hour's bucket, then sends a batch). | Each check file runs as one transaction (`psql -1` in `supabase/tests/run.sh`): `now()` is fixed for the whole check. |
+| pilot (newest feedback), partners2 (newest code), meetups2 (waitlist position), referrals (a certificate issued before accepting), lifecycle (the latest queued email), launch_kit (Amy's second sign-up), admin, store, expert Q&A (oldest first) | With one `now()` per check, rows made by different statements share a time; the order then came from the table or a random id | The earlier row is set a millisecond back. |
+| directory (re-verification in 12 months), expert Q&A (verified today, re-check in 12 months, "verified on" not in the future) | The functions count London's date; the checks used UTC's `current_date`, a day behind from 23:00 to 00:00 UTC all summer | The checks use `(now() at time zone 'Europe/London')::date`. |
+| launch_kit, "the leaderboard shows codes only, never addresses" (once, at midnight) | It searched the whole overview for "amy" (case-insensitive), and a random 10-character invite code can hold AMY | The codes are left out of that search. |
+| pilot (browser), "the text, the picture and the details never reach usage statistics" (not seen failing) | It looked for "07700", which a counted number in the events can hold by chance | It looks for "07700 900" and the name, as typed. |
+| art2, stressed and asleep faces (not seen failing) | The same face as the relaxed-face flake, read while the live puppy's mood can drift | The puppy is settled before each. |

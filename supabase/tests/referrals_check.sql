@@ -170,6 +170,10 @@ select test.ok((select count(*) from public.referral_rewards where referrer = :'
 set role authenticated;
 select test.as_user(:'OLA');
 select test.ok(public.issue_certificate('Ola', 'wales') is not null, 'Ola already has a certificate');
+-- issued just before she accepts (each check runs as one transaction, so both would otherwise share one now())
+reset role;
+update public.certificates set issued_at = issued_at - interval '1 millisecond' where user_id = :'OLA';
+set role authenticated;
 select test.ok((public.referral_accept(test.get('rcode'), 'device-ola-000000001') ->> 'ok')::boolean, 'then accepts Ria''s link');
 select test.ok((public.referral_mine() ->> 'status') = 'pending', 'her earlier certificate does not count');
 reset role;

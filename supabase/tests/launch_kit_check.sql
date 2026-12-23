@@ -98,6 +98,9 @@ select test.put('ben', public.launch_join(test.form('ben@example.test', jsonb_bu
   'campaign_consent', 'form', 'campaign', jsonb_build_object('source', 'TikTok', 'medium', 'Social Video', 'campaign', 'launch week!', 'content', '<b>x</b>')))));
 select test.put('amy2', public.launch_join(test.form('AMY@example.test', jsonb_build_object('invite', test.get('amy')->>'code'))));
 reset role;
+-- Amy's first row came first (each check runs as one transaction, so both rows would share one now())
+update public.waitlist set created_at = created_at - interval '1 millisecond'
+  where id = (select q.waitlist_id from public.waitlist_queue q where q.code = test.get('amy')->>'code');
 select test.ok((select q.utm_source = 'tiktok' and q.utm_medium = 'social_video' and q.utm_campaign = 'launch_week_' and q.utm_content = 'b_x_b_'
   and q.campaign_consent = 'form' from public.waitlist_queue q join public.waitlist w on w.id = q.waitlist_id where w.email = 'ben@example.test'),
   'with a consent the tags are kept, cleaned to short codes');
@@ -206,7 +209,9 @@ select test.ok((test.get('ov')->>'confirmed')::int = 11 and (test.get('ov')->>'r
 select test.ok(test.get('ov')->'tagged' = 'null'::jsonb, 'one consented tag is fewer than 5, so the tagged count is hidden');
 select test.ok((select bool_and(x->'people' = 'null'::jsonb) from jsonb_array_elements(test.get('ov')->'sources') x)
   and (select bool_and(x->'people' = 'null'::jsonb) from jsonb_array_elements(test.get('ov')->'campaigns') x), 'and so is every source and campaign');
-select test.ok(test.get('ov')::text !~* '@example|amy|p7@' and (test.get('ov')->'leaderboard'->0->>'code') ~ '^[A-HJ-NP-Z2-9]{10}$'
+-- (the invite codes are left out of the search: a random code can hold the letters AMY)
+select test.ok(regexp_replace(test.get('ov')::text, '"code": "[A-HJ-NP-Z2-9]{10}"', '', 'g') !~* '@example|amy|p7@'
+  and test.get('ov')::text ~ '"code": "[A-HJ-NP-Z2-9]{10}"' and (test.get('ov')->'leaderboard'->0->>'code') ~ '^[A-HJ-NP-Z2-9]{10}$'
   and (test.get('ov')->'leaderboard'->0->>'referrals')::int = 2, 'the leaderboard shows codes only, never addresses');
 select test.ok(jsonb_array_length(test.get('ov')->'daily') = 30, 'joins and confirmations for 30 days');
 select test.ok(exists (select 1 from public.admin_audit where action = 'launch_viewed'), 'viewing is in the audit log');

@@ -178,6 +178,10 @@ select test.expect_error($$ update public.pilot_feedback set rating = 5 $$, '425
 select test.ok((select cohort_id::text from public.pilot_feedback where id = test.get('fa')::uuid) = test.get('ed_id'), 'feedback is filed under the sender''s cohort');
 select test.as_user(:'B');
 select test.ok((select count(*) from public.pilot_feedback) = 0, 'another person cannot read it');
+-- The earlier feedback was sent before (each check runs as one transaction, so its rows would all share one now()).
+reset role;
+update public.pilot_feedback set created_at = created_at - interval '1 millisecond';
+set role authenticated;
 select public.pilot_send_feedback('c0000000-0000-4000-8000-000000000004', 'Hard to find the test', 3, '{"screen": "test"}');
 delete from public.pilot_feedback where id = test.get('fa')::uuid;
 select test.as_user(:'MOD');

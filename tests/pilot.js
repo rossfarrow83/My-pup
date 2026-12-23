@@ -275,7 +275,8 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   const sent = await events(p, 'pilot_feedback_sent');
   check(sent.length === 1 && JSON.stringify(sent[0].props) === '{"picture":true,"queued":true,"rating":2}', 'usage statistics get only the rating and two yes/no values', sent);
   const all = JSON.stringify(await events(p));
-  check(!all.includes('froze') && !all.includes('07700') && !all.includes('base64'), 'the text, the picture and the details never reach usage statistics');
+  /* '07700 900', not '07700' alone: a counted number (a time in milliseconds) can hold those digits by chance */
+  check(!all.includes('froze') && !all.includes('07700 900') && !all.includes('Sam Tester') && !all.includes('base64'), 'the text, the picture and the details never reach usage statistics');
   check((await events(p, 'pilot_feedback_opened'))[0].props.from === 'top', 'opening it is counted, with where it was opened from');
   await p.click('[data-act="pfbclose"]');
   check(await p.evaluate(() => S.view) === 'test' && await p.locator('#pilot-fb[open]').count() === 0, 'closing the dialog leaves the person where they were');

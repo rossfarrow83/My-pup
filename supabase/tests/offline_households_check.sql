@@ -129,7 +129,6 @@ reset role;
 \echo '--- the rota: the same result whichever phone reconnects first'
 -- Ben holds the evening. Offline, Ada (the owner) gives it to Cy 10 minutes ago; Ben, offline too, gives it to Ada 5
 -- minutes ago. By then it was Cy's, so Ben's change does not stand.
-begin;
 savepoint first_order;
 set local role authenticated;
 select test.as_user(:'B');
@@ -142,7 +141,7 @@ select test.ok((select payload from public.live_actions where client_action_id =
   'its row says who holds the part now, for phones that apply rows in order');
 select cover ->> 'evening' as ev1 from public.live_trials where id = test.get('tid')::uuid \gset
 rollback to savepoint first_order;
-commit;
+release savepoint first_order;
 set role authenticated;
 select test.as_user(:'A');
 select test.ok(test.replay('cover', null, jsonb_build_object('grp', 'evening', 'to', :'C'), 'a-cover-00001', interval '10 minutes') ->> 'status' = 'applied',

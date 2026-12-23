@@ -151,7 +151,7 @@ begin
   reset role;
   return r;
 end $$;
-begin;
+savepoint pass_rules;
 select test.ok((select (r->>'score')::int = 17 and (r->>'passed')::boolean and r->'blocks' = '[5, 5, 4, 3]' from test.mark(:'C', '{0,0,1,2}') r),
   '17 of 20 with at least 3 in every topic passes');
 select test.ok((select (r->>'score')::int = 16 and not (r->>'passed')::boolean from test.mark(:'C', '{0,1,1,2}') r),
@@ -159,7 +159,7 @@ select test.ok((select (r->>'score')::int = 16 and not (r->>'passed')::boolean f
 select test.ok((select (r->>'score')::int = 17 and not (r->>'passed')::boolean and r->'blocks' = '[5, 5, 5, 2]' from test.mark(:'C', '{0,0,0,3}') r),
   '17 of 20 with only 2 in one topic does not (at least 3 of 5 in every topic)');
 select test.ok((select (r->>'score')::int = 0 and not (r->>'passed')::boolean from test.mark(:'C', '{5,5,5,5}') r), 'all wrong: 0');
-commit;
+release savepoint pass_rules;
 -- Unanswered questions count as wrong.
 set role authenticated;
 select test.as_user(:'C');
@@ -246,12 +246,13 @@ select test.ok((select not valid from public.verify_certificate(:'cert_a0')), 'r
 reset role;
 
 \echo '--- the key must be loaded'
-begin;
+savepoint key_loaded;
 delete from public.test_answer_key where bank = 'cat' and block = 3;
 set local role authenticated;
 select test.as_user(:'B');
 select test.expect_error($$select public.start_test_attempt('cat', 'eng')$$, 'marking_unavailable', 'a missing topic in the key: no unfair test');
-rollback;
+rollback to savepoint key_loaded;
+release savepoint key_loaded;
 
 \echo '--- retention and account deletion'
 update public.test_attempts set started_at = now() - interval '25 months' where user_id in (:'A', :'C');

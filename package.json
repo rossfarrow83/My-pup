@@ -8,6 +8,7 @@
     "test": "node tests/smoke.js",
     "playtest": "node --no-warnings scripts/playtest.mjs",
     "loadtest": "node scripts/loadtest/run.mjs",
+    "test:clock": "node scripts/test-clock.mjs",
     "sync": "cap sync",
     "ios": "cap sync ios && cap open ios",
     "android": "cap sync android && cap open android",

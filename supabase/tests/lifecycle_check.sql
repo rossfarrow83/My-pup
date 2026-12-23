@@ -259,6 +259,8 @@ select test.ok(public.lifecycle_mine() is null and (select count(*) from public.
 reset role;
 select test.ok(test.why(:'A', 'lifecycle_test_ready') = 'lifecycle_off', 'what waited is cancelled');
 select test.ok((select count(*) from public.email_events where category = 'lifecycle' and detail ->> 'lifecycle' = 'false' and detail ->> 'source' = 'app') = 1, 'and it is recorded');
+-- Carol's earlier countdown email was queued earlier (each check runs as one transaction, so they would share one now()).
+update public.scheduled_sends set created_at = created_at - interval '1 millisecond' where user_id = :'C' and template = 'lifecycle_week';
 insert into public.scheduled_sends (template, user_id, dedupe_key, vars) values ('lifecycle_week', :'C', 'lifecycle_week:C:new', jsonb_build_object('date', (current_date + 20)::text));
 set role service_role;
 select public.lifecycle_emails_off(:'C');

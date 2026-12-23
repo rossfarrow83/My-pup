@@ -500,6 +500,9 @@ insert into test.ids values ('pc_none', public.admin_partner_code_issue('Happy P
 insert into test.ids values ('pc_br',   public.admin_partner_code_issue('Hilltop buyers', 'breeder', 'learner', 5, current_date + 30, 'Pilot partner (test)', test.uid('br')) ->> 'id');
 insert into test.ids values ('pc_free', public.admin_partner_code_issue('Riverside vets', 'vet', 'learner', 5, current_date + 30, 'Vet pilot (test)') ->> 'id');
 reset role;
+-- issued in this order (each check runs as one transaction, so they would share one now())
+update public.partner_codes set created_at = created_at - interval '2 milliseconds' where id = test.uid('pc_few');
+update public.partner_codes set created_at = created_at - interval '1 millisecond' where id = test.uid('pc_many');
 update public.partner_codes set uses = 3 where id = test.uid('pc_few');
 update public.partner_codes set uses = 7 where id = test.uid('pc_many');
 update public.partner_codes set uses = 2 where id in (test.uid('pc_br'), test.uid('pc_free'));

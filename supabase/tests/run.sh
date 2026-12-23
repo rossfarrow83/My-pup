@@ -26,7 +26,16 @@ fresh() {
   $PSQL -d "$DB" -f supabase/word-filter.sql
   $PSQL -d "$DB" -f supabase/answer-key.sql
 }
-check() { echo "=== $1"; $PSQL -d "$DB" -f "$1" 2>&1 | sed -e 's/^psql:[^ ]* NOTICE:  //' -e 's/^NOTICE:  //'; }
+# The awkward-moment runs (npm run test:clock, scripts/test-clock.mjs) start a server whose clock reads its offset from
+# TR_CLOCK_FILE (tests/lib/fake-clock.c), and set TR_CLOCK_AT (nanoseconds since 1970): each check then starts with the
+# server's clock at that moment, so every check meets it (for example two seconds before midnight).
+clock_at() { if [ -n "${TR_CLOCK_FILE:-}" ] && [ -n "${TR_CLOCK_AT:-}" ]; then echo $(( TR_CLOCK_AT - $(date +%s%N) )) > "$TR_CLOCK_FILE"; sleep 0.05; fi; }
+# Each check file runs as one transaction (-1), so now(), current_date and the like stay the same from its first
+# statement to its last: a check that seeds rows "today" and then asks a function about "today" sees one day even when
+# it runs across midnight UTC (docs/ci.md "Known timing flakes"). Blocks inside a check use savepoints, not begin/commit.
+# A check that needs other connections to see its rows (dblink) says so on a line "-- run.sh: own transactions" in its
+# first ten lines, and runs statement by statement as before; it keeps "today" fixed itself where it matters.
+check() { echo "=== $1"; clock_at; local one=-1; head -n 10 "$1" | grep -q '^-- run.sh: own transactions' && one=; $PSQL $one -d "$DB" -f "$1" 2>&1 | sed -e 's/^psql:[^ ]* NOTICE:  //' -e 's/^NOTICE:  //'; }
 fresh
 check supabase/tests/rls_check.sql
 check supabase/tests/entitlements_check.sql   # reuses the test.* helpers rls_check.sql creates

@@ -92,6 +92,8 @@ reset role;
 delete from public.ai_answer_reports where question = 'q';
 
 \echo '--- the admin console reads and closes AI reports'
+-- the grapes answer was reported first (each check runs as one transaction, so the reports would share one now())
+update public.ai_answer_reports set created_at = created_at - interval '1 millisecond' where reference = test.id('r1');
 insert into test.ids select 'r1id', id::text from public.ai_answer_reports where reference = test.id('r1');
 set role authenticated;
 select test.as_user(:'MOD');

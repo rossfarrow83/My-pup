@@ -99,6 +99,9 @@ select public.report_user(test.uid('m1'), null, 'harassment', 'Kept messaging me
 reset role;
 insert into test.ids select 'r_meetup', id from public.reports where reporter_id = :'C';
 insert into test.ids select 'r_person', id from public.reports where reporter_id = :'B';
+-- the meet-up was reported first (each check runs as one transaction, so both reports would share one now(); a
+-- millisecond orders them without moving either to another day)
+update public.reports set created_at = created_at - interval '1 millisecond' where id = test.uid('r_meetup');
 select test.ok((select kind from public.reports where id = test.uid('r_meetup')) = 'meetup' and (select kind from public.reports where id = test.uid('r_person')) = 'person',
   'reports record whether they are about the meet-up or a person');
 
