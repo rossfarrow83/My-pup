@@ -140,6 +140,7 @@ Generated from `retention_inventory`.
 | `public.gifts` | `gift_messages_used`, `gift_messages_unused`, `gifts_unpaid` | Gift messages cleared on their timetable; unpaid gifts after 7 days; the gift record itself has no period set. |
 | `public.household_invites` | `household_invites` | Household invite codes. Old codes after a period to be confirmed. |
 | `public.insurer_leads` | `insurer_leads_sent`, `insurer_leads_unsent` | Details for an insurer. 30 days after delivery, 7 days if undelivered, at once on withdrawal. |
+| `public.launch_queue_places` | goes with `public.waitlist` | Each confirmed address's launch queue entry (join time, count of confirmed friends), kept up to date from the waitlist (0051). Goes with the sign-up. |
 | `public.live_actions` | goes with `public.live_trials` | Actions in a shared trial. Go with the trial. |
 | `public.live_moments` | goes with `public.live_trials` | Moments of a shared trial. Go with the trial. |
 | `public.live_pings` | goes with `public.live_trials` | Reminders sent in a shared trial. Go with the trial. |
@@ -245,7 +246,7 @@ Generated from `retention_inventory`.
 | Table | | Note |
 | --- | --- | --- |
 | `public.analytics_catalogue` |  | The list of allowed usage statistics events. |
-| `public.analytics_hourly` |  | Counts per hour for the rate limit (analytics_purge deletes them after 2 days). |
+| `public.analytics_hourly` |  | Counts per hour (up to 16 rows an hour) for the rate limit (analytics_purge deletes them after 2 days). |
 | `public.backer_poll_options` |  | Poll answers to choose from. |
 | `public.backer_polls` |  | Backer poll questions. |
 | `public.backer_tiers` |  | Kickstarter reward tiers. |
@@ -254,6 +255,8 @@ Generated from `retention_inventory`.
 | `public.examiner_listings` |  | Places an examiner organisation is listed for. |
 | `public.insurer_referrals` |  | One row per lead sent, for fees. No personal data. |
 | `public.kickops_campaign` |  | Campaign totals and checklist. |
+| `public.launch_queue_hours` |  | How many launch queue entries joined in each hour (counts only). |
+| `public.launch_queue_totals` |  | How many confirmed addresses are in the launch queue (one row of counts). |
 | `public.launch_settings` |  | Launch kit settings. |
 | `public.marking_settings` |  | Whether server marking is required. |
 | `public.meetup_settings` |  | Meet-up rules. |

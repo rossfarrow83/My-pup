@@ -1,4 +1,5 @@
--- The answers of the functions 0050 rewrites or re-tunes, on the load test's data, before and after the migration.
+-- The answers of the functions the load test's migrations rewrite or re-tune (0050: Insights, the Launch tab, the
+-- public count; 0051: the launch queue, launch_status, the public count), on the load test's data, before and after.
 -- run.mjs runs: begin; this file; capture('before'); the migration; analyze; capture('after'); compare(); commit.
 -- In one transaction now() does not move, so "the last 7 days" and the like are the same instant both times, and
 -- nothing else writes in between. compare() raises an error naming every call whose answer changed.
@@ -18,6 +19,8 @@ declare
     ['admin_launch_overview', $q$ select public.admin_launch_overview() $q$],
     ['launch_public_count', $q$ select to_jsonb(public.launch_public_count()) $q$],
     ['launch_status_sample', $q$ select jsonb_agg(public.launch_status(loadtest.wkey(i)) order by i) from generate_series(1, 400, 7) i $q$],
+    ['launch_status_spread', $q$ select jsonb_agg(public.launch_status(loadtest.wkey(i)) order by i) from generate_series(401, 50000, 997) i $q$],
+    ['launch_queue', $q$ select jsonb_agg(to_jsonb(q) order by q.place) from public.launch_queue() q $q$],
     ['admin_pilot_report', $q$ select public.admin_pilot_report() $q$],
     ['pilot_snapshot_current', $q$ select public.pilot_snapshot_current() $q$],
     ['admin_pilot_snapshots', $q$ select public.admin_pilot_snapshots() $q$],

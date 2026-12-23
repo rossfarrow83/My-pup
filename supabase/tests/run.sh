@@ -112,3 +112,5 @@ fresh defaults                                # second review's open points (004
 check supabase/tests/secreview3_check.sql
 fresh defaults                                # launch scale (0050): the rewritten Insights, Launch tab and public count give the same answers on the load test's data; new indexes; jit off; 0049's limit unchanged
 check supabase/tests/launch_scale_check.sql
+fresh defaults                                # launch queue (0051): the queue kept in a table gives 0042's places after random changes and on the load test's data; launch_status as 0049's with its limit; the public count from one row; the analytics hourly cap exact over shards
+check supabase/tests/launch_queue_check.sql

@@ -4,7 +4,8 @@
    calls a busy launch day makes (bench.sql) with repeats, and keeps the query plans (EXPLAIN ANALYZE with BUFFERS,
    through auto_explain, nested statements included).
 
-   Migrations from --split (default 0050, the load test's own fixes) on are applied only half way: the calls are
+   Migrations from --split (default 0051, the latest of the load test's own fixes; 0050 was the first) on are
+   applied only half way: the calls are
    timed BEFORE them and AFTER them on the same data, and the answers of the functions they rewrite are compared
    (compare.sql) in one transaction, so a rewrite that changed any answer stops the run. Then pgbench runs a
    launch-day mix with many clients at once, on the final schema.
@@ -31,7 +32,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..", "..");
 
 function args(argv) {
-  const o = { db: process.env.TEST_DB || "loadtest_scratch", scale: 1, events: 3000000, repeat: 1, only: null, split: "0050",
+  const o = { db: process.env.TEST_DB || "loadtest_scratch", scale: 1, events: 3000000, repeat: 1, only: null, split: "0051",
     clients: 16, seconds: 20, pgbench: true, plans: true, out: null, keep: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], v = () => argv[++i];
@@ -178,7 +179,7 @@ function pgbenchRun() {
   const scripts = {
     progress_save: `\\set u random(1, ${users})\n${as("authenticated", "md5('lt-user-' || :u)::uuid::text")}insert into public.progress (user_id, state, client_version) values (md5('lt-user-' || :u)::uuid, '${state}'::jsonb, 3) on conflict (user_id) do update set state = excluded.state, client_version = excluded.client_version returning updated_at;\nreset role;\n`,
     progress_load: `\\set u random(1, ${users})\n${as("authenticated", "md5('lt-user-' || :u)::uuid::text")}select state, updated_at from public.progress where user_id = md5('lt-user-' || :u)::uuid;\nreset role;\n`,
-    analytics_ingest: `${as("anon")}select loadtest.bench_ingest(gen_random_uuid(), '${batch}'::jsonb);\nreset role;\n`,
+    analytics_ingest: `${as("anon")}select loadtest.bench_reset();\nselect loadtest.bench_ingest(gen_random_uuid(), '${batch}'::jsonb);\nreset role;\n`,
     launch_join: `\\set n random(1, 2000000000)\n${as("anon")}select public.launch_join(jsonb_build_object('email', 'pgb' || :n || '-' || :client_id || '@example.test', 'first_name', 'New', 'marketing_consent', true, 'consent_wording', 'Load test wording'));\nreset role;\n`,
     launch_status: `\\set i random(1, ${confirmed})\n${as("anon")}select public.launch_status((select loadtest.wkey(p.i) from loadtest.pool_confirmed p where p.n = :i));\nreset role;\n`,
     launch_public_count: `${as("anon")}select public.launch_public_count();\nreset role;\n`,

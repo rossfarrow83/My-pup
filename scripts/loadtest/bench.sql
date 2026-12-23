@@ -155,12 +155,25 @@ insert into loadtest.cases (name, area, role, pick, stmt, writes, repeats, note)
     select (select count(*) from s), public.retention_run_core(false, 'database') -> 'items' $$, true, 3,
  'a real (deleting) run with the default periods; undone afterwards');
 
--- pgbench's usage statistics script: the ingest as the app calls it, except that the hourly cap of 20,000 events
--- (0014) is put back to zero when it nears the cap, or the cap would turn the rest of the run into cheap refusals.
+-- pgbench's usage statistics script: the ingest as the app calls it, after bench_reset(), which puts the hour's count
+-- of the hourly cap of 20,000 events (0014) back to zero when it nears the cap, or the cap would turn the rest of the
+-- run into cheap refusals. The reset is a statement (a transaction) of its own, and since 0051 (the hour's count in up
+-- to 16 rows, each guarded by a lock the ingest takes first) it takes those locks as an exact count does: all of them,
+-- in order, holding none before, so it neither waits for a row held by a batch that waits for it nor deadlocks.
+create or replace function loadtest.bench_reset() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select coalesce(sum(h.events), 0) from public.analytics_hourly h where h.hour = date_trunc('hour', now())) > 15000 then
+    if exists (select 1 from information_schema.columns c
+               where c.table_schema = 'public' and c.table_name = 'analytics_hourly' and c.column_name = 'shard') then
+      for i in 0 .. 15 loop perform pg_advisory_xact_lock(hashtext('trialrun.analytics_hourly'), i); end loop;
+    end if;
+    update public.analytics_hourly h set events = 0 where h.hour = date_trunc('hour', now());
+  end if;
+end $$;
 create or replace function loadtest.bench_ingest(p_install uuid, p_events jsonb) returns integer
 language plpgsql security definer set search_path = '' as $$
 begin
-  update public.analytics_hourly h set events = 0 where h.hour = date_trunc('hour', now()) and h.events > 15000;
   return public.analytics_ingest(p_install, p_events);
 end $$;
 

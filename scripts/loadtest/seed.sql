@@ -380,6 +380,11 @@ select (date_trunc('week', now()) - w * interval '1 week')::date, c, now() - w *
 from generate_series(1, 12) w, (select loadtest.cid(c) as c from loadtest.sizes s, generate_series(1, s.cohorts) c union all select null) k;
 
 set session_replication_role = origin;
+-- With triggers off, 0051's launch queue table (launch_queue_places) did not follow the waitlist rows written above:
+-- rebuild it, as the owner would after restoring data without triggers (docs/loadtest.md). Before 0051 there is none.
+do $$ begin
+  if to_regprocedure('public.launch_queue_rebuild()') is not null then perform public.launch_queue_rebuild(); end if;
+end $$;
 
 -- Limits that would stop the benchmark itself (it signs up and saves far faster than one person can). The real
 -- values are kept in loadtest.saved_settings; run.mjs reports with these raised, and says so.

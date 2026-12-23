@@ -212,7 +212,8 @@ report, retention or the email queue:
 
 It refuses any PGHOST that is not local. The report (`report.md`, `results.json`, the query plans) is written to a
 new temp folder named at the end; compare its timings with the tables in docs/loadtest.md. The CI database job does
-run `supabase/tests/launch_scale_check.sql`, which seeds the same data at 2% scale and checks the same answers, so
+run `supabase/tests/launch_scale_check.sql` and `launch_queue_check.sql`, which seed the same data at 2% scale and
+check the same answers, so
 `scripts/ci-paths.mjs` runs the database job for changes under `scripts/loadtest/` too.
 
 ## Left to check or decide

@@ -1,12 +1,13 @@
 # Database load test: does the database hold 10,000 people in 48 hours?
 
 The marketing plan aims for 10,000+ new users in the first 48 hours after launch. This page records a load test of
-the database at that scale on a local PostgreSQL, what was slow, what migration 0050 changed (answers identical,
-proved below), what is still expected to be the bottleneck, and what the numbers suggest for the Supabase plan.
+the database at that scale on a local PostgreSQL, what was slow, what migrations 0050 and 0051 changed (answers
+identical, proved below), what is still expected to be the bottleneck, and what the numbers suggest for the Supabase
+plan.
 It complements [launch-capacity.md](launch-capacity.md), which lists every configured limit (sign-ups an hour, events
 an hour, email, the AI helper).
 
-Test tooling and a migration only: no feature flag, nothing in `www/`.
+Test tooling and two migrations only: no feature flag, nothing in `www/`.
 
 ## Summary
 
@@ -19,14 +20,21 @@ Test tooling and a migration only: no feature flag, nothing in `www/`.
   4.3 s to 0.34 s; the Pilot report 1.4 s to 0.23 s; the pilot snapshot 1.9 s to 0.43 s; Insights 7.7 s to 3.9 s
   (30 days) and 15.3 s to 6.8 s (a year); `launch_status` 541 ms to 176 ms (a setting only; 0049's function and its
   limit are unchanged).
-- **Still the bottleneck**: `launch_status()` works out the whole queue on every call: **176 ms of CPU each** at
-  42,600 confirmed people, growing in step with the queue; 16 clients asking at once got **12.8 answers a second**
-  on 4 CPUs. Next: the public counter at **29 ms** per join-page view, and the usage-statistics cap (20,000 events
-  an hour), which a launch-day audience exceeds long before the database is busy.
-- **Plan size** (assumptions below; check against Supabase's current pages): the per-person traffic fits in well
-  under one CPU; the join page's queue lookups after an email to the waitlist are what need CPU. A paid plan with
-  **2 or more dedicated cores and at least 4 GB of memory** would serve the estimated peak with the fixes in 0050,
-  provided the queue lookups are kept to the page loads they are today (no polling). The seeded year is 794 MB.
+- **Fixed in 0051** (answers identical; [below](#what-0051-changed)): the launch queue is kept in order in a table
+  as sign-ups change, so `launch_status()` counts one person's place instead of working out the whole queue:
+  **170 ms to 0.9 ms** at 42,600 confirmed people, and 16 clients asking at once got **1,320 answers a second
+  instead of 21** (same machine, same hour). The public counter reads one row: **28 ms to 0.04 ms**. The
+  usage-statistics hourly counter is spread over 16 rows, so ingests no longer queue behind one row: 16 clients
+  sending only usage statistics, **43 ms to 12 ms** each (1,364 batches a second instead of 370), with the 20,000 an
+  hour cap exactly as before. The price: a confirmation takes 1.2 ms instead of 0.6 ms (it brings the queue up to
+  date).
+- **Still the bottleneck**: nothing on the join page any more. The usage-statistics cap (20,000 events an hour),
+  which a launch-day audience exceeds long before the database is busy, and Insights over a year (6.6 s, admins
+  only; a daily rollup would not serve its heaviest counts, see below).
+- **Plan size** (assumptions below; check against Supabase's current pages): with 0051 the estimated peak, the
+  join page after an email to the whole waitlist included, needs **about 1 CPU**. A paid plan with **2 dedicated
+  cores and at least 4 GB of memory** serves it with room to spare; 4 GB keeps a month of usage statistics in
+  memory for Insights. The seeded year is 843 MB.
 
 ## How to run it
 
@@ -41,7 +49,8 @@ It is not in CI (too slow); [ci.md](ci.md) lists it as a manual step. Options: `
 What it does:
 
 1. A fresh database with the Supabase shim, Supabase's default privileges and every migration before `--split`
-   (default 0050), the word filter and the answer key, exactly like `supabase/tests/run.sh`.
+   (default 0051; `--split 0050` measures both), the word filter and the answer key, exactly like
+   `supabase/tests/run.sh`.
 2. `seed.sql`: made-up data at launch scale (next section). Every address ends in `@example.test`; ids are derived
    from numbers so the benchmark can pick "a random account" without a lookup.
 3. `bench.sql`: 42 calls a busy launch day makes, each with the role the app or Worker uses (`anon`,
@@ -50,9 +59,9 @@ What it does:
    that write are rolled back after timing (a savepoint), so every repeat sees the same data.
 4. Query plans with `EXPLAIN (ANALYZE, BUFFERS)` through `auto_explain`, nested statements included, one file per
    call (`plans-before/`, `plans-after/`); sequential scans of tables with 10,000+ rows are listed in the report.
-5. `compare.sql`, in one transaction: capture the answers of the functions 0050 rewrites or re-tunes, apply 0050,
-   capture again, and fail the run if any answer differs.
-6. The same timings and plans after 0050, then pgbench mixes with 16 clients for 20 seconds each.
+5. `compare.sql`, in one transaction: capture the answers of the functions the migrations from `--split` rewrite or
+   re-tune, apply them, capture again, and fail the run if any answer differs.
+6. The same timings and plans after them, then pgbench mixes with 16 clients for 20 seconds each.
 7. `report.md` and `results.json` in the output folder.
 
 ## The data (all assumptions, not forecasts)
@@ -72,11 +81,13 @@ The picture: about 36 hours into launch, after a year of beta use and two months
 | Email | 63,000 outbox rows, 125,000 email events (sent and delivered) |
 | Referrals, meet-ups | 1,500 links and 1,200 referred people; 400 meet-ups in 60 areas |
 | Usage statistics | 3.02 million events over a year (559 MB), 15,000 an hour in the last two days |
-| Database | 794 MB |
+| Database | 794 MB (843 MB when seeded after 0050, whose indexes it then includes) |
 
 The seed raises two limits so the benchmark can run (they would otherwise refuse it after a few calls): the waitlist's
-`anon_hourly_limit` (default 300 an hour) and, in pgbench only, the usage-statistics hourly cap (a wrapper resets the
-current hour's count when it nears 20,000). Both are real launch limits; see launch-capacity.md.
+`anon_hourly_limit` (default 300 an hour) and, in pgbench only, the usage-statistics hourly cap (`bench_reset()`, a
+statement of its own before each batch, resets the current hour's count when it nears 20,000). Both are real launch
+limits; see launch-capacity.md. The seed writes rows with triggers off, then calls `launch_queue_rebuild()` when 0051
+is already in (with the default `--split` it is not, and 0051 fills its table itself).
 
 ## Where it ran
 
@@ -84,7 +95,42 @@ PostgreSQL 16.15 on a 4-CPU, 16 GB machine with the default settings (`shared_bu
 `jit` on). Times are inside the database: no network, no PostgREST, no commit to disk (writes are rolled back). Real
 calls through Supabase add the network and PostgREST's own time on top; the database share is what is measured.
 
-## Results: one call at a time (milliseconds)
+## Results with 0051: one call at a time (milliseconds)
+
+Before = migrations 0001 to 0050; after = with 0051. Same seeded data, `npm run loadtest` on 23 December 2026.
+Calls 0051 does not touch are left out: they were within about 20% of the before column, which is noise between
+runs (the machine is shared with other work; this run was on a quieter hour than the 0050 run below).
+
+| Call | Area | p50 before | p95 before | p50 after | p95 after |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `launch_join` (sign-up) | launch page | 1.54 | 1.80 | 1.48 | 1.79 |
+| `launch_confirm` | launch page | 0.64 | 0.83 | **1.18** | 1.37 |
+| `launch_status` (confirmed key) | launch page | 170 | 179 | **0.87** | 1.16 |
+| `launch_status` (unconfirmed key) | launch page | 3.90 | 6.98 | **0.29** | 0.39 |
+| `launch_public_count` | launch page | 28.0 | 29.3 | **0.04** | 0.06 |
+| `analytics_ingest` (20 events) | app | 1.94 | 2.09 | 1.89 | 2.11 |
+| `delete_my_account` | account | 2.90 | 5.66 | 2.64 | 5.05 |
+| `admin_launch_overview` (Launch tab) | admin | 311 | 317 | **270** | 274 |
+| `admin_insights`, a year | admin | 6,720 | 7,514 | 6,557 | 7,263 |
+
+`launch_confirm` is slower: it now brings the queue up to date (the person's entry, their inviter's count). The
+unconfirmed key got faster too: 0051 drops a `limit 1` from the key lookup that made the planner read the queue rows
+one by one instead of using the key's index (the same row is found: a key belongs to one sign-up).
+
+### Many clients at once, before and after 0051 (pgbench, 16 clients, 15 s, same machine within the same hour)
+
+| Script alone | Before: calls a second | Average ms | After: calls a second | Average ms |
+| --- | ---: | ---: | ---: | ---: |
+| `launch_status`, a random confirmed key | 21 | 754 | **1,322** | 12 |
+| `launch_public_count` | 108 | 148 | **51,556** | 0.3 |
+| `analytics_ingest`, 20 events a batch | 370 | 43 | **1,364** | 12 |
+
+After 0051, in `npm run loadtest`'s own pgbench run (16 clients, 20 s): the launch-day mix **3,303 calls a second at
+4.8 ms** (`launch_status` 8.6 ms, the public count 1.7 ms, usage statistics 8.9 ms), the same without
+`launch_status` 3,260, sign-ups only 839, progress saves only 6,301, `launch_status` only 1,148. No failed calls.
+(The 0050 run's mix, below, was 455 with `launch_status` and 1,111 without, on a busier hour: compare within a run.)
+
+## Results with 0050: one call at a time (milliseconds)
 
 Before = migrations 0001 to 0049; after = with 0050. Same seeded data.
 
@@ -136,7 +182,7 @@ Before = migrations 0001 to 0049; after = with 0050. Same seeded data.
 p50 and p95 are over 5 to 200 timed calls each (3 for the deleting retention run), after 3 warm-up calls. Differences
 under about 20% between the before and after columns of calls 0050 does not touch are noise between runs.
 
-## Results: many clients at once (pgbench, 16 clients, 20 s, after 0050)
+## Results with 0050: many clients at once (pgbench, 16 clients, 20 s, after 0050)
 
 | Mix | Calls a second | Average ms | What dominates |
 | --- | ---: | ---: | --- |
@@ -196,30 +242,85 @@ the owner of 0049 prefers no change at all there, the other fixes do not depend 
   compared `admin_insights()`'s settings exactly with an empty search path; it now allows 0050's `jit=off` beside it
   and nothing else.
 
+## What 0051 changed
+
+`supabase/migrations/0051_launch_queue.sql`; every answer stays the same and so does every rule: 0042's queue
+(confirmed sign-ups only, each address once, join order minus bonus x min(friends, cap)), 0049's `launch_status()`
+(volatile, 30 calls a minute per sign-up, `too_many_requests` after), the wording that a place promises no earlier
+access (P131, P132), the hourly cap of 20,000 usage events.
+
+1. **The queue in a table.** `launch_queue_places` holds one row per confirmed address: its queue entry (the sign-up
+   0042 picks), the join time and the count of confirmed friends. Statement-level triggers on `waitlist` and
+   `waitlist_queue` note the addresses a statement touches (a sign-up added confirmed, confirmed, unconfirmed,
+   deleted, its address or join time changed; a confirmed sign-up's queue row or invite changed) and, at the end of
+   the statement, work out only those addresses and their inviters again: a few index lookups, wherever in the queue
+   the change is, so a confirmation costs about 0.5 ms more and other changes little. More than 500 addresses in one
+   statement, or a TRUNCATE, rebuilds the table from 0042's queue instead (0.4 s at 42,600). Places themselves are not
+   stored: `launch_queue_place()` counts one at read time, from the people who joined earlier (a sum over
+   `launch_queue_hours`, entries per hour of joining, plus a count within the hour) and the at most bonus x cap
+   people around (50 with the default rule) whose referrals moved them past, so a change of bonus or cap needs no
+   work and is seen at once, as before. Writers wait for each other on one row (`launch_queue_totals`) for the length
+   of that work, so two confirmations at once are applied one after the other.
+2. **The public count** is kept in `launch_queue_totals` by the same step; a page view reads one row.
+3. **The usage-statistics hourly counter** is up to 16 rows per hour (a shard number in the key); a batch takes the
+   first row no other batch holds, so concurrent batches do not wait for each other, and the hour's count is their
+   sum. Far from the cap that is all. Within 750 events of it (15 other batches of at most 50 events could be in
+   flight, unseen) a batch waits for every batch in flight, taking the rows' locks in one order and holding none
+   before (so no two batches wait for each other in a circle), and counts exactly, as one row did. So the cap
+   refuses exactly the batches it refused before.
+4. **Not done: a daily rollup for Insights.** Insights' heaviest parts are distinct installs per period and each
+   install's species, place and language (its most frequent value): neither adds up across days, so a daily summary
+   would not give the same answers, and `analytics_forget()` deletes an install's events, which a rollup would also
+   have to follow. `work_mem` 64 MB instead of 4 MB made no difference (a year 7.6 s and 7.7 s). Next step if a
+   year's view must be faster: a per-install, per-day summary table, as noted in point 4 below.
+
+`launch_queue_places` is linked to sign-ups, so it is in the retention inventory as "goes with `public.waitlist`"
+(on delete cascade), like `waitlist_queue`; the two count tables hold counts only. Nobody reads or writes the new
+tables through the API. After restoring waitlist rows with triggers off (as `seed.sql` writes them), run
+`select public.launch_queue_rebuild();`; `select public.launch_queue_verify();` compares the table with 0042's way of
+working the queue out (every entry, a sample of places, the counts) and answers `"same": true`.
+
+### Proof that the answers are the same (0051)
+
+- `npm run loadtest` compares 17 answers before and after 0051 in one transaction, among them the whole queue
+  (`launch_queue()`, 42,586 entries in order with their referrals), 108 `launch_status()` answers spread over the
+  queue, the public count and the Launch tab. Last run: all 17 identical.
+- `supabase/tests/launch_queue_check.sql` (in `run.sh`, so in CI) copies 0042's queue and 0049's `launch_status()`
+  word for word and compares, after each of 420 random changes (sign-ups added, confirmed, unconfirmed and deleted,
+  repeat addresses in other letter cases, join times set equal to make ties, addresses changed, invites set and
+  cleared, queue rows deleted on their own, the bonus and cap changed, several rows in one statement, a change undone
+  by a rolled-back savepoint): the whole queue, every entry's place counted one at a time, the counts and the public
+  count; `launch_status()` for every key, with two bonus-and-cap settings; then a bulk rebuild, a TRUNCATE and the
+  load test's own data at 2% (with `launch_confirm()` and `delete_my_account()` through their real paths). It also
+  checks 0049's limit (30 answers, the 31st refused), who may read or call what, the retention inventory, and the
+  usage-statistics cap at the boundary: 19,950 + 50 accepted, + 1 refused and not counted, the same with the count
+  spread over several rows, a refused batch not counted, two and three batches in one transaction, and with two
+  other connections: far from the cap a second batch does not wait for one in flight; near it, it waits, then counts
+  the first in and is refused.
+- The cap under load: 16 clients sending batches of 1 to 50 events as fast as they could, starting from 15,000,
+  17,000 and 19,000 events in the hour: each run ended at exactly 20,000, equal to the start plus the accepted
+  batches, with no failed calls. (A first version deadlocked near the cap; found by the load test's pgbench run and
+  fixed before commit.)
+- The full `supabase/tests/run.sh` passes with 0051. No existing check needed changing.
+
 ## What is still expected to be the bottleneck
 
-1. **`launch_status()`: the whole queue on every call.** 176 ms of CPU at 42,600 confirmed people (about 4 µs per
-   person in the queue), so about 350 ms at 85,000. join.html asks once per page load for someone who has joined
-   (not on a timer). On these 4 CPUs, 16 clients got 12.8 answers a second. An email to 50,000 people that brings,
-   say, 20 returning visitors a second (an assumption) would need about 3.5 CPUs for this alone. Options for the
-   owner of 0049 (each changes when positions update, so not done here): keep each person's position in a table
-   refreshed every minute or so, or cache the answer per key for a minute in a Worker; or keep the 30-a-minute limit
-   and send the email in batches.
-2. **`launch_public_count()`: 29 ms per join-page view** (a pass over the confirmed waitlist), 179 ms under the mixed
-   load. At 50 page views a second that is about 1.5 CPUs. The number is rounded to 5 and shown as "at least N", so
-   a cached value (a Worker or CDN cache of a minute) would remove it from the database almost entirely.
-3. **Usage statistics: the cap, then one hot row.** The ingest is cheap (2 ms for 20 events) but every ingest
-   updates the same hourly counter row, so concurrent ingests queue (50 ms each under load), and the 20,000 events an
-   hour cap is reached at launch traffic: the seed assumes 15,000 an hour over the last two days, and the
-   assumptions in the next section would send far more (2,000 installs sending once a minute is 120,000 batches an
-   hour). Past the cap events are dropped and the app is unaffected (launch-capacity.md); raising the cap
-   is a decision there, and would make Insights slower in step (below).
-4. **Insights: about 2.4 ms per 1,000 events in the period** (3.9 s for 1.6 million events in 30 days, 6.8 s for a
+1. **Usage statistics: the cap.** The ingest is cheap (2 ms for 20 events) and, since 0051, concurrent ingests no
+   longer queue (12 ms each with 16 clients sending nothing else, was 43 ms). But the 20,000 events an hour cap is
+   reached at launch traffic: the seed assumes 15,000 an hour over the last two days, and the assumptions in the next
+   section would send far more (2,000 installs sending once a minute is 120,000 batches an hour). Past the cap events
+   are dropped and the app is unaffected (launch-capacity.md); raising the cap is a decision there, and would make
+   Insights slower in step (below).
+2. **Insights: about 2.4 ms per 1,000 events in the period** (3.7 s for 1.6 million events in 30 days, 6.6 s for a
    year), mostly sorting every event of the period by install for the funnel and segment tables (183 MB sorted on
    disk with `work_mem` 4 MB). Admins only, a few times a day; but Supabase applies a statement timeout to API roles
    (about 8 s for signed-in users as we understand it; **to check**), which a year's view could reach on a smaller
-   machine or with more events. Next step if needed: a daily per-install summary table.
-5. **Sign-ups**: 759 a second with 16 clients (1.6 ms each alone): far beyond the waitlist's own limit of 300 an hour
+   machine or with more events. Next step if needed: a per-install, per-day summary table (not a plain daily count:
+   see "What 0051 changed", point 4).
+3. **Confirmations wait for each other** on one row while the queue is brought up to date (about 1 ms each), so the
+   database applies at most several hundred a second; each one is a person clicking a link in an email.
+4. **The Launch tab** (admins) still reads the whole queue once: 270 ms.
+5. **Sign-ups**: 839 a second with 16 clients (1.5 ms each alone): far beyond the waitlist's own limit of 300 an hour
    through the public key (`anon_hourly_limit`; launch-capacity.md).
 
 Everything else a person does is under 3 ms, and the every-minute Worker queries are under 60 ms.
@@ -237,26 +338,27 @@ Assumptions (not forecasts; replace them with the marketing plan's own numbers w
 
 | Load | Calls a second (assumed) | Database time from the measurements | CPUs busy |
 | --- | ---: | --- | ---: |
-| App traffic (saves, loads, sync, statistics) | 170 | the mix ran 1,111 a second on 4 CPUs | about 0.6 |
-| Public counter | 50 | 29 ms each | about 1.5 |
-| Queue lookups | 20 | 176 ms each | about 3.5 |
-| Admins, Workers, daily jobs | a few | at most 4 s now and then | under 0.1 on average |
+| App traffic (saves, loads, sync, statistics) | 170 | the mix ran 1,111 to 3,300 a second on 4 CPUs | 0.2 to 0.6 |
+| Public counter | 50 | 0.04 ms each (was 29 ms) | under 0.01 (was 1.5) |
+| Queue lookups | 20 | about 1 ms each (was 176 ms) | about 0.02 (was 3.5) |
+| Admins, Workers, daily jobs | a few | at most 7 s now and then | under 0.1 on average |
 
-- **CPU**: the app's own traffic fits in well under one CPU. The join page decides the size: with the public count
-  cached and queue lookups as today, about 4 CPUs for the minutes after a big email; with both cached (point 1 and 2
-  above), 2 dedicated cores leave plenty of room. Without any change, sending the email in batches keeps it to
-  what 2 cores serve (about 6 queue lookups a second).
+- **CPU**: with 0051 the whole estimated peak, the join page after an email to the whole waitlist included, is
+  about 1 CPU at most; the join page no longer decides the size, and the email need not be sent in batches for the
+  database's sake. 2 dedicated cores leave room for Insights and the daily jobs running at the same time.
 - **Memory**: everything but the usage statistics is about 235 MB with indexes; a month of usage statistics read by
-  Insights is about 280 MB of table pages. 4 GB or more keeps both in memory; 1 to 2 GB would read Insights from disk each time.
-- **Disk**: 794 MB for this year of made-up data, three quarters of it usage statistics (purged by the retention
-  schedule once it is switched on); compare with the plan's included database size (**to check**).
+  Insights is about 280 MB of table pages. 4 GB or more keeps both in memory; 1 to 2 GB would read Insights from
+  disk each time.
+- **Disk**: 843 MB for this year of made-up data, three quarters of it usage statistics (purged by the retention
+  schedule once it is switched on); compare with the plan's included database size (**to check**). 0051's tables
+  add about 7 MB at 42,600 confirmed.
 - **Connections**: the test used 16 at once; the app reaches the database through Supabase's API and pooler, so the
   connection count is not expected to limit this load (**to check** the plan's pooler limits).
 
-So: a paid plan with a compute size of **at least 2 dedicated cores and 4 GB of memory**, and 4 cores if the join
-page is to answer an email to the whole waitlist at once without caching. The names, sizes and prices of
-Supabase's plans and compute add-ons are **to check** on its pricing and compute pages; this page gives the
-requirements only.
+So: a paid plan with a compute size of **2 dedicated cores and at least 4 GB of memory**. Before 0051 the advice was
+4 cores if the join page was to answer an email to the whole waitlist without caching; that is no longer needed. The
+names, sizes and prices of Supabase's plans and compute add-ons are **to check** on its pricing and compute pages;
+this page gives the requirements only.
 
 ## Limits of this test
 

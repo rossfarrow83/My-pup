@@ -151,6 +151,9 @@ grants) filled by a trigger and by `launch_join()`. The `source` column is uncha
 - The rule and its wording (P131, P132), the count and place wording (P133), consent for tags (P134), the share
   picture (P135), launch-day statements (P136): `docs/legal-review-list.md`.
 - German and Welsh wording is a draft (`docs/i18n/translation-gaps.md`); `join.html` itself is English, like before.
-- Performance: `launch_queue()` ranks every confirmed sign-up on each call (once per `launch_status()` call since 0049;
-  several times in the admin overview). Fine for tens of thousands; past that, cache it (a materialised view refreshed
-  every minute).
+- Performance: since 0051 (`docs/loadtest.md`) the queue is kept in order in `launch_queue_places`, brought up to
+  date by triggers at the end of each statement that changes the waitlist or a confirmed sign-up's queue row, so a
+  place is up to date at once, as before. `launch_status()` counts one person's place from it (about 1 ms at 42,600
+  confirmed, was 176 ms) and `launch_public_count()` reads one row of counts. The answers are exactly 0042's
+  (`supabase/tests/launch_queue_check.sql`). After restoring waitlist rows with triggers off, run
+  `select public.launch_queue_rebuild();` and check with `select public.launch_queue_verify();`.
