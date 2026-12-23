@@ -6,6 +6,7 @@ import { ICON_LOCK, esc } from "../../core/ui.js";
 import { SNACKS } from "../games/food.js";
 import { TR_REPS } from "../games/sit.js";
 import { breed } from "../match.js";
+import { blockedHtml, gameBlocked } from "../tablock.js";
 import { absHour, act, isNapping, isNight } from "../trial/quick.js";
 import { liveMood, vTrial } from "../trial/view.js";
 import { ACC, accOn } from "./accessories.js";
@@ -99,6 +100,8 @@ export function gamesHtml() {
 }
 export function vPuppy() {
   const t = S.trial;
+  /* the trial being played in another tab or window: say so, with "Play here instead" (features/tablock.js) */
+  if (gameBlocked()) return blockedHtml();
   if (t.tr || t.walk || t.status === "running") return vTrial();
   if (t.status === "done") return homeRoomHtml() + vTrial() + gamesHtml();
   return homeRoomHtml() + vTrial() + gamesHtml();

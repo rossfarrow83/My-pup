@@ -118,8 +118,8 @@ describe("resting", () => {
     const res = await worker.fetch(post(), env());
     expect(res.status).toBe(503);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
-    const body = (await res.json()) as { error: string; resting: boolean };
-    expect(body).toEqual({ error: RESTING_MESSAGE, resting: true });
+    const body = (await res.json()) as { error: string; code: string; resting: boolean };
+    expect(body).toEqual({ error: RESTING_MESSAGE, code: "resting", resting: true });
     expect(body.error).toMatch(/resting/);
     const ra = Number(res.headers.get("Retry-After"));
     const p = periods(Date.now());

@@ -1,6 +1,7 @@
 {
   "about": "Measured seconds per suite on GitHub (scripts/ci-balance.mjs --write; docs/ci.md). tests/a11y.js shares its section 8 suites between the parts by these.",
   "generated": "2026-12-22",
+  "notes": "robust: not yet measured on GitHub (scripts/ci-balance.mjs reads only GitHub runs). Set by hand on 2026-12-23 from a local run under the axe hook (729 s), scaled by kitsim and targets measured the same way the same day (45 s and 138 s locally, 30 s and 90 s here: about 0.66). The next --write replaces it with the measured time.",
   "runs": 20,
   "a11y": {
     "sections-1-7": 478,
@@ -49,7 +50,7 @@
       "rescue": 56,
       "research": 60,
       "review": 10,
-      "robust": 150,
+      "robust": 480,
       "seasons": 106,
       "seo": 21,
       "sound": 85,

@@ -10,12 +10,13 @@
      next time the tab is looked at). The stores features keep under their own keys (the companion, the pilot's
      outbox, settings...) do the same through core/tabs.js, each merging or taking over the other tab's copy; the
      screen is then drawn again here, in the same way.
-   - The simulation in two tabs: features/simui/tablock.js lets one tab play it at a time. */
+   - A trial game in two tabs (the simulation, the hour-by-hour trials, the kitten trial): features/tablock.js lets
+     one tab play it at a time. */
 import { t } from "../core/i18n.js";
 import { onAfterRender, onBoot, registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { KEY, S, STORE, migrate, setS } from "../core/state.js";
-import { setTabRedraw } from "../core/tabs.js";
+import { latest, setTabRedraw } from "../core/tabs.js";
 import { $, esc, toast } from "../core/ui.js";
 
 /* ---------- The storage notice ---------- */
@@ -51,7 +52,7 @@ registerAction("rbreload", () => { location.reload(); });
 /* ---------- Two tabs ---------- */
 /* What belongs to the screen of this tab rather than to the progress: kept when the other tab's progress comes in. */
 /* What else stays this tab's own (fn(next, current) may copy it from current to next): the simulation this tab is
-   playing (features/simui/tablock.js). */
+   playing, or the hour-by-hour or kitten trial (features/tablock.js). */
 export const KEEP_OWN = [];
 const OWN = (s) => ({ view: s.view, stop: s.stop, learn: { open: s.learn.open, card: s.learn.card, qi: s.learn.qi, picked: s.learn.picked, tr: s.learn.tr }, prac: s.prac });
 let missed = false, toldTabs = false;
@@ -81,7 +82,9 @@ onBoot(() => {
   window.addEventListener("storage", (e) => {
     if (e.key !== KEY || e.newValue == null) return;
     try { if (e.storageArea && e.storageArea !== window.localStorage) return; } catch (err) { return; }
-    takeOver(e.newValue);
+    /* the progress saved last (core/tabs.js latest): two saves within milliseconds end the same in both tabs */
+    const raw = latest(e);
+    if (raw != null) takeOver(raw);
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && missed) { missed = false; tellTabs(); } });
 });

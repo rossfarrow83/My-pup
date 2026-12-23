@@ -213,12 +213,35 @@
   }
 
   /* The Worker's errors (worker/ask/src/index.ts and validate.ts) come with English wording. The app shows its own
-     wording instead, chosen by what the Worker answered: the HTTP status, the resting flag, and for a status that
-     covers several cases the Worker's (fixed) English to tell them apart. The English here matches the Worker's, so
-     English is unchanged; German and Welsh get their translations (content/<locale>/strings.json, ask.err_*).
-     An error this table does not know falls back to the plain wording for its status, never to the Worker's English
-     in another language. */
+     wording instead, chosen first by the Worker's stable error code (its "code" field, worker/ask ERROR_CODES), with
+     the values that wording needs (max, limit) from the answer. A Worker deployed before the codes (or one that
+     answers without a code) is matched as before: by the HTTP status, the resting flag, and for a status that covers
+     several cases the Worker's (fixed) English. The English here matches the Worker's, so English is unchanged; German
+     and Welsh get their translations (content/<locale>/strings.json, ask.err_*). An error neither knows falls back to
+     the plain wording for its status, never to the Worker's English in another language. */
+  var BY_CODE = {
+    no_question: function () { return L("ask.err_no_question", "Please type a question."); },
+    question_too_long: function (b) { var n = +b.max; return n > 0 ? L("ask.err_question_too_long", "Please keep your question under {n} characters.", { n: n }) : L("ask.err_bad_request", "That question could not be sent. Please try again."); },
+    bad_json: function () { return L("ask.err_bad_request", "That question could not be sent. Please try again."); },
+    unknown_place: function () { return L("ask.err_bad_request", "That question could not be sent. Please try again."); },
+    bad_history: function () { return L("ask.err_bad_request", "That question could not be sent. Please try again."); },
+    origin_not_allowed: function () { return L("ask.err_not_allowed", "This site is not allowed to use this service."); },
+    too_large: function () { return L("ask.err_too_large", "That request is too large."); },
+    rate_limited: function (b) { var n = +b.limit; return n > 0 ? L("ask.err_rate_limited", "You've asked {n} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.", { n: n }) : L("ask.youve_asked_a_lot_of", "You've asked a lot of questions this hour. Please try again later."); },
+    resting: function () { return L("ask.helper_resting", "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet."); },
+    busy: function () { return L("ask.err_busy", "Lots of people are asking right now. Please try again in a minute."); },
+    set_up_wrong: function () { return L("ask.err_set_up_wrong", "The question service is not set up correctly."); },
+    not_set_up: function () { return L("ask.err_not_set_up", "The question service is not set up yet."); },
+    timeout: function () { return L("ask.that_took_too_long_please", "That took too long. Please try again."); },
+    failed: function () { return L("ask.sorry_something_went_wrong_please", "Sorry, something went wrong. Please try again in a minute."); }
+  };
   function errorText(status, body) {
+    var code = body && typeof body.code === "string" ? body.code : "";
+    if (code && Object.prototype.hasOwnProperty.call(BY_CODE, code)) return BY_CODE[code](body);
+    return byStatus(status, body);
+  }
+  /* Before the codes: by the status and the Worker's English. */
+  function byStatus(status, body) {
     var said = body && typeof body.error === "string" ? body.error : "";
     // The Worker's overall spend cap (worker/ask/src/budget.ts).
     if (body && body.resting === true) return L("ask.helper_resting", "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet.");

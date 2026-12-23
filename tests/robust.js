@@ -13,14 +13,17 @@
       JSON, a save with the wrong shapes in it, a save from an older version, IndexedDB missing.
    4. A new version of the service worker arriving mid-session, and the app open in two tabs at once.
    5. A 320 x 480 phone, 200% zoom, text twice as large, and the browser's default font size set to 24px (at 320, 390
-      and 1280 wide): the text follows that setting (the app's sizes are in rem), and nothing is off the side.
+      and 1280 wide): the text follows that setting (the app's sizes are in rem), and nothing is off the side; the
+      simulation's action bar is compact with large text (and unchanged at the usual 16px).
    6. Two tabs, beyond the progress: every trialrun.* key the app writes has a way of being shared with another tab
       (each store merges or takes over the other tab's copy), checked for the companion's logs, the pilot's feedback
       outbox and the sound settings; and the simulation played in two tabs at once (the second says the game is open
-      in another tab, "Play here instead" moves it, and neither saves over the other).
+      in another tab, "Play here instead" moves it, and neither saves over the other); likewise the old hour-by-hour
+      trial (sim2 off), the kitten's hour-by-hour trial and the realistic kitten trial (kitSim).
    Part 2 also checks the wording: a 5xx from accounts ("the server had a problem") apart from not reaching it, and
    the AI helper's errors in German and Welsh in the app's own words, not the Worker's English.
-   Run with: NODE_PATH=$(npm root -g) node tests/robust.js   (ROBUST_ONLY=1,3 runs only those parts;
+   Run with: NODE_PATH=$(npm root -g) node tests/robust.js   (ROBUST_ONLY=1,3 runs only those parts, ROBUST_TRIAL=1,3
+   only those trials of part 6's second half;
    SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
 const { until } = require('./lib/until');
@@ -415,29 +418,44 @@ async function snack(p, k) {
       check((await S(p)).xp === 150, 'accounts module, ' + mode + ': progress untouched');
       await ctx.close();
     }
-    /* The AI helper's errors in German and Welsh: the Worker answers in English (worker/ask), the app shows its own
-       wording for each, chosen by the status (and the Worker's fixed English where one status covers several cases).
-       Each case's English is checked against the Worker's source, so a change there shows up here. */
+    /* The AI helper's errors in German and Welsh: the Worker answers in English (worker/ask), with a stable code for
+       each error; the app shows its own wording, chosen by the code (with the values it needs, max and limit), and for
+       a Worker without the codes (deployed before them) by the status (and the Worker's fixed English where one status
+       covers several cases). Each case's English and code are checked against the Worker's source, so a change there
+       shows up here. Each case is answered twice: as the Worker does now (its code, with the English changed, so the
+       code is what counts) and as the Worker did before the codes. */
     {
       const WK = ['index.ts', 'validate.ts'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'worker', 'ask', 'src', f), 'utf8')).join('\n');
       const RESTING = /RESTING_MESSAGE = "([^"]+)"/.exec(WK)[1];
-      /* [status, the Worker's body, the source form of its English, the app's key, its values] */
+      const CODES = JSON.parse('{' + /ERROR_CODES = \{([\s\S]*?)\} as const/.exec(WK)[1].replace(/(\w+):/g, '"$1":') + '}');
+      /* [status, the Worker's body before the codes, the source form of its English, the app's key, its values, the code and its values] */
       const CASES = [
-        [429, { error: "You've asked 20 questions this hour. Please try again later. If you're worried about your puppy's health, call your vet." }, "You've asked ${limit} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.", 'ask.err_rate_limited', { n: 20 }],
-        [503, { error: RESTING, resting: true }, RESTING, 'ask.helper_resting'],
-        [503, { error: 'Lots of people are asking right now. Please try again in a minute.' }, null, 'ask.err_busy'],
-        [503, { error: 'The question service is not set up correctly.' }, null, 'ask.err_set_up_wrong'],
-        [503, { error: 'The question service is not set up yet.' }, null, 'ask.err_not_set_up'],
-        [504, { error: 'That took too long. Please try again.' }, null, 'ask.that_took_too_long_please'],
-        [502, { error: 'Sorry, something went wrong. Please try again in a minute.' }, null, 'ask.sorry_something_went_wrong_please'],
-        [400, { error: 'Please keep your question under 500 characters.' }, 'Please keep your question under ${MAX_QUESTION} characters.', 'ask.err_question_too_long', { n: 500 }],
-        [400, { error: 'Please type a question.' }, null, 'ask.err_no_question'],
-        [400, { error: 'Unknown place.' }, null, 'ask.err_bad_request'],
-        [403, { error: 'This site is not allowed to use this service.' }, null, 'ask.err_not_allowed'],
-        [413, { error: 'That request is too large.' }, null, 'ask.err_too_large'],
-        [500, null, null, 'ask.sorry_something_went_wrong_please']
+        [429, { error: "You've asked 20 questions this hour. Please try again later. If you're worried about your puppy's health, call your vet." }, "You've asked ${limit} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.", 'ask.err_rate_limited', { n: 20 }, 'rate_limited', { limit: 20 }],
+        [503, { error: RESTING, resting: true }, RESTING, 'ask.helper_resting', null, 'resting'],
+        [503, { error: 'Lots of people are asking right now. Please try again in a minute.' }, null, 'ask.err_busy', null, 'busy'],
+        [503, { error: 'The question service is not set up correctly.' }, null, 'ask.err_set_up_wrong', null, 'set_up_wrong'],
+        [503, { error: 'The question service is not set up yet.' }, null, 'ask.err_not_set_up', null, 'not_set_up'],
+        [504, { error: 'That took too long. Please try again.' }, null, 'ask.that_took_too_long_please', null, 'timeout'],
+        [502, { error: 'Sorry, something went wrong. Please try again in a minute.' }, null, 'ask.sorry_something_went_wrong_please', null, 'failed'],
+        [400, { error: 'Please keep your question under 500 characters.' }, 'Please keep your question under ${MAX_QUESTION} characters.', 'ask.err_question_too_long', { n: 500 }, 'question_too_long', { max: 500 }],
+        [400, { error: 'Please type a question.' }, null, 'ask.err_no_question', null, 'no_question'],
+        [400, { error: 'Unknown place.' }, null, 'ask.err_bad_request', null, 'unknown_place'],
+        [403, { error: 'This site is not allowed to use this service.' }, null, 'ask.err_not_allowed', null, 'origin_not_allowed'],
+        [413, { error: 'That request is too large.' }, null, 'ask.err_too_large', null, 'too_large'],
+        [500, null, null, 'ask.sorry_something_went_wrong_please'],
+        /* a code this app does not know yet (a newer Worker): the wording for its status, as before the codes */
+        [503, { error: 'Something new.' }, null, 'ask.sorry_something_went_wrong_please', null, 'something_new_later']
       ];
-      for (const c of CASES) if (c[1] && c[1].error) check(WK.includes(c[2] || c[1].error), "AI helper: the Worker still says \"" + (c[2] || c[1].error).slice(0, 50) + "...\"");
+      for (const c of CASES) if (c[1] && c[1].error && c[5] !== 'something_new_later') check(WK.includes(c[2] || c[1].error), "AI helper: the Worker still says \"" + (c[2] || c[1].error).slice(0, 50) + "...\"");
+      for (const c of CASES) if (c[5] && c[5] !== 'something_new_later') check(CODES[c[5]] === c[0], 'AI helper: the Worker has the code ' + c[5] + ' with status ' + c[0], CODES[c[5]]);
+      const ASKJS = fs.readFileSync(path.join(ROOT, 'js', 'ask.js'), 'utf8');
+      const known = Object.keys(CODES).filter((k) => !['not_found', 'unauthorised', 'usage_unavailable', 'method_not_allowed'].includes(k));
+      check(known.every((k) => new RegExp('\\n\\s+' + k + ': function').test(ASKJS)), 'AI helper: the app has wording for every code the question box can get', known.filter((k) => !new RegExp('\\n\\s+' + k + ': function').test(ASKJS)));
+      const ANSWERS = [];
+      for (const c of CASES) {
+        if (c[5]) ANSWERS.push({ c, body: Object.assign({}, c[1], { error: 'Changed English the app must not need.', code: c[5] }, c[6] || {}) });
+        if (c[5] !== 'something_new_later') ANSWERS.push({ c, body: c[1], old: true });
+      }
       const words = (loc) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', loc, 'strings.json'), 'utf8'));
       const EN = words('en');
       for (const loc of ['en', 'de', 'cy']) {
@@ -447,23 +465,23 @@ async function snack(p, k) {
         let k = 0;
         await ctx.route(ASK, (r) => {
           if (r.request().method() !== 'POST') return r.fulfill({ status: 204, headers: SI.CORS });
-          const c = CASES[k];
-          return r.fulfill({ status: c[0], headers: SI.CORS, contentType: 'application/json', body: c[1] ? JSON.stringify(c[1]) : 'Internal Server Error' });
+          const a = ANSWERS[k];
+          return r.fulfill({ status: a.c[0], headers: SI.CORS, contentType: 'application/json', body: a.body ? JSON.stringify(a.body) : 'Internal Server Error' });
         });
         await ctx.addInitScript(seed, JSON.stringify(SAVE));
         await p.goto(URL); await until(p, () => window.TR && TR.ready === true, { timeout: 20000 });
         await tab(p, 'learn');
         if (!(await p.locator('#ask-box textarea').count())) { check(false, loc + ': the question box is there with askUrl set'); await ctx.close(); continue; }
         const bad = [];
-        for (k = 0; k < CASES.length; k++) {
-          const c = CASES[k], want = fill(c[3], c[4]);
+        for (k = 0; k < ANSWERS.length; k++) {
+          const c = ANSWERS[k].c, want = fill(c[3], c[4]);
           await p.fill('#ask-box textarea', 'How do I settle my puppy at night?');
           await p.click('#ask-box button[type="submit"]');
           const got = await until(p, () => { const a = document.querySelector('#ask-box [role="alert"]'); return a && a.innerText.trim(); }, { timeout: 10000 });
-          if (got !== want) bad.push({ status: c[0], want, got });
+          if (got !== want) bad.push({ status: c[0], code: ANSWERS[k].old ? '(none)' : c[5], want, got });
           await p.evaluate(() => { const a = document.querySelector('#ask-box [role="alert"]'); if (a) a.remove(); });
         }
-        check(!bad.length, loc + ': every error from the AI helper is shown in the app\'s ' + (loc === 'en' ? 'wording' : 'own words, not the Worker\'s English'), bad.slice(0, 3));
+        check(!bad.length, loc + ': every error from the AI helper is shown in the app\'s ' + (loc === 'en' ? 'wording' : 'own words, not the Worker\'s English') + ', by its code and, from a Worker without codes, by its status (' + ANSWERS.length + ' answers)', bad.slice(0, 3));
         if (loc !== 'en') {
           const shown = await p.locator('#ask-box').innerText();
           check(shown.includes(W['ask.ask']) && W['ask.ask'] !== EN['ask.ask'], loc + ': the question box\'s button is translated too (' + W['ask.ask'] + ')');
@@ -656,6 +674,42 @@ async function snack(p, k) {
     /* Text sizes follow the browser's default font size (the app's sizes are in rem): set as a person would set it in
        the browser's settings (Page.setFontSizes), at twice the usual 16px, and at 24px on a phone, a small phone and a
        desktop window. The page's text must be that much larger (proof the setting is honoured), and still fit. */
+    const startSim = async (p) => {
+      await tab(p, 'trial');
+      await p.waitForSelector('[data-sim="start"]');
+      if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
+      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+      await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]');
+    };
+    /* The simulation's action bar with large text: folded to "Phone the vet" and one row (the rest under More), so it
+       takes no more than a quarter of the screen; every button at least 44 x 44; More opens and closes; and paused,
+       the paused card is not under the bar (features/a11y.js unobscure). */
+    const barCompact = async (p, name, large) => {
+      /* paused first, so time stands still for the checks (the axe hook's scans take a while); a card that came up
+         meanwhile is answered first (the bar then holds only "Phone the vet", and the paused card waits behind it) */
+      for (let i = 0; i < 3 && (await p.locator('#sim-card [data-sim-opt]').count()); i++) { await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('#sim-card [data-sim="choose"]'); }
+      if (!(await p.evaluate(() => !!TR.S.sim.paused))) await p.click('[data-sim="pause"]');
+      await p.waitForSelector('#sim-pausedcard');
+      await p.waitForTimeout(150);
+      const m = await p.evaluate(() => {
+        const bar = document.getElementById('sim-bar'), r = bar.getBoundingClientRect();
+        const small = [...bar.querySelectorAll('button')].map((x) => x.getBoundingClientRect()).filter((q) => q.width < 44 || q.height < 44).length;
+        return { folded: !!bar.querySelector('.sim-acts.folded'), pct: Math.round(100 * r.height / innerHeight), small, n: bar.querySelectorAll('button').length };
+      });
+      if (large) check(m.folded && m.pct <= 25, name + ': the simulation\'s action bar is compact (folded, ' + m.pct + '% of the screen)', m);
+      check(m.n >= 3 && !m.small, name + ': every button in the action bar is at least 44 x 44', m);
+      const hid = await p.evaluate(() => {
+        const c = document.getElementById('sim-pausedcard').getBoundingClientRect(), bar = document.getElementById('sim-bar'), b = bar.getBoundingClientRect();
+        return getComputedStyle(bar).position === 'sticky' && c.bottom > b.top && c.top < b.bottom ? [Math.round(c.top), Math.round(c.bottom), Math.round(b.top)] : null;
+      });
+      check(!hid, name + ': paused, the paused card is not under the action bar', hid);
+      await p.click('#sim-bar [data-sim-act="more"]');
+      const menu = await p.evaluate(() => { const n = document.getElementById('sim-menu'); return n ? [n.querySelectorAll('button').length, Math.round(n.getBoundingClientRect().height), innerHeight] : null; });
+      check(!!menu && menu[0] > 10 && menu[1] <= menu[2] * 0.5 + 1, name + ': More opens with the other commands, scrolling within half the screen', menu);
+      await p.click('#sim-bar [data-sim-act="more"]');
+      await p.click('#sim-pausedcard [data-sim="pause"]');
+      await p.waitForSelector('#sim-bar [data-sim-act]');
+    };
     const CASES = [['320x480', { width: 320, height: 480 }], ['200% zoom', { width: 640, height: 360 }], ['text twice as large', { width: 390, height: 844 }, 32],
       ['24px default font, 320 wide', { width: 320, height: 640 }, 24], ['24px default font, 390 wide', { width: 390, height: 844 }, 24], ['24px default font, 1280 wide', { width: 1280, height: 800 }, 24]];
     for (const [name, vp, font] of CASES) {
@@ -676,15 +730,22 @@ async function snack(p, k) {
       await toTest(p); await p.click('button[data-act="mcstart"]'); await mcAnswer(p, 2);
       const w2 = await wide(p); check(!w2.length, name + ': nothing off the side of the theory test', w2);
       await shot(p, '5-' + name.replace(/\W+/g, '-') + '-test');
-      await tab(p, 'trial');
-      await p.waitForSelector('[data-sim="start"]');
-      if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
-      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
-      await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]');
+      await startSim(p);
       const w3 = await wide(p); check(!w3.length, name + ': nothing off the side of the simulation', w3);
+      await barCompact(p, name, !!font);
       await p.locator('#sim-bar [data-sim-act]').first().click();
       await healthy(p, name + ': the simulation answers a tap');
       await shot(p, '5-' + name.replace(/\W+/g, '-') + '-sim');
+      await ctx.close();
+    }
+    /* At the usual 16px nothing changes: the bar folds on a screen 700 px tall or less, exactly as before the fold
+       followed the text size (43.75em), and keeps every command on a taller one. */
+    for (const [h, folded] of [[700, true], [701, false], [844, false]]) {
+      const { ctx, p } = await phone(b, { viewport: { width: 390, height: h } });
+      await p.goto(URL); await skipFirstRun(p); await pickBreed(p);
+      await startSim(p);
+      const f = await p.evaluate(() => !!document.querySelector('#sim-bar .sim-acts.folded'));
+      check(f === folded, 'the 16px default, 390 x ' + h + ': the simulation\'s action bar is ' + (folded ? 'folded, as before' : 'in full, as before'), f);
       await ctx.close();
     }
   }
@@ -780,6 +841,16 @@ async function snack(p, k) {
       await q.waitForTimeout(300);
       const snd = await stored(p, 'trialrun.sound.v1');
       check(snd && snd.fewer === true && snd.captions === true && (await q.evaluate(() => TR.sndPrefs().captions === true)), 'two tabs, settings: a setting changed in each tab is kept (the other tab\'s is taken over first)', snd);
+      /* The same setting changed in both tabs within the same few milliseconds: each tab gets the other's storage event
+         after saving its own. Both must end with the copy saved last (not each with the other's): here the second
+         tab's event for the first tab's older copy arrives after the second tab has saved its own. */
+      const crossed = await q.evaluate(() => {
+        const K = 'trialrun.sound.v1', older = Object.assign({}, TR.sndPrefs(), { fewer: false }), last = Object.assign({}, TR.sndPrefs(), { fewer: true, captions: false });
+        localStorage.setItem(K, JSON.stringify(last));
+        window.dispatchEvent(new StorageEvent('storage', { key: K, oldValue: null, newValue: JSON.stringify(older), storageArea: localStorage }));
+        return [TR.sndPrefs().fewer, TR.sndPrefs().captions];
+      });
+      check(crossed.join() === 'true,false', 'two tabs, settings: the same setting changed in both tabs within milliseconds ends as the copy saved last (not the other tab\'s older one)', crossed);
       /* and they settle: nothing more is saved back and forth */
       const ev0 = [await p.evaluate(() => JSON.stringify(window.__ev)), await q.evaluate(() => JSON.stringify(window.__ev))];
       await p.waitForTimeout(1500);
@@ -831,6 +902,87 @@ async function snack(p, k) {
       await q.close();
       check(await until(p, () => !!document.querySelector('#sim-play'), { timeout: 10000 }), 'two tabs, simulation: when the other tab is closed, the game is back in the first');
       await healthy(p, 'two tabs, simulation: the first tab again');
+      await ctx.close();
+    }
+  }
+
+  /* ---------- 6b. The other trials in two tabs at once: the old hour-by-hour trial (sim2 off), the kitten's
+     hour-by-hour trial and the realistic kitten trial (kitSim). One tab plays at a time, as for the simulation
+     (features/tablock.js): the second tab says so and never saves the game, "Play here instead" moves it, and closing
+     the other tab gives it back. ---------- */
+  if (part(6)) {
+    const SI = require('./lib/standins');
+    const PUPPY = { v: 1, ver: 2, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 7, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, house: { people: ['Ada'], duty: 0 }, xp: 50, learn: { done: {} } };
+    const KITTEN = { v: 1, ver: 2, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 }, house: { people: ['Ada'], duty: 0 }, xp: 40, learn: { done: {} } };
+    /* a card waiting for an answer stops the hour-by-hour clock: answer it (the first option, then carry on). The
+       game on screen: the clock, or such a card. */
+    const answerCard = async (p) => {
+      for (let i = 0; i < 3; i++) {
+        const opt = p.locator('#view [data-ev], #view [data-kev]').first();
+        if (!(await opt.count())) return;
+        await opt.click();
+        const done = p.locator('#view [data-act="evdone"], #view [data-act="kevdone"]');
+        if (await done.count()) await done.first().click();
+      }
+    };
+    const TRIALS = [
+      { name: 'the hour-by-hour trial (sim2 off)', flags: { sim2: false }, save: PUPPY, says: /puppy's trial/, game: '#live-clock, #view [data-ev], #view [data-act="evdone"]', clock: true, move: answerCard,
+        start: async (p) => { await p.click('button[data-mode="quick"]'); await p.click('button[data-act="tstart"]'); },
+        state: (p) => p.evaluate(() => JSON.stringify([TR.S.trial.day, TR.S.trial.hour, TR.S.trial.log[0]])),
+        saved: (d) => JSON.stringify([d.trial.day, d.trial.hour, d.trial.log[0]]) },
+      { name: 'the kitten\'s hour-by-hour trial', flags: { cats: true }, save: KITTEN, says: /kitten's trial/, game: '#live-clock, #k-event', clock: true, move: answerCard,
+        start: async (p) => { await p.click('button[data-mode="quick"]'); await p.click('button[data-act="tstart"]'); },
+        state: (p) => p.evaluate(() => JSON.stringify([TR.S.cat.trial.day, TR.S.cat.trial.hour, TR.S.cat.trial.log[0]])),
+        saved: (d) => JSON.stringify([d.cat.trial.day, d.cat.trial.hour, d.cat.trial.log[0]]) },
+      { name: 'the realistic kitten trial (kitSim)', flags: { cats: true, kitSim: true }, save: KITTEN, says: /kitten's trial/, game: '#ks',
+        start: async (p) => { await until(p, () => window.TR && TR.kitsimReady === true, { timeout: 20000 }); await p.evaluate(() => { TR.S.view = 'trial'; TR.render(); }); await p.click('[data-act="ksstart"]'); },
+        /* time moves only when asked: a quarter of an hour, or the first answer to a card that is waiting */
+        move: async (p) => { const opt = p.locator('#ks [data-act="ksopt"]').first(); if (await opt.count()) await opt.click(); else await p.click('#ks [data-act="kswait"][data-min="15"]'); },
+        state: (p) => p.evaluate(() => JSON.stringify(TR.S.cat.ksim.save)),
+        saved: (d) => JSON.stringify(d.cat.ksim.save) }
+    ];
+    for (const T of TRIALS.filter((x, i) => !process.env.ROBUST_TRIAL || process.env.ROBUST_TRIAL.split(',').includes(String(i + 1)))) {
+      const { ctx, p } = await phone(b);
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SI.configJs({}, T.flags) }));
+      await ctx.addInitScript(seed, JSON.stringify(T.save));
+      /* the progress saved by the other tab, counted (the storage event fires only in the tabs that did not save) */
+      await ctx.addInitScript(() => { window.__saves = 0; window.addEventListener('storage', (e) => { if (e.key === 'trialrun.v1') window.__saves++; }); });
+      await p.goto(URL); await until(p, () => window.TR && TR.ready === true, { timeout: 20000 });
+      await T.start(p); await p.waitForSelector(T.game);
+      const q = watch(await ctx.newPage()); require('./lib/ready')(q);
+      await q.goto(URL); await until(q, () => window.TR && TR.ready === true, { timeout: 20000 });
+      if ((await q.evaluate(() => TR.S.view)) !== 'trial') await q.evaluate(() => { TR.S.view = 'trial'; TR.render(); });
+      const said = await until(q, () => /open in another tab/.test(document.getElementById('view').innerText) && !!document.querySelector('#view [data-act="simhere"]'), { timeout: 10000 });
+      check(said && !(await q.locator(T.game).count()) && T.says.test(await q.locator('#view').innerText()), T.name + ', two tabs: the second tab says the game is open in another tab (' + T.says.source + '), with Play here instead', (await q.locator('#view').innerText()).slice(0, 200));
+      await shot(q, '6b-' + T.name.replace(/\W+/g, '-') + '-other-tab');
+      check((await p.locator(T.game).count()) === 1, T.name + ', two tabs: the first tab carries on playing');
+      /* the second tab never saves the game: nothing saved by it while the first plays on */
+      await p.evaluate(() => { window.__saves = 0; });
+      const before = await T.state(p);
+      if (T.move) await T.move(p);
+      await p.waitForTimeout(T.clock ? 6000 : 1500);
+      const now = await T.state(p), saved = T.saved(await savedNow(p));
+      check(now !== before, T.name + ', two tabs: the game moves on in the first tab', { before, now });
+      check((await p.evaluate(() => window.__saves)) === 0 && saved === now, T.name + ', two tabs: the second tab saves nothing, and the saved game is the first tab\'s', { saves: await p.evaluate(() => window.__saves), saved: String(saved).slice(0, 80), now: String(now).slice(0, 80) });
+      check((await T.state(q)) === saved, T.name + ', two tabs: the second tab has the first tab\'s game, taken over as it was saved');
+      /* Play here instead: the game moves to the second tab, the first says so in turn and stops */
+      await q.click('#view [data-act="simhere"]');
+      await q.waitForSelector(T.game);
+      check(await until(p, () => /open in another tab/.test(document.getElementById('view').innerText) && !!document.querySelector('#view [data-act="simhere"]')), T.name + ', two tabs: after Play here instead, the first tab says the game is open in another tab');
+      const handed = await T.state(q);
+      check(handed === saved || T.clock, T.name + ', two tabs: the second tab carries on from where the first got to');
+      await q.evaluate(() => { window.__saves = 0; });
+      if (T.move) await T.move(q);
+      await q.waitForTimeout(T.clock ? 6000 : 1500);
+      const qNow = await T.state(q), saved2 = T.saved(await savedNow(q));
+      check(qNow !== handed && saved2 === qNow && (await q.evaluate(() => window.__saves)) === 0, T.name + ', two tabs: now the second tab plays and saves it, and the first saves nothing', { handed: String(handed).slice(0, 60), qNow: String(qNow).slice(0, 60), saves: await q.evaluate(() => window.__saves) });
+      check((await T.state(p)) === saved2, T.name + ', two tabs: the first tab follows the second tab\'s game');
+      await healthy(p, T.name + ', two tabs: the first tab after handing over'); await healthy(q, T.name + ', two tabs: the second tab playing');
+      /* the second tab closed: the game comes back to the first, where the second left it */
+      await q.close();
+      check(await until(p, (sel) => !!document.querySelector(sel), T.game, { timeout: 10000 }), T.name + ', two tabs: when the other tab is closed, the game is back in the first', await p.evaluate(() => document.getElementById('view').innerText.slice(0, 120)));
+      check((await T.state(p)) === saved2 || T.clock, T.name + ', two tabs: carrying on from the other tab\'s game');
+      await healthy(p, T.name + ', two tabs: the first tab again');
       await ctx.close();
     }
   }

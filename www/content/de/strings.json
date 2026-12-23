@@ -1135,6 +1135,8 @@
   "robust.try_again": "Noch einmal versuchen",
   "robust.sim_elsewhere_title": "Das Spiel ist in einem anderen Tab geöffnet",
   "robust.sim_elsewhere": "Der Probelauf mit deinem Welpen läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben.",
+  "robust.sim_elsewhere_kitten": "Der Probelauf mit deinem Kätzchen läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben.",
+  "robust.sim_elsewhere_dog": "Der Probelauf mit deinem Hund läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben.",
   "robust.sim_play_here": "Stattdessen hier spielen",
   "robust.sim_play_here_note": "Der andere Tab hält dann an und zeigt stattdessen diese Nachricht. Du machst dort weiter, wo er war."
 }

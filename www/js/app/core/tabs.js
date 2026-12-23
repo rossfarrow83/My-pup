@@ -11,7 +11,7 @@
      setTabRedraw(fn)     how to draw it again (features/robust.js: not under a field being typed in).
 
    The progress itself (trialrun.v1) is features/robust.js's takeOver(); the simulation, which runs in memory, is not
-   merged at all: only one tab plays it at a time (features/simui/tablock.js). */
+   merged at all: only one tab plays it at a time (features/tablock.js), as with the other trials. */
 const H = new Map();
 let redraw = () => {};
 let on = false;
@@ -28,11 +28,21 @@ function listen() {
     try { if (e.storageArea && e.storageArea !== window.localStorage) return; } catch (err) { return; }
     const keys = e.key == null ? [...H.keys()] : H.has(e.key) ? [e.key] : [];
     let draw = false;
-    for (const k of keys) for (const fn of H.get(k)) {
-      try { if (fn(e.key == null ? null : e.newValue)) draw = true; } catch (err) { console.warn("Trial Run: another tab's " + k + " could not be taken over", err); }
+    for (const k of keys) {
+      const raw = e.key == null ? null : latest(e);
+      for (const fn of H.get(k)) {
+        try { if (fn(raw)) draw = true; } catch (err) { console.warn("Trial Run: another tab's " + k + " could not be taken over", err); }
+      }
     }
     if (draw) { try { redraw(); } catch (err) { /* the next tap draws it */ } }
   });
+}
+
+/* What is saved under the event's key now, rather than the event's own copy: when both tabs save the same key within
+   the same few milliseconds, each gets the other's event, and taking the event's copy would leave each tab with the
+   other's version (and storage with the last). Reading storage, both tabs end up with the copy saved last. */
+export function latest(e) {
+  try { return window.localStorage.getItem(e.key); } catch (err) { return e.newValue; }
 }
 
 /* The other tab's saved text as an object: null when there is none, undefined when it cannot be read (then the

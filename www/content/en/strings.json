@@ -1135,6 +1135,8 @@
   "robust.try_again": "Try again",
   "robust.sim_elsewhere_title": "The game is open in another tab",
   "robust.sim_elsewhere": "Your puppy's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other.",
+  "robust.sim_elsewhere_kitten": "Your kitten's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other.",
+  "robust.sim_elsewhere_dog": "Your dog's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other.",
   "robust.sim_play_here": "Play here instead",
   "robust.sim_play_here_note": "The other tab then stops and shows this message instead. You carry on from where it got to."
 }

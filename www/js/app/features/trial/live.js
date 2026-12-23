@@ -9,6 +9,7 @@ import { HOUR, MIN, hm, left, longDate, seeded, track, ymd } from "../../core/ut
 import { walkCues } from "../games/walk.js";
 import { isYou, shared, who } from "../household.js";
 import { breed } from "../match.js";
+import { otherTabPlays } from "../tablock.js";
 import { EVENTS, nightOpts } from "./events.js";
 import { accident, clockText, cost, credit, finishTrial, isLive, isNight, logLine, tick } from "./quick.js";
 import { liveCancel, liveListen, liveSchedule, lnPlugin, webNote, webShow } from "./reminders.js";
@@ -203,6 +204,8 @@ export function liveTicker(now) {
 export function liveBeat() {
   const t = S.trial;
   if (!isLive(t) || t.status !== "running") return liveSync();
+  /* the trial is on screen in another tab (features/tablock.js): that tab moves it on and saves it */
+  if (otherTabPlays()) return liveTicker(Date.now());
   const now = Date.now(), changed = liveAdvance(now), opened = t.status === "running" && liveOpened(now);
   if (changed || opened) {
     save();
@@ -218,6 +221,7 @@ export function liveSync() {
 }
 export function liveResume() {
   const t = S.trial; if (!isLive(t) || t.status !== "running") return;
+  if (otherTabPlays()) return;   /* another tab has it on screen and moves it on */
   liveAdvance(Date.now());
   if (t.status === "running") { liveOpened(Date.now()); liveSchedule(); liveListen(); }
   save();

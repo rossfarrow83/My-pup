@@ -8,7 +8,10 @@ export const MAX_BODY_BYTES = 16_000;
 
 export interface Turn { question: string; answer: string }
 export interface AskInput { question: string; nation?: string; history: Turn[] }
-export type Checked = { ok: true; value: AskInput } | { ok: false; status: number; error: string };
+/** A refused question: the HTTP status, a stable machine-readable code (the app chooses its own wording by it; never
+    change one, add a new one instead), the English message (kept for older app builds, which match on it) and any
+    values the wording needs (max: the longest question allowed). */
+export type Checked = { ok: true; value: AskInput } | { ok: false; status: number; code: string; error: string; max?: number };
 
 const CONTROL_CHARS = new RegExp("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u200B-\\u200F\\u2028\\u2029\\uFEFF]", "g");
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
@@ -28,32 +31,32 @@ export function stripHtml(input: string): string {
     .trim();
 }
 
-const bad = (error: string, status = 400): Checked => ({ ok: false, status, error });
+const bad = (code: string, error: string, extra: { max?: number } = {}): Checked => ({ ok: false, status: 400, code, error, ...extra });
 
 export function checkInput(body: unknown): Checked {
-  if (!body || typeof body !== "object" || Array.isArray(body)) return bad("Send a JSON object with a question.");
+  if (!body || typeof body !== "object" || Array.isArray(body)) return bad("bad_json", "Send a JSON object with a question.");
   const b = body as Record<string, unknown>;
 
-  if (typeof b.question !== "string") return bad("Please type a question.");
-  if (b.question.length > MAX_QUESTION) return bad(`Please keep your question under ${MAX_QUESTION} characters.`);
+  if (typeof b.question !== "string") return bad("no_question", "Please type a question.");
+  if (b.question.length > MAX_QUESTION) return bad("question_too_long", `Please keep your question under ${MAX_QUESTION} characters.`, { max: MAX_QUESTION });
   const question = stripHtml(b.question);
-  if (!question) return bad("Please type a question.");
+  if (!question) return bad("no_question", "Please type a question.");
 
   let nation: string | undefined;
   if (b.nation !== undefined && b.nation !== null && b.nation !== "") {
-    if (typeof b.nation !== "string" || !PLACE_IDS.has(b.nation)) return bad("Unknown place.");
+    if (typeof b.nation !== "string" || !PLACE_IDS.has(b.nation)) return bad("unknown_place", "Unknown place.");
     nation = b.nation;
   }
 
   const history: Turn[] = [];
   if (b.history !== undefined && b.history !== null) {
-    if (!Array.isArray(b.history)) return bad("History must be a list.");
-    if (b.history.length > MAX_HISTORY) return bad(`Send at most ${MAX_HISTORY} earlier questions.`);
+    if (!Array.isArray(b.history)) return bad("bad_history", "History must be a list.");
+    if (b.history.length > MAX_HISTORY) return bad("bad_history", `Send at most ${MAX_HISTORY} earlier questions.`);
     for (const t of b.history) {
-      if (!t || typeof t !== "object") return bad("Each earlier question needs a question and an answer.");
+      if (!t || typeof t !== "object") return bad("bad_history", "Each earlier question needs a question and an answer.");
       const { question: q, answer: a } = t as Record<string, unknown>;
-      if (typeof q !== "string" || typeof a !== "string") return bad("Each earlier question needs a question and an answer.");
-      if (q.length > MAX_QUESTION || a.length > MAX_HISTORY_ANSWER) return bad("An earlier question or answer is too long.");
+      if (typeof q !== "string" || typeof a !== "string") return bad("bad_history", "Each earlier question needs a question and an answer.");
+      if (q.length > MAX_QUESTION || a.length > MAX_HISTORY_ANSWER) return bad("bad_history", "An earlier question or answer is too long.");
       const qq = stripHtml(q), aa = stripHtml(a);
       if (qq && aa) history.push({ question: qq, answer: aa });
     }

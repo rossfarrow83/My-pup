@@ -17,6 +17,7 @@ import { $, announceNew, esc, floatFx, fx } from "../../core/ui.js";
 import { HOUR, MIN, hm, left, longDate, pad2, seeded, track, ymd } from "../../core/util.js";
 import { dutyExt, houseHtml, isYou, shared, sharesHtml, who } from "../household.js";
 import { dogW, pupDog } from "../puppy/growth.js";
+import { lockGame, otherTabPlays } from "../tablock.js";
 import { QUIET_FROM, QUIET_TO } from "../trial/live.js";
 import { CAT_ICONS, kittenBody, kittenFace } from "./drawing.js";
 import { catMode, catName } from "./species.js";
@@ -364,6 +365,7 @@ let beat = null;
 function liveBeat() {
   const tt = T();
   if (!catMode || !catLive(tt) || tt.status !== "running") return liveSync();
+  if (otherTabPlays()) return;   /* on screen in another tab (features/tablock.js): that tab moves it on and saves it */
   const now = Date.now();
   if (catLiveAdvance(now)) { save(); if (S.view === "trial" || S.view === "road") render(); else updateTop(); }
   else if (S.view === "trial" && tt.live.moments.some((x) => x.st === "due" && now >= x.at && !tt.live.seen.includes(x.id))) { tt.live.moments.forEach((x) => { if (now >= x.at && !tt.live.seen.includes(x.id)) tt.live.seen.push(x.id); }); fx("event"); save(); render(); }
@@ -515,6 +517,7 @@ let timer = null;
 function syncTimer() {
   clearTimeout(timer); timer = null;
   const tt = S.cat && S.cat.trial;
+  if (otherTabPlays()) return;   /* the trial's clock runs in the tab playing it (features/tablock.js) */
   if (catMode && tt && S.view === "trial" && tt.status === "running" && !catLive(tt) && !tt.pending && !tt.paused && !pace().untimed) timer = setTimeout(tick, (catNight(tt) ? 450 : 2600) * pace().m);
 }
 let dragging = false;
@@ -583,3 +586,11 @@ if (catMode) {
   }, 35);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S && S.cat && catLive(S.cat.trial)) liveBeat(); });
 }
+
+/* One tab plays the kitten's hour-by-hour trial at a time (features/tablock.js, docs/robustness.md). */
+if (catMode) lockGame({
+  underWay: () => !!(S.cat && S.cat.trial && S.cat.trial.status === "running"),
+  stop: () => { clearTimeout(timer); timer = null; },
+  keep: (next, cur) => { if (cur.cat && cur.cat.trial) { next.cat = next.cat || {}; next.cat.trial = cur.cat.trial; } },
+  words: () => t("robust.sim_elsewhere_kitten")
+});

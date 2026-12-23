@@ -99,11 +99,13 @@ function lineInner() {
 }
 
 /* ---------- The action bar: the main commands, "Phone the vet" always first (spec 5.4, 7.8) ---------- */
-/* On a short screen (700 px tall or less: a small phone, or a browser's bars taking the height) the bar would cover most
-   of the room, its buttons and the coach's tip. There it keeps "Phone the vet" and one row: the first three commands
-   (Yes! always among them) and More, which then starts with the rest of them. Every command is still a button, in the
-   bar or in More, with its letter key, so nothing is out of reach by keyboard or screen reader. */
-const SHORT = "(max-height: 700px)";
+/* On a short screen (43.75 lines of the browser's default text tall or less: 700 px at the usual 16 px, so a small
+   phone or a browser's bars taking the height; and with large text, 1050 px at a 24 px default, 1400 px at 32 px) the
+   bar would cover most of the room, its buttons and the coach's tip. There it keeps "Phone the vet" and one row: the
+   first three commands (Yes! always among them) and More, which then starts with the rest of them. Every command is
+   still a button, in the bar or in More, with its letter key, so nothing is out of reach by keyboard or screen reader.
+   In a media query an em is the browser's default font size, so at the usual 16 px this is exactly the old 700 px. */
+const SHORT = "(max-height: 43.75em)";
 export const shortScreen = () => { try { return !!(window.matchMedia && matchMedia(SHORT).matches); } catch (e) { return false; } };
 try { matchMedia(SHORT).addEventListener("change", () => { if (document.getElementById("sim-bar")) refresh(true); }); } catch (e) { /* old browser: the full bar */ }
 function foldBar(rows) {

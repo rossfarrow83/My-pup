@@ -49,6 +49,8 @@ logged exchange. It identifies the answer, not the person.
 
 **Other behaviour.** Long searches that pause (`stop_reason: "pause_turn"`) are resumed up to 3 times. Web search errors come back as result blocks, not exceptions; the Worker logs the error code and still returns the answer, which then has no sources.
 
+**Errors.** Every error answer is `{"error": "<English>", "code": "<code>", ...}`. `code` is stable and machine-readable (`ERROR_CODES` in `src/index.ts`: `no_question`, `question_too_long` with `max`, `unknown_place`, `bad_history`, `bad_json`, `too_large`, `origin_not_allowed`, `rate_limited` with `limit`, `resting` with `resting: true`, `busy`, `not_set_up`, `set_up_wrong`, `timeout`, `failed`, and `not_found`, `method_not_allowed`, `unauthorised`, `usage_unavailable` outside `/ask`); the app shows its own wording, in the person's language, by the code. The English and the status are unchanged, because app builds from before the codes match on them. Never change or reuse a code; add a new one (the app shows the plain wording for its status until it knows it).
+
 ---
 
 ## Set it up (for the developer)

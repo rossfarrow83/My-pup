@@ -81,7 +81,8 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 /* Folded on a short screen (play.js foldBar): one row of four, Yes! no wider than the rest, a lower bar. */
 .sim-acts.folded { grid-template-columns: repeat(4, 1fr); }
 .sim-acts.folded .big-yes { grid-column: auto; font-size: 1rem; }
-@media (max-height: 700px) { .sim-bar { padding-top: 6px; gap: 6px; } .sim-bar .vet { min-height: 44px; padding-block: 8px; } .sim-menu { max-height: 42vh; } }
+/* 43.75em: 700 px at the browser's usual 16 px default, taller with large text (play.js SHORT) */
+@media (max-height: 43.75em) { .sim-bar { padding-top: 6px; gap: 6px; } .sim-bar .vet { min-height: 44px; padding-block: 8px; } .sim-menu { max-height: 42vh; } }
 .sim-bar .warnish { border-color: var(--red); background: var(--red-soft); color: var(--ink); }
 .sim-menu { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
 .sim-group h4 { margin: 0 0 4px; font-size: 0.875rem; }

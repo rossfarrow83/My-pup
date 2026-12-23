@@ -4,6 +4,9 @@
         secrets: helper is "answering" or "resting", the two figures are the share of the daily and monthly caps used)
    GET  /usage  -> the spend counters in full (answers, caps, estimated dollars), only with Authorization: Bearer
         <USAGE_TOKEN>; 404 while that secret is not set (src/budget.ts, docs/launch-capacity.md)
+   Errors: {error, code, ...values} with the status ERROR_CODES gives for the code: error is English (older app builds
+   match on it and on the status, so neither changes), code is stable and machine-readable (the app's wording follows
+   it), values are what the wording needs (max for question_too_long, limit for rate_limited; resting: true as before).
    id is a random id for this answer, also in the log line, so a "Report this answer" report (ai_answer_reports in
    supabase/migrations/0009_store.sql) can be matched to the logged exchange. It identifies the answer, not the person. */
 import Anthropic from "@anthropic-ai/sdk";
@@ -44,6 +47,20 @@ function corsHeaders(origin: string): Record<string, string> {
     "Access-Control-Max-Age": "86400",
     Vary: "Origin"
   };
+}
+
+/** Every error's stable code (its "code" field, beside the English "error" kept for older app builds that match on the
+    English and the status). The app (www/js/ask.js) chooses its own wording, in the person's language, by the code.
+    Never change or reuse a code: add a new one. */
+export const ERROR_CODES = {
+  not_found: 404, unauthorised: 401, usage_unavailable: 503, method_not_allowed: 405, origin_not_allowed: 403, too_large: 413,
+  bad_json: 400, no_question: 400, question_too_long: 400, unknown_place: 400, bad_history: 400,
+  not_set_up: 503, resting: 503, rate_limited: 429, timeout: 504, busy: 503, set_up_wrong: 503, failed: 502
+} as const;
+export type ErrorCode = keyof typeof ERROR_CODES;
+/** An error answer: {error, code, ...values}, with the status that goes with the code. */
+function fail(code: ErrorCode, error: string, extra: Record<string, string> = {}, values: Record<string, unknown> = {}): Response {
+  return json({ error, code, ...values }, ERROR_CODES[code], extra);
 }
 
 function json(body: unknown, status: number, extra: Record<string, string> = {}): Response {
@@ -131,11 +148,11 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   }
   /* GET /usage: the counters in full, for the owner (curl with the token; docs/launch-capacity.md). No CORS: not for browsers. */
   if (url.pathname === "/usage" && request.method === "GET") {
-    if (!env.USAGE_TOKEN) return json({ error: "Not found." }, 404);
+    if (!env.USAGE_TOKEN) return fail("not_found", "Not found.");
     const h = request.headers.get("Authorization") || "";
-    if (!h.startsWith("Bearer ") || !sameSecret(h.slice(7).trim(), env.USAGE_TOKEN)) return json({ error: "Not allowed." }, 401, { "WWW-Authenticate": "Bearer" });
+    if (!h.startsWith("Bearer ") || !sameSecret(h.slice(7).trim(), env.USAGE_TOKEN)) return fail("unauthorised", "Not allowed.", { "WWW-Authenticate": "Bearer" });
     const u = await usageOrNull(env, true);
-    if (!u) return json({ error: "The counters could not be read." }, 503);
+    if (!u) return fail("usage_unavailable", "The counters could not be read.");
     const usd = (n: number) => Math.round(n * u.costPerAnswer * 100) / 100;
     return json({
       helper: u.allowed ? "answering" : "resting",
@@ -146,31 +163,31 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
       note: "Approximate counts (Workers KV); estimated dollars are answers x COST_PER_ANSWER_USD. The Anthropic Console has the real figures."
     }, 200);
   }
-  if (url.pathname !== "/ask") return json({ error: "Not found." }, 404, cors);
+  if (url.pathname !== "/ask") return fail("not_found", "Not found.", cors);
 
   if (request.method === "OPTIONS") {
     return originOk ? new Response(null, { status: 204, headers: cors }) : new Response(null, { status: 403, headers: { Vary: "Origin" } });
   }
-  if (request.method !== "POST") return json({ error: "Use POST." }, 405, { ...cors, Allow: "POST, OPTIONS" });
-  if (!originOk) return json({ error: "This site is not allowed to use this service." }, 403, { Vary: "Origin" });
+  if (request.method !== "POST") return fail("method_not_allowed", "Use POST.", { ...cors, Allow: "POST, OPTIONS" });
+  if (!originOk) return fail("origin_not_allowed", "This site is not allowed to use this service.", { Vary: "Origin" });
 
   const len = Number(request.headers.get("Content-Length") || "0");
-  if (len > MAX_BODY_BYTES) return json({ error: "That request is too large." }, 413, cors);
+  if (len > MAX_BODY_BYTES) return fail("too_large", "That request is too large.", cors);
   const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) return json({ error: "That request is too large." }, 413, cors);
+  if (raw.length > MAX_BODY_BYTES) return fail("too_large", "That request is too large.", cors);
   let body: unknown;
   try {
     body = JSON.parse(raw);
   } catch {
-    return json({ error: "Send a JSON object with a question." }, 400, cors);
+    return fail("bad_json", "Send a JSON object with a question.", cors);
   }
   const checked = checkInput(body);
-  if (!checked.ok) return json({ error: checked.error }, checked.status, cors);
+  if (!checked.ok) return json({ error: checked.error, code: checked.code, ...(checked.max ? { max: checked.max } : {}) }, checked.status, cors);
   const input = checked.value;
 
   if (!env.ANTHROPIC_API_KEY || !env.RATE_LIMIT) {
     console.error(JSON.stringify({ event: "config_error", missing: !env.ANTHROPIC_API_KEY ? "ANTHROPIC_API_KEY" : "RATE_LIMIT" }));
-    return json({ error: "The question service is not set up yet." }, 503, cors);
+    return fail("not_set_up", "The question service is not set up yet.", cors);
   }
 
   /* The overall spend cap first, so a resting helper does not use up anyone's hourly questions. If the counters cannot
@@ -178,7 +195,7 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   const budget = await usageOrNull(env);
   if (budget && !budget.allowed) {
     console.log(JSON.stringify({ event: "resting", period: budget.month.answers >= budget.month.cap ? "month" : "day" }));
-    return json({ error: RESTING_MESSAGE, resting: true }, 503, { ...cors, "Retry-After": String(budget.retryAfter) });
+    return fail("resting", RESTING_MESSAGE, { ...cors, "Retry-After": String(budget.retryAfter) }, { resting: true });
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -186,10 +203,11 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   const rl = await checkRateLimit(env.RATE_LIMIT, ip, limit, env.RATE_LIMIT_SECRET || env.ANTHROPIC_API_KEY);
   if (!rl.allowed) {
     console.log(JSON.stringify({ event: "rate_limited" }));
-    return json(
-      { error: `You've asked ${limit} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.` },
-      429,
-      { ...cors, "Retry-After": String(rl.retryAfter) }
+    return fail(
+      "rate_limited",
+      `You've asked ${limit} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.`,
+      { ...cors, "Retry-After": String(rl.retryAfter) },
+      { limit }
     );
   }
 
@@ -204,16 +222,16 @@ async function route(request: Request, env: Env, makeClient: (env: Env) => Anthr
   } catch (err) {
     const latency = Date.now() - started;
     // Most specific first. Never log the question body with the error, only what kind of failure it was.
-    let status = 502, kind = "api_error", message = "Sorry, something went wrong. Please try again in a minute.";
-    if (err instanceof AskTimeout) { status = 504; kind = "timeout"; message = "That took too long. Please try again."; await recordAnswer(env.RATE_LIMIT); /* tokens were spent */ }
-    else if (err instanceof Anthropic.RateLimitError) { status = 503; kind = "anthropic_rate_limited"; message = "Lots of people are asking right now. Please try again in a minute."; }
-    else if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) { status = 503; kind = "anthropic_auth"; message = "The question service is not set up correctly."; }
+    let code: ErrorCode = "failed", kind = "api_error", message = "Sorry, something went wrong. Please try again in a minute.";
+    if (err instanceof AskTimeout) { code = "timeout"; kind = "timeout"; message = "That took too long. Please try again."; await recordAnswer(env.RATE_LIMIT); /* tokens were spent */ }
+    else if (err instanceof Anthropic.RateLimitError) { code = "busy"; kind = "anthropic_rate_limited"; message = "Lots of people are asking right now. Please try again in a minute."; }
+    else if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) { code = "set_up_wrong"; kind = "anthropic_auth"; message = "The question service is not set up correctly."; }
     else if (err instanceof Anthropic.BadRequestError) { kind = "anthropic_bad_request"; }
     else if (err instanceof Anthropic.APIConnectionError) { kind = "anthropic_connection"; }
     else if (err instanceof Anthropic.APIError) { kind = `anthropic_${err.status ?? "error"}`; }
     else { kind = "internal"; }
     console.error(JSON.stringify({ event: "ask_error", kind, status: err instanceof Anthropic.APIError ? err.status : null, nation: input.nation ?? null, latency_ms: latency }));
-    return json({ error: message }, status, cors);
+    return fail(code, message, cors);
   }
 }
 

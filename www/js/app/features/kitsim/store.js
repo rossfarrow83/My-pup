@@ -16,6 +16,7 @@ import { catState } from "../cats/trial.js";
 import { accidentEvents, decisionEvents, sceneSummary, sessionStart, vetCallEvents } from "../sim/telemetry.js";
 import { keyDays, nextKeyDay } from "../sim/schedule.js";
 import { KITSIM_TEXT_FILES, KITSIM_WORDS, kittenData, kittenEnglish, useKittenText } from "./data.js";
+import { lockGame, otherTabPlays } from "../tablock.js";
 import { KITTEN_PLAN, carerBaseline, kittenEvidence, loadKitten, scoreTrial, startKittenTrial } from "./index.js";
 
 /* The engine's wording through the app's t(), in the current language: the kitten's own lines ("kitsim.line.*") and its
@@ -68,6 +69,7 @@ export function ksim() {
   return SIM;
 }
 export function persist() {
+  if (otherTabPlays()) return;   /* another tab is playing it (features/tablock.js): never save over its game */
   const st = S.cat.ksim;
   if (SIM) { st.save = SIM.serialize(); SIM.__save = st.save; }
   save();
@@ -187,3 +189,12 @@ export function ksReset() {
   SIM = null;
   save();
 }
+
+/* One tab plays the kitten trial at a time (features/tablock.js, docs/robustness.md). Time only moves when the person
+   asks, so there is no clock to stop; the game in memory is read again from the save when it was replaced (ksim()). */
+lockGame({
+  underWay: () => { const st = S.cat && S.cat.ksim; return !!(st && !st.quick && st.save && ["play", "planner", "skip"].includes(st.phase)); },
+  keep: (next, cur) => { if (cur.cat && cur.cat.ksim) { next.cat = next.cat || {}; next.cat.ksim = cur.cat.ksim; } },
+  drop: () => { SIM = null; },
+  words: () => t("robust.sim_elsewhere_kitten")
+});

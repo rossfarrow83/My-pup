@@ -11,6 +11,8 @@ import { breed } from "../match.js";
 import { bestFromTrial } from "../progress.js";
 import { setLastAct, suppressClick } from "../puppy/room.js";
 import { isLive } from "../screens.js";
+import { catMode } from "../cats/species.js";
+import { lockGame, otherTabPlays } from "../tablock.js";
 import { EVENTS } from "./events.js";
 import { liveAdvance, liveDay, liveEvents, liveNow, liveOpen, liveTouch, liveWhoNow, liveWrapUp, startLive } from "./live.js";
 import { liveCancel } from "./reminders.js";
@@ -115,6 +117,8 @@ export function trialTotals() {
 export function syncTimer() {
   clearTimeout(timer); timer = null;
   const t = S.trial;
+  /* the trial is being played in another tab (features/tablock.js): its clock runs there, not here */
+  if (otherTabPlays()) return;
   if (S.view === "trial" && t.status === "running" && !isLive(t) && !t.pending && !t.paused && !pace().untimed && !t.tr && !t.walk) timer = setTimeout(tick, (isNight(t) ? 450 : 2600) * pace().m);
 }
 export const clockNow = () => { const tt = S.trial; return isLive(tt) ? t("trial.quick.day_of", { day: tt.day, days: tt.live.days, v1: hm(Date.now()) }) : t("trial.quick.day_3", { day: tt.day, hour: hh(tt.hour) }); };
@@ -142,3 +146,12 @@ registerAction("step", (d, b, e) => {
   if (t.status === "running" && !isLive(t) && (t.paused || pace().untimed) && !t.pending && !t.tr) { tick(); return; } return RENDER;
 });
 onAfterRender(syncTimer, 30);
+
+/* One tab plays the trial at a time (features/tablock.js, docs/robustness.md): the puppy's or the rescue dog's
+   hour-by-hour trial, quick or live. The kitten course has its own (features/cats/trial.js). */
+lockGame({
+  underWay: () => !catMode && !!S.trial && S.trial.status === "running",
+  stop: () => { clearTimeout(timer); timer = null; },
+  keep: (next, cur) => { if (!catMode && cur.trial) next.trial = cur.trial; },
+  words: () => (S.track === "rescue" ? t("robust.sim_elsewhere_dog") : t("robust.sim_elsewhere"))
+});

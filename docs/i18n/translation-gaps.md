@@ -327,7 +327,7 @@ shown only when the app's own files (the wording files among them) did not arriv
 
 ## Robustness, second round (branch `feat/robust2`, docs/robustness.md; drafts)
 
-The simulation open in another tab (`features/simui/tablock.js`), a server that had a problem (`js/cloud.js`,
+The simulation open in another tab (`features/simui/tablock.js`, now `features/tablock.js`), a server that had a problem (`js/cloud.js`,
 `cloud.error.server`), and the AI helper's errors and labels in the app's own words (`js/ask.js`). Drafts that need a
 native speaker (German in "du", Welsh in "chi"), like the rest. The AI helper's error wording follows the Worker's
 English (`worker/ask/src`), which stays English and is not shown in German or Welsh any more.
@@ -353,3 +353,15 @@ English (`worker/ask/src`), which stays English and is not shown in German or We
 | `ask.clear` | Clear | Leeren | Clirio |
 | `ask.sources` | Sources | Quellen | Ffynonellau |
 | `ask.source_n` | Source {n} | Quelle {n} | Ffynhonnell {n} |
+
+
+## Robustness, third round (branch `feat/robust3`, docs/robustness.md; drafts)
+
+The message in a second tab for the kitten's trials and the rescue dog's (`features/tablock.js`, beside
+`robust.sim_elsewhere` for the puppy). Drafts that need a native speaker (German in "du", Welsh in "chi"), like the
+rest. The AI helper's error codes (`worker/ask`) added no wording: the app's `ask.err_*` are chosen by them.
+
+| Key | English | German draft | Welsh draft |
+|---|---|---|---|
+| `robust.sim_elsewhere_kitten` | Your kitten's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other. | Der Probelauf mit deinem Kätzchen läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben. | Mae treial eich cath fach yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd. |
+| `robust.sim_elsewhere_dog` | Your dog's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other. | Der Probelauf mit deinem Hund läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben. | Mae treial eich ci yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd. |

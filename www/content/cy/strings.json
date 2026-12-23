@@ -1251,6 +1251,8 @@
   "robust.try_again": "Rhoi cynnig arall arni",
   "robust.sim_elsewhere_title": "Mae’r gêm ar agor mewn tab arall",
   "robust.sim_elsewhere": "Mae treial eich ci bach yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd.",
+  "robust.sim_elsewhere_kitten": "Mae treial eich cath fach yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd.",
+  "robust.sim_elsewhere_dog": "Mae treial eich ci yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd.",
   "robust.sim_play_here": "Chwarae yma yn lle hynny",
   "robust.sim_play_here_note": "Bydd y tab arall wedyn yn stopio ac yn dangos y neges hon yn lle hynny. Byddwch chi’n parhau o’r man lle’r oedd e wedi cyrraedd."
 }

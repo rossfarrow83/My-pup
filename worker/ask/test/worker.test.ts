@@ -15,7 +15,7 @@ vi.mock("@anthropic-ai/sdk", async (importOriginal) => {
 });
 
 import Anthropic from "@anthropic-ai/sdk";
-import worker, { type Env } from "../src/index";
+import worker, { ERROR_CODES, type Env } from "../src/index";
 import { checkRateLimit } from "../src/ratelimit";
 import { REFUSAL_ANSWER, ALLOWED_DOMAINS } from "../src/claude";
 import { stripHtml } from "../src/validate";
@@ -125,6 +125,7 @@ describe("CORS", () => {
     for (const origin of ["https://evil.example", null]) {
       const res = await call(post({ question: "When can my puppy go for walks?" }, { origin }));
       expect(res.status).toBe(403);
+      expect(((await res.json()) as { code: string }).code).toBe("origin_not_allowed");
       expect(res.headers.get("Access-Control-Allow-Origin")).toBeNull();
     }
     expect(create).not.toHaveBeenCalled();
@@ -141,27 +142,32 @@ describe("CORS", () => {
 
 describe("validation", () => {
   it.each([
-    ["missing question", {}],
-    ["empty question", { question: "" }],
-    ["whitespace only", { question: "   \n " }],
-    ["only HTML", { question: "<b></b><script>alert(1)</script>" }],
-    ["too long", { question: "a".repeat(501) }],
-    ["question not a string", { question: 42 }],
-    ["unknown place", { question: "Is a crate cruel?", nation: "atlantis" }],
-    ["history not a list", { question: "Hi", history: "no" }],
-    ["too much history", { question: "Hi", history: Array(5).fill({ question: "q", answer: "a" }) }],
-    ["bad history item", { question: "Hi", history: [{ question: "q" }] }]
-  ])("rejects %s with 400", async (_name, body) => {
+    ["missing question", {}, "no_question"],
+    ["empty question", { question: "" }, "no_question"],
+    ["whitespace only", { question: "   \n " }, "no_question"],
+    ["only HTML", { question: "<b></b><script>alert(1)</script>" }, "no_question"],
+    ["too long", { question: "a".repeat(501) }, "question_too_long"],
+    ["question not a string", { question: 42 }, "no_question"],
+    ["not an object", ["Hi"], "bad_json"],
+    ["unknown place", { question: "Is a crate cruel?", nation: "atlantis" }, "unknown_place"],
+    ["history not a list", { question: "Hi", history: "no" }, "bad_history"],
+    ["too much history", { question: "Hi", history: Array(5).fill({ question: "q", answer: "a" }) }, "bad_history"],
+    ["bad history item", { question: "Hi", history: [{ question: "q" }] }, "bad_history"]
+  ])("rejects %s with 400 and its code", async (_name, body, code) => {
     const res = await call(post(body));
     expect(res.status).toBe(400);
-    expect((await res.json()) as object).toHaveProperty("error");
+    const got = (await res.json()) as { error: string; code: string; max?: number };
+    expect(typeof got.error).toBe("string");
+    expect(got.code).toBe(code);
+    if (code === "question_too_long") expect(got.max).toBe(500);
     expect(create).not.toHaveBeenCalled();
   });
 
-  it("rejects bad JSON, wrong method and wrong path", async () => {
-    expect((await call(post("{not json"))).status).toBe(400);
-    expect((await call(new Request("https://x/ask", { method: "GET", headers: { Origin: ORIGIN } }))).status).toBe(405);
-    expect((await call(post({ question: "Hi" }, { path: "/other" }))).status).toBe(404);
+  it("rejects bad JSON, wrong method and wrong path, each with its code", async () => {
+    const codeOf = async (r: Response) => [r.status, ((await r.json()) as { code: string }).code];
+    expect(await codeOf(await call(post("{not json")))).toEqual([400, "bad_json"]);
+    expect(await codeOf(await call(new Request("https://x/ask", { method: "GET", headers: { Origin: ORIGIN } })))).toEqual([405, "method_not_allowed"]);
+    expect(await codeOf(await call(post({ question: "Hi" }, { path: "/other" })))).toEqual([404, "not_found"]);
   });
 
   it("accepts a question near the 500-character limit, strips HTML, and passes place and history through", async () => {
@@ -196,6 +202,9 @@ describe("rate limit", () => {
     expect((await call(post({ question: "Two?" }), e)).status).toBe(200);
     const res = await call(post({ question: "Three?" }), e);
     expect(res.status).toBe(429);
+    const body = (await res.json()) as { error: string; code: string; limit: number };
+    expect([body.code, body.limit]).toEqual(["rate_limited", 2]);
+    expect(body.error).toContain("You've asked 2 questions this hour.");
     expect(Number(res.headers.get("Retry-After"))).toBeGreaterThan(0);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
     expect(create).toHaveBeenCalledTimes(2);
@@ -215,6 +224,7 @@ describe("rate limit", () => {
   it("returns 503 rather than calling Claude when the KV binding is missing", async () => {
     const res = await call(post({ question: "Hi" }), env({ RATE_LIMIT: undefined as unknown as KVNamespace }));
     expect(res.status).toBe(503);
+    expect(((await res.json()) as { code: string }).code).toBe("not_set_up");
     expect(create).not.toHaveBeenCalled();
   });
 });
@@ -397,10 +407,32 @@ describe("sources", () => {
 });
 
 describe("errors and logging", () => {
+  it("gives each failure from Claude a stable code beside the English and the status older app builds use", async () => {
+    const cases: [unknown, number, string, string][] = [
+      [new Anthropic.AuthenticationError(401, { type: "error" }, "bad key", new Headers()), 503, "set_up_wrong", "The question service is not set up correctly."],
+      [new Anthropic.BadRequestError(400, { type: "error" }, "bad", new Headers()), 502, "failed", "Sorry, something went wrong. Please try again in a minute."],
+      [new Error("boom"), 502, "failed", "Sorry, something went wrong. Please try again in a minute."]
+    ];
+    for (const [err, status, code, error] of cases) {
+      create.mockReset();
+      create.mockRejectedValue(err);
+      const res = await call(post({ question: "Hi?" }));
+      expect([res.status, await res.json()]).toEqual([status, { error, code }]);
+    }
+  });
+
+  it("each code always goes with one status, and codes are plain snake_case", () => {
+    for (const [code, status] of Object.entries(ERROR_CODES)) {
+      expect(code).toMatch(/^[a-z]+(_[a-z]+)*$/);
+      expect(status).toBeGreaterThanOrEqual(400);
+    }
+  });
+
   it("maps an Anthropic rate limit to 503 and logs no question text", async () => {
     create.mockRejectedValue(new Anthropic.RateLimitError(429, { type: "error" }, "rate limited", new Headers()));
     const res = await call(post({ question: "A private question about Fido" }));
     expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: "Lots of people are asking right now. Please try again in a minute.", code: "busy" });
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
     const line = logs.find((l) => l.includes("ask_error"))!;
     expect(line).toContain("anthropic_rate_limited");
