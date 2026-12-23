@@ -48,6 +48,7 @@ test("app code, content, tests and scripts run the browser jobs and the integrat
 
 test("the database job runs only for supabase/; migrations also run the browser jobs (suites read them)", () => {
   assert.equal(run("www/js/app/main.js").database, false);
+  assert.equal(run("scripts/loadtest/seed.sql").database, true, "launch_scale_check.sql seeds with the load test's seed");
   const checks = run("supabase/tests/retention_check.sql", "supabase/tests/run.sh");
   assert.deepEqual([checks.integration, checks.database], [true, true], checks.reason);
   /* the database checks alone run the app jobs only while something there reads all of supabase/ (today

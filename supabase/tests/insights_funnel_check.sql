@@ -65,7 +65,8 @@ select test.ok(not has_function_privilege('anon', 'public.analytics_segments(dat
 select test.ok(not has_function_privilege('anon', 'public.admin_insights(date, date)', 'execute')
   and has_function_privilege('authenticated', 'public.admin_insights(date, date)', 'execute'), 'admin_insights: not the public key; signed-in people, checked inside');
 select test.ok((select prosecdef from pg_proc where oid = 'public.admin_insights(date, date)'::regprocedure)
-  and (select proconfig from pg_proc where oid = 'public.admin_insights(date, date)'::regprocedure) = array['search_path=""'], 'admin_insights is still security definer with an empty search path');
+  and (select proconfig @> array['search_path=""'] and proconfig <@ array['search_path=""', 'jit=off'] from pg_proc where oid = 'public.admin_insights(date, date)'::regprocedure),
+  'admin_insights is still security definer with an empty search path (and, since 0050, jit off; nothing else)');
 set role anon;
 select test.as_user('');
 select test.expect_error($$ select public.admin_insights() $$, '42501', 'the public key cannot read the Insights counts');

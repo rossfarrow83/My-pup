@@ -110,3 +110,5 @@ fresh defaults                                # the pilot dry run's Insights fix
 check supabase/tests/insights_funnel_check.sql
 fresh defaults                                # second review's open points (0049): launch_status once and limited, survey dates only and languages as counts, retention tables closed to the service role
 check supabase/tests/secreview3_check.sql
+fresh defaults                                # launch scale (0050): the rewritten Insights, Launch tab and public count give the same answers on the load test's data; new indexes; jit off; 0049's limit unchanged
+check supabase/tests/launch_scale_check.sql

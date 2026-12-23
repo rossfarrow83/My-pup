@@ -199,6 +199,22 @@ requests, whose browser jobs report as skipped.
 - **Puppy art, relaxed face** (`tests/art2.js`). The live puppy could get overexcited mid-check (wide eyes, raised
   brows). The check now settles the simulation's arousal, stress and sleep pressure before re-setting the pose.
 
+## Manual step: the database load test (not in CI)
+
+`npm run loadtest` (`scripts/loadtest/`, docs/loadtest.md) builds a throwaway local database with every migration,
+seeds made-up data at launch scale (50,000 sign-ups, 10,000 accounts, 3 million usage events), times about 40 calls
+before and after the newest migration, compares the rewritten functions' answers, and runs pgbench with 16 clients.
+It takes 15 to 25 minutes and about 1 GB of disk, so it is not a CI job. Run it by hand, on a machine with a local
+PostgreSQL 15+ and pgbench, before a launch or after a migration that touches the waitlist, Insights, the pilot
+report, retention or the email queue:
+
+    su postgres -c "cd $PWD && npm run loadtest"        # or PGHOST=localhost PGUSER=postgres npm run loadtest
+
+It refuses any PGHOST that is not local. The report (`report.md`, `results.json`, the query plans) is written to a
+new temp folder named at the end; compare its timings with the tables in docs/loadtest.md. The CI database job does
+run `supabase/tests/launch_scale_check.sql`, which seeds the same data at 2% scale and checks the same answers, so
+`scripts/ci-paths.mjs` runs the database job for changes under `scripts/loadtest/` too.
+
 ## Left to check or decide
 
 - The times above are predictions from past runs; check the first few runs of the new layout and re-run
