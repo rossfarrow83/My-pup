@@ -113,7 +113,16 @@ function togglePause() {
   persist(true); rerender();
   const b = document.querySelector('[data-sim="pause"]'); if (b) b.focus();
   /* On a narrow screen the sticky action bar can cover the paused card and its Carry on button (2.4.11). */
-  const c = document.getElementById("sim-pausedcard"); if (c) requestAnimationFrame(() => unobscure(c));
+  clearPausedCard();
+}
+/* The paused card's Carry on must not sit under the sticky action bar (2.4.11). Checked after the next frame and again
+   once late layout has settled (fonts, the folded bar with large text, a slow phone), as one pass can come too early. */
+function clearPausedCard() {
+  const w = innerWidth, h = innerHeight;
+  const run = () => { const c = document.getElementById("sim-pausedcard"); if (c && c.isConnected && simS().paused) unobscure(c); };
+  /* the later passes only while the window is the size it was on pausing (a resize is its own layout, not a late one) */
+  const late = () => { if (innerWidth === w && innerHeight === h) run(); };
+  requestAnimationFrame(run); setTimeout(late, 250); setTimeout(late, 800);
 }
 
 /* ---------- Clicks ---------- */

@@ -698,10 +698,16 @@ async function snack(p, k) {
       });
       if (large) check(m.folded && m.pct <= 25, name + ': the simulation\'s action bar is compact (folded, ' + m.pct + '% of the screen)', m);
       check(m.n >= 3 && !m.small, name + ': every button in the action bar is at least 44 x 44', m);
-      const hid = await p.evaluate(() => {
+      const under = () => {
         const c = document.getElementById('sim-pausedcard').getBoundingClientRect(), bar = document.getElementById('sim-bar'), b = bar.getBoundingClientRect();
         return getComputedStyle(bar).position === 'sticky' && c.bottom > b.top && c.top < b.bottom ? [Math.round(c.top), Math.round(c.bottom), Math.round(b.top)] : null;
-      });
+      };
+      /* the app clears the card after the next frame and again once layout has settled (up to 0.8 s) */
+      await p.waitForFunction(() => {
+        const c = document.getElementById('sim-pausedcard').getBoundingClientRect(), bar = document.getElementById('sim-bar'), b = bar.getBoundingClientRect();
+        return !(getComputedStyle(bar).position === 'sticky' && c.bottom > b.top && c.top < b.bottom);
+      }, null, { timeout: 3000 }).catch(() => {});
+      const hid = await p.evaluate(under);
       check(!hid, name + ': paused, the paused card is not under the action bar', hid);
       await p.click('#sim-bar [data-sim-act="more"]');
       const menu = await p.evaluate(() => { const n = document.getElementById('sim-menu'); return n ? [n.querySelectorAll('button').length, Math.round(n.getBoundingClientRect().height), innerHeight] : null; });
