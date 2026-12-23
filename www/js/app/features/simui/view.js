@@ -113,7 +113,13 @@ function togglePause() {
   persist(true); rerender();
   const b = document.querySelector('[data-sim="pause"]'); if (b) b.focus();
   /* On a narrow screen the sticky action bar can cover the paused card and its Carry on button (2.4.11). */
-  const c = document.getElementById("sim-pausedcard"); if (c) requestAnimationFrame(() => unobscure(c));
+  clearPausedCard();
+}
+/* The paused card's Carry on must not sit under the sticky action bar (2.4.11). Checked after the next frame and again
+   once late layout has settled (fonts, the folded bar with large text, a slow phone), as one pass can come too early. */
+function clearPausedCard() {
+  const run = () => { const c = document.getElementById("sim-pausedcard"); if (c && c.isConnected) unobscure(c); };
+  requestAnimationFrame(run); setTimeout(run, 250); setTimeout(run, 800);
 }
 
 /* ---------- Clicks ---------- */
@@ -192,7 +198,7 @@ if (SIM_ON) {
   onAfterRender(() => {
     if (S.view !== "trial") { stopLoop(); if (PR.on && S.view !== "trial") closePractice(); return; }
     /* Coming back to a paused game: the sticky bar can cover the paused card's Carry on, as after pausing (2.4.11). */
-    requestAnimationFrame(() => { const c = document.getElementById("sim-pausedcard"); if (c) unobscure(c); });
+    if (document.getElementById("sim-pausedcard")) clearPausedCard();
     if (PR.on) { mountPractice(); return; }
     const st = S.sim;
     if (!st || st.phase !== "play" || !document.getElementById("sim-play")) { stopLoop(); return; }
