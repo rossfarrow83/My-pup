@@ -363,3 +363,25 @@
     }
   };
 })();
+
+/* Start-up watchdog (docs/robustness.md): if the app never starts because a file of it did not arrive (a first visit
+   on a bad connection, before the service worker has kept a copy), say so with Try again instead of leaving
+   "Loading…" on the screen for ever. Here, in a classic script, because a module that cannot be fetched stops
+   main.js and everything it imports. Fixed English, as main.js loadFailed: the wording files may be what is missing.
+   It only replaces the start-up "Loading…" (#view .loading), never a screen the app has drawn. */
+(function () {
+  "use strict";
+  var shown = false;
+  function stuck(slow) {
+    var v = document.getElementById("view");
+    if (shown || !v || !document.getElementById("app") || !v.querySelector(".loading") || (window.TR && (window.TR.interactive || window.TR.ready))) return;
+    shown = true;
+    v.innerHTML = '<div class="card"><h1 class="h2">' + (slow ? "This is taking a long time" : "Could not load the course") + '</h1><p>Check your connection and try again.</p><button class="btn" type="button" data-retry>Try again</button></div>';
+    v.querySelector("[data-retry]").addEventListener("click", function () { location.reload(); });
+  }
+  window.addEventListener("error", function (e) {
+    var s = e && e.target;
+    if (s && s.tagName === "SCRIPT" && /\/js\/app\/main\.js(\?|$)/.test(s.src || "")) stuck(false);
+  }, true);
+  window.addEventListener("load", function () { setTimeout(function () { stuck(true); }, 20000); });
+})();

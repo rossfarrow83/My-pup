@@ -1109,5 +1109,13 @@
   "ask.that_took_too_long_please": "That took too long. Please try again.",
   "ask.couldnt_reach_the_question_service": "Couldn't reach the question service. Check your connection and try again.",
   "ask.answers_can_be_wrong_dont": "Answers can be wrong. Don't type names, addresses or other personal details. Questions are logged without your IP address to help us improve answers.",
-  "language.language": "Language"
+  "language.language": "Language",
+  "robust.title": "Saving on this device",
+  "robust.save_failed": "Your progress can't be saved on this device right now. This happens in private browsing, when storage is switched off or when the phone is full. You can carry on, but what you do now may be lost when you close the app.",
+  "robust.save_failed_short": "Your progress can't be saved on this device right now.",
+  "robust.unreadable": "The progress saved on this device couldn't be read, so the course has started again from the beginning. A copy of the old save has been kept on this device in case it can be recovered.",
+  "robust.ok": "OK",
+  "robust.other_tab": "Progress from another tab or window is shown here too.",
+  "robust.screen_failed": "This part of the app couldn't load. Check your connection and try again.",
+  "robust.try_again": "Try again"
 }

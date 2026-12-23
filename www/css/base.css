@@ -124,3 +124,11 @@ ul.rules .chip { margin-right: 4px; }
 /* From sim.css, which now loads with the simulation: rules the screens drawn before it use too. */
 .linkish:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .btn.opt .why { color: var(--muted); }
+/* Storage notice (features/robust.js): saving refused, or the saved progress could not be read. Outside #view. */
+.rb-bar { margin: 8px 12px 0; padding: 10px 12px; border: 2px solid var(--ink); border-left-width: 8px; border-left-color: var(--sun); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.rb-bar p { margin: 0; overflow-wrap: anywhere; }
+.rb-bar .rb-head { font-weight: 700; }
+.rb-bar .rb-text { margin-top: 4px; }
+.rb-bar .rb-row { margin-top: 6px; }
+.rb-bar .btn { margin: 0; min-height: 44px; }
+.rb-bar .btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }

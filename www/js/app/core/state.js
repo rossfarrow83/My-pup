@@ -96,8 +96,31 @@ export function migrate(d) {
 }
 export let S = null; /* set by initState() at start-up */
 export function initState() { S = DEF(); }
-export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: carry on in memory */ } if (window.TRCloud && TRCloud.enabled && TRCloud.user()) TRCloud.pushProgress(S); }
-export function loadSaved() { try { const r = localStorage.getItem(KEY); const d = r ? JSON.parse(r) : null; return d && d.v === 1 ? d : null; } catch (e) { return null; } }
+/* Storage trouble on this visit, told to the person by features/robust.js: saveFailed, the last save was refused
+   (private browsing, storage switched off or full); unreadable, the progress saved on this device could not be read
+   at start-up, so it was put aside under UNREADABLE_KEY (with ".last" for a second one) instead of being overwritten
+   by the fresh start. Download my data (features/privacy.js) includes the copy. */
+export const STORE = { saveFailed: false, unreadable: false };
+export const UNREADABLE_KEY = KEY + ".unreadable";
+export function putAside(raw) {
+  STORE.unreadable = true;
+  try {
+    const a = localStorage.getItem(UNREADABLE_KEY), b = localStorage.getItem(UNREADABLE_KEY + ".last");
+    if (a !== raw && b !== raw) localStorage.setItem(a == null ? UNREADABLE_KEY : UNREADABLE_KEY + ".last", raw);
+  } catch (e) { /* storage refused: nothing more can be kept */ }
+}
+export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); STORE.saveFailed = false; } catch (e) { STORE.saveFailed = true; /* carry on in memory; features/robust.js says so */ } if (window.TRCloud && TRCloud.enabled && TRCloud.user()) TRCloud.pushProgress(S); }
+/* The saved progress, or null when there is none. A save that is there but cannot be read is put aside, not dropped. */
+export function loadSaved() {
+  let r = null;
+  try { r = localStorage.getItem(KEY); } catch (e) { return null; }
+  if (!r) return null;
+  let d = null;
+  try { d = JSON.parse(r); } catch (e) { d = null; }
+  if (d && typeof d === "object" && !Array.isArray(d) && d.v === 1) return d;
+  putAside(r);
+  return null;
+}
 export function addXp(n) { S.xp += n; }
 /* Other modules cannot assign to an imported binding, so they call these. */
 export function setS(v) { S = v; }

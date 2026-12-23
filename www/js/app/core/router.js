@@ -3,7 +3,7 @@ import { localFrom, setLocalFrom } from "../features/local.js";
 import { breed } from "../features/match.js";
 import { allPassed } from "../features/screens.js";
 import { t, whenStrings } from "./i18n.js";
-import { laterPending } from "./lazy.js";
+import { laterFailed, laterPending } from "./lazy.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks, waitingView } from "./registry.js";
 import { S, save } from "./state.js";
@@ -47,15 +47,22 @@ function laterLoadingHtml() {
   const tab = TABS.find(([id]) => id === tabOf(S.view));
   return `<div id="later-loading" aria-busy="true"><h1 class="sr-only">${esc(tab ? tab[1] : t("router.road"))}</h1><div class="card" role="status"><p>${t("router.loading")}</p></div></div>`;
 }
+/* A screen whose module could not be loaded after the first screen (core/lazy.js laterFailed: a file that did not
+   arrive) says so, with Try again (features/robust.js reloads the page), instead of quietly showing the Road. */
+const screenFailed = (v) => !VIEWS[v] && laterFailed.length > 0 && !FIRST_VIEWS.includes(v) && !laterPending();
+function failedHtml() {
+  const tab = TABS.find(([id]) => id === tabOf(S.view));
+  return `<div id="later-failed"><h1 class="h2">${esc(tab ? tab[1] : t("router.road"))}</h1><div class="card"><p>${t("robust.screen_failed")}</p><button class="btn" data-act="rbreload">${t("robust.try_again")}</button></div></div>`;
+}
 export function render() {
   if (S.view === "home") S.view = "road";
-  if (!VIEWS[S.view] && !waitsForLater(S.view)) S.view = "road";
+  if (!VIEWS[S.view] && !waitsForLater(S.view) && !screenFailed(S.view)) S.view = "road";
   if (S.view === "intro" && S.onboard.done && !S.onboard.replay) S.view = "road";
   const keep = focusKey();
   runHooks("before");
   updateTop(); tabs();
   $("#app").classList.toggle("intro", S.view === "intro");
-  $("#view").innerHTML = waitsForLater(S.view) ? waitingView(S.view, laterLoadingHtml) : VIEWS[S.view]();
+  $("#view").innerHTML = waitsForLater(S.view) ? waitingView(S.view, laterLoadingHtml) : screenFailed(S.view) ? failedHtml() : VIEWS[S.view]();
   runHooks("after");
   afterRender();
   restoreFocus(keep);

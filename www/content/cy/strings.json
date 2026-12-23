@@ -1225,5 +1225,13 @@
   "ask.that_took_too_long_please": "Cymerodd hynny ormod o amser. Rhowch gynnig arall arni.",
   "ask.couldnt_reach_the_question_service": "Doedd dim modd cyrraedd y gwasanaeth cwestiynau. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "ask.answers_can_be_wrong_dont": "Gall atebion fod yn anghywir. Peidiwch â theipio enwau, cyfeiriadau na manylion personol eraill. Mae cwestiynau’n cael eu cofnodi heb eich cyfeiriad IP i’n helpu i wella’r atebion.",
-  "language.language": "Iaith"
+  "language.language": "Iaith",
+  "robust.title": "Cadw ar y ddyfais hon",
+  "robust.save_failed": "Does dim modd cadw eich cynnydd ar y ddyfais hon ar hyn o bryd. Mae hyn yn digwydd wrth bori’n breifat, pan fydd y storfa wedi’i diffodd neu pan fydd y ffôn yn llawn. Gallwch chi barhau, ond gall yr hyn rydych chi’n ei wneud nawr gael ei golli pan fyddwch chi’n cau’r ap.",
+  "robust.save_failed_short": "Does dim modd cadw eich cynnydd ar y ddyfais hon ar hyn o bryd.",
+  "robust.unreadable": "Doedd dim modd darllen y cynnydd a gadwyd ar y ddyfais hon, felly mae’r cwrs wedi dechrau eto o’r dechrau. Mae copi o’r hen gadw wedi’i gadw ar y ddyfais hon rhag ofn y gellir ei adfer.",
+  "robust.ok": "Iawn",
+  "robust.other_tab": "Mae cynnydd o dab neu ffenestr arall i’w weld yma hefyd.",
+  "robust.screen_failed": "Doedd dim modd llwytho’r rhan hon o’r ap. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+  "robust.try_again": "Rhoi cynnig arall arni"
 }

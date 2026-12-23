@@ -1109,5 +1109,13 @@
   "ask.that_took_too_long_please": "Das hat zu lange gedauert. Bitte versuch es nochmal.",
   "ask.couldnt_reach_the_question_service": "Der Fragedienst war nicht erreichbar. Prüf deine Verbindung und versuch es nochmal.",
   "ask.answers_can_be_wrong_dont": "Antworten können falsch sein. Gib keine Namen, Adressen oder anderen persönlichen Daten ein. Fragen werden ohne deine IP-Adresse gespeichert, damit wir die Antworten verbessern können.",
-  "language.language": "Sprache"
+  "language.language": "Sprache",
+  "robust.title": "Speichern auf diesem Gerät",
+  "robust.save_failed": "Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Das passiert im privaten Modus, wenn der Speicher ausgeschaltet ist oder wenn das Handy voll ist. Du kannst weitermachen, aber was du jetzt tust, kann verloren gehen, wenn du die App schließt.",
+  "robust.save_failed_short": "Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden.",
+  "robust.unreadable": "Der auf diesem Gerät gespeicherte Fortschritt konnte nicht gelesen werden, deshalb beginnt der Kurs wieder von vorn. Eine Kopie des alten Speicherstands wurde auf diesem Gerät aufbewahrt, falls er sich wiederherstellen lässt.",
+  "robust.ok": "OK",
+  "robust.other_tab": "Der Fortschritt aus einem anderen Tab oder Fenster wird auch hier angezeigt.",
+  "robust.screen_failed": "Dieser Teil der App konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "robust.try_again": "Noch einmal versuchen"
 }

@@ -301,3 +301,25 @@ wording file may be what failed to load, so there is nothing to take a translati
 experiment builder, the content review plan's role and area names (review mode, the team's tool), the brand name as a
 fallback, and text that is never shown (file comments, a browser's name in pilot feedback details, a code format
 placeholder). The admin console (`www/js/admin`) and the partner portal stay English only, as before.
+
+
+## Robustness fixes (branch `feat/robust`, docs/robustness.md; drafts)
+
+New keys in `strings.json` for the storage notice, a screen that could not load and the second-tab toast
+(`features/robust.js`, `core/router.js`). Drafts that need a native speaker (German in "du", Welsh in "chi"), like the
+rest:
+
+| Key | English | German draft | Welsh draft |
+|---|---|---|---|
+| `robust.title` | Saving on this device | Speichern auf diesem Gerät | Cadw ar y ddyfais hon |
+| `robust.save_failed` | Your progress can't be saved on this device right now. This happens in private browsing, when storage is switched off or when the phone is full. You can carry on, but what you do now may be lost when you close the app. | Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Das passiert im privaten Modus, wenn der Speicher ausgeschaltet ist oder wenn das Handy voll ist. Du kannst weitermachen, aber was du jetzt tust, kann verloren gehen, wenn du die App schließt. | Does dim modd cadw eich cynnydd ar y ddyfais hon ar hyn o bryd. Mae hyn yn digwydd wrth bori’n breifat, pan fydd y storfa wedi’i diffodd neu pan fydd y ffôn yn llawn. Gallwch chi barhau, ond gall yr hyn rydych chi’n ei wneud nawr gael ei golli pan fyddwch chi’n cau’r ap. |
+| `robust.save_failed_short` | Your progress can't be saved on this device right now. | Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. | Does dim modd cadw eich cynnydd ar y ddyfais hon ar hyn o bryd. |
+| `robust.unreadable` | The progress saved on this device couldn't be read, so the course has started again from the beginning. A copy of the old save has been kept on this device in case it can be recovered. | Der auf diesem Gerät gespeicherte Fortschritt konnte nicht gelesen werden, deshalb beginnt der Kurs wieder von vorn. Eine Kopie des alten Speicherstands wurde auf diesem Gerät aufbewahrt, falls er sich wiederherstellen lässt. | Doedd dim modd darllen y cynnydd a gadwyd ar y ddyfais hon, felly mae’r cwrs wedi dechrau eto o’r dechrau. Mae copi o’r hen gadw wedi’i gadw ar y ddyfais hon rhag ofn y gellir ei adfer. |
+| `robust.ok` | OK | OK | Iawn |
+| `robust.other_tab` | Progress from another tab or window is shown here too. | Der Fortschritt aus einem anderen Tab oder Fenster wird auch hier angezeigt. | Mae cynnydd o dab neu ffenestr arall i’w weld yma hefyd. |
+| `robust.screen_failed` | This part of the app couldn't load. Check your connection and try again. | Dieser Teil der App konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal. | Doedd dim modd llwytho’r rhan hon o’r ap. Gwiriwch eich cysylltiad a rhowch gynnig arall arni. |
+| `robust.try_again` | Try again | Noch einmal versuchen | Rhoi cynnig arall arni |
+
+Still English on purpose, like main.js's "Could not load the course": the start-up watchdog in `js/telemetry.js`
+("Could not load the course", "This is taking a long time", "Check your connection and try again.", "Try again"),
+shown only when the app's own files (the wording files among them) did not arrive.

@@ -12,7 +12,7 @@ import { laterDone, laterLoaded, laterPending, later, loadAfter, loadLater } fro
 import { VIEWS, hookMark, runHooks, runHooksSince, runLinkRoute } from "./core/registry.js";
 import { go, render } from "./core/router.js";
 import { focusView } from "./core/ui.js";
-import { S, initState, loadSaved, migrate, setS } from "./core/state.js";
+import { S, initState, loadSaved, migrate, putAside, setS } from "./core/state.js";
 import { cloudOn, cloudStart, joinInvite, loadHouse, setPendingInvite } from "./features/account.js";
 import { LOCAL, loadLocal } from "./features/local.js";
 
@@ -55,6 +55,7 @@ import * as puppyAccessories from "./features/puppy/accessories.js"; M.puppyAcce
 import * as puppyDrawing from "./features/puppy/drawing.js"; M.puppyDrawing = puppyDrawing;
 import * as puppyGrowth from "./features/puppy/growth.js"; M.puppyGrowth = puppyGrowth;
 import * as road from "./features/road.js"; M.road = road;
+import * as robust from "./features/robust.js"; M.robust = robust;
 import * as screens from "./features/screens.js"; M.screens = screens;
 import * as skills from "./features/skills.js"; M.skills = skills;
 import * as testTheory from "./features/test/theory.js"; M.testTheory = testTheory;
@@ -334,7 +335,8 @@ const loadMedia = () => whenScreens(() => M.learnMedia.loadMedia());
 
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
-  if (saved) setS(migrate(saved));
+  /* a save migrate() cannot read is put aside (features/robust.js says so) and the course starts afresh */
+  if (saved) { try { setS(migrate(saved)); } catch (e) { console.warn("Trial Run: the saved progress could not be read", e); try { putAside(JSON.stringify(saved)); } catch (e2) { /* nothing to keep */ } } }
   let v = location.hash.slice(1); if (v === "home") v = "road";
   cloudStart();
   if (LOCAL === undefined) loadLocal();

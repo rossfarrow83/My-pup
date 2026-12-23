@@ -132,13 +132,16 @@ export async function loadLater(M, { now, screensNow = () => false, prefetch = (
 
 /* After the first screen: loads the modules marked after, in order, each on its own (one that cannot be loaded is
    left out, with an error in the console), and resolves with those that ran. laterDone() then ends the wait. */
+/* The names of the modules marked after that could not be loaded (a file that did not arrive): core/router.js then
+   says their screens could not load, instead of quietly showing the Road. */
+export const laterFailed = [];
 export async function loadAfter(M, { prefetch = () => {} } = {}) {
   const ran = {};
   if (!pending) return ran;
   rest.forEach(preload);
   prefetch(contentOf(rest));
   for (const x of rest) {
-    try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { console.error("Trial Run: " + x.name + " could not be loaded", e); }
+    try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { laterFailed.push(x.name); console.error("Trial Run: " + x.name + " could not be loaded", e); }
   }
   await cssOf(rest);
   exposeDebug(ran);
