@@ -62,7 +62,10 @@ const KNOWN = [/Live with the dog before you get the dog/];
 /* The local links (www/data/local-links.json) and partner list are one English file for every language for now */
 const DATA_EN = [];
 for (const f of ['local-links.json', 'partners.json']) { const fp = path.join(ROOT, 'data', f); if (!fs.existsSync(fp)) continue; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => (typeof v === 'string' ? ['name', 'by', 'note', 'how_checked', 'description', 'summary'].includes(k) && v.length > 8 && DATA_EN.push(v) : walk(v))); })(read(fp)); }
-const isKnown = (s) => KNOWN.some((re) => re.test(s)) || DATA_EN.some((d) => s.includes(d.slice(0, 40)));
+/* Generated codes (household, backer and invite codes such as "TR-YSDI-47IT") are random letters, not wording: a run
+   could otherwise fail whenever the letters happened to read as English. */
+const CODE = /^[A-Z]{2,4}(-[A-Z0-9]{4}){1,4}$/;
+const isKnown = (s) => CODE.test(s.trim()) || KNOWN.some((re) => re.test(s)) || DATA_EN.some((d) => s.includes(d.slice(0, 40)));
 const leaks = new Map();
 async function audit(p, label) {
   const r = await p.evaluate(() => {
