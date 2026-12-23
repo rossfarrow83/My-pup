@@ -12,7 +12,14 @@
    3. Storage problems: saving refused (private mode, storage full), storage switched off altogether, a save that is not
       JSON, a save with the wrong shapes in it, a save from an older version, IndexedDB missing.
    4. A new version of the service worker arriving mid-session, and the app open in two tabs at once.
-   5. A 320 x 480 phone, 200% zoom, and text made twice as large (as a phone's text size setting does).
+   5. A 320 x 480 phone, 200% zoom, text twice as large, and the browser's default font size set to 24px (at 320, 390
+      and 1280 wide): the text follows that setting (the app's sizes are in rem), and nothing is off the side.
+   6. Two tabs, beyond the progress: every trialrun.* key the app writes has a way of being shared with another tab
+      (each store merges or takes over the other tab's copy), checked for the companion's logs, the pilot's feedback
+      outbox and the sound settings; and the simulation played in two tabs at once (the second says the game is open
+      in another tab, "Play here instead" moves it, and neither saves over the other).
+   Part 2 also checks the wording: a 5xx from accounts ("the server had a problem") apart from not reaching it, and
+   the AI helper's errors in German and Welsh in the app's own words, not the Worker's English.
    Run with: NODE_PATH=$(npm root -g) node tests/robust.js   (ROBUST_ONLY=1,3 runs only those parts;
    SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
@@ -48,12 +55,14 @@ const note = (m) => console.log('  ·', m);
 /* ---------- One phone ---------- */
 /* problems: uncaught errors and console errors on this page, other than a request that failed (which is what several
    parts do on purpose: the app must carry on without it). */
-async function phone(b, { viewport = { width: 400, height: 820 }, sw = false, init, ctxOpts = {} } = {}) {
+async function phone(b, { viewport = { width: 400, height: 820 }, sw = false, init, ctxOpts = {}, font = 0 } = {}) {
   const ctx = await b.newContext(Object.assign({ viewport, deviceScaleFactor: 1, serviceWorkers: sw ? 'allow' : 'block', reducedMotion: 'reduce' }, ctxOpts));
   if (init) await ctx.addInitScript(init);
   /* every toast shown, kept (a toast can be gone again before a slow check looks: the axe hook's scans take time) */
   await ctx.addInitScript(() => { window.__toasts = []; new MutationObserver(() => { const n = document.getElementById('toast'); const x = n && !n.hidden && n.textContent; if (x && window.__toasts[window.__toasts.length - 1] !== x) window.__toasts.push(x); }).observe(document, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); });
   const p = await ctx.newPage();
+  /* the browser's default font size (Settings, Appearance, Font size), as a person sets it */
+  if (font) await (await ctx.newCDPSession(p)).send('Page.setFontSizes', { fontSizes: { standard: font, fixed: 13 } });
   require('./lib/ready')(p);
   watch(p);
   return { ctx, p };
@@ -322,7 +331,7 @@ async function snack(p, k) {
         window.__robustCloud = (n, a) => {
           if (n === 'init') return window.__cloud(n, a);   /* the sign-in kept on the phone needs no network */
           if (mode === 'slow') return new Promise((r) => setTimeout(r, 5000)).then(() => window.__cloud(n, a));
-          const code = mode === '500' ? 'unknown' : 'network';
+          const code = mode === '500' ? 'server' : 'network';
           return new Promise((r) => setTimeout(r, mode === 'timedout' ? 3000 : 200)).then(() => ({ ok: false, error: { code, message: MSG[code] } }));
         };
       }, [mode, MSG]);
@@ -399,9 +408,69 @@ async function snack(p, k) {
       const said = await until(p, () => { const m = document.getElementById('acct-msg'), x = m && m.innerText.trim(); return (x && !/^Sending/.test(x) && x) || (document.getElementById('acct-code') && 'code asked for'); }, { timeout: 25000 });
       note('accounts, ' + mode + ': ' + said);
       check(!!said, 'accounts module, ' + mode + ': sending the sign-in code gives a plain message', said);
+      /* a 5xx: the server was reached but had a problem; failed or timed out: it could not be reached */
+      if (mode === '500') check(/server had a problem/.test(said) && !/could not reach/.test(said), 'accounts module, 500: the message says the server had a problem (not that it could not be reached)', said);
+      if (mode === 'failed' || mode === 'timedout') check(/could not reach/.test(said), 'accounts module, ' + mode + ': the message says the server could not be reached', said);
       await healthy(p, 'accounts module, ' + mode + ': after sign-in was tried');
       check((await S(p)).xp === 150, 'accounts module, ' + mode + ': progress untouched');
       await ctx.close();
+    }
+    /* The AI helper's errors in German and Welsh: the Worker answers in English (worker/ask), the app shows its own
+       wording for each, chosen by the status (and the Worker's fixed English where one status covers several cases).
+       Each case's English is checked against the Worker's source, so a change there shows up here. */
+    {
+      const WK = ['index.ts', 'validate.ts'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'worker', 'ask', 'src', f), 'utf8')).join('\n');
+      const RESTING = /RESTING_MESSAGE = "([^"]+)"/.exec(WK)[1];
+      /* [status, the Worker's body, the source form of its English, the app's key, its values] */
+      const CASES = [
+        [429, { error: "You've asked 20 questions this hour. Please try again later. If you're worried about your puppy's health, call your vet." }, "You've asked ${limit} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.", 'ask.err_rate_limited', { n: 20 }],
+        [503, { error: RESTING, resting: true }, RESTING, 'ask.helper_resting'],
+        [503, { error: 'Lots of people are asking right now. Please try again in a minute.' }, null, 'ask.err_busy'],
+        [503, { error: 'The question service is not set up correctly.' }, null, 'ask.err_set_up_wrong'],
+        [503, { error: 'The question service is not set up yet.' }, null, 'ask.err_not_set_up'],
+        [504, { error: 'That took too long. Please try again.' }, null, 'ask.that_took_too_long_please'],
+        [502, { error: 'Sorry, something went wrong. Please try again in a minute.' }, null, 'ask.sorry_something_went_wrong_please'],
+        [400, { error: 'Please keep your question under 500 characters.' }, 'Please keep your question under ${MAX_QUESTION} characters.', 'ask.err_question_too_long', { n: 500 }],
+        [400, { error: 'Please type a question.' }, null, 'ask.err_no_question'],
+        [400, { error: 'Unknown place.' }, null, 'ask.err_bad_request'],
+        [403, { error: 'This site is not allowed to use this service.' }, null, 'ask.err_not_allowed'],
+        [413, { error: 'That request is too large.' }, null, 'ask.err_too_large'],
+        [500, null, null, 'ask.sorry_something_went_wrong_please']
+      ];
+      for (const c of CASES) if (c[1] && c[1].error) check(WK.includes(c[2] || c[1].error), "AI helper: the Worker still says \"" + (c[2] || c[1].error).slice(0, 50) + "...\"");
+      const words = (loc) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', loc, 'strings.json'), 'utf8'));
+      const EN = words('en');
+      for (const loc of ['en', 'de', 'cy']) {
+        const W = words(loc), fill = (k, v) => String(W[k]).replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? String(v[x]) : m));
+        const { ctx, p } = await phone(b, { ctxOpts: { locale: loc === 'en' ? 'en-GB' : loc === 'de' ? 'de-DE' : 'cy-GB' } });
+        await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SI.configJs({ askUrl: ASK }, { locales: ['en', 'de', 'cy'] }) }));
+        let k = 0;
+        await ctx.route(ASK, (r) => {
+          if (r.request().method() !== 'POST') return r.fulfill({ status: 204, headers: SI.CORS });
+          const c = CASES[k];
+          return r.fulfill({ status: c[0], headers: SI.CORS, contentType: 'application/json', body: c[1] ? JSON.stringify(c[1]) : 'Internal Server Error' });
+        });
+        await ctx.addInitScript(seed, JSON.stringify(SAVE));
+        await p.goto(URL); await until(p, () => window.TR && TR.ready === true, { timeout: 20000 });
+        await tab(p, 'learn');
+        if (!(await p.locator('#ask-box textarea').count())) { check(false, loc + ': the question box is there with askUrl set'); await ctx.close(); continue; }
+        const bad = [];
+        for (k = 0; k < CASES.length; k++) {
+          const c = CASES[k], want = fill(c[3], c[4]);
+          await p.fill('#ask-box textarea', 'How do I settle my puppy at night?');
+          await p.click('#ask-box button[type="submit"]');
+          const got = await until(p, () => { const a = document.querySelector('#ask-box [role="alert"]'); return a && a.innerText.trim(); }, { timeout: 10000 });
+          if (got !== want) bad.push({ status: c[0], want, got });
+          await p.evaluate(() => { const a = document.querySelector('#ask-box [role="alert"]'); if (a) a.remove(); });
+        }
+        check(!bad.length, loc + ': every error from the AI helper is shown in the app\'s ' + (loc === 'en' ? 'wording' : 'own words, not the Worker\'s English'), bad.slice(0, 3));
+        if (loc !== 'en') {
+          const shown = await p.locator('#ask-box').innerText();
+          check(shown.includes(W['ask.ask']) && W['ask.ask'] !== EN['ask.ask'], loc + ': the question box\'s button is translated too (' + W['ask.ask'] + ')');
+        }
+        await healthy(p, loc + ': the question box after its errors');
+        await ctx.close();
+      }
     }
   }
 
@@ -584,18 +653,18 @@ async function snack(p, k) {
       }
       return out.slice(0, 5);
     });
-    /* text twice as large, the way a phone's text size setting scales the page's own sizes: every font-size in px in
-       the app's style sheets and inline styles, doubled (boxes, borders and gaps stay as they are) */
-    const bigText = () => {
-      const k = 2, grow = (st) => { const f = st.fontSize; const m = /^([\d.]+)px$/.exec(f || ''); if (m) st.fontSize = (m[1] * k) + 'px'; };
-      const walk = (rules) => { for (const r of rules) { if (r.style) grow(r.style); if (r.cssRules) walk(r.cssRules); } };
-      const run = () => { for (const sh of document.styleSheets) { if (sh.__big) continue; try { walk(sh.cssRules); sh.__big = 1; } catch (e) { /* not ours */ } } document.querySelectorAll('[style*="font-size"]').forEach((e) => { if (!e.__big) { grow(e.style); e.__big = 1; } }); };
-      new MutationObserver(run).observe(document, { childList: true, subtree: true });
-      document.addEventListener('DOMContentLoaded', run); window.addEventListener('load', run);
-    };
-    for (const [name, vp, init] of [['320x480', { width: 320, height: 480 }], ['200% zoom', { width: 640, height: 360 }], ['text twice as large', { width: 390, height: 844 }, bigText]]) {
-      const { ctx, p } = await phone(b, { viewport: vp, init });
+    /* Text sizes follow the browser's default font size (the app's sizes are in rem): set as a person would set it in
+       the browser's settings (Page.setFontSizes), at twice the usual 16px, and at 24px on a phone, a small phone and a
+       desktop window. The page's text must be that much larger (proof the setting is honoured), and still fit. */
+    const CASES = [['320x480', { width: 320, height: 480 }], ['200% zoom', { width: 640, height: 360 }], ['text twice as large', { width: 390, height: 844 }, 32],
+      ['24px default font, 320 wide', { width: 320, height: 640 }, 24], ['24px default font, 390 wide', { width: 390, height: 844 }, 24], ['24px default font, 1280 wide', { width: 1280, height: 800 }, 24]];
+    for (const [name, vp, font] of CASES) {
+      const { ctx, p } = await phone(b, { viewport: vp, font });
       await p.goto(URL); await healthy(p, name + ': the first run');
+      if (font) {
+        const sz = await p.evaluate(() => [getComputedStyle(document.body).fontSize, getComputedStyle(document.querySelector('#view h1, #view h2') || document.body).fontSize, getComputedStyle(document.querySelector('.btn') || document.body).fontSize]);
+        check(sz[0] === font + 'px' && parseFloat(sz[1]) > font * 1.2 && parseFloat(sz[2]) >= font * 0.8, name + ': the text follows the browser\'s font size (body ' + sz[0] + ', heading ' + sz[1] + ', button ' + sz[2] + ')', sz);
+      }
       check(!(await wide(p)).length, name + ': nothing off the side of the first run', await wide(p));
       await shot(p, '5-' + name.replace(/\W+/g, '-') + '-intro');
       await skipFirstRun(p); await pickBreed(p);
@@ -616,6 +685,152 @@ async function snack(p, k) {
       await p.locator('#sim-bar [data-sim-act]').first().click();
       await healthy(p, name + ': the simulation answers a tap');
       await shot(p, '5-' + name.replace(/\W+/g, '-') + '-sim');
+      await ctx.close();
+    }
+  }
+
+  /* ---------- 6. Two tabs: the stores kept apart from the progress, and the simulation ---------- */
+  if (part(6)) {
+    const SI = require('./lib/standins');
+    /* Every trialrun.* key in the app's code, and how a second tab shares it (docs/robustness.md, "Two tabs"):
+       merge (both tabs' items kept), take over (the other tab's copy replaces this one's when it saves), read (read
+       from storage each time it is used, so there is nothing in memory to go stale), session (sessionStorage: one tab
+       only), own (the progress, features/robust.js), lock (the simulation, features/simui/tablock.js) or library (the
+       sign-in, which the Supabase library shares between tabs itself). A new key fails here until it is added. */
+    const KEYS = {
+      'trialrun.v1': 'own', 'trialrun.v1.unreadable': 'read', 'trialrun.v1.backup': 'read', 'trialrun.v1.changedAt': 'read', 'trialrun.auth': 'library',
+      'trialrun.simtab.v1': 'lock', 'trialrun.companion.v1': 'merge', 'trialrun.pilot.v1': 'merge', 'trialrun.pay.v1': 'merge', 'trialrun.live.v1': 'merge',
+      'trialrun.checkins.v1': 'take over', 'trialrun.lifecycle.v1': 'take over', 'trialrun.me.v1': 'take over', 'trialrun.notify.v1': 'take over',
+      'trialrun.offline.v1': 'take over', 'trialrun.pilotsurveys.v1': 'take over', 'trialrun.podcasts.v1': 'take over', 'trialrun.rating.v1': 'take over',
+      'trialrun.research.v1': 'take over', 'trialrun.sound.v1': 'take over', 'trialrun.widgets.v1': 'take over',
+      'trialrun.ai.v1': 'read', 'trialrun.analytics.v1': 'read', 'trialrun.analytics.marks.v1': 'read', 'trialrun.council.v1': 'read', 'trialrun.experiments.v1': 'read',
+      'trialrun.flags.remote.v1': 'read', 'trialrun.insurer.v1': 'read', 'trialrun.launch.v1': 'read', 'trialrun.push.v1': 'read', 'trialrun.referrals.v1': 'read',
+      'trialrun.status.v1': 'read', 'trialrun.video.v1': 'read', 'trialrun.partners2.pack.v1': 'read',
+      'trialrun.analytics.held.v1': 'session', 'trialrun.backer.code': 'session', 'trialrun.refocus': 'session', 'trialrun.review': 'session', 'trialrun.review.unreviewed': 'session',
+      'trialrun.seasons.date': 'session', 'trialrun.species.reload': 'session', 'trialrun.track.reload': 'session'
+    };
+    {
+      const found = new Set(), walk = (d) => { for (const f of fs.readdirSync(d)) { const x = path.join(d, f); if (fs.statSync(x).isDirectory()) { if (!/[\\/](admin|partners)$/.test(x)) walk(x); } else if (/\.js$/.test(f)) for (const m of fs.readFileSync(x, 'utf8').matchAll(/["'`](trialrun\.[\w.]+)["'`]/g)) found.add(m[1]); } };
+      walk(path.join(ROOT, 'js'));
+      const unknown = [...found].filter((k) => !KEYS[k]);
+      check(!unknown.length, 'two tabs: every trialrun.* key the app keeps says how another tab shares it (' + found.size + ' keys)', unknown);
+      const TAKERS = { merge: 0, 'take over': 0 };
+      /* the key, or the constant holding it, handed to onOtherTab() somewhere in the app */
+      const files = []; const w = (d) => { for (const f of fs.readdirSync(d)) { const x = path.join(d, f); if (fs.statSync(x).isDirectory()) w(x); else if (/\.js$/.test(f)) files.push(fs.readFileSync(x, 'utf8')); } }; w(path.join(ROOT, 'js', 'app'));
+      const src = (k) => {
+        const names = new Set(); for (const t of files) for (const m of t.matchAll(new RegExp('(\\w+)\\s*=\\s*["\'`]' + k.replace(/\./g, '\\.') + '["\'`]', 'g'))) names.add(m[1]);
+        return files.some((t) => t.includes('onOtherTab("' + k + '"') || [...names].some((n) => new RegExp('onOtherTab\\((\\w+\\.)?' + n + '\\b').test(t)));
+      };
+      const missing = Object.entries(KEYS).filter(([k, how]) => how in TAKERS && found.has(k) && !src(k)).map(([k]) => k);
+      check(!missing.length, 'two tabs: each store that merges or takes over registers with core/tabs.js', missing);
+    }
+    /* The stores themselves: the companion's logs, the pilot's outbox and the sound settings, with two tabs open */
+    {
+      const SAVE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 7, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, xp: 50, learn: { done: {} } };
+      const { ctx, p } = await phone(b);
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SI.configJs({}, { companion: true, pilot: true }) }));
+      await ctx.addInitScript(seed, JSON.stringify(SAVE));
+      /* storage events for each key, counted, to see the tabs settle (no endless saving back and forth) */
+      await ctx.addInitScript(() => { window.__ev = {}; window.addEventListener('storage', (e) => { window.__ev[e.key] = (window.__ev[e.key] || 0) + 1; }); });
+      await p.goto(URL); await until(p, () => window.TR && TR.ready === true && typeof TR.addEntry === 'function' && typeof TR.pilotStore === 'function', { timeout: 20000 });
+      const q = watch(await ctx.newPage()); require('./lib/ready')(q);
+      await q.goto(URL); await until(q, () => window.TR && TR.ready === true && typeof TR.addEntry === 'function' && typeof TR.pilotStore === 'function', { timeout: 20000 });
+      const CK = 'trialrun.companion.v1', PK = 'trialrun.pilot.v1';
+      const stored = (pg, k) => pg.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), k);
+      const ids = (d) => (d ? d.entries.filter((e) => !e.del).map((e) => e.id).sort() : []);
+      /* the companion: the record set up in one tab, entries logged in both */
+      await p.evaluate(() => TR.savePet({ species: 'dog', name: 'Biscuit', arrived: '2026-12-20', born: '' }));
+      check(await until(q, () => TR.D.pet && TR.D.pet.name === 'Biscuit'), 'two tabs, companion: the record set up in one tab is in the other');
+      const e1 = await q.evaluate(() => TR.addEntry('toilet', { what: 'wee', place: 'outside' }).id);
+      await until(p, (id) => TR.D.entries.some((e) => e.id === id), e1);
+      const e2 = await p.evaluate(() => TR.addEntry('meal', { ate: 'all' }).id);
+      await until(q, (id) => TR.D.entries.some((e) => e.id === id), e2);
+      check(JSON.stringify(ids(await stored(p, CK))) === JSON.stringify([e1, e2].sort()), 'two tabs, companion: entries logged in each tab are all kept (the last tab to save does not undo the other)', ids(await stored(p, CK)));
+      /* both tabs saving at the same moment: the second tab writes a copy that lacks the first tab's latest entry */
+      const e3 = await p.evaluate(() => TR.addEntry('sleep', { type: 'nap', end: null }).id);
+      await until(q, (id) => TR.D.entries.some((e) => e.id === id), e3);
+      const e4 = await q.evaluate(([k, e3]) => { const d = JSON.parse(localStorage.getItem(k)); const x = JSON.parse(JSON.stringify(d.entries.find((e) => e.id === e3))); d.entries = d.entries.filter((e) => e.id !== e3); x.id = crypto.randomUUID(); x.at = Date.now(); x.upd = Date.now(); d.entries.push(x); localStorage.setItem(k, JSON.stringify(d)); return x.id; }, [CK, e3]);
+      await until(q, (id) => TR.D.entries.some((e) => e.id === id), e4);
+      await p.waitForTimeout(500);
+      const both = ids(await stored(p, CK));
+      check([e1, e2, e3, e4].every((id) => both.includes(id)) && JSON.stringify(ids(await p.evaluate(() => TR.D))) === JSON.stringify(both) && JSON.stringify(ids(await q.evaluate(() => TR.D))) === JSON.stringify(both), 'two tabs, companion: two saves at the same moment are merged, in storage and in both tabs', { both, e3, e4 });
+      /* an entry removed in one tab stays removed, even though the other tab still had it */
+      await q.evaluate((id) => TR.removeEntry(id), e1);
+      await until(p, (id) => !TR.D.entries.some((e) => e.id === id && !e.del), e1);
+      await p.evaluate(() => TR.addEntry('meal', { ate: 'some' }));
+      await p.waitForTimeout(400);
+      check(!ids(await stored(p, CK)).includes(e1) && !ids(await q.evaluate(() => TR.D)).includes(e1), 'two tabs, companion: an entry removed in one tab does not come back from the other');
+      /* the pilot's feedback outbox */
+      const item = (w) => ({ id: crypto.randomUUID(), what: w, rating: null, context: {} });
+      const a = await p.evaluate((it) => { const st = TR.pilotStore(); st.outbox.push(it); TR.savePilot(); return it.id; }, item('from the first tab'));
+      await until(q, (id) => TR.pilotStore().outbox.some((x) => x.id === id), a);
+      const bb = await q.evaluate((it) => { const st = TR.pilotStore(); st.outbox.push(it); TR.savePilot(); return it.id; }, item('from the second tab'));
+      await until(p, (id) => TR.pilotStore().outbox.some((x) => x.id === id), bb);
+      check(JSON.stringify((await stored(p, PK)).outbox.map((x) => x.id)) === JSON.stringify([a, bb]), 'two tabs, pilot: feedback waiting from both tabs is all kept');
+      await q.evaluate((id) => { TR.dropFromOutbox([id]); TR.savePilot(); }, a);
+      await until(p, (id) => !TR.pilotStore().outbox.some((x) => x.id === id), a);
+      const c = await p.evaluate((it) => { const st = TR.pilotStore(); st.outbox.push(it); TR.savePilot(); return it.id; }, item('later, from the first tab'));
+      await q.waitForTimeout(400);
+      const ob = (await stored(p, PK)).outbox.map((x) => x.id);
+      check(JSON.stringify(ob) === JSON.stringify([bb, c]) && JSON.stringify(await q.evaluate(() => TR.pilotStore().outbox.map((x) => x.id))) === JSON.stringify([bb, c]), 'two tabs, pilot: feedback sent from one tab is not sent again from the other', ob);
+      /* settings (sound): changed in one tab, then another setting in the other: both kept */
+      await q.evaluate(() => { TR.sndPrefs().fewer = true; TR.sndSave(); });
+      await until(p, () => TR.sndPrefs().fewer === true);
+      await p.evaluate(() => { TR.sndPrefs().captions = true; TR.sndSave(); });
+      await q.waitForTimeout(300);
+      const snd = await stored(p, 'trialrun.sound.v1');
+      check(snd && snd.fewer === true && snd.captions === true && (await q.evaluate(() => TR.sndPrefs().captions === true)), 'two tabs, settings: a setting changed in each tab is kept (the other tab\'s is taken over first)', snd);
+      /* and they settle: nothing more is saved back and forth */
+      const ev0 = [await p.evaluate(() => JSON.stringify(window.__ev)), await q.evaluate(() => JSON.stringify(window.__ev))];
+      await p.waitForTimeout(1500);
+      const ev1 = [await p.evaluate(() => JSON.stringify(window.__ev)), await q.evaluate(() => JSON.stringify(window.__ev))];
+      check(ev0.join() === ev1.join(), 'two tabs: the tabs settle (no saving back and forth)', { ev0, ev1 });
+      await healthy(p, 'two tabs, stores: the first tab'); await healthy(q, 'two tabs, stores: the second tab');
+      await ctx.close();
+    }
+    /* The simulation played in two tabs at once */
+    {
+      const { ctx, p } = await phone(b);
+      await p.goto(URL); await skipFirstRun(p); await pickBreed(p);
+      await tab(p, 'trial');
+      await p.waitForSelector('[data-sim="start"]');
+      if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
+      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session');
+      await p.click('[data-sim-session="0"]'); await p.waitForSelector('#sim-bar [data-sim-act]');
+      await p.waitForTimeout(2500);
+      const q = watch(await ctx.newPage()); require('./lib/ready')(q);
+      await q.goto(URL); await until(q, () => window.TR && TR.ready === true, { timeout: 20000 });
+      await tab(q, 'trial');
+      const said = await until(q, () => /open in another tab/.test(document.getElementById('view').innerText) && !!document.querySelector('#view [data-act="simhere"]'), { timeout: 10000 });
+      check(said && !(await q.locator('#sim-play').count()), 'two tabs, simulation: the second tab says the game is open in another tab, with Play here instead (and does not show the game)', (await q.locator('#view').innerText()).slice(0, 200));
+      await shot(q, '6-sim-other-tab');
+      await healthy(q, 'two tabs, simulation: the second tab');
+      check((await p.locator('#sim-play').count()) === 1, 'two tabs, simulation: the first tab carries on playing');
+      /* the second tab does not save the game over the first */
+      const seq0 = (await savedNow(p)).sim.saveSeq;
+      await q.evaluate(() => { TR.save(); });
+      await p.locator('#sim-bar [data-sim-act]').first().click();
+      await p.waitForTimeout(2500);
+      const s1 = await savedNow(p), inP = await p.evaluate(() => TR.S.sim.saveSeq);
+      check(s1.sim.saveSeq >= seq0 && s1.sim.saveSeq === inP, 'two tabs, simulation: the saved game is the playing tab\'s, not the other tab\'s', { seq0, saved: s1.sim.saveSeq, inP });
+      /* Play here instead: the game moves to the second tab, the first says so in turn */
+      const tBefore = await p.evaluate(() => TR.sim().s.t);
+      await q.click('#view [data-act="simhere"]');
+      await q.waitForSelector('#sim-play');
+      check(await until(p, () => /open in another tab/.test(document.getElementById('view').innerText) && !document.querySelector('#sim-play')), 'two tabs, simulation: after Play here instead, the first tab says the game is open in another tab');
+      const tAfter = await q.evaluate(() => TR.sim().s.t);
+      check(tAfter >= tBefore - 5, 'two tabs, simulation: the second tab carries on from where the first got to', { tBefore, tAfter });
+      if (await q.locator('#sim-session').count()) await q.click('[data-sim-session="0"]');
+      await q.waitForSelector('#sim-bar [data-sim-act]');
+      await q.locator('#sim-bar [data-sim-act]').first().click();
+      await q.waitForTimeout(2500);
+      const s2 = await savedNow(q), inQ = await q.evaluate(() => TR.S.sim.saveSeq);
+      check(s2.sim.saveSeq === inQ && s2.sim.saveSeq > s1.sim.saveSeq, 'two tabs, simulation: now the second tab\'s game is the one saved', { saved: s2.sim.saveSeq, inQ, before: s1.sim.saveSeq });
+      await healthy(p, 'two tabs, simulation: the first tab after handing over'); await healthy(q, 'two tabs, simulation: the second tab playing');
+      /* the second tab closed: the game comes back to the first */
+      await q.close();
+      check(await until(p, () => !!document.querySelector('#sim-play'), { timeout: 10000 }), 'two tabs, simulation: when the other tab is closed, the game is back in the first');
+      await healthy(p, 'two tabs, simulation: the first tab again');
       await ctx.close();
     }
   }

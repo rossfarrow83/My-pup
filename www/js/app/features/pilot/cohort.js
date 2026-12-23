@@ -18,7 +18,7 @@ import { $, esc, meHead, toast } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
 import { flushOutbox, outbox } from "./feedback.js";
-import { normCode, pilotOn, pilotStore, savePilot, showCode } from "./store.js";
+import { dropFromOutbox, normCode, pilotOn, pilotStore, savePilot, showCode } from "./store.js";
 registerMeCard("me-pilot", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const signedIn = () => cloudOn() && !!TRCloud.user();
@@ -124,7 +124,7 @@ registerAction("pfbflush", async () => {
 });
 registerAction("pfbdrop", () => {
   if (typeof window.confirm === "function" && !window.confirm(t("pilot.waiting_delete_confirm"))) return;
-  const st = pilotStore(); st.outbox = []; savePilot(); PL.msg = ""; render();
+  dropFromOutbox(outbox().map((x) => x.id)); savePilot(); PL.msg = ""; render();
 });
 
 /* ---------- Me: the pilot card ---------- */

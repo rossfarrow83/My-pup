@@ -15,7 +15,7 @@ import { onChange, registerAction } from "../../core/registry.js";
 import { $, esc } from "../../core/ui.js";
 import { track } from "../../core/util.js";
 import { cloudOn } from "../account.js";
-import { CONTEXT_KEYS, IMAGE_MAX, OUTBOX_MAX, feedbackContext, pilotStore, savePilot, uuid } from "./store.js";
+import { CONTEXT_KEYS, IMAGE_MAX, OUTBOX_MAX, dropFromOutbox, feedbackContext, pilotStore, savePilot, uuid } from "./store.js";
 
 const signedIn = () => cloudOn() && !!TRCloud.user();
 /* The open dialog's state. Not saved: closing the dialog forgets an unsent draft. */
@@ -186,7 +186,7 @@ export function flushOutbox() {
       const it = st.outbox[0];
       const r = await TRCloud.pilotSendFeedback(it);
       if (!r.ok) { error = r.error; break; }
-      st.outbox.shift(); savePilot(); sent++;
+      dropFromOutbox([it.id]); savePilot(); sent++;
     }
     return { sent, error };
   })().finally(() => { flushing = null; });
@@ -211,7 +211,7 @@ registerAction("pfbsend", async () => {
   if (signedIn()) {
     const r = await TRCloud.pilotSendFeedback(it);
     if (r.ok) result = "sent";
-    else if (["offline", "network", "signed_out", "session_expired"].includes(r.error.code)) result = queue(it) ? "kept" : "";
+    else if (["offline", "network", "server", "signed_out", "session_expired"].includes(r.error.code)) result = queue(it) ? "kept" : "";
     else { FB.busy = false; FB.msg = r.error.message; draw(); return; }
   } else result = queue(it) ? "kept" : "";
   FB.busy = false;

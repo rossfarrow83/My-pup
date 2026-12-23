@@ -19,6 +19,7 @@ import { $, esc } from "../../core/ui.js";
 import { hm } from "../../core/util.js";
 import { LH, LH_ON, lhCatchUp, lhCoverApply, lhErr, lhExt, lhHost, lhMe, lhName, lhPart } from "../live/sync.js";
 import * as MG from "./merge.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 export const OH_KEY = "trialrun.offline.v1";
 export const WAITED_MS = 5000;     // an action sent this long after it was done had been waiting (offline)
@@ -163,7 +164,7 @@ const CSS = `
 #oh-status.oh-off { border-style: dashed; }
 #oh-status.oh-off::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--ink); border-radius: 50%; vertical-align: 0; }
 .oh-notes { margin: 8px 0 0; }
-.oh-notes h2 { font-size: 18px; margin: 0; }
+.oh-notes h2 { font-size: 1.125rem; margin: 0; }
 .oh-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .oh-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
 .oh-list li p { margin: 0; flex: 1 1 220px; overflow-wrap: anywhere; }
@@ -173,6 +174,8 @@ const CSS = `
 if (LH_ON) {
   addStrings("offline");
   OH = load();
+  /* Another tab or window saved the notes (core/tabs.js): take them over. */
+  onOtherTab(OH_KEY, () => { OH = load(); return true; });
   Object.assign(lhExt, {
     send: (C, trial, req) => (typeof C.liveReplay === "function" ? C.liveReplay(trial, req) : C.liveAct(trial, req)),
     sent, flushed, heard, mine, overlay, line,

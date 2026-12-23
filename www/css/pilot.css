@@ -1,5 +1,5 @@
 /* Pilot kit (features/pilot/, the pilot flag): the Feedback button in the top bar, the feedback dialog and the Me card. */
-.pfb-top { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 9px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.pfb-top { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 9px; font: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
 .pfb-top span { display: none; }
 .pfb-top:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 @media (min-width: 420px) { .pfb-top span { display: inline; } }
@@ -11,26 +11,26 @@ dialog.pfb::backdrop { background: rgba(23, 32, 27, 0.55); }
 .pfb-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 16px; }
 .pfb-body h2:focus { outline: none; }
 .pfb-rate { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.pfb-rate legend { font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 6px; }
+.pfb-rate legend { font-weight: 700; font-size: 0.875rem; padding: 0; margin-bottom: 6px; }
 .pfb-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .pfb-scale label { position: relative; }
 .pfb-scale input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.pfb-scale span { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 700; font-size: 17px; }
+.pfb-scale span { display: grid; place-items: center; min-height: 44px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 700; font-size: 1.0625rem; }
 .pfb-scale input:checked + span { border-color: var(--green); background: var(--green-soft); }
 .pfb-scale input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
 .pfb-pic { display: flex; flex-direction: column; gap: 6px; }
-.pfb-pic input[type="file"] { font: inherit; font-size: 14px; max-width: 100%; }
+.pfb-pic input[type="file"] { font: inherit; font-size: 0.875rem; max-width: 100%; }
 .pfb-thumb { display: block; max-width: 100%; max-height: 180px; border-radius: 8px; border: 1px solid var(--line); object-fit: contain; background: #fff; }
-.pfb-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 15px; }
+.pfb-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 0.9375rem; }
 .pfb-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
 .pfb-acts { display: flex; flex-direction: column; gap: 8px; }
 .pfb-other { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
 .pfb a.btn { text-decoration: none; display: block; }
 .pfb-sum { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-.pfb-sum > dt { font-weight: 700; font-size: 14px; margin-top: 6px; }
+.pfb-sum > dt { font-weight: 700; font-size: 0.875rem; margin-top: 6px; }
 .pfb-sum > dd { margin: 0; overflow-wrap: anywhere; }
 .pfb-text { white-space: pre-wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.pfb-ctx { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 13px; }
+.pfb-ctx { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 0.8125rem; }
 .pfb-ctx dt { color: var(--muted); }
 .pfb-ctx dd { margin: 0; overflow-wrap: anywhere; }
 

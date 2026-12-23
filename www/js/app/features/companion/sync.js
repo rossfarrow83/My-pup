@@ -14,7 +14,7 @@ import { onBoot } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { acct, cloudOn } from "../account.js";
-import { D, LISTEN, cleanEntry, cleanPet, forget, setD, store, newId } from "./store.js";
+import { D, LISTEN, cleanEntry, cleanPet, forget, noteGone, setD, store, newId } from "./store.js";
 
 export const SYNC = { busy: false, msg: "", last: 0, timer: null, others: [] };
 const OVERLAP = 5 * 60000;   // pull a little before the last cursor: a change saved while we pulled is not missed
@@ -65,6 +65,7 @@ export async function syncNow() {
       const ids = D.sync.dirty.slice(0, 200), list = ids.map((id) => D.entries.find((e) => e.id === id)).filter(Boolean);
       if (list.length) { const r = await TRCloud.companionPush(D.pet.id, list.map(entryPayload)); if (!r.ok) { SYNC.msg = errText(r); return r; } }
       D.sync.dirty = D.sync.dirty.filter((id) => !ids.includes(id));
+      noteGone(D.entries.filter((e) => e.del && ids.includes(e.id)).map((e) => e.id));   // for another tab's copy (store.js)
       D.entries = D.entries.filter((e) => !(e.del && ids.includes(e.id)));   // the account has the removal now
       store();
     }

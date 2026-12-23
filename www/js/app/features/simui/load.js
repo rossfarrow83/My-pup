@@ -34,7 +34,7 @@ if (SIM_WANTED) addStrings("sim");
 
 /* Every module of the simulation but this one, skills.js and the two the app needs without it (sim/migrate.js for
    core/state.js, sim/evidence-ids.js for skills.js), from js/app/. tests/structure.js checks the list is complete. */
-export const SIM_FILES = ["all", "store", "feedback", "rig", "scene", "hints", "play", "controls", "debrief", "practice", "scenarios", "settings", "reminders", "share", "view"].map((f) => "./features/simui/" + f + ".js")
+export const SIM_FILES = ["all", "store", "feedback", "rig", "scene", "hints", "play", "controls", "debrief", "practice", "scenarios", "settings", "reminders", "share", "tablock", "view"].map((f) => "./features/simui/" + f + ".js")
   .concat(["index", "engine", "data", "defaults.generated", "words", "telemetry", "scoring", "evidence", "scenarios", "state", "actions", "learning", "schedule", "events", "curves", "rng", "needs", "world", "bodylang", "behaviour"].map((f) => "./features/sim/" + f + ".js"));
 /* The modules it imports from outside features/sim and features/simui that main.js does not load up front, hinted with
    it: live households' sync (simui/share.js), which loads before the first screen only with liveHouseholds on (main.js).

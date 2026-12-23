@@ -1,6 +1,6 @@
 /* "Puppy's here" companion (features/companion/, the companion flag; docs/companion.md). */
 .cmp-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
-.cmp-nav .btn { flex: none; width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }
+.cmp-nav .btn { flex: none; width: auto; min-height: 44px; padding: 6px 12px; font-size: 0.875rem; white-space: nowrap; }
 .cmp-nav .btn[aria-current="page"] { background: var(--green-soft); border-color: var(--green); color: var(--ink); }
 .cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
 .cmp-grid .btn { width: 100%; min-height: 48px; }
@@ -10,7 +10,7 @@
 .cmp-fieldset legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
 .cmp-extra { gap: 8px; flex-wrap: wrap; align-items: flex-end; }
 .cmp-extra > * { flex: 1 1 140px; }
-.cmp-small { width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+.cmp-small { width: auto; min-height: 44px; padding: 6px 12px; font-size: 0.875rem; }
 .cmp-end { margin-top: 8px; }
 .cmp-list, .cmp-facts, .cmp-checks, .cmp-weeks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .cmp-facts li { padding-left: 14px; position: relative; }
@@ -18,7 +18,7 @@
 .cmp-entry { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; }
 .cmp-entry:last-child { border-bottom: 0; }
 .cmp-btns { display: flex; gap: 6px; flex: none; }
-.cmp-day { font-size: 15px; margin: 12px 0 4px; }
+.cmp-day { font-size: 0.9375rem; margin: 12px 0 4px; }
 .cmp-checks .btn { width: 100%; text-align: left; }
 .cmp-tick { margin: 6px 0 4px 8px; display: flex; flex-direction: column; gap: 6px; }
 .cmp-tick .row { gap: 6px; }
@@ -35,9 +35,9 @@
 .cmp-chart .grid { stroke: var(--line); stroke-width: 1; }
 .cmp-chart .line { fill: none; stroke: var(--green); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .cmp-chart .dot { fill: var(--green); stroke: var(--paper); stroke-width: 2; }
-.cmp-chart text { fill: var(--muted); font-size: 11px; font-family: var(--body); }
+.cmp-chart text { fill: var(--muted); font-size: 0.6875rem; font-family: var(--body); }
 
-.cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 6px 0; }
 .cmp-table caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
 .cmp-table th, .cmp-table td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
 .cmp-table th.n, .cmp-table td.n { text-align: right; }

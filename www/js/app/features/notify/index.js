@@ -28,6 +28,7 @@ import { longDate, pad2 } from "../../core/util.js";
 import { shared } from "../household.js";
 import { lnPlugin, notifyExt, remOf, remindOn, remindWeb, webNote } from "../trial/reminders.js";
 import { NOTIFY_CAPS, NOTIFY_CATS, notifyDefaults, notifyAllowNow, notifyPlan } from "./policy.js";
+import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("nt-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("notify");
@@ -55,6 +56,8 @@ export function ntPrefs() {
   if (!mem.shown || typeof mem.shown !== "object") mem.shown = { day: "", n: 0 };
   return mem;
 }
+/* Another tab or window saved the settings (core/tabs.js): read them again. */
+onOtherTab(NOTIFY_KEY, () => { mem = null; return true; });
 export function ntKeep() { try { localStorage.setItem(NOTIFY_KEY, JSON.stringify(ntPrefs())); } catch (e) { /* this visit only */ } }
 const policyPrefs = () => { const p = ntPrefs(); return { cats: p.cats, quiet: p.quiet, cap: p.cap }; };
 export const ntCoolingOff = (now = Date.now()) => !!ntPrefs().notNowAt && now - ntPrefs().notNowAt < NT_NOT_NOW_MS;

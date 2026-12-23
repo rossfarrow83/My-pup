@@ -10,8 +10,11 @@
                  (companion_data_ok in supabase/migrations/0023_companion.sql).
      sync      what still has to go to the account (features/companion/sync.js), when accounts are on.
      rem       the reminder settings for the dates (features/companion/dates.js).
+     gone      [{ id, at (ms) }]: entries taken off this device altogether (removed before the account had them, or
+               once the account has the removal), for 60 days, so another tab's copy does not bring them back.
    Everything read from storage or from the server goes through cleanPet / cleanEntry first.
    Records only: nothing here works out a schedule, a dose or what anything means for the animal's health. */
+import { onOtherTab, parseRaw, same, unionById, unionOf } from "../../core/tabs.js";
 import { pad2, ymd } from "../../core/util.js";
 
 export const CKEY = "trialrun.companion.v1";
@@ -23,7 +26,8 @@ const YMD = /^\d{4}-\d{2}-\d{2}$/;
 const DAY = 864e5;
 
 const DEF = () => ({ v: 1, pet: null, entries: [], sync: { dirty: [], petDirty: false, cursor: null, onServer: false, mine: true, gone: false },
-  rem: { native: "off", web: "off", inexact: false, seen: [] } });
+  rem: { native: "off", web: "off", inexact: false, seen: [] }, gone: [] });
+const GONE_MAX = 500;
 
 export function newId() {
   try { if (crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID(); } catch (e) { /* older browser */ }
@@ -84,6 +88,8 @@ function clean(d) {
     onServer: s.onServer === true, mine: s.mine !== false, gone: s.gone === true };
   const r = d.rem || {}, st = (v) => (["on", "off", "denied"].includes(v) ? v : "off");
   o.rem = { native: st(r.native), web: st(r.web), inexact: r.inexact === true, seen: Array.isArray(r.seen) ? r.seen.filter((x) => typeof x === "string").slice(-200) : [] };
+  const since = Date.now() - 60 * DAY;
+  o.gone = Array.isArray(d.gone) ? d.gone.filter((g) => g && UUID.test(String(g.id)) && okMs(g.at) && g.at > since).map((g) => ({ id: g.id, at: g.at })).slice(-GONE_MAX) : [];
   return o;
 }
 
@@ -127,9 +133,51 @@ export function updateEntry(id, data, at) {
 export function removeEntry(id) {
   const i = D.entries.findIndex((x) => x.id === id); if (i < 0) return;
   if (D.sync.onServer) { Object.assign(D.entries[i], { data: {}, del: true, upd: Date.now() }); dirty(id); }
-  else { D.entries.splice(i, 1); D.sync.dirty = D.sync.dirty.filter((x) => x !== id); }
+  else { D.entries.splice(i, 1); D.sync.dirty = D.sync.dirty.filter((x) => x !== id); noteGone([id]); }
   changed();
 }
+/* Entries taken off this device altogether (sync.js, once the account has their removal): remembered for a while, so
+   another tab's copy does not bring them back. */
+export function noteGone(ids) {
+  const now = Date.now(), had = new Set(D.gone.map((g) => g.id));
+  for (const id of ids) if (!had.has(id)) { D.gone.push({ id, at: now }); had.add(id); }
+  if (D.gone.length > GONE_MAX) D.gone.splice(0, D.gone.length - GONE_MAX);
+}
+
+/* ---------- Another tab or window saved the record (core/tabs.js) ----------
+   The same animal: entries are the union of both by id, the more recently changed copy of each winning (removals
+   included), less those taken off either device; the record's details, the newer; what still has to go to the
+   account, both tabs' (an entry only while the copy kept is this tab's). Another animal: the newer record. Deleted
+   in the other tab: deleted here too. What this tab adds to the other's copy is saved, so the other tab gets it. */
+export function takeOtherTab(raw) {
+  if (raw == null) { D = DEF(); return true; }
+  const d = parseRaw(raw);
+  if (d === undefined) return false;
+  const th = clean(d), mi = D;
+  if (!mi.pet || (th.pet && th.pet.id !== mi.pet.id && th.pet.upd >= mi.pet.upd)) { D = th; return true; }
+  if (!th.pet || th.pet.id !== mi.pet.id) { store(); return false; }   /* ours is the one to keep: the other tab takes it */
+  const gone = new Set([...th.gone, ...mi.gone].map((g) => g.id));
+  const ours = new Set();
+  const entries = unionById(th.entries, mi.entries, { gone, keep: (a, b) => { if (b.upd > a.upd) { ours.add(b.id); return b; } return a; } });
+  const inTheirs = new Set(th.entries.map((e) => e.id));
+  for (const e of entries) if (!inTheirs.has(e.id)) ours.add(e.id);
+  const petOurs = mi.pet.upd > th.pet.upd;
+  const next = {
+    v: 1, pet: petOurs ? mi.pet : th.pet, entries,
+    sync: Object.assign({}, th.sync, {
+      dirty: unionOf(th.sync.dirty, mi.sync.dirty.filter((id) => ours.has(id))).filter((id) => !gone.has(id)),
+      petDirty: th.sync.petDirty || (petOurs && mi.sync.petDirty),
+      cursor: [th.sync.cursor, mi.sync.cursor].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).pop() || null,
+      onServer: th.sync.onServer || mi.sync.onServer
+    }),
+    rem: Object.assign({}, th.rem, { seen: unionOf(th.rem.seen, mi.rem.seen).slice(-200) }),
+    gone: unionById(th.gone, mi.gone).slice(-GONE_MAX)
+  };
+  D = next;
+  if (!same(next, th)) store();
+  return true;
+}
+onOtherTab(CKEY, takeOtherTab);
 /* The entries of one kind (or all), not removed, oldest first. */
 export const entries = (kind) => D.entries.filter((e) => !e.del && (!kind || e.kind === kind)).sort((a, b) => a.at - b.at);
 export const inRange = (list, from, to) => list.filter((e) => e.at >= from && e.at < to);

@@ -359,7 +359,7 @@ test('errors become friendly objects and never reveal raw server messages', asyn
   });
   const { cloud, logs } = load({ client });
   const r1 = await cloud.pullProgress();
-  isFriendly(r1, 'unknown');
+  isFriendly(r1, 'server');   /* a 5xx: the service was reached but had a problem (not "could not reach") */
   assert.ok(!JSON.stringify(r1).includes('alice'), 'raw server text is not passed on');
   isFriendly(await cloud.acceptInvite('abcd-efgh-jk'), 'invite_expired');
   isFriendly(await cloud.issueCertificate({ first_name: 'Alice', nation: 'eng', parts: { mc: 40 } }), 'unknown');
@@ -395,6 +395,21 @@ test('signed-out and offline calls fail politely without contacting the server',
   isFriendly(await b.cloud.signIn('alice@example.com'), 'offline');
   isFriendly(await b.cloud.verifyCertificate('ABCDEFGHJKLM'), 'offline');
   assert.equal(off.calls.length, 0);
+});
+
+test('a server that had a problem (5xx) is told apart from one that could not be reached', async () => {
+  /* supabase-js: a 5xx from sign-in comes as AuthRetryableFetchError with that status; no connection, with status 0 */
+  const retryable = (status, message) => Object.assign(new Error(message), { name: 'AuthRetryableFetchError', status });
+  const a = load({ client: mockClient({ user: ALICE, auth: { signInWithOtp: async () => ({ data: null, error: retryable(500, 'internal error') }) } }) });
+  isFriendly(await a.cloud.signIn('alice@example.com'), 'server');
+  const b = load({ client: mockClient({ user: ALICE, auth: { signInWithOtp: async () => ({ data: null, error: retryable(0, 'Failed to fetch') }) } }) });
+  isFriendly(await b.cloud.signIn('alice@example.com'), 'network');
+  /* the database: the status is on the answer, not on its error */
+  const c = load({ client: mockClient({ user: ALICE, responses: { 'rpc:create_household': { data: null, error: { message: 'upstream', code: '' }, status: 503 } } }) });
+  isFriendly(await c.cloud.createHousehold('Us'), 'server');
+  /* our own database errors keep their meaning whatever the status */
+  const d = load({ client: mockClient({ user: ALICE, responses: { 'rpc:accept_invite': { data: null, error: { code: 'P0001', message: 'invite_expired' }, status: 500 } } }) });
+  isFriendly(await d.cloud.acceptInvite('abcd-efgh-jk'), 'invite_expired');
 });
 
 test('a client that throws outright still gives a friendly error', async () => {

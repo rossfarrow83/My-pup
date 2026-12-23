@@ -31,6 +31,7 @@ import { RM, esc } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 import { BUZZ_FOR, CHANNELS, CUES, allowCue, ambienceFor, forSpecies, isNightHour, momentsFrom, nightGain, simCues, snap } from "./cues.js";
 import { MIX, ambiencePlaying, audioReady, hush, noteGesture, playSound, setAmbience, setHidden, setLevels, unlock, wake } from "./engine.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 addStrings("sound");
 
@@ -54,6 +55,8 @@ export function sndPrefs() {
   for (const ch of CHANNELS) { const x = p.vol && +p.vol[ch]; out.vol[ch] = Number.isFinite(x) ? Math.max(0, Math.min(1, x)) : d.vol[ch]; }
   return (SND.prefs = out);
 }
+/* Another tab or window saved the settings (core/tabs.js): read them again, and play at those levels. */
+onOtherTab(SND_KEY, () => { SND.prefs = null; applyLevels(); return true; });
 export function sndSave() {
   const p = sndPrefs(); p.stored = true;
   try { localStorage.setItem(SND_KEY, JSON.stringify(p)); } catch (e) { /* kept for this visit */ }
@@ -368,7 +371,7 @@ onAfterRender(() => {
 });
 
 const CSS = `
-.snd-cap { position: absolute; right: 8px; bottom: 8px; max-width: 60%; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+.snd-cap { position: absolute; right: 8px; bottom: 8px; max-width: 60%; font-size: 0.8125rem; font-weight: 700; padding: 2px 8px; border-radius: 8px;
   background: rgba(255,255,255,0.94); color: #17201B; pointer-events: none; z-index: 3; }
 @supports (background: color-mix(in srgb, red 50%, blue)) { .snd-cap { background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); } }
 .room .snd-cap, .scene .snd-cap { bottom: auto; top: 8px; }

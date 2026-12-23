@@ -13,6 +13,7 @@ import { VIEWS, hookMark, runHooks, runHooksSince, runLinkRoute } from "./core/r
 import { go, render } from "./core/router.js";
 import { focusView } from "./core/ui.js";
 import { S, initState, loadSaved, migrate, putAside, setS } from "./core/state.js";
+import "./core/tabs.js";   /* the stores kept by other tabs (features/robust.js), fetched with the rest */
 import { cloudOn, cloudStart, joinInvite, loadHouse, setPendingInvite } from "./features/account.js";
 import { LOCAL, loadLocal } from "./features/local.js";
 

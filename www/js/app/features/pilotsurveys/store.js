@@ -15,6 +15,7 @@ import { pilotStore } from "../pilot/store.js";
 import { certReady } from "../screens.js";
 import { plainJson } from "../../core/i18n.js";
 import { SURVEY_IDS, cleanAnswers, questionCount } from "./questions.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 export const SURVEYS_KEY = "trialrun.pilotsurveys.v1";
 export const DAY_MS = 86400000;
@@ -43,6 +44,8 @@ export function svStore() {
   } catch (e) { /* nothing saved, or storage unavailable */ }
   return cache;
 }
+/* Another tab or window saved the answers (core/tabs.js): read them again. */
+onOtherTab(SURVEYS_KEY, () => { cache = null; return true; });
 export function svSave() {
   try { localStorage.setItem(SURVEYS_KEY, JSON.stringify(svStore())); return true; } catch (e) { return false; }
 }

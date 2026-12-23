@@ -37,8 +37,8 @@
 /* One h1 per screen (1.3.1, 2.4.6). Screens whose main heading was an h2 now have <h1 class="h2">, and the Puppy tab's
    puppy (or kitten) name, an h3 before, is <h1 class="h3">: drawn exactly as before. A screen with no heading on show
    (the running trial, the simulation, a lesson card, a theory question) has an h1 for screen readers (sr-only). */
-h1.h2 { font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: normal; margin: 0; }
-h1.h3 { font-weight: 700; font-size: 17px; line-height: inherit; letter-spacing: normal; margin: 0; text-wrap: wrap; }
+h1.h2 { font-weight: 700; font-size: 1.375rem; line-height: 1.15; letter-spacing: normal; margin: 0; }
+h1.h3 { font-weight: 700; font-size: 1.0625rem; line-height: inherit; letter-spacing: normal; margin: 0; text-wrap: wrap; }
 /* Toasts: between messages #toast is hidden but stays in the accessibility tree, empty and off screen, so the next
    message is read out as soon as it is written (4.1.3). Shown, it is drawn as before (road.css). */
 #toast[hidden] { display: block; position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none; }

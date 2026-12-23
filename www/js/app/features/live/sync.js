@@ -29,6 +29,7 @@ import { COVER, coverOf, liveEffect, liveExt, liveResume, liveWhoNow, mdef } fro
 import { credit, finishTrial, isLive, logLine } from "../trial/quick.js";
 import { liveCancel, liveSchedule } from "../trial/reminders.js";
 import { simPending } from "../simui/load.js";
+import { onOtherTab, parseRaw, same, unionById, unionOf } from "../../core/tabs.js";
 
 export const LH_ON = flag("liveHouseholds") === true;
 export const LH_KEY = "trialrun.live.v1";
@@ -315,7 +316,7 @@ export function lhFlush() {
       const r = await (lhExt.send ? lhExt.send(C, LH.trial, req) : C.liveAct(LH.trial, req));
       if (!r.ok) {
         const code = r.error && r.error.code;
-        if (["offline", "network", "session_expired", "too_many_requests", "unknown"].includes(code)) { if (code === "offline" || code === "network") RT.status = RT.status === "live" ? "offline" : RT.status; break; }
+        if (["offline", "network", "server", "session_expired", "too_many_requests", "unknown"].includes(code)) { if (code === "offline" || code === "network") RT.status = RT.status === "live" ? "offline" : RT.status; break; }
         LH.queue.shift();
         if (lhExt.sent) lhExt.sent(a, r);
         RT.msg = a.kind === "moment" && code === "window_closed" ? t("live.msg.not_counted_late") : lhErr(r.error);
@@ -452,6 +453,22 @@ export function setLhShare(v) { LH.share = !!v; lhKeep(); }
 if (LH_ON) {
   addStrings("live");
   LH = loadLH();
+  /* Another tab or window of the app saved the household's trial (core/tabs.js): take its copy over. For the same
+     trial, actions still waiting to be sent from this tab stay waiting (by their id; one the other tab has sent already
+     is a duplicate the server ignores), and this tab's own moments stay its own. Saved back when that adds anything. */
+  onOtherTab(LH_KEY, (raw) => {
+    const d = parseRaw(raw);
+    if (d === undefined || (d && !(d.v === 1 && typeof d.cid === "string"))) return false;
+    const mine = LH, th = d ? Object.assign(fresh(), d) : fresh();
+    LH = Object.assign(fresh(), JSON.parse(JSON.stringify(th)));
+    if (d && th.trial && th.trial === mine.trial) {
+      LH.queue = unionById(th.queue, mine.queue, { id: "cid" });
+      LH.mine = unionOf(th.mine, mine.mine).slice(-300);
+      if (!same(LH, th)) lhKeep();
+    }
+    try { lhPaint(); } catch (e) { /* the panel draws itself on the next render */ }
+    return true;
+  });
   liveExt.actor = (x) => (lhLinked() && lhMe() >= 0 ? lhMe() : coverOf(x));
   liveExt.told.push(told);
   onBoot(() => {

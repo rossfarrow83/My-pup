@@ -60,7 +60,7 @@ function finish() {
   track("game_finished", { game: "rescue-week", score: r.right });
 }
 /* The Learn tab's card, after the decompression lesson. */
-export const weekCardHtml = () => { const r = S.rweek || {}; return `<div class="card" id="rweek-card"><div class="row"><div class="step-n" style="font-size:20px">★</div><div class="grow"><h3>${t("rescue.week.game_title")}</h3><p class="small">${t("rescue.week.card_text")}${r.done ? " " + t("rescue.week.best", { n: r.best || 0, of: RESCUE_WEEK.length }) : ""}</p></div>${r.done ? `<span class="chip good">${t("rescue.week.done")}</span>` : ""}</div><button class="btn ${r.done ? "ghost" : ""}" data-act="rweekgo">${r.done ? t("rescue.week.play_again") : t("rescue.week.start")}</button></div>`; };
+export const weekCardHtml = () => { const r = S.rweek || {}; return `<div class="card" id="rweek-card"><div class="row"><div class="step-n" style="font-size:1.25rem">★</div><div class="grow"><h3>${t("rescue.week.game_title")}</h3><p class="small">${t("rescue.week.card_text")}${r.done ? " " + t("rescue.week.best", { n: r.best || 0, of: RESCUE_WEEK.length }) : ""}</p></div>${r.done ? `<span class="chip good">${t("rescue.week.done")}</span>` : ""}</div><button class="btn ${r.done ? "ghost" : ""}" data-act="rweekgo">${r.done ? t("rescue.week.play_again") : t("rescue.week.start")}</button></div>`; };
 
 if (rescueMode) {
   onContent("rescue-week", (c) => { RESCUE_WEEK.push(...c.items.map(plain)); });

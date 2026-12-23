@@ -38,6 +38,7 @@ import { mdef } from "../trial/live.js";
 import { isLive } from "../trial/quick.js";
 import { remExt } from "../trial/reminders.js";
 import { liveMood } from "../trial/view.js";
+import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("wg-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const WIDGETS_KEY = "trialrun.widgets.v1";
@@ -69,6 +70,8 @@ export function widgetPrefs() {
   mem.signedOut = mem.signedOut === true;
   return mem;
 }
+/* Another tab or window saved the settings (core/tabs.js): read them again. */
+onOtherTab(WIDGETS_KEY, () => { mem = null; return true; });
 function keep() { try { localStorage.setItem(WIDGETS_KEY, JSON.stringify(widgetPrefs())); } catch (e) { /* this visit only */ } }
 
 /* ---------- The widget's wording (content/<locale>/widgets.json) ---------- */

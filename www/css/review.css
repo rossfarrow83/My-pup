@@ -1,8 +1,8 @@
 /* Content review mode (features/review-mode.js): only drawn when review mode is on. */
-.rv-banner { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; border: 2px dashed var(--sun, #F2C230); background: var(--surface, #fff); font-size: 14px; line-height: 1.4; }
+.rv-banner { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; border: 2px dashed var(--sun, #F2C230); background: var(--surface, #fff); font-size: 0.875rem; line-height: 1.4; }
 .rv-banner a { color: inherit; font-weight: 700; }
 .rv-row { margin: 2px 0 8px; }
-.rv { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; line-height: 1.3; vertical-align: middle; }
+.rv { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.75rem; line-height: 1.3; vertical-align: middle; }
 .rv > span { border-radius: 999px; padding: 2px 7px; border: 1px solid var(--line); background: var(--surface, #fff); color: var(--ink); font-weight: 700; }
 .rv .rv-who { font-weight: 400; color: var(--muted); }
 .rv-draft .rv-st { border-color: var(--red); }

@@ -19,7 +19,11 @@
 
   // Wording: from content/<locale>/strings.json (ask.*) through window.TRI18n when the app has loaded it;
   // the English here is the fallback.
-  function L(key, en) { var i = window.TRI18n; return i && i.has(key) ? i.t(key) : en; }
+  function L(key, en, vars) {
+    var i = window.TRI18n;
+    if (i && i.has(key)) return i.t(key, vars);
+    return vars ? en.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? String(vars[k]) : m; }) : en;
+  }
 
   var MAX_LEN = 500;
   var MAX_TURNS = 4;
@@ -53,19 +57,19 @@
     ".tr-ask textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px;}",
     ".tr-ask .tr-ask-bar{display:flex;align-items:center;gap:10px;}",
     ".tr-ask .tr-ask-bar .btn{flex:1;}",
-    ".tr-ask .tr-ask-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}",
+    ".tr-ask .tr-ask-count{font-size:0.75rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}",
     ".tr-ask .tr-ask-count.over{color:var(--red);font-weight:700;}",
     ".tr-ask .tr-ask-turn{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line);}",
     ".tr-ask .tr-ask-q{font-weight:700;}",
     ".tr-ask .tr-ask-a p,.tr-ask .tr-ask-a ul{margin:0 0 8px;}",
     ".tr-ask .tr-ask-a p:last-child,.tr-ask .tr-ask-a ul:last-child{margin-bottom:0;}",
     ".tr-ask .tr-ask-a ul{padding-left:20px;}",
-    ".tr-ask sup a{font-size:11px;font-weight:700;color:var(--green);text-decoration:none;padding:0 1px;}",
-    ".tr-ask ol.tr-ask-src{margin:0;padding-left:22px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;}",
+    ".tr-ask sup a{font-size:0.6875rem;font-weight:700;color:var(--green);text-decoration:none;padding:0 1px;}",
+    ".tr-ask ol.tr-ask-src{margin:0;padding-left:22px;font-size:0.8125rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;}",
     ".tr-ask ol.tr-ask-src a{color:var(--ink);word-break:break-word;}",
     ".tr-ask .tr-ask-emerg b{display:block;margin-bottom:2px;}",
     ".tr-ask .tr-ask-disclaimer{color:var(--ink);font-weight:700;}",
-    ".tr-ask .tr-ask-wait{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;}",
+    ".tr-ask .tr-ask-wait{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:0.875rem;}",
     ".tr-ask .tr-ask-dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--green);animation:tr-ask-spin 0.9s linear infinite;flex:none;}",
     "@keyframes tr-ask-spin{to{transform:rotate(360deg);}}",
     "@media (prefers-reduced-motion: reduce){.tr-ask .tr-ask-dot{animation:none;border-top-color:var(--line);}}"
@@ -102,7 +106,7 @@
       var n = +m[1], src = sources[n - 1], href = src && safeUrl(src.url);
       if (!href) continue;
       if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-      frag.appendChild(h("sup", null, [h("a", { href: href, target: "_blank", rel: "noopener noreferrer", "aria-label": "Source " + n, text: String(n) })]));
+      frag.appendChild(h("sup", null, [h("a", { href: href, target: "_blank", rel: "noopener noreferrer", "aria-label": L("ask.source_n", "Source {n}", { n: n }), text: String(n) })]));
       last = m.index + m[0].length;
     }
     if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
@@ -143,7 +147,7 @@
     if (t.safety === "vet") kids.push(h("p", { class: "note", text: L("ask.this_needs_a_vets_judgement", "This needs a vet's judgement. Ring your vet practice for advice about your own puppy.") }));
     var srcs = (t.sources || []).filter(function (s) { return safeUrl(s.url); });
     if (srcs.length) {
-      kids.push(h("p", { class: "small", text: "Sources" }));
+      kids.push(h("p", { class: "small", text: L("ask.sources", "Sources") }));
       kids.push(h("ol", { class: "tr-ask-src" }, srcs.map(function (s) {
         return h("li", null, [h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.title || s.url })]);
       })));
@@ -181,7 +185,7 @@
     ta.value = state.draft;
     if (state.pending) ta.disabled = true;
     var count = h("span", { class: "tr-ask-count", "aria-live": "off" });
-    var send = h("button", { type: "submit", class: "btn", text: state.pending ? "Asking…" : "Ask" });
+    var send = h("button", { type: "submit", class: "btn", text: state.pending ? L("ask.asking", "Asking…") : L("ask.ask", "Ask") });
     function sync() {
       var n = ta.value.length;
       count.textContent = n + " / " + MAX_LEN;
@@ -196,7 +200,7 @@
     form.appendChild(ta);
     var bar = h("div", { class: "tr-ask-bar" }, [send, count]);
     if (state.turns.length && !state.pending) {
-      var clear = h("button", { type: "button", class: "btn ghost", text: "Clear" });
+      var clear = h("button", { type: "button", class: "btn ghost", text: L("ask.clear", "Clear") });
       clear.style.flex = "none";
       clear.addEventListener("click", function () { state.turns = []; state.error = ""; render(); });
       bar.appendChild(clear);
@@ -208,14 +212,40 @@
     sync();
   }
 
+  /* The Worker's errors (worker/ask/src/index.ts and validate.ts) come with English wording. The app shows its own
+     wording instead, chosen by what the Worker answered: the HTTP status, the resting flag, and for a status that
+     covers several cases the Worker's (fixed) English to tell them apart. The English here matches the Worker's, so
+     English is unchanged; German and Welsh get their translations (content/<locale>/strings.json, ask.err_*).
+     An error this table does not know falls back to the plain wording for its status, never to the Worker's English
+     in another language. */
   function errorText(status, body) {
-    // The Worker's overall spend cap (worker/ask/src/budget.ts): said in the person's language, not the Worker's English.
+    var said = body && typeof body.error === "string" ? body.error : "";
+    // The Worker's overall spend cap (worker/ask/src/budget.ts).
     if (body && body.resting === true) return L("ask.helper_resting", "The helper is resting right now. Please try again later. If you're worried about your pet's health, call your vet.");
-    if (body && typeof body.error === "string" && body.error) return body.error;
-    if (status === 429) return L("ask.youve_asked_a_lot_of", "You've asked a lot of questions this hour. Please try again later.");
+    if (status === 400) {
+      var max = /under (\d+) characters/.exec(said);
+      if (max) return L("ask.err_question_too_long", "Please keep your question under {n} characters.", { n: +max[1] });
+      if (/type a question/i.test(said)) return L("ask.err_no_question", "Please type a question.");
+      return L("ask.err_bad_request", "That question could not be sent. Please try again.");
+    }
+    if (status === 403) return L("ask.err_not_allowed", "This site is not allowed to use this service.");
+    if (status === 413) return L("ask.err_too_large", "That request is too large.");
+    if (status === 429) {
+      var n = /asked (\d+) questions/.exec(said);
+      return n ? L("ask.err_rate_limited", "You've asked {n} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet.", { n: +n[1] })
+        : L("ask.youve_asked_a_lot_of", "You've asked a lot of questions this hour. Please try again later.");
+    }
+    if (status === 504) return L("ask.that_took_too_long_please", "That took too long. Please try again.");
+    if (status === 503) {
+      if (/lots of people/i.test(said)) return L("ask.err_busy", "Lots of people are asking right now. Please try again in a minute.");
+      if (/not set up correctly/i.test(said)) return L("ask.err_set_up_wrong", "The question service is not set up correctly.");
+      if (/not set up yet/i.test(said)) return L("ask.err_not_set_up", "The question service is not set up yet.");
+    }
     if (status >= 500) return L("ask.sorry_something_went_wrong_please", "Sorry, something went wrong. Please try again in a minute.");
     return L("ask.sorry_that_didnt_work_please", "Sorry, that didn't work. Please try again.");
   }
+  /* An answer that is not an answer: the wording above, carried on the error so the catch below shows it as it is. */
+  function workerError(status, body) { var e = new Error(errorText(status, body)); e.fromWorker = true; return e; }
 
   // Usage statistics (js/telemetry.js; sent only with consent): the outcome only, never the question or the answer.
   function tel(props) { try { if (window.TRTelemetry) window.TRTelemetry.track("ai_question", props); } catch (e) { /* never break the box */ } }
@@ -249,7 +279,7 @@
     })
       .then(function (res) {
         return res.json().catch(function () { return null; }).then(function (body) {
-          if (!res.ok || !body || typeof body.answer !== "string") throw new Error(errorText(res.status, body));
+          if (!res.ok || !body || typeof body.answer !== "string") throw workerError(res.ok ? 0 : res.status, body);
           return body;
         });
       })
@@ -266,7 +296,7 @@
         tel({ result: err && err.name === "AbortError" ? "timeout" : "error", turn: state.turns.length });
         state.error = err && err.name === "AbortError"
           ? L("ask.that_took_too_long_please", "That took too long. Please try again.")
-          : err && err.message && !/fetch|network|load failed/i.test(err.message)
+          : err && err.fromWorker
             ? err.message
             : L("ask.couldnt_reach_the_question_service", "Couldn't reach the question service. Check your connection and try again.");
       })

@@ -52,6 +52,7 @@
     library_missing: "Sign-in did not load. Check your connection and reload the page.",
     offline: "You seem to be offline. Your progress is still saved on this device.",
     network: "We could not reach the server. Your progress is still saved on this device.",
+    server: "The server had a problem. Please try again in a few minutes. Your progress is still saved on this device.",
     signed_out: "Please sign in first.",
     session_expired: "Your sign-in has expired. Please sign in again.",
     invalid_email: "That email address does not look right.",
@@ -167,13 +168,17 @@
   }
 
   // Turns any error from Supabase, the network or the database into one of the codes above.
-  function classify(err) {
+  // httpStatus: the response's status where the error itself does not carry one (the database's answers: { error,
+  // status }). "server" is the service answering with a 5xx (it was reached, but had a problem); "network" is not
+  // reaching it at all (no connection, a timeout, the request failing on the way).
+  function classify(err, httpStatus) {
     if (!err) return "unknown";
     if (isOffline()) return "offline";
     var msg = String(err.message || err.error_description || err.msg || "").trim();
     var code = String(err.code || err.error_code || "");
-    var status = Number(err.status || err.statusCode || 0);
+    var status = Number(err.status || err.statusCode || httpStatus || 0);
     if (Object.prototype.hasOwnProperty.call(MESSAGES, msg)) return msg;   // our own database errors, e.g. "invite_used"
+    if (status >= 500 && status <= 599) return "server";
     if (err.name === "AbortError" || err.name === "AuthRetryableFetchError" ||
         /failed to fetch|networkerror|load failed|fetch failed|network request failed|timed? ?out/i.test(msg)) return "network";
     if (status === 429 || /rate limit|security purposes|too many/i.test(msg) || /rate_limit/.test(code)) return "too_many_requests";
@@ -379,7 +384,7 @@
         // A failure here only matters when the page was opened from a sign-in link.
         if (fromLink && started && started.error && !linkError) {
           var c = classify(started.error);
-          linkError = c === "link_other_browser" || c === "network" || c === "offline" ? c : "link_expired";
+          linkError = c === "link_other_browser" || c === "network" || c === "server" || c === "offline" ? c : "link_expired";
         }
       }
       var got = await client.auth.getSession();
@@ -423,7 +428,7 @@
       email: email.trim(),
       options: { emailRedirectTo: redirectUrl(), shouldCreateUser: true }
     });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true };
   });
 
@@ -433,7 +438,7 @@
     var token = String(code == null ? "" : code).replace(/\s/g, "");
     if (!/^\d{6,10}$/.test(token)) return fail("invalid_code");
     var res = await client.auth.verifyOtp({ email: email.trim(), token: token, type: "email" });
-    if (res && res.error) { var c = classify(res.error); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
+    if (res && res.error) { var c = classify(res.error, res.status); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
     if (res && res.data && res.data.user) setUser(res.data.user, "SIGNED_IN");
     return { ok: true, user: summary(currentUser) };
   });
@@ -444,7 +449,7 @@
     var th = String(tokenHash == null ? "" : tokenHash);
     if (!/^[A-Za-z0-9_-]{10,200}$/.test(th) || (type !== "magiclink" && type !== "signup")) return fail("invalid_code");
     var res = await client.auth.verifyOtp({ token_hash: th, type: type });
-    if (res && res.error) { var c = classify(res.error); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
+    if (res && res.error) { var c = classify(res.error, res.status); return fail(c === "unknown" || c === "not_allowed" ? "invalid_code" : c); }
     if (res && res.data && res.data.user) setUser(res.data.user, "SIGNED_IN");
     return { ok: true, user: summary(currentUser) };
   });
@@ -453,7 +458,7 @@
   var signOut = guarded(async function () {
     if (pending) await flushPush();
     var res = await client.auth.signOut({ scope: "local" });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     setUser(null, "SIGNED_OUT");
     return { ok: true };
   }, { network: false });
@@ -482,7 +487,7 @@
       adult_confirmed: p.adult_confirmed
     };
     var res = await client.from("profiles").upsert(row, { onConflict: "id" });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true };
   }, { user: true });
 
@@ -493,7 +498,7 @@
     var text = clip(wording, 2000);
     if (!text) return fail("invalid_input");
     var res = await client.from("consents").insert({ user_id: currentUser.id, kind: kind, granted: granted, wording: text });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true };
   }, { user: true });
 
@@ -518,7 +523,7 @@
         .upsert({ user_id: currentUser.id, state: state, client_version: typeof state.v === "number" ? state.v : null }, { onConflict: "user_id" })
         .select("updated_at")
         .single();
-      if (res && res.error) return fail(classify(res.error));
+      if (res && res.error) return fail(classify(res.error, res.status));
       return { ok: true, updated_at: res && res.data ? res.data.updated_at : null };
     } catch (e) {
       return fail(classify(e));
@@ -534,8 +539,8 @@
     var run = uploading.then(function () { return uploadNow(job.state); });
     uploading = run.catch(function () {});
     var result = await run;
-    // No connection: keep the latest copy and try again when the device is back online.
-    if (!result.ok && (result.error.code === "offline" || result.error.code === "network") && !pending) {
+    // No connection, or the server had a problem: keep the latest copy and try again when the device is back online.
+    if (!result.ok && (result.error.code === "offline" || result.error.code === "network" || result.error.code === "server") && !pending) {
       pending = { state: job.state, waiters: [] };
     }
     job.waiters.forEach(function (resolve) { resolve(result); });
@@ -561,7 +566,7 @@
   // The copy saved in the account: { ok: true, state, updated_at }. state is null if there is none yet.
   var pullProgress = guarded(async function () {
     var res = await client.from("progress").select("state, updated_at").eq("user_id", currentUser.id).maybeSingle();
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = res && res.data;
     return { ok: true, state: row ? row.state : null, updated_at: row ? row.updated_at : null };
   }, { user: true });
@@ -620,7 +625,7 @@
   // Creates a household with the caller as its owner. Resolves to { ok, household_id }.
   var createHousehold = guarded(async function (name, displayName) {
     var res = await client.rpc("create_household", { p_name: clip(name, 60) || "Our household", p_display_name: clip(displayName, 40) });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, household_id: res.data };
   }, { user: true });
 
@@ -631,13 +636,13 @@
     if (!hid) {
       var mine = await client.from("household_members").select("household_id")
         .eq("user_id", currentUser.id).eq("role", "owner").order("joined_at", { ascending: true }).limit(1);
-      if (mine && mine.error) return fail(classify(mine.error));
+      if (mine && mine.error) return fail(classify(mine.error, mine.status));
       hid = mine && mine.data && mine.data[0] ? mine.data[0].household_id : null;
       if (!hid) return fail("not_household_owner");
     }
     var res = await client.from("household_invites").insert({ household_id: hid }).select("code, expires_at").single();
     if (res && res.error) {
-      var c = classify(res.error);
+      var c = classify(res.error, res.status);
       return fail(c === "not_allowed" ? "not_household_owner" : c);
     }
     return { ok: true, code: res.data.code, expires_at: res.data.expires_at, link: siteBase() + "#invite=" + res.data.code };
@@ -648,7 +653,7 @@
     var c = normaliseCode(code);
     if (c.length < 6) return fail("invite_invalid");
     var res = await client.rpc("accept_invite", { code: c, p_display_name: clip(displayName, 40) });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = Array.isArray(res.data) ? res.data[0] : res.data;
     if (!row) return fail("invite_invalid");
     return { ok: true, household_id: row.household_id, name: row.household_name };
@@ -661,7 +666,7 @@
     var res = await client.from("household_members")
       .select("household_id, user_id, role, display_name, joined_at, households(name)")
       .order("joined_at", { ascending: true });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var byId = {}, order = [];
     (res.data || []).forEach(function (m) {
       var h = byId[m.household_id];
@@ -687,7 +692,7 @@
     var first = clip(details.first_name, 40);
     if (!first) return fail("name_required");
     var res = await client.rpc("issue_certificate", { p_first_name: first, p_nation: clip(details.nation, 20), p_parts: details.parts || {} });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     queueEmail("certificate", res.data);   // emails flag only: "your certificate", with the check link
     return { ok: true, code: res.data, link: siteFolder() + "verify.html?code=" + encodeURIComponent(res.data) };
   }, { user: true });
@@ -699,7 +704,7 @@
     var c = normaliseCode(code);
     if (!c) return { ok: true, valid: false, first_initial: null, nation: null, issued_at: null, server_marked: false };
     var res = await client.rpc("verify_certificate", { code: c });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     return { ok: true, valid: row.valid === true, first_initial: row.first_initial || null, nation: row.nation || null, issued_at: row.issued_at || null,
       server_marked: row.server_marked === true };
@@ -716,7 +721,7 @@
     details = details || {};
     var bank = details.bank === "cat" ? "cat" : "dog";
     var res = await client.rpc("start_test_attempt", { p_bank: bank, p_nation: clip(details.nation, 20) });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var d = res.data || {};
     var ids = Array.isArray(d.question_ids) ? d.question_ids.filter(function (x) { return typeof x === "string" && QUESTION_ID.test(x); }) : [];
     if (!ATTEMPT_ID.test(String(d.attempt_id || "")) || !ids.length) return fail("unknown");
@@ -733,7 +738,7 @@
       if (QUESTION_ID.test(k)) clean[k] = Number.isInteger(v) && v >= 0 ? v : null;
     });
     var res = await client.rpc("submit_test_attempt", { p_attempt: attemptId, p_answers: clean });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var d = res.data || {};
     if (!Number.isInteger(d.score) || !Array.isArray(d.blocks)) return fail("unknown");
     return { ok: true, score: d.score, total: Number.isInteger(d.total) ? d.total : null, blocks: d.blocks.map(Number), passed: d.passed === true };
@@ -813,7 +818,7 @@
 
   function rpcVoid(name, args) {
     return client.rpc(name, args).then(function (res) {
-      if (res && res.error) return fail(classify(res.error));
+      if (res && res.error) return fail(classify(res.error, res.status));
       return { ok: true };
     });
   }
@@ -821,7 +826,7 @@
   // Your own profile: { ok, profile: { first_name, adult_confirmed, nation, plans_when } or null }.
   var getProfile = guarded(async function () {
     var res = await client.from("profiles").select("first_name, adult_confirmed, nation, plans_when").eq("id", currentUser.id).maybeSingle();
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var p = res ? res.data : null;
     return { ok: true, profile: p ? { first_name: p.first_name || null, adult_confirmed: p.adult_confirmed === true, nation: p.nation || null, plans_when: p.plans_when || null } : null };
   }, { user: true });
@@ -831,7 +836,7 @@
     var k = areaKey(area);
     if (k.length < 2) return fail("area_required");
     var res = await client.rpc("list_meetups", { p_area: k });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, area: k, meetups: (res.data || []).map(meetupRow) };
   }, { user: true });
 
@@ -858,7 +863,7 @@
     if (m.venue_type != null) args.p_venue_type = m.venue_type;
     if (town) args.p_town = town;
     var res = await client.rpc("create_meetup", args);
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, id: res.data };
   }, { user: true });
 
@@ -886,7 +891,7 @@
   // Second version (0030_meetups2.sql): the rules, the organiser step, waitlists, my meet-ups, check-ins, notices.
   function rpcData(name, args, shape) {
     return client.rpc(name, args).then(function (res) {
-      if (res && res.error) return fail(classify(res.error));
+      if (res && res.error) return fail(classify(res.error, res.status));
       return shape(res ? res.data : null);
     });
   }
@@ -1030,7 +1035,7 @@
     var res = await client.from("partner_members")
       .select("role, joined_at, partner_orgs(id, name, type, area, website, reg_number, verification, verification_note, plan, plan_until, logo_url, colour, welcome)")
       .eq("user_id", currentUser.id).order("joined_at", { ascending: true });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, orgs: (res.data || []).filter(function (m) { return m.partner_orgs; }).map(function (m) { return orgRow(m.partner_orgs, m.role); }) };
   }, { user: true });
 
@@ -1041,7 +1046,7 @@
     var bad = orgProblem(f, true);
     if (bad) return fail(bad);
     var res = await client.rpc("create_partner_org", { p_name: f.name, p_type: f.type, p_area: f.area, p_website: f.website, p_reg_number: f.reg_number, p_display_name: clip(displayName, 40) });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, id: res.data };
   }, { user: true });
 
@@ -1055,7 +1060,7 @@
     var bad = orgProblem(f, false);
     if (bad) return fail(bad);
     var res = await client.from("partner_orgs").update(f).eq("id", orgId).select("id");
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     if (!res || !res.data || !res.data.length) return fail("not_partner_owner");
     return { ok: true };
   }, { user: true });
@@ -1064,7 +1069,7 @@
   var listPartnerMembers = guarded(async function (orgId) {
     if (badId(orgId)) return fail("invalid_input");
     var res = await client.from("partner_members").select("user_id, display_name, role, joined_at").eq("org_id", orgId).order("joined_at", { ascending: true });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, members: (res.data || []).map(function (m) {
       return { user_id: m.user_id, display_name: m.display_name || null, role: m.role, joined_at: m.joined_at, is_me: m.user_id === currentUser.id };
     }) };
@@ -1075,7 +1080,7 @@
   var invitePartnerColleague = guarded(async function (orgId, role) {
     if (badId(orgId) || (role && ["staff", "owner"].indexOf(role) < 0)) return fail("invalid_input");
     var res = await client.rpc("create_partner_staff_invite", { p_org: orgId, p_role: role || "staff" });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     if (!row.code) return fail("unknown");
     return { ok: true, code: row.code, expires_at: row.expires_at, link: colleagueLink(row.code) };
@@ -1086,7 +1091,7 @@
     var c = normaliseCode(code);
     if (c.length < 6) return fail("invite_invalid");
     var res = await client.rpc("accept_partner_staff_invite", { p_code: c, p_display_name: clip(displayName, 40) });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     if (!row.org_id) return fail("invite_invalid");
     return { ok: true, org_id: row.org_id, name: row.org_name };
@@ -1110,7 +1115,7 @@
     if (email && invite.emailConsent !== true) return fail("email_consent");
     if (email && !validEmail(email)) return fail("invalid_email");
     var res = await client.rpc("create_partner_invite", { p_org: orgId, p_reference: ref, p_email: email, p_email_consent: !!email });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     if (!row.code) return fail("unknown");
     if (email) queueEmail("partner_invite", row.code);   // emails flag only; the database checks the email consent again
@@ -1132,8 +1137,8 @@
     if (badId(orgId)) return fail("invalid_input");
     var both = await Promise.all([client.rpc("partner_dashboard", { p_org: orgId }), client.rpc("partner_counts", { p_org: orgId })]);
     var rows = both[0], counts = both[1];
-    if (rows && rows.error) return fail(classify(rows.error));
-    if (counts && counts.error) return fail(classify(counts.error));
+    if (rows && rows.error) return fail(classify(rows.error, rows.status));
+    if (counts && counts.error) return fail(classify(counts.error, counts.status));
     var c = (Array.isArray(counts.data) ? counts.data[0] : counts.data) || {};
     var num = function (x) { return typeof x === "number" ? x : null; };
     return {
@@ -1163,7 +1168,7 @@
     if (badId(orgId)) return fail("invalid_input");
     var res = await client.from("partner_audit").select("action, detail, actor_id, created_at").eq("org_id", orgId)
       .order("created_at", { ascending: false }).limit(50);
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, items: res.data || [] };
   }, { user: true });
 
@@ -1174,7 +1179,7 @@
     var c = normaliseCode(code);
     if (c.length < 6) return { ok: true, valid: false, reason: "invite_invalid", org: null };
     var res = await client.rpc("partner_invite_info", { p_code: c });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     var valid = row.valid === true;
     return { ok: true, valid: valid, reason: valid ? null : row.reason || "invite_invalid",
@@ -1187,7 +1192,7 @@
     var c = normaliseCode(code);
     if (c.length < 6) return fail("invite_invalid");
     var res = await client.rpc("accept_partner_invite", { p_code: c });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var row = (Array.isArray(res.data) ? res.data[0] : res.data) || {};
     if (!row.org_id) return fail("invite_invalid");
     return { ok: true, org_id: row.org_id, org: orgRow(row), sharing: row.sharing === true };
@@ -1216,7 +1221,7 @@
   // The groups the caller has joined: { ok, cohorts: [{ org_id, org: {...}, joined_at, sharing, sharing_since }] }.
   var myPartnerCohorts = guarded(async function () {
     var res = await client.rpc("my_partner_cohorts");
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, cohorts: (res.data || []).map(function (r) {
       return { org_id: r.org_id, org: orgRow(r), joined_at: r.joined_at, sharing: r.sharing === true, sharing_since: r.sharing_since || null };
     }) };
@@ -1235,7 +1240,7 @@
   var deleteAccount = guarded(async function () {
     dropPending();
     var res = await client.rpc("delete_my_account");
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* the account is already gone */ }
     forget(CHANGED_KEY);
     setUser(null, "SIGNED_OUT");
@@ -1246,7 +1251,7 @@
   // signed-in person, as one JSON object. Resolves to { ok, data }.
   var exportMyData = guarded(async function () {
     var res = await client.rpc("export_my_data");
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, data: res ? res.data : null };
   }, { user: true });
 
@@ -1257,7 +1262,7 @@
   // The caller's own passes that have not been refunded. Resolves to { ok, passes: [{ pass, source, granted_at }] }.
   var listEntitlements = guarded(async function () {
     var res = await client.from("entitlements").select("pass, source, granted_at").is("revoked_at", null);
-    if (res.error) return fail(classify(res.error));
+    if (res.error) return fail(classify(res.error, res.status));
     return { ok: true, passes: (res.data || []).map(function (r) { return { pass: r.pass, source: r.source, granted_at: r.granted_at }; }) };
   }, { user: true });
 
@@ -1265,7 +1270,7 @@
   // first four members). Resolves to { ok, covered: true | false }.
   var householdPass = guarded(async function () {
     var res = await client.rpc("household_pass_for_me");
-    if (res.error) return fail(classify(res.error));
+    if (res.error) return fail(classify(res.error, res.status));
     return { ok: true, covered: res.data === true };
   }, { user: true });
 
@@ -1304,7 +1309,7 @@
     if (c.length < 6) return fail("invite_invalid");
     if (!validEmail(to)) return fail("invalid_email");
     var res = await client.rpc("queue_email", { p_template: "household_invite", p_ref: c, p_to: to, p_locale: emailLocale() });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true };
   }, { user: true });
 
@@ -1429,7 +1434,7 @@
   // { live_reminders, quiet_from, quiet_to, tz } or null when never set.
   var pushPrefs = guarded(async function () {
     var res = await client.from("push_prefs").select("live_reminders, quiet_from, quiet_to, tz").limit(1);
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, prefs: res.data && res.data[0] ? res.data[0] : null };
   }, { user: true });
   var pushSetPrefs = guarded(function (p) {
@@ -1447,7 +1452,7 @@
     var c = normaliseCode(code);
     if (c.length < 6) return fail("pilot_code_invalid");
     var res = await client.rpc("pilot_join", { p_code: c });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var r = res.data || {};
     if (r.ok !== true) return fail(r.error === "pilot_already_joined" ? "pilot_already_joined" : "pilot_code_invalid");
     return { ok: true, cohort: String(r.cohort || ""), joined_at: r.joined_at || null, already: r.already === true };
@@ -1456,7 +1461,7 @@
   // Your pilot group: { ok, cohort: { label, joined_at } or null }.
   var pilotMe = guarded(async function () {
     var res = await client.rpc("pilot_me");
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     var r = res.data;
     return { ok: true, cohort: r && r.cohort ? { label: String(r.cohort), joined_at: r.joined_at || null } : null };
   }, { user: true });
@@ -1477,7 +1482,7 @@
     var image = typeof item.image === "string" && item.image ? item.image : null;
     var res = await client.rpc("pilot_send_feedback", { p_client_id: id, p_what: what, p_rating: rating,
       p_context: item.context && typeof item.context === "object" ? item.context : {}, p_image: image });
-    if (res && res.error) return fail(classify(res.error));
+    if (res && res.error) return fail(classify(res.error, res.status));
     return { ok: true, id: res.data || null };
   }, { user: true });
 

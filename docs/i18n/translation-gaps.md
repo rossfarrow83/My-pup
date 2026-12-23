@@ -323,3 +323,33 @@ rest:
 Still English on purpose, like main.js's "Could not load the course": the start-up watchdog in `js/telemetry.js`
 ("Could not load the course", "This is taking a long time", "Check your connection and try again.", "Try again"),
 shown only when the app's own files (the wording files among them) did not arrive.
+
+
+## Robustness, second round (branch `feat/robust2`, docs/robustness.md; drafts)
+
+The simulation open in another tab (`features/simui/tablock.js`), a server that had a problem (`js/cloud.js`,
+`cloud.error.server`), and the AI helper's errors and labels in the app's own words (`js/ask.js`). Drafts that need a
+native speaker (German in "du", Welsh in "chi"), like the rest. The AI helper's error wording follows the Worker's
+English (`worker/ask/src`), which stays English and is not shown in German or Welsh any more.
+
+| Key | English | German draft | Welsh draft |
+|---|---|---|---|
+| `robust.sim_elsewhere_title` | The game is open in another tab | Das Spiel ist in einem anderen Tab geöffnet | Mae’r gêm ar agor mewn tab arall |
+| `robust.sim_elsewhere` | Your puppy's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other. | Der Probelauf mit deinem Welpen läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben. | Mae treial eich ci bach yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd. |
+| `robust.sim_play_here` | Play here instead | Stattdessen hier spielen | Chwarae yma yn lle hynny |
+| `robust.sim_play_here_note` | The other tab then stops and shows this message instead. You carry on from where it got to. | Der andere Tab hält dann an und zeigt stattdessen diese Nachricht. Du machst dort weiter, wo er war. | Bydd y tab arall wedyn yn stopio ac yn dangos y neges hon yn lle hynny. Byddwch chi’n parhau o’r man lle’r oedd e wedi cyrraedd. |
+| `cloud.error.server` | The server had a problem. Please try again in a few minutes. Your progress is still saved on this device. | Der Server hatte ein Problem. Bitte versuch es in ein paar Minuten noch einmal. Dein Fortschritt ist weiter auf diesem Gerät gespeichert. | Cafodd y gweinydd broblem. Rhowch gynnig arall arni ymhen ychydig funudau. Mae eich cynnydd yn dal wedi’i gadw ar y ddyfais hon. |
+| `ask.err_question_too_long` | Please keep your question under {n} characters. | Bitte halte deine Frage unter {n} Zeichen. | Cadwch eich cwestiwn o dan {n} nod, os gwelwch yn dda. |
+| `ask.err_no_question` | Please type a question. | Bitte gib eine Frage ein. | Teipiwch gwestiwn, os gwelwch yn dda. |
+| `ask.err_bad_request` | That question could not be sent. Please try again. | Diese Frage konnte nicht gesendet werden. Bitte versuch es nochmal. | Doedd dim modd anfon y cwestiwn hwnnw. Rhowch gynnig arall arni. |
+| `ask.err_not_allowed` | This site is not allowed to use this service. | Diese Website darf diesen Dienst nicht nutzen. | Does dim caniatâd i’r wefan hon ddefnyddio’r gwasanaeth hwn. |
+| `ask.err_too_large` | That request is too large. | Diese Anfrage ist zu groß. | Mae’r cais hwnnw’n rhy fawr. |
+| `ask.err_rate_limited` | You've asked {n} questions this hour. Please try again later. If you're worried about your puppy's health, call your vet. | Du hast in dieser Stunde {n} Fragen gestellt. Bitte versuch es später nochmal. Wenn du dir Sorgen um die Gesundheit deines Welpen machst, ruf deine Tierarztpraxis an. | Rydych chi wedi gofyn {n} cwestiwn yr awr hon. Rhowch gynnig arall arni yn nes ymlaen. Os ydych chi’n poeni am iechyd eich ci bach, ffoniwch eich milfeddyg. |
+| `ask.err_busy` | Lots of people are asking right now. Please try again in a minute. | Gerade fragen sehr viele Leute. Bitte versuch es in einer Minute nochmal. | Mae llawer o bobl yn gofyn ar hyn o bryd. Rhowch gynnig arall arni ymhen munud. |
+| `ask.err_set_up_wrong` | The question service is not set up correctly. | Der Fragedienst ist nicht richtig eingerichtet. | Dydy’r gwasanaeth cwestiynau ddim wedi’i osod yn gywir. |
+| `ask.err_not_set_up` | The question service is not set up yet. | Der Fragedienst ist noch nicht eingerichtet. | Dydy’r gwasanaeth cwestiynau ddim wedi’i osod eto. |
+| `ask.ask` | Ask | Fragen | Gofyn |
+| `ask.asking` | Asking… | Wird gefragt… | Yn gofyn… |
+| `ask.clear` | Clear | Leeren | Clirio |
+| `ask.sources` | Sources | Quellen | Ffynonellau |
+| `ask.source_n` | Source {n} | Quelle {n} | Ffynhonnell {n} |

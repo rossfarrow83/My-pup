@@ -1,12 +1,12 @@
 /* Partner invites in the app (features/partners/): the "Invited by" band, the sharing screen and the Me card.
    The band's colour (--pc) is the partner's, only when white text on it has at least 4.5:1 contrast. */
 .pband { --pc: #1B7A4B; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
-.pband p { font-size: 15px; line-height: 1.25; }
+.pband p { font-size: 0.9375rem; line-height: 1.25; }
 .pband p span { opacity: 0.92; }
 .pband.small { padding: 8px 12px; }
 .pband.small .plogo { width: 32px; height: 32px; font-size: 14px; }
 .plogo { width: 44px; height: 44px; border-radius: 8px; background: #FFFFFF; object-fit: contain; flex: none; }
-.pinit { display: grid; place-items: center; color: var(--pc); font-weight: 800; font-family: var(--display); font-size: 17px; }
+.pinit { display: grid; place-items: center; color: var(--pc); font-weight: 800; font-family: var(--display); font-size: 1.0625rem; }
 .pmsg { margin: 0; }
 .pmsg blockquote { margin: 0; font-style: italic; }
 ul.pdo, ul.pdont { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }

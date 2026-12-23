@@ -25,7 +25,7 @@ export const MAX_AGE_MS = 12 * 3600 * 1000;    // the server refuses actions old
 export const MOMENT_GRACE_MS = 2 * 60 * 1000;  // either side of a moment's window, for phone clocks slightly out
 export const GROUPS = ["morning", "day", "evening", "night"];
 /* Server answers that mean "try again later": the action stays in the queue. */
-export const RETRY_CODES = ["offline", "network", "session_expired", "too_many_requests", "unknown", "signed_out", "library_missing"];
+export const RETRY_CODES = ["offline", "network", "server", "session_expired", "too_many_requests", "unknown", "signed_out", "library_missing"];
 
 /* Rule 1: the total order. */
 export const cmp = (a, b) => (a.at - b.at) || (a.cid < b.cid ? -1 : a.cid > b.cid ? 1 : 0);

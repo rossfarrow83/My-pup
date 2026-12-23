@@ -7,6 +7,8 @@
    - cloud: the signed-in account's entitlements rows (TRCloud.listEntitlements), and a household pass held by
      someone in their household (TRCloud.householdPass), refreshed at start-up and on sign-in.
    Client-side gating only for now: the server enforces it later (see docs/payments.md). */
+import { onOtherTab, parseRaw, same, unionById } from "../../core/tabs.js";
+
 export const PAY_KEY = "trialrun.pay.v1";
 
 const blank = () => ({ v: 1, install: "", web: [], store: null, cloud: { passes: [], household: false }, seen: {} });
@@ -20,6 +22,19 @@ function read() {
   if (!P.seen || typeof P.seen !== "object") P.seen = {};
   return P;
 }
+/* Another tab or window saved the passes (core/tabs.js): take its copy over, keeping any web payment only this tab
+   has (a pass paid for is never dropped), and save that back for the other tab. */
+onOtherTab(PAY_KEY, (raw) => {
+  if (raw == null) { P = null; return true; }
+  const d = parseRaw(raw);
+  if (d === undefined || !P) { P = null; return true; }
+  const mine = P;
+  P = null;
+  const th = JSON.parse(JSON.stringify(read()));
+  P.web = unionById(P.web, mine.web, { id: "ref" });
+  if (!same(P, th)) write();
+  return true;
+});
 function write() { try { localStorage.setItem(PAY_KEY, JSON.stringify(P)); } catch (e) { /* storage unavailable: keep it for this visit */ } }
 export function payStore() { return read(); }
 /* For tests and "forget this device's passes". */

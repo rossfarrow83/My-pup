@@ -20,7 +20,7 @@
 .tw-q p { margin: 0 0 6px; }
 .tw-quick { margin-top: 12px; }
 .tw-stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.tw-sticker { display: flex; align-items: center; gap: 8px; border: 2px solid var(--tw-accent); border-radius: 12px; padding: 6px 8px; font-size: 14px; }
+.tw-sticker { display: flex; align-items: center; gap: 8px; border: 2px solid var(--tw-accent); border-radius: 12px; padding: 6px 8px; font-size: 0.875rem; }
 .tw-sticker .tw-icon { flex: none; width: 28px; height: 28px; color: var(--tw-accent); }
 
 /* A thin seasonal line under the top bar (data-season on <html>, set while an event is on). */

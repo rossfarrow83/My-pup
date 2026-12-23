@@ -15,6 +15,7 @@
 import { plainJson } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
 import { ymd } from "../../core/util.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 export const CHECKIN_KEY = "trialrun.checkins.v1";
 export const CONSENT_VERSION = "2026-12";
@@ -63,6 +64,8 @@ export function ciLoad() {
   for (const sp of ["dog", "cat"]) mem[sp] = Object.assign(blank(), mem[sp] && typeof mem[sp] === "object" ? mem[sp] : {});
   return mem;
 }
+/* Another tab or window saved the check-ins (core/tabs.js): read them again. */
+onOtherTab(CHECKIN_KEY, () => { mem = null; return true; });
 export function ciPersist() { try { localStorage.setItem(CHECKIN_KEY, JSON.stringify(ciLoad())); } catch (e) { /* this visit only */ } }
 export const ciMine = () => ciLoad()[ciSpecies()];
 export const ciConsented = () => !!ciMine().consent;

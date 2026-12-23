@@ -2,12 +2,15 @@
 
    Kept apart from the app's saved progress (S), so none of it is synced to the account with the progress:
      trialrun.pilot.v1 = { outbox: [feedback waiting to be sent], code: "pilot code from a link", want: true once the
-                          person pressed Join before signing in, joined: { label, at } once in a pilot group }
+                          person pressed Join before signing in, joined: { label, at } once in a pilot group,
+                          gone: [ids of feedback sent or deleted, the last OUTBOX_MAX * 3] }
    Feedback waits in the outbox only after the person pressed Send (with accounts off, or before signing in). It is
-   deleted from the phone as soon as the server has it, or when the person deletes it in Me. */
+   deleted from the phone as soon as the server has it, or when the person deletes it in Me. With the app open in two
+   tabs, each tab's outbox is the union of both (by id), less what either tab sent or deleted (gone). */
 import { FLAGS, flag } from "../../core/flags.js";
 import { LOCALE } from "../../core/i18n.js";
 import { S } from "../../core/state.js";
+import { onOtherTab, parseRaw, same, unionById, unionOf } from "../../core/tabs.js";
 
 export const pilotOn = () => flag("pilot") === true;
 /* The app's version, as in package.json (core/version.js, kept in step by scripts/version.mjs). */
@@ -16,22 +19,45 @@ export const PILOT_KEY = "trialrun.pilot.v1";
 export const OUTBOX_MAX = 10;
 export const IMAGE_MAX = 400000;   /* characters of the picture's data: URL; the database refuses more */
 
-const blank = () => ({ outbox: [], code: "", want: false, joined: null });
+const blank = () => ({ outbox: [], code: "", want: false, joined: null, gone: [] });
+const GONE_MAX = OUTBOX_MAX * 3;
+function cleanStore(d) {
+  const o = blank();
+  if (d && typeof d === "object") {
+    o.outbox = Array.isArray(d.outbox) ? d.outbox.filter((x) => x && typeof x.id === "string").slice(-OUTBOX_MAX) : [];
+    o.code = typeof d.code === "string" ? d.code.slice(0, 32) : "";
+    o.want = d.want === true;
+    o.joined = d.joined && typeof d.joined.label === "string" ? { label: d.joined.label.slice(0, 80), at: d.joined.at || null } : null;
+    o.gone = Array.isArray(d.gone) ? d.gone.filter((x) => typeof x === "string").slice(-GONE_MAX) : [];
+  }
+  return o;
+}
 let cache = null;
 export function pilotStore() {
   if (cache) return cache;
-  cache = blank();
-  try {
-    const d = JSON.parse(localStorage.getItem(PILOT_KEY) || "null");
-    if (d && typeof d === "object") {
-      cache.outbox = Array.isArray(d.outbox) ? d.outbox.filter((x) => x && typeof x.id === "string").slice(-OUTBOX_MAX) : [];
-      cache.code = typeof d.code === "string" ? d.code.slice(0, 32) : "";
-      cache.want = d.want === true;
-      cache.joined = d.joined && typeof d.joined.label === "string" ? { label: d.joined.label.slice(0, 80), at: d.joined.at || null } : null;
-    }
-  } catch (e) { /* nothing saved, or storage unavailable */ }
+  try { cache = cleanStore(JSON.parse(localStorage.getItem(PILOT_KEY) || "null")); } catch (e) { cache = blank(); /* nothing saved, or storage unavailable */ }
   return cache;
 }
+/* Takes feedback out of the outbox (sent, or deleted by the person), remembering its id for the other tab. */
+export function dropFromOutbox(ids) {
+  const st = pilotStore(), out = new Set(ids);
+  st.outbox = st.outbox.filter((x) => !out.has(x.id));
+  st.gone = unionOf(st.gone, ids).slice(-GONE_MAX);
+}
+/* Another tab or window saved the store (core/tabs.js): its outbox and this one's together, less what either sent or
+   deleted; the code and the group, the other tab's (they change only by a tap there). Changed in place, so a send
+   under way here carries on with the same store. */
+onOtherTab(PILOT_KEY, (raw) => {
+  const st = pilotStore();
+  if (raw == null) { Object.assign(st, blank()); return true; }
+  const d = parseRaw(raw);
+  if (d === undefined) return false;
+  const th = cleanStore(d), gone = unionOf(th.gone, st.gone).slice(-GONE_MAX);
+  const outbox = unionById(th.outbox, st.outbox, { gone: new Set(gone) }).slice(-OUTBOX_MAX);
+  Object.assign(st, th, { outbox, gone });
+  if (!same(st, th)) savePilot();
+  return true;
+});
 /* Saves the store. False when the phone's storage is full or unavailable (the caller says so). */
 export function savePilot() {
   try { localStorage.setItem(PILOT_KEY, JSON.stringify(pilotStore())); return true; } catch (e) { return false; }

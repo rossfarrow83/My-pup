@@ -24,6 +24,7 @@ import { STOPS, stopInfo } from "../road.js";
 import { allPassed, certReady } from "../screens.js";
 import { notifyExt } from "../trial/reminders.js";
 import { LC_DAY, LC_STEPS, lcDays, lcDeviceTimes, lcDismissKey, lcMidnight, lcPick, lcRules, lcSteps, lcValidYmd, lcYmd } from "./plan.js";
+import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("lc-card", "progress");
 registerMeCard("lc-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
@@ -62,6 +63,8 @@ export function lcState() {
   if (!ST) { let d = null; try { d = JSON.parse(localStorage.getItem(LC_KEY) || "null"); } catch (e) { d = null; } ST = lcClean(d); }
   return ST;
 }
+/* Another tab or window saved it (core/tabs.js): read it again. */
+onOtherTab(LC_KEY, () => { ST = null; return true; });
 function keep() { try { localStorage.setItem(LC_KEY, JSON.stringify(ST)); } catch (e) { /* this visit only */ } }
 
 /* ---------- What has happened (read from the app, never asked) ---------- */

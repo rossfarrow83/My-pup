@@ -24,7 +24,9 @@ to `tests/shots/robust/`). CI runs it in the app job (part 3 of 6) and under the
    syncing progress (the `TRCloud` stand-in answering as `js/cloud.js` does), usage statistics (`analytics_ingest`),
    the AI helper, `flags.json`, the lesson clips' list, captions and poster, and meet-ups in Near you. The first screen
    must not wait for any of them. The real `js/cloud.js` with the Supabase library is checked too: sending a sign-in
-   code when the service answers 500, times out, fails or is slow.
+   code when the service answers 500, times out, fails or is slow (a 500 must say the server had a problem, a failure
+   or a timeout that it could not be reached). And the AI helper's errors in English, German and Welsh: each error the
+   Worker gives (its status and English, checked against `worker/ask/src`) must show the app's wording for it.
 3. **Storage problems**: saving refused from the start (private browsing, storage full), storage filling up in the
    middle of a visit and then having room again, storage switched off altogether (`window.localStorage` throws), a
    save that is not JSON, a save with the wrong shapes in it, a save from an older version (before the Road, the old
@@ -32,9 +34,18 @@ to `tests/shots/robust/`). CI runs it in the app job (part 3 of 6) and under the
 4. **A new service worker version arriving mid-session** (in the middle of a lesson card), then offline straight
    after; and **the app open in two tabs** at once, each finishing lessons, one in the middle of a lesson while the
    other finishes another.
-5. **Small screens and large text**: 320 x 480, 200% zoom (640 x 360 CSS pixels) and text twice as large (every font
-   size in px doubled, as a phone's text size setting scales them): the first run, every tab, a lesson, the theory
-   test and the simulation, with nothing off the side of the screen and every control reachable.
+5. **Small screens and large text**: 320 x 480, 200% zoom (640 x 360 CSS pixels), text twice as large (the browser's
+   default font size at 32px) and the browser's default font size at 24px at 320, 390 and 1280 wide (set as the
+   browser's own setting is, `Page.setFontSizes`): the first run, every tab, a lesson, the theory test and the
+   simulation, with the text that much larger, nothing off the side of the screen and every control reachable.
+6. **Two tabs, beyond the progress**: every `trialrun.*` key in the app's code must say how a second tab shares it (a
+   new key fails the test until it does), and each store that merges or takes over must register with
+   `core/tabs.js`. Then, with the companion and the pilot on and two tabs open: the companion record set up in one
+   tab and entries logged in both, two saves at the same moment, an entry removed in one tab; feedback waiting in the
+   pilot's outbox from both tabs, and sent from one; a sound setting changed in each tab; and the tabs settle (no
+   saving back and forth). And **the simulation in two tabs at once**: the second tab says the game is open in
+   another tab, does not save over it, takes it over with "Play here instead" (the first tab then says so in turn,
+   and the game carries on from where it was), and the first tab gets the game back when the second is closed.
 
 ## What broke, and what was fixed
 
@@ -44,6 +55,11 @@ to `tests/shots/robust/`). CI runs it in the app job (part 3 of 6) and under the
 | A save that cannot be read (cut short, not JSON, not a save) | Treated as a new visitor: the first run, and the first save overwrote the old progress. | `loadSaved()` puts it aside under `trialrun.v1.unreadable` (a second one under `.last`) instead, and the notice says the course started again and a copy was kept. Download my data includes the copy. A save that `migrate()` cannot handle is put aside the same way (`main.js` `start()`; none of the damaged shapes tested needed it). |
 | Two tabs open | The tab with older progress in memory undid the other's on its next save (a finished lesson disappeared). | `features/robust.js` takes the other tab's progress over as soon as it saves (the `storage` event), keeping this tab's own screen and its place in a lesson, without saving it again; a toast says so ("Progress from another tab or window is shown here too."), at once or when the tab is next looked at. |
 | A file the first screen needs does not arrive (no service worker copy yet) | "Loading…" for ever. | A watchdog at the end of `js/telemetry.js` (a classic script, so it runs when a module cannot): when `main.js` or one of its imports cannot be fetched, "Could not load the course" with Try again; when the start-up is still waiting 20 seconds after the page loaded, "This is taking a long time" with Try again. Fixed English, like `main.js` `loadFailed()`, as the wording files may be what is missing. It only replaces the start-up "Loading…". |
+| Other stores in two tabs (the companion, the pilot's outbox, settings: each under its own `trialrun.*` key) | Each tab kept its copy in memory, so the last tab to save put its older copy back over the other's: an entry logged, or feedback waiting, in the other tab was lost. | `core/tabs.js`: each store says what to do when another tab saves its key. Logs and outboxes merge: the companion's entries are the union of both tabs' by id, the more recently changed copy of each winning, less those taken off either device (a short `gone` list in the record); the pilot's outbox likewise, less what either tab sent or deleted (`gone`); payments keep any web payment only one tab has; live households keep actions still waiting to be sent. Settings and other records (notifications, sound, check-ins, lifecycle, Me's open sections, surveys, podcasts' places, research, widgets, offline notes, the rating record) are taken over from the other tab. A merge that adds something is saved back for the other tab; one that adds nothing is not, so the tabs settle at once. Stores that read storage each time they are used needed nothing. |
+| The simulation played in two tabs at once | Both ran the game in memory and saved it about every two seconds, each over the other. | `features/simui/tablock.js`: the tab showing a trial under way, in view, holds `trialrun.simtab.v1` and says so every 2.5 seconds; it lets go when hidden or off the trial. A second tab opening the trial says "The game is open in another tab", with "Play here instead"; it never saves the game meanwhile (`SAVE_GUARD`), and the playing tab keeps its own game when the other tab's progress comes in (`robust.js` `KEEP_OWN`). Switching between tabs needs nothing: the hidden tab has let go. A game replaced from another tab is loaded again before the next save (`store.js` `adopt`, `__save`). |
+| A 500 from the accounts service | "We could not reach the server", as for no connection. | `js/cloud.js` gives a new code, `server` (a 5xx from sign-in, or a database answer's 5xx status): "The server had a problem. Please try again in a few minutes. Your progress is still saved on this device." The places that keep things to try again later on `network` (progress uploads, the pilot's outbox, live households, offline actions, a partner invite) do the same on `server`. |
+| The AI helper's errors in German and Welsh | The Worker's English, as it came. | `js/ask.js` shows the app's own wording for each error, chosen by the status, the `resting` flag and, where one status covers several cases (400, 503), the Worker's fixed English (`ask.err_*`, `ask.helper_resting`...). The Worker is unchanged; English reads as before. The box's labels (Ask, Asking, Clear, Sources) are translated too. |
+| Text and the browser's default font size | The app's text was sized in px, so the browser's default font size setting changed nothing. | Every font size in `www/css/*.css`, `pages.css`, `back.css`, `launch.css`, `js/ask.js` and the app's own inline styles is now in rem (px / 16), so it follows the setting; at the default 16px every box and font size is exactly as before (compared element by element on 12 screens at 320, 390 and 1280 wide, with the shipped flags and with every flag on). Left in px on purpose: the L and P plates and partner logo marks (fixed-size marks), canvas drawing (the share card, the backers' card), and the admin and partner consoles. |
 | A course screen's file does not arrive after the first screen | The Learn or Me tab quietly showed the Road instead; lessons could not be reached and nothing said why. | `core/lazy.js` keeps the names that failed (`laterFailed`); `core/router.js` then draws that screen as "This part of the app couldn't load. Check your connection and try again." with Try again (a reload), under the tab's heading. |
 
 Everything else held: offline from the start and mid-lesson, mid-test and mid-game with progress kept over reloads;
@@ -55,27 +71,26 @@ service worker taking over mid-lesson; small screens and large text.
 These fixes are not behind a flag: they change nothing while storage, the network and the app's files behave, and
 they are what keeps a pilot household's progress safe when they do not.
 
-New wording: `robust.*` in `content/<locale>/strings.json`; the German and Welsh are drafts for native review
-(`docs/i18n/translation-gaps.md`).
+New wording: `robust.*` (the storage notice, the second tab, the simulation open in another tab), `cloud.error.server`
+and `ask.err_*`, `ask.ask`, `ask.asking`, `ask.clear`, `ask.sources`, `ask.source_n` in `content/<locale>/strings.json`;
+the German and Welsh are drafts for native review (`docs/i18n/translation-gaps.md`).
 
 ## What is left
 
-- **Other stores in two tabs.** The main progress (`trialrun.v1`) is shared safely between tabs. Features that keep
-  their own record (the companion, the pilot's feedback outbox, notification and sound settings, check-ins and so
-  on, each under its own `trialrun.*` key) still keep a copy in memory, so with two tabs the last one to save wins
-  there. Low risk (these change rarely), but not covered.
-- **The simulation in two tabs at once.** If both tabs are playing the same trial, the one that saved last wins.
+- **Two tabs, a few edges.** A store taken over (settings and the like, not the logs) still loses a change made in
+  both tabs within the same few milliseconds: the other tab's wins. "Play here instead" carries on from the other
+  tab's last save, up to two seconds before it stopped. The old hour-by-hour trial (sim2 off) and the kitten's trial
+  are not locked to one tab: their state is in the progress, which another tab's progress replaces as before.
 - **The service worker's old cache.** When a new version takes over, the old worker can still be answering a request
   or two, and puts those files back into a small copy of its old cache. The next version deletes it. Storage only.
 - **Never online.** Offline on the very first visit cannot work on the web: the browser shows its own offline page.
 - **Lesson clips offline.** Clips are never kept for offline use until they have been played (by design, for storage);
   offline the clip is either missing from the card or says "This clip could not load".
-- **Words from outside.** The AI helper's own error messages come from the Worker in English, and are shown as they
-  are in German and Welsh. A 500 from the accounts service is described as "We could not reach the server" (true
-  enough, and it says the progress is safe on the phone).
-- **The browser's default font size.** The app's text is sized in px, so the browser's default font size setting does
-  not make it larger (zoom and a phone's text scaling do; both are tested). The simulation's action bar takes more
-  than half the screen at twice the text size; the message above it scrolls into view.
+- **Words from outside.** The AI helper's errors are matched by status and, for 400 and 503, by the Worker's English:
+  a new error the Worker adds shows the plain wording for its status until the app's table knows it (the test checks
+  the Worker still says what the table expects). Giving each error a code in the Worker would be firmer.
+- **Large text in the simulation.** With large text (twice the default, or a 24px default on a small phone) the
+  simulation's action bar takes much of the screen; the message above it scrolls into view.
 - **Real Supabase sessions.** The stand-in keeps the sign-in on the phone; token refreshes failing against the real
   service are not exercised here (`tests/integration` covers the real service).
 - The start-up watchdog's 20 seconds is a guess for a slow connection; on a very slow one the message can show just

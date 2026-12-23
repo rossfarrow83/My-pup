@@ -1,7 +1,7 @@
 /* Local and community */
 .linkbtn { font: inherit; font-size: inherit; font-weight: 700; background: none; border: 0; padding: 4px 2px; color: var(--ink); text-decoration: underline; cursor: pointer; }   /* size: a11y.css */
 .linkbtn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-h4 { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0; }
+h4 { font-family: var(--display); font-weight: 700; font-size: 0.9375rem; margin: 0; }
 #local-area .pair { grid-template-columns: 1fr auto; }
 @media (max-width: 360px) { #local-area .pair { grid-template-columns: 1fr; } }   /* at 320 px the box was too narrow for its own hint ("Postcode district or t...") */
 .lgroup { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -18,7 +18,7 @@ ul.partners .row, .meetup .row { flex-wrap: wrap; gap: 6px; }
 .sub { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 ul.meetups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .meetup { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
-ul.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+ul.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.875rem; }
 ul.people li { display: flex; align-items: center; gap: 8px; }
 ul.people .grow { flex: 1; min-width: 0; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

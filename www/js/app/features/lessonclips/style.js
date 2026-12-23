@@ -4,7 +4,7 @@
 const CSS = `
 .lclip { margin: 12px 0 0; display: grid; gap: 8px; min-width: 0; }
 .lclip-badge { margin: 0; }
-.lclip-badge span { display: inline-block; max-width: 100%; padding: 4px 10px; border: 2px solid var(--ink); border-left-width: 8px; border-left-color: var(--sun); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.lclip-badge span { display: inline-block; max-width: 100%; padding: 4px 10px; border: 2px solid var(--ink); border-left-width: 8px; border-left-color: var(--sun); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 0.875rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .lclip-review { margin: 0; }
 .lclip-play { display: grid; width: 100%; padding: 0; margin: 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
 .lclip-play img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }

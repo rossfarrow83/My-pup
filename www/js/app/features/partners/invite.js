@@ -87,7 +87,7 @@ export async function loadInfo() {
   PV.infoBusy = true;
   const r = await TRCloud.partnerInviteInfo(S.partner.code);
   PV.infoBusy = false;
-  PV.info = r.ok ? r : { ok: true, valid: false, reason: r.error.code === "offline" || r.error.code === "network" ? r.error.code : "invite_invalid", org: null };
+  PV.info = r.ok ? r : { ok: true, valid: false, reason: ["offline", "network", "server"].includes(r.error.code) ? r.error.code : "invite_invalid", org: null };
   if (r.ok && r.valid && r.org) { S.partner.org = cleanOrg(r.org); save(); }
   if (S.view === "partner") render();
 }

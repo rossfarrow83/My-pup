@@ -27,6 +27,7 @@ import { esc } from "../../core/ui.js";
 import { cloudOn } from "../account.js";
 import { shownBadges } from "../badges.js";
 import { STOPS, stopsDone } from "../road.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 addStrings("megroups");
 
@@ -44,6 +45,8 @@ function kept() {
   }
   return store;
 }
+/* Another tab or window saved it (core/tabs.js): read it again. */
+onOtherTab(ME_GROUPS_KEY, () => { store = null; return true; });
 function keep() { try { localStorage.setItem(ME_GROUPS_KEY, JSON.stringify({ v: 1, open: store.open, folds: store.folds, badges: store.badges })); } catch (e) { /* private mode: it is only for this visit */ } }
 const isOpen = (sec) => (sec in kept().open ? kept().open[sec] : sec === ME_SECTIONS[0]);
 const sectionOf = (card) => ME_CARDS[card.id] || ME_SECTIONS[0];
@@ -317,18 +320,18 @@ if (typeof document !== "undefined" && !$id("me-groups-style")) {
   s.id = "me-groups-style";
   s.textContent = [
     ".me-toc{margin:2px 0 0}.me-toc p{margin:0 0 4px}.me-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}",
-    ".me-toc a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}",
+    ".me-toc a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:0.875rem;line-height:1.25;text-decoration:underline;text-underline-offset:3px}",
     ".me-secs{display:flex;flex-direction:column;gap:12px}",
     ".me-sec-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}",
     ".me-sec-btn{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}",
     ".me-sec-btn[aria-expanded=true]{border-color:var(--green)}",
-    ".me-sec-t{grid-column:1;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2}",
-    ".me-sec-st{grid-column:1;font-size:14px;line-height:1.35;color:var(--muted)}.me-sec-st:empty{display:none}",
+    ".me-sec-t{grid-column:1;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2}",
+    ".me-sec-st{grid-column:1;font-size:0.875rem;line-height:1.35;color:var(--muted)}.me-sec-st:empty{display:none}",
     ".me-sec-btn svg{grid-column:2;grid-row:1/span 2;width:24px;height:24px}.me-sec-btn[aria-expanded=true] svg{transform:rotate(180deg)}",
     ".me-sec-body{display:flex;flex-direction:column;gap:10px;padding-top:10px}",
     ".me-sec-body[hidden]:not([hidden=until-found]){display:none}.me-sec-body[hidden=until-found]{padding:0}",
-    ".me-sec-body .card h4{font-family:var(--display);font-size:16px;font-weight:700;margin:2px 0 0}",
-    ".me-sec-body .card.sim-settings h4{font-size:14px;margin:6px 0 2px}",
+    ".me-sec-body .card h4{font-family:var(--display);font-size:1rem;font-weight:700;margin:2px 0 0}",
+    ".me-sec-body .card.sim-settings h4{font-size:0.875rem;margin:6px 0 2px}",
     ".me-more{border-top:1px solid var(--line);padding-top:4px}",
     ".me-more>summary{min-height:44px;padding:10px 0 6px;font-weight:700;cursor:pointer}",
     ".me-more-in{display:flex;flex-direction:column;gap:10px;padding-top:4px}",

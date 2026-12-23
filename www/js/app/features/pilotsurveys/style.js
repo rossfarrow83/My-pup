@@ -7,7 +7,7 @@ const CSS = `
 .psv-form { display: flex; flex-direction: column; gap: 14px; }
 .psv-q { border: 0; margin: 0; padding: 0; min-width: 0; }
 .psv-q > legend, .psv-legend { display: block; font-weight: 700; padding: 0; margin-bottom: 8px; overflow-wrap: anywhere; }
-.psv-progress { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.psv-progress { display: block; font-size: 0.875rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 .psv-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 0 0 12px; }
 .psv-bar span { display: block; height: 100%; background: var(--green); }
 .psv-opts { display: flex; flex-direction: column; gap: 2px; }

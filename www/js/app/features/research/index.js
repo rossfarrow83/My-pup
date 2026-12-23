@@ -19,6 +19,7 @@ import { RENDER, onAfterRender, registerAction, registerMeCard, registerView, sh
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, meHead, toast } from "../../core/ui.js";
+import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("rs-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 addStrings("research");
@@ -38,6 +39,8 @@ export function rsLoad() {
   mem = Object.assign({ v: 1, consent: null, declined: 0, offered: 0 }, d && typeof d === "object" && d.v === 1 ? d : {});
   return mem;
 }
+/* Another tab or window saved it (core/tabs.js): read it again. */
+onOtherTab(RESEARCH_KEY, () => { mem = null; return true; });
 function rsPersist() { try { localStorage.setItem(RESEARCH_KEY, JSON.stringify(rsLoad())); } catch (e) { /* this visit only */ } }
 
 /* ---------- The server: the 0038 functions with the person's own session ---------- */

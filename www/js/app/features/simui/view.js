@@ -26,6 +26,7 @@ import { reminderHtml, remindersAtStart } from "./reminders.js";
 import { applySetting, setHold, settingsHtml } from "./settings.js";
 import { answerMoment } from "./share.js";
 import { endTrialNow, finishDayWithPlan, liveResumeSim, persist, resetTrial, runSkip, sim, simS, startSimTrial } from "./store.js";
+import { blockedHtml, gameBlocked } from "./tablock.js";
 registerMeCard("sim-settings-me", "settings");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* Puppies only: a kitten course (cats flag, kitten chosen) keeps its own trial. The wording file (strings-sim.json)
@@ -38,6 +39,8 @@ export function vSim() {
   const tt = S.trial;
   if (oldTrial && (tt.status === "running" || tt.tr || tt.walk)) return oldTrial();
   if (PR.on) return `<div id="sim-practice">${practiceHtml()}</div>`;
+  /* the same trial being played in another tab or window: say so, with "Play here instead" (tablock.js) */
+  if (gameBlocked()) return blockedHtml();
   const st = simS();
   if (st.phase !== "idle" && !sim() && st.phase !== "result") st.phase = "idle";
   const restored = st.restored ? `<div class="alert"><p>${t("sim.ui.restored")}</p></div>` : "";

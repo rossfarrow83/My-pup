@@ -17,12 +17,15 @@ import { S } from "../../core/state.js";
 import { allPassed, certReady } from "../screens.js";
 import { nativeCap } from "../store/native.js";
 import { RATING_KEY, ratingAllowed, ratingMomentOf, ratingRecord } from "./rating-rules.js";
+import { onOtherTab } from "../../core/tabs.js";
 
 export const RATING_ON = flag("ratingPrompt") === true;
 export const RATING_PAUSE_MS = 1500;   // after the moment, so the prompt does not cover the screen that celebrates it
 export const ratingLog = [];           // this session's decisions, for the tests and the console: { moment, ok, why, at }
 
 function read() { try { return JSON.parse(localStorage.getItem(RATING_KEY) || "null"); } catch (e) { return null; } }
+/* Another tab or window saved the record (core/tabs.js): take it over (it is read at start-up only). */
+onOtherTab(RATING_KEY, () => { if (rec) rec = ratingRecord(read()); return false; });
 function keep(rec) { try { localStorage.setItem(RATING_KEY, JSON.stringify(rec)); } catch (e) { /* this session only */ } }
 
 /* The store's prompt in the native app, or null (the website, or no plugin in this build). */

@@ -63,7 +63,9 @@ let SIM = null;
 const CREATED = [];
 /* fn(sim) runs for every Sim this module creates or loads, so screens can listen to its events. */
 export function onSimCreated(fn) { CREATED.push(fn); }
-function adopt(sim) { SIM = sim; for (const fn of CREATED) fn(sim); return sim; }
+/* __save: the save this game stands for. A game made here (started, rewound, undone) replaces the one saved now; when
+   S.sim's save is then replaced by another tab's (features/robust.js), the two differ and the game is loaded again. */
+function adopt(sim) { SIM = sim; sim.__save = S.sim ? S.sim.save : undefined; for (const fn of CREATED) fn(sim); return sim; }
 export function sim() {
   const st = S.sim;
   if (!st || !st.save) { SIM = null; return null; }
@@ -80,10 +82,14 @@ export function sim() {
 export function dropSim() { SIM = null; }
 
 /* ---------- Saving: about every two seconds while playing, at once on pause, hide and screen changes ---------- */
+/* blocked(): another tab or window is playing this trial (tablock.js), so this tab does not save the game over it. */
+export const SAVE_GUARD = { blocked: () => false };
 let lastSave = 0;
 export function persist(force) {
   const st = S.sim;
-  if (!st) return;
+  if (!st || SAVE_GUARD.blocked()) return;
+  /* the save was replaced from another tab since this game was loaded: carry on from that one, not over it */
+  if (SIM && st.save && SIM.__save !== st.save) sim();
   const now = Date.now();
   if (!force && now - lastSave < UI().saveEverySeconds * 1000) return;
   lastSave = now;

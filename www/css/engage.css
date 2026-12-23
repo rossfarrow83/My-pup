@@ -2,7 +2,7 @@
    partner offer, consent tick boxes and the email cards in Me. */
 .eng-tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; margin: 8px 0; }
 .eng-tick input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }
-.ins h2 { font-size: 20px; margin: 0; }
+.ins h2 { font-size: 1.25rem; margin: 0; }
 .ins-dl { margin: 0; display: grid; gap: 4px; }
 .ins-dl dt { font-weight: 700; margin-top: 6px; }
 .ins-dl dd { margin: 0; }

@@ -28,6 +28,7 @@ import { listenExt, mediaCache } from "../learn/media.js";
 import { MODULES } from "../learn/lessons.js";
 import * as M from "./model.js";
 import { addStyle } from "./style.js";
+import { onOtherTab, parseRaw } from "../../core/tabs.js";
 
 addStrings("podcasts");
 addStyle();
@@ -51,6 +52,8 @@ let P = M.cleanStore(null);
 try { P = M.cleanStore(JSON.parse(localStorage.getItem(M.STORE_KEY) || "null")); } catch (e) { /* private mode: nothing kept */ }
 const keep = () => { try { localStorage.setItem(M.STORE_KEY, JSON.stringify(P)); } catch (e) { /* private mode */ } };
 export const podcastStore = () => P;
+/* Another tab or window saved where you are in each episode (core/tabs.js): take it over. */
+onOtherTab(M.STORE_KEY, (raw) => { const d = parseRaw(raw); if (d === undefined) return false; P = M.cleanStore(d); return true; });
 
 /* ---------- Wording helpers ---------- */
 const mins = (s) => t("podcasts.minutes", { count: Math.max(1, Math.round(s / 60)) });

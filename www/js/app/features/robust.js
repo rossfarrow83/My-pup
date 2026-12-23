@@ -7,11 +7,15 @@
    - Two tabs or windows at once: both save to the same place, so the one with older progress in memory would undo
      the other's on its next save. When another tab saves, this one takes that progress over at once (without saving
      it again), keeping its own screen and the place in the lesson on it, and says so once a visit (at once, or the
-     next time the tab is looked at). */
+     next time the tab is looked at). The stores features keep under their own keys (the companion, the pilot's
+     outbox, settings...) do the same through core/tabs.js, each merging or taking over the other tab's copy; the
+     screen is then drawn again here, in the same way.
+   - The simulation in two tabs: features/simui/tablock.js lets one tab play it at a time. */
 import { t } from "../core/i18n.js";
 import { onAfterRender, onBoot, registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { KEY, S, STORE, migrate, setS } from "../core/state.js";
+import { setTabRedraw } from "../core/tabs.js";
 import { $, esc, toast } from "../core/ui.js";
 
 /* ---------- The storage notice ---------- */
@@ -46,9 +50,18 @@ registerAction("rbreload", () => { location.reload(); });
 
 /* ---------- Two tabs ---------- */
 /* What belongs to the screen of this tab rather than to the progress: kept when the other tab's progress comes in. */
+/* What else stays this tab's own (fn(next, current) may copy it from current to next): the simulation this tab is
+   playing (features/simui/tablock.js). */
+export const KEEP_OWN = [];
 const OWN = (s) => ({ view: s.view, stop: s.stop, learn: { open: s.learn.open, card: s.learn.card, qi: s.learn.qi, picked: s.learn.picked, tr: s.learn.tr }, prac: s.prac });
 let missed = false, toldTabs = false;
 const tellTabs = () => { if (!toldTabs) { toldTabs = true; toast(t("robust.other_tab")); } };
+/* A field being typed in is not redrawn under the person; the screen catches up with their next tap. */
+function redraw() {
+  const at = document.activeElement, typing = !!at && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) && !!$("#view") && $("#view").contains(at);
+  if (!typing) render();
+}
+setTabRedraw(redraw);
 export function takeOver(raw) {
   let d = null;
   try { d = JSON.parse(raw); } catch (e) { return false; }
@@ -58,10 +71,9 @@ export function takeOver(raw) {
   const own = OWN(S);
   next.view = own.view; next.stop = own.stop; next.prac = own.prac;
   Object.assign(next.learn, own.learn);
+  for (const fn of KEEP_OWN) { try { fn(next, S); } catch (e) { /* keep the other tab's */ } }
   setS(next);
-  /* a field being typed in is not redrawn under the person; the screen catches up with their next tap */
-  const at = document.activeElement, typing = !!at && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) && !!$("#view") && $("#view").contains(at);
-  if (!typing) render();
+  redraw();
   if (document.hidden) missed = true; else tellTabs();
   return true;
 }
