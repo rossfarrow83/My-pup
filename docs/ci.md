@@ -188,6 +188,17 @@ There are no required checks today. If that changes, require only **Tests summar
 skipped because nothing it tests changed counts as passed. Requiring the individual jobs would block docs-only pull
 requests, whose browser jobs report as skipped.
 
+## Known timing flakes
+
+- **Database checks across midnight UTC.** On 22 December the database job ran from 23:59:02 to 00:00:00 UTC and
+  failed (psql exit 3); the same commit's checks pass when run at any other time. Several checks seed data "today"
+  and then ask a function about "today" (day counts, dates, ISO weeks), so a run that crosses midnight UTC can see two
+  different days. If the database job fails and its step started within a minute or two of 00:00 UTC, re-run it
+  before looking further. A lasting fix would pin each check's "today" (one `now()` captured at the start of the check
+  and passed to the functions), which the functions' signatures don't allow yet.
+- **Puppy art, relaxed face** (`tests/art2.js`). The live puppy could get overexcited mid-check (wide eyes, raised
+  brows). The check now settles the simulation's arousal, stress and sleep pressure before re-setting the pose.
+
 ## Left to check or decide
 
 - The times above are predictions from past runs; check the first few runs of the new layout and re-run

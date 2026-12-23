@@ -145,7 +145,11 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     await pose(p, 'stand');
     const calm = async () => (await shown(p, `${rigSvg} .pr-brows-neutral`)) && !(await shown(p, `${rigSvg} .pr-fx-worry`));
     /* On a slow machine (CI, with accessibility scans running) the live puppy can drift into another mood and the brows fade over a transition: re-set the pose and give it longer. */
-    let ok = false; for (let i = 0; i < 20 && !(ok = await calm()); i++) { if (i % 5 === 4) await pose(p, 'stand'); else await p.waitForTimeout(250); }
+    /* The live puppy can also get overexcited mid-check (high arousal or mouthing makes its eyes wide and brows raised):
+       settle its needs before re-setting the pose, so the check is about the drawing, not the simulation's mood. */
+    const settle = () => p.evaluate(() => { const m = TR.sim && TR.sim(); if (m && m.s && m.s.needs) Object.assign(m.s.needs, { arousal: 0, stress: 0, sleepPressure: 0 }); });
+    await settle(); await pose(p, 'stand');
+    let ok = false; for (let i = 0; i < 20 && !(ok = await calm()); i++) { if (i % 5 === 4) { await settle(); await pose(p, 'stand'); } else await p.waitForTimeout(250); }
     check(ok, 'relaxed: neutral brows, no worry marks', await attrs(p));
     await p.evaluate(() => { const r = TR.P.rig; r.play('lipLick', 30, performance.now()); r.apply(performance.now()); });
     await p.waitForTimeout(250);
