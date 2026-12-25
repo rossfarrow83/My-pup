@@ -304,6 +304,8 @@ later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"))
 /* the redrawn puppy and kitten (art2 flag; features/art2/, docs/art2.md): the puppy's brings the animated rig with it */
 later(() => flags.flag("art2") === true && !catsSpecies.catMode, "art2Puppy", () => import("./features/art2/puppy.js"), { after: true });
 later(() => flags.flag("art2") === true && catsSpecies.catMode, "art2Kitten", () => import("./features/art2/kitten.js"), { after: true });
+/* the adult dog (art2 with the rescue flag; docs/adult-dog-art.md): the rescue course's dog, and the course choice's picture */
+later(() => flags.flag("art2") === true && flags.flag("rescue") === true && !catsSpecies.catMode, "art2Adult", () => import("./features/art2/adult.js"), { after: true });
 
 /* draft lesson clips: one narrated clip per lesson on its first card, marked as a draft until reviewed, from the static
    files in www/video/lessons/ (lessonClips flag; docs/lesson-clips.md). After the Road; nothing fetched until a lesson opens. */

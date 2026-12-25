@@ -19,6 +19,13 @@ export function animatedBody(b, pose) { const r = puppyRig(); return r ? r.body(
    With nothing set, and always for the kitten (ALT), the drawings below stay as they are. */
 let ART2 = null;
 export function setPuppyArt(a) { ART2 = a || null; }
+/* The adult dog (art2 with the rescue flag, features/art2/adult.js) registers here: { body(b, pose), puppy(b, pose) }.
+   Where a puppy and an adult dog are shown side by side (the "Which course?" choice, features/rescue/track.js),
+   adultBody and pupBody draw each; with nothing set both are dogBody, exactly as before. */
+let ADULT = null;
+export function setAdultArt(a) { ADULT = a || null; }
+export function adultBody(b, pose) { return ADULT && ADULT.body ? ADULT.body(b, pose) : dogBody(b, pose); }
+export function pupBody(b, pose) { return ADULT && ADULT.puppy ? ADULT.puppy(b, pose) : dogBody(b, pose); }
 export function cardBody(b, pose) { return !ALT && ART2 && ART2.card ? ART2.card(b, pose) : ALT && ALT.card ? ALT.card(b, pose) : dogBody(b, pose); }
 
 /* ---------- Puppy drawing ---------- */

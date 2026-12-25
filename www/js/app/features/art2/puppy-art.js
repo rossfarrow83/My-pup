@@ -22,22 +22,30 @@ const DIMS = {
   L: { L: 24, BL: 63, BH: 30, HR: 23.5, LW: 11.5, PAW: 8.3, TAIL: 15 }
 };
 
-const n = (x) => Math.round(x * 10) / 10;
+export const n = (x) => Math.round(x * 10) / 10;
 const el = (tag, role, attrs) => `<${tag} class="pr-${role}" ${Object.entries(attrs).map(([k, v]) => `${k}="${typeof v === "number" ? n(v) : v}"`).join(" ")}/>`;
-const E = (role, cx, cy, rx, ry, rot) => el("ellipse", role, Object.assign({ cx, cy, rx, ry }, rot ? { transform: `rotate(${n(rot)} ${n(cx)} ${n(cy)})` } : {}));
-const C = (role, cx, cy, r) => el("circle", role, { cx, cy, r });
+export const E = (role, cx, cy, rx, ry, rot) => el("ellipse", role, Object.assign({ cx, cy, rx, ry }, rot ? { transform: `rotate(${n(rot)} ${n(cx)} ${n(cy)})` } : {}));
+export const C = (role, cx, cy, r) => el("circle", role, { cx, cy, r });
 /* Paths are written with numbers in a template; P() rounds every number in it. */
-const P = (role, d) => el("path", role, { d: d.replace(/-?\d+(\.\d+)?/g, (m) => String(n(+m))) });
+export const P = (role, d) => el("path", role, { d: d.replace(/-?\d+(\.\d+)?/g, (m) => String(n(+m))) });
 
-function build(size) {
-  const D = DIMS[size], G = GROUND, cx = 78;
+/* The puppy's form. Another dog drawn in this style (art2/adult-art.js, the adult dog) gives its own: where the head
+   sits on the body (hdx, hdy: in head radii from the front top of the body), the nose (nose, noseY) and eyes (e1,
+   e2: offsets from the head's centre in head radii; eye: their size; ear: the ears' size), and optionally its own
+   shapes for some parts (parts: its head, body, tail...) and a wrapper for the eyes, mouth and tongue (wrap). Left out, each is the puppy's, so the puppy is drawn exactly as
+   before. */
+export const PUPPY_FORM = { hdx: 0.5, hdy: 0.5, nose: 1.2, noseY: 0.12, e1: [0.16, -0.1], e2: [0.7, -0.17], eye: 1, ear: 1 };
+
+export function build(D, F = PUPPY_FORM) {
+  const G = GROUND, cx = 78;
   const bx0 = cx - D.BL / 2, bx1 = cx + D.BL / 2;
   const yb = G - D.L - 4, yt = yb - D.BH, cy = (yt + yb) / 2;
   const hipX = bx0 + 13, shX = bx1 - 13;
-  const R = D.HR, hx = bx1 + R * 0.5, hy = yt - R * 0.5;
+  const R = D.HR, hx = bx1 + R * F.hdx, hy = yt - R * F.hdy;
   const tx = bx0 + 4, ty = yt + 7;
-  const Nx = hx + R * 1.2, Ny = hy + R * 0.12;          // nose
-  const E1 = [hx + R * 0.16, hy - R * 0.1], E2 = [hx + R * 0.7, hy - R * 0.17]; // near and far eye
+  const Nx = hx + R * F.nose, Ny = hy + R * F.noseY;          // nose
+  const E1 = [hx + R * F.e1[0], hy + R * F.e1[1]], E2 = [hx + R * F.e2[0], hy + R * F.e2[1]]; // near and far eye
+  const wrap = F.wrap || ((part, shapes) => shapes);
 
   /* A front leg from its shoulder (x, top) to the ground, a paw and two toe lines. */
   const frontLeg = (x, top, far) => {
@@ -70,7 +78,7 @@ function build(size) {
     whale: (e, k) => [E("ring", e[0], e[1], 5.4 * k, 5.4 * k), E("white", e[0], e[1], 4.6 * k, 4.4 * k), E("ink", e[0] - 2.2 * k, e[1] + 0.3 * k, 2.4 * k, 3.2 * k), C("white", e[0] - 1.6 * k, e[1] - 1 * k, 0.8 * k)],
     closed: (e, k) => [P("inkline", `M${e[0] - 3.8 * k} ${e[1] - 0.4} Q${e[0]} ${e[1] + 3.4 * k} ${e[0] + 3.8 * k} ${e[1] - 0.4}`)]
   };
-  const ek = R / 21, eyes = (v) => eye[v](E1, ek).concat(eye[v](E2, 0.8 * ek));
+  const ek = R / 21 * F.eye, eyes = (v) => wrap("eye", eye[v](E1, ek), E1).concat(wrap("eye", eye[v](E2, 0.8 * ek), E2));
   /* Brows: a short ink stroke over a light one, so they read on dark and light coats alike. */
   const brow = (a, b, c) => { const d = `M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`; return [P("browhalo", d), P("inkline", d)]; };
   const brows = (dyIn, dyOut, arch) => brow(ex(E1, -3.6, -6.6 + dyOut), ex(E1, 0, -7.6 + (dyIn + dyOut) / 2 - arch), ex(E1, 3.4, -6.6 + dyIn))
@@ -90,7 +98,7 @@ function build(size) {
       P(faces ? "inner" : "shade", `M${x - 3.8 * k} ${y + 1} C${x - 5 * k} ${y - 8 * k} ${x - 3.4 * k} ${y - 16 * k} ${x - 0.8 * k} ${y - 20 * k} C${x + 3 * k} ${y - 14 * k} ${x + 5.6 * k} ${y - 7 * k} ${x + 5 * k} ${y + 1} Z`)
     ]
   };
-  const nearEar = [hx - R * 0.5, hy - R * 0.66], farEar = [hx + R * 0.42, hy - R * 0.92];
+  const nearEar = [hx - R * 0.5, hy - R * 0.66], farEar = [hx + R * 0.42, hy - R * 0.92], ek2 = F.ear;
 
   const mouth = {
     closed: [P("inkline", `M${Nx - 0.6} ${Ny + 3.2} L${Nx - 1} ${Ny + 6.2} M${Nx - 7.6} ${Ny + 5} Q${Nx - 4.4} ${Ny + 8.6} ${Nx - 1} ${Ny + 6.2} Q${Nx + 1.6} ${Ny + 8.2} ${Nx + 3.4} ${Ny + 5.6}`)],
@@ -118,7 +126,7 @@ function build(size) {
     ],
     legBackNear: backLeg(hipX, cy + 4, false),
     legFrontNear: frontLeg(shX, cy + 2, false),
-    earFar: { drop: ear.drop(farEar[0] + 4, farEar[1] + 4, 0.62, false), rose: ear.rose(farEar[0], farEar[1] + 2, 0.78, false), bat: ear.bat(farEar[0] + 1, farEar[1] + 3, 0.86, false) },
+    earFar: { drop: ear.drop(farEar[0] + 4, farEar[1] + 4, 0.62 * ek2, false), rose: ear.rose(farEar[0], farEar[1] + 2, 0.78 * ek2, false), bat: ear.bat(farEar[0] + 1, farEar[1] + 3, 0.86 * ek2, false) },
     head: [
       E("coat", hx, hy, R, R * 0.9),
       E("coat", hx + R * 0.34, hy + R * 0.36, R * 0.74, R * 0.54),
@@ -132,9 +140,9 @@ function build(size) {
     eyes: { soft: eyes("soft"), wide: eyes("wide"), whale: eyes("whale"), closed: eyes("closed") },
     brow: [],
     brows: { neutral: brows(0, 0, 0.6), raised: brows(-2.2, -1.6, 1.4), worried: brows(-2.6, 1.4, -0.2), tense: brows(2, -1.4, -0.4), soft: brows(0.8, 0.8, 0.2) },
-    mouth,
-    tongue: [E("pink", Nx + 1.2, Ny + 1.4, 2.4, 4.4, -28)],
-    earNear: { drop: ear.drop(nearEar[0], nearEar[1], 1, true), rose: ear.rose(nearEar[0], nearEar[1], 1, true), bat: ear.bat(nearEar[0], nearEar[1], 1, true) },
+    mouth: Object.fromEntries(Object.entries(mouth).map(([k, v]) => [k, wrap("mouth", v, [Nx, Ny])])),
+    tongue: wrap("tongue", [E("pink", Nx + 1.2, Ny + 1.4, 2.4, 4.4, -28)], [Nx, Ny]),
+    earNear: { drop: ear.drop(nearEar[0], nearEar[1], ek2, true), rose: ear.rose(nearEar[0], nearEar[1], ek2, true), bat: ear.bat(nearEar[0], nearEar[1], ek2, true) },
     collar: [P("accentline", `M${hx - R * 0.78} ${hy + R * 0.62} Q${hx - R * 0.2} ${hy + R * 1.18} ${hx + R * 0.36} ${hy + R * 0.92}`), C("gold", hx - R * 0.16, hy + R * 1.06, 2.7)],
     bandana: [P("accent", `M${hx - R * 0.8} ${hy + R * 0.62} L${hx + R * 0.36} ${hy + R * 0.92} L${hx - R * 0.36} ${hy + R * 1.62} Z`)],
     zzz: [P("zline", `M${hx + 4} ${hy - R - 9}h7l-7 7h7M${hx + 15} ${hy - R - 18}h5l-5 5h5`)],
@@ -145,6 +153,9 @@ function build(size) {
     },
     fxBody: { speed: [P("fxline", `M${bx0 - 6} ${cy - 6} h-12 M${bx0 - 4} ${cy + 1} h-16 M${bx0 - 6} ${cy + 8} h-10`)] }
   };
+
+  /* Another dog's own shapes for some parts (F.parts: its head, body, tail...), from the same measurements. */
+  if (F.parts) Object.assign(parts, F.parts({ D, G, cx, bx0, bx1, yb, yt, cy, hipX, shX, R, hx, hy, tx, ty, Nx, Ny, E1, E2 }));
 
   /* Pivots: the point each part turns around, in viewBox units (docs/puppy-art-spec.md). */
   const pivots = {
@@ -164,6 +175,6 @@ export const PATTERNS = {
   spots: { w: 26, h: 24, svg: `<ellipse class="pr-patfill" cx="6" cy="7" rx="3.6" ry="3.2"/><ellipse class="pr-patfill" cx="18" cy="16" rx="4.2" ry="3.6"/><circle class="pr-patfill" cx="21" cy="4" r="2.2"/>` }
 };
 
-export const SIZES = { S: build("S"), M: build("M"), L: build("L") };
+export const SIZES = { S: build(DIMS.S), M: build(DIMS.M), L: build(DIMS.L) };
 /* cls: a class the rig adds to every <svg> drawn with this art, so its stylesheet applies to it alone. */
 export default { id: ID, cls: "pr-art2", viewBox: VIEWBOX, ground: GROUND, sizes: SIZES, patterns: PATTERNS };

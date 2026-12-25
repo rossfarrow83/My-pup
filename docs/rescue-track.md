@@ -158,4 +158,6 @@ All items are in the review plan (`features/review-plan.js`) in four areas: `res
   - The adaptive model's whyLink is dropped for the reused reworded items.
 - The trial's costs and the lifetime cost are the puppy's.
 - de and cy native review.
-- Professional illustrations of an adult dog. The course uses the puppy drawing.
+- Professional illustrations of an adult dog. With `art2` on (as shipped) the course draws an adult dog in the
+  redrawn style, with an optional grey muzzle for an older dog (`docs/adult-dog-art.md`); an illustrator may still
+  redraw it.

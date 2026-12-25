@@ -95,3 +95,28 @@ export function face(b, mood) {
   return `<svg viewBox="0 0 120 104" role="img" aria-label="${label}" data-mood="${m}"><g${turn}>${ears}${head}${patch}${muzzle}${blush}${eyes(M.eyes, light)}${brows(M.brows, light)}${nose}${mouth(M.mouth)}</g>${drop}${z}</svg>`;
 }
 export const FACE_MOODS = Object.keys(MOODS);
+/* Each mood's wording key (puppy.drawing.<key>), for the adult dog's face (adult.js). */
+export const FACE_LABEL = LABEL;
+
+/* The adult dog's face (art2/adult.js, the adult rescue dog course): the same moods, ears, eyes, brows and mouths as
+   the puppy's, on an adult's head: longer, with a longer muzzle (the nose and mouth lower), smaller eyes set higher,
+   and no blush. senior: an older dog's grey muzzle and brows (a style option). label: its accessible name. */
+const at = (x, y, sx, sy, tx, ty) => `translate(${tx} ${ty}) scale(${sx} ${sy}) translate(${-x} ${-y})`;
+export function adultFace(b, mood, label, senior) {
+  const m = MOODS[mood] ? mood : "happy", M = MOODS[m];
+  const c = b.coat || "#C9A26B", dark = lum(c) < 0.12, light = mix(c, "#FFFFFF", dark ? 0.32 : 0.55);
+  const earKind = ["drop", "rose", "bat"].includes(b.ear) ? b.ear : "drop";
+  const ears = `<g transform="translate(0 -5)">${ear(earKind, c, M.ears) + mirror(ear(earKind, c, M.ears))}</g>`;
+  const head = `<path d="M60 15 C79 15 91 28 91 45 C91 56 88 64 85 72 C80 86 71 97 60 97 C49 97 40 86 35 72 C32 64 29 56 29 45 C29 28 41 15 60 15 Z" fill="${c}" ${LINE}/>`;
+  const patch = b.patch ? `<path d="M56 16 Q60 14 64 16 L63.5 56 Q60 59 56.5 56 Z" fill="${CREAM}"/>` : "";
+  const muzzle = `<path d="M60 52 C73 52 79 62 78 76 C77 88 69 95 60 95 C51 95 43 88 42 76 C41 62 47 52 60 52 Z" fill="${b.patch ? CREAM : light}"/>`;
+  const grey = senior ? `<g fill="#D4D0C8" opacity=".88"><path d="M60 58 C70 58 75 66 74.5 77 C74 87 68 92 60 92 C52 92 46 87 45.5 77 C45 66 50 58 60 58 Z"/><ellipse cx="47" cy="38" rx="5" ry="2.4"/><ellipse cx="73" cy="38" rx="5" ry="2.4"/></g>` : "";
+  const nose = `<path d="M52.5 66 Q60 61.5 67.5 66 Q66.6 72.6 60 73.2 Q53.4 72.6 52.5 66 Z" fill="${INK}"/><ellipse cx="57.4" cy="65" rx="2.4" ry="1.1" fill="#FFF" opacity=".85"/>`;
+  const drop = M.drop ? `<path d="M95 24 q-4.2 6 -4.2 8.4 a4.2 4.2 0 0 0 8.4 0 q0 -2.4 -4.2 -8.4 Z" fill="#BFE0F5" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>` : "";
+  const z = M.z ? `<path d="M88 14 h7 l-7 7 h7 M99 6 h5 l-5 5 h5" fill="none" stroke="#2F6B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+  const turn = M.turn ? ` transform="rotate(-11 60 60)"` : "";
+  const eyesG = `<g transform="${at(60, 52, 0.84, 0.74, 60, 45)}">${eyes(M.eyes, light)}</g>`;
+  const browsG = `<g transform="${at(60, 41, 0.86, 0.86, 60, 35)}">${brows(M.brows, light)}</g>`;
+  const mouthG = `<g transform="${at(60, 72, 0.92, 0.9, 60, 77)}">${mouth(M.mouth)}</g>`;
+  return `<svg viewBox="0 0 120 104" role="img" aria-label="${esc(label)}" data-mood="${m}" class="a2-adult-face${senior ? " a2-senior" : ""}"><g${turn}>${ears}${head}${patch}${muzzle}${grey}${eyesG}${browsG}${nose}${mouthG}</g>${drop}${z}</svg>`;
+}

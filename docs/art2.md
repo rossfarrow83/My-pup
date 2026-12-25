@@ -83,6 +83,11 @@ work, which can replace it later without touching anything else (see "Replacing 
   It has 16 front-on faces and four coat patterns (tabby, solid, tuxedo, tortie). Kitten rooms are rebuilt on every
   change, so `art2/morph.js` moves each one from its last pose to the new one.
 
+- **The adult dog** (with the `rescue` flag) is this puppy's art built with an adult's form and drawn by the same
+  rig, for the adult rescue dog course and the "Which course?" choice: every pose, size and coat, an optional grey
+  muzzle for an older dog. The puppy and the kitten are unchanged byte for byte (`tests/adultdog.js`). See
+  `docs/adult-dog-art.md`.
+
 ## Accessibility and performance
 
 - **Reduced motion.** Either the system setting or the simulation's Motion setting:

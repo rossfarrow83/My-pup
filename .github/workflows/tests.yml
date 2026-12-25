@@ -424,6 +424,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/pilot-trends.js
       - name: Robustness (offline through the service worker from the start and mid-lesson, mid-test and mid-game, then back online; app files that do not arrive; slow, failing and timed-out accounts, AI helper, usage statistics, remote switches, lesson clips and meet-ups with the pilot preset on stand-ins; storage refused, full mid-visit, switched off, unreadable, damaged and older saves, no IndexedDB; a new service worker mid-session; two tabs; 320x480, 200% zoom and text twice as large)
         run: bash scripts/ci-test.sh tests/robust.js
+      - name: The adult dog (art2 with the rescue flag; nothing fetched with either off or on a kitten page; every puppy and kitten drawing byte for byte as before; every pose in every size and coat as an adult on the ground, every signal and face, with names; the grey muzzle for an older dog; poses on the way reused; the rescue Road, dog tab, quick trial, Me and share card, the course choice; dark mode, reduced motion, de and cy; axe at 320 px; a contact sheet; docs/adult-dog-art.md)
+        run: bash scripts/ci-test.sh tests/adultdog.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)

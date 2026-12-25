@@ -57,6 +57,12 @@ const lazyWant = lazyFilesJs(), lazySame = fs.existsSync(LAZY_FILES) && fs.readF
 if (!process.argv.includes("--check") && !lazySame) { fs.writeFileSync(LAZY_FILES, lazyWant); console.log("js/app/core/lazy-files.js updated."); }
 
 const sw = fs.readFileSync(SW, "utf8");
+/* A merge can leave two copies of a generated line (two "const SHELL", two "const CACHE"); the service worker then
+   fails to parse and the app stops working offline, so both runs refuse it rather than update only the first copy. */
+for (const [name, rx] of [["const SHELL", /^const SHELL = /gm], ["const CACHE", /^const CACHE = /gm]]) {
+  const n = (sw.match(rx) || []).length;
+  if (n !== 1) { console.error("www/sw.js has " + n + " \"" + name + "\" lines (a merge left a copy?): keep one, then run node scripts/sw-list.mjs"); process.exit(1); }
+}
 const shellRx = /^const SHELL = (\[.*\]);$/m, cacheRx = /^const CACHE = "trialrun-shell-(\d+)";$/m;
 const current = JSON.parse(shellRx.exec(sw)[1]);
 const want = shellList();

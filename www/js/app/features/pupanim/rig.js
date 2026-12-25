@@ -50,10 +50,12 @@ function stateAttrs(clip, L, sig) {
 }
 
 /* The puppy as an SVG string. b: features/puppy/growth.js pupDog(); label: its accessible name, or "" when the element
-   around it is labelled (the simulation's puppy is a button with its own label). opts: { pose, pattern, reduced, still }. */
+   around it is labelled (the simulation's puppy is a button with its own label). opts: { pose, pattern, reduced, still }.
+   Another dog drawn with the same rig (features/art2/adult.js, the adult dog) also passes art (its art, in place of
+   ART) and sig (signals a still drawing shows, such as a lip lick); without them the drawing is exactly as before. */
 export function puppySvg(b, label, opts = {}) {
   const look = rigLook(b, opts.pattern != null ? opts.pattern : S.pup && S.pup.coatPattern);
-  const A = ART, Z = A.sizes[look.size] || A.sizes.M, P = Z.pivots, parts = Z.parts, c = look.coat;
+  const A = opts.art || ART, Z = A.sizes[look.size] || A.sizes.M, P = Z.pivots, parts = Z.parts, c = look.coat;
   const id = "pr" + ++uid, tile = A.patterns[c.pattern], patId = tile ? id + "p" : "";
   const defs = tile ? `<defs><pattern id="${patId}" patternUnits="userSpaceOnUse" width="${tile.w}" height="${tile.h}">${tile.svg}</pattern></defs>` : "";
   const part = (k) => paint(parts[k], patId);
@@ -77,7 +79,8 @@ export function puppySvg(b, label, opts = {}) {
     + joint(P, "head", head);
   const tree = joint(P, "ground", part("shadow")) + joint(P, "turn", joint(P, "all", joint(P, "wt", joint(P, "sig", joint(P, "lean", (fxBody ? variants("fxBody", fxBody) : "") + puppy)))));
   const clip = POSE_CLIP[opts.pose] || (CLIPS.includes(opts.pose) ? opts.pose : "idle");
-  const L = layersFor({}, clip, []);
+  const sig = Array.isArray(opts.sig) ? opts.sig.filter((x) => SIGNAL_FX[x]) : [];
+  const L = layersFor({}, clip, sig);
   /* A very dark coat (black, charcoal): its own outlines would vanish into it in ink, so the art can draw them lighter
      (--pr-dline, with the pr-coat-dark class: features/art2/style.js). */
   const darkCoat = lum(c.coat) < 0.05;
@@ -85,7 +88,7 @@ export function puppySvg(b, label, opts = {}) {
   const reduced = opts.reduced != null ? opts.reduced : reducedNow();
   const cls = `rig pr${A.cls ? " " + A.cls : ""} pr-size-${look.size} pr-coat-${c.pattern} pr-ear-${look.ear} pr-e-${look.energy}${c.marks ? " pr-marks" : ""}${darkCoat ? " pr-coat-dark" : ""}${reduced ? " pr-reduced" : ""}${opts.still ? " pr-still" : ""}`;
   const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  return `<svg class="${cls}" viewBox="${A.viewBox}" style="${vars}"${stateAttrs(clip, L, "")} ${aria} focusable="false">${defs}${tree}</svg>`;
+  return `<svg class="${cls}" viewBox="${A.viewBox}" style="${vars}"${stateAttrs(clip, L, sig.join(" "))} ${aria} focusable="false">${defs}${tree}</svg>`;
 }
 
 /* The Puppy tab's puppy (features/puppy/drawing.js animatedBody): the same pose names and wording as dogBody. */

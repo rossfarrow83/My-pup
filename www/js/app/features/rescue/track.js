@@ -24,7 +24,7 @@ import { focusView, meHead, reloadFocused } from "../../core/ui.js";
 import { catMode, catsOn, SHARED_KEYS, speciesNow, swapProgress, switchSpecies } from "../cats/species.js";
 import { KLOOKS, kittenBody } from "../cats/drawing.js";
 import { BREEDS } from "../match.js";
-import { dogBody } from "../puppy/drawing.js";
+import { adultBody, pupBody } from "../puppy/drawing.js";
 import { skillLevel } from "../skills.js";
 import { isLive } from "../trial/quick.js";
 import { liveCancel } from "../trial/reminders.js";
@@ -154,10 +154,11 @@ onBeforeRender(() => {
 /* ---------- Choosing: first run and Me ---------- */
 const COURSES = () => ["puppy", "rescue"].concat(catsOn ? ["cat"] : []);
 const courseName = (k) => t("rescue.track." + k);
-const coursePic = (k) => {
+export const coursePic = (k) => {
   if (k === "cat") return kittenBody(Object.assign({}, KLOOKS[0] || { coat: "#9C7B5B", pattern: "tabby", eye: "#7FA83A" }, { label: courseName(k) }), "tailup");
   const b = (k === "rescue" ? BREEDS.find((x) => x.size === "L") : BREEDS[0]) || { coat: "#E3C078", ear: "drop" };
-  return dogBody(Object.assign({}, b, { label: courseName(k) }), k === "rescue" ? "stand" : "sit");
+  /* the redrawn adult dog for the rescue course when art2 has it (features/art2/adult.js), else the puppy drawing */
+  return k === "rescue" ? adultBody(Object.assign({}, b, { label: courseName(k) }), "stand") : pupBody(Object.assign({}, b, { label: courseName(k) }), "sit");
 };
 export function vTrack() {
   const cur = S.trackSet || S.speciesSet ? courseNow() : "";

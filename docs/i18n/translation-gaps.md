@@ -365,3 +365,26 @@ rest. The AI helper's error codes (`worker/ask`) added no wording: the app's `as
 |---|---|---|---|
 | `robust.sim_elsewhere_kitten` | Your kitten's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other. | Der Probelauf mit deinem Kätzchen läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben. | Mae treial eich cath fach yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd. |
 | `robust.sim_elsewhere_dog` | Your dog's trial is being played in another tab or window of this browser. It is paused here, so the two don't save over each other. | Der Probelauf mit deinem Hund läuft gerade in einem anderen Tab oder Fenster dieses Browsers. Hier ist er pausiert, damit sich die beiden nicht gegenseitig überschreiben. | Mae treial eich ci yn cael ei chwarae mewn tab neu ffenestr arall yn y porwr hwn. Mae wedi’i oedi yma, fel nad yw’r ddau’n cadw dros ei gilydd. |
+
+## The adult dog (branch `feat/adultdog`, docs/adult-dog-art.md; drafts)
+
+New labels for the adult dog's drawings in the rescue course, read out by screen readers, in `strings-art2.json`
+(`art2.adult.*`): who ("an adult dog", "an older dog", "{name}, an adult dog"), 21 poses and 12 body-language states,
+built as "who, pose, state" ("Rex, lying down, relaxed"), and the grey muzzle choice in Me. Drafts in the terms of the
+puppy's own labels (`puppy.drawing.*`), which the faces reuse; they need a native speaker.
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `art2.adult.a_dog` | an adult dog | ein erwachsener Hund | ci llawn dwf |
+| `art2.adult.an_older_dog` | an older dog | ein älterer Hund | ci hŷn |
+| `art2.adult.grey_muzzle` | Grey muzzle (an older dog) | Graue Schnauze (ein älterer Hund) | Trwyn llwyd (ci hŷn) |
+| `art2.adult.grey_group` | Your dog’s age | Alter deines Hundes | Oed eich ci |
+| `art2.adult.pose.squat` | squatting to wee | hockt sich zum Pinkeln hin | yn cwrcwd i wneud dŵr |
+| `art2.adult.pose.mouthy` | mouthing | nimmt alles ins Maul | yn cegio |
+| `art2.adult.state.worried` | worried | unsicher | yn bryderus |
+| `art2.adult.state.whaleEye` | whites of the eyes showing | das Weiße in den Augen ist zu sehen | gwyn y llygaid yn y golwg |
+
+The rest follow the puppy's labels word for word where they overlap ("steht", "yn sefyll"; "entspannt", "yn ymlacio").
+**Confirm** "ci llawn dwf" (fully grown dog) for "adult dog" in Welsh, rather than "ci oedolyn"; "Trwyn llwyd" for
+the grey muzzle ("trwyn" is nose, the usual word for a dog's muzzle); and „unsicher“ (rather than „besorgt“) for a
+worried dog in German.
