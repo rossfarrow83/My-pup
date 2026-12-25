@@ -6,6 +6,10 @@
      on another page (the partner portal, the admin console) opens that page with ?tour=<stop>, and the stop runs there.
      Stops set the state through the app's own helpers (window.TR: S, DEF, merge, save, go, addWebPass), the way the
      tests do (tests/all-flags.js passed(); tests/lib/sim.js; scripts/store/screenshots.json demoState as the seed).
+   - Stops added on 25 December 2026: the adult rescue dog and an older dog (the rescue course, its own art), a game
+     open in another tab, large text (24 px, emulated), a busy service said plainly, and the topic guide pages and their
+     index (the demo's copies of www/guides/, which stay noindex). The ones that pretend something ("another tab", "large
+     text", "busy") say "simulated" in their label, and undo it when another stop is chosen.
    - Email and name fields are filled with obvious sample values (sam@example.test, Sam) when they are empty.
    The demo's own settings (the language) are kept under trialrun.demo.v1 (inside the demo's storage, demo-kit/net.js). */
 (function () {
@@ -17,7 +21,8 @@
   var me = document.currentScript && document.currentScript.src;
   var BASE = new URL("../", me || location.href).href;           /* the demo's root (demo-kit/ sits in it) */
   var here = location.href.slice(BASE.length).split(/[?#]/)[0];
-  var PAGE = here === "" || here === "index.html" ? "app" : /^partners\//.test(here) ? "partners" : /^admin\//.test(here) ? "admin" : "other";
+  var PAGE = here === "" || here === "index.html" ? "app" : /^partners\//.test(here) ? "partners" : /^admin\//.test(here) ? "admin" :
+    /^guides\/((de|cy)\/)?(index\.html)?$/.test(here) ? "guides" : /^guides\/((de|cy)\/)?how-to-toilet-train-a-puppy\.html$/.test(here) ? "guide" : "other";
   var params = new URLSearchParams(location.search);
 
   /* ---------- settings ---------- */
@@ -62,10 +67,26 @@
   var TR = function () { return window.TR; };
   /* The sample learner: scripts/store/screenshots.json demoState (the App Review demo account's progress), the puppy
      course chosen, through the app's own DEF() and merge(). Returns true when it had to be put in place (a reload). */
-  function seeded(id) {
+  function seeded(id, course) {
     var T = TR();
     pass();
-    if (T.S.onboard && T.S.onboard.done && T.S.trackSet) return Promise.resolve();
+    if (T.S.onboard && T.S.onboard.done && T.S.trackSet) {
+      /* The dog course the stop needs (the adult rescue dog's stops need the rescue course; every other stop the puppy
+         course): switched with the app's own swapTrack (the other course's progress waits in S.spare), then reloaded,
+         as the app does, since the course is fixed for a page load. */
+      var want = course === "rescue" ? "rescue" : "puppy", now = T.S.track === "rescue" ? "rescue" : "puppy";
+      if (now === want || T.S.species === "cat" || typeof T.swapTrack !== "function") return Promise.resolve();
+      T.swapTrack(want);
+      if (want === "rescue") {
+        /* The sample rescue learner: past the first run, a sample adult dog called Rex (as tests/adultdog.js has it). */
+        T.S.onboard = Object.assign({}, T.S.onboard, { done: true, step: "done" });
+        if (!T.S.pup || !T.S.pup.name) T.S.pup = Object.assign({}, T.S.pup, { name: "Rex", look: 1 });
+        if (!T.S.match || !T.S.match.done) T.S.match = { step: 0, a: {}, done: true };
+      }
+      T.S.track = want; T.S.view = "road"; T.save();
+      location.replace(BASE + "index.html?tour=" + id);
+      return new Promise(function () { /* the page is reloading */ });
+    }
     var s = T.merge(T.DEF(), SEED);
     /* Sound on, with sound captions (docs/sound.md), so the new sounds can be heard after the presenter's first tap and
        read in a room with the sound off; the app's own default stays off. Turned off in Me, Settings, as usual. */
@@ -100,6 +121,15 @@
     };
     return step();
   }
+  /* The realistic puppy game under way (the sample learner's quick game, its first key day), as the sim stop starts it. */
+  function gameOn(id) {
+    return seeded(id).then(function () { return show("trial"); })
+      .then(function () { return wait(function () { return $('[data-sim="start"]') || $("#sim-session") || $("#sim-bar"); }, 20000); })
+      .then(function () { if ($("#sim-bar [data-sim-act]")) return; return Promise.resolve($('[data-sim-mode="quick"][aria-pressed="false"]') && click('[data-sim-mode="quick"]'))
+        .then(function () { return $('[data-sim="start"]') ? click('[data-sim="start"]') : null; })
+        .then(function () { return click('[data-sim-session="0"]', 20000); })
+        .then(function () { return wait(function () { return $("#sim-bar [data-sim-act]"); }, 20000); }); });
+  }
   var show = function (view) { TR().go(view); return wait(function () { return TR().S.view === view && $("#view h1, #view h2"); }); };
   var focusView = function () { var v = $("#view h1") || $("#view"); if (v) { if (!v.hasAttribute("tabindex")) v.setAttribute("tabindex", "-1"); v.focus({ preventScroll: true }); } };
 
@@ -109,15 +139,7 @@
       if (!TR().S.trackSet && !TR().S.speciesSet && !TR().S.onboard.done) return Promise.resolve();
       location.replace(BASE + "index.html?reset=1&tour=first"); return new Promise(function () {});
     } },
-    { id: "sim", page: "app", run: function () {
-      return seeded("sim").then(function () { return show("trial"); })
-        .then(function () { return wait(function () { return $('[data-sim="start"]') || $("#sim-session") || $("#sim-bar"); }, 20000); })
-        .then(function () { if ($("#sim-bar [data-sim-act]")) return; return Promise.resolve($('[data-sim-mode="quick"][aria-pressed="false"]') && click('[data-sim-mode="quick"]'))
-          .then(function () { return $('[data-sim="start"]') ? click('[data-sim="start"]') : null; })
-          .then(function () { return click('[data-sim-session="0"]', 20000); })
-          .then(function () { return wait(function () { return $("#sim-bar [data-sim-act]"); }, 20000); }); })
-        .then(midDay);
-    } },
+    { id: "sim", page: "app", run: function () { return gameOn("sim").then(midDay); } },
     { id: "lesson", page: "app", run: function () {
       return seeded("lesson").then(function () { return show("learn"); }).then(function () { return click('#view [data-lesson="1"]'); });
     } },
@@ -195,6 +217,75 @@
         .then(function () { return wait(function () { return $("#view [data-qaq]") || $("#view .qa-list"); }, 10000).catch(function () { return null; }); })
         .then(function (el) { if (el) into(el); });
     } },
+    /* The adult rescue dog (art2 with the rescue course, docs/adult-dog-art.md): the rescue course's dog tab, its own
+       adult dog alive in its room, drawn in the puppy's style (a stand-in drawing, draft art). The rescue flag is off in the app as
+       shipped; the demo has every flag on. */
+    { id: "rescue", page: "app", run: function () {
+      return seeded("rescue", "rescue").then(function () {
+        var T = TR();
+        /* the older dog (the next stop) put back to the adult first, as a person would in Me */
+        if (T.S.pup && T.S.pup.greyMuzzle) return show("me").then(function () { return click('[data-act="a2grey"][aria-pressed="true"]', 8000); });
+      }).then(function () { return show("trial"); })
+        .then(function () { return wait(function () { return $("#view svg.pr-adult"); }, 10000); })
+        .then(function () { var v = $("#view"); if (v) v.scrollTop = 0; });
+    } },
+    /* An older dog: Me's "Grey muzzle (an older dog)" choice in the rescue course, pressed with the app's own button. */
+    { id: "older", page: "app", run: function () {
+      /* The choice sits after the coat patterns, in Me's section with the looks (meGroups: opened with its own button
+         when closed; in a <details> without meGroups). */
+      var reveal = function () {
+        var g = $("#a2-grey"); if (!g) return null;
+        var det = g.closest("details"); if (det) det.open = true;
+        var body = g.closest(".me-sec-body"), btn = body && body.hidden && document.querySelector('[aria-controls="' + body.id + '"]');
+        if (btn) btn.click();
+        return $("#a2-grey");
+      };
+      return seeded("older", "rescue").then(function () { return show("me"); })
+        .then(function () { return wait(reveal, 8000); })
+        .then(function () {
+          var b = $('[data-act="a2grey"]');
+          if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+          return wait(function () { var x = $('[data-act="a2grey"]'); return x && x.getAttribute("aria-pressed") === "true" && reveal(); }, 8000);
+        })
+        .then(function () {
+          /* the choice at the bottom of the screen, the looks and coat patterns (drawn as the older dog now) above it */
+          var g = $("#a2-grey"), v = $("#view"); if (g && v) v.scrollTop += g.getBoundingClientRect().bottom - v.getBoundingClientRect().bottom + 16;
+        });
+    } },
+    /* The game open in another tab (docs/robustness.md), simulated in this one tab: the demo writes the lock another tab
+       would hold (trialrun.simtab.v1, a made-up tab id) and keeps it fresh, as that tab would, until "Play here instead"
+       takes the game over (or another stop is chosen). */
+    { id: "tabs", page: "app", run: function () {
+      return gameOn("tabs").then(function () { fakeTab(true); TR().go("trial"); return wait(function () { return $('#view [data-act="simhere"]'); }, 8000); })
+        .then(function () { var v = $("#view"); if (v) v.scrollTop = 0; });
+    } },
+    /* Large text: the browser's text size at 24 px, emulated in the page (html font-size 150%, which is what a 24 px
+       default does to the app's rem sizes, and its one em-sized media query, the action bar's fold at 43.75em, read as
+       1050 px). The puppy game's action bar folds into one row and More. Undone by any other stop. */
+    { id: "bigtext", page: "app", run: function () {
+      setBig(true);
+      return gameOn("bigtext").then(midDay).then(function () { TR().rerender(); return wait(function () { return $("#sim-bar .sim-acts.folded"); }, 8000).catch(function () { return null; }); })
+        .then(function () { var v = $("#view"); if (v) v.scrollTop = 0; });
+    } },
+    /* A busy service, said plainly (docs/robustness.md): a sample question to the AI helper in Learn, answered by the
+       demo's stand-in as the helper's Worker answers when it is busy (503, code "busy"), so the app shows its own
+       wording for it, in the app's language. The sample learner's consent to the helper is recorded in the demo's
+       consent (the AI consent screen, aiConsent) is given first with its own button. Nothing is sent anywhere. */
+    { id: "askerror", page: "app", run: function () {
+      return seeded("askerror").then(function () { TR().S.learn.open = null; return show("learn"); })
+        /* the AI helper's consent screen (aiConsent) first, if the sample learner has not agreed yet: agreed with its own
+           button, as a person would (recorded in the demo's storage and by the stand-in accounts service) */
+        .then(function () { return wait(function () { return $("#ask-box textarea") || $('#ask-box [data-act="aiagree"]'); }, 10000); })
+        .then(function (el) { if (el.matches('[data-act="aiagree"]')) el.click(); })
+        .then(function () { return wait(function () { return $("#ask-box textarea"); }, 10000); })
+        .then(function (ta) {
+          if (window.TRDemoSample) window.TRDemoSample.askBusy = true;
+          ta.value = t("ask.sample"); ta.dispatchEvent(new Event("input", { bubbles: true }));
+          var f = ta.closest("form"), b = f && f.querySelector('button[type="submit"]'); if (b) b.click();
+          return wait(function () { return $("#ask-box .alert"); }, 10000);
+        })
+        .then(function () { into("#ask-box"); });
+    } },
     { id: "cohort", page: "partners", run: function () { return portal(window.TRStandIns.ORG.id, "cohort"); } },
     { id: "council", page: "partners", run: function () { return portal(window.TRStandIns.COUNCIL.id, "area"); } },
     { id: "insights", page: "admin", run: function () { return click('.anav .tab[data-tab="insights"]', 20000); } },
@@ -212,7 +303,13 @@
     { id: "retention", page: "admin", run: function () {
       return click('.anav .tab[data-tab="retention"]', 20000).then(function () { return wait(function () { return $("#rt-state"); }, 20000); })
         .then(function () { window.scrollTo(0, 0); });   /* from Trends, the page would stay scrolled down */
-    } }
+    } },
+    /* A topic guide page (docs/seo.md, "Topic guides"): How to toilet train a puppy, made from the lesson cards word for
+       word, with the lesson's draft clip (English only). The demo's copy of www/guides/; the pages are not published
+       (noindex, nothing in the sitemap). In German and Welsh, the guide in that language. */
+    { id: "guide", page: "guide", run: function () { window.scrollTo(0, 0); return wait(function () { return $("main h1, h1"); }, 10000); } },
+    /* The guides index: the topic guides first, then "Coming soon" and the breed and place checklists. */
+    { id: "guides", page: "guides", run: function () { window.scrollTo(0, 0); return wait(function () { return $("main h1, h1"); }, 10000); } }
   ];
   /* Scrolls a page that scrolls as a whole (the admin console) to an element, just under the banner, which sticks to the
      top there. */
@@ -226,14 +323,45 @@
       return click('.ptabs .tab[data-tab="' + tab + '"]', 20000);
     });
   }
-  var PAGES = { app: "index.html", partners: "partners/", admin: "admin/" };
+  /* Where each kind of stop is. The guides are in the demo's language (guides/de/, guides/cy/: the same pages). */
+  var guideDir = function () { var l = lang(); return "guides/" + (l === "en" ? "" : l + "/"); };
+  var PAGES = { app: "index.html", partners: "partners/", admin: "admin/", guide: function () { return guideDir() + "how-to-toilet-train-a-puppy.html"; }, guides: function () { return guideDir(); } };
+  var pathOf = function (page) { var x = PAGES[page]; return typeof x === "function" ? x() : x; };
+  var onPage = function (s) { return s.page === PAGE && (!/^guides?$/.test(s.page) || here.replace(/index\.html$/, "") === pathOf(s.page)); };
+
+  /* ---------- what some stops pretend, undone by any other stop ---------- */
+  /* Large text (the bigtext stop): the html element's class, and the action bar's fold read at a 24 px default. */
+  var bigOn = !!store.get().big;
+  var applyBig = function () { document.documentElement.classList.toggle("demo-bigtext", bigOn && PAGE === "app"); };
+  function setBig(on) { bigOn = !!on; store.set({ big: bigOn }); applyBig(); }
+  if (window.matchMedia) {
+    var realMM = window.matchMedia.bind(window);
+    window.matchMedia = function (q) { return realMM(bigOn && PAGE === "app" ? String(q).replace(/43\.75em/g, "1050px") : q); };
+  }
+  applyBig();
+  /* Another tab (the tabs stop): the lock that tab would hold, kept fresh until this tab takes the game over. */
+  var LOCK = "trialrun.simtab.v1", FAKE = "demo-other-tab", fakeBeat = 0;
+  var lockNow = function () { try { return JSON.parse(localStorage.getItem(LOCK) || "null"); } catch (e) { return null; } };
+  function fakeTab(on) {
+    clearInterval(fakeBeat); fakeBeat = 0;
+    var l = lockNow();
+    if (!on) { if (l && l.tab === FAKE) { try { localStorage.removeItem(LOCK); } catch (e) { /* no storage */ } } return; }
+    var put = function () { try { localStorage.setItem(LOCK, JSON.stringify({ tab: FAKE, at: Date.now() })); } catch (e) { /* no storage */ } };
+    put();
+    fakeBeat = setInterval(function () { var x = lockNow(); if (!x || x.tab !== FAKE) { clearInterval(fakeBeat); fakeBeat = 0; return; } put(); }, 2000);
+  }
+  function undoPretend(id) {
+    if (id !== "tabs") fakeTab(false);
+    if (id !== "bigtext" && bigOn) { setBig(false); if (PAGE === "app" && window.TR && window.TR.ready && typeof window.TR.rerender === "function") window.TR.rerender(); }
+  }
   var stopById = function (id) { for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return STOPS[i]; return null; };
 
   function go(id) {
     var s = stopById(id); if (!s) return;
     closePanel(false);
     status(t("opening", { stop: t("stop." + id) }));
-    if (s.page !== PAGE) { location.assign(BASE + PAGES[s.page] + "?tour=" + id); return; }
+    undoPretend(id);
+    if (!onPage(s)) { location.assign(BASE + pathOf(s.page) + "?tour=" + id); return; }
     run(s);
   }
   function run(s) {
@@ -270,6 +398,7 @@
         '<h3 class="demo-g">' + esc(t("group.app")) + '</h3><ol class="demo-stops">' + stopsHtml("app") + "</ol>" +
         '<h3 class="demo-g">' + esc(t("group.partners")) + '</h3><ol class="demo-stops">' + stopsHtml("partners") + "</ol>" +
         '<h3 class="demo-g">' + esc(t("group.admin")) + '</h3><ol class="demo-stops">' + stopsHtml("admin") + "</ol>" +
+        '<h3 class="demo-g">' + esc(t("group.guides")) + '</h3><ol class="demo-stops">' + stopsHtml("guide") + stopsHtml("guides") + "</ol>" +
         '<div class="demo-tools"><label for="demo-lang">' + esc(t("language")) + '</label> <select id="demo-lang">' +
           LANGS.map(function (x) { return '<option value="' + x + '" lang="' + x + '"' + (x === l ? " selected" : "") + ">" + NAMES[x] + "</option>"; }).join("") + "</select>" +
           '<button type="button" class="demo-btn" id="demo-reset" aria-describedby="demo-reset-note">' + esc(t("reset")) + "</button>" +

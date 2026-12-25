@@ -24,7 +24,10 @@ Every page has a dark banner at the top. "Demo tour" in it opens the presenter p
 - stops for the key moments: the first run, the realistic puppy game mid-day (the redrawn puppy and game room), a
   lesson card, a draft lesson clip playing (English only), the theory test, the certificate, shared households, the
   companion, meet-ups, expert Q&A, a partner's cohort and a council's dashboard in the partner portal, and the admin
-  console's insights;
+  console's insights, pilot trends and data retention;
+- new on 25 December 2026: the adult rescue dog and an older dog with a grey muzzle (draft art), a game open in
+  another tab, large text at 24 px and a busy service said plainly (these three are simulated, and say so), and the
+  topic guide pages made from the lessons (drafts, not published: every demo page is hidden from search engines);
 - a language switch (English, German, Welsh; German and Welsh are drafts);
 - "Reset demo", which clears what the demo saved in this browser and goes back to the first run.
 

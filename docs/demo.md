@@ -38,6 +38,11 @@ Every page carries a dark banner at the top:
   the 40 sound files (`www/sounds/`) and the 24 draft lesson clips (`www/video/lessons/`, 12 puppy, 12 kitten, English)
   are copied with the rest of `www/`; same-origin files, so the policy below needs nothing more. `serve.mjs` answers
   byte ranges, which Safari needs to play the clips.
+- **the adult rescue dog and the topic guide pages are in it.** Every flag is on, so the rescue course (off in the app
+  as shipped) runs with its own adult dog (`art2/adult*.js`, [adult-dog-art.md](adult-dog-art.md)), grey muzzle
+  included; the demo turns the rescue course on in its own build only (`config.js` of the copy), never in `www/`. The
+  topic guide pages and their index (`www/guides/`, [seo.md](seo.md)) are copied as they are, with the banner, and stay
+  `noindex` like every page of the demo; the tour links to one guide and to the index.
 - **nothing leaves the browser.** Every page has a strict Content-Security-Policy: `default-src 'self'`,
   `connect-src 'self'`, no outside address anywhere (the fonts' online fallback copies are dropped). Anything the
   stand-ins miss is blocked and shows as an error, which `tests/demo.js` fails on.
@@ -72,7 +77,7 @@ for the demo; none is a result of the pilot.
 
 ```sh
 npm run demo        # dist/demo/
-npm run demo:zip    # dist/demo/ and dist/trial-run-demo.zip (about 38 MB, most of it the 24 draft lesson clips)
+npm run demo:zip    # dist/demo/ and dist/trial-run-demo.zip (about 35 MB, most of it the 24 draft lesson clips)
 ```
 
 Both need only Node (no packages). The zip holds `trial-run-demo/README.txt`, `serve.mjs` (a static server using only
@@ -110,6 +115,17 @@ account's progress, `scripts/store/screenshots.json` `demoState`, with a learner
 | Admin insights | The admin console's Insights tab with sample figures |
 | Pilot trends, week by week | The admin console's Pilot tab for the two sample pilot groups (their counts, last stops, weeks and survey counts), scrolled to Trends: five saved weeks and "Now" for each group and for all groups, with the charts and the return after the first day ([pilot-trends.md](pilot-trends.md)) |
 | Data retention | The admin console's Retention tab: the scheduled deletion, off, with the stand-in's dry run ([retention.md](retention.md)) |
+| The adult rescue dog (draft art) | The rescue course (switched to with the app's own `swapTrack`; the puppy progress waits in `S.spare` and comes back at the next puppy stop), the dog tab: the sample adult dog "Rex", alive in its room, drawn in the puppy's style ([adult-dog-art.md](adult-dog-art.md)) |
+| An older dog: the grey muzzle (draft art) | Me in the rescue course: "Grey muzzle (an older dog)" pressed with its own button, the coat patterns above it drawn as the older dog |
+| Game open in another tab (simulated) | The puppy game under way, and the message another tab would cause: "The game is open in another tab", with Play here instead ([robustness.md](robustness.md)). The demo writes the lock another tab would hold (`trialrun.simtab.v1`, a made-up tab id) and keeps it fresh until Play here instead is pressed or another stop is chosen |
+| Large text, 24 px (simulated) | The puppy game as with the browser's text size at 24 px: the action bar folded into one row and More. Emulated in the page (a page cannot change the browser's setting): the root's font size at 150% (the app sizes text in rem, so this is what a 24 px default does) and the bar's one em-sized media query read as 1050 px (`demo.js` wraps `matchMedia`, `demo.css` repeats the rule). Any other stop puts it back |
+| A busy service, said plainly (simulated) | Learn's AI helper: a sample question (the consent screen agreed with its own button first) answered by the stand-in as the helper's Worker answers when it is busy (503, code `busy`), so the box shows the app's own wording, in the app's language ("Lots of people are asking right now. Please try again in a minute."). Asked again, the demo's helper answers "not set up yet" (code `not_set_up`), which is true of the demo |
+| A topic guide page (draft) | `guides/how-to-toilet-train-a-puppy.html` (in German and Welsh, `guides/de/…`, `guides/cy/…`): lesson cards word for word with their draft notices and, in English, lesson 5's draft clip |
+| The guides index (draft) | `guides/`: the topic guides, "Coming soon" and the breed and place checklists |
+
+The stops added on 25 December are at the end of the app's list and in a new **Guide pages** group. The three
+marked "simulated" pretend something the presenter cannot do on one screen (a second tab, a browser setting, a busy
+service); their labels say so, in the three languages.
 
 **Sound.** A stop that sets up the sample learner also switches the app's sound on, with sound captions
 (`trialrun.sound.v1`, [sound.md](sound.md)), so the new puppy, room and interface sounds play after the presenter's
@@ -147,8 +163,8 @@ It needs Playwright with Chromium (as the browser tests; it finds the global ins
 | `trial-run-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
 
 How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks 13 of the
-tour's stops (the presenter panel's own `TRDemo.go`; Me in sections, the pilot survey, Pilot trends and Retention came
-later and are not in it) with Playwright in a 390 x 844 window at device scale 2, recorded
+tour's stops (the presenter panel's own `TRDemo.go`; Me in sections, the pilot survey, Pilot trends and Retention, and
+the seven stops of 25 December, came later and are not in it: `NOT_IN_VIDEO` in `tests/demo-video.test.mjs`) with Playwright in a 390 x 844 window at device scale 2, recorded
 with Playwright's `recordVideo` at 780 x 1688. Each stop stays on screen 4 to 7 seconds, with real taps: in the puppy
 game the puppy is taken outside when it shows it needs the toilet, then a decision card is answered; the next lesson
 card; a theory answer; gentle scrolls elsewhere.
@@ -228,7 +244,8 @@ browser: `www/` unchanged by the build (every file hashed) and holding no demo o
 policy, `noindex` and the banner on every page; no secret-looking key; the wording in three languages; publishing off
 by default; the zip's contents and its server. Then it serves `dist/demo` and walks the tour in English at 390 and
 1280 px and in German at 390 px (switched with the banner): on every stop the banner is there, in the language, and
-covers nothing (also at 320 px); every request is recorded and none leaves the origin; no console error; every call
+covers nothing (also at 320 px); the simulated other tab lets go when Play here instead is pressed, and the large text
+is gone at the next stop; every request is recorded and none leaves the origin; no console error; every call
 has a sample answer; axe (WCAG 2.2 AA) finds nothing, the open panel included; Reset demo works. Finally the shipped
 `www/` app, used normally, fetches no demo or stand-in file.
 

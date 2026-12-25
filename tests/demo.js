@@ -8,8 +8,10 @@
    2. The tour, in English at 390 and 1280 px and in German at 390 px: every stop of the presenter panel (the first run,
       the realistic puppy game mid-day, a lesson card, a draft lesson clip playing, the theory test, the certificate, Me
       in sections, the pilot's entry survey, shared households (sharing a live trial with them, a rota change), the
-      companion, meet-ups, expert Q&A, a partner's cohort, a council's dashboard, admin insights, the Pilot tab's
-      Trends with the sample groups, the Retention tab), opened from the
+      companion, meet-ups, expert Q&A, the adult rescue dog, an older dog's grey muzzle, the game open in another tab
+      (simulated: Play here instead takes it back), large text at 24 px (emulated: the action bar folded), a busy AI
+      helper said plainly (simulated), a partner's cohort, a council's dashboard, admin insights, the Pilot tab's
+      Trends with the sample groups, the Retention tab, a topic guide page and the guides index), opened from the
       banner. On every screen: the banner is there, in the chosen language, and in the page's flow above the app (it
       covers nothing, also at 320 px); no request leaves the demo's own origin (every request is recorded); no console
       error and no uncaught error; every call the app makes has a sample answer; axe (WCAG 2.2 AA, the allow-list in
@@ -237,6 +239,19 @@ const EXPECT = {
   companion: (s) => s.view === 'companion',
   meetups: (s, p) => s.view === 'local' && p.evaluate(() => document.querySelectorAll('#meetups .meetup').length >= 2),
   qa: (s, p) => s.view === 'qa' && p.evaluate(() => document.querySelectorAll('#view .qa-list > li').length >= 2),
+  /* the rescue course (its page load), the dog tab's room with the adult dog, not the puppy and not the older dog */
+  rescue: (s, p) => s.view === 'trial' && p.evaluate(() => { const d = document.querySelector('#view svg.pr-adult'); return TR.rescueMode === true && !!d && !d.classList.contains('pr-senior') && /adult|Rex/.test(d.getAttribute('aria-label') || document.querySelector('#view').innerText); }),
+  /* Me in the rescue course: "Grey muzzle (an older dog)" pressed, kept, and the looks drawn as the older dog */
+  older: (s, p) => s.view === 'me' && p.evaluate(() => { const b = document.querySelector('[data-act="a2grey"]'), r = b && b.getBoundingClientRect(), v = document.getElementById('view').getBoundingClientRect();
+    return TR.rescueMode === true && TR.S.pup.greyMuzzle === true && !!b && b.getAttribute('aria-pressed') === 'true' && r.top >= v.top && r.bottom <= v.bottom + 1 && document.querySelectorAll('#view svg.pr-senior').length >= 2; }),
+  /* the puppy game under way, the made-up other tab holding it: the message and Play here instead (pressed further down) */
+  tabs: (s, p) => s.view === 'trial' && p.evaluate(() => !!document.querySelector('#view .rb-simtab [data-act="simhere"]') && !document.querySelector('#sim-bar') && JSON.parse(localStorage.getItem('trialrun.simtab.v1') || '{}').tab === 'demo-other-tab'),
+  /* large text, emulated at a 24 px default: the root's text 1.5 times as large, the puppy game's action bar folded
+     (one row and More) and at most about a quarter of the screen */
+  bigtext: (s, p) => s.view === 'trial' && p.evaluate(() => { const bar = document.getElementById('sim-bar');
+    return document.documentElement.classList.contains('demo-bigtext') && parseFloat(getComputedStyle(document.documentElement).fontSize) === 24 && !!bar && !!bar.querySelector('.sim-acts.folded [data-sim-act="more"]') && bar.getBoundingClientRect().height <= innerHeight * 0.27; }),
+  /* the AI helper's busy answer (503, code busy) shown in the app's own wording, in the app's language */
+  askerror: (s, p) => s.view === 'learn' && p.evaluate(() => { const a = document.querySelector('#ask-box .alert'); return !!a && a.innerText.trim() === TR.t('ask.err_busy'); }),
   cohort: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="cohort"][aria-current="page"]') && /18/.test(document.querySelector('main').innerText)),
   council: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="area"][aria-current="page"]')),
   insights: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="insights"][aria-current="page"]')),
@@ -249,7 +264,13 @@ const EXPECT = {
       /\b13\b/.test(txt('pi-cohorts')) && rows >= 6 * 2 + 5 && !!document.getElementById('pi-tr-return') && /^17/.test(txt('pi-sv-entry')) &&
       top >= document.getElementById('demo-banner').getBoundingClientRect().bottom && top < innerHeight / 2;
   }),
-  retention: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="retention"][aria-current="page"]') && !!document.getElementById('rt-state') && !!document.getElementById('rt-items'))
+  retention: (s, p) => /\/admin\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.anav .tab[data-tab="retention"][aria-current="page"]') && !!document.getElementById('rt-state') && !!document.getElementById('rt-items')),
+  /* the demo's copy of a topic guide (www/guides/, still noindex), in the demo's language; in English with the lesson's
+     draft clip */
+  guide: (s, p) => p.evaluate(() => { const l = document.documentElement.lang.split('-')[0], en = l === 'en';
+    return location.pathname.endsWith('/guides/' + (en ? '' : l + '/') + 'how-to-toilet-train-a-puppy.html') && !!document.querySelector('h1') && /noindex/.test(document.querySelector('meta[name="robots"]').content) && (!en || !!document.querySelector('video')); }),
+  guides: (s, p) => p.evaluate(() => { const l = document.documentElement.lang.split('-')[0];
+    return /\/guides\/((de|cy)\/)?(index\.html)?$/.test(location.pathname) && (l === 'en' ? !/\/(de|cy)\//.test(location.pathname) : location.pathname.includes('/' + l + '/')) && !!document.querySelector('a[href="how-to-toilet-train-a-puppy.html"]') && document.querySelectorAll('a[href$=".html"]:not([href*="/"])').length >= 13; })
 };
 
 async function tour(b, URL, o) {
@@ -303,8 +324,15 @@ async function tour(b, URL, o) {
       const moved = await until(p, (g) => TR.LH.cover[g] === '00000000-0000-4000-8000-0000000000b2' && !TR.LH.queue.length, grp, { timeout: 10000 });
       check(!!moved && !(await p.evaluate(() => TRDemoLog.unanswered.length)), `${combo}: a rota change in the shared trial is answered (liveReplay, offline households being on) and comes back on the demo's connection`, await p.evaluate(() => ({ cover: TR.LH.cover, queue: TR.LH.queue.length, unanswered: TRDemoLog.unanswered })));
     }
+    /* The made-up other tab lets go when this one takes the game over; the large text is the bigtext stop's alone. */
+    if (id === 'tabs') {
+      await p.click('#view [data-act="simhere"]');
+      const back = await until(p, () => !!document.querySelector('#sim-bar [data-sim-act]') && JSON.parse(localStorage.getItem('trialrun.simtab.v1') || '{}').tab !== 'demo-other-tab', { timeout: 8000 });
+      check(!!back, `${combo}: "Play here instead" takes the game back from the made-up other tab, which then lets go`);
+    }
+    if (id === 'askerror') check(await p.evaluate(() => !document.documentElement.classList.contains('demo-bigtext') && getComputedStyle(document.documentElement).fontSize === '16px'), `${combo}: the next stop puts the text size back (the large text is the bigtext stop's alone)`);
     /* 320 px: the banner still covers nothing (it wraps onto more lines and pushes the page down). */
-    if (o.width === 390 && ['first', 'sim', 'certificate', 'cohort', 'insights'].includes(id)) {
+    if (o.width === 390 && ['first', 'sim', 'certificate', 'rescue', 'bigtext', 'cohort', 'insights', 'guide'].includes(id)) {
       await p.setViewportSize({ width: 320, height: 640 }); await p.waitForTimeout(200);
       info.where = id + ' at 320 px'; await banner(p, info, o.lang);
       if (o.lang === 'en') await axe(p, `${combo} ${id} at 320 px`);

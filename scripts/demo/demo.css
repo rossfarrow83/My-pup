@@ -47,4 +47,13 @@ html.demo-app #app { flex: 1 1 auto; min-height: 0; height: auto; width: 100%; }
 html.demo:not(.demo-app) #demo-banner { position: sticky; top: 0; }
 html.demo:not(.demo-app) { scroll-padding-top: 96px; }
 html.demo-admin .anav { top: 96px; }
+/* The "Large text" stop (demo.js setBig): the browser's text size at 24 px, emulated. The app sizes its text in rem, so
+   150% on the root is what a 24 px default does; the action bar's one em-sized media query (sim.css, 43.75em: 700 px at
+   16 px, 1050 px at 24 px) is repeated here at 1050 px, as demo.js reads it for the app's own fold. */
+html.demo-bigtext { font-size: 150%; }
+@media (max-height: 1050px) {
+  html.demo-bigtext .sim-bar { padding-top: 6px; gap: 6px; }
+  html.demo-bigtext .sim-bar .vet { min-height: 44px; padding-block: 8px; }
+  html.demo-bigtext .sim-menu { max-height: 42vh; }
+}
 @media print { #demo-banner .demo-btn, #demo-banner .demo-panel { display: none !important; } }

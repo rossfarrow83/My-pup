@@ -2,7 +2,7 @@
    1. The captions (scripts/demo/video-captions.json): the same keys in en, de and cy, one for every segment and the
       two cards; one line each, short; English title, draft notice and end line exactly as agreed; German and Welsh
       translated; no figure that is not on screen (only 20 questions, 16 weeks and 2026).
-   2. The plan: the 13 tour stops of scripts/demo/demo.js it shows (all but the four newer ones in NOT_IN_VIDEO), in
+   2. The plan: the 13 tour stops of scripts/demo/demo.js it shows (all but the newer ones in NOT_IN_VIDEO), in
       the tour's order, between the title card and the end card; 4 to 7 seconds a stop (the puppy game longer, for its
       taps); 60 to 100 seconds in all.
    3. The arguments: defaults, --lang (en, de, cy, both "--lang de" and "--lang=de"), --out, --no-build, --keep-raw,
@@ -22,11 +22,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = path.join(ROOT, "scripts", "demo-video.mjs");
 const ALL = JSON.parse(fs.readFileSync(CAPTIONS_FILE, "utf8"));
 /* The tour's stops, in order, from the presenter panel's own list. */
-const ALL_STOPS = [...fs.readFileSync(path.join(ROOT, "scripts", "demo", "demo.js"), "utf8").matchAll(/\{ id: "([a-z]+)", page: "(app|partners|admin)"/g)].map((m) => m[1]);
+const ALL_STOPS = [...fs.readFileSync(path.join(ROOT, "scripts", "demo", "demo.js"), "utf8").matchAll(/\{ id: "([a-z]+)", page: "(app|partners|admin|guides?)"/g)].map((m) => m[1]);
 /* Stops added to the tour after the walkthrough was cut, and left out of it on purpose (the video stays within 60 to
-   100 seconds): Me in sections, the pilot's entry survey, the Pilot tab's Trends and the Retention tab. A stop added
+   100 seconds): Me in sections, the pilot's entry survey, the Pilot tab's Trends and the Retention tab (22 December);
+   the adult rescue dog, the older dog, the game open in another tab, large text, the busy AI helper, a topic guide
+   page and the guides index (25 December; they are in the business pack's "what's new" clip instead). A stop added
    later must be put in the video or named here. */
-const NOT_IN_VIDEO = ["me", "psurvey", "pilottrends", "retention"];
+const NOT_IN_VIDEO = ["me", "psurvey", "pilottrends", "retention", "rescue", "older", "tabs", "bigtext", "askerror", "guide", "guides"];
 const TOUR = ALL_STOPS.filter((id) => !NOT_IN_VIDEO.includes(id));
 const KEYS = ["title", "draft", "end", ...SEGMENTS.filter((s) => !s.card).map((s) => s.id)];
 

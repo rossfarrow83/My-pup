@@ -6,7 +6,7 @@
    Every name, organisation, place and figure here is made up for the demo and says so on screen (the banner). No real
    people, contacts or statistics. The shapes are the ones each feature's own suite uses (tests/live-households.js,
    tests/meetups.js, tests/expert-qa.js, tests/partners2.js, tests/analytics.js, tests/pilot-trends.js,
-   tests/pilot-surveys.js). */
+   tests/pilot-surveys.js), and the AI helper's error answers (worker/ask). */
 (function () {
   "use strict";
   var A = window.TRStandIns;
@@ -242,7 +242,15 @@
       "GET pay.example.test/session": function () { return { paid: true, refunded: false, pass: "learner", market: "uk" }; },
       "POST pay.example.test/claim": function (b) { return { ok: true, claimed: (b && b.refs ? b.refs.length : 0) }; },
       "POST pay.example.test/checkout": function () { return { status: 503, body: { error: "demo_no_checkout" } }; },
-      "POST pay.example.test/gift": function () { return { status: 503, body: { error: "demo_no_checkout" } }; }
+      "POST pay.example.test/gift": function () { return { status: 503, body: { error: "demo_no_checkout" } }; },
+      /* The AI helper's Worker (worker/ask): the demo has no helper, so a question is answered as the Worker answers when
+         it is not set up (503, code not_set_up); the "busy service" stop (askBusy, for its one question) as it answers
+         when the AI service is busy (503, code busy). The app shows its own wording for each code (js/ask.js). */
+      "POST ask.example.test/ask": function () {
+        var S = window.TRDemoSample;
+        if (S && S.askBusy) { S.askBusy = false; return { status: 503, body: { error: "Lots of people are asking right now. Please try again in a minute.", code: "busy" } }; }
+        return { status: 503, body: { error: "The question service is not set up yet.", code: "not_set_up" } };
+      }
     },
     CLOUD: {
       getProfile: function () { return ok({ profile: { first_name: "Sam", adult_confirmed: true, nation: "eng", plans_when: "soon" } }); },
@@ -257,6 +265,8 @@
       liveSince: function (tid, after) { return LIVE.since(tid, after); },
       liveSnapshot: function (tid, seq, state) { return LIVE.snapshot(tid, seq, state); },
       liveConnect: function () { return ok({}); },
+      /* The AI helper's consent (aiConsent), kept by the stand-in accounts service as the real one keeps it in consents. */
+      recordConsent: function () { return ok({}); },
       listMeetups: function (area) { return ok({ area: area || "ZZ1", meetups: MEETUPS() }); },
       myMeetups: function () { return ok({ meetups: [] }); },
       /* Server marking (serverMarking): the demo's "server" draws and marks with the app's own question bank. */
