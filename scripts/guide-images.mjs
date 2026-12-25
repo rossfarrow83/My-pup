@@ -5,10 +5,13 @@
      NODE_PATH=$(npm root -g) node scripts/guide-images.mjs           draw the missing and out-of-date ones (npm run seo:images)
      NODE_PATH=$(npm root -g) node scripts/guide-images.mjs --all     draw every one again
      NODE_PATH=$(npm root -g) node scripts/guide-images.mjs --out DIR the same under DIR instead of www/ (previews)
+     NODE_PATH=$(npm root -g) node scripts/guide-images.mjs --config FILE   with another config.js's flags (tests and
+                                                                  previews of a course that is off, with --out)
 
    Drawn with Playwright's Chromium (as scripts/app-icons.mjs and the browser tests do; no new dependency) from the app's
-   own art: the front-on puppy face (features/art2/face.js) or kitten face (features/art2/kitten-art.js) in the mood
-   of the lesson's "Through your puppy's eyes" card, the L-plate mark and colours from brand.json, the display font
+   own art: the course's front-on face (seo-pages.mjs COURSES face): the puppy's (features/art2/face.js face), the adult
+   dog's for the rescue course (face.js adultFace, docs/adult-dog-art.md) or the kitten's (features/art2/kitten-art.js),
+   in the mood of the lesson's "Through your puppy's eyes" card, the L-plate mark and colours from brand.json, the display font
    from www/fonts/, the guide's title and the word "Guides" in the page's language (seo.json). Nothing else: no claim,
    no figure, no draft marking (a picture is only seen once a page is shared, and pages are only published once
    approved), and not the product's name (it is in og:site_name beside the picture), so a rebrand needs no redraw.
@@ -23,6 +26,7 @@ import path from "path";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { build, OG_DIR, OG_H, OG_W, staleImages } from "./seo-pages.mjs";
+import { readConfig } from "./review/lib.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WWW = path.join(ROOT, "www");
@@ -30,6 +34,8 @@ const args = process.argv.slice(2);
 const outAt = args.indexOf("--out");
 const OUT = outAt >= 0 ? path.resolve(args[outAt + 1]) : WWW;
 const ALL = args.includes("--all");
+const cfgAt = args.indexOf("--config");
+const CONFIG = cfgAt >= 0 ? readConfig(path.resolve(args[cfgAt + 1])) : null;
 const require = createRequire(import.meta.url);
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css" };
@@ -57,7 +63,7 @@ h1.long { font-size: 54px; }
 
 (async () => {
   const brand = JSON.parse(fs.readFileSync(path.join(WWW, "brand.json"), "utf8"));
-  const { images } = await build();
+  const { images } = await build(CONFIG ? { config: CONFIG } : {});
   const want = ALL ? images : images.filter((i) => staleImages([i], OUT).stale.length);
   const dir = path.join(OUT, OG_DIR);
   fs.mkdirSync(dir, { recursive: true });
@@ -78,20 +84,24 @@ h1.long { font-size: 54px; }
     await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await p.goto(base + "__og.html");
     await p.evaluate(async () => {
-      window.__face = (await import("/js/app/features/art2/face.js")).face;
-      window.__kitten = (await import("/js/app/features/art2/kitten-art.js")).kittenFaceSvg;
+      const F = await import("/js/app/features/art2/face.js"), K = await import("/js/app/features/art2/kitten-art.js");
+      /* each course's face (seo-pages.mjs COURSES face), in the lesson's mood */
+      window.__art = { puppy: (m) => F.face({}, m), adult: (m) => F.adultFace({}, m, ""), kitten: (m) => K.kittenFaceSvg({}, m, "") };
       await document.fonts.load('800 66px "Bricolage Grotesque"', "ŵŷâ"); await document.fonts.load('700 40px "Bricolage Grotesque"');
     });
     for (const img of want) {
       const d = img.draw;
-      await p.evaluate((d) => {
+      const adult = await p.evaluate((d) => {
         document.getElementById("label").textContent = d.label;
         const h = document.getElementById("title"); h.textContent = d.title; h.className = d.title.length > 42 ? "long" : "";
-        document.getElementById("art").innerHTML = d.face === "kitten" ? window.__kitten({}, d.mood, "") : window.__face({}, d.mood);
+        const art = document.getElementById("art");
+        art.innerHTML = window.__art[d.face](d.mood);
+        return !!art.querySelector("svg.a2-adult-face");
       }, d);
       await p.evaluate(() => document.fonts.ready);
       fs.writeFileSync(path.join(OUT, img.file), await p.screenshot({ type: "png", clip: { x: 0, y: 0, width: OG_W, height: OG_H } }));
-      console.log("drew " + img.file);
+      /* which face is on it, read from the page (tests/seo.js checks the rescue guides' is the adult dog's) */
+      console.log("drew " + img.file + (adult ? " (adult dog)" : ""));
     }
   } finally { await b.close(); server.close(); }
   /* The record of what each picture was drawn from, and pictures no page names any more. */

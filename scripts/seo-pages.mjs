@@ -76,11 +76,12 @@ export const TOPICS = [
 ];
 /* The courses: their lessons file, the config.js flag that opens them (a course that is off gets no guide pages,
    only a "Coming soon" line on the index), the lesson clips' course name (www/video/lessons/manifest.json) and the
-   face drawn on the share picture. */
+   face drawn on the share picture (scripts/guide-images.mjs): the puppy's, the kitten's, or for the adult rescue dog
+   course the adult dog's (art2/face.js adultFace, docs/adult-dog-art.md). */
 export const COURSES = {
   dog: { file: "lessons", flag: null, clip: "puppy", face: "puppy" },
   cat: { file: "cat-lessons", flag: "cats", clip: "kitten", face: "kitten" },
-  rescue: { file: "rescue-lessons", flag: "rescue", clip: null, face: "puppy" }
+  rescue: { file: "rescue-lessons", flag: "rescue", clip: null, face: "adult" }
 };
 export const courseOn = (config, c) => !COURSES[c].flag || !!(config.flags && config.flags[COURSES[c].flag] === true);
 /* The share picture (Open Graph and Twitter), drawn by scripts/guide-images.mjs at OG_W x OG_H from the app's own art.
@@ -88,7 +89,7 @@ export const courseOn = (config, c) => !COURSES[c].flag || !!(config.flags && co
    --check fails while one is missing or was drawn from older inputs. */
 export const OG_W = 1200, OG_H = 630, OG_DIR = DIR + "/og";
 const ART_FILES = ["js/app/features/art2/face.js", "js/app/features/art2/kitten-art.js", "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/bricolage-grotesque-400-800-latin-ext.woff2"];
-export const OG_VERSION = 3;   /* bump when scripts/guide-images.mjs draws differently */
+export const OG_VERSION = 3;   /* bump when scripts/guide-images.mjs draws differently (a course's face is in each picture's own hash) */
 /* The art, and from brand.json only what is drawn (the colours, the mark, the display font): not the name, so a
    rebrand (scripts/rebrand.mjs) does not need the pictures drawn again; the name is in og:site_name. */
 function artHash(www) {

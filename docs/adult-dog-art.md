@@ -2,8 +2,8 @@
 
 An adult dog in the redrawn puppy's style, for the adult rescue dog course (`docs/rescue-track.md`). Until now the
 rescue course, the "Which course?" choice and anything about an older dog showed the puppy. Marketing Shorts YS32 to
-YS34 had to use puppy art for the same reason; the adult dog can now be used for them (the contact sheet below is a
-starting point; see "Owner steps").
+YS34 had to use puppy art for the same reason; on 25 December they were re-rendered with the adult dog (grey muzzle
+for YS34), in the business pack (see "Owner steps" for the review).
 
 ## What it is
 
@@ -38,6 +38,7 @@ starting point; see "Owner steps").
 |---|---|
 | "Which course?" (first run and Me) | the adult dog for "An adult rescue dog", the puppy for "A puppy" (on any dog page load with both flags on) |
 | The rescue course | everywhere the puppy was drawn: the Road, the dog tab's room (alive), the quick trial (the course's trial room), the walk, the hand-over, Me's looks and coat patterns, the front-on faces (lessons, the reading test, trial events), the share card, and the game room if it is shown |
+| The rescue course's topic guides (`www/guides/`, `docs/seo.md`) | their share pictures (`scripts/guide-images.mjs`): the adult dog's front-on face (`adultFace`) in the lesson's mood, where the puppy guides show the puppy's. Only made once `rescue` is on; the pages themselves draw no face |
 
 ## Flag behaviour
 

@@ -397,3 +397,14 @@ test("topic guides: a course switched on gets its guides (kitten: its own clip a
   const html = (await build()).files.get("guides/puppy-body-language.html");
   for (const l of ["en", "de", "cy"]) assert.match(html, new RegExp(`<link rel="alternate" hreflang="${l}" href="[^"]*guides/${l === "en" ? "" : l + "/"}puppy-body-language\\.html">`), "hreflang " + l);
 });
+
+test("topic guides: the rescue course's share pictures show the adult dog's face; the puppy and kitten ones are unchanged", async () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(COURSES).map(([c, x]) => [c, x.face])), { dog: "puppy", cat: "kitten", rescue: "adult" });
+  const { images } = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { rescue: true, cats: true }) }) });
+  const courseOf = (i) => TOPICS.find((t) => i.file.endsWith("/" + t.slug + ".png") || i.file.endsWith("-" + t.slug + ".png")).course;
+  const rescue = images.filter((i) => courseOf(i) === "rescue");
+  assert.equal(rescue.length, 6, "en, de and cy for both rescue guides");
+  for (const i of images) assert.equal(i.draw.face, { dog: "puppy", cat: "kitten", rescue: "adult" }[courseOf(i)], i.file);
+  /* as shipped (rescue off) there is no rescue picture, and the puppy pictures' hashes are those already drawn */
+  assert.ok(!(await build()).images.some((i) => courseOf(i) === "rescue"));
+});

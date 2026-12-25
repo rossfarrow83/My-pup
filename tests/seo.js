@@ -13,6 +13,11 @@
       has captions; "Open lesson N in the app" opens the Learn screen and the breed matcher button the matcher (flag
       off: features/guides/links.js is never fetched). guideLinks on (config.js, and the pages built with it): the
       button opens that lesson's cards and the game link its exercise; an unknown #lesson= opens the Learn list.
+   5. The rescue guides' share pictures (rescue is off as shipped, so none is committed): drawn by
+      scripts/guide-images.mjs with rescue on (a copy of config.js) into a copy of guides/og/, only the six rescue
+      pictures are drawn, each with the adult dog's face (art2/face.js adultFace, read from the drawing page), 1200 x
+      630, and not the puppy's (their art differs from a puppy guide's in the same mood); the puppy pictures are
+      left byte for byte as they were.
    Run with: NODE_PATH=$(npm root -g) node tests/seo.js */
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -205,6 +210,45 @@ const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ?
     check(!noise.length, 'guideLinks on: no console errors or warnings', noise);
     await ctx.close();
     OVERLAY = null; CONFIG = null; fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  /* ---------- 5. The rescue guides' share pictures: the adult dog ---------- */
+  {
+    const { spawnSync } = require('child_process');
+    const L = await import(path.join(__dirname, '..', 'scripts', 'review', 'lib.mjs'));
+    const { build, TOPICS } = await import(path.join(__dirname, '..', 'scripts', 'seo-pages.mjs'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-seo-rescue-'));
+    const cfg = path.join(dir, 'config.js');
+    fs.writeFileSync(cfg, fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8').replace(/rescue: false/, 'rescue: true'));
+    const config = L.readConfig(cfg);
+    check(config.flags.rescue === true, 'rescue pictures: the copy of config.js has rescue on');
+    const { images } = await build({ config });
+    const slugs = TOPICS.filter((t) => t.course === 'rescue').map((t) => t.slug);
+    const rescue = images.filter((i) => slugs.some((s) => i.file.endsWith('/' + s + '.png') || i.file.endsWith('-' + s + '.png')));
+    check(rescue.length === 6 && rescue.every((i) => i.draw.face === 'adult'), 'rescue pictures: six (en, de, cy), each to show the adult dog', rescue.map((i) => [i.file, i.draw.face]));
+    check(images.filter((i) => !rescue.includes(i)).every((i) => i.draw.face !== 'adult'), 'rescue pictures: no other guide shows the adult dog');
+    const out = path.join(dir, 'www');
+    fs.cpSync(path.join(ROOT, 'guides', 'og'), path.join(out, 'guides', 'og'), { recursive: true });
+    const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'guide-images.mjs'), '--config', cfg, '--out', out], { encoding: 'utf8', env: process.env, timeout: 300000 });
+    check(r.status === 0, 'rescue pictures: guide-images.mjs runs with rescue on', (r.stderr || '').slice(-600));
+    const drew = (r.stdout || '').split('\n').filter((l) => l.startsWith('drew '));
+    check(drew.length === rescue.length && rescue.every((i) => drew.includes('drew ' + i.file + ' (adult dog)')), 'rescue pictures: only the rescue ones are drawn, each with the adult dog\'s face', drew);
+    const pngSize = (f) => { const x = fs.readFileSync(f); return [x.readUInt32BE(16), x.readUInt32BE(20)]; };
+    check(rescue.every((i) => fs.existsSync(path.join(out, i.file)) && pngSize(path.join(out, i.file)).join('x') === '1200x630'), 'rescue pictures: 1200 x 630');
+    const pup = images.filter((i) => i.draw.face === 'puppy');
+    check(pup.every((i) => fs.readFileSync(path.join(out, i.file)).equals(fs.readFileSync(path.join(ROOT, i.file)))), 'rescue pictures: the puppy pictures are unchanged, byte for byte');
+    /* the art circle of a rescue picture against a puppy guide's in the same mood: a different face */
+    const mine = rescue.find((i) => i.draw.mood === 'happy'), theirs = pup.find((i) => i.draw.mood === 'happy');
+    const { ctx, p } = await mk();
+    const diff = await p.evaluate(async ([a, c]) => {
+      const px = async (src) => { const img = new Image(); img.src = src; await img.decode(); const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630; const g = cv.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(737, 118, 380, 380).data; };
+      const [x, y] = [await px(a), await px(c)];
+      let n = 0; for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 48) n++;
+      return n / (x.length / 4);
+    }, [mine, theirs].map((i) => 'data:image/png;base64,' + fs.readFileSync(path.join(out, i.file)).toString('base64')));
+    check(mine && theirs && diff > 0.03, 'rescue pictures: the face differs from the puppy\'s in the same mood (share of art pixels changed)', diff);
+    await ctx.close();
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 
   await b.close(); server.close();
