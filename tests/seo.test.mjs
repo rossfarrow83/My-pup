@@ -10,6 +10,13 @@
       nothing is indexable and robots.txt stays closed; with one breed page's items approved, only that page and the
       index are indexable, in the sitemap, with Article data and the review date; includeDrafts opens every page.
    5. A page is made in a language only when every item it shows is translated; hreflang follows.
+   6. Topic guides: one per topic of a course that is on (the kitten and rescue ones "Coming soon" on the index, without
+      a page); every paragraph of a lesson card is that card's text, word for word, marked with its ref, and only cards
+      the guide lists; each card and the page carry a draft notice; the lesson's clip (captions, nothing preloaded,
+      English only, never with lessonClips off, in launch mode or on a page indexed without drafts); the links into the
+      app (#learn, or #lesson=N and the game with guideLinks on), the breed matcher, related guides and breed pages;
+      the share picture (1200 x 630 PNG, drawn from the current inputs); published and approved, Article and
+      BreadcrumbList data that parse, with no FAQ or HowTo.
    Run with: node --test tests/seo.test.mjs */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -18,7 +25,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { build, slugify } from "../scripts/seo-pages.mjs";
+import { build, slugify, TOPICS, COURSES, staleImages } from "../scripts/seo-pages.mjs";
 import * as L from "../scripts/review/lib.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -137,13 +144,14 @@ test("pages: one h1, lang, canonical, valid links between pages, to the app, sty
     assert.ok(html.includes(`<link rel="canonical" href="${p.url}">`), p.path + ": canonical");
     assert.ok(p.url.startsWith(site + "guides/"), p.url);
     assert.doesNotMatch(html, /<script(?![^>]*type="application\/ld\+json")/, p.path + ": no script");
-    const hrefs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => decode(m[1])).filter((h) => !/^(https?:|#)/.test(h));
-    for (const h of hrefs) {
+    const hrefs = [...html.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map((m) => decode(m[1])).filter((h) => !/^(https?:|#)/.test(h));
+    for (const h0 of hrefs) {
+      const h = h0.split("#")[0];   /* a link into the app may carry a screen (../#learn, ../#match) */
       const target = path.posix.normalize(path.posix.join(path.posix.dirname(p.path), h)).replace(/^\.\/?$/, "") ;
       const file = target === "" || h.endsWith("/") ? path.posix.join(target, "index.html") : target;
       assert.ok(exists(file), `${p.path}: link ${h} -> ${file} exists`);
     }
-    assert.ok(hrefs.some((h) => /^(\.\.\/)+$/.test(h)), p.path + ": links to the app (Try a 3-day puppy trial)");
+    assert.ok(hrefs.some((h) => /^(\.\.\/)+(#(learn|match))?$/.test(h)), p.path + ": links to the app (Try a 3-day puppy trial, or a guide's lesson and the breed matcher)");
     /* hreflang: every alternate exists and links back */
     const alts = [...html.matchAll(/<link rel="alternate" hreflang="(\w+)" href="([^"]+)">/g)].filter((m) => m[1] !== "x-default");
     for (const [, lang, url] of alts) {
@@ -232,4 +240,160 @@ test("a page is made in a language only when every item it shows is translated",
   assert.ok(pages.some((p) => p.path === "guides/de/labrador-retriever.html"));
   assert.equal(slugify("Canton Neuchâtel"), "canton-neuchatel");
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+/* ---------- 6. Topic guides ---------- */
+const topicPages = (pages) => pages.filter((p) => p.kind === "topic");
+const pngSize = (f) => { const b = fs.readFileSync(f); return b.slice(1, 4).toString() === "PNG" ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null; };
+
+test("topic guides: one per topic of a course that is on; the others are only 'Coming soon' on the index", async () => {
+  const { files, pages } = await build();
+  const EN = L.readContent(undefined, "en").content;
+  const dog = TOPICS.filter((t) => t.course === "dog");
+  assert.ok(dog.length >= 12, "about twelve dog topics");
+  for (const loc of ["en", "de", "cy"]) {
+    const mine = topicPages(pages).filter((p) => p.loc === loc);
+    assert.deepEqual(mine.map((p) => p.key).sort(), dog.map((t) => "topic:" + t.id).sort(), loc + ": a guide per dog topic (cats and rescue are off as shipped)");
+  }
+  assert.equal(CONFIG.flags.cats, false); assert.equal(CONFIG.flags.rescue, false);
+  for (const t of TOPICS.filter((t) => t.course !== "dog")) assert.ok(![...files.keys()].some((f) => f.endsWith("/" + t.slug + ".html")), t.id + ": no page while its course is off");
+  const idx = files.get("guides/index.html");
+  assert.match(idx, /<h2 id="by-topic">Guides<\/h2>/, "the index has a Guides section");
+  assert.ok(idx.indexOf('id="by-topic"') < idx.indexOf('id="by-breed"'), "Guides come first");
+  const soon = /<section class="card" aria-labelledby="soon">(.*?)<\/section>/.exec(idx)[1];
+  for (const t of EN.seo.topics.filter((t) => TOPICS.find((x) => x.id === t.id).course !== "dog")) assert.ok(soon.includes("<li>" + t.title.replace(/'/g, "'") + "</li>") || soon.includes(t.title), t.id + " is coming soon");
+  assert.doesNotMatch(soon, /href=/, "coming soon: titles only, no links");
+  /* every topic has its wording in English; the script's list and seo.json agree */
+  assert.deepEqual(EN.seo.topics.map((t) => t.id).sort(), TOPICS.map((t) => t.id).sort());
+  for (const t of TOPICS) { assert.match(t.slug, /^[a-z0-9-]+$/); assert.ok(COURSES[t.course]); for (const r of t.related) assert.ok(TOPICS.some((x) => x.id === r && x.course === t.course), t.id + " -> " + r); }
+  assert.equal(new Set(TOPICS.map((t) => t.slug)).size, TOPICS.length, "slugs are unique");
+  /* the guides' own wording adds no figure: any number on a guide is a lesson card's, or a lesson number or clip length */
+  for (const loc of ["en", "de", "cy"]) for (const t of L.readContent(undefined, loc).content.seo.topics) for (const k of ["title", "desc", "lede"]) assert.doesNotMatch(t[k], /\d/, `${loc} ${t.id}.${k}: no figures in the wording`);
+});
+
+test("topic guides: every card paragraph is a lesson card's own text, word for word, recorded with its ref; drafts say so", async () => {
+  const { files, pages } = await build();
+  const C = {}; for (const loc of ["en", "de", "cy"]) C[loc] = new Map((await L.collect(undefined, loc)).units.map((u) => [u.ref, u]));
+  for (const p of topicPages(pages)) {
+    const html = files.get(p.path), t = TOPICS.find((x) => "topic:" + x.id === p.key), file = COURSES[t.course].file;
+    const sections = [...html.matchAll(/<section class="card lesson" [^>]*>(.*?)<\/section>/g)].map((m) => m[1]);
+    assert.equal(sections.length, new Set(t.parts.map(([n]) => n)).size, p.path + ": a section per lesson");
+    const paras = sections.flatMap((s) => [...s.matchAll(/<p( [^>]*)?>(.*?)<\/p>/g)]).filter((m) => !/class="(flag|small)"/.test(m[1] || ""));
+    const refs = [];
+    for (const m of paras) {
+      const ref = (/data-ref="([^"]+)"/.exec(m[1] || "") || [])[1];
+      assert.ok(ref, `${p.path}: every card paragraph names the item it comes from: ${m[2].slice(0, 60)}`);
+      const u = C[p.loc].get(ref);
+      assert.ok(u, `${p.path}: ${ref} is a content item`);
+      assert.ok(ref.startsWith(file + "/"), `${p.path}: ${ref} is from the guide's own course (${file})`);
+      assert.equal(decode(m[2]), u.item.text, `${p.path}: ${ref} word for word`);
+      assert.ok(p.units.includes(ref), `${p.path}: ${ref} is recorded for the page`);
+      refs.push(ref);
+    }
+    const want = t.parts.map(([n, part]) => { const l = L.readContent(undefined, "en").content[file].items.find((x) => x.n === n); return part === "eyes" ? `${file}/${l.id}/eyes/${l.eyes.id}` : `${file}/${l.id}/cards/${part}`; });
+    assert.deepEqual(refs.slice().sort(), want.slice().sort(), p.path + ": exactly the cards the guide lists");
+    assert.deepEqual(p.cards.slice().sort(), want.slice().sort(), p.path + ": the generator records the cards");
+    /* nothing is approved yet: the page banner and a notice on every card name who still has to check it */
+    assert.match(html, /<div class="draft" role="note">/, p.path + ": draft banner");
+    const items = sections.flatMap((s) => s.split('<div class="item">').slice(1));
+    for (const it of items) assert.match(it, /<p class="flag">[^<]+<\/p>/, p.path + ": a draft notice on every card");
+    if (p.loc === "en") assert.match(html, /<p class="flag">Draft\. Not yet reviewed by: a (vet|behaviourist)/, p.path + ": the notice names the vet or behaviourist");
+    assert.doesNotMatch(html, /FAQPage|HowTo|aggregateRating/, p.path);
+  }
+});
+
+test("topic guides: the lesson clip (draft, captions, nothing preloaded), only where the app would show it", async () => {
+  const { files, pages } = await build();
+  const manifest = JSON.parse(fs.readFileSync(path.join(WWW, "video/lessons/manifest.json"), "utf8"));
+  for (const p of topicPages(pages)) {
+    const html = files.get(p.path), t = TOPICS.find((x) => "topic:" + x.id === p.key);
+    const clip = manifest.clips.find((c) => c.course === "puppy" && c.lesson === "lesson-" + t.lesson && c.lang === p.loc && c.status === "draft");
+    const video = /<video ([^>]*)>(.*?)<\/video>/.exec(html);
+    assert.equal(!!video, !!clip, p.path + ": a clip exactly where the manifest has one in this language");
+    if (!video) continue;
+    assert.match(video[1], /\bcontrols\b/); assert.match(video[1], /preload="none"/, "nothing of the clip loads before a play"); assert.doesNotMatch(video[1], /autoplay/);
+    assert.match(video[2], /<track kind="captions" src="[^"]+captions\.vtt" srclang="en" label="English" default>/, "captions on");
+    assert.match(html, new RegExp(`about ${clip.duration} seconds`), "its length, from the manifest");
+    assert.match(html, /<\/video>\n<p class="flag">Draft\. Not yet reviewed by: [^<]+<\/p>\n<p><a href="[^"]+clip\.mp4">Watch|<\/video>\n<p class="flag">Draft\. Not yet reviewed by: [^<]+<\/p>\n<p><a href="[^"]+clip\.mp4">Open the clip on its own<\/a><\/p>/, "the clip's own draft notice, and a link to it");
+  }
+  const off = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { lessonClips: false }) }) });
+  assert.ok(topicPages(off.pages).every((p) => !/<video/.test(off.files.get(p.path))), "lessonClips off: no clip");
+  const launch = await build({ config: Object.assign({}, CONFIG, { launchMode: true }) });
+  assert.ok(topicPages(launch.pages).every((p) => !/<video/.test(launch.files.get(p.path))), "launch mode: no draft clip");
+});
+
+test("topic guides: links into the app (flag off: the Learn screen; guideLinks: the lesson and its game), the matcher, related guides and breeds", async () => {
+  const { files, pages } = await build();
+  const html = files.get("guides/how-to-buy-a-puppy-safely.html");
+  assert.match(html, /<a class="btn ghost" href="\.\.\/#learn">Open lesson 3 in the app<\/a>/, "flag off: the Learn screen");
+  assert.doesNotMatch(html, /#lesson=/, "flag off: no #lesson= links");
+  assert.match(html, /<a class="btn" href="\.\.\/#match">Try the free breed matcher<\/a>/);
+  assert.match(files.get("guides/de/how-to-buy-a-puppy-safely.html"), /<a class="btn" href="\.\.\/\.\.\/#match">/, "two folders up from German");
+  const on = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { guideLinks: true }) }) });
+  const h2 = on.files.get("guides/how-to-buy-a-puppy-safely.html");
+  assert.match(h2, /<a class="btn ghost" href="\.\.\/#lesson=3">Open lesson 3 in the app<\/a><p><a href="\.\.\/#lesson=ad">Exercise: spot the dodgy advert<\/a><\/p>/);
+  assert.match(on.files.get("guides/foods-and-medicines-dangerous-for-dogs.html"), /href="\.\.\/#lesson=snack">Game: safe to eat\?<\/a>/);
+  /* related guides and breed pages, both ways */
+  const choose = files.get("guides/how-to-choose-a-dog-breed.html");
+  const EN = L.readContent(undefined, "en").content;
+  for (const b of EN.breeds.items) assert.ok(choose.includes(`href="${slugify(b.name)}.html"`), "the breed guide lists " + b.name);
+  for (const b of EN.breeds.items) assert.match(files.get(`guides/${slugify(b.name)}.html`), /<h2 id="guides">Guides for choosing a puppy<\/h2><ul class="links"><li><a href="how-to-choose-a-dog-breed\.html">/, b.name + " links to the guides");
+  for (const p of topicPages(pages)) assert.match(files.get(p.path), /<h2 id="related">/, p.path + ": related guides");
+  /* published, a guide links only to indexable pages: covered by the index test above (state.listed) */
+});
+
+test("topic guides: share pictures 1200 x 630, drawn from the current inputs; Open Graph and Twitter tags", async () => {
+  const { files, pages, images } = await build();
+  assert.equal(images.length, topicPages(pages).length, "one picture per guide page");
+  assert.deepEqual(staleImages(images), { stale: [], extra: [] }, "every picture is drawn from its current inputs (npm run seo:images)");
+  for (const p of topicPages(pages)) {
+    const html = files.get(p.path), img = images.find((i) => i.page === p.path);
+    assert.deepEqual(pngSize(path.join(WWW, img.file)), [1200, 630], img.file);
+    assert.ok(html.includes(`<meta property="og:image" content="${p.url.replace(/guides\/.*$/, "") + img.file}">`), p.path + ": og:image");
+    for (const tag of ['property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"', 'name="twitter:image"', 'name="twitter:title"', 'property="og:image:alt"']) assert.ok(html.includes("<meta " + tag), p.path + ": " + tag);
+    assert.equal(img.draw.title, p.title, "the picture shows the page's own title");
+  }
+});
+
+test("topic guides, published: noindex until approved; then Article and BreadcrumbList that parse, no clip, in the sitemap", async () => {
+  const off = await build({ config: ON(), brand: REAL });
+  assert.ok(topicPages(off.pages).every((p) => !p.indexable && robotsOf(off.files.get(p.path)) === "noindex, nofollow"), "drafts stay noindex when published");
+  const base = await build({ brand: REAL });
+  const shown = base.pages.find((p) => p.path === "guides/how-to-toilet-train-a-puppy.html").units;
+  const idx = base.pages.find((p) => p.path === "guides/index.html").units.filter((r) => r.startsWith("seo/"));
+  const want = new Set(shown.concat(idx));
+  const dir = await contentWith((ref, loc) => loc === "en" && want.has(ref), "2026-12-21");
+  const r = await build({ config: ON(), brand: REAL, content: dir });
+  const p = r.pages.find((x) => x.path === "guides/how-to-toilet-train-a-puppy.html");
+  const html = r.files.get(p.path);
+  assert.equal(p.indexable, true);
+  assert.equal(robotsOf(html), "index, follow");
+  assert.doesNotMatch(html, /<video|class="flag"|class="draft"/, "approved and indexed: no draft clip, no draft notices");
+  const ld = JSON.parse(/<script type="application\/ld\+json">([^<]*)<\/script>/.exec(html)[1]);
+  assert.equal(ld["@context"], "https://schema.org");
+  const [art, crumbs] = ld["@graph"];
+  assert.deepEqual([art["@type"], art.headline, art.inLanguage, art.url, art.dateModified, art.image], ["Article", "How to toilet train a puppy", "en", "https://puppy.example.test/guides/how-to-toilet-train-a-puppy.html", "2026-12-21", "https://puppy.example.test/guides/og/how-to-toilet-train-a-puppy.png"]);
+  assert.equal(crumbs["@type"], "BreadcrumbList");
+  assert.deepEqual(crumbs.itemListElement.map((i) => [i.position, i.item]), [[1, "https://puppy.example.test/guides/"], [2, "https://puppy.example.test/guides/how-to-toilet-train-a-puppy.html"]]);
+  assert.equal(ld["@graph"].length, 2, "Article and BreadcrumbList only: no FAQPage or HowTo");
+  assert.match(r.files.get("guides/sitemap.xml"), /<loc>https:\/\/puppy\.example\.test\/guides\/how-to-toilet-train-a-puppy\.html<\/loc><lastmod>2026-12-21<\/lastmod>/);
+  /* its related guides are drafts: not linked from an indexable page's index list, and they stay noindex */
+  assert.equal(robotsOf(r.files.get("guides/puppys-first-night.html")), "noindex, nofollow");
+  const list = [...r.files.get("guides/index.html").matchAll(/<ul class="links">.*?<\/ul>/g)].flatMap((m) => [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]));
+  assert.deepEqual(list, ["how-to-toilet-train-a-puppy.html"]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("topic guides: a course switched on gets its guides (kitten: its own clip and 'Start the kitten course'); hreflang to de and cy", async () => {
+  const { files, pages } = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { cats: true }) }) });
+  const k = files.get("guides/kitten-litter-training.html");
+  assert.ok(k, "the kitten guides are made with the cats flag on");
+  assert.match(k, /data-ref="cat-lessons\/lesson-7\/cards\/l7-c1"/);
+  assert.match(k, /<a class="btn ghost" href="\.\.\/">Start the kitten course<\/a>/);
+  assert.match(k, /src="\.\.\/video\/lessons\/kitten\/lesson-7\/clip\.mp4"/, "the kitten lesson's clip");
+  assert.doesNotMatch(files.get("guides/index.html"), /<h3>Kitten course<\/h3>/, "no longer coming soon");
+  assert.match(files.get("guides/index.html"), /<h3>Rescue dog course<\/h3>/, "rescue still coming soon");
+  assert.ok(pages.some((p) => p.path === "guides/de/kitten-litter-training.html"));
+  const html = (await build()).files.get("guides/puppy-body-language.html");
+  for (const l of ["en", "de", "cy"]) assert.match(html, new RegExp(`<link rel="alternate" hreflang="${l}" href="[^"]*guides/${l === "en" ? "" : l + "/"}puppy-body-language\\.html">`), "hreflang " + l);
 });

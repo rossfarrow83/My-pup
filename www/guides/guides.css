@@ -16,6 +16,8 @@
 .guide dl.facts dd { margin: 0; font-weight: 700; }
 .guide ul.links a, .guide ul.langs a { display: inline-block; padding: 2px 0; min-height: 24px; }
 .guide ul.langs { flex-direction: row; flex-wrap: wrap; gap: 16px; }
-.guide .cta .btn { align-self: flex-start; }
+.guide .cta .btn, .guide .card > .btn { align-self: flex-start; }
+.guide video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--ink); }
+.guide ul.soon { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .guide footer.foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 @media print { .guide .cta, .guide .skip { display: none; } }

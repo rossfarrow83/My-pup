@@ -69,6 +69,7 @@ const DEFAULTS = {
   lessonClips: true,    // draft narrated lesson clips (static files in www/video/lessons/, clearly marked as drafts) on each lesson's first card, until a vet or behaviourist approves them (docs/lesson-clips.md)
   statusBanner: false,  // a dismissible service notice at the top of the app with config.js statusText, the same message as status.html; remotely only off (docs/status.md)
   pilotSurveys: false,   // with pilot: the closed pilot's entry and exit surveys in the app (offered to pilot participants, answers to pilot_survey_responses, 0043), the admin Pilot tab's Surveys section (docs/pilot-surveys.md); remotely only off
+  guideLinks: false,     // the topic guides (www/guides/, scripts/seo-pages.mjs) link straight into a lesson (#lesson=N) instead of the Learn screen (#learn): features/guides/links.js; npm run seo after a change (docs/seo.md)
   launchKit: false,      // launch kit: the waitlist queue with invite links ("move up the queue"), share cards, campaign tags only with consent, launchAt countdown and "Start now" on join.html, the admin Launch tab (docs/launch-kit.md)
 };
 

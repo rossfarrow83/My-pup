@@ -9,6 +9,10 @@
    3. Published on a stand-in domain with one breed page's items approved: that page is index, follow with Article
       data the browser reads without a policy error, the others stay noindex; the sitemap lists only it and the
       index; robots.txt allows /guides/ and names the sitemap.
+   4. Topic guides (the sample above has three, one per language): the lesson clip loads nothing before a play and
+      has captions; "Open lesson N in the app" opens the Learn screen and the breed matcher button the matcher (flag
+      off: features/guides/links.js is never fetched). guideLinks on (config.js, and the pages built with it): the
+      button opens that lesson's cards and the game link its exercise; an unknown #lesson= opens the Learn list.
    Run with: NODE_PATH=$(npm root -g) node tests/seo.js */
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -18,8 +22,11 @@ const ROOT = path.join(__dirname, '..', 'www');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 /* OVERLAY: a folder whose guides/ and robots.txt are served instead of www/'s (the published build in part 3). */
 let OVERLAY = null;
+/* CONFIG: config.js as served (part 4 switches guideLinks on). */
+let CONFIG = null;
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0].replace(/\/$/, '/index.html'));
+  if (CONFIG && rel === '/config.js') { res.writeHead(200, { 'Content-Type': TYPES['.js'] }); return res.end(CONFIG); }
   let f = path.join(ROOT, rel);
   if (OVERLAY && /^\/(guides\/|robots\.txt$)/.test(rel)) f = path.join(OVERLAY, rel);
   if (!f.startsWith(ROOT) && !(OVERLAY && f.startsWith(OVERLAY))) { res.writeHead(404); return res.end(); }
@@ -28,7 +35,8 @@ const server = http.createServer((req, res) => {
 });
 const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 700) : '')); else console.log('ok', m); };
 
-const SAMPLE = ['guides/', 'guides/labrador-retriever.html', 'guides/scotland.html', 'guides/labrador-retriever-in-wales.html', 'guides/de/', 'guides/de/wales.html', 'guides/cy/', 'guides/cy/labrador-retriever-in-wales.html'];
+const SAMPLE = ['guides/', 'guides/labrador-retriever.html', 'guides/scotland.html', 'guides/labrador-retriever-in-wales.html', 'guides/de/', 'guides/de/wales.html', 'guides/cy/', 'guides/cy/labrador-retriever-in-wales.html',
+  'guides/how-to-toilet-train-a-puppy.html', 'guides/de/how-to-buy-a-puppy-safely.html', 'guides/cy/puppy-body-language.html'];
 const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ? 'cy-GB' : 'en-GB');
 
 (async () => {
@@ -71,6 +79,7 @@ const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ?
     }
     check(links.length === 0, 'publish off: no screen of the app links to the search pages (' + views.join(', ') + ')', links);
     check(!net.asked.some((u) => /\/guides\/|seo\.json/.test(u)), 'publish off: the app fetches nothing from guides/ and not the pages\' wording', net.asked.filter((u) => /guides|seo/.test(u)));
+    check(!net.asked.some((u) => /features\/guides\//.test(u)), 'guideLinks off: features/guides/links.js is never fetched');
     const robots = await (await p.request.get(URL + 'robots.txt')).text();
     check(robots.replace(/^#.*\n/gm, '') === 'User-agent: *\nDisallow: /\n', 'publish off: robots.txt disallows everything, as before', robots);
     const sm = await (await p.request.get(URL + 'guides/sitemap.xml')).text();
@@ -86,12 +95,12 @@ const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ?
       h1: document.querySelectorAll('h1').length, lang: document.documentElement.lang, scripts: [...document.scripts].filter((s) => s.type !== 'application/ld+json').length,
       robots: document.querySelector('meta[name=robots]').content, canonical: document.querySelector('link[rel=canonical]').href, title: document.title,
       links: [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith(location.origin)),
-      cta: [...document.querySelectorAll('a.btn')].map((a) => a.textContent)
+      cta: [...document.querySelectorAll('.cta a.btn')].map((a) => a.textContent)
     }));
     check(r.h1 === 1 && r.lang === LANG(u) && r.scripts === 0, `${u}: one h1, lang ${LANG(u)}, no script`, r);
     check(r.robots === 'noindex, nofollow', `${u}: noindex while unpublished`);
     check(/\/guides\//.test(r.canonical) && r.title.length > 10, `${u}: canonical and title`, r.canonical);
-    check(r.cta.length === 1, `${u}: one link into the app`, r.cta);
+    check(r.cta.length === 1, `${u}: one main button into the app`, r.cta);
     const bad = [];
     for (const h of [...new Set(r.links)]) { const res = await p.request.get(h.split('#')[0]); if (res.status() !== 200) bad.push(res.status() + ' ' + h); }
     check(!bad.length && !net.failed.length && !net.off.length, `${u}: every link and file answers, nothing off-site`, bad.concat(net.failed, net.off));
@@ -146,6 +155,56 @@ const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ?
     check(/^Allow: \/guides\/$/m.test(robots) && /^Disallow: \/$/m.test(robots) && /^Sitemap: https:\/\/puppy\.example\.test\/guides\/sitemap\.xml$/m.test(robots), 'published: robots.txt allows the search pages only and names the sitemap', robots);
     await ctx.close();
     OVERLAY = null; fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  /* ---------- 4. Topic guides: the clip, and the links into the app ---------- */
+  {
+    const { ctx, p, net } = await mk();
+    await p.goto(URL + 'guides/how-to-toilet-train-a-puppy.html');
+    const v = await p.evaluate(() => { const v = document.querySelector('video'); const tr = v && v.querySelector('track'); return v && { preload: v.preload, controls: v.controls, autoplay: v.autoplay, track: tr && tr.kind, def: tr && tr.default, label: v.getAttribute('aria-labelledby'), w: v.getBoundingClientRect().width }; });
+    check(v && v.preload === 'none' && v.controls && !v.autoplay && v.track === 'captions' && v.def && v.label === 'clip' && v.w > 200, 'guide: the lesson clip has captions on, controls, and does not play by itself', v);
+    await p.waitForTimeout(300);
+    check(!net.asked.some((x) => /clip\.mp4/.test(x)), 'guide: the clip itself does not load before a play (the poster and the captions only)', net.asked.filter((x) => /video\//.test(x)));
+    check(await p.evaluate(() => [...document.querySelectorAll('section.lesson p[data-ref]')].length >= 4 && [...document.querySelectorAll('section.lesson .item')].every((i) => !!i.querySelector('.flag'))), 'guide: the lesson cards, each with its draft notice');
+    await p.click('a.btn.ghost');
+    await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 15000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'learn'), '"Open lesson 5 in the app" (flag off) opens the Learn screen', await p.evaluate(() => window.TR && TR.S && TR.S.view));
+    check(!net.asked.some((u) => /features\/guides\//.test(u)), 'guideLinks off: the app opened from a guide does not fetch features/guides/links.js');
+    await p.goto(URL + 'guides/cy/puppy-body-language.html');
+    await p.click('.cta a.btn');
+    await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 15000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'match'), 'the breed matcher button opens the matcher (from a Welsh guide)', await p.evaluate(() => window.TR && TR.S && TR.S.view));
+    await ctx.close();
+  }
+  {
+    const L = await import(path.join(__dirname, '..', 'scripts', 'review', 'lib.mjs'));
+    const { build } = await import(path.join(__dirname, '..', 'scripts', 'seo-pages.mjs'));
+    const src = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+    CONFIG = src.replace(/guideLinks: false/, 'guideLinks: true');
+    const config = L.readConfig(path.join(ROOT, 'config.js')); config.flags = Object.assign({}, config.flags, { guideLinks: true });
+    const r = await build({ config });
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-seo-links-'));
+    OVERLAY = dir;
+    for (const [f, t] of r.files) { fs.mkdirSync(path.dirname(path.join(OVERLAY, f)), { recursive: true }); fs.writeFileSync(path.join(OVERLAY, f), t); }
+    const { ctx, p, net } = await mk();
+    await p.goto(URL + 'guides/how-to-buy-a-puppy-safely.html');
+    check(await p.evaluate(() => document.querySelector('a.btn.ghost').getAttribute('href') === '../#lesson=3'), 'guideLinks on: the guide links to #lesson=3');
+    await p.click('a.btn.ghost');
+    await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 15000 }).catch(() => {});
+    await p.waitForSelector('#dcard', { timeout: 10000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 3 && !!document.getElementById('dcard') && location.hash === '#learn'), 'guideLinks on: "Open lesson 3 in the app" opens lesson 3\'s cards', await p.evaluate(() => ({ view: TR.S.view, open: TR.S.learn.open, hash: location.hash })));
+    check(net.asked.some((u) => /features\/guides\/links\.js/.test(u)), 'guideLinks on: features/guides/links.js is loaded');
+    await p.goto(URL + 'guides/how-to-buy-a-puppy-safely.html');
+    await p.click('text=Exercise: spot the dodgy advert');
+    await p.waitForFunction(() => window.TR && window.TR.ready === true && TR.S.view === 'learn', null, { timeout: 15000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 'ad'), 'guideLinks on: the game link opens the exercise', await p.evaluate(() => ({ view: TR.S.view, open: TR.S.learn.open })));
+    await p.evaluate(() => { location.hash = 'lesson=99'; });
+    await p.waitForFunction(() => location.hash === '#learn' && TR.S.learn.open === null, null, { timeout: 5000 }).catch(() => {});
+    check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === null), 'guideLinks on: an unknown #lesson= opens the Learn list', await p.evaluate(() => ({ view: TR.S.view, open: TR.S.learn.open })));
+    const noise = net.console.filter((m) => !/Service Worker registration blocked by Playwright/.test(m));
+    check(!noise.length, 'guideLinks on: no console errors or warnings', noise);
+    await ctx.close();
+    OVERLAY = null; CONFIG = null; fs.rmSync(dir, { recursive: true, force: true });
   }
 
   await b.close(); server.close();

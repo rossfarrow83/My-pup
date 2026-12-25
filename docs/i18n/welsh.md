@@ -293,6 +293,12 @@ and the "yn <lle>" phrases with their mutations ("yng Nghymru", "yng Ngogledd Iw
 Foreign names were left unmutated ("yn Berlin", "yn Bremen"). Draft without a native speaker: to check, especially the
 mutations and the titles, which are what people see in search results.
 
+**Topic guides** (`seo.json` `topics` and the `topic-`, `clip-`, `match-`, `eyes-` items; `www/guides/cy/how-to-…html`,
+docs/seo.md "Topic guides"): "canllaw" for guide, "gwers" for lesson ("O wers {n}" with the soft mutation, "Agor gwers
+{n}"), "paru bridiau" for the breed matcher, "cwrs cath fach", "cwrs ci achub", "hyfforddi i fynd i'r tŷ bach" for toilet
+training, "cegu" for mouthing. Draft without a native speaker: to check, especially the mutations after "o" and "am"
+and the titles.
+
 ## Partner portal, second version (`partners2` flag)
 
 `strings-partners2.json` (the app's `partners2.*` keys: the name and certificate choices in Me, "Issued with" on the

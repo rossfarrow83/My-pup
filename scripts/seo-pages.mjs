@@ -12,6 +12,10 @@
      place page    places.json: the place's rules (with Checked or To check), the general checklist, the place's own
                    steps and their note
      breed+place   both of the above for one breed and one place, only for the places in config.js seo.combos
+     topic guide   one how-to question (TOPICS below): lesson cards word for word (lessons.json, cat-lessons.json,
+                   rescue-lessons.json), the lesson's draft clip, links into the app and to the breed matcher; only for
+                   courses that are on (config.js flags cats, rescue), the others "Coming soon" on the index. Its share
+                   picture (guides/og/) is drawn by scripts/guide-images.mjs; --check fails while one is out of date
      index         links to the pages (when published: only to the indexable ones)
    Page wording (titles, headings, labels, notices) is content/<locale>/seo.json, reviewed like every other content
    file. The brand name and site address come from www/brand.json (scripts/brand.mjs's source).
@@ -25,6 +29,7 @@
    A page is made in a language only when every item it shows exists in that language's content (no English mixed
    in); hreflang links the languages a page exists in. Approval is read from each item's status; CI's
    content-review check makes sure an approved status is backed by the review log. */
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -41,6 +46,77 @@ export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => (
 export const slugify = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 class Missing extends Error {}
+
+/* ---------- Topic guides ---------- */
+/* One guide per how-to question people search for (the marketing plan's long videos, YL01 to YL23), made only from the
+   course's lesson cards, word for word. Which cards a guide shows, in this order: [lesson number, card id or "eyes"].
+   lesson is the lesson the guide opens in the app (and whose clip it shows); game an exercise to practise it
+   ("ad": Spot the dodgy advert, "snack": Safe to eat?); related the guides it links to; breeds: it lists the breed
+   pages; mood the face on its share picture (else the lesson's "eyes" mood). The slug is the page's address: keep it
+   once published. Wording (title, description, opening line) is seo.json topics; a topic without it gets no page. */
+export const TOPICS = [
+  { id: "toilet-training", slug: "how-to-toilet-train-a-puppy", course: "dog", lesson: 5, parts: [[5, "l5-c3"], [5, "l5-c2"], [5, "eyes"], [8, "l8-c3"]], related: ["first-night", "leaving-alone", "biting-chewing"] },
+  { id: "first-night", slug: "puppys-first-night", course: "dog", lesson: 5, parts: [[5, "l5-c1"], [5, "l5-c2"], [5, "l5-c3"], [5, "l5-c4"], [5, "eyes"], [6, "l6-c3"], [7, "l7-c1"]], related: ["toilet-training", "leaving-alone", "toxic-foods"] },
+  { id: "body-language", slug: "puppy-body-language", course: "dog", lesson: 9, mood: "lick", parts: [[9, "l9-c1"], [9, "l9-c2"], [9, "l9-c3"], [9, "l9-c4"], [11, "l11-c4"]], related: ["biting-chewing", "socialisation", "vet-emergency"] },
+  { id: "buy-safely", slug: "how-to-buy-a-puppy-safely", course: "dog", lesson: 3, game: "ad", parts: [[3, "l3-c1"], [3, "l3-c2"], [3, "l3-c3"], [3, "l3-c4"], [3, "eyes"], [4, "l4-c2"]], related: ["choosing-breed", "right-time", "dog-law"] },
+  { id: "right-time", slug: "is-now-the-right-time-to-get-a-puppy", course: "dog", lesson: 1, parts: [[1, "l1-c1"], [1, "l1-c2"], [1, "l1-c3"], [1, "l1-c4"], [1, "eyes"]], related: ["choosing-breed", "buy-safely", "leaving-alone"] },
+  { id: "toxic-foods", slug: "foods-and-medicines-dangerous-for-dogs", course: "dog", lesson: 6, game: "snack", parts: [[6, "l6-c1"], [6, "l6-c2"], [6, "l6-c3"], [6, "l6-c4"], [6, "eyes"], [11, "l11-c2"]], related: ["vet-emergency", "first-night", "vaccinations"] },
+  { id: "vaccinations", slug: "puppy-vaccinations-and-the-first-vet-visit", course: "dog", lesson: 7, parts: [[7, "l7-c1"], [7, "l7-c2"], [7, "l7-c3"], [7, "l7-c4"], [7, "eyes"]], related: ["socialisation", "vet-emergency", "first-night"] },
+  { id: "socialisation", slug: "puppy-socialisation", course: "dog", lesson: 8, parts: [[8, "l8-c1"], [8, "l8-c2"], [8, "eyes"], [8, "l8-c3"]], related: ["body-language", "vaccinations", "biting-chewing"] },
+  { id: "biting-chewing", slug: "puppy-biting-and-chewing", course: "dog", lesson: 9, parts: [[9, "eyes"], [10, "eyes"], [10, "l10-c2"], [8, "l8-c3"]], related: ["body-language", "socialisation", "leaving-alone"] },
+  { id: "leaving-alone", slug: "leaving-a-puppy-alone", course: "dog", lesson: 10, mood: "needy", parts: [[5, "l5-c4"], [10, "l10-c3"], [10, "l10-c2"], [1, "eyes"]], related: ["first-night", "right-time", "biting-chewing"] },
+  { id: "dog-law", slug: "dog-law-for-new-owners", course: "dog", lesson: 4, parts: [[4, "l4-c1"], [4, "l4-c2"], [4, "l4-c3"], [4, "l4-c4"], [4, "eyes"]], related: ["buy-safely", "right-time", "choosing-breed"] },
+  { id: "choosing-breed", slug: "how-to-choose-a-dog-breed", course: "dog", lesson: 2, breeds: true, parts: [[2, "l2-c1"], [2, "l2-c2"], [2, "l2-c3"], [2, "l2-c4"], [2, "eyes"]], related: ["right-time", "buy-safely", "dog-law"] },
+  { id: "vet-emergency", slug: "when-to-call-the-vet", course: "dog", lesson: 11, parts: [[11, "l11-c1"], [11, "l11-c2"], [11, "l11-c3"], [11, "l11-c4"], [11, "eyes"]], related: ["toxic-foods", "vaccinations", "body-language"] },
+  { id: "kitten-right", slug: "is-a-kitten-right-for-you", course: "cat", lesson: 1, parts: [[1, "l1-c1"], [1, "l1-c2"], [1, "l1-c3"], [1, "l1-c4"], [1, "eyes"]], related: ["kitten-proofing", "litter-training"] },
+  { id: "litter-training", slug: "kitten-litter-training", course: "cat", lesson: 7, parts: [[7, "l7-c1"], [7, "l7-c2"], [7, "l7-c3"], [7, "l7-c4"], [7, "eyes"], [4, "l4-c2"]], related: ["kitten-proofing", "kitten-right"] },
+  { id: "kitten-proofing", slug: "getting-your-home-ready-for-a-kitten", course: "cat", lesson: 4, parts: [[4, "l4-c1"], [4, "l4-c2"], [4, "l4-c3"], [4, "l4-c4"], [4, "eyes"]], related: ["litter-training", "kitten-right"] },
+  { id: "choose-rescue", slug: "how-to-choose-a-dog-rescue", course: "rescue", lesson: 3, parts: [[3, "l3-c1"], [3, "l3-c2"], [3, "l3-c3"], [3, "l3-c4"], [3, "eyes"]], related: ["rescue-first-weeks"] },
+  { id: "rescue-first-weeks", slug: "a-rescue-dogs-first-weeks", course: "rescue", lesson: 6, parts: [[6, "l6-c1"], [6, "l6-c2"], [6, "l6-c3"], [6, "l6-c4"], [6, "eyes"]], related: ["choose-rescue"] }
+];
+/* The courses: their lessons file, the config.js flag that opens them (a course that is off gets no guide pages,
+   only a "Coming soon" line on the index), the lesson clips' course name (www/video/lessons/manifest.json) and the
+   face drawn on the share picture. */
+export const COURSES = {
+  dog: { file: "lessons", flag: null, clip: "puppy", face: "puppy" },
+  cat: { file: "cat-lessons", flag: "cats", clip: "kitten", face: "kitten" },
+  rescue: { file: "rescue-lessons", flag: "rescue", clip: null, face: "puppy" }
+};
+export const courseOn = (config, c) => !COURSES[c].flag || !!(config.flags && config.flags[COURSES[c].flag] === true);
+/* The share picture (Open Graph and Twitter), drawn by scripts/guide-images.mjs at OG_W x OG_H from the app's own art.
+   Its address, and the hash of everything drawn on it: the build only names it; guide-images.mjs writes it, and
+   --check fails while one is missing or was drawn from older inputs. */
+export const OG_W = 1200, OG_H = 630, OG_DIR = DIR + "/og";
+const ART_FILES = ["js/app/features/art2/face.js", "js/app/features/art2/kitten-art.js", "fonts/bricolage-grotesque-400-800-latin.woff2", "fonts/bricolage-grotesque-400-800-latin-ext.woff2"];
+export const OG_VERSION = 3;   /* bump when scripts/guide-images.mjs draws differently */
+/* The art, and from brand.json only what is drawn (the colours, the mark, the display font): not the name, so a
+   rebrand (scripts/rebrand.mjs) does not need the pictures drawn again; the name is in og:site_name. */
+function artHash(www) {
+  const h = crypto.createHash("sha1").update("og" + OG_VERSION);
+  for (const f of ART_FILES) h.update(f + "\0" + (fs.existsSync(path.join(www, f)) ? fs.readFileSync(path.join(www, f)) : ""));
+  const b = JSON.parse(fs.readFileSync(path.join(www, "brand.json"), "utf8"));
+  h.update(JSON.stringify([b.colours && b.colours.light, b.mark, b.fonts && b.fonts.display]));
+  return h.digest("hex");
+}
+/* What a guide's share picture shows, its file and the hash of it all (guide-images.mjs draws exactly this). */
+function ogOf(t, loc, title, label, mood, brand, art) {
+  const file = `${OG_DIR}/${loc === "en" ? "" : loc + "-"}${t.slug}.png`;
+  const draw = { title, label, face: COURSES[t.course].face, mood: t.mood || mood || "happy" };
+  return { file, draw, hash: crypto.createHash("sha1").update(art + JSON.stringify(draw)).digest("hex").slice(0, 16) };
+}
+/* Every wording item a guide may show. */
+const TOPIC_WORDING = ["index-topics", "topic-lesson", "eyes-dog", "eyes-cat", "eyes-rescue", "topic-app", "topic-app-text", "topic-open", "topic-game-ad", "topic-game-snack",
+  "topic-start-cat", "topic-start-rescue", "clip-heading", "clip-text", "clip-open", "match-heading", "match-text", "match-cta", "related", "topic-breeds", "index-title"];
+/* The draft lesson clips the app would show (features/lessonclips: the lessonClips flag on, not in launch mode, draft
+   entries of www/video/lessons/manifest.json whose three files are there). */
+function clipList(www, config) {
+  const f = path.join(www, "video/lessons/manifest.json");
+  if (!(config.flags && config.flags.lessonClips === true) || config.launchMode === true || !fs.existsSync(f)) return [];
+  const m = JSON.parse(fs.readFileSync(f, "utf8"));
+  return (Array.isArray(m.clips) ? m.clips : []).filter((c) => c && c.status === "draft" && /^lesson-\d+$/.test(c.lesson) && ["en", "de", "cy"].includes(c.lang) && ["vet", "behaviourist", "both"].includes(c.needs) && Number.isFinite(c.duration))
+    .map((c) => Object.assign({}, c, { base: `video/lessons/${c.course}/${c.lesson}/` + (c.lang === "en" ? "" : c.lang + "/") }))
+    .filter((c) => ["clip.mp4", "captions.vtt", "poster.jpg"].every((x) => fs.existsSync(path.join(www, c.base, x))));
+}
 
 /* ---------- Settings ---------- */
 export function settings(config, brand) {
@@ -92,12 +168,19 @@ export async function build(opts = {}) {
   const places = EN.places.items.filter((p) => phrases.has(p.id)).map((p) => ({ key: "place:" + p.id, kind: "place", place: p.id, slug: slugify(p.name) }));
   const combos = [];
   for (const pl of places) if (seo.combos.includes(pl.place)) for (const b of breeds) combos.push({ key: `combo:${b.breed}:${pl.place}`, kind: "combo", breed: b.breed, place: pl.place, slug: `${b.slug}-in-${pl.slug}` });
-  const specs = [...breeds, ...places, ...combos];
+  /* Topic guides: for the courses that are on; the others are "Coming soon" on the index. */
+  const named = new Set((EN.seo.topics || []).map((t) => t.id));
+  const topics = TOPICS.filter((t) => named.has(t.id)).map((t) => ({ key: "topic:" + t.id, kind: "topic", topic: t, slug: t.slug }));
+  const soon = topics.filter((s) => !courseOn(config, s.topic.course));
+  const specs = [...topics.filter((s) => courseOn(config, s.topic.course)), ...breeds, ...places, ...combos];
   const byKey = new Map(specs.map((s) => [s.key, s]));
   const index = { key: "index", kind: "index", slug: "index" };
+  const clips = clipList(www, config);
+  const art = artHash(www);
+  const deep = !!(config.flags && config.flags.guideLinks === true);   /* #lesson=N links (features/guides/links.js) */
 
   const state = { exists: () => false, indexable: () => false, listed: () => [] };
-  const render = (spec, loc) => renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk });
+  const render = (spec, loc) => renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk, soon, clips, art, deep });
 
   /* 1. Which pages exist in which language (every item they show is translated). */
   const exists = new Map();
@@ -127,17 +210,31 @@ export async function build(opts = {}) {
     const i = info.get(s.key + "@" + loc); if (!i) continue;
     const r = render(s, loc);
     files.set(i.path, r.html);
-    pages.push({ key: s.key, kind: s.kind, loc, path: i.path, url: site + urlPath(i.path), indexable: i.indexable, approved: i.approved, reviewed: i.reviewed, units: i.units.map((u) => u.ref), title: r.title });
+    pages.push({ key: s.key, kind: s.kind, loc, path: i.path, url: site + urlPath(i.path), indexable: i.indexable, approved: i.approved, reviewed: i.reviewed, units: i.units.map((u) => u.ref), title: r.title, og: r.og || null, cards: r.cards || [] });
   }
   files.set(DIR + "/guides.css", CSS);
   const indexed = pages.filter((p) => p.indexable);
   files.set(DIR + "/sitemap.xml", sitemap(indexed));
   files.set("robots.txt", robots(indexed.length > 0, site));
-  return { files, pages, seo, site };
+  /* The share pictures the pages name (one per guide and language), for scripts/guide-images.mjs. */
+  const images = pages.filter((p) => p.og).map((p) => Object.assign({ page: p.path }, p.og));
+  return { files, pages, seo, site, images };
+}
+
+/* Share pictures that are missing or were drawn from other inputs, and pictures no page names, against
+   guides/og/manifest.json (written by scripts/guide-images.mjs). */
+export function staleImages(images, out = WWW) {
+  const mf = path.join(out, OG_DIR, "manifest.json");
+  const have = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, "utf8")).images || {} : {};
+  const stale = images.filter((i) => have[i.file] !== i.hash || !fs.existsSync(path.join(out, i.file))).map((i) => i.file);
+  const want = new Set(images.map((i) => i.file));
+  const dir = path.join(out, OG_DIR);
+  const extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".png")).map((f) => OG_DIR + "/" + f).filter((f) => !want.has(f)) : [];
+  return { stale, extra };
 }
 
 /* ---------- One page ---------- */
-function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk }) {
+function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, locs, iconOk, soon, clips, art, deep }) {
   const L10 = C[loc], used = new Map();
   const unit = (ref) => { const u = L10.units.get(ref); if (!u) throw new Missing(loc + ": " + ref); used.set(ref, u); return u; };
   const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k === "brand" ? brand.name : vars && vars[k] !== undefined ? vars[k] : m));
@@ -147,7 +244,8 @@ function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, l
   const fmtDate = (d) => new Intl.DateTimeFormat(L10.meta.intl || loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
   const me = pagePath(loc, spec.slug);
   const link = (key, l = loc) => rel(me, urlPath(pagePath(l, key === "index" ? "index" : byKey.get(key).slug)));
-  const titleOf = (s) => (s.kind === "breed" ? w("breed-title", { breed: breedName(s.breed) }) : s.kind === "place" ? w("place-title", { in: inPlace(s.place) }) : w("combo-title", { breed: breedName(s.breed), in: inPlace(s.place) }));
+  const topicText = (id, k) => unit("seo/topics/" + id).item[k];
+  const titleOf = (s) => (s.kind === "topic" ? topicText(s.topic.id, "title") : s.kind === "breed" ? w("breed-title", { breed: breedName(s.breed) }) : s.kind === "place" ? w("place-title", { in: inPlace(s.place) }) : w("combo-title", { breed: breedName(s.breed), in: inPlace(s.place) }));
 
   /* A draft notice for one content item that is not approved, naming who still has to check it. */
   const flag = (u) => (u.status === "approved" ? "" : `<p class="flag">${esc(w("draft-item", { who: u.roles.map((r) => w("role-" + r)).join(", ") }))}</p>`);
@@ -189,12 +287,58 @@ function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, l
   const links = (id, heading, list) => (list.length ? `<nav class="card" aria-labelledby="${id}"><h2 id="${id}">${esc(heading)}</h2><ul class="links">${list.map((s) => `<li><a href="${link(s.key)}">${esc(titleOf(s))}</a></li>`).join("")}</ul></nav>` : "");
   const here = (keys) => keys.map((k) => byKey.get(k)).filter((s) => s && state.exists(s.key, loc));
 
+  /* A topic guide: its lesson cards word for word, grouped by lesson, each paragraph marked with the content item it
+     comes from (data-ref; tests/seo.test.mjs checks the text is that item's); the lesson's clip; links into the app. */
+  const cards = [];
+  const topicPage = (t) => {
+    const course = COURSES[t.course], file = course.file, data = EN[file];
+    const lessonOf = (n) => { const l = data && data.items.find((x) => x.n === n); if (!l) throw new Missing(file + " lesson " + n); return l; };
+    const groups = [];
+    for (const [n, part] of t.parts) { let g = groups.find((x) => x.n === n); if (!g) groups.push(g = { n, parts: [] }); g.parts.push(part); }
+    const out = groups.map((g, gi) => {
+      const l = lessonOf(g.n), lu = unit(`${file}/${l.id}`);
+      const items = g.parts.map((part) => {
+        const ref = part === "eyes" ? `${file}/${l.id}/eyes/${l.eyes.id}` : `${file}/${l.id}/cards/${part}`;
+        const u = unit(ref); cards.push(ref);
+        const head = part === "eyes" ? esc(w("eyes-" + t.course)) : text(u, "title");
+        return `<div class="item"><h3>${head}</h3><p data-ref="${esc(ref)}">${text(u)}</p>${flag(u)}${sources(u)}</div>`;
+      });
+      return card("lesson-" + (gi + 1), w("topic-lesson", { n: g.n, lesson: fill(lu.item.title) }), items.join(""), " lesson");
+    });
+    /* The lesson's clip (a draft, lessonClips flag, in this language only), never on a page indexed without drafts. */
+    const clip = clips.find((c) => c.course === course.clip && c.lesson === lessonOf(t.lesson).id && c.lang === loc);
+    if (clip && !(state.indexable(spec.key, loc) && !seo.includeDrafts)) {
+      const base = rel(me, clip.base);
+      const who = clip.needs === "both" ? ["vet", "behaviourist"] : [clip.needs];
+      out.push(card("clip", w("clip-heading"), `<p>${esc(w("clip-text", { n: t.lesson, s: clip.duration }))}</p>
+<video controls preload="none" playsinline width="1280" height="720" poster="${base}poster.jpg" aria-labelledby="clip"><source src="${base}clip.mp4" type="video/mp4"><track kind="captions" src="${base}captions.vtt" srclang="${esc(loc)}" label="${esc(C[loc].meta.name || loc)}" default></video>
+<p class="flag">${esc(w("draft-item", { who: who.map((r) => w("role-" + r)).join(", ") }))}</p>
+<p><a href="${base}clip.mp4">${esc(w("clip-open"))}</a></p>`));
+    }
+    /* Into the app: the lesson (with the guideLinks flag, #lesson=N opens it; otherwise the Learn screen), and its game. */
+    const app = rel(me, "");
+    let into;
+    if (t.course === "dog") {
+      const game = deep && t.game ? `<p><a href="${app}#lesson=${t.game}">${esc(w("topic-game-" + t.game))}</a></p>` : "";
+      into = `<p>${esc(w("topic-app-text"))}</p><a class="btn ghost" href="${app}${deep ? "#lesson=" + t.lesson : "#learn"}">${esc(w("topic-open", { n: t.lesson }))}</a>${game}`;
+    } else into = `<p>${esc(w("topic-app-text"))}</p><a class="btn ghost" href="${app}">${esc(w("topic-start-" + t.course))}</a>`;
+    out.push(card("app", w("topic-app"), into));
+    out.push(card("try", w("match-heading"), `<p>${esc(w("match-text"))}</p><a class="btn" href="${app}#match">${esc(w("match-cta"))}</a>`, " cta"));
+    out.push(links("related", w("related"), here(t.related.map((id) => "topic:" + id))));
+    if (t.breeds) out.push(links("by-breed", w("topic-breeds"), here(specs.filter((s) => s.kind === "breed").map((s) => s.key))));
+    return out;
+  };
+
   let title, desc, lede;
-  if (spec.kind === "breed") {
+  if (spec.kind === "topic") {
+    title = topicText(spec.topic.id, "title"); desc = topicText(spec.topic.id, "desc"); lede = topicText(spec.topic.id, "lede");
+    blocks.push(...topicPage(spec.topic));
+  } else if (spec.kind === "breed") {
     const name = breedName(spec.breed);
     title = w("breed-title", { breed: name }); desc = w("breed-desc", { breed: name }); lede = w("breed-lede", { breed: name });
     blocks.push(breedCard(spec.breed), choosing(), steps(null), cta());
     blocks.push(links("more", w("breed-combos", { breed: name }), here(specs.filter((s) => s.kind === "combo" && s.breed === spec.breed).map((s) => s.key))));
+    blocks.push(links("guides", w("breed-topics"), here(["topic:choosing-breed", "topic:buy-safely", "topic:right-time"])));
   } else if (spec.kind === "place") {
     const where = inPlace(spec.place);
     title = w("place-title", { in: where }); desc = w("place-desc", { in: where }); lede = w("place-lede", { in: where });
@@ -210,12 +354,19 @@ function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, l
     const listed = state.listed(loc);
     const group = (id, heading, kind) => links(id, heading, listed.filter((s) => s.kind === kind));
     const groups = [group("by-breed", w("index-breeds"), "breed"), group("by-place", w("index-places"), "place"), group("by-combo", w("index-combos"), "combo")].filter(Boolean);
-    blocks.push(...(groups.length ? groups : [`<p>${esc(w("index-empty"))}</p>`]), cta());
+    /* Guides of a course that is not on yet: their titles only, no page and no link. */
+    const later = ["cat", "rescue"].map((c) => [c, soon.filter((s) => s.topic.course === c && L10.units.has("seo/topics/" + s.topic.id))]).filter(([, l]) => l.length);
+    const soonCard = later.length ? card("soon", w("index-soon"), `<p class="small">${esc(w("index-soon-text"))}</p>` + later.map(([c, l]) => `<h3>${esc(w("course-" + c))}</h3><ul class="soon">${l.map((s) => `<li>${esc(titleOf(s))}</li>`).join("")}</ul>`).join("")) : "";
+    const guides = group("by-topic", w("index-topics"), "topic");
+    blocks.push(...(guides || groups.length ? [guides, soonCard, ...groups] : [`<p>${esc(w("index-empty"))}</p>`, soonCard]), cta());
   }
 
   /* The wording every page carries (header, footer, the review line and the draft notices) counts too, shown or not, so a
      page is only approved once its notices are: then everything this page can show is in used. */
   for (const id of ["skip", "all", "disclaimer", "reviewed", "not-reviewed", "draft-page", "draft-page-more", "draft-item", "role-vet", "role-behaviourist", "role-legal", "role-native"]) w(id);
+  /* A guide's wording, shown or not (the clip, the game links and the other courses' lines come and go with flags). */
+  if (spec.kind === "topic") for (const id of TOPIC_WORDING) w(id);
+  if (spec.kind === "index") for (const id of ["index-topics", "index-soon", "index-soon-text", "course-cat", "course-rescue"]) w(id);
   if (locs.some((l) => l !== loc && state.exists(spec.key, l))) w("languages");
   const units = [...used.values()];
   const approved = units.every((u) => u.status === "approved");
@@ -225,13 +376,23 @@ function renderPage({ spec, loc, C, EN, brand, site, seo, state, byKey, specs, l
   /* hreflang: from an indexable page, only to the languages whose page is indexable too; otherwise to every one. */
   const alts = indexable ? allLocs.filter((l) => state.indexable(spec.key, l)) : allLocs;
   const urlOf = (l) => site + urlPath(pagePath(l, spec.slug));
+  const urlOfIndex = (l) => site + urlPath(pagePath(l, "index"));
   const canonical = urlOf(loc);
   const up = rel(me, "");   // the www/ root, relative to this page
   const lang = L10.meta.intl || loc;
   const status = approved ? (reviewed ? esc(w("reviewed", { date: fmtDate(reviewed) })) : "") : esc(w("not-reviewed"));
   const banner = approved ? "" : `<div class="draft" role="note">${esc(w("draft-page"))}<span>${esc(w("draft-page-more"))}</span></div>`;
-  const ld = indexable && spec.kind !== "index" ? `\n<script type="application/ld+json">${JSON.stringify(Object.assign({ "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, inLanguage: HREFLANG[loc], url: canonical, mainEntityOfPage: canonical,
-    publisher: { "@type": "Organization", name: brand.name, url: site } }, iconOk ? { image: site + "icons/icon-512.png" } : {}, reviewed ? { dateModified: reviewed } : {})).replace(/</g, "\\u003c")}</script>` : "";
+  /* A guide's own share picture (scripts/guide-images.mjs); the other pages share the app icon. */
+  const og = spec.kind === "topic" ? ogOf(spec.topic, loc, title, w("index-topics"), ((EN[COURSES[spec.topic.course].file].items.find((l) => l.n === spec.topic.lesson) || {}).eyes || {}).mood, brand, art) : null;
+  const image = og ? site + og.file : iconOk ? site + "icons/icon-512.png" : "";
+  const article = Object.assign({ "@type": "Article", headline: title, description: desc, inLanguage: HREFLANG[loc], url: canonical, mainEntityOfPage: canonical,
+    publisher: { "@type": "Organization", name: brand.name, url: site } }, image ? { image } : {}, reviewed ? { dateModified: reviewed } : {});
+  /* A guide adds its place in the site (the index, then the guide); no FAQ or HowTo: the cards are not questions and
+     answers or numbered steps. */
+  const data = spec.kind === "topic" ? { "@context": "https://schema.org", "@graph": [article, { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: w("index-title"), item: urlOfIndex(loc) }, { "@type": "ListItem", position: 2, name: title, item: canonical }] }] }
+    : Object.assign({ "@context": "https://schema.org" }, article);
+  const ld = indexable && spec.kind !== "index" ? `\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : "";
   const others = allLocs.filter((l) => l !== loc);
   const html = `<!DOCTYPE html>
 <html lang="${esc(lang)}">
@@ -250,7 +411,16 @@ ${alts.length > 1 ? alts.map((l) => `<link rel="alternate" hreflang="${HREFLANG[
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:locale" content="${OG_LOCALE[loc]}">${alts.filter((l) => l !== loc).map((l) => `\n<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("")}${iconOk ? `\n<meta property="og:image" content="${esc(site + "icons/icon-512.png")}">` : ""}
+<meta property="og:locale" content="${OG_LOCALE[loc]}">${alts.filter((l) => l !== loc).map((l) => `\n<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("")}${og ? `
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="${OG_W}">
+<meta property="og:image:height" content="${OG_H}">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(image)}">
+<meta name="twitter:image:alt" content="${esc(title)}">` : iconOk ? `\n<meta property="og:image" content="${esc(site + "icons/icon-512.png")}">` : ""}
 <link rel="icon" href="${up}icons/favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="${up}pages.css">
 <link rel="stylesheet" href="${rel(me, DIR + "/guides.css")}">${ld}
@@ -277,7 +447,7 @@ ${alts.length > 1 ? alts.map((l) => `<link rel="alternate" hreflang="${HREFLANG[
 </body>
 </html>
 `;
-  return { html, units, title };
+  return { html, units, title, og, cards };
 }
 
 /* ---------- Sitemap and robots.txt ---------- */
@@ -315,7 +485,9 @@ export const CSS = `/* Search pages (www/guides/). Written by scripts/seo-pages.
 .guide dl.facts dd { margin: 0; font-weight: 700; }
 .guide ul.links a, .guide ul.langs a { display: inline-block; padding: 2px 0; min-height: 24px; }
 .guide ul.langs { flex-direction: row; flex-wrap: wrap; gap: 16px; }
-.guide .cta .btn { align-self: flex-start; }
+.guide .cta .btn, .guide .card > .btn { align-self: flex-start; }
+.guide video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--ink); }
+.guide ul.soon { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .guide footer.foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 @media print { .guide .cta, .guide .skip { display: none; } }
 `;
@@ -330,22 +502,30 @@ async function main() {
   try { r = await build(); } catch (e) { console.error("seo-pages: " + e.message); process.exit(1); }
   const want = r.files;
   const have = new Map();
-  const walk = (d) => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else have.set(path.relative(out, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")); } };
+  /* guides/og/ (the share pictures) is scripts/guide-images.mjs's, checked below */
+  const walk = (d) => { if (!fs.existsSync(d) || d === path.join(out, OG_DIR)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else have.set(path.relative(out, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")); } };
   walk(path.join(out, DIR));
   const robotsFile = path.join(out, "robots.txt");
   if (fs.existsSync(robotsFile)) have.set("robots.txt", fs.readFileSync(robotsFile, "utf8"));
   const stale = [...want].filter(([f, t]) => have.get(f) !== t).map(([f]) => f);
   const extra = [...have.keys()].filter((f) => !want.has(f));
   const summary = `${r.pages.length} pages (${r.pages.filter((p) => p.indexable).length} indexable; publish ${r.seo.publish ? "on" : "off"}${r.seo.includeDrafts ? ", drafts included" : ""})`;
+  const img = staleImages(r.images, out);
+  const imgNote = () => {
+    if (img.stale.length) console.error("  share pictures to draw: " + img.stale.slice(0, 10).join(", ") + (img.stale.length > 10 ? ` and ${img.stale.length - 10} more` : ""));
+    if (img.extra.length) console.error("  share pictures no page uses: " + img.extra.join(", "));
+  };
   if (check) {
-    if (!stale.length && !extra.length) { console.log("Search pages are up to date: " + summary + "."); return; }
-    console.error("www/guides/ or www/robots.txt is out of date. Run: npm run seo");
+    if (!stale.length && !extra.length && !img.stale.length && !img.extra.length) { console.log("Search pages are up to date: " + summary + "."); return; }
+    if (stale.length || extra.length) console.error("www/guides/ or www/robots.txt is out of date. Run: npm run seo");
     if (stale.length) console.error("  changed or missing: " + stale.slice(0, 20).join(", ") + (stale.length > 20 ? ` and ${stale.length - 20} more` : ""));
     if (extra.length) console.error("  no longer made: " + extra.join(", "));
+    if (img.stale.length || img.extra.length) { console.error("The guides' share pictures are out of date. Run: npm run seo:images"); imgNote(); }
     process.exit(1);
   }
   for (const f of extra) fs.rmSync(path.join(out, f));
   for (const f of stale) { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, want.get(f)); }
   console.log(`Search pages: ${summary}; ${stale.length} files written, ${extra.length} removed.`);
+  if (img.stale.length || img.extra.length) { console.error("The guides' share pictures are out of date. Run: npm run seo:images"); imgNote(); }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

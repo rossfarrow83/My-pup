@@ -12,7 +12,7 @@
     },
     {
       "id": "all",
-      "text": "Alle Checklisten",
+      "text": "Alle Ratgeber und Checklisten",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -327,21 +327,21 @@
     },
     {
       "id": "index-title",
-      "text": "Checklisten für einen Welpen",
+      "text": "Ratgeber und Checklisten für einen Welpen",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-desc",
-      "text": "Checklisten für einen Welpen, nach Rasse und nach Wohnort, aus dem Kurs von {brand}.",
+      "text": "Ratgeber und Checklisten für einen Welpen: nach Thema, nach Rasse und nach Wohnort, aus dem Kurs von {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-lede",
-      "text": "Checklisten nach Rasse und nach Wohnort. Alles darin stammt aus dem Kurs von {brand}.",
+      "text": "Ratgeber nach Thema und Checklisten nach Rasse und nach Wohnort. Alles darin stammt aus dem Kurs von {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -370,6 +370,181 @@
     {
       "id": "index-empty",
       "text": "Noch keine Checklisten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-topics",
+      "text": "Ratgeber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon",
+      "text": "Bald verfügbar",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon-text",
+      "text": "Diese Ratgeber kommen dazu, sobald ihr Kurs startet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-cat",
+      "text": "Kätzchen-Kurs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-rescue",
+      "text": "Kurs für Hunde aus dem Tierschutz",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-lesson",
+      "text": "Aus Lektion {n}: {lesson}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-dog",
+      "text": "Mit den Augen deines Welpen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-cat",
+      "text": "Mit den Augen deines Kätzchens",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-rescue",
+      "text": "Mit den Augen deines Hundes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app",
+      "text": "Im Kurs durchgehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app-text",
+      "text": "Die Lektionskarten in diesem Ratgeber stammen wortgleich aus dem Kurs von {brand}. In der App gehst du jede Lektion Karte für Karte durch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-open",
+      "text": "Lektion {n} in der App öffnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-ad",
+      "text": "Übung: Finde die unseriöse Anzeige",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-snack",
+      "text": "Spiel: Darf er das fressen?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-cat",
+      "text": "Den Kätzchen-Kurs starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-rescue",
+      "text": "Den Kurs für Hunde aus dem Tierschutz starten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-heading",
+      "text": "Den Lektionsclip ansehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-text",
+      "text": "Ein kurzer Clip zu Lektion {n}, etwa {s} Sekunden lang, mit Untertiteln.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-open",
+      "text": "Den Clip einzeln öffnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "Welche Rasse passt zu dir?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Beantworte im kostenlosen Rasse-Finder ein paar Fragen zu deinem Tagesablauf, deinem Zuhause und deiner Zeit.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-cta",
+      "text": "Den kostenlosen Rasse-Finder ausprobieren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "related",
+      "text": "Verwandte Ratgeber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-breeds",
+      "text": "Checklisten nach Rasse",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-topics",
+      "text": "Ratgeber für die Wahl eines Welpen",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -505,6 +680,170 @@
     {
       "id": "nz",
       "in": "in Neuseeland",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "topics": [
+    {
+      "id": "toilet-training",
+      "title": "Welpen stubenrein bekommen",
+      "desc": "Einen Welpen stubenrein bekommen: wann du ihn hinausbringst, die ersten Nächte und was du bei Missgeschicken tust.",
+      "lede": "Stubenreinheit, wie der Kurs sie lehrt: wann du den Welpen hinausbringst, wie die ersten Nächte sind und wie du mit Missgeschicken umgehst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first-night",
+      "title": "Die erste Nacht mit dem Welpen",
+      "desc": "Die erste Nacht und die ersten Wochen planen: das Zuhause vorbereiten, die ersten Nächte, Toilettengänge und Alleinsein.",
+      "lede": "Was der Kurs über die Vorbereitung auf den Welpen und die ersten Nächte sagt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "body-language",
+      "title": "Körpersprache beim Welpen: die Zeichen lesen",
+      "desc": "Die Körpersprache eines Welpen lesen: der ganze Hund, frühe Warnzeichen, Kinder und Hunde, und Knurren.",
+      "lede": "Wie der Kurs dir beibringt, einen Hund zu lesen: der ganze Körper, die frühen Zeichen, die um Abstand bitten, und warum ein Knurren wichtig ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "buy-safely",
+      "title": "Einen Welpen sicher kaufen",
+      "desc": "Einen Welpen sicher kaufen: ihn mit seiner Mutter sehen, sein Alter und sein Mikrochip, Anzahlungen und Verträge.",
+      "lede": "Was du prüfst, bevor du einen Welpen kaufst, aus der Lektion des Kurses über das sichere und legale Bekommen eines Tieres.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "right-time",
+      "title": "Ist jetzt der richtige Zeitpunkt für einen Welpen?",
+      "desc": "Ist jetzt der richtige Zeitpunkt für einen Welpen? Zeit, Geld, dein Zuhause und dein Haushalt, und warum Warten die richtige Antwort sein kann.",
+      "lede": "Die Fragen, die der Kurs vor allem anderen stellt: Zeit, Geld, dein Zuhause und ob jetzt der richtige Zeitpunkt ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toxic-foods",
+      "title": "Lebensmittel und Medikamente, die für Hunde gefährlich sind",
+      "desc": "Die Lebensmittel und Medikamente, vor denen der Kurs warnt, und was du tust, wenn dein Hund etwas davon frisst.",
+      "lede": "Die Lektion des Kurses über Futter und Gefahren: was außer Reichweite gehört und wann du die Tierarztpraxis anrufst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vaccinations",
+      "title": "Welpenimpfungen und der erste Tierarztbesuch",
+      "desc": "Bei einer Tierarztpraxis anmelden, Welpenimpfungen, Kastration und die Kosten der Behandlung, aus der Gesundheitslektion des Kurses.",
+      "lede": "Was die Gesundheitslektion des Kurses abdeckt, bevor und nachdem der Welpe einzieht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialisation",
+      "title": "Sozialisierung beim Welpen: die ersten Wochen",
+      "desc": "Sozialisierung beim Welpen: das frühe Zeitfenster, Welpenkurse vor Abschluss der Impfungen und ruhige erste Begegnungen mit der Welt.",
+      "lede": "Was der Kurs darüber sagt, wie ein Welpe lernt, dass die Welt sicher ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "biting-chewing",
+      "title": "Welpen beißen und kauen: was du stattdessen tun kannst",
+      "desc": "Warum Welpen ins Maul nehmen und kauen, und was der Kurs dir dazu rät.",
+      "lede": "Ins-Maul-Nehmen, Zwicken und Kauen mit den Augen deines Welpen, und der Rat des Kurses, das gewünschte Verhalten zu belohnen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leaving-alone",
+      "title": "Einen Welpen allein lassen",
+      "desc": "Einem Welpen in kleinen Schritten das Alleinsein beibringen, wie lange ein Hund allein bleiben sollte, und wie du ihn beschäftigst.",
+      "lede": "Was der Kurs über das Alleinsein sagt: es ab der ersten Woche aufbauen und deinen Arbeitstag darum herum planen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog-law",
+      "title": "Hunderecht für neue Halter*innen",
+      "desc": "Das Recht für neue Hundehalter*innen, wie der Kurs es abdeckt: Bedürfnisse des Tieres, Kennzeichnung, Kontrolle und unterwegs.",
+      "lede": "Die Lektion des Kurses über das Recht und deine Fürsorgepflicht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choosing-breed",
+      "title": "Eine Hunderasse wählen, die zu deinem Leben passt",
+      "desc": "Einen Hund wählen: was eine Rasse dir sagen kann und was nicht, Gesundheit vor Aussehen, und Mischlinge.",
+      "lede": "Was der Kurs über eine gute Wahl sagt, mit einer Checkliste für jede Rasse, die er behandelt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet-emergency",
+      "title": "Wann du die Tierarztpraxis anrufst",
+      "desc": "Wissen, was bei deinem Hund normal ist, die Zeichen, bei denen du sofort anrufst, und Hilfe bei Verhaltensfragen.",
+      "lede": "Die Lektion des Kurses darüber, was zu tun ist, wenn etwas nicht stimmt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-right",
+      "title": "Passt ein Kätzchen zu dir?",
+      "desc": "Bevor ein Kätzchen einzieht: die Verpflichtung, das Geld, dein Zuhause und dein Haushalt.",
+      "lede": "Die Fragen, die der Kätzchen-Kurs vor allem anderen stellt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter-training",
+      "title": "Kätzchen an das Katzenklo gewöhnen",
+      "desc": "Ein Kätzchen an das Katzenklo gewöhnen: wohin die Toilette kommt, welche Streu, Sauberkeit und Missgeschicke.",
+      "lede": "Was der Kätzchen-Kurs über das Katzenklo sagt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-proofing",
+      "title": "Das Zuhause auf ein Kätzchen vorbereiten",
+      "desc": "Ein sicheres erstes Zimmer, Katzentoiletten, Kratz- und Versteckplätze, und ein katzensicheres Zuhause.",
+      "lede": "Was der Kätzchen-Kurs über die Vorbereitung deines Zuhauses sagt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choose-rescue",
+      "title": "Eine Tierschutzorganisation wählen",
+      "desc": "Was gute Tierschutzorganisationen tun, Vorkontrollen, Gebühren und Verträge, und Warnzeichen.",
+      "lede": "Was der Kurs für Hunde aus dem Tierschutz über die Wahl einer Organisation sagt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-first-weeks",
+      "title": "Die ersten Wochen mit einem Hund aus dem Tierschutz",
+      "desc": "Einen Hund aus dem Tierschutz eingewöhnen: Ruhe, feste Abläufe, und warum sich manches erst später zeigt.",
+      "lede": "Was der Kurs für Hunde aus dem Tierschutz über die ersten Wochen zu Hause sagt.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

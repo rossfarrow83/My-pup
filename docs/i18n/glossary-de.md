@@ -370,6 +370,11 @@ These were English at first and are now German, all `draft` for the native speak
   geprüft von: …", with roles as "Tierärzt*in", "Jurist*in") and the "in <Ort>" phrases ("im Kanton Zürich", "in den
   Niederlanden", "in den USA"). Draft translation without a native speaker: needs review, especially the titles, which
   are what people see in search results.
+- **Topic guides** (`seo.json` `topics` and the `topic-`, `clip-`, `match-`, `eyes-` items; `www/guides/de/how-to-…html`,
+  docs/seo.md "Topic guides"): "Ratgeber" for guide, "Lektion" for lesson, "Rasse-Finder" for the breed matcher,
+  "Kätzchen-Kurs", "Kurs für Hunde aus dem Tierschutz", "Welpen stubenrein bekommen". The titles are search
+  questions: a native speaker should check they are what people in Germany, Austria and Switzerland type. Draft
+  without a native speaker.
 
 ## Partner portal, second version (`partners2` flag)
 

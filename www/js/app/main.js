@@ -311,6 +311,9 @@ later(on("lessonClips"), "lessonClips", () => import("./features/lessonclips/ind
 /* The launch kit (launchKit flag; docs/launch-kit.md): campaign tags and waitlist invites on arrival, the invite link on
    the share card. join.html has its own part (js/launch/join.js, added by js/pages.js). */
 later(on("launchKit"), "launchKit", () => import("./features/launch/index.js"), { after: true });
+/* Links from the topic guides into one lesson (guideLinks flag; docs/seo.md): the #lesson=N link route. Never needed for
+   the first screen; a #lesson= address loads every module first (main.js linkFirst), so the route is there in time. */
+later(on("guideLinks"), "guideLinks", () => import("./features/guides/links.js"), { after: true });
 /* The pilot surveys (pilotSurveys flag, with the pilot flag; docs/pilot-surveys.md): the entry and exit surveys for pilot
    participants, offered on the Road and kept in Me. After the Road; nothing fetched unless both flags are on. */
 later(() => flags.flag("pilotSurveys") === true && flags.flag("pilot") === true, "pilotSurveys", () => import("./features/pilotsurveys/index.js"), { after: true });

@@ -155,6 +155,7 @@ window.TR_CONFIG = {
     statusBanner: false,
     launchKit: false,
     pilotSurveys: false,
-    lessonClips: true
+    lessonClips: true,
+    guideLinks: false
   }
 };

@@ -1,7 +1,7 @@
 {
   "type": "seo",
   "version": 1,
-  "about": "Wording for the search pages in www/guides/ (scripts/seo-pages.mjs, docs/seo.md): page titles, headings, labels and notices. Not loaded by the app. The facts on those pages come only from breeds, places and lessons; nothing here may state a fact, a figure or a rule. {breed}, {in}, {brand}, {n}, {who} and {date} are filled in by the script. places: how to say \"in <place>\" for each place that gets a page (a place without one gets no page); breed and place combinations are made only for the places listed in config.js seo.combos.",
+  "about": "Wording for the search pages in www/guides/ (scripts/seo-pages.mjs, docs/seo.md): page titles, headings, labels and notices. Not loaded by the app. The facts on those pages come only from breeds, places and lessons; nothing here may state a fact, a figure or a rule. {breed}, {in}, {brand}, {n}, {s}, {lesson}, {who} and {date} are filled in by the script. places: how to say \"in <place>\" for each place that gets a page (a place without one gets no page); breed and place combinations are made only for the places listed in config.js seo.combos. topics: the title, description and opening line of each topic guide (which lesson cards a guide shows is set in the script, TOPICS); a topic guide shows lesson cards word for word and adds nothing of its own.",
   "items": [
     {
       "id": "skip",
@@ -12,7 +12,7 @@
     },
     {
       "id": "all",
-      "text": "All checklists",
+      "text": "All guides and checklists",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -327,21 +327,21 @@
     },
     {
       "id": "index-title",
-      "text": "Checklists for getting a puppy",
+      "text": "Guides and checklists for getting a puppy",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-desc",
-      "text": "Checklists for getting a puppy, by breed and by where you live, from the {brand} course.",
+      "text": "Guides and checklists for getting a puppy: by topic, by breed and by where you live, from the {brand} course.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-lede",
-      "text": "Checklists by breed and by where you live. Everything in them comes from the {brand} course.",
+      "text": "Guides by topic, and checklists by breed and by where you live. Everything in them comes from the {brand} course.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -370,6 +370,181 @@
     {
       "id": "index-empty",
       "text": "No checklists yet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-topics",
+      "text": "Guides",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon",
+      "text": "Coming soon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon-text",
+      "text": "These guides will be added when their course opens.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-cat",
+      "text": "Kitten course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-rescue",
+      "text": "Rescue dog course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-lesson",
+      "text": "From lesson {n}: {lesson}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-dog",
+      "text": "Through your puppy’s eyes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-cat",
+      "text": "Through your kitten’s eyes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-rescue",
+      "text": "Through your dog’s eyes",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app",
+      "text": "Go through it in the course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app-text",
+      "text": "The lesson cards in this guide come from the {brand} course, word for word. In the app you go through each lesson card by card.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-open",
+      "text": "Open lesson {n} in the app",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-ad",
+      "text": "Exercise: spot the dodgy advert",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-snack",
+      "text": "Game: safe to eat?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-cat",
+      "text": "Start the kitten course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-rescue",
+      "text": "Start the rescue dog course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-heading",
+      "text": "Watch the lesson clip",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-text",
+      "text": "A short clip of lesson {n}, about {s} seconds long, with captions.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-open",
+      "text": "Open the clip on its own",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "Which breed would suit you?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Answer a few questions about your days, your home and your time in the free breed matcher.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-cta",
+      "text": "Try the free breed matcher",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "related",
+      "text": "Related guides",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-breeds",
+      "text": "Checklists by breed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-topics",
+      "text": "Guides for choosing a puppy",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -505,6 +680,170 @@
     {
       "id": "nz",
       "in": "in New Zealand",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "topics": [
+    {
+      "id": "toilet-training",
+      "title": "How to toilet train a puppy",
+      "desc": "Toilet training a puppy: when to take it out, the first nights, and what to do about accidents.",
+      "lede": "Toilet training as the course teaches it: when to take the puppy out, what the first nights are like, and how to handle accidents.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first-night",
+      "title": "Your puppy’s first night",
+      "desc": "Planning your puppy’s first night and first weeks: getting your home ready, the first nights, toilet trips and time alone.",
+      "lede": "What the course says about getting ready for the puppy and getting through the first nights.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "body-language",
+      "title": "Puppy body language: reading the signs",
+      "desc": "Reading a puppy’s body language: the whole dog, the early warning signs, children and dogs, and growling.",
+      "lede": "How the course teaches you to read a dog: the whole body, the early signs that ask for space, and why a growl matters.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "buy-safely",
+      "title": "How to buy a puppy safely",
+      "desc": "Buying a puppy safely: seeing it with its mother, its age and microchip, deposits, and contracts.",
+      "lede": "What to check before you buy a puppy, from the course’s lesson on getting a pet safely.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "right-time",
+      "title": "Is now the right time to get a puppy?",
+      "desc": "Is now the right time to get a puppy? Time, money, your home and household, and why waiting can be the right answer.",
+      "lede": "The questions the course asks before anything else: time, money, your home, and whether now is the right time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toxic-foods",
+      "title": "Foods and medicines that are dangerous for dogs",
+      "desc": "The foods and medicines the course warns about, and what to do if your dog eats one of them.",
+      "lede": "The course’s lesson on food and dangers: what to keep out of reach, and when to call the vet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vaccinations",
+      "title": "Puppy vaccinations and the first vet visit",
+      "desc": "Registering with a vet, puppy vaccinations, neutering and paying for care, from the course’s health lesson.",
+      "lede": "What the course’s health lesson covers, before and after the puppy comes home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialisation",
+      "title": "Puppy socialisation: the early weeks",
+      "desc": "Puppy socialisation: the early window, puppy classes before vaccines are finished, and meeting the world calmly.",
+      "lede": "What the course says about helping a puppy learn that the world is safe.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "biting-chewing",
+      "title": "Puppy biting and chewing: what to do instead",
+      "desc": "Why puppies mouth and chew, and what the course suggests you do about it.",
+      "lede": "Mouthing, nipping and chewing through your puppy’s eyes, and the course’s advice on rewarding what you want.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leaving-alone",
+      "title": "Leaving a puppy alone",
+      "desc": "Teaching a puppy to be alone in small steps, how long to leave a dog, and keeping a dog busy.",
+      "lede": "What the course says about time alone: building it up from the first week, and planning around your working day.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog-law",
+      "title": "Dog law for new owners",
+      "desc": "The law for new dog owners as the course covers it: welfare needs, identification, control, and out and about.",
+      "lede": "The course’s lesson on the law and your duty of care.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choosing-breed",
+      "title": "How to choose a dog breed that fits your life",
+      "desc": "Choosing a dog: what a breed can and cannot tell you, health over looks, and crossbreeds.",
+      "lede": "What the course says about choosing well, with a checklist for each breed it covers.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet-emergency",
+      "title": "When to call the vet",
+      "desc": "Knowing your dog’s normal, the signs that mean phone the vet now, and getting help with behaviour.",
+      "lede": "The course’s lesson on what to do when something is wrong.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-right",
+      "title": "Is a kitten right for you?",
+      "desc": "Before you get a kitten: the commitment, money, your home and household.",
+      "lede": "The questions the kitten course asks before anything else.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter-training",
+      "title": "Kitten litter training",
+      "desc": "Litter training a kitten: where to put the tray, which litter, keeping it clean, and accidents.",
+      "lede": "What the kitten course says about the litter tray.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-proofing",
+      "title": "Getting your home ready for a kitten",
+      "desc": "A safe room to start, litter trays, scratching and hiding places, and cat-proofing your home.",
+      "lede": "What the kitten course says about getting your home ready.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choose-rescue",
+      "title": "How to choose a dog rescue",
+      "desc": "What good rescues do, home checks, fees and contracts, and the red flags.",
+      "lede": "What the rescue dog course says about choosing a rescue.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-first-weeks",
+      "title": "A rescue dog’s first weeks",
+      "desc": "Settling in a rescue dog: keeping things quiet, routine, and why change shows later.",
+      "lede": "What the rescue dog course says about the first weeks at home.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

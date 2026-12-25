@@ -22,6 +22,7 @@
     "sw:check": "node scripts/sw-list.mjs --check",
     "seo": "node scripts/seo-pages.mjs",
     "seo:check": "node scripts/seo-pages.mjs --check",
+    "seo:images": "NODE_PATH=$(npm root -g) node scripts/guide-images.mjs",
     "rebrand": "node scripts/rebrand.mjs",
     "review:export": "node scripts/content-review.mjs export",
     "review:sent": "node scripts/content-review.mjs mark-in-review",

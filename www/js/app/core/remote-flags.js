@@ -81,6 +81,7 @@ export const REMOTE_POLICY = {
   lessonClips:    { off: true,  on: false },                      // draft lesson clips: the owner switches them on in config.js once the files are in; remotely only off (docs/lesson-clips.md)
   statusBanner:   { off: true,  on: false },                      // the service notice banner: a release switches it on with config.js statusText; remotely only off (docs/status.md)
   launchKit:      { off: true,  on: false },
+  guideLinks:     { off: true,  on: false },                      // #lesson=N links from the topic guides: a release decides (the pages are built from config.js; switched off remotely, such a link opens the app as a plain visit) (docs/seo.md)
   pilotSurveys:   { off: true,  on: false },                      // pilot surveys: a release decides, after the legal review (docs/pilot-surveys.md); remotely only off                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 

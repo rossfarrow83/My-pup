@@ -12,7 +12,7 @@
     },
     {
       "id": "all",
-      "text": "Pob rhestr wirio",
+      "text": "Pob canllaw a rhestr wirio",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -327,21 +327,21 @@
     },
     {
       "id": "index-title",
-      "text": "Rhestrau gwirio ar gyfer cael ci bach",
+      "text": "Canllawiau a rhestrau gwirio ar gyfer cael ci bach",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-desc",
-      "text": "Rhestrau gwirio ar gyfer cael ci bach, fesul brîd a fesul lle rydych chi'n byw, o gwrs {brand}.",
+      "text": "Canllawiau a rhestrau gwirio ar gyfer cael ci bach: fesul pwnc, fesul brîd a fesul lle rydych chi'n byw, o gwrs {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "index-lede",
-      "text": "Rhestrau gwirio fesul brîd a fesul lle rydych chi'n byw. Mae popeth ynddyn nhw'n dod o gwrs {brand}.",
+      "text": "Canllawiau fesul pwnc, a rhestrau gwirio fesul brîd a fesul lle rydych chi'n byw. Mae popeth ynddyn nhw'n dod o gwrs {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -370,6 +370,181 @@
     {
       "id": "index-empty",
       "text": "Dim rhestrau gwirio eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-topics",
+      "text": "Canllawiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon",
+      "text": "Yn dod cyn bo hir",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "index-soon-text",
+      "text": "Bydd y canllawiau hyn yn cael eu hychwanegu pan fydd eu cwrs yn agor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-cat",
+      "text": "Cwrs cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "course-rescue",
+      "text": "Cwrs ci achub",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-lesson",
+      "text": "O wers {n}: {lesson}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-dog",
+      "text": "Drwy lygaid eich ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-cat",
+      "text": "Drwy lygaid eich cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "eyes-rescue",
+      "text": "Drwy lygaid eich ci",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app",
+      "text": "Ewch drwyddo yn y cwrs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-app-text",
+      "text": "Mae cardiau'r gwersi yn y canllaw hwn yn dod o gwrs {brand}, air am air. Yn yr ap rydych chi'n mynd drwy bob gwers fesul cerdyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-open",
+      "text": "Agor gwers {n} yn yr ap",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-ad",
+      "text": "Ymarfer: gweld yr hysbyseb amheus",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-game-snack",
+      "text": "Gêm: diogel i’w fwyta?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-cat",
+      "text": "Dechrau'r cwrs cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-start-rescue",
+      "text": "Dechrau'r cwrs ci achub",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-heading",
+      "text": "Gwylio clip y wers",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-text",
+      "text": "Clip byr o wers {n}, tua {s} eiliad o hyd, gydag isdeitlau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "clip-open",
+      "text": "Agor y clip ar ei ben ei hun",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "Pa frîd fyddai'n addas i chi?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Atebwch ychydig o gwestiynau am eich dyddiau, eich cartref a'ch amser yn y paru bridiau am ddim.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-cta",
+      "text": "Rhowch gynnig ar y paru bridiau am ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "related",
+      "text": "Canllawiau cysylltiedig",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "topic-breeds",
+      "text": "Rhestrau gwirio fesul brîd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "breed-topics",
+      "text": "Canllawiau ar gyfer dewis ci bach",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -505,6 +680,170 @@
     {
       "id": "nz",
       "in": "yn Seland Newydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "topics": [
+    {
+      "id": "toilet-training",
+      "title": "Sut i hyfforddi ci bach i fynd i'r tŷ bach",
+      "desc": "Hyfforddi ci bach i fynd i'r tŷ bach: pryd i fynd ag ef allan, y nosweithiau cyntaf, a beth i'w wneud am ddamweiniau.",
+      "lede": "Hyfforddi i fynd i'r tŷ bach fel mae'r cwrs yn ei ddysgu: pryd i fynd â'r ci bach allan, sut mae'r nosweithiau cyntaf, a sut i ddelio â damweiniau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "first-night",
+      "title": "Noson gyntaf eich ci bach",
+      "desc": "Cynllunio noson gyntaf ac wythnosau cyntaf eich ci bach: paratoi'r cartref, y nosweithiau cyntaf, mynd i'r tŷ bach a bod ar ei ben ei hun.",
+      "lede": "Beth mae'r cwrs yn ei ddweud am baratoi ar gyfer y ci bach a dod drwy'r nosweithiau cyntaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "body-language",
+      "title": "Iaith corff ci bach: darllen yr arwyddion",
+      "desc": "Darllen iaith corff ci bach: y ci cyfan, yr arwyddion rhybudd cynnar, plant a chŵn, a chwyrnu.",
+      "lede": "Sut mae'r cwrs yn eich dysgu i ddarllen ci: y corff cyfan, yr arwyddion cynnar sy'n gofyn am le, a pham mae chwyrnu'n bwysig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "buy-safely",
+      "title": "Sut i brynu ci bach yn ddiogel",
+      "desc": "Prynu ci bach yn ddiogel: ei weld gyda'i fam, ei oed a'i ficrosglodyn, blaendaliadau, a chontractau.",
+      "lede": "Beth i'w wirio cyn prynu ci bach, o wers y cwrs ar gael eich anifail anwes yn ddiogel ac yn gyfreithlon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "right-time",
+      "title": "Ai nawr yw'r amser iawn i gael ci bach?",
+      "desc": "Ai nawr yw'r amser iawn i gael ci bach? Amser, arian, eich cartref a'ch aelwyd, a pham gall aros fod yr ateb iawn.",
+      "lede": "Y cwestiynau mae'r cwrs yn eu gofyn cyn dim byd arall: amser, arian, eich cartref, ac ai nawr yw'r amser iawn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toxic-foods",
+      "title": "Bwydydd a meddyginiaethau sy'n beryglus i gŵn",
+      "desc": "Y bwydydd a'r meddyginiaethau mae'r cwrs yn rhybuddio amdanyn nhw, a beth i'w wneud os yw eich ci yn bwyta un ohonyn nhw.",
+      "lede": "Gwers y cwrs ar fwyd a pheryglon: beth i'w gadw o gyrraedd, a phryd i ffonio'r milfeddyg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vaccinations",
+      "title": "Brechu cŵn bach a'r ymweliad cyntaf â'r milfeddyg",
+      "desc": "Cofrestru gyda milfeddyg, brechu cŵn bach, ysbaddu a thalu am ofal, o wers iechyd y cwrs.",
+      "lede": "Beth mae gwers iechyd y cwrs yn ei gynnwys, cyn ac ar ôl i'r ci bach ddod adref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "socialisation",
+      "title": "Cymdeithasoli ci bach: yr wythnosau cynnar",
+      "desc": "Cymdeithasoli ci bach: y cyfnod cynnar, dosbarthiadau cŵn bach cyn i'r brechiadau orffen, a chwrdd â'r byd yn dawel.",
+      "lede": "Beth mae'r cwrs yn ei ddweud am helpu ci bach i ddysgu bod y byd yn ddiogel.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "biting-chewing",
+      "title": "Ci bach yn brathu ac yn cnoi: beth i'w wneud yn lle hynny",
+      "desc": "Pam mae cŵn bach yn cegu ac yn cnoi, a beth mae'r cwrs yn awgrymu i chi ei wneud.",
+      "lede": "Cegu, pigo a chnoi drwy lygaid eich ci bach, a chyngor y cwrs ar wobrwyo'r hyn rydych chi ei eisiau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "leaving-alone",
+      "title": "Gadael ci bach ar ei ben ei hun",
+      "desc": "Dysgu ci bach i fod ar ei ben ei hun fesul cam bach, am ba hyd i adael ci, a chadw ci yn brysur.",
+      "lede": "Beth mae'r cwrs yn ei ddweud am amser ar ei ben ei hun: ei adeiladu o'r wythnos gyntaf, a chynllunio o gwmpas eich diwrnod gwaith.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "dog-law",
+      "title": "Cyfraith cŵn ar gyfer perchnogion newydd",
+      "desc": "Y gyfraith ar gyfer perchnogion cŵn newydd fel mae'r cwrs yn ei chynnwys: anghenion lles, adnabod, rheolaeth, ac allan o gwmpas.",
+      "lede": "Gwers y cwrs ar y gyfraith a'ch dyletswydd gofal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choosing-breed",
+      "title": "Sut i ddewis brîd o gi sy'n addas i'ch bywyd",
+      "desc": "Dewis ci: beth all brîd ei ddweud wrthych chi a beth na all, iechyd cyn golwg, a chroesfridiau.",
+      "lede": "Beth mae'r cwrs yn ei ddweud am ddewis yn dda, gyda rhestr wirio ar gyfer pob brîd mae'n ei gynnwys.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "vet-emergency",
+      "title": "Pryd i ffonio'r milfeddyg",
+      "desc": "Gwybod beth sy'n arferol i'ch ci, yr arwyddion sy'n golygu ffonio'r milfeddyg nawr, a chael help gydag ymddygiad.",
+      "lede": "Gwers y cwrs ar beth i'w wneud pan fydd rhywbeth o'i le.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-right",
+      "title": "Ai cath fach yw'r dewis iawn i chi?",
+      "desc": "Cyn i chi gael cath fach: yr ymrwymiad, arian, eich cartref a'ch aelwyd.",
+      "lede": "Y cwestiynau mae'r cwrs cath fach yn eu gofyn cyn dim byd arall.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "litter-training",
+      "title": "Hyfforddi cath fach i ddefnyddio'r hambwrdd",
+      "desc": "Hyfforddi cath fach i ddefnyddio'r hambwrdd: ble i'w roi, pa sbwriel, ei gadw'n lân, a damweiniau.",
+      "lede": "Beth mae'r cwrs cath fach yn ei ddweud am yr hambwrdd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "kitten-proofing",
+      "title": "Paratoi eich cartref ar gyfer cath fach",
+      "desc": "Ystafell ddiogel i ddechrau, hambyrddau, lleoedd i grafu ac i guddio, a gwneud eich cartref yn ddiogel i gath.",
+      "lede": "Beth mae'r cwrs cath fach yn ei ddweud am baratoi eich cartref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "choose-rescue",
+      "title": "Sut i ddewis canolfan achub cŵn",
+      "desc": "Beth mae canolfannau achub da yn ei wneud, ymweliadau cartref, ffioedd a chontractau, a'r arwyddion rhybudd.",
+      "lede": "Beth mae'r cwrs ci achub yn ei ddweud am ddewis canolfan achub.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "rescue-first-weeks",
+      "title": "Wythnosau cyntaf ci achub",
+      "desc": "Helpu ci achub i setlo: cadw pethau'n dawel, trefn, a pham mae newid yn dangos yn nes ymlaen.",
+      "lede": "Beth mae'r cwrs ci achub yn ei ddweud am yr wythnosau cyntaf gartref.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
