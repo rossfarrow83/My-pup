@@ -73,7 +73,7 @@ function vHello() {
     <div class="stack ob2-field"><p class="ob2-label" id="ob2-look-h">${t("onboarding2.hello.look")}: <span id="ob2-look-name">${lk ? esc(lk.name) : ""}</span></p>
       <div class="ob2-looks" role="group" aria-labelledby="ob2-look-h">${looks}</div></div>
     <button class="btn" data-act="ob2next">${t("onboarding2.hello.next")}</button>
-    <button class="btn ghost" data-act="ob2skip">${t("onboarding2.skip")}</button></div>`;
+    <button class="btn ghost" data-act="obskip">${t("onboarding2.skip")}</button></div>`;
 }
 
 /* The puppy's answer to a tap or a stroke: a happy pose and a wag, hearts (not with reduced motion), a line saying what
@@ -133,12 +133,16 @@ registerAction("ob2next", () => {
   save(); render(); focusView();
 });
 registerAction("ob2youskip", () => { S.onboard.step = "room"; S.onboard.cue = false; step("you", "skip"); save(); render(); focusView(); });
-registerAction("ob2skip", () => {
-  const at = S.onboard.step === "you" ? "you" : S.onboard.step === "hello" ? "hello" : "room";
+/* "Skip the intro" is features/onboarding.js's own obskip (done, onboarding_done {skipped}, the Road), so anything
+   that skips the first run by it works with the flag on too; this only notes which step was skipped first, and keeps
+   the name in the box. */
+document.addEventListener("click", (e) => {
+  const b = e.target && e.target.closest && e.target.closest('[data-act="obskip"]');
+  if (!b || !S.onboard || S.onboard.done) return;
+  const at = S.onboard.step === "you" ? "you" : S.onboard.step === "hello" ? "hello" : S.onboard.step === "yay" ? "yay" : "room";
   if (at === "hello") S.pup.name = nameNow();
   step(at, "skip");
-  S.onboard.done = true; S.onboard.step = "done"; S.onboard.replay = false; track("onboarding_done", { skipped: true }); save(); go("road");
-});
+}, true);
 
 /* ---------- Step 2: about you (also the "Change your answers" screen from Me) ---------- */
 export function youHtml(standalone) {
@@ -152,7 +156,7 @@ export function youHtml(standalone) {
 }
 function vYou() {
   return `<div class="intro-wrap ob2">${progHtml(2)}<h1>${t("onboarding2.you.title")}</h1><p class="lede">${t("onboarding2.you.lede")}</p>${youHtml(false)}
-    <button class="btn ghost" data-act="ob2skip">${t("onboarding2.skip")}</button></div>`;
+    <button class="btn ghost" data-act="obskip">${t("onboarding2.skip")}</button></div>`;
 }
 registerClick((d) => d.ob2set != null, (d, b) => {
   const [k, v] = String(d.ob2set).split(":"), o = ob2();

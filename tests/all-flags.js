@@ -201,10 +201,19 @@ async function walkApp(b, o, course = 'puppy') {
   await at(p, info, 'course choice');
   check(await p.locator('[data-course]').count() >= 3, `${combo}: a fresh start asks which course (puppy, rescue dog, kitten)`);
   await p.click(`[data-course="${course}"]`);
-  await at(p, info, 'first run: name');
-  await p.fill('#ob-name', 'Biscuit'); await p.click('[data-act="obname"]');
-  await at(p, info, 'first run: look');
-  await p.locator('[data-look]').first().click();
+  /* With onboarding2 on (every flag is), the first run starts by meeting the puppy, then two optional questions
+     (docs/onboarding2.md); the room and "Nice." card after them are the same. */
+  if (await p.waitForSelector('#ob-name, #ob2-pup', { timeout: 10000 }).then((e) => e.evaluate((x) => x.id === 'ob2-pup')).catch(() => false)) {
+    await at(p, info, 'first run: meet');
+    await p.click('#ob2-pup'); await p.fill('#ob2-name', 'Biscuit'); await p.click('[data-act="ob2next"]');
+    await at(p, info, 'first run: about you');
+    await p.click('[data-ob2set="who:house"]'); await p.click('[data-ob2set="worry:toilet"]'); await p.click('[data-act="ob2next"]');
+  } else {
+    await at(p, info, 'first run: name');
+    await p.fill('#ob-name', 'Biscuit'); await p.click('[data-act="obname"]');
+    await at(p, info, 'first run: look');
+    await p.locator('[data-look]').first().click();
+  }
   if (await p.waitForSelector('#ob-door', { timeout: 4000 }).catch(() => null)) {
     await at(p, info, 'first run: room');
     await p.click('#ob-door'); await p.waitForSelector('[data-act="obdone"]');

@@ -223,7 +223,7 @@ const EVENTS = () => {
   /* ---------- 3. Skip paths ---------- */
   {
     let p = await mk();
-    await p.click('[data-act="ob2skip"]');
+    await p.click('[data-act="obskip"]');
     check(await p.evaluate(() => TR.S.view === 'road' && TR.S.onboard.done && !!TR.S.pup.name), 'skip on Meet: straight to the Road, the suggested name kept');
     const ev = (await events(p)).map((e) => e[0] + ':' + (e[1].step || '') + ':' + (e[1].action || e[1].skipped || ''));
     check(ev.includes('lifecycle_message:ob2_hello:skip') && ev.includes('onboarding_done::true'), 'skip on Meet: counted (step and the existing onboarding_done skipped)');
@@ -237,7 +237,7 @@ const EVENTS = () => {
     check(await p.evaluate(() => TR.S.onboard.step) === 'room' && await p.evaluate(() => TR.S.ob2.who === '' && TR.S.ob2.worry === ''), '"Skip this step": on to the first job, nothing answered');
     await close(p);
     p = await mk();
-    await p.click('[data-act="ob2next"]'); await p.click('[data-act="ob2skip"]');
+    await p.click('[data-act="ob2next"]'); await p.click('[data-act="obskip"]');
     check(await p.evaluate(() => TR.S.view === 'road') && (await events(p)).some((e) => e[1].step === 'ob2_you' && e[1].action === 'skip'), 'skip on About you: to the Road, counted');
     check(await p.$('#ob2-next .ob2-picked') === null, 'no answer: no "Picked for you"');
     await close(p);
