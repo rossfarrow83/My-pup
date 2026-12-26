@@ -20,6 +20,7 @@
    and partner codes: with it on, this module loads even with the backers flag off, but then registers only the redeem
    screen and the #redeem= route (no badge, credits, vote or backer card), titled "Redeem a code". The database tells the
    kinds apart (backer_redeem, wrapped in 0033): { ok, kind: "gift" | "partner", pass, message? }. */
+import { BRAND } from "../core/brand.js";
 import { addStrings } from "../core/content.js";
 import { flag } from "../core/flags.js";
 import { formatDate, plainJson, t } from "../core/i18n.js";
@@ -119,7 +120,7 @@ SHARE_DRAW.push((g, W) => {
   g.fillStyle = "#5C4600"; g.beginPath();
   for (let i = 0; i < 10; i++) { const r = i % 2 ? 18 : 42, a = -Math.PI / 2 + (i * Math.PI) / 5; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); }
   g.closePath(); g.fill();
-  g.font = "700 28px 'Atkinson Hyperlegible', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#17201B";
+  g.font = "700 28px 'Atkinson Hyperlegible', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = BRAND.colours.light.ink;
   g.fillText(t("backers.founding_backer"), x - 10, y + 160);
   g.restore();
 });

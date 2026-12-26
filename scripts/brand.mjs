@@ -3,7 +3,8 @@
      node scripts/brand.mjs          write them
      node scripts/brand.mjs --check  exit 1 if any copy is out of date (run in CI)
    Written from brand.json:
-     www/css/brand.css            the colour and font variables (light, dark, and the forced themes)
+     www/css/brand.css            the colour and font variables (light, dark, and the forced themes), and the plate
+     www/pages.css                its colour variables and the plate (between its "brand.mjs" markers)
      www/index.html               <title>, the home-screen title and the theme-color meta tags
      www/manifest.webmanifest     name, short_name (shortName, else name), description, background and theme colours
      capacitor.config.json        appId, appName, backgroundColor, the notification icon colour
@@ -35,6 +36,17 @@ function put(rel, text) {
 const edit = (rel, fn) => { const file = path.join(ROOT, rel); if (fs.existsSync(file)) put(rel, fn(fs.readFileSync(file, "utf8"))); };
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+/* The plate (the paw L-plate, the P-plate once passed, and the Welsh learner plate D) for the static pages, the partner
+   portal, the admin console and the certificate: any element with class "plate" draws the mark from brand.json as a
+   picture (no typed letter; a letter inside is hidden). The same drawing as core/mark.js plateSvg(). */
+const M = B.mark;
+const markUrl = (d, fill) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 5 60 60'><path d='${M.paths.box}' fill='${M.plate}' stroke='${M.outline}' stroke-width='4'/><path d='${d}' fill='${fill}' fill-rule='evenodd'/></svg>`)}")`;
+const PLATE_CSS = `/* The plate: the brand's mark from brand.json (written by scripts/brand.mjs). Learner plate, P-plate once passed (.p), D in Welsh. */
+.plate { width: 44px; height: 44px; flex: none; display: block; background: ${markUrl(M.paths.learner, M.learner)} center / contain no-repeat; color: transparent; font-size: 0; line-height: 0; overflow: hidden; }
+.plate:lang(cy) { background-image: ${markUrl(M.paths.learnerD || M.paths.learner, M.learner)}; }
+.plate.p { background-image: ${markUrl(M.paths.passed, M.passed)}; }
+.plate.big { width: 84px; height: 84px; }`;
+
 /* css/brand.css */
 const vars = (set, indent) => Object.entries(set).map(([k, v]) => `${indent}--${k}: ${v};`).join("\n");
 const darkLine = (set) => Object.entries(set).map(([k, v]) => `--${k}: ${v};`).join(" ");
@@ -55,7 +67,26 @@ ${vars(B.colours.light, "  ")}
   color-scheme: dark;
   ${darkLine(B.colours.dark)}
 }
+${PLATE_CSS}
 `);
+
+/* pages.css: the colour variables and the plate, between its markers */
+const pagesVars = (set, ind) => `${ind}--paper: ${set.paper}; --surface: ${set.surface}; --ink: ${set.ink}; --muted: ${set.muted}; --line: ${set.line};
+${ind}--green: ${set.green}; --on-green: ${set["on-green"]}; --green-soft: ${set["green-soft"]}; --red: ${set.red}; --red-soft: ${set["red-soft"]}; --sun: ${set.sun};`;
+edit("www/pages.css", (s) => s.replace(/\/\* brand\.mjs: start \*\/[\s\S]*?\/\* brand\.mjs: end \*\//, () => `/* brand.mjs: start */
+:root {
+${pagesVars(B.colours.light, "  ")}
+  --display: ${B.fonts.display};
+  --body: ${B.fonts.body};
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+${pagesVars(B.colours.dark, "    ")}
+  }
+}
+${PLATE_CSS}
+/* brand.mjs: end */`));
 
 /* index.html */
 edit("www/index.html", (s) => s

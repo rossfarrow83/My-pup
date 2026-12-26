@@ -20,7 +20,7 @@ export function celebrate(host) {
   fx("good"); /* fx() is silent unless sound is on */
   if (RM() || !host) return;
   const b = document.createElement("div"); b.className = "burst"; b.setAttribute("aria-hidden", "true");
-  const cols = ["#C8202F", "#2F6B4F", "#F2C230", "#17201B"];
+  const cols = ["var(--red)", "var(--green)", "var(--sun)", "var(--ink)"];   /* the brand's colours (css/brand.css) */
   for (let i = 0; i < 18; i++) {
     const n = document.createElement("i"), a = (i / 18) * Math.PI * 2, r = 60 + Math.random() * 50;
     n.style.setProperty("--x", Math.round(Math.cos(a) * r) + "px"); n.style.setProperty("--y", Math.round(Math.sin(a) * r - 20) + "px");

@@ -41,27 +41,28 @@ export async function shareCanvas(withName) {
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
   const disp = "'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif", body = "'Atkinson Hyperlegible', system-ui, sans-serif";
   try { await Promise.all([document.fonts.load("800 60px 'Bricolage Grotesque'"), document.fonts.load("700 30px 'Atkinson Hyperlegible'")]); } catch (e) { /* system fonts */ }
-  g.fillStyle = "#F3F5F0"; g.fillRect(0, 0, W, H);
-  g.fillStyle = "#E2E9E0"; g.fillRect(0, 0, W, 520);
+  const C = BRAND.colours.light;   /* the brand's light palette (brand.json), whatever the app's theme */
+  g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
+  g.fillStyle = C["green-soft"]; g.fillRect(0, 0, W, 520);
   /* the puppy */
   try { const im = await loadImg(svgUrl(cardBody(pupDog(), certReady() ? "sit" : "stand"), 560, 392)); g.drawImage(im, (W - 560) / 2 + 40, 112, 560, 392); } catch (e) { /* the card still works without the drawing */ }
   g.fillStyle = "#D9C7A8"; g.fillRect(0, 500, W, 20);
   /* the plate */
   const plate = (x, y, s, k) => { const M = BRAND.mark; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-3, -5); g.fillStyle = M.plate; g.strokeStyle = M.outline; g.lineWidth = 4; const p = new Path2D(M.paths.box); g.fill(p); g.stroke(p); g.fillStyle = k === "P" ? M.passed : M.learner; g.fill(new Path2D(platePath(k))); g.restore(); };
-  plate(70, 60, 2.2, certReady() ? "P" : "L"); g.fillStyle = "#17201B"; g.font = `700 44px ${disp}`; g.textBaseline = "middle"; g.fillText(t("share.brand_name"), 220, 126);
+  plate(70, 60, 2.2, certReady() ? "P" : "L"); g.fillStyle = C.ink; g.font = `700 44px ${disp}`; g.textBaseline = "middle"; g.fillText(t("share.brand_name"), 220, 126);
   /* the line */
   const words = shareText(withName).split(" "), lines = []; let ln = ""; g.font = `800 76px ${disp}`;
   words.forEach((w) => { const t = ln ? ln + " " + w : w; if (g.measureText(t).width > W - 160 && ln) { lines.push(ln); ln = w; } else ln = t; }); lines.push(ln);
   g.textBaseline = "alphabetic"; lines.slice(0, 4).forEach((l, i) => g.fillText(l, 80, 640 + i * 86));
   /* the road: ten stops */
   const y0 = 640 + Math.min(lines.length, 4) * 86 + 70, done = stopsDone();
-  g.lineCap = "round"; g.lineWidth = 26; g.strokeStyle = "#D5DDD2"; g.beginPath(); g.moveTo(110, y0); g.lineTo(W - 250, y0); g.stroke();
-  if (done) { g.strokeStyle = "#2F6B4F"; g.beginPath(); g.moveTo(110, y0); g.lineTo(110 + (done - 1) * ((W - 360) / 9), y0); g.stroke(); }
-  for (let i = 0; i < 10; i++) { const x = 110 + i * ((W - 360) / 9); g.beginPath(); g.arc(x, y0, 20, 0, Math.PI * 2); g.fillStyle = i < done ? "#2F6B4F" : "#FFFFFF"; g.fill(); g.lineWidth = 5; g.strokeStyle = i < done ? "#2F6B4F" : "#17201B"; g.stroke(); }
+  g.lineCap = "round"; g.lineWidth = 26; g.strokeStyle = C.line; g.beginPath(); g.moveTo(110, y0); g.lineTo(W - 250, y0); g.stroke();
+  if (done) { g.strokeStyle = C.green; g.beginPath(); g.moveTo(110, y0); g.lineTo(110 + (done - 1) * ((W - 360) / 9), y0); g.stroke(); }
+  for (let i = 0; i < 10; i++) { const x = 110 + i * ((W - 360) / 9); g.beginPath(); g.arc(x, y0, 20, 0, Math.PI * 2); g.fillStyle = i < done ? C.green : C.surface; g.fill(); g.lineWidth = 5; g.strokeStyle = i < done ? C.green : C.ink; g.stroke(); }
   plate(W - 210, y0 - 75, 2.3, certReady() ? "P" : "L");
-  g.font = `400 34px ${body}`; g.fillStyle = "#4A564F"; g.fillText(t("share.of_10_stops_on_the", { done, v1: ageText(pupWeeks()) }), 80, y0 + 110);
-  g.font = `700 34px ${body}`; g.fillStyle = "#17201B"; g.fillText(t("share.learn_to_own_a_dog"), 80, H - 120);
-  g.font = `400 30px ${body}`; g.fillStyle = "#4A564F"; g.fillText(shareLink().replace(/^https:\/\//, "").replace(/\/$/, ""), 80, H - 70);
+  g.font = `400 34px ${body}`; g.fillStyle = C.muted; g.fillText(t("share.of_10_stops_on_the", { done, v1: ageText(pupWeeks()) }), 80, y0 + 110);
+  g.font = `700 34px ${body}`; g.fillStyle = C.ink; g.fillText(t("share.learn_to_own_a_dog"), 80, H - 120);
+  g.font = `400 30px ${body}`; g.fillStyle = C.muted; g.fillText(shareLink().replace(/^https:\/\//, "").replace(/\/$/, ""), 80, H - 70);
   for (const f of SHARE_DRAW) { try { f(g, W, H); } catch (e) { /* the card still works without it */ } }
   return c;
 }

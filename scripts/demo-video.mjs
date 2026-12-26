@@ -109,7 +109,7 @@ export const SEGMENTS = [
 ];
 export const plannedSeconds = (segs = SEGMENTS) => segs.reduce((s, x) => s + x.seconds, 0);
 export const outputNames = (lang, out) => {
-  const base = path.join(out, `trial-run-demo-${lang}`);
+  const base = path.join(out, `${BUNDLE}-${lang}`);
   return { mp4: base + ".mp4", square: base + "-square.mp4", poster: base + "-poster.jpg", gif: base + `-first-${GIF_SECONDS}s.gif`, raw: base + "-raw.webm" };
 };
 
@@ -163,21 +163,26 @@ const serve = (root) => http.createServer((req, res) => {
 });
 
 /* ---------- the overlay, drawn in the page while recording (never part of the demo build) ---------- */
+/* The cards' colours are the brand's (www/brand.json: light ink, paper and sun); the plate is the brand's mark, drawn by the
+   page's own .plate rule (css/brand.css, written by scripts/brand.mjs). */
+const BRAND_JSON = JSON.parse(fs.readFileSync(path.join(ROOT, "www", "brand.json"), "utf8"));
+const BRAND_C = BRAND_JSON.colours.light;
+/* The files' names start with the product's name from brand.json, in lower case, as the demo bundle's (scripts/demo.mjs). */
+const BUNDLE = BRAND_JSON.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "-demo";
 const OVERLAY_CSS = `
 #toast { visibility: hidden !important; }
 #dv-caption { position: fixed; left: 16px; right: 16px; bottom: 96px; z-index: 2147483646; box-sizing: border-box; margin: 0;
-  padding: 12px 16px; border-radius: 14px; background: rgba(14, 20, 17, 0.94); color: #fff; text-align: center; text-wrap: balance;
+  padding: 12px 16px; border-radius: 14px; background: ${BRAND_C.ink}F0; color: #fff; text-align: center; text-wrap: balance;
   font: 700 21px/1.3 'Atkinson Hyperlegible', Verdana, sans-serif; letter-spacing: 0.005em; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); pointer-events: none; }
 #dv-card { position: fixed; inset: 0; z-index: 2147483647; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
-  align-items: center; gap: 26px; padding: 56px 36px; background: #17201B; color: #fff; text-align: center; }
+  align-items: center; gap: 26px; padding: 56px 36px; background: ${BRAND_C.ink}; color: #fff; text-align: center; }
 #dv-caption[hidden], #dv-card[hidden] { display: none; }
-#dv-card .dv-plate { width: 92px; height: 92px; border-radius: 14px; background: #fff; color: #C8202F; display: flex; align-items: center; justify-content: center;
-  font: 800 68px/1 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 0 0 0 4px #C8202F inset; }
+#dv-card .dv-plate { width: 92px; height: 92px; }
 #dv-card .dv-title { margin: 0; font: 800 33px/1.15 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; text-wrap: balance; }
 #dv-card .dv-big { margin: 0; font: 800 30px/1.2 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; }
-#dv-card .dv-line { margin: 0; font: 700 23px/1.3 'Atkinson Hyperlegible', Verdana, sans-serif; color: #F2C230; }
+#dv-card .dv-line { margin: 0; font: 700 23px/1.3 'Atkinson Hyperlegible', Verdana, sans-serif; color: ${BRAND_C.sun}; }
 #dv-card .dv-note { margin: 0; padding-top: 22px; border-top: 2px solid rgba(255, 255, 255, 0.35); max-width: 318px;
-  font: 400 19px/1.4 'Atkinson Hyperlegible', Verdana, sans-serif; color: #E9EEE8; text-wrap: balance; }`;
+  font: 400 19px/1.4 'Atkinson Hyperlegible', Verdana, sans-serif; color: ${BRAND_C.paper}; text-wrap: balance; }`;
 /* Runs in the page: puts the overlay in (once per page) and shows a caption or a card. Returns where the caption is. */
 function overlay(o) {
   const doc = document;
@@ -189,7 +194,7 @@ function overlay(o) {
   card.hidden = !o.card;
   if (o.card) {
     const el = (tag, cls, text) => { const e = doc.createElement(tag); e.className = cls; e.textContent = text; return e; };
-    card.replaceChildren(el("div", "dv-plate", o.plate), ...(o.card === "title" ? [el("h1", "dv-title", o.title)] : [el("p", "dv-big", o.brand), el("p", "dv-line", o.end)]), el("p", "dv-note", o.draft));
+    card.replaceChildren(el("div", "dv-plate plate", o.plate), ...(o.card === "title" ? [el("h1", "dv-title", o.title)] : [el("p", "dv-big", o.brand), el("p", "dv-line", o.end)]), el("p", "dv-note", o.draft));
     const head = card.querySelector(".dv-title, .dv-big"); if (head) head.setAttribute("lang", o.lang);
   }
   card.setAttribute("lang", o.lang); cap.setAttribute("lang", o.lang);

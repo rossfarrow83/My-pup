@@ -243,7 +243,7 @@ async function makeCard(sh, link) {
   /* A first name only: the first word, letters only, at most 20 characters. */
   const name = (sh.querySelector("#lk-name").value || "").trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, "").slice(0, 20);
   const line = cardLine(name), cta = t("launch.card_cta");
-  const c = await placeCanvas({ line, tagline: BRAND.tagline || "", cta, link, brand: BRAND.name || "", letter: "L" });
+  const c = await placeCanvas({ line, tagline: BRAND.tagline || "", cta, link, brand: BRAND.name || "", mark: BRAND.mark, colours: BRAND.colours && BRAND.colours.light, welsh: lang === "cy" });
   const png = await toPng(c);
   const file = png.blob && typeof File === "function" ? new File([png.blob], "pawprentice-place.png", { type: "image/png" }) : null;
   const canFiles = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));

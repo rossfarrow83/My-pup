@@ -11,29 +11,35 @@ function wrap(g, text, max) {
   return lines;
 }
 
-/* o: { line, tagline, cta, link, brand, letter } (all text). Resolves to the canvas. */
+/* o: { line, tagline, cta, link, brand } (all text), mark and colours (brand.json: mark, colours.light), welsh (the Welsh
+   learner plate, D). Resolves to the canvas. Without the mark (brand.json not loaded) the plate is left out. */
 export async function placeCanvas(o) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d");
+  const C = Object.assign({ paper: "#FBF4EA", surface: "#FFFCF7", ink: "#2B201A", muted: "#6A5A4F", green: "#1C7150", "on-green": "#FFFFFF", "green-soft": "#E1F0E4" }, o.colours || {});
   const disp = "'Bricolage Grotesque', 'Trebuchet MS', sans-serif", body = "'Atkinson Hyperlegible', Verdana, sans-serif";
   try { await Promise.all([document.fonts.load("800 80px 'Bricolage Grotesque'"), document.fonts.load("700 34px 'Atkinson Hyperlegible'")]); } catch (e) { /* system fonts */ }
-  g.fillStyle = "#E9EEE8"; g.fillRect(0, 0, W, H);
-  g.fillStyle = "#DDEFE4"; g.fillRect(0, 0, W, 300);
-  /* the plate */
-  g.fillStyle = "#FDFDFB"; g.strokeStyle = "#17201B"; g.lineWidth = 8;
-  g.beginPath(); if (g.roundRect) g.roundRect(80, 80, 150, 150, 20); else g.rect(80, 80, 150, 150); g.fill(); g.stroke();
-  g.fillStyle = "#C8202F"; g.font = `800 120px ${disp}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(o.letter || "L", 155, 160);
-  g.textAlign = "left"; g.fillStyle = "#17201B"; g.font = `700 56px ${disp}`; g.fillText(o.brand || "", 270, 155);
+  g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
+  g.fillStyle = C["green-soft"]; g.fillRect(0, 0, W, 300);
+  /* the plate: the brand's mark (the paw L-plate), as core/mark.js draws it */
+  const M = o.mark;
+  if (M && M.paths && typeof Path2D === "function") {
+    g.save(); g.translate(80, 80); g.scale(2.5, 2.5); g.translate(-3, -5);
+    const box = new Path2D(M.paths.box); g.fillStyle = M.plate; g.strokeStyle = M.outline; g.lineWidth = 4; g.fill(box); g.stroke(box);
+    g.fillStyle = M.learner; g.fill(new Path2D(o.welsh && M.paths.learnerD ? M.paths.learnerD : M.paths.learner), "evenodd");
+    g.restore();
+  }
+  g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = C.ink; g.font = `700 56px ${disp}`; g.fillText(o.brand || "", 270, 155);
   /* the line */
   g.font = `800 84px ${disp}`; g.textBaseline = "alphabetic";
   const lines = wrap(g, o.line, W - 160).slice(0, 5);
   lines.forEach((l, i) => g.fillText(l, 80, 430 + i * 96));
   let y = 430 + lines.length * 96 + 20;
-  g.font = `400 38px ${body}`; g.fillStyle = "#55635B";
+  g.font = `400 38px ${body}`; g.fillStyle = C.muted;
   for (const l of wrap(g, o.tagline || "", W - 160).slice(0, 2)) { g.fillText(l, 80, y); y += 50; }
   /* the link */
-  g.fillStyle = "#1B7A4B"; g.fillRect(0, H - 200, W, 200);
-  g.fillStyle = "#FFFFFF"; g.font = `700 40px ${body}`; g.fillText(o.cta || "", 80, H - 120);
+  g.fillStyle = C.green; g.fillRect(0, H - 200, W, 200);
+  g.fillStyle = C["on-green"]; g.font = `700 40px ${body}`; g.fillText(o.cta || "", 80, H - 120);
   g.font = `400 34px ${body}`;
   const link = String(o.link || "").replace(/^https?:\/\//, "");
   let shown = link; while (shown.length > 8 && g.measureText(shown).width > W - 160) shown = shown.slice(0, -2);

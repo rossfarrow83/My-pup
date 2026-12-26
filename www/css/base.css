@@ -17,9 +17,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--body); fo
 button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #app { height: 100%; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; background: var(--paper); }
 header.top { display: flex; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px; }
-.plate { width: 44px; height: 44px; flex: none; background: #FFFFFF; border: 2px solid #2B201A; border-radius: 6px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: #C8202F; }
-.plate.p { color: #1C7150; }
-.plate.big { width: 84px; height: 84px; font-size: 60px; border-radius: 10px; border-width: 3px; }
 .brand { flex: 1; min-width: 0; }
 .brand b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.015em; }
 .brand span { font-size: 0.8125rem; color: var(--muted); }

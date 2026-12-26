@@ -312,6 +312,14 @@ inline scripts in the pages' Content-Security-Policy follow their wording. It th
 remaining old name: each must fit a rule in `SCAN_RULES` (with its reason), or the run fails and nothing is committed.
 `npm run rebrand -- --scan` lists them at any time.
 
+The plate (the paw L-plate from `brand.json` `mark`) is drawn, never typed: the app uses `core/mark.js` `plateSvg()`
+(the header, the Road, both certificates); the static pages, the topic guides, the partner portal and the admin console
+use an element with class `plate`, which `npm run brand` draws as the mark (learner plate, `.p` for the P-plate, the
+Welsh D under `lang="cy"`) in `css/brand.css` and between the `brand.mjs` markers in `pages.css`. The share and launch
+cards draw it on their canvas, in the brand's light colours. The emails keep a typed letter (email clients show no SVG,
+and a picture from the site would tell it when an email is opened). The research data dictionary's heading names no
+product (migration 0053), so a rename needs no migration.
+
 Never changed, on purpose (the reasons are in `SCAN_RULES` and `docs/rebrand.md`): the storage keys (`trialrun.v1` and
 every `trialrun.*` key, or people lose their progress), service worker cache names, saved-file and export formats,
 calendar UIDs (`@trialrun`), notification tags and in-page event names, analytics event names and flag names, the

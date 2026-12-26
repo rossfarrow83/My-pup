@@ -2,7 +2,7 @@
 import { money } from "../core/format.js";
 import { flag } from "../core/flags.js";
 import { formatDate, plainText, t } from "../core/i18n.js";
-import { learnerLetter } from "../core/mark.js";
+import { plateSvg } from "../core/mark.js";
 import { onInput, registerAction, registerClick, registerView } from "../core/registry.js";
 import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
@@ -60,7 +60,7 @@ export function vPass() {
   return `<h1 class="h2">${ready ? t("certificate.you_passed") : t("certificate.your_certificate")}</h1>
     ${ready ? "" : `<div class="card"><h3>${t("certificate.still_to_do")}</h3><div class="stack">${need.map((n) => `<div class="row"><span class="grow">${n[0]}</span>${n[1] ? `<span class="chip good">${t("certificate.done")}</span>` : `<button class="btn ghost" data-go="${n[2]}">${t("certificate.go")}</button>`}</div>`).join("")}</div></div>`}
     <div><label for="owner-name">${t("certificate.name_on_the_certificate")}</label><input type="text" id="owner-name" value="${esc(S.name)}" placeholder="${t("certificate.your_name")}" autocomplete="name" maxlength="40"></div>
-    <div class="cert">${ready ? "" : `<span class="sample">${t("certificate.sample")}</span>`}<div class="row"><div class="plate big ${ready ? "p" : ""}">${ready ? "P" : learnerLetter()}</div><div class="grow"><h2>${t("certificate.prepared_buyer_record")}</h2><p class="small">${t("certificate.prototype_syllabus_v0_3", { name: esc(J.name), v1: J.region !== J.name && J.id !== "other" ? ", " + esc(J.region) : "" })}</p></div></div>
+    <div class="cert">${ready ? "" : `<span class="sample">${t("certificate.sample")}</span>`}<div class="row"><div class="mark big">${plateSvg(ready ? "P" : "L", ready ? t("mark.p_plate_passed") : t("mark.l_plate_learner_owner"))}</div><div class="grow"><h2>${t("certificate.prepared_buyer_record")}</h2><p class="small">${t("certificate.prototype_syllabus_v0_3", { name: esc(J.name), v1: J.region !== J.name && J.id !== "other" ? ", " + esc(J.region) : "" })}</p></div></div>
       <p><b id="cert-name">${esc(S.name || t("certificate.your_name"))}</b> ${t("certificate.passed_the_knowledge_test_on", { date })}</p>
       <dl><dt>${t("certificate.breed_studied")}</dt><dd>${b ? esc(b.name) : t("certificate.not_chosen")}</dd><dt>${t("certificate.theory_questions")}</dt><dd>${mc.status === "done" ? t("certificate.of", { score: mc.score, total: mc.total }) : t("certificate.not_taken")}</dd><dt>${t("certificate.spot_the_hazards")}</dt><dd>${hz.status === "done" ? t("certificate.of_6_found", { length: hz.found.length }) : t("certificate.not_taken")}</dd><dt>${t("certificate.reading_your_dog")}</dt><dd>${rd.status === "done" ? t("certificate.of_2", { score: rd.score, RD_MAX }) : t("certificate.not_taken")}</dd><dt>${t("certificate.lessons_completed")}</dt><dd>${t("certificate.of_12", { v1: lessonsDone() })}</dd><dt>${t("certificate.puppy_trial")}</dt><dd>${trialRow(tt)}</dd>${shared() ? `<dt>${t("certificate.household")}</dt><dd>${S.house.people.map((n, i) => esc(who(i))).join(", ")}</dd>` : ""}${prof}<dt>${t("certificate.handover_steps")}</dt><dd>${t("certificate.of_ticked", { ticks, length: allSteps.length })}</dd><dt>${t("certificate.check_code")}</dt><dd>${ready ? S.code : t("certificate.issued_when_you_pass")}</dd></dl>
       ${certStamp(ready)}<p class="small">${t("certificate.this_records_knowledge_and_completed")}</p></div>
