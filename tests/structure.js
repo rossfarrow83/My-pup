@@ -351,6 +351,18 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
       rules(tr, 'kitsim/' + f);
     }
     check(sprobs.length === kprobs, `${loc}: the realistic kitten trial's wording is translated (${texts - ktexts} texts in content/${loc}/kitsim/), with matching placeholders and no numbers or rules`, sprobs.slice(kprobs));
+    // The life events in the puppy simulation (features/lifeevents, lifeEvents flag): content/<locale>/lifeevents/scenarios.json, the same rules
+    const lprobs = sprobs.length, ltexts = texts;
+    {
+      const file = path.join(dir, 'lifeevents', 'scenarios.json');
+      if (!fs.existsSync(file)) sprobs.push('lifeevents/scenarios.json is not translated');
+      else {
+        const tr = JSON.parse(fs.readFileSync(file, 'utf8'));
+        walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/lifeevents/scenarios.json'), 'utf8')), tr, '', 'lifeevents/scenarios');
+        rules(tr, 'lifeevents/scenarios');
+      }
+    }
+    check(sprobs.length === lprobs, `${loc}: the life events' wording is translated (${texts - ltexts} texts in content/${loc}/lifeevents/), with matching placeholders and no numbers or rules`, sprobs.slice(lprobs));
   }
 
   /* ---------- 4. Generated files are up to date ---------- */

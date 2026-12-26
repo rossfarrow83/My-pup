@@ -189,6 +189,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/site.js
       - name: The first run and first session, second version (onboarding2 flag - off as before; Meet, About you and the first job with skip paths; the Road's next step, celebrations, welcome back, tab cards, the one reminder; kitten, rescue, de, cy; 320, 390 and 1280 px light and dark with axe)
         run: bash scripts/ci-test.sh tests/onboarding2.js
+      - name: Life events in the puppy simulation (lifeEvents flag off and on; set-up list, practice room, a life event in the trial and its debrief; keyboard, 320 px, dark, axe, German and Welsh)
+        run: bash scripts/ci-test.sh tests/life-events.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)
