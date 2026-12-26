@@ -10,7 +10,10 @@ const { spawnSync } = require("node:child_process");
 
 const REPO = path.join(__dirname, "..");
 const stage = (args, env) => spawnSync(process.execPath, [path.join(REPO, "scripts/stage.mjs"), ...args], { encoding: "utf8", env: Object.assign({}, process.env, env || {}) });
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "tr-stage-"));
+/* Each staged copy is about 90 MB: every folder made here is removed when the file's tests end, or runs fill the disk. */
+const made = [];
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "tr-stage-")); made.push(d); return d; };
+test.after(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
 /* Runs the staged config.js and returns window.TR_CONFIG. */
 const configOf = (dir) => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(dir, "config.js"), "utf8"), { window: w }); return w.TR_CONFIG; };
 
