@@ -8,12 +8,13 @@
    part (pack.js, ui.js) are fetched only then, after the first screen, with the simulation. With the flag off none of
    this is fetched, the simulation's data is the bundled one and every seed plays exactly as before. */
 import { addStrings, varyText } from "../../core/content.js";
-import { SIM_PACKS, SIM_WANTED } from "../simui/load.js";
+import { SIM_PACK_FILES, SIM_PACKS, SIM_WANTED } from "../simui/load.js";
 
 export const LIFE_WANTED = SIM_WANTED;
 
 if (LIFE_WANTED) {
   addStrings("lifeevents");
+  SIM_PACK_FILES.push("./features/lifeevents/pack.js", "./features/lifeevents/data.generated.js", "./features/lifeevents/ui.js");
   SIM_PACKS.push(async (raw, locale) => {
     const [pack, ui] = await Promise.all([import("./pack.js"), import("./ui.js")]);
     /* The wording in the current language (content/<locale>/lifeevents/); English if it cannot be fetched. */

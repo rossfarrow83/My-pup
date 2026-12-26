@@ -50,6 +50,9 @@ export const simBoot = !SIM_WANTED ? Promise.resolve() : earlyLoaded.then(() => 
    features/lifeevents/load.js): async (raw, locale) => raw, each registered before the simulation loads and applied
    by simui/store.js loadSimText once it has. None is registered with those flags off, so the data is the bundled one. */
 export const SIM_PACKS = [];
+/* Their modules (paths as in SIM_FILES), fetched alongside the simulation's own when it starts loading, so a pack
+   adds no wait of its own. */
+export const SIM_PACK_FILES = [];
 
 export let simLoadedOk = false;
 let simFailed = false, started = false, settle;
@@ -69,7 +72,7 @@ export function loadSim() {
   if (!SIM_WANTED || started) return simLoaded;
   started = true;
   let mark;
-  SIM_FILES.concat(SIM_ALSO).forEach(preloadModule);
+  SIM_FILES.concat(SIM_ALSO, SIM_PACK_FILES).forEach(preloadModule);
   /* Its stylesheet comes with it (index.html has its place, <meta name="lazy-css" content="sim">): nothing drawn before
      the simulation uses it, and its screens are drawn only once it has loaded. */
   const css = loadCss("sim");
