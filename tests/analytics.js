@@ -17,6 +17,9 @@
 const { chromium } = require('playwright');
 const ME = require('./lib/me');
 const http = require('http'), fs = require('fs'), path = require('path');
+/* The brand's colours as the browser reports them (www/brand.json), so a palette change needs no edit here. */
+const BRAND_C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'www', 'brand.json'), 'utf8')).colours;
+const rgb = (h) => 'rgb(' + [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
 const REPO = path.join(__dirname, '..'), ROOT = path.join(REPO, 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'analytics');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -389,7 +392,7 @@ const STUB = (who) => `(function () {
     check(await p.locator('#in-daily svg rect.ibar').count() === 30, 'installs per day as columns');
     check(/stripe: 5/.test(await p.locator('#in-records').innerText()), 'counts from the service records');
     const fill = await p.evaluate(() => getComputedStyle(document.querySelector('#in-funnel .ibar')).fill);
-    check(fill === 'rgb(27, 122, 75)', 'bars use the brand green in light mode', fill);
+    check(fill === rgb(BRAND_C.light.green), 'bars use the brand green in light mode', fill);
     await shot(p, 'insights-light.png');
 
     // The date filter and presets.
@@ -425,7 +428,7 @@ const STUB = (who) => `(function () {
     await p.goto(URL + 'admin/#insights');
     await p.waitForSelector('#in-funnel svg');
     const [fill, lab, track] = await p.evaluate(() => ['.ibar', '.ilab', '.itrack'].map((s) => getComputedStyle(document.querySelector('#in-funnel ' + s)).fill));
-    check(fill === 'rgb(76, 195, 138)' && lab === 'rgb(233, 239, 234)' && track === 'rgb(23, 56, 42)', 'dark mode: the charts take the dark colours', [fill, lab, track]);
+    check(fill === rgb(BRAND_C.dark.green) && lab === rgb(BRAND_C.dark.ink) && track === rgb(BRAND_C.dark['green-soft']), 'dark mode: the charts take the dark colours', [fill, lab, track]);
     await shot(p, 'insights-dark.png');
     await p.setViewportSize({ width: 390, height: 844 });
     check(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'at 390 px wide the tab fits without sideways scrolling');

@@ -15,6 +15,9 @@
 const { chromium } = require('playwright');
 const { until: waitUntil } = require('./lib/until');
 const http = require('http'), fs = require('fs'), path = require('path');
+/* The brand's colours as the browser reports them (www/brand.json), so a palette change needs no edit here. */
+const BRAND_C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'www', 'brand.json'), 'utf8')).colours;
+const rgb = (h) => 'rgb(' + [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
 const { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'shots', 'pilot-trends');
@@ -293,7 +296,7 @@ const signedIn = (uid) => { DB.sessions[uid] = { id: uid, email: user(uid).email
   const unreachable = await p.evaluate(() => [...document.querySelectorAll('#pi-trends .ascroll, #pi-trends .atable')].filter((t) => t.scrollWidth > t.clientWidth + 1 && t.getAttribute('tabindex') !== '0').map((t) => t.id || t.className));
   check(!unreachable.length, '320 px: every table that scrolls can be reached by keyboard', unreachable);
   const dark = await p.evaluate(() => ['pitr-s0', 'pitr-s2', 'pitr-s3'].map((c) => getComputedStyle(document.querySelector('#pi-tr-0-chart path.' + c)).stroke));
-  check(dark[0] === 'rgb(233, 239, 234)' && dark[1] === 'rgb(242, 194, 48)' && dark[2] === 'rgb(138, 180, 255)', 'dark mode: the lines take their light-on-dark colours', dark);
+  check(dark[0] === rgb(BRAND_C.dark.ink) && dark[1] === 'rgb(242, 194, 48)' && dark[2] === 'rgb(138, 180, 255)', 'dark mode: the lines take their light-on-dark colours', dark);
   check(await p.evaluate(() => document.getAnimations().length === 0), 'nothing animates');
   await shot(p, '2-trends-320-dark.png');
   await p.context().close();
