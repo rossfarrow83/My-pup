@@ -134,7 +134,7 @@ the real domain:
 
 ## Languages
 
-English only. `site.json` has no German or Welsh copy yet: `tests/structure.js` (`NOT_YET`) and
+English only. `site.json` has no German or Welsh copy yet: `tests/structure.js` (`NOT_YET`), `tests/cy.js` (`EN_ONLY`) and
 `scripts/content-lint.mjs` allow that for this one file. To add German or Welsh: translate `content/<locale>/site.json`,
 take the locale out of `NOT_YET`, and extend `scripts/site-pages.mjs` to write `site/de/` and `site/cy/` with
 `hreflang`, as `seo-pages.mjs` does.
