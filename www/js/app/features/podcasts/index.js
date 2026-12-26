@@ -38,7 +38,7 @@ let ITEMS = [];
 onContent("podcasts", (c) => {
   ITEMS = Array.isArray(c && c.items) ? c.items : [];
   /* An approved episode that is not ready is a content mistake: say why in the console, and leave it out. */
-  for (const x of ITEMS) if (x && x.status === "approved" && !M.ready(x)) console.warn(`Trial Run: podcasts.json episode "${x.id}" is approved but not shown: ${M.problems(x).join("; ")}`);
+  for (const x of ITEMS) if (x && x.status === "approved" && !M.ready(x)) console.warn(`Pawprentice: podcasts.json episode "${x.id}" is approved but not shown: ${M.problems(x).join("; ")}`);
 });
 const course = () => (catMode ? "kitten" : S.track === "rescue" ? "rescue" : "puppy");
 /* Review mode (reviewMode flag and ?review=1, features/review-mode.js): episodes not yet approved show too, marked. */

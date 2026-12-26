@@ -186,7 +186,7 @@ circlesExt.acts = (m) => {
 
 /* ---------- Buttons ---------- */
 function downloadIcs(m) {
-  const text = plainText(icsFor(m, { description: t("meetups.calendar.description"), alarm: t("meetups.reminder.body", { title: m.title, when: whenText(m.starts_at), venue: m.venue }) }, BRAND.name || "Trial Run"));
+  const text = plainText(icsFor(m, { description: t("meetups.calendar.description"), alarm: t("meetups.reminder.body", { title: m.title, when: whenText(m.starts_at), venue: m.venue }) }, BRAND.name || "Pawprentice"));
   const say = (msg) => { X.cal = msg; const n = $("#mu-cal-status"); if (n) n.textContent = msg; };
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("downloads").then((dl) => (dl ? dl.save({ filename: "meetup.ics", data: text }).then(() => say(t("meetups.calendar.saved")), () => say(t("meetups.calendar.failed"))) : say(t("meetups.calendar.failed"))));

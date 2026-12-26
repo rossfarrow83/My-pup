@@ -41,6 +41,6 @@
     if (n && n.lang === "en") document.getElementById("st-text").setAttribute("lang", "en-GB");
     var els = document.querySelectorAll("[data-s]");
     for (var j = 0; j < els.length; j++) { var w = words[els[j].getAttribute("data-s")]; if (typeof w === "string" && w) els[j].textContent = w; }
-    if (words["status.page.title"]) document.title = words["status.page.title"] + " – Trial Run";
+    if (words["status.page.title"]) document.title = words["status.page.title"] + " – Pawprentice";
   }).catch(function () { /* offline: the page stays in English */ });
 })();

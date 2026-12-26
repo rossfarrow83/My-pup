@@ -11,7 +11,7 @@ const NOW = new Date("2027-02-20T10:00:00Z");
 const ENV: Env = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", SUPABASE_ANON_KEY: "anon-key",
   UNSUBSCRIBE_SECRET: "unsubscribe-secret-for-tests-only", SITE_URL: "https://rossfarrow83.github.io/My-pup/", WORKER_URL: "https://email.example.workers.dev",
-  ALLOWED_ORIGINS: ORIGIN, EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.test>", SENDING: "off",
+  ALLOWED_ORIGINS: ORIGIN, EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.test>", SENDING: "off",
   TURNSTILE_SECRET: "turnstile-secret", LAUNCH_KIT: "on"
 };
 const KEY = "k".repeat(43);

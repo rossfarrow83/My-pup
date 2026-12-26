@@ -12,8 +12,8 @@ import type { EmailProvider, OutMessage, SendResult } from "../src/providers";
 const ENV = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", UNSUBSCRIBE_SECRET: "unsubscribe-secret-for-tests-only",
   SITE_URL: "https://example.org/app/", WORKER_URL: "https://email.example.workers.dev", ALLOWED_ORIGINS: "https://example.org",
-  EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", EMAIL_FROM_MARKETING: "Trial Run News <news@example.org>",
-  COMPANY_NAME: "Trial Run Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
+  EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", EMAIL_FROM_MARKETING: "Pawprentice News <news@example.org>",
+  COMPANY_NAME: "Pawprentice Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
 } as Env;
 const CODE = "K7QMXRAPZ2";
 const row = (over: Partial<Claimed> = {}): Claimed => ({
@@ -34,13 +34,13 @@ describe("the partner bulk invitation", () => {
 
   it("carries the organisation and the invite link, nothing else, and says why it came", async () => {
     const m = await compose(row({ vars: { org: "Happy Paws Rescue", note: "<b>x</b>", puppy: "Biscuit" } as Record<string, string>, first_name: "Should not show" }), ENV);
-    expect(m.subject).toBe("Happy Paws Rescue invited you to Trial Run");
+    expect(m.subject).toBe("Happy Paws Rescue invited you to Pawprentice");
     expect(m.text).toContain("Accept the invite: https://example.org/app/#partner=" + CODE);
     expect(m.html).toContain('href="https://example.org/app/#partner=' + CODE + '"');
     expect(m.text).toContain("You are getting this one email because Happy Paws Rescue gave us your address to invite you");
     expect(m.text).not.toMatch(/Biscuit|<b>|Should not show/);
     expect(m.text).not.toMatch(/Unsubscribe/);
-    expect(m.from).toBe("Trial Run <hello@example.org>");
+    expect(m.from).toBe("Pawprentice <hello@example.org>");
     expect(m.tags).toEqual({ template: "partner_bulk_invite", category: "service" });
   });
 
@@ -55,9 +55,9 @@ describe("the partner bulk invitation", () => {
     const vars = { org: "Happy Paws Rescue", inviteUrl: "https://example.org/#partner=" + CODE };
     const cy = render({ template: "partner_bulk_invite", locale: "cy", vars, category: "service", links: {}, company: { name: "", address: "" } });
     expect(cy.lang).toBe("cy");
-    expect(cy.subject).toBe("Mae Happy Paws Rescue wedi eich gwahodd i Trial Run");
+    expect(cy.subject).toBe("Mae Happy Paws Rescue wedi eich gwahodd i Pawprentice");
     const de = render({ template: "partner_bulk_invite", locale: "de", vars, category: "service", links: {}, company: { name: "", address: "" } });
-    expect(de.subject).toBe("Happy Paws Rescue hat dich zu Trial Run eingeladen");
+    expect(de.subject).toBe("Happy Paws Rescue hat dich zu Pawprentice eingeladen");
     expect(de.text).toContain("Einladung annehmen: https://example.org/#partner=" + CODE);
   });
 

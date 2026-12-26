@@ -55,7 +55,7 @@ main(async () => {
   const say = (s = "") => console.log(s);
   const extras = String(a.with || "").split(",").map((s) => s.trim()).filter(Boolean);
   for (const x of extras) if (!P.extras.includes(x)) throw new Stop("\"" + x + "\" cannot be added to the " + name + " preset" + (P.extras.length ? " (only: " + P.extras.join(", ") + ")" : "") + ".");
-  say("Trial Run: switch on " + name + " - " + P.about + (dry ? "\nDRY RUN: nothing will be changed or contacted" : "") + "\n");
+  say("Pawprentice: switch on " + name + " - " + P.about + (dry ? "\nDRY RUN: nothing will be changed or contacted" : "") + "\n");
 
   const cfgFile = path.join(root, CONFIG_REL);
   const { src, cfg } = readConfig(cfgFile);

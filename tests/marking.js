@@ -135,7 +135,7 @@ const ATT = '3f1c2b9e-1a2b-4c3d-8e9f-0a1b2c3d4e5f';
   check(await p.evaluate(() => { const sent = window.__lastAnswers; return Object.keys(sent).length === 20 && Object.entries(sent).every(([id, a]) => bankQ(id).a === a); }),
     'every answer is sent, by question id and option index');
   check(await p.evaluate(() => S.test.mc.score === 18 && S.test.mc.passed && S.test.mc.blocks.join() === '5,5,5,3' && !S.test.mc.att && !S.test.mc.pend), 'the server\'s mark wins over the phone\'s (18, not 20)');
-  check(/Marked online by Trial Run/.test(await p.textContent('#mark-note')) && /18 of 20/.test(await p.textContent('#view')), 'the result says it was marked online');
+  check(/Marked online by Pawprentice/.test(await p.textContent('#mark-note')) && /18 of 20/.test(await p.textContent('#view')), 'the result says it was marked online');
   await otherParts(p);
   check(await p.locator('#cert-unconfirmed, #mark-cert').count() === 0, 'a server-marked pass: nothing to confirm on the certificate');
   await p.click('button[data-act="acert"]');

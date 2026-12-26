@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Trial Run for the iOS Simulator from the command line, then opens it in the Simulator.
+# Builds Pawprentice for the iOS Simulator from the command line, then opens it in the Simulator.
 # Run from the repo folder on a Mac with Xcode:   bash scripts/build-ios.sh
 # Build only, no Simulator (used by CI):          bash scripts/build-ios.sh --no-run
 # Everything is also written to build-ios.log, so the whole output can be shared if something fails.
@@ -59,7 +59,7 @@ fi
 echo "Simulator: $(xcrun simctl list devices | grep "$UDID" | sed -E 's/^ +//')"
 open -a Simulator --args -CurrentDeviceUDID "$UDID" || true
 
-step "Installing and launching Trial Run"
+step "Installing and launching Pawprentice"
 xcrun simctl install "$UDID" "$APP" || fail "could not install the app on the simulator."
 xcrun simctl launch "$UDID" "$BUNDLE_ID" || fail "the app installed but did not launch."
-step "Done. Trial Run is running in the Simulator."
+step "Done. Pawprentice is running in the Simulator."

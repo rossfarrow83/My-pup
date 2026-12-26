@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Trial Run</string>
-    <string name="title_activity_main">Trial Run</string>
-    <string name="package_name">com.example.trialrun</string>
-    <string name="custom_url_scheme">com.example.trialrun</string>
+    <string name="app_name">Pawprentice</string>
+    <string name="title_activity_main">Pawprentice</string>
+    <string name="package_name">com.pawprentice.app</string>
+    <string name="custom_url_scheme">com.pawprentice.app</string>
 </resources>

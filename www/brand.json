@@ -1,11 +1,12 @@
 {
   "about": "The brand, in one place. The app reads this at start-up (product name, tagline, site address, the mark's colours). Static copies (page titles, manifest, theme colours, css/brand.css, capacitor.config.json) are written from it by `npm run brand`; CI checks they match. See docs/ARCHITECTURE.md, Rebrand.",
-  "name": "Trial Run",
-  "title": "Puppy Trial Run",
+  "name": "Pawprentice",
+  "shortName": "Pawprentice",
+  "title": "Pawprentice",
   "tagline": "Live with the dog before you get the dog.",
   "description": "Live with the dog before you get the dog. A learner-owner course, puppy simulation and test.",
   "siteUrl": "https://rossfarrow83.github.io/My-pup/",
-  "appId": "com.example.trialrun",
+  "appId": "com.pawprentice.app",
   "colours": {
     "light": {
       "paper": "#E9EEE8",

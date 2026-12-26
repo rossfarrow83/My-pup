@@ -31,7 +31,7 @@ function listen() {
     for (const k of keys) {
       const raw = e.key == null ? null : latest(e);
       for (const fn of H.get(k)) {
-        try { if (fn(raw)) draw = true; } catch (err) { console.warn("Trial Run: another tab's " + k + " could not be taken over", err); }
+        try { if (fn(raw)) draw = true; } catch (err) { console.warn("Pawprentice: another tab's " + k + " could not be taken over", err); }
       }
     }
     if (draw) { try { redraw(); } catch (err) { /* the next tap draws it */ } }

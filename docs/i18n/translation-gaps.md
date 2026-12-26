@@ -86,7 +86,7 @@ Welsh 60: 15 names, 12 places, 5 medicines, 5 words and 23 placeholder lines.
 - **Badge levels (German):** Bronze and Gold in the three skills files.
 - **Names:** breeds (Labrador Retriever, Cockapoo, Border Collie, Cavalier King Charles Spaniel, and in German
   Greyhound), XL Bully, Rottweiler, the sample people and pets (Tom, Ewa, Asha, Leila, Dev, Sam, Miso, Luna, Toffee,
-  Olive, Mango), the brand (`{brand}`, "Trial Run").
+  Olive, Mango), the brand (`{brand}`, "Pawprentice").
 - **Places that are spelt the same:** Bremen and Berlin (both), England and Wales and "in England", "in Wales",
   "in Bremen", "in Berlin" (German); "Canton Fribourg", "Canton Neuchâtel", "Canton Basel-Stadt" (Welsh, as its
   "Canton Zürich") and "Oceania" (Welsh).
@@ -162,7 +162,7 @@ Three new keys in `strings.json`, drafts that need a native speaker (German in "
 button's own label (`learn.try.check`). The language menu in Me now names the app's languages itself (English,
 Deutsch, Cymraeg) instead of asking the browser, which said "Welsh" where it had no Welsh data.
 
-| `lessonclips.credit` | Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Trial Run. | (draft, needs native review) | (draft, needs native review) |
+| `lessonclips.credit` | Synthetic voice (not a real person): Piper en_GB-cori-medium (MIT), trained on NVIDIA's Hi-Fi TTS dataset (CC BY 4.0), reader Cori Samuel. Original music made for Pawprentice. | (draft, needs native review) | (draft, needs native review) |
 
 ## Launch kit (branch `feat/launchkit`, `launchKit` flag, docs/launch-kit.md)
 

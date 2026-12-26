@@ -95,7 +95,7 @@ describe("wording", () => {
     const m = compose({ ...base, moment_id: "2026-12-14-breakfast", stage: "duty", duty_name: "Ben", has_duty: true });
     /* route (and cat, when the ping has one) were added for the apps' notifications (0027, docs/notifications.md):
        tapping the reminder opens the trial screen. */
-    expect(m).toEqual({ title: "Trial Run: Breakfast", body: "Your turn. You have 12 minutes.", tag: "trialrun-2026-12-14-breakfast", url: "./#trial", route: "trial", ttl: 720 });
+    expect(m).toEqual({ title: "Pawprentice: Breakfast", body: "Your turn. You have 12 minutes.", tag: "trialrun-2026-12-14-breakfast", url: "./#trial", route: "trial", ttl: 720 });
   });
   it("tells the others whose turn it is, by first name only", () => {
     expect(compose({ ...base, moment_id: "2026-12-14-lunch", stage: "escalate", duty_name: "Ada", has_duty: true }).body).toBe("Ada’s turn, and it is not done yet. 12 minutes left.");
@@ -103,7 +103,7 @@ describe("wording", () => {
   });
   it("the night trip says the puppy is awake, as the app's own reminder does", () => {
     const m = compose({ ...base, kind: "night", moment_id: "2026-12-15-night", stage: "duty", duty_name: "Ben", has_duty: true });
-    expect(m.title).toBe("Trial Run: " + label("2026-12-15-night", "night"));
+    expect(m.title).toBe("Pawprentice: " + label("2026-12-15-night", "night"));
     expect(m.body).toBe("Your turn. The puppy is awake and crying. You have 12 minutes.");
   });
   it("a kitten's moments use the kitten routine's labels (cat-live-schedule.json), and its night says no puppy is crying", () => {
@@ -111,9 +111,9 @@ describe("wording", () => {
     expect(label("2026-12-14-litter1", "litter")).toBe("Morning litter check");
     expect(label("2026-12-14-play2", "play")).toBe("Afternoon play");
     expect(label("2026-12-15-vet", "vet")).toBe("First vet visit");
-    expect(compose({ ...base, kind: "litter", moment_id: "2026-12-14-litter1", stage: "duty", duty_name: "Ben", has_duty: true }).title).toBe("Trial Run: Morning litter check");
+    expect(compose({ ...base, kind: "litter", moment_id: "2026-12-14-litter1", stage: "duty", duty_name: "Ben", has_duty: true }).title).toBe("Pawprentice: Morning litter check");
     const z = compose({ ...base, kind: "night", moment_id: "2026-12-15-zoomies", stage: "duty", duty_name: "Ben", has_duty: true });
-    expect(z.title).toBe("Trial Run: Night zoomies");
+    expect(z.title).toBe("Pawprentice: Night zoomies");
     expect(z.body).toBe("Your turn. You have 12 minutes.");
   });
 });

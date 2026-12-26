@@ -76,8 +76,8 @@ export function emailAdapter(fetchFn: Fetch, env: AdapterEnv): Pick<Adapter, "fo
     return { ok: false, retry: retryable(res.status), error: `resend_${res.status}_${cut(b.name)}` };
   };
   return {
-    forward: (ins, l) => send(ins, l.id, `Trial Run referral ${l.id}`, [
-      `A Trial Run user asked us to pass these details to ${ins.name} so you can contact them about pet insurance.`,
+    forward: (ins, l) => send(ins, l.id, `Pawprentice referral ${l.id}`, [
+      `A Pawprentice user asked us to pass these details to ${ins.name} so you can contact them about pet insurance.`,
       "",
       `Lead id: ${l.id}`,
       `First name: ${l.first_name}`,
@@ -90,8 +90,8 @@ export function emailAdapter(fetchFn: Fetch, env: AdapterEnv): Pick<Adapter, "fo
       "",
       "Use these details only to contact this person about pet insurance, as our agreement sets out. If they withdraw, we will email you to delete them."
     ].join("\n")),
-    withdraw: (ins, id) => send(ins, "withdraw-" + id, `Trial Run referral ${id}: consent withdrawn`, [
-      `The person behind Trial Run referral ${id} has withdrawn their consent to share their details with ${ins.name}.`,
+    withdraw: (ins, id) => send(ins, "withdraw-" + id, `Pawprentice referral ${id}: consent withdrawn`, [
+      `The person behind Pawprentice referral ${id} has withdrawn their consent to share their details with ${ins.name}.`,
       "Please stop contacting them on the basis of this referral and delete the details as our agreement sets out."
     ].join("\n"))
   };

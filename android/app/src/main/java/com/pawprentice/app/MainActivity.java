@@ -1,8 +1,8 @@
-package com.example.trialrun;
+package com.pawprentice.app;
 
 import android.os.Bundle;
 
-import com.example.trialrun.widgets.WidgetsPlugin;
+import com.pawprentice.app.widgets.WidgetsPlugin;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {

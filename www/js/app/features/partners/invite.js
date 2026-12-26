@@ -42,7 +42,7 @@ addStrings("partners");
 export function brandColour(c) {
   return typeof c === "string" && window.TRCloud && TRCloud.partnerColourOk && TRCloud.partnerColourOk(c) ? c.toUpperCase() : "#1B7A4B";
 }
-/* A logo is shown only when Trial Run hosts it (this site, or this project's Supabase storage). Loading it from the
+/* A logo is shown only when Pawprentice hosts it (this site, or this project's Supabase storage). Loading it from the
    partner's own website would tell them, through their server's logs, when someone opened their link, which the
    dashboard deliberately does not show. Other logos fall back to the organisation's initials. */
 export function trustedLogo(u) {

@@ -1,6 +1,6 @@
 # Usage statistics (analytics)
 
-How Trial Run measures the closed pilot without collecting anything personal: the events the app can send, the
+How Pawprentice measures the closed pilot without collecting anything personal: the events the app can send, the
 privacy rule they follow, how consent works, the optional first-party store in Supabase, and the admin console's
 Insights tab. The decisions that need legal review are collected at the end.
 
@@ -56,7 +56,7 @@ the wrong type, is left out. `tests/analytics.js` checks every payload in a busy
 
 ## Consent
 
-- **Who is asked, and when:** everyone, once the first run is done, on the Road: "Help us improve Trial Run?" with
+- **Who is asked, and when:** everyone, once the first run is done, on the Road: "Help us improve Pawprentice?" with
   "Yes, send usage counts" and "No thanks", side by side, no pre-ticked box, and what is and is not sent in plain words.
   It is not asked before the first run, so the first screen is the course itself.
 - **Default:** off, everywhere. See decision 1.

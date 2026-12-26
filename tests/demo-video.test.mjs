@@ -47,7 +47,7 @@ test("captions: one line each, short, plain text; the agreed English cards", () 
     assert.doesNotMatch(v, /[\n\r\t<>]/, `${l} ${k}: one line of plain text`);
     assert.ok(v.length >= 8 && v.length <= (k === "title" || k === "draft" ? 110 : l === "en" ? 60 : 80), `${l} ${k}: ${v.length} characters`);
   }
-  assert.equal(ALL.en.title, "Trial Run: a learner's course for future dog and cat owners");
+  assert.equal(ALL.en.title, "Pawprentice: a learner's course for future dog and cat owners");
   assert.equal(ALL.en.draft, "Demo with sample data. Draft content, not yet reviewed by a vet.");
   assert.equal(ALL.en.end, "Prototype, December 2026");
 });

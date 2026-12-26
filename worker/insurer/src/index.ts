@@ -1,4 +1,4 @@
-/* Trial Run insurer hand-off Worker. OFF: read docs/insurer-handoff.md first (FCA, ASA, data protection).
+/* Pawprentice insurer hand-off Worker. OFF: read docs/insurer-handoff.md first (FCA, ASA, data protection).
    Nothing is passed on unless INSURER_LEADS = "on", the insurer is in partners_insurers with active = true, and the
    request carries the person's explicit consent in the exact current wording, naming that insurer and the fields.
 
@@ -44,7 +44,7 @@ export const fill = (text: string, vars: Record<string, string>) => String(text)
 /** The exact consent sentence for this insurer: what the app shows, and the only wording accepted. */
 export const consentWording = (insurerName: string) => fill(S["insurer.consent_wording"], { insurer: insurerName });
 /** Recorded with a withdrawal. Not shown to anyone, so it lives here rather than in the app's wording files. */
-export const withdrawWording = (insurerName: string) => `I withdraw my consent for Trial Run to share my details with ${insurerName}.`;
+export const withdrawWording = (insurerName: string) => `I withdraw my consent for Pawprentice to share my details with ${insurerName}.`;
 
 /* ---------- Small helpers ---------- */
 const enc = new TextEncoder();

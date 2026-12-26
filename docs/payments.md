@@ -1,6 +1,6 @@
 # Payments and the free tier
 
-Trial Run is free to start. **The monthly plan** unlocks the rest: a monthly subscription, cancel any time.
+Pawprentice is free to start. **The monthly plan** unlocks the rest: a monthly subscription, cancel any time.
 
 > **Changed in December 2026.** The owner replaced the one-off passes (Learner £15, Household £25; €19.99 / €29.99;
 > CHF 19.90 / 29.90) with a monthly subscription in US dollars: **$6.99 a month** for one person, and **+$3 a month to
@@ -143,7 +143,7 @@ The apps use RevenueCat's Capacitor plugin (`@revenuecat/purchases-capacitor` 15
 
 **Store builds** (`storeBuild()` in `features/payments/store.js`, true in the native apps) never show web prices, Stripe, the code box, the price test, or any link or call to buy on the web (Apple 3.1.1, Google Payments policy). `tests/payments.js` checks all of this. iOS gets Apple's own offer-code sheet.
 
-Products, the same ids on both stores, both **auto-renewable monthly subscriptions in one subscription group** ("Trial Run"):
+Products, the same ids on both stores, both **auto-renewable monthly subscriptions in one subscription group** ("Pawprentice"):
 
 | Product id | Name | Price (base, USD) | RevenueCat entitlements |
 |---|---|---|---|
@@ -163,7 +163,7 @@ goes on) unless `cancel_reason` is `CUSTOMER_SUPPORT` (a refund: ends it now); `
 ### App Store Connect
 
 1. Agreements, Tax and Banking: accept the **Paid Apps** agreement, add the bank account and tax forms. Apply for the **Small Business Program** (15%).
-2. Your app > Monetization > **Subscriptions**: create a subscription group "Trial Run", then two auto-renewable subscriptions, duration 1 month: `plan_monthly` ("Monthly plan", level 2) and `plan_monthly_second_person` ("Monthly plan + second person", level 1, the higher one). Product ids are permanent.
+2. Your app > Monetization > **Subscriptions**: create a subscription group "Pawprentice", then two auto-renewable subscriptions, duration 1 month: `plan_monthly` ("Monthly plan", level 2) and `plan_monthly_second_person` ("Monthly plan + second person", level 1, the higher one). Product ids are permanent.
 3. For each: set the base price in US dollars ($6.99 and $9.99) and let Apple make the other storefronts' prices from it (check the UK, Germany, Austria and Switzerland prices it picks, and change them by hand if the owner wants), add the display name and description in English and German, and a review screenshot of the paywall. Apple's subscription rules (3.1.2): the paywall shows the price per month, that it renews, how to cancel, and links to the terms and the privacy notice; also add the terms (EULA) and privacy links to the App Store listing.
 4. **Family Sharing: leave it off** for both. Once switched on it cannot be switched off, and the second person already shares through accounts.
 5. Availability: only the launch countries (UK, Germany, Austria, Switzerland).

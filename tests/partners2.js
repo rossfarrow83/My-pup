@@ -430,7 +430,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   check(DB.p2['org-hp'].brand === true, 'branding: the owner turns it on');
   await p.setInputFiles('#p2-logo-file', { name: 'logo.png', mimeType: 'image/png', buffer: png(600, 300) });
   await p.click('form[data-form="p2logo"] button[type="submit"]');
-  await p.waitForFunction(() => /Waiting for Trial Run to approve/.test(document.querySelector('#p2-logo-state')?.innerText || ''));
+  await p.waitForFunction(() => /Waiting for Pawprentice to approve/.test(document.querySelector('#p2-logo-state')?.innerText || ''));
   const up = calls('partners2_upload_logo').pop().args, upBuf = Buffer.from(up.p_png_base64, 'base64');
   check(upBuf.slice(0, 8).toString('hex') === '89504e470d0a1a0a' && upBuf.readUInt32BE(16) === 512 && upBuf.readUInt32BE(20) === 256 && upBuf.length <= 102400, 'logo: redrawn here as a PNG of at most 512 px and 100 KB', [upBuf.readUInt32BE(16), upBuf.readUInt32BE(20), upBuf.length]);
   check(!(await p.evaluate(() => /Issued with/.test(document.querySelector('#p2-brand-prev').innerHTML) && !!document.querySelector('#p2-brand-prev img'))), 'logo: not used before an admin approves it');
@@ -521,7 +521,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   await axe(p, 'portal licence notice');
   await p.context().close();
 
-  /* With the referrals flag on too: the partner codes Trial Run issued, counts only (0039) */
+  /* With the referrals flag on too: the partner codes Pawprentice issued, counts only (0039) */
   DB.rpc.length = 0;
   p = await mk({ uid: 'staff1', config: REFERRALS(ON(ACCOUNTS(CONFIG))) });
   await p.goto(URL + 'partners/');
@@ -634,7 +634,7 @@ const companionRecord = (arrived) => ({ v: 1, pet: { id: '11111111-1111-4111-811
   p = await mk({ width: 320, height: 720 });
   await p.goto(URL + 'verify.html?code=' + CERT);
   await p.waitForSelector('#p2-issued');
-  check(/Issued with Hilltop Labradors/.test(await text(p, '#result')) && /does not check, rate or recommend breeders/.test(await text(p, '#result')) && await p.locator('#p2-issued img').count() === 1, 'check page: "Issued with" the organisation, and for a breeder that Trial Run does not recommend breeders');
+  check(/Issued with Hilltop Labradors/.test(await text(p, '#result')) && /does not check, rate or recommend breeders/.test(await text(p, '#result')) && await p.locator('#p2-issued img').count() === 1, 'check page: "Issued with" the organisation, and for a breeder that Pawprentice does not recommend breeders');
   check(!/Ash/.test(await text(p, '#result')), 'check page: nothing more about the person');
   check(!(await overflow(p)), 'check page: fits 320 px');
   await axe(p, 'certificate check with the organisation');

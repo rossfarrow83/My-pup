@@ -13,5 +13,5 @@
   "lessonclips.transcript_failed": "Die Abschrift konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
   "lessonclips.could_not_load": "Dieses Video konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
   "lessonclips.review_note": "Prüfung: Video {course}/{lesson} ({lang})",
-  "lessonclips.credit": "Synthetische Stimme (keine echte Person): Piper en_GB-cori-medium (MIT), trainiert mit dem Hi-Fi-TTS-Datensatz von NVIDIA (CC BY 4.0), Sprecherin Cori Samuel. Originalmusik für Trial Run."
+  "lessonclips.credit": "Synthetische Stimme (keine echte Person): Piper en_GB-cori-medium (MIT), trainiert mit dem Hi-Fi-TTS-Datensatz von NVIDIA (CC BY 4.0), Sprecherin Cori Samuel. Originalmusik für Pawprentice."
 }

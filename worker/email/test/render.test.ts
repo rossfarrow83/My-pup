@@ -11,7 +11,7 @@ const ALL_VARS = {
   redeemUrl: "https://example.org/#redeem=AAAA-BBBB-CCCC-DDDD", campaignUrl: "https://www.kickstarter.com/projects/example/test"
 };
 const links = { unsubscribe: "https://w.example.org/u/tok?c=reminders", preferences: "https://example.org/email-preferences.html?t=tok", privacy: "https://example.org/privacy.html" };
-const company = { name: "Trial Run Ltd", address: "1 High Street, Leeds" };
+const company = { name: "Pawprentice Ltd", address: "1 High Street, Leeds" };
 
 /* WCAG contrast ratio of two #RRGGBB colours. */
 function contrast(a: string, b: string): number {
@@ -40,7 +40,7 @@ describe("templates", () => {
       expect(out.html).toMatch(/<html lang="en"/);
       expect(out.html).toContain("<h1");
       expect(out.html).toContain('role="article"');
-      expect(out.text).toContain("Trial Run Ltd, 1 High Street, Leeds");
+      expect(out.text).toContain("Pawprentice Ltd, 1 High Street, Leeds");
       expect(out.html).not.toMatch(/<img/);   // no tracking pixels, no images that carry meaning
     });
   }
@@ -113,14 +113,14 @@ describe("German and Welsh emails", () => {
         expect(out.html).not.toMatch(/\{\w+\}/);
         expect(out.text).not.toMatch(/\{\w+\}/);
         expect(out.subject).not.toBe(en.subject);
-        expect(out.text).toContain("Trial Run Ltd");
+        expect(out.text).toContain("Pawprentice Ltd");
         expect(out.text).toContain("1 High Street, Leeds");
         /* every link of the English is in the translation too */
         for (const u of en.html.match(/href="[^"]+"/g) || []) expect(out.html).toContain(u);
         /* no English sentence of the body or footer is left (the brand and the addresses aside) */
         const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter((x) => x && !/^https?:|^--$/.test(x));
         const enLines = new Set(lines(en.text));
-        expect(lines(out.text).filter((x) => enLines.has(x) && /[a-z]{3,} [a-z]{3,}/i.test(x.replace(/Trial Run( Ltd)?|1 High Street, Leeds/g, "")))).toEqual([]);
+        expect(lines(out.text).filter((x) => enLines.has(x) && /[a-z]{3,} [a-z]{3,}/i.test(x.replace(/Pawprentice( Ltd)?|1 High Street, Leeds/g, "")))).toEqual([]);
       });
     }
     it(`${loc}: the sign-in emails (sent by Supabase) are drafted too`, () => {

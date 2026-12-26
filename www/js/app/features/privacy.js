@@ -57,7 +57,7 @@ async function download() {
     const file = { online: r.data, on_this_device: deviceData() };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([plainJson(file, 2)], { type: "application/json" }));
-    a.download = "trial-run-my-data.json"; a.hidden = true;
+    a.download = "pawprentice-my-data.json"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     acct.msg = t("privacy.downloaded");

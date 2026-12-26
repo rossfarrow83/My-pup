@@ -1,4 +1,4 @@
-/* Trial Run QR helper: window.TRQR.svg(text, sizePx) returns an SVG string for a QR code.
+/* Pawprentice QR helper: window.TRQR.svg(text, sizePx) returns an SVG string for a QR code.
    Used by the certificate to link to verify.html?code=...
    Needs the vendored generator loaded first:
      <script src="vendor/qrcode-generator.js"></script>

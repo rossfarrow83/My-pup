@@ -81,7 +81,7 @@ export async function exportPacks(opts = {}) {
   fs.writeFileSync(path.join(out, "index.html"), indexHtml({ ROLES: P.ROLES, packs, hoursBy, counts, generated, version }));
   const guide = fs.readFileSync(path.join(L.REPO, "docs/reviewer-guide.md"), "utf8");
   fs.writeFileSync(path.join(out, "reviewer-guide.md"), guide);
-  fs.writeFileSync(path.join(out, "reviewer-guide.html"), markdown(guide, "Trial Run: reviewer guide"));
+  fs.writeFileSync(path.join(out, "reviewer-guide.html"), markdown(guide, "Pawprentice: reviewer guide"));
   const rep = L.sourcesReport(P, units);
   fs.writeFileSync(path.join(out, "sources-report.html"), sourcesHtml(rep, generated));
   const template = fs.readFileSync(path.join(L.REPO, "docs/reviewer-brief-template.md"), "utf8");
@@ -99,7 +99,7 @@ function brief(template, P, role, h, meta) {
 
 function summaryMd(P, packs, counts, hoursBy, rep, units, meta) {
   const cov = L.coverage(P, units);
-  const lines = [`# Trial Run content review: first packs`, "", `Made ${meta.generated}${meta.version ? " from app version " + meta.version : ""}. ${counts.total} items in ${packs.length} packs; ${counts.blocking} must be approved before launch.`, "",
+  const lines = [`# Pawprentice content review: first packs`, "", `Made ${meta.generated}${meta.version ? " from app version " + meta.version : ""}. ${counts.total} items in ${packs.length} packs; ${counts.blocking} must be approved before launch.`, "",
     "## Estimated review hours", "", "| Reviewer | Items | Packs | Estimated hours |", "|---|---:|---:|---:|"];
   for (const [r, h] of Object.entries(hoursBy)) lines.push(`| ${P.ROLES[r]} | ${h.items} | ${h.packs} | ${h.hours} |`);
   lines.push("", `Hours are estimates from item counts and word counts: per item, a fixed time plus reading at a set speed (vet and behaviourist ${L.RATES.vet[0]} min + ${L.RATES.vet[1]} words/min, legal ${L.RATES.legal[0]} min + ${L.RATES.legal[1]} words/min, native speaker ${L.RATES.native[0]} min + ${L.RATES.native[1]} words/min), plus ${L.OVERHEAD.start} minutes to start and ${L.OVERHEAD.perPack} minutes a pack. Items needing two reviewers count for both. Hours per pack below leave out the start time, so they add up to a little less.`, "",

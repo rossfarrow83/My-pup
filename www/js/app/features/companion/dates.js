@@ -116,7 +116,7 @@ export function icsText(now = Date.now()) {
 function downloadIcs() {
   const { text, count } = icsText(), status = (m) => { const n = $("#cmp-ics-status"); if (n) n.textContent = m; };
   if (!count) return status(t("companion.ics.nothing"));
-  const filename = "trial-run-" + (D.pet.species === "cat" ? "kitten" : "puppy") + "-dates.ics";
+  const filename = "pawprentice-" + (D.pet.species === "cat" ? "kitten" : "puppy") + "-dates.ics";
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("downloads").then((dl) => {
       if (!dl) return status(t("trial.reminders.saving_files_is_not_available"));

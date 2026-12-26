@@ -1,6 +1,6 @@
-# Testing Trial Run with a screen reader on a real phone
+# Testing Pawprentice with a screen reader on a real phone
 
-A step-by-step script for checking Trial Run with **VoiceOver** on an iPhone and **TalkBack** on an Android phone.
+A step-by-step script for checking Pawprentice with **VoiceOver** on an iPhone and **TalkBack** on an Android phone.
 You do not need to be technical, and you do not need to have used a screen reader before. Our automated checks
 (`docs/accessibility.md`) cover a lot, but only a person on a real phone can tell us what a screen reader actually
 says and whether the app makes sense when you cannot see it.
@@ -11,14 +11,14 @@ you were.
 ## What you need
 
 - An iPhone (iOS 17 or later) and an Android phone (Android 12 or later). If you only have one, do that one.
-- Trial Run on each phone: the app (from the TestFlight or Play test link you were sent) or the website in Safari
+- Pawprentice on each phone: the app (from the TestFlight or Play test link you were sent) or the website in Safari
   (iPhone) or Chrome (Android). If you have both, do the app first and repeat part F on the website.
 - Headphones, or a quiet room. The screen reader talks a lot.
 - This page, printed or open on another device, and the results table at the end (copy it into a document or a
   spreadsheet, or print it).
 - If you can, a second person to sit with you and write down what you hear while you use the phone.
 
-**Before you start:** if Trial Run has been used on the phone before, open **Me**, scroll to the bottom and choose
+**Before you start:** if Pawprentice has been used on the phone before, open **Me**, scroll to the bottom and choose
 **Start again from scratch**, so you see the first-run screens. (Or delete the app and install it again.)
 
 ## How to write down what happens
@@ -73,13 +73,13 @@ phones the menu is **Settings > Accessibility > TalkBack**, and the shortcut is 
 | Jump by headings | Swipe up or down with one finger to choose "Headings" from the reading controls, then swipe down to go to the next heading |
 | Type | Double-tap a text box; the keyboard appears. Touch a letter and lift your finger to type it |
 
-Practise for five minutes on the phone's Settings screen before you open Trial Run.
+Practise for five minutes on the phone's Settings screen before you open Pawprentice.
 
 ---
 
 ## A. First run
 
-Open Trial Run with the screen reader on.
+Open Pawprentice with the screen reader on.
 
 | Step | What to do | What you should hear |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ On the **Road**, open the last stop, stop 10, **Your P-plate**, and its certific
 | --- | --- | --- |
 | F1 | Go to **Me**. Swipe through it. | "Me, heading". Each card has a heading. The speed buttons, "Sound and vibration" and the language menu (if shown) say their current setting. "Support and reporting" is a link near the bottom. |
 | F2 | Find the puppy game's **Play settings** in Me, and set **Letter keys** to **Off**. | "Off, selected". (Letter keys matter if you use a keyboard or switch with the phone; with a screen reader alone, just check the setting is read clearly.) |
-| F3 | Make text bigger: iPhone **Settings > Accessibility > Display & Text Size > Larger Text** (turn on Larger Accessibility Sizes and drag to the biggest); Android **Settings > Display > Font size** (biggest). Go back to Trial Run and look at the Road, a lesson and the game. | Nothing is cut off or overlapping. You may need to scroll more; that is fine. (The app uses fixed sizes for some text, so also try iPhone **Zoom** and Android **Display size** and note what happens.) |
+| F3 | Make text bigger: iPhone **Settings > Accessibility > Display & Text Size > Larger Text** (turn on Larger Accessibility Sizes and drag to the biggest); Android **Settings > Display > Font size** (biggest). Go back to Pawprentice and look at the Road, a lesson and the game. | Nothing is cut off or overlapping. You may need to scroll more; that is fine. (The app uses fixed sizes for some text, so also try iPhone **Zoom** and Android **Display size** and note what happens.) |
 | F4 | Turn on dark mode (iPhone **Settings > Display & Brightness > Dark**; Android **Settings > Display > Dark theme**). Look at the Road, a lesson, the game and the certificate. | All text is easy to read; nothing disappears into the background. |
 | F5 | Turn on reduced motion (iPhone **Settings > Accessibility > Motion > Reduce Motion**; Android **Settings > Accessibility > Remove animations**). Open the game and a lesson. | Things do not slide, bounce or keep moving. |
 | F6 | Messages that pop up at the top (toasts, for example "New badge: ..." or "Stop 1 done") with the screen reader on. | Each one is read out once, without moving where you are. It stays on screen at least five seconds. With **No time limit** chosen, it stays until you next touch the screen. |
@@ -225,6 +225,6 @@ Copy this table. Fill in Pass, Fail or Unsure, and notes for anything that is no
 
 ## When you have finished
 
-Send the filled-in table (and any photos or recordings) to the Trial Run team. A developer adds each problem to the
+Send the filled-in table (and any photos or recordings) to the Pawprentice team. A developer adds each problem to the
 conformance table in `docs/accessibility.md` and fixes it; the "Screen readers on phones not tested yet" gap there is
 closed once both phones have been through this script with no Fail left open.

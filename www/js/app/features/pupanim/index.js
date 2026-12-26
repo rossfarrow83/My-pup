@@ -33,7 +33,7 @@ whenArt(() => {
   setPuppyRig({ svg: puppySvg, body: puppyBody, create: (root, opts) => new PuppyRig(root, opts) });
 });
 if (!ART) {
-  const standIn = () => { if (!ART) loadStandin().then(() => render(), (e) => console.error("Trial Run: the puppy's art could not be loaded", e)); };
+  const standIn = () => { if (!ART) loadStandin().then(() => render(), (e) => console.error("Pawprentice: the puppy's art could not be loaded", e)); };
   if (flag("art2") === true) laterLoaded.then(standIn, standIn); else standIn();
 }
 

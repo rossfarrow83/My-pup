@@ -1,4 +1,4 @@
-# Putting Trial Run on your own phone
+# Putting Pawprentice on your own phone
 
 Three ways, from quickest to most app-like. None needs an app store, and none changes the project.
 
@@ -40,13 +40,13 @@ it and opens it. It takes a few minutes the first time and about a minute after 
 says what to do; everything it printed is also in `phone-ios.log`.
 
 The **first time only**, iOS won't open an app from a new Apple ID until you trust it: Settings > General > **VPN & Device
-Management** > your Apple ID > **Trust**. Then tap Trial Run on the home screen.
+Management** > your Apple ID > **Trust**. Then tap Pawprentice on the home screen.
 
 ### What to know about a free Apple ID
 
 - **7 days.** The app stops opening after 7 days. Plug the phone in and run `npm run phone:ios` again: it renews it and
   your progress is kept.
-- **The app ID.** A free Apple ID can't use the placeholder `com.example.trialrun`, so the script makes one from this
+- **The app ID.** A free Apple ID can't use the placeholder `com.pawprentice.app`, so the script makes one from this
   Mac's user and host name (for example `com.ross.trialrun.t1a2b3c`) and uses the same one every time. To choose your
   own: `export TR_BUNDLE_ID=com.yourname.trialrun`. Changing it later installs a second copy with empty progress.
 - **No push notifications.** A free Apple ID can't sign them, so this build leaves them out (only for this build; the

@@ -1,4 +1,4 @@
-# Trial Run security contact (RFC 9116). See docs/security-review.md, "Reporting security problems".
+# Pawprentice security contact (RFC 9116). See docs/security-review.md, "Reporting security problems".
 #
 # TODO(owner): before launch, replace the Contact address with the real, monitored security inbox, and change it in
 # www/security.html at the same time (tests/security-smoke.js checks they agree). security@trialrun.example is a

@@ -44,7 +44,7 @@ export function createPartners2({ api, render, flash, msg, ask }) {
         ${LOGO_RX.test(l.data || "") ? `<img src="${esc(l.data)}" alt="Uploaded logo of ${esc(l.org)}" width="96" height="96" class="p2logo-big">` : ""}
         <div class="grow"><h3 id="p2l-${esc(l.id)}">${esc(l.org)}</h3><p>${org(l)}</p>
           <p class="small">${esc(l.width)} × ${esc(l.height)} px, ${esc(Math.round((l.bytes || 0) / 1024))} KB, sent ${esc(when(l.created_at))}${web ? ` · <a href="${esc(web)}" rel="noopener noreferrer" target="_blank">their website</a>` : ""}</p></div></div>
-      <p class="small">Approve only a logo that plainly belongs to this organisation (compare it with their website), with nothing offensive, misleading or that looks like Trial Run's own mark.</p>
+      <p class="small">Approve only a logo that plainly belongs to this organisation (compare it with their website), with nothing offensive, misleading or that looks like Pawprentice's own mark.</p>
       <div class="acts"><button class="btn" data-act="p2-approve" data-id="${esc(l.id)}">Approve</button><button class="btn ghost" data-act="p2-reject" data-id="${esc(l.id)}">Reject</button></div></article>`;
   }
   function view() {
@@ -55,7 +55,7 @@ export function createPartners2({ api, render, flash, msg, ask }) {
       <section aria-labelledby="p2-logos-h"><h3 id="p2-logos-h">Logos waiting (${d.logos.length})</h3>
         ${d.logos.length ? `<div class="stack" id="p2-logos">${d.logos.map(logoHtml).join("")}</div>` : `<p>No logos waiting.</p>`}</section>
       <section aria-labelledby="p2-breeders-h"><h3 id="p2-breeders-h">Breeders</h3>
-        <p class="small">Partner tools are open to licensed breeders only. Before recording a check, look the licence number up on the issuing council's public register and make sure the name and address match. Trial Run does not list, rate or recommend breeders; this check only opens the tools.</p>
+        <p class="small">Partner tools are open to licensed breeders only. Before recording a check, look the licence number up on the issuing council's public register and make sure the name and address match. Pawprentice does not list, rate or recommend breeders; this check only opens the tools.</p>
         ${d.breeders.length ? `<table class="atable" id="p2-breeders"><thead><tr><th scope="col">Organisation</th><th scope="col">Area</th><th scope="col">Licence number given</th><th scope="col">Status</th><th scope="col">Licence check</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
           <tbody>${d.breeders.map((b) => `<tr><td><b>${esc(b.org)}</b>${safeUrl(b.website) ? ` <a class="small" href="${esc(safeUrl(b.website))}" rel="noopener noreferrer" target="_blank">website</a>` : ""}</td><td>${esc(b.area || "")}</td><td>${esc(b.reg_number || "None given")}</td><td>${esc(b.verification || "")}</td>
             <td>${b.licence_checked_at ? `Checked ${esc(when(b.licence_checked_at))}${b.licence_note ? `<span class="small block">${esc(b.licence_note)}</span>` : ""}` : chip("Not checked", "warn")}</td>

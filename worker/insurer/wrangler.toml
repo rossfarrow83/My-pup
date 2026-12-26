@@ -1,4 +1,4 @@
-# Cloudflare Worker for the Trial Run insurer hand-off (worker/insurer). OFF. Read docs/insurer-handoff.md first:
+# Cloudflare Worker for the Pawprentice insurer hand-off (worker/insurer). OFF. Read docs/insurer-handoff.md first:
 # introducing people to an insurer may be a regulated activity (FCA), and this must not go live before the legal
 # review listed there.
 # No secrets in this file. Set them once with:

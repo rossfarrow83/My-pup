@@ -19,7 +19,7 @@ before it goes to the public (see `docs/i18n/welsh.md` for the review packs and 
   say that what matters is using the same word every time.
 - **Typography:** curly apostrophe ’ as in the English (i’r, a’r, ’n). Numbers stay as digits. Times use the 12-hour
   clock with "yb" / "yh" (7yh) in examples; dates come from `Intl` with `cy-GB`.
-- **Brand.** "Trial Run" is a working name and stays in English, like other brand names. If a Welsh name is wanted for
+- **Brand.** "Pawprentice" is a working name and stays in English, like other brand names. If a Welsh name is wanted for
   the Wales pilot, it goes in `brand.json`, not in the wording.
 
 ## Numbers, plurals and mutations

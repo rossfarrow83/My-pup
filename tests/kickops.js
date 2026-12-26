@@ -430,7 +430,7 @@ const REPORT2 = csv([HEAD,
   check(/Download codes for 7 backer/.test(await text(p, '[data-act="ko-issue"]')), 'everyone without a code is offered codes');
   const codes = await download(p, '[data-act="ko-issue"]', { reason: 'Mail-merge of reward codes' });
   const lines = codes.text.trim().split('\r\n');
-  check(lines.length === 8 && lines[0].startsWith('"backer_number","email","tier","reward","code","redeem_link"') && /^trial-run-backer-codes-\d{4}-\d{2}-\d{2}\.csv$/.test(codes.name), 'codes CSV: one row per backer', lines[0]);
+  check(lines.length === 8 && lines[0].startsWith('"backer_number","email","tier","reward","code","redeem_link"') && /^pawprentice-backer-codes-\d{4}-\d{2}-\d{2}\.csv$/.test(codes.name), 'codes CSV: one row per backer', lines[0]);
   const csvCode = (ref) => (lines.find((l) => l.startsWith(`"${ref}",`)) || '').split('","')[4];
   check(DB.backers.every((x) => x.code && csvCode(x.ref) === x.code) && /#redeem=/.test(lines[1]) && DB.audit.some((a) => a.action === 'export_backer_codes_csv' && a.detail.rows === 7), 'every backer has a code, with a redeem link; the download is in the audit log');
   await until(p, () => /7 backer\(s\) with a code that was not emailed/.test(document.querySelector('#ko-outstanding').innerText));

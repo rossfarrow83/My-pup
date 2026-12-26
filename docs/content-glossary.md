@@ -1,6 +1,6 @@
 # Content glossary (UK English)
 
-The terms Trial Run uses in its English content, and the ones it does not. `npm run content:lint` reads the table
+The terms Pawprentice uses in its English content, and the ones it does not. `npm run content:lint` reads the table
 below and reports every "instead of" term it finds in `www/content/en/` (a warning for the editor, in
 `docs/content-lint-report.md`). Change the table here and the check follows. See `docs/content-lint.md`.
 

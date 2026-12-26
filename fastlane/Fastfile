@@ -1,4 +1,4 @@
-# Store uploads for Trial Run (docs/release.md): a signed iOS build to TestFlight and a signed Android App Bundle to
+# Store uploads for Pawprentice (docs/release.md): a signed iOS build to TestFlight and a signed Android App Bundle to
 # Google Play's internal testing track. The release workflow (.github/workflows/release.yml) runs these on a version
 # tag; anyone with the keys can run them by hand from the repo folder after `npm ci && npx cap sync`:
 #
@@ -32,7 +32,7 @@ def write_secret(name, file)
   file
 end
 
-# The stores refuse example ids; the native projects still have com.example.trialrun until the rebrand sets the real one.
+# The stores refuse example ids; the native projects still have com.pawprentice.app until the rebrand sets the real one.
 def check_store_id(id, where)
   UI.user_error!("The app id in #{where} is #{id}: set the real one before uploading (docs/release.md)") if id.nil? || id.start_with?("com.example.")
 end

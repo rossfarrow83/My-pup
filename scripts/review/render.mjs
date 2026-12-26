@@ -209,7 +209,7 @@ export function packHtml(pack, rows, meta) {
   const data = JSON.stringify(rows.map((x) => x.csv)).replace(/</g, "\\u003c");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Review pack ${esc(pack.n)}: ${esc(pack.title)}</title><style>${CSS}</style></head><body><main>
-<p class="lede">Trial Run content review · pack ${esc(pack.n)} of ${meta.packs} · made ${esc(meta.generated)}${meta.version ? " from version " + esc(meta.version) : ""}</p>
+<p class="lede">Pawprentice content review · pack ${esc(pack.n)} of ${meta.packs} · made ${esc(meta.generated)}${meta.version ? " from version " + esc(meta.version) : ""}</p>
 <h1>${esc(pack.title)}</h1>
 <div class="box"><p>${rows.length} items. ${roleCounts.map(([r, n]) => `${esc(ROLES[r])}: ${n}`).join(" · ")}. ${blocking} must be approved before launch (marked <span class="tag block">Blocks launch</span>).</p>
 <p>Each item is shown as it appears in the app, with the right answer and explanation where there is one. Review the items tagged with your role; the reviewer guide says what to check and what “approve” means. Decide on each item here, then press <b>Download my review</b> and email the file back. Your answers are kept in this browser until you download them, also if we send you a newer copy of this pack (answers on items whose wording changed are cleared). You can also fill in the matching sheet (<code>${esc(pack.file)}.csv</code>) instead.</p></div>
@@ -259,8 +259,8 @@ sync();
 export function indexHtml(meta) {
   const { ROLES, packs, hoursBy, counts, generated, version } = meta;
   const roles = Object.keys(ROLES);
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Trial Run content review packs</title><style>${CSS}</style></head><body><main>
-<p class="lede">Made ${esc(generated)}${version ? " from version " + esc(version) : ""}</p><h1>Trial Run content review packs</h1>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pawprentice content review packs</title><style>${CSS}</style></head><body><main>
+<p class="lede">Made ${esc(generated)}${version ? " from version " + esc(version) : ""}</p><h1>Pawprentice content review packs</h1>
 <div class="box"><p>Start with the <a href="reviewer-guide.html">reviewer guide</a>. Then open the packs for your role below. Each pack shows the items as they appear in the app; decide on each item in the pack and press <b>Download my review</b>, or fill in the matching sheet. Email the file back.</p></div>
 <h2>Packs</h2><table><tr><th>Pack</th><th>Items</th>${roles.map((r) => `<th>${esc(ROLES[r])}</th>`).join("")}<th>Blocks launch</th><th>Sheet</th></tr>
 ${packs.map((p) => `<tr><td><a href="packs/${esc(p.file)}.html">${esc(p.n)}. ${esc(p.title)}</a></td><td class="n">${p.count}</td>${roles.map((r) => `<td class="n">${p.roles[r] || ""}</td>`).join("")}<td class="n">${p.blocking}</td><td><a href="sheets/${esc(p.file)}.csv">${esc(p.file)}.csv</a></td></tr>`).join("\n")}
@@ -292,7 +292,7 @@ export function markdown(md, title) {
 
 export function sourcesHtml(rep, generated) {
   const list = (refs) => refs.map((r) => `<code>${esc(r)}</code>`).join(" ");
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trial Run: sources report</title><style>${CSS}</style></head><body><main>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pawprentice: sources report</title><style>${CSS}</style></head><body><main>
 <p class="lede">Made ${esc(generated)}</p><h1>Sources report</h1>
 <div class="box"><p>${rep.total} items. ${rep.withLinks} cite a source link. ${rep.factual} make a factual claim (figures, dates, the law, studies, what is toxic). ${rep.namedOnly.length} name a source in the text without a link. ${rep.unsourced.length} make a factual claim and name no source at all.</p></div>
 <h2>Source links cited in the content (${rep.urls.length})</h2>${rep.urls.length ? `<table><tr><th>Link</th><th>Used by</th></tr>${rep.urls.map((x) => `<tr><td><a href="${esc(x.url)}">${esc(x.title || x.url)}</a><br><small>${esc(x.url)}</small></td><td>${list(x.refs)}</td></tr>`).join("")}</table>` : "<p>None yet. Content items can cite sources in a <code>sources</code> field; reviewers can suggest them in the sheet.</p>"}

@@ -1,6 +1,6 @@
 # Retention on a schedule (decision D10)
 
-How long Trial Run keeps personal data in its database, and the one nightly job that deletes it. Built in
+How long Pawprentice keeps personal data in its database, and the one nightly job that deletes it. Built in
 `supabase/migrations/0045_retention_schedule.sql`; checked in `supabase/tests/retention_schedule_check.sql`; seen and
 switched in the admin console's **Retention** tab (`www/js/admin/retention.js`, admins only).
 

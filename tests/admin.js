@@ -625,7 +625,7 @@ const signedIn = (uid) => { const u = user(uid); DB.sessions[uid] = { id: uid, e
   await act(p, '[data-act="u-export"]', { reason: 'SAR-2026-001 by email' });
   const file = await dl;
   const exported = JSON.parse(fs.readFileSync(await file.path(), 'utf8'));
-  check(/^trial-run-data-u-alice/.test(file.suggestedFilename()) && /\.json$/.test(file.suggestedFilename()), 'export: a JSON file named for the account', file.suggestedFilename());
+  check(/^pawprentice-data-u-alice/.test(file.suggestedFilename()) && /\.json$/.test(file.suggestedFilename()), 'export: a JSON file named for the account', file.suggestedFilename());
   check(exported.account.email === 'alice@example.com' && exported.certificates.length === 1 && exported.entitlements.length === 2 && Array.isArray(exported.reports_about_them), 'export: the account, certificates, passes and reports', exported);
   check(!JSON.stringify(exported.reports_about_them).includes('u-bob') && !JSON.stringify(exported.reports_about_them).includes('Bob'), 'export: reports about them do not name who reported');
   check(audits('data_exported')[0].reason === 'SAR-2026-001 by email', 'export: audited');

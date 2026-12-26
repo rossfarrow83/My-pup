@@ -224,7 +224,7 @@ export function createPilotTrends({ api, render, flash, download, ask }) {
       const out = trendsCsv(TR.data); if (!out.rows) return;
       const r = await api.rpc("admin_pilot_snapshot_export", { p_rows: out.rows });
       if (!r.ok) return flash(r.error.message, "bad");
-      download(`trial-run-pilot-trends-${String(TR.data.generated_at || "").slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-pilot-trends-${String(TR.data.generated_at || "").slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} row(s) of weekly counts. The download is recorded in the audit log.`, "good");
     }
   };

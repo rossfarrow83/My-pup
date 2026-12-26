@@ -81,7 +81,7 @@ export function createOutcomes({ api, render, flash, download }) {
       const out = outcomesCsv(OUT.data); if (!out.rows) return;
       const r = await api.rpc("admin_checkin_export", { p_rows: out.rows });
       if (!r.ok) return flash(r.error.message, "bad");
-      download(`trial-run-outcomes-${String(OUT.data.generated_at || "").slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-outcomes-${String(OUT.data.generated_at || "").slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} row(s) of counts. The download is recorded in the audit log.`, "good");
     }
   };

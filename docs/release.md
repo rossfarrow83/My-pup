@@ -1,6 +1,6 @@
 # Releases, staging and remote switches
 
-How a version of Trial Run gets from `main` to people: the version number, the changelog, the staging site, switching
+How a version of Pawprentice gets from `main` to people: the version number, the changelog, the staging site, switching
 features on or off without a release, and the App Store and Google Play uploads. Everything here works today except
 the store uploads, which wait for the owner's accounts and keys (the list is at the end). Connecting each outside
 account as it is created, one command each: `docs/switch-on.md`.
@@ -194,7 +194,7 @@ it to `completed` so testers get each build straight away.
 
 ### Before the first upload
 
-- **The app ids.** The native projects still use `com.example.trialrun`, which neither store accepts; the upload lanes
+- **The app ids.** The native projects still use `com.pawprentice.app`, which neither store accepts; the upload lanes
   stop with a message until it is changed. Set the real id in `ios/App/App.xcodeproj` (`PRODUCT_BUNDLE_IDENTIFIER`),
   `android/app/build.gradle` (`applicationId`, and `namespace` with the Java package folder) and `www/brand.json`
   (`npm run brand`), see the Rebrand section of `docs/ARCHITECTURE.md`.

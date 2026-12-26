@@ -78,7 +78,7 @@ const merged = Object.assign({}, DEFAULTS);
 for (const k of Object.keys(given)) {
   const ok = k in DEFAULTS && (Array.isArray(DEFAULTS[k]) ? Array.isArray(given[k]) : typeof given[k] === typeof DEFAULTS[k]);
   if (ok) merged[k] = given[k];
-  else console.warn("Trial Run: ignoring feature flag " + k + " (unknown, or the wrong type)");
+  else console.warn("Pawprentice: ignoring feature flag " + k + " (unknown, or the wrong type)");
 }
 if (!merged.locales.includes("en")) merged.locales = ["en"].concat(merged.locales);
 
@@ -87,7 +87,7 @@ if (!merged.locales.includes("en")) merged.locales = ["en"].concat(merged.locale
    (the single file never fetches). */
 const REMOTE = readRemoteCache(defaultStorage());
 const remote = applyRemote(merged, REMOTE && REMOTE.data.flags, window.TR_CONFIG || {});
-for (const r of remote.refused) console.info("Trial Run: remote switch for " + r.flag + " not applied (" + r.why + (r.missing ? ": " + r.missing.join(", ") : "") + ")");
+for (const r of remote.refused) console.info("Pawprentice: remote switch for " + r.flag + " not applied (" + r.why + (r.missing ? ": " + r.missing.join(", ") : "") + ")");
 export const REMOTE_REFRESH = refreshRemoteFlags(window.TR_CONFIG || {}, new URL("../../../", import.meta.url).href);
 
 export const FLAGS = Object.freeze(remote.flags);

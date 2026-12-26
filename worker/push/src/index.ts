@@ -1,4 +1,4 @@
-/* Trial Run push Worker: reminders for shared live trials (the liveHouseholds flag). See README.md and
+/* Pawprentice push Worker: reminders for shared live trials (the liveHouseholds flag). See README.md and
    docs/live-households.md for set-up.
 
    Cron (wrangler.toml):

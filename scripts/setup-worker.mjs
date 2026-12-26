@@ -12,7 +12,7 @@
    6. writes its address into www/config.js on a new branch, switch-on/<worker>, with a commit (with the wrangler.toml
       changes). Never on main, never pushed.
      npm run setup:worker -- ask
-     npm run setup:worker -- email --provider resend --var EMAIL_FROM="Trial Run <hello@mail.your-domain>"
+     npm run setup:worker -- email --provider resend --var EMAIL_FROM="Pawprentice <hello@mail.your-domain>"
      npm run setup:worker -- payments --dry-run      print every command, change and contact nothing
    Options: --url URL (the Worker's address, if it has its own domain; otherwise read from wrangler deploy),
    --var NAME=VALUE (a [vars] setting in wrangler.toml; repeatable; never a secret, never a kill switch),
@@ -82,7 +82,7 @@ main(async () => {
   const wr = process.env.GOLIVE_WRANGLER ? [process.env.GOLIVE_WRANGLER] : ["npx", "wrangler"];
   const shown = (args) => "npx wrangler " + args.join(" ");
   const wrangler = (args, opts = {}) => run(wr[0], wr.slice(1).concat(args), Object.assign({ cwd: dir }, opts));
-  say("Trial Run: set up the " + name + " Worker (worker/" + name + ")" + (dry ? " - DRY RUN: nothing will be changed or contacted" : "") + "\n");
+  say("Pawprentice: set up the " + name + " Worker (worker/" + name + ")" + (dry ? " - DRY RUN: nothing will be changed or contacted" : "") + "\n");
   if (!fs.existsSync(tomlFile)) throw new Stop("Could not find " + tomlRel + ".");
 
   if (dry) { if (/^(main|master)$/.test(branch)) throw new Stop("Refusing to use the branch \"" + branch + "\": changes go on their own branch, never on main."); }

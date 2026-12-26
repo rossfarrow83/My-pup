@@ -135,7 +135,7 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
 
   function distTable(q, d) {
     const opts = Object.keys(d.counts);
-    return `<h4 id="pi-sv-${q}-h">${esc(q)}: ${L("q." + q, q).replace(/<[^>]+>/g, "").replace(/\{brand\}/g, "Trial Run")}</h4>
+    return `<h4 id="pi-sv-${q}-h">${esc(q)}: ${L("q." + q, q).replace(/<[^>]+>/g, "").replace(/\{brand\}/g, "Pawprentice")}</h4>
       ${table("pi-sv-" + q, q + " answers", ["Answer", "People", "Share of those who answered"], opts.map((o) => `<tr><th scope="row">${esc(label(q === "E10" ? "pick" : "likely", o))}</th><td class="num">${esc(d.counts[o])}</td><td class="num">${esc(pct(d.counts[o], d.answered))}</td></tr>`), "No exit surveys yet")}
       <p class="small">${esc(d.answered)} answered, ${esc(d.skipped)} skipped.</p>`;
   }
@@ -177,7 +177,7 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
       if (!a) return;
       const r = await api.rpc("admin_pilot_survey_export", { p_kind: "answers", p_rows: out.rows, p_reason: a.reason });
       if (!r.ok) return flash(errText(r), "bad");
-      download(`trial-run-pilot-survey-answers-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-pilot-survey-answers-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} survey row(s), choices only. The download is recorded in the audit log.`, "good");
     } else if (which === "quotes") {
       const a = await ask({ title: "Show quotes", intro: "What people wrote in the exit survey, only where they said yes to E14 (quoting without their name). Reading them is recorded in the audit log.", okLabel: "Show quotes", reasonHint: "Required, for example the report you are writing." });
@@ -189,7 +189,7 @@ export function createPilotSurveys({ api, render, flash, download, ask, cohorts 
       const out = quotesCsv(SV.quotes); if (!out.rows) return;
       const r = await api.rpc("admin_pilot_survey_export", { p_kind: "quotes", p_rows: out.rows, p_reason: SV.reason || "Quotes download" });
       if (!r.ok) return flash(errText(r), "bad");
-      download(`trial-run-pilot-survey-quotes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-pilot-survey-quotes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} quote(s). The download is recorded in the audit log.`, "good");
     }
   }

@@ -16,7 +16,7 @@ of the feature it extends, so with every flag off nothing changes in the app. Th
 
 **Partner codes in the portal.** `docs/referrals.md` said partner code use counts existed but the portal did not show
 them. With both `referrals` and `partners2` on, the portal's Cohort tab ends with a **Partner codes** card: for each code
-Trial Run issued to the organisation, its name, last 4 characters, the pass it gives, how many times it was used, its
+Pawprentice issued to the organisation, its name, last 4 characters, the pass it gives, how many times it was used, its
 most uses, its last day and whether it still works (active, expired or withdrawn). Uses from 1 to 4 show as "fewer than
 5", as in the cohort counts. The numbers come from `partners2_code_counts(p_org)`, a SECURITY DEFINER function that
 applies every partners2 rule (`partner2_require`: staff of that organisation, not rejected, verified, a breeder only

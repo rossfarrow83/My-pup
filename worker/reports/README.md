@@ -1,6 +1,6 @@
 # CSP reports Worker
 
-Receives Content-Security-Policy violation reports from the Trial Run app and logs a cleaned summary of each. Why it
+Receives Content-Security-Policy violation reports from the Pawprentice app and logs a cleaned summary of each. Why it
 exists, what it keeps and how to read the reports: `docs/security-review.md`, "Policy-violation reports".
 
 GitHub Pages cannot send headers, so the app cannot use `report-uri` or `report-to` (a `<meta>` policy cannot name a

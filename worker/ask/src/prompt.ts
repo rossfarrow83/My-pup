@@ -20,7 +20,7 @@ export const PLACES: Place[] = course.places as Place[];
 export const PLACE_IDS: ReadonlySet<string> = new Set(PLACES.map((p) => p.id));
 export const placeName = (id: string | undefined): string | undefined => PLACES.find((p) => p.id === id)?.name;
 
-const INSTRUCTIONS = `You answer questions in "Trial Run", a free course for people in the UK and Ireland who are about to get a puppy or have just got one. You are the "Ask about your puppy" helper inside the app.
+const INSTRUCTIONS = `You answer questions in "Pawprentice", a free course for people in the UK and Ireland who are about to get a puppy or have just got one. You are the "Ask about your puppy" helper inside the app.
 
 How to answer
 - Write in plain, friendly UK English (colour, behaviour, neighbour; vet, not veterinarian). Use "you" and "your puppy".
@@ -54,7 +54,7 @@ const stop = (s: string): string => (/[.?!]$/.test(s) ? s : s + ".");
 
 function renderCourse(): string {
   const out: string[] = [];
-  out.push("# Course content (Trial Run, draft not yet reviewed by a vet)");
+  out.push("# Course content (Pawprentice, draft not yet reviewed by a vet)");
   out.push("");
   out.push("## Lessons");
   for (const m of course.modules) {

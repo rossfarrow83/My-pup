@@ -14,7 +14,7 @@
   "review.exit": "Prüfmodus verlassen",
   "review.show_unreviewed_only": "Nur Ungeprüftes zeigen",
   "review.unreviewed_count": "{open} von {total} Lektionen und Spielen hier haben noch ungeprüfte Einträge.",
-  "review.copy_item": "Trial-Run-Inhalt: {id}",
+  "review.copy_item": "Pawprentice-Inhalt: {id}",
   "review.copy_status": "Status: {status}. Prüfung nötig durch: {who}.",
   "review.copy_text": "Text: {text}",
   "review.copy_comment": "Mein Kommentar:",

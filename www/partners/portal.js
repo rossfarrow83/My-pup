@@ -3,7 +3,7 @@
 
    What staff can do here
    - sign in with the same magic link as the app (TRCloud.signIn / verifyCode);
-   - set up an organisation (pending until a Trial Run admin verifies it in the Supabase dashboard), add branding,
+   - set up an organisation (pending until a Pawprentice admin verifies it in the Supabase dashboard), add branding,
      and invite colleagues (owner or staff);
    - invite people about to adopt or buy: a share link and QR code (the default, stores no email), or an email address
      if the person agreed to give it;
@@ -489,7 +489,7 @@ export const PORTAL = { $, esc, day, org, isOwner, say, flash, cell, saveFile, s
 async function start() {
   const getJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [brand, s1, s2] = await Promise.all([getJson("../brand.json"), getJson("../content/en/strings.json"), getJson("../content/en/strings-partners.json")]);
-  setBrand(brand || { name: "Trial Run" });
+  setBrand(brand || { name: "Pawprentice" });
   /* partners2 (its flag): its wording, then its tabs (partners2.js fills EXT) */
   const s3 = flag("partners2") === true ? await getJson("../content/en/strings-partners2.json") : null;
   /* council and examiner organisations (councilPortal flag): their wording, then their tabs (council.js fills EXT) */

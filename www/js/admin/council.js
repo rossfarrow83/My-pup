@@ -88,7 +88,7 @@ export function createCouncil({ api, render, flash, msg, ask }) {
         ${d.orgs.length ? `<table class="atable" id="cx-orgs"><thead><tr><th scope="col">Organisation</th><th scope="col">Kind</th><th scope="col">Check</th><th scope="col">Staff</th><th scope="col">Use</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
           <tbody>${d.orgs.map(orgRow).join("")}</tbody></table>` : `<p>No council or examiner organisations yet.</p>`}</section>
       <section aria-labelledby="cx-ex-h"><h3 id="cx-ex-h">Examiner list by place</h3>
-        <p class="small">The places whose rules in Where you live mention an official knowledge test. List an examiner organisation only after you have checked with the responsible authority that it is recognised to hold that test there. Trial Run does not rate or recommend examiners.</p>
+        <p class="small">The places whose rules in Where you live mention an official knowledge test. List an examiner organisation only after you have checked with the responsible authority that it is recognised to hold that test there. Pawprentice does not rate or recommend examiners.</p>
         <div class="stack" id="cx-places">${d.places.map(placeHtml).join("")}</div></section>
       <section aria-labelledby="cx-audit-h"><h3 id="cx-audit-h">Audit log</h3>
         ${d.audit.length ? `<table class="atable" id="cx-audit"><thead><tr><th scope="col">When</th><th scope="col">Organisation</th><th scope="col">What</th><th scope="col">Who</th><th scope="col">Reason</th></tr></thead>

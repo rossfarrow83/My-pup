@@ -620,7 +620,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const got = await p.evaluate(() => window.__sched[window.__sched.length - 1].notifications.map((n) => ({ id: n.id, at: Date.parse(n.schedule.at), title: n.title, body: n.body, exact: n.isExactNotification, m: n.extra && n.extra.moment })));
     check(got.length === Math.min(list.length, 64) || got.length === list.length || got.length > 10, 'live reminders: scheduled on the phone', got.length);
     check(got.every((n) => n.id >= 41000 && n.id <= 41999 && n.exact === false), 'live reminders: Android keeps inexact scheduling (isExactNotification false), ids in the trial range');
-    check(got.every((n) => /^Trial Run: /.test(n.title) && /minutes/.test(n.body) && n.m), 'live reminders: each says what the moment is and how long it is open', got[0]);
+    check(got.every((n) => /^Pawprentice: /.test(n.title) && /minutes/.test(n.body) && n.m), 'live reminders: each says what the moment is and how long it is open', got[0]);
     check(got[0].m === list[0].id && Math.abs(got[0].at - list[0].at) < 1000, 'live reminders: the first one is the next simulation moment', [got[0], list[0]]);
     check(/On\./.test(await p.locator('#rem-card').innerText()), 'the card says reminders are on');
     /* Answer the moment that is open: it drops out of the reminders. */
@@ -666,7 +666,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click('#rem-card [data-act="remindon"]');
     await p.waitForFunction(() => window.__sched.length > 0);
     const kn = await p.evaluate(() => window.__sched[0].notifications.map((n) => ({ id: n.id, title: n.title, exact: n.isExactNotification })));
-    check(kn.length > 5 && kn.every((n) => n.exact === false && n.id >= 41000 && n.id <= 41999 && /^Trial Run: /.test(n.title)), 'kitten live trial: reminders scheduled on the phone, inexact', kn.slice(0, 3));
+    check(kn.length > 5 && kn.every((n) => n.exact === false && n.id >= 41000 && n.id <= 41999 && /^Pawprentice: /.test(n.title)), 'kitten live trial: reminders scheduled on the phone, inexact', kn.slice(0, 3));
     noErrors(p, 'kitten reminders');
     await ctx.close();
   }

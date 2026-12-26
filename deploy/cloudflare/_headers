@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers for Trial Run (docs/hosting-cloudflare.md). Copied into the site's root by
+# Cloudflare Pages response headers for Pawprentice (docs/hosting-cloudflare.md). Copied into the site's root by
 # .github/workflows/cloudflare-pages.yml; not used by GitHub Pages, which cannot set headers. Checked by
 # tests/hosting.test.mjs. Rules for one path combine, so each path gets its Cache-Control from one rule only:
 # "/*" below sets security headers and no Cache-Control.

@@ -136,13 +136,13 @@ export function liveIcs() {
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("downloads").then((dl) => {
       if (!dl) return status(t("trial.reminders.saving_files_is_not_available"));
-      return dl.save({ filename: "trial-run-live-trial.ics", data: ics }).then(() => status(t("trial.reminders.calendar_file_saved_open_it")),
+      return dl.save({ filename: "pawprentice-live-trial.ics", data: ics }).then(() => status(t("trial.reminders.calendar_file_saved_open_it")),
         (e) => status(e && e.code === "declined" ? t("trial.reminders.no_file_saved") : t("trial.reminders.the_file_could_not_be")));
     });
     return;
   }
   try {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-live-trial.ics"; a.hidden = true;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "pawprentice-live-trial.ics"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     status(t("trial.reminders.calendar_file_downloaded_open_it", { count: list.length }));
   } catch (e) { status(t("trial.reminders.this_browser_could_not_create")); }

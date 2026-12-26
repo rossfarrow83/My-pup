@@ -2,7 +2,7 @@
   "name": "trial-run-integration-tests",
   "version": "0.0.0",
   "private": true,
-  "description": "Trial Run against a real local stack: Supabase (CLI, Docker), the Workers in Miniflare with Stripe, RevenueCat, the email provider and Anthropic stubbed, and the web app in Chromium. See README.md.",
+  "description": "Pawprentice against a real local stack: Supabase (CLI, Docker), the Workers in Miniflare with Stripe, RevenueCat, the email provider and Anthropic stubbed, and the web app in Chromium. See README.md.",
   "type": "module",
   "scripts": {
     "test": "bash run.sh"

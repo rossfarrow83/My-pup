@@ -2,7 +2,7 @@
 
 > **LEGAL REVIEW REQUIRED BEFORE THIS IS SWITCHED ON.**
 > Introducing people to an insurer in return for a fee may be a **regulated activity** under the Financial Services
-> and Markets Act 2000. Trial Run is not authorised by the FCA. The feature is built, tested and **off**
+> and Markets Act 2000. Pawprentice is not authorised by the FCA. The feature is built, tested and **off**
 > (`flags.insurer = false`, `INSURER_LEADS = "off"`, `partners_insurers` and `www/data/insurers.json` empty). Do not
 > add an insurer, sign a referral agreement or turn anything on until a regulatory lawyer has answered the questions
 > below in writing.
@@ -38,9 +38,9 @@ the date and exact sentence in `partners_insurers.certificate_confirmed_at` / `c
      or apply more narrowly; the lawyer must confirm whether any covers a referral that includes the person's
      details and is paid for.
   2. **Introducer appointed representative (IAR)** of the insurer (or of an authorised broker): the principal
-     takes regulatory responsibility; Trial Run's activity is limited to effecting introductions and distributing
+     takes regulatory responsibility; Pawprentice's activity is limited to effecting introductions and distributing
      non-real-time financial promotions approved by the principal. Requires a written appointment and the
-     principal adding Trial Run to the FCA register.
+     principal adding Pawprentice to the FCA register.
   3. **Appointed representative** (full AR) of the insurer or a broker: more activities allowed, more obligations.
   4. **Own FCA authorisation**: unlikely to be proportionate.
 - **Financial promotions**: the offer card is probably a financial promotion. General insurance is usually not a
@@ -53,7 +53,7 @@ the date and exact sentence in `partners_insurers.certificate_confirmed_at` / `c
   1. Which route (exclusion, IAR, AR) applies, and what must be in the agreement?
   2. May the card show the insurer's name, FCA number and the fee statement as worded?
   3. Must the insurer approve the card and the consent sentence?
-  4. Does anything change if Trial Run receives a fee per lead rather than per policy?
+  4. Does anything change if Pawprentice receives a fee per lead rather than per policy?
   5. Does the guide (types of cover, what to check) count as advice? It is written as general information.
 
 ## 2. Advertising and consumer law (ASA / CMA)

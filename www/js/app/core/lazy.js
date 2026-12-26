@@ -62,7 +62,7 @@ export function loadCss(name) {
     const l = document.createElement("link");
     l.rel = "stylesheet"; l.href = "css/" + name + ".css"; l.dataset.css = name;
     l.onload = () => resolve();
-    l.onerror = () => { console.error("Trial Run: css/" + name + ".css could not be loaded"); resolve(); };
+    l.onerror = () => { console.error("Pawprentice: css/" + name + ".css could not be loaded"); resolve(); };
     const slot = document.querySelector(`meta[name="lazy-css"][content="${name}"]`);
     if (slot) slot.after(l); else document.head.appendChild(l);
   }));
@@ -141,7 +141,7 @@ export async function loadAfter(M, { prefetch = () => {} } = {}) {
   rest.forEach(preload);
   prefetch(contentOf(rest));
   for (const x of rest) {
-    try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { laterFailed.push(x.name); console.error("Trial Run: " + x.name + " could not be loaded", e); }
+    try { loaded[x.name] = ran[x.name] = M[x.name] = await x.load(); } catch (e) { laterFailed.push(x.name); console.error("Pawprentice: " + x.name + " could not be loaded", e); }
   }
   await cssOf(rest);
   exposeDebug(ran);

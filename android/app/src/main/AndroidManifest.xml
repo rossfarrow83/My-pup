@@ -39,7 +39,7 @@
              the local reminders. Firebase needs android/app/google-services.json, which is never committed. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/ic_stat_trialrun" />
+            android:resource="@drawable/ic_stat_pawprentice" />
 
         <!-- Home-screen widgets (widgets flag; docs/widgets.md), small and medium. Disabled here, so they are not in the
              widget list at all until the app, with the flag on, first calls its widget plugin (WidgetsPlugin enables

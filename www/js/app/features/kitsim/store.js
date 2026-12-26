@@ -64,7 +64,7 @@ export function ksim() {
   if (!st || !st.save) { SIM = null; return null; }
   if (SIM && SIM.__save === st.save) return SIM;
   try { adopt(loadKitten(st.save, { words: kitWords })); }
-  catch (e) { console.warn("Trial Run: the kitten trial's save could not be read; starting again", e); st.save = null; st.phase = "idle"; SIM = null; return null; }
+  catch (e) { console.warn("Pawprentice: the kitten trial's save could not be read; starting again", e); st.save = null; st.phase = "idle"; SIM = null; return null; }
   SIM.__save = st.save;
   return SIM;
 }

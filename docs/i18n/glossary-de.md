@@ -63,7 +63,7 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 
 | English | German | Notes |
 |---|---|---|
-| Trial Run (product) | Trial Run | brand name, not translated |
+| Pawprentice (product) | Pawprentice | brand name, not translated |
 | Learner owner | In Ausbildung | status chip |
 | L-plate / P-plate | L-Schild / P-Schild | see above |
 | Road, Puppy, Learn, Me (tabs) | Weg, Welpe, Lernen, Ich | |

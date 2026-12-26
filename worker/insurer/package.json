@@ -2,7 +2,7 @@
   "name": "trial-run-insurer-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Cloudflare Worker for the Trial Run insurer hand-off: passes a lead to a partner insurer only with recorded consent, records referrals for fee reconciliation, handles withdrawal. Off by default.",
+  "description": "Cloudflare Worker for the Pawprentice insurer hand-off: passes a lead to a partner insurer only with recorded consent, records referrals for fee reconciliation, handles withdrawal. Off by default.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

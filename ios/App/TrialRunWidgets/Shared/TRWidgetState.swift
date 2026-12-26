@@ -51,7 +51,7 @@ struct TRWidgetState: Codable {
 enum TRWidgetStore {
     /// PLACEHOLDER: the App Group both targets share. Create it in the Apple Developer account (Identifiers, App Groups),
     /// tick it under Signing & Capabilities for the App and the TrialRunWidgets targets, and put its id here.
-    static let appGroup = "group.com.example.trialrun"
+    static let appGroup = "group.com.pawprentice.app"
     static let key = "trialrun.widgets.state"
     static let maxBytes = 16 * 1024
 

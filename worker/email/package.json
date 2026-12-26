@@ -2,7 +2,7 @@
   "name": "trial-run-email-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Cloudflare Worker for Trial Run lifecycle emails: a cron-driven outbox, Resend or Postmark, unsubscribe and preferences, bounce and complaint webhooks. Every key is a Worker secret.",
+  "description": "Cloudflare Worker for Pawprentice lifecycle emails: a cron-driven outbox, Resend or Postmark, unsubscribe and preferences, bounce and complaint webhooks. Every key is a Worker secret.",
   "type": "module",
   "scripts": {
     "templates": "node scripts/build-templates.mjs",

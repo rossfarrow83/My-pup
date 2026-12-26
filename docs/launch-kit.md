@@ -26,7 +26,7 @@ up to 10 friends) until an admin saves them in the Launch tab; the waitlist page
 
 1. **Status line**: `config.js launchStatus`, a line of plain text at the top (`role="status"`), for incidents
    ("Confirmation emails are running late"). Empty: nothing shown.
-2. **Countdown**: with `config.js launchAt` in the future, "Trial Run opens on 3 Mar 2026, 09:00 (UK time)" and
+2. **Countdown**: with `config.js launchAt` in the future, "Pawprentice opens on 3 Mar 2026, 09:00 (UK time)" and
    "Opens in 1 day and 23 hours" (`role="timer"`, updated every 15 seconds; no animation).
 3. **Start now**: from `launchAt` on (also while the page is open: the countdown switches it), the heading becomes
    "Start now", the form is put away and a "Start now" button opens the app. A confirmation link from an email still

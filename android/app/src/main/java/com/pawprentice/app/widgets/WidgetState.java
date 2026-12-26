@@ -1,4 +1,4 @@
-package com.example.trialrun.widgets;
+package com.pawprentice.app.widgets;
 
 import android.content.Context;
 import android.content.SharedPreferences;

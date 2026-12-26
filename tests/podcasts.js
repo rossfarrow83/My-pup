@@ -204,7 +204,7 @@ const EXPECTED_WARN = /episode "example-no-transcript" is approved but not shown
     const keysList = await p.evaluate(() => [...document.querySelectorAll('.pc-keys li')].map((l) => l.textContent));
     check(keysList.length === 7 && keysList[0] === 'K Play or pause', 'the shortcuts are listed in the player', keysList);
     const ms = await p.evaluate(() => ({ title: navigator.mediaSession.metadata && navigator.mediaSession.metadata.title, artist: navigator.mediaSession.metadata && navigator.mediaSession.metadata.artist, album: navigator.mediaSession.metadata && navigator.mediaSession.metadata.album, keys: Object.keys(window.__ms).sort() }));
-    check(/Example panel/.test(ms.title) && /Example Vet/.test(ms.artist) && ms.album === 'Trial Run: the podcast' && ['nexttrack', 'pause', 'play', 'previoustrack', 'seekbackward', 'seekforward', 'seekto'].every((k) => ms.keys.includes(k)), 'Media Session: title, speakers, the show, and the play, pause, seek and chapter buttons', ms);
+    check(/Example panel/.test(ms.title) && /Example Vet/.test(ms.artist) && ms.album === 'Pawprentice: the podcast' && ['nexttrack', 'pause', 'play', 'previoustrack', 'seekbackward', 'seekforward', 'seekto'].every((k) => ms.keys.includes(k)), 'Media Session: title, speakers, the show, and the play, pause, seek and chapter buttons', ms);
     k0 = (await A(p)).t;
     await p.evaluate(() => window.__ms.seekbackward({ action: 'seekbackward' })); await settle(p, 100);
     check(k0 - (await A(p)).t >= 14, 'Media Session: the lock screen back button goes back 15 s');

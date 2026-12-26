@@ -18,7 +18,7 @@ plugin in Xcode (below); until then the app finds no plugin, exactly as on the w
 | The web side: what the widget shows, when, clearing, the Me card | `www/js/app/features/widgets/index.js` |
 | Wording on the widget (mood words, lines, the note) | `www/content/{en,de,cy}/widgets.json` (mapped in `features/review-plan.js`) |
 | Wording of the Me card | `www/content/{en,de,cy}/strings-widgets.json` |
-| Android plugin and widgets | `android/app/src/main/java/com/example/trialrun/widgets/` (`WidgetsPlugin`, `WidgetState`, `TrialRunWidget`, `TrialRunWidgetSmall`, `TrialRunWidgetMedium`), registered in `MainActivity.java`; `res/layout/trialrun_widget_*.xml`, `res/xml/trialrun_widget_*_info.xml`, `res/drawable/trialrun_widget_bg.xml`, `res/values*/trialrun_widget.xml`; two `<receiver>`s in `AndroidManifest.xml` |
+| Android plugin and widgets | `android/app/src/main/java/com/pawprentice/app/widgets/` (`WidgetsPlugin`, `WidgetState`, `TrialRunWidget`, `TrialRunWidgetSmall`, `TrialRunWidgetMedium`), registered in `MainActivity.java`; `res/layout/trialrun_widget_*.xml`, `res/xml/trialrun_widget_*_info.xml`, `res/drawable/trialrun_widget_bg.xml`, `res/values*/trialrun_widget.xml`; two `<receiver>`s in `AndroidManifest.xml` |
 | iOS plugin (App target, **not in the project yet**) | `ios/App/App/TrialRunWidgetsPlugin.swift` (also `TrialRunBridgeViewController`, which registers it) |
 | iOS extension and shared files (**not in the project yet**) | `ios/App/TrialRunWidgets/Extension/` (widget bundle, home widget, Live Activity, `Info.plist`, entitlements), `ios/App/TrialRunWidgets/Shared/` (the state model and App Group store, the Live Activity's attributes) |
 | Tests | `tests/widgets.js` (browser, with a stand-in plugin) |
@@ -47,7 +47,7 @@ each widget moves on by itself: the night-shift countdown runs on the system clo
 `Text(_, style: .timer)`), a task whose window has closed is hidden, and the whole state goes after `expires`. Android
 also redraws every 30 minutes (`updatePeriodMillis`); the iPhone widget has timeline entries at each of these times.
 
-**When it is cleared** (the widgets then show only "Trial Run" and "Open the app to see your puppy."):
+**When it is cleared** (the widgets then show only "Pawprentice" and "Open the app to see your puppy."):
 
 - before the first run is finished, and so after "Start again from scratch" in Me;
 - when the person unticks "Show my puppy on the widget" in Me;
@@ -86,7 +86,7 @@ uses (signatures copied from `@capacitor/android` 8.6.3), with an `R` class gene
 `npx cap sync android && cd android && ./gradlew assembleDebug`, before switching the flag on.
 
 To try it on a phone: a debug build with `widgets: true` in `www/config.js`, open the app once (this enables the
-widgets), then long-press the home screen, Widgets, Trial Run. Start a live trial and check the next task, the night
+widgets), then long-press the home screen, Widgets, Pawprentice. Start a live trial and check the next task, the night
 shift countdown, dark mode, a tap opening the app, and that unticking the box in Me clears it.
 
 ## iPhone: owner steps in Xcode (needs a Mac and the Apple Developer account)
@@ -97,16 +97,16 @@ target needs signing with an App Group that only the account holder can create. 
 plugin is useless without the extension and the App Group, and it is added in the same Xcode session.
 
 1. **Apple Developer account** (Certificates, Identifiers & Profiles):
-   - Identifiers, App Groups, **+**: create `group.com.example.trialrun` (or `group.` followed by the real bundle id;
+   - Identifiers, App Groups, **+**: create `group.com.pawprentice.app` (or `group.` followed by the real bundle id;
      this id is a **placeholder** in three files, below).
-   - The app's App ID (`com.example.trialrun`): tick **App Groups** and choose the group.
-   - A new App ID for the extension: `com.example.trialrun.TrialRunWidgets`, with **App Groups** and the same group.
+   - The app's App ID (`com.pawprentice.app`): tick **App Groups** and choose the group.
+   - A new App ID for the extension: `com.pawprentice.app.TrialRunWidgets`, with **App Groups** and the same group.
    - Regenerate the app's provisioning profiles and make ones for the extension (development and App Store).
 2. **On the Mac**: `npm ci && npx cap sync ios`, then open `ios/App/App.xcodeproj` (`npm run ios`).
 3. **Move our sources aside** so Xcode can make the target's folder: in Finder rename `ios/App/TrialRunWidgets` to
    `TrialRunWidgets-src`.
 4. **File > New > Target… > iOS > Widget Extension**, Next.
-   - Product Name: `TrialRunWidgets`. Team: yours. Bundle identifier: `com.example.trialrun.TrialRunWidgets`.
+   - Product Name: `TrialRunWidgets`. Team: yours. Bundle identifier: `com.pawprentice.app.TrialRunWidgets`.
    - **Include Live Activity** and **Include Configuration App Intent**: both unticked (our files have both widgets).
    - Project: App. Embed in Application: App. Finish, and **Don't Activate** the new scheme (keep building `App`).
 5. In the new `TrialRunWidgets` folder, **delete** the Swift files Xcode generated (Move to Trash). Move the contents
@@ -125,7 +125,7 @@ plugin is useless without the extension and the App Group, and it is added in th
    `TrialRunBridgeViewController()` (one word; the class is in the plugin file and registers the plugin).
 10. **Target App**, Signing & Capabilities: **+ Capability > App Groups**, tick the same group (Xcode adds it to
     `App.entitlements`). Info: add **Supports Live Activities** (`NSSupportsLiveActivities`) = YES to `App/Info.plist`.
-11. **The App Group id**, if not `group.com.example.trialrun`: change it in `Shared/TRWidgetState.swift`
+11. **The App Group id**, if not `group.com.pawprentice.app`: change it in `Shared/TRWidgetState.swift`
     (`TRWidgetStore.appGroup`), `TrialRunWidgets.entitlements` and the App's entitlements.
 12. **Build and run on a device** (Live Activities need iOS 16.2 or later; the Dynamic Island needs an iPhone 14 Pro or
     later; the Simulator shows both), with `widgets: true` in `www/config.js`. Then: add the widget (small and
@@ -134,7 +134,7 @@ plugin is useless without the extension and the App Group, and it is added in th
     check it ends; sign out and check the widget clears.
 13. **Release builds**: `fastlane/Fastfile` signs one target today. It needs the extension's provisioning profile too
     (a second `IOS_PROVISIONING_PROFILE_BASE64`-style secret, and `export_options` `provisioningProfiles` for
-    `com.example.trialrun.TrialRunWidgets`), and the App Group in both profiles. Note that the release lane removes
+    `com.pawprentice.app.TrialRunWidgets`), and the App Group in both profiles. Note that the release lane removes
     `App.entitlements` when the profile lacks push (docs/notifications.md); with an App Group in that file the lane
     should remove only the push key instead. This is **not done** in this branch.
 14. Commit the changed `project.pbxproj`, `SceneDelegate.swift`, `Info.plist` and entitlements, and check the CI

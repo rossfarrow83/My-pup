@@ -1,4 +1,4 @@
-package com.example.trialrun.widgets;
+package com.pawprentice.app.widgets;
 
 /** The small (2 by 2) widget: the puppy's name, its mood and the next task. */
 public class TrialRunWidgetSmall extends TrialRunWidget {

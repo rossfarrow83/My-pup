@@ -1,6 +1,6 @@
 # Accessibility (WCAG 2.2 AA)
 
-Trial Run aims to meet WCAG 2.2 level AA in the app (web and the iOS and Android builds, which run the same web
+Pawprentice aims to meet WCAG 2.2 level AA in the app (web and the iOS and Android builds, which run the same web
 code), the public pages (join, privacy, terms, verify, support, delete-account, email-preferences, back,
 supporters), the admin
 console (`www/admin`) and the partner portal (`www/partners`).
@@ -177,9 +177,9 @@ Chrome. Add anything that fails to the table above, with the screen, the device 
 To publish on the website (for example as `accessibility.html`, linked from every footer) and in the app stores'
 support page. Fill in the bracketed parts.
 
-> **Accessibility statement for Trial Run**
+> **Accessibility statement for Pawprentice**
 >
-> Trial Run is run by [organisation]. We want as many people as possible to be able to use it. You should be able
+> Pawprentice is run by [organisation]. We want as many people as possible to be able to use it. You should be able
 > to:
 >
 > - use the whole course with a keyboard, a switch or a screen reader;
@@ -191,7 +191,7 @@ support page. Fill in the bracketed parts.
 > - read a transcript and see captions for every video;
 > - sign in with a code from an email, which you can paste.
 >
-> **How accessible this service is.** We believe Trial Run meets the Web Content Accessibility Guidelines (WCAG) 2.2
+> **How accessible this service is.** We believe Pawprentice meets the Web Content Accessibility Guidelines (WCAG) 2.2
 > at level AA, apart from the following:
 >
 > - two short games teach timing, so they stay timed (catching the sit, and saying "Yes!" at the right moment in the

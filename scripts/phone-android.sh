@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts Trial Run on an Android phone over USB as a real app (docs/phone-install.md). No Google Play account needed.
+# Puts Pawprentice on an Android phone over USB as a real app (docs/phone-install.md). No Google Play account needed.
 #
 #   npm run phone:android              build a debug APK and install it on the phone plugged in
 #   npm run phone:android -- --apk     build the APK only (to send to a phone another way)
@@ -58,7 +58,7 @@ N="$(printf '%s' "$PHONES" | grep -c . || true)"
 [ "$N" != 0 ] || fail "no phone found." "On the phone: Settings > About phone > tap Build number 7 times, then Developer options > USB debugging on." "Plug it in with a cable, then run this again. Or use --apk and send the file to the phone."
 SERIAL="${ANDROID_SERIAL:-$(printf '%s' "$PHONES" | head -1)}"
 [ "$N" = 1 ] || [ -n "${ANDROID_SERIAL:-}" ] || fail "more than one phone is connected." "Choose one, for example: export ANDROID_SERIAL=$SERIAL"
-"$ADB" -s "$SERIAL" install -r "$APK" || fail "the install failed." "If it says the signatures don't match, uninstall the old Trial Run from the phone first."
+"$ADB" -s "$SERIAL" install -r "$APK" || fail "the install failed." "If it says the signatures don't match, uninstall the old Pawprentice from the phone first."
 PKG="$(grep -oE 'applicationId +"[^"]+"' android/app/build.gradle | grep -oE '"[^"]+"' | tr -d '"')"
 "$ADB" -s "$SERIAL" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-printf '\nDone. Trial Run is on the phone as a real app. Run this again to update it; progress is kept.\n'
+printf '\nDone. Pawprentice is on the phone as a real app. Run this again to update it; progress is kept.\n'

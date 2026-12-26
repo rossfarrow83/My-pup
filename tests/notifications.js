@@ -268,7 +268,7 @@ const WEBNOTE = () => {
   await p.click('#nt-offer button[data-act="ntallow"]'); await settle(p);
   check(await p.evaluate(() => TR.remOf().native) === 'denied' && (await ln(p)).pending.length === 0, 'denied by the system: the trial\'s reminders show as blocked, nothing scheduled');
   await p.evaluate(() => TR.go('me')); await settle(p); await ME.openMeFor(p, '#nt-me', { inner: true });
-  check(/blocked for Trial Run/.test(await p.locator('#nt-me').innerText()) && await p.locator('#nt-me [data-act="ntturnon"]').count() === 0, 'Me says they are blocked in the phone\'s settings');
+  check(/blocked for Pawprentice/.test(await p.locator('#nt-me').innerText()) && await p.locator('#nt-me [data-act="ntturnon"]').count() === 0, 'Me says they are blocked in the phone\'s settings');
   await p.context().close();
 
   /* ---------- 5. The companion's dates and check-ins, each in their own category ---------- */

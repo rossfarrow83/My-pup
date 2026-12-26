@@ -102,7 +102,7 @@ main(async () => {
     if (!/-----BEGIN CERTIFICATE-----/.test(fs.readFileSync(verifyCa, "utf8"))) throw new Stop("--verify-ca " + a["verify-ca"] + " is not a PEM certificate (it should start -----BEGIN CERTIFICATE-----). Nothing was changed.");
   }
   const say = (s = "") => console.log(s);
-  say("Trial Run: switch on Supabase (accounts)" + (dry ? " - DRY RUN: nothing will be changed or contacted" : "") + "\n");
+  say("Pawprentice: switch on Supabase (accounts)" + (dry ? " - DRY RUN: nothing will be changed or contacted" : "") + "\n");
 
   /* 0. The branch must be possible before anything else happens. */
   if (!dry) checkBranch(root, branch, [CONFIG_REL]);

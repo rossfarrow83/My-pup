@@ -245,7 +245,7 @@ async function makeCard(sh, link) {
   const line = cardLine(name), cta = t("launch.card_cta");
   const c = await placeCanvas({ line, tagline: BRAND.tagline || "", cta, link, brand: BRAND.name || "", letter: "L" });
   const png = await toPng(c);
-  const file = png.blob && typeof File === "function" ? new File([png.blob], "trial-run-place.png", { type: "image/png" }) : null;
+  const file = png.blob && typeof File === "function" ? new File([png.blob], "pawprentice-place.png", { type: "image/png" }) : null;
   const canFiles = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
   out.textContent = "";
   const img = el("img", { id: "lk-card-img", class: "lk-card-img", src: png.url, alt: t("launch.card_alt", { text: line, cta, link }), width: "1080", height: "1080" });
@@ -259,7 +259,7 @@ async function makeCard(sh, link) {
     });
     out.appendChild(go);
   } else {
-    out.appendChild(el("a", { class: "btn", id: "lk-card-dl", href: png.url, download: "trial-run-place.png" }, t("launch.download")));
+    out.appendChild(el("a", { class: "btn", id: "lk-card-dl", href: png.url, download: "pawprentice-place.png" }, t("launch.download")));
     if (navigator.share) {
       const go = el("button", { type: "button", class: "btn ghost", id: "lk-card-share" }, t("launch.share"));
       go.addEventListener("click", async () => {
@@ -286,7 +286,7 @@ function returning() {
 window.TRLaunchJoin = { send, confirm, confirmed, joined, ready: false };
 (async () => {
   const [s, en, b] = await Promise.all([getJson(`content/${lang}/strings-launch.json`), lang === "en" ? null : getJson("content/en/strings-launch.json"), getJson("brand.json")]);
-  setBrand(b || { name: "Trial Run" });
+  setBrand(b || { name: "Pawprentice" });
   setStrings(s || en || {}, en || s || {}, { id: document.documentElement.lang || "en" });
   statusLine();
   if (S.phase === "open") open(); else countdown();

@@ -2,7 +2,7 @@
    main.js, so with the flag off nothing here is fetched). docs/widgets.md is the full description.
 
    Only in the iOS and Android apps, and only when the app's own widget plugin is there (TrialRunWidgets: Android
-   android/app/src/main/java/com/example/trialrun/widgets/; iOS ios/App/App/TrialRunWidgetsPlugin.swift and the
+   android/app/src/main/java/com/pawprentice/app/widgets/; iOS ios/App/App/TrialRunWidgetsPlugin.swift and the
    extension in ios/App/TrialRunWidgets/, which the owner adds in Xcode). On the website, or in an app build without
    the plugin, this module does nothing at all: no wording is fetched, no hook registers, nothing shows and nothing is
    stored.

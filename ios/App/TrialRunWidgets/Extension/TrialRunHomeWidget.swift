@@ -65,7 +65,7 @@ struct TRWidgetView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Trial Run").font(.headline)
+                Text("Pawprentice").font(.headline)
                 Text("Open the app to see your puppy.").font(.footnote).foregroundColor(.secondary)
             }
         }
@@ -105,7 +105,7 @@ struct TrialRunHomeWidget: Widget {
         StaticConfiguration(kind: kind, provider: TRProvider()) { entry in
             TRWidgetView(entry: entry)
         }
-        .configurationDisplayName("Trial Run")
+        .configurationDisplayName("Pawprentice")
         .description("Your practice puppy at a glance: name, mood, the next task and the night shift.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

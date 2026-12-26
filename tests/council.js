@@ -327,7 +327,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   check(/how many people linked/.test(body) && /how many finished all 10 stops/.test(body) && /how many passed the test/.test(body) && /how many got a certificate/.test(body), 'link: says exactly what the council sees');
   check(/your name or email address/.test(body) && /your answers, scores or diary/.test(body) && /fewer than 5/.test(body), 'link: says what it never sees, and the small-number rule');
   const wording = await text(p, '#cx-wording');
-  check(wording === EN['council.wording'].replace(/\{org\}/g, 'Example Borough Council').replace('{brand}', 'Trial Run') || /^I agree to link my progress in .+ to Example Borough Council\./.test(wording), 'link: the consent wording names the council', wording);
+  check(wording === EN['council.wording'].replace(/\{org\}/g, 'Example Borough Council').replace('{brand}', 'Pawprentice') || /^I agree to link my progress in .+ to Example Borough Council\./.test(wording), 'link: the consent wording names the council', wording);
   check(!(await p.isChecked('#cx-agree')), 'link: the box starts unticked');
   await axe(p, 'council link, signed in');
   check(!(await overflow(p)), 'link: fits 390 px');
@@ -367,7 +367,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   await p.waitForSelector('#cx-pass');
   const card = await text(p, '#cx-pass');
   const ni = PLACES.items.find((x) => x.id === 'de-ni').rules.find((r) => r.id === 'de-ni-r1');
-  check(/not the official test/.test(card) && card.includes(EXAMINERS.general[0].text.replace('{brand}', 'Trial Run').slice(0, 60)) && card.includes(ni.text) && /To check/.test(card), 'Pass: "not the official test", and the Lower Saxony rule from places.json with its own To check mark', card);
+  check(/not the official test/.test(card) && card.includes(EXAMINERS.general[0].text.replace('{brand}', 'Pawprentice').slice(0, 60)) && card.includes(ni.text) && /To check/.test(card), 'Pass: "not the official test", and the Lower Saxony rule from places.json with its own To check mark', card);
   await axe(p, 'Pass with the examiner card');
   await p.click('#cx-pass [data-go="handoff"]');
   await p.waitForSelector('#ho-none');
@@ -487,7 +487,7 @@ const DONE = { v: 1, ver: 2, view: 'road', name: 'Ash Example', onboard: { done:
   p = await mk({ uid: 'pia' });
   await p.goto(URL + 'partners/');
   await p.waitForSelector('#cx-pending');
-  check(/Waiting for Trial Run/.test(await text(p, '#cx-pending')) && !calls('council_dashboard').some((x) => x.uid === 'pia'), 'council: a pending council sees the wait, not numbers');
+  check(/Waiting for Pawprentice/.test(await text(p, '#cx-pending')) && !calls('council_dashboard').some((x) => x.uid === 'pia'), 'council: a pending council sees the wait, not numbers');
   await p.context().close();
 
   /* ---------- 5. The admin console ---------- */

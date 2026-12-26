@@ -381,7 +381,7 @@ export function catIcs() {
   const tt = T(), L = tt.live; if (!L) return "";
   const z = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const ev = L.moments.filter((x) => x.st === "due" && x.kind !== "night").map((x) => { const w = mword(x.k); return ["BEGIN:VEVENT", "UID:" + L.id + "-" + x.id + "@trialrun", "DTSTAMP:" + z(Date.now()), "DTSTART:" + z(x.at), "DTEND:" + z(winEnd(x)), "SUMMARY:" + t("cats.trial.ics_summary", { label: w.label }), "DESCRIPTION:" + String(w.what).replace(/[,;]/g, " "), "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + w.label, "END:VALARM", "END:VEVENT"].join("\r\n"); });
-  return plainText(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Trial Run//Kitten trial//EN"].concat(ev, ["END:VCALENDAR"]).join("\r\n"));
+  return plainText(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pawprentice//Kitten trial//EN"].concat(ev, ["END:VCALENDAR"]).join("\r\n"));
 }
 
 /* ---------- Views ---------- */

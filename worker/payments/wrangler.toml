@@ -1,4 +1,4 @@
-# Cloudflare Worker for Trial Run passes (worker/payments). See README.md.
+# Cloudflare Worker for Pawprentice passes (worker/payments). See README.md.
 # No secrets in this file. Every key is a Worker secret, set once with:
 #   npx wrangler secret put STRIPE_SECRET_KEY
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET

@@ -256,7 +256,7 @@ Built and **off** (`referrals`; full description in `docs/referrals.md`). What t
   the apps at all: Me shows no "Gift a pass" or "Your gifts", the gift screens say it is website only, and the app
   never links to the website to buy (3.1.1 and 3.1.3 forbid steering to other ways to pay). `storeBuild()` decides.
 - **Redeeming a code follows the backer-code approach.** Gift and partner codes are typed in on the website's redeem
-  screen only; in the apps the redeem screen shows no code box, just a sentence that codes are used on the Trial Run
+  screen only; in the apps the redeem screen shows no code box, just a sentence that codes are used on the Pawprentice
   website. A pass given by a code is honoured in the apps like any pass on the account (as for backer codes in
   `docs/backers.md`, and RevenueCat purchases in reverse). This needs the same check as backer codes: Guideline 3.1.3
   allows content bought elsewhere to be used in the app when the app does not point people to buy it.

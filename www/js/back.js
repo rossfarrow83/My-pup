@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   // The sentence next to the marketing box, sent as consent_wording: the same as join.html, so the record reads the same.
-  var CONSENT = "Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.";
+  var CONSENT = "Yes, send me occasional emails with news, tips and offers from Pawprentice. I can unsubscribe at any time.";
   var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:.]{2,}$/;
   var $ = function (id) { return document.getElementById(id); };
   var raw = window.TR_CONFIG || {};

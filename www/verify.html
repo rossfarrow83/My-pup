@@ -2,13 +2,13 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wKrRawm0bM3zAy4BhU+ozDiu20IB6hIGCvhIqmhczOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-augpRL+x6hGjhSNSWSr6+PbQSliVYerHZkZxSQzvqI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E9EEE8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
-<title>Check a certificate – Trial Run</title>
+<title>Check a certificate – Pawprentice</title>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="pages.css">
@@ -17,17 +17,17 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
-    <a class="home" href="./"><span class="plate p" aria-hidden="true">P</span><span class="brand"><b>Trial Run</b><span>Certificate check</span></span></a>
+    <a class="home" href="./"><span class="plate p" aria-hidden="true">P</span><span class="brand"><b>Pawprentice</b><span>Certificate check</span></span></a>
   </header>
   <main id="main" tabindex="-1">
     <h1>Check a certificate</h1>
-    <p class="lede">Enter the code printed on a Trial Run certificate, or scan its QR code, to see whether it is genuine.</p>
+    <p class="lede">Enter the code printed on a Pawprentice certificate, or scan its QR code, to see whether it is genuine.</p>
 
     <noscript><div class="alert">This check needs JavaScript.</div></noscript>
 
     <section id="closed" class="card" hidden aria-labelledby="closed-h">
       <h2 id="closed-h">Certificate checks are not switched on yet</h2>
-      <p>Trial Run is still being set up, so we cannot look up certificate codes on this site yet. Nothing you enter here is sent anywhere.</p>
+      <p>Pawprentice is still being set up, so we cannot look up certificate codes on this site yet. Nothing you enter here is sent anywhere.</p>
       <p class="small">Certificates made in the current preview of the course are samples and cannot be checked.</p>
     </section>
 
@@ -46,13 +46,13 @@
 
     <section class="card">
       <h2>What a certificate shows</h2>
-      <p>A Trial Run certificate records that someone finished our online learner-owner course and passed its test. It is a course completion record, not a licence, a qualification or a legal document, and it does not replace any certificate or paperwork the law asks for where you live.</p>
-      <p>The theory questions of newer certificates are marked online by Trial Run, so they cannot be passed by changing the app. A check says whether that is the case. The other parts of the test (spotting hazards and reading a dog's body language) and the puppy trial are done in the app and recorded as the app reports them.</p>
+      <p>A Pawprentice certificate records that someone finished our online learner-owner course and passed its test. It is a course completion record, not a licence, a qualification or a legal document, and it does not replace any certificate or paperwork the law asks for where you live.</p>
+      <p>The theory questions of newer certificates are marked online by Pawprentice, so they cannot be passed by changing the app. A check says whether that is the case. The other parts of the test (spotting hazards and reading a dog's body language) and the puppy trial are done in the app and recorded as the app reports them.</p>
       <p class="small">To protect the owner's privacy, a check shows only their first initial, where they live and the date the certificate was issued.</p>
     </section>
 
     <footer class="foot">
-      <a href="./">Trial Run</a>
+      <a href="./">Pawprentice</a>
       <a href="support.html">Support and reporting</a>
       <a href="join.html">Join the waitlist</a>
       <a href="privacy.html">Privacy</a>
@@ -105,10 +105,10 @@
         var place = TRPages.placeName(r.nation) || String(r.nation || "").slice(0, 60);
         var when = TRPages.ukDate(r.issued_at);
         var parts = [initial ? initial + "." : "", place, when ? "issued " + when : ""].filter(Boolean);
-        // Since 0017_server_marking.sql: were the theory answers marked by Trial Run's server, or on the owner's phone?
+        // Since 0017_server_marking.sql: were the theory answers marked by Pawprentice's server, or on the owner's phone?
         var marked = r.server_marked === true
-          ? "Theory questions marked online by Trial Run."
-          : "Theory questions marked on the owner's phone, not checked by Trial Run.";
+          ? "Theory questions marked online by Pawprentice."
+          : "Theory questions marked on the owner's phone, not checked by Pawprentice.";
         var box = card("good", "Genuine certificate", ["Valid certificate for " + parts.join(", "), marked]);
         box.setAttribute("data-marked", r.server_marked === true ? "server" : "device");
       } else if (r && r.issued_at) {

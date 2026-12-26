@@ -90,5 +90,5 @@ const files = ["package.json", "package-lock.json", "CHANGELOG.md", "www/js/app/
   .filter((f) => fs.existsSync(path.join(ROOT, f)));
 git("add", "--", ...files);
 git("commit", "-q", "-m", `Release ${next}`);
-git("tag", "-a", tag, "-m", `Trial Run ${next}`);
+git("tag", "-a", tag, "-m", `Pawprentice ${next}`);
 console.log(`Committed "Release ${next}" and tagged ${tag}. Nothing was pushed. When ready:\n  git push origin HEAD --follow-tags`);

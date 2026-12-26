@@ -26,7 +26,7 @@ export const replayLoaded = simLoaded.then((ok) => (!ok ? false : import("./view
   V = m;
   exposeDebug({ replayView: { replayView: m.replayView } });
   return true;
-}))).catch((e) => { console.warn("Trial Run: the replay could not be loaded", e); return false; }).then((ok) => {
+}))).catch((e) => { console.warn("Pawprentice: the replay could not be loaded", e); return false; }).then((ok) => {
   const was = waiting; waiting = false;
   if (S && S.view === "simReplay" && (ok || was) && window.TR && window.TR.interactive) render();
   return ok;

@@ -4,7 +4,7 @@
    - Cohort:       counts for people who joined through this organisation's invites and chose to share their progress,
                    with every count from 1 to 4 shown as "fewer than 5", a 12-week trend, names only of people who
                    chose to show theirs, and a CSV by opaque member id. With the referrals flag on too, a card of the
-                   partner codes Trial Run issued to the organisation, with how often each was used (counts only, the
+                   partner codes Pawprentice issued to the organisation, with how often each was used (counts only, the
                    same "fewer than 5"; partners2_code_counts, 0039_followups.sql).
    - Bulk invites: up to 200 single-use codes at a time (shown once, kept only as a hash), or a CSV of email addresses
                    of people who agreed to get one email, sent as a service email by the email Worker's outbox.
@@ -14,7 +14,7 @@
    - Connections:  a signed webhook to the organisation's own systems (owners only), its secret shown once, and the
                    delivery log.
 
-   Breeders: only licensed breeders, checked by a Trial Run admin (the database refuses everything until then).
+   Breeders: only licensed breeders, checked by a Pawprentice admin (the database refuses everything until then).
    Data: Supabase functions partners2_* (supabase/migrations/0034_partners2.sql), called with the signed-in session.
    Wording: content/en/strings-partners2.json, portal.p2.* (English only, like the rest of the portal); the pack's
    choices use the app's partners2.pack.* wording. */

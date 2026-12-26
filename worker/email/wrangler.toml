@@ -1,4 +1,4 @@
-# Cloudflare Worker for Trial Run lifecycle emails (worker/email). See README.md and docs/emails.md.
+# Cloudflare Worker for Pawprentice lifecycle emails (worker/email). See README.md and docs/emails.md.
 # No secrets in this file. Every key is a Worker secret, set once with:
 #   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 #   npx wrangler secret put UNSUBSCRIBE_SECRET          (a long random string, e.g. openssl rand -base64 48)

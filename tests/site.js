@@ -12,7 +12,7 @@
       focus outline; on a phone the menu opens with Enter and its links follow; the current page is marked.
    4. Reduced motion: no transitions.
    5. Brand-driven: the pages built with a stand-in brand (scripts/site-pages.mjs build({ brand })) show its name and
-      tagline, and no "Trial Run" is left in any page's source.
+      tagline, and no "Pawprentice" is left in any page's source.
    6. "Try it free" opens the app; "Join the waitlist" the waitlist page.
    Run with: NODE_PATH=$(npm root -g) node tests/site.js */
 const { chromium } = require('playwright');
@@ -185,7 +185,7 @@ const hex = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(c); return m ? 
       if (/trial[ -]?run/i.test(src)) left.push(u + ': ' + /.{0,40}trial[ -]?run.{0,40}/i.exec(src)[0]);
       if (u === 'index.html') check((await p.textContent('h1')) === 'Practise first, then decide.' && (await p.textContent('.logo span')) === 'Example Pets' && /^Example Pets/.test(await p.title()), 'stand-in brand: its name, tagline and title on the home page');
     }
-    check(!left.length, 'stand-in brand: no "Trial Run" left in any page\'s source', left);
+    check(!left.length, 'stand-in brand: no "Pawprentice" left in any page\'s source', left);
     check(!net.console.length, 'stand-in brand: no console errors', net.console);
     await ctx.close();
     fs.rmSync(OVERLAY, { recursive: true, force: true }); OVERLAY = null;

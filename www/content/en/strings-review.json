@@ -14,7 +14,7 @@
   "review.exit": "Leave review mode",
   "review.show_unreviewed_only": "Show unreviewed only",
   "review.unreviewed_count": "{open} of {total} lessons and games here still have unreviewed items.",
-  "review.copy_item": "Trial Run content item: {id}",
+  "review.copy_item": "Pawprentice content item: {id}",
   "review.copy_status": "Status: {status}. Reviewer needed: {who}.",
   "review.copy_text": "Text: {text}",
   "review.copy_comment": "My comment:",

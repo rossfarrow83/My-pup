@@ -203,7 +203,7 @@ function who() {
 }
 const vNoAccounts = () => `<h1>Admin</h1><div class="card"><h2>Accounts are not switched on</h2><p>This console needs the Supabase address and public key in <code>config.js</code>, and <code>supabase/migrations/0005_admin.sql</code> run on the project.</p></div>`;
 function vSignIn() {
-  return `<h1>Admin and moderation</h1><p class="lede">For Trial Run's moderators and admins. Sign in with your work email: we email you a link and a code.</p>
+  return `<h1>Admin and moderation</h1><p class="lede">For Pawprentice's moderators and admins. Sign in with your work email: we email you a link and a code.</p>
     <form class="card aform narrow" data-form="signin" novalidate><h2>Sign in</h2>
       ${ST.sent ? `<p>We emailed <b>${esc(ST.email)}</b>.</p><label for="a-code">Code from the email</label><input type="text" id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
         <button class="btn" type="submit">Sign in with the code</button><button class="btn ghost" type="button" data-act="again">Use a different email</button>`
@@ -581,7 +581,7 @@ const ACTIONS = {
     const a = await ask({ title: "Export their data", intro: "Downloads everything stored about them as JSON, for a subject access request. Send it to them securely and do not keep copies.", okLabel: "Download", reasonHint: "The request reference and how they asked." });
     if (!a) return; const r = await API.exportUser(u.id, a.reason);
     if (!r.ok) return flash(r.error.message, "bad");
-    download(`trial-run-data-${u.id.slice(0, 8)}-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(r.data, null, 2), "application/json");
+    download(`pawprentice-data-${u.id.slice(0, 8)}-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(r.data, null, 2), "application/json");
     flash("Data exported. The download is recorded in the audit log.", "good");
   },
   "u-delete": async () => {
@@ -598,7 +598,7 @@ const ACTIONS = {
     if (!a) return;
     const r = await API.logExport("waitlist_csv", out.rows, a.reason);
     if (!r.ok) return flash(r.error.message, "bad");
-    download("trial-run-waitlist-marketing-" + new Date().toISOString().slice(0, 10) + ".csv", out.text, "text/csv;charset=utf-8");
+    download("pawprentice-waitlist-marketing-" + new Date().toISOString().slice(0, 10) + ".csv", out.text, "text/csv;charset=utf-8");
     flash("Downloaded " + out.rows + " row(s). The download is recorded in the audit log.", "good");
   }
 };

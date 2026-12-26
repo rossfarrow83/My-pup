@@ -15,7 +15,7 @@ const DEMO = "app.review@trialrun.example";
 const ENV: Env = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", SUPABASE_ANON_KEY: "anon-key",
   UNSUBSCRIBE_SECRET: "unsubscribe-secret-for-tests-only", SITE_URL: "https://rossfarrow83.github.io/My-pup/", WORKER_URL: "https://email.example.workers.dev",
-  ALLOWED_ORIGINS: ORIGIN + ",capacitor://localhost", EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", SENDING: "on",
+  ALLOWED_ORIGINS: ORIGIN + ",capacitor://localhost", EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", SENDING: "on",
   MODERATOR_EMAIL: "moderator@example.org",
   REVIEW_DEMO: "on", REVIEW_DEMO_EMAIL: DEMO, REVIEW_DEMO_CODE: "4815162342", REVIEW_LIMITER: { limit: async () => ({ success: true }) },
   TURNSTILE_SECRET: "turnstile-secret"
@@ -100,7 +100,7 @@ describe("moderator alert", () => {
     const out = render({ template: "moderator_alert", locale: "en", vars, category: "staff", links: {}, company: { name: "", address: "" } });
     expect(out.text).toContain("you are a moderator");
     /* German and Welsh drafts, with their own staff footer */
-    for (const [loc, footer] of [["de", "weil du für Trial Run moderierst"], ["cy", "am eich bod yn gymedrolwr ar gyfer Trial Run"]]) {
+    for (const [loc, footer] of [["de", "weil du für Pawprentice moderierst"], ["cy", "am eich bod yn gymedrolwr ar gyfer Pawprentice"]]) {
       const r = render({ template: "moderator_alert", locale: loc, vars, category: "staff", links: {}, company: { name: "", address: "" } });
       expect(r.lang).toBe(loc);
       expect(r.text).toContain(footer);

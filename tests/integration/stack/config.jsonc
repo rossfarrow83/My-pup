@@ -61,8 +61,8 @@
       "otp_expiry": 3600,
       // The app's own sign-in emails (worker/email/auth-templates), which carry the six-digit code ({{ .Token }}).
       "template": {
-        "magic_link": { "subject": "Your Trial Run sign-in link", "content_path": "./supabase/templates/magic_link.html" },
-        "confirmation": { "subject": "Confirm your email for Trial Run", "content_path": "./supabase/templates/confirm_signup.html" }
+        "magic_link": { "subject": "Your Pawprentice sign-in link", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Confirm your email for Pawprentice", "content_path": "./supabase/templates/confirm_signup.html" }
       }
     }
   }

@@ -85,7 +85,7 @@ audit log.
   "Behaviour problems" is the owner's judgement, not a diagnosis.
 - **No causal claims.** There is no comparison group. These figures cannot show that the course caused any outcome.
   A high retention rate among people who did the course does not mean the course raised retention. Do not write
-  "Trial Run reduces relinquishment" or similar.
+  "Pawprentice reduces relinquishment" or similar.
 - **Small numbers.** Even above the minimum, a group of 10 to 30 gives wide uncertainty. Show counts with percentages,
   and do not quote a percentage without its denominator.
 - **Timing.** The months count from the arrival date when given, otherwise from the certificate. The certificate can

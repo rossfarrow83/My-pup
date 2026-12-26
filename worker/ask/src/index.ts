@@ -1,4 +1,4 @@
-/* Trial Run "Ask about your puppy" Worker.
+/* Pawprentice "Ask about your puppy" Worker.
    POST /ask  {question, nation?, history?}  ->  {id, answer, sources:[{title,url}], safety: "ok"|"vet"|"emergency"}
    GET  /health -> {ok, version, configured, helper, today_pct, month_pct} (the admin console's Service health screen; no
         secrets: helper is "answering" or "resting", the two figures are the share of the daily and monthly caps used)

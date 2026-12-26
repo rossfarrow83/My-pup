@@ -18,8 +18,8 @@ const CODE = "K7QM-3XRA-PZ2D-HN8W";
 const ENV = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", UNSUBSCRIBE_SECRET: SECRET,
   SITE_URL: "https://example.org/app/", WORKER_URL: "https://email.example.workers.dev", ALLOWED_ORIGINS: "https://example.org",
-  EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", EMAIL_FROM_MARKETING: "Trial Run News <news@example.org>",
-  COMPANY_NAME: "Trial Run Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
+  EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", EMAIL_FROM_MARKETING: "Pawprentice News <news@example.org>",
+  COMPANY_NAME: "Pawprentice Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
 } as Env;
 const row = (over: Partial<Claimed> = {}): Claimed => ({
   id: "44444444-4444-4444-8444-444444444444", template: "backer_code" as Claimed["template"], category: "service" as Claimed["category"], locale: "en", attempts: 1,
@@ -42,16 +42,16 @@ describe("the backer code email", () => {
 
   it("carries the code and its redeem link, and nothing else from the outbox row", async () => {
     const m = await compose(row({ vars: { puppy: "Biscuit", note: "<b>x</b>" } as Record<string, string> }), ENV);
-    expect(m.subject).toBe("Your Trial Run Kickstarter reward code");
+    expect(m.subject).toBe("Your Pawprentice Kickstarter reward code");
     expect(m.text).toContain(CODE);
     expect(m.text).toContain("Redeem your reward: https://example.org/app/#redeem=" + CODE);
     expect(m.html).toContain('href="https://example.org/app/#redeem=' + CODE + '"');
     expect(m.text).toContain("Hello,");                                   // no name is kept for backers
     expect(m.text).not.toMatch(/Biscuit|<b>/);
-    expect(m.text).toContain("You are getting this because you backed Trial Run on Kickstarter");
+    expect(m.text).toContain("You are getting this because you backed Pawprentice on Kickstarter");
     expect(m.text).not.toMatch(/Unsubscribe/);
     expect(m.headers["List-Unsubscribe"]).toBeUndefined();
-    expect(m.from).toBe("Trial Run <hello@example.org>");
+    expect(m.from).toBe("Pawprentice <hello@example.org>");
     expect(m.tags).toEqual({ template: "backer_code", category: "service" });
     expect(m.idempotencyKey).toBe("44444444-4444-4444-8444-444444444444");
   });
@@ -65,9 +65,9 @@ describe("the backer code email", () => {
   it("has Welsh and German drafts", () => {
     const cy = render({ template: "backer_code", locale: "cy", vars: { code: CODE, redeemUrl: "https://example.org/#redeem=" + CODE }, category: "service", links: {}, company: { name: "", address: "" } });
     expect(cy.lang).toBe("cy");
-    expect(cy.subject).toBe("Eich cod gwobr Kickstarter Trial Run");
+    expect(cy.subject).toBe("Eich cod gwobr Kickstarter Pawprentice");
     const de = render({ template: "backer_code", locale: "de", vars: { code: CODE, redeemUrl: "https://example.org/#redeem=" + CODE }, category: "service", links: {}, company: { name: "", address: "" } });
-    expect(de.subject).toBe("Dein Trial Run-Code für deine Kickstarter-Belohnung");
+    expect(de.subject).toBe("Dein Pawprentice-Code für deine Kickstarter-Belohnung");
     expect(de.text).toContain("Belohnung einlösen: https://example.org/#redeem=" + CODE);
   });
 });
@@ -84,13 +84,13 @@ describe("the launch email", () => {
   it("links to the campaign, says why it came, and has one-click unsubscribe", async () => {
     const m = await compose(live({ vars: { campaignUrl: "https://www.kickstarter.com/projects/example/test", other: "x" } }), ENV);
     const token = await signPref(SECRET, PREF);
-    expect(m.subject).toBe("Trial Run is live on Kickstarter");
+    expect(m.subject).toBe("Pawprentice is live on Kickstarter");
     expect(m.text).toContain("Hi Testone,");
     expect(m.text).toContain("See the campaign: https://www.kickstarter.com/projects/example/test");
-    expect(m.text).toContain("because you asked us to tell you when the Trial Run Kickstarter campaign launched");
+    expect(m.text).toContain("because you asked us to tell you when the Pawprentice Kickstarter campaign launched");
     expect(m.headers["List-Unsubscribe"]).toBe(`<https://email.example.workers.dev/u/${token}?c=marketing>`);
     expect(m.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
-    expect(m.from).toBe("Trial Run News <news@example.org>");
+    expect(m.from).toBe("Pawprentice News <news@example.org>");
   });
 
   it("refuses a campaign address that is not https", async () => {
@@ -101,10 +101,10 @@ describe("the launch email", () => {
 
   it("has Welsh and German drafts", () => {
     const cy = render({ template: "campaign_live", locale: "cy", vars: { campaignUrl: "https://www.kickstarter.com/projects/example/test" }, category: "marketing", links: { unsubscribe: "https://w.example.org/u/t?c=marketing" }, company: { name: "", address: "" } });
-    expect(cy.subject).toBe("Mae Trial Run yn fyw ar Kickstarter");
+    expect(cy.subject).toBe("Mae Pawprentice yn fyw ar Kickstarter");
     expect(cy.text).toContain("Dad-danysgrifio");
     const de = render({ template: "campaign_live", locale: "de", vars: { campaignUrl: "https://www.kickstarter.com/projects/example/test" }, category: "marketing", links: {}, company: { name: "", address: "" } });
-    expect(de.subject).toBe("Trial Run ist jetzt auf Kickstarter");
+    expect(de.subject).toBe("Pawprentice ist jetzt auf Kickstarter");
   });
 });
 

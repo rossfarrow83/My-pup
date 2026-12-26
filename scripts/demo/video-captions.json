@@ -1,7 +1,7 @@
 {
   "_about": "Captions for the demo walkthrough video (scripts/demo-video.mjs, docs/demo.md). One short line per segment, plain words, saying only what is on screen: no figures, claims or promises beyond it. title, draft and end are the first and last cards. German (du, as the app) and Welsh (chi) are drafts for a native speaker to check (docs/i18n/glossary-de.md, glossary-cy.md).",
   "en": {
-    "title": "Trial Run: a learner's course for future dog and cat owners",
+    "title": "Pawprentice: a learner's course for future dog and cat owners",
     "draft": "Demo with sample data. Draft content, not yet reviewed by a vet.",
     "end": "Prototype, December 2026",
     "first": "Pick a course: a puppy, an adult rescue dog or a kitten.",
@@ -20,7 +20,7 @@
     "insights": "For the team: counts only from people who agreed."
   },
   "de": {
-    "title": "Trial Run: ein Lernkurs für alle, die bald einen Hund oder eine Katze haben",
+    "title": "Pawprentice: ein Lernkurs für alle, die bald einen Hund oder eine Katze haben",
     "draft": "Demo mit Beispieldaten. Entwurfsinhalte, noch nicht von einer Tierärztin oder einem Tierarzt geprüft.",
     "end": "Prototyp, Dezember 2026",
     "first": "Wähl einen Kurs: Welpe, erwachsener Tierschutzhund oder Kätzchen.",
@@ -39,7 +39,7 @@
     "insights": "Für das Team: Zahlen nur von Leuten, die zugestimmt haben."
   },
   "cy": {
-    "title": "Trial Run: cwrs dysgu i berchnogion cŵn a chathod y dyfodol",
+    "title": "Pawprentice: cwrs dysgu i berchnogion cŵn a chathod y dyfodol",
     "draft": "Demo gyda data enghreifftiol. Cynnwys drafft, heb ei adolygu gan filfeddyg eto.",
     "end": "Prototeip, Rhagfyr 2026",
     "first": "Dewiswch gwrs: ci bach, ci achub hŷn neu gath fach.",

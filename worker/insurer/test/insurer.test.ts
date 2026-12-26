@@ -11,7 +11,7 @@ const NOW = new Date("2027-04-20T10:00:00Z");
 const ENV: Env = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", ALLOWED_ORIGINS: ORIGIN,
   INSURER_LEADS: "on", REQUIRE_SIGN_IN: "on", ADMIN_TOKEN: "admin-token", INSURER_KEYS: JSON.stringify({ "example-pet": "ins-key" }),
-  RESEND_API_KEY: "re_key", LEADS_FROM: "Trial Run <leads@example.org>"
+  RESEND_API_KEY: "re_key", LEADS_FROM: "Pawprentice <leads@example.org>"
 };
 const INSURER = { id: "example-pet", name: "Example Pet Insurance", delivery: "api", endpoint: "https://api.insurer.example/leads", leads_email: null, active: true };
 
@@ -231,7 +231,7 @@ describe("POST /withdraw", () => {
     expect(await res.json()).toEqual({ ok: true, insurer_told: true });
     expect(fake.leads).toEqual([]);
     expect(fake.consents.map((c) => c.granted)).toEqual([true, false]);
-    expect(fake.consents[1]).toMatchObject({ wording: "I withdraw my consent for Trial Run to share my details with Example Pet Insurance.", fields: [] });
+    expect(fake.consents[1]).toMatchObject({ wording: "I withdraw my consent for Pawprentice to share my details with Example Pet Insurance.", fields: [] });
     expect(fake.referrals[0]).toMatchObject({ withdrawn_at: NOW.toISOString(), withdrawal_sent_at: NOW.toISOString() });
     expect(fake.insurerCalls[1].body).toEqual({ type: "withdraw", source: "trial-run", lead_id: b.lead_id });
     expect((await (await post("/withdraw", { lead_id: b.lead_id }, {})).json())).toEqual({ ok: true, already: true });

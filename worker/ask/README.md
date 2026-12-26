@@ -1,6 +1,6 @@
 # Ask about your puppy: the Worker
 
-This folder is a small Cloudflare Worker. The Trial Run app sends it a question; the Worker asks Claude (Anthropic's AI model), and sends back a short answer, the web pages it used, and a safety flag.
+This folder is a small Cloudflare Worker. The Pawprentice app sends it a question; the Worker asks Claude (Anthropic's AI model), and sends back a short answer, the web pages it used, and a safety flag.
 
 The Anthropic API key lives only inside the Worker, as a Cloudflare secret. It is never in the app, in `www/config.js`, or in this repo.
 

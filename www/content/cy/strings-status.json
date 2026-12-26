@@ -3,12 +3,12 @@
   "status.banner.more": "Rhagor ar y dudalen statws",
   "status.banner.dismiss": "Cau",
   "status.page.title": "Statws y gwasanaeth",
-  "status.page.lede": "A yw Trial Run yn gweithio fel arfer, ac unrhyw hysbysiad gan y tîm.",
+  "status.page.lede": "A yw Pawprentice yn gweithio fel arfer, ac unrhyw hysbysiad gan y tîm.",
   "status.page.ok_title": "Mae popeth yn gweithio fel arfer",
   "status.page.ok_text": "Does dim hysbysiad ar hyn o bryd. Os nad yw rhywbeth yn gweithio i chi, ail-lwythwch y dudalen, neu rhowch wybod i ni drwy’r dudalen gymorth.",
   "status.page.notice_title": "Hysbysiad gan y tîm",
-  "status.page.offline": "Mae’r rhan fwyaf o Trial Run yn gweithio heb gysylltiad: mae’r cwrs, gêm y ci bach a’ch cynnydd yn cael eu cadw ar y ddyfais hon.",
+  "status.page.offline": "Mae’r rhan fwyaf o Pawprentice yn gweithio heb gysylltiad: mae’r cwrs, gêm y ci bach a’ch cynnydd yn cael eu cadw ar y ddyfais hon.",
   "status.page.support": "Cymorth ac adrodd",
-  "status.page.back": "Yn ôl i Trial Run",
+  "status.page.back": "Yn ôl i Pawprentice",
   "status.page.lang": "Iaith"
 }

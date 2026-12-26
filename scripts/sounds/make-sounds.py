@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trial Run's app sounds, made in code (numpy and scipy), then encoded with ffmpeg to mono AAC (.m4a) at 48 kHz.
+"""Pawprentice's app sounds, made in code (numpy and scipy), then encoded with ffmpeg to mono AAC (.m4a) at 48 kHz.
 
 Nothing is recorded, sampled, downloaded or licensed: every sound is synthesised here, so there is no licensing
 question. The musical sounds (results, badges, the certificate's fanfare) use the instruments and the D major theme of
@@ -967,7 +967,7 @@ def write_manifest():
         sys.exit(1)
     m = {
         'version': 1,
-        'about': ('Trial Run\'s sounds, made in code by scripts/sounds/make-sounds.py (no recorded, downloaded or licensed '
+        'about': ('Pawprentice\'s sounds, made in code by scripts/sounds/make-sounds.py (no recorded, downloaded or licensed '
                   'audio). Mono AAC, 48 kHz, loudness-matched per category. To replace one, keep its name and list it here; '
                   'format and budget: docs/sound.md.'),
         'totalBytes': total,

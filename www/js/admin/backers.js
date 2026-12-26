@@ -328,7 +328,7 @@ export function createBackers({ api, render, flash, download, msg, ask }) {
       if (!a) return;
       const r = await api.rpc("admin_backers_exported", { p_rows: out.rows, p_reason: a.reason });
       if (!r.ok) return fail(r);
-      download(`trial-run-backer-codes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-backer-codes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       BK.exported = true; flash(`Downloaded ${out.rows} code(s). The download is recorded in the audit log.`, "good"); render();
     },
     "bk-newimport": () => { BK.created = null; BK.extra = {}; BK.exported = false; render(); },

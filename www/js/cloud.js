@@ -1,4 +1,4 @@
-/* Trial Run accounts and sync (Supabase).
+/* Pawprentice accounts and sync (Supabase).
 
    What this file does
    - Adds optional accounts (email magic link), saves progress online, shares households and issues
@@ -87,8 +87,8 @@
     objectionable: "Please take out the offensive or unsuitable words and try again.",
     name_not_allowed: "Please use your real first name for meet-ups.",
     meetups_suspended: "Your use of meet-ups is paused after a report. We have emailed you about it. To appeal, use the contact page.",
-    org_pending: "This organisation is still being checked by Trial Run, so its invite links do not open yet.",
-    org_rejected: "This organisation could not be verified, so it cannot invite people. Contact Trial Run if you think this is wrong.",
+    org_pending: "This organisation is still being checked by Pawprentice, so its invite links do not open yet.",
+    org_rejected: "This organisation could not be verified, so it cannot invite people. Contact Pawprentice if you think this is wrong.",
     invite_revoked: "That invite was cancelled by the organisation that sent it.",
     too_many_invites: "That is a lot of invites in a short time. Please wait an hour and try again.",
     plan_limit: "Your plan's invites for this year are used up. See Plan to change it.",
@@ -1040,7 +1040,7 @@
   }, { user: true });
 
   // o: { name, type ("rescue", "breeder", "club" or "council"), area, website?, reg_number? }. The caller becomes owner.
-  // The organisation starts as pending until Trial Run checks it. Resolves to { ok, id }.
+  // The organisation starts as pending until Pawprentice checks it. Resolves to { ok, id }.
   var createPartnerOrg = guarded(async function (o, displayName) {
     var f = orgFields(o);
     var bad = orgProblem(f, true);

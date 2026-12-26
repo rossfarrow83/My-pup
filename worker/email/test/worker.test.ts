@@ -20,8 +20,8 @@ const SECRET = "unsubscribe-secret-for-tests-only";
 const ENV: Env = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", UNSUBSCRIBE_SECRET: SECRET,
   SITE_URL: "https://rossfarrow83.github.io/My-pup/", WORKER_URL: "https://email.example.workers.dev", ALLOWED_ORIGINS: ORIGIN,
-  EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", REPLY_TO: "help@example.org",
-  COMPANY_NAME: "Trial Run Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on",
+  EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", REPLY_TO: "help@example.org",
+  COMPANY_NAME: "Pawprentice Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on",
   RESEND_WEBHOOK_SECRET: "whsec_" + btoa("resend-webhook-secret-123"), POSTMARK_WEBHOOK_AUTH: "hook:pass"
 };
 
@@ -295,8 +295,8 @@ describe("sending what is due", () => {
   });
 
   it("uses the marketing sender for marketing", async () => {
-    const m = await compose(claimed({ template: "reengage", category: "marketing", marketing: true }), { ...ENV, EMAIL_FROM_MARKETING: "Trial Run News <news@news.example.org>" });
-    expect(m.from).toBe("Trial Run News <news@news.example.org>");
+    const m = await compose(claimed({ template: "reengage", category: "marketing", marketing: true }), { ...ENV, EMAIL_FROM_MARKETING: "Pawprentice News <news@news.example.org>" });
+    expect(m.from).toBe("Pawprentice News <news@news.example.org>");
     expect(m.subject).toBe("Biscuit misses you");
     expect(m.headers["List-Unsubscribe"]).toMatch(/\?c=marketing>$/);
   });
@@ -423,9 +423,9 @@ describe("unsubscribe and preferences", () => {
     let res = await handle(req("POST", "/prefs", { t: token, marketing: true }), ENV, deps);
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: "wording_required" });
-    res = await handle(req("POST", "/prefs", { t: token, marketing: true, wording: "Send me occasional news and offers from Trial Run." }), ENV, deps);
+    res = await handle(req("POST", "/prefs", { t: token, marketing: true, wording: "Send me occasional news and offers from Pawprentice." }), ENV, deps);
     expect(res.status).toBe(200);
-    expect(fake.prefs[0]).toMatchObject({ marketing: true, marketing_wording: "Send me occasional news and offers from Trial Run.", marketing_source: "preferences" });
+    expect(fake.prefs[0]).toMatchObject({ marketing: true, marketing_wording: "Send me occasional news and offers from Pawprentice.", marketing_source: "preferences" });
     expect(typeof fake.prefs[0].marketing_at).toBe("string");
   });
 

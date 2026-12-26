@@ -139,7 +139,7 @@ const API = {
   leavePartnerCohort: (uid, id, wording) => { const co = DB.cohorts.find((x) => x.org === id && x.user === uid); if (co && co.sharing) DB.consents.push({ org: id, user: uid, granted: false, wording, at: new Date().toISOString() }); DB.cohorts = DB.cohorts.filter((x) => x !== co); return ok(); },
   verifyCertificate: (uid, c) => ok(String(c).replace(/[^A-Z0-9]/gi, '').toUpperCase() === CERT ? { valid: true, first_initial: 'S', nation: 'eng', issued_at: '2026-12-01T10:00:00Z' } : { valid: false, first_initial: null, nation: null, issued_at: null })
 };
-/* What Trial Run's admin does in the Supabase dashboard. */
+/* What Pawprentice's admin does in the Supabase dashboard. */
 const adminSetVerification = (orgId, v) => { DB.orgs.find((o) => o.id === orgId).verification = v; };
 
 /* The browser half of the stand-in: TRCloud, with every call going to API above. */
@@ -254,7 +254,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   await p.waitForSelector('#pending');
   const org = DB.orgs[0];
   check(org && org.name === 'Happy Paws Rescue' && org.type === 'rescue' && org.reg_number === '1234567' && org.verification === 'pending', 'portal: the organisation is created as pending', org);
-  check(/checking your organisation/i.test(await text(p, '#pending')), 'portal: a banner shows while Trial Run checks the organisation');
+  check(/checking your organisation/i.test(await text(p, '#pending')), 'portal: a banner shows while Pawprentice checks the organisation');
   check(await p.locator('.phead h1').innerText() === 'Happy Paws Rescue', 'portal: the organisation name heads the page');
   await shot(p, 'pending.png');
 
@@ -313,7 +313,7 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   check(/still being checked/i.test(await text(q, '#view .alert')), 'person: a pending organisation\'s link explains it does not open yet');
   check(await q.locator('#view .pband').count() === 0, 'person: no branding from an unchecked organisation');
 
-  /* ---------- 6. Trial Run verifies the organisation (admin, in the Supabase dashboard) ---------- */
+  /* ---------- 6. Pawprentice verifies the organisation (admin, in the Supabase dashboard) ---------- */
   adminSetVerification(org.id, 'verified');
   await p.reload();
   await p.waitForSelector('.phead h1');
@@ -478,13 +478,13 @@ const DONE = { v: 1, ver: 2, view: 'road', onboard: { done: true, step: 'done' }
   await p.waitForSelector('#people');
   await shot(p, 'phone-people.png');
 
-  /* ---------- 17. A trusted logo (hosted by Trial Run) is shown ---------- */
+  /* ---------- 17. A trusted logo (hosted by Pawprentice) is shown ---------- */
   org.logo_url = SUPA + '/storage/v1/object/public/partner-logos/happy-paws.svg';
   const i3 = API.createPartnerInvite('staff1', org.id, { reference: 'Kim' });
   const r = await mk({ uid: 'person3', save: NEW, width: 390, height: 844 });
   await r.goto(URL + '#partner=' + i3.code);
   await r.waitForSelector('#view .pband');
-  check(await r.locator('#view .pband img.plogo').count() === 1, 'person: a logo hosted by Trial Run is shown');
+  check(await r.locator('#view .pband img.plogo').count() === 1, 'person: a logo hosted by Pawprentice is shown');
   check(!(await overflow(r)), 'person: the welcome screen fits a phone');
   await r.close();
 

@@ -56,7 +56,7 @@ export function seasonDate() { return DEBUG_DATE || ymd(new Date()); }
 export function setSeasonDate(v) {
   DEBUG_DATE = C.validYmd(v) ? v : null;
   try { if (DEBUG_DATE) sessionStorage.setItem(DATE_KEY, DEBUG_DATE); else sessionStorage.removeItem(DATE_KEY); } catch (e) { /* this tab only */ }
-  console.info("Trial Run: seasons date " + (DEBUG_DATE ? "set to " + DEBUG_DATE + " for this tab" : "back to the real date"));
+  console.info("Pawprentice: seasons date " + (DEBUG_DATE ? "set to " + DEBUG_DATE + " for this tab" : "back to the real date"));
   if (S && window.TR && window.TR.ready === true) render();
   return seasonDate();
 }

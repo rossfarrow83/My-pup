@@ -35,7 +35,7 @@ main(async () => {
     console.log(JSON.stringify({ ok: v.ok, config: file, checkedAt: new Date().toISOString(), services: rows, environment: env }, null, 2));
     return v.ok ? 0 : 1;
   }
-  console.log(report(rows, { title: "Trial Run go-live check (" + path.relative(process.cwd(), file) + ", " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC)" }));
+  console.log(report(rows, { title: "Pawprentice go-live check (" + path.relative(process.cwd(), file) + ", " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC)" }));
   const tools = [["git", hasCommand("git")], ["psql (for setup:supabase)", hasCommand("psql")], ["Supabase CLI", hasCommand("supabase")]];
   console.log("\nOn this computer: " + tools.map(([n, v2]) => n + (v2 ? " yes" : " no")).join(", ") + (env.SUPABASE_DB_URL ? "; SUPABASE_DB_URL is set (" + env.SUPABASE_DB_URL + ")" : "") + ".");
   return v.ok ? 0 : 1;

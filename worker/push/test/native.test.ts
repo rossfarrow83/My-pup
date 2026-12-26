@@ -101,7 +101,7 @@ beforeEach(async () => {
   ];
   env = {
     SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", PUSH_SENDING: "on", ESCALATE_AFTER_MIN: "10",
-    APNS_KEY: apple.pem, APNS_KEY_ID: "KEY123", APNS_TEAM_ID: "TEAM123", APNS_TOPIC: "com.example.trialrun", APNS_ENV: "sandbox",
+    APNS_KEY: apple.pem, APNS_KEY_ID: "KEY123", APNS_TEAM_ID: "TEAM123", APNS_TOPIC: "com.pawprentice.app", APNS_ENV: "sandbox",
     FCM_PROJECT_ID: "demo-project", FCM_SERVICE_ACCOUNT: google.json
   };
   deps = { fetch: fake.fetch, now: () => at(1) };
@@ -153,8 +153,8 @@ describe("a run with the apps' keys set (mocked APNs and FCM)", () => {
     expect(r).toMatchObject({ mode: "on", claimed: 2, sent: 2, ok: 2 });
     expect(fake.apple).toHaveLength(1);
     expect(fake.apple[0].url).toBe("https://api.sandbox.push.apple.com/3/device/" + IPHONE);
-    expect(fake.apple[0].headers["apns-topic"]).toBe("com.example.trialrun");
-    expect(fake.apple[0].body).toMatchObject({ aps: { alert: { title: "Trial Run: Lunch" } }, route: "trial", cat: "moments", url: "./#trial" });
+    expect(fake.apple[0].headers["apns-topic"]).toBe("com.pawprentice.app");
+    expect(fake.apple[0].body).toMatchObject({ aps: { alert: { title: "Pawprentice: Lunch" } }, route: "trial", cat: "moments", url: "./#trial" });
     const [h, c, sig] = fake.apple[0].headers.authorization.replace("bearer ", "").split(".");
     expect(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, apple.kp.publicKey, unb64u(sig), new TextEncoder().encode(h + "." + c))).toBe(true);
     expect(fake.google).toHaveLength(1);
@@ -189,7 +189,7 @@ describe("POST /native/test", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
     expect(fake.apple.map((x) => x.url)).toEqual(["https://api.sandbox.push.apple.com/3/device/" + IPHONE]);
-    expect(fake.apple[0].body).toMatchObject({ aps: { alert: { title: "Trial Run", body: testMessage().body } }, route: "me", cat: "test" });
+    expect(fake.apple[0].body).toMatchObject({ aps: { alert: { title: "Pawprentice", body: testMessage().body } }, route: "me", cat: "test" });
     expect(fake.google[0].body.message.token).toBe(ANDROID);
     expect(fake.queries[0]).toContain("user_id=eq." + ADA);
     expect(fake.queries[0]).toContain("platform=in.(apns,fcm)");

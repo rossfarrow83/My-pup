@@ -1,7 +1,7 @@
 {
   "type": "examiners",
   "version": 1,
-  "about": "The examiner hand-off (councilPortal flag; docs/council-portal.md): the places whose rules in places.json mention an official knowledge test, and the wording that says Trial Run's certificate is not that test. rules: ids of rules in places.json, shown with their own Checked or To check mark; nothing here adds a legal fact. The ids must match council_examiner_places() in supabase/migrations/0035_council.sql. Draft for the lawyer (P123 to P128 in docs/legal-review-list.md).",
+  "about": "The examiner hand-off (councilPortal flag; docs/council-portal.md): the places whose rules in places.json mention an official knowledge test, and the wording that says Pawprentice's certificate is not that test. rules: ids of rules in places.json, shown with their own Checked or To check mark; nothing here adds a legal fact. The ids must match council_examiner_places() in supabase/migrations/0035_council.sql. Draft for the lawyer (P123 to P128 in docs/legal-review-list.md).",
   "general": [
     {
       "id": "not_official",

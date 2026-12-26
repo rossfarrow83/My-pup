@@ -1,10 +1,10 @@
-# Trial Run for partners: a guide for your team
+# Pawprentice for partners: a guide for your team
 
-For rescues, rehoming centres, breeders and breed clubs (councils later). "Trial Run" is a working name.
+For rescues, rehoming centres, breeders and breed clubs (councils later). "Pawprentice" is a working name.
 
 ## What it is
 
-Trial Run is a short, game-like course for people about to get a puppy. You invite the people you are about
+Pawprentice is a short, game-like course for people about to get a puppy. You invite the people you are about
 to rehome to or sell to. They do the course on their phone. You see who has finished, if they choose to
 share that with you, and you can check their certificate.
 
@@ -48,7 +48,7 @@ If they say yes, you see only:
 You never see their answers, their diary, the names of people in their household, or where they live. They
 can stop sharing at any time in the app, and what they shared is deleted straight away.
 
-For breeders and breed clubs, the app also tells the person that Trial Run does not check, rate or recommend
+For breeders and breed clubs, the app also tells the person that Pawprentice does not check, rate or recommend
 breeders, and that they should use the course's buyer checks with you too. Your organisation is never listed
 in the app's "Partners and perks" section.
 
@@ -69,11 +69,11 @@ qualification or a licence.
 
 ## More tools for your organisation
 
-Trial Run switches these on separately, so you may not see them yet. If the portal shows only the five tabs above,
+Pawprentice switches these on separately, so you may not see them yet. If the portal shows only the five tabs above,
 they are not switched on for you. Most of them work only once we have checked your organisation.
 
-**Breeders:** these tools are for licensed breeders only. Before you can use them, a Trial Run admin looks up your
-licence number on the issuing council's public register. Until then the tabs say so. This does not mean Trial Run
+**Breeders:** these tools are for licensed breeders only. Before you can use them, a Pawprentice admin looks up your
+licence number on the issuing council's public register. Until then the tabs say so. This does not mean Pawprentice
 checks, rates or recommends breeders, and the certificate check page says that too.
 
 ### Cohort
@@ -90,10 +90,10 @@ table of the last 12 weeks (Monday to Sunday, UK time) showing how many reached 
   organisation, with a name only where the person chose to show it. It never has an email address. Each download
   is recorded in your activity log.
 
-**Partner codes.** If Trial Run has given your organisation codes that unlock a pass (for example for your
+**Partner codes.** If Pawprentice has given your organisation codes that unlock a pass (for example for your
 adopters), and partner codes are switched on, the Cohort tab also lists them: the name of each code, its last 4
 characters, which pass it gives, how many times it has been used, its most uses, its last day and whether it still
-works. Uses from 1 to 4 show as "fewer than 5". You never see who used a code or when. Only Trial Run issues or
+works. Uses from 1 to 4 show as "fewer than 5". You never see who used a code or when. Only Pawprentice issues or
 withdraws partner codes; ask us if you need one changed.
 
 ### Bulk invites
@@ -105,7 +105,7 @@ For adoption days, information packs or anything where single invites would take
   leave the page, because we keep only a scrambled copy and cannot show them again. Each code opens your invite once,
   and each one appears in the People tab as an invite named after the batch and its number.
 - **A list of email addresses.** Upload a CSV file of up to 100 addresses (and a reference for your own records if you
-  like). Only use addresses of people who agreed to get one email from Trial Run about your invitation, and tick the
+  like). Only use addresses of people who agreed to get one email from Pawprentice about your invitation, and tick the
   box to confirm it. Each person gets one email, with your organisation's name and the reason it was sent, and never
   a reminder. Addresses that are not valid, appear twice, or asked never to be emailed are skipped, and the page tells
   you how many. You can choose English, or German or Welsh (both still drafts).
@@ -134,12 +134,12 @@ certificate and on its online check. Each person decides for themselves in the a
 It does not change what the certificate records.
 
 You can also send a logo (PNG, JPEG or WebP, up to 5 MB, at least 32 pixels each way). The portal turns it into a
-small PNG in your browser. It is shown nowhere until a Trial Run admin has approved it; if we do not approve it, we
+small PNG in your browser. It is shown nowhere until a Pawprentice admin has approved it; if we do not approve it, we
 add a note saying why. Up to 5 uploads a day.
 
 ### Connections (owners only)
 
-If your organisation has its own system, an owner can give it an https address that Trial Run sends a short, signed
+If your organisation has its own system, an owner can give it an https address that Pawprentice sends a short, signed
 message to when someone sharing with you starts, passes the test, gets a certificate, or stops sharing (so you know
 to delete what you hold). Each message carries only the kind of event, the time and the same member number as the
 CSV: never a name, an email address, answers or a certificate code.
@@ -150,8 +150,8 @@ CSV: never a name, an email address, answers or a certificate code.
   from the last 30 days.
 - Failed deliveries are tried again for a while; after 10 failures in a row the connection turns itself off and the
   tab says so.
-- Messages are sent only once Trial Run has switched sending on. Until then they wait in the log as "Waiting", and
-  nothing leaves Trial Run.
+- Messages are sent only once Pawprentice has switched sending on. Until then they wait in the log as "Waiting", and
+  nothing leaves Pawprentice.
 
 ## Plans
 
@@ -171,7 +171,7 @@ website and it reaches the app through their account.
 ## Your responsibilities, in short
 
 - Only invite people you are already in touch with about a dog.
-- Tell them you are using Trial Run, and that sharing progress with you is their choice.
+- Tell them you are using Pawprentice, and that sharing progress with you is their choice.
 - Do not make adoption or sale depend on them sharing their progress. You may recommend the course.
 - Look after the CSVs, and anything your own system receives through a connection, like any other personal data,
   and tell us about any problem at once.

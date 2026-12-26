@@ -13,7 +13,7 @@ const SECRET = "unsubscribe-secret-for-tests-only";
 const ENV = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", UNSUBSCRIBE_SECRET: SECRET,
   SITE_URL: "https://example.org/app/", WORKER_URL: "https://email.example.workers.dev", ALLOWED_ORIGINS: "https://example.org",
-  EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", COMPANY_NAME: "Trial Run Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
+  EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", COMPANY_NAME: "Pawprentice Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
 } as Env;
 const row = (over: Partial<Claimed> = {}): Claimed => ({
   id: "44444444-4444-4444-8444-444444444444", template: "checkin_due" as Claimed["template"], category: "checkins" as Claimed["category"], locale: "en", attempts: 1,

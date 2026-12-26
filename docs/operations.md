@@ -179,10 +179,10 @@ the service.
 **Message templates (drafts, fill in every bracket)**
 
 > **Something is not working** — We know [feature] is not working for some people since [time]. Your progress is
-> safe. We are fixing it and will update you by [time]. Sorry for the trouble. — Trial Run, [support email]
+> safe. We are fixing it and will update you by [time]. Sorry for the trouble. — Pawprentice, [support email]
 
 > **Fixed** — [Feature] is working again since [time]. [If they need to do something: what.] Thank you for your
-> patience. If something still looks wrong, reply to this email. — Trial Run, [support email]
+> patience. If something still looks wrong, reply to this email. — Pawprentice, [support email]
 
 Where to post them: [the app's status line, if one is added], [social account], or an email to those affected
 from [support email]. There is no status page yet: [decide whether to have one].
@@ -212,7 +212,7 @@ shows one person's data to another.
 
 **Draft message to people affected (lawyer to review, P43)**
 
-> Subject: Something happened to your Trial Run data
+> Subject: Something happened to your Pawprentice data
 >
 > Hello [first name],
 >
@@ -227,7 +227,7 @@ shows one person's data to another.
 > We are sorry. If you have questions, reply to this email or write to [contact email for data protection]. You also
 > have the right to complain to the Information Commissioner's Office.
 >
-> [your name], Trial Run
+> [your name], Pawprentice
 
 ## 10. Backups and restore (Supabase)
 

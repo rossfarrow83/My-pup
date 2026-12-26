@@ -1,4 +1,4 @@
-/* Security headers for every response from every Trial Run Worker (docs/security-review.md, "Worker headers").
+/* Security headers for every response from every Pawprentice Worker (docs/security-review.md, "Worker headers").
    Each Worker's handle() passes its response through withSecurityHeaders(), so each route and error path gets them,
    and each Worker's tests check them (test/security-headers.test.ts).
 

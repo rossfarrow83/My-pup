@@ -288,7 +288,7 @@ const NATIVE = () => {
   const [download] = await Promise.all([p.waitForEvent('download'), p.click('button[data-act="cmpics"]')]);
   const ics = fs.readFileSync(await download.path(), 'utf8');
   const ev = ics.split('BEGIN:VEVENT').length - 1;
-  check(download.suggestedFilename() === 'trial-run-puppy-dates.ics' && ev === 3 && /SUMMARY:Biscuit: Vaccination: Second jab/.test(ics.replace(/\r\n /g, '')) && /DTSTART:20261220T103000/.test(ics) && /DTSTART;VALUE=DATE:20261228/.test(ics), 'ics: the dates still to come, timed or all day', { ev, name: download.suggestedFilename() });
+  check(download.suggestedFilename() === 'pawprentice-puppy-dates.ics' && ev === 3 && /SUMMARY:Biscuit: Vaccination: Second jab/.test(ics.replace(/\r\n /g, '')) && /DTSTART:20261220T103000/.test(ics) && /DTSTART;VALUE=DATE:20261228/.test(ics), 'ics: the dates still to come, timed or all day', { ev, name: download.suggestedFilename() });
   check((ics.match(/TRIGGER;VALUE=DATE-TIME:20261219T080000Z/g) || []).length === 1 && (ics.match(/BEGIN:VALARM/g) || []).length === 3 && /not medical advice/.test(ics.replace(/\r\n /g, '')), 'ics: an alarm for each reminder, and "not medical advice"');
   check(/3 dates downloaded/.test(await text(p, '#cmp-ics-status')), 'ics: says how many dates were saved');
   /* Browser notifications while the page is open. */

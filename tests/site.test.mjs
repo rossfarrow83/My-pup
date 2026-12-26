@@ -1,7 +1,7 @@
 /* The public website (www/site/, scripts/site-pages.mjs, docs/site.md), without a browser. The browser checks are in
    tests/site.js.
    - Shipped closed: every page noindex, the sitemap empty; the committed pages are what the generator writes (--check).
-   - Brand-driven: built with a stand-in brand, no "Trial Run" (or trialrun, trial-run) is left anywhere in the output;
+   - Brand-driven: built with a stand-in brand, no "Pawprentice" (or trialrun, trial-run) is left anywhere in the output;
      the name, tagline and mark colours are the stand-in's.
    - Honest numbers: the wording (site.json) states no figure; every price on the pages is the one in prices.json and
      partner-plans.json; each page lists the numbers it shows with their source.
@@ -45,9 +45,9 @@ test("shipped closed and up to date", async () => {
   }
 });
 
-test("brand-driven: a stand-in brand leaves no Trial Run anywhere", async () => {
+test("brand-driven: a stand-in brand leaves no Pawprentice anywhere", async () => {
   const r = await S.build({ brand: STAND_IN });
-  for (const [f, t] of r.files) assert.ok(!/trial[ -]?run/i.test(t), f + " still says Trial Run: " + (/.{0,40}trial[ -]?run.{0,40}/i.exec(t) || [])[0]);
+  for (const [f, t] of r.files) assert.ok(!/trial[ -]?run/i.test(t), f + " still says Pawprentice: " + (/.{0,40}trial[ -]?run.{0,40}/i.exec(t) || [])[0]);
   const home = page(r, "home");
   assert.match(home, /<h1>Practise first, then decide\.<\/h1>/);
   assert.match(home, /<title>Example Pets: Practise first, then decide<\/title>/);
@@ -55,7 +55,7 @@ test("brand-driven: a stand-in brand leaves no Trial Run anywhere", async () => 
   assert.match(r.files.get("site/img/mark.svg"), /#123456/);
   assert.match(r.files.get("site/site.css"), /--plate-l: #123456/);
   assert.match(home, /<link rel="canonical" href="https:\/\/pets\.example\.test\/site\/">/);
-  /* The committed pages: "Trial Run" only where the brand name goes (it is the name today). */
+  /* The committed pages: "Pawprentice" only where the brand name goes (it is the name today). */
   const shipped = await S.build();
   for (const [f, t] of shipped.files) assert.equal(t.split(BRAND.name).join("{brand}"), r.files.get(f).split(STAND_IN.name).join("{brand}").split("Practise first, then decide").join(BRAND.tagline.replace(/\.$/, "")).replace(/#123456/g, BRAND.mark.learner).replace(/https:\/\/pets\.example\.test\//g, BRAND.siteUrl), f + ": differs from the stand-in build only in the brand");
 });

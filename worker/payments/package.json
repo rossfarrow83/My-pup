@@ -2,7 +2,7 @@
   "name": "trial-run-payments-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Cloudflare Worker for Trial Run passes: Stripe Checkout for the web, Stripe and RevenueCat webhooks that write entitlements to Supabase. Every key is a Worker secret.",
+  "description": "Cloudflare Worker for Pawprentice passes: Stripe Checkout for the web, Stripe and RevenueCat webhooks that write entitlements to Supabase. Every key is a Worker secret.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

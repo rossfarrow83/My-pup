@@ -45,7 +45,7 @@ describe("message encryption (RFC 8291)", () => {
     const ua = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"])) as CryptoKeyPair;
     const uaPublic = b64u((await crypto.subtle.exportKey("raw", ua.publicKey)) as ArrayBuffer);
     const auth = crypto.getRandomValues(new Uint8Array(16));
-    const text = JSON.stringify({ title: "Trial Run: Breakfast", body: "Your turn. You have 15 minutes." });
+    const text = JSON.stringify({ title: "Pawprentice: Breakfast", body: "Your turn. You have 15 minutes." });
     const a = await encrypt(enc.encode(text), uaPublic, b64u(auth));
     const b = await encrypt(enc.encode(text), uaPublic, b64u(auth));
     expect(b64u(a.slice(0, 16))).not.toBe(b64u(b.slice(0, 16)));

@@ -1,6 +1,6 @@
 {
-  "name": "Trial Run",
-  "short_name": "Trial Run",
+  "name": "Pawprentice",
+  "short_name": "Pawprentice",
   "description": "Live with the dog before you get the dog. A learner-owner course, puppy simulation and test.",
   "start_url": "./",
   "scope": "./",

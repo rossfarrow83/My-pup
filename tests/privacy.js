@@ -199,11 +199,11 @@ const SAVED = {
     await p.evaluate(() => { history.replaceState(null, '', '/#me'); });
     const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('[data-act="aexport"]')]);
     const file = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-    check(dl.suggestedFilename() === 'trial-run-my-data.json' && await p.evaluate(() => window.__exports) === 1, 'Download my data saves trial-run-my-data.json, asking the service once');
+    check(dl.suggestedFilename() === 'pawprentice-my-data.json' && await p.evaluate(() => window.__exports) === 1, 'Download my data saves pawprentice-my-data.json, asking the service once');
     check(file.online && file.online.export && file.online.export.format === 'trial-run-my-data-v1' && file.online.account.email === EMAIL, 'the file has the online export (export_my_data)', file.online);
     check(file.on_this_device && file.on_this_device['trialrun.v1'] && file.on_this_device['trialrun.v1'].name === NAME && !('trialrun.auth' in file.on_this_device) && !JSON.stringify(file).includes('SESSIONTOKEN'), 'and what this device keeps, without the sign-in session', Object.keys(file.on_this_device || {}));
-    await p.waitForFunction(() => /trial-run-my-data\.json/.test((document.querySelector('#acct-msg') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
-    check(/trial-run-my-data\.json/.test(await p.textContent('#acct-msg')), 'a plain message says what was downloaded');
+    await p.waitForFunction(() => /pawprentice-my-data\.json/.test((document.querySelector('#acct-msg') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
+    check(/pawprentice-my-data\.json/.test(await p.textContent('#acct-msg')), 'a plain message says what was downloaded');
     await ctx.close();
   }
 

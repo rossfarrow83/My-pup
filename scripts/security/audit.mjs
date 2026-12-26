@@ -132,7 +132,7 @@ function main() {
   }
   if (process.argv.includes("--json")) console.log(JSON.stringify(r, null, 2));
   const bad = r.failures.length + r.errors.length;
-  console.log(bad ? `\n${bad} problem(s). Update the package (npm audit fix, or a newer version), or, if it cannot affect Trial Run, add it to security/audit-allowlist.json with a reason and an expiry.` : "\nNo advisory at or above the threshold.");
+  console.log(bad ? `\n${bad} problem(s). Update the package (npm audit fix, or a newer version), or, if it cannot affect Pawprentice, add it to security/audit-allowlist.json with a reason and an expiry.` : "\nNo advisory at or above the threshold.");
   process.exit(bad ? 1 : 0);
 }
 

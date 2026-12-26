@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Trial Run's sounds, made in code by scripts/sounds/make-sounds.py (no recorded, downloaded or licensed audio). Mono AAC, 48 kHz, loudness-matched per category. To replace one, keep its name and list it here; format and budget: docs/sound.md.",
+  "about": "Pawprentice's sounds, made in code by scripts/sounds/make-sounds.py (no recorded, downloaded or licensed audio). Mono AAC, 48 kHz, loudness-matched per category. To replace one, keep its name and list it here; format and budget: docs/sound.md.",
   "totalBytes": 493331,
   "sounds": {
     "tap": {

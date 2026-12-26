@@ -1,4 +1,4 @@
-/* Trial Run payments Worker. See README.md for set-up.
+/* Pawprentice payments Worker. See README.md for set-up.
 
    The consumer price is a monthly subscription (December 2026): the plan, plus an optional add-on seat for a second
    person (www/content/en/prices.json). On the website one Stripe subscription carries both as two lines.

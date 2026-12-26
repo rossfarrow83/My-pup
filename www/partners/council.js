@@ -1,5 +1,5 @@
 /* Council and examiner organisations in the partner portal (the councilPortal flag; docs/council-portal.md). Loaded by
-   portal.js only with the flag on. A Trial Run admin sets these organisations up and checks them (admin console,
+   portal.js only with the flag on. A Pawprentice admin sets these organisations up and checks them (admin console,
    Councils & examiners); until then the tabs say so and the database refuses everything.
 
    A council (or other public body) gets, in place of the per-person tabs:

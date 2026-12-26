@@ -24,7 +24,7 @@ const STR = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-insur
 const GUIDE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/insurer.json'), 'utf8'));
 const SHIPPED_INSURERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/insurers.json'), 'utf8'));
 const SB = 'https://fake-project.supabase.co', EMAIL = 'https://email.test', INS = 'https://insurer.test';
-const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
+const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Pawprentice. I can unsubscribe at any time.';
 const PREF_TOKEN = '22222222-2222-4222-8222-222222222222.abcdefghijklmnopqrstuvwxyz012345';
 const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, name: 'Rosie Smith', local: { area: 'EH6 4AB', vetOpened: false, vet: false, circle: false, conduct: '' } };
 const PARTNER = { version: 1, insurers: [{ id: 'example-pet', name: 'Example Pet Insurance', fca_frn: '123456', places: ['eng', 'sco', 'wal', 'ni'] }] };
@@ -133,7 +133,7 @@ const CLOUD = `(function () {
     await j.fill('#email', 'rosie@example.org'); await j.fill('#first_name', 'Rosie'); await j.selectOption('#nation', 'sco');
     await j.check('input[name="plans_when"][value="1_3_months"]'); await j.check('#adult'); await j.click('#submit');
     await j.waitForSelector('#done:not([hidden])');
-    check(/We will email rosie@example\.org when Trial Run opens\./.test(await j.textContent('#done-msg')), 'flags off: the thank-you message is unchanged');
+    check(/We will email rosie@example\.org when Pawprentice opens\./.test(await j.textContent('#done-msg')), 'flags off: the thank-you message is unchanged');
     check(!j.W.sb.some((c) => /confirm_waitlist/.test(c.path)), 'flags off: nothing is confirmed');
     await j.context().close();
   }

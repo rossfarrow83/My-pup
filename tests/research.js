@@ -273,7 +273,7 @@ const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k === 'brand' ? B
     exports: [{ id: 'aaaaaaaa-0000-0000-0000-000000000001', created_at: '2026-02-05T10:00:00Z', actor_email: 'ada@example.test', agreement_ref: 'DSA placeholder v0 (test)', k: 10, rows_out: 37, suppressed: 1, aggregate_noise: false, csv_sha256: 'c'.repeat(64), manifest_sha256: 'd'.repeat(64) }] };
   const EXPORT = { export_id: 'bbbbbbbb-0000-0000-0000-000000000002',
     report: { people: 42, rows: 40, suppressed: 2, k: 10, generalisation: { course: 'course (puppy, kitten, rescue)', place: 'region (uk, europe, elsewhere)', age_band: '10-year band', start_month: 'quarter' }, equivalence_classes: 3, smallest_class: 11, consent_versions: { 'research-1': 36, 'research-2': 4 }, aggregate_noise: true },
-    files: { 'research-data.csv': '"study_id","course"\r\n"0123456789abcdef","puppy"\r\n', 'aggregates.csv': '"course_group","measure","value","count","note"\r\n', 'data-dictionary.md': '# Trial Run research dataset: data dictionary\n', 'manifest.json': '{\n    "k": 10\n}\n' } };
+    files: { 'research-data.csv': '"study_id","course"\r\n"0123456789abcdef","puppy"\r\n', 'aggregates.csv': '"course_group","measure","value","count","note"\r\n', 'data-dictionary.md': '# Pawprentice research dataset: data dictionary\n', 'manifest.json': '{\n    "k": 10\n}\n' } };
   const ADMIN = { calls: [] };
   const adminRpc = (name, args, auth) => {
     ADMIN.calls.push([name, args]);

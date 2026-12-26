@@ -270,11 +270,11 @@ const capacitor = (o) => {
     await n.click('[data-act="share"]');
     await n.waitForSelector('#share-native');
     const wrote = (await cap(n)).find((x) => x[0] === 'writeFile');
-    check(wrote && wrote[1] === 'trial-run-progress.png' && wrote[2] === 'CACHE' && wrote[3] === 'iVBORw0K', 'app: the picture is written to the cache folder as a PNG', wrote);
+    check(wrote && wrote[1] === 'pawprentice-progress.png' && wrote[2] === 'CACHE' && wrote[3] === 'iVBORw0K', 'app: the picture is written to the cache folder as a PNG', wrote);
     await n.click('#share-native');
     await n.waitForFunction(() => document.getElementById('share-st').textContent.length > 0);
     const sh = (await cap(n)).find((x) => x[0] === 'share');
-    check(sh && sh[1].files && sh[1].files[0] === 'file:///cache/trial-run-progress.png' && sh[1].url === SITE && /Biscuit/.test(sh[1].text), 'app: the system share sheet gets the picture, the line and the site link', sh);
+    check(sh && sh[1].files && sh[1].files[0] === 'file:///cache/pawprentice-progress.png' && sh[1].url === SITE && /Biscuit/.test(sh[1].text), 'app: the system share sheet gets the picture, the line and the site link', sh);
     check((await ev(n)).some(([k, x]) => k === 'share_card' && x.method === 'native' && x.picture === true), 'app: counted as a native share');
     await n.context().close();
 
@@ -340,7 +340,7 @@ const capacitor = (o) => {
     await h.context().close();
     const aasa = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/apple-app-site-association'), 'utf8'));
     const al = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/assetlinks.json'), 'utf8'));
-    check(aasa.applinks.details[0].appIDs[0] === 'TEAMID.com.example.trialrun' && al[0].target.package_name === 'com.example.trialrun' && /^REPLACE_/.test(al[0].target.sha256_cert_fingerprints[0]), '.well-known templates are valid JSON with placeholders, not real IDs');
+    check(aasa.applinks.details[0].appIDs[0] === 'TEAMID.com.pawprentice.app' && al[0].target.package_name === 'com.pawprentice.app' && /^REPLACE_/.test(al[0].target.sha256_cert_fingerprints[0]), '.well-known templates are valid JSON with placeholders, not real IDs');
   }
 
   /* ---------- 6. App Review demo sign-in ---------- */

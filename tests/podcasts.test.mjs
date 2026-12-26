@@ -144,10 +144,10 @@ test("feed: valid podcast RSS 2.0, approved and ready episodes only, Podcasting 
   assert.equal(F.buildFeed(args).xml, feed.xml, "the same content gives the same feed");
   const x = feed.xml, SITE = args.brand.siteUrl.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");   /* brand.json's site address */
   assert.match(x, /<rss version="2.0" xmlns:itunes="http:\/\/www.itunes.com\/dtds\/podcast-1.0.dtd" xmlns:podcast="https:\/\/podcastindex.org\/namespace\/1.0"/);
-  assert.match(x, /<title>Trial Run: the podcast<\/title>/);
+  assert.match(x, /<title>Pawprentice: the podcast<\/title>/);
   assert.match(x, /<language>en-gb<\/language>/);
   assert.match(x, /<itunes:category text="Kids &amp; Family"><itunes:category text="Pets &amp; Animals"\/><\/itunes:category>/);
-  assert.match(x, /<itunes:owner><itunes:name>Trial Run<\/itunes:name><itunes:email>owner@example.test<\/itunes:email><\/itunes:owner>/);
+  assert.match(x, /<itunes:owner><itunes:name>Pawprentice<\/itunes:name><itunes:email>owner@example.test<\/itunes:email><\/itunes:owner>/);
   assert.equal((x.match(/<item>/g) || []).length, 2);
   assert.ok(!/example-draft|example-no-transcript/.test(x), "no draft or unready episode");
   assert.match(x, new RegExp(`<enclosure url="${SITE}media\\/podcasts\\/example-test-only.wav" length="8044" type="audio\\/wav"\\/>`));

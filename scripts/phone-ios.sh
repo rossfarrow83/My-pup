@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts Trial Run on your own iPhone over the cable, signed with your Apple ID (docs/phone-install.md).
+# Puts Pawprentice on your own iPhone over the cable, signed with your Apple ID (docs/phone-install.md).
 # Works with a free Apple ID (a "Personal Team"): no paid developer account, no App Store, no TestFlight.
 #
 #   npm run phone:ios                 build, install and open it on the iPhone plugged into this Mac
@@ -8,7 +8,7 @@
 # Optional settings (environment variables):
 #   TR_TEAM_ID    your 10-character team ID. Found by itself when this Mac has exactly one Apple Development certificate.
 #   TR_BUNDLE_ID  the app ID to install under. Default: a stable one made from this Mac's user and host name, because a
-#                 free Apple ID can't use com.example.trialrun. Keep it the same between runs, or the phone gets a
+#                 free Apple ID can't use com.pawprentice.app. Keep it the same between runs, or the phone gets a
 #                 second copy of the app with empty progress.
 #   TR_DEVICE     the iPhone's name or identifier, when more than one is connected.
 #
@@ -64,7 +64,7 @@ SUFFIX="$(printf '%s@%s' "$(id -un)" "$(scutil --get LocalHostName 2>/dev/null |
 USERPART="$(id -un | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9')"; [ -n "$USERPART" ] || USERPART=me
 BUNDLE="${TR_BUNDLE_ID:-com.$USERPART.trialrun.t$SUFFIX}"
 [[ "$BUNDLE" =~ ^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z][A-Za-z0-9-]*)+$ ]] || fail "TR_BUNDLE_ID should look like com.yourname.trialrun (got $BUNDLE)."
-[ "$BUNDLE" != "com.example.trialrun" ] || fail "com.example.trialrun can't be signed by your Apple ID." "Leave TR_BUNDLE_ID unset, or use your own, such as com.yourname.trialrun."
+[ "$BUNDLE" != "com.pawprentice.app" ] || fail "com.pawprentice.app can't be signed by your Apple ID." "Leave TR_BUNDLE_ID unset, or use your own, such as com.yourname.trialrun."
 echo "Team $TEAM, app ID $BUNDLE"
 
 step "3/6 Finding the iPhone"
@@ -116,9 +116,9 @@ if [ "$LAUNCH" = 1 ]; then
   if ! xcrun devicectl device process launch --device "$DEV_ID" "$BUNDLE" >/dev/null 2>&1; then
     printf '\nInstalled, but iOS won'"'"'t open it until you trust your Apple ID on the phone, once:\n'
     printf '  Settings > General > VPN & Device Management > your Apple ID > Trust.\n'
-    printf 'Then tap Trial Run on the home screen.\n'
+    printf 'Then tap Pawprentice on the home screen.\n'
     exit 0
   fi
 fi
-printf '\nDone. Trial Run is on %s as a real app.\n' "$DEV_NAME"
+printf '\nDone. Pawprentice is on %s as a real app.\n' "$DEV_NAME"
 printf 'With a free Apple ID it stops opening after 7 days: run npm run phone:ios again to renew it. Progress is kept.\n'

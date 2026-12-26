@@ -17,7 +17,7 @@ const SB = 'https://fake-project.supabase.co';
 const KEY = 'test-anon-key';
 const EMPTY = { supabaseUrl: '', supabaseAnonKey: '', askUrl: '', turnstileSiteKey: '', posthogKey: '', posthogHost: 'https://eu.i.posthog.com', sentryDsn: '', siteUrl: '' };
 const FAKE = { ...EMPTY, supabaseUrl: SB, supabaseAnonKey: KEY, siteUrl: 'https://example.org/' };
-const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Trial Run. I can unsubscribe at any time.';
+const CONSENT = 'Yes, send me occasional emails with news, tips and offers from Pawprentice. I can unsubscribe at any time.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
 const PAGES = ['join.html', 'privacy.html', 'terms.html', 'verify.html', 'back.html', 'supporters.html', 'security.html', 'security-policy.html', 'provider-apply.html'];   // provider-apply.html: the directory application (tests/directory.js)
 // The email Worker's /forms/waitlist in the tests (config.js waitlistUrl). Stubbed with stubs.worker.
@@ -353,13 +353,13 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     const { p, ctx } = await open(FAKE, VIEWPORTS[0], { [RPC]: rpc([{ first_initial: 'R', nation: 'sco', issued_at: '2026-12-09T10:00:00Z', valid: true, server_marked: true }]) });
     await p.goto(BASE + 'verify.html?code=SERVER12');
     await p.waitForSelector('#result');
-    assert.match(await p.textContent('#result'), /Theory questions marked online by Trial Run/);
+    assert.match(await p.textContent('#result'), /Theory questions marked online by Pawprentice/);
     assert.strictEqual(await p.getAttribute('#result', 'data-marked'), 'server');
     await ctx.close();
     const b = await open(FAKE, VIEWPORTS[0], { [RPC]: rpc([{ first_initial: 'R', nation: 'sco', issued_at: '2026-12-09T10:00:00Z', valid: true }]) });
     await b.p.goto(BASE + 'verify.html?code=DEVICE12');
     await b.p.waitForSelector('#result');
-    assert.match(await b.p.textContent('#result'), /marked on the owner's phone, not checked by Trial Run/);
+    assert.match(await b.p.textContent('#result'), /marked on the owner's phone, not checked by Pawprentice/);
     assert.strictEqual(await b.p.getAttribute('#result', 'data-marked'), 'device');
     await b.ctx.close();
   });

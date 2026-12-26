@@ -1,6 +1,6 @@
 # The demo
 
-A self-contained demo of Trial Run with **every feature switched on**, sample data and **no real services**, for the
+A self-contained demo of Pawprentice with **every feature switched on**, sample data and **no real services**, for the
 owner to show investors, partners and reviewers. It is built from `www/` without changing it; the app people use is
 unaffected.
 
@@ -172,7 +172,7 @@ The recording is then cut to the stops (no loading in between) and converted wit
 anything not to `localhost` is blocked: if one is tried, the script stops and writes nothing.
 
 The captions and the two cards are drawn into the page by an overlay the script injects while recording; the demo build
-is unchanged. The first card says "Trial Run: a learner's course for future dog and cat owners" and "Demo with sample
+is unchanged. The first card says "Pawprentice: a learner's course for future dog and cat owners" and "Demo with sample
 data. Draft content, not yet reviewed by a vet."; the last card the same notice and "Prototype, December 2026". The
 demo banner stays at the top of every stop. The caption wording is in `scripts/demo/video-captions.json` (English,
 with German and Welsh **drafts** for a native speaker): one short line per stop, saying only what is on screen, with
@@ -182,7 +182,7 @@ What each part shows (English captions):
 
 | Seconds | Shows | Caption |
 |---|---|---|
-| 4.5 | title card | Trial Run: a learner's course for future dog and cat owners |
+| 4.5 | title card | Pawprentice: a learner's course for future dog and cat owners |
 | 4.5 | the course choice (first run) | Pick a course: a puppy, an adult rescue dog or a kitten. |
 | 7.5 | the realistic puppy game, mid-day: the puppy shows it needs the toilet, is taken outside, "Yes!" | The puppy game: read the puppy's signals and act. |
 | 6.5 | a decision card (the first vet visit, on the sample day) answered, with the reason | Decision cards: choose what to do, then see why. |

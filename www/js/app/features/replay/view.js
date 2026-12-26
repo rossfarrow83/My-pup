@@ -349,7 +349,7 @@ export function debriefEntry() {
   draw();
   if (!hasDay(id) && !RP.building) {
     RP.building = true;
-    setTimeout(() => { try { recordDay(); } catch (e) { console.warn("Trial Run: the day could not be recorded for its replay", e); } RP.building = false; draw(); }, 0);
+    setTimeout(() => { try { recordDay(); } catch (e) { console.warn("Pawprentice: the day could not be recorded for its replay", e); } RP.building = false; draw(); }, 0);
   }
 }
 /* On the result: every key day of this trial still kept. */

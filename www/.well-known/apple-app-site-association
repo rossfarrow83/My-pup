@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.com.example.trialrun"],
+        "appIDs": ["TEAMID.com.pawprentice.app"],
         "components": [
           { "/": "/verify.html", "?": { "code": "*" }, "comment": "Certificate check" },
           { "/": "/", "#": "partner=*", "comment": "Partner invitation" },

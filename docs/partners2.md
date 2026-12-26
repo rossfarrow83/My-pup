@@ -5,14 +5,14 @@
 > lawyer to decide (legal review P85 to P89 in `docs/legal-review-list.md`). Nothing here is a statement of the law.
 
 The partner portal (`www/partners/`, 0004; `docs/partner-guide.md`) lets rescues, breeders, breed clubs and councils
-invite people to Trial Run and, with each person's consent, see their progress. This second version adds, for
+invite people to Pawprentice and, with each person's consent, see their progress. This second version adds, for
 organisations:
 
 - **Cohort**: counts for the people who joined through the organisation's invites **and** chose to share their
   progress (sharing, started, halfway, all 10 stops, test passed, certificate), a 12-week trend, names only of people
   who separately chose to show theirs to that organisation, and a CSV by opaque member id. Every count from 1 to 4,
   the weekly ones too, is shown as "fewer than 5"; the database returns it as null, so the exact number never reaches
-  the browser. With the `referrals` flag on too, a **Partner codes** card lists the codes Trial Run issued to the
+  the browser. With the `referrals` flag on too, a **Partner codes** card lists the codes Pawprentice issued to the
   organisation (`docs/referrals.md`) with how many times each was used, the same "fewer than 5" rule, and never who
   (`partners2_code_counts`, 0039; `docs/followups.md`).
 - **Bulk invites**: up to 200 single-use codes at a time, shown once (a CSV download) and kept only as a SHA-256 hash;
@@ -28,10 +28,10 @@ organisations:
 - **Admin console**: a Partner tools tab to approve or reject logos, record breeder licence checks and watch the
   connections' health.
 
-**Breeders: licensed breeders only.** Trial Run's directory never lists breeders or puppy sellers
+**Breeders: licensed breeders only.** Pawprentice's directory never lists breeders or puppy sellers
 (`docs/directory.md`), and this does not change that. A breeder organisation can use none of the above until an admin
 has recorded a check of its licence on the issuing council's public register (the database refuses every partners2
-function until then, and the portal says so). The public check page adds, for a breeder, that Trial Run does not
+function until then, and the portal says so). The public check page adds, for a breeder, that Pawprentice does not
 check, rate or recommend breeders.
 
 ## Flag
@@ -111,7 +111,7 @@ still applies to single invites, and batches keep their own daily limits above.
      tried again after 1, 4, 16 and 64 minutes, then about 4 hours, then every 12 hours (8 attempts); a 410 stops at
      once; 10 deliveries in a row that fail for good switch the webhook off. A delivery left "sending" for 10 minutes
      is retried, so several senders can run at once.
-   - Until the sender runs, events wait in the log ("Waiting") and nothing leaves Trial Run.
+   - Until the sender runs, events wait in the log ("Waiting") and nothing leaves Pawprentice.
 5. **Admins**: in the console's Partner tools tab, record breeder licence checks (look the number up on the
    council's public register; the note keeps what was checked) and approve or reject logos (compare with the
    organisation's website; a rejection needs a note the organisation sees). Every decision needs a reason, kept in

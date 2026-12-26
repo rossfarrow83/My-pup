@@ -245,7 +245,7 @@ registerAction("psvexport", () => {
   const file = svExport(LOCALE.id);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([plainJson(file, 2)], { type: "application/json" }));
-  a.download = "trial-run-pilot-survey-answers.json"; a.hidden = true;
+  a.download = "pawprentice-pilot-survey-answers.json"; a.hidden = true;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   SV.msg = t("pilotsurveys.exported");

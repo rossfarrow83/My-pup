@@ -71,10 +71,10 @@ export async function makeShare() {
   const withName = !!S.share.withName && !!(S.share.me || "").trim(), c = await shareCanvas(withName);
   let blob = null; try { blob = await new Promise((r) => c.toBlob(r, "image/png")); } catch (e) { blob = null; }
   const url = blob ? URL.createObjectURL(blob) : c.toDataURL("image/png");
-  const file = blob && typeof File === "function" ? new File([blob], "trial-run-progress.png", { type: "image/png" }) : null;
+  const file = blob && typeof File === "function" ? new File([blob], "pawprentice-progress.png", { type: "image/png" }) : null;
   const canFiles = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
   out.innerHTML = `<img class="share-img" id="share-img" src="${url}" alt="${t("share.a_picture_of_the_puppy", { v1: esc(shareText(withName)) })}">
-    ${canFiles ? `<button class="btn" id="share-go">${t("share.share")}</button>` : `<a class="btn" id="share-dl" href="${url}" download="trial-run-progress.png">${t("share.download_the_picture")}</a><button class="btn ghost" id="share-copy">${t("share.copy_the_link_to_the")}</button>`}<p class="small" id="share-st"></p>`;
+    ${canFiles ? `<button class="btn" id="share-go">${t("share.share")}</button>` : `<a class="btn" id="share-dl" href="${url}" download="pawprentice-progress.png">${t("share.download_the_picture")}</a><button class="btn ghost" id="share-copy">${t("share.copy_the_link_to_the")}</button>`}<p class="small" id="share-st"></p>`;
   const st = (m) => { const n = $("#share-st"); if (n) n.textContent = m; };
   const go = $("#share-go");
   if (go) go.addEventListener("click", async () => {

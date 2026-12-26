@@ -62,7 +62,7 @@ export function mailbox(baseUrl) {
      loads them once when it starts. Auth usually starts before Kong answers, so that load fails and Auth sends its
      built-in default templates (subject "Your sign-in link", a link but no code) until it tries again, 10 seconds
      later. "supabase start" returns before that, so the first sign-in of a run could get an email with no code. */
-  async function waitForTemplates({ api, anonKey, address, subject = /Trial Run/, timeout = 90000 }) {
+  async function waitForTemplates({ api, anonKey, address, subject = /Pawprentice/, timeout = 90000 }) {
     const end = Date.now() + timeout, to = address.toLowerCase(), tries = [];
     while (Date.now() < end) {
       const before = await seen(to);

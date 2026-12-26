@@ -49,8 +49,8 @@ export async function startWorkers({ ports, urls, supabase, stubs }) {
     email: {
       port: ports.email,
       bindings: {
-        SENDING: "on", EMAIL_PROVIDER: "resend", EMAIL_FROM: "Trial Run <hello@trialrun.test>", EMAIL_FROM_MARKETING: "Trial Run <news@trialrun.test>",
-        REPLY_TO: "support@trialrun.test", COMPANY_NAME: "Trial Run Test Ltd", COMPANY_ADDRESS: "1 Test Street, Testville, TE1 1ST",
+        SENDING: "on", EMAIL_PROVIDER: "resend", EMAIL_FROM: "Pawprentice <hello@trialrun.test>", EMAIL_FROM_MARKETING: "Pawprentice <news@trialrun.test>",
+        REPLY_TO: "support@trialrun.test", COMPANY_NAME: "Pawprentice Test Ltd", COMPANY_ADDRESS: "1 Test Street, Testville, TE1 1ST",
         SITE_URL: urls.site, WORKER_URL: `http://127.0.0.1:${ports.email}/`, ALLOWED_ORIGINS: urls.origin,
         SUPABASE_URL: supabase.url, SUPABASE_ANON_KEY: supabase.anonKey, SUPABASE_SERVICE_ROLE_KEY: supabase.serviceKey,
         REMINDERS_NEED_CONSENT: "off", PASS_RECEIPTS: "off", POSTMARK_STREAM: "outbound", POSTMARK_BROADCAST_STREAM: "broadcast",

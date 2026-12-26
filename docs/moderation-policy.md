@@ -26,7 +26,7 @@ risks are:
 
 What people can write is deliberately small: a title, the name of a public place, an area (postcode district
 or town) and a first name. Contact details, links and home addresses are refused, and the word filter refuses
-abusive words. Nobody can send private messages in Trial Run.
+abusive words. Nobody can send private messages in Pawprentice.
 
 ## 2. Roles
 
@@ -156,7 +156,7 @@ pull request so they are recorded.
 
 **[Check] all of this with the lawyer.** Our current understanding:
 
-- Meet-ups make Trial Run a **user-to-user service**: users can share content (meet-up listings, first names)
+- Meet-ups make Pawprentice a **user-to-user service**: users can share content (meet-up listings, first names)
   that other users see. The Act applies to user-to-user services with links to the UK regardless of size.
 - **Illegal content risk assessment:** needed before meet-ups go on, and kept up to date. Relevant priority
   offences may include threats, harassment and stalking, child sexual exploitation and abuse (grooming), fraud,

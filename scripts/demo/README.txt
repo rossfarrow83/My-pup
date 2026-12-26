@@ -1,7 +1,7 @@
-TRIAL RUN - DEMO WITH SAMPLE DATA
+PAWPRENTICE - DEMO WITH SAMPLE DATA
 =================================
 
-This folder is a demo of the Trial Run app with every feature switched on. Everything in it is sample data.
+This folder is a demo of the Pawprentice app with every feature switched on. Everything in it is sample data.
 The content is a draft that has not yet been reviewed by a vet. Nothing you type is sent anywhere: the demo
 answers every call to the database, the Workers and payments itself, in the browser, and its pages may only
 load their own files.
@@ -45,4 +45,4 @@ README.txt   this file
 serve.mjs    a small static server (Node only), serving site/ to this computer only
 site/        the demo itself
 
-Built from the Trial Run repository with: npm run demo:zip (docs/demo.md).
+Built from the Pawprentice repository with: npm run demo:zip (docs/demo.md).

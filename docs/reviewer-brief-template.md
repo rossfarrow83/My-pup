@@ -1,10 +1,10 @@
-# Reviewer brief: Trial Run content review ({{role}})
+# Reviewer brief: Pawprentice content review ({{role}})
 
 *Template. `scripts/content-review.mjs export` fills in the figures in double braces for each reviewer type and writes `briefs/brief-<role>.md` next to the packs. Fill in the parts in square brackets before sending.*
 
 Dear [name],
 
-Thank you for agreeing to look at this. Trial Run is a short, game-like course for people about to get a puppy: they match a breed to their life, look after a simulated puppy for a few days, take twelve short lessons and pass a three-part test. The content was written from desk research and has not yet been checked by a {{role}}. It cannot go live until it has.
+Thank you for agreeing to look at this. Pawprentice is a short, game-like course for people about to get a puppy: they match a breed to their life, look after a simulated puppy for a few days, take twelve short lessons and pass a three-part test. The content was written from desk research and has not yet been checked by a {{role}}. It cannot go live until it has.
 
 ## Scope
 

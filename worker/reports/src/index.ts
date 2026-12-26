@@ -1,4 +1,4 @@
-/* Trial Run CSP reports Worker (worker/reports; README.md, docs/security-review.md "Policy-violation reports").
+/* Pawprentice CSP reports Worker (worker/reports; README.md, docs/security-review.md "Policy-violation reports").
 
    GitHub Pages cannot send HTTP headers, so the app's Content-Security-Policy is a <meta> tag, and a <meta> policy
    cannot name a report-uri or report-to endpoint. Instead, with the cspReports flag on and config.js cspReportUrl set,

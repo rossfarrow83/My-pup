@@ -126,7 +126,7 @@ trainers and behaviourists) show only once approved. The tables have row level s
 grants; only the functions in `0026_directory.sql` read or write them.
 
 - Access: an admin downloads a business's record from the console (`admin_directory_export`, audited). If the
-  contact also has a Trial Run account with the same email, Download my data includes their applications
+  contact also has a Pawprentice account with the same email, Download my data includes their applications
   (`export_my_data`, `admin_export_user`).
 - Deletion: deleting that account deletes applications that never became a listing (waiting, in review, rejected).
   A listing that was approved (approved, suspended, lapsed) is the business's record and stays until the business

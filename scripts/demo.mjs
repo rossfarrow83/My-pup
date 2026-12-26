@@ -130,7 +130,7 @@ fs.writeFileSync(path.join(OUT, "sw.js"), `/* The demo's service worker (scripts
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 `);
-fs.writeFileSync(path.join(OUT, "robots.txt"), "# The Trial Run demo (sample data): not for search engines.\nUser-agent: *\nDisallow: /\n");
+fs.writeFileSync(path.join(OUT, "robots.txt"), "# The Pawprentice demo (sample data): not for search engines.\nUser-agent: *\nDisallow: /\n");
 
 /* ---------- 6. Checks ---------- */
 const problems = [];

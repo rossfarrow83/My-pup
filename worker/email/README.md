@@ -1,6 +1,6 @@
 # Email Worker (worker/email)
 
-A Cloudflare Worker that sends Trial Run's lifecycle emails from an outbox in Supabase. Off until set up: it sends
+A Cloudflare Worker that sends Pawprentice's lifecycle emails from an outbox in Supabase. Off until set up: it sends
 nothing unless `SENDING = "on"`, a provider is chosen and its key is set. The app side is behind the `emails` flag
 in `www/config.js`. Background, consent rules and the legal notes are in [docs/emails.md](../../docs/emails.md).
 

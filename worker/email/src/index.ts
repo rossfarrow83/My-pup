@@ -1,4 +1,4 @@
-/* Trial Run email Worker. See README.md and docs/emails.md for set-up.
+/* Pawprentice email Worker. See README.md and docs/emails.md for set-up.
 
    Cron (wrangler.toml):
      "* * * * *"   send what is due in the outbox (public.scheduled_sends), each one checked against preferences,

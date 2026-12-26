@@ -13,5 +13,5 @@
   "lessonclips.transcript_failed": "Doedd dim modd llwytho'r trawsgrifiad. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "lessonclips.could_not_load": "Doedd dim modd llwytho'r clip hwn. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "lessonclips.review_note": "Adolygu: clip {course}/{lesson} ({lang})",
-  "lessonclips.credit": "Llais synthetig (nid person go iawn): Piper en_GB-cori-medium (MIT), wedi'i hyfforddi ar set ddata Hi-Fi TTS NVIDIA (CC BY 4.0), darllenydd Cori Samuel. Cerddoriaeth wreiddiol a wnaed ar gyfer Trial Run."
+  "lessonclips.credit": "Llais synthetig (nid person go iawn): Piper en_GB-cori-medium (MIT), wedi'i hyfforddi ar set ddata Hi-Fi TTS NVIDIA (CC BY 4.0), darllenydd Cori Samuel. Cerddoriaeth wreiddiol a wnaed ar gyfer Pawprentice."
 }

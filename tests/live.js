@@ -90,8 +90,8 @@ const NATIVE = () => {
   let ln = await p.evaluate(() => window.__ln());
   const first = ln.sched[0];
   check(ln.req === 1 && first.length === 30 && new Set(first.map((n) => n.id)).size === 30, 'permission asked once, 30 reminders scheduled with distinct ids', { req: ln.req, n: first.length });
-  check(first[0].at === new Date('2026-12-14T15:00:00').getTime() && first[0].title === 'Trial Run: Short walk' && /Sam’s turn/.test(first[0].body), 'first reminder is the walk at 15:00, for Sam', first[0]);
-  check(first.some((n) => n.title === 'Trial Run: Night toilet trip' && /Alex’s turn/.test(n.body)), 'night reminders name Alex');
+  check(first[0].at === new Date('2026-12-14T15:00:00').getTime() && first[0].title === 'Pawprentice: Short walk' && /Sam’s turn/.test(first[0].body), 'first reminder is the walk at 15:00, for Sam', first[0]);
+  check(first.some((n) => n.title === 'Pawprentice: Night toilet trip' && /Alex’s turn/.test(n.body)), 'night reminders name Alex');
   check(/On\. Your phone will remind you/.test(await p.locator('#view').innerText()), 'reminders show as on');
 
   // 15:00: the walk opens. Let it pass.
@@ -201,11 +201,11 @@ const NATIVE = () => {
   check(await p.evaluate(() => S.trial.live.rem.web) === 'on', 'browser notifications switched on by a button press');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('button[data-act="ics"]')]);
   const ics = fs.readFileSync(await dl.path(), 'utf8');
-  check(dl.suggestedFilename() === 'trial-run-live-trial.ics' && (ics.match(/BEGIN:VEVENT/g) || []).length === 84 && ics.includes('DTSTART:20261214T070000') && ics.includes('SUMMARY:Trial Run: Morning toilet trip') && ics.includes('BEGIN:VALARM'), 'the calendar file holds all 84 moments with alerts');
+  check(dl.suggestedFilename() === 'pawprentice-live-trial.ics' && (ics.match(/BEGIN:VEVENT/g) || []).length === 84 && ics.includes('DTSTART:20261214T070000') && ics.includes('SUMMARY:Pawprentice: Morning toilet trip') && ics.includes('BEGIN:VALARM'), 'the calendar file holds all 84 moments with alerts');
   check(ics.split('\r\n').every((l) => l.length <= 75), 'calendar lines are folded');
   await p.clock.fastForward('00:10:10');
   await p.waitForFunction(() => window.__notes.length > 0);
-  check((await p.evaluate(() => window.__notes))[0] === 'Trial Run: Morning toilet trip | You have 20 minutes.', 'a browser notification when the moment opens');
+  check((await p.evaluate(() => window.__notes))[0] === 'Pawprentice: Morning toilet trip | You have 20 minutes.', 'a browser notification when the moment opens');
   if (await p.evaluate(() => !!S.trial.pending)) { await p.click('button[data-ev="0"]'); await p.click('button[data-act="evdone"]'); }
   await p.click('.item[data-do="toilet"]');
   check((await mom(p, 'wake', 1)).st === 'done', 'using the tray during an open window answers the moment');

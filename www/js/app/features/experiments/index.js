@@ -34,7 +34,7 @@ addStrings("experiments");
 const REMOTE = readRemoteCache(defaultStorage());
 const given = REMOTE && REMOTE.data && Array.isArray(REMOTE.data.experiments) ? REMOTE.data.experiments : [];
 const checked = validateExperiments(REMOTE && REMOTE.data ? REMOTE.data.experiments : [], { points: POINTS, events: ANALYTICS_EVENTS });
-for (const r of checked.rejected) console.info("Trial Run: experiment " + (r.id || "list") + " ignored (" + r.why + ")");
+for (const r of checked.rejected) console.info("Pawprentice: experiment " + (r.id || "list") + " ignored (" + r.why + ")");
 const started = Date.now();
 const byPoint = {};
 for (const e of checked.experiments) if (stateOf(e, started) === "running") byPoint[e.point] = e;

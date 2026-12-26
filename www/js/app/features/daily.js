@@ -51,13 +51,13 @@ export function downloadReminder() {
     /* Inside the Claude preview, files are offered through its downloads capability. */
     window.claude.use("downloads").then((dl) => {
       if (!dl) return status(t("daily.saving_files_is_not_available"));
-      return dl.save({ filename: "trial-run-daily.ics", data: ics }).then(() => status(t("daily.calendar_file_saved_open_it")),
+      return dl.save({ filename: "pawprentice-daily.ics", data: ics }).then(() => status(t("daily.calendar_file_saved_open_it")),
         (e) => status(e && e.code === "declined" ? t("daily.no_file_saved") : t("daily.the_file_could_not_be")));
     });
     return;
   }
   try {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "trial-run-daily.ics"; a.hidden = true;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "pawprentice-daily.ics"; a.hidden = true;
     document.body.appendChild(a); a.click(); a.remove();
     const n = $("#remind-status"); if (n) n.textContent = t("daily.calendar_file_downloaded_open_it");
   } catch (e) { const n = $("#remind-status"); if (n) n.textContent = t("daily.this_browser_could_not_create"); }

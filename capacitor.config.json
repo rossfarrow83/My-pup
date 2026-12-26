@@ -1,6 +1,6 @@
 {
-  "appId": "com.example.trialrun",
-  "appName": "Trial Run",
+  "appId": "com.pawprentice.app",
+  "appName": "Pawprentice",
   "webDir": "www",
   "backgroundColor": "#E9EEE8",
   "ios": {
@@ -8,7 +8,7 @@
   },
   "plugins": {
     "LocalNotifications": {
-      "smallIcon": "ic_stat_trialrun",
+      "smallIcon": "ic_stat_pawprentice",
       "iconColor": "#1B7A4B",
       "presentationOptions": [
         "banner",

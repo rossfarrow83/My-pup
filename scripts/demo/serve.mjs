@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Serves the Trial Run demo on this computer, with nothing but Node (docs/demo.md). In the unzipped trial-run-demo
+/* Serves the Pawprentice demo on this computer, with nothing but Node (docs/demo.md). In the unzipped trial-run-demo
    folder:   node serve.mjs            then open http://localhost:8080/
              node serve.mjs 8090       another port
    It serves the site/ folder next to this file, to this computer only (127.0.0.1). The demo makes no other requests. */
@@ -33,5 +33,5 @@ http.createServer((req, res) => {
   }
   res.writeHead(200, Object.assign(head, { "Content-Length": size }));
   fs.createReadStream(file).pipe(res);
-}).listen(PORT, "127.0.0.1", () => console.log(`The Trial Run demo is at http://localhost:${PORT}/  (Ctrl+C to stop)`))
+}).listen(PORT, "127.0.0.1", () => console.log(`The Pawprentice demo is at http://localhost:${PORT}/  (Ctrl+C to stop)`))
   .on("error", (e) => { console.error(e.code === "EADDRINUSE" ? `serve: port ${PORT} is in use; try: node serve.mjs ${PORT + 1}` : e.message); process.exit(1); });

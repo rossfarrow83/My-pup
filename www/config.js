@@ -1,4 +1,4 @@
-/* Deployment settings for Trial Run.
+/* Deployment settings for Pawprentice.
    Everything here is public (it ships to the browser), so never put a secret key in this file.
    Leave a value empty to switch that feature off: the app then works fully offline, as before. */
 window.TR_CONFIG = {

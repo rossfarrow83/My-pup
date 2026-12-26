@@ -17,7 +17,7 @@ import { plugin } from "./native.js";
 
 export const ON = flag("nativeShare");
 
-const FILE = "trial-run-progress.png";
+const FILE = "pawprentice-progress.png";
 async function writePicture(c) {
   const fs = plugin("Filesystem"); if (!fs || typeof fs.writeFile !== "function") return "";
   try {

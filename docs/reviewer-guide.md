@@ -1,10 +1,10 @@
 # Reviewer guide
 
-Thank you for reviewing Trial Run. This guide says what we are asking you to check, how to record your decisions, and what "approve" means. It takes about ten minutes to read.
+Thank you for reviewing Pawprentice. This guide says what we are asking you to check, how to record your decisions, and what "approve" means. It takes about ten minutes to read.
 
-## What Trial Run is
+## What Pawprentice is
 
-Trial Run (a working name) is a short, game-like course for people who are about to get a puppy. They match a breed to their life, look after a simulated puppy for a few days, take twelve short lessons, and pass a three-part test (theory questions, spotting hazards in a room, and reading a dog's warning signs). The people using it are adults with no special knowledge, mostly in the UK.
+Pawprentice (a working name) is a short, game-like course for people who are about to get a puppy. They match a breed to their life, look after a simulated puppy for a few days, take twelve short lessons, and pass a three-part test (theory questions, spotting hazards in a room, and reading a dog's warning signs). The people using it are adults with no special knowledge, mostly in the UK.
 
 Everything people read in the app was written from desk research. None of it has been checked by a vet, a behaviourist or a lawyer yet. Nothing goes live until the people qualified to check it have approved it. That is what you are doing.
 
@@ -67,7 +67,7 @@ An item needs approval from every reviewer it is tagged for. An item tagged Vet 
 
 ## What we record, and privacy
 
-Trial Run's code and content are kept in a public repository. When we record your review there, we store only your **initials and role** (for example "AB (vet)"), the date, your decision and your comment. Your full name is not stored there. Please do not put your own or anyone else's personal details in comments, because comments are stored in the same place. Your name and contact details stay in our private records and in our agreement with you.
+Pawprentice's code and content are kept in a public repository. When we record your review there, we store only your **initials and role** (for example "AB (vet)"), the date, your decision and your comment. Your full name is not stored there. Please do not put your own or anyone else's personal details in comments, because comments are stored in the same place. Your name and contact details stay in our private records and in our agreement with you.
 
 ## Liability and scope
 
@@ -76,7 +76,7 @@ These points are not legal advice; they are what we ask every reviewer to agree 
 - **The app gives general information, not professional advice.** It tells users to see their own vet, a qualified behaviourist, or the official source for their area. Your review does not create a vet-client, behaviourist-client or lawyer-client relationship with any user of the app.
 - **Your review checks the wording we send you, as at the review date.** You are not responsible for wording we change afterwards, for items you did not approve, or for items outside your expertise.
 - **For legal review:** approve only the places whose law you are qualified to advise on, and say in the comment which law and date you checked against. Laws change; each rule shows when it was last checked, and we will ask for a re-check when a law changes or a year has passed. Approval confirms that the general statement is accurate and not misleading. It is not advice to any user about their own situation, and the app says so.
-- **Trial Run is the publisher** and is responsible for what it publishes. Your engagement letter sets out your fee, any limit on your liability, and whether your professional indemnity insurance covers this kind of work. Please check that with your insurer or professional body if you are unsure.
+- **Pawprentice is the publisher** and is responsible for what it publishes. Your engagement letter sets out your fee, any limit on your liability, and whether your professional indemnity insurance covers this kind of work. Please check that with your insurer or professional body if you are unsure.
 - **Credit:** we will only name you or your practice in the app with your written permission. By default you are credited by role only ("reviewed by a vet").
 
 ## Questions

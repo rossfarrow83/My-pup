@@ -17,8 +17,8 @@ const SECRET = "unsubscribe-secret-for-tests-only";
 const ENV = {
   SUPABASE_URL: "https://demo.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret", UNSUBSCRIBE_SECRET: SECRET,
   SITE_URL: "https://example.org/app/", WORKER_URL: "https://email.example.workers.dev", ALLOWED_ORIGINS: "https://example.org",
-  EMAIL_PROVIDER: "log", EMAIL_FROM: "Trial Run <hello@example.org>", EMAIL_FROM_MARKETING: "Trial Run News <news@example.org>",
-  COMPANY_NAME: "Trial Run Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
+  EMAIL_PROVIDER: "log", EMAIL_FROM: "Pawprentice <hello@example.org>", EMAIL_FROM_MARKETING: "Pawprentice News <news@example.org>",
+  COMPANY_NAME: "Pawprentice Ltd", COMPANY_ADDRESS: "1 High Street, Leeds", SENDING: "on"
 } as Env;
 const LC = ["lifecycle_first_stop", "lifecycle_test_ready", "lifecycle_week", "lifecycle_tomorrow", "lifecycle_arrival"] as const;
 const row = (over: Partial<Claimed> = {}): Claimed => ({
@@ -91,8 +91,8 @@ describe("lifecycle emails: what they say", () => {
     expect(m.headers["List-Unsubscribe"]).toBe(`<https://email.example.workers.dev/u/${token}?c=lifecycle>`);
     expect(m.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
     expect(m.text).toContain("Stop these emails: https://email.example.workers.dev/u/");
-    expect(m.text).toContain("You are getting this because you asked in the Trial Run app for emails");
-    expect(m.from).toBe("Trial Run <hello@example.org>");
+    expect(m.text).toContain("You are getting this because you asked in the Pawprentice app for emails");
+    expect(m.from).toBe("Pawprentice <hello@example.org>");
     expect(m.category).toBe("lifecycle");
     expect(m.tags).toEqual({ template: "lifecycle_first_stop", category: "lifecycle" });
   });
@@ -111,10 +111,10 @@ describe("lifecycle emails: what they say", () => {
   });
   it("the marketing-type email: the marketing sender and stream, and its own footer", async () => {
     const m = await compose(row({ template: "lifecycle_arrival" as Claimed["template"], marketing: true }), ENV);
-    expect(m.from).toBe("Trial Run News <news@example.org>");
+    expect(m.from).toBe("Pawprentice News <news@example.org>");
     expect(m.category).toBe("marketing");
     expect(m.tags.category).toBe("lifecycle");
-    expect(m.text).toContain("agreed to news and tips from Trial Run");
+    expect(m.text).toContain("agreed to news and tips from Pawprentice");
     expect(m.headers["List-Unsubscribe"]).toContain("?c=lifecycle");
   });
   it("has German and Welsh drafts, with the lifecycle footer", () => {

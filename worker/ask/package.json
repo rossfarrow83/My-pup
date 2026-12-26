@@ -2,7 +2,7 @@
   "name": "trial-run-ask-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Cloudflare Worker behind Trial Run's \"Ask about your puppy\" box. Calls the Claude API; the key is a Worker secret.",
+  "description": "Cloudflare Worker behind Pawprentice's \"Ask about your puppy\" box. Calls the Claude API; the key is a Worker secret.",
   "type": "module",
   "scripts": {
     "course": "node ../../scripts/extract-course.mjs",

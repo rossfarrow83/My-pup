@@ -3,7 +3,7 @@
    After someone passes, in a place whose rules (places.json) mention an official knowledge test (examiners.json: Lower
    Saxony, Bremen, North Rhine-Westphalia, Berlin), the Pass screen says plainly that this certificate is NOT that test,
    shows those rules with their own Checked or To check mark, and offers a hand-off: the person picks one examiner
-   organisation from the list Trial Run's admins keep (empty until an admin lists one; nothing here names one), ticks
+   organisation from the list Pawprentice's admins keep (empty until an admin lists one; nothing here names one), ticks
    exactly what to share (first name, email address, course completion date, practice scores; nothing ticked to start),
    and agrees to wording that names the organisation, the fields and the deletion date. The values come from the
    person's own certificate and account on the server; nothing is typed in. The examiner sees only that copy, and only

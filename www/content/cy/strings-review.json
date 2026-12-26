@@ -14,7 +14,7 @@
   "review.exit": "Gadael y modd adolygu",
   "review.show_unreviewed_only": "Dangos eitemau heb eu hadolygu yn unig",
   "review.unreviewed_count": "Mae gan {open} o {total} gwers a gêm yma eitemau heb eu hadolygu o hyd.",
-  "review.copy_item": "Eitem cynnwys Trial Run: {id}",
+  "review.copy_item": "Eitem cynnwys Pawprentice: {id}",
   "review.copy_status": "Statws: {status}. Adolygydd sydd ei angen: {who}.",
   "review.copy_text": "Testun: {text}",
   "review.copy_comment": "Fy sylw:",

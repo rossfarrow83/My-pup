@@ -2,7 +2,7 @@
   "name": "trial-run-reports-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Cloudflare Worker that receives Content-Security-Policy violation reports from the Trial Run app (cspReports flag, off by default), keeps only a sanitised summary, and logs it. Rate limited, size capped, no personal data.",
+  "description": "Cloudflare Worker that receives Content-Security-Policy violation reports from the Pawprentice app (cspReports flag, off by default), keeps only a sanitised summary, and logs it. Rate limited, size capped, no personal data.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

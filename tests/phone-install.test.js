@@ -74,7 +74,7 @@ test("finds the team, builds signed for the plugged-in iPhone without push, inst
   assert.match(r.calls, /npx cap sync ios/);
   assert.match(r.calls, /xcrun devicectl device install app --device DEV-1 .*Debug-iphoneos\/App\.app/);
   assert.match(r.calls, /xcrun devicectl device process launch --device DEV-1 com\./);
-  assert.match(r.out, /Done\. Trial Run is on Ross's iPhone/);
+  assert.match(r.out, /Done\. Pawprentice is on Ross's iPhone/);
 });
 
 test("the default app ID is the same on every run, so progress is kept", () => {
@@ -83,11 +83,11 @@ test("the default app ID is the same on every run, so progress is kept", () => {
   assert.equal(id(b), id(c));
 });
 
-test("settings: TR_BUNDLE_ID and TR_TEAM_ID are used; com.example.trialrun and a bad team are refused", () => {
+test("settings: TR_BUNDLE_ID and TR_TEAM_ID are used; com.pawprentice.app and a bad team are refused", () => {
   const ok = rig({ teams: [] }).run([], { TR_TEAM_ID: "ZYXWV98765", TR_BUNDLE_ID: "com.ross.trialrun" });
   assert.equal(ok.code, 0, ok.out);
   assert.match(ok.calls, /DEVELOPMENT_TEAM=ZYXWV98765 PRODUCT_BUNDLE_IDENTIFIER=com\.ross\.trialrun /);
-  const ex = rig().run([], { TR_BUNDLE_ID: "com.example.trialrun" });
+  const ex = rig().run([], { TR_BUNDLE_ID: "com.pawprentice.app" });
   assert.equal(ex.code, 1); assert.match(ex.out, /can't be signed by your Apple ID/);
   const bad = rig().run([], { TR_TEAM_ID: "abc" });
   assert.equal(bad.code, 1); assert.match(bad.out, /10 capital letters/);

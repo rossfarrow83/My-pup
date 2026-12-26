@@ -190,7 +190,7 @@ export function createInsights({ api, render, flash, download, msg }) {
       const out = insightsCsv(IN.data); if (!out.rows) return;
       const r = await api.rpc("admin_insights_export", { p_from: IN.data.from, p_to: IN.data.to, p_rows: out.rows });
       if (!r.ok) return flash(r.error.message, "bad");
-      download(`trial-run-insights-${IN.data.from}-to-${IN.data.to}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-insights-${IN.data.from}-to-${IN.data.to}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} row(s) of counts. The download is recorded in the audit log.`, "good");
     }
   };

@@ -105,7 +105,7 @@ function loadManifest() {
   /* Relative to the page (www/index.html), which also works in the single-file build. */
   fetch(MANIFEST_URL, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((m) => {
     MIX.manifest = cleanManifest(m);
-    for (const r of MIX.manifest.refused) console.info("Trial Run sounds: not used: " + r);
+    for (const r of MIX.manifest.refused) console.info("Pawprentice sounds: not used: " + r);
     const jobs = [];
     for (const id of Object.keys(MIX.manifest.sounds)) MIX.manifest.sounds[id].files.forEach((f, i) => jobs.push([id, f, i]));
     const next = () => {

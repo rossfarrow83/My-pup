@@ -33,14 +33,14 @@ export let kitsimLoadedOk = false;
 export const kitsimLoaded = laterLoaded.then(() => import("./all.js")).then(async (m) => {
   exposeDebug(m.MODULES);
   /* the kitten's own wording in the current language (English if it cannot be loaded) */
-  await m.MODULES.kitsimStore.loadKitText(contentLocale()).catch((e) => console.warn("Trial Run: the kitten trial's wording stays in English", e));
+  await m.MODULES.kitsimStore.loadKitText(contentLocale()).catch((e) => console.warn("Pawprentice: the kitten trial's wording stays in English", e));
   m.MODULES.kitsimView.setReady();
   kitsimLoadedOk = true;
   window.TR.kitsimReady = true;
   if (window.TR.ready === true && S.view === "trial") render();
   return true;
 }, (e) => {
-  console.error("Trial Run: the realistic kitten trial could not be loaded; using the hour-by-hour kitten trial", e);
+  console.error("Pawprentice: the realistic kitten trial could not be loaded; using the hour-by-hour kitten trial", e);
   window.TR.kitsimReady = "failed";
   return false;
 });

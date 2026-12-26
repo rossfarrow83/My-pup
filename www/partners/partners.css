@@ -42,7 +42,7 @@ ul.plist.members, ul.plist.small { padding: 0; list-style: none; }
 ul.plist.members li, ul.plist.small li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
 ul.plist .grow { flex: 1; min-width: 0; }
 
-/* The banner while Trial Run checks the organisation. */
+/* The banner while Pawprentice checks the organisation. */
 .pbanner { border: 2px solid var(--sun); background: var(--surface); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
 .pbanner.bad { border-color: var(--red); background: var(--red-soft); }
 

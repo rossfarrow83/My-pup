@@ -1,6 +1,6 @@
 # First-time user ideas (December 2026 sweep)
 
-A sweep of Trial Run as it ships (`www/config.js` flags), played as new users at 390x844 and 1280x800, light and dark,
+A sweep of Pawprentice as it ships (`www/config.js` flags), played as new users at 390x844 and 1280x800, light and dark,
 English with a quick pass in German and Welsh: a new puppy owner's first minute, first care action, Road, first lesson,
 first game, the theory test and Me; the kitten and rescue courses from the course choice (cats and rescue flags on);
 a returning user; someone who refuses sounds and uses reduced motion; and keyboard only.

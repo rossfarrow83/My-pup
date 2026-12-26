@@ -74,12 +74,12 @@ export function loadSim() {
   }).then(async ([m]) => {
     exposeDebug(m.MODULES);
     /* the simulation's own wording in the current language (English if it cannot be loaded) */
-    await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Trial Run: the simulation's wording stays in English", e));
+    await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Pawprentice: the simulation's wording stays in English", e));
     simLoadedOk = true;
     runHooksSince("boot", mark);
     return true;
   }, (e) => {
-    console.error("Trial Run: the simulation could not be loaded; using the hour-by-hour trial", e);
+    console.error("Pawprentice: the simulation could not be loaded; using the hour-by-hour trial", e);
     simFailed = true;
     return false;
   }).catch((e) => { console.error(e); return simLoadedOk; }).then(async (ok) => {

@@ -342,7 +342,7 @@ const loadMedia = () => whenScreens(() => M.learnMedia.loadMedia());
 function start(data) {
   const saved = data && data.v === 1 ? data : loadSaved();
   /* a save migrate() cannot read is put aside (features/robust.js says so) and the course starts afresh */
-  if (saved) { try { setS(migrate(saved)); } catch (e) { console.warn("Trial Run: the saved progress could not be read", e); try { putAside(JSON.stringify(saved)); } catch (e2) { /* nothing to keep */ } } }
+  if (saved) { try { setS(migrate(saved)); } catch (e) { console.warn("Pawprentice: the saved progress could not be read", e); try { putAside(JSON.stringify(saved)); } catch (e2) { /* nothing to keep */ } } }
   let v = location.hash.slice(1); if (v === "home") v = "road";
   cloudStart();
   if (LOCAL === undefined) loadLocal();
@@ -410,7 +410,7 @@ function boot() {
 function afterFirstScreen() {
   if (!laterPending()) return;
   const mark = hookMark();
-  loadAfter(M, { prefetch: prefetchContent }).then(() => loadContent()).catch((e) => console.error("Trial Run: some features could not be loaded", e))
+  loadAfter(M, { prefetch: prefetchContent }).then(() => loadContent()).catch((e) => console.error("Pawprentice: some features could not be loaded", e))
     .then(() => { runHooksSince("boot", mark); }).catch((e) => console.error(e))
     .then(() => {
       /* focus on the screen being replaced (or lost already) goes to the new heading */

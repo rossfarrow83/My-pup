@@ -10,7 +10,7 @@ Plan item D7. Two things for public bodies, built behind the `councilPortal` fla
    5". Never a name, an email address, answers or a row about one person. Stopping, in Me, deletes the link at once.
 2. **Examiner hand-off.** Where the rules in Where you live (`places.json`) mention an official knowledge test, the
    Pass screen says plainly that our certificate is **not** that test, and offers a hand-off to an examiner
-   organisation from a list Trial Run's admins keep (empty until an admin lists one). The person chooses the
+   organisation from a list Pawprentice's admins keep (empty until an admin lists one). The person chooses the
    organisation and exactly which details to share (first name, email address, course completion date, practice
    scores; nothing ticked to start). The examiner sees only that copy, until the person withdraws (which deletes it)
    or it expires.

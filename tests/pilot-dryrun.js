@@ -240,7 +240,7 @@ const J = {
      code and lands in the group, then straight on to the first run's course choice (docs/pilot-dryrun.md, issue 2). */
   async joinByLink(T, ph, code, email, day = 0, hour = 9, { keyboard = false } = {}) {
     await T.visit(ph, day, hour, '#pilot=' + code.code.slice(0, 5) + '-' + code.code.slice(5));
-    check(await T.view(ph) === 'pilot', `[${ph.id}] the invite link opens "Join the Trial Run pilot"`);
+    check(await T.view(ph) === 'pilot', `[${ph.id}] the invite link opens "Join the Pawprentice pilot"`);
     if (keyboard) { await ph.p.focus('[data-act="pilotwant"]'); await ph.p.keyboard.press('Enter'); } else await ph.p.click('[data-act="pilotwant"]');
     await J.signIn(T, ph, email);
     await T.until(ph, (u) => TR.S.view === 'track' && !!document.querySelector('button[data-course]'), ph.id);

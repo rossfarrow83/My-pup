@@ -1,6 +1,6 @@
 # Payments: the Worker
 
-This folder is a small Cloudflare Worker for Trial Run passes. It does four jobs:
+This folder is a small Cloudflare Worker for Pawprentice passes. It does four jobs:
 
 Since December 2026 the consumer price is a **monthly subscription**: $6.99 a month for the plan (pass id `learner`), +$3 a month for an add-on seat for a second person (pass id `household`). See `docs/payments.md`.
 

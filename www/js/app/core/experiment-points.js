@@ -58,7 +58,7 @@ export function experimentPoint(id, variants, opts = {}) {
     return typeof v === "string" && own(variants, v) ? variants[v] : variants.control;
   };
   const point = Object.freeze({ id, variants: Object.freeze(names), about: String(opts.about || ""), courses: courses && courses.length ? Object.freeze(courses) : null, value });
-  if (problem) { if (typeof console !== "undefined") console.error("Trial Run: experiment point " + id + " refused (" + problem + "); it always shows its control"); }
+  if (problem) { if (typeof console !== "undefined") console.error("Pawprentice: experiment point " + id + " refused (" + problem + "); it always shows its control"); }
   else POINTS[id] = point;
   return point;
 }

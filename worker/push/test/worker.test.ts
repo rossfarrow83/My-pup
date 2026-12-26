@@ -125,7 +125,7 @@ describe("a run", () => {
     const r = await sendDue(env, deps);
     expect(r).toMatchObject({ mode: "on", planned: 1, claimed: 1, sent: 2, ok: 2, failed: 0, gone: 0 });
     expect(fake.got.map((g) => g.id).sort()).toEqual(["ada-laptop", "ada-phone"]);
-    expect(fake.got[0].msg).toEqual({ title: "Trial Run: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial" });
+    expect(fake.got[0].msg).toEqual({ title: "Pawprentice: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial" });
     const h = fake.got[0].headers;
     expect(h["Content-Encoding"]).toBe("aes128gcm");
     expect(h.TTL).toBe(String(29 * 60));
@@ -229,7 +229,7 @@ describe("cron and routes", () => {
 /* The app adapters are checked against fakes of Apple's and Google's APIs, as documented. They have NOT been tried
    against the real services: README.md, "APNs" and "FCM". */
 describe("APNs adapter (untested against Apple)", () => {
-  const msg = { title: "Trial Run: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial", ttl: 1740 };
+  const msg = { title: "Pawprentice: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial", ttl: 1740 };
   async function p8() {
     const kp = (await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])) as CryptoKeyPair;
     const der = new Uint8Array((await crypto.subtle.exportKey("pkcs8", kp.privateKey)) as ArrayBuffer);
@@ -246,7 +246,7 @@ describe("APNs adapter (untested against Apple)", () => {
     const { kp, pem } = await p8();
     const seen: { url: string; headers: Record<string, string>; body: any }[] = [];
     let status = 200, reason = "";
-    const a = apnsAdapter({ keyId: "KEY123", teamId: "TEAM123", topic: "com.example.trialrun", env: "sandbox", key: pem }, async (u, init = {}) => {
+    const a = apnsAdapter({ keyId: "KEY123", teamId: "TEAM123", topic: "com.pawprentice.app", env: "sandbox", key: pem }, async (u, init = {}) => {
       seen.push({ url: u, headers: init.headers as Record<string, string>, body: JSON.parse(String(init.body)) });
       return new Response(reason ? JSON.stringify({ reason }) : "", { status });
     });
@@ -254,7 +254,7 @@ describe("APNs adapter (untested against Apple)", () => {
     const s = { id: "x", platform: "apns" as const, endpoint: "ab".repeat(32) };
     expect(await a.send(s, msg, at(0))).toBe("ok");
     expect(seen[0].url).toBe("https://api.sandbox.push.apple.com/3/device/" + "ab".repeat(32));
-    expect(seen[0].headers).toMatchObject({ "apns-topic": "com.example.trialrun", "apns-push-type": "alert", "apns-priority": "10" });
+    expect(seen[0].headers).toMatchObject({ "apns-topic": "com.pawprentice.app", "apns-push-type": "alert", "apns-priority": "10" });
     expect(seen[0].body.aps.alert).toEqual({ title: msg.title, body: msg.body });
     const [h, c, sig] = seen[0].headers.authorization.replace("bearer ", "").split(".");
     expect(JSON.parse(new TextDecoder().decode(unb64u(h)))).toEqual({ alg: "ES256", kid: "KEY123" });
@@ -269,7 +269,7 @@ describe("APNs adapter (untested against Apple)", () => {
 });
 
 describe("FCM adapter (untested against Google)", () => {
-  const msg = { title: "Trial Run: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial", ttl: 1740 };
+  const msg = { title: "Pawprentice: Lunch", body: "Your turn. You have 29 minutes.", tag: "trialrun-2026-12-14-lunch", url: "./#trial", ttl: 1740 };
 
   it("gets an access token from the service account once, then sends HTTP v1 messages", async () => {
     const kp = (await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"])) as CryptoKeyPair;

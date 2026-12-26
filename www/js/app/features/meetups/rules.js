@@ -61,7 +61,7 @@ export function reminderList(list, words, now = Date.now()) {
 const utc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
 const tx = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\r?\n/g, "\\n");
 const fold = (l) => (l.length <= 70 ? l : l.match(/.{1,70}/g).join("\r\n "));
-export function icsFor(m, words, brand = "Trial Run", now = Date.now()) {
+export function icsFor(m, words, brand = "Pawprentice", now = Date.now()) {
   const start = new Date(m.starts_at).getTime();
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + brand + "//Meet-ups//EN", "BEGIN:VEVENT",
     "UID:meetup-" + m.id + "@trialrun", "DTSTAMP:" + utc(now), "DTSTART:" + utc(start), "DTEND:" + utc(start + m.duration_minutes * 60000),

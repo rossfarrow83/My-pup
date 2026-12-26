@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Trial Run end to end, against a real local stack (tests/integration/README.md). Started by run.sh once the local
+/* Pawprentice end to end, against a real local stack (tests/integration/README.md). Started by run.sh once the local
    Supabase is up; reads where it is from the environment:
      IT_API_URL, IT_ANON_KEY, IT_SERVICE_ROLE_KEY   the local Supabase API and its two keys (supabase status)
      IT_DB_URL                                      its database (as postgres), for checks only
@@ -163,7 +163,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ada = await phone("ada", SAVE("Ada Lovelace"));
     await ada.goto(APP + "#me");
     const s = await signIn(ada, ADA);
-    check(s.ok && /Trial Run/.test(s.subject), "sign-in: the emailed code (the app's own email template) signs Ada in", s);
+    check(s.ok && /Pawprentice/.test(s.subject), "sign-in: the emailed code (the app's own email template) signs Ada in", s);
     ids.ada = await db.userId(ADA);
     have.ada = check(!!ids.ada, "sign-in: the account exists in Supabase Auth") && s.ok;
     const first = await db.until(() => db.one("select state from public.progress where user_id = $1", [ids.ada]));
@@ -213,7 +213,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(sent && sent.status === "sent" && /^re_/.test(sent.provider_id || ""), "email: the Worker's cron sends it through the provider (Resend, stubbed) and marks it sent", sent);
     const msg = stubs.log.email.find((m) => m.body && JSON.stringify(m.body.to || "").includes(BEN));
     const emailed = msg && (/https?:\/\/[^\s"'<>]+#invite=[A-Za-z0-9-]+/.exec(`${msg.body.html || ""} ${msg.body.text || ""}`) || [])[0];
-    check(emailed && emailed.endsWith("#invite=" + code) && msg.body.from && /Trial Run/.test(msg.body.subject || ""), "email: Ben's email has the invite link, from the Trial Run address", msg && { subject: msg.body.subject, emailed });
+    check(emailed && emailed.endsWith("#invite=" + code) && msg.body.from && /Pawprentice/.test(msg.body.subject || ""), "email: Ben's email has the invite link, from the Pawprentice address", msg && { subject: msg.body.subject, emailed });
     /* Ben opens the link from the email, signs in, and joins. */
     ben = await phone("ben", SAVE("Ben Jones"));
     await ben.goto(emailed || link);
@@ -350,7 +350,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await until(ada, () => S.test.mc.mk === "server", null, "marked by the server");
     const closed = await db.one("select score, passed, outcome from public.test_attempts where id = $1", [att.att]);
     check(closed && closed.passed && closed.score === 20 && (await ada.evaluate(() => S.test.mc.score === 20 && S.test.mc.passed)), "marking: the answers are marked by the database (20 of 20, passed) and the app shows its mark", closed);
-    check(/Marked online by Trial Run/.test(await text(ada, "#mark-note")), "marking: the result says it was marked online");
+    check(/Marked online by Pawprentice/.test(await text(ada, "#mark-note")), "marking: the result says it was marked online");
     /* The other two parts and the trial are passed on the phone (not server-marked); then the certificate. */
     await ada.evaluate(() => { S.trial.status = "done"; ["hz", "rd"].forEach((k) => { S.test[k].passed = true; S.test[k].status = "done"; }); S.test.rd.score = 12; save(); go("pass"); });
     await ada.click('button[data-act="acert"]');
@@ -363,7 +363,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await v.goto(cert.link);
     await until(v, () => /Genuine certificate/.test(document.body.innerText), null, "verify.html says genuine");
     const vt = await v.locator("body").innerText();
-    check(/Genuine certificate/.test(vt) && /marked online by Trial Run/i.test(vt) && /\bA\b/.test(vt), "verify.html: anyone can check it (genuine, first initial, marked online)", vt.slice(0, 300));
+    check(/Genuine certificate/.test(vt) && /marked online by Pawprentice/i.test(vt) && /\bA\b/.test(vt), "verify.html: anyone can check it (genuine, first initial, marked online)", vt.slice(0, 300));
     await v.goto(APP + "verify.html?code=TRC-ZZZZ-ZZZZ");
     await until(v, () => !/Checking/i.test(document.body.innerText) && /not|no certificate/i.test(document.body.innerText), null, "verify.html: unknown code");
     check(!/Genuine certificate/.test(await v.locator("body").innerText()), "verify.html: an unknown code is not genuine");

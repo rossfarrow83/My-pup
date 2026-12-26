@@ -215,7 +215,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
         if (!created.length) return;
         const out = codesCsv(created, {}, K.tiers, cfg().siteUrl);
         await api.rpc("admin_kickops_exported", { p_kind: "backer_codes_csv", p_rows: out.rows, p_reason: a.reason });
-        download(`trial-run-backer-codes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+        download(`pawprentice-backer-codes-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
         flash(`Downloaded ${out.rows} new code(s). Keep the file safe and delete it once the codes are sent.`, "good");
       } finally { K.busy = false; }
       await refresh();
@@ -234,7 +234,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
       if (!a) return;
       const r = await api.rpc("admin_kickops_exported", { p_kind: "fulfilment_csv", p_rows: out.rows, p_reason: a.reason });
       if (!r.ok) return fail(r);
-      download(`trial-run-backer-status-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-backer-status-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} row(s). The download is recorded in the audit log.`, "good");
     },
     "ko-launch-show": async () => {
@@ -248,7 +248,7 @@ export function createKickops({ api, render, flash, download, msg, ask }) {
       if (!a) return;
       const r = await api.rpc("admin_kickops_exported", { p_kind: "launch_list_csv", p_rows: out.rows, p_reason: a.reason });
       if (!r.ok) return fail(r);
-      download(`trial-run-launch-list-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
+      download(`pawprentice-launch-list-${new Date().toISOString().slice(0, 10)}.csv`, out.text, "text/csv;charset=utf-8");
       flash(`Downloaded ${out.rows} row(s). The download is recorded in the audit log.`, "good");
     },
     "ko-launch-send": async () => {

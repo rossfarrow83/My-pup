@@ -1,4 +1,4 @@
-package com.example.trialrun.widgets;
+package com.pawprentice.app.widgets;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -11,8 +11,8 @@ import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
 
-import com.example.trialrun.MainActivity;
-import com.example.trialrun.R;
+import com.pawprentice.app.MainActivity;
+import com.pawprentice.app.R;
 
 import org.json.JSONObject;
 

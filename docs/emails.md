@@ -111,7 +111,7 @@ reminders off, unsubscribes, bounces or complains. Each reminder goes at most on
 Supabase's built-in email is for testing only (a few emails an hour). Point it at the same provider:
 
 - Supabase dashboard: Authentication, Emails, SMTP settings (or Project settings, Authentication). Turn on custom
-  SMTP. Sender email: the verified address (for example `hello@mail.<domain>`); sender name: Trial Run.
+  SMTP. Sender email: the verified address (for example `hello@mail.<domain>`); sender name: Pawprentice.
   - Resend: host `smtp.resend.com`, port `465` (or `587`), username `resend`, password: a Resend API key (make a
     separate "sending only" key for this).
   - Postmark: host `smtp.postmarkapp.com`, port `587`, username and password: the Server API token. Messages go
@@ -135,11 +135,11 @@ English for now (join.html is English only).
 
 ## GetResponse (not integrated)
 
-Ross has a GetResponse account, but it belongs to another venture (GOE Wellness). **Do not use it for Trial Run**:
-the people on Trial Run's lists consented to emails from Trial Run, not from that business, and mixing the two
+Ross has a GetResponse account, but it belongs to another venture (GOE Wellness). **Do not use it for Pawprentice**:
+the people on Pawprentice's lists consented to emails from Pawprentice, not from that business, and mixing the two
 would make it unclear who the controller is. Nothing here talks to GetResponse.
 
-If Trial Run later opens **its own** GetResponse account for marketing broadcasts (newsletters), keep lifecycle,
+If Pawprentice later opens **its own** GetResponse account for marketing broadcasts (newsletters), keep lifecycle,
 service and invite emails in the Worker, and connect only marketing, one of two ways:
 
 - **API** (GetResponse API v3, `https://api.getresponse.com/v3`, header `X-Auth-Token: api-key <key>`): a small
