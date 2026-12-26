@@ -1,6 +1,6 @@
 {
-  "about": "Written by scripts/site-images.mjs (docs/site.md): the website's screenshots of the app and its share picture. og.hash is what the share picture was drawn from (scripts/site-pages.mjs ogHash); --check fails when it no longer matches.",
-  "taken": "2026-12-25",
+  "about": "Written by scripts/site-images.mjs (docs/site.md): the website's screenshots of the app, the app's puppy drawing for the home page, and its share picture. og.hash is what the share picture was drawn from (scripts/site-pages.mjs ogHash); --check fails when it no longer matches.",
+  "taken": "2026-12-26",
   "app": "0.2.0",
   "size": "390 x 844 at 1.5x, light",
   "shots": {
@@ -40,10 +40,15 @@
       "h": 1170
     }
   },
+  "puppy": {
+    "file": "img/puppy.svg",
+    "w": 180,
+    "h": 140
+  },
   "og": {
     "file": "img/og.png",
     "w": 1200,
     "h": 630,
-    "hash": "3fef2de5b6987cfa"
+    "hash": "5d00d9369767acfa"
   }
 }

@@ -8,6 +8,7 @@
    scripts/store/screenshots.json (no sign-in, nothing from the network), light mode, reduced motion, at a 390 x 844
    phone, below the app's header (so the product's name and logo are not in them), saved as WebP: the road, the Learn screen, the test, and the realistic puppy trial (set-up, a key day, a
    decision card, the day's debrief). SHOTS in scripts/site-pages.mjs names them; site.json shot-<id> captions them.
+   The puppy (img/puppy.svg): the app's own puppy drawing as a self-contained SVG, for the home page's first screen.
    The share picture (1200 x 630 PNG): the mark, the tagline and the key-day screenshot on the brand's colours, in the
    display font. Not the product's name (it is in og:site_name), so a rebrand needs no new picture unless the tagline,
    colours or mark change; img/manifest.json records what it was drawn from and `site-pages.mjs --check` fails while
@@ -40,6 +41,7 @@ const W = 390, H = 844, SCALE = 1.5, QUALITY = 0.8;
 
 const browser = await chromium.launch();
 const shots = {};
+let puppy = null;
 try {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, colorScheme: "light", reducedMotion: "reduce",
     locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block", isMobile: true, hasTouch: true });
@@ -101,6 +103,20 @@ try {
   await page.waitForSelector('[data-sim="toPlanner"]', { timeout: 30000 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await webp("debrief");
+  /* The puppy for the home page's first screen: the app's own drawing (cardBody, the self-contained SVG the share card
+     uses), standing, as the demo state's puppy looks on the road. Decoration only: the page gives it no text. */
+  await open("road");
+  const pup = await page.evaluate(async () => {
+    const d = await import("/js/app/features/puppy/drawing.js"), g = await import("/js/app/features/puppy/growth.js");
+    return d.cardBody(g.pupDog(), "stand");
+  });
+  if (!/^<svg[\s>]/.test(pup) || !/<style>/.test(pup)) throw new Error("the puppy drawing is not a self-contained SVG");
+  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(pup);
+  const pupSvg = pup.replace(/^<svg /, '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ (role|aria-label|focusable)="[^"]*"/g, "") + "\n";
+  fs.writeFileSync(path.join(IMG, "puppy.svg"), pupSvg);
+  puppy = { file: "img/puppy.svg", w: vb ? +vb[1] : 180, h: vb ? +vb[2] : 140 };
+  console.log(`wrote www/${DIR}/img/puppy.svg (${Math.round(pupSvg.length / 1024)} KB)`);
+
   await ctx.close();
   const missing = SHOTS.filter((id) => !shots[id]);
   if (missing.length) throw new Error("not taken: " + missing.join(", "));
@@ -127,8 +143,8 @@ try {
 }
 const version = (/APP_VERSION = "([^"]+)"/.exec(fs.readFileSync(path.join(WWW, "js/app/core/version.js"), "utf8")) || [])[1] || "";
 fs.writeFileSync(path.join(WWW, IMG_MANIFEST), JSON.stringify({
-  about: "Written by scripts/site-images.mjs (docs/site.md): the website's screenshots of the app and its share picture. og.hash is what the share picture was drawn from (scripts/site-pages.mjs ogHash); --check fails when it no longer matches.",
+  about: "Written by scripts/site-images.mjs (docs/site.md): the website's screenshots of the app, the app's puppy drawing for the home page, and its share picture. og.hash is what the share picture was drawn from (scripts/site-pages.mjs ogHash); --check fails when it no longer matches.",
   taken: new Date().toISOString().slice(0, 10), app: version, size: `${W} x ${H} at ${SCALE}x, light`,
-  shots, og: { file: OG.file, w: OG.w, h: OG.h, hash: ogHash(WWW, brand) }
+  shots, puppy, og: { file: OG.file, w: OG.w, h: OG.h, hash: ogHash(WWW, brand) }
 }, null, 2) + "\n");
 console.log(`wrote www/${IMG_MANIFEST}. Now run npm run site, look at the pictures, and commit them.`);

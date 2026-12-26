@@ -11,15 +11,16 @@ owner switches indexing on (below), and nothing in the app links to it.
 
 | Page | File | What is on it |
 |---|---|---|
-| Home | `site/index.html` | The tagline, "Try it free" (into the app) and "Join the waitlist" (`join.html`); how it works in three steps (learn, live with a virtual puppy, pass the test and get the certificate); the puppy game with four screenshots of the realistic trial; who it is for (puppy now; kitten and adult rescue dog "Coming soon" while their flags are off; families); rescues and breeders; pricing in a line; eight free guides (`guides/`); "Honest about where we are"; four questions |
+| Home | `site/index.html` | The tagline, "Try it free" (into the app) and "Join the waitlist" (`join.html`) beside the app's own puppy drawing with the paw L-plate as a badge; why practise first (three things the app does: the trial, the breed matcher, the test and certificate); how it works in three steps (learn, live with a virtual puppy, pass the test and get the certificate); the puppy game with four screenshots of the realistic trial; who it is for (puppy now; kitten and adult rescue dog "Coming soon" while their flags are off; families); rescues and breeders; pricing in a line; eight free guides (`guides/`); "Honest about where we are"; four questions |
 | How it works | `site/how-it-works.html` | The road (stop titles from `road.json`), the lessons (titles from `lessons.json`), the trial, the test's three parts, the P-plate and certificate ("not a qualification or a licence"), the breed matcher; a health-information notice |
 | Rescues and breeders | `site/partners.html` | How partners invite people, what they see and never see (from `docs/partner-guide.md`), checked by hand, the partner plans (`data/partner-plans.json`, marked **Not final**), how to take part (support page; the portal link only with `flags.partnerPortal`), the certificate check, the local services directory (`provider-apply.html`) |
 | Pricing | `site/pricing.html` | Free right now; the launch subscription and the second-person add-on (marked **Launch pricing**, "final terms at checkout", "You can cancel any time"); what is always free (from `access.json` and the lesson titles); the pre-order button only once `checkoutUrl` is set |
 | About | `site/about.html` | Mission, how we work, **who we are (a marked gap for Ross)**, contact |
 | Questions | `site/faq.html` | Twelve questions and answers (eleven once the kitten and rescue courses are on) |
 
-Every page has the brand's mark and name, a menu (a row of links from 1000 px, a "Menu" button below that), a draft
-banner while any of its wording is not approved, "Where the numbers come from" (each figure on the page and the file it
+Every page has the brand's mark and name, a menu (a row of links from 1000 px, a "Menu" button below that), a slim draft
+bar under the header while any of its wording is not approved (it says the site is not launched and its wording is still
+being checked), "Where the numbers come from" (each figure on the page and the file it
 is read from), and a footer: how it works, pricing, guides, waitlist, questions, support, service status, certificate
 check, partners, directory, privacy, terms, security, about; **Back us on Kickstarter and Our supporters only when
 `config.js` `kickstarterUrl` is set**. Light and dark follow the system; it works from 320 to 1440 px and beyond, by
@@ -68,8 +69,9 @@ lawyer what a pre-order taken before launch commits you to (refunds, delivery da
 `npm run site:images` (`scripts/site-images.mjs`, needs Playwright: `NODE_PATH=$(npm root -g)`) takes fresh
 screenshots of the live app in `www/` (the App Review demo state, a 390 x 844 phone, light, reduced motion) below the
 app's header, so the product's name and logo are not in them, and saves them as WebP (about 30 to 40 KB each): the
-road, Learn, the test, and the realistic trial's set-up, key day 1, a decision card and the day's debrief. It also
-draws the share picture `og.png` (1200 x 630: the mark, the tagline and the key-day screenshot) and writes
+road, Learn, the test, and the realistic trial's set-up, key day 1, a decision card and the day's debrief. It saves the
+app's own puppy drawing as `puppy.svg` (the self-contained SVG the share card uses, about 45 KB, 8 KB compressed) for
+the home page's first screen; `--check` fails while it is missing. It also draws the share picture `og.png` (1200 x 630: the mark, the tagline and the key-day screenshot) and writes
 `manifest.json`. `site-pages.mjs --check` fails while the share picture was drawn from a different tagline, colours,
 mark or screenshot. Run it again after a visible change to the app; then `npm run site`. No video clip yet (optional:
 if one is added, make it muted, looping, `preload="none"` and never autoplaying with sound).

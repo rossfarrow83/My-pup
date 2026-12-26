@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="rig pr pr-art2 pr-size-L pr-coat-solid pr-ear-drop pr-e-high pr-reduced pr-still" viewBox="0 0 180 140" style="--pr-coat:#8A4B2A;--pr-light:#A7785F;--pr-mark:#F5EFE6;--pr-pat:#8A4B2A;--pr-collar:#C8202F;--pr-band:transparent;--pr-leg:30;--pr-hip:43;--pr-reach:37" data-clip="idle" data-ears="neutral" data-eyes="soft" data-mouth="relaxed" data-tail="neutral" data-wag="loose" data-weight="centred" data-freeze="0" data-brow="0" data-dull="0" data-sig=""><style>
+.pr{overflow:visible;--pr-slow:1;--pr-tempo:1;--pr-k:calc(var(--pr-slow) * var(--pr-tempo));--pr-line:#2A2018;--pr-p:.3s;--pr-a:0;--pr-bh:0}
+.pr.pr-e-high{--pr-tempo:.85}.pr.pr-e-low{--pr-tempo:1.15}
+.pr .pr-j,.pr .pr-c{transform-box:view-box;transform-origin:0 0}
+.pr .pr-j{transition:transform calc(.34s * var(--pr-slow)) ease-in-out}
+.pr .pr-v,.pr .pr-brow,.pr .pr-tongue-c,.pr .pr-zzz-c,.pr .pr-snap-c{transition:opacity calc(.16s * var(--pr-slow)) ease-in-out}
+
+/* paint roles (docs/puppy-art-spec.md) */
+.pr .pr-coat{fill:var(--pr-coat)}.pr .pr-light{fill:var(--pr-light)}.pr .pr-mark{fill:var(--pr-mark);visibility:hidden}.pr.pr-marks .pr-mark{visibility:visible}
+.pr .pr-shade{fill:rgba(0,0,0,.2)}.pr .pr-inner{fill:#D98F96;opacity:.75}.pr .pr-ink{fill:#1B1B1B}.pr .pr-white{fill:#FFF}.pr .pr-pink{fill:#E8798F}.pr :not(g).pr-mouth{fill:#5A1F2A}
+.pr .pr-inkline{fill:none;stroke:#1B1B1B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pr .pr-accent{fill:var(--pr-band);stroke:rgba(0,0,0,.25);stroke-width:1}.pr .pr-accentline{fill:none;stroke:var(--pr-collar);stroke-width:5;stroke-linecap:round}.pr .pr-gold{fill:#F2C230}
+.pr .pr-shadowfill{fill:rgba(0,0,0,.14)}.pr .pr-ol{fill:none;stroke:var(--pr-line);stroke-width:3;stroke-linejoin:round}
+.pr .pr-patfill{fill:var(--pr-pat)}.pr .pr-patline{stroke:var(--pr-pat);stroke-width:2.4;stroke-linecap:round}
+.pr .pr-zline{fill:none;stroke:#4F6F96;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.pr .pr-fxline{stroke:var(--pr-line);stroke-width:3;stroke-linecap:round}
+.pr .pr-halos{display:none}.pr .pr-halo{fill:none;stroke:#F1E8DA;stroke-width:6.5;stroke-linejoin:round}
+/* the outline against the room: dark on light floors; light in the dark Puppy tab room; at night in the game room, where
+   the floor is dimmed but the furniture can still be light, dark with a light halo outside it, so one of the two
+   always stands out */
+.sim-scene:has(.sim-dark) .pr .pr-halos,.sim-scene[data-night="1"][data-room="garden"] .pr .pr-halos{display:inline}
+:root[data-theme="dark"] .scene .pr,.dark .scene .pr{--pr-line:#F1E8DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene .pr{--pr-line:#F1E8DA}}
+@media (forced-colors:active){.pr{forced-color-adjust:none}}
+
+/* variants: eyes, mouth, brow, tongue, zzz, snap lines */
+.pr .pr-v,.pr .pr-brow,.pr .pr-tongue-c,.pr .pr-zzz-c,.pr .pr-snap-c{opacity:0}
+.pr[data-eyes="soft"] .pr-eyes-soft,.pr[data-eyes="wide"] .pr-eyes-wide,.pr[data-eyes="whale"] .pr-eyes-whale,.pr[data-eyes="closed"] .pr-eyes-closed{opacity:1}
+.pr[data-mouth="closed"] .pr-mouth-closed,.pr[data-mouth="relaxed"] .pr-mouth-relaxed,.pr[data-mouth="open"] .pr-mouth-open,.pr[data-mouth="tight"] .pr-mouth-tight,.pr[data-mouth="growl"] .pr-mouth-growl{opacity:1}
+.pr[data-brow="1"] .pr-brow{opacity:1}
+.pr[data-clip="sleep"] .pr-zzz-c{opacity:1}
+
+/* ---------- layers ---------- */
+.pr[data-ears="forward"] .pr-earNear,.pr[data-ears="forward"] .pr-earFar{transform:rotate(-12deg)}
+.pr[data-ears="back"] .pr-earNear,.pr[data-ears="back"] .pr-earFar{transform:rotate(20deg)}
+.pr[data-ears="flat"] .pr-earNear,.pr[data-ears="flat"] .pr-earFar{transform:rotate(34deg) translate(1px,-1px)}
+.pr.pr-ear-bat[data-ears="forward"] .pr-earNear,.pr.pr-ear-rose[data-ears="forward"] .pr-earNear,.pr.pr-ear-bat[data-ears="forward"] .pr-earFar,.pr.pr-ear-rose[data-ears="forward"] .pr-earFar{transform:rotate(8deg)}
+.pr.pr-ear-bat[data-ears="back"] .pr-earNear,.pr.pr-ear-rose[data-ears="back"] .pr-earNear,.pr.pr-ear-bat[data-ears="back"] .pr-earFar,.pr.pr-ear-rose[data-ears="back"] .pr-earFar{transform:rotate(-26deg)}
+.pr.pr-ear-bat[data-ears="flat"] .pr-earNear,.pr.pr-ear-rose[data-ears="flat"] .pr-earNear,.pr.pr-ear-bat[data-ears="flat"] .pr-earFar,.pr.pr-ear-rose[data-ears="flat"] .pr-earFar{transform:rotate(-58deg) translate(2px,4px)}
+.pr[data-tail="high"] .pr-tail{transform:rotate(26deg)}
+.pr[data-tail="low"] .pr-tail{transform:rotate(-58deg)}
+.pr[data-tail="tucked"] .pr-tail{transform:rotate(-118deg) translate(2px,2px)}
+.pr[data-weight="back"] .pr-wt{transform:translateX(-2px)}
+.pr[data-weight="forward"] .pr-wt{transform:translateX(2px)}
+
+/* ---------- clips: the pose of each ---------- */
+.pr[data-clip="sit"] .pr-all,.pr[data-clip="paw"] .pr-all,.pr[data-clip="whine"] .pr-all{transform:translateY(calc(var(--pr-hip) * .4px))}
+.pr[data-clip="sit"] .pr-lean,.pr[data-clip="paw"] .pr-lean,.pr[data-clip="whine"] .pr-lean{transform:rotate(-24deg)}
+.pr[data-clip="sit"] .pr-legBackNear,.pr[data-clip="sit"] .pr-legBackFar,.pr[data-clip="paw"] .pr-legBackNear,.pr[data-clip="paw"] .pr-legBackFar,.pr[data-clip="whine"] .pr-legBackNear,.pr[data-clip="whine"] .pr-legBackFar{transform:rotate(-40deg) scale(1,.5)}
+.pr[data-clip="sit"] .pr-legFrontNear,.pr[data-clip="sit"] .pr-legFrontFar,.pr[data-clip="paw"] .pr-legFrontFar,.pr[data-clip="whine"] .pr-legFrontNear,.pr[data-clip="whine"] .pr-legFrontFar{transform:rotate(24deg) scale(1,1.02)}
+.pr[data-clip="paw"] .pr-legFrontNear{transform:rotate(-48deg) scale(1,.85)}
+.pr[data-clip="sit"] .pr-head,.pr[data-clip="paw"] .pr-head{transform:rotate(18deg)}
+.pr[data-clip="whine"] .pr-head{transform:rotate(4deg) translate(-1px,-2px)}
+.pr[data-clip="settle"] .pr-all,.pr[data-clip="sleep"] .pr-all,.pr[data-clip="chew"] .pr-all{transform:translateY(calc(var(--pr-hip) * .66px))}
+.pr[data-clip="settle"] .pr-legBackNear,.pr[data-clip="settle"] .pr-legBackFar,.pr[data-clip="sleep"] .pr-legBackNear,.pr[data-clip="sleep"] .pr-legBackFar,.pr[data-clip="chew"] .pr-legBackNear,.pr[data-clip="chew"] .pr-legBackFar{transform:rotate(-78deg) scale(1,.5)}
+.pr[data-clip="settle"] .pr-legFrontNear,.pr[data-clip="settle"] .pr-legFrontFar,.pr[data-clip="sleep"] .pr-legFrontNear,.pr[data-clip="sleep"] .pr-legFrontFar,.pr[data-clip="chew"] .pr-legFrontNear,.pr[data-clip="chew"] .pr-legFrontFar{transform:rotate(-82deg) scale(1,.72)}
+.pr[data-clip="settle"] .pr-head{transform:translate(0,3px) rotate(4deg)}
+.pr[data-clip="sleep"] .pr-head{transform:translate(-1px,calc(var(--pr-hip) * .14px)) rotate(17deg)}
+.pr[data-clip="chew"] .pr-head{transform:translate(2px,4px) rotate(10deg)}
+.pr[data-clip="bow"] .pr-lean{transform:rotate(15deg)}
+.pr[data-clip="bow"] .pr-legFrontNear,.pr[data-clip="bow"] .pr-legFrontFar{transform:rotate(-66deg) scale(1,.66)}
+.pr[data-clip="bow"] .pr-legBackNear,.pr[data-clip="bow"] .pr-legBackFar{transform:rotate(-15deg)}
+.pr[data-clip="bow"] .pr-head{transform:rotate(-14deg) translate(-2px,-1px)}
+.pr[data-clip="squat"] .pr-all{transform:translateY(calc(var(--pr-hip) * .26px))}
+.pr[data-clip="squat"] .pr-lean{transform:rotate(-12deg)}
+.pr[data-clip="squat"] .pr-legBackNear,.pr[data-clip="squat"] .pr-legBackFar{transform:rotate(-30deg) scale(1,.66)}
+.pr[data-clip="squat"] .pr-legFrontNear,.pr[data-clip="squat"] .pr-legFrontFar{transform:rotate(12deg)}
+.pr[data-clip="cower"] .pr-all{transform:translateY(calc(var(--pr-hip) * .34px))}
+.pr[data-clip="cower"] .pr-lean{transform:rotate(-3deg)}
+.pr[data-clip="cower"] .pr-legBackNear,.pr[data-clip="cower"] .pr-legBackFar{transform:rotate(-26deg) scale(1,.66)}
+.pr[data-clip="cower"] .pr-legFrontNear,.pr[data-clip="cower"] .pr-legFrontFar{transform:rotate(-18deg) scale(1,.72)}
+.pr[data-clip="cower"] .pr-head{transform:translate(-4px,7px) rotate(12deg)}
+.pr[data-clip="freeze"] .pr-lean{transform:rotate(-3deg)}
+.pr[data-clip="freeze"] .pr-head{transform:translate(2px,-2px) rotate(-5deg)}
+.pr[data-clip="sniff"] .pr-head,.pr[data-clip="eat"] .pr-head{transform:translate(-2px,calc(var(--pr-hip) * .5px)) rotate(36deg)}
+.pr[data-clip="mouthy"] .pr-head{transform:translate(3px,3px) rotate(9deg)}
+.pr[data-clip="play"] .pr-lean{transform:rotate(-4deg)}
+.pr[data-clip="play"] .pr-head{transform:rotate(-6deg)}
+.pr[data-clip="trot"] .pr-lean,.pr[data-clip="zoomies"] .pr-lean{transform:rotate(3deg)}
+.pr[data-clip="zoomies"] .pr-head{transform:translate(2px,2px) rotate(6deg)}
+.pr[data-clip="jump"] .pr-all{transform:translateY(-2px)}
+.pr[data-clip="jump"] .pr-lean{transform:rotate(-40deg)}
+.pr[data-clip="jump"] .pr-legFrontNear,.pr[data-clip="jump"] .pr-legFrontFar{transform:rotate(-34deg) scale(1,.92)}
+.pr[data-clip="jump"] .pr-legBackNear,.pr[data-clip="jump"] .pr-legBackFar{transform:rotate(36deg)}
+.pr[data-clip="jump"] .pr-head{transform:rotate(30deg)}
+.pr[data-clip="carried"] .pr-all{transform:translateY(-14px)}
+.pr[data-clip="carried"] .pr-legBackNear,.pr[data-clip="carried"] .pr-legBackFar,.pr[data-clip="carried"] .pr-legFrontNear,.pr[data-clip="carried"] .pr-legFrontFar{transform:rotate(8deg) scale(1,.9)}
+.pr[data-clip="carried"] .pr-ground{opacity:.35;transform:scale(.7,1)}
+.pr .pr-ground{transition:transform calc(.34s * var(--pr-slow)),opacity calc(.34s * var(--pr-slow))}
+
+/* ---------- cycles ---------- */
+.pr[data-clip="walk"]{--pr-legs:pr-swing;--pr-a:14;--pr-p:.32s;--pr-bob:pr-bob;--pr-bh:1.2}
+.pr[data-clip="trot"]{--pr-legs:pr-swing;--pr-a:22;--pr-p:.2s;--pr-bob:pr-bob;--pr-bh:2}
+.pr[data-clip="zoomies"]{--pr-legs:pr-swing;--pr-a:30;--pr-p:.14s;--pr-bob:pr-bob;--pr-bh:3}
+.pr[data-clip="sniff"]{--pr-legs:pr-swing;--pr-a:6;--pr-p:.5s}
+.pr[data-clip="play"]{--pr-legs:pr-swing;--pr-a:16;--pr-p:.22s;--pr-bob:pr-bob;--pr-bh:4}
+.pr[data-clip="mouthy"]{--pr-legs:pr-swing;--pr-a:8;--pr-p:.25s}
+.sim-pup.moving .pr[data-clip="idle"],.sim-pup.moving .pr[data-clip="wag"]{--pr-legs:pr-swing;--pr-a:13;--pr-p:.3s;--pr-bob:pr-bob;--pr-bh:1.2}
+.pr .pr-legBackNear-c,.pr .pr-legFrontFar-c{animation:var(--pr-legs,none) calc(var(--pr-p) * var(--pr-k)) ease-in-out infinite alternate}
+.pr .pr-legBackFar-c,.pr .pr-legFrontNear-c{animation:var(--pr-legs,none) calc(var(--pr-p) * var(--pr-k)) ease-in-out calc(var(--pr-p) * var(--pr-k) * -1) infinite alternate}
+.pr .pr-all-c{animation:var(--pr-bob,none) calc(var(--pr-p) * var(--pr-k) / 2) ease-in-out infinite alternate}
+.pr[data-clip="zoomies"] .pr-wt-c{animation:pr-dart calc(1.1s * var(--pr-k)) ease-in-out infinite alternate}
+.pr .pr-body-c{animation:pr-breathe calc(1.4s * var(--pr-k)) ease-in-out infinite alternate}
+.pr[data-clip="settle"] .pr-body-c,.pr[data-clip="chew"] .pr-body-c{animation-duration:calc(2s * var(--pr-k))}
+.pr[data-clip="sleep"] .pr-body-c{animation:pr-breathe-deep calc(2.4s * var(--pr-k)) ease-in-out infinite alternate}
+.pr[data-clip="sleep"] .pr-zzz-c{animation:pr-zz calc(2.8s * var(--pr-slow)) ease-in-out infinite}
+.pr[data-wag="loose"] .pr-tail-c{animation:pr-wag calc(.3s * var(--pr-k)) ease-in-out infinite alternate;--pr-w:11}
+.pr[data-wag="fast"] .pr-tail-c{animation:pr-wag calc(.16s * var(--pr-k)) ease-in-out infinite alternate;--pr-w:16}
+.pr[data-clip="sniff"] .pr-head-c,.pr[data-clip="eat"] .pr-head-c{animation:pr-nod calc(.3s * var(--pr-k)) ease-in-out infinite alternate;--pr-n:3}
+.pr[data-clip="chew"] .pr-head-c{animation:pr-nod calc(.5s * var(--pr-k)) ease-in-out infinite alternate;--pr-n:5}
+.pr[data-clip="chew"] .pr-mouth-open{animation:pr-chomp calc(1s * var(--pr-k)) ease-in-out infinite}
+.pr[data-clip="mouthy"] .pr-head-c{animation:pr-dart-head calc(.3s * var(--pr-k)) ease-in-out infinite alternate}
+.pr[data-clip="play"] .pr-head-c{animation:pr-nod calc(.44s * var(--pr-k)) ease-in-out infinite alternate;--pr-n:-5}
+.pr[data-clip="wag"] .pr-lean-c{animation:pr-wiggle calc(.3s * var(--pr-k)) ease-in-out infinite alternate}
+.pr[data-clip="idle"] .pr-head-c{animation:pr-look calc(5s * var(--pr-k)) ease-in-out infinite}
+.pr[data-freeze="1"] .pr-c{animation-play-state:paused}
+
+/* ---------- signals (data-sig) ---------- */
+.pr[data-sig~="yawnNotTired"] .pr-head-c,.pr[data-sig~="yawnTired"] .pr-head-c{animation:pr-yawn calc(1.2s * var(--pr-slow)) ease-in-out 1}
+.pr[data-sig~="yawnNotTired"] .pr-j.pr-mouth,.pr[data-sig~="yawnTired"] .pr-j.pr-mouth{transform:scale(1.4)}
+.pr[data-sig~="lipLick"] .pr-tongue-c{animation:pr-lick calc(.45s * var(--pr-slow)) ease-in-out 1}
+.pr[data-sig~="blink"] .pr-eyes-c{animation:pr-blink calc(.4s * var(--pr-slow)) ease-in-out 2}
+.pr[data-sig~="slowBlink"] .pr-eyes-c{animation:pr-blink calc(1s * var(--pr-slow)) ease-in-out 1}
+.pr[data-sig~="headTurn"] .pr-head{transform:translate(-5px,-2px) rotate(-14deg)}
+.pr[data-sig~="whaleEye"] .pr-head{transform:translate(-3px,0) rotate(-8deg)}
+.pr[data-sig~="bodyTurn"] .pr-turn{transform:scale(-1,1)}
+/* the flip itself is instant (a transition would pass through a sliver); the turn-away keyframes widen it from 58% */
+.pr .pr-j.pr-turn{transition:none}
+.pr[data-sig~="bodyTurn"]:not([data-sig~="circling"]) .pr-turn-c{animation:pr-turnaway calc(.3s * var(--pr-slow)) ease-out 1}
+.pr[data-sig~="crouchEarsBack"] .pr-sig{transform:translateY(calc(var(--pr-hip) * .22px))}
+.pr[data-sig~="crouchEarsBack"] .pr-legBackNear,.pr[data-sig~="crouchEarsBack"] .pr-legBackFar,.pr[data-sig~="crouchEarsBack"] .pr-legFrontNear,.pr[data-sig~="crouchEarsBack"] .pr-legFrontFar{transform:scale(1,.76)}
+.pr[data-sig~="pawLift"] .pr-legFrontNear{transform:rotate(-52deg) scale(1,.8)}
+.pr[data-sig~="stiffen"] .pr-sig,.pr[data-sig~="growl"] .pr-sig{transform:translateY(-1px)}
+.pr[data-sig~="growl"] .pr-head{transform:translate(1px,2px) rotate(5deg)}
+.pr[data-sig~="airSnap"] .pr-head-c{animation:pr-snap calc(.3s * var(--pr-slow)) ease-out 1}
+.pr[data-sig~="airSnap"] .pr-snap-c{opacity:1}
+.pr[data-sig~="noseDown"] .pr-head{transform:translate(-2px,calc(var(--pr-hip) * .5px)) rotate(36deg)}
+.pr[data-sig~="restless"] .pr-wt-c{animation:pr-fidget calc(.7s * var(--pr-slow)) ease-in-out infinite alternate}
+.pr[data-sig~="circling"] .pr-turn-c{animation:pr-circle calc(2s * var(--pr-slow)) ease-in-out infinite}
+.pr[data-sig~="atDoor"] .pr-head{transform:translate(-1px,-2px) rotate(-12deg)}
+.pr[data-sig~="whineSoft"] .pr-head,.pr[data-sig~="crying"] .pr-head{transform:translate(-1px,-3px) rotate(-16deg)}
+.pr[data-sig~="looseWiggle"] .pr-lean-c{animation:pr-wiggle calc(.32s * var(--pr-slow)) ease-in-out infinite alternate}
+.pr[data-sig~="playBow"] .pr-lean{transform:rotate(15deg)}
+.pr[data-sig~="playBow"] .pr-legFrontNear,.pr[data-sig~="playBow"] .pr-legFrontFar{transform:rotate(-66deg) scale(1,.66)}
+.pr[data-sig~="playBow"] .pr-legBackNear,.pr[data-sig~="playBow"] .pr-legBackFar{transform:rotate(-15deg)}
+.pr[data-sig~="grabbing"] .pr-head-c{animation:pr-dart-head calc(.3s * var(--pr-slow)) ease-in-out infinite alternate}
+.pr[data-sig~="jumpingUp"] .pr-lean{transform:rotate(-40deg)}
+.pr[data-sig~="jumpingUp"] .pr-legFrontNear,.pr[data-sig~="jumpingUp"] .pr-legFrontFar{transform:rotate(-34deg) scale(1,.92)}
+.pr[data-sig~="jumpingUp"] .pr-legBackNear,.pr[data-sig~="jumpingUp"] .pr-legBackFar{transform:rotate(36deg)}
+.pr[data-dull="1"] .pr-head{transform:translate(-2px,4px) rotate(8deg)}
+.pr[data-dull="1"] .pr-tail{transform:rotate(-58deg)}
+
+/* ---------- reduced motion: no cycles, no moving into place; poses crossfade (rig.js) and signals hold still ---------- */
+.pr.pr-reduced .pr-j,.pr.pr-reduced .pr-ground{transition:none}
+.pr.pr-reduced .pr-c,.pr.pr-reduced .pr-v,.pr.pr-reduced .pr-mouth-open{animation:none !important}
+.pr.pr-reduced[data-sig~="yawnNotTired"] .pr-head-c,.pr.pr-reduced[data-sig~="yawnTired"] .pr-head-c{transform:rotate(-12deg)}
+.pr.pr-reduced[data-sig~="lipLick"] .pr-tongue-c{opacity:1}
+.pr.pr-reduced[data-sig~="blink"] .pr-eyes-c,.pr.pr-reduced[data-sig~="slowBlink"] .pr-eyes-c{transform:scale(1,.12)}
+.pr.pr-reduced[data-sig~="circling"] .pr-turn-c{transform:scale(-1,1)}
+.pr.pr-reduced[data-sig~="looseWiggle"] .pr-lean-c{transform:rotate(3deg)}
+.pr.pr-reduced[data-sig~="grabbing"] .pr-head-c,.pr.pr-reduced[data-sig~="airSnap"] .pr-head-c{transform:translateX(3px)}
+.pr.pr-reduced[data-sig~="restless"] .pr-wt-c{transform:translateX(-2px)}
+.pr.pr-reduced[data-clip="sleep"] .pr-zzz-c{opacity:1}
+
+/* ---------- pausing: off screen, page hidden, or a still picture ---------- */
+.pr-offscreen .pr *,.pr-hidden .pr *,.pr.pr-still *{animation-play-state:paused !important}
+.pr.pr-still .pr-j{transition:none}
+
+/* ---------- keyframes ---------- */
+@keyframes pr-swing{from{transform:rotate(calc(var(--pr-a) * -1deg))}to{transform:rotate(calc(var(--pr-a) * 1deg))}}
+@keyframes pr-bob{from{transform:translateY(0)}to{transform:translateY(calc(var(--pr-bh) * -1px))}}
+@keyframes pr-dart{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+@keyframes pr-breathe{from{transform:scale(1,1)}to{transform:scale(1,1.03)}}
+@keyframes pr-breathe-deep{from{transform:scale(1,1)}to{transform:scale(1.01,1.06)}}
+@keyframes pr-wag{from{transform:rotate(calc(var(--pr-w) * -1deg))}to{transform:rotate(calc(var(--pr-w) * 1deg))}}
+@keyframes pr-nod{from{transform:rotate(0)}to{transform:rotate(calc(var(--pr-n) * 1deg))}}
+@keyframes pr-chomp{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes pr-dart-head{from{transform:translate(0,0)}to{transform:translate(4px,1px)}}
+@keyframes pr-wiggle{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes pr-look{0%,40%,100%{transform:rotate(0)}50%,80%{transform:rotate(-5deg)}}
+@keyframes pr-zz{0%{opacity:0;transform:translate(0,4px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(3px,-6px)}}
+@keyframes pr-yawn{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-14deg)}}
+@keyframes pr-lick{0%,100%{opacity:0;transform:scale(1,.2)}35%,65%{opacity:1;transform:scale(1,1)}}
+@keyframes pr-blink{0%,100%{transform:scale(1,1)}45%,55%{transform:scale(1,.1)}}
+@keyframes pr-snap{0%,100%{transform:translate(0,0)}40%{transform:translate(6px,-1px)}}
+@keyframes pr-fidget{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+/* circling: the puppy turns away and back. A side-on drawing flipped with scale(-1,1) passes through a sliver on the
+   way (scale 0), so the turn narrows only to 58% (body end on, a little taller), flips in one step there, and widens
+   again: it reads as a turn at every moment, never as a line. bodyTurn's turn away is the same, once. */
+@keyframes pr-circle{0%,100%{transform:scale(1,1);animation-timing-function:ease-in}20%{transform:scale(.58,1.03);animation-timing-function:steps(1,end)}21%{transform:scale(-.58,1.03);animation-timing-function:ease-out}40%,60%{transform:scale(-1,1);animation-timing-function:ease-in}79%{transform:scale(-.58,1.03);animation-timing-function:steps(1,end)}80%{transform:scale(.58,1.03);animation-timing-function:ease-out}}
+@keyframes pr-turnaway{from{transform:scale(.58,1.03)}to{transform:scale(1,1)}}
+
+.pr.pr-art2{--pr-line:#17201B}
+/* a dark coat (black, charcoal): outlines a lighter shade of the coat, or the legs, ears and tail ran into the body */
+.pr.pr-art2.pr-coat-dark{--pr-line:var(--pr-dline)}
+:root[data-theme="dark"] .scene .pr.pr-art2,:root[data-theme="dark"] .road-pup .pr.pr-art2,:root[data-theme="dark"] .look .pr.pr-art2,.dark .scene .pr.pr-art2,.dark .road-pup .pr.pr-art2,.dark .look .pr.pr-art2{--pr-line:#F1E8DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene .pr.pr-art2,:root:not([data-theme="light"]) .road-pup .pr.pr-art2,:root:not([data-theme="light"]) .look .pr.pr-art2{--pr-line:#F1E8DA}}
+.pr.pr-art2 .pr-ol{stroke-width:2.6}
+.pr.pr-art2 .pr-ink{fill:#17201B}.pr.pr-art2 .pr-inkline{stroke:#17201B;stroke-width:1.9}
+.pr.pr-art2 .pr-ring{fill:var(--pr-light)}.pr.pr-art2 .pr-tint{fill:rgba(0,0,0,.1)}.pr.pr-art2 .pr-shade{fill:rgba(0,0,0,.22)}
+.pr.pr-art2 .pr-toe{fill:none;stroke:#17201B;stroke-width:1.1;stroke-linecap:round;opacity:.5}
+.pr.pr-art2 .pr-blush{fill:#E8798F;opacity:.4}.pr.pr-art2 .pr-hi{fill:#FFF;opacity:.85}
+.pr.pr-art2 .pr-browhalo{fill:none;stroke:var(--pr-light);stroke-width:3.6;stroke-linecap:round}
+.pr.pr-art2 .pr-shadowfill{fill:rgba(23,32,27,.1)}.pr.pr-art2 .pr-shadowcore{fill:rgba(23,32,27,.12)}
+.pr.pr-art2 .pr-drop{fill:#BFE0F5;stroke:var(--pr-line);stroke-width:1.4;stroke-linejoin:round}
+.pr.pr-art2 .pr-puff{fill:none;stroke:var(--pr-line);stroke-width:1.3;opacity:.8}
+.pr.pr-art2 .pr-fxline{stroke-width:2.2}
+.pr.pr-art2 .pr-inner{fill:#E39AA4;opacity:.85}
+.pr.pr-art2 .pr-zline{stroke:#2F6B4F}
+
+/* brows: neutral unless the body says otherwise */
+.pr.pr-art2 .pr-brows-v{opacity:0;transition:opacity calc(.16s * var(--pr-slow)) ease-in-out}
+.pr.pr-art2 .pr-brows-neutral{opacity:1}
+.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-v,.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-neutral,.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-soft,.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-worried,.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-tense{opacity:0}.pr.pr-art2:is([data-eyes="wide"],[data-clip="play"],[data-clip="bow"],[data-clip="zoomies"],[data-clip="mouthy"],[data-clip="jump"],[data-clip="wag"],[data-sig~="atDoor"],[data-sig~="playBow"],[data-sig~="looseWiggle"]) .pr-brows-raised{opacity:1}
+.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-v,.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-neutral,.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-raised,.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-worried,.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-tense{opacity:0}.pr.pr-art2:is([data-clip="settle"],[data-clip="sleep"],[data-clip="chew"],[data-eyes="closed"],[data-sig~="yawnTired"],[data-sig~="slowBlink"]) .pr-brows-soft{opacity:1}
+.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-v,.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-neutral,.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-raised,.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-soft,.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-tense{opacity:0}.pr.pr-art2:is([data-ears="back"]:not([data-clip="zoomies"]):not([data-clip="wag"]),[data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-clip="whine"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"],[data-sig~="quietOffColour"],[data-dull="1"]) .pr-brows-worried{opacity:1}
+.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-v,.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-neutral,.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-raised,.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-soft,.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-worried{opacity:0}.pr.pr-art2:is([data-brow="1"],[data-freeze="1"],[data-sig~="stiffen"],[data-sig~="growl"],[data-mouth="growl"]) .pr-brows-tense{opacity:1}
+
+/* cues drawn as shapes */
+.pr.pr-art2 .pr-fx-v,.pr.pr-art2 .pr-fxBody-v{transition:opacity calc(.2s * var(--pr-slow)) ease-in-out}
+.pr.pr-art2:is([data-ears="flat"],[data-tail="tucked"],[data-eyes="whale"],[data-clip="cower"],[data-sig~="lipLick"],[data-sig~="yawnNotTired"],[data-sig~="crouchEarsBack"],[data-sig~="whineSoft"],[data-sig~="crying"]) .pr-fx-worry{opacity:1}
+.pr.pr-art2:is([data-clip="sniff"],[data-sig~="noseDown"],[data-sig~="circling"]) .pr-fx-scent{opacity:1}
+.pr.pr-art2[data-clip="zoomies"] .pr-fxBody-speed{opacity:1}
+
+/* life: idle blinks and ear twitches; the wag follows the mood */
+.pr.pr-art2:not([data-eyes="closed"]):not([data-clip="sleep"]):not([data-sig~="blink"]):not([data-sig~="slowBlink"]):not([data-freeze="1"]) .pr-eyes-c{animation:a2-blink calc(4.6s * var(--pr-k)) ease-in-out infinite}
+.pr.pr-art2:is([data-clip="idle"],[data-clip="sit"],[data-clip="settle"]):not([data-ears="flat"]) .pr-earNear-c{animation:a2-twitch calc(6.2s * var(--pr-k)) ease-in-out infinite}
+.pr.pr-art2[data-wag="loose"] .pr-tail-c{animation:pr-wag calc(.42s * var(--pr-k)) ease-in-out infinite alternate;--pr-w:14}
+.pr.pr-art2[data-wag="fast"] .pr-tail-c{animation:pr-wag calc(.18s * var(--pr-k)) ease-in-out infinite alternate;--pr-w:17}
+.pr.pr-art2[data-wag="loose"][data-tail="low"] .pr-tail-c{animation-duration:calc(.7s * var(--pr-k));--pr-w:8}
+.pr.pr-art2[data-wag="fast"][data-tail="high"]:not([data-clip="wag"]):not([data-clip="play"]):not([data-clip="bow"]) .pr-tail-c{animation-duration:calc(.14s * var(--pr-k));--pr-w:7}
+.pr.pr-art2[data-clip="sleep"] .pr-zzz-c{animation-name:a2-zz}
+
+/* poses where this art's proportions want other angles than the stand-in's (pupanim/style.js) */
+.pr.pr-art2:is([data-clip="sit"],[data-clip="paw"],[data-clip="whine"]) :is(.pr-legBackNear,.pr-legBackFar){transform:rotate(-64deg) scale(.92,.62)}
+.pr.pr-art2[data-clip="bow"] :is(.pr-legFrontNear,.pr-legFrontFar),.pr.pr-art2[data-sig~="playBow"] :is(.pr-legFrontNear,.pr-legFrontFar){transform:rotate(-76deg) scale(1,.78)}
+.pr.pr-art2[data-clip="sleep"] .pr-eyes-c .pr-v{opacity:0}.pr.pr-art2[data-clip="sleep"] .pr-eyes-c .pr-eyes-closed{opacity:1}.pr.pr-art2[data-clip="sleep"][data-mouth="relaxed"] .pr-mouth-relaxed{opacity:0}.pr.pr-art2[data-clip="sleep"][data-mouth="relaxed"] .pr-mouth-closed{opacity:1}
+/* via: the pose on the way (motion.js), over whatever the clip is */
+.pr.pr-art2[data-via="sit"] .pr-all{transform:translateY(calc(var(--pr-hip) * .4px))}
+.pr.pr-art2[data-via="sit"] .pr-lean{transform:rotate(-24deg)}
+.pr.pr-art2[data-via="sit"] .pr-legBackNear,.pr.pr-art2[data-via="sit"] .pr-legBackFar{transform:rotate(-64deg) scale(.92,.62)}
+.pr.pr-art2[data-via="sit"] .pr-legFrontNear,.pr.pr-art2[data-via="sit"] .pr-legFrontFar{transform:rotate(24deg) scale(1,1.02)}
+.pr.pr-art2[data-via="sit"] .pr-head{transform:rotate(18deg)}
+.pr.pr-art2[data-via="settle"] .pr-all{transform:translateY(calc(var(--pr-hip) * .66px))}
+.pr.pr-art2[data-via="settle"] .pr-legBackNear,.pr.pr-art2[data-via="settle"] .pr-legBackFar{transform:rotate(-78deg) scale(1,.5)}
+.pr.pr-art2[data-via="settle"] .pr-legFrontNear,.pr.pr-art2[data-via="settle"] .pr-legFrontFar{transform:rotate(-82deg) scale(1,.72)}
+.pr.pr-art2[data-via="settle"] .pr-head{transform:translate(0,3px) rotate(4deg)}
+
+/* reduced motion, pausing and still pictures: nothing of ours moves either */
+.pr.pr-art2.pr-reduced .pr-v,.pr.pr-art2.pr-reduced .pr-c{animation:none !important;transition:none !important}
+.pr.pr-art2.pr-still .pr-v{transition:none}
+
+@keyframes a2-blink{0%,92%,100%{transform:scale(1,1)}95%{transform:scale(1,.08)}}
+@keyframes a2-twitch{0%,86%,94%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}}
+@keyframes a2-zz{0%{opacity:0;transform:translate(0,4px) scale(.8)}30%,70%{opacity:1}100%{opacity:0;transform:translate(4px,-7px) scale(1.05)}}
+</style><g transform="translate(78 130)"><g class="pr-j pr-ground"><g class="pr-c pr-ground-c"><g transform="translate(-78 -130)"><ellipse class="pr-shadowfill" cx="84" cy="130.6" rx="41.6" ry="4.6"/><ellipse class="pr-shadowcore" cx="84" cy="130.3" rx="27.7" ry="2.6"/></g></g></g></g><g transform="translate(86 130)"><g class="pr-j pr-turn"><g class="pr-c pr-turn-c"><g transform="translate(-86 -130)"><g transform="translate(78 130)"><g class="pr-j pr-all"><g class="pr-c pr-all-c"><g transform="translate(-78 -130)"><g transform="translate(78 130)"><g class="pr-j pr-wt"><g class="pr-c pr-wt-c"><g transform="translate(-78 -130)"><g transform="translate(78 130)"><g class="pr-j pr-sig"><g class="pr-c pr-sig-c"><g transform="translate(-78 -130)"><g transform="translate(59.5 89)"><g class="pr-j pr-lean"><g class="pr-c pr-lean-c"><g transform="translate(-59.5 -89)"><g class="pr-v pr-fxBody-speed"><path class="pr-fxline" d="M40.5 81 h-12 M42.5 88 h-16 M40.5 95 h-10"/></g><g transform="translate(51.5 80)"><g class="pr-j pr-tail"><g class="pr-c pr-tail-c"><g transform="translate(-51.5 -80)"><g class="pr-halos"><path class="pr-halo" d="M54.5 83 C44.5 81.5 37.5 74 36.5 61 C36 56 42.5 55 42.9 60.5 C43.3 71 48.5 74 55 75 Z"/></g><g class="pr-ols"><path class="pr-ol" d="M54.5 83 C44.5 81.5 37.5 74 36.5 61 C36 56 42.5 55 42.9 60.5 C43.3 71 48.5 74 55 75 Z"/></g><path class="pr-coat" d="M54.5 83 C44.5 81.5 37.5 74 36.5 61 C36 56 42.5 55 42.9 60.5 C43.3 71 48.5 74 55 75 Z"/><ellipse class="pr-mark" cx="39.5" cy="59" rx="3" ry="3.6" transform="rotate(-8 39.5 59)"/></g></g></g></g><g transform="translate(52.5 89)"><g class="pr-j pr-legBackFar"><g class="pr-c pr-legBackFar-c"><g transform="translate(-52.5 -89)"><g class="pr-halos"><path class="pr-halo" d="M42.3 93 C40.5 80.2 64.5 79 64.5 92 C64.5 100.6 61.1 103 59.1 106 C58.1 110 54 114 54 119 L55.6 126 L45 126 C45 122 44.1 122 44.1 119 C44.1 113 40.5 103 42.3 93 Z"/><ellipse class="pr-halo" cx="50.7" cy="125.9" rx="8.3" ry="4.6"/></g><g class="pr-ols"><path class="pr-ol" d="M42.3 93 C40.5 80.2 64.5 79 64.5 92 C64.5 100.6 61.1 103 59.1 106 C58.1 110 54 114 54 119 L55.6 126 L45 126 C45 122 44.1 122 44.1 119 C44.1 113 40.5 103 42.3 93 Z"/><ellipse class="pr-ol" cx="50.7" cy="125.9" rx="8.3" ry="4.6"/></g><path class="pr-coat" d="M42.3 93 C40.5 80.2 64.5 79 64.5 92 C64.5 100.6 61.1 103 59.1 106 C58.1 110 54 114 54 119 L55.6 126 L45 126 C45 122 44.1 122 44.1 119 C44.1 113 40.5 103 42.3 93 Z"/><ellipse class="pr-coat" cx="50.7" cy="125.9" rx="8.3" ry="4.6"/><ellipse class="pr-mark" cx="50.9" cy="125.7" rx="6.8" ry="3.5"/><path class="pr-shade" d="M42.3 93 C40.5 80.2 64.5 79 64.5 92 C64.5 100.6 61.1 103 59.1 106 C58.1 110 54 114 54 119 L55.6 126 L45 126 C45 122 44.1 122 44.1 119 C44.1 113 40.5 103 42.3 93 Z"/><ellipse class="pr-shade" cx="50.7" cy="125.9" rx="8.3" ry="4.6"/></g></g></g></g><g transform="translate(88.5 87)"><g class="pr-j pr-legFrontFar"><g class="pr-c pr-legFrontFar-c"><g transform="translate(-88.5 -87)"><g class="pr-halos"><path class="pr-halo" d="M82.2 93 C82.2 85 94.9 85 94.9 93 C95.3 102 94.2 118 94.2 126 L84.1 126 C84.1 118 81.8 102 82.2 93 Z"/><ellipse class="pr-halo" cx="90.1" cy="125.9" rx="8.3" ry="4.6"/></g><g class="pr-ols"><path class="pr-ol" d="M82.2 93 C82.2 85 94.9 85 94.9 93 C95.3 102 94.2 118 94.2 126 L84.1 126 C84.1 118 81.8 102 82.2 93 Z"/><ellipse class="pr-ol" cx="90.1" cy="125.9" rx="8.3" ry="4.6"/></g><path class="pr-coat" d="M82.2 93 C82.2 85 94.9 85 94.9 93 C95.3 102 94.2 118 94.2 126 L84.1 126 C84.1 118 81.8 102 82.2 93 Z"/><ellipse class="pr-coat" cx="90.1" cy="125.9" rx="8.3" ry="4.6"/><ellipse class="pr-mark" cx="90.3" cy="125.7" rx="6.8" ry="3.5"/><path class="pr-shade" d="M82.2 93 C82.2 85 94.9 85 94.9 93 C95.3 102 94.2 118 94.2 126 L84.1 126 C84.1 118 81.8 102 82.2 93 Z"/><ellipse class="pr-shade" cx="90.1" cy="125.9" rx="8.3" ry="4.6"/></g></g></g></g><g transform="translate(78 102)"><g class="pr-j pr-body"><g class="pr-c pr-body-c"><g transform="translate(-78 -102)"><g class="pr-halos"><ellipse class="pr-halo" cx="108.5" cy="78" rx="11.5" ry="14" transform="rotate(-32 108.5 78)"/><ellipse class="pr-halo" cx="60.5" cy="89" rx="15" ry="15.6" transform="rotate(-6 60.5 89)"/><path class="pr-halo" d="M47.5 87 C47.5 74 59.5 71.5 76 73 C93.5 74.2 106.5 69 113 86 C116.5 96 106.5 103.2 95.5 102 C78 104.2 60.5 103.2 53.5 99 C48 95 47.5 90 47.5 87 Z"/><ellipse class="pr-halo" cx="81" cy="98.6" rx="18.9" ry="3.8"/></g><g class="pr-ols"><ellipse class="pr-ol" cx="108.5" cy="78" rx="11.5" ry="14" transform="rotate(-32 108.5 78)"/><ellipse class="pr-ol" cx="60.5" cy="89" rx="15" ry="15.6" transform="rotate(-6 60.5 89)"/><path class="pr-ol" d="M47.5 87 C47.5 74 59.5 71.5 76 73 C93.5 74.2 106.5 69 113 86 C116.5 96 106.5 103.2 95.5 102 C78 104.2 60.5 103.2 53.5 99 C48 95 47.5 90 47.5 87 Z"/><ellipse class="pr-ol" cx="81" cy="98.6" rx="18.9" ry="3.8"/></g><ellipse class="pr-coat" cx="108.5" cy="78" rx="11.5" ry="14" transform="rotate(-32 108.5 78)"/><ellipse class="pr-coat" cx="60.5" cy="89" rx="15" ry="15.6" transform="rotate(-6 60.5 89)"/><path class="pr-coat" d="M47.5 87 C47.5 74 59.5 71.5 76 73 C93.5 74.2 106.5 69 113 86 C116.5 96 106.5 103.2 95.5 102 C78 104.2 60.5 103.2 53.5 99 C48 95 47.5 90 47.5 87 Z"/><ellipse class="pr-light" cx="81" cy="98.6" rx="18.9" ry="3.8"/><ellipse class="pr-mark" cx="108" cy="89" rx="7.4" ry="12" transform="rotate(-14 108 89)"/><ellipse class="pr-mark" cx="110.5" cy="81" rx="6" ry="9" transform="rotate(-28 110.5 81)"/></g></g></g></g><g transform="translate(59.5 89)"><g class="pr-j pr-legBackNear"><g class="pr-c pr-legBackNear-c"><g transform="translate(-59.5 -89)"><g class="pr-halos"><path class="pr-halo" d="M49.3 93 C47.5 80.2 71.5 79 71.5 92 C71.5 100.6 68.1 103 66.1 106 C65.1 110 61 114 61 119 L62.6 126 L52 126 C52 122 51.1 122 51.1 119 C51.1 113 47.5 103 49.3 93 Z"/><ellipse class="pr-halo" cx="57.7" cy="125.9" rx="8.3" ry="4.6"/></g><g class="pr-ols"><path class="pr-ol" d="M49.3 93 C47.5 80.2 71.5 79 71.5 92 C71.5 100.6 68.1 103 66.1 106 C65.1 110 61 114 61 119 L62.6 126 L52 126 C52 122 51.1 122 51.1 119 C51.1 113 47.5 103 49.3 93 Z"/><ellipse class="pr-ol" cx="57.7" cy="125.9" rx="8.3" ry="4.6"/></g><path class="pr-coat" d="M49.3 93 C47.5 80.2 71.5 79 71.5 92 C71.5 100.6 68.1 103 66.1 106 C65.1 110 61 114 61 119 L62.6 126 L52 126 C52 122 51.1 122 51.1 119 C51.1 113 47.5 103 49.3 93 Z"/><ellipse class="pr-coat" cx="57.7" cy="125.9" rx="8.3" ry="4.6"/><ellipse class="pr-mark" cx="57.9" cy="125.7" rx="6.8" ry="3.5"/><path class="pr-toe" d="M58.7 122.5 l0.6 2.2 M61.5 123.4 l0.5 2"/></g></g></g></g><g transform="translate(96.5 87)"><g class="pr-j pr-legFrontNear"><g class="pr-c pr-legFrontNear-c"><g transform="translate(-96.5 -87)"><g class="pr-halos"><path class="pr-halo" d="M90.2 93 C90.2 85 102.9 85 102.9 93 C103.3 102 102.2 118 102.2 126 L92.1 126 C92.1 118 89.8 102 90.2 93 Z"/><ellipse class="pr-halo" cx="98.1" cy="125.9" rx="8.3" ry="4.6"/></g><g class="pr-ols"><path class="pr-ol" d="M90.2 93 C90.2 85 102.9 85 102.9 93 C103.3 102 102.2 118 102.2 126 L92.1 126 C92.1 118 89.8 102 90.2 93 Z"/><ellipse class="pr-ol" cx="98.1" cy="125.9" rx="8.3" ry="4.6"/></g><path class="pr-coat" d="M90.2 93 C90.2 85 102.9 85 102.9 93 C103.3 102 102.2 118 102.2 126 L92.1 126 C92.1 118 89.8 102 90.2 93 Z"/><ellipse class="pr-coat" cx="98.1" cy="125.9" rx="8.3" ry="4.6"/><ellipse class="pr-mark" cx="98.3" cy="125.7" rx="6.8" ry="3.5"/><path class="pr-toe" d="M98.9 122.5 l0.6 2.2 M101.7 123.4 l0.5 2"/></g></g></g></g><g transform="translate(110.5 76)"><g class="pr-j pr-head"><g class="pr-c pr-head-c"><g transform="translate(-110.5 -76)"><g transform="translate(131.1 38.6)"><g class="pr-j pr-earFar"><g class="pr-c pr-earFar-c"><g transform="translate(-131.1 -38.6)"><g class="pr-halos"><path class="pr-halo" d="M132.6 41.6 C138.2 38.6 140.7 48.6 139.5 53.2 C138.8 57.5 133.3 58.8 131.1 55 C129.2 50.7 129.5 45.6 132.6 41.6 Z"/></g><g class="pr-ols"><path class="pr-ol" d="M132.6 41.6 C138.2 38.6 140.7 48.6 139.5 53.2 C138.8 57.5 133.3 58.8 131.1 55 C129.2 50.7 129.5 45.6 132.6 41.6 Z"/></g><path class="pr-coat" d="M132.6 41.6 C138.2 38.6 140.7 48.6 139.5 53.2 C138.8 57.5 133.3 58.8 131.1 55 C129.2 50.7 129.5 45.6 132.6 41.6 Z"/><path class="pr-shade" d="M132.6 41.6 C138.2 38.6 140.7 48.6 139.5 53.2 C138.8 57.5 133.3 58.8 131.1 55 C129.2 50.7 129.5 45.6 132.6 41.6 Z"/></g></g></g></g><g class="pr-halos"><ellipse class="pr-halo" cx="121.3" cy="60.3" rx="23.5" ry="21.2"/><ellipse class="pr-halo" cx="129.2" cy="68.7" rx="17.4" ry="12.7"/><ellipse class="pr-halo" cx="139.6" cy="68.2" rx="13.2" ry="9.9"/></g><g class="pr-ols"><ellipse class="pr-ol" cx="121.3" cy="60.3" rx="23.5" ry="21.2"/><ellipse class="pr-ol" cx="129.2" cy="68.7" rx="17.4" ry="12.7"/><ellipse class="pr-ol" cx="139.6" cy="68.2" rx="13.2" ry="9.9"/></g><ellipse class="pr-coat" cx="121.3" cy="60.3" rx="23.5" ry="21.2"/><ellipse class="pr-coat" cx="129.2" cy="68.7" rx="17.4" ry="12.7"/><ellipse class="pr-light" cx="139.6" cy="68.2" rx="13.2" ry="9.9"/><ellipse class="pr-mark" cx="132.3" cy="48.5" rx="2.8" ry="8.4" transform="rotate(28 132.3 48.5)"/><ellipse class="pr-mark" cx="140.1" cy="68.7" rx="11.8" ry="8.5"/><ellipse class="pr-blush" cx="129.7" cy="70.1" rx="3.6" ry="2.1"/><path class="pr-ink" d="M144.9 61.7 Q149 58.5 153 61.5 Q152.9 65.9 148.9 66.5 Q144.9 65.7 144.9 61.7 Z"/><ellipse class="pr-hi" cx="148.6" cy="61.3" rx="1.5" ry="0.8" transform="rotate(-10 148.6 61.3)"/><g transform="translate(131.4 57.1)"><g class="pr-j pr-eyes"><g class="pr-c pr-eyes-c"><g transform="translate(-131.4 -57.1)"><g class="pr-v pr-eyes-soft"><ellipse class="pr-ring" cx="125" cy="57.9" rx="4.9" ry="5.6"/><ellipse class="pr-ink" cx="125" cy="57.9" rx="3.7" ry="4.4"/><circle class="pr-white" cx="126.4" cy="56.2" r="1.5"/><circle class="pr-white" cx="123.8" cy="59.6" r="0.7"/><ellipse class="pr-ring" cx="137.7" cy="56.3" rx="3.9" ry="4.5"/><ellipse class="pr-ink" cx="137.7" cy="56.3" rx="3" ry="3.5"/><circle class="pr-white" cx="138.8" cy="54.9" r="1.2"/><circle class="pr-white" cx="136.7" cy="57.6" r="0.5"/></g><g class="pr-v pr-eyes-wide"><ellipse class="pr-ring" cx="125" cy="57.9" rx="6" ry="6.6"/><ellipse class="pr-white" cx="125" cy="57.9" rx="4.9" ry="5.5"/><ellipse class="pr-ink" cx="125.3" cy="58.1" rx="3.4" ry="3.8"/><circle class="pr-white" cx="126.5" cy="56.6" r="1.2"/><ellipse class="pr-ring" cx="137.7" cy="56.3" rx="4.8" ry="5.3"/><ellipse class="pr-white" cx="137.7" cy="56.3" rx="3.9" ry="4.4"/><ellipse class="pr-ink" cx="138" cy="56.4" rx="2.7" ry="3"/><circle class="pr-white" cx="138.9" cy="55.2" r="1"/></g><g class="pr-v pr-eyes-whale"><ellipse class="pr-ring" cx="125" cy="57.9" rx="6" ry="6"/><ellipse class="pr-white" cx="125" cy="57.9" rx="5.1" ry="4.9"/><ellipse class="pr-ink" cx="122.5" cy="58.2" rx="2.7" ry="3.6"/><circle class="pr-white" cx="123.2" cy="56.8" r="0.9"/><ellipse class="pr-ring" cx="137.7" cy="56.3" rx="4.8" ry="4.8"/><ellipse class="pr-white" cx="137.7" cy="56.3" rx="4.1" ry="3.9"/><ellipse class="pr-ink" cx="135.7" cy="56.5" rx="2.1" ry="2.9"/><circle class="pr-white" cx="136.3" cy="55.4" r="0.7"/></g><g class="pr-v pr-eyes-closed"><path class="pr-inkline" d="M120.8 57.5 Q125 61.7 129.3 57.5"/><path class="pr-inkline" d="M134.3 55.9 Q137.7 59.3 141.1 55.9"/></g><g class="pr-brow"></g></g></g></g></g><g transform="translate(131.4 51.9)"><g class="pr-j pr-brows"><g class="pr-c pr-brows-c"><g transform="translate(-131.4 -51.9)"><g class="pr-v pr-brows-neutral"><path class="pr-browhalo" d="M121.4 51.3 Q125 49.7 128.4 51.3"/><path class="pr-inkline" d="M121.4 51.3 Q125 49.7 128.4 51.3"/><path class="pr-browhalo" d="M135.1 49.9 Q137.9 48.6 140.5 50.1"/><path class="pr-inkline" d="M135.1 49.9 Q137.9 48.6 140.5 50.1"/></g><g class="pr-v pr-brows-raised"><path class="pr-browhalo" d="M121.4 49.7 Q125 47 128.4 49.1"/><path class="pr-inkline" d="M121.4 49.7 Q125 47 128.4 49.1"/><path class="pr-browhalo" d="M135.1 47.7 Q137.9 46 140.5 48.5"/><path class="pr-inkline" d="M135.1 47.7 Q137.9 46 140.5 48.5"/></g><g class="pr-v pr-brows-worried"><path class="pr-browhalo" d="M121.4 52.7 Q125 49.9 128.4 48.7"/><path class="pr-inkline" d="M121.4 52.7 Q125 49.9 128.4 48.7"/><path class="pr-browhalo" d="M135.1 47.3 Q137.9 48.6 140.5 51.5"/><path class="pr-inkline" d="M135.1 47.3 Q137.9 48.6 140.5 51.5"/></g><g class="pr-v pr-brows-tense"><path class="pr-browhalo" d="M121.4 49.9 Q125 51 128.4 53.3"/><path class="pr-inkline" d="M121.4 49.9 Q125 51 128.4 53.3"/><path class="pr-browhalo" d="M135.1 51.9 Q137.9 49.7 140.5 48.7"/><path class="pr-inkline" d="M135.1 51.9 Q137.9 49.7 140.5 48.7"/></g><g class="pr-v pr-brows-soft"><path class="pr-browhalo" d="M121.4 52.1 Q125 50.9 128.4 52.1"/><path class="pr-inkline" d="M121.4 52.1 Q125 50.9 128.4 52.1"/><path class="pr-browhalo" d="M135.1 50.7 Q137.9 49.7 140.5 50.9"/><path class="pr-inkline" d="M135.1 50.7 Q137.9 49.7 140.5 50.9"/></g></g></g></g></g><g transform="translate(147.5 69.1)"><g class="pr-j pr-mouth"><g class="pr-c pr-mouth-c"><g transform="translate(-147.4 -69.1)"><g class="pr-v pr-mouth-closed"><path class="pr-inkline" d="M148.9 66.3 L148.5 69.3 M141.9 68.1 Q145 71.7 148.5 69.3 Q151 71.3 152.9 68.7"/></g><g class="pr-v pr-mouth-relaxed"><path class="pr-mouth" d="M141 68.1 Q146.5 77.6 152.9 68.7 Q147 70.5 141 68.1 Z"/><ellipse class="pr-pink" cx="146.6" cy="73.1" rx="2.6" ry="2.6"/><path class="pr-inkline" d="M148.9 66.3 L148.5 69.5"/></g><g class="pr-v pr-mouth-open"><path class="pr-mouth" d="M140 67.9 Q142.5 78.6 147.9 78.1 Q153 77.1 153 68.5 Q146.5 70.5 140 67.9 Z"/><path class="pr-pink" d="M142.9 75.7 Q146.5 72.1 150.3 75.5 Q149 79.5 146.3 79.3 Q143.6 79.1 142.9 75.7 Z"/><path class="pr-inkline" d="M148.9 66.3 L148.5 68.1"/></g><g class="pr-v pr-mouth-tight"><path class="pr-inkline" d="M148.9 66.3 L148.5 69.1 M138.5 69.7 L151.5 69.3"/></g><g class="pr-v pr-mouth-growl"><path class="pr-mouth" d="M140.5 67.6 L152.9 67.5 L151.5 73.1 L141.5 72.7 Z"/><path class="pr-white" d="M141.3 67.7 L142.9 70.3 L144.5 67.7 L146.3 70.5 L148 67.7 L149.9 70.3 L151.9 67.7 Z"/><path class="pr-inkline" d="M142.5 59.9 q1.6 -1.6 3.2 0 M146 59.1 q1.4 -1.4 2.8 0"/></g></g></g></g></g><g transform="translate(148.5 68.1)"><g class="pr-j pr-tongue"><g class="pr-c pr-tongue-c"><g transform="translate(-148.4 -68.1)"><ellipse class="pr-pink" cx="150.6" cy="64.5" rx="2.4" ry="4.4" transform="rotate(-28 150.6 64.5)"/></g></g></g></g><g class="pr-collar"><path class="pr-accentline" d="M102.9 74.8 Q116.6 88 129.7 81.9"/><circle class="pr-gold" cx="117.5" cy="85.2" r="2.7"/></g><g transform="translate(109.5 44.7)"><g class="pr-j pr-earNear"><g class="pr-c pr-earNear-c"><g transform="translate(-109.5 -44.7)"><g class="pr-halos"><path class="pr-halo" d="M105.5 43.7 C114.5 40.7 118.5 50.7 116.5 61.7 C115.5 68.7 106.5 70.7 103 64.7 C100 57.7 100.5 47.7 105.5 43.7 Z"/></g><g class="pr-ols"><path class="pr-ol" d="M105.5 43.7 C114.5 40.7 118.5 50.7 116.5 61.7 C115.5 68.7 106.5 70.7 103 64.7 C100 57.7 100.5 47.7 105.5 43.7 Z"/></g><path class="pr-coat" d="M105.5 43.7 C114.5 40.7 118.5 50.7 116.5 61.7 C115.5 68.7 106.5 70.7 103 64.7 C100 57.7 100.5 47.7 105.5 43.7 Z"/><path class="pr-tint" d="M105.5 43.7 C114.5 40.7 118.5 50.7 116.5 61.7 C115.5 68.7 106.5 70.7 103 64.7 C100 57.7 100.5 47.7 105.5 43.7 Z"/></g></g></g></g><g transform="translate(129.3 27.8)"><g class="pr-j pr-zzz"><g class="pr-c pr-zzz-c"><g transform="translate(-129.2 -27.7)"><path class="pr-zline" d="M125.3 27.8h7l-7 7h7M136.3 18.8h5l-5 5h5"/></g></g></g></g><g transform="translate(156.5 65.1)"><g class="pr-j pr-snap"><g class="pr-c pr-snap-c"><g transform="translate(-156.4 -65.1)"><path class="pr-fxline" d="M156.5 57.1 l7 -5 M157.5 65.1 l9 0 M156.5 73.1 l7 5"/></g></g></g></g><g class="pr-v pr-fx-worry"><path class="pr-drop" d="M98.9 37.2 q-3.2 4.6 -3.2 6.4 a3.2 3.2 0 0 0 6.4 0 q0 -1.8 -3.2 -6.4 Z"/><path class="pr-fxline" d="M116.6 30.9 l-1.4 -4.2 M125.5 29.7 l0.4 -4.4"/></g><g class="pr-v pr-fx-scent"><circle class="pr-puff" cx="155.5" cy="70.1" r="1.6"/><circle class="pr-puff" cx="159.5" cy="67.1" r="1.3"/><circle class="pr-puff" cx="158.5" cy="73.6" r="1.1"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></svg>

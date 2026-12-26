@@ -161,6 +161,7 @@ export function staleImages(r, out = WWW) {
   const stale = [];
   if (!mf.og || mf.og.hash !== r.og || !fs.existsSync(path.join(out, pre + OG.file))) stale.push(pre + OG.file);
   for (const id of SHOTS) { const s = (mf.shots || {})[id]; if (!s || !fs.existsSync(path.join(out, pre + s.file))) stale.push(pre + "img/" + id + ".webp"); }
+  if (!mf.puppy || !fs.existsSync(path.join(out, pre + mf.puppy.file))) stale.push(pre + "img/puppy.svg");
   return stale;
 }
 
@@ -226,6 +227,10 @@ ${body}
   const intro = (lede) => `<div class="intro container"><h1>${w(page.title)}</h1><p class="lede">${lede}</p></div>`;
 
   if (page.id === "home") {
+    /* The first screen: the headline and the two buttons beside the app's own puppy (img/puppy.svg, from
+       scripts/site-images.mjs) on a warm disc, with the plate as a badge. Decoration only: aria-hidden, no text. */
+    const pup = images.puppy;
+    const art = pup ? `<div class="hero-art" aria-hidden="true"><div class="disc"></div><img class="pup" src="${esc(pup.file)}" width="${pup.w}" height="${pup.h}" alt="" fetchpriority="high" decoding="async"><svg class="badge" viewBox="3 5 60 60" width="96" height="96" focusable="false">${markInner(brand)}</svg></div>` : shot("day", { eager: true, cls: " hero-shot", nocap: true });
     hero = `<div class="hero container">
 <div class="hero-text">
 <p class="kicker"><svg class="mini" viewBox="3 5 60 60" width="22" height="22" aria-hidden="true" focusable="false">${markInner(brand)}</svg>${w("home-kicker")}</p>
@@ -234,8 +239,16 @@ ${body}
 <div class="actions">${btn("app", w("cta-try"), " big")}${btn("join", w("cta-waitlist"), " ghost big")}</div>
 <p class="small">${w("home-free-note")}</p>
 </div>
-${shot("day", { eager: true, cls: " hero-shot", nocap: true })}
+${art}
 </div>`;
+    /* Why practise first: three things the app does (the trial, the breed matcher, the test and its certificate). */
+    const why = (n, icon) => `<li><span class="why-icon" aria-hidden="true">${icon}</span><div><h3>${w("why" + n + "-title")}</h3><p>${w("why" + n + "-text")}</p></div></li>`;
+    const ICONS = {
+      paw: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18" cy="10" rx="2.2" ry="2.8"/><path d="M12 11.5c3 0 5.5 3.6 5.5 6 0 2-1.6 3-3.2 3-1 0-1.5-.6-2.3-.6s-1.3.6-2.3.6c-1.6 0-3.2-1-3.2-3 0-2.4 2.5-6 5.5-6Z"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10Z"/></svg>`,
+      plate: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5h2.6v6.4h4.2v2.6H9Z"/></svg>`
+    };
+    blocks.push(section("why", w("why-heading"), `<ul class="why">${why(1, ICONS.paw)}${why(2, ICONS.heart)}${why(3, ICONS.plate)}</ul>`, " why-band"));
     blocks.push(section("steps", w("steps-heading"), `<ol class="steps">
 <li class="card"><span class="num" aria-hidden="true">1</span><h3>${w("step1-title")}</h3><p>${w("step1-text")}</p></li>
 <li class="card"><span class="num" aria-hidden="true">2</span><h3>${w("step2-title")}</h3><p>${w("step2-text")}</p></li>
@@ -336,7 +349,8 @@ ${card(w("p-directory-heading"), `<p>${w("p-directory-text")}</p><p><a href="${h
   const nav = (cls) => `<nav class="${cls}" aria-label="${w("nav-label")}"><ul>${PAGES.filter((p) => p.id !== "home").map((p) => `<li><a href="${href(p.id)}"${p.id === page.id ? ' aria-current="page"' : ""}>${w(p.nav)}</a></li>`).join("")}</ul></nav>`;
   const kick = typeof config.kickstarterUrl === "string" && /^https:\/\//.test(config.kickstarterUrl);
   const foot = (heading, list) => `<div><h2>${heading}</h2><ul>${list.map(([k, id]) => `<li><a href="${href(k)}">${w(id)}</a></li>`).join("")}</ul></div>`;
-  const banner = approved ? "" : `<div class="container"><div class="draft" role="note">${w("draft-page")}<span>${w("draft-page-more")}</span></div></div>`;
+  /* Slim, but always there and in words: not launched, wording being checked (the page's own approval decides). */
+  const banner = approved ? "" : `<div class="draft" role="note"><div class="container"><strong>${w("draft-page")}</strong> <span>${w("draft-page-more")}</span></div></div>`;
   const ogImage = images.og ? base + OG.file : "";
 
   const html = `<!DOCTYPE html>
@@ -428,7 +442,9 @@ export function css(brand, up) {
 ${face("Atkinson Hyperlegible", 400, "atkinson-hyperlegible-400")}
 ${face("Atkinson Hyperlegible", 700, "atkinson-hyperlegible-700")}
 ${face("Bricolage Grotesque", "400 800", "bricolage-grotesque-400-800")}
-:root { --plate: ${M.plate}; --plate-line: ${M.outline}; --plate-l: ${M.learner}; --plate-p: ${M.passed}; --radius: 16px; }
+:root { --plate: ${M.plate}; --plate-line: ${M.outline}; --plate-l: ${M.learner}; --plate-p: ${M.passed}; --radius: 20px;
+  --blob: #FBE3A6; --lift: 0 1px 2px rgba(43, 32, 26, 0.05), 0 14px 30px -22px rgba(43, 32, 26, 0.4); }
+@media (prefers-color-scheme: dark) { :root { --blob: #E9CF8F; --lift: none; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; }
@@ -451,10 +467,11 @@ main:focus { outline: none; }
 .big-text { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); max-width: 60ch; }
 .note { font-size: 0.9375rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
 .flag { font-size: 0.9375rem; border-left: 4px solid var(--sun); padding: 2px 0 2px 12px; max-width: 70ch; }
-.chip { display: inline-block; vertical-align: middle; font-family: var(--body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; padding: 0 10px; border-radius: 999px; background: var(--sun); color: #17201B; }
+.chip { display: inline-block; vertical-align: middle; font-family: var(--body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; padding: 0 10px; border-radius: 999px; background: var(--sun); color: #2B201A; }
 .chip.soon { background: var(--paper); color: var(--ink); border: 1px solid var(--muted); }
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 2px solid var(--green); background: var(--green); color: var(--on-green); font: inherit; font-weight: 700; text-decoration: none; text-align: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border-radius: 14px; border: 2px solid var(--green); background: var(--green); color: var(--on-green); font: inherit; font-weight: 700; text-decoration: none; text-align: center; }
+.btn:not(.ghost) { box-shadow: 0 2px 0 rgba(43, 32, 26, 0.18); }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn.big { min-height: 56px; padding: 12px 26px; font-size: 1.125rem; }
@@ -462,7 +479,7 @@ main:focus { outline: none; }
 /* Header */
 .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 16px; min-height: 68px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.3125rem; letter-spacing: -0.01em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; }
 .logo svg { flex: none; }
 .nav-wide { display: none; margin-left: auto; }
 .nav-wide ul, .menu-list ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
@@ -481,23 +498,31 @@ main:focus { outline: none; }
   .nav-narrow { display: none; }
   .btn.try { margin-left: 8px; }
 }
-/* Draft notice */
-.draft { margin-top: 16px; background: var(--sun); color: #17201B; border: 2px solid #17201B; border-radius: 12px; padding: 12px 16px; font-weight: 700; }
-.draft > span { display: block; font-weight: 400; font-size: 0.9375rem; margin-top: 2px; }
+/* Draft notice: a slim bar under the header, on every page that is not approved */
+.draft { background: var(--sun); color: #2B201A; border-bottom: 1px solid rgba(43, 32, 26, 0.25); font-size: 0.875rem; line-height: 1.45; padding: 8px 0; }
+.draft strong { font-weight: 700; }
 /* Bands */
 .band { padding: clamp(40px, 6vw, 80px) 0; }
 .band.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band.alt .card, .band.alt .qa { box-shadow: none; }
 .band .container > * + * { margin-top: 20px; }
 .band.visually-hidden-heading h2:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .band.visually-hidden-heading .container > h2 + * { margin-top: 0; }
 .intro { padding-top: clamp(32px, 6vw, 72px); padding-bottom: 8px; }
 .intro .lede { margin-top: 16px; }
-/* Hero */
-.hero { display: grid; gap: 32px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(32px, 5vw, 64px); align-items: center; }
-.hero-text > * + * { margin-top: 20px; }
+/* Hero: the words and buttons beside the app's own puppy on a warm disc, the plate as a badge (above them on a phone) */
+.hero { display: grid; gap: 20px; padding-top: clamp(20px, 5vw, 64px); padding-bottom: clamp(32px, 5vw, 72px); align-items: center; }
+.hero-text > * + * { margin-top: 18px; }
 .kicker { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); }
 .hero-shot { justify-self: center; width: min(320px, 82vw); }
-@media (min-width: 900px) { .hero { grid-template-columns: 1.15fr 0.85fr; } }
+.hero-art { position: relative; justify-self: center; width: min(250px, 66vw); aspect-ratio: 1 / 0.8; order: -1; }
+.hero-art .disc { position: absolute; left: 6%; right: 6%; top: 0; aspect-ratio: 1; border-radius: 50%; background: var(--blob); }
+.hero-art .pup { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.hero-art .badge { position: absolute; left: 0; top: 2%; width: 26%; height: auto; transform: rotate(-9deg); filter: drop-shadow(0 6px 10px rgba(43, 32, 26, 0.22)); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.1fr 0.9fr; gap: 40px; }
+  .hero-art { order: 0; width: min(500px, 100%); }
+}
 /* Phones and screenshots */
 .shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .phone { border: 8px solid var(--plate-line); border-radius: 28px; overflow: hidden; background: var(--plate-line); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55); }
@@ -509,7 +534,16 @@ main:focus { outline: none; }
 .split > .shot { width: min(280px, 100%); justify-self: center; }
 @media (min-width: 800px) { .split { grid-template-columns: 1fr 280px; } }
 /* Cards and grids */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--lift); }
+/* Why practise first */
+ul.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+ul.why li { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--lift); }
+ul.why h3 { margin-bottom: 6px; }
+.why-icon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); }
+.why-icon svg { fill: currentColor; }
+ul.why li:nth-child(2) .why-icon { background: var(--green-soft); color: var(--green); }
+ul.why li:nth-child(3) .why-icon { background: var(--blob); color: #2B201A; }
+.band.why-band { padding-top: 8px; }
 .band.alt .card { background: var(--paper); }
 .card.muted h3 { color: var(--muted); }
 .grid { display: grid; gap: 16px; }
@@ -517,7 +551,7 @@ main:focus { outline: none; }
 .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .grid.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.num { width: 48px; height: 48px; display: grid; place-items: center; background: var(--plate); border: 3px solid var(--plate-line); border-radius: 8px; font-family: var(--display); font-weight: 800; font-size: 1.625rem; line-height: 1; color: var(--plate-l); }
+.num { width: 48px; height: 48px; display: grid; place-items: center; background: var(--plate); border: 3px solid var(--plate-line); border-radius: 12px; font-family: var(--display); font-weight: 800; font-size: 1.625rem; line-height: 1; color: var(--plate-l); }
 .num.p { color: var(--plate-p); }
 dl.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
 dl.facts div { background: var(--paper); border-radius: 10px; padding: 8px 10px; }
@@ -541,7 +575,7 @@ ul.links a { display: inline-block; padding: 4px 0; font-weight: 700; }
 .flip .arrow { font-size: 2rem; color: var(--muted); }
 /* Questions */
 .faq { display: grid; gap: 16px; }
-.qa { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.qa { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--lift); }
 .band.alt .qa { background: var(--paper); }
 .qa h2, .qa h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0; margin-bottom: 8px; }
 .page-faq .qa { max-width: 860px; }

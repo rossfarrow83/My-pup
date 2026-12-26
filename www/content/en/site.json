@@ -361,6 +361,55 @@
       "reviewedAt": ""
     },
     {
+      "id": "why-heading",
+      "text": "Why practise first",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-title",
+      "text": "Mistakes cost nothing here",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-text",
+      "text": "Try the hard bits, like toilet training and the first nights, with a virtual puppy first. No one is judging. It's practice.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-title",
+      "text": "Find a dog that suits your life",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-text",
+      "text": "Answer a few questions about your life and see which of {breeds} breeds might suit you.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-title",
+      "text": "Show you're ready",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-text",
+      "text": "Pass the test to earn your P-plate. With an account you also get a certificate code that breeders and rescues can check.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "steps-heading",
       "text": "How it works, in three steps",
       "status": "draft",
