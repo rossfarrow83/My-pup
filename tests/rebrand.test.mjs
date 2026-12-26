@@ -1,5 +1,5 @@
 /* npm run rebrand (scripts/rebrand.mjs; docs/rebrand.md), run on a throwaway copy of this repository: never on the
-   repository itself, which stays "Trial Run".
+   repository itself. The old name and app id are read from www/brand.json, so the test still works after the real rebrand.
      1. the input checks and the text rules on their own;
      2. on a copy (its own git repository, on a branch feat/test): a dry run changes nothing; main and unsaved edits are
         refused; the real run with the made-up name "Example Pets" (app id com.example.pets, domain
@@ -21,6 +21,9 @@ import * as RB from "../scripts/rebrand.mjs";
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NAME = "Example Pets", APP_ID = "com.example.pets", DOMAIN = "examplepets.example";
+const BRAND = JSON.parse(fs.readFileSync(path.join(REPO, "www/brand.json"), "utf8"));
+const OLD = BRAND.name, OLD_PKG = BRAND.appId.replace(/\./g, "/"), OLD_ICON = "ic_stat_" + (OLD === "Trial Run" ? "trialrun" : OLD.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 let COPY;
 const git = (...a) => execFileSync("git", a, { cwd: COPY, encoding: "utf8" }).trim();
 const rebrand = (...a) => spawnSync(process.execPath, ["scripts/rebrand.mjs", ...a], { cwd: COPY, encoding: "utf8" });
@@ -117,7 +120,7 @@ test("a dry run changes nothing, and lists what would change", () => {
   const r = rebrand(...ARGS, "--dry-run");
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /files change/);
-  assert.match(r.stdout, /move android\/app\/src\/main\/java\/com\/example\/trialrun\/MainActivity\.java -> android\/app\/src\/main\/java\/com\/example\/pets\/MainActivity\.java/);
+  assert.match(r.stdout, new RegExp(esc(`move android/app/src/main/java/${OLD_PKG}/MainActivity.java -> android/app/src/main/java/com/example/pets/MainActivity.java`)));
   assert.match(r.stdout, /Dry run: nothing was changed/);
   assert.deepEqual(snapshot(), before0.snap);
   /* Without --domain and --app-id the placeholders may stay (pending), and the dry run still passes. */
@@ -148,7 +151,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.equal(git("rev-parse", "HEAD~1"), before0.snap.head, "one commit on top of the branch it started from");
   assert.equal(git("rev-parse", "feat/test"), before0.snap.head, "the starting branch is untouched");
   assert.equal(git("status", "--porcelain"), "", "everything committed");
-  assert.match(git("log", "-1", "--format=%s"), /^Rebrand: Trial Run is now Example Pets$/);
+  assert.equal(git("log", "-1", "--format=%s"), `Rebrand: ${OLD} is now Example Pets`);
 
   /* The brand file and its copies */
   const brand = JSON.parse(read("www/brand.json"));
@@ -170,10 +173,10 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.match(gradle, /namespace = "com\.example\.pets"/); assert.match(gradle, /applicationId "com\.example\.pets"/);
   const strings = read("android/app/src/main/res/values/strings.xml");
   assert.match(strings, /name="app_name">Pets</); assert.match(strings, /name="title_activity_main">Example Pets</); assert.match(strings, /name="package_name">com\.example\.pets</);
-  assert.ok(!exists("android/app/src/main/java/com/example/trialrun"), "the old package folder is gone");
+  assert.ok(!exists(`android/app/src/main/java/${OLD_PKG}`), "the old package folder is gone");
   assert.match(read("android/app/src/main/java/com/example/pets/MainActivity.java"), /^package com\.example\.pets;/m);
   assert.match(read("android/app/src/main/java/com/example/pets/widgets/TrialRunWidget.java"), /^import com\.example\.pets\.R;/m);
-  assert.ok(exists("android/app/src/main/res/drawable/ic_stat_example_pets.xml") && !exists("android/app/src/main/res/drawable/ic_stat_trialrun.xml"));
+  assert.ok(exists("android/app/src/main/res/drawable/ic_stat_example_pets.xml") && !exists(`android/app/src/main/res/drawable/${OLD_ICON}.xml`));
   assert.match(read("android/app/src/main/AndroidManifest.xml"), /@drawable\/ic_stat_example_pets/);
   assert.deepEqual(RB.nativeCheck(COPY), []);
   /* App links */
@@ -183,7 +186,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   /* The static pages, the app's wording in three languages, emails, Workers, docs */
   for (const page of ["privacy", "terms", "join", "verify", "support", "delete-account", "back", "security"]) {
     const html = read(`www/${page}.html`);
-    assert.ok(!/Trial Run/.test(html) && /Example Pets/.test(html), `${page}.html names Example Pets only`);
+    assert.ok(!html.includes(OLD) && /Example Pets/.test(html), `${page}.html names Example Pets only`);
   }
   assert.match(read("www/content/en/strings-backers.json"), /Backed Example Pets on Kickstarter/);
   assert.match(read("www/content/en/strings-council.json"), /An Example Pets admin checks/);
@@ -212,7 +215,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.match(read("www/js/app/core/state.js"), /trialrun\.v1/);
   assert.match(read("www/content/en/strings-partners2.json"), /X-TrialRun-Signature/);
   assert.equal(git("rev-parse", "HEAD:supabase"), before0.supabase, "the database folder is untouched");
-  assert.equal(read("www/js/app/core/flags.js").replace(/Example Pets/g, "Trial Run"), before0.flags, "flag names are unchanged (only the console messages name the product)");
+  assert.equal(read("www/js/app/core/flags.js").replace(/Example Pets/g, OLD), before0.flags, "flag names are unchanged (only the console messages name the product)");
   assert.equal(read("www/js/app/features/analytics/catalogue.js"), before0.catalogue, "analytics event names are unchanged");
   assert.match(read("worker/payments/src/index.ts"), /const APP = "trial-run";/);
   assert.match(read("worker/email/wrangler.toml"), /^name = "trial-run-email"$/m);
@@ -230,7 +233,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.deepEqual(s.pending, []);
   assert.deepEqual(s.followUp.map((f) => f.path), ["supabase/migrations/0038_research.sql"]);
   assert.ok(s.byRule.storage.count > 100 && s.byRule.caches.count > 0 && s.byRule.calendar.count > 0);
-  assert.equal(spawnSync("git", ["grep", "-l", "Trial Run", "--", "www", "ios", "android", "worker/*/src", "docs", ":!docs/rebrand.md"], { cwd: COPY, encoding: "utf8" }).stdout, "", "no Trial Run left where people read it");
+  assert.equal(spawnSync("git", ["grep", "-l", OLD, "--", "www", "ios", "android", "worker/*/src", "docs", ":!docs/rebrand.md"], { cwd: COPY, encoding: "utf8" }).stdout, "", `no ${OLD} left where people read it`);
 });
 
 test("a second run changes nothing", () => {

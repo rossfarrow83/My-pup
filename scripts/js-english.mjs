@@ -205,8 +205,6 @@ export const ALLOW = {
   },
   "features/backers.js": { "XXXX-XXXX-XXXX-XXXX": "the backer code's format as a placeholder, the same in every language" },
   "features/experiments/model.js": { "*": "the admin console's experiment builder: English only, like the rest of the console" },
-  "features/meetups/index.js": { "Pawprentice": "the brand name, the fallback when config.js has none (BRAND.name)" },
-  "features/meetups/rules.js": { "Pawprentice": "the brand name, the fallback for the calendar file's organiser" },
   "features/pilot/store.js": { "Samsung Internet": "a browser's name in the details attached to pilot feedback (for the team, never shown)" },
   "features/polish/linkmap.js": {
     "Certificate check": "a comment in the apple-app-site-association file, never shown",
