@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Status bar icon for live trial reminders: the L-plate as a white silhouette (Android tints it). -->
+<!-- Status bar icon for live trial reminders: the paw L-plate's paw as a white silhouette (Android tints it). The path is
+     www/brand.json mark.paths.icon (a 100 by 100 box), shown from 16 to 84 so the paw fills the icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M4,2h16a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2H4a2,2 0,0 1,-2 -2V4a2,2 0,0 1,2 -2zM4.5,4.5v15h15v-15zM8,6.5h3v8.5h5v2.5H8z" />
+    android:viewportWidth="68"
+    android:viewportHeight="68">
+    <group
+        android:translateX="-16"
+        android:translateY="-16">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M31.72 39.78L35.72 39.78A7 7 0 0 1 42.72 46.78L42.72 53.78A4 4 0 0 0 46.72 57.78L53.72 57.78A7 7 0 0 1 60.72 64.78L60.72 68.78A7 7 0 0 1 53.72 75.78L31.72 75.78A7 7 0 0 1 24.72 68.78L24.72 46.78A7 7 0 0 1 31.72 39.78ZM31.8 24.17A6.6 8.2 -19 1 1 37.14 39.68A6.6 8.2 -19 1 1 31.8 24.17ZM57.33 21.38A7.4 9.2 20 1 1 51.04 38.67A7.4 9.2 20 1 1 57.33 21.38ZM77.47 37.69A7.4 9.2 58 1 1 61.86 47.44A7.4 9.2 58 1 1 77.47 37.69ZM80.04 63.24A6.6 8.2 97 1 1 63.77 61.24A6.6 8.2 97 1 1 80.04 63.24Z" />
+    </group>
 </vector>

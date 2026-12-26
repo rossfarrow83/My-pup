@@ -115,7 +115,7 @@ try {
 .og h1{font-family:var(--display);font-weight:800;font-size:76px;line-height:1;letter-spacing:-0.03em;color:${L.ink};margin:28px 0 0}
 .og .phone{transform:rotate(3deg);margin-top:90px;border-width:10px;border-radius:36px}
 .og .bar{position:absolute;left:0;right:0;bottom:0;height:18px;background:${L.green}}</style></head>
-<body><div class="og"><div><svg viewBox="3 5 60 60" width="120" height="120"><path d="${P.box}" fill="${M.plate}" stroke="${M.outline}" stroke-width="5"/><path d="${P.learner}" fill="${M.learner}"/></svg>
+<body><div class="og"><div><svg viewBox="3 5 60 60" width="120" height="120"><path d="${P.box}" fill="${M.plate}" stroke="${M.outline}" stroke-width="4"/><path d="${P.learner}" fill="${M.learner}"/></svg>
 <h1>${esc(brand.tagline)}</h1></div><div class="phone"><img src="img/day.webp" width="${shots.day.w}" height="${shots.day.h}" alt=""></div></div><div class="bar"></div></body></html>`);
   await og.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
   await og.screenshot({ path: path.join(WWW, DIR, OG.file), type: "png" });

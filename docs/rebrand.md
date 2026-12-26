@@ -124,7 +124,7 @@ name fails the run.
 ## After merging (in this repository)
 
 - **Native projects:** run `npx cap sync`, then open both projects once (Xcode, Android Studio) to check they build.
-  The notification icon's *drawing* (`android/app/src/main/res/drawable/ic_stat_<slug>.xml`) is still the L-plate:
+  The notification icon's *drawing* (`android/app/src/main/res/drawable/ic_stat_<slug>.xml`) is the paw L-plate's paw:
   redraw it from the logo as a one-colour vector.
 - **Pictures that show the name** are not text and are not changed: store screenshots
   (`scripts/store-screenshots.mjs`), the demo video and bundle (`npm run demo:video`, `npm run demo:zip`), lesson

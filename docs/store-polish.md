@@ -141,11 +141,14 @@ preview, `--list`. It draws with Playwright's Chromium, already used by the test
 `sharp` is a dependency. If you prefer the Capacitor tool, put the logo in `assets/icon.png` and `assets/splash.png`
 and run `npx @capacitor/assets generate`.
 
-This build ran it once for Android and iOS: the Android launcher icons and both platforms' splash screens were still
-Capacitor's default pictures, and now show the placeholder L-plate. The web icons were left as they were.
+With no `--master` it draws from `www/brand.json`: the paw L-plate's paw (`mark.paths.icon`) full bleed on the plate's
+white, so the icon itself is the learner plate and the system rounds the corners (no tile inside a tile, no margin baked
+in); the maskable web icon and the Android adaptive foreground keep the paw inside their safe circles; the splash
+screens show the whole plate on the paper colour. Every icon in the repository was drawn this way (the paw L-plate,
+concept 1b in the business repository's `logos/pawprentice/`).
 
-Not covered: the Android notification icon (`res/drawable/ic_stat_pawprentice.xml`, a one-colour vector, to redraw by
-hand from the logo; `npm run rebrand` renames the file and its uses, not the drawing) and iOS dark and tinted icon
+Not covered: the Android notification icon (`res/drawable/ic_stat_pawprentice.xml`, a one-colour vector: the paw, drawn by
+hand from `mark.paths.icon`; redraw it for another logo; `npm run rebrand` renames the file and its uses, not the drawing) and iOS dark and tinted icon
 variants (optional, in Xcode). For a change of name, `npm run rebrand -- --name ... --logo logo.svg` runs this script
 with the logo along with everything else (`docs/rebrand.md`).
 
@@ -160,8 +163,8 @@ with the logo along with everything else (`docs/rebrand.md`).
    Console > Setup > App signing, and the upload key's too if you test locally signed builds), set the real `appId` in
    `brand.json`, run `node scripts/app-links.mjs` and commit. Add Associated Domains and the intent filter
    (`docs/store-review.md` item 6). Turn on `appLinks` and `deepLinks` together once checked on devices.
-4. **Icons:** when the logo is chosen, run `scripts/app-icons.mjs --master <logo>` (and web icons), redraw the
-   notification icon, `npx cap sync`, check on devices (Android launchers mask differently).
+4. **Icons:** drawn from the paw L-plate (`scripts/app-icons.mjs`, no options); `npx cap sync` and check on devices
+   (Android launchers mask differently). For another logo, `--master <logo>` and redraw the notification icon.
 
 ## Needs review
 

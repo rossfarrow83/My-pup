@@ -167,7 +167,7 @@ export function staleImages(r, out = WWW) {
 /* ---------- The mark (favicon and logo) ---------- */
 function markInner(brand, k = "L") {
   const M = brand.mark, P = M.paths;
-  return `<path d="${P.box}" fill="${M.plate}" stroke="${M.outline}" stroke-width="5"/><path d="${k === "P" ? P.passed : P.learner}" fill="${k === "P" ? M.passed : M.learner}" fill-rule="evenodd"/>`;
+  return `<path d="${P.box}" fill="${M.plate}" stroke="${M.outline}" stroke-width="4"/><path d="${k === "P" ? P.passed : P.learner}" fill="${k === "P" ? M.passed : M.learner}" fill-rule="evenodd"/>`;
 }
 function markSvg(brand) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 5 60 60" width="60" height="60">${markInner(brand)}</svg>\n`;
