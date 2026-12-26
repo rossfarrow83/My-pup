@@ -286,8 +286,11 @@ const capacitor = (o) => {
     fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#1B7A4B"/></svg>');
     const g = node(['scripts/app-icons.mjs', '--master', svg, '--out', tmp, '--background', '#FFFFFF'], { env: Object.assign({}, process.env, { NODE_PATH: process.env.NODE_PATH || '' }) });
     const c2 = node(['scripts/app-icons.mjs', '--check', '--out', tmp]);
-    check(g.status === 0 && c2.status === 0, 'icons: a new master logo produces the complete set, each the right size', [g.stderr, c2.stderr]);
-    check(/#FFFFFF/.test(fs.readFileSync(path.join(tmp, 'android/app/src/main/res/values/ic_launcher_background.xml'), 'utf8')), 'icons: the adaptive icon background colour follows --background');
+    /* The generator's exit, signal and output are in the failure (a CI run once had it fail with nothing printed:
+       the missing colour file below threw before the failures were listed). */
+    check(g.status === 0 && c2.status === 0, 'icons: a new master logo produces the complete set, each the right size', [g.status, g.signal, g.error && g.error.message, (g.stderr || '').slice(-600), (g.stdout || '').slice(-200), c2.stderr]);
+    const bgFile = path.join(tmp, 'android/app/src/main/res/values/ic_launcher_background.xml');
+    check(fs.existsSync(bgFile) && /#FFFFFF/.test(fs.readFileSync(bgFile, 'utf8')), 'icons: the adaptive icon background colour follows --background');
     fs.rmSync(tmp, { recursive: true, force: true });
     const xml = fs.readFileSync(path.join(REPO, 'android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml'), 'utf8');
     check(/@mipmap\/ic_launcher_foreground/.test(xml) && /@color\/ic_launcher_background/.test(xml), 'icons: the adaptive icon uses the drawn foreground and the background colour');

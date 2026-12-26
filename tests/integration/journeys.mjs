@@ -286,11 +286,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(bad.status === 400 && !(await db.one("select 1 from public.entitlements where source_ref = $1", ["cs_test_forged" + RUN])), "stripe: a webhook signed with another secret is refused and grants nothing", bad.status);
     /* RevenueCat (the app stores): its webhook, with the shared secret, grants a store purchase to the account. */
     if (!skip("revenuecat: a store purchase for Ben's account", ["ben"])) {
-      const rc = { api_version: "1.0", event: { id: "rc-" + RUN, type: "NON_RENEWING_PURCHASE", product_id: "learner_pass", store: "APP_STORE", transaction_id: "it-tx-" + RUN, app_user_id: ids.ben, environment: "SANDBOX" } };
+      const rc = { api_version: "1.0", event: { id: "rc-" + RUN, type: "INITIAL_PURCHASE", product_id: "plan_monthly", store: "APP_STORE", transaction_id: "it-tx-" + RUN, original_transaction_id: "it-tx-" + RUN, app_user_id: ids.ben, environment: "SANDBOX" } };
       const noAuth = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rc) });
       const rcRes = await fetch(workers.payments + "/webhooks/revenuecat", { method: "POST", headers: { "Content-Type": "application/json", Authorization: TEST_KEYS.REVENUECAT_WEBHOOK_AUTH }, body: JSON.stringify(rc) });
       const rcEnt = await db.one("select pass, source, sandbox from public.entitlements where user_id = $1 and source = 'app_store'", [ids.ben]);
-      check(noAuth.status === 401 && rcRes.status === 200 && rcEnt && rcEnt.pass === "learner" && rcEnt.sandbox, "revenuecat: the webhook needs its secret, then grants the store purchase to the account", { noAuth: noAuth.status, rc: rcRes.status, rcEnt });
+      check(noAuth.status === 401 && rcRes.status === 200 && rcEnt && rcEnt.pass === "learner" && rcEnt.sandbox, "revenuecat: the webhook needs its secret, then grants the store subscription (the monthly plan) to the account", { noAuth: noAuth.status, rc: rcRes.status, rcEnt });
     }
     check(stubs.log.refused.length === 0, "no Worker tried to reach anything but the local Supabase and the stubs", stubs.log.refused);
   });

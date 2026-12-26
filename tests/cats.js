@@ -379,7 +379,7 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
     check(await view(q) === 'learn', 'kitten lesson 1 is free');
     await q.click('button[data-act="lclose"]');
     await q.click('button[data-lesson="4"]');
-    check(await view(q) === 'paywall' && /This part needs a pass/.test(await text(q)), 'kitten lesson 4 opens the paywall');
+    check(await view(q) === 'paywall' && /This part is in the monthly plan/.test(await text(q)), 'kitten lesson 4 opens the paywall');
     await go(q, 'learn'); await q.click('button[data-lesson="6"]');
     check(await view(q) === 'learn', 'safety stays free: kitten lesson 6 (what poisons cats)');
     await q.click('button[data-act="lclose"]');

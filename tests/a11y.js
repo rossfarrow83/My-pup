@@ -770,7 +770,8 @@ const mySuites = (suites) => {
   }
 
   const list = [...found.values()].sort((a, c) => a.id.localeCompare(c.id));
-  for (const f of list) console.log(`${f.id} [${f.impact}] ${f.target}\n   ${f.html}\n   ${f.msg}\n   in ${[...f.where].slice(0, 6).join(', ')}${f.where.size > 6 ? ' +' + (f.where.size - 6) : ''}`);
+  /* "FAIL axe" so scripts/ci-test.sh posts each one as an annotation (a CI part once failed with only "0 other problems" to read). */
+  for (const f of list) console.log(`FAIL axe ${f.id} [${f.impact}] ${f.target} in ${[...f.where].slice(0, 6).join(', ')}${f.where.size > 6 ? ' +' + (f.where.size - 6) : ''}\n   ${f.html}\n   ${f.msg}`);
   console.log(list.length + ' distinct axe violations');
   for (const [k, where] of issues) console.log(`WCAG ${k}\n   in ${[...where].slice(0, 6).join(', ')}`);
   console.log(issues.size + ' other problems (keyboard, focus, timing, motion, reflow, spacing, structure)');

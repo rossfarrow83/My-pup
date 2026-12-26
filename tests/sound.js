@@ -228,7 +228,8 @@ const VIEW = (o = {}) => ({
     const { ctx, p } = await mk({ sound: true });
     await toSim(p);
     await clock(p, 1000);
-    await p.evaluate(() => { TR.SND.log.length = 0; TR.fx('good'); });
+    /* A decision card can open in the moment before toSim pauses the game, and buzz its own pattern: only fx("good")'s counts here. */
+    await p.evaluate(() => { TR.SND.log.length = 0; window.__snd.vib.length = 0; TR.fx('good'); });
     let r = await rec(p);
     check(r.ctx === 1 && JSON.stringify(r.vib) === '[12]' && (await played(p)).join() === 'good', 'setting on: fx("good") plays the gentle interface sound and a 12 ms buzz', { r, played: await played(p) });
     const fresh = async () => p.evaluate(() => { TR.SND.log.length = 0; TR.SND.limits = {}; TR.SND.prev = null; TR.SND.memo = {}; });

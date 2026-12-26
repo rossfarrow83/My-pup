@@ -84,7 +84,7 @@ function passCard(p, priceHtml, button, total) {
 /* How the subscription renews, how to cancel, and (web) the 14-day right to cancel. DRAFT FOR LEGAL REVIEW (P161). */
 function renewHtml(kind) {
   const right = kind === "store" ? "" : `<p class="small">${kind === "eu" ? t("payments.cancel_right_eu") : t("payments.cancel_right_uk")}</p>`;
-  return `<div class="pay-once"><p><b>${t("payments.renews")}</b> ${t("payments.renews_how")}</p><p class="small">${kind === "store" ? t("payments.cancel_store") : t("payments.cancel_web")}</p>${right}<p class="small"><a href="terms.html">${t("payments.terms")}</a> · <a href="privacy.html">${t("payments.privacy")}</a></p></div>`;
+  return `<div class="pay-once"><p><b>${t("payments.renews")}</b> ${t("payments.renews_how")}</p><p class="small">${kind === "store" ? t("payments.cancel_store") : t("payments.cancel_web")}</p>${right}<p class="small"><a class="linkrow" href="terms.html">${t("payments.terms")}</a> · <a class="linkrow" href="privacy.html">${t("payments.privacy")}</a></p></div>`;
 }
 /* The store's price for the add-on: the second-person level less the plan, when the store gives both as numbers. */
 function storeSeat() {
