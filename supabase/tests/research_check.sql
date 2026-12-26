@@ -196,7 +196,7 @@ select test.ok((select m -> 'files' ->> 'research-data.csv' = test.sha(csv) and 
 select test.ok((select x.csv_sha256 = test.sha(e1.csv) and x.manifest_sha256 = test.sha(e1.mtext) and x.agreement_ref = :'REF' and x.rows_out = 29 and x.suppressed = 1
                        and x.actor_email = 'ada@trialrun.example' from public.research_exports x, e1), 'the export record keeps the hashes, the agreement and the counts');
 select test.ok((select (m -> 'aggregate_noise' ->> 'applied')::boolean = false and m -> 'aggregate_noise' ->> 'row_level' = 'never' from e1), 'no noise unless asked; never on rows');
-select test.ok((select dict like '# Trial Run research dataset: data dictionary%' and position(:'REF' in dict) > 0 and position('k = 10' in dict) > 0
+select test.ok((select dict like '# Research dataset: data dictionary%' and position(:'REF' in dict) > 0 and position('k = 10' in dict) > 0
                        and position('| w12_confidence |' in dict) > 0 and position('1 of 30' in dict) > 0 from e1),
   'the dictionary: columns, k, the agreement and what was suppressed');
 select test.ok((select count(*) from public.admin_audit where action = 'research_export' and reason = :'REF' and target_id = (select j ->> 'export_id' from e1)

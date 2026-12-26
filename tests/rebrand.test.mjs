@@ -248,7 +248,8 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   const s = JSON.parse(scan.stdout);
   assert.deepEqual(s.failing, []);
   assert.deepEqual(s.pending, []);
-  assert.deepEqual(s.followUp.map((f) => f.path), ["supabase/migrations/0038_research.sql"]);
+  assert.deepEqual(s.followUp.map((f) => f.path), [], "nothing left for later: the research dictionary's heading was replaced by 0053");
+  assert.equal(s.byRule["database-replaced"].count, 1);
   assert.ok(s.byRule.storage.count > 100 && s.byRule.caches.count > 0 && s.byRule.calendar.count > 0);
   assert.equal(spawnSync("git", ["grep", "-l", OLD, "--", "www", "ios", "android", "worker/*/src", "docs", ":!docs/rebrand.md"], { cwd: COPY, encoding: "utf8" }).stdout, "", `no ${OLD} left where people read it`);
 });

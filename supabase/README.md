@@ -1,6 +1,6 @@
 # Supabase: accounts, progress sync, households, certificates and meet-ups
 
-Trial Run works fully without this. Until a Supabase address and key are put in `www/config.js`, the app
+Pawprentice works fully without this. Until a Supabase address and key are put in `www/config.js`, the app
 never contacts Supabase and stores progress on the device only, exactly as before.
 
 This folder holds the database set-up. The browser side is `www/js/cloud.js`, which uses the copy of the
@@ -66,7 +66,7 @@ policies in `migrations/0001_init.sql`, `migrations/0002_community.sql`, `migrat
 ## 1. Create the project (London)
 
 1. Sign in at https://supabase.com/dashboard and choose **New project**.
-2. Name it, for example `trial-run`.
+2. Name it, for example `pawprentice`.
 3. Set a strong **database password** and keep it in a password manager. It is not needed in the app.
 4. **Region: West EU (London)**, `eu-west-2`. Region cannot be changed later.
 5. Choose **Create new project** and wait a minute or two.

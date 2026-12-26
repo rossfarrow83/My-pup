@@ -94,7 +94,7 @@ name fails the run.
 | Calendar event UIDs (`…@trialrun`) | Calendars that imported the events would get duplicates instead of updates. |
 | Notification tags and in-page event names | Internal labels; a changed tag would stop a new reminder replacing the old one on screen. |
 | Analytics event names and feature flag names | They do not contain the name, and renaming them would break the statistics and the remote switches. |
-| The database (`supabase/`): migrations, cron jobs, test databases, export format names | An applied migration is never edited. One heading a database function writes (the research data dictionary, migration 0038) does name the product: it needs a new migration (see "After merging"). |
+| The database (`supabase/`): migrations, cron jobs, test databases, export format names | An applied migration is never edited. The one heading a database function wrote with the product's name (the research data dictionary, migration 0038) is brand-neutral since migration 0053. |
 | Cloudflare Worker and Pages project names (`trial-run-ask`, `trial-run-email`, ...), CI artefact names, npm package names | Renaming one makes a new Worker or project at a new address. Rename them in the dashboards later if wanted; nothing in the app shows them. |
 | The partner webhook headers (`X-TrialRun-Signature`, `-Delivery`, `-Event`) | Partners' systems check them by name. |
 | Native class, plugin and target names (`TrialRunWidgets`, `TrialRunWidget.java`, `trialrun_widget_*.xml`) | Internal; renaming them means renaming the Xcode target and the plugin bridge together, for nothing anyone sees. |
@@ -129,8 +129,9 @@ name fails the run.
 - **Pictures that show the name** are not text and are not changed: store screenshots
   (`scripts/store-screenshots.mjs`), the demo video and bundle (`npm run demo:video`, `npm run demo:zip`), lesson
   posters and any image under `www/media/` with the name drawn in. Remake the ones that show it.
-- **Database:** one new migration to change the research data dictionary's heading (`supabase/migrations/0038_research.sql`,
-  `admin_research_export`), written by whoever owns the database work then.
+- **Database:** nothing for a later rename. The research data dictionary's heading named the working name
+  (`supabase/migrations/0038_research.sql`, `admin_research_export`); `0053_research_heading.sql` made it
+  brand-neutral ("Research dataset: data dictionary"), so it no longer changes with the name.
 - **App link files:** fill in `deploy/app-links.json` (Apple team id, Play signing fingerprint) and run
   `node scripts/app-links.mjs` (`docs/store-review.md`, item 6).
 

@@ -14,7 +14,8 @@ its functions (if it were reached anyway, the export button stays disabled). `te
 | Piece | Where |
 |---|---|
 | Consent, withdrawal, the research view, de-identification, the export | `supabase/migrations/0038_research.sql` |
-| Database checks (RLS, grants, k-anonymity, the files, withdrawal, deletion) | `supabase/tests/research_check.sql`, `privacy_check.sql` |
+| The data dictionary's heading without the product's name (after the rebrand) | `supabase/migrations/0053_research_heading.sql` |
+| Database checks (RLS, grants, k-anonymity, the files, withdrawal, deletion) | `supabase/tests/research_check.sql`, `research_heading_check.sql`, `privacy_check.sql` |
 | The Me card, the consent screen `#/research`, the offer after a check-in | `www/js/app/features/research/index.js` |
 | Wording (en; de and cy drafts) | `www/content/{en,de,cy}/strings-research.json` |
 | The admin tab "Research data" | `www/js/admin/research.js` (one `createResearch` block in `console.js`) |
@@ -137,7 +138,8 @@ Admin console, "Research data" tab, before the audit log (admins only, not moder
    `admin_research_export(p_agreement_ref, p_aggregate_noise)` builds four files, which the browser downloads:
    - `research-data.csv`: one row per person, the columns of the data dictionary.
    - `aggregates.csv`: counts per course group, with small counts hidden (and noise if chosen).
-   - `data-dictionary.md`: who is in it, the de-identification used in this export, every column and its values, and
+   - `data-dictionary.md`, headed "Research dataset: data dictionary" (no product name, since 0053: the database cannot
+     read `www/brand.json`, and the agreement names the product): who is in it, the de-identification used in this export, every column and its values, and
      how (not) to read the data (self-selected, self-reported, no comparison group, no causal claims).
    - `manifest.json`: format `trial-run-research-v1`, export id, date generated (day, UTC), the agreement reference,
      k, the largest share left out, people consenting, rows, suppressed, groups and smallest group, the

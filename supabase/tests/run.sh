@@ -125,3 +125,5 @@ fresh defaults                                # launch queue (0051): the queue k
 check supabase/tests/launch_queue_check.sql
 fresh defaults                                # the monthly plan (0052): the ended reason, the add-on seat covers one more person, grants unchanged
 check supabase/tests/subscriptions_check.sql
+fresh defaults                                # the research data dictionary's heading (0053): brand-neutral, the export otherwise unchanged, grants unchanged
+check supabase/tests/research_heading_check.sql

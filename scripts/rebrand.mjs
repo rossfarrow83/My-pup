@@ -354,6 +354,8 @@ export const SCAN_RULES = [
     when: (x) => /^(scripts\/rebrand\.mjs|tests\/rebrand\.test\.mjs|docs\/rebrand\.md)$/.test(x.path) },
   { id: "history", reason: "Release history: what shipped under the old name stays as it was written.",
     when: (x) => x.path === "CHANGELOG.md" },
+  { id: "database-replaced", reason: "Words an applied migration once wrote for people to read, since replaced by a later migration: the research data dictionary's heading (0038) is brand-neutral since 0053_research_heading.sql.",
+    when: (x) => x.path === "supabase/migrations/0038_research.sql" && /research dataset: data dictionary/.test(x.line) },
   { id: "database-text", followUp: true, reason: "Words a database function writes for people to read (the research data dictionary's heading). An applied migration is never edited, so this needs a new migration after the rebrand (docs/rebrand.md, \"After merging\").",
     when: (x) => /^supabase\/migrations\//.test(x.path) && x.display && !/--/.test(x.before) && !/^\s*(\/\*|\*)/.test(x.line) },
   { id: "database", reason: "Database history and its tests: applied migrations are never edited (comments in them say what was true then), and database, cron job and export format names stay so existing data, jobs and downloads keep working.",
