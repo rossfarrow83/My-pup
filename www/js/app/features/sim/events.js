@@ -13,7 +13,7 @@ const GRADE_ORDER = { best: 0, good: 1, poor: 2, harmful: 3 };
 /* ---------- Planning a day's milestones ---------- */
 export function planMilestones(sim) {
   const s = sim.s, D = sim.D, day = dayIndex(s), base = day * 1440 - s.startMinute, age = ageDays(s);
-  const plan = [];
+  const plan = [], pooled = Object.create(null);
   /* The practice room plays one scenario on its own: no other milestones (scenarios.js queues its beats). */
   if (s.scen && s.scen.practice) { s.events.dayPlan = plan; return; }
   for (const m of D.milestones) {
@@ -34,9 +34,21 @@ export function planMilestones(sim) {
     if (ok && w.requires && !w.requires.every((f) => s.flags[f])) ok = false;
     if (ok && w.maxAgeDays != null && age > w.maxAgeDays) ok = false;
     if (!ok) continue;
+    /* A pool's milestone (the life events) is only a candidate: the pick below decides. */
+    if (w.pool && D.pools[w.pool]) { (pooled[w.pool] || (pooled[w.pool] = [])).push(m); continue; }
     const at = base + w.minuteFrom + Math.floor(draw(s.seed, STREAMS.events, day, hashId(m.id) ^ 7) * Math.max(1, w.minuteTo - w.minuteFrom));
     if (at + D.director.maxDelayMinutes < s.t) continue;
     plan.push({ id: m.id, at });
+  }
+  /* Each pool gives at most perDay of its candidates due today, picked by a seeded draw (the same every time for a seed
+     and day), so a trial meets some of them and another trial others. Nothing here runs without a pool. */
+  for (const pid of Object.keys(pooled)) {
+    const cands = pooled[pid].slice(), n = Math.max(0, Math.floor(D.pools[pid].perDay || 1));
+    for (let k = 0; k < n && cands.length; k++) {
+      const m = cands.splice(Math.floor(draw(s.seed, STREAMS.events, day * 8 + k, hashId("pool:" + pid)) * cands.length), 1)[0], w = m.when;
+      const at = base + w.minuteFrom + Math.floor(draw(s.seed, STREAMS.events, day, hashId(m.id) ^ 7) * Math.max(1, w.minuteTo - w.minuteFrom));
+      if (at + D.director.maxDelayMinutes >= s.t) plan.push({ id: m.id, at });
+    }
   }
   /* Parvovirus on the player's own puppy: only in Realistic or live, and only after two explicit choices against advice. */
   const cond = D.conditions.parvo;
@@ -133,6 +145,17 @@ function scenarioDecided(sim, cardId, vars) {
   if (chain) { s.events.followUps.push({ card: chain.next, at: (chain.afterReturn && s.player.away ? Math.max(s.t, s.player.away.until) : s.t) + chain.afterMinutes, vars: vars || {}, scene: true }); return; }
   const ids = D.scenarios[sid].beatIds;
   if (ids[ids.length - 1] === cardId && s.scen.done[sid] == null) { s.scen.done[sid] = s.t; logEvent(s, "scenario", { id: sid, done: true }); }
+}
+
+/* Cards a save names that the data no longer has (a feature's scenario pack switched off since it was saved): the open
+   card, the queue and the follow-ups drop them, so the game carries on without them. With the same data, nothing changes. */
+export function dropUnknownCards(sim) {
+  const E = sim.s.events, known = (id) => id == null || !!sim.D.cards[id];
+  if (!E) return;
+  if (E.pending && !known(E.pending.card)) E.pending = null;
+  if (E.queue && E.queue.some((q) => !known(q.card))) E.queue = E.queue.filter((q) => known(q.card));
+  if (E.followUps && E.followUps.some((f) => !known(f.card))) E.followUps = E.followUps.filter((f) => known(f.card));
+  if (E.dayPlan && E.dayPlan.some((p) => p.id !== "__parvo" && !known(p.id))) E.dayPlan = E.dayPlan.filter((p) => p.id === "__parvo" || known(p.id));
 }
 
 export function queueCard(sim, card, vars, health) {
@@ -266,6 +289,8 @@ export function applyEffect(sim, e, vars, def) {
       break;
     }
     case "condition": {
+      /* label: what it got hold of, for the health card's {hazard} (a scenario's own wording, translated with it) */
+      if (e.label) vars = Object.assign({}, vars, { hazard: e.label });
       let chance = e.chance;
       if (e.chanceKey && def && def.chances) chance = def.chances[e.chanceKey];
       if (e.carryChance) chance += (s.carry[e.carryChance.carry] || 0) * e.carryChance.mul;

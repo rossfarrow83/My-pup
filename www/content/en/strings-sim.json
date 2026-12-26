@@ -336,6 +336,7 @@
   "sim.ui.noise.doorbell": "the doorbell",
   "sim.ui.noise.fireworks": "fireworks",
   "sim.ui.noise.hoover": "the hoover",
+  "sim.ui.noise.thunder": "thunder",
   "sim.ui.noise.other": "a noise",
   "sim.ui.noise.traffic": "traffic",
   "sim.ui.noise.washingMachine": "the washing machine",

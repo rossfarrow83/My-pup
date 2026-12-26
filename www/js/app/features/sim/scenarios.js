@@ -90,6 +90,8 @@ function measure(s, m) {
     case "stat": return s.stats[m.key] || 0;
     case "meanStress": return s.stats.minutes ? s.stats.stressSum / s.stats.minutes : 0;
     case "peakStress": return s.stats.maxStress;
+    /* health conditions that began (a life event's illness scare, features/lifeevents) */
+    case "conditions": return s.health.conditions.length;
     default: throw new Error("Unknown outcome measure " + m.kind);
   }
 }

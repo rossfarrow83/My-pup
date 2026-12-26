@@ -95,7 +95,7 @@ export function weatherHtml(room, v) {
 export function noiseCaption(v) {
   const n = v.world.noise;
   if (!n) return "";
-  return t("sim.ui.noise", { what: t("sim.ui.noise." + (["traffic", "hoover", "washingMachine", "doorbell", "fireworks"].includes(n) ? n : "other")) });
+  return t("sim.ui.noise", { what: t("sim.ui.noise." + (["traffic", "hoover", "washingMachine", "doorbell", "fireworks", "thunder"].includes(n) ? n : "other")) });
 }
 
 /* A key that changes whenever the drawn room must change (so frames never rebuild it). */

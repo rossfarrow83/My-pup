@@ -336,6 +336,7 @@
   "sim.ui.noise.doorbell": "die Türklingel",
   "sim.ui.noise.fireworks": "Feuerwerk",
   "sim.ui.noise.hoover": "der Staubsauger",
+  "sim.ui.noise.thunder": "Donner",
   "sim.ui.noise.other": "ein Geräusch",
   "sim.ui.noise.traffic": "Verkehr",
   "sim.ui.noise.washingMachine": "die Waschmaschine",

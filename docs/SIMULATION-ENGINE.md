@@ -347,6 +347,8 @@ Ten situations every new owner meets: the first vet visit, fireworks and loud no
 
 Every number not from a source is tagged `GA` with a note; each scenario lists its `assumptions` with a question for the behaviourist (`ask`). `docs/scenarios-review.md` is the reviewer's summary. All of it is draft.
 
+- **Scenario packs and pools (the life events, `lifeEvents` flag).** A feature can lay more life scenarios onto the data with `addScenarioPack(raw, pack)` (`sim/data.js`): a new raw object with the pack's items, `pools` and `carry` after the puppy's own; nothing in `raw` changes. A milestone whose `when.pool` names a pool is a candidate: on a day, `planMilestones` picks at most `perDay` of the pool's candidates that are due that day, with a seeded draw (`STREAMS.events`, counter-based, so no other draw moves). A `condition` effect may carry a translatable `label`, shown as `{hazard}` on the health card it opens. `scenarios.js` has an outcome kind `conditions` (how many health conditions it caught). A save whose open card is not in the data (a pack switched off) drops it when loaded (`events.js` `dropUnknownCards`). Without a pack none of this runs and every seed plays exactly as before. The app's packs are registered in `simui/load.js` `SIM_PACKS`; see `docs/life-events.md`.
+
 ## Changes from the spec, and what is not built yet
 
 Changed, with the reason:

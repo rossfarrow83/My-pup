@@ -23,12 +23,19 @@ export const simData = () => DATA || (DATA = prepareData(simDefaultData()));
 /* The simulation's own wording (card titles, options, hazards, rooms...) in the current language: the files in
    content/<locale>/sim/ laid over the bundled English (features/sim/data.js, localiseSimData). load.js calls this once,
    before the app starts; a file that cannot be fetched stays English. The single-file build is English only. */
-export async function loadSimText(locale) {
-  if (!locale || locale === "en" || window.TR_CONTENT) return;
-  const parts = await Promise.all(SIM_TEXT_FILES.map((f) => fetch(`content/${locale}/sim/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
-  const text = {};
-  SIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = varyText("sim/" + f, parts[i]); });
-  if (Object.keys(text).length) { useSimData(localiseSimData(SIM_DATA, text)); DATA = null; }
+/* packs (load.js SIM_PACKS): scenario packs of flag-gated features, laid over it afterwards; one that fails is left out. */
+export async function loadSimText(locale, packs = []) {
+  let raw = SIM_DATA;
+  if (locale && locale !== "en" && !window.TR_CONTENT) {
+    const parts = await Promise.all(SIM_TEXT_FILES.map((f) => fetch(`content/${locale}/sim/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+    const text = {};
+    SIM_TEXT_FILES.forEach((f, i) => { if (parts[i]) text[f] = varyText("sim/" + f, parts[i]); });
+    if (Object.keys(text).length) raw = localiseSimData(SIM_DATA, text);
+  }
+  for (const pack of packs) {
+    try { raw = (await pack(raw, locale)) || raw; } catch (e) { console.warn("Pawprentice: a part of the simulation could not be added", e); }
+  }
+  if (raw !== SIM_DATA) { useSimData(raw); DATA = null; }
 }
 /* Interface numbers (tuning.json item "ui", tagged GA). */
 export const UI = () => simData().T.ui;
@@ -259,7 +266,7 @@ export function undo() {
 export function todaysDecisions() {
   if (!SIM || !S.sim.dayStart) return [];
   const from = S.sim.dayStartT;
-  return SIM.s.decisions.filter((d) => d.t >= from && !d.auto && !d.expired).map((d) => {
+  return SIM.s.decisions.filter((d) => d.t >= from && !d.auto && !d.expired && SIM.D.cards[d.card]).map((d) => {
     const def = SIM.D.cards[d.card];
     return { t: d.t, card: d.card, option: d.option, title: def.card.title, options: def.card.options.map((o) => ({ id: o.id, label: o.label })) };
   });

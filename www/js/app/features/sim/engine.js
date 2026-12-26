@@ -14,7 +14,7 @@ import { computeContext, initWorld, planDay, tickVisitor, tickWorld, visitorLeav
 import { hourTick, updateNeeds, addPulse } from "./needs.js";
 import { behaviourTick, compileBehaviours, startBehaviour, utilities } from "./behaviour.js";
 import { aloneTick, scentTick } from "./learning.js";
-import { cardView, conditionsTick, directorTick, hazardFound, planMilestones } from "./events.js";
+import { cardView, conditionsTick, directorTick, dropUnknownCards, hazardFound, planMilestones } from "./events.js";
 import { buildView, ladderRung, speciesView } from "./bodylang.js";
 import { ACTIONS, availableActions, endActivity } from "./actions.js";
 import { hash32 } from "./rng.js";
@@ -54,6 +54,7 @@ export function deserialize(saved, opts = {}) {
   const sim = new Sim(D, s);
   sim.rawData = raw;
   if (typeof opts.words === "function") sim.words = opts.words;
+  dropUnknownCards(sim);
   sim.refreshContext();
   return sim;
 }

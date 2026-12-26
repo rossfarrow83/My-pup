@@ -46,6 +46,11 @@ export const SIM_ALSO = ["./features/live/sync.js"];
 if (SIM_WANTED) ["./features/simui/skills.js", "./features/sim/evidence-ids.js"].forEach(preloadModule);
 export const simBoot = !SIM_WANTED ? Promise.resolve() : earlyLoaded.then(() => Promise.all([import("./skills.js"), import("../sim/evidence-ids.js")])).then(([m]) => exposeDebug({ simuiSkills: m }));
 
+/* Scenario packs a flag-gated feature adds to the simulation's data (the life events: lifeEvents flag,
+   features/lifeevents/load.js): async (raw, locale) => raw, each registered before the simulation loads and applied
+   by simui/store.js loadSimText once it has. None is registered with those flags off, so the data is the bundled one. */
+export const SIM_PACKS = [];
+
 export let simLoadedOk = false;
 let simFailed = false, started = false, settle;
 /* Resolves true once the simulation is loaded and on screen, false if it is not wanted or could not be loaded. */
@@ -74,7 +79,7 @@ export function loadSim() {
   }).then(async ([m]) => {
     exposeDebug(m.MODULES);
     /* the simulation's own wording in the current language (English if it cannot be loaded) */
-    await m.MODULES.simuiStore.loadSimText(contentLocale()).catch((e) => console.warn("Pawprentice: the simulation's wording stays in English", e));
+    await m.MODULES.simuiStore.loadSimText(contentLocale(), SIM_PACKS).catch((e) => console.warn("Pawprentice: the simulation's wording stays in English", e));
     simLoadedOk = true;
     runHooksSince("boot", mark);
     return true;

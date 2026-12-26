@@ -34,7 +34,10 @@ function remember() {
   const st = simS(), before = (st.scenSeen || []).length, all = [...seen()];
   if (all.length !== before) { st.scenSeen = all; persist(); }
 }
-const unlocked = (id) => !!(S.sim && S.sim.result) || seen().has(id);
+/* Scenarios open from the start, whatever the trial has met (a flag-gated feature's own: the life events,
+   features/lifeevents). Empty otherwise. */
+export const SC_OPEN = new Set();
+const unlocked = (id) => SC_OPEN.has(id) || !!(S.sim && S.sim.result) || seen().has(id);
 
 /* ---------- The list (in the practice room) ---------- */
 export function scenariosListHtml() {

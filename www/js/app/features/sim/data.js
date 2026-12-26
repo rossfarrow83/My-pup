@@ -90,6 +90,10 @@ export function prepareData(raw) {
 function prepareScenarios(D, sc) {
   D.scenarios = Object.create(null); D.scenarioList = []; D.chain = Object.create(null); D.practiceChain = Object.create(null);
   D.cardScenario = Object.create(null); D.carry = byId(sc.carry); D.carryList = sc.carry || []; D.scenarioRules = sc.rules || {};
+  /* Pools (a scenario pack's, such as the life events: features/lifeevents): milestones whose "when" names a pool are
+     candidates, and each day only "perDay" of those due that day are picked, by a seeded draw (events.js planMilestones).
+     The puppy's own scenarios.json has none. */
+  D.pools = byId(sc.pools);
   for (const def of sc.items) {
     const ids = def.beats.map((b) => b.ref || b.id);
     def.beatIds = ids;
@@ -107,6 +111,18 @@ function prepareScenarios(D, sc) {
       if (next) D.practiceChain[id] = { next: ids[i + 1], afterMinutes: next.afterMinutes != null ? next.afterMinutes : next.practiceAfterMinutes || 60, afterReturn: !!next.afterReturn };
     });
   }
+}
+
+/* A scenario pack (a feature's own scenarios, with any pools and carry-forward effects they add) laid onto the raw data:
+   a new raw object with the pack's items after the puppy's own; nothing in raw is changed. Used by the life events
+   (lifeEvents flag, features/lifeevents/pack.js) only when they are switched on, so without a pack the data, and every
+   seed's outcome, are exactly as before. An item whose id the raw data already has is left out. */
+export function addScenarioPack(raw, pack) {
+  if (!pack || !Array.isArray(pack.items)) return raw;
+  const sc = raw.scenarios, have = new Set(sc.items.map((x) => x.id));
+  const items = sc.items.concat(pack.items.filter((x) => !have.has(x.id)));
+  const out = Object.assign({}, raw, { scenarios: Object.assign({}, sc, { items, pools: (sc.pools || []).concat(pack.pools || []), carry: (sc.carry || []).concat((pack.carry || []).filter((c) => !(sc.carry || []).some((x) => x.id === c.id))) }) });
+  return out;
 }
 
 /* Browser loader. fetchJson defaults to window.fetch; base is the folder holding the JSON files. */
