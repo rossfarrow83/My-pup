@@ -31,7 +31,7 @@ import { parseCsv, REPO, toCsv } from "./review/lib.mjs";
 export const LOCALES = ["de", "cy"];
 const DEFAULT_CONTENT = path.join(REPO, "www/content");
 const DEFAULT_BASELINE = path.join(REPO, "docs/i18n/tm-baseline.json");
-const FOLDERS = ["sim", "kitsim", "emails"];
+const FOLDERS = ["sim", "kitsim", "lifeevents", "emails"];   /* lifeevents: the life events in the puppy simulation (lifeEvents flag) */
 const REVIEW = new Set(["status", "reviewer", "reviewedAt"]);
 
 /* What counts as text: the same rules as the app's regional wording (features/langs/text.js), and for the simulations'
@@ -93,7 +93,7 @@ export function segmentsOf(file, en, loc) {
     }
     return out;
   }
-  const folder = file.includes("/") ? file.split("/")[0] : "", sim = folder === "sim" || folder === "kitsim";
+  const folder = file.includes("/") ? file.split("/")[0] : "", sim = folder === "sim" || folder === "kitsim" || folder === "lifeevents";
   const whole = (k) => REVIEW.has(k) || ["about", "type", "version", "sources"].includes(k);
   const walk = (e, l, p, k, unit) => {
     if (k && whole(k)) return;
@@ -295,7 +295,7 @@ export function importRows(locale, rows, { content = DEFAULT_CONTENT, dryRun = f
       const [k, form] = s.path.split("/");
       if (form) { if (!isObj(loc[k])) loc[k] = {}; loc[k][form] = t; } else loc[k] = t;
     } else {
-      const create = !/^(sim|kitsim)\//.test(s.file);
+      const create = !/^(sim|kitsim|lifeevents)\//.test(s.file);
       if (!setAt(en, loc, parsePath(s.path), t, create)) { errors.push(s.key + ": the item is not in content/" + locale + "/" + s.file + " yet; add it there first"); continue; }
       if (s.status !== "draft") changedUnits.push(s.key);
     }

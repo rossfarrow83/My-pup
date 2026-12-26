@@ -83,6 +83,7 @@ export const REMOTE_POLICY = {
   launchKit:      { off: true,  on: false },
   guideLinks:     { off: true,  on: false },                      // #lesson=N links from the topic guides: a release decides (the pages are built from config.js; switched off remotely, such a link opens the app as a plain visit) (docs/seo.md)
   onboarding2:    { off: true,  on: false },                      // the first run, second version: a release decides; remotely only off (docs/onboarding2.md)
+  lifeEvents:     { off: true,  on: false },                      // draft life events in the simulation: a release decides, after the vet and behaviourist review (docs/life-events.md); remotely only off
   pilotSurveys:   { off: true,  on: false },                      // pilot surveys: a release decides, after the legal review (docs/pilot-surveys.md); remotely only off                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 

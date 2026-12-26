@@ -524,3 +524,19 @@ back line; and the reminder's wording (one reminder, nothing else).
 | `cats.over.onboarding2.tip.trial_title` | Your practice kitten lives here | Hier wohnt dein Übungskätzchen | Dyma lle mae’ch cath fach ymarfer yn byw |
 | `cats.over.onboarding2.tip.trial_body` | Find out which cat suits you, then look after your kitten for a practice week: meals, the litter tray, play and sleep. Pause whenever you like. | Finde heraus, welche Katze zu dir passt, und kümmere dich dann eine Übungswoche lang um dein Kätzchen: Futter, Katzenklo, Spielen und Schlafen. Pausieren kannst du jederzeit. | Darganfyddwch pa gath sy’n addas i chi, yna gofalwch am eich cath fach am wythnos ymarfer: prydau bwyd, yr hambwrdd, chwarae a chysgu. Gallwch oedi pryd bynnag y mynnwch. |
 | `cats.over.onboarding2.tip.trial_go_breed` | Which cat suits you? | Welche Katze passt zu dir? | Pa gath sy’n addas i chi? |
+
+## Life events in the puppy simulation (branch `feat/life-events`, `lifeEvents` flag, docs/life-events.md; drafts)
+
+New, all **drafts that need native review** (and the vet and behaviourist review of the English first, since the
+options, grades and "why" lines may still change):
+
+- `strings-lifeevents.json` (7 keys): the set-up screen's "Life events" list, "Practise", the draft note, and the
+  debrief's "Life events today" and "What we learned:".
+- `lifeevents/scenarios.json` (106 texts): the five life events' titles, cards, options, "why" lines and "What we
+  learned" lines. Text only, laid over the English like `sim/scenarios.json`; two texts are inside effects (the
+  `label` of what it may have eaten, shown in the simulation's "It ate something" card as `{hazard}`).
+- `strings-sim.json`: `sim.ui.noise.thunder` (Donner, taranau), the scene's caption for the storm.
+
+**Confirm:** "von 9 bis 1 Uhr mittags" (kept as "9 to 1" so the numbers match the English, as the content lint
+asks); „Hundepension“ for boarding; „Verhaltensberatung“ for a qualified behaviourist; Welsh "ymddygiadwr" for
+behaviourist (as in `glossary-cy.md`) and "papur lapio" for a wrapper; "Digwyddiadau bywyd" for "Life events".

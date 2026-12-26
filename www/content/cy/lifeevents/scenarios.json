@@ -1,0 +1,549 @@
+{
+  "type": "sim-life-events",
+  "about": "Draft Welsh wording for the life events (content/en/lifeevents/scenarios.json): text only, laid over the English (features/lifeevents/pack.js). Needs native review (docs/i18n/translation-gaps.md) and the vet and behaviourist review of the English.",
+  "status": "draft",
+  "pools": [
+    {
+      "id": "lifeEvents",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "workDay",
+      "status": "draft",
+      "title": "Yn ôl i’r gwaith",
+      "body": "Bore yn y gwaith, a chi bach sydd ond wedi ymdopi â chyfnodau byr ar ei ben ei hun.",
+      "text": "Cynlluniwch pwy fydd gyda’ch ci bach ar ddiwrnodau gwaith cyn iddo gyrraedd adref. Nes iddo ymdopi’n dawel â chyfnodau hirach ar ei ben ei hun, wedi’u cynyddu fesul cam bach, dylai rhywun mae’n ei adnabod fod gydag ef, neu chi.",
+      "debrief": "Ni ddylai ci bach ifanc gael ei adael ar ei ben ei hun am fore cyfan. Cynlluniwch yn gynnar pwy fydd yno ar ddiwrnodau gwaith, a chynyddwch yr amser ar ei ben ei hun fesul cam bach.",
+      "beats": [
+        {
+          "id": "leWorkPlan",
+          "status": "draft",
+          "card": {
+            "title": "Bore yn y gwaith",
+            "body": "Rydych chi i fod yn y gwaith o 9 tan 1 heddiw. Hyd yma mae’ch ci bach wedi ymdopi’n dawel â thua {minutes} munud ar ei ben ei hun.",
+            "options": [
+              {
+                "id": "familySits",
+                "status": "draft",
+                "label": "Gofynnwch i rywun mae eisoes yn ei adnabod aros gydag ef yn eich cartref am y bore, gyda’i drefn wedi’i hysgrifennu",
+                "why": "Nes iddo allu ymdopi â chyfnodau hirach ar ei ben ei hun, dylai rhywun mae’n ei adnabod fod gydag ef. Cynlluniwch hyn cyn iddo gyrraedd adref (S21, S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "sitterOnce",
+                "status": "draft",
+                "label": "Trefnwch i rywun warchod alw heibio unwaith, tua 11, a’i adael ar ei ben ei hun cyn ac ar ôl hynny",
+                "why": "Mae ymweliad yn helpu, ond mae dwy awr ar ei ben ei hun yn dal yn llawer hirach nag y mae wedi ymdopi ag ef. Nes iddo gynyddu at gyfnodau hirach, dylai rhywun fod gydag ef (S21, S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "kitchenAlone",
+                "status": "draft",
+                "label": "Gadewch ef yn y gegin gyda phethau i’w cnoi, y radio ymlaen a phadiau i lawr, a brysiwch yn ôl erbyn un",
+                "why": "Mae pedair awr yn rhy hir i adael ci bach ifanc (S25). Nid yw pethau i’w cnoi a radio yn gwneud iawn am gwmni.",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "crateAll",
+                "status": "draft",
+                "label": "Caewch ef yn ei grât gyda dŵr a rhywbeth i’w gnoi nes i chi ddod yn ôl",
+                "why": "Wedi’i gau i mewn am oriau, ni all gyrraedd man i wneud ei fusnes na symud o gwmpas, a gall y crât droi’n lle mae’n ei ofni (S25, S26).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leWorkWeek",
+          "status": "draft",
+          "card": {
+            "title": "Gweddill yr wythnos",
+            "body": "Rydych chi yn y gwaith ar foreau eraill yr wythnos hon hefyd. Sut fyddwch chi’n eu cynllunio?",
+            "options": [
+              {
+                "id": "rota",
+                "status": "draft",
+                "label": "Cadwch rywun mae’n ei adnabod gydag ef ar ddiwrnodau gwaith am y tro, a chynyddwch yr amser ar ei ben ei hun fesul cam bach ar eich diwrnodau rhydd",
+                "why": "Dechreuwch gydag ychydig funudau, dewch yn ôl tra mae’n dal yn ymlaciol, a chadwch rywun yno nes iddo ymdopi (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "flexible",
+                "status": "draft",
+                "label": "Gofynnwch i’ch cyflogwr am weithio gartref neu oriau gwahanol am yr wythnosau cyntaf",
+                "why": "Mae amser gartref yn yr wythnosau cyntaf yn gadael i chi gynyddu’r amser ar ei ben ei hun yn araf (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "longer",
+                "status": "draft",
+                "label": "Gadewch ef ychydig yn hirach bob diwrnod gwaith; fe ddaw i arfer",
+                "why": "Mae cyfnodau hir i ffwrdd na all ymdopi â nhw yn gwneud bod ar ei ben ei hun yn anoddach, nid yn haws (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "wd-practice",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wd-gaps",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wd-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "familyParty",
+      "status": "draft",
+      "title": "Parti teulu",
+      "body": "Cinio pen-blwydd gartref, gyda llawer o oedolion a rhai plant cyffrous.",
+      "text": "Cyn i’r gwesteion gyrraedd, paratowch le tawel gyda’i wely, dŵr a rhywbeth i’w gnoi. Gofynnwch i’r gwesteion adael iddo ddod atyn nhw, cadwch y cyfarchion yn fyr ac yn dawel, a rhowch seibiau iddo orffwys. Arhoswch gydag ef pryd bynnag mae plant yn agos.",
+      "debrief": "Mae parti prysur yn llawer i gi bach. Cynlluniwch le tawel, cyfarchion byr a thawel a seibiau i orffwys, a chamwch i mewn cyn iddi fynd yn ormod.",
+      "beats": [
+        {
+          "id": "lePartyPrep",
+          "status": "draft",
+          "card": {
+            "title": "Gwesteion ar eu ffordd",
+            "body": "Mae’r teulu’n cyrraedd am ginio pen-blwydd: llawer o oedolion a rhai plant cyffrous.",
+            "options": [
+              {
+                "id": "quietRoom",
+                "status": "draft",
+                "label": "Paratowch ystafell dawel gyda’i wely, dŵr a rhywbeth i’w gnoi; gofynnwch i’r gwesteion adael iddo ddod atyn nhw, a dewch ag ef i mewn am gyfarchion byr a thawel",
+                "why": "Mae lle tawel i fynd yn ôl iddo, a gwesteion sy’n gadael iddo ddod atyn nhw, yn cadw cyfarfod pobl yn brofiad da (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "passAround",
+                "status": "draft",
+                "label": "Gadewch i’r plant ei godi a’i basio o gwmpas, iddo gwrdd â phawb",
+                "why": "Gall cael ei godi a’i basio o gwmpas godi ofn ar gi bach, a gall ci bach ofnus chwyrnu neu gnoi’n ysgafn. Gadewch iddo ddewis dod draw (S13, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "freeRun",
+                "status": "draft",
+                "label": "Gadewch iddo redeg o gwmpas ac ymuno; mae angen iddo ddod i arfer â phartïon",
+                "why": "Gall gormod ar unwaith lethu ci bach, ac mae gwesteion cyffrous yn ei ddysgu bod neidio i fyny’n gweithio (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lePartyTooMuch",
+          "status": "draft",
+          "card": {
+            "title": "Mynd yn ormod",
+            "body": "Mae’r ci bach yn rhuthro o gwmpas, yn neidio i fyny at westeion ac yn cydio mewn llewys.",
+            "options": [
+              {
+                "id": "rest",
+                "status": "draft",
+                "label": "Ewch ag ef yn dawel i’w ystafell dawel gyda rhywbeth i’w gnoi i orffwys, a dywedwch wrth y gwesteion ei fod yn cael cyntun",
+                "why": "Mae cŵn bach sydd wedi blino’n lân ac wedi cynhyrfu’n neidio ac yn cnoi mwy. Mae saib tawel gyda rhywbeth i’w gnoi yn ei helpu i setlo (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "keepGoing",
+                "status": "draft",
+                "label": "Cadwch ef yn y parti; fe wnaiff flino ei hun",
+                "why": "Anaml mae ci bach sydd wedi cynhyrfu’n blino’n dawel: mae’r neidio a’r cydio’n tueddu i gynyddu (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "pushDown",
+                "status": "draft",
+                "label": "Gwthiwch ef i lawr a dwrdiwch ef pan mae’n neidio",
+                "why": "Mae gwthio a dwrdio’n ychwanegu straen a gallant ei wneud yn fwy gwyliadwrus o bobl, yn enwedig plant. Gwobrwywch bedair pawen ar y llawr yn lle hynny (S35, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "fp-visitors",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fp-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stormNight",
+      "status": "draft",
+      "title": "Storm fellt a tharanau yn y nos",
+      "body": "Mae stormydd wedi’u rhagweld heno, ac mae’r taranau’n deffro’r tŷ.",
+      "text": "Ni allwch atal storm, ond gallwch gynllunio ar ei chyfer: ffau glyd dan orchudd yn agos atoch, llenni ar gau a sŵn cefndir tawel. Pan mae ofn arno, arhoswch yn dawel ac yn agos, a gadewch iddo guddio os yw eisiau. Peidiwch byth â’i ddwrdio am fod ofn arno.",
+      "debrief": "Paratowch ffau cyn storm, ac arhoswch yn dawel ac yn agos pan mae ofn arno. Os yw synau uchel yn codi llawer o ofn arno, neu os nad yw’r ofn yn pylu, siaradwch â’ch milfeddyg, a all helpu neu eich cyfeirio at ymddygiadwr cymwys.",
+      "beats": [
+        {
+          "id": "leStormForecast",
+          "status": "draft",
+          "card": {
+            "title": "Stormydd wedi’u rhagweld",
+            "body": "Mae rhagolygon y tywydd yn dweud bod stormydd mellt a tharanau’n debygol dros nos.",
+            "options": [
+              {
+                "id": "den",
+                "status": "draft",
+                "label": "Paratowch ffau glyd dan orchudd wrth ei wely yn agos atoch, caewch y llenni a gadewch sŵn cefndir tawel ymlaen",
+                "why": "Mae ffau ddiogel, llenni ar gau a sŵn cefndir yn helpu ci bach drwy synau uchel, ac mae bod yn agos atoch yn helpu hefyd (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "nothing",
+                "status": "draft",
+                "label": "Dim byd am y tro; mae’n debyg y bydd yn cysgu drwyddi",
+                "why": "Mae paratoi cyn y storm yn gwneud y noson yn llawer haws, ac nid yw’n costio dim (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "farRoom",
+                "status": "draft",
+                "label": "Symudwch ei wely i ystafell ymhell o’ch un chi, fel nad yw’r storm yn eich deffro",
+                "why": "Ar ei ben ei hun ac ymhell oddi wrthych, does gan gi bach ofnus neb i’w helpu i deimlo’n ddiogel (S60, S62).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leStormThunder",
+          "status": "draft",
+          "card": {
+            "title": "Taranau yn y nos",
+            "body": "Mae clec uchel o daranau’n deffro pawb. Mae’r ci bach yn effro, ei glustiau’n ôl, yn crynu ac yn cwyno.",
+            "options": [
+              {
+                "id": "calmClose",
+                "status": "draft",
+                "label": "Ewch ato’n dawel, eisteddwch yn agos a gadewch iddo swatio yn ei ffau neu bwyso arnoch; cadwch y golau’n isel a chynigiwch rywbeth i’w gnoi",
+                "why": "Mae gadael iddo ddewis man diogel, gyda chi’n dawel ac yn agos, yn ei helpu i ymdopi. Mae cysur tawel yn iawn (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "cryItOut",
+                "status": "draft",
+                "label": "Gadewch iddo grio; rhaid iddo ddysgu nad oes dim i’w ofni mewn storm",
+                "why": "Nid yw ci bach ofnus sy’n cael ei adael ar ei ben ei hun yn dysgu bod stormydd yn ddiogel; gall yr ofn dyfu (S60, S62).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Dywedwch wrtho am fod yn dawel a mynd yn ôl i gysgu",
+                "why": "Mae dwrdio ci bach ofnus yn ychwanegu straen a byth yn cael gwared ar yr ofn (S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "sn-gentle",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sn-exposure",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sn-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sickScare",
+      "status": "draft",
+      "title": "Rhywbeth na ddylai fod wedi’i gael",
+      "body": "Papur lapio wedi’i gnoi’n agored, ac ni allwch ddweud beth fwytaodd.",
+      "text": "Os yw’ch ci bach efallai wedi bwyta rhywbeth na ddylai, ewch â’r hyn sydd ar ôl yn dawel a chadwch y pecyn. Ffoniwch eich milfeddyg ar unwaith, hyd yn oed os yw’n ymddangos yn iawn. Peidiwch byth â rhoi meddyginiaethau i bobl iddo oni bai bod eich milfeddyg yn dweud wrthych.",
+      "debrief": "Pan nad ydych yn siŵr beth fwytaodd, ffoniwch eich milfeddyg ar unwaith, hyd yn oed os yw’n ymddangos yn iawn. Cadwch fagiau, biniau a meddyginiaethau allan o’i gyrraedd.",
+      "beats": [
+        {
+          "id": "leSickWrapper",
+          "status": "draft",
+          "card": {
+            "title": "Papur lapio wedi’i gnoi",
+            "body": "Rydych chi’n dod o hyd i’r ci bach y tu ôl i’r soffa gyda phapur lapio wedi’i rwygo o fag ymwelydd. Ni allwch ddweud beth oedd ynddo, na faint fwytaodd. Mae’n ymddangos yn iawn.",
+            "options": [
+              {
+                "id": "phoneNow",
+                "status": "draft",
+                "label": "Cyfnewidiwch ef yn dawel am ddanteithyn, cadwch y papur lapio, a ffoniwch y milfeddyg nawr",
+                "why": "Gall arwyddion ddod yn hwyrach, felly ffoniwch ar unwaith, hyd yn oed os yw’n ymddangos yn iawn, a dywedwch beth ddaethoch o hyd iddo (S45-S49).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "watch",
+                "status": "draft",
+                "label": "Ewch ag ef oddi arno a chadwch lygad arno; ffoniwch os yw’n ymddangos yn sâl yn nes ymlaen",
+                "effects": [
+                  {
+                    "label": "rhywbeth o bapur lapio"
+                  }
+                ],
+                "why": "Gall arwyddion ddod yn hwyrach. Pan nad ydych yn siŵr beth fwytaodd, ffoniwch y milfeddyg nawr (S45, S46).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "medicine",
+                "status": "draft",
+                "label": "Rhowch rywbeth o’ch cwpwrdd meddyginiaethau eich hun iddo i setlo’i fol",
+                "effects": [
+                  {
+                    "label": "meddyginiaeth i bobl"
+                  }
+                ],
+                "why": "Peidiwch byth â rhoi meddyginiaethau i bobl i gi oni bai bod eich milfeddyg yn dweud wrthych: mae rhai’n wenwynig i gŵn (S48, S49).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leSickPrevent",
+          "status": "draft",
+          "card": {
+            "title": "Ei gadw’n ddiogel",
+            "body": "Yn nes ymlaen, rydych chi’n meddwl sut cafodd afael ar y papur lapio.",
+            "options": [
+              {
+                "id": "outOfReach",
+                "status": "draft",
+                "label": "Gwnewch y tŷ’n ddiogel i gi bach eto: bagiau wedi’u hongian, biniau ar gau, meddyginiaethau a bwyd wedi’u cadw, a gofynnwch i ymwelwyr gadw bagiau allan o’i gyrraedd",
+                "why": "Mae cŵn bach yn archwilio â’u cegau. Cadw pethau allan o’u cyrraedd yw’r amddiffyniad gorau (S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "oneOff",
+                "status": "draft",
+                "label": "Dim byd; dim ond unwaith oedd hi",
+                "why": "Bydd yn chwilio eto am yr hyn a ganfu unwaith. Gwiriwch yr ystafell ar ei uchder ef (S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Dangoswch y papur lapio iddo a’i ddwrdio, er mwyn iddo ddysgu",
+                "why": "Nid yw dwrdio wedyn yn dysgu dim am y papur lapio ac mae’n ychwanegu straen (S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ss-chance",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ss-vet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "weekendAway",
+      "status": "draft",
+      "title": "Penwythnos i ffwrdd",
+      "body": "Priodas y penwythnos nesaf, dwy noson i ffwrdd, a chi bach na all ddod.",
+      "text": "Cynlluniwch yn gynnar pwy fydd yn gofalu am eich ci bach pan fyddwch i ffwrdd. Rhywun mae’n ei adnabod, yn eich cartref ac yn dilyn ei drefn, sydd hawsaf i gi bach ifanc. Pwy bynnag yw, gadewch iddyn nhw gwrdd yn gyntaf, rhowch gynnig ar arhosiad ymarfer byr, a gadewch ei drefn a manylion eich milfeddyg wedi’u hysgrifennu.",
+      "debrief": "Cynlluniwch amser i ffwrdd yn gynnar: dewiswch rywun mae’n ei adnabod, ymarferwch yn gyntaf, ac ysgrifennwch ei drefn a manylion eich milfeddyg.",
+      "beats": [
+        {
+          "id": "leAwayPlan",
+          "status": "draft",
+          "card": {
+            "title": "Gwahoddiad i ffwrdd",
+            "body": "Rydych chi wedi cael gwahoddiad i briodas y penwythnos nesaf, dwy noson i ffwrdd. Nid oes gwahoddiad i gŵn bach.",
+            "options": [
+              {
+                "id": "homeSitter",
+                "status": "draft",
+                "label": "Gofynnwch i rywun mae eisoes yn ei adnabod aros yn eich cartref a chadw at ei drefn",
+                "why": "Mae person cyfarwydd a’i gartref ei hun yn cadw’r newid yn fach i gi bach ifanc (tybiaeth i’r ymddygiadwr ei gwirio).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "checkedCare",
+                "status": "draft",
+                "label": "Trefnwch warchodwr neu le lletya rydych wedi ymweld ag ef a’i wirio, a gofynnwch yn gyntaf beth sydd ei angen arnyn nhw, fel cofnodion brechu",
+                "why": "Ymwelwch yn gyntaf a gofynnwch beth sydd ei angen arnyn nhw. Mae lle newydd yn newid mwy i gi bach ifanc, felly mae arhosiad ymarfer byr yn helpu (tybiaeth i’r ymddygiadwr ei gwirio).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "neighbourDaily",
+                "status": "draft",
+                "label": "Gadewch ef gartref a gofynnwch i gymydog alw heibio unwaith y dydd i’w fwydo",
+                "why": "Ni all ci bach ifanc gael ei adael ar ei ben ei hun am y rhan fwyaf o benwythnos: mae angen cwmni, mynd allan i wneud ei fusnes a gofal arno drwy’r dydd a’r nos (S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "later",
+                "status": "draft",
+                "label": "Gadewch hynny am y tro; fe ddewch o hyd i rywun yn nes at yr amser",
+                "why": "Gall gofal da fod yn anodd ei gael ar fyr rybudd, ac mae ci bach yn ymdopi orau gyda rhywun mae wedi cwrdd ag ef. Cynlluniwch yn gynnar (tybiaeth i’r ymddygiadwr ei gwirio).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leAwayPractice",
+          "status": "draft",
+          "card": {
+            "title": "Ei baratoi",
+            "body": "Mae’r penwythnos wythnos i ffwrdd. Sut fyddwch chi’n helpu’ch ci bach i baratoi?",
+            "options": [
+              {
+                "id": "practise",
+                "status": "draft",
+                "label": "Gofynnwch i’r person fydd yn gofalu amdano ymweld heddiw, cynlluniwch arhosiad ymarfer byr, ac ysgrifennwch ei fwyd, ei wely, ei deganau, ei drefn a manylion eich milfeddyg",
+                "why": "Mae cwrdd yn gyntaf a rhediad ymarfer yn gwneud y penwythnos go iawn yn llai o newid, ac mae nodiadau ysgrifenedig yn golygu nad oes dim yn cael ei adael i ddyfalu (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "onTheDay",
+                "status": "draft",
+                "label": "Dim byd eto; fe wnewch chi ei drefnu ar y diwrnod",
+                "why": "Mae cynlluniau munud olaf yn anoddach ar gi bach ac ar bwy bynnag sy’n gofalu amdano (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "longAlone",
+                "status": "draft",
+                "label": "Gadewch ef ar ei ben ei hun am gyfnodau hir yr wythnos hon, iddo ddod i arfer â chi’n bod i ffwrdd",
+                "why": "Mae cyfnodau hir i ffwrdd na all ymdopi â nhw yn gwneud bod ar ei ben ei hun yn anoddach, nid yn haws (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "wa-offscreen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wa-care",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wa-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

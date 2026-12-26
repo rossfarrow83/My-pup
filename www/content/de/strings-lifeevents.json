@@ -1,0 +1,10 @@
+{
+  "lifeevents.setup_title": "Ereignisse aus dem Leben",
+  "lifeevents.setup_lede": "Das echte Leben bringt auch den besten Tagesablauf durcheinander. Im Probelauf kann an den späteren Schlüsseltagen ein solches Ereignis kommen. Übe hier vorher jedes davon einzeln.",
+  "lifeevents.practise": "Üben",
+  "lifeevents.draft_note": "Entwurf: Diese Situationen warten noch auf die Prüfung durch eine Tierärztin oder einen Tierarzt und eine Verhaltensberatung.",
+  "lifeevents.debrief_title": "Ereignisse aus dem Leben heute",
+  "lifeevents.choice": "{title}: {label}",
+  "lifeevents.learned": "Was wir gelernt haben:",
+  "lifeevents.learned_title": "Was wir gelernt haben"
+}

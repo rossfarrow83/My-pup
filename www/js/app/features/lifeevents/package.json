@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "description": "Marks the life events as ES modules for Node tests. Browsers ignore this file." }

@@ -78,7 +78,7 @@ const REQUIRED_TEXT = new Set(["text", "title", "q", "t", "label", "body", "head
 /* Folders of content/<locale>/ that hold text. The simulations' folders hold only the files and items with text
    (features/sim/data.js); emails/ holds a whole copy of every email, so it is checked like the top-level files: a
    missing email file or item is an error (German and Welsh have every email since December 2026). */
-const FOLDERS = ["sim", "kitsim"];
+const FOLDERS = ["sim", "kitsim", "lifeevents"];   /* lifeevents: the life events in the puppy simulation (lifeEvents flag) */
 const WHOLE_FOLDERS = ["emails"];
 const isWhole = (f) => !f.includes("/") || WHOLE_FOLDERS.includes(f.split("/")[0]);
 /* Files that are data in every language (the regional editions' word lists and rules), not English prose. */
@@ -332,7 +332,7 @@ function targets(contentDir, en) {
     simSources: new Set([...(idsIn("sim/sources.json") || []), ...(idsIn("kitsim/sources.json") || [])]),
     /* the simulation's cards are events.json cards and items (milestones), features/sim/data.js */
     simCards: new Set(["sim/events.json", "kitsim/events.json"].flatMap((f) => [...((get(f) || {}).cards || []), ...((get(f) || {}).items || [])]).map((c) => c && c.id)),
-    lessonMap: { sim: lessonMap("sim/events.json"), kitsim: Object.assign({}, lessonMap("sim/events.json") || {}, lessonMap("kitsim/events.json") || {}) },
+    lessonMap: { sim: lessonMap("sim/events.json"), lifeevents: lessonMap("sim/events.json"), kitsim: Object.assign({}, lessonMap("sim/events.json") || {}, lessonMap("kitsim/events.json") || {}) },
   };
 }
 const familyOf = (file) => (/^cat-|^kitsim\//.test(file) ? "cat" : /^rescue-/.test(file) ? "rescue" : "dog");
@@ -467,9 +467,9 @@ export async function lint(opts = {}) {
     const bad = (key, message) => add({ level: "error", check: "link", reviewer: "editor", file: f, key, message });
     const walk = (v, p, k) => {
       if (typeof v === "string") {
-        if (k === "card" && cards && !/^sim\/|^kitsim\//.test(f) && !cards.ids.has(v)) bad(p, `card "${v}" is not a card of ${fam === "dog" ? "lessons" : fam + "-lessons"}.json (l<n>-c<k> or l<n>-eyes)`);
-        if (k === "skill" && skills && skills.size && !/^(sim|kitsim)\//.test(f) && !skills.has(v)) bad(p, `skill "${v}" is not in ${fam === "dog" ? "" : fam + "-"}skills.json`);
-        if (k === "lesson" && /^(sim|kitsim)\//.test(f)) { const map = T.lessonMap[f.split("/")[0]]; if (map && !(v in map)) bad(p, `lesson tag "${v}" is not in ${f.split("/")[0]}/events.json lessonMap`); }
+        if (k === "card" && cards && !/^sim\/|^kitsim\/|^lifeevents\//.test(f) && !cards.ids.has(v)) bad(p, `card "${v}" is not a card of ${fam === "dog" ? "lessons" : fam + "-lessons"}.json (l<n>-c<k> or l<n>-eyes)`);
+        if (k === "skill" && skills && skills.size && !/^(sim|kitsim|lifeevents)\//.test(f) && !skills.has(v)) bad(p, `skill "${v}" is not in ${fam === "dog" ? "" : fam + "-"}skills.json`);
+        if (k === "lesson" && /^(sim|kitsim|lifeevents)\//.test(f)) { const map = T.lessonMap[f.split("/")[0]]; if (map && !(v in map)) bad(p, `lesson tag "${v}" is not in ${f.split("/")[0]}/events.json lessonMap`); }
         if (k === "ref" && /^(sim|kitsim)\/scenarios/.test(f) && T.simCards.size && !T.simCards.has(v)) bad(p, `beat ref "${v}" is not a card in events.json`);
         if ((k === "go" || k === "goCompanion") && f === "lifecycle.json") {
           const m = /^stop:(\d+)$/.exec(v);

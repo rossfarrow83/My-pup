@@ -1,0 +1,549 @@
+{
+  "type": "sim-life-events",
+  "about": "Draft German wording for the life events (content/en/lifeevents/scenarios.json): text only, laid over the English (features/lifeevents/pack.js). Needs native review (docs/i18n/translation-gaps.md) and the vet and behaviourist review of the English.",
+  "status": "draft",
+  "pools": [
+    {
+      "id": "lifeEvents",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "workDay",
+      "status": "draft",
+      "title": "Zurück zur Arbeit",
+      "body": "Ein Vormittag bei der Arbeit, und ein Welpe, der bisher nur kurze Zeit allein geschafft hat.",
+      "text": "Plane, wer an Arbeitstagen bei deinem Welpen ist, bevor er einzieht. Bis er längere Zeit allein ruhig bleibt, in kleinen Schritten aufgebaut, sollte jemand bei ihm sein, den er kennt, oder du selbst.",
+      "debrief": "Ein junger Welpe sollte nicht einen ganzen Vormittag allein bleiben. Plane früh, wer an Arbeitstagen da ist, und bau die Zeit allein in kleinen Schritten auf.",
+      "beats": [
+        {
+          "id": "leWorkPlan",
+          "status": "draft",
+          "card": {
+            "title": "Ein Vormittag bei der Arbeit",
+            "body": "Du musst heute von 9 bis 1 Uhr mittags arbeiten. Bisher hat dein Welpe etwa {minutes} Minuten allein ruhig geschafft.",
+            "options": [
+              {
+                "id": "familySits",
+                "status": "draft",
+                "label": "Bitte jemanden, den er schon kennt, den Vormittag bei euch zu Hause bei ihm zu bleiben, und schreib seinen Tagesablauf auf",
+                "why": "Bis er längere Zeit allein schafft, sollte jemand bei ihm sein, den er kennt. Plane das, bevor er einzieht (S21, S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "sitterOnce",
+                "status": "draft",
+                "label": "Buch einen Sitter, der einmal gegen 11 Uhr vorbeischaut, und lass ihn davor und danach allein",
+                "why": "Ein Besuch hilft, aber zwei Stunden allein sind noch viel länger, als er bisher geschafft hat. Bis er längere Zeit aufgebaut hat, sollte jemand bei ihm sein (S21, S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "kitchenAlone",
+                "status": "draft",
+                "label": "Lass ihn mit Kauartikeln, laufendem Radio und Welpenunterlagen in der Küche und beeil dich, um eins zurück zu sein",
+                "why": "Vier Stunden sind zu lang für einen jungen Welpen (S25). Kauartikel und Radio ersetzen keine Gesellschaft.",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "crateAll",
+                "status": "draft",
+                "label": "Schließ ihn mit Wasser und einem Kauartikel in seiner Box ein, bis du zurück bist",
+                "why": "Stundenlang eingesperrt, kann er keinen Löseplatz erreichen und sich nicht bewegen, und die Box kann zu einem Ort werden, den er fürchtet (S25, S26).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leWorkWeek",
+          "status": "draft",
+          "card": {
+            "title": "Der Rest der Woche",
+            "body": "Du arbeitest diese Woche auch an anderen Vormittagen. Wie planst du sie?",
+            "options": [
+              {
+                "id": "rota",
+                "status": "draft",
+                "label": "Lass vorerst an Arbeitstagen jemanden bei ihm, den er kennt, und bau an freien Tagen die Zeit allein in kleinen Schritten auf",
+                "why": "Fang mit wenigen Minuten an, komm zurück, solange er noch entspannt ist, und behalte die Betreuung, bis er es schafft (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "flexible",
+                "status": "draft",
+                "label": "Frag deinen Arbeitgeber, ob du in den ersten Wochen von zu Hause oder zu anderen Zeiten arbeiten kannst",
+                "why": "Zeit zu Hause in den ersten Wochen hilft dir, die Zeit allein langsam aufzubauen (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "longer",
+                "status": "draft",
+                "label": "Lass ihn an jedem Arbeitstag ein bisschen länger allein; er gewöhnt sich daran",
+                "why": "Lange Abwesenheiten, die er nicht schafft, machen das Alleinsein schwerer, nicht leichter (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "wd-practice",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wd-gaps",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wd-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "familyParty",
+      "status": "draft",
+      "title": "Ein Familienfest",
+      "body": "Ein Geburtstagsessen zu Hause, mit vielen Erwachsenen und ein paar aufgeregten Kindern.",
+      "text": "Richte vor dem Besuch einen ruhigen Platz mit seinem Bett, Wasser und einem Kauartikel ein. Bitte die Gäste, ihn zu sich kommen zu lassen, halte Begrüßungen kurz und ruhig und gönn ihm Ruhepausen. Bleib bei ihm, wenn Kinder in der Nähe sind.",
+      "debrief": "Ein volles Fest ist viel für einen Welpen. Plane einen ruhigen Platz, kurze ruhige Begrüßungen und Ruhepausen, und greif ein, bevor es zu viel wird.",
+      "beats": [
+        {
+          "id": "lePartyPrep",
+          "status": "draft",
+          "card": {
+            "title": "Die Gäste kommen",
+            "body": "Die Familie kommt zum Geburtstagsessen: viele Erwachsene und ein paar aufgeregte Kinder.",
+            "options": [
+              {
+                "id": "quietRoom",
+                "status": "draft",
+                "label": "Richte ein ruhiges Zimmer mit Bett, Wasser und Kauartikel ein; bitte die Gäste, ihn zu sich kommen zu lassen, und hol ihn für kurze, ruhige Begrüßungen dazu",
+                "why": "Ein ruhiger Rückzugsort und Gäste, die ihn zu sich kommen lassen, machen neue Menschen zu einer guten Erfahrung (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "passAround",
+                "status": "draft",
+                "label": "Lass die Kinder ihn hochnehmen und herumreichen, damit er alle kennenlernt",
+                "why": "Hochgenommen und herumgereicht zu werden, kann einen Welpen ängstigen, und ein ängstlicher Welpe knurrt oder zwickt vielleicht. Lass ihn selbst entscheiden, ob er hingeht (S13, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "freeRun",
+                "status": "draft",
+                "label": "Lass ihn herumlaufen und mitmachen; er muss sich an Feste gewöhnen",
+                "why": "Zu viel auf einmal kann einen Welpen überfordern, und aufgeregte Gäste bringen ihm bei, dass Hochspringen sich lohnt (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "lePartyTooMuch",
+          "status": "draft",
+          "card": {
+            "title": "Es wird zu viel",
+            "body": "Der Welpe rast herum, springt Gäste an und schnappt nach Ärmeln.",
+            "options": [
+              {
+                "id": "rest",
+                "status": "draft",
+                "label": "Bring ihn ruhig mit einem Kauartikel zum Ausruhen in sein ruhiges Zimmer und sag den Gästen, dass er ein Nickerchen macht",
+                "why": "Übermüdete, überdrehte Welpen springen und zwicken mehr. Eine ruhige Pause mit einem Kauartikel hilft ihm, zur Ruhe zu kommen (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "keepGoing",
+                "status": "draft",
+                "label": "Lass ihn beim Fest; er wird sich schon müde laufen",
+                "why": "Ein überdrehter Welpe läuft sich selten ruhig müde: Das Springen und Schnappen nimmt eher zu (S13).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "pushDown",
+                "status": "draft",
+                "label": "Drück ihn runter und schimpf, wenn er hochspringt",
+                "why": "Wegdrücken und Schimpfen machen Stress und können ihn vorsichtiger gegenüber Menschen machen, vor allem gegenüber Kindern. Belohne stattdessen vier Pfoten auf dem Boden (S35, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "fp-visitors",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "fp-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "stormNight",
+      "status": "draft",
+      "title": "Ein Gewitter in der Nacht",
+      "body": "Für heute Nacht sind Gewitter angesagt, und der Donner weckt das ganze Haus.",
+      "text": "Ein Gewitter kannst du nicht verhindern, aber du kannst dich darauf vorbereiten: eine gemütliche, abgedeckte Höhle in deiner Nähe, zugezogene Vorhänge und leise Hintergrundgeräusche. Wenn er Angst hat, bleib ruhig und nah bei ihm und lass ihn sich verstecken, wenn er möchte. Schimpf nie mit ihm, weil er Angst hat.",
+      "debrief": "Richte vor einem Gewitter eine Höhle ein und bleib ruhig und nah, wenn er Angst hat. Wenn laute Geräusche ihm große Angst machen oder die Angst nicht nachlässt, sprich mit deiner Tierarztpraxis, die helfen oder dich an eine qualifizierte Verhaltensberatung verweisen kann.",
+      "beats": [
+        {
+          "id": "leStormForecast",
+          "status": "draft",
+          "card": {
+            "title": "Gewitter angesagt",
+            "body": "Laut Wettervorhersage gibt es in der Nacht wahrscheinlich Gewitter.",
+            "options": [
+              {
+                "id": "den",
+                "status": "draft",
+                "label": "Richte eine gemütliche, abgedeckte Höhle bei seinem Bett in deiner Nähe ein, zieh die Vorhänge zu und lass leise Hintergrundgeräusche laufen",
+                "why": "Eine sichere Höhle, zugezogene Vorhänge und Hintergrundgeräusche helfen einem Welpen bei lauten Geräuschen, und deine Nähe hilft auch (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "nothing",
+                "status": "draft",
+                "label": "Erst mal nichts; er schläft wahrscheinlich durch",
+                "why": "Wer sich vor dem Gewitter vorbereitet, macht die Nacht viel leichter, und es kostet nichts (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "farRoom",
+                "status": "draft",
+                "label": "Stell sein Bett in ein Zimmer weit weg von deinem, damit das Gewitter dich nicht weckt",
+                "why": "Allein und weit weg von dir hat ein ängstlicher Welpe niemanden, der ihm hilft, sich sicher zu fühlen (S60, S62).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leStormThunder",
+          "status": "draft",
+          "card": {
+            "title": "Donner in der Nacht",
+            "body": "Ein lauter Donnerschlag weckt alle. Der Welpe ist wach, die Ohren zurückgelegt, er zittert und winselt.",
+            "options": [
+              {
+                "id": "calmClose",
+                "status": "draft",
+                "label": "Geh ruhig zu ihm, setz dich nah dazu und lass ihn sich in seine Höhle kuscheln oder sich an dich lehnen; lass das Licht gedämpft und biete einen Kauartikel an",
+                "why": "Wenn er sich einen sicheren Platz aussuchen darf und du ruhig in der Nähe bist, kommt er besser zurecht. Ruhiger Trost ist in Ordnung (S59, S60).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "cryItOut",
+                "status": "draft",
+                "label": "Lass ihn weinen; er muss lernen, dass Gewitter nicht schlimm sind",
+                "why": "Ein ängstlicher Welpe, der allein gelassen wird, lernt nicht, dass Gewitter sicher sind; die Angst kann wachsen (S60, S62).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Sag ihm, er soll still sein und weiterschlafen",
+                "why": "Mit einem ängstlichen Welpen zu schimpfen, macht Stress und nimmt ihm nie die Angst (S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "sn-gentle",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sn-exposure",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "sn-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "sickScare",
+      "status": "draft",
+      "title": "Etwas, das er nicht haben sollte",
+      "body": "Eine aufgekaute Verpackung, und du weißt nicht, was er gefressen hat.",
+      "text": "Wenn dein Welpe vielleicht etwas gefressen hat, das er nicht haben sollte, nimm ruhig weg, was übrig ist, und heb die Verpackung auf. Ruf sofort deine Tierarztpraxis an, auch wenn er fit wirkt. Gib ihm nie Medikamente für Menschen, außer deine Tierarztpraxis sagt es dir.",
+      "debrief": "Wenn du nicht sicher bist, was er gefressen hat, ruf sofort deine Tierarztpraxis an, auch wenn er fit wirkt. Bewahre Taschen, Mülleimer und Medikamente außer Reichweite auf.",
+      "beats": [
+        {
+          "id": "leSickWrapper",
+          "status": "draft",
+          "card": {
+            "title": "Eine aufgekaute Verpackung",
+            "body": "Du findest den Welpen hinter dem Sofa mit einer zerrissenen Verpackung aus der Tasche eines Besuchs. Du weißt nicht, was darin war oder wie viel er gefressen hat. Er wirkt fit.",
+            "options": [
+              {
+                "id": "phoneNow",
+                "status": "draft",
+                "label": "Tausch sie ruhig gegen ein Leckerli, heb die Verpackung auf und ruf jetzt die Tierarztpraxis an",
+                "why": "Anzeichen können verzögert auftreten, also ruf sofort an, auch wenn er fit wirkt, und sag, was du gefunden hast (S45-S49).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "watch",
+                "status": "draft",
+                "label": "Nimm sie weg und behalte ihn im Auge; ruf an, wenn er später krank wirkt",
+                "effects": [
+                  {
+                    "label": "etwas aus einer Verpackung"
+                  }
+                ],
+                "why": "Anzeichen können verzögert auftreten. Wenn du nicht sicher bist, was er gefressen hat, ruf jetzt die Tierarztpraxis an (S45, S46).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "medicine",
+                "status": "draft",
+                "label": "Gib ihm etwas aus deiner eigenen Hausapotheke, um seinen Magen zu beruhigen",
+                "effects": [
+                  {
+                    "label": "ein Medikament für Menschen"
+                  }
+                ],
+                "why": "Gib einem Hund nie Medikamente für Menschen, außer deine Tierarztpraxis sagt es dir: Manche sind für Hunde giftig (S48, S49).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leSickPrevent",
+          "status": "draft",
+          "card": {
+            "title": "Für Sicherheit sorgen",
+            "body": "Später überlegst du, wie er an die Verpackung gekommen ist.",
+            "options": [
+              {
+                "id": "outOfReach",
+                "status": "draft",
+                "label": "Mach die Wohnung wieder welpensicher: Taschen aufhängen, Mülleimer schließen, Medikamente und Essen wegräumen, und Gäste bitten, Taschen außer Reichweite zu lassen",
+                "why": "Welpen erkunden mit dem Maul. Dinge außer Reichweite zu halten, ist der beste Schutz (S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "oneOff",
+                "status": "draft",
+                "label": "Nichts; das war eine Ausnahme",
+                "why": "Was er einmal gefunden hat, sucht er wieder. Prüf den Raum auf seiner Höhe (S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Zeig ihm die Verpackung und schimpf, damit er es lernt",
+                "why": "Schimpfen hinterher bringt ihm nichts über die Verpackung bei und macht Stress (S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ss-chance",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "ss-vet",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "weekendAway",
+      "status": "draft",
+      "title": "Ein Wochenende weg",
+      "body": "Eine Hochzeit am nächsten Wochenende, zwei Nächte weg, und ein Welpe, der nicht mitkommen kann.",
+      "text": "Plane früh, wer sich um deinen Welpen kümmert, wenn du verreist. Jemand, den er kennt, bei euch zu Hause und nach seinem Tagesablauf, ist für einen jungen Welpen am leichtesten. Wer es auch ist: Lasst euch vorher kennenlernen, probiert einen kurzen Probeaufenthalt und schreib seinen Tagesablauf und die Daten deiner Tierarztpraxis auf.",
+      "debrief": "Plane Zeit weg früh: Wähle jemanden, den er kennt, übt vorher, und schreib seinen Tagesablauf und die Daten deiner Tierarztpraxis auf.",
+      "beats": [
+        {
+          "id": "leAwayPlan",
+          "status": "draft",
+          "card": {
+            "title": "Eingeladen",
+            "body": "Du bist am nächsten Wochenende zu einer Hochzeit eingeladen, zwei Nächte weg. Welpen sind nicht eingeladen.",
+            "options": [
+              {
+                "id": "homeSitter",
+                "status": "draft",
+                "label": "Bitte jemanden, den er schon kennt, bei euch zu Hause zu bleiben und seinen Tagesablauf einzuhalten",
+                "why": "Eine vertraute Person und das eigene Zuhause halten die Veränderung für einen jungen Welpen klein (eine Annahme, die die Verhaltensberatung prüfen soll).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "checkedCare",
+                "status": "draft",
+                "label": "Buch einen Sitter oder eine Hundepension, die du besucht und geprüft hast, und frag vorher, was sie brauchen, zum Beispiel den Impfpass",
+                "why": "Besuch sie vorher und frag, was sie brauchen. Ein neuer Ort ist eine größere Veränderung für einen jungen Welpen, daher hilft ein kurzer Probeaufenthalt (eine Annahme, die die Verhaltensberatung prüfen soll).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "neighbourDaily",
+                "status": "draft",
+                "label": "Lass ihn zu Hause und bitte jemanden aus der Nachbarschaft, einmal am Tag zum Füttern vorbeizukommen",
+                "why": "Ein junger Welpe kann nicht den Großteil eines Wochenendes allein bleiben: Er braucht Gesellschaft, Löserunden und Betreuung tagsüber und nachts (S25).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "later",
+                "status": "draft",
+                "label": "Erst mal nicht; du findest kurz vorher schon jemanden",
+                "why": "Gute Betreuung ist kurzfristig oft schwer zu finden, und ein Welpe kommt am besten mit jemandem zurecht, den er schon kennt. Plane früh (eine Annahme, die die Verhaltensberatung prüfen soll).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leAwayPractice",
+          "status": "draft",
+          "card": {
+            "title": "Vorbereitung",
+            "body": "Das Wochenende ist in einer Woche. Wie hilfst du deinem Welpen, sich vorzubereiten?",
+            "options": [
+              {
+                "id": "practise",
+                "status": "draft",
+                "label": "Lade die Person, die sich um ihn kümmern wird, heute ein, plane einen kurzen Probeaufenthalt und schreib Futter, Bett, Spielzeug, Tagesablauf und die Daten deiner Tierarztpraxis auf",
+                "why": "Ein erstes Kennenlernen und ein Probelauf machen das echte Wochenende zu einer kleineren Veränderung, und schriftliche Notizen lassen nichts dem Zufall über (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "onTheDay",
+                "status": "draft",
+                "label": "Noch nichts; du regelst das am Tag selbst",
+                "why": "Pläne in letzter Minute sind schwerer für einen Welpen und für alle, die sich um ihn kümmern (S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "longAlone",
+                "status": "draft",
+                "label": "Lass ihn diese Woche lange allein, damit er sich daran gewöhnt, dass du weg bist",
+                "why": "Lange Abwesenheiten, die er nicht schafft, machen das Alleinsein schwerer, nicht leichter (S21, S22).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "wa-offscreen",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wa-care",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "wa-carry",
+          "status": "draft",
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

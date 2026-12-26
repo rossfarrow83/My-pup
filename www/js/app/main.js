@@ -330,6 +330,11 @@ later(() => flags.flag("statusBanner") === true && !!window.TR_CONFIG && !!windo
 later(on("onboarding2"), "onboarding2", () => import("./features/onboarding2/index.js"), { css: "onboarding2" });
 later(on("onboarding2"), "onboarding2Home", () => import("./features/onboarding2/home.js"));
 
+/* life events in the puppy simulation (lifeEvents flag): a work day, a family party, a thunderstorm night, something it
+   should not have eaten and a weekend away, as life scenarios on the simulation's own cards and scoring. This small module
+   registers them with the simulation, which fetches the rest with itself, after the first screen (docs/life-events.md). */
+later(on("lifeEvents"), "lifeEvents", () => import("./features/lifeevents/load.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */
