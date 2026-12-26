@@ -388,3 +388,16 @@ The rest follow the puppy's labels word for word where they overlap ("steht", "y
 **Confirm** "ci llawn dwf" (fully grown dog) for "adult dog" in Welsh, rather than "ci oedolyn"; "Trwyn llwyd" for
 the grey muzzle ("trwyn" is nose, the usual word for a dog's muzzle); and „unsicher“ (rather than „besorgt“) for a
 worried dog in German.
+
+### The puppy trial's set-up title (December 2026)
+
+The set-up screen of the puppy trial (`strings-sim.json`) is now called "Practice week" instead of "Trial run", the
+product's old working name. Drafts, **need native review**:
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `sim.ui.setup_title` | Practice week | Übungswoche | Wythnos ymarfer |
+| `sim.ui.setup_title_breed` | Practice week with a {name} puppy | Übungswoche mit einem Welpen: {name} | Wythnos ymarfer gyda chi bach: {name} |
+
+**Confirm** „Übungswoche“ (rather than „Probewoche“, which can read as a job's trial week) and "Wythnos ymarfer"
+(practice week). The trial itself is still „Probelauf“ and "treial" everywhere else.
