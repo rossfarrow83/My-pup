@@ -24,7 +24,7 @@
    2. Makes the branch rebrand/<slug> (or stays on it when run again).
    3. Rewrites the name (and app id, domain, notification icon, download file names) in every text file it may change,
       sets the home-screen names in the native projects, moves the Android Java package, and writes www/brand.json.
-   4. Runs the generators that copy the brand: scripts/brand.mjs, seo-pages.mjs, app-links.mjs, the email Worker's
+   4. Runs the generators that copy the brand: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, app-links.mjs, the email Worker's
       templates, sw-list.mjs, and app-icons.mjs when --logo is given.
    5. Checks the Android and iOS ids agree, then scans for every remaining old name (SCAN_RULES below says which are
       allowed and why). Any one a person could see fails the run: nothing is committed, and the list says where.
@@ -506,7 +506,7 @@ function main(argv) {
   if (v.dryRun) {
     for (const [rel, { counts }] of [...p.files].sort()) console.log(`  ${rel}  ${Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(", ")}`);
     for (const [a, b] of p.renames) console.log(`  move ${a} -> ${b}`);
-    console.log(`Then it would run: scripts/brand.mjs, seo-pages.mjs, app-links.mjs, worker/email/scripts/build-templates.mjs, sw-list.mjs${ctx.logo ? ", app-icons.mjs --master " + ctx.logo : ""}; and commit on ${branch === target ? branch : "a new branch " + target}.`);
+    console.log(`Then it would run: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, app-links.mjs, worker/email/scripts/build-templates.mjs, sw-list.mjs${ctx.logo ? ", app-icons.mjs --master " + ctx.logo : ""}; and commit on ${branch === target ? branch : "a new branch " + target}.`);
     const r = scan(repoEntries(ROOT, p), { extraNames: ctx.oldName !== WORKING.name ? [ctx.oldName] : [], domain: !!ctx.domain, appId: !!ctx.appId });
     console.log("Scan of the result:"); printScan(r);
     console.log("Dry run: nothing was changed.");
@@ -529,6 +529,7 @@ function main(argv) {
     applyPlan(p);
     run(process.execPath, ["scripts/brand.mjs"]);
     run(process.execPath, ["scripts/seo-pages.mjs"]);
+    run(process.execPath, ["scripts/site-pages.mjs"]);
     run(process.execPath, ["scripts/app-links.mjs"]);
     run(process.execPath, ["worker/email/scripts/build-templates.mjs"]);
     if (ctx.logo) {

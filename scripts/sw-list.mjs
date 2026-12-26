@@ -5,7 +5,8 @@
    What goes in: the pages and their scripts, the styles, every app module (www/js/app), every content file
    (www/content), brand.json, icons for the home screen, and the fonts. Media files never go in (see sw.js), and neither
    does the admin console (www/admin/, www/js/admin/), which sw.js never caches. Nor do the search pages (www/guides/)
-   and their wording (content/<locale>/seo.json): the app never opens or links them (docs/seo.md).
+   and their wording (content/<locale>/seo.json), nor the public website (www/site/) and its wording
+   (content/<locale>/site.json): the app never opens or links them (docs/seo.md, docs/site.md).
    It also writes www/js/app/core/lazy-files.js (scripts/lazy-files.mjs): what each flag-gated module in main.js needs
    fetched with it; --check fails when that is out of date too. */
 import fs from "fs";
@@ -26,8 +27,8 @@ const FIXED = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png",
   "support.html", "js/support.js", "delete-account.html", "js/delete-account.js", "back.html", "back.css", "js/back.js", "data/backers.json", "supporters.html", "js/supporters.js",
   "vendor/qrcode-generator.js", "js/qr.js", "js/cloud.js", "vendor/supabase.js", "media/manifest.json", "sounds/manifest.json", "data/local-links.json", "data/partners.json"];
 
-/* Content the app never loads: the search pages' wording (scripts/seo-pages.mjs). */
-const NOT_OFFLINE = /^content\/[\w-]+\/seo\.json$/;
+/* Content the app never loads: the search pages' wording (scripts/seo-pages.mjs) and the website's (scripts/site-pages.mjs). */
+const NOT_OFFLINE = /^content\/[\w-]+\/(seo|site)\.json$/;
 /* Never offline up front: videos, audio and the draft lesson clips (www/media/, www/video/) load only when someone
    presses play; sw.js keeps a copy after that, in its size-limited media cache. Nothing under video/ goes in, not even
    its manifest (the app asks for it when a lesson opens). */

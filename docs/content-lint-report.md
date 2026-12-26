@@ -2,21 +2,21 @@
 
 Written by `npm run content:lint -- --report` (scripts/content-lint.mjs; how to use it: docs/content-lint.md). Do not edit by hand: fix the content and run it again.
 
-**0 errors, 962 warnings.** Errors fail CI; warnings are for the reviewers below.
+**0 errors, 974 warnings.** Errors fail CI; warnings are for the reviewers below.
 
 | Reviewer | Errors | Warnings |
 |---|---:|---:|
-| [Vet and behaviourist](#vet-and-behaviourist) | 0 | 117 |
-| [Lawyer](#lawyer) | 0 | 32 |
+| [Vet and behaviourist](#vet-and-behaviourist) | 0 | 119 |
+| [Lawyer](#lawyer) | 0 | 39 |
 | [German reviewer](#german-reviewer) | 0 | 104 |
 | [Welsh reviewer](#welsh-reviewer) | 0 | 60 |
-| [Editor](#editor) | 0 | 649 |
+| [Editor](#editor) | 0 | 652 |
 
 | Check | Errors | Warnings |
 |---|---:|---:|
 | Long sentence | 0 | 44 |
-| Reading level | 0 | 70 |
-| Claim word | 0 | 212 |
+| Reading level | 0 | 72 |
+| Claim word | 0 | 222 |
 | External link | 0 | 472 |
 | Same as English | 0 | 164 |
 
@@ -26,7 +26,7 @@ Settings: a long sentence is over 30 words; reading ease is flagged below 60 for
 
 Claim words in items you review: absolute statements (always, never, guaranteed) and health claims (cure). Check each holds in every case, or say how to soften it. The id is the item's id in your review sheet.
 
-### Claim word (117)
+### Claim word (119)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -146,13 +146,15 @@ Claim words in items you review: absolute statements (always, never, guaranteed)
 | sim/scenarios.json sim/scenarios/teething/beats/teethingStart/options/tellOff | "never": an absolute statement: check it holds in every case | …ews the wrong thing Chewing is a need while teething, and telling off never takes a need away. Swap for a chew instead (S16, S54). |
 | sim/social.json sim/social/peakForced | "Never": an absolute statement: check it holds in every case | Never force greetings (S13); size is a game number. |
 | sim/tuning.json sim/tuning/aloneFloorMul | "never": an absolute statement: check it holds in every case | Alone tolerance never drops below this share of the starting minimum. |
+| site.json site/trust-safety-text | "always": an absolute statement: check it holds in every case | …where you live and how to spot a dodgy advert are free for everyone, always. |
+| site.json site/always-free-safety | "always": an absolute statement: check it holds in every case | Safety, always: when to phone the vet (“{l11}”), foods and medicines that are… |
 | trial-events.json trial-events/child/options/step-in | "never": an absolute statement: check it holds in every case | …ay Right call. Dogs need space when eating, and young children should never be left alone with any dog. |
 
 ## Lawyer
 
 Statements about the law (illegal, the law requires, by law) anywhere, and absolute statements in items about the law. Check each is right for every place it is shown.
 
-### Claim word (32)
+### Claim word (39)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -187,6 +189,13 @@ Statements about the law (illegal, the law requires, by law) anywhere, and absol
 | rescue-lesson-try.json rescue-lesson-try/l3-try | "Never": an absolute statement: check it holds in every case | …rescues to sell puppies. It wants payment before you have met the dog Never pay before you have met the dog. It gives you an adoption contra… |
 | rescue-question-bank.json rescue-question-bank/r8 | "by law": a statement about the law: check it is right for every place it is shown | Only the rescue Only the vet Nobody, by law The owner or keeper Who must make sure a dog’s welfare needs ar… |
 | rescue-question-bank.json rescue-question-bank/r14 | "Never": an absolute statement: check it holds in every case | After a year Before the dog comes home Only in an emergency Never, the rescue does it When should you register with a vet? Registe… |
+| site.json site/figures-text | "always": an absolute statement: check it holds in every case | …rom the course itself when the site is built, so the site and the app always agree. |
+| site.json site/trust-safety-text | "always": an absolute statement: check it holds in every case | …where you live and how to spot a dodgy advert are free for everyone, always. |
+| site.json site/p-see-text | "never": an absolute statement: check it holds in every case | …e, which test parts they have passed, and their certificate code. You never see their answers, their diary, the names of people in their hou… |
+| site.json site/pricing-desc | "always": an absolute statement: check it holds in every case | {brand} is free to try. The passes we plan for launch, and what is always free. |
+| site.json site/pricing-lede | "always": an absolute statement: check it holds in every case | Free to try. Here is what we plan to charge at launch, and what will always be free. |
+| site.json site/always-free-heading | "Always": an absolute statement: check it holds in every case | Always free |
+| site.json site/always-free-safety | "always": an absolute statement: check it holds in every case | Safety, always: when to phone the vet (“{l11}”), foods and medicines that are… |
 | strings-payments.json#payments.withdraw_placeholder | "law requires": a statement about the law: check it is right for every place it is shown | …n: a button here to withdraw from your purchase within 14 days, as EU law requires. Until then, reply to your Stripe receipt email to withdr… |
 
 ## German reviewer
@@ -424,7 +433,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-research.json#research.what | 61 words in one sentence | Coarse facts only: which course you did, your country or nation (such as Wales), your age band if you give one, the month you started, whether you passed the test and got a certificate and roughly how many weeks it took, test and game resu… |
 | strings-store.json#store.ai_wording | 46 words in one sentence | I agree that the questions I type in the AI helper, the place I chose in the app and up to four earlier questions and answers from the same visit are sent to Anthropic, which makes the Claude AI model, so it can write the answers. |
 
-### Claim word (63)
+### Claim word (64)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -474,6 +483,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-payments.json#payments.free_heading | "Always": an absolute statement: check it holds in every case | Always free |
 | strings-payments.json#payments.free_why | "never": an absolute statement: check it holds in every case | Safety information is never behind a pass. |
 | strings-pilot.json#pilot.fb_intro | "never": an absolute statement: check it holds in every case | …e Trial Run team what happened. It goes to a few people at Trial Run, never to the usage statistics. You will see exactly what will be sent… |
+| strings-pilotsurveys.json#pilotsurveys.privacy_server | "never": an absolute statement: check it holds in every case | …n you finish, and only the {brand} team reads them. What you write is never part of usage statistics. |
 | strings-qa.json#qa.mine_lede | "never": an absolute statement: check it holds in every case | Only you see this list. Your name and account are never shown with a question. |
 | strings-referrals.json#referrals.counts_note | "never": an absolute statement: check it holds in every case | We only show numbers. We never tell you who joined. |
 | strings-research.json#research.never_h | "never": an absolute statement: check it holds in every case | What is never shared |
@@ -492,7 +502,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings.json#puppy.accessories.accessories_unlock_as_you_go | "never": an absolute statement: check it holds in every case | …as you go along the road ({n} of 10 stops). They are just for fun and never for sale. |
 | strings.json#skills.bronze_silver_and_gold_come | "Never": an absolute statement: check it holds in every case | …rom what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts. |
 
-### Reading level (70)
+### Reading level (72)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -538,6 +548,8 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | sim/needs.json sim/needs/exhaustedAwakeMaxMinutes | reading ease 54.2 (below 60: harder than about age 12; 49 words, 2 sentences) | Minutes a puppy stays awake at the top of the sleep-pressure scale (exhaustedSleepAt) before it falls asleep anyway. Found by the playtest (docs/playtest.md): without a limit a very worried puppy, or one left alone for hours, stayed awake … |
 | sim/scenarios.json sim/scenarios/leftAlone/beats/aloneBack/options/tellOff | reading ease 55.4 (below 60: harder than about age 12; 20 words, 1 sentences) | Telling off after the event teaches nothing about being alone, and harsh responses are linked to more separation problems (S27). |
 | sim/scenarios.json sim/scenarios/carry/separationDistress | reading ease 58.2 (below 60: harder than about age 12; 56 words, 4 sentences) | Being left may be harder for a while. Go back to the last length it coped with calmly and build up again in small steps (S21, S22). The rise in separation sensitivity (0.3 per unit) and the extra worry when alone (peakAdd 15) are game numb… |
+| site.json site/p-directory-text | reading ease 56.3 (below 60: harder than about age 12; 30 words, 2 sentences) | Vets, trainers and behaviourists, groomers, dog walkers and sitters, boarding and rescues in the UK can apply to be listed in the app's directory. We check every listing by hand. |
+| site.json site/a-vets | reading ease 50.5 (below 60: harder than about age 12; 52 words, 4 sentences) | It is being checked. Vets, animal behaviourists and a lawyer are reviewing the course before launch, and until an item is approved it is marked as a draft. No vet or veterinary organisation endorses {brand}. It is general information, not … |
 | us-edition.json us-edition/us-x3 | reading ease 45.3 (below 60: harder than about age 12; 43 words, 2 sentences) | Under the federal Animal Welfare Act, breeders who sell puppies without the buyer seeing them first (online, by phone or by mail) generally need a USDA licence. Someone who keeps four or fewer breeding females and sells only their puppies … |
 | strings-backers.json#backers.gives.founding-licence | reading ease 57.9 (below 60: harder than about age 12; 30 words, 1 sentences) | A year's partner licence for your rescue or breeder organisation, the founding-backer badge, your name in the credits if you want it, and a vote on what we build next. |
 | strings-cats.json#cats.cert.records | reading ease 49.5 (below 60: harder than about age 12; 25 words, 3 sentences) | This records knowledge and completed preparation for a kitten. It is not proof of suitability and not an official licence. The home profile is self-declared. |

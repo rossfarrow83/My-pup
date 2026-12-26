@@ -71,8 +71,8 @@ for (const f of overlay.banner === false ? [] : fs.readdirSync(OUT).filter((f) =
 
 /* Search pages (www/guides/, docs/seo.md): a staging or preview copy is never to be indexed, whatever the live site's
    config.js seo says, so every page there is noindex (its canonical address still points at the live page). */
-const guides = path.join(OUT, "guides");
-if (fs.existsSync(guides)) for (const f of fs.readdirSync(guides, { recursive: true }).map(String).filter((f) => f.endsWith(".html"))) {
+/* The public website (www/site/, docs/site.md) likewise. */
+for (const guides of [path.join(OUT, "guides"), path.join(OUT, "site")]) if (fs.existsSync(guides)) for (const f of fs.readdirSync(guides, { recursive: true }).map(String).filter((f) => f.endsWith(".html"))) {
   const file = path.join(guides, f), html = fs.readFileSync(file, "utf8");
   const out = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
   if (out !== html) fs.writeFileSync(file, out);

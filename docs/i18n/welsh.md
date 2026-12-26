@@ -368,3 +368,5 @@ partners2: the portal is English only.
 "Cyfrif, preifatrwydd a data", "Neidio i adran" for the contents list, "Rhagor o opsiynau …" for the "More …"
 disclosures. Draft, for a native speaker. **To check:** the counts after a number ("{count} math o nodyn atgoffa",
 "{count} fath" for two; "{got} o {total} bathodyn"), and "Heb fewngofnodi" / "Wedi mewngofnodi" for the account status.
+
+**Public website** (`site.json`, `www/site/`, `docs/site.md`): English only for now; no Welsh copy yet (`tests/structure.js` `NOT_YET`). Translate it as a draft when the site goes multilingual.

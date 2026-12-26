@@ -87,6 +87,7 @@ jobs:
           node scripts/answer-key.mjs --check
           node scripts/version.mjs --check
           node scripts/seo-pages.mjs --check   # search pages (www/guides/) and robots.txt match content and config.js seo (docs/seo.md)
+          node scripts/site-pages.mjs --check   # the public website (www/site/) matches brand.json, content and config.js, and its pictures are current (docs/site.md)
           node scripts/podcast-feed.mjs --check   # the podcast feed: valid, current, and absent while unpublished
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
@@ -182,6 +183,10 @@ jobs:
         run: bash scripts/ci-test.sh tests/engage.js
       - name: German (switched on for the test; main flows at 320 and 390 px, no missing or English wording, plurals, € and CHF)
         run: bash scripts/ci-test.sh tests/de.js
+      - name: The public website, without a browser (www/site/ up to date and shipped noindex; brand-driven - no Trial Run with a stand-in brand; no figure in its wording, launch prices from site-settings.json, the pre-order button only with a link; links in both layouts; config switches; the publish gate and robots.txt)
+        run: node --test tests/site.test.mjs
+      - name: The public website in the browser (the app never links it; every page at 390 and 1280 px - no console errors or outside requests, links answer, axe at 320, 390 and 1280 px light and dark, dark colours; keyboard and the phone menu; reduced motion; a stand-in brand; into the app and the waitlist)
+        run: bash scripts/ci-test.sh tests/site.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)

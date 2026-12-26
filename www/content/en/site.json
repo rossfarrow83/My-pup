@@ -1,0 +1,1484 @@
+{
+  "type": "site",
+  "version": 1,
+  "about": "Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. English only for now: German and Welsh are not written yet (docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Skip to content",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-label",
+      "text": "Main",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "menu",
+      "text": "Menu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-home",
+      "text": "Home",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-how",
+      "text": "How it works",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-partners",
+      "text": "Rescues and breeders",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-pricing",
+      "text": "Pricing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-about",
+      "text": "About",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-faq",
+      "text": "Questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "logo-label",
+      "text": "{brand} home",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-try",
+      "text": "Try it free",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-waitlist",
+      "text": "Join the waitlist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "This website is a draft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "It is not launched yet. Its wording is still being checked, and so is everything in the course about health, behaviour and the law.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-final",
+      "text": "Not final",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "coming-soon",
+      "text": "Coming soon",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "todo",
+      "text": "To be written before launch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-course",
+      "text": "The course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-help",
+      "text": "Help",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-small",
+      "text": "The small print",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-guides",
+      "text": "Guides and checklists",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-verify",
+      "text": "Check a certificate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-apply",
+      "text": "List your local service",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-support",
+      "text": "Support",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-status",
+      "text": "Service status",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-security",
+      "text": "Security",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-privacy",
+      "text": "Privacy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-terms",
+      "text": "Terms",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-back",
+      "text": "Back us on Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-supporters",
+      "text": "Our supporters",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-disclaimer",
+      "text": "General information, not veterinary or legal advice. If you are worried about an animal's health, phone a vet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-languages",
+      "text": "This site is in English. German and Welsh versions will follow.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-heading",
+      "text": "Where the numbers come from",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-text",
+      "text": "Every number on this page is read when the site is built, from the course's own files or the website's settings, and each one names its source here.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-lessons",
+      "text": "lessons in the puppy course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-seconds",
+      "text": "seconds: the length of a lesson, as the app says",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-stops",
+      "text": "stops on the road",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-days",
+      "text": "key days in the quick trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcTotal",
+      "text": "theory questions in the test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcPass",
+      "text": "right answers to pass the theory part",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-breeds",
+      "text": "breeds in the breed matcher",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-places",
+      "text": "places whose rules the course covers",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-freeLessons",
+      "text": "lessons free for everyone",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-plans",
+      "text": "Plan prices and limits",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-price",
+      "text": "a month: the launch subscription",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-addon",
+      "text": "a month to add a second person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-title",
+      "text": "{brand}: {tagline}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-desc",
+      "text": "{brand} is a learner-owner course for people thinking about getting a puppy: short lessons, a virtual puppy that behaves like a real one, and a test. Free to try.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-kicker",
+      "text": "A learner-owner course",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-lede",
+      "text": "Before you get a puppy, try living with one. Learn the basics in short lessons, look after a virtual puppy that behaves like a real one, then pass a test to earn your P-plate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-free-note",
+      "text": "Free to try in your browser. No account needed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-heading",
+      "text": "How it works, in three steps",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-title",
+      "text": "Learn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-text",
+      "text": "{lessons} short lessons of about {seconds} seconds each: a few cards, something to try, and one question.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-title",
+      "text": "Live with a virtual puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-text",
+      "text": "A puppy that behaves like a real one, minute by minute. You decide what to do through {days} key days, and see what it learns.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-title",
+      "text": "Pass the test, get the certificate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-text",
+      "text": "Three parts, modelled on the driving theory test. Pass all three to earn your P-plate, and a certificate that breeders and rescues can check.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-more",
+      "text": "More about how it works",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-heading",
+      "text": "The puppy game",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-lede",
+      "text": "At the heart of {brand} is a virtual puppy with its own needs and moods. No one is judging. It's practice.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-note",
+      "text": "Pictures from the app as it is today.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-setup",
+      "text": "Set up the trial: key days or real life, and how hard it should be.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-day",
+      "text": "A key day: the puppy in its room, needing you.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-card",
+      "text": "Something happens. You choose what to do.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-debrief",
+      "text": "How the day went: every decision, and what went well.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-road",
+      "text": "The road: every stop from choosing your dog to your P-plate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-learn",
+      "text": "Short lessons, a few cards at a time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-test",
+      "text": "The test, in three parts.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-heading",
+      "text": "Who it's for",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-title",
+      "text": "Thinking about a puppy",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-text",
+      "text": "Find out what the first weeks are really like before you commit, and which of {breeds} breeds might suit your life.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-title",
+      "text": "Thinking about a kitten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-text",
+      "text": "A kitten course with its own lessons and a kitten to look after.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-title",
+      "text": "Adopting an adult rescue dog",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-text",
+      "text": "A course for giving an adult dog a home: choosing a rescue, the first weeks and building trust.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-title",
+      "text": "Families and households",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-text",
+      "text": "Do it together, so everyone knows the plan before the puppy comes home.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-heading",
+      "text": "For rescues and breeders",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser",
+      "text": "Invite the people you rehome to or sell to. They do the course on their phone. If they agree, you see how far they have got, and you can check their certificate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-link",
+      "text": "How partners use it",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-heading",
+      "text": "Free to try",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-free",
+      "text": "The course is free while we test it. At launch it will be {price} a month, plus {addon} a month to add a second person. You can cancel any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-on",
+      "text": "Start for free. {price} a month unlocks the rest of the course, plus {addon} a month to add a second person. You can cancel any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-link",
+      "text": "See pricing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-heading",
+      "text": "Free guides",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-lede",
+      "text": "Guides and checklists made from the course, for anyone getting a dog.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-all",
+      "text": "All guides and checklists",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-heading",
+      "text": "Questions people ask",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-link",
+      "text": "All questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-heading",
+      "text": "Honest about where we are",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-title",
+      "text": "In expert review",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-text",
+      "text": "Vets, animal behaviourists and a lawyer are checking the course before launch. Until an item is approved it is marked as a draft. No vet or organisation endorses {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-title",
+      "text": "Welfare first",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-text",
+      "text": "{brand} does not sell puppies and shows no adverts for them. One of its games teaches you to spot a dodgy advert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-title",
+      "text": "Safety stays free",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-text",
+      "text": "When to phone the vet, the foods and medicines that are dangerous, the rules where you live and how to spot a dodgy advert are free for everyone, always.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-title",
+      "text": "No tracking here",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-text",
+      "text": "These pages have no scripts, no cookies and no tracking. In the app, analytics need your consent.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-title",
+      "text": "How {brand} works",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-desc",
+      "text": "Short lessons, a virtual puppy and a three-part test: how {brand} gets you ready for a puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-lede",
+      "text": "A road of {stops} stops, from choosing your dog to your P-plate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-heading",
+      "text": "The road",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-text",
+      "text": "The course is a road with {stops} stops. You can go at your own pace and come back to any stop.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-heading",
+      "text": "The lessons",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-text",
+      "text": "{lessons} short lessons of about {seconds} seconds each: a few cards, something to try, and one question.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health-note",
+      "text": "Health information in the course is general information. It is being reviewed by vets and is not a substitute for your own vet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-heading",
+      "text": "The trial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-text",
+      "text": "A puppy that behaves like a real one, minute by minute. In the quick trial you play {days} key days. In between, you choose how you'll look after your puppy, and your plan runs while you're away.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-heading",
+      "text": "The test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-text",
+      "text": "Three parts, modelled on the driving theory test. Pass all three to earn your P-plate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-theory",
+      "text": "Theory questions: {mcTotal} questions, a different paper each time. Pass with {mcPass}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-hazards",
+      "text": "Spot the hazards: tap everything in the room that is dangerous for a puppy.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-reading",
+      "text": "Reading your dog: watch short clips and step in at the first warning sign.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-heading",
+      "text": "Your P-plate and certificate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-text",
+      "text": "Pass the test and your L-plate turns into a P-plate. With an account you also get a certificate code that breeders and rescues can check.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-note",
+      "text": "A certificate shows someone finished the course and passed its test. It is not a qualification or a licence.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "The breed matcher",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Answer a few questions about your life and see which of {breeds} breeds might suit you. It's free.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-title",
+      "text": "{brand} for rescues and breeders",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-desc",
+      "text": "Invite the people you rehome to or sell to, see who is ready with their permission, and check their certificate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-lede",
+      "text": "For rescues, rehoming centres, breeders and breed clubs. Invite the people you're about to rehome to or sell to, and see who is ready.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-heading",
+      "text": "How it works",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-1",
+      "text": "You invite someone with a link or a QR code: on a home-check visit, in your own email, or printed in an adoption pack.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-2",
+      "text": "They do the course on their phone. Their invite shows your organisation's name, colour and welcome message.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-3",
+      "text": "If they agree, you see how far they have got and which test parts they have passed, and you can check their certificate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-heading",
+      "text": "What you see, and what you don't",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-text",
+      "text": "With their permission you see only how many of the {stops} road stops they have done, which test parts they have passed, and their certificate code. You never see their answers, their diary, the names of people in their household, or where they live. They can stop sharing at any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-heading",
+      "text": "Checked by hand",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-text",
+      "text": "We check every organisation by hand before its invite links work. A breeder needs to be registered with their council.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-heading",
+      "text": "Plans",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-note",
+      "text": "These are the prices we plan to test in the pilot. They are not agreed prices, and may change.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-plan",
+      "text": "Plan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-price",
+      "text": "Price a year",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-seats",
+      "text": "Staff accounts",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-invites",
+      "text": "Invites a year",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "free",
+      "text": "Free",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-heading",
+      "text": "Take part",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-text",
+      "text": "The partner portal opens with the pilot. To take part, get in touch through the support page.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-on",
+      "text": "The partner portal is open. Sign in with your work email: there is no password.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-contact",
+      "text": "Get in touch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-portal",
+      "text": "Open the partner portal",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-heading",
+      "text": "Check a certificate",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-text",
+      "text": "Enter the code on a certificate, or scan its QR code, to see whether it is genuine.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-heading",
+      "text": "Run a local service?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-text",
+      "text": "Vets, trainers and behaviourists, groomers, dog walkers and sitters, boarding and rescues in the UK can apply to be listed in the app's directory. We check every listing by hand.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-link",
+      "text": "Apply to be listed",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-title",
+      "text": "Pricing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-desc",
+      "text": "{brand} is free to try. Our launch pricing, and what is always free.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-lede",
+      "text": "Free to try. Here is our launch pricing, and what will always be free.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-heading",
+      "text": "Right now",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-free",
+      "text": "The whole course is free while we test it. You don't need an account.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-on",
+      "text": "Start for free. A subscription unlocks the rest of the course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-heading",
+      "text": "At launch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-note",
+      "text": "Launch pricing; final terms at checkout. Prices are in US dollars.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "launch-pricing",
+      "text": "Launch pricing",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name",
+      "text": "Monthly",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-price",
+      "text": "{price}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "per-month",
+      "text": "a month",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-who",
+      "text": "The whole course for one person: every lesson, the games, the live trial, the test and the certificate.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-name",
+      "text": "Add a second person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-price",
+      "text": "+{addon}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-who",
+      "text": "A partner or someone you live with joins the same puppy and course.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cancel",
+      "text": "You can cancel any time.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preorder",
+      "text": "Pre-order",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-heading",
+      "text": "Always free",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-start",
+      "text": "For everyone: the breed matcher, the first {freeLessons} lessons and the quick trial.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-safety",
+      "text": "Safety, always: when to phone the vet (“{l11}”), foods and medicines that are dangerous (“{l6}”), how to spot a dodgy advert, and the rules where you live.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-partners",
+      "text": "Plans for rescues and breeders are on the [rescues and breeders page](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-title",
+      "text": "About {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-desc",
+      "text": "Why {brand} exists and how we work.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-lede",
+      "text": "We want every puppy to go to a home that is ready for it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-heading",
+      "text": "Why we're building it",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-text",
+      "text": "Getting a dog is a big decision, and it is hard to know what the first months are really like until you're in them. {brand} lets you find out first, in a safe, low-stakes way, and helps the people who rehome and breed dogs see who is ready.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principles-heading",
+      "text": "How we work",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-welfare",
+      "text": "The animal comes first. We would rather you decided not to get a dog than got one you can't look after.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-honest",
+      "text": "Honest about drafts. Nothing about health, behaviour or the law is final until an expert has reviewed it, and the course says so.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-plain",
+      "text": "Plain language, for everyone. We aim to meet WCAG 2.2 AA, so the course works with a screen reader, a keyboard and large text.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-privacy",
+      "text": "Your data is yours. We collect as little as we can and explain it in the [privacy notice](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-heading",
+      "text": "Who we are",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-todo",
+      "text": "Who is behind {brand}, why it started, and where it is based.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-heading",
+      "text": "Get in touch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-text",
+      "text": "Questions, ideas, or want to help test it? Use the [support page](support), or [join the waitlist](join) to hear when we launch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-title",
+      "text": "Questions",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-desc",
+      "text": "Answers to common questions about {brand}: price, accounts, expert review, certificates and more.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-lede",
+      "text": "Answers to the questions people ask most.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-free",
+      "text": "Is it free?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free",
+      "text": "Yes, while we test it. At launch the breed matcher, the first lessons, the quick trial and all the safety content stay free, and a monthly subscription unlocks the rest. See [pricing](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free-on",
+      "text": "You can start for free: the breed matcher, the first lessons, the quick trial and all the safety content. A monthly subscription unlocks the rest. See [pricing](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-account",
+      "text": "Do I need an account?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-account",
+      "text": "No. The course works in your browser without one. An account lets you get a certificate code that breeders and rescues can check.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-vets",
+      "text": "Is the advice checked by vets?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-vets",
+      "text": "It is being checked. Vets, animal behaviourists and a lawyer are reviewing the course before launch, and until an item is approved it is marked as a draft. No vet or veterinary organisation endorses {brand}. It is general information, not veterinary advice: if you are worried about an animal, phone a vet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-cert",
+      "text": "Is the certificate a qualification?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-cert",
+      "text": "No. A certificate shows someone finished the course and passed its test. It is not a qualification or a licence.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-where",
+      "text": "Does it cover the rules where I live?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-where",
+      "text": "The course covers the rules in {places} places, including England, Scotland, Wales and Northern Ireland.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-family",
+      "text": "Can we do it as a family?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-family",
+      "text": "Yes. Everyone sharing a phone can use the same course, and at launch you can add a second person to the same puppy and course for {addon} a month.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-species",
+      "text": "What about kittens and rescue dogs?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-species",
+      "text": "A kitten course and a course for adopting an adult rescue dog are on the way. [Join the waitlist](join) to hear when they open.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-offline",
+      "text": "Does it work without a connection?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-offline",
+      "text": "Yes. Once it has loaded, the course keeps working offline.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-apps",
+      "text": "Is there an app for iPhone and Android?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-apps",
+      "text": "Not yet. It runs in your phone's browser, and you can add it to your home screen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-data",
+      "text": "What do you do with my data?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-data",
+      "text": "As little as we can. Read the [privacy notice](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-partner",
+      "text": "I'm a rescue or a breeder. How can I use it?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-partner",
+      "text": "Read [how partners use it](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-who",
+      "text": "Who is behind it?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-who",
+      "text": "See [about us](about).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

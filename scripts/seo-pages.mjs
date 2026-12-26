@@ -216,7 +216,10 @@ export async function build(opts = {}) {
   files.set(DIR + "/guides.css", CSS);
   const indexed = pages.filter((p) => p.indexable);
   files.set(DIR + "/sitemap.xml", sitemap(indexed));
-  files.set("robots.txt", robots(indexed.length > 0, site));
+  /* The public website (www/site/, scripts/site-pages.mjs, docs/site.md) follows the same publish switch: robots.txt
+     also opens for its pages once one of them may be indexed. */
+  const siteOpen = opts.site !== false && seo.publish ? (await (await import("./site-pages.mjs")).indexed({ www, content: contentDir, config, brand })).length > 0 : false;
+  files.set("robots.txt", robots(indexed.length > 0 || siteOpen, site, siteOpen));
   /* The share pictures the pages name (one per guide and language), for scripts/guide-images.mjs. */
   const images = pages.filter((p) => p.og).map((p) => Object.assign({ page: p.path }, p.og));
   return { files, pages, seo, site, images };
@@ -459,11 +462,12 @@ function sitemap(pages) {
 ${pages.map((p) => `  <url><loc>${esc(p.url)}</loc>${p.reviewed ? `<lastmod>${p.reviewed}</lastmod>` : ""}</url>\n`).join("")}</urlset>
 `;
 }
-function robots(open, site) {
+function robots(open, site, siteOpen = false) {
   const head = "# Written by scripts/seo-pages.mjs from www/config.js seo (docs/seo.md). The app itself is never indexed.\n";
   if (!open) return head + "User-agent: *\nDisallow: /\n";
   const base = new URL(site).pathname;
   /* The search pages and what they need to render (their styles, fonts and icon); nothing else. */
+  if (siteOpen) return head + `User-agent: *\nDisallow: ${base}\nAllow: ${base}${DIR}/\nAllow: ${base}site/\nAllow: ${base}pages.css\nAllow: ${base}css/brand.css\nAllow: ${base}fonts/\nAllow: ${base}icons/\n\nSitemap: ${site}${DIR}/sitemap.xml\nSitemap: ${site}site/sitemap.xml\n`;
   return head + `User-agent: *\nDisallow: ${base}\nAllow: ${base}${DIR}/\nAllow: ${base}pages.css\nAllow: ${base}fonts/\nAllow: ${base}icons/\n\nSitemap: ${site}${DIR}/sitemap.xml\n`;
 }
 

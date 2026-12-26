@@ -1,0 +1,49 @@
+{
+  "about": "Written by scripts/site-images.mjs (docs/site.md): the website's screenshots of the app and its share picture. og.hash is what the share picture was drawn from (scripts/site-pages.mjs ogHash); --check fails when it no longer matches.",
+  "taken": "2026-12-25",
+  "app": "0.2.0",
+  "size": "390 x 844 at 1.5x, light",
+  "shots": {
+    "road": {
+      "file": "img/road.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "learn": {
+      "file": "img/learn.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "test": {
+      "file": "img/test.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "setup": {
+      "file": "img/setup.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "day": {
+      "file": "img/day.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "card": {
+      "file": "img/card.webp",
+      "w": 585,
+      "h": 1170
+    },
+    "debrief": {
+      "file": "img/debrief.webp",
+      "w": 585,
+      "h": 1170
+    }
+  },
+  "og": {
+    "file": "img/og.png",
+    "w": 1200,
+    "h": 630,
+    "hash": "3fef2de5b6987cfa"
+  }
+}

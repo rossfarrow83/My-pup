@@ -10,7 +10,9 @@
    The app itself reads brand.json at start-up (name in wording via {brand}, the plate mark, the site address).
    Not covered (see docs/ARCHITECTURE.md, Rebrand): icons, the native projects in ios/ and android/ (bundle ids,
    display names, splash screens), the static pages (join, verify, privacy, terms) and store listings: a change of name
-   does all of those with npm run rebrand (scripts/rebrand.mjs, docs/rebrand.md), which then runs this. */
+   does all of those with npm run rebrand (scripts/rebrand.mjs, docs/rebrand.md), which then runs this.
+   The public website (www/site/) and the search pages (www/guides/) read brand.json themselves when they are written
+   (npm run site, npm run seo; rebrand runs both); their --check in CI fails until they are rewritten after a change. */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";

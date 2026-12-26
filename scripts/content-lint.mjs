@@ -67,6 +67,9 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const REVIEW_FIELDS = new Set(["status", "reviewer", "reviewedAt"]);
 /* Wording only shown in English (the partner portal), as tm.mjs and tests/structure.js. */
 const ENGLISH_ONLY = /^portal\./;
+/* Files written in English first, not translated yet (tests/structure.js NOT_YET): the public website's wording
+   (docs/site.md). Their German and Welsh copies are not asked for until the site is translated. */
+const NOT_YET = /^site\.json$/;
 const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
 const isPlural = (v) => isObj(v) && Object.keys(v).length > 0 && Object.keys(v).every((k) => PLURAL_FORMS.includes(k));
 /* Fields that hold the main text of an item: never empty when present. Other fields may be "" to mean "none"
@@ -364,7 +367,7 @@ export async function lint(opts = {}) {
       const e = en[f], t = files[loc][f];
       if (!e) continue;
       if (!t) {
-        if (!isWhole(f)) continue;   /* the simulations' folders hold only the files with text; tm.mjs lists them */
+        if (!isWhole(f) || NOT_YET.test(f)) continue;   /* the simulations' folders hold only the files with text; tm.mjs lists them */
         add({ level: "error", check: "parity", reviewer: loc, locale: loc, file: f, message: `no ${loc}/${f}: copy the English file as a draft to translate` });
         continue;
       }

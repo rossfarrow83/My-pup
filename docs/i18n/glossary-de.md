@@ -428,3 +428,5 @@ the native-speaker reviewer, not in `www/content` because the app never loads it
 Entwurfsinhalte, noch nicht von einer Tierärztin oder einem Tierarzt geprüft. Nichts, was du eingibst, wird irgendwohin
 gesendet.“ Also „Demo-Rundgang“, „Demo zurücksetzen“, „Partnerportal“, „Verwaltungskonsole“, „Fragen an Fachleute“.
 [confirm]
+
+- **Public website** (`site.json`, `www/site/`, `docs/site.md`): English only for now; no German copy yet (`tests/structure.js` `NOT_YET`). Translate it as a draft when the site goes multilingual.

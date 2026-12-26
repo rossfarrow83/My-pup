@@ -48,6 +48,7 @@ export const AREAS = [
   { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
   { id: "kitsim", title: "The realistic kitten trial (kitSim flag): the kitten's needs, behaviour, cards and hazards in the simulation" },
   { id: "seo", title: "Search pages (www/guides/): page wording and \"in <place>\" phrases (docs/seo.md)" },
+  { id: "site", title: "The public website (www/site/): headings, buttons, questions and answers; advertising claims (docs/site.md)" },
   { id: "podcasts", title: "Podcasts and panels (podcasts flag): each episode's title, summary, chapters, guests and their declared interests; listen to the audio and read the transcript with it" },
   { id: "other", title: "Not yet sorted into an area" }
 ];
@@ -308,6 +309,7 @@ function defaultPlace(u) {
     case "us-edition": return k === "items" ? { area: "law", roles: ["legal"] } : { area: "app", roles: ["native"] }; /* usEdition flag: the US place's extra rules (a US lawyer); the spelling, kept names and units (a US English reader) */
     case "regional-german": return { area: "app", roles: ["native"] }; /* regionalGerman flag: Austrian and Swiss conventions, each for a native speaker */
     case "seo": return { area: "seo", roles: AREA_ROLES.seo }; /* search pages (docs/seo.md): wording only; keywords add legal for the disclaimer */
+    case "site": return { area: "site", roles: ["legal"] }; /* the public website (docs/site.md): marketing copy, checked against the CAP Code; keywords add the vet and behaviourist */
     case "widgets": return { area: "app", roles: top.id === "note" ? ["legal"] : ["native"] }; /* widgets flag: home-screen and Lock Screen wording (docs/widgets.md); the "not advice, phone your vet" note to legal */
     case "examiners": return { area: "law", roles: ["legal"] }; /* councilPortal flag: "not the official test" wording and which places' rules mention one (LEGAL P123 to P128) */
     default: return { area: "other", roles: AREA_ROLES.other };

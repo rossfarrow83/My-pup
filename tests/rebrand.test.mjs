@@ -219,7 +219,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.match(read("CHANGELOG.md"), /Trial Run/);
 
   /* The generated copies agree, and the scan finds nothing a person could see */
-  for (const c of [["scripts/brand.mjs", "--check"], ["scripts/seo-pages.mjs", "--check"], ["scripts/sw-list.mjs", "--check"], ["scripts/app-links.mjs", "--check"], ["worker/email/scripts/build-templates.mjs", "--check"], ["scripts/tm.mjs", "check"], ["scripts/content-lint.mjs"]]) {
+  for (const c of [["scripts/brand.mjs", "--check"], ["scripts/seo-pages.mjs", "--check"], ["scripts/site-pages.mjs", "--check"], ["scripts/sw-list.mjs", "--check"], ["scripts/app-links.mjs", "--check"], ["worker/email/scripts/build-templates.mjs", "--check"], ["scripts/tm.mjs", "check"], ["scripts/content-lint.mjs"]]) {
     const x = spawnSync(process.execPath, c, { cwd: COPY, encoding: "utf8" });
     assert.equal(x.status, 0, c.join(" ") + "\n" + x.stdout + x.stderr);
   }

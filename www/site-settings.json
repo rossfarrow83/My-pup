@@ -1,0 +1,11 @@
+{
+  "about": "Settings for the public website (www/site/, written by scripts/site-pages.mjs; docs/site.md), the one place to change them: edit here, then run npm run site. pricing: the launch prices the website shows, in minor units (cents), as set by the owner on 25 December 2026; the app's own prices (content/en/prices.json) are separate and not read by the site. checkoutUrl: the pre-order or checkout link (an https:// address, e.g. a payment link); while it is empty the website shows no buy or pre-order button.",
+  "pricing": {
+    "currency": "USD",
+    "locale": "en-US",
+    "monthly": 699,
+    "secondPerson": 300,
+    "status": "launch pricing; final terms at checkout"
+  },
+  "checkoutUrl": ""
+}
