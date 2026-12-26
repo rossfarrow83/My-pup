@@ -3,9 +3,10 @@
    1. target-size and label-content-name-mismatch on an element that is only partly scrolled into view inside its
       scroll container (#view, a list) or the window: axe measures the hidden part as "obscured", or finds no
       visible text. Seen on screen, the same element passes. Only elements that are actually clipped are skipped.
-   2. target-size on an element that, at the scroll position axe saw, sits under a sticky bar at the bottom of #view
-      (the Road's Next step bar, the simulation's action bar). The bar is in the page after it, so scrolling on shows
-      it whole, and keyboard focus scrolls it clear (features/a11y.js, 2.4.11). Its own size is checked as usual.
+   2. target-size on an element that, at the scroll position axe saw, sits wholly or partly under a sticky bar at the
+      bottom of #view (the Road's Next step bar, the simulation's action bar). The bar is in the page after it, so
+      scrolling on shows it whole, and keyboard focus scrolls it clear (features/a11y.js, 2.4.11). Its own size is
+      checked as usual.
    3. target-size on a thing in the simulation's room (.sim-obj): the puppy walks over them and can partly cover one.
       Every one has an equivalent control on the action bar or in its More menu (feed, water, bin, doors, chew, mat,
       ball, radio, crate, make safe, tidy), which is the "Equivalent" exception of 2.5.8. tests/a11y.js checks those
@@ -22,6 +23,12 @@ async function falsePositive(p, rule, node) {
     if (rule === 'target-size' && r.width >= 24 && r.height >= 24) {
       const under = document.elementFromPoint(r.left + r.width / 2, r.bottom - 2);
       if (under && !el.contains(under) && under.closest('.nextbar, .sim-bar') && el.compareDocumentPosition(under.closest('.nextbar, .sim-bar')) & Node.DOCUMENT_POSITION_FOLLOWING) return true;
+      /* the bar can also cover the top of it, with its lower edge showing in #view's bottom padding below the bar */
+      for (const bar of document.querySelectorAll('.nextbar, .sim-bar')) {
+        if (bar.contains(el) || getComputedStyle(bar).position !== 'sticky' || !(el.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        const b = bar.getBoundingClientRect();
+        if (b.height && r.top < b.bottom && r.bottom > b.top && r.left < b.right && r.right > b.left) return true;
+      }
     }
     const out = (b) => r.top < b.top - 0.5 || r.bottom > b.bottom + 0.5 || r.left < b.left - 0.5 || r.right > b.right + 0.5;
     if (out({ top: 0, left: 0, bottom: innerHeight, right: innerWidth })) return true;
