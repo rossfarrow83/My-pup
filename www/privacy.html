@@ -249,7 +249,7 @@
 
       <h2 id="why">4. Why we use it and our lawful bases</h2>
       <p>The law requires us to have a “lawful basis” for each use of your information. These are the bases under the UK GDPR and, where it applies, the EU GDPR.</p>
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="4. Why we use it and our lawful bases (table)">
         <table>
           <thead><tr><th scope="col">What we do</th><th scope="col">Lawful basis</th></tr></thead>
           <tbody>
@@ -292,7 +292,7 @@
       <h3>Service providers</h3>
       <p>We use these service providers (“processors”) to run Trial Run. They act on our instructions under written contracts and may not use your information for their own purposes.</p>
       <!-- LEGAL P12: Confirm each provider's role and that a data processing agreement is in place: Stripe may act as an independent controller for fraud prevention and its legal duties; Apple and Google act as independent controllers for App Store and Google Play purchases; RevenueCat as processor. -->
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Service providers (table)">
         <table>
           <thead><tr><th scope="col">Provider</th><th scope="col">What they do for us</th><th scope="col">What they receive</th></tr></thead>
           <tbody>
@@ -330,7 +330,7 @@
       <h2 id="keep">7. How long we keep it</h2>
       <p>We keep information only as long as we need it. Where our systems delete it automatically, the period is set in our database or servers. Where we have not decided the period yet, we say it is to be confirmed: until it is, nothing in that row is deleted automatically, and you can still ask us to delete it at any time (section 8).</p>
       <!-- LEGAL P18: Retention. Periods below come from the purge functions in supabase/migrations and the Workers. Rows marked "to be confirmed" or "not set yet" have no automatic deletion yet. The clean-ups for waitlist sign-ups never confirmed, old invite and pilot codes, pilot feedback, AI answer reports, replaced consent answers, deleted-account records and closed reports and concerns are built (0021_privacy.sql, run_retention) and switched off: each starts deleting once its period is set in retention_settings (see P36). Note: purge_old_meetups() and purge_old_partner_invites() only run if their pg_cron jobs are switched on (they are commented out in the migrations). purge_old_email_data(), purge_old_insurer_leads() and purge_old_live_data() run from the email, insurer and push Workers' daily jobs, or pg_cron. -->
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="7. How long we keep it (table)">
         <table>
           <thead><tr><th scope="col">Information</th><th scope="col">How long</th></tr></thead>
           <tbody>
@@ -408,7 +408,7 @@
       <h2 id="storage">9. Cookies and device storage</h2>
       <p>We do not use cookies on our own pages. The app uses your browser’s or phone’s storage to work offline and remember your choices. This stays on your device. It is strictly necessary for the course you asked to use, so it does not need your consent.</p>
       <!-- LEGAL P11 (again): whether the price test install id is strictly necessary. -->
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="9. Cookies and device storage (table)">
         <table>
           <thead><tr><th scope="col">Name</th><th scope="col">What it keeps</th></tr></thead>
           <tbody>

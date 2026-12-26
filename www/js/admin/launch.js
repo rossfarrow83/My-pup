@@ -29,7 +29,7 @@ export function createLaunch({ api, render, flash, msg, ask }) {
     M.data = r.ok && r.data ? r.data : false;
     if (!r.ok) flash(errText(r), "bad"); else render();
   }
-  const table = (id, caption, head, rows, empty) => `<div class="tablewrap"><table class="atable" id="${id}"><caption class="sr">${esc(caption)}</caption>
+  const table = (id, caption, head, rows, empty) => `<div class="tablewrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="atable" id="${id}"><caption class="sr">${esc(caption)}</caption>
     <thead><tr>${head.map((h, i) => `<th scope="col" ${i ? 'class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
     <tbody>${rows.length ? rows.join("") : `<tr><td colspan="${head.length}">${esc(empty)}</td></tr>`}</tbody></table></div>`;
 
