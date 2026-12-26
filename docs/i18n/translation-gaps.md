@@ -401,3 +401,126 @@ product's old working name. Drafts, **need native review**:
 
 **Confirm** „Übungswoche“ (rather than „Probewoche“, which can read as a job's trial week) and "Wythnos ymarfer"
 (practice week). The trial itself is still „Probelauf“ and "treial" everywhere else.
+
+### The first run, second version (`onboarding2` flag, December 2026)
+
+New wording for the first run and first session behind the `onboarding2` flag (off by default;
+`docs/onboarding2.md`), in `strings-onboarding2.json`. All German and Welsh texts are **drafts that need native
+review**; German uses du, Welsh uses chi, as the rest of the app. The kitten course's English overrides
+(`cats.over.onboarding2.*`) say "kitten" where the puppy course says "puppy"; the rescue course's words come from the
+existing automatic rewording. None of these texts gives health, behaviour, money or legal advice; the puppy's
+reactions describe a cartoon. Plural forms: `onboarding2.next.left` (German one/other, Welsh zero/one/two/few/many/other).
+
+**Confirm** in particular: „Übungswelpe“ / "ci bach ymarfer" for the practice puppy; the worry labels (short enough
+for a two-column grid at 320 px); „Für dich ausgesucht“ / "Wedi’i ddewis i chi" for "Picked for you"; the welcome
+back line; and the reminder's wording (one reminder, nothing else).
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `onboarding2.prog.label` | Getting started: 3 quick steps | Los geht’s: 3 kurze Schritte | Dechrau arni: 3 cham cyflym |
+| `onboarding2.prog.meet` | Meet | Kennenlernen | Cwrdd |
+| `onboarding2.prog.you` | About you | Über dich | Amdanoch chi |
+| `onboarding2.prog.first` | First job | Erste Aufgabe | Y dasg gyntaf |
+| `onboarding2.prog.step` | Step {n} of 3 · under a minute | Schritt {n} von 3 · unter einer Minute | Cam {n} o 3 · llai na munud |
+| `onboarding2.prog.done_step` | {label}, done | {label}, erledigt | {label}, wedi’i wneud |
+| `onboarding2.prog.this_step` | {label}, this step | {label}, dieser Schritt | {label}, y cam hwn |
+| `onboarding2.course_then` | Then 3 quick steps, under a minute. You can skip any of them. | Danach 3 kurze Schritte, unter einer Minute. Du kannst jeden überspringen. | Yna 3 cham cyflym, llai na munud. Gallwch hepgor unrhyw un ohonyn nhw. |
+| `onboarding2.hello.title` | Meet your practice puppy | Lern deinen Übungswelpen kennen | Dewch i gwrdd â’ch ci bach ymarfer |
+| `onboarding2.hello.lede` | Tap or stroke your puppy to say hello. | Tippe oder streichle deinen Welpen, um Hallo zu sagen. | Tapiwch neu fwythwch eich ci bach i ddweud helo. |
+| `onboarding2.hello.pet` | Say hello to {name} | Sag Hallo zu {name} | Dweud helo wrth {name} |
+| `onboarding2.hello.pet_unnamed` | Say hello to your puppy | Sag Hallo zu deinem Welpen | Dweud helo wrth eich ci bach |
+| `onboarding2.react.dog1` | {name} wags and leans in for more. | {name} wedelt und will mehr. | Mae {name} yn ysgwyd ei gynffon ac eisiau rhagor. |
+| `onboarding2.react.dog2` | {name} sniffs your hand, tail going. | {name} schnuppert an deiner Hand und wedelt. | Mae {name} yn sniffian eich llaw, a’i gynffon yn mynd. |
+| `onboarding2.react.dog3` | {name} flops over for a tummy rub. | {name} rollt sich auf den Rücken und will gekrault werden. | Mae {name} yn rholio drosodd am gosi bol. |
+| `onboarding2.react.cat1` | {name} purrs and leans into your hand. | {name} schnurrt und schmiegt sich an deine Hand. | Mae {name} yn canu grwndi ac yn pwyso yn erbyn eich llaw. |
+| `onboarding2.react.cat2` | {name} gives your fingers a sniff, tail up. | {name} schnuppert an deinen Fingern, den Schwanz hoch. | Mae {name} yn sniffian eich bysedd, a’i gynffon i fyny. |
+| `onboarding2.react.cat3` | {name} rubs a cheek against your hand. | {name} reibt die Wange an deiner Hand. | Mae {name} yn rhwbio’i foch yn erbyn eich llaw. |
+| `onboarding2.hello.your_puppy` | Your puppy | Dein Welpe | Eich ci bach |
+| `onboarding2.hello.name` | Name | Name | Enw |
+| `onboarding2.hello.another` | Another name | Anderer Name | Enw arall |
+| `onboarding2.hello.name_hint` | Any name you like, or leave it empty. | Jeder Name, der dir gefällt, oder lass das Feld leer. | Unrhyw enw rydych chi’n ei hoffi, neu gadewch e’n wag. |
+| `onboarding2.hello.look` | Look | Aussehen | Golwg |
+| `onboarding2.hello.next` | Next | Weiter | Nesaf |
+| `onboarding2.skip` | Skip the intro | Einführung überspringen | Hepgor y cyflwyniad |
+| `onboarding2.you.title` | A bit about you | Ein bisschen über dich | Ychydig amdanoch chi |
+| `onboarding2.you.lede` | Two quick taps so we can show you what matters to you first. Both are optional. | Zwei kurze Antworten, damit wir dir zuerst zeigen, was dir wichtig ist. Beide sind freiwillig. | Dau dap cyflym er mwyn i ni ddangos yr hyn sy’n bwysig i chi yn gyntaf. Mae’r ddau yn ddewisol. |
+| `onboarding2.you.who` | Who is getting ready? | Wer bereitet sich vor? | Pwy sy’n paratoi? |
+| `onboarding2.you.who_me` | Just me | Nur ich | Dim ond fi |
+| `onboarding2.you.who_house` | Me and my household | Ich und mein Haushalt | Fi a’m cartref |
+| `onboarding2.you.worry` | What are you most unsure about? | Wobei bist du am unsichersten? | Am beth ydych chi fwyaf ansicr? |
+| `onboarding2.you.privacy` | This stays with your progress and only changes what we suggest first. You can change it in Me. | Das bleibt bei deinem Fortschritt und ändert nur, was wir dir zuerst vorschlagen. Du kannst es unter „Ich“ ändern. | Mae hyn yn aros gyda’ch cynnydd a dim ond yn newid yr hyn rydyn ni’n ei awgrymu gyntaf. Gallwch ei newid yn Fi. |
+| `onboarding2.you.next` | Next | Weiter | Nesaf |
+| `onboarding2.you.skip` | Skip this step | Diesen Schritt überspringen | Hepgor y cam hwn |
+| `onboarding2.you.save` | Save | Speichern | Cadw |
+| `onboarding2.you.cancel` | Cancel | Abbrechen | Canslo |
+| `onboarding2.you.saved` | Saved. Your suggestions are updated. | Gespeichert. Deine Vorschläge sind aktualisiert. | Wedi’i gadw. Mae’ch awgrymiadau wedi’u diweddaru. |
+| `onboarding2.worry.puppy_toilet` | Toilet training | Stubenreinheit | Hyfforddi i fynd i’r toiled |
+| `onboarding2.worry.puppy_nights` | The first nights | Die ersten Nächte | Y nosweithiau cyntaf |
+| `onboarding2.worry.puppy_choosing` | Finding a good breeder | Eine gute Zucht finden | Dod o hyd i fridiwr da |
+| `onboarding2.worry.puppy_time` | Time and cost | Zeit und Kosten | Amser a chost |
+| `onboarding2.worry.puppy_health` | Keeping them safe and well | Sicherheit und Gesundheit | Eu cadw’n ddiogel ac yn iach |
+| `onboarding2.worry.puppy_training` | Training and behaviour | Training und Verhalten | Hyfforddi ac ymddygiad |
+| `onboarding2.worry.cat_toilet` | Litter training | Katzenklo | Hyfforddi i ddefnyddio’r hambwrdd |
+| `onboarding2.worry.cat_nights` | The first days and nights | Die ersten Tage und Nächte | Y dyddiau a’r nosweithiau cyntaf |
+| `onboarding2.worry.cat_choosing` | Finding a good breeder or rescue | Eine gute Zucht oder ein gutes Tierheim finden | Dod o hyd i fridiwr neu ganolfan achub dda |
+| `onboarding2.worry.cat_time` | Time and cost | Zeit und Kosten | Amser a chost |
+| `onboarding2.worry.cat_health` | Keeping them safe and well | Sicherheit und Gesundheit | Eu cadw’n ddiogel ac yn iach |
+| `onboarding2.worry.cat_training` | Play, scratching and behaviour | Spielen, Kratzen und Verhalten | Chwarae, crafu ac ymddygiad |
+| `onboarding2.worry.rescue_toilet` | Alone time and toilet habits | Alleinbleiben und Stubenreinheit | Bod ar eu pen eu hunain ac arferion toiled |
+| `onboarding2.worry.rescue_nights` | Settling in | Das Ankommen | Setlo i mewn |
+| `onboarding2.worry.rescue_choosing` | Finding a good rescue | Ein gutes Tierheim finden | Dod o hyd i ganolfan achub dda |
+| `onboarding2.worry.rescue_time` | Time and cost | Zeit und Kosten | Amser a chost |
+| `onboarding2.worry.rescue_health` | Health and the vet | Gesundheit und Tierarzt | Iechyd a’r milfeddyg |
+| `onboarding2.worry.rescue_training` | Trust and behaviour | Vertrauen und Verhalten | Ymddiriedaeth ac ymddygiad |
+| `onboarding2.worry.none` | Not sure yet | Weiß ich noch nicht | Ddim yn siŵr eto |
+| `onboarding2.next.kicker` | Your next step | Dein nächster Schritt | Eich cam nesaf |
+| `onboarding2.next.kicker_back` | Welcome back. Pick up where you left off | Willkommen zurück. Mach da weiter, wo du warst | Croeso nôl. Ewch ymlaen o’r lle roeddech chi |
+| `onboarding2.next.stop` | Stop {id} of 10: {title} | Station {id} von 10: {title} | Arhosfan {id} o 10: {title} |
+| `onboarding2.next.minutes` | About {n} min | Etwa {n} Min. | Tua {n} munud |
+| `onboarding2.next.left` | one: {count} thing left on this stop / other: {count} things left on this stop | one: Noch {count} Sache auf dieser Station / other: Noch {count} Sachen auf dieser Station | zero: {count} peth ar ôl ar yr arhosfan hon / one: {count} peth ar ôl ar yr arhosfan hon / two: {count} beth ar ôl ar yr arhosfan hon / few: {count} pheth ar ôl ar yr arhosfan hon / many: {count} pheth ar ôl ar yr arhosfan hon / other: {count} peth ar ôl ar yr arhosfan hon |
+| `onboarding2.next.stops` | {done} of 10 stops done | {done} von 10 Stationen geschafft | {done} o 10 arhosfan wedi’u gwneud |
+| `onboarding2.next.start` | Start | Starten | Dechrau |
+| `onboarding2.next.carry_on` | Carry on | Weitermachen | Parhau |
+| `onboarding2.next.picked` | Picked for you | Für dich ausgesucht | Wedi’i ddewis i chi |
+| `onboarding2.next.picked_why` | Because you said: {worry} | Weil du gesagt hast: {worry} | Am i chi ddweud: {worry} |
+| `onboarding2.next.house` | Getting ready together? Add the people in your household in Me, so you can share the practice week. | Bereitet ihr euch gemeinsam vor? Füge die Personen in deinem Haushalt unter „Ich“ hinzu, damit ihr die Übungswoche teilen könnt. | Paratoi gyda’ch gilydd? Ychwanegwch y bobl yn eich cartref yn Fi, er mwyn i chi rannu’r wythnos ymarfer. |
+| `onboarding2.next.house_go` | Add your household | Haushalt hinzufügen | Ychwanegu’ch cartref |
+| `onboarding2.next.tour` | Tip: the tabs at the bottom hold your puppy, the lessons and your progress. Have a look round whenever you like. | Tipp: Unten findest du deinen Welpen, die Lektionen und deinen Fortschritt. Schau dich um, wann immer du magst. | Awgrym: mae’r tabiau ar y gwaelod yn dal eich ci bach, y gwersi a’ch cynnydd. Edrychwch o gwmpas pryd bynnag y mynnwch. |
+| `onboarding2.next.got_it` | Got it | Verstanden | Iawn |
+| `onboarding2.cel.title` | Stop {id} done! | Station {id} geschafft! | Arhosfan {id} wedi’i gwneud! |
+| `onboarding2.cel.next` | Next up: {label} | Als Nächstes: {label} | Nesaf: {label} |
+| `onboarding2.cel.ok` | Nice | Super | Gwych |
+| `onboarding2.remind.title` | A nudge tomorrow? | Morgen eine kurze Erinnerung? | Hwb bach yfory? |
+| `onboarding2.remind.body` | One reminder tomorrow at about this time to carry on with your next step. Nothing else, and you can turn it off in Me. | Eine Erinnerung morgen ungefähr um diese Zeit, mit deinem nächsten Schritt weiterzumachen. Sonst nichts, und du kannst sie unter „Ich“ ausschalten. | Un nodyn atgoffa yfory tua’r amser hwn i fwrw ymlaen â’ch cam nesaf. Dim byd arall, a gallwch ei ddiffodd yn Fi. |
+| `onboarding2.remind.yes` | Remind me tomorrow | Morgen erinnern | Atgoffa fi yfory |
+| `onboarding2.remind.no` | No thanks | Nein danke | Dim diolch |
+| `onboarding2.remind.set` | Done. One reminder tomorrow. | Erledigt. Eine Erinnerung morgen. | Wedi’i wneud. Un nodyn atgoffa yfory. |
+| `onboarding2.remind.not_set` | No reminder set. You can switch reminders on in Me any time. | Keine Erinnerung eingestellt. Du kannst Erinnerungen jederzeit unter „Ich“ einschalten. | Dim nodyn atgoffa. Gallwch droi nodiadau atgoffa ymlaen yn Fi unrhyw bryd. |
+| `onboarding2.remind.note_title` | Ready for your next step? | Bereit für deinen nächsten Schritt? | Yn barod am eich cam nesaf? |
+| `onboarding2.remind.note_body` | {label}. About {n} min. | {label}. Etwa {n} Min. | {label}. Tua {n} munud. |
+| `onboarding2.remind.note_body_plain` | {label}. | {label}. | {label}. |
+| `onboarding2.tip.learn_title` | Start here | Fang hier an | Dechreuwch yma |
+| `onboarding2.tip.learn_body` | Each lesson is a few short cards, something to try and one question. About 2 minutes each. | Jede Lektion hat ein paar kurze Karten, etwas zum Ausprobieren und eine Frage. Jeweils etwa 2 Minuten. | Mae pob gwers yn ychydig o gardiau byr, rhywbeth i’w roi ar waith ac un cwestiwn. Tua 2 funud yr un. |
+| `onboarding2.tip.learn_go` | Start lesson 1 | Lektion 1 starten | Dechrau gwers 1 |
+| `onboarding2.tip.trial_title` | Your practice puppy lives here | Hier wohnt dein Übungswelpe | Dyma lle mae’ch ci bach ymarfer yn byw |
+| `onboarding2.tip.trial_body` | Choose a breed, then look after your puppy for a practice week: meals, toilet trips, play and sleep. Pause whenever you like. | Wähl eine Rasse und kümmere dich dann eine Übungswoche lang um deinen Welpen: Futter, Gassi zum Lösen, Spielen und Schlafen. Pausieren kannst du jederzeit. | Dewiswch frîd, yna gofalwch am eich ci bach am wythnos ymarfer: prydau bwyd, mynd i’r toiled, chwarae a chysgu. Gallwch oedi pryd bynnag y mynnwch. |
+| `onboarding2.tip.trial_go_breed` | Choose a breed | Rasse wählen | Dewis brîd |
+| `onboarding2.tip.trial_go_start` | Start the practice week | Übungswoche starten | Dechrau’r wythnos ymarfer |
+| `onboarding2.tip.me_title` | Your progress lives here | Hier ist dein Fortschritt | Dyma lle mae’ch cynnydd |
+| `onboarding2.tip.me_body` | Your stops, badges, plate and settings. Nothing to set up now. | Deine Stationen, Abzeichen, dein Schild und die Einstellungen. Jetzt musst du nichts einrichten. | Eich arosfannau, eich bathodynnau, eich plât a’ch gosodiadau. Does dim byd i’w osod nawr. |
+| `onboarding2.tip.me_go` | Back to your next step | Zurück zu deinem nächsten Schritt | Nôl i’ch cam nesaf |
+| `onboarding2.tip.dismiss` | Got it | Verstanden | Iawn |
+| `onboarding2.me.title` | Getting started | Erste Schritte | Dechrau arni |
+| `onboarding2.me.who` | Who is getting ready: {v} | Wer bereitet sich vor: {v} | Pwy sy’n paratoi: {v} |
+| `onboarding2.me.worry` | Most unsure about: {v} | Am unsichersten bei: {v} | Fwyaf ansicr am: {v} |
+| `onboarding2.me.none` | not answered | nicht beantwortet | heb ateb |
+| `onboarding2.me.change` | Change your answers | Antworten ändern | Newid eich atebion |
+| `onboarding2.me.tips` | Show the welcome tips again | Willkommenstipps wieder zeigen | Dangos yr awgrymiadau croeso eto |
+| `onboarding2.me.tips_done` | The welcome tips will show again on each tab. | Die Willkommenstipps werden auf jedem Tab wieder angezeigt. | Bydd yr awgrymiadau croeso’n dangos eto ar bob tab. |
+| `cats.over.onboarding2.hello.title` | Meet your practice kitten | Lern dein Übungskätzchen kennen | Dewch i gwrdd â’ch cath fach ymarfer |
+| `cats.over.onboarding2.hello.lede` | Tap or stroke your kitten to say hello. | Tippe oder streichle dein Kätzchen, um Hallo zu sagen. | Tapiwch neu fwythwch eich cath fach i ddweud helo. |
+| `cats.over.onboarding2.hello.pet_unnamed` | Say hello to your kitten | Sag Hallo zu deinem Kätzchen | Dweud helo wrth eich cath fach |
+| `cats.over.onboarding2.hello.your_puppy` | Your kitten | Dein Kätzchen | Eich cath fach |
+| `cats.over.onboarding2.tip.trial_title` | Your practice kitten lives here | Hier wohnt dein Übungskätzchen | Dyma lle mae’ch cath fach ymarfer yn byw |
+| `cats.over.onboarding2.tip.trial_body` | Find out which cat suits you, then look after your kitten for a practice week: meals, the litter tray, play and sleep. Pause whenever you like. | Finde heraus, welche Katze zu dir passt, und kümmere dich dann eine Übungswoche lang um dein Kätzchen: Futter, Katzenklo, Spielen und Schlafen. Pausieren kannst du jederzeit. | Darganfyddwch pa gath sy’n addas i chi, yna gofalwch am eich cath fach am wythnos ymarfer: prydau bwyd, yr hambwrdd, chwarae a chysgu. Gallwch oedi pryd bynnag y mynnwch. |
+| `cats.over.onboarding2.tip.trial_go_breed` | Which cat suits you? | Welche Katze passt zu dir? | Pa gath sy’n addas i chi? |

@@ -36,8 +36,9 @@ Android build never asks Firebase for a token without `google-services.json`.
 | Server reminders for a shared live trial (apps only, remote push) | `moments`, `nights`, `handovers` | As `worker/push` decides (docs/live-households.md) | Trial |
 | Puppy day countdown (`lifecycle` flag, only when the person turns on "Remind me on this phone before puppy day" in Me, Messages; `docs/lifecycle.md`) | `lifecycle` | 09:00 seven days before, the day before and on the day the person entered | Pass |
 | Meet-ups the person is going to (`meetups` flag; `docs/meetups.md`) | `meetups` | 24 hours before the start (still useful for 12 hours if quiet hours move it) | Near you |
+| One reminder to carry on, the day after the first lesson or stop (`onboarding2` flag, only if the person presses "Remind me tomorrow" on the Road; `docs/onboarding2.md`) | `lifecycle` | About 24 hours after they pressed it, once | Road |
 
-Each source keeps its own notification ids (live trial 41000-41999, companion 43000-43099, check-in 44000, meet-ups 45000-45049, lifecycle 46000-46009), so
+Each source keeps its own notification ids (live trial 41000-41999, companion 43000-43099, check-in 44000, meet-ups 45000-45049, lifecycle 46000-46009, the onboarding2 reminder 47000), so
 rescheduling or cancelling one source never touches another. Everything is scheduled together, at most 60 at a time
 (iOS keeps 64). Ending or abandoning a trial cancels its reminders; turning a category off cancels that category's.
 On Android every reminder is inexact, as before (docs/store-review.md section 4).
