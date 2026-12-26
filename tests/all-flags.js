@@ -91,7 +91,7 @@ function staticChecks() {
   check(!overlaps.length, `the notification id ranges do not overlap (${list.map((r) => `${r.k} ${r.a}-${r.b}`).join(', ')})`, overlaps);
   /* Every notification id constant in the app: the ones NT_RANGES names, and any other (ID, NID, CID... = a number of
      four digits or more), which must fall inside exactly one range. */
-  const SOURCES = { live: ['features/trial/live.js', 'NID'], dates: ['features/companion/dates.js', 'CID'], checkins: ['features/notify/index.js', 'CHECKIN_ID'], meetups: ['features/meetups/rules.js', 'REMINDER_ID'], lifecycle: ['features/lifecycle/index.js', 'LC_NOTIFY_ID'] };
+  const SOURCES = { live: ['features/trial/live.js', 'NID'], dates: ['features/companion/dates.js', 'CID'], checkins: ['features/notify/index.js', 'CHECKIN_ID'], meetups: ['features/meetups/rules.js', 'REMINDER_ID'], lifecycle: ['features/lifecycle/index.js', 'LC_NOTIFY_ID'], onboarding2: ['features/onboarding2/home.js', 'OB2_REMIND_ID'] };
   const bad = [];
   for (const [k, [file, name]] of Object.entries(SOURCES)) {
     const m = new RegExp('\\b' + name + '\\s*=\\s*(\\d+)').exec(fs.readFileSync(path.join(APP, file), 'utf8'));

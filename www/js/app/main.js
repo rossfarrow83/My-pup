@@ -324,6 +324,12 @@ later(() => flags.flag("pilotSurveys") === true && flags.flag("pilot") === true,
    when config.js statusText holds a message; docs/status.md). After the Road; nothing fetched otherwise. */
 later(() => flags.flag("statusBanner") === true && !!window.TR_CONFIG && !!window.TR_CONFIG.statusText, "statusBanner", () => import("./features/status/index.js"), { after: true });
 
+/* the first run and first session, second version (onboarding2 flag; features/onboarding2, docs/onboarding2.md): the puppy
+   first, three skippable steps, the Road's next-step card, celebrations, first-visit tab cards. Before the first screen:
+   it draws the first run and the Road. Nothing fetched with the flag off. */
+later(on("onboarding2"), "onboarding2", () => import("./features/onboarding2/index.js"), { css: "onboarding2" });
+later(on("onboarding2"), "onboarding2Home", () => import("./features/onboarding2/home.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

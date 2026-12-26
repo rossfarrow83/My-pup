@@ -156,6 +156,7 @@ window.TR_CONFIG = {
     launchKit: false,
     pilotSurveys: false,
     lessonClips: true,
-    guideLinks: false
+    guideLinks: false,
+    onboarding2: false
   }
 };

@@ -1,0 +1,100 @@
+/* The first run and first session, second version (onboarding2 flag; features/onboarding2, docs/onboarding2.md).
+   Loaded only with the flag on. Every animation here is off with reduced motion (the block at the end). */
+
+/* ---------- The progress line: three named steps ---------- */
+.ob2-prog { display: flex; flex-direction: column; gap: 6px; }
+.ob2-prog .ob2-count { margin: 0; font-weight: 700; }
+.ob2-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ob2-s { display: flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.ob2-s .ob2-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
+.ob2-s.done .ob2-bar, .ob2-s.cur .ob2-bar { background: var(--green); }
+.ob2-s.cur { color: var(--ink); font-weight: 700; }
+.ob2-then { margin: 0; }
+
+/* ---------- Step 1: meet ---------- */
+.scene.ob2-hello { height: 190px; --floor-at: 58%; display: flex; align-items: flex-end; justify-content: center; }
+.scene.ob2-hello .ob2-pup { position: relative; left: auto; bottom: 8px; transform: none; width: 150px; background: none; border: 0; padding: 4px; border-radius: 16px; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.scene.ob2-hello .ob2-pup svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.scene.ob2-hello .ob2-pup:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.ob2-hearts { position: absolute; left: 50%; bottom: 120px; width: 0; height: 0; pointer-events: none; }
+.ob2-hearts i { position: absolute; left: -8px; top: 0; width: 16px; height: 14px; background: var(--red); opacity: 0;
+  clip-path: path("M8 14 L1.5 7.5 A3.6 3.6 0 0 1 8 2.6 A3.6 3.6 0 0 1 14.5 7.5 Z"); animation: ob2-heart 1.1s ease-out forwards; }
+@keyframes ob2-heart { 0% { opacity: 0; transform: translate(0, 10px) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -70px) scale(1.1); } }
+.ob2-pup.wag svg { animation: ob2-hop .5s ease-out 2; transform-origin: 50% 100%; }
+@keyframes ob2-hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-8px) rotate(-3deg); } 60% { transform: translateY(0) rotate(3deg); } }
+.ob2-say { min-height: 1.5em; margin: -4px 0 0; text-align: center; font-weight: 700; }
+.ob2-field { gap: 6px; }
+.ob2-namerow { gap: 8px; align-items: stretch; flex-wrap: nowrap; }
+.ob2-namerow input { flex: 1 1 auto; min-width: 0; }
+.ob2-namerow .btn { flex: 0 0 auto; min-height: 48px; }
+.ob2-label { margin: 0; font-weight: 700; }
+.ob2-label span { font-weight: 400; color: var(--muted); }
+.ob2-looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ob2-look { font: inherit; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 4px; min-height: 64px; cursor: pointer; }
+.ob2-look svg { display: block; width: 100%; max-width: 64px; height: auto; margin: 0 auto; pointer-events: none; }
+.ob2-look[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
+.ob2-look:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+:root[data-theme="dark"] .ob2-look svg { filter: drop-shadow(0 0 1px rgba(233, 238, 232, 0.6)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ob2-look svg { filter: drop-shadow(0 0 1px rgba(233, 238, 232, 0.6)); } }
+
+/* ---------- Step 2: about you ---------- */
+.ob2-group { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ob2-group legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.ob2-worries { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ob2-worries .btn.opt { min-height: 48px; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 359px) { .ob2-worries { grid-template-columns: 1fr; } }
+.ob2-youcard { gap: 14px; }
+
+/* ---------- The Road: next step, celebration, reminder ---------- */
+.ob2-next { border: 2px solid var(--green); gap: 8px; }
+.ob2-next.back { border-color: var(--sun); }
+.ob2-kick { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.ob2-next h2 { margin: 0; }
+.ob2-meta, .ob2-left { margin: 0; }
+.ob2-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ob2-segs { display: inline-flex; gap: 3px; }
+.ob2-segs i { width: 18px; height: 6px; border-radius: 3px; background: var(--line); }
+.ob2-segs i.on { background: var(--green); }
+.ob2-picked { font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-height: 48px;
+  background: var(--green-soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 40px 10px 12px; position: relative; }
+.ob2-picked::after { content: ""; position: absolute; right: 16px; top: 50%; width: 9px; height: 9px; border-right: 3px solid currentColor; border-top: 3px solid currentColor; transform: translateY(-50%) rotate(45deg); }
+.ob2-picked:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.ob2-picked .ob2-kick { font-size: 0.8125rem; color: var(--ink); }
+.ob2-picked .small { color: var(--ink); }
+.ob2-note { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.ob2-note p { margin: 0; }
+.ob2-cel { flex-direction: row; align-items: center; gap: 12px; position: relative; overflow: hidden; border: 2px solid var(--sun); }
+.ob2-cel h2 { margin: 0; }
+.ob2-cel p { margin: 0; }
+.ob2-cel .grow { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ob2-cel-pup { position: relative; flex: 0 0 auto; width: 92px; }
+.ob2-cel-pup svg { display: block; width: 100%; height: auto; animation: ob2-hop .5s ease-out 3; transform-origin: 50% 100%; }
+.ob2-bar10 { display: block; height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 4px; overflow: hidden; }
+.ob2-bar10 i { display: block; height: 100%; background: var(--green); }
+.ob2-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; }
+.ob2-burst i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; animation: ob2-burst 1s ease-out forwards; }
+.ob2-burst i.c0 { background: var(--red); } .ob2-burst i.c1 { background: var(--green); } .ob2-burst i.c2 { background: var(--sun); }
+@keyframes ob2-burst { 0% { transform: translate(0, 0) scale(.4); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
+@media (max-width: 359px) { .ob2-cel { flex-direction: column; align-items: flex-start; } }
+.ob2-tipcard { border-left: 6px solid var(--green); }
+.ob2-tipcard h2, .ob2-tipcard p, .ob2-remind h2, .ob2-remind p { margin: 0; }
+
+/* ---------- Tabs not visited yet: a small dot (decorative; the tab's name says where it goes) ---------- */
+#tabs .tab.ob2-new { position: relative; }
+#tabs .tab.ob2-new::after { content: ""; position: absolute; top: 8px; right: calc(50% - 18px); width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px var(--surface); }
+
+/* ---------- Small motion ---------- */
+#later-loading .card[role="status"]::after { content: ""; display: block; height: 64px; border-radius: 10px; margin-top: 8px;
+  background: linear-gradient(90deg, var(--line) 0 40%, var(--paper) 50%, var(--line) 60% 100%) 0 0 / 300% 100%; animation: ob2-shimmer 1.4s linear infinite; }
+@keyframes ob2-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  #view.ob2-enter { animation: ob2-in .2s ease-out; }
+  .btn, .ob2-look, .look, .tab { transition: transform .08s ease-out; }
+  .btn:active:not(:disabled), .ob2-look:active, .look:active, .tab:active { transform: scale(.97); }
+}
+@keyframes ob2-in { from { transform: translateY(6px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ob2-hearts, .ob2-burst { display: none; }
+  .ob2-pup.wag svg, .ob2-cel-pup svg { animation: none; }
+  #later-loading .card[role="status"]::after { animation: none; }
+}
