@@ -254,7 +254,10 @@ const capacitor = (o) => {
     const chk = node(['scripts/app-links.mjs', '--check']);
     check(chk.status === 0, 'app links: www/.well-known files match deploy/app-links.json, brand.json and the router (--check)', chk.stderr);
     const ready = node(['scripts/app-links.mjs', '--ready']);
-    check(ready.status === 1 && /TEAMID|team ID/i.test(ready.stdout) && /com\.example/.test(ready.stdout), 'app links: placeholders are not ready, so pages.yml leaves the files out', ready.stdout);
+    /* The app id is a placeholder (com.example.*) until the rebrand sets the real one with --app-id; the team id and the
+       signing key's fingerprint stay placeholders until the store accounts exist. */
+    const placeholderId = /^com\.example\./.test(JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8')).appId);
+    check(ready.status === 1 && /TEAMID|team ID/i.test(ready.stdout) && /SHA-256|sha256/i.test(ready.stdout) && /com\.example/.test(ready.stdout) === placeholderId, 'app links: placeholders are not ready, so pages.yml leaves the files out (and a placeholder app id is named only while there is one)', ready.stdout);
     const aasa = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/apple-app-site-association'), 'utf8'));
     const frags = aasa.applinks.details[0].components.map((c) => c['#']).filter(Boolean);
     check(map.LINK_VIEWS.every((v) => frags.includes(v)) && ['partner=*', 'invite=*', 'take=*'].every((v) => frags.includes(v)) && !frags.some((f) => f === '*' || /access_token/.test(f)),
