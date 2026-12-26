@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Serves the Pawprentice demo on this computer, with nothing but Node (docs/demo.md). In the unzipped trial-run-demo
+/* Serves the Pawprentice demo on this computer, with nothing but Node (docs/demo.md). In the unzipped pawprentice-demo
    folder:   node serve.mjs            then open http://localhost:8080/
              node serve.mjs 8090       another port
    It serves the site/ folder next to this file, to this computer only (127.0.0.1). The demo makes no other requests. */

@@ -113,7 +113,7 @@ test("arguments: anything else is refused", () => {
 
 test("output names: in the chosen folder, by language", () => {
   const n = outputNames("de", "/tmp/x");
-  assert.deepEqual(n, { mp4: "/tmp/x/trial-run-demo-de.mp4", square: "/tmp/x/trial-run-demo-de-square.mp4", poster: "/tmp/x/trial-run-demo-de-poster.jpg", gif: "/tmp/x/trial-run-demo-de-first-10s.gif", raw: "/tmp/x/trial-run-demo-de-raw.webm" });
+  assert.deepEqual(n, { mp4: "/tmp/x/pawprentice-demo-de.mp4", square: "/tmp/x/pawprentice-demo-de-square.mp4", poster: "/tmp/x/pawprentice-demo-de-poster.jpg", gif: "/tmp/x/pawprentice-demo-de-first-10s.gif", raw: "/tmp/x/pawprentice-demo-de-raw.webm" });
   const git = fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8");
   assert.match(git, /^dist\/$/m, "dist/ (and so dist/demo-video/) is not committed");
 });

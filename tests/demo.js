@@ -101,11 +101,11 @@ function staticChecks() {
 
   /* The zip: the folder, a README and the Node-only server. */
   const z = node(['scripts/demo.mjs', '--zip']);
-  const ZIP = path.join(REPO, 'dist', 'trial-run-demo.zip');
-  check(z.status === 0 && fs.existsSync(ZIP), 'npm run demo:zip writes dist/trial-run-demo.zip', (z.stderr || '').slice(-300));
+  const ZIP = path.join(REPO, 'dist', 'pawprentice-demo.zip');
+  check(z.status === 0 && fs.existsSync(ZIP), 'npm run demo:zip writes dist/pawprentice-demo.zip', (z.stderr || '').slice(-300));
   const names = zipNames(fs.readFileSync(ZIP));
-  check(['trial-run-demo/README.txt', 'trial-run-demo/serve.mjs', 'trial-run-demo/site/index.html', 'trial-run-demo/site/demo-kit/net.js', 'trial-run-demo/site/partners/index.html', 'trial-run-demo/site/admin/index.html'].every((n) => names.includes(n)) &&
-    names.filter((n) => n.startsWith('trial-run-demo/site/')).length === files(DEMO).length, `the zip holds the README, serve.mjs and the whole site (${names.length} files, ${(fs.statSync(ZIP).size / 1048576).toFixed(1)} MB)`);
+  check(['pawprentice-demo/README.txt', 'pawprentice-demo/serve.mjs', 'pawprentice-demo/site/index.html', 'pawprentice-demo/site/demo-kit/net.js', 'pawprentice-demo/site/partners/index.html', 'pawprentice-demo/site/admin/index.html'].every((n) => names.includes(n)) &&
+    names.filter((n) => n.startsWith('pawprentice-demo/site/')).length === files(DEMO).length, `the zip holds the README, serve.mjs and the whole site (${names.length} files, ${(fs.statSync(ZIP).size / 1048576).toFixed(1)} MB)`);
   const readme = fs.readFileSync(path.join(REPO, 'scripts', 'demo', 'README.txt'), 'utf8');
   check(/node serve\.mjs/.test(readme) && /localhost:8080/.test(readme), 'the README says how to open it with one line and nothing but Node');
   fs.rmSync(tmp, { recursive: true, force: true });

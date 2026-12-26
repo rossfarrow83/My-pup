@@ -3,7 +3,8 @@
    showing to investors, partners and reviewers. www/ is copied, never changed.
 
      npm run demo                          writes dist/demo/
-     npm run demo:zip                      also writes dist/trial-run-demo.zip (the folder, a README and serve.mjs)
+     npm run demo:zip                      also writes dist/<name>-demo.zip (the folder, a README and serve.mjs), <name>
+                                           being the product's name from www/brand.json in lower case (pawprentice-demo.zip)
      node scripts/demo.mjs --out DIR       somewhere else
      node scripts/demo.mjs --out _site/demo --if-published
                                            the Pages workflow: only when www/config.js has demo: { publish: true }
@@ -39,7 +40,9 @@ const SI = require(path.join(ROOT, "tests", "lib", "standins.js"));
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const OUT = path.resolve(opt("--out", path.join(ROOT, "dist", "demo")));
-const ZIP = args.includes("--zip") ? path.join(ROOT, "dist", "trial-run-demo.zip") : "";
+/* The bundle's name, from the product's name in brand.json (so a rebrand renames it too): pawprentice-demo. */
+const BUNDLE = JSON.parse(fs.readFileSync(path.join(WWW, "brand.json"), "utf8")).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "-demo";
+const ZIP = args.includes("--zip") ? path.join(ROOT, "dist", BUNDLE + ".zip") : "";
 const QUIET = args.includes("--quiet");
 const fail = (m) => { console.error("demo: " + m); process.exit(1); };
 if (OUT === WWW || OUT.startsWith(WWW + path.sep)) fail("--out must be outside www/");
@@ -161,11 +164,11 @@ if (!QUIET) console.log(`demo: ${path.relative(process.cwd(), OUT) || OUT}: ${fi
 
 /* ---------- 7. The zip ---------- */
 if (ZIP) {
-  /* A plain zip (deflate), written here so nothing needs installing: trial-run-demo/README.txt, serve.mjs and site/. */
+  /* A plain zip (deflate), written here so nothing needs installing: <bundle>/README.txt, serve.mjs and site/. */
   const entries = [
-    ["trial-run-demo/README.txt", fs.readFileSync(path.join(KIT_SRC, "README.txt"))],
-    ["trial-run-demo/serve.mjs", fs.readFileSync(path.join(KIT_SRC, "serve.mjs"))],
-    ...files.sort().map((f) => ["trial-run-demo/site/" + f.split(path.sep).join("/"), fs.readFileSync(path.join(OUT, f))])
+    [BUNDLE + "/README.txt", fs.readFileSync(path.join(KIT_SRC, "README.txt"))],
+    [BUNDLE + "/serve.mjs", fs.readFileSync(path.join(KIT_SRC, "serve.mjs"))],
+    ...files.sort().map((f) => [BUNDLE + "/site/" + f.split(path.sep).join("/"), fs.readFileSync(path.join(OUT, f))])
   ];
   const parts = [], central = [];
   let offset = 0;
@@ -190,5 +193,5 @@ if (ZIP) {
   end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
   fs.mkdirSync(path.dirname(ZIP), { recursive: true });
   fs.writeFileSync(ZIP, Buffer.concat([...parts, cd, end]));
-  console.log(`demo: ${path.relative(process.cwd(), ZIP)}: ${(fs.statSync(ZIP).size / 1048576).toFixed(1)} MB, ${entries.length} files. Unzip it, then in the trial-run-demo folder: node serve.mjs`);
+  console.log(`demo: ${path.relative(process.cwd(), ZIP)}: ${(fs.statSync(ZIP).size / 1048576).toFixed(1)} MB, ${entries.length} files. Unzip it, then in the ${BUNDLE} folder: node serve.mjs`);
 }

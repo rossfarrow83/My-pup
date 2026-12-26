@@ -1,5 +1,5 @@
 PAWPRENTICE - DEMO WITH SAMPLE DATA
-=================================
+===================================
 
 This folder is a demo of the Pawprentice app with every feature switched on. Everything in it is sample data.
 The content is a draft that has not yet been reviewed by a vet. Nothing you type is sent anywhere: the demo

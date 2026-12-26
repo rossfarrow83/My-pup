@@ -77,14 +77,14 @@ for the demo; none is a result of the pilot.
 
 ```sh
 npm run demo        # dist/demo/
-npm run demo:zip    # dist/demo/ and dist/trial-run-demo.zip (about 35 MB, most of it the 24 draft lesson clips)
+npm run demo:zip    # dist/demo/ and dist/pawprentice-demo.zip (about 35 MB, most of it the 24 draft lesson clips)
 ```
 
-Both need only Node (no packages). The zip holds `trial-run-demo/README.txt`, `serve.mjs` (a static server using only
+Both need only Node (no packages). The zip (named after the product in `www/brand.json`, so a rebrand renames it) holds `pawprentice-demo/README.txt`, `serve.mjs` (a static server using only
 Node, for this computer only) and `site/` (the demo). To open it anywhere:
 
 ```sh
-unzip trial-run-demo.zip && cd trial-run-demo && node serve.mjs     # then open http://localhost:8080/
+unzip pawprentice-demo.zip && cd pawprentice-demo && node serve.mjs     # then open http://localhost:8080/
 ```
 
 To try it from the repository: `npm run demo`, then `npx serve dist/demo` (or copy `scripts/demo/serve.mjs` next to a
@@ -157,10 +157,10 @@ It needs Playwright with Chromium (as the browser tests; it finds the global ins
 
 | File | What |
 |---|---|
-| `trial-run-demo-en.mp4` | the video: H.264, yuv420p, faststart, no sound, 500 x 1080 (a phone screen, 1080 pixels tall) |
-| `trial-run-demo-en-square.mp4` | the same, 1080 x 1080: the phone screen whole, centred on a dark background |
-| `trial-run-demo-en-poster.jpg` | a still of the title card, for a player's poster image |
-| `trial-run-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
+| `pawprentice-demo-en.mp4` | the video: H.264, yuv420p, faststart, no sound, 500 x 1080 (a phone screen, 1080 pixels tall) |
+| `pawprentice-demo-en-square.mp4` | the same, 1080 x 1080: the phone screen whole, centred on a dark background |
+| `pawprentice-demo-en-poster.jpg` | a still of the title card, for a player's poster image |
+| `pawprentice-demo-en-first-10s.gif` | the first 10 seconds as a GIF (under 8 MB), for places that take no video |
 
 How it is made (`scripts/demo-video.mjs`): it builds the demo, serves `dist/demo/` on `localhost`, and walks 13 of the
 tour's stops (the presenter panel's own `TRDemo.go`; Me in sections, the pilot survey, Pilot trends and Retention, and
