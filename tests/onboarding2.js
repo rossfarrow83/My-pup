@@ -294,7 +294,9 @@ const EVENTS = () => {
     await p.click('[data-act="ntallow"]'); await p.waitForTimeout(400);
     const ln = await p.evaluate(() => window.__ln());
     const it = ln.pending.find((n) => n.id === 47000);
-    check(await p.evaluate(() => TR.S.view) === 'road' && !!it && Math.abs(it.at - Date.now() - 864e5) < 3700e3 && it.extra.route === 'road' && it.extra.cat === 'lifecycle', 'reminder: one reminder (47000) about a day ahead, opening the Road', ln);
+    // About a day ahead, or, when that hour is in the default quiet hours (22:00 to 07:00), when they end: the run must pass at any time of day.
+    const want = await p.evaluate(() => { const d = new Date(Date.now() + 864e5); d.setMinutes(0, 0, 0); const h = d.getHours(); if (h >= 22 || h < 7) { const e = new Date(d); e.setHours(7, 0, 0, 0); if (e <= d) e.setDate(e.getDate() + 1); return e.getTime(); } return d.getTime(); });
+    check(await p.evaluate(() => TR.S.view) === 'road' && !!it && Math.abs(it.at - want) < 3700e3 && it.extra.route === 'road' && it.extra.cat === 'lifecycle', 'reminder: one reminder (47000) about a day ahead (or when quiet hours end), opening the Road', ln);
     check(await p.$('#ob2-remind') === null, 'reminder: the offer is gone once answered');
     await p.reload(); await p.waitForTimeout(400);
     check(await p.$('#ob2-remind') === null && (await p.evaluate(() => window.__ln())).pending.some((n) => n.id === 47000), 'reminder: after a restart, not offered again and still scheduled');

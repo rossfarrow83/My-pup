@@ -112,10 +112,12 @@ function remindWanted() {
 }
 const remindHtml = () => `<section class="card ob2-remind" id="ob2-remind" aria-labelledby="ob2-remind-h"><h2 class="h3" id="ob2-remind-h">${t("onboarding2.remind.title")}</h2><p>${t("onboarding2.remind.body")}</p>
   <div class="row wrap"><button class="btn" data-act="ob2remind">${t("onboarding2.remind.yes")}</button><button class="btn ghost" data-act="ob2noremind">${t("onboarding2.remind.no")}</button></div></section>`;
-/* The reminder, as features/notify takes it: about this time tomorrow (its quiet hours and daily cap still apply). */
+/* The reminder, as features/notify takes it: about this time tomorrow (its quiet hours and daily cap still apply).
+   win is 12 hours so that a time inside quiet hours (22:00 to 07:00 by default) moves to when they end instead of
+   being dropped: someone who says yes late in the evening still gets it the next morning. */
 export function remindItem(now = Date.now()) {
   const n = nextStep(), m = n.item ? minutesOf(n.item) : 0, at = new Date(now + 864e5); at.setMinutes(0, 0, 0);
-  return { id: OB2_REMIND_ID, at: at.getTime(), win: 120, cat: "lifecycle", route: "road", title: t("onboarding2.remind.note_title"), body: m ? t("onboarding2.remind.note_body", { label: n.label, n: m }) : t("onboarding2.remind.note_body_plain", { label: n.label }) };
+  return { id: OB2_REMIND_ID, at: at.getTime(), win: 720, cat: "lifecycle", route: "road", title: t("onboarding2.remind.note_title"), body: m ? t("onboarding2.remind.note_body", { label: n.label, n: m }) : t("onboarding2.remind.note_body_plain", { label: n.label }) };
 }
 function resubmit() {
   const o = ob2(); if (!o.remindAt || !nativeNotify() || typeof N().ntSubmit !== "function") return;
