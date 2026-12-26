@@ -201,7 +201,7 @@
   "portal.colour_hint": "Rhaid i destun gwyn fod yn ddarllenadwy arno, felly mae’n rhaid iddo fod yn weddol dywyll (cyferbyniad o 4.5 i 1 o leiaf).",
   "portal.colour_picker": "Dewis lliw",
   "portal.contrast_default": "Dim lliw wedi’i ddewis: bydd gwyrdd {brand} yn cael ei ddefnyddio.",
-  "portal.contrast_bad_format": "Defnyddiwch y ffurf #1B7A4B.",
+  "portal.contrast_bad_format": "Defnyddiwch y ffurf #1C7150.",
   "portal.contrast_ok": "Cyferbyniad {ratio} i 1. Darllenadwy.",
   "portal.contrast_low": "Cyferbyniad {ratio} i 1. Yn rhy olau i destun gwyn: dewiswch liw tywyllach.",
   "portal.logo": "Cyfeiriad y logo (dewisol)",

@@ -88,7 +88,7 @@ export function bandHtml(i) {
   const { org } = orgOf(i);
   const logo = typeof i.logo === "string" && LOGO_RX.test(i.logo) ? `<img class="plogo" src="${esc(i.logo)}" alt="" width="44" height="44">`
     : `<span class="plogo pinit" aria-hidden="true">${esc(org.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?")}</span>`;
-  return `<div class="pband" id="cx-band" style="--pc:${colourOk(i.colour) ? i.colour.toUpperCase() : "#1B7A4B"}">${logo}<p><span>${t("council.from")}</span> <b>${esc(org)}</b></p></div>`;
+  return `<div class="pband" id="cx-band" style="--pc:${colourOk(i.colour) ? i.colour.toUpperCase() : "#1C7150"}">${logo}<p><span>${t("council.from")}</span> <b>${esc(org)}</b></p></div>`;
 }
 export const linkWording = (org) => t("council.wording", { org });
 function vCouncil() {

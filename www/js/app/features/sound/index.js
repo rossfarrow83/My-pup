@@ -372,7 +372,7 @@ onAfterRender(() => {
 
 const CSS = `
 .snd-cap { position: absolute; right: 8px; bottom: 8px; max-width: 60%; font-size: 0.8125rem; font-weight: 700; padding: 2px 8px; border-radius: 8px;
-  background: rgba(255,255,255,0.94); color: #17201B; pointer-events: none; z-index: 3; }
+  background: rgba(255,255,255,0.94); color: #2B201A; pointer-events: none; z-index: 3; }
 @supports (background: color-mix(in srgb, red 50%, blue)) { .snd-cap { background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); } }
 .room .snd-cap, .scene .snd-cap { bottom: auto; top: 8px; }
 .snd-set .snd-vols { border: 0; padding: 0; margin: 8px 0; min-width: 0; }

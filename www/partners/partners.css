@@ -75,7 +75,7 @@ ul.plist .grow { flex: 1; min-width: 0; }
 
 /* The same band the app shows on the person's first screen (css/partners.css in the app). */
 .pprev { display: flex; flex-direction: column; gap: 8px; }
-.pband { --pc: #1B7A4B; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
+.pband { --pc: #1C7150; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
 .pband p span { opacity: 0.92; }
 .plogo { width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; object-fit: contain; flex: none; }
 .pinit { display: grid; place-items: center; color: var(--pc); font-weight: 800; font-family: var(--display); }

@@ -296,7 +296,7 @@ const signedIn = (uid) => { DB.sessions[uid] = { id: uid, email: user(uid).email
   const unreachable = await p.evaluate(() => [...document.querySelectorAll('#pi-trends .ascroll, #pi-trends .atable')].filter((t) => t.scrollWidth > t.clientWidth + 1 && t.getAttribute('tabindex') !== '0').map((t) => t.id || t.className));
   check(!unreachable.length, '320 px: every table that scrolls can be reached by keyboard', unreachable);
   const dark = await p.evaluate(() => ['pitr-s0', 'pitr-s2', 'pitr-s3'].map((c) => getComputedStyle(document.querySelector('#pi-tr-0-chart path.' + c)).stroke));
-  check(dark[0] === rgb(BRAND_C.dark.ink) && dark[1] === 'rgb(242, 194, 48)' && dark[2] === 'rgb(138, 180, 255)', 'dark mode: the lines take their light-on-dark colours', dark);
+  check(dark[0] === rgb(BRAND_C.dark.ink) && dark[1] === rgb(BRAND_C.dark.sun) && dark[2] === 'rgb(138, 180, 255)', 'dark mode: the lines take their light-on-dark colours', dark);
   check(await p.evaluate(() => document.getAnimations().length === 0), 'nothing animates');
   await shot(p, '2-trends-320-dark.png');
   await p.context().close();

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Home-screen widgets in dark mode (www/brand.json dark surface, ink, muted, green). -->
 <resources>
-    <color name="trw_bg">#19221D</color>
-    <color name="trw_text">#E9EFEA</color>
-    <color name="trw_muted">#A3B1A8</color>
-    <color name="trw_accent">#4CC38A</color>
+    <color name="trw_bg">#211B17</color>
+    <color name="trw_text">#F6EEE6</color>
+    <color name="trw_muted">#BFB0A2</color>
+    <color name="trw_accent">#5BCB98</color>
 </resources>

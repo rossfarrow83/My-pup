@@ -3,10 +3,10 @@
      widget's own wording comes from the app (content/<locale>/widgets.json); these strings are only for an empty
      widget and the widget list. German and Welsh drafts: values-de, values-cy (need native review). -->
 <resources>
-    <color name="trw_bg">#FBFCFA</color>
-    <color name="trw_text">#17201B</color>
-    <color name="trw_muted">#55635B</color>
-    <color name="trw_accent">#1B7A4B</color>
+    <color name="trw_bg">#FFFCF7</color>
+    <color name="trw_text">#2B201A</color>
+    <color name="trw_muted">#6A5A4F</color>
+    <color name="trw_accent">#1C7150</color>
     <string name="trw_empty">Open the app to see your puppy.</string>
     <string name="trw_small_description">Your practice puppy at a glance: name, mood and the next task.</string>
     <string name="trw_medium_description">Your practice puppy, the next task and the night shift in a live trial.</string>

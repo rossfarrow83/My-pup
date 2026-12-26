@@ -1,6 +1,6 @@
 /* The launch kit on join.html (launchKit flag; js/launch/join.js; docs/launch-kit.md). Added by js/pages.js only with
    the flag on. Colours are pages.css's tokens, so light and dark both work. */
-.lk-status { background: var(--sun); color: #17201B; border: 2px solid #17201B; border-radius: 12px; padding: 10px 14px; overflow-wrap: anywhere; }
+.lk-status { background: var(--sun); color: #2B201A; border: 2px solid #2B201A; border-radius: 12px; padding: 10px 14px; overflow-wrap: anywhere; }
 .lk-countdown { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--green-soft); }
 .lk-left { font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1.2; }
 .lk-count { font-weight: 700; }

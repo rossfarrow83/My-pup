@@ -1,6 +1,6 @@
 /* Partner invites in the app (features/partners/): the "Invited by" band, the sharing screen and the Me card.
    The band's colour (--pc) is the partner's, only when white text on it has at least 4.5:1 contrast. */
-.pband { --pc: #1B7A4B; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
+.pband { --pc: #1C7150; display: flex; align-items: center; gap: 12px; background: var(--pc); color: #FFFFFF; border-radius: 12px; padding: 10px 14px; }
 .pband p { font-size: 0.9375rem; line-height: 1.25; }
 .pband p span { opacity: 0.92; }
 .pband.small { padding: 8px 12px; }

@@ -110,7 +110,7 @@ Go to the **Puppy** tab. (If you see "Choose a breed first", use "Try with a Lab
 
 | Step | What to do | What you should hear |
 | --- | --- | --- |
-| C1 | Swipe through the Puppy tab from the top. | Your puppy's name as a heading, then "Trial run with a Labrador puppy" (or your breed), then the choices. |
+| C1 | Swipe through the Puppy tab from the top. | Your puppy's name as a heading, then "Practice week with a Labrador puppy" (or your breed), then the choices. |
 | C2 | Choose **Key days** and **Start key day 1**. | You are asked "How long have you got?" with times as buttons (for example "15 min"). |
 | C3 | Choose a time. Swipe through the game screen slowly. | The clock and day ("Key day 1"), then buttons for Pause, "What is it doing?", "Puppy log" and "Play settings". The puppy is one button that says what the puppy is doing or needs (for example "Biscuit, sniffing the floor..."). Then the action buttons: "Phone the vet" first, then "Take outside", "Feed", "Yes!", "Reward", "Stroke", "Play", "Train", "More". |
 | C4 | If a question card appears ("It ate something" or similar), swipe through it and choose an option, then confirm. | The question is read, then each option. After choosing you hear what happened. |

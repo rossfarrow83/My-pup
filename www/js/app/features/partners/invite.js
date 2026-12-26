@@ -40,7 +40,7 @@ addStrings("partners");
 
 /* Only a colour dark enough for white text (4.5:1); otherwise the brand green. */
 export function brandColour(c) {
-  return typeof c === "string" && window.TRCloud && TRCloud.partnerColourOk && TRCloud.partnerColourOk(c) ? c.toUpperCase() : "#1B7A4B";
+  return typeof c === "string" && window.TRCloud && TRCloud.partnerColourOk && TRCloud.partnerColourOk(c) ? c.toUpperCase() : "#1C7150";
 }
 /* A logo is shown only when Pawprentice hosts it (this site, or this project's Supabase storage). Loading it from the
    partner's own website would tell them, through their server's logs, when someone opened their link, which the

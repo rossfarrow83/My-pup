@@ -168,7 +168,7 @@ function linkCard(link, reference, expires) {
 }
 
 function preview(o) {
-  const ok = window.TRCloud.partnerColourOk(o.colour || ""), col = ok ? o.colour.toUpperCase() : "#1B7A4B";
+  const ok = window.TRCloud.partnerColourOk(o.colour || ""), col = ok ? o.colour.toUpperCase() : "#1C7150";
   const initials = String(o.name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   return `<div class="pprev" id="pprev"><p class="small">${t("portal.preview_label")}</p><div class="pband" style="--pc:${col}"><span class="plogo pinit" aria-hidden="true">${esc(initials)}</span><p><span>${t("portal.invited_by")}</span> <b>${esc(o.name)}</b></p></div>
     ${o.welcome ? `<blockquote class="pquote">${esc(o.welcome)}</blockquote>` : ""}</div>`;
@@ -219,7 +219,7 @@ function vOrg() {
       ${own ? `<p class="small">${t("portal.rename_note")}</p><button class="btn" type="submit">${t("portal.save")}</button>` : ""}</form>
     <form class="card pform" data-form="brand" novalidate><h2>${t("portal.branding")}</h2><p class="small">${t("portal.branding_intro")}</p>
       <div class="field"><label for="o-colour">${t("portal.colour")}</label><span class="hint">${t("portal.colour_hint")}</span>
-        <div class="row"><input type="color" id="o-colour-pick" value="${esc(/^#[0-9a-f]{6}$/i.test(o.colour || "") ? o.colour : "#1B7A4B")}" aria-label="${t("portal.colour_picker")}" ${dis}><input type="text" id="o-colour" maxlength="7" value="${esc(o.colour || "")}" placeholder="#1B7A4B" ${dis}></div>
+        <div class="row"><input type="color" id="o-colour-pick" value="${esc(/^#[0-9a-f]{6}$/i.test(o.colour || "") ? o.colour : "#1C7150")}" aria-label="${t("portal.colour_picker")}" ${dis}><input type="text" id="o-colour" maxlength="7" value="${esc(o.colour || "")}" placeholder="#1C7150" ${dis}></div>
         <p class="small" id="contrast" aria-live="polite">${contrastText(ratio, o.colour)}</p></div>
       <div class="field"><label for="o-logo">${t("portal.logo")}</label><span class="hint">${t("portal.logo_hint")}</span><input type="url" id="o-logo" maxlength="300" value="${esc(o.logo_url || "")}" placeholder="https://" ${dis}></div>
       <div class="field"><label for="o-welcome">${t("portal.welcome")}</label><span class="hint">${t("portal.welcome_hint")}</span><textarea id="o-welcome" maxlength="280" rows="3" ${dis}>${esc(o.welcome || "")}</textarea></div>

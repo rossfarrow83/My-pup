@@ -179,7 +179,7 @@ const CSS = `.track-pick { grid-template-columns: 1fr; }
 .track-pick .look svg { width: 84px; max-width: 84px; flex: none; margin: 0; }
 .track-pick .look > span { display: block; }
 .track-pick .look .small { display: block; font-weight: normal; }
-.rescue-note { border-left: 4px solid var(--green, #2F6B4F); }`;
+.rescue-note { border-left: 4px solid var(--green, #1C7150); }`;
 function addStyle() {
   if (typeof document === "undefined" || document.getElementById("rescue-style")) return;
   const s = document.createElement("style"); s.id = "rescue-style"; s.textContent = CSS; document.head.appendChild(s);

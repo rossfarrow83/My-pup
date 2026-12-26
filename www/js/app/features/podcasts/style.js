@@ -35,7 +35,7 @@ const CSS = `
 .pc-cue.pc-on .pc-at { color: var(--ink); }
 .pc-cue .pc-who { font-weight: 700; }
 .pc-at { font: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--green); background: none; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; min-height: 24px; min-width: 24px; cursor: pointer; text-decoration: underline; }
-.pc-cue mark { background: var(--sun); color: #17201B; border-radius: 2px; }
+.pc-cue mark { background: var(--sun); color: #2B201A; border-radius: 2px; }
 .pc-keys { margin-top: 10px; font-size: 0.875rem; }
 .pc-keys summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 .pc-keys kbd { font: inherit; font-weight: 700; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--paper); }

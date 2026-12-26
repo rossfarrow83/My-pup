@@ -201,7 +201,7 @@
   "portal.colour_hint": "White text must be readable on it, so it has to be fairly dark (a contrast of at least 4.5 to 1).",
   "portal.colour_picker": "Pick a colour",
   "portal.contrast_default": "No colour chosen: the {brand} green is used.",
-  "portal.contrast_bad_format": "Use the form #1B7A4B.",
+  "portal.contrast_bad_format": "Use the form #1C7150.",
   "portal.contrast_ok": "Contrast {ratio} to 1. Readable.",
   "portal.contrast_low": "Contrast {ratio} to 1. Too light for white text: pick a darker colour.",
   "portal.logo": "Logo address (optional)",

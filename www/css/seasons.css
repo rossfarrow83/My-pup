@@ -3,8 +3,8 @@
    the usual colours. The accents are checked against the card's surface in light and dark mode (3:1 or more, for the
    icon as a graphic), and the fireworks sparkle moves only when the device does not ask for reduced motion. */
 :root { --tw-accent: var(--green); --tw-fireworks: #5B3FA0; --tw-christmas: #A3243A; --tw-summer: #8A5300; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F2C230; } }
-:root[data-theme="dark"] { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F2C230; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F4C13A; } }
+:root[data-theme="dark"] { --tw-fireworks: #B9A4F0; --tw-christmas: #FF9BAA; --tw-summer: #F4C13A; }
 .tw-fireworks { --tw-accent: var(--tw-fireworks); }
 .tw-christmas { --tw-accent: var(--tw-christmas); }
 .tw-summer { --tw-accent: var(--tw-summer); }

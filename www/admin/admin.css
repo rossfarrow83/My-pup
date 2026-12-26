@@ -83,7 +83,7 @@ summary { min-height: 44px; padding: 10px 0; box-sizing: border-box; cursor: poi
 .atable td.num { font-variant-numeric: tabular-nums; }
 
 .adlg { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--surface); color: var(--ink); width: min(560px, calc(100vw - 32px)); }
-.adlg::backdrop { background: rgba(0, 0, 0, 0.45); }
+.adlg::backdrop { background: rgba(43, 32, 26, 0.5); }   /* the brand ink (brand.json), see-through */
 .adlg .confirmbox { border: 2px solid var(--red); border-radius: 10px; padding: 10px; background: var(--red-soft); }
 
 @media (max-width: 1100px) { .agrid.three { grid-template-columns: minmax(0, 1fr); } }

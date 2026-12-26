@@ -74,7 +74,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .sim-bar .vet { background: var(--surface); color: var(--ink); border-color: var(--red); }
 .sim-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sim-acts .btn { padding: 8px 4px; font-size: 0.875rem; min-height: 48px; }
-.sim-bar .big-yes { grid-column: span 2; background: var(--sun); color: #17201B; border-color: #17201B; font-size: 1.125rem; }
+.sim-bar .big-yes { grid-column: span 2; background: var(--sun); color: #2B201A; border-color: #2B201A; font-size: 1.125rem; }
 .sim-bar.lefty .sim-acts { direction: rtl; }
 .sim-bar.lefty .sim-acts > * { direction: ltr; }
 .sim-bar.onehand { max-height: 40vh; overflow-y: auto; }
@@ -102,7 +102,7 @@ body.sim-carrying .sim-pup { cursor: grabbing; z-index: 5; }
 .tl.accident, .tl.upset { background: var(--red); }
 .tl.alone { background: #8C6A4A; top: 30px; height: 18px; }
 .tl.visitor, .tl.event { background: var(--sun); }
-.tl.decision { background: #17201B; width: 6px; }
+.tl.decision { background: #2B201A; width: 6px; }
 .sim-tl-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }
 /* .linkish: base.css, sized in a11y.css. The day's timeline as a list of full-width rows, each at least 44 px, with
    "Why?" at the end of its row; "What went well" and "One thing to try" likewise, the Lesson button at the row's end. */

@@ -16,8 +16,8 @@ ol.pifb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .pitr-group { min-width: 0; }
 .pitr-chart { max-width: 100%; overflow-x: auto; }
 .pitr-chart { --s0: var(--ink); --s1: var(--green); --s2: #9A5B00; --s3: #2D5DA8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; } }
-:root[data-theme="dark"] .pitr-chart { --s2: #F2C230; --s3: #8AB4FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pitr-chart { --s2: var(--sun); --s3: #8AB4FF; } }
+:root[data-theme="dark"] .pitr-chart { --s2: var(--sun); --s3: #8AB4FF; }
 .pitr-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .pitr-pt { stroke: var(--surface); stroke-width: 1.5; }
 .pitr-line.pitr-s0 { stroke: var(--s0); } .pitr-pt.pitr-s0 { fill: var(--s0); }
