@@ -40,7 +40,7 @@ const vars = (set, indent) => Object.entries(set).map(([k, v]) => `${indent}--${
 const darkLine = (set) => Object.entries(set).map(([k, v]) => `--${k}: ${v};`).join(" ");
 put("www/css/brand.css", `/* Brand colours and fonts. Written by scripts/brand.mjs from www/brand.json: edit that file, then run npm run brand. */
 :root {
-  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is quiet cards on park-grey paper. */
+  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is soft cards on warm cream paper. */
 ${vars(B.colours.light, "  ")}
   --display: ${B.fonts.display};
   --body: ${B.fonts.body};

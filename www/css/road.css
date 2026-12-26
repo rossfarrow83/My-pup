@@ -2,7 +2,7 @@
 header.top { padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 6px; gap: 10px; }
 header.top .brand b { font-size: 1.125rem; }
 header.top .brand span { font-size: 0.75rem; }
-.mark { width: 36px; height: 36px; flex: none; display: block; }
+.mark { width: 40px; height: 40px; flex: none; display: block; }
 .mark svg, .flip svg { display: block; width: 100%; height: 100%; }
 nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.75rem; padding: 6px 2px; min-height: 52px; }
@@ -33,7 +33,7 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
    clear of the Bowl label and the garden door from 320 px up (docs/ux-ideas.md idea 8). The window is decoration. */
 .scene.ob { height: 180px; --floor-at: 54%; }
 .scene.ob .dog { width: 110px; }
-.scene.ob::before { content: ""; position: absolute; left: 31%; top: 12px; width: 24%; max-width: 100px; aspect-ratio: 3 / 2; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 3px 0 rgba(23, 32, 27, 0.12); background: linear-gradient(#FFFFFF, #FFFFFF) 50% 0 / 4px 100% no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 0 50% / 100% 4px no-repeat, #BFE0F5; pointer-events: none; }
+.scene.ob::before { content: ""; position: absolute; left: 31%; top: 12px; width: 24%; max-width: 100px; aspect-ratio: 3 / 2; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 3px 0 rgba(43, 32, 26, 0.12); background: linear-gradient(#FFFFFF, #FFFFFF) 50% 0 / 4px 100% no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 0 50% / 100% 4px no-repeat, #BFE0F5; pointer-events: none; }
 :root[data-theme="dark"] .scene.ob::before { border-color: #C9D3CC; background: linear-gradient(#C9D3CC, #C9D3CC) 50% 0 / 4px 100% no-repeat, linear-gradient(#C9D3CC, #C9D3CC) 0 50% / 100% 4px no-repeat, #22304A; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene.ob::before { border-color: #C9D3CC; background: linear-gradient(#C9D3CC, #C9D3CC) 50% 0 / 4px 100% no-repeat, linear-gradient(#C9D3CC, #C9D3CC) 0 50% / 100% 4px no-repeat, #22304A; } }
 @media (min-width: 700px) { .scene.ob { height: 192px; } .scene.ob .dog { width: 130px; } }
@@ -54,7 +54,7 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
    message took three or four lines (docs/ux-ideas.md idea 6). */
 .toast { pointer-events: none; position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.875rem; max-width: min(420px, 92vw); z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 .toast[hidden] { display: none; }
-.xpchip { display: inline-block; background: var(--sun); color: #17201B; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.xpchip { display: inline-block; background: var(--sun); color: #2B201A; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
 /* Road */
 .road-head { display: flex; gap: 12px; align-items: center; }
 .road { position: relative; list-style: none; margin: 0; padding: 4px 0 8px; }
@@ -71,7 +71,7 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .s-part .pin { border-color: var(--green); }
 .s-next .pin { border-color: var(--red); box-shadow: 0 0 0 6px var(--red-soft); }
 .s-locked .pin { color: var(--muted); border-color: var(--line); border-style: dashed; }
-.stop-lab { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; min-width: 0; max-width: 64%; position: relative; z-index: 1; }
+.stop-lab { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--lift); padding: 7px 10px; min-width: 0; max-width: 64%; position: relative; z-index: 1; }
 .stop-lab b { display: block; font-family: var(--display); font-size: 1rem; line-height: 1.15; }
 .stop-lab span { display: block; font-size: 0.75rem; color: var(--muted); }
 .s-next .stop-lab { border-color: var(--red); }
@@ -82,11 +82,11 @@ nav.tabs { grid-template-columns: repeat(4, 1fr); }
 .items li { display: flex; align-items: center; gap: 10px; }
 .items li .grow { flex: 1; min-width: 0; }
 .items .btn { min-height: 44px; padding: 8px 12px; }
-.road-bed { stroke: #9AA69F; stroke-width: 30; fill: none; stroke-linecap: round; }
+.road-bed { stroke: #D9C4A6; stroke-width: 30; fill: none; stroke-linecap: round; }
 .road-done { stroke: var(--green); stroke-opacity: .45; stroke-width: 30; fill: none; stroke-linecap: round; }
 .road-line { stroke: #FFFFFF; stroke-width: 2.5; stroke-dasharray: 10 12; fill: none; }
-:root[data-theme="dark"] .road-bed { stroke: #3B4741; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .road-bed { stroke: #3B4741; } }
+:root[data-theme="dark"] .road-bed { stroke: #4A3C31; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .road-bed { stroke: #4A3C31; } }
 @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
 @keyframes burst { 0% { transform: translate(0, 0) scale(.6); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

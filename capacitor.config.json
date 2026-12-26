@@ -2,14 +2,14 @@
   "appId": "com.pawprentice.app",
   "appName": "Pawprentice",
   "webDir": "www",
-  "backgroundColor": "#E9EEE8",
+  "backgroundColor": "#FBF4EA",
   "ios": {
     "contentInset": "never"
   },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_pawprentice",
-      "iconColor": "#1B7A4B",
+      "iconColor": "#1C7150",
       "presentationOptions": [
         "banner",
         "sound",

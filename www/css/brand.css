@@ -1,27 +1,27 @@
 /* Brand colours and fonts. Written by scripts/brand.mjs from www/brand.json: edit that file, then run npm run brand. */
 :root {
-  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is quiet cards on park-grey paper. */
-  --paper: #E9EEE8;
-  --surface: #FBFCFA;
-  --ink: #17201B;
-  --muted: #55635B;
-  --line: #D3DCD5;
-  --green: #1B7A4B;
+  /* Layout: one phone-width column with a bottom tab bar. The red L-plate (green P-plate once passed) is the single loud element; everything else is soft cards on warm cream paper. */
+  --paper: #FBF4EA;
+  --surface: #FFFCF7;
+  --ink: #2B201A;
+  --muted: #6A5A4F;
+  --line: #E4D6C4;
+  --green: #1C7150;
   --on-green: #FFFFFF;
-  --green-soft: #DDEFE4;
+  --green-soft: #E1F0E4;
   --red: #C8202F;
-  --red-soft: #FBE4E6;
-  --sun: #F2C230;
+  --red-soft: #FCE5E2;
+  --sun: #F4C13A;
   --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
   --body: 'Atkinson Hyperlegible', Verdana, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33; --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+    --paper: #16120F; --surface: #211B17; --ink: #F6EEE6; --muted: #BFB0A2; --line: #3A3029; --green: #5BCB98; --on-green: #0F1410; --green-soft: #1B3A2B; --red: #FF7A74; --red-soft: #43201E; --sun: #F4C13A;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0F1512; --surface: #19221D; --ink: #E9EFEA; --muted: #A3B1A8; --line: #2E3A33; --green: #4CC38A; --on-green: #0E1512; --green-soft: #17382A; --red: #FF6B78; --red-soft: #3D1C20; --sun: #F2C230;
+  --paper: #16120F; --surface: #211B17; --ink: #F6EEE6; --muted: #BFB0A2; --line: #3A3029; --green: #5BCB98; --on-green: #0F1410; --green-soft: #1B3A2B; --red: #FF7A74; --red-soft: #43201E; --sun: #F4C13A;
 }

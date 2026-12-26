@@ -9,30 +9,30 @@
   "appId": "com.pawprentice.app",
   "colours": {
     "light": {
-      "paper": "#E9EEE8",
-      "surface": "#FBFCFA",
-      "ink": "#17201B",
-      "muted": "#55635B",
-      "line": "#D3DCD5",
-      "green": "#1B7A4B",
+      "paper": "#FBF4EA",
+      "surface": "#FFFCF7",
+      "ink": "#2B201A",
+      "muted": "#6A5A4F",
+      "line": "#E4D6C4",
+      "green": "#1C7150",
       "on-green": "#FFFFFF",
-      "green-soft": "#DDEFE4",
+      "green-soft": "#E1F0E4",
       "red": "#C8202F",
-      "red-soft": "#FBE4E6",
-      "sun": "#F2C230"
+      "red-soft": "#FCE5E2",
+      "sun": "#F4C13A"
     },
     "dark": {
-      "paper": "#0F1512",
-      "surface": "#19221D",
-      "ink": "#E9EFEA",
-      "muted": "#A3B1A8",
-      "line": "#2E3A33",
-      "green": "#4CC38A",
-      "on-green": "#0E1512",
-      "green-soft": "#17382A",
-      "red": "#FF6B78",
-      "red-soft": "#3D1C20",
-      "sun": "#F2C230"
+      "paper": "#16120F",
+      "surface": "#211B17",
+      "ink": "#F6EEE6",
+      "muted": "#BFB0A2",
+      "line": "#3A3029",
+      "green": "#5BCB98",
+      "on-green": "#0F1410",
+      "green-soft": "#1B3A2B",
+      "red": "#FF7A74",
+      "red-soft": "#43201E",
+      "sun": "#F4C13A"
     }
   },
   "fonts": {
@@ -42,9 +42,9 @@
   "mark": {
     "about": "The mark: the paw L-plate (the red learner L is the main pad of a paw print, with four toes round it) that flips over to a green P-plate once passed. Paths are SVG path data in a 60 by 60 box (viewBox 3 5 60 60); learnerD is the Welsh learner plate (D for dysgwr) in the same style; icon is the paw alone in a 100 by 100 box, centred, for the app icons (scripts/app-icons.mjs), reaching at most iconReach from the middle. Drawn by trial-run-business/logos/_source/gen_1b.py (logos/pawprentice/concept-1b).",
     "plate": "#FFFFFF",
-    "outline": "#17201B",
+    "outline": "#2B201A",
     "learner": "#C8202F",
-    "passed": "#2F6B4F",
+    "passed": "#1C7150",
     "iconReach": 33.21,
     "paths": {
       "box": "M16.93 8L49.07 8A10.93 10.93 0 0 1 60 18.93L60 51.07A10.93 10.93 0 0 1 49.07 62L16.93 62A10.93 10.93 0 0 1 6 51.07L6 18.93A10.93 10.93 0 0 1 16.93 8Z",
@@ -54,5 +54,5 @@
       "icon": "M31.72 39.78L35.72 39.78A7 7 0 0 1 42.72 46.78L42.72 53.78A4 4 0 0 0 46.72 57.78L53.72 57.78A7 7 0 0 1 60.72 64.78L60.72 68.78A7 7 0 0 1 53.72 75.78L31.72 75.78A7 7 0 0 1 24.72 68.78L24.72 46.78A7 7 0 0 1 31.72 39.78ZM31.8 24.17A6.6 8.2 -19 1 1 37.14 39.68A6.6 8.2 -19 1 1 31.8 24.17ZM57.33 21.38A7.4 9.2 20 1 1 51.04 38.67A7.4 9.2 20 1 1 57.33 21.38ZM77.47 37.69A7.4 9.2 58 1 1 61.86 47.44A7.4 9.2 58 1 1 77.47 37.69ZM80.04 63.24A6.6 8.2 97 1 1 63.77 61.24A6.6 8.2 97 1 1 80.04 63.24Z"
     }
   },
-  "notificationColour": "#1B7A4B"
+  "notificationColour": "#1C7150"
 }
