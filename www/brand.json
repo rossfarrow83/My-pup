@@ -40,7 +40,7 @@
     "body": "'Atkinson Hyperlegible', Verdana, sans-serif"
   },
   "mark": {
-    "about": "The mark: the paw L-plate (the red learner L is the main pad of a paw print, with four toes round it) that flips over to a green P-plate once passed. Paths are SVG path data in a 60 by 60 box (viewBox 3 5 60 60); learnerD is the Welsh learner plate (D for dysgwr) in the same style; icon is the paw alone in a 100 by 100 box, centred, for the app icons (scripts/app-icons.mjs), reaching at most iconReach from the middle. Drawn by trial-run-business/logos/_source/gen_1b.py (logos/pawprentice/concept-1b).",
+    "about": "The mark: the paw L-plate (the red learner L is the main pad of a paw print, with four toes round it) that flips over to a green P-plate once passed. Paths are SVG path data in a 60 by 60 box (viewBox 3 5 60 60); learnerD is the Welsh learner plate (D for dysgwr) in the same style; icon is the paw alone in a 100 by 100 box, centred, for the app icons (scripts/app-icons.mjs), reaching at most iconReach from the middle. Drawn by the business repository's logo generator (logos/_source/gen_1b.py, concept 1b).",
     "plate": "#FFFFFF",
     "outline": "#2B201A",
     "learner": "#C8202F",

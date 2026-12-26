@@ -145,7 +145,7 @@ With no `--master` it draws from `www/brand.json`: the paw L-plate's paw (`mark.
 white, so the icon itself is the learner plate and the system rounds the corners (no tile inside a tile, no margin baked
 in); the maskable web icon and the Android adaptive foreground keep the paw inside their safe circles; the splash
 screens show the whole plate on the paper colour. Every icon in the repository was drawn this way (the paw L-plate,
-concept 1b in the business repository's `logos/pawprentice/`).
+concept 1b among the business repository's logo concepts, drawn by `logos/_source/gen_1b.py`).
 
 Not covered: the Android notification icon (`res/drawable/ic_stat_pawprentice.xml`, a one-colour vector: the paw, drawn by
 hand from `mark.paths.icon`; redraw it for another logo; `npm run rebrand` renames the file and its uses, not the drawing) and iOS dark and tinted icon
